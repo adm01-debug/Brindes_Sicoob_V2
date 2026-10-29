@@ -6,6 +6,8 @@ estado atual do banco, dos serviços externos ou de uma operação em produção
 O projeto permanece em construção até que os critérios de piloto e go-live
 sejam atendidos.
 
+> **Revalidação do catálogo externo (29/10/2026):** [contrato somente leitura, testes e limite de confirmação do deploy](execucao/reavaliacao-catalogo-read-only-2026-10-29.md).
+
 ## Comece por aqui
 
 1. [README do projeto](../README.md) — visão geral, arquitetura e instalação local.
