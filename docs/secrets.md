@@ -38,7 +38,7 @@ Não versionar valores, tokens, senhas, URL com credenciais ou screenshots que o
 | `SUPABASE_URL` | várias (client admin) | Supabase (automático) |
 | `SUPABASE_SERVICE_ROLE_KEY` | várias (client admin) | Supabase (automático) |
 | `SUPABASE_ANON_KEY` | várias | Supabase (automático) |
-| `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` / `VITE_SUPABASE_PROJECT_ID` | build do frontend | segredo/configuração do provedor de hospedagem; usar `.env.production.example` somente como modelo local |
+| `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` | build do frontend | GitHub secret + `.env.production` |
 | `EXTERNAL_SUPABASE_URL` / `EXTERNAL_SUPABASE_SERVICE_KEY` | `categories-api`, `external-db-inspect` (catálogo externo) | **preencher** |
 | `CRM_SUPABASE_URL` / `CRM_SUPABASE_ANON_KEY` / `CRM_SUPABASE_SERVICE_KEY` | `crm-db-bridge` | **preencher** |
 | `BITRIX24_WEBHOOK_URL` | `bitrix-sync` | **preencher** |
@@ -48,14 +48,13 @@ Não versionar valores, tokens, senhas, URL com credenciais ou screenshots que o
 | `RESEND_API_KEY` | e-mail da fila de aprovações Sicoob e relatórios | **configuração remota ainda não verificada** |
 | `NOTIFICATION_FROM_EMAIL` | endereço remetente do Resend na fila de aprovações; somente email, sem nome de exibição | **configuração remota ainda não verificada** |
 | `SICOOB_APPROVAL_WORKER_SECRET` | autenticação HTTP dedicada do worker da outbox, sem transmitir a service role | **configuração remota ainda não verificada** |
-| `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `VIRUSTOTAL_API_KEY` | scan de upload | **preencher** |
 | `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — escopo mínimo necessário** |
 | `LOVABLE_API_KEY` | integração Lovable | **preencher** |
 | `N8N_PRODUCT_WEBHOOK_SECRET` / `N8N_QUOTE_WEBHOOK_URL` | integração n8n | **preencher** |
 | `SALESPRO_WEBHOOK_URL` | integração SalesPro | **preencher** |
 | `QUOTE_SYNC_API_KEY` | sync de orçamento | **preencher** |
-| `BI_SHARE_SECRET` | `bi-share-dossier` | **preencher** |
+| `BI_SHARE_SECRET` | `bi-share-dossier` | **⛔ preencher ANTES do deploy** — sem este secret a função retorna 503 para todas as requisições. Deve ser gerado com pelo menos 32 bytes aleatórios (`openssl rand -base64 32`). Não reutilizar `SUPABASE_SERVICE_ROLE_KEY`: a separação é intencional (evita que tokens HMAC públicos compartilhem a chave administrativa). Links assinados antes do provisionamento (enquanto o fallback estava ativo) deixam de ser válidos — reemitir se necessário. |
 | `WEBHOOK_HMAC_SECRET` | validação de assinatura de webhook | **preencher** (usado também em `ci.yml`) |
 | `E2E_CLEANUP_TOKEN` | `e2e-cleanup` | **GitHub secret — pendente (etapa 03)** |
 | `E2E_CLEANUP_ALLOWED_EMAILS` / `_RATE_LIMIT_MAX` / `_RATE_LIMIT_WINDOW_SECONDS` | `e2e-cleanup` (guarda-corpo) | **preencher** |
@@ -71,18 +70,6 @@ O agendamento da outbox exige ainda dois segredos no Supabase Vault:
 `sicoob_approval_worker_secret` (o mesmo valor de
 `SICOOB_APPROVAL_WORKER_SECRET`). Sem ambos, o job permanece inerte, registra
 um aviso e não realiza chamadas externas.
-
-As quatro funções internas acima exigem o mesmo
-`INTERNAL_FUNCTION_SECRET` no ambiente das Edge Functions e o cabeçalho
-`x-sicoob-internal-secret` em cada chamada de cron ou de outra função. Sem o
-segredo, elas respondem `503`; com credencial ausente ou inválida, respondem
-`401`. O valor deve ser aleatório, exclusivo deste ambiente e nunca pode ser
-enviado ao navegador ou versionado no repositório.
-
-Os crons de exportações e de conexões usam a cópia desse valor no Vault com o nome
-`sicoob_internal_function_secret`; os dois nomes devem conter exatamente o
-mesmo segredo. A URL usada por esse cron é `sicoob_project_url`, também no
-Vault. Sem os dois valores, o job apenas registra aviso e não faz chamada HTTP.
 
 A evidência da assinatura pública exige o segredo
 `quote_approval_evidence_hmac` no Supabase Vault, com pelo menos 32 caracteres
