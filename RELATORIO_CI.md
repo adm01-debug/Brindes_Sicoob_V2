@@ -363,7 +363,6 @@ O environment `e2e-qa` não foi encontrado (API GitHub retornou 404). Os checks 
 Na branch da PR #186, o gate agora exige exatamente uma entrada por slug, `status=ACTIVE`, versão positiva e não regressiva; aceita número JSON e string decimal canônica, e rejeita coerções como `true`, `5.0`, `05`, notação exponencial ou whitespace. Também verifica paridade entre a lista `requiredFunctions` e o loop do workflow. A versão igual continua válida para a resposta CLI `No change found`.
 
 Validação focada: **7/7 testes Vitest**, ESLint direcionado sem avisos, `actionlint` e `git diff --check` passaram. O gate atesta metadados retornados por `supabase functions list`; ele não compara hash do bundle servido. Nenhum token foi usado, nenhum deploy foi disparado e o Supabase remoto não foi consultado. O CI remoto do novo commit ainda precisa ser observado antes de declarar o workflow concluído.
-=======
 ---
 
 ## Baseline e correção T031 — 30/10/2026
@@ -384,4 +383,3 @@ Branch `fix/t031-active-quote-status-retry`, base `main` no SHA `e9d59026793b84f
 - A migration não foi incluída na allowlist do executor remoto: o alvo atualmente configurado nele não foi confirmado como ambiente de construção independente do banco canônico.
 
 **Situação:** correção local comprovada; T031 permanece parcial até revisão independente, CI/PR e validação no ambiente de construção.
->>>>>>> 3e881c976 (Corrige retry de status para usuário inativo)
