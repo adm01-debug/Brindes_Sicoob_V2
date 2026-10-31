@@ -447,6 +447,7 @@ Branch `fix/t031-active-quote-status-retry`, base `main` no SHA `e9d59026793b84f
 - A migration nÃ£o foi incluÃ­da na allowlist do executor remoto: o alvo atualmente configurado nele nÃ£o foi confirmado como ambiente de construÃ§Ã£o independente do banco canÃ´nico.
 
 **SituaÃ§Ã£o:** correÃ§Ã£o local comprovada; T031 permanece parcial atÃ© revisÃ£o independente, CI/PR e validaÃ§Ã£o no ambiente de construÃ§Ã£o.
+<<<<<<< HEAD
 ## AtualizaÃ§Ã£o supersedente â€” auditoria coordenada de CI (31/10/2026)
 
 Consulta GitHub MCP feita em 31/10/2026. O `main` permanece no SHA `e9d59026793b84fabeaeec9da890a068f64d49c3`; este registro substitui os inventÃ¡rios histÃ³ricos acima para o estado atual.
@@ -592,3 +593,15 @@ O commit `30da52ae6f9e17c2e148adea72b57d579802b376` foi enviado à PR #180. Incl
 As novas execuções do SHA `30da52a` permaneciam em fila/pendentes na consulta: Security [41170822624](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822624), CodeQL [41170822607](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822607), Lighthouse [41170822609](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822609), Portal [41170822636](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822636), bundle [41170822618](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822618), Qualidade [41170822641](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822641) e E2E [41170822637](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170822637). Portanto a execução remota da proteção ainda não está certificada. O run antigo sem guard, [41170083965](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41170083965), foi cancelado enquanto estava queued; a conclusão final registrada é `cancelled`.
 
 PR #180 segue aberta, draft e bloqueada. Nenhum merge, deploy, rerun manual, migration ou escrita manual no banco canônico foi executado.
+=======
+## AtualizaÃ§Ã£o da PR #151 â€” 31/10/2026, 05:35 UTC
+
+Commit `6ca2cd43bd17404bf7d2880dd44dd033eaa32852`: build, typecheck e suÃ­te passaram; lint com 0 erros e 873 avisos; suÃ­te 5.846 aprovados / 68 ignorados, sem queda em relaÃ§Ã£o ao baseline registrado. A matriz `docs/security/RLS_MATRIX.md` agora descreve acesso pÃºblico via RPC com token, sem SELECT direto anÃ´nimo.
+
+Checks remotos do SHA:
+
+- E2E [41172498132](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498132): falha apÃ³s RLS remoto passar; smoke autenticado ficou em `/login` e o fail-fast impediu a continuaÃ§Ã£o.
+- Security [41172498103](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498103) e Qualidade [41172498114](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498114): falha pelo audit alto de `undici` e `zod`.
+- CodeQL [41172498100](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498100), Lighthouse [41172498109](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498109), Bundle [41172498091](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498091) e Portal [41172498086](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498086): success.
+
+O workflow E2E da branch ainda usava secrets globais. A Migration/Edge nÃ£o foi executada por este run, mas o teste remoto de RLS cria e tenta remover canÃ¡rio. A consulta posterior no banco via MCP falhou com Management API 544; estado residual nÃ£o confirmado. O candidato passa a usar projeto/secrets E2E isolados e a bloquear project refs canÃ´nicos antes de acessar o banco. NÃ£o houve escrita SQL ou remoÃ§Ã£o manual pelo Codex.
