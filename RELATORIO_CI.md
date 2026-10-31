@@ -363,3 +363,14 @@ O environment `e2e-qa` não foi encontrado (API GitHub retornou 404). Os checks 
 Na branch da PR #186, o gate agora exige exatamente uma entrada por slug, `status=ACTIVE`, versão positiva e não regressiva; aceita número JSON e string decimal canônica, e rejeita coerções como `true`, `5.0`, `05`, notação exponencial ou whitespace. Também verifica paridade entre a lista `requiredFunctions` e o loop do workflow. A versão igual continua válida para a resposta CLI `No change found`.
 
 Validação focada: **7/7 testes Vitest**, ESLint direcionado sem avisos, `actionlint` e `git diff --check` passaram. O gate atesta metadados retornados por `supabase functions list`; ele não compara hash do bundle servido. Nenhum token foi usado, nenhum deploy foi disparado e o Supabase remoto não foi consultado. O CI remoto do novo commit ainda precisa ser observado antes de declarar o workflow concluído.
+## Atualização da PR #151 — 31/10/2026, 05:35 UTC
+
+Commit `6ca2cd43bd17404bf7d2880dd44dd033eaa32852`: build, typecheck e suíte passaram; lint com 0 erros e 873 avisos; suíte 5.846 aprovados / 68 ignorados, sem queda em relação ao baseline registrado. A matriz `docs/security/RLS_MATRIX.md` agora descreve acesso público via RPC com token, sem SELECT direto anônimo.
+
+Checks remotos do SHA:
+
+- E2E [41172498132](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498132): falha após RLS remoto passar; smoke autenticado ficou em `/login` e o fail-fast impediu a continuação.
+- Security [41172498103](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498103) e Qualidade [41172498114](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498114): falha pelo audit alto de `undici` e `zod`.
+- CodeQL [41172498100](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498100), Lighthouse [41172498109](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498109), Bundle [41172498091](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498091) e Portal [41172498086](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498086): success.
+
+O workflow E2E da branch ainda usava secrets globais. A Migration/Edge não foi executada por este run, mas o teste remoto de RLS cria e tenta remover canário. A consulta posterior no banco via MCP falhou com Management API 544; estado residual não confirmado. O candidato passa a usar projeto/secrets E2E isolados e a bloquear project refs canônicos antes de acessar o banco. Não houve escrita SQL ou remoção manual pelo Codex.

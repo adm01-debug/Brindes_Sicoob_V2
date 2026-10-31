@@ -388,3 +388,15 @@ Este inventário substitui os snapshots antigos acima. Nenhuma migration, SQL, d
 - Testes focais atuais: **7/7 aprovados**; ESLint direcionado, `actionlint` e `git diff --check` sem erros. A checagem local não chamou o Supabase nem prova o conteúdo/hash efetivamente servido.
 - O novo commit ainda precisa passar pelos checks remotos da PR #186. As falhas já registradas de audit/build/CodeQL/E2E pertencem a um SHA anterior e à base antiga; consultar os checks do head novo antes de decidir merge.
 - Não houve dispatch do workflow, uso de token ou publicação de Edge Functions.
+## Atualização supersedente — PR #151 (31/10/2026, 05:35 UTC)
+
+No SHA `6ca2cd43bd17404bf7d2880dd44dd033eaa32852`:
+
+- **E2E** [41172498132](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498132): autorização remota/RLS passou; o smoke autenticado falhou em `helpers/auth.ts:220`, pois permaneceu em `/login` após tentativa de entrar. `Fail-fast se smoke falhou` encerrou o restante da jornada.
+- Esse run ainda usou secrets globais e não comprovou isolamento do destino. O teste de rate-limit cria um canário por `service_role` e tenta removê-lo em `afterAll`; a consulta SQL somente leitura para confirmar o estado posterior expirou com Management API 544. Portanto, a existência de resíduo novo ainda não foi confirmada nem descartada. Não consultar valores de secrets e não remover linhas manualmente.
+- **Security Scan** [41172498103](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498103) e **Qualidade contínua** [41172498114](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498114): falhas por `undici`/`zod` altos.
+- CodeQL [41172498100](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498100), Lighthouse [41172498109](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498109), Bundle [41172498091](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498091) e Portal [41172498086](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/41172498086): success.
+
+### Bloqueio de novas execuções E2E
+
+O candidato atual substitui os secrets globais por `E2E_SUPABASE_*` e valida o destino antes de qualquer conexão. Até o proprietário provisionar homologação isolada/configurar os secrets e a consulta read-only ao estado do canário voltar a funcionar, não rerodar E2E que use o workflow antigo.
