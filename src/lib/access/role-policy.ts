@@ -1,11 +1,24 @@
 import type { AppRole } from '@/types/users';
 
-export type RequiredRole = 'dev' | 'supervisor' | 'agente' | 'gestor_compras' | 'gerente_pa' | 'vendedor';
+export type RequiredRole =
+  'dev' | 'supervisor' | 'agente' | 'gestor_compras' | 'gerente_pa' | 'vendedor';
 
-const BASIC_ROLES: readonly string[] = ['dev', 'supervisor', 'agente', 'vendedor', 'gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac'];
+const BASIC_ROLES: readonly string[] = [
+  'dev',
+  'supervisor',
+  'agente',
+  'vendedor',
+  'gestor_compras',
+  'comprador_singular',
+  'gerente_pa',
+  'comprador_pac',
+];
 export function normalizeAssignedRoles(roles: readonly string[] | null | undefined): AppRole[] {
-  return [...new Set((roles ?? []).map(role => role === 'admin' || role === 'manager' ? 'supervisor' : role))]
-    .filter((role): role is AppRole => BASIC_ROLES.includes(role));
+  return [
+    ...new Set(
+      (roles ?? []).map((role) => (role === 'admin' || role === 'manager' ? 'supervisor' : role)),
+    ),
+  ].filter((role): role is AppRole => BASIC_ROLES.includes(role));
 }
 
 const REQUIRED_ROLES: Record<RequiredRole, readonly AppRole[]> = {
@@ -13,12 +26,22 @@ const REQUIRED_ROLES: Record<RequiredRole, readonly AppRole[]> = {
   supervisor: ['dev', 'supervisor'],
   agente: BASIC_ROLES as readonly AppRole[],
   gestor_compras: ['dev', 'gestor_compras', 'comprador_singular'],
-  gerente_pa: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular', 'gerente_pa', 'comprador_pac'],
+  gerente_pa: [
+    'dev',
+    'supervisor',
+    'gestor_compras',
+    'comprador_singular',
+    'gerente_pa',
+    'comprador_pac',
+  ],
   vendedor: ['dev', 'supervisor', 'vendedor'],
 };
 
-export function hasRequiredRole(roles: readonly string[], required: RequiredRole = 'agente'): boolean {
-  return normalizeAssignedRoles(roles).some(role => REQUIRED_ROLES[required].includes(role));
+export function hasRequiredRole(
+  roles: readonly string[],
+  required: RequiredRole = 'agente',
+): boolean {
+  return normalizeAssignedRoles(roles).some((role) => REQUIRED_ROLES[required].includes(role));
 }
 
 const MANAGERS: readonly AppRole[] = ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'];
@@ -35,6 +58,7 @@ export const SICOOB_ROUTE_ACCESS: Record<string, readonly AppRole[]> = {
   '/gestor/agregados': PA_ROLES,
   '/gestor/convites': MANAGERS,
   '/gestor/aprovacoes': PA_ROLES,
+  '/gestor/delegacoes': MANAGERS,
   '/gestor/auditoria': MANAGERS,
   '/vendedor/dashboard': ['dev', 'supervisor', 'vendedor'],
   '/relatorios/sicoob': MANAGERS,
@@ -48,15 +72,20 @@ export const SICOOB_ROUTE_ACCESS: Record<string, readonly AppRole[]> = {
 
 function matchesRoutePattern(pattern: string, pathname: string): boolean {
   const expected = pattern.toLocaleLowerCase('pt-BR').split('/').filter(Boolean);
-  const actual = pathname.split('?')[0]?.toLocaleLowerCase('pt-BR').split('/').filter(Boolean) ?? [];
-  return expected.length === actual.length && expected.every((part, index) => (
-    part.startsWith(':') || part === actual[index]
-  ));
+  const actual =
+    pathname.split('?')[0]?.toLocaleLowerCase('pt-BR').split('/').filter(Boolean) ?? [];
+  return (
+    expected.length === actual.length &&
+    expected.every((part, index) => part.startsWith(':') || part === actual[index])
+  );
 }
 
 export function rolesForSicoobPath(pathname: string): readonly AppRole[] {
-  return Object.entries(SICOOB_ROUTE_ACCESS)
-    .find(([pattern]) => matchesRoutePattern(pattern, pathname))?.[1] ?? [];
+  return (
+    Object.entries(SICOOB_ROUTE_ACCESS).find(([pattern]) =>
+      matchesRoutePattern(pattern, pathname),
+    )?.[1] ?? []
+  );
 }
 
 export function canAccessSicoobPath(pathname: string, roles: readonly string[]): boolean {
