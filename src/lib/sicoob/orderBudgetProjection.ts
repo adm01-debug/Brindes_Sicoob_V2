@@ -11,11 +11,20 @@ export const ORDER_STATUSES_CONSUMING_BUDGET: ReadonlySet<OrderStatus> = new Set
   "completed",
 ]);
 
+/**
+ * Estados que o livro de verba ja registra como reserva ou compromisso
+ * (`pa_budget_entries`). O saldo recebido do banco ja desconta esses pedidos,
+ * entao projetar de novo contaria o mesmo pedido duas vezes.
+ */
+export const ORDER_STATUSES_IN_BUDGET: ReadonlySet<OrderStatus> = new Set([
+  ...ORDER_STATUSES_CONSUMING_BUDGET,
+  "waiting_approval",
+  "escalated_to_board",
+]);
+
 const ORDER_STATUSES_PROJECTING_BUDGET: ReadonlySet<OrderStatus> = new Set([
   "draft",
   "pending",
-  "waiting_approval",
-  "escalated_to_board",
 ]);
 
 const ORDER_STATUSES_WITHOUT_BUDGET_IMPACT: ReadonlySet<OrderStatus> = new Set([
@@ -30,9 +39,10 @@ export function projectOrderAgainstBudget(input: {
   orderStatus?: OrderStatus | null;
 }) {
   const alreadyConsumed = hasStatus(input.orderStatus, ORDER_STATUSES_CONSUMING_BUDGET);
+  const alreadyInBudget = hasStatus(input.orderStatus, ORDER_STATUSES_IN_BUDGET);
   const hasNoBudgetImpact = hasStatus(input.orderStatus, ORDER_STATUSES_WITHOUT_BUDGET_IMPACT);
   const shouldProjectConsumption = shouldProjectOrder(input.orderStatus);
-  const consumptionToApply = alreadyConsumed || !shouldProjectConsumption ? 0 : input.orderTotal;
+  const consumptionToApply = alreadyInBudget || !shouldProjectConsumption ? 0 : input.orderTotal;
   const projectedRemainingBudget = input.remainingBudget - consumptionToApply;
   const projectedSpent = input.allocatedBudget === null
     ? null
@@ -47,6 +57,7 @@ export function projectOrderAgainstBudget(input: {
 
   return {
     alreadyConsumed,
+    alreadyInBudget,
     hasNoBudgetImpact,
     projectedRemainingBudget,
     projectedSpent,

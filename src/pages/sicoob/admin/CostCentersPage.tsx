@@ -17,12 +17,14 @@ import { Plus, Pencil, Trash2, Building2 } from "lucide-react";
 import { toast } from "sonner";
 import { askConfirm } from "@/stores/useConfirmDialogStore";
 import { costCenterService, type CostCenter } from "@/services/sicoob/costCenterService";
+import { useAuth } from "@/contexts/AuthContext";
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : "Erro desconhecido";
 
 export default function CostCentersPage() {
   const queryClient = useQueryClient();
+  const { cooperativaId: cooperativaDoPerfil } = useAuth();
   const [editing, setEditing] = useState<CostCenter | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [codigo, setCodigo] = useState("");
@@ -30,9 +32,11 @@ export default function CostCentersPage() {
   const [ativo, setAtivo] = useState(true);
 
   const { data: cooperatives } = useQuery({
-    queryKey: ["cooperativas_options"],
+    queryKey: ["cooperativas_options", cooperativaDoPerfil],
     queryFn: async () => {
-      const { data, error } = await supabase.from("cooperativas").select("id, nome").order("nome");
+      const query = supabase.from("cooperativas").select("id, nome").order("nome");
+      const scoped = cooperativaDoPerfil ? query.eq("id", cooperativaDoPerfil) : query;
+      const { data, error } = await scoped;
       if (error) throw error;
       return data ?? [];
     },
@@ -48,9 +52,11 @@ export default function CostCentersPage() {
   const saveMutation = useMutation({
     mutationFn: async () => {
       if (!editing) {
-        const cooperativaId = cooperatives?.[0]?.id;
-        if (!cooperativaId) throw new Error("Cadastre uma cooperativa antes de criar centros de custo.");
-        return costCenterService.create({ cooperativa_id: cooperativaId, codigo, nome });
+        // O centro de custo pertence a cooperativa do ator; so admin escolhe
+        // livremente. Antes gravava sempre na primeira cooperativa da lista.
+        const escolhida = cooperativaDoPerfil ?? cooperatives?.[0]?.id ?? null;
+        if (!escolhida) throw new Error("Cadastre uma cooperativa antes de criar centros de custo.");
+        return costCenterService.create({ cooperativa_id: escolhida, codigo, nome });
       }
       return costCenterService.update(editing.id, { codigo, nome, ativo });
     },

@@ -29,14 +29,20 @@ const toRows = (allocations: OrderAllocation[]): Row[] =>
 
 const totalOf = (rows: Row[]) => rows.reduce((sum, row) => sum + (Number(row.valor) || 0), 0);
 
-const buildPayload = (orderTotal: number, rows: Row[]) =>
-  rows
-    .filter((row) => row.cost_center_id)
-    .map((row) => {
-      const valor = Number(row.valor) || 0;
-      const percentual = orderTotal > 0 ? Number(((valor / orderTotal) * 100).toFixed(2)) : 0;
-      return { cost_center_id: row.cost_center_id, valor, percentual };
-    });
+const buildPayload = (orderTotal: number, rows: Row[]) => {
+  const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean);
+  if (selecionados.length !== rows.length) {
+    throw new Error("Selecione o centro de custo de cada linha do rateio.");
+  }
+  if (new Set(selecionados).size !== selecionados.length) {
+    throw new Error("Cada centro de custo pode aparecer uma unica vez no rateio.");
+  }
+  return rows.map((row) => {
+    const valor = Number(row.valor) || 0;
+    const percentual = orderTotal > 0 ? Number(((valor / orderTotal) * 100).toFixed(2)) : 0;
+    return { cost_center_id: row.cost_center_id, valor, percentual };
+  });
+};
 
 function AllocationRow({
   row,
@@ -152,7 +158,10 @@ export function OrderCostCenterAllocation({ orderId, orderTotal, orderStatus }: 
   const totalAlocado = totalOf(rows);
   const fecha100 = Math.abs(totalAlocado - orderTotal) <= 0.01;
   const centrosAtivos = (costCenters ?? []).filter((cc) => cc.ativo);
-  const pedidoConfirmado = Boolean(orderStatus && ["confirmed", "delivered", "completed"].includes(orderStatus));
+  const pedidoConfirmado = Boolean(
+    orderStatus &&
+      ["waiting_approval", "escalated_to_board", "confirmed", "delivered", "completed"].includes(orderStatus),
+  );
 
   const saveMutation = useMutation({
     mutationFn: async () => {
@@ -208,7 +217,10 @@ export function OrderCostCenterAllocation({ orderId, orderTotal, orderStatus }: 
               orderTotal={orderTotal}
               totalAlocado={totalAlocado}
               fecha100={fecha100}
-              canSave={rows.length === 0 || fecha100}
+              canSave={
+                rows.length === 0 ||
+                (fecha100 && rows.every((row) => Boolean(row.cost_center_id)))
+              }
               isSaving={saveMutation.isPending}
               onAdd={() => setRows((prev) => [...prev, { cost_center_id: "", valor: "" }])}
               onSave={() => saveMutation.mutate()}
