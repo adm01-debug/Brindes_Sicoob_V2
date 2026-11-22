@@ -19,10 +19,10 @@ export function resolvePaBudgetState(input: {
 }
 
 /**
- * Quando o pedido ja esta num status que consome verba, o saldo recebido ja
- * inclui o debito. Comparar o total integral contra esse saldo conta o pedido
- * duas vezes e acusa overbudget falso. A decisao usa a mesma projecao do painel
- * de inteligencia orcamentaria.
+ * Quando o pedido ja esta num status que reserva, compromete ou consome verba,
+ * o saldo recebido ja inclui esse debito. Comparar o total integral contra esse
+ * saldo conta o pedido duas vezes e acusa overbudget falso. A decisao usa a
+ * mesma projecao do painel de inteligencia orcamentaria.
  */
 export function isOrderOverPaBudget(
   state: PaBudgetState,
