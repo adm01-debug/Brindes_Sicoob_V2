@@ -194,15 +194,6 @@ async function persistAutoSave(
 }
 
 /**
- * Identidade do contexto de gravação (usuário + kit). Construída num lugar só:
- * a comparação `scopeRef.current === nextScope` só funciona enquanto os dois
- * lados usarem exatamente a mesma regra de string.
- */
-function scopeKey(userId: string | undefined, kitId: string | undefined): string {
-  return `${userId ?? 'anon'}:${kitId ?? 'new'}`;
-}
-
-/**
  * @param isReady  false enquanto o kit ainda está sendo carregado do banco.
  *   Abrir `/montar-kit?kit=ID` monta o hook com o ID já definido e o kit ainda
  *   vazio, então o baseline nascia vazio; quando a leitura chegava, o estado
@@ -242,7 +233,7 @@ export function useKitAutoSave(
   const kitIdRef = useRef<string | null>(currentKitId || null);
   // Versão da linha que esta aba conhece, para a trava otimista.
   const knownUpdatedAtRef = useRef<string | null>(loadedUpdatedAt);
-  const scopeRef = useRef(scopeKey(user?.id, currentKitId));
+  const scopeRef = useRef(`${user?.id ?? 'anon'}:${currentKitId ?? 'new'}`);
   const scopeGenerationRef = useRef(0);
   const saveQueueRef = useRef<Promise<void>>(Promise.resolve());
   const pendingSavesRef = useRef(0);
@@ -389,7 +380,7 @@ export function useKitAutoSave(
   // já enviadas terminam no registro de origem, mas nunca contaminam o novo
   // contexto; a fila mantém a ordem das alterações dentro do mesmo kit.
   useEffect(() => {
-    const nextScope = scopeKey(user?.id, currentKitId);
+    const nextScope = `${user?.id ?? 'anon'}:${currentKitId ?? 'new'}`;
     if (scopeRef.current === nextScope) return;
 
     // O pai adota o ID que esta própria instância acabou de criar. Essa
@@ -458,12 +449,7 @@ export function useKitAutoSave(
     // O que o usuário digitou depois do clique não foi para lugar nenhum:
     // reagenda, em vez de se perder entre a confirmação manual e o descarte
     // da fila.
-    if (latestSnapshotRef.current && latestSnapshotRef.current !== persistido) {
-      timerRef.current = setTimeout(
-        () => void saveToDbRef.current?.(latestSnapshotRef.current),
-        AUTO_SAVE_DELAY_MS,
-      );
-    }
+    reagendarRef.current();
   }, []);
 
   /** Drena a fila do autosave e devolve o id conhecido depois dela. */
@@ -487,6 +473,17 @@ export function useKitAutoSave(
   // identidade do callback mudaria a cada tecla digitada.
   const saveToDbRef = useRef<typeof saveToDb>();
   saveToDbRef.current = saveToDb;
+
+  // Mesma razão do ref acima: o callback é estável, mas precisa do estado do
+  // render atual. E no modo template (autosave desligado) não reagenda nada —
+  // lá o destino é `kit_templates`, gravado pelo "Atualizar template".
+  const reagendarRef = useRef<() => void>(() => {});
+  reagendarRef.current = () => {
+    if (!isEnabledRef.current) return;
+    const alvo = latestSnapshotRef.current;
+    if (!alvo || alvo === persistedSnapshotRef.current) return;
+    timerRef.current = setTimeout(() => void saveToDbRef.current?.(alvo), AUTO_SAVE_DELAY_MS);
+  };
 
   const retry = useCallback(() => {
     if (!isEnabledRef.current) return;
