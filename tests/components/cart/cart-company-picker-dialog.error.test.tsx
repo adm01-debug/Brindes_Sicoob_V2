@@ -6,7 +6,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import type { ReactNode } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { configure, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "../render-helpers";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -33,12 +33,21 @@ import { CartCompanyPickerDialog } from "@/components/cart/CartCompanyPickerDial
 import { CartCompanyPicker } from "@/components/cart/CartCompanyPicker";
 
 
-describe("CartCompanyPickerDialog — erro no diretório", () => {
-  beforeEach(() => {
-    fetchMock.mockReset();
-    localStorage.clear();
-  });
+// `fetchMock` é estado de módulo: sem reset antes de cada teste a fila de
+// `...Once` de um vaza para o próximo e o resultado passa a depender da ordem.
+beforeEach(() => {
+  fetchMock.mockReset();
+  localStorage.clear();
+});
 
+// A CI roda a suíte inteira com cobertura (608 arquivos em paralelo) e o
+// commit de cada re-render chega bem depois dos ~100ms de uma execução
+// isolada — em 24/11 este arquivo reprovou com o `waitFor` padrão de 1s em
+// "busca sem resultado com cache" (teste de 1172ms). O teto maior vale só
+// para este arquivo: o estado esperado continua asserido explicitamente.
+configure({ asyncUtilTimeout: 5000 });
+
+describe("CartCompanyPickerDialog — erro no diretório", () => {
   it("mostra erro + Tentar novamente quando o fetch falha, e recupera no retry", async () => {
     fetchMock.mockRejectedValueOnce(new Error("network")).mockResolvedValueOnce([
       { id: "c1", name: "Cooperativa Solar", ramo: "Crédito", logo_url: null },
@@ -217,7 +226,15 @@ describe("CartCompanyPickerDialog — cache com falha", () => {
     await waitFor(() => expect(screen.getByText(/mostrando dados salvos/i)).toBeInTheDocument());
 
     // Busca por termo sem correspondência na lista salva.
-    await userEvent.type(screen.getByPlaceholderText(/nome, cnpj ou segmento/i), "zzz-inexistente");
+    const busca = screen.getByPlaceholderText(/nome, cnpj ou segmento/i);
+    // `fireEvent.change` no lugar de `userEvent.type`: digitando tecla a tecla
+    // o valor do campo controlado volta ao estado anterior a cada re-render do
+    // React Query sob carga — no CI o campo terminava vazio, a lista continuava
+    // mostrando a cooperativa salva e a asserção abaixo reprovava (24/11).
+    // Um único `change` percorre o mesmo caminho (onChange → filtro → vazio)
+    // sem depender do relógio.
+    fireEvent.change(busca, { target: { value: "zzz-inexistente" } });
+    expect(busca).toHaveValue("zzz-inexistente");
 
     await waitFor(() => {
       expect(screen.getByText(/nenhuma cooperativa na lista salva/i)).toBeInTheDocument();

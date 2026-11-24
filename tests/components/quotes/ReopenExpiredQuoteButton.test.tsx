@@ -54,8 +54,16 @@ describe('ReopenExpiredQuoteButton', () => {
         expect.stringMatching(/reaberto para revisão/i),
       ),
     );
+    // `waitFor` acima confirma a chamada, que acontece antes de a promessa
+    // resolver; navegar e avisar o pai só ocorrem depois dela. Sob carga (CI
+    // com cobertura) a continuação do `await` chega alguns milissegundos
+    // depois e a asserção síncrona lia a rota antiga. Esperar a navegação
+    // cobre os dois efeitos, que correm no mesmo tick (linhas 35-37 do
+    // componente).
+    await waitFor(() =>
+      expect(screen.getByTestId('location')).toHaveTextContent('/orcamentos/quote-1/editar'),
+    );
     expect(onReopened).toHaveBeenCalledTimes(1);
-    expect(screen.getByTestId('location')).toHaveTextContent('/orcamentos/quote-1/editar');
   });
 
   it('não oferece reabertura para uma versão histórica', () => {
