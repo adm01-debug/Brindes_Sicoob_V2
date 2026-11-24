@@ -224,6 +224,10 @@ const TARGETS = [
     file: "supabase/migrations/20261123090000_notify_singular_quote_decision.sql",
     sha256: "98f4eaea6b752b716fcea73cb044fef2c0a6bc1c033c4ec352db6dce72e041ac",
   },
+  {
+    file: "supabase/migrations/20261124142500_revoke_execute_pa_budget_triggers.sql",
+    sha256: "1fead6c551dfde1618751c80b263b1d1a5c96fa79fb53e6a4f8b73b3d20cde54",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
