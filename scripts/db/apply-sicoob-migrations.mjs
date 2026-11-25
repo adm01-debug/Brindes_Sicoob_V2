@@ -1122,6 +1122,25 @@ VALUES (
     extractFunctionBody(quoteScopeMigration.sql, "can_manage_quote_scope"),
     "quote_scope_body",
   );
+  const notificationGuard = targets.some((target) => target.version === "20261125100000") ? `
+DO $sicoob_notification_guard$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_proc AS p
+    WHERE p.oid = to_regprocedure('public.cleanup_old_notifications()')
+      AND p.prorettype = 'void'::regtype
+      AND p.prosecdef
+      AND p.proconfig @> ARRAY['search_path=public']::text[]
+      AND NOT has_function_privilege('anon', p.oid, 'EXECUTE')
+      AND NOT has_function_privilege('authenticated', p.oid, 'EXECUTE')
+      AND has_function_privilege('service_role', p.oid, 'EXECUTE')
+  ) THEN
+    RAISE EXCEPTION 'Contrato de cleanup_old_notifications violado; lote cancelado.';
+  END IF;
+END;
+$sicoob_notification_guard$;
+` : "";
   return `BEGIN;
 SET LOCAL statement_timeout = '2min';
 SELECT pg_advisory_xact_lock(hashtext('sicoob-allowlisted-migrations'));
@@ -1475,7 +1494,7 @@ BEGIN
   END IF;
 END;
 $sicoob_contract_guard$;
-COMMIT;`;
+${notificationGuard}COMMIT;`;
 }
 
 async function main() {
