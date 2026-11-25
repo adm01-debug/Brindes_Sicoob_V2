@@ -501,6 +501,37 @@ export function validateLedger(targets, applied) {
   }
 }
 
+// A-028: o replay de 004 devolve a funcao ao contrato de producao (VOID, SECURITY DEFINER,
+// search_path fixo, EXECUTE so para service_role). Aqui o pos-deploy confirma esse contrato
+// no banco, em vez de aceitar apenas a linha do ledger.
+async function validateNotificationFunctionContract(client) {
+  const { rows } = await client.query(`
+    SELECT
+      to_regprocedure('public.cleanup_old_notifications()') IS NOT NULL AS funcao_existe,
+      COALESCE((SELECT p.prorettype = 'void'::regtype FROM pg_proc p
+        WHERE p.oid = to_regprocedure('public.cleanup_old_notifications()')), false) AS retorna_void,
+      COALESCE((SELECT p.prosecdef FROM pg_proc p
+        WHERE p.oid = to_regprocedure('public.cleanup_old_notifications()')), false) AS security_definer,
+      COALESCE((SELECT p.proconfig @> ARRAY['search_path=public']::text[] FROM pg_proc p
+        WHERE p.oid = to_regprocedure('public.cleanup_old_notifications()')), false) AS search_path_fixo,
+      has_function_privilege('anon', 'public.cleanup_old_notifications()', 'EXECUTE') AS anon_executa,
+      has_function_privilege('authenticated', 'public.cleanup_old_notifications()', 'EXECUTE') AS authenticated_executa,
+      has_function_privilege('service_role', 'public.cleanup_old_notifications()', 'EXECUTE') AS service_role_executa
+  `);
+  const encontrado = rows[0];
+  const falhas = [];
+  if (!encontrado.funcao_existe) falhas.push("funcao ausente");
+  if (!encontrado.retorna_void) falhas.push("nao retorna void");
+  if (!encontrado.security_definer) falhas.push("nao e security definer");
+  if (!encontrado.search_path_fixo) falhas.push("search_path nao fixo em public");
+  if (encontrado.anon_executa) falhas.push("anon pode executar");
+  if (encontrado.authenticated_executa) falhas.push("authenticated pode executar");
+  if (!encontrado.service_role_executa) falhas.push("service_role nao pode executar");
+  if (falhas.length) {
+    throw new Error(`Contrato de cleanup_old_notifications violado: ${falhas.join("; ")}.`);
+  }
+}
+
 async function validateContract(client, targets) {
   const { rows } = await client.query(`
     WITH target_function AS (
@@ -1033,6 +1064,9 @@ async function validateContract(client, targets) {
       approval_worker_monitor_safe: result?.approval_worker_monitor_safe,
       monitor_source: typeof result?.monitor_source === "string" ? "exposed" : result?.monitor_source,
     })}`);
+  }
+  if (targets.some((target) => target.version === "20261125100000")) {
+    await validateNotificationFunctionContract(client);
   }
 }
 
