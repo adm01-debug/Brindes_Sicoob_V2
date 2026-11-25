@@ -113,7 +113,7 @@ Esses 36 não foram recuperados nesta rodada: cada um exige ler o componente na 
 | `tests/lib/uxMetrics.test.ts` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
 | `tests/migrations/search-analytics-reconciliation.test.ts` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
 | `tests/migrations/storage-acl-hardening.test.ts` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
-| `tests/pages/GestorCompras.error-state.test.tsx` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
+| `tests/pages/GestorCompras.error-state.test.tsx` | O teste e de outra arvore de pagina: abas com `OrdersKanbanPage`/`OrdersPage` e tres consultas com um alerta unico e retentativa que repete **so** as consultas afetadas. A `main` tem alerta + retentativa apenas para `useManagerDashboardStats` (`src/components/sicoob/GestorComprasMetrics.tsx:125-136`); `MetricasDaFila` (`:80-85`) mostra a falha de `usePurchasingMetrics` **sem** retentativa. Faltam: (a) **retentativa seletiva das metricas da fila**; (b) **falha das abas** — `src/components/orders/ApprovalKanbanBoard.tsx:29` le `useOrdersList` sem `isError` e `src/pages/OrdersPage.tsx:128` devolve `OrdersEmptyState`, tornando consulta falha indistinguivel de "sem pedidos". |
 | `tests/pages/ProductDetail.intelligence-errors.test.tsx` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
 | `tests/pages/PublicFavoriteListPage.test.tsx` | `claude/fix-prod-cors-audit-261118-1034` | comportamento-divergente |  |
 | `tests/pages/is-demo-mode.test.ts` | `fix/hermes-20261029-budget-no-fallback` | comportamento-divergente |  |
