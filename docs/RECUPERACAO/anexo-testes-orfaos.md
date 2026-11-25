@@ -130,6 +130,8 @@ reavaliação feita lendo o código de produção atual: nem todo "divergente" �
 que a `main` substituiu por outro melhor, e essa parte não deve ser reintroduzida.
 
 ### Recuperado em PR aberta (ainda não está na `main`)
+| `tests/components/common/IntelligenceBadges.errors.test.tsx` | [#448](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/448) — falha parcial nos selos de inteligência: alerta com retentativa e dados já medidos preservados. |
+| `tests/pages/ProductDetail.intelligence-errors.test.tsx` | [#448](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/448) — `role="alert"` + "Tentar novamente" nos indicadores e `role="status"` para o vazio confirmado. |
 
 Os itens abaixo já têm código e teste prontos, mas continuam fora da `main` até o merge: pela regra
 de fechamento deste diretório, a branch de origem só pode ser fechada depois que o merge entrar.
@@ -156,8 +158,6 @@ que precisa ser reintegrado (e testado) antes de a branch de origem ser fechada.
 
 | Teste órfão | Estado que falta na `main` |
 | --- | --- |
-| `tests/components/common/IntelligenceBadges.errors.test.tsx` | Aviso de falha parcial ("Não foi possível atualizar todos os…") nos selos de inteligência. |
-| `tests/pages/ProductDetail.intelligence-errors.test.tsx` | `role="alert"` + "Tentar novamente" nos indicadores; texto "dados disponíveis continuam exibidos"; `role="status"` para o vazio confirmado. `src/pages/ProductDetail.tsx` hoje não consome `useProductIntelligenceData`/`useStockVelocity` nesse nível. |
 | `tests/pages/GestorCompras.error-state.test.tsx` | O teste é de outra árvore de página: abas com `OrdersKanbanPage`/`OrdersPage` e três consultas com um alerta único e retentativa que repete **só** as consultas afetadas. A `main` tem alerta + retentativa apenas para `useManagerDashboardStats` (`src/components/sicoob/GestorComprasMetrics.tsx:125-136`); `MetricasDaFila` (`:80-85`) mostra a falha de `usePurchasingMetrics` **sem** retentativa. Faltam: (a) **retentativa seletiva das métricas da fila**; (b) **falha das abas** — `src/components/orders/ApprovalKanbanBoard.tsx:29` lê `useOrdersList` sem `isError` e `src/pages/OrdersPage.tsx:128` devolve `OrdersEmptyState`, tornando consulta falha indistinguível de "sem pedidos". |
 | `tests/hooks/bi/useClientSeasonality.test.tsx` | Amostra setorial insuficiente no mapa de calor: `resolveSeasonalityResult` recebe `companiesCount` (`src/hooks/bi/useClientSeasonality.ts`) e **não usa**; um setor com 1 empresa é apresentado como mercado. Diferente de `useIndustryTrends`, que passou a ter essa regra na #446. |
 
