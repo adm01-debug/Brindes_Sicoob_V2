@@ -232,6 +232,10 @@ const TARGETS = [
     file: "supabase/migrations/20261125100000_notification_functions_contract.sql",
     sha256: "5975cf023451f3f9d843a04e5ff323ac1f4506517dd42ee0d08f8b20fe17f0f4",
   },
+  {
+    file: "supabase/migrations/20261125230000_wrap_auth_calls_in_public_policies.sql",
+    sha256: "7b3994348fcf23f474975f2200cd0d5dff508a82e264704d2aeeb7c2c784da0d",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
