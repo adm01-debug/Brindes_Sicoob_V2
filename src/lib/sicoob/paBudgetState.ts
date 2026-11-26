@@ -112,6 +112,19 @@ export function pickBudgetForCompetence<T extends CompetenceRow>(
 }
 
 /**
+ * A verba e mensal (docs/agentes/regras-dominio.md): saldo e disponibilidade so
+ * valem para a competencia exata. Herdar a linha anterior aqui liberaria verba
+ * de outro mes para compra, por isso o painel usa este picker e nao o de alcada.
+ */
+export function pickBudgetForExactCompetence<T extends CompetenceRow>(
+  rows: T[] | null | undefined,
+  competence: BudgetCompetence | null | undefined,
+): T | null {
+  if (!competence || !rows?.length) return null;
+  return rows.find((row) => Number(row.ano) === competence.year && Number(row.mes) === competence.month) ?? null;
+}
+
+/**
  * Quando o pedido ja esta num status que reserva, compromete ou consome verba,
  * o saldo recebido ja inclui esse debito. Comparar o total integral contra esse
  * saldo conta o pedido duas vezes e acusa overbudget falso. A decisao usa a
