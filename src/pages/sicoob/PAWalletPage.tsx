@@ -306,6 +306,9 @@ export default function PAWalletPage() {
   const [requestedAmount, setRequestedAmount] = React.useState('');
   const [requestReason, setRequestReason] = React.useState('');
 
+  // A verba exibida precisa refletir a decisao da Singular: sem
+  // `refetchOnMount`, a carteira reaberta dentro do cache mostrava o valor
+  // anterior a aprovacao e o proximo pedido era calculado sobre ele.
   const { data: budget } = useQuery({
     queryKey: ['pa-budget', user?.id],
     queryFn: () => {
@@ -313,6 +316,8 @@ export default function PAWalletPage() {
       return sicoobBudgetService.getBudgetByPa(paId);
     },
     enabled: Boolean(paId),
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   });
 
   const { data: requests } = useQuery({
@@ -322,6 +327,7 @@ export default function PAWalletPage() {
       return sicoobApprovalService.listLimitIncreaseRequests(paId);
     },
     enabled: Boolean(paId),
+    refetchOnMount: 'always',
   });
 
   const createRequest = useMutation({
