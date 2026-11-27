@@ -246,7 +246,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
-    sha256: "6171a89841d8434fc241d2c849fd3c9dda1500de4e8f0555aa2f8b016e392ebe",
+    sha256: "f9edced7de190cb72a7210e7f26a9e8e671c05dbb7e1e7dceba83d0e3204722e",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
