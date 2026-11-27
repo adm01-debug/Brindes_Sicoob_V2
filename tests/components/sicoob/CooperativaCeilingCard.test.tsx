@@ -42,6 +42,7 @@ beforeEach(() => {
   mockAuth.isGestorCompras = true;
   mockAuth.isDev = false;
   mockAuth.isSupervisor = false;
+  mockAuth.rolesRaw = [];
   loadCeiling.mockResolvedValue({ verbaTotal: 10_000, limiteAlcada: null });
   loadDistributedTotal.mockResolvedValue(4_000);
   saveCeiling.mockResolvedValue(undefined);
@@ -98,6 +99,24 @@ describe('teto da cooperativa', () => {
     expect(await screen.findByText('Distribuído aos PAs')).toBeInTheDocument();
     expect(screen.getByText('Somente o gestor da cooperativa define o teto.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Salvar teto' })).not.toBeInTheDocument();
+  });
+
+  it('supervisor e dev não editam o teto sem o papel estrito de admin', async () => {
+    mockAuth.isGestorCompras = false;
+    mockAuth.isDev = true;
+    mockAuth.isSupervisor = true;
+    renderizar(<CooperativaCeilingCard />);
+
+    expect(await screen.findByText('Somente o gestor da cooperativa define o teto.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Salvar teto' })).not.toBeInTheDocument();
+  });
+
+  it('admin estrito edita o teto', async () => {
+    mockAuth.isGestorCompras = false;
+    mockAuth.rolesRaw = ['admin'];
+    renderizar(<CooperativaCeilingCard />);
+
+    expect(await screen.findByRole('button', { name: 'Salvar teto' })).toBeInTheDocument();
   });
 
   it('sem cooperativa vinculada não consulta nada', async () => {

@@ -206,10 +206,13 @@ function CeilingBody({ cooperativaId, ano, mes, podeEditar }: CeilingBodyProps) 
 }
 
 export function CooperativaCeilingCard() {
-  const { cooperativaId, isDev, isSupervisor, isGestorCompras } = useAuth();
+  const { cooperativaId, isGestorCompras, rolesRaw } = useAuth();
   const hoje = new Date();
   const [competencia, setCompetencia] = useState({ ano: hoje.getFullYear(), mes: hoje.getMonth() + 1 });
-  const podeEditar = Boolean(cooperativaId) && (Boolean(isDev) || Boolean(isSupervisor) || Boolean(isGestorCompras));
+  // Mesma regra das policies de escrita de cooperativa_budgets: papel estrito
+  // `admin` (rolesRaw, sem a normalização admin→supervisor) ou gestor de compras.
+  const podeEditar =
+    Boolean(cooperativaId) && (Boolean(isGestorCompras) || (rolesRaw ?? []).includes("admin"));
 
   return (
     <Card>
