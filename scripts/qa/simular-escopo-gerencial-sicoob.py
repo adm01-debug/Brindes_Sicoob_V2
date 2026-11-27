@@ -71,6 +71,9 @@ STUBS = f"""
   CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$
     SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
   $$;
+  CREATE FUNCTION auth.jwt() RETURNS jsonb LANGUAGE sql STABLE AS $$
+    SELECT coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{{}}')::jsonb
+  $$;
 
   CREATE TYPE public.app_role AS ENUM (
     'dev', 'admin', 'manager', 'supervisor', 'gerente_pa', 'gestor_compras', 'seller'
@@ -176,10 +179,13 @@ SEED = f"""
 """
 
 
-def como(usuario, corpo):
+def como(usuario, corpo, aal="aal2"):
+    """Assume a sessao do usuario. `aal` reproduz o nivel de garantia do JWT:
+    aal2 = sessao com segundo fator (exigida pelas RPCs de notificacao)."""
     return f"""
   SET ROLE authenticated;
   SET request.jwt.claim.sub = '{usuario}';
+  SET request.jwt.claims = '{{"sub":"{usuario}","role":"authenticated","aal":"{aal}"}}';
   {corpo}
   RESET ROLE;
 """
@@ -235,6 +241,27 @@ try:
             FROM public.pa_notification_settings WHERE pa_id = '{PA1}' AND channel = 'slack'
         ));
     """)
+
+    # Sessao so com senha (aal1): o papel e de administracao, mas as RPCs de
+    # notificacao exigem segundo fator, igual a tela que as chama (AdminRoute).
+    sql(como(ADMIN, f"""
+      DO $qa$
+      BEGIN
+        PERFORM public.sicoob_pa_slack_webhook('{PA1}');
+        INSERT INTO public.qa_results (name, ok) VALUES ('sem_mfa_nao_le_webhook', false);
+      EXCEPTION WHEN insufficient_privilege THEN
+        INSERT INTO public.qa_results (name, ok) VALUES ('sem_mfa_nao_le_webhook', true);
+      END
+      $qa$;
+      DO $qa$
+      BEGIN
+        PERFORM public.sicoob_pa_notification_settings_set('{PA1}', 'slack', p_is_active := false);
+        INSERT INTO public.qa_results (name, ok) VALUES ('sem_mfa_nao_grava', false);
+      EXCEPTION WHEN insufficient_privilege THEN
+        INSERT INTO public.qa_results (name, ok) VALUES ('sem_mfa_nao_grava', true);
+      END
+      $qa$;
+    """, aal="aal1"))
 
     # Escopo de leitura por papel.
     sql(como(SUPERVISOR, f"""

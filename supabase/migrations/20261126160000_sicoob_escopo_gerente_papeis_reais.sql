@@ -202,6 +202,13 @@ BEGIN
       MESSAGE='Somente a administracao consulta o webhook do Slack.';
   END IF;
 
+  -- A tela vive sob AdminRoute, que exige segundo fator. A RPC entrega a
+  -- credencial do Slack, logo precisa da mesma exigencia: papel sozinho nao basta.
+  IF COALESCE(auth.jwt() ->> 'aal', 'aal1') <> 'aal2' THEN
+    RAISE EXCEPTION USING ERRCODE='42501',
+      MESSAGE='A leitura do webhook exige sessao com segundo fator (MFA).';
+  END IF;
+
   SELECT s.webhook_url INTO v_url
     FROM public.pa_notification_settings s
    WHERE s.pa_id = p_pa_id
@@ -244,6 +251,13 @@ BEGIN
   IF NOT public.is_supervisor_or_above(auth.uid()) THEN
     RAISE EXCEPTION USING ERRCODE='42501',
       MESSAGE='Somente a administracao grava as configuracoes de notificacao.';
+  END IF;
+
+  -- Mesmo motivo da leitura do webhook: a tela exige MFA (AdminRoute) e esta RPC
+  -- troca o destino para onde vao valores e justificativas dos alertas.
+  IF COALESCE(auth.jwt() ->> 'aal', 'aal1') <> 'aal2' THEN
+    RAISE EXCEPTION USING ERRCODE='42501',
+      MESSAGE='A gravacao das configuracoes exige sessao com segundo fator (MFA).';
   END IF;
 
   IF p_channel NOT IN ('slack', 'email') THEN
