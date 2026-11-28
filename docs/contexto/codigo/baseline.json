@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
+  "commit": "169462f421356ecb9e54ec41edb195bd6b7ec3ab",
   "branch": "main",
-  "data_commit": "2026-11-28T13:53:36-03:00",
+  "data_commit": "2026-11-28T14:44:18-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "169462f",
+    "data": "2026-11-28",
+    "assunto": "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)"
+   },
    {
     "sha": "e71713a",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "6f282a4",
     "data": "2026-11-26",
     "assunto": "chore: SIC-040 e SIC-060 já estão corrigidos no repositório (vereditos) (#471)"
-   },
-   {
-    "sha": "269e7af",
-    "data": "2026-11-26",
-    "assunto": "feat: telas de verbas e alertas para o gestor da Singular (SIC-017) (#468)"
    }
   ],
-  "arquivos_mudados_7d": 359,
+  "arquivos_mudados_7d": 360,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,14 +199,14 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 22
+    "mudancas": 31
    },
    {
     "arquivo": "PENDENCIAS.md",
+    "mudancas": 21
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 21
    },
    {
@@ -215,15 +215,15 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 17
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 16
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -231,35 +231,23 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -274,12 +262,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
-    "mudancas": 7
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "AGENTS.md",
@@ -294,14 +286,22 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/e2e.yml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 262
+    "commits": 263
    },
    {
     "autor": "dependabot[bot]",
@@ -316,8 +316,8 @@
  "contagens": {
   "arquivos_total": 5398,
   "arquivos_codigo": 3269,
-  "linhas_codigo": 520806,
-  "rotas": 143,
+  "linhas_codigo": 520816,
+  "rotas": 144,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -820,7 +820,7 @@
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 529
+   "linhas": 533
   },
   "src/services": {
    "arquivos": 26,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2392
+   "linhas": 2398
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

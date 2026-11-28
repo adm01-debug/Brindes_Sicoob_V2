@@ -2023,11 +2023,11 @@
   {
    "arquivo": "tests/admin/admin-route-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 9,
+   "linhas": 15,
    "testa": [
     "src/routes/config/admin.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "tests/admin/aschild-nesting-checker.test.ts",
@@ -9263,6 +9263,7 @@
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
    "src/pages/admin/AdminPerformancePage.tsx",
+   "src/pages/admin/AdminPromoverUsuarioPage.tsx",
    "src/pages/admin/AdminPromptsIAPage.tsx",
    "src/pages/admin/AdminRbacRoutesPage.tsx",
    "src/pages/admin/AdminSegurancaAcessoPage.tsx",

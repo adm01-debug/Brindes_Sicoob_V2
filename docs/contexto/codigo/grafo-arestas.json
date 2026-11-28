@@ -12134,6 +12134,7 @@
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
+   "src/pages/admin/AdminPromoverUsuarioPage.tsx",
    "src/pages/admin/AdminSingularesPage.tsx",
    "src/pages/admin/AdminUsuariosPage.tsx",
    "src/pages/admin/AdminVerbasPage.tsx",

@@ -2284,6 +2284,7 @@
    "/*",
    "/403",
    "/admin/centrais",
+   "/admin/usuarios/promover",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

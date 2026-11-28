@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
+  "sha": "169462f421356ecb9e54ec41edb195bd6b7ec3ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 17:13 UTC",
+  "generated_at": "2026-11-28 17:48 UTC",
   "files_total": 5401,
   "code_files": 3959,
-  "code_lines": 587508
+  "code_lines": 587518
  },
  "version": "1.3.2",
- "facts_hash": "13c00335b79ebd7e",
+ "facts_hash": "282d5b95f5e9b2d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62398,6 +62398,13 @@
     "file": "tests/components/DevRoute.test.tsx"
    },
    {
+    "path": "/admin/usuarios/promover",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/validade-precos",
     "component": "lazyWithRetry",
     "guard": "",
@@ -67414,7 +67421,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 529,
+   "lines": 533,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -68189,7 +68196,7 @@
   {
    "module": "tests",
    "files": 750,
-   "lines": 100700,
+   "lines": 100706,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -119930,6 +119937,10 @@
    {
     "file": "tests/admin/admin-route-contract.test.ts",
     "name": "não publica o formulário de escrita do catálogo mestre somente leitura"
+   },
+   {
+    "file": "tests/admin/admin-route-contract.test.ts",
+    "name": "publica a rota para a qual a gestão de usuários aponta"
    },
    {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
@@ -233337,7 +233348,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 86,
+   "lines": 90,
    "exports": [
     "const adminRoutes"
    ],
@@ -233452,6 +233463,12 @@
     },
     {
      "path": "/admin/kit-templates",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/usuarios/promover",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -250869,11 +250886,12 @@
   },
   "tests/admin/admin-route-contract.test.ts": {
    "path": "tests/admin/admin-route-contract.test.ts",
-   "lines": 9,
+   "lines": 15,
    "is_test": true,
    "tests": [
     "contrato das rotas administrativas",
-    "não publica o formulário de escrita do catálogo mestre somente leitura"
+    "não publica o formulário de escrita do catálogo mestre somente leitura",
+    "publica a rota para a qual a gestão de usuários aponta"
    ]
   },
   "tests/admin/aschild-nesting-checker.test.ts": {
@@ -265666,10 +265684,20 @@
   }
  },
  "git": {
-  "sha": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
+  "sha": "169462f421356ecb9e54ec41edb195bd6b7ec3ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "169462f",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)",
+    "files": [
+     "src/routes/config/admin.ts",
+     "tests/admin/admin-route-contract.test.ts"
+    ]
+   },
    {
     "sha": "e71713a",
     "date": "2026-11-28",
@@ -266095,27 +266123,12 @@
     "files": [
      "tests/admin/route-guards-ref-warning.test.tsx"
     ]
-   },
-   {
-    "sha": "6f109c4",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: tela de gestão das políticas de aprovação por Singular (#461)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/pages/admin/sicoob/SicoobManagementPage.tsx",
-     "src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx",
-     "src/services/sicoob/approvalPolicyService.ts",
-     "tests/components/sicoob/ApprovalPolicyTab.test.tsx",
-     "tests/services/sicoob/approvalPolicyService.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    8
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
@@ -266146,8 +266159,8 @@
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-    3
+    "src/routes/config/admin.ts",
+    2
    ],
    [
     "src/components/security/PushNotificationSettings.tsx",
@@ -266190,7 +266203,7 @@
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     2
    ]
   ]
