@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbef329e35` · branch `main` · 2026-11-28 20:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccb8551e86` · branch `main` · 2026-11-28 21:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -314,7 +314,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 319 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 318 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -380,7 +380,6 @@
 - `src/components/admin/security/DatabaseIntegrityCard.tsx`
 - `src/components/admin/users/RoleAuditLogPanel.tsx`
 - `src/lib/sensitive-masking.ts`
-- `src/pages/admin/AdminConexoesStatusPage.tsx`
 - `src/pages/admin/OwnershipAuditAdminPage.tsx`
 - `supabase/cron/cron-config.sql`
 - `supabase/functions/_shared/ai-usage.ts`
@@ -466,7 +465,8 @@
 - `supabase/functions/validate-access/index.ts`
 - `supabase/functions/webhook-dispatcher/index.ts`
 - `supabase/functions/webhook-inbound/index.ts`
-- … +169 (lista completa em `context.json`)
+- `supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql`
+- … +168 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

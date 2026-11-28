@@ -12738,9 +12738,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 70,
+   "arquivos": 69,
    "testes": 3,
-   "linhas": 18197,
+   "linhas": 17852,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -12815,7 +12815,7 @@
     "/sicoob/qa/preflight"
    ],
    "rotas_http": [],
-   "componentes": 57,
+   "componentes": 56,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminKitTemplates",
@@ -13052,7 +13052,6 @@
     "hardening_health_snapshots",
     "inbound_webhook_endpoints",
     "inbound_webhook_events",
-    "integration_credentials",
     "ip_access_control",
     "ip_whitelist",
     "kit_share_tokens",
@@ -13227,8 +13226,6 @@
      "cooperativas_parceiras",
      "custom_kits",
      "discount_approval_requests",
-     "external_connections",
-     "integration_credentials",
      "ip_access_control",
      "kit_share_tokens",
      "kit_templates",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbef329e35` · branch `main` · 2026-11-28 20:52 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccb8551e86` · branch `main` · 2026-11-28 21:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1247,7 +1247,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `stockout_predicted` | escreve | `src/hooks/stock/stockAlerts.ts` |
 | `type` | `string` | compara, escreve | `src/lib/error-reporter.ts`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>… +6 |
 | `type` | `success` | escreve | `src/components/a11y/AriaLive.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`supabase/functions/collections-watcher/index.ts`<br>`supabase/functions/favorites-watcher/index.ts`<br>`supabase/functions/process-batch-export/index.ts` |
-| `type` | `supabase` | compara, escreve | `src/components/admin/connections/SecretField.tsx`<br>`src/hooks/useConnectionsOverview.ts`<br>`src/hooks/useConsecutiveFailures.ts`<br>`src/pages/admin/AdminConexoesStatusPage.tsx`<br>`supabase/functions/_shared/connection-test-runner.ts` |
+| `type` | `supabase` | compara, escreve | `src/components/admin/connections/SecretField.tsx`<br>`src/hooks/useConnectionsOverview.ts`<br>`src/hooks/useConsecutiveFailures.ts`<br>`supabase/functions/_shared/connection-test-runner.ts` |
 | `type` | `supplier` | compara, escreve | `src/components/search/AdvancedSearch.tsx`<br>`src/components/search/SearchResultGroups.tsx`<br>`src/hooks/useSearch.ts`<br>`src/pages/Index.tsx` |
 | `type` | `system` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `type` | `tag` | escreve | `tests/a11y/axe-helper.ts` |
@@ -1302,7 +1302,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtimeSync.ts` |
 | `status` | `Status` | escreve | `src/components/audit/AuditHistory.tsx` |
 | `status` | `accepted` | compara | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
-| `status` | `active` | compara, escreve, filtra | `src/components/admin/connections/Bitrix24Tab.tsx`<br>`src/components/admin/connections/ConnectionStatusBadge.tsx`<br>`src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/components/admin/connections/N8nTab.tsx`<br>`src/components/admin/security/SuspiciousTokensPanel.tsx`<br>… +16 |
+| `status` | `active` | compara, escreve, filtra | `src/components/admin/connections/Bitrix24Tab.tsx`<br>`src/components/admin/connections/ConnectionStatusBadge.tsx`<br>`src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/components/admin/connections/N8nTab.tsx`<br>`src/components/admin/security/SuspiciousTokensPanel.tsx`<br>… +15 |
 | `status` | `aging` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
 | `status` | `alert_sent` | escreve | `supabase/functions/error-monitor/index.ts` |
 | `status` | `alinhada` | escreve | `tests/scenarios/migration-ledger.mjs` |
@@ -5693,7 +5693,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1044 linhas — lista completa em `context.json` | |
+| … +1043 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

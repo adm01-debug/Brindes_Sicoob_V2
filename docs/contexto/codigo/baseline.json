@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbef329e35e3118ca178ac44a96f0544716f1091",
+  "commit": "ccb8551e86739f0b41eaef15df19090dc66d480a",
   "branch": "main",
-  "data_commit": "2026-11-28T17:48:27-03:00",
+  "data_commit": "2026-11-28T18:12:39-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ccb8551",
+    "data": "2026-11-28",
+    "assunto": "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)"
+   },
    {
     "sha": "bbef329",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "1883301",
     "data": "2026-11-27",
     "assunto": "feat: teto da cooperativa passa a valer no banco e ganha tela (DB-19) (#473)"
-   },
-   {
-    "sha": "870bfb1",
-    "data": "2026-11-27",
-    "assunto": "docs: fecha a terceira rodada da re-auditoria (52 PRs fora do ledger, 13 merges colapsados, sonda de produção) (#476)"
    }
   ],
-  "arquivos_mudados_7d": 359,
+  "arquivos_mudados_7d": 361,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "PENDENCIAS.md",
@@ -211,11 +211,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 268
+    "commits": 269
    },
    {
     "autor": "dependabot[bot]",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5394,
-  "arquivos_codigo": 3265,
-  "linhas_codigo": 520338,
+  "arquivos_total": 5393,
+  "arquivos_codigo": 3264,
+  "linhas_codigo": 519993,
   "rotas": 147,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
   "modulos": 146,
-  "componentes": 1182,
+  "componentes": 1181,
   "hooks": 396,
   "edge_functions": 107,
   "tabelas": 295,
@@ -815,8 +815,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 198,
-   "linhas": 52479
+   "arquivos": 197,
+   "linhas": 52134
   },
   "src/routes": {
    "arquivos": 9,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bbef329e35e3118ca178ac44a96f0544716f1091` (2026-11-28T17:48:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ccb8551e86739f0b41eaef15df19090dc66d480a` (2026-11-28T18:12:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3037), Markdown (975), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
+- linguagens: TypeScript (3036), Markdown (975), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,15 +34,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5394 |
-| arquivos_codigo | 3265 |
-| linhas_codigo | 520338 |
+| arquivos_total | 5393 |
+| arquivos_codigo | 3264 |
+| linhas_codigo | 519993 |
 | rotas | 147 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 88 |
 | modulos | 146 |
-| componentes | 1182 |
+| componentes | 1181 |
 | hooks | 396 |
 | edge_functions | 107 |
 | tabelas | 295 |
@@ -55,7 +55,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (124)
-- componentes: src/components (1008), src/pages (162), src/contexts (9)
+- componentes: src/components (1008), src/pages (161), src/contexts (9)
 - hooks: src/hooks (289), src/components (66), src/pages (22)
 - servicos_logica: src/lib (171), src/utils (37), src/services (26)
 - testes: tests/ (726), e2e/ (150), outro (58)
@@ -130,7 +130,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 33 | 78 | 67 | 385 | 33 | 98 |
-| pages/admin | 26 | 43 | 70 | 156 | 29 | 92 |
+| pages/admin | 26 | 43 | 69 | 156 | 29 | 91 |
 | pages/sicoob | 15 | 22 | 22 | 32 | 8 | 36 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
 | routes/config | 0 | 0 | 8 | 447 | 53 | 153 |
@@ -482,17 +482,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37678 nós · 62839 arestas · 2799 comunidades · grafo do commit `bbef329e`
-- comunidades maiores: ref_components (752), ref_integrations (483), ref_hooks (281), ref_node_fs (245), react (238), lucide-react (238), framer-motion (209), ref_contexts (206), getCorsHeaders (206), react-router-dom (206), expert-chat/index.ts (180), date-fns (178)
+- 37663 nós · 62811 arestas · 2775 comunidades · grafo do commit `ccb8551e`
+- comunidades maiores: ref_components (681), ref_integrations (502), ref_hooks (281), lucide-react (266), framer-motion (212), react (200), ref_contexts (195), react-router-dom (194), ref_utils (164), ai-usage.ts (161), date-fns (161), external-db-bridge/index.ts (147)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/db/apply-sicoob-migrations.mjs (29)
+- scripts/db/apply-sicoob-migrations.mjs (28)
 - PENDENCIAS.md (21)
 - RELATORIO_CI.md (20)
-- package.json (20)
-- package-lock.json (16)
+- package.json (19)
+- package-lock.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
 - .github/workflows/ci.yml (12)
 - scripts/automation.config.json (12)
@@ -706,6 +706,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `ccb8551` chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)
 - 2026-11-28 `bbef329` chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)
 - 2026-11-28 `65d8cc4` fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)
 - 2026-11-28 `3abac13` fix: rota e link para as metricas de templates de kit (ADM-16) (#497)
@@ -720,7 +721,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `c89d884` fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)
 - 2026-11-27 `966da0e` feat: expoe a trilha bruta de admin_config_audit na tela de usuarios (#490)
 - 2026-11-27 `6098796` feat: envio real de web push pelo send-notification (#488)
-- 2026-11-27 `fcebed9` feat: inscreve o navegador no Web Push e persiste o endpoint (#486)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -10994,17 +10994,6 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useSecretsManager.ts"
   ],
-  "src/pages/admin/AdminConexoesStatusPage.tsx": [
-   "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
-   "src/components/seo/PageSEO.tsx",
-   "src/components/ui/alert.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/integrations/supabase/client.ts"
-  ],
   "src/pages/admin/AdminCooperativasPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",

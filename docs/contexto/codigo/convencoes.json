@@ -7,7 +7,7 @@
   ],
   "componentes": [
    "src/components (1008)",
-   "src/pages (162)",
+   "src/pages (161)",
    "src/contexts (9)"
   ],
   "hooks": [
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1182)"
+  ".tsx (1181)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)",
    "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
    "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)",
    "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)",
-   "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
-   "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)"
+   "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

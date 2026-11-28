@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbef329e35e3118ca178ac44a96f0544716f1091",
+  "sha": "ccb8551e86739f0b41eaef15df19090dc66d480a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 20:52 UTC",
-  "files_total": 5397,
-  "code_files": 3955,
-  "code_lines": 587040
+  "generated_at": "2026-11-28 21:16 UTC",
+  "files_total": 5396,
+  "code_files": 3954,
+  "code_lines": 586695
  },
  "version": "1.3.2",
- "facts_hash": "3892dcbc244663d0",
+ "facts_hash": "6bb9a09eb1e19dbe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1531,
-   ".tsx": 1504,
+   ".tsx": 1503,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -67158,8 +67158,8 @@
   },
   {
    "module": "src/pages",
-   "files": 198,
-   "lines": 52479,
+   "files": 197,
+   "lines": 52134,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67177,9 +67177,7 @@
     "cooperativas_parceiras",
     "custom_kits",
     "discount_approval_requests",
-    "external_connections",
     "generated_mockups",
-    "integration_credentials",
     "ip_access_control",
     "kit_share_tokens",
     "kit_templates",
@@ -67384,10 +67382,10 @@
     "src/pages/admin/AdminCategoriesPage.tsx",
     "src/pages/admin/AdminCentraisPage.tsx",
     "src/pages/admin/AdminConexoesPage.tsx",
-    "src/pages/admin/AdminConexoesStatusPage.tsx",
     "src/pages/admin/AdminCooperativasPage.tsx",
     "src/pages/admin/AdminExternalDbPage.tsx",
-    "src/pages/admin/AdminLoginAttemptsPage.tsx"
+    "src/pages/admin/AdminLoginAttemptsPage.tsx",
+    "src/pages/admin/AdminMigracaoPapeisPage.tsx"
    ]
   },
   {
@@ -68980,7 +68978,6 @@
      "src/components/admin/connections/useIncidentDetails.ts",
      "src/components/admin/connections/usePulseBarStatus.ts",
      "src/hooks/useConnectionsOverview.ts",
-     "src/pages/admin/AdminConexoesStatusPage.tsx",
      "supabase/functions/_shared/connection-test-runner.ts",
      "supabase/functions/connection-tester/index.ts",
      "supabase/functions/connections-auto-test/index.ts",
@@ -69127,7 +69124,6 @@
    },
    "integration_credentials": {
     "select": [
-     "src/pages/admin/AdminConexoesStatusPage.tsx",
      "supabase/functions/_shared/credentials.ts",
      "supabase/functions/github-credentials-test/index.ts",
      "supabase/functions/secrets-manager/index.ts"
@@ -71117,7 +71113,6 @@
     "last_test_message",
     "last_test_ok",
     "name",
-    "secret_refs",
     "status",
     "type",
     "updated_at"
@@ -80455,10 +80450,6 @@
    {
     "file": "src/pages/admin/AdminCentraisPage.tsx",
     "msg": "Nome e código são obrigatórios"
-   },
-   {
-    "file": "src/pages/admin/AdminConexoesStatusPage.tsx",
-    "msg": ";\nimport { Skeleton } from "
    },
    {
     "file": "src/pages/admin/AdminCooperativasPage.tsx",
@@ -106022,24 +106013,6 @@
     "file": "src/pages/admin/AdminCampanhasPage.tsx",
     "field": "status",
     "value": "completed",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/AdminConexoesStatusPage.tsx",
-    "field": "type",
-    "value": "supabase",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/AdminConexoesStatusPage.tsx",
-    "field": "status",
-    "value": "active",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/AdminConexoesStatusPage.tsx",
-    "field": "status",
-    "value": "active",
     "kind": "compara"
    },
    {
@@ -166780,7 +166753,6 @@
       "escreve:src/components/admin/connections/SecretField.tsx"
      ],
      "supabase": [
-      "compara:src/pages/admin/AdminConexoesStatusPage.tsx",
       "compara:supabase/functions/_shared/connection-test-runner.ts",
       "escreve:src/components/admin/connections/SecretField.tsx",
       "escreve:src/hooks/useConnectionsOverview.ts",
@@ -167717,7 +167689,6 @@
       "compara:src/components/workflows/WorkflowCanvas.tsx",
       "compara:src/hooks/useKitShare.ts",
       "compara:src/pages/admin/AdminCampanhasPage.tsx",
-      "compara:src/pages/admin/AdminConexoesStatusPage.tsx",
       "compara:src/pages/admin/KitTemplatesMetricsPage.tsx",
       "compara:supabase/functions/kit-public-view/index.ts",
       "escreve:src/components/admin/connections/Bitrix24Tab.tsx",
@@ -173209,7 +173180,6 @@
    "src/components/admin/security/DatabaseIntegrityCard.tsx",
    "src/components/admin/users/RoleAuditLogPanel.tsx",
    "src/lib/sensitive-masking.ts",
-   "src/pages/admin/AdminConexoesStatusPage.tsx",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
    "supabase/cron/cron-config.sql",
    "supabase/functions/_shared/ai-usage.ts",
@@ -229267,60 +229237,6 @@
     "window.setTimeout(() => setHighlightZone((cur) => (cur === anchorId ? null : cur)), 1800);"
    ]
   },
-  "src/pages/admin/AdminConexoesStatusPage.tsx": {
-   "path": "src/pages/admin/AdminConexoesStatusPage.tsx",
-   "lines": 345,
-   "exports": [
-    "function AdminConexoesStatusPage"
-   ],
-   "tables": [
-    {
-     "table": "external_connections",
-     "op": "select"
-    },
-    {
-     "table": "integration_credentials",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "external_connections": [
-     "env_key",
-     "id",
-     "name",
-     "secret_refs",
-     "status",
-     "type",
-     "updated_at"
-    ],
-    "integration_credentials": [
-     "length",
-     "secret_name",
-     "updated_at"
-    ]
-   },
-   "errors": [
-    ";\nimport { Skeleton } from "
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "supabase",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "active",
-     "kind": "compara"
-    }
-   ],
-   "uses_service_role": true
-  },
   "src/pages/admin/AdminCooperativasPage.tsx": {
    "path": "src/pages/admin/AdminCooperativasPage.tsx",
    "lines": 463,
@@ -265563,10 +265479,20 @@
   }
  },
  "git": {
-  "sha": "bbef329e35e3118ca178ac44a96f0544716f1091",
+  "sha": "ccb8551e86739f0b41eaef15df19090dc66d480a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ccb8551",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)",
+    "files": [
+     "docs/pendencias/ADM-12-p-gina-dedicada-de-status-de-conex-es-substitu-d.md",
+     "src/pages/admin/AdminConexoesStatusPage.tsx"
+    ]
+   },
    {
     "sha": "bbef329",
     "date": "2026-11-28",
@@ -265975,17 +265901,6 @@
      "tests/components/MfaGate.test.tsx",
      "tests/security/mfa-enrollment-sem-redirect.test.tsx"
     ]
-   },
-   {
-    "sha": "6f282a4",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore: SIC-040 e SIC-060 já estão corrigidos no repositório (vereditos) (#471)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -265998,11 +265913,11 @@
     5
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    5
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     4
    ],
    [
@@ -266019,10 +265934,6 @@
    ],
    [
     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    3
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     3
    ],
    [
@@ -266067,6 +265978,10 @@
    ],
    [
     "src/services/sicoob/orderService.ts",
+    2
+   ],
+   [
+    "tests/services/sicoobOrderService.test.ts",
     2
    ]
   ]
