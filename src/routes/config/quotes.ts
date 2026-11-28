@@ -30,6 +30,12 @@ export const quoteRoutes = [
     path: "/orcamentos/novo", 
     component: lazyWithRetry(() => import("@/pages/QuoteBuilderPage")) 
   }),
+  // Precisa vir antes da rota dinamica de detalhe, senao o segmento :id captura
+  // "historico-aprovacoes".
+  defineRoute({
+    path: "/orcamentos/historico-aprovacoes",
+    component: lazyWithRetry(() => import("@/pages/quotes/QuoteApprovalHistoryPage"))
+  }),
   defineRoute({ 
     path: "/meus-orcamentos", 
     component: lazyWithRetry(() => import("@/pages/MeusOrcamentos")) 

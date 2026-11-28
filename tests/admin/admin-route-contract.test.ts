@@ -65,4 +65,27 @@ describe('contrato das rotas administrativas', () => {
     expect(preflight).toContain("from('qa_runs')");
     expect(preflight).toContain('/admin/qa/run/${run.id}');
   });
+
+  // Orfa exposta: QuoteApprovalHistoryPage tinha SEO apontando para
+  // /orcamentos/historico-aprovacoes mas nenhuma rota a montava.
+  // Cuidado de ordem: "/orcamentos/:id" captura qualquer segmento, entao a rota
+  // estatica precisa vir ANTES dela para nao ser engolida.
+  it('publica o historico de alcadas antes da rota dinamica de orcamento e o alcanca pela lista', () => {
+    const fonte = readFileSync('src/routes/config/quotes.ts', 'utf8');
+    const historico = fonte.indexOf('"/orcamentos/historico-aprovacoes"');
+    const dinamica = fonte.indexOf('path: "/orcamentos/:id"');
+    expect(historico).toBeGreaterThan(-1);
+    expect(dinamica).toBeGreaterThan(-1);
+    expect(historico).toBeLessThan(dinamica);
+
+    const lista = readFileSync('src/pages/QuotesListPage.tsx', 'utf8');
+    expect(lista).toContain("'/orcamentos/historico-aprovacoes'");
+  });
+  // ADM-21: /admin/seguranca/chaves existia em dev.ts mas nenhuma tela linkava.
+  // mcp_api_keys existe em producao e mcp_access_violations tem registros.
+  it('alcanca a gestao de chaves MCP a partir da central de seguranca', () => {
+    const seguranca = readFileSync('src/pages/admin/AdminSegurancaPage.tsx', 'utf8');
+    expect(seguranca).toContain('<McpKeysList />');
+    expect(seguranca).toContain('value="chaves"');
+  });
 });
