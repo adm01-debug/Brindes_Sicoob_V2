@@ -1,8 +1,16 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { adminRoutes } from '@/routes/config/admin';
 
 describe('contrato das rotas administrativas', () => {
   it('não publica o formulário de escrita do catálogo mestre somente leitura', () => {
     expect(adminRoutes.map((route) => route.path)).not.toContain('/admin/cadastros/produto/:id');
+  });
+
+  it('publica o dashboard executivo e permite definir a meta mensal pelo portal', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/business');
+    const tracker = readFileSync('src/components/admin/GoalTracker.tsx', 'utf8');
+    expect(tracker).toContain('useMonthlySalesGoal');
+    expect(tracker).toContain('Definir meta mensal');
   });
 });
