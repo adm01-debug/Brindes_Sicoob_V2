@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3041)",
+   "TypeScript (3043)",
    "Markdown (975)",
    "SQL (708)",
    "JSON (296)",
@@ -2284,6 +2284,7 @@
    "/*",
    "/403",
    "/admin/auditoria",
+   "/admin/business",
    "/admin/centrais",
    "/admin/usuarios/promover",
    "/approve/:token",

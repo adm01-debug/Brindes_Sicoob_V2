@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2e4ce70a2` · branch `main` · 2026-11-28 18:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2210829736` · branch `main` · 2026-11-28 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4897,6 +4897,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `5000` | `src/hooks/useMarketIntelligenceMacro.ts` |
 | `MAX_ROWS` | `60000` | `src/hooks/useMarketIntelligenceMacro.ts` |
 | `AUTO_SAVE_DELAY` | `2000` | `src/hooks/useMockupDraft.ts` |
+| `DEFAULT_MONTHLY_GOAL` | `100` | `src/hooks/useMonthlySalesGoal.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/hooks/useNovelties.ts` |
 | `UNKNOWN_ERROR_MESSAGE` | `'Erro desconhecido'` | `src/hooks/usePasswordResetRequests.ts` |
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/usePrintAreas.ts` |
@@ -4957,8 +4958,7 @@ _nenhum item encontrado_
 | `EXPERT_CHAT_MAX_CONTENT_LENGTH` | `30` | `src/lib/assistant-message-window.ts` |
 | `EXPERT_CHAT_MAX_MESSAGE_LENGTH` | `5` | `src/lib/assistant-message-window.ts` |
 | `WINDOW_MS` | `30` | `src/lib/chunk-recovery.ts` |
-| `MAX_HARD_RELOADS` | `2` | `src/lib/chunk-recovery.ts` |
-| … +192 linhas — lista completa em `context.json` | | |
+| … +193 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5697,7 +5697,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1046 linhas — lista completa em `context.json` | |
+| … +1048 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5801,7 +5801,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7670 testes em 790 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7675 testes em 791 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6105,7 +6105,7 @@ _nenhum item encontrado_
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
 | `tests/security/search-analytics-legacy-insert.spec.ts` | 8 | search_analytics — compatibilidade de insert legado · normalizador sobrescreve user_id e seller_id com auth.uid() · normalizador não preserva autoria enviada pelo cliente · normalizador roda como SECURITY INVOKER com search_path fixado … |
 | `tests/services/publicFavoriteListService.test.ts` | 8 | lista pública de favoritos · consulta uma única RPC limitada pelo token e retorna lista e itens · não consulta a RPC quando o token não existe · preserva lista inexistente ou expirada como resposta vazia … |
-| … +490 linhas — lista completa em `context.json` | | |
+| … +491 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

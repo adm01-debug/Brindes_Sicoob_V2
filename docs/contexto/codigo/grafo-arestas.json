@@ -294,8 +294,11 @@
    "src/lib/utils.ts"
   ],
   "src/components/admin/GoalTracker.tsx": [
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/progress.tsx",
+   "src/hooks/useMonthlySalesGoal.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/admin/GroupPersonalizationManager.tsx": [
@@ -8984,6 +8987,9 @@
    "src/lib/logger.ts",
    "src/lib/personalization/adapters/index.ts"
   ],
+  "src/hooks/useMonthlySalesGoal.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useNotificationOmnichannel.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -12127,6 +12133,7 @@
    "src/pages/RolePermissionsPage.tsx",
    "src/pages/RolesPage.tsx",
    "src/pages/admin/AdminAuditPage.tsx",
+   "src/pages/admin/AdminBusinessDashboardPage.tsx",
    "src/pages/admin/AdminCMSPage.tsx",
    "src/pages/admin/AdminCadastrosPage.tsx",
    "src/pages/admin/AdminCampanhasPage.tsx",

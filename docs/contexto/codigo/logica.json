@@ -672,7 +672,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 409,
+   "usado_por": 410,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -4385,7 +4385,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 163,
+   "linhas": 164,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

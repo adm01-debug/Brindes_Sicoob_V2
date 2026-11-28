@@ -3,7 +3,7 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (122)"
+   "src/pages (123)"
   ],
   "componentes": [
    "src/components (1012)",
@@ -11,7 +11,7 @@
    "src/contexts (9)"
   ],
   "hooks": [
-   "src/hooks (288)",
+   "src/hooks (289)",
    "src/components (66)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (726)",
+   "tests/ (727)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
    "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)",
    "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)",
    "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)",
-   "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)",
-   "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)"
+   "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

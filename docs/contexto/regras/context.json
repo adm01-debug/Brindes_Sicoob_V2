@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e2e4ce70a23e23e06b469b33c405737f9daea3f7",
+  "sha": "2210829736f2e9f90bf0824f25cde4983b8bfd1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 18:12 UTC",
-  "files_total": 5401,
-  "code_files": 3959,
-  "code_lines": 587528
+  "generated_at": "2026-11-28 19:03 UTC",
+  "files_total": 5403,
+  "code_files": 3961,
+  "code_lines": 587696
  },
  "version": "1.3.2",
- "facts_hash": "5a4d1e4e27e8d4c5",
+ "facts_hash": "669001e4d7d4d9ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1529,
+   ".ts": 1531,
    ".tsx": 1510,
    ".sql": 708,
    ".mjs": 146,
@@ -62069,6 +62069,13 @@
     "file": "src/routes/config/dev.ts"
    },
    {
+    "path": "/admin/business",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/cadastros",
     "component": "lazyWithRetry",
     "guard": "",
@@ -65005,6 +65012,10 @@
     "file": "src/hooks/useMockupTechniques.ts"
    },
    {
+    "name": "useMonthlySalesGoal",
+    "file": "src/hooks/useMonthlySalesGoal.ts"
+   },
+   {
     "name": "useNotificationOmnichannel",
     "file": "src/hooks/useNotificationOmnichannel.ts"
    },
@@ -66410,7 +66421,7 @@
   {
    "module": "src/components",
    "files": 1144,
-   "lines": 170459,
+   "lines": 170512,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66746,8 +66757,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 315,
-   "lines": 48858,
+   "files": 316,
+   "lines": 48936,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67025,7 +67036,7 @@
   {
    "module": "src/lib",
    "files": 171,
-   "lines": 23343,
+   "lines": 23344,
    "tables": [
     "admin_audit_log",
     "push_subscriptions",
@@ -67428,7 +67439,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 537,
+   "lines": 541,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -68202,8 +68213,8 @@
   },
   {
    "module": "tests",
-   "files": 750,
-   "lines": 100712,
+   "files": 751,
+   "lines": 100744,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68435,9 +68446,11 @@
    "admin_settings": {
     "select": [
      "src/components/admin/GoalTracker.tsx",
+     "src/hooks/useMonthlySalesGoal.ts",
      "src/hooks/useRetestCooldownSetting.ts"
     ],
     "upsert": [
+     "src/hooks/useMonthlySalesGoal.ts",
      "src/hooks/useRetestCooldownSetting.ts"
     ]
    },
@@ -79507,6 +79520,14 @@
    {
     "file": "src/hooks/useMockupTechniques.ts",
     "msg": "Produto não identificado"
+   },
+   {
+    "file": "src/hooks/useMonthlySalesGoal.ts",
+    "msg": "Informe uma meta maior que zero."
+   },
+   {
+    "file": "src/hooks/useMonthlySalesGoal.ts",
+    "msg": "Não foi possível salvar a meta"
    },
    {
     "file": "src/hooks/usePasswordBreachCheck.tsx",
@@ -97367,6 +97388,11 @@
     "value": "2000"
    },
    {
+    "file": "src/hooks/useMonthlySalesGoal.ts",
+    "name": "DEFAULT_MONTHLY_GOAL",
+    "value": "100"
+   },
+   {
     "file": "src/hooks/useNovelties.ts",
     "name": "NOVELTY_WINDOW_DAYS",
     "value": "30"
@@ -105303,6 +105329,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -119954,6 +119986,10 @@
     "name": "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto"
    },
    {
+    "file": "tests/admin/admin-route-contract.test.ts",
+    "name": "publica o dashboard executivo e permite definir a meta mensal pelo portal"
+   },
+   {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
     "name": "Radix asChild nesting checker"
    },
@@ -132996,6 +133032,22 @@
    {
     "file": "tests/hooks/useMockupGenerator.test.ts",
     "name": "aceita campos opcionais nulos"
+   },
+   {
+    "file": "tests/hooks/useMonthlySalesGoal.test.ts",
+    "name": "parseGoalAmount"
+   },
+   {
+    "file": "tests/hooks/useMonthlySalesGoal.test.ts",
+    "name": "le a meta gravada em admin_settings"
+   },
+   {
+    "file": "tests/hooks/useMonthlySalesGoal.test.ts",
+    "name": "descarta valores inutilizaveis e deixa o padrao entrar"
+   },
+   {
+    "file": "tests/hooks/useMonthlySalesGoal.test.ts",
+    "name": "mantem o padrao separado do valor configurado"
    },
    {
     "file": "tests/hooks/useOnboarding.test.tsx",
@@ -191582,7 +191634,7 @@
   },
   "src/components/admin/GoalTracker.tsx": {
    "path": "src/components/admin/GoalTracker.tsx",
-   "lines": 78,
+   "lines": 131,
    "exports": [
     "function GoalTracker"
    ],
@@ -215857,6 +215909,44 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useMonthlySalesGoal.ts": {
+   "path": "src/hooks/useMonthlySalesGoal.ts",
+   "lines": 78,
+   "exports": [
+    "const DEFAULT_MONTHLY_GOAL",
+    "function parseGoalAmount",
+    "function useMonthlySalesGoal"
+   ],
+   "tables": [
+    {
+     "table": "admin_settings",
+     "op": "select"
+    },
+    {
+     "table": "admin_settings",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "admin_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "errors": [
+    "Informe uma meta maior que zero.",
+    "Não foi possível salvar a meta"
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_MONTHLY_GOAL",
+     "value": "100"
+    }
+   ],
+   "hooks": [
+    "useMonthlySalesGoal"
+   ]
+  },
   "src/hooks/useNotificationOmnichannel.ts": {
    "path": "src/hooks/useNotificationOmnichannel.ts",
    "lines": 67,
@@ -226349,7 +226439,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 163,
+   "lines": 164,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -226562,6 +226652,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -233359,7 +233454,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 94,
+   "lines": 98,
    "exports": [
     "const adminRoutes"
    ],
@@ -233486,6 +233581,12 @@
     },
     {
      "path": "/admin/auditoria",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/business",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -250903,13 +251004,14 @@
   },
   "tests/admin/admin-route-contract.test.ts": {
    "path": "tests/admin/admin-route-contract.test.ts",
-   "lines": 21,
+   "lines": 31,
    "is_test": true,
    "tests": [
     "contrato das rotas administrativas",
     "não publica o formulário de escrita do catálogo mestre somente leitura",
     "publica a rota para a qual a gestão de usuários aponta",
-    "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto"
+    "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto",
+    "publica o dashboard executivo e permite definir a meta mensal pelo portal"
    ]
   },
   "tests/admin/aschild-nesting-checker.test.ts": {
@@ -257893,6 +257995,17 @@
     "GeneratedMockup data shape",
     "valida estrutura completa",
     "aceita campos opcionais nulos"
+   ]
+  },
+  "tests/hooks/useMonthlySalesGoal.test.ts": {
+   "path": "tests/hooks/useMonthlySalesGoal.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "parseGoalAmount",
+    "le a meta gravada em admin_settings",
+    "descarta valores inutilizaveis e deixa o padrao entrar",
+    "mantem o padrao separado do valor configurado"
    ]
   },
   "tests/hooks/useOnboarding.test.tsx": {
@@ -265702,10 +265815,24 @@
   }
  },
  "git": {
-  "sha": "e2e4ce70a23e23e06b469b33c405737f9daea3f7",
+  "sha": "2210829736f2e9f90bf0824f25cde4983b8bfd1e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2210829",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
+    "files": [
+     "src/components/admin/GoalTracker.tsx",
+     "src/hooks/useMonthlySalesGoal.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/routes/config/admin.ts",
+     "tests/admin/admin-route-contract.test.ts",
+     "tests/hooks/useMonthlySalesGoal.test.ts"
+    ]
+   },
    {
     "sha": "e2e4ce7",
     "date": "2026-11-28",
@@ -266125,33 +266252,20 @@
      "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
      "tests/services/sicoobApprovalService.test.ts"
     ]
-   },
-   {
-    "sha": "5321aef",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: aba de vínculos passa a conceder o papel real em user_roles (SIC-010) (#464)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/contexts/AuthContext.tsx",
-     "src/hooks/auth/useUserRoles.ts",
-     "src/pages/admin/sicoob/tabs/UserAssignmentTab.tsx",
-     "src/services/sicoob/userService.ts",
-     "tests/hooks/useUserRoles-race.test.tsx",
-     "tests/services/sicoob/userService.syncUserRole.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    7
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    7
+    6
+   ],
+   [
+    "src/routes/config/admin.ts",
+    4
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -266162,7 +266276,7 @@
     4
    ],
    [
-    "src/routes/config/admin.ts",
+    "tests/admin/admin-route-contract.test.ts",
     3
    ],
    [
@@ -266182,7 +266296,7 @@
     3
    ],
    [
-    "tests/admin/admin-route-contract.test.ts",
+    "src/lib/rbac/route-matrix.ts",
     2
    ],
    [
@@ -266219,10 +266333,6 @@
    ],
    [
     "src/pages/sicoob/orders/OrdersPage.tsx",
-    2
-   ],
-   [
-    "tests/services/sicoobOrderService.test.ts",
     2
    ]
   ]

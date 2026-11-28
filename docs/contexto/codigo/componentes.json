@@ -1758,9 +1758,11 @@
     "GoalTracker"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 131,
    "dominio": "components/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useMonthlySalesGoal"
+   ],
    "tabelas": [
     "admin_settings",
     "orders"
@@ -15117,7 +15119,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 642,
+   "usado_por": 643,
    "orfao": false
   },
   {
@@ -15432,7 +15434,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 271,
+   "usado_por": 272,
    "orfao": false
   },
   {
@@ -16242,7 +16244,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
+   "usado_por": 1,
    "orfao": false
   },
   {

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2e4ce70a23e23e06b469b33c405737f9daea3f7",
+  "commit": "2210829736f2e9f90bf0824f25cde4983b8bfd1e",
   "branch": "main",
-  "data_commit": "2026-11-28T15:06:29-03:00",
+  "data_commit": "2026-11-28T15:58:54-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2210829",
+    "data": "2026-11-28",
+    "assunto": "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)"
+   },
    {
     "sha": "e2e4ce7",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "ee56b7f",
     "data": "2026-11-26",
     "assunto": "fix: verba e alçada usam a competência do pedido (SIC-028) (#469)"
-   },
-   {
-    "sha": "e5e0f47",
-    "data": "2026-11-26",
-    "assunto": "fix: nao cair em 404 depois de ativar o segundo fator (redirect para /admin inexistente) (#472)"
    }
   ],
-  "arquivos_mudados_7d": 358,
+  "arquivos_mudados_7d": 361,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/pages/sicoob",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 21
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 21
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 20
    },
    {
-    "arquivo": "RELATORIO_CI.md",
+    "arquivo": "package.json",
     "mudancas": 20
    },
    {
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -238,15 +238,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 8
    },
    {
@@ -262,7 +254,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 8
    },
    {
@@ -272,6 +264,10 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "AGENTS.md",
@@ -286,7 +282,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 7
    },
    {
@@ -294,14 +290,18 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/e2e.yml",
+    "arquivo": "docs/agentes/servicos.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 264
+    "commits": 265
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5398,
-  "arquivos_codigo": 3269,
-  "linhas_codigo": 520826,
-  "rotas": 145,
+  "arquivos_total": 5400,
+  "arquivos_codigo": 3271,
+  "linhas_codigo": 520994,
+  "rotas": 146,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
   "modulos": 146,
   "componentes": 1187,
-  "hooks": 395,
+  "hooks": 396,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 984,
+  "testes": 985,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 975
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1144,
-   "linhas": 170459
+   "linhas": 170512
   },
   "src/constants": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 315,
-   "linhas": 48858
+   "arquivos": 316,
+   "linhas": 48936
   },
   "src/integrations": {
    "arquivos": 3,
@@ -808,7 +808,7 @@
   },
   "src/lib": {
    "arquivos": 171,
-   "linhas": 23343
+   "linhas": 23344
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 537
+   "linhas": 541
   },
   "src/services": {
    "arquivos": 26,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2404
+   "linhas": 2414
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 163,
-   "linhas": 18842
+   "arquivos": 164,
+   "linhas": 18864
   },
   "tests/integration": {
    "arquivos": 4,
