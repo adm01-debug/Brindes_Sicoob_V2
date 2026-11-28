@@ -1506,7 +1506,7 @@
   {
    "arquivo": "src/pages/admin/qa/PreflightPage.tsx",
    "tipo": "qa",
-   "linhas": 189,
+   "linhas": 253,
    "testa": [
     "src/components/ui/badge.tsx",
     "src/components/ui/button.tsx",
@@ -2023,11 +2023,11 @@
   {
    "arquivo": "tests/admin/admin-route-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 48,
+   "linhas": 69,
    "testa": [
     "src/routes/config/admin.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "tests/admin/aschild-nesting-checker.test.ts",
@@ -9275,6 +9275,7 @@
    "src/pages/admin/AdminTemasPage.tsx",
    "src/pages/admin/AdminUsuariosPage.tsx",
    "src/pages/admin/AdminWorkflowsPage.tsx",
+   "src/pages/admin/AuditEvidenceDashboard.tsx",
    "src/pages/admin/ColorDocumentationPage.tsx",
    "src/pages/admin/KitTemplatesAdminPage.tsx",
    "src/pages/admin/KitTemplatesMetricsPage.tsx",
@@ -9283,6 +9284,7 @@
    "src/pages/admin/RlsDenialsAdminPage.tsx",
    "src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
    "src/pages/admin/qa/PreflightPage.tsx",
+   "src/pages/admin/qa/QARunDetailPage.tsx",
    "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
    "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
    "src/pages/admin/sicoob/SicoobManagementPage.tsx",

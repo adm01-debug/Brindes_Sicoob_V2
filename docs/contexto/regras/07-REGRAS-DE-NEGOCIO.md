@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccb8551e86` · branch `main` · 2026-11-28 21:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab8d28aa59` · branch `main` · 2026-11-28 21:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1316,7 +1316,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `clean` | compara | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
 | `status` | `client-only` | escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `complete` | compara | `src/components/mockup/GeneratingOverlay.tsx` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/sicoob/useAIOrderPredictor.ts`<br>… +9 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/sicoob/useAIOrderPredictor.ts`<br>… +10 |
 | `status` | `concluido` | compara | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderStatsBar.tsx` |
 | `status` | `confirmed` | escreve, filtra | `src/hooks/stock/stockFetcher.ts`<br>`src/pages/sicoob/GestorConsolidatedOrdersPage.tsx`<br>`src/pages/sicoob/orders/OrderDetailPage.tsx` |
 | `status` | `connecting` | compara | `src/hooks/useVoiceAgent.ts` |
@@ -5340,6 +5340,7 @@ _nenhum item encontrado_
 | 500 | `src/pages/admin/RlsDenialsAdminPage.tsx` |
 | 20 | `src/pages/admin/SellerDiscountLimitsAdminPage.tsx` |
 | 2000 | `src/pages/admin/ai-usage/MarketIntelInsightsUsagePanel.tsx` |
+| 10 | `src/pages/admin/qa/PreflightPage.tsx` |
 | 10 | `src/pages/admin/telemetry/useHighLimitTelemetry.ts` |
 | 1000 | `src/pages/admin/telemetry/useOptimizationMetrics.ts` |
 | 2000 | `src/pages/admin/telemetry/useProductsListingLatencyAlert.ts` |
@@ -5797,7 +5798,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7672 testes em 790 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7674 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6063,6 +6064,7 @@ _nenhum item encontrado_
 | `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
 | `e2e/flows/21-feature-matrix.spec.ts` | 8 | Cross-feature matrix · Catálogo → Produto → Favoritar → Lista de Favoritos · Produto → Comparar → Página de Comparação · Carrinho → Checkout → Confirm dialog renderiza … |
 | `supabase/functions/generate-ad-image/index.test.ts` | 8 | rejects empty body · rejects invalid productImageUrl · rejects empty scenePrompt · rejects when neither logoBase64 nor logoUrl provided … |
+| `tests/admin/admin-route-contract.test.ts` | 8 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/admin/reduced-app-navigation.test.tsx` | 8 | Reduced App integration — navegação não emite ref warning · monta na home e renderiza Outlet sem warning · navegação protected → admin → dev → protected sem warning · acesso direto a rota dev (deep link) não emite warning … |
 | `tests/admin/route-no-error-element.test.tsx` | 8 | Rotas admin/dev/protected — nenhum elemento renderizado usa  · auto-teste: o coletor consegue detectar  · home (/) — árvore limpa de errorElement · deep-link em todas as rotas relevantes — árvore limpa … |
 | `tests/components/AdminRoute.test.tsx` | 8 | AdminRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · redirects to / when user cannot manage (vendedor) … |
@@ -6100,7 +6102,6 @@ _nenhum item encontrado_
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
 | `tests/security/search-analytics-legacy-insert.spec.ts` | 8 | search_analytics — compatibilidade de insert legado · normalizador sobrescreve user_id e seller_id com auth.uid() · normalizador não preserva autoria enviada pelo cliente · normalizador roda como SECURITY INVOKER com search_path fixado … |
-| `tests/services/publicFavoriteListService.test.ts` | 8 | lista pública de favoritos · consulta uma única RPC limitada pelo token e retorna lista e itens · não consulta a RPC quando o token não existe · preserva lista inexistente ou expirada como resposta vazia … |
 | … +490 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

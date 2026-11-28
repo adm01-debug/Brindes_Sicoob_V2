@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 147,
+  "urls": 149,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -611,6 +611,32 @@
     "dialog"
    ],
    "arquivos_puxados": 14
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/auditoria/evidencias",
+   "componente": null,
+   "arquivo": "src/pages/admin/AuditEvidenceDashboard.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useQuery",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "rls_denial_log"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 9
   },
   {
    "protegida": false,
@@ -1878,11 +1904,15 @@
    "hooks": [
     "useCallback",
     "useEffect",
+    "useNavigate",
     "usePreflight",
+    "useQuery",
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "qa_runs"
+   ],
    "rpcs": [
     "qa_preflight_check",
     "seed_qa_scenario"
@@ -1914,6 +1944,37 @@
    "tabelas": [
     "qa_release_evidences",
     "qa_releases"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 9
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/qa/run/:id",
+   "componente": null,
+   "arquivo": "src/pages/admin/qa/QARunDetailPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useMutation",
+    "useNavigate",
+    "useQaRunDetail",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "qa_run_steps",
+    "qa_runs"
    ],
    "rpcs": [],
    "edges": [],
@@ -10945,11 +11006,15 @@
    "hooks": [
     "useCallback",
     "useEffect",
+    "useNavigate",
     "usePreflight",
+    "useQuery",
     "useState"
    ],
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "qa_runs"
+   ],
    "rpcs": [
     "qa_preflight_check",
     "seed_qa_scenario"

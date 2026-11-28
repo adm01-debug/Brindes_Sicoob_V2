@@ -3,7 +3,7 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (124)"
+   "src/pages (126)"
   ],
   "componentes": [
    "src/components (1008)",
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)",
    "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)",
    "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
    "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)",
-   "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)",
-   "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)"
+   "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

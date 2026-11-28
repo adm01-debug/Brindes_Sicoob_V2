@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ccb8551e86739f0b41eaef15df19090dc66d480a",
+  "commit": "ab8d28aa59bd33960b3427a56cc07e2fc08b64c5",
   "branch": "main",
-  "data_commit": "2026-11-28T18:12:39-03:00",
+  "data_commit": "2026-11-28T18:40:57-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ab8d28a",
+    "data": "2026-11-28",
+    "assunto": "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)"
+   },
    {
     "sha": "ccb8551",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "7f80db7",
     "data": "2026-11-27",
     "assunto": "fix: cartão de SLA crítico ignora pedido fora da etapa de aprovação (#478)"
-   },
-   {
-    "sha": "1883301",
-    "data": "2026-11-27",
-    "assunto": "feat: teto da cooperativa passa a valer no banco e ganha tela (DB-19) (#473)"
    }
   ],
-  "arquivos_mudados_7d": 361,
+  "arquivos_mudados_7d": 363,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 33
+    "mudancas": 35
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "RELATORIO_CI.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "package.json",
@@ -286,22 +286,22 @@
     "mudancas": 7
    },
    {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 6
+    "arquivo": "tests/admin/admin-route-contract.test.ts",
+    "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-    "mudancas": 6
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 269
+    "commits": 270
    },
    {
     "autor": "dependabot[bot]",
@@ -316,8 +316,8 @@
  "contagens": {
   "arquivos_total": 5393,
   "arquivos_codigo": 3264,
-  "linhas_codigo": 519993,
-  "rotas": 147,
+  "linhas_codigo": 520086,
+  "rotas": 149,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -816,11 +816,11 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52134
+   "linhas": 52198
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 545
+   "linhas": 553
   },
   "src/services": {
    "arquivos": 26,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2431
+   "linhas": 2452
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,
