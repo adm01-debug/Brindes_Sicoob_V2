@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { adminRoutes } from '@/routes/config/admin';
 
 describe('contrato das rotas administrativas', () => {
@@ -10,5 +11,21 @@ describe('contrato das rotas administrativas', () => {
   // sem rota registrada. Toda página de admin linkada precisa de rota publicada.
   it('publica a rota para a qual a gestão de usuários aponta', () => {
     expect(adminRoutes.map((route) => route.path)).toContain('/admin/usuarios/promover');
+  });
+
+  // ADM-14: /admin/temas personaliza o tema em localStorage (dado do próprio
+  // usuário), mas ficava solto entre os Feature Modules e o grupo Admin, fora
+  // do bloco que monta o MainLayout, então não herdava a navegação das demais
+  // telas logadas.
+  it('mantém a página de temas no mesmo grupo das rotas compartilhadas', () => {
+    const app = readFileSync('src/App.tsx', 'utf-8');
+    const temas = app.indexOf('path="/admin/temas"');
+    const compartilhadas = app.indexOf('{/* Shared App Routes */}');
+    expect(temas).toBeGreaterThan(-1);
+    expect(compartilhadas).toBeGreaterThan(-1);
+    expect(temas).toBeGreaterThan(compartilhadas);
+    // E nunca de volta entre os Feature Modules (antes do grupo Admin).
+    expect(temas).toBeGreaterThan(app.indexOf('{/* Admin & Sicoob Group */}'));
+  });
   });
 });
