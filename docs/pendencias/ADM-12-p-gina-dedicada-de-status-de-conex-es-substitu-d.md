@@ -6,7 +6,18 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+RESOLVIDO POR REMOCAO
+
+O hub `src/pages/admin/AdminConexoesPage.tsx` (rotas `/admin/conexoes` em
+`src/routes/config/dev.ts:28,32`) ja cobre os dois pontos do `StatusPage`:
+
+- status por conexao vem de `external_connections.status` em
+  `src/components/admin/connections/ConnectionsOverviewTable.tsx:133,434`;
+- o log de sincronizacao vem de `ExternalConnectionsSyncLogPanel`, que o hub
+  monta em `AdminConexoesPage.tsx:222`.
+
+`AdminConexoesStatusPage.tsx` foi removido (344 linhas). Os equivalentes
+preservam toda a informacao.
 
 ## O que falta (auditoria)
 
