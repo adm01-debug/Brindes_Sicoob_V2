@@ -228,7 +228,7 @@ export default function AdminAuditPage() {
             </div>
           </div>
           <div className="flex gap-2">
-            <Button onClick={() => navigate('/admin/auditoria/enterprise')} variant="outline" className="gap-2 border-blue-200 hover:bg-blue-50 text-blue-700">
+            <Button onClick={() => navigate('/admin/auditoria/evidencias')} variant="outline" className="gap-2 border-blue-200 hover:bg-blue-50 text-blue-700">
               <ShieldCheck className="h-4 w-4" /> Dossier Enterprise
             </Button>
             <Button onClick={handleExport} className="gap-2">
