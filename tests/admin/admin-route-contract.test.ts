@@ -81,4 +81,11 @@ describe('contrato das rotas administrativas', () => {
     const lista = readFileSync('src/pages/QuotesListPage.tsx', 'utf8');
     expect(lista).toContain("'/orcamentos/historico-aprovacoes'");
   });
+  // ADM-21: /admin/seguranca/chaves existia em dev.ts mas nenhuma tela linkava.
+  // mcp_api_keys existe em producao e mcp_access_violations tem registros.
+  it('alcanca a gestao de chaves MCP a partir da central de seguranca', () => {
+    const seguranca = readFileSync('src/pages/admin/AdminSegurancaPage.tsx', 'utf8');
+    expect(seguranca).toContain('<McpKeysList />');
+    expect(seguranca).toContain('value="chaves"');
+  });
 });
