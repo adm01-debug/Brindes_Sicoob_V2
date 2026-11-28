@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { adminRoutes } from '@/routes/config/admin';
 
 describe('contrato das rotas administrativas', () => {
@@ -16,5 +17,21 @@ describe('contrato das rotas administrativas', () => {
   // referenciava AdminAuditPage, então o registro nunca era revisto.
   it('publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto', () => {
     expect(adminRoutes.map((route) => route.path)).toContain('/admin/auditoria');
+  });
+
+  // Orfa exposta: QuoteApprovalHistoryPage tinha SEO apontando para
+  // /orcamentos/historico-aprovacoes mas nenhuma rota a montava.
+  // Cuidado de ordem: "/orcamentos/:id" captura qualquer segmento, entao a rota
+  // estatica precisa vir ANTES dela para nao ser engolida.
+  it('publica o historico de alcadas antes da rota dinamica de orcamento e o alcanca pela lista', () => {
+    const fonte = readFileSync('src/routes/config/quotes.ts', 'utf8');
+    const historico = fonte.indexOf('"/orcamentos/historico-aprovacoes"');
+    const dinamica = fonte.indexOf('path: "/orcamentos/:id"');
+    expect(historico).toBeGreaterThan(-1);
+    expect(dinamica).toBeGreaterThan(-1);
+    expect(historico).toBeLessThan(dinamica);
+
+    const lista = readFileSync('src/pages/QuotesListPage.tsx', 'utf8');
+    expect(lista).toContain("'/orcamentos/historico-aprovacoes'");
   });
 });
