@@ -111,7 +111,7 @@ export function useOptimizationQueue() {
   }, []);
 
   /** Executa um item: simula trabalho leve + checa guardrail. */
-  const runOne = useCallback(async (): Promise<'done' | 'blocked' | 'empty' | 'error'> => {
+  const runOne = useCallback(async (): Promise<'skipped' | 'blocked' | 'empty' | 'error'> => {
     const { data: claimed, error: claimErr } = await supabase.rpc('claim_next_optimization' as never);
     if (claimErr) {
       toast.error(`Falha ao reivindicar: ${claimErr.message}`);
@@ -131,8 +131,8 @@ export function useOptimizationQueue() {
     const { data: guardrail } = await supabase.rpc('check_telemetry_regression' as never);
     const guardrailStatus = (guardrail as { status?: string } | null)?.status ?? 'insufficient_data';
 
-    let finalStatus: 'done' | 'blocked' = 'done';
-    let notes = `Executado automaticamente · guardrail=${guardrailStatus}`;
+    let finalStatus: 'skipped' | 'blocked' = 'skipped';
+    let notes = 'Sem executor de otimizacao: nenhuma alteracao foi aplicada. Execucao automatica desligada ate existir pipeline.';
     let errorMsg: string | null = null;
 
     if (guardrailStatus === 'regression') {
@@ -146,12 +146,12 @@ export function useOptimizationQueue() {
       _status: finalStatus,
       _notes: notes,
       _guardrail_status: guardrailStatus,
-      _result: { executed_at: new Date().toISOString() } as never,
+      _result: { skipped_at: new Date().toISOString(), reason: 'no_executor' } as never,
       _error: errorMsg,
     } as never);
 
     invalidate();
-    return finalStatus === 'blocked' ? 'blocked' : 'done';
+    return finalStatus === 'blocked' ? 'blocked' : 'skipped';
   }, []);
 
   /** Loop sequencial: executa enquanto houver pending e o guardrail permitir. */
@@ -172,6 +172,10 @@ export function useOptimizationQueue() {
           break;
         }
         if (result === 'error') {
+          break;
+        }
+        if (result === 'skipped') {
+          toast.info('Sem executor de otimizacao: itens marcados como ignorados. Nenhuma alteracao aplicada.');
           break;
         }
         await new Promise(r => setTimeout(r, 800));
