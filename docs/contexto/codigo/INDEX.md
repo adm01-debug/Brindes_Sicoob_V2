@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3abac1395d51158dbd61a62e7406c8238409f6e2` (2026-11-28T16:36:35-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65d8cc487128eb1e3c157e904f953f64f82479ae` (2026-11-28T17:21:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5400 |
 | arquivos_codigo | 3271 |
-| linhas_codigo | 521014 |
+| linhas_codigo | 521023 |
 | rotas | 147 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -482,7 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37711 nós · 62918 arestas · 2777 comunidades · grafo do commit `3abac139`
+- 37711 nós · 62918 arestas · 2777 comunidades · grafo do commit `65d8cc48`
 - comunidades maiores: ref_integrations (510), ref_lib (422), ref_components (417), ref_hooks (319), lucide-react (292), react (230), react-router-dom (209), framer-motion (203), ref_contexts (187), ref_stores (176), ai-usage.ts (169), date-fns (167)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -706,6 +706,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `65d8cc4` fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)
 - 2026-11-28 `3abac13` fix: rota e link para as metricas de templates de kit (ADM-16) (#497)
 - 2026-11-28 `2210829` feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)
 - 2026-11-28 `e2e4ce7` fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)
@@ -720,7 +721,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `6098796` feat: envio real de web push pelo send-notification (#488)
 - 2026-11-27 `fcebed9` feat: inscreve o navegador no Web Push e persiste o endpoint (#486)
 - 2026-11-27 `978aef0` feat: painel de tentativas de acesso indevido às chaves MCP (#487)
-- 2026-11-27 `4d74fa8` docs: veredito das tabelas sem referência no front (#485)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2023,7 +2023,7 @@
   {
    "arquivo": "tests/admin/admin-route-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 39,
+   "linhas": 48,
    "testa": [
     "src/routes/config/admin.ts"
    ],

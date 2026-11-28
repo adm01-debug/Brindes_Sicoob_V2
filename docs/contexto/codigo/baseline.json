@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3abac1395d51158dbd61a62e7406c8238409f6e2",
+  "commit": "65d8cc487128eb1e3c157e904f953f64f82479ae",
   "branch": "main",
-  "data_commit": "2026-11-28T16:36:35-03:00",
+  "data_commit": "2026-11-28T17:21:37-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "65d8cc4",
+    "data": "2026-11-28",
+    "assunto": "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)"
+   },
    {
     "sha": "3abac13",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "da92e35",
     "data": "2026-11-26",
     "assunto": "fix: tira os \"insights\" fictícios do painel executivo e o R$ 0 enganoso (#475)"
-   },
-   {
-    "sha": "63352e5",
-    "data": "2026-11-26",
-    "assunto": "fix: proposta completa do orçamento volta a ter caminho na interface (DOC-01) (#474)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 358,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 266
+    "commits": 267
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5400,
   "arquivos_codigo": 3271,
-  "linhas_codigo": 521014,
+  "linhas_codigo": 521023,
   "rotas": 147,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2422
+   "linhas": 2431
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

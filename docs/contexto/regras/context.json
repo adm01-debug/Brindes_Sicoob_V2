@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3abac1395d51158dbd61a62e7406c8238409f6e2",
+  "sha": "65d8cc487128eb1e3c157e904f953f64f82479ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 19:40 UTC",
+  "generated_at": "2026-11-28 20:27 UTC",
   "files_total": 5403,
   "code_files": 3961,
-  "code_lines": 587716
+  "code_lines": 587725
  },
  "version": "1.3.2",
- "facts_hash": "326796df49540e32",
+ "facts_hash": "833939c6ff0a14ab",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -68221,7 +68221,7 @@
   {
    "module": "tests",
    "files": 751,
-   "lines": 100752,
+   "lines": 100761,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -119990,7 +119990,7 @@
    },
    {
     "file": "tests/admin/admin-route-contract.test.ts",
-    "name": "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto"
+    "name": "mantém a página de temas no mesmo grupo das rotas compartilhadas"
    },
    {
     "file": "tests/admin/admin-route-contract.test.ts",
@@ -191033,12 +191033,6 @@
      "roles": []
     },
     {
-     "path": "/admin/temas",
-     "component": "RouteSuspense",
-     "guard": "",
-     "roles": []
-    },
-    {
      "path": "/admin/aprovacoes-desconto",
      "component": "Navigate",
      "guard": "",
@@ -191100,6 +191094,12 @@
     },
     {
      "path": "/notificacoes",
+     "component": "RouteSuspense",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/temas",
      "component": "RouteSuspense",
      "guard": "",
      "roles": []
@@ -251021,13 +251021,13 @@
   },
   "tests/admin/admin-route-contract.test.ts": {
    "path": "tests/admin/admin-route-contract.test.ts",
-   "lines": 39,
+   "lines": 48,
    "is_test": true,
    "tests": [
     "contrato das rotas administrativas",
     "não publica o formulário de escrita do catálogo mestre somente leitura",
     "publica a rota para a qual a gestão de usuários aponta",
-    "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto",
+    "mantém a página de temas no mesmo grupo das rotas compartilhadas",
     "publica o dashboard executivo e permite definir a meta mensal pelo portal",
     "publica as metricas de templates de kit e as alcanca a partir da lista de templates"
    ]
@@ -265833,10 +265833,20 @@
   }
  },
  "git": {
-  "sha": "3abac1395d51158dbd61a62e7406c8238409f6e2",
+  "sha": "65d8cc487128eb1e3c157e904f953f64f82479ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "65d8cc4",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)",
+    "files": [
+     "src/App.tsx",
+     "tests/admin/admin-route-contract.test.ts"
+    ]
+   },
    {
     "sha": "3abac13",
     "date": "2026-11-28",
@@ -266254,37 +266264,20 @@
      "tests/lib/gestor-self-service-routes.test.ts",
      "tests/sicoob/route-access-scenarios.test.tsx"
     ]
-   },
-   {
-    "sha": "3dbc153",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: link do aviso de alcada abre a fila de aprovacoes (#467)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "supabase/functions/_shared/approval-delivery.ts",
-     "tests/lib/approval-link-target.test.ts",
-     "tests/scenarios/notificacoes-aprovacao.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    7
+    6
+   ],
+   [
+    "tests/admin/admin-route-contract.test.ts",
+    5
    ],
    [
     "src/routes/config/admin.ts",
     5
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    5
-   ],
-   [
-    "tests/admin/admin-route-contract.test.ts",
-    4
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -266292,6 +266285,10 @@
    ],
    [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
+    4
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     4
    ],
    [
