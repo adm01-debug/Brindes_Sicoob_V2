@@ -87,6 +87,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/role-permissoes", label: "Permissões de Papéis", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin" },
   { path: "/admin/temas", label: "Skins / Temas", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "admin", notes: "Preferência visual local (localStorage). Disponível para qualquer usuário autenticado." },
   { path: "/admin/kit-templates", label: "Templates de Kit", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/admin/business", label: "Dashboard Executivo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/video-variantes", label: "Vídeos por variante", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/categories", label: "Categorias", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/cms", label: "CMS", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },

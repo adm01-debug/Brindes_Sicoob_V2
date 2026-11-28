@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { adminRoutes } from '@/routes/config/admin';
 
@@ -10,5 +11,14 @@ describe('contrato das rotas administrativas', () => {
   // sem rota registrada. Toda página de admin linkada precisa de rota publicada.
   it('publica a rota para a qual a gestão de usuários aponta', () => {
     expect(adminRoutes.map((route) => route.path)).toContain('/admin/usuarios/promover');
+  });
+
+  // ADM-10: o dashboard executivo existia sem rota e a meta mensal nunca era
+  // escrita por ninguém, então a diretoria não via meta x realizado.
+  it('publica o dashboard executivo e permite definir a meta mensal pelo portal', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/business');
+    const tracker = readFileSync('src/components/admin/GoalTracker.tsx', 'utf8');
+    expect(tracker).toContain('useMonthlySalesGoal');
+    expect(tracker).toContain('Definir meta mensal');
   });
 });
