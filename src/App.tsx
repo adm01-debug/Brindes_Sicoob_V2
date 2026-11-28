@@ -129,7 +129,6 @@ const router = createBrowserRouter([
                             {toolRoutes.map(r => (
                               <Route key={r.path} path={r.path} element={<RouteSuspense><r.component /></RouteSuspense>} />
                             ))}
-                            <Route path="/admin/temas" element={<RouteSuspense><AdminTemasPage /></RouteSuspense>} />
 
                             {/* Admin & Sicoob Group */}
                             <Route element={<AdminRoute />}>
@@ -161,6 +160,7 @@ const router = createBrowserRouter([
                             <Route path="/clientes" element={<RouteSuspense><ClientsPage /></RouteSuspense>} />
                             <Route path={CLIENT_DETAIL_ROUTE} element={<RouteSuspense><ClientDetailPage /></RouteSuspense>} />
                             <Route path="/notificacoes" element={<RouteSuspense><NotificationsPage /></RouteSuspense>} />
+                            <Route path="/admin/temas" element={<RouteSuspense><AdminTemasPage /></RouteSuspense>} />
                             <Route path="/pedidos/:id/auditoria" element={<RouteSuspense><OrderAuditPage /></RouteSuspense>} />
 
                           </Route>
