@@ -173,6 +173,46 @@ describe("sicoobOrderService.updateOrderStatus", () => {
   });
 });
 
+describe("sicoobOrderService.listOrders", () => {
+  /** Builder minimo do PostgREST: a cadeia termina no segundo `.order()`. */
+  function listBuilder(result: { data: unknown; error: unknown; count: number }) {
+    let orders = 0;
+    const chain: Record<string, ReturnType<typeof vi.fn>> = {};
+    for (const method of ["select", "eq", "in", "gte", "lte", "or", "range"]) {
+      chain[method] = vi.fn(() => chain);
+    }
+    chain.order = vi.fn(() => {
+      orders += 1;
+      return orders === 2 ? Promise.resolve(result) : chain;
+    });
+    return chain;
+  }
+
+  it("filtra SLA critico no servidor, antes de paginar", async () => {
+    const chain = listBuilder({ data: [], error: null, count: 0 });
+    mocks.from.mockImplementation(() => chain);
+
+    await sicoobOrderService.listOrders({ sla_status: "critical", page: 1, pageSize: 9 });
+
+    const eq = chain.eq as ReturnType<typeof vi.fn>;
+    const range = chain.range as ReturnType<typeof vi.fn>;
+    expect(mocks.from).toHaveBeenCalledWith("sicoob_orders");
+    expect(eq).toHaveBeenCalledWith("sla_status", "critical");
+    // O filtro tem de entrar no PostgREST antes do recorte da pagina: "Ver
+    // Urgencias" contava o pedido critico em `waiting_approval` e nao o exibia.
+    expect(eq.mock.invocationCallOrder[0]).toBeLessThan(range.mock.invocationCallOrder[0]);
+  });
+
+  it("nao envia filtro de SLA quando o recorte e todos", async () => {
+    const chain = listBuilder({ data: [], error: null, count: 0 });
+    mocks.from.mockImplementation(() => chain);
+
+    await sicoobOrderService.listOrders({ sla_status: "all" });
+
+    expect(chain.eq as ReturnType<typeof vi.fn>).not.toHaveBeenCalled();
+  });
+});
+
 describe("sicoobOrderService.getItemLogs", () => {
   /** Builder minimo do PostgREST: resolve no terminador da cadeia. */
   function builder(result: { data: unknown; error: unknown }, terminator: string) {
@@ -227,5 +267,56 @@ describe("sicoobOrderService.getItemLogs", () => {
 
     expect(mocks.from).toHaveBeenCalledExactlyOnceWith("sicoob_order_item_logs");
     expect(result[0]).not.toHaveProperty("user");
+  });
+});
+
+describe("sicoobOrderService.listOrders — filtro de urgências", () => {
+  function builderEspiao() {
+    const chamadas: Array<[string, unknown]> = [];
+    const builder: any = {
+      select: () => builder,
+      eq: (coluna: string, valor: unknown) => {
+        chamadas.push([`eq:${coluna}`, valor]);
+        return builder;
+      },
+      in: (coluna: string, valores: unknown) => {
+        chamadas.push([`in:${coluna}`, valores]);
+        return builder;
+      },
+      gte: () => builder,
+      lt: () => builder,
+      or: () => builder,
+      ilike: () => builder,
+      range: () => builder,
+      order: () => builder,
+      then: (resolve: (v: unknown) => unknown) => resolve({ data: [], error: null, count: 0 }),
+    };
+    return { builder, chamadas };
+  }
+
+  it("“Ver Urgências” só lista pedidos em etapa de aprovação", async () => {
+    const { builder, chamadas } = builderEspiao();
+    mocks.from.mockReturnValue(builder);
+
+    await sicoobOrderService.listOrders({ sla_status: "critical", page: 1, pageSize: 10 });
+
+    // O cartão de SLA crítico conta apenas etapas de aprovação: sem o mesmo
+    // recorte aqui, um pedido já aprovado (sla_status ainda `critical` até o
+    // recálculo periódico) aparecia na lista com o cartão zerado.
+    expect(chamadas).toContainEqual(["eq:sla_status", "critical"]);
+    expect(chamadas).toContainEqual([
+      "in:status",
+      ["pending", "waiting_approval", "escalated_to_board"],
+    ]);
+  });
+
+  it.each(["warning", "normal"])("o filtro %s continua sem recorte de etapa", async (sla) => {
+    const { builder, chamadas } = builderEspiao();
+    mocks.from.mockReturnValue(builder);
+
+    await sicoobOrderService.listOrders({ sla_status: sla, page: 1, pageSize: 10 });
+
+    expect(chamadas).toContainEqual(["eq:sla_status", sla]);
+    expect(chamadas.some(([chave]) => chave === "in:status")).toBe(false);
   });
 });

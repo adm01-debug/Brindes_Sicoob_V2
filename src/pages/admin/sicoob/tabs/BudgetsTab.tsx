@@ -31,10 +31,54 @@ import { Plus, Filter, AlertCircle, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useAuth } from "@/contexts/AuthContext";
+import { cooperativaCeilingQueryKey } from "@/services/sicoob/cooperativaBudgetService";
 import type { TablesInsert } from "@/integrations/supabase/types";
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : "Erro desconhecido";
+
+interface TotaisDaVerba {
+  alocado: number;
+  reservado: number;
+  comprometido: number;
+  consumido: number;
+  saldo: number;
+  percentual: number;
+}
+
+/**
+ * Residuo de centavo: com reservas e consumo somando o alocado, o saldo pode
+ * sair como -0,005 e o formatador imprimir "-R$ 0,00".
+ */
+function normalizarResiduo(valor: number) {
+  return Math.abs(valor) < 0.005 ? 0 : valor;
+}
+
+/**
+ * Saldo livre = planejado - reservado - comprometido - consumido.
+ * Reservado e comprometido nao sao gastos, mas ja estao presos a pedidos:
+ * ignora-los liberaria a mesma verba duas vezes para novas alocacoes.
+ */
+export function calcularTotais(b: {
+  verba_planejada?: number | null;
+  verba_total?: number | null;
+  verba_reservada?: number | null;
+  verba_comprometida?: number | null;
+  verba_consumida?: number | null;
+}): TotaisDaVerba {
+  const alocado = b.verba_planejada || b.verba_total || 0;
+  const reservado = b.verba_reservada || 0;
+  const comprometido = b.verba_comprometida || 0;
+  const consumido = b.verba_consumida || 0;
+  return {
+    alocado,
+    reservado,
+    comprometido,
+    consumido,
+    saldo: normalizarResiduo(alocado - reservado - comprometido - consumido),
+    percentual: alocado > 0 ? ((consumido + reservado + comprometido) / alocado) * 100 : 0,
+  };
+}
 
 export const BudgetsTab = () => {
   const { isSupervisorOrAbove } = useAuth();
@@ -76,16 +120,25 @@ export const BudgetsTab = () => {
 
   const createMutation = useMutation({
     mutationFn: async (newBudget: TablesInsert<"pa_budgets">) => {
-      const { data, error } = await supabase
-        .from("pa_budgets")
-        .insert([newBudget])
-        .select()
-        .single();
+      // Mesma RPC da tela de verbas: bloqueia o PA antes da verba para nao
+      // cruzar com a exclusao em cascata de um PA (deadlock 40P01).
+      const { data, error } = await supabase.rpc("salvar_verba_pa", {
+        p_pa_id: newBudget.pa_id,
+        p_ano: newBudget.ano ?? new Date().getFullYear(),
+        p_mes: newBudget.mes ?? new Date().getMonth() + 1,
+        p_verba_total: newBudget.verba_total ?? 0,
+        p_limite_alcada: newBudget.limite_alcada ?? null,
+        p_observacoes: newBudget.observacoes ?? null,
+      });
       if (error) throw error;
       return data;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pa_budgets"] });
+      // O teto da cooperativa e carregado em outra familia de cache e aparece na
+      // mesma tela (GestorBudgetsPage): sem esta invalidacao o "Disponivel"
+      // continua mostrando o saldo de antes da alocacao.
+      queryClient.invalidateQueries({ queryKey: cooperativaCeilingQueryKey() });
       toast.success("Verba definida com sucesso");
       setIsCreateOpen(false);
     },
@@ -265,6 +318,7 @@ export const BudgetsTab = () => {
               <TableHead>Período</TableHead>
               <TableHead>Alocado</TableHead>
               <TableHead>Utilizado</TableHead>
+              <TableHead>Reservado / comprometido</TableHead>
               <TableHead>Saldo</TableHead>
               <TableHead>Status</TableHead>
             </TableRow>
@@ -272,20 +326,19 @@ export const BudgetsTab = () => {
           <TableBody>
             {budgetsLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8">
+                <TableCell colSpan={7} className="text-center py-8">
                   Carregando...
                 </TableCell>
               </TableRow>
             ) : budgets?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8">
+                <TableCell colSpan={7} className="text-center py-8">
                   Nenhuma verba definida.
                 </TableCell>
               </TableRow>
             ) : (
               budgets?.map((b) => {
-                const balance = b.verba_total - b.verba_consumida;
-                const percentage = (b.verba_consumida / b.verba_total) * 100;
+                const { alocado, reservado, comprometido, consumido, saldo: balance, percentual: percentage } = calcularTotais(b);
                 return (
                   <TableRow key={b.id}>
                     <TableCell>
@@ -300,9 +353,12 @@ export const BudgetsTab = () => {
                       })}{" "}
                       / {b.ano}
                     </TableCell>
-                    <TableCell>{formatCurrency(b.verba_total)}</TableCell>
+                    <TableCell>{formatCurrency(alocado)}</TableCell>
                     <TableCell className="text-destructive">
-                      {formatCurrency(b.verba_consumida)}
+                      {formatCurrency(consumido)}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {formatCurrency(reservado + comprometido)}
                     </TableCell>
                     <TableCell className="font-bold">
                       {formatCurrency(balance)}

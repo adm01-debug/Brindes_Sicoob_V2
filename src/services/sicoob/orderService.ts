@@ -1,3 +1,4 @@
+import { SLA_APPROVAL_STAGES } from "@/lib/sicoob/sla-cycle";
 import { supabase } from "@/integrations/supabase/client";
 import { beginReorderIntent, completeReorderIntent } from "./reorderIdempotency";
 import {
@@ -19,6 +20,7 @@ interface ApprovalTransitionInput {
 interface OrderListFilters {
   search?: string;
   status?: string;
+  sla_status?: string;
   statuses?: string[];
   pa_id?: string;
   cooperative_id?: string;
@@ -40,6 +42,17 @@ function applyStatusFilter(query: SicoobOrderQuery, filters?: OrderListFilters):
   if (filters?.statuses?.length) return query.in("status", filters.statuses);
   if (filters?.status && filters.status !== "all") return query.eq("status", filters.status);
   return query;
+}
+
+function applySlaFilter(query: SicoobOrderQuery, filters?: OrderListFilters): SicoobOrderQuery {
+  if (!filters?.sla_status || filters.sla_status === "all") return query;
+  const filtered = query.eq("sla_status", filters.sla_status);
+  // "Urgências" é o drill-down do cartão de SLA crítico, e o cartão só conta
+  // pedidos em etapa de aprovação. Filtrar apenas por `sla_status` listava aqui
+  // o pedido que já foi aprovado e cujo valor gravado ainda não foi recalculado
+  // — o cartão mostrava zero e a lista mostrava o pedido.
+  if (filters.sla_status === "critical") return filtered.in("status", [...SLA_APPROVAL_STAGES]);
+  return filtered;
 }
 
 function applyOrganizationFilters(query: SicoobOrderQuery, filters?: OrderListFilters): SicoobOrderQuery {
@@ -141,6 +154,7 @@ export const sicoobOrderService = {
     if (!user) throw new Error(UNAUTHENTICATED_USER_ERROR);
 
     let query = applyStatusFilter(createSicoobOrderQuery(), filters);
+    query = applySlaFilter(query, filters);
     query = applyOrganizationFilters(query, filters);
     query = applyPeriodAndSearch(query, filters);
     query = applyPagination(query, filters);

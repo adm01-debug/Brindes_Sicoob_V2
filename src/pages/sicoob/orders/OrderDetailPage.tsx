@@ -61,7 +61,7 @@ function useDetailResources(orderId: string) {
   const orderQuery = useSicoobOrder(orderId || undefined);
   const details = useSicoobOrderDetails(orderId || undefined);
   const budget = usePaBudget(orderQuery.data?.pa_id, orderQuery.data?.created_at);
-  const threshold = useApprovalThreshold();
+  const threshold = useApprovalThreshold(undefined, { paId: orderQuery.data?.pa_id, referenceDate: orderQuery.data?.created_at });
   const approval = useApprovalRequests(orderId || undefined);
   const history = useSicoobOrderHistory(orderId || undefined);
   const items = useSicoobOrderItems(orderId || undefined);
@@ -123,6 +123,27 @@ function rejectAction(context: ActionContext) {
       context.dialogs.setIsRejectDialogOpen(false); context.dialogs.setRejectionReason("");
     } catch (error) { toast.error("Erro ao rejeitar pedido", { description: error instanceof Error ? error.message : "Não foi possível registrar a rejeição." }); }
   };
+}
+
+const VERBO_POR_DESFECHO: Record<string, string> = {
+  approved: "Aprovado",
+  rejected: "Recusado",
+  cancelled: "Cancelado",
+  escalated: "Escalado",
+};
+
+export function slaClosedLabel(order: { sla_closed_status?: string; sla_closed_outcome?: string; sla_closed_at?: string; sla_deadline?: string }) {
+  const outcome = order.sla_closed_outcome ?? "approved";
+  const fechouEm = new Date(order.sla_closed_at ?? "").getTime();
+  if (!Number.isFinite(fechouEm)) return null;
+  const prazo = order.sla_deadline ? new Date(order.sla_deadline).getTime() : fechouEm;
+  const atrasoHoras = Math.max(1, Math.floor((fechouEm - prazo) / 3600000));
+
+  const verbo = Object.prototype.hasOwnProperty.call(VERBO_POR_DESFECHO, outcome)
+    ? VERBO_POR_DESFECHO[outcome]
+    : VERBO_POR_DESFECHO.approved;
+  if (order.sla_closed_status !== "critical") return `${verbo} no limite do prazo`;
+  return `${verbo} com ${atrasoHoras} h de atraso`;
 }
 
 function escalateAction(context: ActionContext) {
@@ -207,7 +228,7 @@ function ApprovalActions({ controller }: { controller: DetailController }) {
 function DetailHeader({ controller }: { controller: DetailController }) {
   const { order, orderId } = controller;
   if (!order) return null;
-  return <div className="flex items-center gap-4"><Button variant="ghost" size="icon" onClick={() => controller.navigate("/sicoob/pedidos")}><ArrowLeft className="h-5 w-5" /></Button><div><div className="flex items-center gap-2"><h1 className="text-2xl font-bold text-sicoob-green-dark">Pedido #{order.order_number}</h1><OrderStatusBadge status={order.status} />{order.sla_status && <SLABadge status={order.sla_status} deadline={order.sla_deadline} startedAt={controller.slaCycleStartedAt} />}</div><p className="text-xs text-muted-foreground mt-1">ID: <span className="font-mono font-bold">#{order.id.slice(0, 8)}</span> • Criado em {new Date(order.created_at).toLocaleString("pt-BR")}</p></div><div className="ml-auto flex gap-2">{order.status === "completed" && <OneClickReorder orderId={orderId} variant="outline" className="h-9 border-sicoob-green/30 text-sicoob-green-dark hover:bg-sicoob-green/5" />}<div className="flex flex-col gap-1"><Button variant="outline" size="sm" className="gap-2 text-xs h-9 border-sicoob-green/30 text-sicoob-green-dark hover:bg-sicoob-green/5" onClick={controller.actions.exportDossier}><FileText className="h-3.5 w-3.5" />Exportar dossiê do pedido</Button><div className="flex items-center justify-center gap-1.5 text-[8px] uppercase tracking-tighter text-muted-foreground font-bold">Relatório operacional</div></div><ApprovalActions controller={controller} /></div></div>;
+  return <div className="flex items-center gap-4"><Button variant="ghost" size="icon" onClick={() => controller.navigate("/sicoob/pedidos")}><ArrowLeft className="h-5 w-5" /></Button><div><div className="flex items-center gap-2"><h1 className="text-2xl font-bold text-sicoob-green-dark">Pedido #{order.order_number}</h1><OrderStatusBadge status={order.status} />{order.sla_status && <SLABadge status={order.sla_status} deadline={order.sla_deadline} startedAt={controller.slaCycleStartedAt} />}{order.sla_closed_at && (order.sla_closed_status === "critical" || order.sla_closed_status === "warning") && <Badge variant="outline" className={cn("text-[10px] font-bold", order.sla_closed_status === "critical" ? "border-destructive/40 text-destructive" : "border-warning/30 text-warning-foreground dark:text-warning")} title={`Prazo encerrado em ${new Date(order.sla_closed_at).toLocaleString("pt-BR")}`}>{slaClosedLabel(order)}</Badge>}</div><p className="text-xs text-muted-foreground mt-1">ID: <span className="font-mono font-bold">#{order.id.slice(0, 8)}</span> • Criado em {new Date(order.created_at).toLocaleString("pt-BR")}</p></div><div className="ml-auto flex gap-2">{order.status === "completed" && <OneClickReorder orderId={orderId} variant="outline" className="h-9 border-sicoob-green/30 text-sicoob-green-dark hover:bg-sicoob-green/5" />}<div className="flex flex-col gap-1"><Button variant="outline" size="sm" className="gap-2 text-xs h-9 border-sicoob-green/30 text-sicoob-green-dark hover:bg-sicoob-green/5" onClick={controller.actions.exportDossier}><FileText className="h-3.5 w-3.5" />Exportar dossiê do pedido</Button><div className="flex items-center justify-center gap-1.5 text-[8px] uppercase tracking-tighter text-muted-foreground font-bold">Relatório operacional</div></div><ApprovalActions controller={controller} /></div></div>;
 }
 
 function OrderItemRow({ item, controller }: { item: SicoobOrderItem; controller: DetailController }) {
@@ -234,8 +255,7 @@ function TabsNavigation({ allowed }: { allowed: string[] }) { return <TabsList c
 function ItemsAuditTab({ controller }: { controller: DetailController }) {
   const order = controller.order;
   if (!order) return null;
-  return <TabsContent value="items" className="space-y-4 pt-4"><div className="grid grid-cols-1 md:grid-cols-2 gap-4"><Card className="border-[1.5px] bg-muted/20"><CardHeader className="pb-2"><CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2"><Stamp className="h-3 w-3" /> Metadados de Auditoria</CardTitle></CardHeader><CardContent className="space-y-2"><AuditRow label="Protocolo Digital" value={`SIC-${controller.orderId.slice(0, 12).toUpperCase()}`} mono /><AuditRow label="Integridade" value="Protegida por regras transacionais" /><AuditRow label="Política aplicada" value={order.approval_policy_version || "Não registrada"} /><AuditRow label="Última Modificação" value={order.updated_at ? new Date(order.updated_at).toLocaleDateString("pt-BR") : "---"} /></CardContent></Card><Card className="border-[1.5px] bg-warning/5 border-warning/20"><CardHeader className="pb-2"><CardTitle className="text-xs font-bold uppercase tracking-wider text-warning-foreground dark:text-warning">Fluxo BPMN</CardTitle></CardHeader><CardContent className="space-y-2"><AuditRow label="Alçada Atual" value={`R$ ${controller.resources.threshold.threshold.toLocaleString("pt-BR")}`} /><div className="flex justify-between items-center text-sm"><span className="text-muted-foreground">Requer Aprovação</span><Badge variant={controller.isOverThreshold ? "warning" : "success"} className="h-5">{controller.isOverThreshold ? "Sim" : "Não"}</Badge></div></CardContent></Card></div><Card className="border-[1.5px]"><CardHeader><CardTitle className="text-sm">Auditoria de Itens</CardTitle></CardHeader><CardContent><OrderItemsHistory logs={controller.resources.details.logs} /></CardContent></Card></TabsContent>;
-}
+  return <TabsContent value="items" className="space-y-4 pt-4"><div className="grid grid-cols-1 md:grid-cols-2 gap-4"><Card className="border-[1.5px] bg-muted/20"><CardHeader className="pb-2"><CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2"><Stamp className="h-3 w-3" /> Metadados de Auditoria</CardTitle></CardHeader><CardContent className="space-y-2"><AuditRow label="Protocolo Digital" value={`SIC-${controller.orderId.slice(0, 12).toUpperCase()}`} mono /><AuditRow label="Integridade" value="Protegida por regras transacionais" /><AuditRow label="Política aplicada" value={order.approval_policy_version || "Não registrada"} /><AuditRow label="Última Modificação" value={order.updated_at ? new Date(order.updated_at).toLocaleDateString("pt-BR") : "---"} /></CardContent></Card><Card className="border-[1.5px] bg-warning/5 border-warning/20"><CardHeader className="pb-2"><CardTitle className="text-xs font-bold uppercase tracking-wider text-warning-foreground dark:text-warning">Fluxo BPMN</CardTitle></CardHeader><CardContent className="space-y-2">  <AuditRow label={controller.resources.threshold.competenceLabel ? `Alçada ${controller.resources.threshold.isCarryOver ? "herdada" : "Atual"} (${controller.resources.threshold.competenceLabel})` : "Alçada Atual"} value={`R$ ${controller.resources.threshold.threshold.toLocaleString("pt-BR")}`} /><div className="flex justify-between items-center text-sm"><span className="text-muted-foreground">Requer Aprovação</span><Badge variant={controller.isOverThreshold ? "warning" : "success"} className="h-5">{controller.isOverThreshold ? "Sim" : "Não"}</Badge></div></CardContent></Card></div><Card className="border-[1.5px]"><CardHeader><CardTitle className="text-sm">Auditoria de Itens</CardTitle></CardHeader><CardContent><OrderItemsHistory logs={controller.resources.details.logs} /></CardContent></Card></TabsContent>;}
 
 function AuditRow({ label, value, mono = false }: { label: string; value: string; mono?: boolean }) { return <div className="flex justify-between items-center text-sm"><span className="text-muted-foreground">{label}</span><span className={mono ? "font-mono text-[10px] font-bold" : "font-medium"}>{value}</span></div>; }
 
