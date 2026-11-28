@@ -27,4 +27,12 @@ describe('contrato das rotas administrativas', () => {
     expect(tracker).toContain('useMonthlySalesGoal');
     expect(tracker).toContain('Definir meta mensal');
   });
+
+  // ADM-16: KitTemplatesMetricsPage lia kit_templates e custom_kits sem rota;
+  // registra a rota e o botão que leva até ela a partir da lista.
+  it('publica as metricas de templates de kit e as alcanca a partir da lista de templates', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/kit-templates/metricas');
+    const fonte = readFileSync('src/pages/admin/KitTemplatesAdminPage.tsx', 'utf8');
+    expect(fonte).toContain("to=\"/admin/kit-templates/metricas\"");
+  });
 });
