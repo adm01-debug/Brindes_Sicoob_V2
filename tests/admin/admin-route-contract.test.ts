@@ -11,4 +11,10 @@ describe('contrato das rotas administrativas', () => {
   it('publica a rota para a qual a gestão de usuários aponta', () => {
     expect(adminRoutes.map((route) => route.path)).toContain('/admin/usuarios/promover');
   });
+
+  // ADM-07: logAdminAction grava em admin_audit_log, mas nenhuma rota
+  // referenciava AdminAuditPage, então o registro nunca era revisto.
+  it('publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/auditoria');
+  });
 });
