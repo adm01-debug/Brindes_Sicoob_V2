@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,6 +15,7 @@ import {
   Users,
   ShoppingCart,
   Ticket,
+  Activity,
   type LucideIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -135,6 +138,66 @@ function LastCheck({ timestamp }: { timestamp: string | undefined }) {
   );
 }
 
+function QaRunsCard() {
+  const navigate = useNavigate();
+  const { data: runs, isLoading } = useQuery({
+    queryKey: ['qa-runs-recent'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('qa_runs')
+        .select('id, status, started_at')
+        .order('started_at', { ascending: false })
+        .limit(10);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-base">
+          <Activity className="h-4 w-4" /> Execuções de QA
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        {isLoading ? (
+          <p className="text-sm text-muted-foreground">Carregando execuções...</p>
+        ) : !runs || runs.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Nenhuma execução registrada ainda.</p>
+        ) : (
+          <ul className="divide-y">
+            {runs.map((run) => (
+              <QaRunRow key={run.id} run={run} onOpen={() => navigate(`/admin/qa/run/${run.id}`)} />
+            ))}
+          </ul>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+type QaRunRowProps = { run: { id: string; status: string | null; started_at: string | null }; onOpen: () => void };
+
+function QaRunRow({ run, onOpen }: QaRunRowProps) {
+  return (
+    <li className="flex items-center justify-between gap-3 py-2">
+      <div className="min-w-0">
+        <p className="truncate font-mono text-xs">{run.id}</p>
+        <p className="text-xs text-muted-foreground">
+          {run.started_at ? new Date(run.started_at).toLocaleString('pt-BR') : 'sem data'}
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-3">
+        <Badge variant={run.status === 'completed' ? 'default' : 'secondary'}>{run.status}</Badge>
+        <Button variant="outline" size="sm" onClick={onOpen}>
+          Ver detalhes
+        </Button>
+      </div>
+    </li>
+  );
+}
+
 function usePreflight() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<PreflightData | null>(null);
@@ -183,6 +246,7 @@ export default function PreflightPage() {
       />
       <PreflightCards data={data} />
       <LastCheck timestamp={data?.timestamp} />
+      <QaRunsCard />
     </div>
   );
 }
