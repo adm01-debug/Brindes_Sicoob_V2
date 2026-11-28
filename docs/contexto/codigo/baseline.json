@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
+  "commit": "534160dae0146446ccb18278df24f1e8dd4b2565",
   "branch": "main",
-  "data_commit": "2026-11-28T12:40:25-03:00",
+  "data_commit": "2026-11-28T13:06:08-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "534160d",
+    "data": "2026-11-28",
+    "assunto": "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)"
+   },
    {
     "sha": "5a891ad",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "b5b924a",
     "data": "2026-11-26",
     "assunto": "fix: escopo gerencial usa o papel real e o vinculo de PA (SIC-011) (#465)"
-   },
-   {
-    "sha": "5321aef",
-    "data": "2026-11-26",
-    "assunto": "fix: aba de vínculos passa a conceder o papel real em user_roles (SIC-010) (#464)"
    }
   ],
-  "arquivos_mudados_7d": 359,
+  "arquivos_mudados_7d": 358,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "package.json",
@@ -242,6 +242,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/codeql.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 9
    },
@@ -256,10 +260,6 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 260
+    "commits": 261
    },
    {
     "autor": "dependabot[bot]",

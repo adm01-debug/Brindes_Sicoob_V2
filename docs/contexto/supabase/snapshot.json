@@ -60532,9 +60532,13 @@
             {
               "file": "supabase/migrations/20261015102000_fix_pg_net_recycled_request_ids.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "20:sicoob-approval-outbox-monitor"
           ],

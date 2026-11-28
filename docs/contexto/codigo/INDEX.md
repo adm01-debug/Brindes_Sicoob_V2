@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a891ad88969cc11edd5ec3b0368d1fa3114df30` (2026-11-28T12:40:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `534160dae0146446ccb18278df24f1e8dd4b2565` (2026-11-28T13:06:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -478,13 +478,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37702 nós · 62900 arestas · 2829 comunidades · grafo do commit `5a891ad8`
+- 37702 nós · 62900 arestas · 2829 comunidades · grafo do commit `534160da`
 - comunidades maiores: ref_lib (678), ref_components (584), ref_integrations (421), lucide-react (286), sonner (268), getCorsHeaders (193), framer-motion (188), date-fns (169), ref_pages (164), ref_node_fs (154), ref_node_path (154), postgres_ready.py (148)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/db/apply-sicoob-migrations.mjs (33)
+- scripts/db/apply-sicoob-migrations.mjs (32)
 - package.json (22)
 - PENDENCIAS.md (21)
 - RELATORIO_CI.md (20)
@@ -495,10 +495,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (12)
 - src/integrations/supabase/types.ts (11)
 - src/hooks/useQuoteBuilderState.ts (10)
+- .github/workflows/codeql.yml (9)
 - .github/workflows/sicoob-ci.yml (9)
 - src/hooks/quote/useQuoteInitialization.ts (9)
 - src/pages/KitBuilderPage.tsx (9)
-- src/pages/sicoob/orders/OrderDetailPage.tsx (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -702,6 +702,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `534160d` chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)
 - 2026-11-28 `5a891ad` fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)
 - 2026-11-27 `1fea5d7` fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)
 - 2026-11-27 `c89d884` fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)
@@ -716,7 +717,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-27 `00689b5` fix: relatorio agendado que nunca pode ser entregue sai da fila (#479)
 - 2026-11-27 `7f57d03` infra: corrige as policies de escopo gerencial no banco (SIC-011) (#466)
 - 2026-11-27 `7f80db7` fix: cartão de SLA crítico ignora pedido fora da etapa de aprovação (#478)
-- 2026-11-27 `1883301` feat: teto da cooperativa passa a valer no banco e ganha tela (DB-19) (#473)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

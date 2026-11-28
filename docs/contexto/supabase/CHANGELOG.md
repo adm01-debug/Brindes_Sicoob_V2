@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-28 16:17 UTC
+
+- **functions** alterado (1): `public.monitor_sicoob_approval_worker()`
+
 ## 2026-11-27 23:15 UTC
 
 - **functions** alterado (1): `public.cleanup_old_notifications()`

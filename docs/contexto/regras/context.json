@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
+  "sha": "534160dae0146446ccb18278df24f1e8dd4b2565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 15:41 UTC",
+  "generated_at": "2026-11-28 16:15 UTC",
   "files_total": 5401,
   "code_files": 3959,
   "code_lines": 587508
@@ -265666,10 +265666,19 @@
   }
  },
  "git": {
-  "sha": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
+  "sha": "534160dae0146446ccb18278df24f1e8dd4b2565",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "534160d",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)",
+    "files": [
+     ".github/workflows/codeql.yml"
+    ]
+   },
    {
     "sha": "5a891ad",
     "date": "2026-11-28",
@@ -266103,23 +266112,6 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs",
      "supabase/migrations/20261125230000_wrap_auth_calls_in_public_policies.sql"
-    ]
-   },
-   {
-    "sha": "791ef78",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: impede simulacao e orcamento com produto sem preco de venda valido (#457)",
-    "files": [
-     "src/components/pricing/PrecoIndisponivelAlert.tsx",
-     "src/components/pricing/ProductPriceSimulator.tsx",
-     "src/components/pricing/QuantityPriceCalculator.tsx",
-     "src/components/pricing/calculator/types.ts",
-     "src/components/pricing/simulator/ProductSearch.tsx",
-     "src/components/pricing/simulator/types.ts",
-     "tests/components/pricing/ProductPriceSimulator.preco-indisponivel.test.tsx",
-     "tests/components/pricing/QuantityPriceCalculator.test.tsx",
-     "tests/components/pricing/simulator/ProductSearch.test.tsx"
     ]
    }
   ],
