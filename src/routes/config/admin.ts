@@ -93,5 +93,7 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/business',
     component: lazyWithRetry(() => import('@/pages/admin/AdminBusinessDashboardPage')),
+    path: '/admin/kit-templates/metricas',
+    component: lazyWithRetry(() => import('@/pages/admin/KitTemplatesMetricsPage')),
   }),
 ] as const;
