@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { adminRoutes } from '@/routes/config/admin';
 
 describe('contrato das rotas administrativas', () => {
@@ -26,5 +27,24 @@ describe('contrato das rotas administrativas', () => {
     const tracker = readFileSync('src/components/admin/GoalTracker.tsx', 'utf8');
     expect(tracker).toContain('useMonthlySalesGoal');
     expect(tracker).toContain('Definir meta mensal');
+  // Auditoria orfa: AuditEvidenceDashboard lia rls_denial_log com polling de 30s
+  // sem rota, e o botao "Dossier Enterprise" da trilha apontava para
+  // /admin/auditoria/enterprise, que nunca existiu (link morto).
+  it('publica o dashboard de evidencias e nenhum botao aponta para rota inexistente', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/auditoria/evidencias');
+
+    const trilha = readFileSync('src/pages/admin/AdminAuditPage.tsx', 'utf8');
+    expect(trilha).not.toContain("navigate('/admin/auditoria/enterprise')");
+    expect(trilha).toContain("navigate('/admin/auditoria/evidencias')");
+  });
+
+  // qa_runs tem registros reais, QARunDetailPage le qa_run_steps e declara
+  // /admin/qa/run/:id no SEO, mas nem a rota nem uma lista existiam.
+  it('publica o detalhe de execucao de QA e alcanca pela tela de pre-flight', () => {
+    expect(adminRoutes.map((route) => route.path)).toContain('/admin/qa/run/:id');
+
+    const preflight = readFileSync('src/pages/admin/qa/PreflightPage.tsx', 'utf8');
+    expect(preflight).toContain("from('qa_runs')");
+    expect(preflight).toContain('/admin/qa/run/${run.id}');
   });
 });
