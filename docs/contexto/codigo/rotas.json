@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 146,
+  "urls": 147,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -1593,6 +1593,34 @@
     "manager"
    ],
    "arquivos_puxados": 48
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/kit-templates/metricas",
+   "componente": null,
+   "arquivo": "src/pages/admin/KitTemplatesMetricsPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useMemo",
+    "useQuery"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "custom_kits",
+    "kit_share_tokens",
+    "kit_templates"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,

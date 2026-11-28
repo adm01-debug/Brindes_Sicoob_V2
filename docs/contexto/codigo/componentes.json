@@ -16856,7 +16856,7 @@
     "KitTemplatesAdminPage"
    ],
    "export_default": "KitTemplatesAdminPage",
-   "linhas": 278,
+   "linhas": 286,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAdminKitTemplates"
@@ -16881,7 +16881,7 @@
     "kit_templates"
    ],
    "edges": [],
-   "usado_por": 0,
+   "usado_por": 1,
    "orfao": false
   },
   {

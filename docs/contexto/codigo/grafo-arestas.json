@@ -12148,6 +12148,7 @@
    "src/pages/admin/AdminVerbasPage.tsx",
    "src/pages/admin/AdminVideoVariantsPage.tsx",
    "src/pages/admin/KitTemplatesAdminPage.tsx",
+   "src/pages/admin/KitTemplatesMetricsPage.tsx",
    "src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
    "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
    "src/pages/admin/sicoob/SicoobManagementPage.tsx"

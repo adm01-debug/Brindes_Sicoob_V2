@@ -3,7 +3,7 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (123)"
+   "src/pages (124)"
   ],
   "componentes": [
    "src/components (1012)",
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)",
    "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
    "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)",
    "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)",
-   "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)",
-   "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)"
+   "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

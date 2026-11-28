@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2210829736f2e9f90bf0824f25cde4983b8bfd1e",
+  "sha": "3abac1395d51158dbd61a62e7406c8238409f6e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 19:03 UTC",
+  "generated_at": "2026-11-28 19:40 UTC",
   "files_total": 5403,
   "code_files": 3961,
-  "code_lines": 587696
+  "code_lines": 587716
  },
  "version": "1.3.2",
- "facts_hash": "669001e4d7d4d9ad",
+ "facts_hash": "326796df49540e32",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62181,6 +62181,13 @@
     "file": "src/routes/config/admin.ts"
    },
    {
+    "path": "/admin/kit-templates/metricas",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/limites-desconto",
     "component": "lazyWithRetry",
     "guard": "",
@@ -67205,7 +67212,7 @@
   {
    "module": "src/pages",
    "files": 199,
-   "lines": 52636,
+   "lines": 52644,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67439,7 +67446,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 541,
+   "lines": 545,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -68214,7 +68221,7 @@
   {
    "module": "tests",
    "files": 751,
-   "lines": 100744,
+   "lines": 100752,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -119988,6 +119995,10 @@
    {
     "file": "tests/admin/admin-route-contract.test.ts",
     "name": "publica o dashboard executivo e permite definir a meta mensal pelo portal"
+   },
+   {
+    "file": "tests/admin/admin-route-contract.test.ts",
+    "name": "publica as metricas de templates de kit e as alcanca a partir da lista de templates"
    },
    {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
@@ -230281,7 +230292,7 @@
   },
   "src/pages/admin/KitTemplatesAdminPage.tsx": {
    "path": "src/pages/admin/KitTemplatesAdminPage.tsx",
-   "lines": 278,
+   "lines": 286,
    "exports": [
     "function KitTemplatesAdminPage"
    ],
@@ -233454,7 +233465,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 98,
+   "lines": 102,
    "exports": [
     "const adminRoutes"
    ],
@@ -233587,6 +233598,12 @@
     },
     {
      "path": "/admin/business",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/kit-templates/metricas",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -251004,14 +251021,15 @@
   },
   "tests/admin/admin-route-contract.test.ts": {
    "path": "tests/admin/admin-route-contract.test.ts",
-   "lines": 31,
+   "lines": 39,
    "is_test": true,
    "tests": [
     "contrato das rotas administrativas",
     "não publica o formulário de escrita do catálogo mestre somente leitura",
     "publica a rota para a qual a gestão de usuários aponta",
     "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto",
-    "publica o dashboard executivo e permite definir a meta mensal pelo portal"
+    "publica o dashboard executivo e permite definir a meta mensal pelo portal",
+    "publica as metricas de templates de kit e as alcanca a partir da lista de templates"
    ]
   },
   "tests/admin/aschild-nesting-checker.test.ts": {
@@ -265815,10 +265833,21 @@
   }
  },
  "git": {
-  "sha": "2210829736f2e9f90bf0824f25cde4983b8bfd1e",
+  "sha": "3abac1395d51158dbd61a62e7406c8238409f6e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3abac13",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)",
+    "files": [
+     "src/pages/admin/KitTemplatesAdminPage.tsx",
+     "src/routes/config/admin.ts",
+     "tests/admin/admin-route-contract.test.ts"
+    ]
+   },
    {
     "sha": "2210829",
     "date": "2026-11-28",
@@ -266238,20 +266267,6 @@
      "tests/lib/approval-link-target.test.ts",
      "tests/scenarios/notificacoes-aprovacao.mjs"
     ]
-   },
-   {
-    "sha": "b5b924a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: escopo gerencial usa o papel real e o vinculo de PA (SIC-011) (#465)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "src/services/sicoob/approvalService.ts",
-     "src/services/sicoob/orderService.ts",
-     "src/services/sicoob/userService.ts",
-     "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
-     "tests/services/sicoobApprovalService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266260,11 +266275,15 @@
     7
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    6
+    "src/routes/config/admin.ts",
+    5
    ],
    [
-    "src/routes/config/admin.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    5
+   ],
+   [
+    "tests/admin/admin-route-contract.test.ts",
     4
    ],
    [
@@ -266276,10 +266295,6 @@
     4
    ],
    [
-    "tests/admin/admin-route-contract.test.ts",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -266289,10 +266304,6 @@
    ],
    [
     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    3
-   ],
-   [
-    "src/services/sicoob/orderService.ts",
     3
    ],
    [
@@ -266333,6 +266344,10 @@
    ],
    [
     "src/pages/sicoob/orders/OrdersPage.tsx",
+    2
+   ],
+   [
+    "src/services/sicoob/orderService.ts",
     2
    ]
   ]

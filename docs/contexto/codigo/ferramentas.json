@@ -2286,6 +2286,7 @@
    "/admin/auditoria",
    "/admin/business",
    "/admin/centrais",
+   "/admin/kit-templates/metricas",
    "/admin/usuarios/promover",
    "/approve/:token",
    "/colecao-publica/:token",
