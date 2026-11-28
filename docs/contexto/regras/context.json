@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65d8cc487128eb1e3c157e904f953f64f82479ae",
+  "sha": "bbef329e35e3118ca178ac44a96f0544716f1091",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 20:27 UTC",
-  "files_total": 5403,
-  "code_files": 3961,
-  "code_lines": 587725
+  "generated_at": "2026-11-28 20:52 UTC",
+  "files_total": 5397,
+  "code_files": 3955,
+  "code_lines": 587040
  },
  "version": "1.3.2",
- "facts_hash": "833939c6ff0a14ab",
+ "facts_hash": "3892dcbc244663d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1531,
-   ".tsx": 1510,
+   ".tsx": 1504,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -58101,58 +58101,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/QuoteDetailPage.tsx",
-    "component": "QuoteDetailPage",
-    "tables_transitive": [
-     "admin_audit_log",
-     "discount_approval_requests",
-     "notifications",
-     "order_approval_history",
-     "order_audit_events",
-     "order_comments",
-     "order_invoices",
-     "order_items",
-     "order_logistics",
-     "order_pilot_approvals",
-     "order_templates",
-     "orders",
-     "organization_members",
-     "organizations",
-     "profiles",
-     "quote_comments",
-     "quote_history",
-     "quote_item_personalizations",
-     "quote_items",
-     "role_permissions",
-     "user_roles",
-     "workspace_notifications"
-    ],
-    "invokes_transitive": [
-     "crm-db-bridge",
-     "log-login-attempt",
-     "send-transactional-email",
-     "sicoob-reorder"
-    ],
-    "rpc_transitive": [
-     "append_quote_history_note",
-     "bulk_update_quote_status_atomic",
-     "consolidate_sicoob_quotes",
-     "convert_quote_to_sicoob_order",
-     "create_organization_with_owner",
-     "duplicate_order_atomic",
-     "get_quote_save_idempotent_replay",
-     "get_sicoob_access_state",
-     "log_order_audit_event",
-     "log_rls_denial",
-     "request_discount_approval_atomic",
-     "respond_discount_approval_atomic",
-     "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
-    ],
-    "deps_count": 79
-   },
-   {
-    "path": "",
     "file": "src/pages/QuoteTemplatesPage.tsx",
     "component": "QuoteTemplatesPage",
     "tables_transitive": [
@@ -63592,7 +63540,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1324,
+  "components_count": 1319,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66427,8 +66375,8 @@
   },
   {
    "module": "src/components",
-   "files": 1144,
-   "lines": 170512,
+   "files": 1140,
+   "lines": 170097,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66473,7 +66421,6 @@
     "public_token_failures",
     "qa_rls_audits",
     "quote_approval_tokens",
-    "quote_comments",
     "quote_history",
     "quote_items",
     "quote_templates",
@@ -67211,8 +67158,8 @@
   },
   {
    "module": "src/pages",
-   "files": 199,
-   "lines": 52644,
+   "files": 198,
+   "lines": 52479,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67410,7 +67357,6 @@
     "src/pages/QAPage.tsx",
     "src/pages/QuoteApprovalPage.tsx",
     "src/pages/QuoteBuilderPage.tsx",
-    "src/pages/QuoteDetailPage.tsx",
     "src/pages/QuoteTemplatesPage.tsx",
     "src/pages/QuoteViewPage.tsx",
     "src/pages/QuotesDashboardPage.tsx",
@@ -67440,7 +67386,8 @@
     "src/pages/admin/AdminConexoesPage.tsx",
     "src/pages/admin/AdminConexoesStatusPage.tsx",
     "src/pages/admin/AdminCooperativasPage.tsx",
-    "src/pages/admin/AdminExternalDbPage.tsx"
+    "src/pages/admin/AdminExternalDbPage.tsx",
+    "src/pages/admin/AdminLoginAttemptsPage.tsx"
    ]
   },
   {
@@ -68220,8 +68167,8 @@
   },
   {
    "module": "tests",
-   "files": 751,
-   "lines": 100761,
+   "files": 750,
+   "lines": 100656,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69923,7 +69870,6 @@
      "src/components/layout/sidebar/SidebarFooterHealth.tsx",
      "src/components/quotes/AdminTemplatesManager.tsx",
      "src/components/quotes/QuoteConsolidationPanel.tsx",
-     "src/components/quotes/QuoteHistoryTimeline.tsx",
      "src/components/security/SecurityDashboard.tsx",
      "src/hooks/admin/useAuditLog.ts",
      "src/hooks/useDiscountApproval.ts",
@@ -70076,11 +70022,9 @@
    },
    "quote_comments": {
     "select": [
-     "src/components/quotes/QuoteCommentsThread.tsx",
      "src/hooks/useQuoteComments.ts"
     ],
     "insert": [
-     "src/components/quotes/QuoteCommentsThread.tsx",
      "src/hooks/useQuoteComments.ts"
     ],
     "update": [
@@ -70093,7 +70037,6 @@
    "quote_history": {
     "select": [
      "src/components/quotes/QuoteConsolidationPanel.tsx",
-     "src/components/quotes/QuoteHistoryTimeline.tsx",
      "src/hooks/useQuoteHistory.ts"
     ]
    },
@@ -70149,7 +70092,6 @@
      "src/components/layout/SidebarReorganized.tsx",
      "src/components/quote/MarginInsightBadge.tsx",
      "src/components/quotes/QuoteVersionCompare.tsx",
-     "src/components/quotes/QuoteVersionsList.tsx",
      "src/components/quotes/ReorderCatalogValidityBanner.tsx",
      "src/hooks/quotes/usePendingQuotesCount.ts",
      "src/hooks/quotes/useQuotes.ts",
@@ -70160,7 +70102,6 @@
      "src/hooks/useSalesHistoryMacro.ts",
      "src/lib/auth/apply-seller-scope.ts",
      "src/pages/CustomizableDashboard.tsx",
-     "src/pages/QuoteDetailPage.tsx",
      "src/pages/VerificationPage.tsx",
      "src/services/QuoteService.ts",
      "src/services/quoteStatusTransition.ts",
@@ -71753,7 +71694,6 @@
     "created_at",
     "description",
     "id",
-    "metadata",
     "new_value",
     "old_value",
     "quote_id",
@@ -78857,10 +78797,6 @@
     "msg": ";\n\ninterface Props {\n  notes?: string | null;\n  status: string;\n}\n\nexport function QuoteApprovalNotes({ notes, status }: Props) {\n  if (!notes || status !== "
    },
    {
-    "file": "src/components/quotes/QuoteCommentsThread.tsx",
-    "msg": "Não autenticado"
-   },
-   {
     "file": "src/components/quotes/QuoteConsolidationPanel.tsx",
     "msg": " className="
    },
@@ -78877,20 +78813,8 @@
     "msg": "visoes salvas em formato invalido"
    },
    {
-    "file": "src/components/quotes/QuoteHistoryTimeline.tsx",
-    "msg": " className="
-   },
-   {
     "file": "src/components/quotes/QuoteKanbanBoard.tsx",
     "msg": "A aprovação final exige o PDF assinado no detalhe do orçamento."
-   },
-   {
-    "file": "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-    "msg": "Por favor, informe o motivo da reprovação"
-   },
-   {
-    "file": "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-    "msg": "Você não possui alçada para responder esta solicitação."
    },
    {
     "file": "src/components/quotes/QuoteSignaturePad.tsx",
@@ -101667,12 +101591,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-    "field": "status",
-    "value": "pending_approval",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/quotes/QuoteMetricsDashboard.tsx",
     "field": "status",
     "value": "approved",
@@ -105810,12 +105728,6 @@
     "file": "src/pages/PublicDossierPage.tsx",
     "field": "status",
     "value": "invalid",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/QuoteDetailPage.tsx",
-    "field": "status",
-    "value": "converted",
     "kind": "compara"
    },
    {
@@ -113031,12 +112943,6 @@
     "name": "PriceSimulatorPage",
     "params": "",
     "body": "return ( <> <PageSEO title=\"Simulador de Preços\" description=\"Simule preços de brindes com personalização, quantidades e custos.\" path=\"/simulador-precos\" /> <div className=\"w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in\"> {/* Hero Header — #1 */} <div className=\"flex flex-col gap-1\"> <h1 data-testid=\"page-title-simulador-precos\" className=\"font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground\"> Si …"
-   },
-   {
-    "file": "src/pages/QuoteDetailPage.tsx",
-    "name": "ConvertedQuoteNotice",
-    "params": "{ visible }: { visible: boolean }",
-    "body": "if (!visible) return null; return ( <div className=\"flex items-start gap-3 rounded-lg border border-success/30 bg-success/5 px-4 py-3\"> <Lock className=\"mt-0.5 h-5 w-5 shrink-0 text-success\" /> <div className=\"min-w-0\"> <p className=\"text-sm font-semibold text-success\">Orçamento convertido em pedido</p> <p className=\"mt-0.5 text-xs text-muted-foreground\"> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> </div> </div> );"
    },
    {
     "file": "src/pages/QuoteViewPage.tsx",
@@ -122159,22 +122065,6 @@
    {
     "file": "tests/components/QuoteConsolidationPanel.history.test.tsx",
     "name": "só confirma compartilhamento depois de copiar e anuncia falha se a API rejeitar"
-   },
-   {
-    "file": "tests/components/QuoteHistoryTimeline.test.tsx",
-    "name": "QuoteHistoryTimeline"
-   },
-   {
-    "file": "tests/components/QuoteHistoryTimeline.test.tsx",
-    "name": "busca os nomes separadamente, sem depender de relação inexistente"
-   },
-   {
-    "file": "tests/components/QuoteHistoryTimeline.test.tsx",
-    "name": "distingue falha de consulta de uma resposta vazia e permite tentar novamente"
-   },
-   {
-    "file": "tests/components/QuoteHistoryTimeline.test.tsx",
-    "name": "apresenta falha ao carregar nomes de perfis em vez de esconder o erro"
    },
    {
     "file": "tests/components/ReplenishmentToolbar.test.tsx",
@@ -146735,10 +146625,6 @@
     "event": "explore"
    },
    {
-    "file": "src/components/quotes/QuoteHistoryTimeline.tsx",
-    "event": "status_change"
-   },
-   {
     "file": "src/lib/external-db/bridge-telemetry-client.ts",
     "event": "recovered"
    },
@@ -168280,7 +168166,6 @@
       "compara:src/components/quotes/QuoteCard.tsx",
       "compara:src/components/quotes/QuoteRowQuickActions.tsx",
       "compara:src/hooks/useQuoteFunnel.ts",
-      "compara:src/pages/QuoteDetailPage.tsx",
       "compara:supabase/functions/expert-chat/index.ts",
       "filtra:src/components/quote/MarginInsightBadge.tsx"
      ],
@@ -168305,7 +168190,6 @@
      ],
      "pending_approval": [
       "compara:src/components/quotes/QuoteKanbanBoard.tsx",
-      "compara:src/components/quotes/QuoteManagerApprovalBanner.tsx",
       "compara:src/components/quotes/QuoteStatusTimeline.tsx",
       "compara:src/pages/QuoteViewPage.tsx"
      ],
@@ -207631,32 +207515,6 @@
     "function QuoteCommentsSection"
    ]
   },
-  "src/components/quotes/QuoteCommentsThread.tsx": {
-   "path": "src/components/quotes/QuoteCommentsThread.tsx",
-   "lines": 82,
-   "exports": [
-    "function QuoteCommentsThread"
-   ],
-   "tables": [
-    {
-     "table": "quote_comments",
-     "op": "select"
-    },
-    {
-     "table": "quote_comments",
-     "op": "insert"
-    }
-   ],
-   "table_cols": {
-    "quote_comments": [
-     "quote_id"
-    ]
-   },
-   "errors": [
-    "Não autenticado"
-   ],
-   "doc": "QuoteCommentsThread — thread de comentários internos do orçamento."
-  },
   "src/components/quotes/QuoteConsolidationPanel.tsx": {
    "path": "src/components/quotes/QuoteConsolidationPanel.tsx",
    "lines": 913,
@@ -207739,45 +207597,6 @@
    "lines": 183,
    "exports": [
     "function QuoteHistoryPanel"
-   ]
-  },
-  "src/components/quotes/QuoteHistoryTimeline.tsx": {
-   "path": "src/components/quotes/QuoteHistoryTimeline.tsx",
-   "lines": 150,
-   "exports": [
-    "function QuoteHistoryTimeline"
-   ],
-   "tables": [
-    {
-     "table": "quote_history",
-     "op": "select"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "quote_history": [
-     "action",
-     "created_at",
-     "description",
-     "id",
-     "metadata",
-     "quote_id",
-     "user_id"
-    ],
-    "profiles": [
-     "full_name",
-     "user_id"
-    ]
-   },
-   "errors": [
-    " className="
-   ],
-   "doc": "QuoteHistoryTimeline — timeline de eventos do orçamento (mudanças de status, edições, comentários).",
-   "webhook_events": [
-    "status_change"
    ]
   },
   "src/components/quotes/QuoteItemDetailSheet.tsx": {
@@ -207876,24 +207695,6 @@
      "name": "formatCurrency",
      "params": "value: number",
      "body": ""
-    }
-   ]
-  },
-  "src/components/quotes/QuoteManagerApprovalBanner.tsx": {
-   "path": "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-   "lines": 125,
-   "exports": [
-    "function QuoteManagerApprovalBanner"
-   ],
-   "errors": [
-    "Por favor, informe o motivo da reprovação",
-    "Você não possui alçada para responder esta solicitação."
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending_approval",
-     "kind": "compara"
     }
    ]
   },
@@ -208450,30 +208251,6 @@
      "body": "return value.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
     }
    ]
-  },
-  "src/components/quotes/QuoteVersionsList.tsx": {
-   "path": "src/components/quotes/QuoteVersionsList.tsx",
-   "lines": 58,
-   "exports": [
-    "function QuoteVersionsList"
-   ],
-   "tables": [
-    {
-     "table": "quotes",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "quotes": [
-     "created_at",
-     "id",
-     "is_latest_version",
-     "quote_number",
-     "status",
-     "version"
-    ]
-   },
-   "doc": "QuoteVersionsList — lista todas as versões do orçamento (revisões)."
   },
   "src/components/quotes/QuoteViewedBadge.tsx": {
    "path": "src/components/quotes/QuoteViewedBadge.tsx",
@@ -228681,39 +228458,6 @@
    "doc": "QuoteBuilderPage — Módulo de criação/edição de orçamentos Refatorado: lógica em useQuoteBuilderState, UI em sub-componentes.",
    "temporal": [
     "state.setValidUntil(typeof data.validUntil === \"string\" ? data.validUntil : format(addDays(new Date(), 30), \"yyyy-MM-dd\"));"
-   ]
-  },
-  "src/pages/QuoteDetailPage.tsx": {
-   "path": "src/pages/QuoteDetailPage.tsx",
-   "lines": 165,
-   "exports": [
-    "function QuoteDetailPage"
-   ],
-   "tables": [
-    {
-     "table": "quotes",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "quotes": [
-     "id"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "status",
-     "value": "converted",
-     "kind": "compara"
-    }
-   ],
-   "doc": "QuoteDetailPage — detalhe completo de um orçamento (itens, histórico, comentários, versões). Inclui banner read-only quando convertido em pedido + badge de pedido vinculado.",
-   "calc_fns": [
-    {
-     "name": "ConvertedQuoteNotice",
-     "params": "{ visible }: { visible: boolean }",
-     "body": "if (!visible) return null; return ( <div className=\"flex items-start gap-3 rounded-lg border border-success/30 bg-success/5 px-4 py-3\"> <Lock className=\"mt-0.5 h-5 w-5 shrink-0 text-success\" /> <div className=\"min-w-0\"> <p className=\"text-sm font-semibold text-success\">Orçamento convertido em pedido</p> <p className=\"mt-0.5 text-xs text-muted-foreground\"> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> </div> </div> );"
-    }
    ]
   },
   "src/pages/QuoteTemplatesPage.tsx": {
@@ -252630,20 +252374,6 @@
     "só confirma compartilhamento depois de copiar e anuncia falha se a API rejeitar"
    ]
   },
-  "tests/components/QuoteHistoryTimeline.test.tsx": {
-   "path": "tests/components/QuoteHistoryTimeline.test.tsx",
-   "lines": 105,
-   "is_test": true,
-   "errors": [
-    ")).toHaveTextContent(\n      "
-   ],
-   "tests": [
-    "QuoteHistoryTimeline",
-    "busca os nomes separadamente, sem depender de relação inexistente",
-    "distingue falha de consulta de uma resposta vazia e permite tentar novamente",
-    "apresenta falha ao carregar nomes de perfis em vez de esconder o erro"
-   ]
-  },
   "tests/components/ReplenishmentToolbar.test.tsx": {
    "path": "tests/components/ReplenishmentToolbar.test.tsx",
    "lines": 182,
@@ -265833,10 +265563,24 @@
   }
  },
  "git": {
-  "sha": "65d8cc487128eb1e3c157e904f953f64f82479ae",
+  "sha": "bbef329e35e3118ca178ac44a96f0544716f1091",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "bbef329",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
+    "files": [
+     "src/components/quotes/QuoteCommentsThread.tsx",
+     "src/components/quotes/QuoteHistoryTimeline.tsx",
+     "src/components/quotes/QuoteManagerApprovalBanner.tsx",
+     "src/components/quotes/QuoteVersionsList.tsx",
+     "src/pages/QuoteDetailPage.tsx",
+     "tests/components/QuoteHistoryTimeline.test.tsx"
+    ]
+   },
    {
     "sha": "65d8cc4",
     "date": "2026-11-28",
@@ -266242,35 +265986,9 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "269e7af",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: telas de verbas e alertas para o gestor da Singular (SIC-017) (#468)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/common/PersistentBreadcrumbs.tsx",
-     "src/components/layout/MfaGate.tsx",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/lib/access/role-policy.ts",
-     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
-     "src/pages/sicoob/GestorAlertsPage.tsx",
-     "src/pages/sicoob/GestorBudgetsPage.tsx",
-     "src/pages/sicoob/GestorDashboardPage.tsx",
-     "src/routes/config/sicoob-rbac.ts",
-     "tests/components/MfaGate.test.tsx",
-     "tests/lib/gestor-self-service-routes.test.ts",
-     "tests/sicoob/route-access-scenarios.test.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
-   ],
    [
     "tests/admin/admin-route-contract.test.ts",
     5
@@ -266280,15 +265998,11 @@
     5
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    5
+   ],
+   [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
-   ],
-   [
-    "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
-    4
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     4
    ],
    [
@@ -266300,7 +266014,15 @@
     3
    ],
    [
+    "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
+    3
+   ],
+   [
     "src/pages/sicoob/orders/OrderDetailPage.tsx",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     3
    ],
    [

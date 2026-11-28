@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1187,
+ "total": 1182,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -12635,7 +12635,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -12779,24 +12779,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/quotes/QuoteCommentsThread.tsx",
-   "exports": [
-    "QuoteCommentsThread"
-   ],
-   "export_default": null,
-   "linhas": 82,
-   "dominio": "components/quotes",
-   "hooks_locais": [
-    "useQuoteComments"
-   ],
-   "tabelas": [
-    "quote_comments"
-   ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/quotes/QuoteConsolidationPanel.tsx",
    "exports": [
     "QuoteConsolidationPanel"
@@ -12827,7 +12809,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -12857,23 +12839,6 @@
     "useQuoteHistory"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/quotes/QuoteHistoryTimeline.tsx",
-   "exports": [
-    "QuoteHistoryTimeline"
-   ],
-   "export_default": null,
-   "linhas": 150,
-   "dominio": "components/quotes",
-   "hooks_locais": [],
-   "tabelas": [
-    "profiles",
-    "quote_history"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -12939,23 +12904,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-   "exports": [
-    "QuoteManagerApprovalBanner"
-   ],
-   "export_default": null,
-   "linhas": 125,
-   "dominio": "components/quotes",
-   "hooks_locais": [
-    "useDiscountApproval",
-    "useRBAC"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/quotes/QuoteMetricsDashboard.tsx",
    "exports": [
     "QuoteMetricsDashboard"
@@ -13012,7 +12960,7 @@
     "orders"
    ],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -13163,7 +13111,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -13343,22 +13291,6 @@
     "useQuoteVersions"
    ],
    "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/quotes/QuoteVersionsList.tsx",
-   "exports": [
-    "QuoteVersionsList"
-   ],
-   "export_default": null,
-   "linhas": 58,
-   "dominio": "components/quotes",
-   "hooks_locais": [],
-   "tabelas": [
-    "quotes"
-   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -14141,7 +14073,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 117,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -15084,7 +15016,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 514,
    "orfao": false
   },
   {
@@ -15119,7 +15051,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 643,
+   "usado_por": 640,
    "orfao": false
   },
   {
@@ -15153,7 +15085,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 402,
+   "usado_por": 401,
    "orfao": false
   },
   {
@@ -15266,7 +15198,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 141,
+   "usado_por": 140,
    "orfao": false
   },
   {
@@ -15462,7 +15394,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -15733,7 +15665,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 161,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -15859,7 +15791,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -15874,7 +15806,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -15956,7 +15888,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -18190,22 +18122,6 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/QuoteDetailPage.tsx",
-   "exports": [
-    "QuoteDetailPage"
-   ],
-   "export_default": "QuoteDetailPage",
-   "linhas": 165,
-   "dominio": "pages",
-   "hooks_locais": [],
-   "tabelas": [
-    "quotes"
-   ],
-   "edges": [],
-   "usado_por": 0,
    "orfao": false
   },
   {

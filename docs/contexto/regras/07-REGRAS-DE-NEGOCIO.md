@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65d8cc4871` · branch `main` · 2026-11-28 20:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbef329e35` · branch `main` · 2026-11-28 20:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1320,7 +1320,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `concluido` | compara | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderStatsBar.tsx` |
 | `status` | `confirmed` | escreve, filtra | `src/hooks/stock/stockFetcher.ts`<br>`src/pages/sicoob/GestorConsolidatedOrdersPage.tsx`<br>`src/pages/sicoob/orders/OrderDetailPage.tsx` |
 | `status` | `connecting` | compara | `src/hooks/useVoiceAgent.ts` |
-| `status` | `converted` | compara, filtra | `src/components/quote/MarginInsightBadge.tsx`<br>`src/components/quotes/QuoteCard.tsx`<br>`src/components/quotes/QuoteRowQuickActions.tsx`<br>`src/hooks/useQuoteFunnel.ts`<br>`src/pages/QuoteDetailPage.tsx`<br>… +1 |
+| `status` | `converted` | compara, filtra | `src/components/quote/MarginInsightBadge.tsx`<br>`src/components/quotes/QuoteCard.tsx`<br>`src/components/quotes/QuoteRowQuickActions.tsx`<br>`src/hooks/useQuoteFunnel.ts`<br>`supabase/functions/expert-chat/index.ts` |
 | `status` | `crit` | compara | `src/components/admin/telemetry/PlatformFailureCards.tsx` |
 | `status` | `critical` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/sicoob/orders/SLABadge.tsx`<br>`src/pages/sicoob/orders/OrdersKanbanPage.tsx`<br>`src/types/stock.ts` |
 | `status` | `current` | compara | `src/components/mockup/GeneratingOverlay.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
@@ -1377,7 +1377,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `passed` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx` |
 | `status` | `paused` | compara | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountApprovalQueue.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>… +41 |
-| `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteManagerApprovalBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
+| `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
 | `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
@@ -3973,10 +3973,6 @@ _nenhum item encontrado_
   ```
   return ( <> <PageSEO title="Simulador de Preços" description="Simule preços de brindes com personalização, quantidades e custos." path="/simulador-precos" /> <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in"> {/* Hero Header — #1 */} <div className="flex flex-col gap-1"> <h1 data-testid="page-title-simulador-precos" className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground"> Si …
   ```
-- **ConvertedQuoteNotice({ visible }: { visible: boolean })** — `src/pages/QuoteDetailPage.tsx`
-  ```
-  if (!visible) return null; return ( <div className="flex items-start gap-3 rounded-lg border border-success/30 bg-success/5 px-4 py-3"> <Lock className="mt-0.5 h-5 w-5 shrink-0 text-success" /> <div className="min-w-0"> <p className="text-sm font-semibold text-success">Orçamento convertido em pedido</p> <p className="mt-0.5 text-xs text-muted-foreground"> Este orçamento está em modo somente leitura. Para alterações, edite o pedido vinculado. </p> </div> </div> );
-  ```
 - **revalidate()** — `src/pages/QuoteViewPage.tsx`
   ```
   state.setQuote(await state.fetchQuote(quoteId));
@@ -5697,7 +5693,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1048 linhas — lista completa em `context.json` | |
+| … +1044 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5801,7 +5797,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7676 testes em 791 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7672 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6105,14 +6101,13 @@ _nenhum item encontrado_
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
 | `tests/security/search-analytics-legacy-insert.spec.ts` | 8 | search_analytics — compatibilidade de insert legado · normalizador sobrescreve user_id e seller_id com auth.uid() · normalizador não preserva autoria enviada pelo cliente · normalizador roda como SECURITY INVOKER com search_path fixado … |
 | `tests/services/publicFavoriteListService.test.ts` | 8 | lista pública de favoritos · consulta uma única RPC limitada pelo token e retorna lista e itens · não consulta a RPC quando o token não existe · preserva lista inexistente ou expirada como resposta vazia … |
-| … +491 linhas — lista completa em `context.json` | | |
+| … +490 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
 | Evento | Arquivo |
 |---|---|
 | `explore` | `public/sw.js` |
-| `status_change` | `src/components/quotes/QuoteHistoryTimeline.tsx` |
 | `recovered` | `src/lib/external-db/bridge-telemetry-client.ts` |
 | `unavailable` | `src/lib/external-db/bridge-telemetry-client.ts` |
 | `companies` | `supabase/functions/crm-db-bridge/index.ts` |

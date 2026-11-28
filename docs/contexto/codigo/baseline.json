@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65d8cc487128eb1e3c157e904f953f64f82479ae",
+  "commit": "bbef329e35e3118ca178ac44a96f0544716f1091",
   "branch": "main",
-  "data_commit": "2026-11-28T17:21:37-03:00",
+  "data_commit": "2026-11-28T17:48:27-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "bbef329",
+    "data": "2026-11-28",
+    "assunto": "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)"
+   },
    {
     "sha": "65d8cc4",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "870bfb1",
     "data": "2026-11-27",
     "assunto": "docs: fecha a terceira rodada da re-auditoria (52 PRs fora do ledger, 13 merges colapsados, sonda de produção) (#476)"
-   },
-   {
-    "sha": "da92e35",
-    "data": "2026-11-26",
-    "assunto": "fix: tira os \"insights\" fictícios do painel executivo e o R$ 0 enganoso (#475)"
    }
   ],
-  "arquivos_mudados_7d": 358,
+  "arquivos_mudados_7d": 359,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -180,6 +180,10 @@
     "mudancas": 19
    },
    {
+    "pasta": "src/components/quotes",
+    "mudancas": 18
+   },
+   {
     "pasta": "tests/components/bi",
     "mudancas": 17
    },
@@ -190,10 +194,6 @@
    {
     "pasta": "src/components/bi",
     "mudancas": 16
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 14
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 267
+    "commits": 268
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5400,
-  "arquivos_codigo": 3271,
-  "linhas_codigo": 521023,
+  "arquivos_total": 5394,
+  "arquivos_codigo": 3265,
+  "linhas_codigo": 520338,
   "rotas": 147,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
   "modulos": 146,
-  "componentes": 1187,
+  "componentes": 1182,
   "hooks": 396,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 985,
+  "testes": 984,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 975
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1144,
-   "linhas": 170512
+   "arquivos": 1140,
+   "linhas": 170097
   },
   "src/constants": {
    "arquivos": 3,
@@ -815,8 +815,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 199,
-   "linhas": 52644
+   "arquivos": 198,
+   "linhas": 52479
   },
   "src/routes": {
    "arquivos": 9,
@@ -883,8 +883,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 179,
-   "linhas": 31358
+   "arquivos": 178,
+   "linhas": 31253
   },
   "tests/contexts": {
    "arquivos": 3,

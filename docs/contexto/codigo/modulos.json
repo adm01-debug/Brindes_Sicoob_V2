@@ -5716,13 +5716,13 @@
   },
   {
    "modulo": "components/quotes",
-   "arquivos": 73,
+   "arquivos": 69,
    "testes": 0,
-   "linhas": 9552,
+   "linhas": 9137,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 71,
+   "componentes": 67,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -5732,7 +5732,6 @@
     "useCustomizationPriceCalculator",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
-    "useDiscountApproval",
     "useExternalVariantStock",
     "useOrderActions",
     "useOrderDetail",
@@ -5769,8 +5768,6 @@
     "system-healthcheck"
    ],
    "tabelas": [
-    "admin_audit_log",
-    "discount_approval_requests",
     "notifications",
     "order_approval_history",
     "order_audit_events",
@@ -5813,9 +5810,7 @@
     "log_order_audit_event",
     "log_rls_denial",
     "prepare_sicoob_order_confirmation",
-    "request_discount_approval_atomic",
     "request_sicoob_order_approval",
-    "respond_discount_approval_atomic",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested",
     "transition_sicoob_order_status"
@@ -5852,7 +5847,6 @@
      "orders",
      "profiles",
      "proposals",
-     "quote_comments",
      "quote_history",
      "quote_items",
      "quote_templates",
@@ -11854,9 +11848,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 68,
+   "arquivos": 67,
    "testes": 0,
-   "linhas": 19543,
+   "linhas": 19378,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -11973,7 +11967,7 @@
     "/verificacao"
    ],
    "rotas_http": [],
-   "componentes": 68,
+   "componentes": 67,
    "hooks_locais": [
     "useA11y",
     "useAIRecommendations",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 985,
+ "total": 984,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 747
+  "unit": 746
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 727
+   "arquivos": 726
   },
   {
    "padrao": "e2e/",
@@ -3477,15 +3477,6 @@
     "src/components/quotes/QuoteConsolidationPanel.tsx"
    ],
    "casos": 5
-  },
-  {
-   "arquivo": "tests/components/QuoteHistoryTimeline.test.tsx",
-   "tipo": "unit",
-   "linhas": 105,
-   "testa": [
-    "src/components/quotes/QuoteHistoryTimeline.tsx"
-   ],
-   "casos": 3
   },
   {
    "arquivo": "tests/components/quotes/AIRecommendationsPanel.test.tsx",
@@ -8782,7 +8773,6 @@
   "src/components/quotes/QuoteAutoSave.tsx": 3,
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 4,
   "src/components/quotes/QuoteConsolidationPanel.tsx": 1,
-  "src/components/quotes/QuoteHistoryTimeline.tsx": 1,
   "src/components/quotes/QuoteProductSelector.tsx": 1,
   "src/components/quotes/QuoteShareDialog.tsx": 1,
   "src/components/quotes/ReopenExpiredQuoteButton.tsx": 1,

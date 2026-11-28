@@ -6,8 +6,8 @@
    "src/pages (124)"
   ],
   "componentes": [
-   "src/components (1012)",
-   "src/pages (163)",
+   "src/components (1008)",
+   "src/pages (162)",
    "src/contexts (9)"
   ],
   "hooks": [
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (727)",
+   "tests/ (726)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1187)"
+  ".tsx (1182)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
    "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)",
    "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)",
    "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
-   "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)",
-   "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)"
+   "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
