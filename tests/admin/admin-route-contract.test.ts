@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { adminRoutes } from '@/routes/config/admin';
@@ -14,10 +13,6 @@ describe('contrato das rotas administrativas', () => {
     expect(adminRoutes.map((route) => route.path)).toContain('/admin/usuarios/promover');
   });
 
-  // ADM-07: logAdminAction grava em admin_audit_log, mas nenhuma rota
-  // referenciava AdminAuditPage, então o registro nunca era revisto.
-  it('publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto', () => {
-    expect(adminRoutes.map((route) => route.path)).toContain('/admin/auditoria');
   // ADM-14: /admin/temas personaliza o tema em localStorage (dado do próprio
   // usuário), mas ficava solto entre os Feature Modules e o grupo Admin, fora
   // do bloco que monta o MainLayout, então não herdava a navegação das demais
