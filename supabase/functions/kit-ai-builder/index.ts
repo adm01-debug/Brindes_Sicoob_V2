@@ -18,7 +18,8 @@ Deno.serve(async (req: Request) => {
 
   const corsHeaders = getCorsHeaders(req);
 
-  // Consome LOVABLE_API_KEY: só usuário logado com papel no app.
+  // Consome LOVABLE_API_KEY: exige usuário autenticado (todo cadastro recebe
+  // papel, então isto barra o anônimo, não um usuário comum).
   const auth = await authorize(req, { requireRole: 'agente', enforceServerSide: true });
   if (!auth.ok) return auth.response;
 

@@ -183,8 +183,8 @@ Regras:
   webhook externo `webhook-inbound`, mais `quote-sync` (410), `detect-new-device`, `kit-ai-builder` e
   `kit-identity-suggest` (auth no handler desde 28/11/2026).
   Confirmação por diff antes/depois em `scripts/ci/verify-supabase-functions-published.mjs`
-  (`requiredFunctions` em `:4-32`): exige `status ACTIVE` e versão não regressiva para cada uma.
-  As outras ~86 funções **não sobem por esse workflow**.
+  (`requiredFunctions` em `:4-38`): exige `status ACTIVE` e versão não regressiva para cada uma.
+  As outras ~81 funções **não sobem por esse workflow**.
 - **Depois de republicar:** o diff antes/depois prova que a versão subiu, não que o agendamento rodou.
   Rode `scripts/inventario/banco.sql` (seção `cron`) e confira `execucoes_24h` e `falhas_24h` dos 6 workers
   de `pg_cron`; republicar uma função cron não perde a agenda (`cron.job`), mas só a execução seguinte
