@@ -12773,6 +12773,7 @@
     "Workflows IA"
    ],
    "telas": [
+    "/admin/auditoria",
     "/admin/auditoria-propriedade",
     "/admin/cadastros",
     "/admin/campanhas",
@@ -14907,7 +14908,7 @@
    "modulo": "routes/config",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 527,
+   "linhas": 531,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

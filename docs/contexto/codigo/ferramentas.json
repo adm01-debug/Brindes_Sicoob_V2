@@ -2283,6 +2283,7 @@
    "/*",
    "/*",
    "/403",
+   "/admin/auditoria",
    "/admin/centrais",
    "/admin/usuarios/promover",
    "/approve/:token",

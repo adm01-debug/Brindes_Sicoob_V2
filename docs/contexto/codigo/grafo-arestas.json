@@ -12126,6 +12126,7 @@
    "src/pages/PermissionsPage.tsx",
    "src/pages/RolePermissionsPage.tsx",
    "src/pages/RolesPage.tsx",
+   "src/pages/admin/AdminAuditPage.tsx",
    "src/pages/admin/AdminCMSPage.tsx",
    "src/pages/admin/AdminCadastrosPage.tsx",
    "src/pages/admin/AdminCampanhasPage.tsx",

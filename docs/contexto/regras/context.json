@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "169462f421356ecb9e54ec41edb195bd6b7ec3ab",
+  "sha": "e2e4ce70a23e23e06b469b33c405737f9daea3f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 17:48 UTC",
+  "generated_at": "2026-11-28 18:12 UTC",
   "files_total": 5401,
   "code_files": 3959,
-  "code_lines": 587518
+  "code_lines": 587528
  },
  "version": "1.3.2",
- "facts_hash": "282d5b95f5e9b2d7",
+ "facts_hash": "5a4d1e4e27e8d4c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62055,6 +62055,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/admin/auditoria",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/auditoria-propriedade",
     "component": "lazyWithRetry",
     "guard": "",
@@ -67421,7 +67428,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 533,
+   "lines": 537,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -68196,7 +68203,7 @@
   {
    "module": "tests",
    "files": 750,
-   "lines": 100706,
+   "lines": 100712,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -119941,6 +119948,10 @@
    {
     "file": "tests/admin/admin-route-contract.test.ts",
     "name": "publica a rota para a qual a gestão de usuários aponta"
+   },
+   {
+    "file": "tests/admin/admin-route-contract.test.ts",
+    "name": "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto"
    },
    {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
@@ -233348,7 +233359,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 90,
+   "lines": 94,
    "exports": [
     "const adminRoutes"
    ],
@@ -233469,6 +233480,12 @@
     },
     {
      "path": "/admin/usuarios/promover",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/auditoria",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -250886,12 +250903,13 @@
   },
   "tests/admin/admin-route-contract.test.ts": {
    "path": "tests/admin/admin-route-contract.test.ts",
-   "lines": 15,
+   "lines": 21,
    "is_test": true,
    "tests": [
     "contrato das rotas administrativas",
     "não publica o formulário de escrita do catálogo mestre somente leitura",
-    "publica a rota para a qual a gestão de usuários aponta"
+    "publica a rota para a qual a gestão de usuários aponta",
+    "publica a trilha de auditoria administrativa para que o que foi registrado possa ser revisto"
    ]
   },
   "tests/admin/aschild-nesting-checker.test.ts": {
@@ -265684,10 +265702,20 @@
   }
  },
  "git": {
-  "sha": "169462f421356ecb9e54ec41edb195bd6b7ec3ab",
+  "sha": "e2e4ce70a23e23e06b469b33c405737f9daea3f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e2e4ce7",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)",
+    "files": [
+     "src/routes/config/admin.ts",
+     "tests/admin/admin-route-contract.test.ts"
+    ]
+   },
    {
     "sha": "169462f",
     "date": "2026-11-28",
@@ -266114,15 +266142,6 @@
      "tests/hooks/useUserRoles-race.test.tsx",
      "tests/services/sicoob/userService.syncUserRole.test.ts"
     ]
-   },
-   {
-    "sha": "20deb10",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: estabiliza o gate de testes contra o log pendente no teardown do worker (#463)",
-    "files": [
-     "tests/admin/route-guards-ref-warning.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -266143,6 +266162,10 @@
     4
    ],
    [
+    "src/routes/config/admin.ts",
+    3
+   ],
+   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -266159,7 +266182,7 @@
     3
    ],
    [
-    "src/routes/config/admin.ts",
+    "tests/admin/admin-route-contract.test.ts",
     2
    ],
    [
@@ -266200,10 +266223,6 @@
    ],
    [
     "tests/services/sicoobOrderService.test.ts",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     2
    ]
   ]
