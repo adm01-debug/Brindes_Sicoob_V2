@@ -11603,6 +11603,53 @@ export type Database = {
           },
         ]
       }
+      push_subscriptions: {
+        Row: {
+          auth: string
+          created_at: string | null
+          device_type: string | null
+          endpoint: string
+          id: string
+          is_active: boolean | null
+          last_used_at: string | null
+          p256dh: string
+          user_agent: string | null
+          user_id: string | null
+        }
+        Insert: {
+          auth: string
+          created_at?: string | null
+          device_type?: string | null
+          endpoint: string
+          id?: string
+          is_active?: boolean | null
+          last_used_at?: string | null
+          p256dh: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          auth?: string
+          created_at?: string | null
+          device_type?: string | null
+          endpoint?: string
+          id?: string
+          is_active?: boolean | null
+          last_used_at?: string | null
+          p256dh?: string
+          user_agent?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "push_subscriptions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace_notifications: {
         Row: {
           action_url: string | null
@@ -11799,6 +11846,20 @@ export type Database = {
           p_quote_id: string
         }
         Returns: string
+      }
+      pa_budget_reconcile: {
+        Args: { p_ano: number; p_mes: number; p_pa_id: string }
+        Returns: {
+          comprometido_agregado: number
+          comprometido_livro: number
+          consumido_agregado: number
+          consumido_livro: number
+          divergente: boolean
+          pa_budget_id: string
+          planejado: number
+          reservado_agregado: number
+          reservado_livro: number
+        }[]
       }
       apply_local_quote_approval_response: {
         Args: {
