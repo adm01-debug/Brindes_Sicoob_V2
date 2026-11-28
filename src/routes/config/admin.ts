@@ -82,4 +82,8 @@ export const adminRoutes = [
     path: '/admin/kit-templates',
     component: lazyWithRetry(() => import('@/pages/admin/KitTemplatesAdminPage')),
   }),
+  defineRoute({
+    path: '/admin/usuarios/promover',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminPromoverUsuarioPage')),
+  }),
 ] as const;
