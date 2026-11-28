@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)",
+   "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)",
    "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)",
    "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)",
-   "fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)",
-   "fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)",
-   "feat: expoe a trilha bruta de admin_config_audit na tela de usuarios (#490)"
+   "fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

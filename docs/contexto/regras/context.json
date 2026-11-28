@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "534160dae0146446ccb18278df24f1e8dd4b2565",
+  "sha": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 16:15 UTC",
+  "generated_at": "2026-11-28 17:13 UTC",
   "files_total": 5401,
   "code_files": 3959,
   "code_lines": 587508
@@ -265666,10 +265666,28 @@
   }
  },
  "git": {
-  "sha": "534160dae0146446ccb18278df24f1e8dd4b2565",
+  "sha": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e71713a",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)",
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "sha": "16ab2ac",
+    "date": "2026-11-28",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)",
+    "files": [
+     ".github/workflows/dependency-review.yml"
+    ]
+   },
    {
     "sha": "534160d",
     "date": "2026-11-28",
@@ -266092,27 +266110,6 @@
      "tests/components/sicoob/ApprovalPolicyTab.test.tsx",
      "tests/services/sicoob/approvalPolicyService.test.ts"
     ]
-   },
-   {
-    "sha": "ce42c9f",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: restaura initplan na politica de push_subscriptions (drift que travava o lote) (#443)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261125133000_harden_push_subscriptions_initplan.sql",
-     "tests/scenarios/push-subscriptions-initplan.scenario.mjs"
-    ]
-   },
-   {
-    "sha": "d036bf1",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: envolve auth.*() das policies de public em subconsulta (destrava a guarda c44) (#455)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261125230000_wrap_auth_calls_in_public_policies.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -266126,11 +266123,15 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    4
    ],
    [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
     4
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -266174,10 +266175,6 @@
    ],
    [
     ".impeccable/hook.cache.json",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [

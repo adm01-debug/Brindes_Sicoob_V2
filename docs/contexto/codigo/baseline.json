@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "534160dae0146446ccb18278df24f1e8dd4b2565",
+  "commit": "e71713a3ca09db410df7a022ce06959a7cbe7a5c",
   "branch": "main",
-  "data_commit": "2026-11-28T13:06:08-03:00",
+  "data_commit": "2026-11-28T13:53:36-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e71713a",
+    "data": "2026-11-28",
+    "assunto": "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)"
+   },
+   {
+    "sha": "16ab2ac",
+    "data": "2026-11-28",
+    "assunto": "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)"
+   },
    {
     "sha": "534160d",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "269e7af",
     "data": "2026-11-26",
     "assunto": "feat: telas de verbas e alertas para o gestor da Singular (SIC-017) (#468)"
-   },
-   {
-    "sha": "3dbc153",
-    "data": "2026-11-26",
-    "assunto": "fix: link do aviso de alcada abre a fila de aprovacoes (#467)"
-   },
-   {
-    "sha": "b5b924a",
-    "data": "2026-11-26",
-    "assunto": "fix: escopo gerencial usa o papel real e o vinculo de PA (SIC-011) (#465)"
    }
   ],
-  "arquivos_mudados_7d": 358,
+  "arquivos_mudados_7d": 359,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -218,16 +218,12 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 12
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -236,6 +232,10 @@
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "src/hooks/useQuoteBuilderState.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 261
+    "commits": 262
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 15
    },
    {
     "autor": "github-actions[bot]",
