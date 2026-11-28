@@ -11150,6 +11150,7 @@
   "src/pages/admin/AdminSegurancaPage.tsx": [
    "src/components/admin/AccessSecurityManager.tsx",
    "src/components/admin/security/SecureUploadManager.tsx",
+   "src/components/admin/security/keys/McpKeysList.tsx",
    "src/components/security/SecurityDashboard.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/tabs.tsx"

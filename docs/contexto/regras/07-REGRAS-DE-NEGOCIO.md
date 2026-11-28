@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef4dd60ca6` · branch `main` · 2026-11-28 22:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bd2d0f9c0d` · branch `main` · 2026-11-28 22:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5798,7 +5798,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7675 testes em 790 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7676 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6000,6 +6000,7 @@ _nenhum item encontrado_
 | `tests/services/sicoob/cooperativaBudgetService.test.ts` | 11 | saveCeiling · atualiza a competência existente sem tentar inserir · insere quando a competência ainda não tem teto · refaz o update quando outra sessão cria a linha antes do insert … |
 | `e2e/editor-permissions.spec.ts` | 10 | Gestor de Compras — permissões e navegação · acessa catálogo, orçamentos e painéis próprios da Singular · carrega os módulos de governança e gestão de compras · bloqueia painéis administrativos reservados ao supervisor … |
 | `tests/a11y/onda5-a11y.test.tsx` | 10 | Onda 5 — auditoria automatizada axe-core (WCAG 2.1 AA) · MagicUpVariationComparator · não viola regras WCAG com 3 variações (button-name, aria-*, nested-interactive) · não viola WCAG quando uma variação está ativa e outra é vencedora (aria-pressed/aria-current) … |
+| `tests/admin/admin-route-contract.test.ts` | 10 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/AdminConexoesAccess.test.tsx` | 10 | Acesso a /admin/conexoes · redireciona para /login quando não há sessão · exibe bloqueio técnico para vendedor · exibe bloqueio técnico para supervisor … |
 | `tests/components/supplier-trust-badges.test.tsx` | 10 | DynamicTrustBadges com dado do catálogo · mostra o prazo real quando o produto tem lead time · não mostra selo nenhum quando o catálogo não tem prazo · não inventa fornecedor verificado nem avaliação … |
 | `tests/components/admin/SecretField.a11y.test.tsx` | 10 | SecretField — banner de sufixo inválido (a11y) · expõe role= · é programaticamente focável (tabIndex=-1) para que screen readers/ações possam direcionar foco · expõe estilo de foco visível (focus-visible:ring-2 + ring-destructive) para conformidade com WCAG 2.4.7 … |
@@ -6030,7 +6031,6 @@ _nenhum item encontrado_
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
-| `tests/admin/admin-route-contract.test.ts` | 9 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |

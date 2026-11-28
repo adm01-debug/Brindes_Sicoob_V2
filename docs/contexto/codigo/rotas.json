@@ -2234,8 +2234,10 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCanGrantMcpFull",
     "useContext",
     "useCountryForm",
+    "useDevChallenge",
     "useDeviceDetection",
     "useEffect",
     "useEnrollmentClose",
@@ -2245,6 +2247,7 @@
     "useGeoToggle",
     "useIpActions",
     "useIpForm",
+    "useMcpKeys",
     "useMemo",
     "useMfaDisable",
     "useMfaEnrollment",
@@ -2257,6 +2260,7 @@
     "useSecurityData",
     "useStartEnrollment",
     "useState",
+    "useStepUpAuth",
     "useToast",
     "useUserProfile",
     "useUserRoles",
@@ -2269,11 +2273,15 @@
     "useAllowedIPs",
     "useAuth",
     "useAuthAAL",
+    "useCanGrantMcpFull",
+    "useDevChallenge",
     "useDeviceDetection",
     "useGeoBlocking",
+    "useMcpKeys",
     "useNotifications",
     "usePushNotifications",
     "useSecurityData",
+    "useStepUpAuth",
     "useToast",
     "useUserProfile",
     "useUserRoles",
@@ -2283,10 +2291,12 @@
    "tabelas": [
     "access_blocked_log",
     "access_security_settings",
+    "admin_audit_log",
     "city_whitelist",
     "file_scan_logs",
     "ip_whitelist",
     "login_attempts",
+    "mcp_api_keys",
     "notifications",
     "profiles",
     "push_subscriptions",
@@ -2296,6 +2306,7 @@
     "workspace_notifications"
    ],
    "rpcs": [
+    "can_grant_mcp_full",
     "get_sicoob_access_state"
    ],
    "edges": [
@@ -2303,6 +2314,8 @@
     "detect-new-device",
     "external-db-bridge",
     "log-login-attempt",
+    "mcp-keys-revoke",
+    "mcp-keys-update",
     "secure-upload"
    ],
    "canais_realtime": [
@@ -2316,7 +2329,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,

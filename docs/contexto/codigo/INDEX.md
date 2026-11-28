@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef4dd60ca6e64cc37f1806927b5988bdc6ce2e2b` (2026-11-28T19:09:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd2d0f9c0da97e35082f06cc34e64d77b56df48f` (2026-11-28T19:40:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5393 |
 | arquivos_codigo | 3264 |
-| linhas_codigo | 520120 |
+| linhas_codigo | 520142 |
 | rotas | 150 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -486,27 +486,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37669 nós · 62821 arestas · 2800 comunidades · grafo do commit `ef4dd60c`
-- comunidades maiores: ref_components (777), ref_integrations (477), ref_lib (336), react (292), lucide-react (289), ref_node_fs (239), react-router-dom (225), getCorsHeaders (215), framer-motion (208), ref_npm_supabase (183), date-fns (149), external-db-bridge/index.ts (148)
+- 37670 nós · 62823 arestas · 2802 comunidades · grafo do commit `bd2d0f9c`
+- comunidades maiores: ref_components (537), ref_lib (391), @testing-library/react (389), ref_hooks (241), ref_node_fs (238), react-router-dom (230), react (229), getCorsHeaders (210), ref_pages (178), ref_node_assert (161), ai-usage.ts (158), external-db-bridge/index.ts (148)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (28)
-- PENDENCIAS.md (20)
-- RELATORIO_CI.md (19)
+- PENDENCIAS.md (19)
 - package.json (19)
+- RELATORIO_CI.md (18)
 - package-lock.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
 - .github/workflows/ci.yml (12)
 - scripts/automation.config.json (12)
 - .github/workflows/deploy-sicoob-functions.yml (9)
 - src/integrations/supabase/types.ts (9)
+- tests/admin/admin-route-contract.test.ts (9)
 - .github/workflows/codeql.yml (8)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
 - scripts/ci/verify-supabase-functions-published.mjs (8)
-- src/hooks/useQuoteBuilderState.ts (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `bd2d0f9` feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)
 - 2026-11-28 `ef4dd60` feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)
 - 2026-11-28 `ab8d28a` feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)
 - 2026-11-28 `ccb8551` chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `534160d` chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)
 - 2026-11-28 `5a891ad` fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)
 - 2026-11-27 `1fea5d7` fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)
-- 2026-11-27 `c89d884` fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

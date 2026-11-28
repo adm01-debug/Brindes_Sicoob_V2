@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef4dd60ca6e64cc37f1806927b5988bdc6ce2e2b",
+  "commit": "bd2d0f9c0da97e35082f06cc34e64d77b56df48f",
   "branch": "main",
-  "data_commit": "2026-11-28T19:09:09-03:00",
+  "data_commit": "2026-11-28T19:40:41-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd2d0f9",
+    "data": "2026-11-28",
+    "assunto": "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)"
+   },
    {
     "sha": "ef4dd60",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "00689b5",
     "data": "2026-11-27",
     "assunto": "fix: relatorio agendado que nunca pode ser entregue sai da fila (#479)"
-   },
-   {
-    "sha": "7f57d03",
-    "data": "2026-11-27",
-    "assunto": "infra: corrige as policies de escopo gerencial no banco (SIC-011) (#466)"
    }
   ],
-  "arquivos_mudados_7d": 365,
+  "arquivos_mudados_7d": 366,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -203,15 +203,15 @@
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 20
-   },
-   {
-    "arquivo": "RELATORIO_CI.md",
     "mudancas": 19
    },
    {
     "arquivo": "package.json",
     "mudancas": 19
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 18
    },
    {
     "arquivo": "package-lock.json",
@@ -238,6 +238,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "tests/admin/admin-route-contract.test.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/codeql.yml",
     "mudancas": 8
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 8
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 271
+    "commits": 272
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5393,
   "arquivos_codigo": 3264,
-  "linhas_codigo": 520120,
+  "linhas_codigo": 520142,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52210
+   "linhas": 52225
   },
   "src/routes": {
    "arquivos": 9,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2468
+   "linhas": 2475
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

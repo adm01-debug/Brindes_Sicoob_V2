@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)",
    "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)",
    "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)",
    "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)",
-   "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
-   "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)"
+   "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

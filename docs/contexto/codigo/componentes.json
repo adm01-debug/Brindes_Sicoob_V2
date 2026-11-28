@@ -3292,7 +3292,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -16495,7 +16495,7 @@
     "AdminSegurancaPage"
    ],
    "export_default": "AdminSegurancaPage",
-   "linhas": 57,
+   "linhas": 72,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
