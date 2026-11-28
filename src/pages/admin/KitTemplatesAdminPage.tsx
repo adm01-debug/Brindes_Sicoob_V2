@@ -3,12 +3,13 @@
  */
 import { useMemo, useState, type ComponentType } from 'react';
 import * as Lucide from 'lucide-react';
-import { Plus, Pencil, Trash2, EyeOff, Eye, Loader2, Sparkles } from 'lucide-react';
+import { Plus, Pencil, Trash2, EyeOff, Eye, Loader2, Sparkles, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
+import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import {
@@ -96,9 +97,16 @@ export default function KitTemplatesAdminPage() {
             Crie e mantenha o banco de kits sugeridos disponíveis para todos os vendedores.
           </p>
         </div>
-        <Button onClick={openCreate} className="gap-2">
-          <Plus className="h-4 w-4" /> Novo template
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" asChild className="gap-2">
+            <Link to="/admin/kit-templates/metricas">
+              <BarChart3 className="h-4 w-4" /> Métricas
+            </Link>
+          </Button>
+          <Button onClick={openCreate} className="gap-2">
+            <Plus className="h-4 w-4" /> Novo template
+          </Button>
+        </div>
       </div>
 
       <Input

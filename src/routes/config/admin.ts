@@ -87,7 +87,12 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminPromoverUsuarioPage')),
   }),
   defineRoute({
+<<<<<<< HEAD
     path: '/admin/auditoria',
     component: lazyWithRetry(() => import('@/pages/admin/AdminAuditPage')),
+=======
+    path: '/admin/kit-templates/metricas',
+    component: lazyWithRetry(() => import('@/pages/admin/KitTemplatesMetricsPage')),
+>>>>>>> 28aef2ba0 (fix: rota e link para as metricas de templates de kit (ADM-16))
   }),
 ] as const;
