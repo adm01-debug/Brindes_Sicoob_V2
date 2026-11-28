@@ -9455,7 +9455,7 @@
    "hooks_exportados": [
     "useOptimizationQueue"
    ],
-   "linhas": 271,
+   "linhas": 275,
    "dominio": "pages/admin",
    "tabelas": [
     "optimization_queue"

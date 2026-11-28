@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3609d3908ef6adc39f018961a09c0234f0f2369f",
+  "commit": "4d748361cd0441c318a23b3c0952dbaddaf2caa0",
   "branch": "main",
-  "data_commit": "2026-11-28T19:58:51-03:00",
+  "data_commit": "2026-11-28T20:43:01-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d74836",
+    "data": "2026-11-28",
+    "assunto": "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)"
+   },
+   {
+    "sha": "ff1a4de",
+    "data": "2026-11-28",
+    "assunto": "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)"
+   },
    {
     "sha": "3609d39",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "d4ee2a4",
     "data": "2026-11-27",
     "assunto": "feat: detalhar lançamentos que compõem o saldo de verba do PA (#483)"
-   },
-   {
-    "sha": "81c7ae3",
-    "data": "2026-11-27",
-    "assunto": "feat: expõe a integridade do banco na tela de Segurança e Acesso (#482)"
-   },
-   {
-    "sha": "c5128f4",
-    "data": "2026-11-27",
-    "assunto": "fix: devolve a main ao verde no gate de complexidade do ESLint (#481)"
    }
   ],
-  "arquivos_mudados_7d": 366,
+  "arquivos_mudados_7d": 369,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "RELATORIO_CI.md",
-    "mudancas": 18
+    "mudancas": 16
    },
    {
     "arquivo": "package-lock.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 275
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5393,
-  "arquivos_codigo": 3264,
-  "linhas_codigo": 520173,
+  "arquivos_total": 5395,
+  "arquivos_codigo": 3265,
+  "linhas_codigo": 520211,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 984,
+  "testes": 985,
   "workflows": 17,
   "scripts": 121,
-  "docs_md": 975
+  "docs_md": 976
  },
  "por_pasta": {
   "docs/execucao": {
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52225
+   "linhas": 52229
   },
   "src/routes": {
    "arquivos": 9,
@@ -871,8 +871,8 @@
    "linhas": 123
   },
   "tests/admin": {
-   "arquivos": 13,
-   "linhas": 2475
+   "arquivos": 14,
+   "linhas": 2509
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

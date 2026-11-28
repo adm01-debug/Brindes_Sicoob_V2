@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3609d3908ef6adc39f018961a09c0234f0f2369f",
+  "sha": "4d748361cd0441c318a23b3c0952dbaddaf2caa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 23:10 UTC",
-  "files_total": 5396,
-  "code_files": 3954,
-  "code_lines": 586875
+  "generated_at": "2026-11-28 23:52 UTC",
+  "files_total": 5398,
+  "code_files": 3955,
+  "code_lines": 586913
  },
  "version": "1.3.2",
- "facts_hash": "672b539eeab91891",
+ "facts_hash": "16e1f0c0d803a5a3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1531,
+   ".ts": 1532,
    ".tsx": 1503,
    ".sql": 708,
    ".mjs": 146,
@@ -67180,7 +67180,7 @@
   {
    "module": "src/pages",
    "files": 197,
-   "lines": 52225,
+   "lines": 52229,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68186,8 +68186,8 @@
   },
   {
    "module": "tests",
-   "files": 750,
-   "lines": 100726,
+   "files": 751,
+   "lines": 100760,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68292,6 +68292,7 @@
     "tests/admin/admin-ref-warning-guard.test.tsx",
     "tests/admin/admin-route-contract.test.ts",
     "tests/admin/aschild-nesting-checker.test.ts",
+    "tests/admin/optimization-queue-no-fake-done.test.ts",
     "tests/admin/react-warning-guard-sanity.test.ts",
     "tests/admin/reduced-app-navigation.test.tsx",
     "tests/admin/route-error-element-checker.test.ts",
@@ -68350,8 +68351,7 @@
     "tests/components/ProtectedRoute.test.tsx",
     "tests/components/QuoteApprovalCard.test.tsx",
     "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
-    "tests/components/QuoteBuilderSummaryColumn.readOnly.test.tsx",
-    "tests/components/QuoteBuilderSummaryColumn.staleFilter.test.tsx"
+    "tests/components/QuoteBuilderSummaryColumn.readOnly.test.tsx"
    ]
   }
  ],
@@ -119962,6 +119962,26 @@
    {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
     "name": "não detecta aninhamento <Trigger asChild><Trigger asChild> sem wrapper"
+   },
+   {
+    "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
+    "name": "fila de otimizacao nao finge execucao (ADM-29)"
+   },
+   {
+    "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
+    "name": "nunca fecha um item como done"
+   },
+   {
+    "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
+    "name": "nao inventa executed_at no resultado"
+   },
+   {
+    "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
+    "name": "fecha o item como skipped com motivo explicito"
+   },
+   {
+    "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
+    "name": "nao existe executor de otimizacao no projeto"
    },
    {
     "file": "tests/admin/react-warning-guard-sanity.test.ts",
@@ -231238,7 +231258,7 @@
   },
   "src/pages/admin/telemetry/useOptimizationQueue.ts": {
    "path": "src/pages/admin/telemetry/useOptimizationQueue.ts",
-   "lines": 271,
+   "lines": 275,
    "exports": [
     "function isBridgeColdStartError",
     "interface OptimizationItem",
@@ -250876,6 +250896,21 @@
     "não detecta aninhamento <Trigger asChild><Trigger asChild> sem wrapper"
    ]
   },
+  "tests/admin/optimization-queue-no-fake-done.test.ts": {
+   "path": "tests/admin/optimization-queue-no-fake-done.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "rule_comments": [
+    "Se um dia existir, este teste deve ser trocado pelo teste do executor real."
+   ],
+   "tests": [
+    "fila de otimizacao nao finge execucao (ADM-29)",
+    "nunca fecha um item como done",
+    "nao inventa executed_at no resultado",
+    "fecha o item como skipped com motivo explicito",
+    "nao existe executor de otimizacao no projeto"
+   ]
+  },
   "tests/admin/react-warning-guard-sanity.test.ts": {
    "path": "tests/admin/react-warning-guard-sanity.test.ts",
    "lines": 58,
@@ -265653,10 +265688,29 @@
   }
  },
  "git": {
-  "sha": "3609d3908ef6adc39f018961a09c0234f0f2369f",
+  "sha": "4d748361cd0441c318a23b3c0952dbaddaf2caa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4d74836",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)",
+    "files": [
+     "src/pages/admin/telemetry/useOptimizationQueue.ts",
+     "tests/admin/optimization-queue-no-fake-done.test.ts"
+    ]
+   },
+   {
+    "sha": "ff1a4de",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)",
+    "files": [
+     "docs/audits/AUDITORIA_10_10_2026-11-28.md"
+    ]
+   },
    {
     "sha": "3609d39",
     "date": "2026-11-28",
@@ -265987,82 +266041,6 @@
      "tests/lib/sicoob/sla-cycle.test.ts",
      "tests/services/sicoobOrderService.test.ts"
     ]
-   },
-   {
-    "sha": "1883301",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: teto da cooperativa passa a valer no banco e ganha tela (DB-19) (#473)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/sicoob-ci.yml",
-     ".impeccable/hook.cache.json",
-     "docs/execucao/evidencias/cadastro-centrais.json",
-     "docs/execucao/evidencias/verba-atomica.json",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/automation.config.json",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/postgres_ready.py",
-     "scripts/qa/simular-cadastro-centrais.py",
-     "scripts/qa/simular-escopo-gerencial-sicoob.py",
-     "scripts/qa/simular-sla-pedido-sicoob.py",
-     "scripts/qa/simular-verba-atomica.py",
-     "scripts/qa/simular-verba-e-sla-sicoob.py",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/components/sicoob/BudgetAuditCard.tsx",
-     "src/components/sicoob/CooperativaCeilingCard.tsx",
-     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminCentraisPage.tsx",
-     "src/pages/admin/AdminVerbasPage.tsx",
-     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
-     "src/pages/admin/sicoob/tabs/PAsTab.tsx",
-     "src/pages/sicoob/GestorApprovalsPage.tsx",
-     "src/pages/sicoob/GestorAuditPage.tsx",
-     "src/pages/sicoob/GestorBudgetsPage.tsx",
-     "src/pages/sicoob/PADashboardPage.tsx",
-     "src/pages/sicoob/PAWalletPage.tsx",
-     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-     "src/pages/sicoob/orders/OrdersPage.tsx",
-     "src/routes/config/admin.ts",
-     "src/services/sicoob/approvalService.ts",
-     "src/services/sicoob/budgetService.ts",
-     "src/services/sicoob/cooperativaBudgetService.ts",
-     "src/services/sicoob/orderService.ts",
-     "src/types/sicoob/orders.ts",
-     "supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql",
-     "supabase/migrations/20261126121000_limit_increase_decision.sql",
-     "supabase/migrations/20261126130000_fix_sicoob_budget_audit_consuming_statuses.sql",
-     "supabase/migrations/20261126140000_grant_admin_write_sicoob_centrais.sql",
-     "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
-     "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
-     "tests/components/admin/AdminCentraisPage.test.tsx",
-     "tests/components/sicoob/BudgetAuditCard.test.tsx",
-     "tests/components/sicoob/CooperativaCeilingCard.test.tsx",
-     "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
-     "tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql",
-     "tests/scenarios/sql/sicoob-order-sla-fixture.sql",
-     "tests/scenarios/sql/verba-atomica-fixture.sql",
-     "tests/services/sicoob/cooperativaBudgetService.test.ts",
-     "tests/services/sicoobApprovalService.test.ts",
-     "tests/services/sicoobOrderService.test.ts",
-     "tests/sicoob/rbac-routes-integrity.test.ts"
-    ]
-   },
-   {
-    "sha": "870bfb1",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs: fecha a terceira rodada da re-auditoria (52 PRs fora do ledger, 13 merges colapsados, sonda de produção) (#476)",
-    "files": [
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/reauditoria.md"
-    ]
    }
   ],
   "hot_files": [
@@ -266072,30 +266050,18 @@
    ],
    [
     "src/routes/config/admin.ts",
-    6
+    5
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    3
    ],
    [
     "src/lib/rbac/route-matrix.ts",
-    3
+    2
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
-    3
-   ],
-   [
-    "tests/sicoob/rbac-routes-integrity.test.ts",
     2
    ],
    [
@@ -266115,36 +266081,48 @@
     2
    ],
    [
-    "src/components/sicoob/BudgetAuditCard.tsx",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
-    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+    "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
     2
    ],
    [
-    ".impeccable/hook.cache.json",
-    2
+    "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    1
    ],
    [
-    "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    2
+    "tests/admin/optimization-queue-no-fake-done.test.ts",
+    1
    ],
    [
-    "scripts/qa/simular-escopo-gerencial-sicoob.py",
-    2
+    "docs/audits/AUDITORIA_10_10_2026-11-28.md",
+    1
    ],
    [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
-    2
+    "tests/sicoob/rbac-routes-integrity.test.ts",
+    1
    ],
    [
-    "src/services/sicoob/orderService.ts",
-    2
+    "src/pages/admin/AdminSegurancaPage.tsx",
+    1
    ],
    [
-    "tests/services/sicoobOrderService.test.ts",
-    2
+    "src/pages/QuotesListPage.tsx",
+    1
+   ],
+   [
+    "src/routes/config/quotes.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminAuditPage.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/qa/PreflightPage.tsx",
+    1
    ]
   ]
  }
