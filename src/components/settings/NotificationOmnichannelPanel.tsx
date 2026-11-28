@@ -13,11 +13,30 @@ type ScheduledItem = NonNullable<OmnichannelData["scheduled"]>[number];
 type DigestItem = NonNullable<OmnichannelData["digests"]>[number];
 type LogItem = NonNullable<OmnichannelData["logs"]>[number];
 
-function SummaryCards({ scheduled, digests }: Pick<OmnichannelData, "scheduled" | "digests">) {
+/**
+ * Taxa de sucesso real a partir dos logs carregados.
+ * Antes era o literal "99.4%", que virava saude inventada para a diretoria (ADM-28).
+ */
+function successRate(logs: LogItem[]): { value: string; description: string } {
+  const enviados = logs.filter((item) => item.status === "sent" || item.status === "delivered");
+  const falhas = logs.filter((item) => item.status === "failed");
+  const total = enviados.length + falhas.length;
+  if (total === 0) {
+    return { value: "Sem dados", description: "Nenhum envio registrado" };
+  }
+  const pct = (enviados.length / total) * 100;
+  return {
+    value: `${pct.toFixed(1)}%`,
+    description: `${enviados.length} de ${total} envios`,
+  };
+}
+
+function SummaryCards({ scheduled, digests, logs }: Pick<OmnichannelData, "scheduled" | "digests" | "logs">) {
+  const taxa = successRate(logs ?? []);
   const cards = [
-    { title: "Agendadas", value: scheduled?.filter((item) => item.status === "scheduled").length || 0, description: "Próximos disparos inteligentes" },
+    { title: "Agendadas", value: scheduled?.filter((item) => item.status === "scheduled").length || 0, description: "Pr?ximos disparos inteligentes" },
     { title: "Digests Ativos", value: digests?.filter((item) => item.status === "pending").length || 0, description: "Resumos sendo agrupados" },
-    { title: "Taxa de Sucesso", value: "99.4%", description: "Últimas 24 horas" },
+    { title: "Taxa de Sucesso", value: taxa.value, description: taxa.description },
   ];
   return <div className="grid grid-cols-1 md:grid-cols-3 gap-4">{cards.map((card) => <Card key={card.title}><CardHeader className="pb-2"><CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{card.title}</CardTitle></CardHeader><CardContent><div className="text-2xl font-bold">{card.value}</div><p className="text-xs text-muted-foreground mt-1">{card.description}</p></CardContent></Card>)}</div>;
 }
@@ -75,7 +94,7 @@ export function NotificationOmnichannelPanel() {
 
   return (
     <div className="space-y-6">
-      <SummaryCards scheduled={scheduled} digests={digests} />
+      <SummaryCards scheduled={scheduled} digests={digests} logs={logs} />
 
       <Tabs defaultValue="scheduled" className="w-full">
         <TabsList className="grid w-full max-w-md grid-cols-3">
