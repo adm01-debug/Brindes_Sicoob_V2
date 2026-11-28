@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1fea5d734235691f06bf95ed6c6e913bb6d698ee",
+  "sha": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-27 23:32 UTC",
-  "files_total": 5398,
-  "code_files": 3956,
-  "code_lines": 587164
+  "generated_at": "2026-11-28 15:41 UTC",
+  "files_total": 5401,
+  "code_files": 3959,
+  "code_lines": 587508
  },
  "version": "1.3.2",
- "facts_hash": "dcb2f0aa2151307c",
+ "facts_hash": "13c00335b79ebd7e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -357,7 +357,7 @@
   "languages": {
    ".ts": 1529,
    ".tsx": 1510,
-   ".sql": 705,
+   ".sql": 708,
    ".mjs": 146,
    ".py": 73,
    ".cjs": 7,
@@ -21733,7 +21733,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260922225500_monitor_sicoob_approval_worker.sql",
-    "comment": "",
+    "comment": "Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega.",
     "origin": "migration"
    },
    "sicoob_document_registry": {
@@ -48935,6 +48935,9 @@
    "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
    "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
    "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql",
+   "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+   "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+   "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
    "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
@@ -56809,7 +56812,8 @@
    "column:search_analytics.filters_used": "Campo legado mantido temporariamente; seu JSON é copiado para search_context quando o campo canônico não é enviado.",
    "table:webhook_retry_claims": "Reserva durável de tentativas antes do enqueue assíncrono; não representa uma entrega nem participa das métricas de sucesso/falha.",
    "table:private.quote_price_attestations": "Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo.",
-   "table:_backup_custom_kits_pinned_20261118": "Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem."
+   "table:_backup_custom_kits_pinned_20261118": "Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem.",
+   "table:sicoob_approval_worker_dispatches": "Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -61293,6 +61297,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "sicoob_approval_deliveries",
+     "sicoob_approval_worker_dispatches",
      "user_roles"
     ],
     "env": [],
@@ -66155,7 +66160,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42080,
+   "lines": 42111,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66193,7 +66198,7 @@
     "colors-map.mjs: FAMILIES, hasHardcodedColor, mapClass, convertColors",
     "steps.mjs: STEPS",
     "verify-supabase-functions-published.mjs: requiredFunctions, verifyPublishedFunctions",
-    "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, validateLedger, buildManagementApiBatch, sanitizeContractChain, renderContractGuard",
+    "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, approvalWorkerMonitorBody, validateLedger, buildManagementApiBatch, sanitizeContractChain",
     "audit-core-rls.mjs: isUnrestrictedPermissivePolicy",
     "check-live-api-inventory.mjs: hasBlockingDifferences, compareInventorySnapshots",
     "check-migration-ledger-drift.mjs: normalizedSql, collectLocalMigrations, compareLedger, formatLedgerError, comparePendingBaseline",
@@ -67175,7 +67180,7 @@
   {
    "module": "src/pages",
    "files": 199,
-   "lines": 52546,
+   "lines": 52636,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67826,7 +67831,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 37625,
+   "lines": 37634,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67912,6 +67917,7 @@
     "sensitive_access_logs",
     "sicoob_approval_deliveries",
     "sicoob_approval_requests",
+    "sicoob_approval_worker_dispatches",
     "sicoob_centrais",
     "sicoob_document_registry",
     "sicoob_order_invoices",
@@ -68077,8 +68083,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 640,
-   "lines": 58492,
+   "files": 643,
+   "lines": 58679,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68183,7 +68189,7 @@
   {
    "module": "tests",
    "files": 750,
-   "lines": 100673,
+   "lines": 100700,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70381,6 +70387,11 @@
      "supabase/functions/sicoob-seed-qa/index.ts"
     ]
    },
+   "sicoob_approval_worker_dispatches": {
+    "select": [
+     "supabase/functions/sicoob-approval-reconciliation/index.ts"
+    ]
+   },
    "sicoob_budget_audit": {
     "select": [
      "src/services/sicoob/budgetService.ts"
@@ -71888,6 +71899,15 @@
     "status",
     "threshold_at_request",
     "updated_at"
+   ],
+   "sicoob_approval_worker_dispatches": [
+    "completed_at",
+    "error_message",
+    "id",
+    "request_id",
+    "requested_at",
+    "state",
+    "status_code"
    ],
    "sicoob_budget_audit": [
     "ano",
@@ -74419,7 +74439,6 @@
    "seller_achievements",
    "seller_gamification",
    "sicoob_approval_delivery_archive",
-   "sicoob_approval_worker_dispatches",
    "sicoob_delivery_allocations",
    "sicoob_delivery_destinations",
    "sicoob_delivery_receipt_events",
@@ -76910,6 +76929,10 @@
    {
     "file": "scripts/db/apply-sicoob-migrations.mjs",
     "msg": "Nome divergente no ledger para ${target.version}: ${row.name}."
+   },
+   {
+    "file": "scripts/db/apply-sicoob-migrations.mjs",
+    "msg": "Patch ${marker} não aplicável ao corpo do monitor."
    },
    {
     "file": "scripts/db/apply-sicoob-migrations.mjs",
@@ -106357,6 +106380,12 @@
    {
     "file": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
     "field": "state",
+    "value": "queued",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
+    "field": "state",
     "value": "failed",
     "kind": "compara"
    },
@@ -106364,6 +106393,18 @@
     "file": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
     "field": "state",
     "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
+    "field": "state",
+    "value": "succeeded",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
+    "field": "state",
+    "value": "queued",
     "kind": "compara"
    },
    {
@@ -115277,6 +115318,26 @@
    {
     "file": "supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql",
     "line": "SET sla_deadline = created_at + interval '48 hours',"
+   },
+   {
+    "file": "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+    "line": "OR (state='timed_out' AND completed_at > clock_timestamp()-interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+    "line": "AND r.created <= c.requested_at + interval '2 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+    "line": "AND r.created >= d.requested_at - interval '5 seconds'$new_response$;"
+   },
+   {
+    "file": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+    "line": "WHERE r.created >= c.requested_at - interval '5 seconds'"
+   },
+   {
+    "file": "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
+    "line": "WHERE end_time < now() - interval '7 days';"
    },
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
@@ -141871,6 +141932,22 @@
     "name": "detecta %s"
    },
    {
+    "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
+    "name": "backfill de timeouts do worker de aprovações"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
+    "name": "descarta candidatos que tenham um disparo mais novo com o mesmo request_id"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
+    "name": "só recupera disparos em timeout que tenham resposta"
+   },
+   {
+    "file": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
+    "name": "aplica a janela de -5s na correlação da resposta"
+   },
+   {
     "file": "tests/scripts/audit-scripts.test.ts",
     "name": "inventário de evidências de auditoria"
    },
@@ -165708,6 +165785,10 @@
     "limit": "100"
    },
    {
+    "file": "supabase/functions/sicoob-approval-reconciliation/index.ts",
+    "limit": "50"
+   },
+   {
     "file": "supabase/functions/system-healthcheck/index.ts",
     "limit": "1"
    },
@@ -168428,9 +168509,16 @@
       "escreve:src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
       "filtra:supabase/functions/sicoob-approval-reconciliation/index.ts"
      ],
+     "queued": [
+      "compara:src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
+      "escreve:src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx"
+     ],
      "failed": [
       "compara:src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
       "escreve:tests/scenarios/notificacoes-aprovacao.mjs"
+     ],
+     "succeeded": [
+      "compara:src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx"
      ],
      "not_attempted": [
       "compara:supabase/functions/sicoob-document-ingest/registration-state.ts"
@@ -184188,7 +184276,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "279/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "278/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -188625,10 +188713,11 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1839,
+   "lines": 1870,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
+    "function approvalWorkerMonitorBody",
     "function validateLedger",
     "function buildManagementApiBatch",
     "function sanitizeContractChain",
@@ -188659,6 +188748,7 @@
     "No GitHub Actions, migrations só podem ser aplicadas a partir de refs/heads/main.",
     "Nome de migration inválido: ${filename}",
     "Nome divergente no ledger para ${target.version}: ${row.name}.",
+    "Patch ${marker} não aplicável ao corpo do monitor.",
     "Patch ${marker} não encontrado no corpo do monitor.",
     "SUPABASE_DB_URL deve apontar ao projeto ${PROJECT_REF}, banco postgres, porta 5432 e TLS verificado.",
     "SUPABASE_DB_URL não definida.",
@@ -188679,7 +188769,7 @@
     "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
     "A conexão efetiva sempre usa validação completa do certificado, mesmo se",
     "o secret legado omitir sslmode ou declarar apenas `require`.",
-    "guardar o corpo copiado e mantém a validação por igualdade total (hash).",
+    "e mantém a validação por igualdade total (hash).",
     "no banco, em vez de aceitar apenas a linha do ledger.",
     "Cada cláusula roda em subtransação própria: uma cláusula que não pode nem ser"
    ],
@@ -188697,8 +188787,8 @@
     },
     {
      "name": "apply",
-     "params": "source, marker, targetSql",
-     "body": "const oldBlock = findBlock(patch, `old_${marker}`); const newBlock = findBlock(patch, `new_${marker}`); const replaced = targetSql.replace(oldBlock, newBlock); if (replaced === targetSql) throw new Error(`Patch ${marker} não encontrado no corpo do monitor.`); return replaced;"
+     "params": "patch, source, marker",
+     "body": "const oldBlock = findBlock(patch, `old_${marker}`); const newBlock = findBlock(patch, `new_${marker}`); const replaced = source.replace(oldBlock, newBlock); if (replaced === source) throw new Error(`Patch ${marker} não encontrado no corpo do monitor.`); return replaced;"
     },
     {
      "name": "validateLedger",
@@ -230631,7 +230721,7 @@
   },
   "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx": {
    "path": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
-   "lines": 95,
+   "lines": 185,
    "exports": [
     "function SicoobApprovalReconciliationPage"
    ],
@@ -230649,12 +230739,27 @@
     },
     {
      "field": "state",
+     "value": "queued",
+     "kind": "escreve"
+    },
+    {
+     "field": "state",
      "value": "failed",
      "kind": "compara"
     },
     {
      "field": "state",
      "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "succeeded",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "queued",
      "kind": "compara"
     }
    ],
@@ -245545,10 +245650,14 @@
   },
   "supabase/functions/sicoob-approval-reconciliation/index.ts": {
    "path": "supabase/functions/sicoob-approval-reconciliation/index.ts",
-   "lines": 57,
+   "lines": 66,
    "tables": [
     {
      "table": "sicoob_approval_deliveries",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_approval_worker_dispatches",
      "op": "select"
     }
    ],
@@ -245565,6 +245674,15 @@
      "request_id",
      "state",
      "updated_at"
+    ],
+    "sicoob_approval_worker_dispatches": [
+     "completed_at",
+     "error_message",
+     "id",
+     "request_id",
+     "requested_at",
+     "state",
+     "status_code"
     ]
    },
    "rpc": [
@@ -245582,7 +245700,8 @@
     "list"
    ],
    "pagination": [
-    "100"
+    "100",
+    "50"
    ]
   },
   "supabase/functions/sicoob-artwork-register/identity.ts": {
@@ -250134,6 +250253,29 @@
   "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql": {
    "path": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql",
    "lines": 96
+  },
+  "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql": {
+   "path": "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+   "lines": 45,
+   "temporal": [
+    "OR (state='timed_out' AND completed_at > clock_timestamp()-interval '24 hours'"
+   ]
+  },
+  "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql": {
+   "path": "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+   "lines": 95,
+   "temporal": [
+    "AND r.created <= c.requested_at + interval '2 minutes'",
+    "AND r.created >= d.requested_at - interval '5 seconds'$new_response$;",
+    "WHERE r.created >= c.requested_at - interval '5 seconds'"
+   ]
+  },
+  "supabase/migrations/20261127190000_prune_cron_job_run_details.sql": {
+   "path": "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
+   "lines": 47,
+   "temporal": [
+    "WHERE end_time < now() - interval '7 days';"
+   ]
   },
   "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql": {
    "path": "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
@@ -262985,14 +263127,21 @@
   },
   "tests/scripts/apply-sicoob-migrations-scanner.test.ts": {
    "path": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
-   "lines": 42,
+   "lines": 69,
    "is_test": true,
    "rule_comments": [
     "Barra invertida dentro de uma string E'...' não deve fechá-la antes da"
    ],
+   "temporal": [
+    "expect(sql).toContain(\"r.created >= d.requested_at - interval '5 seconds'\");"
+   ],
    "tests": [
     "hasTransactionControl — scanner de controle transacional",
-    "detecta %s"
+    "detecta %s",
+    "backfill de timeouts do worker de aprovações",
+    "descarta candidatos que tenham um disparo mais novo com o mesmo request_id",
+    "só recupera disparos em timeout que tenham resposta",
+    "aplica a janela de -5s na correlação da resposta"
    ]
   },
   "tests/scripts/audit-scripts.test.ts": {
@@ -265517,10 +265666,25 @@
   }
  },
  "git": {
-  "sha": "1fea5d734235691f06bf95ed6c6e913bb6d698ee",
+  "sha": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5a891ad",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
+     "supabase/functions/sicoob-approval-reconciliation/index.ts",
+     "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
+     "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
+     "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
+     "tests/scripts/apply-sicoob-migrations-scanner.test.ts"
+    ]
+   },
    {
     "sha": "1fea5d7",
     "date": "2026-11-27",
@@ -265956,17 +266120,6 @@
      "tests/components/pricing/ProductPriceSimulator.preco-indisponivel.test.tsx",
      "tests/components/pricing/QuantityPriceCalculator.test.tsx",
      "tests/components/pricing/simulator/ProductSearch.test.tsx"
-    ]
-   },
-   {
-    "sha": "76245cc",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: revoga EXECUTE anon/PUBLIC das helpers de notificação vazadas (#456)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
-     "tests/scenarios/notification-helpers-acl.scenario.mjs"
     ]
    }
   ],

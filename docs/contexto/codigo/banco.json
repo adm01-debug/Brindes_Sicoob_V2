@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 640,
+ "migrations": 643,
  "seeds": [],
  "avisos": [
-  "47 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "49 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -2020,6 +2020,11 @@
    "agenda": "* * * * *",
    "migration": "20260503155739_dc1cd5cb-7912-499a-847e-9c792abb6777.sql",
    "chama_edge": "process-batch-export"
+  },
+  {
+   "nome": "prune-cron-job-run-details",
+   "agenda": "17 3 * * *",
+   "migration": "20261127190000_prune_cron_job_run_details.sql"
   },
   {
    "nome": "scheduled-reports-worker",
@@ -33621,10 +33626,12 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "sicoob-approval-reconciliation"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sicoob_centrais": {
    "colunas": {

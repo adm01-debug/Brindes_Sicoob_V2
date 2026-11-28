@@ -7478,11 +7478,11 @@
   {
    "arquivo": "tests/scripts/apply-sicoob-migrations-scanner.test.ts",
    "tipo": "unit",
-   "linhas": 42,
+   "linhas": 69,
    "testa": [
     "scripts/db/apply-sicoob-migrations.mjs"
    ],
-   "casos": 2
+   "casos": 5
   },
   {
    "arquivo": "tests/scripts/audit-scripts.test.ts",

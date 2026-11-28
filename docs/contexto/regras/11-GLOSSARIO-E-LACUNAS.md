@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1fea5d7342` · branch `main` · 2026-11-27 23:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a891ad889` · branch `main` · 2026-11-28 15:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -242,7 +242,7 @@
 | `sicoob_approval_delivery_archive` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `sicoob_approval_policies` | Políticas versionadas por cooperativa. A ausência de política formal usa somente a base técnica conservadora. | 10 colunas | migration |
 | `sicoob_approval_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `sicoob_approval_worker_dispatches` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `sicoob_approval_worker_dispatches` | Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega. | 7 colunas | migration |
 | `sicoob_budget_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `sicoob_centrais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_delivery_allocations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -609,7 +609,7 @@ _nenhum item encontrado_
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 279/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 278/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

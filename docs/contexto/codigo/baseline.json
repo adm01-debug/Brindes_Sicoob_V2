@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1fea5d734235691f06bf95ed6c6e913bb6d698ee",
+  "commit": "5a891ad88969cc11edd5ec3b0368d1fa3114df30",
   "branch": "main",
-  "data_commit": "2026-11-27T23:31:57Z",
+  "data_commit": "2026-11-28T12:40:25-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5a891ad",
+    "data": "2026-11-28",
+    "assunto": "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)"
+   },
    {
     "sha": "1fea5d7",
     "data": "2026-11-27",
@@ -126,14 +131,9 @@
     "sha": "5321aef",
     "data": "2026-11-26",
     "assunto": "fix: aba de vínculos passa a conceder o papel real em user_roles (SIC-010) (#464)"
-   },
-   {
-    "sha": "20deb10",
-    "data": "2026-11-26",
-    "assunto": "fix: estabiliza o gate de testes contra o log pendente no teardown do worker (#463)"
    }
   ],
-  "arquivos_mudados_7d": 355,
+  "arquivos_mudados_7d": 359,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/admin",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 259
+    "commits": 260
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5395,
+  "arquivos_total": 5398,
   "arquivos_codigo": 3269,
-  "linhas_codigo": 520649,
+  "linhas_codigo": 520806,
   "rotas": 143,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,8 +326,8 @@
   "hooks": 395,
   "edge_functions": 107,
   "tabelas": 295,
-  "migrations": 640,
-  "cron_jobs": 29,
+  "migrations": 643,
+  "cron_jobs": 30,
   "testes": 984,
   "workflows": 17,
   "scripts": 121,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3527
+   "linhas": 3558
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 199,
-   "linhas": 52546
+   "linhas": 52636
   },
   "src/routes": {
    "arquivos": 9,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37625
+   "linhas": 37634
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/scripts": {
    "arquivos": 35,
-   "linhas": 3348
+   "linhas": 3375
   },
   "tests/search": {
    "arquivos": 1,
@@ -1070,7 +1070,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1839
+   "linhas": 1870
   },
   {
    "arquivo": "supabase/functions/expert-chat/index.ts",

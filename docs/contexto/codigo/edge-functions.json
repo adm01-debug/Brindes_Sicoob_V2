@@ -3095,13 +3095,14 @@
    "nome": "sicoob-approval-reconciliation",
    "entrada": "supabase/functions/sicoob-approval-reconciliation/index.ts",
    "arquivos": 1,
-   "linhas": 57,
+   "linhas": 66,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
-    "sicoob_approval_deliveries"
+    "sicoob_approval_deliveries",
+    "sicoob_approval_worker_dispatches"
    ],
    "rpcs": [
     "monitor_sicoob_approval_worker",

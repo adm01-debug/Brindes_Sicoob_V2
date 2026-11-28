@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1fea5d7342` · branch `main` · 2026-11-27 23:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a891ad889` · branch `main` · 2026-11-28 15:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1411,7 +1411,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| … +107 linhas — lista completa em `context.json` | | | |
+| … +109 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5264,7 +5264,7 @@ _nenhum item encontrado_
 | `constructor(ttlMs: number = 5 * 60 * 1000, maxEntries: number = 1000) {` | `supabase/functions/semantic-search/index.ts` |
 | `const BRASILIA_OFFSET_MS = 3 * 60 * 60 * 1000;` | `supabase/functions/send-scheduled-reports/report-types.ts` |
 | `return new Date(reference.getTime() - days * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/send-scheduled-reports/report-types.ts` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +101 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5388,6 +5388,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/send-scheduled-reports/index.ts` |
 | 1 | `supabase/functions/send-transactional-email/index.ts` |
 | 100 | `supabase/functions/sicoob-approval-reconciliation/index.ts` |
+| 50 | `supabase/functions/sicoob-approval-reconciliation/index.ts` |
 | 1 | `supabase/functions/system-healthcheck/index.ts` |
 | 1 | `supabase/functions/validate-access/index.ts` |
 | 20 | `supabase/functions/visual-search/index.ts` |
@@ -5477,6 +5478,7 @@ _nenhum item encontrado_
 | No GitHub Actions, migrations só podem ser aplicadas a partir de refs/heads/main. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Nome de migration inválido: ${filename} | `scripts/db/apply-sicoob-migrations.mjs` |
 | Nome divergente no ledger para ${target.version}: ${row.name}. | `scripts/db/apply-sicoob-migrations.mjs` |
+| Patch ${marker} não aplicável ao corpo do monitor. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Patch ${marker} não encontrado no corpo do monitor. | `scripts/db/apply-sicoob-migrations.mjs` |
 | SUPABASE_DB_URL deve apontar ao projeto ${PROJECT_REF}, banco postgres, porta 5432 e TLS verificado. | `scripts/db/apply-sicoob-migrations.mjs` |
 | SUPABASE_DB_URL não definida. | `scripts/db/apply-sicoob-migrations.mjs` |
@@ -5695,8 +5697,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1045 linhas — lista completa em `context.json` | |
+| … +1046 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5800,7 +5801,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7664 testes em 790 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7668 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
