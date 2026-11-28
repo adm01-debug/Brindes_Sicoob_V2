@@ -87,7 +87,12 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminPromoverUsuarioPage')),
   }),
   defineRoute({
+<<<<<<< HEAD
     path: '/admin/auditoria',
     component: lazyWithRetry(() => import('@/pages/admin/AdminAuditPage')),
+=======
+    path: '/admin/business',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminBusinessDashboardPage')),
+>>>>>>> 8c4f7d043 (feat: dashboard executivo publicado e meta mensal editavel (ADM-10))
   }),
 ] as const;
