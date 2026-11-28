@@ -173,14 +173,15 @@ Regras:
   funções).
 - Deploy: `.github/workflows/deploy-sicoob-functions.yml` — **manual, nunca automático no merge**: só
   `workflow_dispatch` com `confirmar = PUBLICAR` e `github.ref == 'refs/heads/main'` (`:16`),
-  `environment: construction` (`:20`), Supabase CLI pinada `2.120.0` (`:29-31`). Publica **22 funções
-  nomeadas** (`:42-64`): `expert-chat`, `send-transactional-email`, `external-db-bridge`,
+  `environment: construction` (`:20`), Supabase CLI pinada `2.120.0` (`:29-31`). Publica **26 funções
+  nomeadas** (`:42-68`): `expert-chat`, `send-transactional-email`, `external-db-bridge`,
   `sicoob-approval-reconciliation`, `sicoob-artwork-register`, `sicoob-document-ingest`,
   `sicoob-kit-quote`, `sicoob-reorder`, `bi-copilot`, `comparison-ai-advisor`, `get-app-logs`,
   `get-visitor-info`, `secure-upload`, `auth-integrity-check`, `crm-db-bridge` e os 6 workers de
   `pg_cron` (`webhook-dispatcher`, `connections-auto-test`, `sicoob-approval-notifications`,
   `process-batch-export`, `send-scheduled-reports`, `connections-health-check`) e o recebedor de
-  webhook externo `webhook-inbound`.
+  webhook externo `webhook-inbound`, mais `quote-sync` (410), `detect-new-device`, `kit-ai-builder` e
+  `kit-identity-suggest` (auth no handler desde 28/11/2026).
   Confirmação por diff antes/depois em `scripts/ci/verify-supabase-functions-published.mjs`
   (`requiredFunctions` em `:4-32`): exige `status ACTIVE` e versão não regressiva para cada uma.
   As outras ~86 funções **não sobem por esse workflow**.

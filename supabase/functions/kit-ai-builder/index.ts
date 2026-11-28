@@ -1,4 +1,5 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { authorize } from "../_shared/authorize.ts";
 // ============================================================
 // EDGE FUNCTION: kit-ai-builder
 // Recebe um prompt natural e devolve uma sugestão estruturada de kit
@@ -16,6 +17,10 @@ Deno.serve(async (req: Request) => {
   }
 
   const corsHeaders = getCorsHeaders(req);
+
+  // Consome LOVABLE_API_KEY: só usuário logado com papel no app.
+  const auth = await authorize(req, { requireRole: 'agente', enforceServerSide: true });
+  if (!auth.ok) return auth.response;
 
   try {
     const body = (await req.json().catch(() => ({}))) as RequestBody;

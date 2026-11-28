@@ -9,6 +9,11 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const n8nWebhookUrl = Deno.env.get("N8N_QUOTE_WEBHOOK_URL");
+// Desativada em 28/11/2026: o handler não autenticava o chamador e gravava no
+// CRM externo; a integração Bitrix24/SalesPro está em desligamento. Não há
+// chamador vivo no app nem no n8n. A remoção do código vem no desligamento do
+// Bitrix (docs/audits/AUDITORIA_10_10_2026-11-28.md, seção 8, passo 5).
+const QUOTE_SYNC_DISABLED = true;
 
 /**
  * Resolve credenciais do CRM externo (DB-first via integration_credentials,
@@ -105,6 +110,14 @@ Deno.serve(async (req) => {
 
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
+  }
+
+  if (QUOTE_SYNC_DISABLED) {
+    log.warn('endpoint_desativado');
+    return new Response(
+      JSON.stringify({ error: "endpoint_desativado", message: "quote-sync foi desativada." }),
+      { status: 410, headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } },
+    );
   }
 
   log.info('request_start');

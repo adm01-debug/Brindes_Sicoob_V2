@@ -8,6 +8,7 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 // ============================================================
 import { z } from '../_shared/zod-validate.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { authorize } from '../_shared/authorize.ts';
 
 const PALETTE = [
   '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6',
@@ -37,6 +38,10 @@ const BodySchema = z.object({
 Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: getCorsHeaders(req) });
+
+  // Consome LOVABLE_API_KEY: só usuário logado com papel no app.
+  const auth = await authorize(req, { requireRole: 'agente', enforceServerSide: true });
+  if (!auth.ok) return auth.response;
 
   try {
     // Bot protection + rate limit (10 req / 60s, block 1h)

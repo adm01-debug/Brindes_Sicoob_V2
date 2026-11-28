@@ -95,7 +95,9 @@ describe('verifyPublishedFunctions', () => {
     // rodavam em produção sem passar pela verificação de publicação.
     // `webhook-inbound` fechou a lista: é o recebedor do webhook anunciado em
     // `WebhooksTab` e também rodava sem republicação verificada.
-    expect(requiredFunctions).toHaveLength(22);
+    // As 4 que aceitavam chamada anônima (auditoria de 28/11/2026) entraram
+    // para que a autenticação no handler chegue ao ar.
+    expect(requiredFunctions).toHaveLength(26);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -112,6 +114,10 @@ describe('verifyPublishedFunctions', () => {
       'send-scheduled-reports',
       'connections-health-check',
       'webhook-inbound',
+      'quote-sync',
+      'detect-new-device',
+      'kit-ai-builder',
+      'kit-identity-suggest',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }

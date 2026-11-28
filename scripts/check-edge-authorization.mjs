@@ -148,6 +148,34 @@ for (const fn of fns) {
   }
 }
 
+// 4c) Categoria `authenticated`: o handler precisa autenticar o chamador.
+// O publicador canônico sobe a função com verify_jwt=false quando o manifesto
+// omite gatewayVerifyJwt, então o handler é a única barreira. Até 28/11/2026
+// este gate só olhava supervisor/dev, e kit-ai-builder, kit-identity-suggest
+// e quote-sync (`authenticated`) aceitavam chamada anônima. Prova aceita no
+// código sem comentários dos .ts da função (exceto testes): authorize(),
+// authenticateRequest() ou auth.getUser(); ou stub que só responde 410. Com
+// gatewayVerifyJwt: true (conferido contra o config.toml no passo 3) o gateway
+// já recusa anônimo e a função pode autenticar por RLS.
+const AUTH_CALL = /\bauthorize\s*\(|\bauthenticateRequest\s*\(|\.auth\.getUser\s*\(/;
+const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+for (const fn of fns) {
+  const entry = entries.get(fn);
+  if (entry?.category !== 'authenticated' || entry.gatewayVerifyJwt === true) continue;
+  const dir = join(FN_DIR, fn);
+  const code = readdirSync(dir)
+    .filter((f) => f.endsWith('.ts') && !/\.test\.ts$|_test\.ts$/.test(f))
+    .map((f) => stripComments(readFileSync(join(dir, f), 'utf8')))
+    .join('\n');
+  const inertStub = /status:\s*410/.test(code) && !/createClient|Deno\.env\.get|\bfetch\s*\(/.test(code);
+  if (!AUTH_CALL.test(code) && !inertStub) {
+    errors.push(
+      `[enforcement] ${fn} (categoria=authenticated): nenhum authorize(), authenticateRequest() ` +
+        `ou auth.getUser() no handler. Com verify_jwt=false no gateway, qualquer anônimo chama a função.`,
+    );
+  }
+}
+
 // 4.1) Anti-exfiltração: nenhuma edge pode devolver credenciais de serviço
 // no corpo da resposta (incidente migrate-helper). Detecta o uso das envs
 // sensíveis fora de um client Supabase (createClient) legítimo.

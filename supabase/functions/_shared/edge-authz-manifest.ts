@@ -82,7 +82,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "analyze-logo-colors": { category: "public", rationale: "Extração de cores via foto pública" },
   "visual-search": { category: "public", rationale: "Busca por imagem (anônima)" },
   "semantic-search": { category: "public", rationale: "Busca semântica (anônima)" },
-  "detect-new-device": { category: "public", rationale: "Anti-fraude pré-login" },
+  "detect-new-device": { category: "authenticated", rationale: "Registra o dispositivo do próprio usuário (userId do corpo = JWT)" },
   "bi-share-dossier": { category: "public", rationale: "Dossiê compartilhado por token" },
   "dropbox-list": { category: "public", rationale: "Listagem pública de arquivos curados" },
   "quote-approval": {
@@ -182,7 +182,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "kit-identity-suggest": { category: "authenticated", rationale: "Sugestão visual do user" },
   "magic-up-score": { category: "authenticated", rationale: "Scoring criativo do user" },
   "voice-agent": { category: "authenticated", rationale: "Voice agent do user" },
-  "quote-sync": { category: "authenticated", rationale: "Sync do orçamento do próprio vendedor" },
+  "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento)" },
   "sync-quote-bitrix": { category: "authenticated", rationale: "Sync do orçamento do vendedor" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },
   "comparison-ai-advisor": { category: "authenticated", rationale: "Conselheiro IA na comparação" },

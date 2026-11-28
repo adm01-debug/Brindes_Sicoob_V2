@@ -29,6 +29,12 @@ export const requiredFunctions = [
   // Recebe webhook externo: fora da allowlist nunca seria republicado nem
   // remedido, e a URL anunciada em `WebhooksTab` ficaria sem verificacao.
   'webhook-inbound',
+  // Publicadas com verify_jwt=false e sem autenticação no handler até 28/11/2026
+  // (auditoria, dimensão 3): sem caminho oficial, a correção não chegava ao ar.
+  'quote-sync',
+  'detect-new-device',
+  'kit-ai-builder',
+  'kit-identity-suggest',
 ];
 
 function getFunctions(payload, label) {
