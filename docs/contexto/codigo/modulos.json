@@ -11588,7 +11588,7 @@
    "modulo": "lib/rbac",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 164,
+   "linhas": 169,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bd2d0f9c0da97e35082f06cc34e64d77b56df48f",
+  "sha": "3609d3908ef6adc39f018961a09c0234f0f2369f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 22:43 UTC",
+  "generated_at": "2026-11-28 23:10 UTC",
   "files_total": 5396,
   "code_files": 3954,
-  "code_lines": 586844
+  "code_lines": 586875
  },
  "version": "1.3.2",
- "facts_hash": "0d1beeb3ad31836b",
+ "facts_hash": "672b539eeab91891",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -67011,7 +67011,7 @@
   {
    "module": "src/lib",
    "files": 171,
-   "lines": 23344,
+   "lines": 23349,
    "tables": [
     "admin_audit_log",
     "push_subscriptions",
@@ -68187,7 +68187,7 @@
   {
    "module": "tests",
    "files": 750,
-   "lines": 100700,
+   "lines": 100726,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -105269,6 +105269,36 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -144300,6 +144330,18 @@
    {
     "file": "tests/sicoob/rbac-routes-integrity.test.ts",
     "name": "todo destino do menu mobile tem rota registrada"
+   },
+   {
+    "file": "tests/sicoob/rbac-routes-integrity.test.ts",
+    "name": "matriz RBAC como retrato fiel das rotas (ADM-13)"
+   },
+   {
+    "file": "tests/sicoob/rbac-routes-integrity.test.ts",
+    "name": "toda rota de admin registrada tem entrada na matriz, com AdminRoute e AAL2"
+   },
+   {
+    "file": "tests/sicoob/rbac-routes-integrity.test.ts",
+    "name": "toda rota registrada em dev.ts tem entrada na matriz exigindo DevRoute e AAL2"
    },
    {
     "file": "tests/sicoob/route-access-scenarios.test.tsx",
@@ -226248,7 +226290,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 164,
+   "lines": 169,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -226461,6 +226503,31 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -264568,7 +264635,7 @@
   },
   "tests/sicoob/rbac-routes-integrity.test.ts": {
    "path": "tests/sicoob/rbac-routes-integrity.test.ts",
-   "lines": 136,
+   "lines": 162,
    "is_test": true,
    "tests": [
     "SICOOB RBAC Routes Integrity",
@@ -264576,7 +264643,10 @@
     "registra a instalação do PWA como rota autenticada",
     "o cadastro de Centrais tem rota, guarda de admin e entrada no menu",
     "nenhum item de menu leva a /403: a visibilidade segue a guarda de rota",
-    "todo destino do menu mobile tem rota registrada"
+    "todo destino do menu mobile tem rota registrada",
+    "matriz RBAC como retrato fiel das rotas (ADM-13)",
+    "toda rota de admin registrada tem entrada na matriz, com AdminRoute e AAL2",
+    "toda rota registrada em dev.ts tem entrada na matriz exigindo DevRoute e AAL2"
    ]
   },
   "tests/sicoob/route-access-scenarios.test.tsx": {
@@ -265583,10 +265653,20 @@
   }
  },
  "git": {
-  "sha": "bd2d0f9c0da97e35082f06cc34e64d77b56df48f",
+  "sha": "3609d3908ef6adc39f018961a09c0234f0f2369f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3609d39",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)",
+    "files": [
+     "src/lib/rbac/route-matrix.ts",
+     "tests/sicoob/rbac-routes-integrity.test.ts"
+    ]
+   },
    {
     "sha": "bd2d0f9",
     "date": "2026-11-28",
@@ -265983,16 +266063,6 @@
      "docs/RECUPERACAO/README.md",
      "docs/RECUPERACAO/reauditoria.md"
     ]
-   },
-   {
-    "sha": "da92e35",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: tira os \"insights\" fictícios do painel executivo e o R$ 0 enganoso (#475)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/pages/admin/AdminBusinessDashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -266009,6 +266079,10 @@
     4
    ],
    [
+    "src/lib/rbac/route-matrix.ts",
+    3
+   ],
+   [
     ".github/workflows/ci.yml",
     3
    ],
@@ -266021,7 +266095,7 @@
     3
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "tests/sicoob/rbac-routes-integrity.test.ts",
     2
    ],
    [
@@ -266070,10 +266144,6 @@
    ],
    [
     "tests/services/sicoobOrderService.test.ts",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
    ]
   ]

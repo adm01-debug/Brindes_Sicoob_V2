@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd2d0f9c0da97e35082f06cc34e64d77b56df48f",
+  "commit": "3609d3908ef6adc39f018961a09c0234f0f2369f",
   "branch": "main",
-  "data_commit": "2026-11-28T19:40:41-03:00",
+  "data_commit": "2026-11-28T19:58:51-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3609d39",
+    "data": "2026-11-28",
+    "assunto": "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)"
+   },
    {
     "sha": "bd2d0f9",
     "data": "2026-11-28",
@@ -126,11 +131,6 @@
     "sha": "c5128f4",
     "data": "2026-11-27",
     "assunto": "fix: devolve a main ao verde no gate de complexidade do ESLint (#481)"
-   },
-   {
-    "sha": "00689b5",
-    "data": "2026-11-27",
-    "assunto": "fix: relatorio agendado que nunca pode ser entregue sai da fila (#479)"
    }
   ],
   "arquivos_mudados_7d": 366,
@@ -202,12 +202,12 @@
     "mudancas": 28
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "package.json",
     "mudancas": 19
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 19
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 18
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 272
+    "commits": 273
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5393,
   "arquivos_codigo": 3264,
-  "linhas_codigo": 520142,
+  "linhas_codigo": 520173,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -808,7 +808,7 @@
   },
   "src/lib": {
    "arquivos": 171,
-   "linhas": 23344
+   "linhas": 23349
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -996,7 +996,7 @@
   },
   "tests/sicoob": {
    "arquivos": 9,
-   "linhas": 608
+   "linhas": 634
   },
   "tests/sicoob-status-mapping.test.ts": {
    "arquivos": 1,

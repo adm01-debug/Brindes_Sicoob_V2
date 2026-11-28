@@ -8110,7 +8110,7 @@
   {
    "arquivo": "tests/sicoob/rbac-routes-integrity.test.ts",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 162,
    "testa": [
     "src/components/layout/SidebarReorganized.tsx",
     "src/lib/access/role-policy.ts",
@@ -8121,7 +8121,7 @@
     "src/routes/config/sicoob.ts",
     "src/routes/config/tools.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "tests/sicoob/route-access-scenarios.test.tsx",
