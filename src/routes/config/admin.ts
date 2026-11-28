@@ -90,4 +90,8 @@ export const adminRoutes = [
     path: '/admin/auditoria',
     component: lazyWithRetry(() => import('@/pages/admin/AdminAuditPage')),
   }),
+  defineRoute({
+    path: '/admin/business',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminBusinessDashboardPage')),
+  }),
 ] as const;
