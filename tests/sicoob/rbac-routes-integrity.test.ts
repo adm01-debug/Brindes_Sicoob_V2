@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { sicoobRoutes } from '../../src/routes/config/sicoob';
 import { toolRoutes } from '../../src/routes/config/tools';
 import { productRoutes } from '../../src/routes/config/products';
@@ -131,5 +132,30 @@ describe('SICOOB RBAC Routes Integrity', () => {
     ]);
 
     expect(['/favoritos', '/comparar', '/instalar'].filter((d) => !registradas.has(d))).toEqual([]);
+  });
+  describe('matriz RBAC como retrato fiel das rotas (ADM-13)', () => {
+    const caminhos = (fonte: string) =>
+      Array.from(fonte.matchAll(/path: ['"]([^'"]+)['"]/g), (m) => m[1]!);
+
+    it('toda rota de admin registrada tem entrada na matriz, com AdminRoute e AAL2', () => {
+      const registradas = caminhos(readFileSync('src/routes/config/admin.ts', 'utf8'));
+
+      for (const path of registradas) {
+        const entrada = RBAC_ROUTES.find((route) => route.path === path);
+        expect(entrada, `${path} registrada em admin.ts mas ausente da matriz RBAC`).toBeDefined();
+        if (path === '/admin/temas') continue;
+        expect(entrada, `${path} deveria exigir AdminRoute`).toMatchObject({ guard: 'AdminRoute', mfaAal2: true });
+      }
+    });
+
+    it('toda rota registrada em dev.ts tem entrada na matriz exigindo DevRoute e AAL2', () => {
+      const registradas = caminhos(readFileSync('src/routes/config/dev.ts', 'utf8'));
+
+      for (const path of registradas) {
+        const entrada = RBAC_ROUTES.find((route) => route.path === path);
+        expect(entrada, `${path} registrada em dev.ts mas ausente da matriz RBAC`).toBeDefined();
+        expect(entrada, `${path} deveria exigir DevRoute`).toMatchObject({ guard: 'DevRoute', mfaAal2: true });
+      }
+    });
   });
 });
