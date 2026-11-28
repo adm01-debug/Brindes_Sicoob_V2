@@ -39,6 +39,7 @@ import {
   Loader2,
   Download,
   FileSpreadsheet,
+  History,
 } from 'lucide-react';
 import { useQuotes } from '@/hooks/quotes/useQuotes';
 import type { Quote } from '@/hooks/quotes/quoteTypes';
@@ -372,6 +373,17 @@ function QuotesHeader({ state }: { state: QuotesState }) {
           </TooltipTrigger>
           <TooltipContent>
             <p>Modelos pré-configurados para agilizar orçamentos</p>
+          </TooltipContent>
+        </Tooltip>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="outline" onClick={() => state.navigate('/orcamentos/historico-aprovacoes')}>
+              <History className="mr-2 h-4 w-4" />
+              Aprova??es
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Status e motivos das decis?es de al?ada sobre seus pedidos</p>
           </TooltipContent>
         </Tooltip>
         <Button data-testid="quote-new-button" onClick={() => state.navigate('/orcamentos/novo')}>
