@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab8d28aa59` · branch `main` · 2026-11-28 21:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ef4dd60ca6` · branch `main` · 2026-11-28 22:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5798,7 +5798,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7674 testes em 790 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7675 testes em 790 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6030,6 +6030,7 @@ _nenhum item encontrado_
 | `e2e/routes/sicoob/logistica-onda-a.spec.ts` | 9 | Sicoob • Logística Onda A — acesso anônimo · anônimo em ${r.href} → redireciona para /login · Sicoob • Logística Onda A — gestor_compras (acesso permitido) · acessa ${r.href} e renderiza título  … |
 | `supabase/functions/_shared/external-db-telemetry.test.ts` | 9 | classifyErrorKind: status ok/slow/very_slow → null · classifyErrorKind: error sem mensagem → unknown · classifyErrorKind: timeout (varias formas) · classifyErrorKind: rate_limit … |
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
+| `tests/admin/admin-route-contract.test.ts` | 9 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
@@ -6064,7 +6065,6 @@ _nenhum item encontrado_
 | `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
 | `e2e/flows/21-feature-matrix.spec.ts` | 8 | Cross-feature matrix · Catálogo → Produto → Favoritar → Lista de Favoritos · Produto → Comparar → Página de Comparação · Carrinho → Checkout → Confirm dialog renderiza … |
 | `supabase/functions/generate-ad-image/index.test.ts` | 8 | rejects empty body · rejects invalid productImageUrl · rejects empty scenePrompt · rejects when neither logoBase64 nor logoUrl provided … |
-| `tests/admin/admin-route-contract.test.ts` | 8 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/admin/reduced-app-navigation.test.tsx` | 8 | Reduced App integration — navegação não emite ref warning · monta na home e renderiza Outlet sem warning · navegação protected → admin → dev → protected sem warning · acesso direto a rota dev (deep link) não emite warning … |
 | `tests/admin/route-no-error-element.test.tsx` | 8 | Rotas admin/dev/protected — nenhum elemento renderizado usa  · auto-teste: o coletor consegue detectar  · home (/) — árvore limpa de errorElement · deep-link em todas as rotas relevantes — árvore limpa … |
 | `tests/components/AdminRoute.test.tsx` | 8 | AdminRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · redirects to / when user cannot manage (vendedor) … |

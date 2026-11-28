@@ -12172,7 +12172,8 @@
    "src/pages/QuotesDashboardPage.tsx",
    "src/pages/QuotesKanbanPage.tsx",
    "src/pages/QuotesListPage.tsx",
-   "src/pages/SellerCartsPage.tsx"
+   "src/pages/SellerCartsPage.tsx",
+   "src/pages/quotes/QuoteApprovalHistoryPage.tsx"
   ],
   "src/routes/config/sicoob-rbac.ts": [
    "src/lib/lazyWithRetry.ts",

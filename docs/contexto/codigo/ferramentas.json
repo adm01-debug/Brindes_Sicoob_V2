@@ -2303,6 +2303,7 @@
    "/login",
    "/login",
    "/loja-demo",
+   "/orcamentos/historico-aprovacoes",
    "/proposta/:token",
    "/public/colecao/:token",
    "/public/comparativo/:token",

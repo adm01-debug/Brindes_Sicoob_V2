@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab8d28aa59bd33960b3427a56cc07e2fc08b64c5",
+  "commit": "ef4dd60ca6e64cc37f1806927b5988bdc6ce2e2b",
   "branch": "main",
-  "data_commit": "2026-11-28T18:40:57-03:00",
+  "data_commit": "2026-11-28T19:09:09-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ef4dd60",
+    "data": "2026-11-28",
+    "assunto": "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)"
+   },
    {
     "sha": "ab8d28a",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "7f57d03",
     "data": "2026-11-27",
     "assunto": "infra: corrige as policies de escopo gerencial no banco (SIC-011) (#466)"
-   },
-   {
-    "sha": "7f80db7",
-    "data": "2026-11-27",
-    "assunto": "fix: cartão de SLA crítico ignora pedido fora da etapa de aprovação (#478)"
    }
   ],
-  "arquivos_mudados_7d": 363,
+  "arquivos_mudados_7d": 365,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "tests/admin/admin-route-contract.test.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/sicoob-ci.yml",
     "mudancas": 7
    },
@@ -290,10 +294,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "tests/admin/admin-route-contract.test.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 7
    }
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 270
+    "commits": 271
    },
    {
     "autor": "dependabot[bot]",
@@ -316,8 +316,8 @@
  "contagens": {
   "arquivos_total": 5393,
   "arquivos_codigo": 3264,
-  "linhas_codigo": 520086,
-  "rotas": 149,
+  "linhas_codigo": 520120,
+  "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -816,11 +816,11 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52198
+   "linhas": 52210
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 553
+   "linhas": 559
   },
   "src/services": {
    "arquivos": 26,
@@ -872,7 +872,7 @@
   },
   "tests/admin": {
    "arquivos": 13,
-   "linhas": 2452
+   "linhas": 2468
   },
   "tests/ai-usage.test.ts": {
    "arquivos": 1,

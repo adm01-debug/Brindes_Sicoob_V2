@@ -2023,11 +2023,11 @@
   {
    "arquivo": "tests/admin/admin-route-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 69,
+   "linhas": 85,
    "testa": [
     "src/routes/config/admin.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "tests/admin/aschild-nesting-checker.test.ts",
@@ -9288,6 +9288,7 @@
    "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
    "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
    "src/pages/admin/sicoob/SicoobManagementPage.tsx",
+   "src/pages/quotes/QuoteApprovalHistoryPage.tsx",
    "src/pages/sicoob/DemoPortalPage.tsx",
    "src/pages/sicoob/GestorAlertsPage.tsx",
    "src/pages/sicoob/GestorApprovalsPage.tsx",

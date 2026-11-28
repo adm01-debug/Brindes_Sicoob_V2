@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 149,
+  "urls": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
@@ -8495,6 +8495,77 @@
     "supervisor"
    ],
    "arquivos_puxados": 88
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/orcamentos/historico-aprovacoes",
+   "componente": null,
+   "arquivo": "src/pages/quotes/QuoteApprovalHistoryPage.tsx",
+   "definida_em": "src/routes/config/quotes.ts",
+   "hooks": [
+    "useApprovalRequests",
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useApprovalRequests",
+    "useAuth",
+    "useAuthAAL",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "limit_increase_requests",
+    "profiles",
+    "sicoob_approval_requests",
+    "sicoob_order_item_logs",
+    "sicoob_order_items",
+    "sicoob_orders",
+    "user_roles"
+   ],
+   "rpcs": [
+    "approve_sicoob_order",
+    "can_decide_limit_increase",
+    "confirm_sicoob_order",
+    "decide_limit_increase_request",
+    "get_sicoob_access_state",
+    "prepare_sicoob_order_confirmation",
+    "reject_sicoob_order",
+    "reject_sicoob_order_without_approval",
+    "request_sicoob_order_approval",
+    "sicoob_current_actor_approval_authority",
+    "transition_sicoob_order_status"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt",
+    "send-transactional-email",
+    "sicoob-reorder"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

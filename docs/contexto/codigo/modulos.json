@@ -11850,7 +11850,7 @@
    "modulo": "pages",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 19378,
+   "linhas": 19390,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -14286,7 +14286,9 @@
    "testes": 0,
    "linhas": 173,
    "itens_menu": [],
-   "telas": [],
+   "telas": [
+    "/orcamentos/historico-aprovacoes"
+   ],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
@@ -14347,7 +14349,9 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "routes/config"
+   ],
    "depende_de_modulos": [
     "components/seo",
     "components/ui",
@@ -14907,7 +14911,7 @@
    "modulo": "routes/config",
    "arquivos": 8,
    "testes": 0,
-   "linhas": 547,
+   "linhas": 553,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15750,6 +15754,7 @@
     "lib",
     "pages",
     "pages/admin",
+    "pages/quotes",
     "pages/sicoob"
    ],
    "pacotes_externos": []

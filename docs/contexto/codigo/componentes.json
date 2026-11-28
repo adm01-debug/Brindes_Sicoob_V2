@@ -18120,7 +18120,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -18164,7 +18164,7 @@
     "QuotesListPage"
    ],
    "export_default": "QuotesListPage",
-   "linhas": 688,
+   "linhas": 700,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
