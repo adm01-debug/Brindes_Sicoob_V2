@@ -240,7 +240,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-021  Chips de categoria ativa usam lista mockada
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/catalog/CatalogActiveFilters.tsx:3,73-74`.
 - Evidência no código: `CATEGORIES.find(...)` vem de `src/data/mockData.ts:155-169` ("DADOS MOCKADOS", 12 categorias fixas). Categorias reais com outros IDs não geram chip. `mockData.ts` também alimenta `components/admin/products/ProductMarketingSection.tsx:18` (fora da fatia), com listas fixas de público-alvo, datas e endomarketing.
 - O que falta: usar `useExternalCategoriesQuery` (como `useSearch.ts:41-48` já faz).
