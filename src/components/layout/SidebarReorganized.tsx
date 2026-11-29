@@ -269,6 +269,7 @@ export const navGroups: NavGroup[] = [
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
+          { icon: ClipboardCheck, label: 'Qualidade do catálogo', href: '/admin/qualidade-catalogo' },
         ],
       },
       {

@@ -96,6 +96,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/video-variantes", label: "Vídeos por variante", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/categories", label: "Categorias", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/recomendacoes-ramo", label: "Recomendações por ramo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Curadoria do BI por setor; ADM-39. Leitura em industry_recommendations (RLS por has_role admin)." },
+  { path: "/admin/qualidade-catalogo", label: "Qualidade do catálogo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "catalog", notes: "Contagens reais via varredura paginada do catálogo (ADM-32)." },
   { path: "/admin/cms", label: "CMS", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/verbas", label: "Verbas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob", label: "Gestão SICOOB", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
