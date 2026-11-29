@@ -11488,7 +11488,7 @@
    "modulo": "lib/rbac",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 170,
+   "linhas": 171,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11739,7 +11739,8 @@
    },
    "importado_por_outros_modulos": [
     "hooks",
-    "lib"
+    "lib",
+    "pages"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": [
@@ -11748,9 +11749,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 66,
+   "arquivos": 67,
    "testes": 0,
-   "linhas": 19353,
+   "linhas": 19735,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -11807,6 +11808,7 @@
     "/colecoes/:id",
     "/comparar",
     "/comparar-publica/:token",
+    "/configuracoes",
     "/dashboard",
     "/dossie/:token",
     "/dropbox",
@@ -11845,6 +11847,7 @@
     "/pedidos",
     "/pedidos/:id",
     "/pedidos/:id/auditoria",
+    "/perfil",
     "/produto/:id",
     "/produtos",
     "/proposta/:token",
@@ -11867,7 +11870,7 @@
     "/verificacao"
    ],
    "rotas_http": [],
-   "componentes": 66,
+   "componentes": 67,
    "hooks_locais": [
     "useA11y",
     "useAIRecommendations",
@@ -12594,6 +12597,7 @@
     "lib/navigation",
     "lib/system",
     "lib/telemetry",
+    "lib/validations",
     "pages/advanced-price-search",
     "pages/auth",
     "pages/collections",

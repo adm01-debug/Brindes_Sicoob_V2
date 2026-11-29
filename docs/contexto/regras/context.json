@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
+  "sha": "f6483dfcecb43aae6a8658c482c2d621e3084630",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 04:27 UTC",
-  "files_total": 5386,
-  "code_files": 3943,
-  "code_lines": 583979
+  "generated_at": "2026-11-29 04:48 UTC",
+  "files_total": 5389,
+  "code_files": 3946,
+  "code_lines": 584416
  },
  "version": "1.3.2",
- "facts_hash": "1fb46a382c08fa23",
+ "facts_hash": "856917938428bfc3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,9 +355,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1534,
-   ".tsx": 1489,
-   ".sql": 708,
+   ".ts": 1535,
+   ".tsx": 1490,
+   ".sql": 709,
    ".mjs": 146,
    ".py": 73,
    ".cjs": 7,
@@ -34688,6 +34688,16 @@
     "using": "",
     "check": "limit_increase_requests.requested_by = (SELECT auth.uid()) AND limit_increase_requests.status = 'pending' AND limit_increase_requests.approved_by IS NULL AND limit_increase_requests.rejection_reason IS NULL AND ( public.is_admin((SELECT auth.uid())) OR limit_increase_requests.pa_id = public.current_ …",
     "src": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql"
+   },
+   {
+    "name": "avatars_own_write",
+    "table": "storage.objects",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'avatars' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text",
+    "check": "bucket_id = 'avatars' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text",
+    "src": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql"
    }
   ],
   "triggers": [
@@ -48939,6 +48949,7 @@
    "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
    "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
    "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
+   "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -57515,6 +57526,22 @@
    },
    {
     "path": "",
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "component": "MeuPerfilPage",
+    "tables_transitive": [
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 34
+   },
+   {
+    "path": "",
     "file": "src/pages/MeusOrcamentos.tsx",
     "component": "MeusOrcamentos",
     "tables_transitive": [
@@ -62550,7 +62577,7 @@
    },
    {
     "path": "/configuracoes",
-    "component": "Navigate",
+    "component": "RouteSuspense",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -63180,7 +63207,7 @@
    },
    {
     "path": "/perfil",
-    "component": "Navigate",
+    "component": "RouteSuspense",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -66351,7 +66378,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 423,
+   "lines": 424,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -67000,7 +67027,7 @@
   {
    "module": "src/lib",
    "files": 172,
-   "lines": 23505,
+   "lines": 23506,
    "tables": [
     "admin_audit_log",
     "push_subscriptions",
@@ -67168,8 +67195,8 @@
   },
   {
    "module": "src/pages",
-   "files": 196,
-   "lines": 51785,
+   "files": 197,
+   "lines": 52167,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67253,6 +67280,7 @@
     "KitBuilderPage.tsx: KitBuilderPage",
     "KitLibraryPage.tsx: KitLibraryPage",
     "MagicUp.tsx: MagicUp",
+    "MeuPerfilPage.tsx: deriveInitialState, MeuPerfilPage",
     "MeusOrcamentos.tsx: MeusOrcamentos",
     "MockupGenerator.tsx: MockupGenerator",
     "MockupHistoryPage.tsx: MockupHistoryPage",
@@ -67266,8 +67294,7 @@
     "PermissionsPage.tsx: PermissionsPage",
     "PersonalizationSimulator.tsx: PersonalizationSimulator",
     "PriceSimulatorPage.tsx: PriceSimulatorPage",
-    "ProductDetail.tsx: ProductDetail",
-    "ProductMatchPage.tsx: ProductMatchPage"
+    "ProductDetail.tsx: ProductDetail"
    ],
    "docs": [
     "AdvancedPriceSearchPage.tsx: Página: Busca Avançada por Preço Refatorada: lógica em useAdvancedPriceSearch, views em ResultViews, tipos em types.ts",
@@ -67341,6 +67368,7 @@
     "src/pages/KitBuilderPage.tsx",
     "src/pages/KitLibraryPage.tsx",
     "src/pages/MagicUp.tsx",
+    "src/pages/MeuPerfilPage.tsx",
     "src/pages/MeusOrcamentos.tsx",
     "src/pages/MockupGenerator.tsx",
     "src/pages/MockupHistoryPage.tsx",
@@ -67394,8 +67422,7 @@
     "src/pages/admin/AdminCooperativasPage.tsx",
     "src/pages/admin/AdminExternalDbPage.tsx",
     "src/pages/admin/AdminLoginAttemptsPage.tsx",
-    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
-    "src/pages/admin/AdminNewsletterPage.tsx"
+    "src/pages/admin/AdminMigracaoPapeisPage.tsx"
    ]
   },
   {
@@ -68070,8 +68097,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 643,
-   "lines": 58679,
+   "files": 644,
+   "lines": 58699,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68175,8 +68202,8 @@
   },
   {
    "module": "tests",
-   "files": 759,
-   "lines": 101270,
+   "files": 760,
+   "lines": 101303,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69909,6 +69936,7 @@
      "src/components/expert/chat/useExpertChat.ts",
      "src/components/quotes/PdfGenerationDialog.tsx",
      "src/hooks/useSimulatorPreferences.ts",
+     "src/pages/MeuPerfilPage.tsx",
      "src/services/admin/UserService.ts",
      "src/services/authService.ts",
      "src/services/sicoob/userService.ts",
@@ -74009,6 +74037,10 @@
     "count": 2
    },
    {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "count": 1
+   },
+   {
     "file": "src/pages/SystemStatusPage.tsx",
     "count": 1
    },
@@ -75501,6 +75533,16 @@
     "file": "src/pages/Auth.tsx",
     "field": "login-email",
     "rules": "type=email"
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "field": "new-password",
+    "rules": "type=password"
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "field": "confirm-password",
+    "rules": "type=password"
    },
    {
     "file": "src/pages/admin/AdminCampanhasPage.tsx",
@@ -80258,6 +80300,14 @@
    {
     "file": "src/pages/KitLibraryPage.tsx",
     "msg": "Não autenticado"
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "msg": "A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres."
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "msg": "As senhas não conferem."
    },
    {
     "file": "src/pages/MockupGenerator.tsx",
@@ -98077,6 +98127,21 @@
     "value": "3"
    },
    {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "name": "AVATAR_BUCKET",
+    "value": "\"avatars\""
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "name": "AVATAR_MAX_BYTES",
+    "value": "2"
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "name": "SESSION_EXPIRED_MESSAGE",
+    "value": "\"Sessão expirada. Entre novamente.\""
+   },
+   {
     "file": "src/pages/QuotesListPage.tsx",
     "name": "DATE_FORMAT",
     "value": "'dd/MM/yyyy'"
@@ -104897,6 +104962,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "public",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "authenticated",
     "kind": "escreve"
    },
    {
@@ -112736,6 +112807,12 @@
     "name": "PriceBreakdown",
     "params": "",
     "body": "return <AccordionItem value=\"breakdown\" className=\"border-b-0\"><AccordionTrigger className=\"px-4 py-3 hover:no-underline\"> <span className=\"font-display font-semibold text-sm\">Composição de preço</span></AccordionTrigger> <AccordionContent className=\"px-4 pb-4\"><div className=\"space-y-2 text-sm\"> <div className=\"flex justify-between\"><span className=\"text-muted-foreground\">Caixa</span><span className=\"tabular-nums\">{formatCurrency(kitState.boxPrice)}</span></div> <div className=\"flex justify-bet …"
+   },
+   {
+    "file": "src/pages/MeuPerfilPage.tsx",
+    "name": "validateAvatarFile",
+    "params": "file: File",
+    "body": "if (!AVATAR_MIME_TYPES.includes(file.type)) return \"Use uma imagem PNG, JPG ou WEBP.\"; if (file.size > AVATAR_MAX_BYTES) return \"A imagem precisa ter no máximo 2 MB.\"; return null;"
    },
    {
     "file": "src/pages/OrdersPage.tsx",
@@ -141304,6 +141381,34 @@
     "name": "declara o estado da rota para o voltar global consultar"
    },
    {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "Meu perfil: estado inicial"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "prefere o nome do perfil ao do metadata"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "cai no metadata quando o perfil não tem nome"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "devolve vazio quando não há nome em lugar nenhum"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "ignora metadata que não é texto"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "devolve telefone e avatar vazios por padrão"
+   },
+   {
+    "file": "tests/pages/meu-perfil-initial-state.test.ts",
+    "name": "preserva telefone e avatar existentes"
+   },
+   {
     "file": "tests/pages/orders-filtros-na-url.test.ts",
     "name": "filtros de pedidos na URL"
    },
@@ -156348,6 +156453,16 @@
     "using": "",
     "check": "limit_increase_requests.requested_by = (SELECT auth.uid()) AND limit_increase_requests.status = 'pending' AND limit_increase_requests.approved_by IS NULL AND limit_increase_requests.rejection_reason IS NULL AND ( public.is_admin((SELECT auth.uid())) OR limit_increase_requests.pa_id = public.current_ …",
     "src": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql"
+   },
+   {
+    "name": "avatars_own_write",
+    "table": "storage.objects",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = 'avatars' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text",
+    "check": "bucket_id = 'avatars' AND (storage.foldername(name))[1] = (SELECT auth.uid())::text",
+    "src": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql"
    }
   ],
   "db_triggers": [
@@ -183853,6 +183968,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "src/pages/MeuPerfilPage.tsx"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "src/pages/SystemStatusPage.tsx"
     ]
    },
@@ -190883,7 +191005,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 201,
+   "lines": 202,
    "exports": [
     "default App"
    ],
@@ -190894,18 +191016,6 @@
     {
      "path": "r.path",
      "component": "RouteSuspense",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/configuracoes",
-     "component": "Navigate",
-     "guard": "",
-     "roles": []
-    },
-    {
-     "path": "/perfil",
-     "component": "Navigate",
      "guard": "",
      "roles": []
     },
@@ -190929,6 +191039,18 @@
     },
     {
      "path": "/dashboard",
+     "component": "RouteSuspense",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/perfil",
+     "component": "RouteSuspense",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/configuracoes",
      "component": "RouteSuspense",
      "guard": "",
      "roles": []
@@ -202927,7 +203049,8 @@
     "/comparar",
     "/favoritos",
     "/instalar",
-    "/login"
+    "/login",
+    "/perfil"
    ],
    "doc": "Header — Application navigation and user clusters Optimized for performance 10/10"
   },
@@ -225871,7 +225994,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 170,
+   "lines": 171,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -225939,6 +226062,11 @@
     {
      "field": "role",
      "value": "public",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "authenticated",
      "kind": "escreve"
     },
     {
@@ -227636,6 +227764,69 @@
     "function MagicUp"
    ],
    "doc": "MagicUp — Gerador de Imagens Publicitárias com IA v5: Extracted config/result panels into sub-components."
+  },
+  "src/pages/MeuPerfilPage.tsx": {
+   "path": "src/pages/MeuPerfilPage.tsx",
+   "lines": 382,
+   "exports": [
+    "function deriveInitialState",
+    "function MeuPerfilPage"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "update"
+    },
+    {
+     "table": "profiles",
+     "op": "update"
+    },
+    {
+     "table": "profiles",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "user_id"
+    ]
+   },
+   "dyn_from": 1,
+   "errors": [
+    "A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.",
+    "As senhas não conferem."
+   ],
+   "html_constraints": [
+    {
+     "field": "new-password",
+     "rules": "type=password"
+    },
+    {
+     "field": "confirm-password",
+     "rules": "type=password"
+    }
+   ],
+   "params": [
+    {
+     "name": "AVATAR_BUCKET",
+     "value": "\"avatars\""
+    },
+    {
+     "name": "AVATAR_MAX_BYTES",
+     "value": "2"
+    },
+    {
+     "name": "SESSION_EXPIRED_MESSAGE",
+     "value": "\"Sessão expirada. Entre novamente.\""
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "validateAvatarFile",
+     "params": "file: File",
+     "body": "if (!AVATAR_MIME_TYPES.includes(file.type)) return \"Use uma imagem PNG, JPG ou WEBP.\"; if (file.size > AVATAR_MAX_BYTES) return \"A imagem precisa ter no máximo 2 MB.\"; return null;"
+    }
+   ]
   },
   "src/pages/MeusOrcamentos.tsx": {
    "path": "src/pages/MeusOrcamentos.tsx",
@@ -249831,6 +250022,10 @@
    "lines": 44,
    "uses_service_role": true
   },
+  "supabase/migrations/20261130140000_fe013_avatar_proprio.sql": {
+   "path": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
+   "lines": 20
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -261819,6 +262014,20 @@
     "declara o estado da rota para o voltar global consultar"
    ]
   },
+  "tests/pages/meu-perfil-initial-state.test.ts": {
+   "path": "tests/pages/meu-perfil-initial-state.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "tests": [
+    "Meu perfil: estado inicial",
+    "prefere o nome do perfil ao do metadata",
+    "cai no metadata quando o perfil não tem nome",
+    "devolve vazio quando não há nome em lugar nenhum",
+    "ignora metadata que não é texto",
+    "devolve telefone e avatar vazios por padrão",
+    "preserva telefone e avatar existentes"
+   ]
+  },
   "tests/pages/orders-filtros-na-url.test.ts": {
    "path": "tests/pages/orders-filtros-na-url.test.ts",
    "lines": 83,
@@ -265352,10 +265561,24 @@
   }
  },
  "git": {
-  "sha": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
+  "sha": "f6483dfcecb43aae6a8658c482c2d621e3084630",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f6483df",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)",
+    "files": [
+     "src/App.tsx",
+     "src/components/layout/Header.tsx",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/MeuPerfilPage.tsx",
+     "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
+     "tests/pages/meu-perfil-initial-state.test.ts"
+    ]
+   },
    {
     "sha": "a80007a",
     "date": "2026-11-29",
@@ -265711,17 +265934,6 @@
      "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
      "tests/scripts/apply-sicoob-migrations-scanner.test.ts"
     ]
-   },
-   {
-    "sha": "1fea5d7",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)",
-    "files": [
-     "src/lib/crm-db.ts",
-     "src/pages/SystemStatusPage.tsx",
-     "tests/lib/crm-db-fixed.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265735,7 +265947,27 @@
    ],
    [
     "src/lib/rbac/route-matrix.ts",
-    3
+    4
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/layout/Header.tsx",
+    1
+   ],
+   [
+    "src/pages/MeuPerfilPage.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
+    1
+   ],
+   [
+    "tests/pages/meu-perfil-initial-state.test.ts",
+    1
    ],
    [
     "src/components/admin/CatalogQualityDashboard.tsx",
@@ -265783,26 +266015,6 @@
    ],
    [
     "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/DiscountApprovalQueue.tsx",
-    1
-   ],
-   [
-    "src/components/admin/SellerDiscountLimitsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-    1
-   ],
-   [
-    "src/components/admin/products/CategorySelect.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/DraggableDashboard.tsx",
     1
    ]
   ]

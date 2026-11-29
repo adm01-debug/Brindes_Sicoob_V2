@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (128)"
+   "src/pages (129)"
   ],
   "componentes": [
    "src/components (994)",
-   "src/pages (160)",
+   "src/pages (161)",
    "src/contexts (9)"
   ],
   "hooks": [
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (735)",
+   "tests/ (736)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1166)"
+  ".tsx (1167)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)",
    "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)",
    "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)",
    "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)",
-   "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
-   "chore: fecha 9 pendências P0 com evidência verificada (#515)"
+   "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

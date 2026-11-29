@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3025)",
+   "TypeScript (3027)",
    "Markdown (976)",
-   "SQL (708)",
+   "SQL (709)",
    "JSON (296)",
    "JavaScript (158)",
    "Python (73)",
@@ -2298,6 +2298,7 @@
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",
+   "/configuracoes",
    "/convite/:token",
    "/demonstracao",
    "/dossie/:token",
@@ -2309,6 +2310,7 @@
    "/login",
    "/loja-demo",
    "/orcamentos/historico-aprovacoes",
+   "/perfil",
    "/proposta/:token",
    "/public/colecao/:token",
    "/public/comparativo/:token",

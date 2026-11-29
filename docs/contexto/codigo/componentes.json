@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1166,
+ "total": 1167,
  "orfaos": 80,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -171,7 +171,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 201,
+   "linhas": 202,
    "dominio": null,
    "hooks_locais": [
     "useGlobalErrorCatcher",
@@ -13841,7 +13841,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "orfao": false
   },
   {
@@ -14769,7 +14769,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "orfao": false
   },
   {
@@ -14784,7 +14784,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 509,
+   "usado_por": 510,
    "orfao": false
   },
   {
@@ -14819,7 +14819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 627,
+   "usado_por": 628,
    "orfao": false
   },
   {
@@ -14853,7 +14853,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 392,
+   "usado_por": 393,
    "orfao": false
   },
   {
@@ -15134,7 +15134,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 266,
+   "usado_por": 267,
    "orfao": false
   },
   {
@@ -15162,7 +15162,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -15357,7 +15357,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -15739,7 +15739,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {
@@ -17334,6 +17334,24 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/MeuPerfilPage.tsx",
+   "exports": [
+    "MeuPerfilPage"
+   ],
+   "export_default": "MeuPerfilPage",
+   "linhas": 382,
+   "dominio": "pages",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "profiles"
+   ],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {

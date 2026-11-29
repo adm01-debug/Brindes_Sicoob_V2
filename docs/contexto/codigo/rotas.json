@@ -6,7 +6,7 @@
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
-  "lazy": 73
+  "lazy": 74
  },
  "urls": [
   {
@@ -4237,26 +4237,55 @@
   {
    "protegida": false,
    "wrappers": [
-    "Navigate"
+    "RouteSuspense"
    ],
    "pai": null,
    "indice": false,
-   "lazy": false,
-   "tipo": "redirect",
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/configuracoes",
-   "componente": null,
-   "arquivo": null,
+   "componente": "MeuPerfilPage",
+   "arquivo": "src/pages/MeuPerfilPage.tsx",
    "definida_em": "src/App.tsx",
-   "redireciona": "/admin/usuarios",
-   "hooks": [],
-   "hooks_locais": [],
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useRef",
+    "useState",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 0
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -9618,26 +9647,55 @@
   {
    "protegida": false,
    "wrappers": [
-    "Navigate"
+    "RouteSuspense"
    ],
    "pai": null,
    "indice": false,
-   "lazy": false,
-   "tipo": "redirect",
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/perfil",
-   "componente": null,
-   "arquivo": null,
+   "componente": "MeuPerfilPage",
+   "arquivo": "src/pages/MeuPerfilPage.tsx",
    "definida_em": "src/App.tsx",
-   "redireciona": "/admin/usuarios",
-   "hooks": [],
-   "hooks_locais": [],
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useRef",
+    "useState",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 0
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -12885,6 +12943,7 @@
   "LazyVoiceOverlay": "src/components/search/VoiceSearchOverlayConnected.tsx",
   "LogoPositionEditor": "src/components/mockup/LogoPositionEditor.tsx",
   "MainLayout": "src/components/layout/MainLayout.tsx",
+  "MeuPerfilPage": "src/pages/MeuPerfilPage.tsx",
   "MockupConfigPanel": "src/components/mockup/MockupConfigPanel.tsx",
   "MockupHistoryPanel": "src/components/mockup/MockupHistoryPanel.tsx",
   "MockupLayoutButtons": "src/components/mockup/approval/MockupLayoutButtons.tsx",

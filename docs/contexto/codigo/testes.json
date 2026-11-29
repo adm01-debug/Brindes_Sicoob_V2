@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 993,
+ "total": 994,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 755
+  "unit": 756
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 735
+   "arquivos": 736
   },
   {
    "padrao": "e2e/",
@@ -6960,6 +6960,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/pages/meu-perfil-initial-state.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/pages/MeuPerfilPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/pages/MockupHistoryPage.test.tsx",
    "tipo": "unit",
    "linhas": 105,
@@ -9137,6 +9146,7 @@
   "src/pages/HelpCenterPage.tsx": 1,
   "src/pages/Index.tsx": 1,
   "src/pages/MagicUp.tsx": 1,
+  "src/pages/MeuPerfilPage.tsx": 1,
   "src/pages/MockupHistoryPage.tsx": 1,
   "src/pages/NotFound.tsx": 2,
   "src/pages/OrdersPage.tsx": 4,

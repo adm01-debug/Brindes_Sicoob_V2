@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 643,
+ "migrations": 644,
  "seeds": [],
  "avisos": [
   "49 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -26276,7 +26276,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 34,
+   "usada_no_front": 35,
    "usada_em_edges": [
     "crm-db-bridge",
     "e2e-auth-test",
@@ -37603,6 +37603,12 @@
     },
     {
      "nome": "avatars_admin_write",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "avatars_own_write",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"

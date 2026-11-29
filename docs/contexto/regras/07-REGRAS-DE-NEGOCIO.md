@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a80007a52e` · branch `main` · 2026-11-29 04:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f6483dfcec` · branch `main` · 2026-11-29 04:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Authenticated users can read permissions | SELECT | authenticated | permissive | `true` |  |
 | `role_permissions` | Admins can manage role_permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
-| … +598 linhas — lista completa em `context.json` | | | | | | |
+| … +599 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -2017,6 +2017,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `payment-installment` | type=number, min=1, step=1, readOnly, readonly=true | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `payment-due-date` | type=date | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `login-email` | type=email | `src/pages/Auth.tsx` |
+| `new-password` | type=password | `src/pages/MeuPerfilPage.tsx` |
+| `confirm-password` | type=password | `src/pages/MeuPerfilPage.tsx` |
 | `budget` | type=number | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `start` | type=date | `src/pages/admin/AdminCampanhasPage.tsx` |
 | `end` | type=date | `src/pages/admin/AdminCampanhasPage.tsx` |
@@ -3936,6 +3938,10 @@ _nenhum item encontrado_
   ```
   return <AccordionItem value="breakdown" className="border-b-0"><AccordionTrigger className="px-4 py-3 hover:no-underline"> <span className="font-display font-semibold text-sm">Composição de preço</span></AccordionTrigger> <AccordionContent className="px-4 pb-4"><div className="space-y-2 text-sm"> <div className="flex justify-between"><span className="text-muted-foreground">Caixa</span><span className="tabular-nums">{formatCurrency(kitState.boxPrice)}</span></div> <div className="flex justify-bet …
   ```
+- **validateAvatarFile(file: File)** — `src/pages/MeuPerfilPage.tsx`
+  ```
+  if (!AVATAR_MIME_TYPES.includes(file.type)) return "Use uma imagem PNG, JPG ou WEBP."; if (file.size > AVATAR_MAX_BYTES) return "A imagem precisa ter no máximo 2 MB."; return null;
+  ```
 - **applyFilters(values: OrderFilterValues)** — `src/pages/OrdersPage.tsx`
   ```
   setFilters({ ...values, page: 1 });
@@ -4924,7 +4930,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
 | `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
 | `MAX_ENTRIES` | `5` | `src/hooks/voice/useVoiceHistory.ts` |
-| … +199 linhas — lista completa em `context.json` | | |
+| … +202 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5664,7 +5670,7 @@ _nenhum item encontrado_
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
 | Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1032 linhas — lista completa em `context.json` | |
+| … +1034 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5768,7 +5774,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7734 testes em 799 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7741 testes em 800 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6072,7 +6078,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| … +499 linhas — lista completa em `context.json` | | |
+| … +500 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

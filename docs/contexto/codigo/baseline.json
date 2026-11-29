@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
+  "commit": "f6483dfcecb43aae6a8658c482c2d621e3084630",
   "branch": "main",
-  "data_commit": "2026-11-29T01:27:09-03:00",
+  "data_commit": "2026-11-29T01:47:35-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f6483df",
+    "data": "2026-11-29",
+    "assunto": "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)"
+   },
    {
     "sha": "a80007a",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e2e4ce7",
     "data": "2026-11-28",
     "assunto": "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)"
-   },
-   {
-    "sha": "169462f",
-    "data": "2026-11-28",
-    "assunto": "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)"
    }
   ],
-  "arquivos_mudados_7d": 439,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -210,12 +210,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "PENDENCIAS.md",
@@ -286,26 +286,26 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 283
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 15
+    "commits": 14
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5383,
-  "arquivos_codigo": 3253,
-  "linhas_codigo": 517277,
+  "arquivos_total": 5386,
+  "arquivos_codigo": 3255,
+  "linhas_codigo": 517694,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
   "modulos": 145,
-  "componentes": 1166,
+  "componentes": 1167,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
-  "migrations": 643,
+  "migrations": 644,
   "cron_jobs": 30,
-  "testes": 993,
+  "testes": 994,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -776,7 +776,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 201
+   "linhas": 202
   },
   "src/AuthEntry.tsx": {
    "arquivos": 1,
@@ -808,15 +808,15 @@
   },
   "src/lib": {
    "arquivos": 172,
-   "linhas": 23505
+   "linhas": 23506
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 196,
-   "linhas": 51785
+   "arquivos": 197,
+   "linhas": 52167
   },
   "src/routes": {
    "arquivos": 9,
@@ -951,8 +951,8 @@
    "linhas": 874
   },
   "tests/pages": {
-   "arquivos": 35,
-   "linhas": 3941
+   "arquivos": 36,
+   "linhas": 3974
   },
   "tests/product-form-improvements.test.ts": {
    "arquivos": 1,
