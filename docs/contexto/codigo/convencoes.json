@@ -6,7 +6,7 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (993)",
+   "src/components (994)",
    "src/pages (159)",
    "src/contexts (9)"
   ],
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (733)",
+   "tests/ (734)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1164)"
+  ".tsx (1165)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)",
    "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)",
    "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
    "chore: fecha 9 pendências P0 com evidência verificada (#515)",
-   "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)",
-   "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)"
+   "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3370,6 +3370,11 @@
    "src/lib/kit-builder/index.ts",
    "src/lib/kit-builder/status.ts"
   ],
+  "src/components/dashboard/SmartAlertsWidget.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/hooks/bi/useSmartAlerts.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/dashboard/UpcomingDatesWidget.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7997,6 +8002,10 @@
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/bi/useSmartAlerts.ts": [
+   "src/hooks/useMonthlySalesGoal.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/cart/useCart.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
@@ -9915,6 +9924,7 @@
    "src/components/dashboard/MyRecentQuotesWidget.tsx",
    "src/components/dashboard/QuickActionsPanel.tsx",
    "src/components/dashboard/RecentKitsWidget.tsx",
+   "src/components/dashboard/SmartAlertsWidget.tsx",
    "src/components/dashboard/UpcomingDatesWidget.tsx",
    "src/components/reports/ScheduledReportsManager.tsx",
    "src/components/seo/PageSEO.tsx",

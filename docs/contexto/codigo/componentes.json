@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1164,
+ "total": 1165,
  "orfaos": 81,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -6206,6 +6206,22 @@
    "tabelas": [
     "custom_kits"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/SmartAlertsWidget.tsx",
+   "exports": [
+    "SmartAlertsWidget"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useSmartAlerts"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -14768,7 +14784,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 508,
+   "usado_por": 509,
    "orfao": false
   },
   {
@@ -17003,7 +17019,7 @@
     "CustomizableDashboard"
    ],
    "export_default": "CustomizableDashboard",
-   "linhas": 388,
+   "linhas": 391,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

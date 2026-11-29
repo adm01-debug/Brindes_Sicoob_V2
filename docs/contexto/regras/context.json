@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
+  "sha": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 03:46 UTC",
-  "files_total": 5381,
-  "code_files": 3938,
-  "code_lines": 583310
+  "generated_at": "2026-11-29 04:07 UTC",
+  "files_total": 5383,
+  "code_files": 3940,
+  "code_lines": 583610
  },
  "version": "1.3.2",
- "facts_hash": "93a4996a778e5688",
+ "facts_hash": "655e388e980a034b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,8 +355,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1531,
-   ".tsx": 1487,
+   ".ts": 1532,
+   ".tsx": 1488,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -56899,6 +56899,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -56929,6 +56930,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_order_invoices",
+     "sicoob_orders",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -56954,7 +56956,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -57089,6 +57091,7 @@
     "file": "src/pages/CustomizableDashboard.tsx",
     "component": "CustomizableDashboard",
     "tables_transitive": [
+     "admin_settings",
      "custom_kits",
      "discount_approval_requests",
      "organization_members",
@@ -57100,6 +57103,7 @@
      "scheduled_reports",
      "seller_cart_items",
      "seller_carts",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -57119,7 +57123,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 116
+    "deps_count": 119
    },
    {
     "path": "",
@@ -57269,6 +57273,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -57336,7 +57341,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -57703,6 +57708,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -57735,6 +57741,7 @@
      "sicoob_order_artwork_versions",
      "sicoob_order_invoices",
      "sicoob_order_payments",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -57765,7 +57772,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 127
+    "deps_count": 128
    },
    {
     "path": "",
@@ -57774,6 +57781,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -57804,6 +57812,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_order_invoices",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -57830,7 +57839,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 116
+    "deps_count": 117
    },
    {
     "path": "",
@@ -58598,6 +58607,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -58704,6 +58714,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -58729,6 +58740,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_order_invoices",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -58755,6 +58767,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -58780,6 +58793,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_order_invoices",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -58806,6 +58820,7 @@
     "tables_transitive": [
      "access_blocked_log",
      "access_security_settings",
+     "admin_settings",
      "audit_log",
      "cart_items",
      "cart_templates",
@@ -58831,6 +58846,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_order_invoices",
+     "sicoob_orders",
      "user_onboarding",
      "user_roles"
     ],
@@ -63545,7 +63561,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1302,
+  "components_count": 1303,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66364,8 +66380,8 @@
   },
   {
    "module": "src/components",
-   "files": 1122,
-   "lines": 167236,
+   "files": 1123,
+   "lines": 167305,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66700,7 +66716,7 @@
   {
    "module": "src/hooks",
    "files": 313,
-   "lines": 48371,
+   "lines": 48512,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67146,7 +67162,7 @@
   {
    "module": "src/pages",
    "files": 195,
-   "lines": 51760,
+   "lines": 51763,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68152,8 +68168,8 @@
   },
   {
    "module": "tests",
-   "files": 757,
-   "lines": 101036,
+   "files": 758,
+   "lines": 101123,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68385,6 +68401,7 @@
    "admin_settings": {
     "select": [
      "src/components/admin/GoalTracker.tsx",
+     "src/hooks/bi/useSmartAlerts.ts",
      "src/hooks/useMonthlySalesGoal.ts",
      "src/hooks/useRetestCooldownSetting.ts"
     ],
@@ -70425,6 +70442,7 @@
    },
    "sicoob_orders": {
     "select": [
+     "src/hooks/bi/useSmartAlerts.ts",
      "src/hooks/sicoob/useAIOrderPredictor.ts",
      "src/pages/sicoob/GestorAuditPage.tsx",
      "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
@@ -75998,6 +76016,16 @@
     "file": "src/hooks/bi/useClientVsIndustry.ts",
     "name": "ComparisonClassification",
     "values": "above | on_par | below | no_data"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "SmartAlertSeverity",
+    "values": "high | medium | low"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "SmartAlertType",
+    "values": "warning | info | success"
    },
    {
     "file": "src/hooks/catalog/useCatalogDisplay.ts",
@@ -82567,6 +82595,10 @@
    {
     "file": "src/components/dashboard/MyDiscountRequestsWidget.tsx",
     "text": "* MyDiscountRequestsWidget — solicitações de desconto do usuário com busca,"
+   },
+   {
+    "file": "src/components/dashboard/SmartAlertsWidget.tsx",
+    "text": "* Alertas inteligentes do painel (ADM-41). Cada linha vem de uma regra real"
    },
    {
     "file": "src/components/dashboard/widget-filters/WidgetFiltersBar.tsx",
@@ -97433,6 +97465,26 @@
     "value": "10"
    },
    {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "PRODUCTION_STALL_DAYS",
+    "value": "5"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "GOAL_PROGRESS_ALERT_PCT",
+    "value": "85"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "VOLUME_WINDOW_DAYS",
+    "value": "7"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "name": "MS_PER_DAY",
+    "value": "86"
+   },
+   {
     "file": "src/hooks/catalog/useCatalogPagination.ts",
     "name": "ITEMS_PER_PAGE",
     "value": "24"
@@ -103755,6 +103807,24 @@
     "field": "type",
     "value": "success",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "field": "status",
+    "value": "waiting_approval",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/infrastructure/useExportJobs.ts",
@@ -134827,6 +134897,46 @@
     "name": "covers all phases"
    },
    {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "buildSmartAlerts — regras reais"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "não dispara nada com operação em dia"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "acusa pedido parado em produção além do prazo, contando quantos são"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "não acusa pedido em produção que ainda está dentro do prazo"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "avisa quando há pedido aguardando aprovação"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "calcula o progresso da meta com o faturamento real do mês, ignorando cancelados"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "comemora a meta batida em vez de avisar progresso"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "não fala de meta quando ela não está configurada"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "acusa queda de ritmo comparando com a semana anterior"
+   },
+   {
+    "file": "tests/hooks/bi/smart-alerts.test.ts",
+    "name": "não acusa queda sem semana anterior para comparar"
+   },
+   {
     "file": "tests/hooks/bi/useClientBI.test.ts",
     "name": "useClientBI"
    },
@@ -165364,6 +165474,10 @@
     "limit": "50"
    },
    {
+    "file": "src/hooks/bi/useSmartAlerts.ts",
+    "limit": "1000"
+   },
+   {
     "file": "src/hooks/orders/useOrderNotifications.ts",
     "limit": "10"
    },
@@ -168105,6 +168219,13 @@
      "disconnected": [
       "compara:src/hooks/useVoiceAgent.ts"
      ],
+     "waiting_approval": [
+      "compara:src/hooks/bi/useSmartAlerts.ts",
+      "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
+      "escreve:supabase/functions/sicoob-seed-qa/index.ts",
+      "filtra:src/services/sicoob/managerStatsService.ts",
+      "filtra:src/services/sicoob/statsService.ts"
+     ],
      "confirmed": [
       "escreve:src/hooks/stock/stockFetcher.ts",
       "escreve:src/pages/sicoob/orders/OrderDetailPage.tsx",
@@ -168182,12 +168303,6 @@
      "escalated_to_board": [
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
       "compara:src/pages/sicoob/orders/OrdersPage.tsx"
-     ],
-     "waiting_approval": [
-      "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
-      "escreve:supabase/functions/sicoob-seed-qa/index.ts",
-      "filtra:src/services/sicoob/managerStatsService.ts",
-      "filtra:src/services/sicoob/statsService.ts"
      ],
      "slow": [
       "compara:supabase/functions/_shared/external-db-telemetry.ts"
@@ -200251,6 +200366,16 @@
     "5"
    ]
   },
+  "src/components/dashboard/SmartAlertsWidget.tsx": {
+   "path": "src/components/dashboard/SmartAlertsWidget.tsx",
+   "lines": 69,
+   "exports": [
+    "function SmartAlertsWidget"
+   ],
+   "rule_comments": [
+    "* Alertas inteligentes do painel (ADM-41). Cada linha vem de uma regra real"
+   ]
+  },
   "src/components/dashboard/UpcomingDatesWidget.tsx": {
    "path": "src/components/dashboard/UpcomingDatesWidget.tsx",
    "lines": 297,
@@ -219377,9 +219502,67 @@
   },
   "src/hooks/bi/useSmartAlerts.ts": {
    "path": "src/hooks/bi/useSmartAlerts.ts",
-   "lines": 17,
+   "lines": 158,
    "exports": [
+    "type SmartAlertSeverity",
+    "type SmartAlertType",
+    "interface SmartAlert",
+    "const PRODUCTION_STALL_DAYS",
+    "const GOAL_PROGRESS_ALERT_PCT",
+    "const VOLUME_WINDOW_DAYS",
+    "interface SmartAlertOrder",
+    "interface SmartAlertsInput",
+    "function buildSmartAlerts",
     "function useSmartAlerts"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    },
+    {
+     "table": "admin_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_orders": [
+     "created_at",
+     "status",
+     "total_amount"
+    ],
+    "admin_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "enums": [
+    {
+     "name": "SmartAlertSeverity",
+     "values": "high | medium | low"
+    },
+    {
+     "name": "SmartAlertType",
+     "values": "warning | info | success"
+    }
+   ],
+   "params": [
+    {
+     "name": "PRODUCTION_STALL_DAYS",
+     "value": "5"
+    },
+    {
+     "name": "GOAL_PROGRESS_ALERT_PCT",
+     "value": "85"
+    },
+    {
+     "name": "VOLUME_WINDOW_DAYS",
+     "value": "7"
+    },
+    {
+     "name": "MS_PER_DAY",
+     "value": "86"
+    }
    ],
    "status_values": [
     {
@@ -219396,10 +219579,28 @@
      "field": "type",
      "value": "success",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "waiting_approval",
+     "kind": "compara"
     }
    ],
    "hooks": [
     "useSmartAlerts"
+   ],
+   "pagination": [
+    "1000"
    ]
   },
   "src/hooks/cart/useCart.ts": {
@@ -226919,7 +227120,7 @@
   },
   "src/pages/CustomizableDashboard.tsx": {
    "path": "src/pages/CustomizableDashboard.tsx",
-   "lines": 388,
+   "lines": 391,
    "exports": [
     "function CustomizableDashboard"
    ],
@@ -258376,6 +258577,26 @@
    ],
    "doc": "Smoke test template — helpers para gerar testes mínimos que apenas garantem que o hook não crasha ao montar com providers padrão. Uso: import { smokeHook } from \"../_helpers/smoke-template\"; import { useAlgumaCoisa } from \"@/hooks/useAlgumaCoisa\"; smokeHook(\"useAlgumaCoisa\", () => useAlgumaCoisa());"
   },
+  "tests/hooks/bi/smart-alerts.test.ts": {
+   "path": "tests/hooks/bi/smart-alerts.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "rule_comments": [
+    "Cada regra abaixo precisa provar que o alerta só aparece quando o dado"
+   ],
+   "tests": [
+    "buildSmartAlerts — regras reais",
+    "não dispara nada com operação em dia",
+    "acusa pedido parado em produção além do prazo, contando quantos são",
+    "não acusa pedido em produção que ainda está dentro do prazo",
+    "avisa quando há pedido aguardando aprovação",
+    "calcula o progresso da meta com o faturamento real do mês, ignorando cancelados",
+    "comemora a meta batida em vez de avisar progresso",
+    "não fala de meta quando ela não está configurada",
+    "acusa queda de ritmo comparando com a semana anterior",
+    "não acusa queda sem semana anterior para comparar"
+   ]
+  },
   "tests/hooks/bi/useClientBI.test.ts": {
    "path": "tests/hooks/bi/useClientBI.test.ts",
    "lines": 113,
@@ -264971,10 +265192,22 @@
   }
  },
  "git": {
-  "sha": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
+  "sha": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1b3f07f",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)",
+    "files": [
+     "src/components/dashboard/SmartAlertsWidget.tsx",
+     "src/hooks/bi/useSmartAlerts.ts",
+     "src/pages/CustomizableDashboard.tsx",
+     "tests/hooks/bi/smart-alerts.test.ts"
+    ]
+   },
    {
     "sha": "25177c5",
     "date": "2026-11-29",
@@ -265324,16 +265557,6 @@
      "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
      "tests/hooks/useProductIntelligenceBadges.test.ts"
     ]
-   },
-   {
-    "sha": "966da0e",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: expoe a trilha bruta de admin_config_audit na tela de usuarios (#490)",
-    "files": [
-     "src/components/admin/users/RoleAuditLogPanel.tsx",
-     "src/pages/admin/AdminUsuariosPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -265348,6 +265571,22 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "src/components/dashboard/SmartAlertsWidget.tsx",
+    1
+   ],
+   [
+    "src/hooks/bi/useSmartAlerts.ts",
+    1
+   ],
+   [
+    "src/pages/CustomizableDashboard.tsx",
+    1
+   ],
+   [
+    "tests/hooks/bi/smart-alerts.test.ts",
+    1
    ],
    [
     "src/components/mockup/ArtFileUpload.tsx",
@@ -265399,22 +265638,6 @@
    ],
    [
     "src/components/product-registration/BulkImportSteps.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/ProductRegistrationForm.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/index.ts",
-    1
-   ],
-   [
-    "src/components/product-registration/productFormTypes.ts",
-    1
-   ],
-   [
-    "src/components/product-registration/sections/BasicDataSection.tsx",
     1
    ]
   ]

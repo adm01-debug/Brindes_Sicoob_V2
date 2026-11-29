@@ -1814,13 +1814,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 1460,
+   "linhas": 1529,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 9,
    "hooks_locais": [
     "useActiveCommemorativeDates",
     "useAuth",
@@ -1829,6 +1829,7 @@
     "useCommemorativeDatesWithColors",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
+    "useMonthlySalesGoal",
     "useOrganization",
     "useProductPrintAreasV2",
     "useProductsByCommemorativeDate",
@@ -1837,6 +1838,7 @@
     "useRBAC",
     "useRealtimeSync",
     "useSalesScope",
+    "useSmartAlerts",
     "useUpcomingCommemorativeDates",
     "useUserProfile",
     "useUserRoles"
@@ -1853,6 +1855,7 @@
     "system-healthcheck"
    ],
    "tabelas": [
+    "admin_settings",
     "custom_kits",
     "discount_approval_requests",
     "orders",
@@ -1863,6 +1866,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "sicoob_orders",
     "user_roles"
    ],
    "rpcs": [
@@ -1911,6 +1915,7 @@
     "components/ui",
     "contexts",
     "hooks",
+    "hooks/bi",
     "hooks/quotes",
     "integrations/supabase",
     "lib",
@@ -3257,6 +3262,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
     "useNotificationPreferences",
@@ -3449,6 +3455,7 @@
     "access_blocked_log",
     "access_security_settings",
     "admin_audit_log",
+    "admin_settings",
     "audit_log",
     "cart_items",
     "cart_templates",
@@ -4036,6 +4043,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
     "useNotificationPreferences",
@@ -4211,6 +4219,7 @@
     "access_blocked_log",
     "access_security_settings",
     "admin_audit_log",
+    "admin_settings",
     "audit_log",
     "cart_items",
     "cart_templates",
@@ -4881,6 +4890,7 @@
     "useExportJobs",
     "useIsMobile",
     "useLogisticsTracking",
+    "useMonthlySalesGoal",
     "useNotificationPreferences",
     "useOrderActions",
     "useOrderAudit",
@@ -4925,6 +4935,7 @@
    "tabelas": [
     "access_blocked_log",
     "access_security_settings",
+    "admin_settings",
     "audit_log",
     "cart_items",
     "cart_templates",
@@ -8528,7 +8539,7 @@
    "modulo": "hooks/bi",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 2701,
+   "linhas": 2842,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8553,6 +8564,7 @@
     "useCrmCustomer",
     "useIndustryCategoryTrends",
     "useIndustryTrends",
+    "useMonthlySalesGoal",
     "useSeasonalPeakNotifications",
     "useSingleClientComparisonRow",
     "useSmartAlerts",
@@ -8580,8 +8592,10 @@
     "log-login-attempt"
    ],
    "tabelas": [
+    "admin_settings",
     "orders",
     "profiles",
+    "sicoob_orders",
     "user_roles",
     "workspace_notifications"
    ],
@@ -8612,6 +8626,8 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "admin_settings",
+     "sicoob_orders",
      "workspace_notifications"
     ],
     "rpcs": [
@@ -8624,6 +8640,7 @@
    },
    "importado_por_outros_modulos": [
     "components/bi",
+    "components/dashboard",
     "hooks",
     "lib/bi",
     "pages"
@@ -10380,6 +10397,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
     "useNotificationPreferences",
@@ -10556,6 +10574,7 @@
     "access_blocked_log",
     "access_security_settings",
     "admin_audit_log",
+    "admin_settings",
     "audit_log",
     "cart_items",
     "cart_templates",
@@ -11731,7 +11750,7 @@
    "modulo": "pages",
    "arquivos": 66,
    "testes": 0,
-   "linhas": 19350,
+   "linhas": 19353,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -12043,6 +12062,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMonthlySalesGoal",
     "useMyListReactions",
     "useNavigationStore",
     "useNomesTecnicasPreco",
@@ -12274,6 +12294,7 @@
     "access_blocked_log",
     "access_security_settings",
     "admin_audit_log",
+    "admin_settings",
     "audit_log",
     "cart_items",
     "cart_templates",

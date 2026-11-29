@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 991,
+ "total": 992,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 753
+  "unit": 754
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 733
+   "arquivos": 734
   },
   {
    "padrao": "e2e/",
@@ -4397,6 +4397,15 @@
     "src/lib/bi/demoClient.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/hooks/bi/smart-alerts.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/bi/useSmartAlerts.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "tests/hooks/bi/useClientBI.test.ts",
@@ -8894,6 +8903,7 @@
   "src/hooks/bi/useIndustryCategoryTrends.ts": 2,
   "src/hooks/bi/useIndustryTrends.ts": 3,
   "src/hooks/bi/useSeasonalPeakNotifications.ts": 1,
+  "src/hooks/bi/useSmartAlerts.ts": 1,
   "src/hooks/catalog/useCatalogFilters.ts": 1,
   "src/hooks/dev/useBridgeMetrics.ts": 5,
   "src/hooks/index.ts": 1,
@@ -9431,7 +9441,6 @@
    "src/hooks/auth/useUserProfile.ts",
    "src/hooks/bi/useBIDossierExport.ts",
    "src/hooks/bi/useChurnRisk.ts",
-   "src/hooks/bi/useSmartAlerts.ts",
    "src/hooks/cart/useCart.ts",
    "src/hooks/cart/useCartTemplates.ts",
    "src/hooks/catalog/useCatalogDisplay.ts",

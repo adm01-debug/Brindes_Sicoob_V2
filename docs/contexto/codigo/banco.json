@@ -3587,7 +3587,7 @@
      "key"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "update_admin_settings_updated_at"
@@ -36246,7 +36246,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "_shared",
     "monthly-health-report",

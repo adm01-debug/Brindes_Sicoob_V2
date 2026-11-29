@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25177c5ba7` · branch `main` · 2026-11-29 03:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b3f07f3e7` · branch `main` · 2026-11-29 04:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1491,6 +1491,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AuditEntityType | products \| product_variants \| product_images \| product_videos \| quotes \| quote_items \| orders \| order_items \| suppliers \| categories \| material_types \| color_variations \| companies \| company_contacts | `src/hooks/admin/useAuditLog.ts` |
 | HealthTier | healthy \| attention \| risk \| unknown | `src/hooks/bi/useClientHealthScore.ts` |
 | ComparisonClassification | above \| on_par \| below \| no_data | `src/hooks/bi/useClientVsIndustry.ts` |
+| SmartAlertSeverity | high \| medium \| low | `src/hooks/bi/useSmartAlerts.ts` |
+| SmartAlertType | warning \| info \| success | `src/hooks/bi/useSmartAlerts.ts` |
 | ViewMode | grid \| list \| table | `src/hooks/catalog/useCatalogDisplay.ts` |
 | SortOption | name \| price-asc \| price-desc \| stock \| newest \| color-match \| best-seller-supplier \| best-seller-promo | `src/hooks/catalog/useCatalogDisplay.ts` |
 | BridgeMetricsFilter | all \| slow \| errors | `src/hooks/dev/useBridgeMetrics.ts` |
@@ -4904,6 +4906,10 @@ _nenhum item encontrado_
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
 | `MAX_TRENDS` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
+| `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
+| `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
+| `VOLUME_WINDOW_DAYS` | `7` | `src/hooks/bi/useSmartAlerts.ts` |
+| `MS_PER_DAY` | `86` | `src/hooks/bi/useSmartAlerts.ts` |
 | `ITEMS_PER_PAGE` | `24` | `src/hooks/catalog/useCatalogPagination.ts` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/common/use-mobile.tsx` |
 | `MAX_VISIBLE` | `60` | `src/hooks/dev/useBridgeMetrics.ts` |
@@ -4919,11 +4925,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
 | `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
 | `MAX_ENTRIES` | `5` | `src/hooks/voice/useVoiceHistory.ts` |
-| `EXPERT_CHAT_MAX_MESSAGES` | `30` | `src/lib/assistant-message-window.ts` |
-| `EXPERT_CHAT_MAX_CONTENT_LENGTH` | `30` | `src/lib/assistant-message-window.ts` |
-| `EXPERT_CHAT_MAX_MESSAGE_LENGTH` | `5` | `src/lib/assistant-message-window.ts` |
-| `WINDOW_MS` | `30` | `src/lib/chunk-recovery.ts` |
-| … +193 linhas — lista completa em `context.json` | | |
+| … +197 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5291,6 +5293,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useWorkspaceNotifications.tsx` |
 | 1 | `src/hooks/admin/useAccessSecurity.ts` |
 | 50 | `src/hooks/admin/useAccessSecurity.ts` |
+| 1000 | `src/hooks/bi/useSmartAlerts.ts` |
 | 10 | `src/hooks/orders/useOrderNotifications.ts` |
 | 100 | `src/hooks/search/usePopularSearchItems.ts` |
 | 20 | `src/hooks/simulator/useWizardDrafts.ts` |
@@ -5766,7 +5769,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7707 testes em 797 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7717 testes em 798 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5980,6 +5983,7 @@ _nenhum item encontrado_
 | `tests/hooks/useDebounce-extended.test.ts` | 10 | useDebounce — extended · returns initial value immediately · does not update before delay · updates exactly at delay … |
 | `tests/hooks/useScroll.test.ts` | 10 | useScroll · starts at top · accepts custom threshold · useScrollDirection … |
 | `tests/hooks/useZoneCollapse.test.ts` | 10 | useZoneCollapse · inicia com todas as zonas expandidas (collapsed=false) por padrão · toggle alterna o estado de uma zona específica sem afetar as outras · expand reabre uma zona colapsada e é no-op se já expandida (preserva referência) … |
+| `tests/hooks/bi/smart-alerts.test.ts` | 10 | buildSmartAlerts — regras reais · não dispara nada com operação em dia · acusa pedido parado em produção além do prazo, contando quantos são · não acusa pedido em produção que ainda está dentro do prazo … |
 | `tests/lib/dev-route-telemetry.test.ts` | 10 | recordDevRouteTelemetry — payload e RPC · chama record_dev_route_telemetry com event_type, path, role e duration arredondado · passa undefined (não null) quando userRole/durationMs estão ausentes · não envia PII: payload contém apenas event_type, path, role e duration … |
 | `tests/lib/quote-status-config.test.ts` | 10 | isQuoteCommerciallyEditable · permite alteração no estado %s · preserva a versão histórica no estado %s · preserva o histórico no estado %s … |
 | `tests/lib/saida-da-tela.test.ts` | 10 | textoDaSaida · promete gravar quando o autosave cobre a saida · avisa descarte quando a gravacao falhou · avisa descarte no conflito com outra aba e nao tenta gravar de novo … |
@@ -6069,8 +6073,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
-| `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +497 linhas — lista completa em `context.json` | | |
+| … +498 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6338,6 +6341,7 @@ _nenhum item encontrado_
 | Admin (visível apenas a admin/dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
 | Dev / Técnico (visível apenas a dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
 | * MyDiscountRequestsWidget — solicitações de desconto do usuário com busca, | `src/components/dashboard/MyDiscountRequestsWidget.tsx` |
+| * Alertas inteligentes do painel (ADM-41). Cada linha vem de uma regra real | `src/components/dashboard/SmartAlertsWidget.tsx` |
 | (Minhas Propostas, Meus Pedidos, Solicitações de Desconto). | `src/components/dashboard/widget-filters/WidgetFiltersBar.tsx` |
 | * Retorna um ref que deve ser anexado ao elemento sentinela no final da lista. | `src/components/dashboard/widget-filters/useInfiniteScroll.ts` |
 | O useDevGate já cuida do papel, aqui apenas decidimos abrir automaticamente | `src/components/dev/AuthDiagnosticsWidget.tsx` |
@@ -6559,5 +6563,4 @@ _nenhum item encontrado_
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
 | IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| origem deve ser feita via body/URL, não via header global. | `src/integrations/supabase/client.ts` |
-| … +378 linhas — lista completa em `context.json` | |
+| … +379 linhas — lista completa em `context.json` | |

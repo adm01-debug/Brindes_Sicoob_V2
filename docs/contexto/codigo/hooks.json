@@ -2465,20 +2465,22 @@
    "hooks_exportados": [
     "useSmartAlerts"
    ],
-   "linhas": 17,
+   "linhas": 158,
    "dominio": "hooks/bi",
-   "tabelas": [],
+   "tabelas": [
+    "admin_settings",
+    "sicoob_orders"
+   ],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [
-    "useQuery"
-   ],
+   "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
+    "src/components/dashboard/SmartAlertsWidget.tsx",
     "src/hooks/index.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/cart/useCart.ts",
@@ -6602,9 +6604,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/admin/GoalTracker.tsx"
+    "src/components/admin/GoalTracker.tsx",
+    "src/hooks/bi/useSmartAlerts.ts"
    ],
    "coberto_por_testes": 1
   },

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
+  "commit": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
   "branch": "main",
-  "data_commit": "2026-11-29T00:46:07-03:00",
+  "data_commit": "2026-11-29T01:06:39-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1b3f07f",
+    "data": "2026-11-29",
+    "assunto": "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)"
+   },
    {
     "sha": "25177c5",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "e71713a",
     "data": "2026-11-28",
     "assunto": "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)"
-   },
-   {
-    "sha": "16ab2ac",
-    "data": "2026-11-28",
-    "assunto": "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)"
    }
   ],
-  "arquivos_mudados_7d": 431,
+  "arquivos_mudados_7d": 435,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5378,
-  "arquivos_codigo": 3248,
-  "linhas_codigo": 516608,
+  "arquivos_total": 5380,
+  "arquivos_codigo": 3250,
+  "linhas_codigo": 516908,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
   "modulos": 145,
-  "componentes": 1164,
+  "componentes": 1165,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 991,
+  "testes": 992,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1122,
-   "linhas": 167236
+   "arquivos": 1123,
+   "linhas": 167305
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 313,
-   "linhas": 48371
+   "linhas": 48512
   },
   "src/integrations": {
    "arquivos": 3,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 195,
-   "linhas": 51760
+   "linhas": 51763
   },
   "src/routes": {
    "arquivos": 9,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 165,
-   "linhas": 18912
+   "arquivos": 166,
+   "linhas": 18999
   },
   "tests/integration": {
    "arquivos": 4,
