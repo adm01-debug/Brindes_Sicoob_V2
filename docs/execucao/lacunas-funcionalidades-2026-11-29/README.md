@@ -4,6 +4,12 @@ HEAD `e71713a` (`main`, 28/11/2026, revalidado em 29/11/2026). Método: cada ite
 
 Arquivos: `indice-lacunas.csv` (só o que NÃO está implementado ou está parcial — esta listagem), `itens-implementados.csv` (o que foi conferido como implementado, para rastreabilidade).
 
+## Limites desta auditoria
+
+- **Duas interrupções por limite de uso da sessão** ocorreram em meio à execução: a passada do crítico de completude da varredura multimodal e a passada de regressão dos 444 itens dados como concluídos em 11/10. As duas foram retomadas até o fim antes de consolidar — a varredura fechou com os 506 agentes concluídos (0 erro) e cobertura do crítico preenchida, e a regressão fechou com os 444 itens revistos (0 pendente, "faltando: 0" no log de consolidação). Os números deste relatório já refletem a execução completa, não a parcial.
+- **8 itens ficam NAO_VERIFICAVEL** (`ADM-54`, `DOC-06`, `NOV-051`, `QA-66`, `PLC-30`, `PLC-32`, `NOV-016`, `PLA-D03`), todos por depender da Management API do projeto oficial `cfmzkthhgliqelozlmwu`, que esta sessão não acessa. Checado nesta auditoria: nenhuma das três conexões Supabase MCP disponíveis aponta para o projeto oficial — `SUPABASE - GESTÃO DE PRODUTOS - PROMO GIFTS V4` é o catálogo externo `doufsxqlfjyuvxuezpln` (somente leitura, ADR 0001), `SUPABASE - GESTÃO DE CLIENTES` é o CRM externo `pgxfvjmuubtbowutlide`, e `SUPABASE - ZAPP WEB V2` é um projeto Postgres 17.6 sem relação com este repositório. O próprio snapshot gerado pela branch `contexto` (20/11 e 28/11) registra a mesma barreira em `supabase/edge-functions.md`, `auth.md` e `project-config.md`: "Management API desabilitada: defina SUPABASE_PROJECT_REF e SUPABASE_ACCESS_TOKEN". Por isso a lista de Edge Functions publicadas e a configuração de Auth em produção não foram confirmadas por API — só por código (manifesto, allowlist de deploy) e pelos `cron-runs.md`/`tables.md` do snapshot, que não dependem dessa API. Cada um dos 8 itens traz essa evidência na própria linha.
+- Fora esses 8, todo item carrega `arquivo:linha` ou uma negativa explícita (`ausente: grep X = 0`); nenhuma linha afirma implementado ou não implementado sem citar onde foi olhado.
+
 ## Resumo
 
 | Status atual | Qtde |
