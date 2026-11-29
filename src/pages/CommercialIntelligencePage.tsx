@@ -10,8 +10,20 @@ import { TrendingProducts } from "@/components/intelligence/TrendingProducts";
 import { ProductRankingSearch } from "@/components/intelligence/ProductRankingSearch";
 import { CategoryRanking } from "@/components/intelligence/CategoryRanking";
 import { SupplierSales } from "@/components/intelligence/SupplierSales";
-import { Brain, Clock } from "lucide-react";
+import { Brain, Clock, Download } from "lucide-react";
 import { useDebouncedFilters } from "@/hooks/useDebouncedFilters";
+import { useIntelligenceExport } from "@/hooks/useIntelligenceExport";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useToast } from "@/hooks/use-toast";
+
 
 export default function CommercialIntelligencePage() {
   const [lastRefresh] = useState<Date>(new Date());
@@ -28,6 +40,22 @@ export default function CommercialIntelligencePage() {
   // Debounce 300ms — evita refetch em cascata ao trocar filtros rapidamente
   const filters = useDebouncedFilters(rawFilters, 300);
   const setFilters = setRawFilters;
+
+  const { toast } = useToast();
+  const exportacao = useIntelligenceExport({
+    days: filters.days,
+    categoryId: filters.categoryId,
+    supplierId: filters.supplierId,
+    productId: filters.productId,
+  });
+
+  const baixar = (rotulo: string, gerar: () => boolean) => {
+    if (gerar()) {
+      toast({ title: "Exportado", description: `${rotulo} baixado em CSV.` });
+      return;
+    }
+    toast({ title: "Sem dados", description: `Nada para exportar em ${rotulo.toLowerCase()}.`, variant: "destructive" });
+  };
 
   const formatRelative = (d: Date) => {
     const diff = Math.round((Date.now() - d.getTime()) / 1000);
@@ -58,6 +86,27 @@ export default function CommercialIntelligencePage() {
             <Clock className="h-3.5 w-3.5" />
             <span>Atualizado {formatRelative(lastRefresh)}</span>
           </div>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <Download className="h-3.5 w-3.5" />
+                Exportar CSV
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuLabel className="text-xs">Relatórios desta tela</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => baixar("KPIs", exportacao.exportarKpis)}>KPIs do período</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => baixar("Categorias", exportacao.exportarCategorias)}>Ranking de categorias</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => baixar("Produtos em alta", exportacao.exportarProdutos)}>Produtos em alta</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => baixar("Fornecedores", exportacao.exportarFornecedores)}>Vendas por fornecedor</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => baixar("Segmentos", exportacao.exportarSegmentos)}>Segmentos de clientes</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => baixar("Top clientes", exportacao.exportarClientes)}>Top clientes</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => baixar("Oportunidades", exportacao.exportarOportunidades)}>Oportunidades</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
 
         {/* Filters — sticky no scroll · UI controlada por rawFilters (sem latência), refetch debounced */}
