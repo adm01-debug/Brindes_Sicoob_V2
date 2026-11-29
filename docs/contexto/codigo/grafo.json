@@ -1,64 +1,64 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2277,
- "arestas": 9244,
+ "nos": 2257,
+ "arestas": 9150,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 640
+   "importado_por": 631
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 563
+   "importado_por": 555
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 515
+   "importado_por": 510
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 423
+   "importado_por": 420
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 401
+   "importado_por": 395
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 274
+   "importado_por": 268
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 184
+   "importado_por": 183
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
    "importado_por": 176
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 155
-  },
-  {
    "arquivo": "src/components/ui/label.tsx",
    "importado_por": 153
   },
   {
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 152
+  },
+  {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 148
+   "importado_por": 146
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 142
+   "importado_por": 141
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
-   "importado_por": 117
+   "importado_por": 116
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 93
+   "importado_por": 91
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
@@ -69,36 +69,36 @@
    "importado_por": 84
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 82
-  },
-  {
    "arquivo": "src/lib/logger.ts",
    "importado_por": 82
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 69
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 81
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
    "importado_por": 69
   },
   {
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 68
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 62
+   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 55
-  },
-  {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 53
+   "importado_por": 54
   },
   {
    "arquivo": "src/lib/kit-builder/index.ts",
    "importado_por": 53
+  },
+  {
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 51
   },
   {
    "arquivo": "src/lib/format.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/popover.tsx",
-   "importado_por": 46
+   "importado_por": 44
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
@@ -114,7 +114,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 41
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "src/components/admin/utils/nullish.ts",
-   "importado_por": 32
+   "importado_por": 31
   },
   {
    "arquivo": "supabase/functions/_shared/structured-logger.ts",
@@ -157,16 +157,16 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/components/ui/collapsible.tsx",
+   "arquivo": "src/lib/crm-db.ts",
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 27
+   "arquivo": "src/components/products/PriceFreshnessBadge.tsx",
+   "importado_por": 26
   }
  ],
  "ciclos": {
-  "total": 15,
+  "total": 14,
   "maiores": [
    {
     "tamanho": 6,
@@ -273,13 +273,6 @@
      "src/hooks/useMagicUpGeneration.ts",
      "src/hooks/useMagicUpState.ts"
     ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useProductRegistrationImport.ts"
-    ]
    }
   ]
  },
@@ -314,13 +307,9 @@
   "src/components/BridgeStatusBanner.tsx",
   "src/components/LoadingScreen.tsx",
   "src/components/admin/CatalogQualityDashboard.tsx",
-  "src/components/admin/DiscountApprovalQueue.tsx",
   "src/components/admin/ProductPersonalizationManager.tsx",
-  "src/components/admin/SellerDiscountLimitsPanel.tsx",
-  "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
   "src/components/admin/products/CategoryCascadeSelector.tsx",
-  "src/components/admin/products/CategorySelect.tsx",
   "src/components/admin/products/HorizontalStepper.tsx",
   "src/components/admin/products/ProductPreviewPanel.tsx",
   "src/components/admin/products/hooks/useProductFormDraft.ts",
@@ -357,7 +346,6 @@
   "src/components/compare/HistoricalPriceOverlay.tsx",
   "src/components/compare/ImageZoomCell.tsx",
   "src/components/compare/SortableColumnWrapper.tsx",
-  "src/components/dashboard/index.ts",
   "src/components/effects/SkeletonTransition.tsx",
   "src/components/effects/index.ts",
   "src/components/expert/ExpertChatButton.tsx",
@@ -367,8 +355,6 @@
   "src/components/goals/SalesGoalsCard.tsx",
   "src/components/intelligence/SegmentAnalysis.tsx",
   "src/components/intelligence/TopClients.tsx",
-  "src/components/inventory/StockBadge.tsx",
-  "src/components/inventory/StockCategoryTreeSelect.tsx",
   "src/components/kit-builder/KitComparisonDialog.tsx",
   "src/components/layout/PageHeader.tsx",
   "src/components/layout/index.ts",
@@ -390,7 +376,6 @@
   "src/components/personalization/ThemeCustomization.tsx",
   "src/components/personalization/index.ts",
   "src/components/pricing/index.ts",
-  "src/components/product-registration/index.ts",
   "src/components/products/KitVisualComposition.tsx",
   "src/components/products/PriceHistoryChart.tsx",
   "src/components/products/ProductSectionNav.tsx",
@@ -453,22 +438,22 @@
   {
    "modulo": "hooks",
    "depende_de": 51,
-   "importado_por": 74
+   "importado_por": 73
   },
   {
    "modulo": "lib",
    "depende_de": 11,
-   "importado_por": 94
+   "importado_por": 93
   },
   {
    "modulo": "pages",
-   "depende_de": 78,
+   "depende_de": 77,
    "importado_por": 3
   },
   {
    "modulo": "components/ui",
    "depende_de": 5,
-   "importado_por": 67
+   "importado_por": 66
   },
   {
    "modulo": "integrations/supabase",

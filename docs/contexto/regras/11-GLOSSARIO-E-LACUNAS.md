@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69f202e82c` · branch `main` · 2026-11-29 03:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `001247e01d` · branch `main` · 2026-11-29 03:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
 | `fulfillment_status` (enum) | not_started, picking, packing, shipped, delivered |  | banco |
 | `org_role` (enum) | owner, admin, member |  | banco |
-| … +179 linhas — lista completa em `context.json` | | | |
+| … +176 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -329,6 +329,7 @@ _nenhum item encontrado_
 | status | valor `sem-comparativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `underindex` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `in_stock` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/types/stock.ts`<br>`escreve:src/components/simulator/StockAlert.tsx` |
+| status | valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/hooks/useVariantStock.ts`<br>`compara:src/types/stock.ts` |
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
 | status | valor `saving` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
@@ -444,7 +445,6 @@ _nenhum item encontrado_
 | tabela | tabela `v_commemorative_dates_with_colors` usada no código não existe nas migrations/types do repo | `supabase/functions/commemorative-dates/index.ts` |
 | rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts`<br>`src/lib/audit-logger.ts` |
 | rls | `catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
-| rls | `discount_approval_requests`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/components/admin/DiscountApprovalQueue.tsx` |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
 | rls | `v_sicoob_hierarchy`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |

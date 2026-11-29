@@ -170,13 +170,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 295,
+   "arquivos": 291,
    "testes": 0,
-   "linhas": 51193,
+   "linhas": 50427,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 242,
+   "componentes": 238,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -541,7 +541,6 @@
      "quote_approval_tokens",
      "role_permissions",
      "secret_rotation_log",
-     "seller_discount_limits",
      "system_settings",
      "user_roles",
      "video_variant_links",
@@ -1815,13 +1814,13 @@
   },
   {
    "modulo": "components/dashboard",
-   "arquivos": 11,
+   "arquivos": 9,
    "testes": 0,
-   "linhas": 1844,
+   "linhas": 1460,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 9,
+   "componentes": 8,
    "hooks_locais": [
     "useActiveCommemorativeDates",
     "useAuth",
@@ -1830,7 +1829,6 @@
     "useCommemorativeDatesWithColors",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
-    "useDashboardWidgets",
     "useOrganization",
     "useProductPrintAreasV2",
     "useProductsByCommemorativeDate",
@@ -1844,8 +1842,6 @@
     "useUserRoles"
    ],
    "hooks_definidos": [
-    "useDashboardWidgets",
-    "useDashboardWidgets",
     "useInfiniteScroll"
    ],
    "edges": [
@@ -1923,7 +1919,6 @@
    "pacotes_externos": [
     "@tanstack/react-query",
     "date-fns",
-    "framer-motion",
     "lucide-react",
     "react-day-picker",
     "react-router-dom"
@@ -2793,19 +2788,17 @@
   },
   {
    "modulo": "components/inventory",
-   "arquivos": 18,
+   "arquivos": 16,
    "testes": 0,
-   "linhas": 2804,
+   "linhas": 2477,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 17,
+   "componentes": 15,
    "hooks_locais": [
     "useCategoriesByIds",
-    "useCategoriesTree",
     "useCategoryById",
     "useCategoryIcons",
-    "useCategorySelection",
     "useColorGroups",
     "useColorNuances",
     "useColorSystem",
@@ -5263,104 +5256,6 @@
    ]
   },
   {
-   "modulo": "components/product-registration",
-   "arquivos": 8,
-   "testes": 0,
-   "linhas": 662,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 6,
-   "hooks_locais": [
-    "useAuditLog",
-    "useAuth",
-    "useAuthAAL",
-    "useBulkImportFile",
-    "useCrmCompanies",
-    "useExternalBusinessSectors",
-    "useExternalCategories",
-    "useExternalClientContacts",
-    "useExternalCollections",
-    "useExternalColorGroups",
-    "useExternalColorVariations",
-    "useExternalCompanies",
-    "useExternalMaterialGroups",
-    "useExternalMaterialTypes",
-    "useExternalOrganizations",
-    "useExternalPriceTables",
-    "useExternalProductImages",
-    "useExternalProductSuppliers",
-    "useExternalProductVariants",
-    "useExternalProducts",
-    "useExternalRamosAtividade",
-    "useExternalRamosAtividadeFilho",
-    "useExternalSupplierAttributeDefinitions",
-    "useExternalSupplierColors",
-    "useExternalSupplierMaterials",
-    "useExternalSupplierProductAttributes",
-    "useExternalSuppliers",
-    "useExternalTags",
-    "useExternalTechniques",
-    "useFormField",
-    "useProductImport",
-    "useProductRegistration",
-    "useUserProfile",
-    "useUserRoles"
-   ],
-   "hooks_definidos": [],
-   "edges": [
-    "crm-db-bridge",
-    "external-db-bridge",
-    "log-login-attempt",
-    "system-healthcheck"
-   ],
-   "tabelas": [
-    "audit_log",
-    "profiles",
-    "user_roles"
-   ],
-   "rpcs": [
-    "get_sicoob_access_state"
-   ],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [
-    "DEV",
-    "MODE",
-    "PROD",
-    "VITE_LOVABLE_PREVIEW",
-    "VITE_SENTRY_DSN",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_URL"
-   ],
-   "flags": [],
-   "papeis": [
-    "admin",
-    "alert",
-    "manager",
-    "separator"
-   ],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "pages"
-   ],
-   "depende_de_modulos": [
-    "components/ui",
-    "hooks",
-    "lib"
-   ],
-   "pacotes_externos": [
-    "@hookform/resolvers",
-    "lucide-react",
-    "react-hook-form",
-    "zod"
-   ]
-  },
-  {
    "modulo": "components/products",
    "arquivos": 90,
    "testes": 2,
@@ -6932,7 +6827,6 @@
     "components/orders",
     "components/personalization",
     "components/pricing",
-    "components/product-registration",
     "components/products",
     "components/quote",
     "components/quotes",
@@ -7294,9 +7188,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 212,
+   "arquivos": 209,
    "testes": 0,
-   "linhas": 36023,
+   "linhas": 35453,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7321,7 +7215,6 @@
     "useAuthAAL",
     "useAvailableCatalogSizes",
     "useBridgeStatusBanner",
-    "useBulkImportFile",
     "useCMS",
     "useCart",
     "useCartTemplates",
@@ -7541,7 +7434,6 @@
     "useProductFuzzySearch",
     "useProductImages",
     "useProductImagesBatch",
-    "useProductImport",
     "useProductInsights",
     "useProductIntelligenceBadges",
     "useProductIntelligenceData",
@@ -7549,7 +7441,6 @@
     "useProductPrintAreas",
     "useProductPrintAreasV2",
     "useProductRecommendations",
-    "useProductRegistration",
     "useProductSeoAI",
     "useProductSupplierSources",
     "useProductVariantStock",
@@ -7697,7 +7588,6 @@
     "useAllowedIPs",
     "useAutoSave",
     "useBridgeStatusBanner",
-    "useBulkImportFile",
     "useBulkSelection",
     "useCatalogFiltering",
     "useCatalogMarketingOptions",
@@ -7913,8 +7803,6 @@
     "useClientTopProducts",
     "useProductInsights",
     "useProductRecommendations",
-    "useProductRegistration",
-    "useProductImport",
     "useProduct",
     "useProducts",
     "useRelatedProducts",
@@ -8374,7 +8262,6 @@
     "components/novelties",
     "components/orders",
     "components/pricing",
-    "components/product-registration",
     "components/products",
     "components/quotes",
     "components/replenishments",
@@ -8470,13 +8357,11 @@
     "utils"
    ],
    "pacotes_externos": [
-    "@e965/xlsx",
     "@elevenlabs/react",
     "@supabase/supabase-js",
     "@tanstack/react-query",
     "date-fns",
     "fuse.js",
-    "papaparse",
     "react-hook-form",
     "react-router-dom",
     "sonner"
@@ -10886,7 +10771,6 @@
     "components/personalization",
     "components/presentation",
     "components/pricing",
-    "components/product-registration",
     "components/products",
     "components/quote",
     "components/quotes",
@@ -11842,9 +11726,9 @@
   },
   {
    "modulo": "pages",
-   "arquivos": 67,
+   "arquivos": 66,
    "testes": 0,
-   "linhas": 19390,
+   "linhas": 19350,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -11961,7 +11845,7 @@
     "/verificacao"
    ],
    "rotas_http": [],
-   "componentes": 67,
+   "componentes": 66,
    "hooks_locais": [
     "useA11y",
     "useAIRecommendations",
@@ -11978,7 +11862,6 @@
     "useAutoSave",
     "useAvailableCatalogSizes",
     "useBICategoryFocus",
-    "useBulkImportFile",
     "useBulkSelection",
     "useCMS",
     "useCart",
@@ -12111,7 +11994,6 @@
     "useFiltersSelectionMode",
     "useFiltrosNaUrl",
     "useFocusTrap",
-    "useFormField",
     "useGenericFuzzySearch",
     "useGlobalSearch",
     "useGroupPersonalization",
@@ -12213,7 +12095,6 @@
     "useProductGroups",
     "useProductImages",
     "useProductImagesBatch",
-    "useProductImport",
     "useProductInsights",
     "useProductIntelligenceBadges",
     "useProductIntelligenceData",
@@ -12221,7 +12102,6 @@
     "useProductPrintAreas",
     "useProductPrintAreasV2",
     "useProductRecommendations",
-    "useProductRegistration",
     "useProductVariantStock",
     "useProductVariantsWithStock",
     "useProducts",
@@ -12660,7 +12540,6 @@
     "components/pdf",
     "components/presentation",
     "components/pricing",
-    "components/product-registration",
     "components/products",
     "components/quotes",
     "components/replenishments",

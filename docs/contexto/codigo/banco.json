@@ -8664,7 +8664,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
     "connection-tester",
@@ -10071,7 +10071,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 7,
+   "usada_no_front": 6,
    "usada_em_edges": [],
    "triggers": [
     "notify_discount_approval_trigger",
@@ -11103,7 +11103,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "_shared",
     "connection-tester",
@@ -26276,7 +26276,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 35,
+   "usada_no_front": 34,
    "usada_em_edges": [
     "crm-db-bridge",
     "e2e-auth-test",
@@ -32551,7 +32551,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_seller_discount_limits_updated_at"

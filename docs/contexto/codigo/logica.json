@@ -672,7 +672,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 405,
+   "usado_por": 402,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -762,7 +762,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 69,
+   "usado_por": 68,
    "usado_por_modulos": [
     "components/admin",
     "components/cart",
@@ -5591,7 +5591,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 561,
+   "usado_por": 553,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -5630,7 +5630,6 @@
     "components/personalization",
     "components/presentation",
     "components/pricing",
-    "components/product-registration",
     "components/products",
     "components/quote",
     "components/quotes",
@@ -6923,7 +6922,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/admin",
     "components/layout",

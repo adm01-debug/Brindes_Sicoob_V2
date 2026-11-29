@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "69f202e82c155cc196a46170bf6bc541dd6e790e",
+  "sha": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 03:18 UTC",
-  "files_total": 5400,
-  "code_files": 3957,
-  "code_lines": 585941
+  "generated_at": "2026-11-29 03:35 UTC",
+  "files_total": 5380,
+  "code_files": 3937,
+  "code_lines": 583192
  },
  "version": "1.3.2",
- "facts_hash": "73775711f6edc964",
+ "facts_hash": "d8e59e5ad0b65fca",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,8 +355,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1537,
-   ".tsx": 1500,
+   ".ts": 1531,
+   ".tsx": 1486,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -57939,22 +57939,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/ProductRegistrationPage.tsx",
-    "component": "ProductRegistrationPage",
-    "tables_transitive": [
-     "audit_log",
-     "profiles"
-    ],
-    "invokes_transitive": [
-     "log-login-attempt"
-    ],
-    "rpc_transitive": [
-     "get_sicoob_access_state"
-    ],
-    "deps_count": 39
-   },
-   {
-    "path": "",
     "file": "src/pages/PublicCollectionPage.tsx",
     "component": "PublicCollectionPage",
     "tables_transitive": [],
@@ -63561,7 +63545,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1317,
+  "components_count": 1301,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -63730,10 +63714,6 @@
    {
     "name": "useFocusMode",
     "file": "src/components/compare/FocusModeToggle.tsx"
-   },
-   {
-    "name": "useDashboardWidgets",
-    "file": "src/components/dashboard/DraggableDashboard.tsx"
    },
    {
     "name": "useInfiniteScroll",
@@ -64278,10 +64258,6 @@
    {
     "name": "useBridgeStatusBanner",
     "file": "src/hooks/useBridgeStatusBanner.ts"
-   },
-   {
-    "name": "useBulkImportFile",
-    "file": "src/hooks/useBulkImportFile.ts"
    },
    {
     "name": "useBulkSelection",
@@ -65134,14 +65110,6 @@
    {
     "name": "useProductRecommendations",
     "file": "src/hooks/useProductRecommendations.ts"
-   },
-   {
-    "name": "useProductRegistration",
-    "file": "src/hooks/useProductRegistration.ts"
-   },
-   {
-    "name": "useProductImport",
-    "file": "src/hooks/useProductRegistrationImport.ts"
    },
    {
     "name": "useProductSeoAI",
@@ -66396,8 +66364,8 @@
   },
   {
    "module": "src/components",
-   "files": 1138,
-   "lines": 169366,
+   "files": 1122,
+   "lines": 167227,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66450,7 +66418,6 @@
     "saved_filters",
     "search_analytics",
     "secret_rotation_log",
-    "seller_discount_limits",
     "system_settings",
     "user_comparisons",
     "user_known_devices",
@@ -66471,7 +66438,6 @@
     "CouponManager.tsx: CouponManager",
     "DevAccessAuditAlert.tsx: DevAccessAuditAlert",
     "DiscountApprovalHeaderBadge.tsx: DiscountApprovalHeaderBadge",
-    "DiscountApprovalQueue.tsx: DiscountApprovalQueue",
     "DiscountManagementPanel.tsx: DiscountManagementPanel",
     "GoalTracker.tsx: GoalTracker",
     "GroupPersonalizationManager.tsx: GroupPersonalizationManager",
@@ -66485,7 +66451,6 @@
     "ProductPersonalizationManager.tsx: ProductPersonalizationManager",
     "ProductsManager.tsx: ProductsManager",
     "RlsIntegrationTestsDialog.tsx: RlsIntegrationTestsDialog",
-    "SellerDiscountLimitsPanel.tsx: SellerDiscountLimitsPanel",
     "SortableItem.tsx: SortableItem",
     "SystemFeatureToggles.tsx: SystemFeatureToggles",
     "TechniquesManager.tsx: TechniquesManager",
@@ -66500,15 +66465,17 @@
     "AutoTestIntervalCard.tsx: AutoTestIntervalCard",
     "AutoTestJobStatusCard.tsx: AutoTestJobStatusCard",
     "Bitrix24Tab.tsx: Bitrix24Tab",
-    "BridgeProductsPreviewPanel.tsx: BridgeProductsPreviewPanel"
+    "BridgeProductsPreviewPanel.tsx: BridgeProductsPreviewPanel",
+    "CardSourceDiagnostic.tsx: CardSourceDiagnostic",
+    "ConnectionDetailsDialog.tsx: ConnectionDetailsDialog"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
     "CatalogQualityDashboard.tsx: CatalogQualityDashboard — Enterprise grade panel showing catalog health metrics. Optimized for performance with >5000 SKUs using react-query caching and specific aggregate queries.",
     "DevAccessAuditAlert.tsx: DevAccessAuditAlert Mostra um alerta no dashboard admin quando um usuário com role `dev` NÃO tem acesso esperado a alguma tabela sensível (telemetria/logs/conexões). Indica possível mismatch de RBAC após migration ou regressão de RLS. Visível apenas para devs. Em ambiente saudável, renderiza um bann …",
-    "DiscountApprovalQueue.tsx: DiscountApprovalQueue — fila administrativa de solicitações de desconto pendentes.",
     "DiscountManagementPanel.tsx: DiscountManagementPanel — Painel completo de Gestão de Descontos (limites por vendedor + fila de aprovações). Extraído da antiga AdminDiscountApprovalsPage para reutilização dentro de Usuários.",
-    "MockupPromptManager.tsx: MockupPromptManager — Orchestrator (refactored) Sub-components in ./mockup-prompts/"
+    "MockupPromptManager.tsx: MockupPromptManager — Orchestrator (refactored) Sub-components in ./mockup-prompts/",
+    "OrdersHeatmap.tsx: OrdersHeatmap — matriz 7 (dias) × 24 (horas) de atividade de PEDIDOS."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -66565,7 +66532,6 @@
     "src/components/admin/CouponManager.tsx",
     "src/components/admin/DevAccessAuditAlert.tsx",
     "src/components/admin/DiscountApprovalHeaderBadge.tsx",
-    "src/components/admin/DiscountApprovalQueue.tsx",
     "src/components/admin/DiscountManagementPanel.tsx",
     "src/components/admin/GoalTracker.tsx",
     "src/components/admin/GroupPersonalizationManager.tsx",
@@ -66579,7 +66545,6 @@
     "src/components/admin/ProductPersonalizationManager.tsx",
     "src/components/admin/ProductsManager.tsx",
     "src/components/admin/RlsIntegrationTestsDialog.tsx",
-    "src/components/admin/SellerDiscountLimitsPanel.tsx",
     "src/components/admin/SortableItem.tsx",
     "src/components/admin/SystemFeatureToggles.tsx",
     "src/components/admin/TechniquesManager.tsx",
@@ -66597,7 +66562,6 @@
     "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
     "src/components/admin/connections/CardSourceDiagnostic.tsx",
     "src/components/admin/connections/ConnectionDetailsDialog.tsx",
-    "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
     "src/components/admin/connections/ConnectionPreflightAlert.tsx",
     "src/components/admin/connections/ConnectionRowSourceBadge.tsx",
     "src/components/admin/connections/ConnectionStatusBadge.tsx",
@@ -66631,7 +66595,10 @@
     "src/components/admin/connections/InboundEventsPanel.tsx",
     "src/components/admin/connections/IncidentDetailsDrawer.tsx",
     "src/components/admin/connections/IncidentTimeline72h.tsx",
-    "src/components/admin/connections/IntegrationsHealthCard.tsx"
+    "src/components/admin/connections/IntegrationsHealthCard.tsx",
+    "src/components/admin/connections/IssueMcpKeyForm.tsx",
+    "src/components/admin/connections/JustSavedFlash.tsx",
+    "src/components/admin/connections/KeysValidationTab.tsx"
    ]
   },
   {
@@ -66732,8 +66699,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 316,
-   "lines": 48941,
+   "files": 313,
+   "lines": 48371,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -66834,7 +66801,6 @@
     "useAllowedIPs.ts: useAllowedIPs",
     "useAutoSave.ts: descartarRascunho, useAutoSave",
     "useBridgeStatusBanner.ts: useBridgeStatusBanner",
-    "useBulkImportFile.ts: ImportMode, ImportStep, ParsedData, useBulkImportFile",
     "useBulkSelection.ts: useBulkSelection",
     "useCMS.ts: CMSBanner, CMSSection, useCMS",
     "useCatalogFiltering.ts: useCatalogFiltering",
@@ -66864,15 +66830,16 @@
     "useConnectionTestDetails.ts: TestDetails, useConnectionTestDetails",
     "useConnectionTestHistory.ts: TestHistoryItem, useConnectionTestHistory",
     "useConnectionTester.ts: ConnectionType, ErrorKind, TestResult, useConnectionTester",
-    "useConnectionsOverview.ts: OverviewRow, useConnectionsOverview"
+    "useConnectionsOverview.ts: OverviewRow, useConnectionsOverview",
+    "useConnectionsOverviewFilters.ts: OverviewStatusFilter, OverviewWindowFilter, OverviewFilters, applyFilters, useConnectionsOverviewFilters"
    ],
    "docs": [
     "useAIRecommendations.ts: useAIRecommendations — Hook para consumir a edge function ai-recommendations. Recebe perfil de cliente + lista de produtos e retorna recomendações rankeadas por IA. Features: - AbortController para cancelamento de requisições em andamento - Retry com backoff exponencial (até 2 tentativas em erros 5x …",
     "useAdminKitTemplates.ts: Admin Kit Templates Hook CRUD para a tabela kit_templates (admin only).",
     "useAiUsage.ts: Hook for AI usage tracking data. Users see their own usage; admins see all users.",
-    "useBulkImportFile.ts: useBulkImportFile — Encapsulates file parsing, column mapping, and data transformation for the BulkImportPanel component.",
     "useBulkSelection.ts: src/hooks/useBulkSelection.ts",
-    "useCatalogFiltering.ts: useCatalogFiltering — Filtering and sorting logic extracted from useCatalogState"
+    "useCatalogFiltering.ts: useCatalogFiltering — Filtering and sorting logic extracted from useCatalogState",
+    "useCatalogRealStats.ts: useCatalogRealStats — Fetches real aggregate counts from the external DB. Uses individual queries (not batch) because batch doesn't support countMode."
    ],
    "deps": [
     "@elevenlabs/react",
@@ -66881,7 +66848,6 @@
     "date-fns",
     "fuse.js",
     "lucide-react",
-    "papaparse",
     "react",
     "react-hook-form",
     "react-router-dom",
@@ -66912,7 +66878,6 @@
     "src/hooks/useAllowedIPs.ts",
     "src/hooks/useAutoSave.ts",
     "src/hooks/useBridgeStatusBanner.ts",
-    "src/hooks/useBulkImportFile.ts",
     "src/hooks/useBulkSelection.ts",
     "src/hooks/useCMS.ts",
     "src/hooks/useCatalogFiltering.ts",
@@ -66980,7 +66945,8 @@
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGlobalShortcuts.ts",
     "src/hooks/useGravacaoPriceV2.ts",
-    "src/hooks/useGravacaoV2.ts"
+    "src/hooks/useGravacaoV2.ts",
+    "src/hooks/useIPValidation.ts"
    ]
   },
   {
@@ -67179,8 +67145,8 @@
   },
   {
    "module": "src/pages",
-   "files": 196,
-   "lines": 51800,
+   "files": 195,
+   "lines": 51760,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67367,7 +67333,6 @@
     "src/pages/PriceSimulatorPage.tsx",
     "src/pages/ProductDetail.tsx",
     "src/pages/ProductMatchPage.tsx",
-    "src/pages/ProductRegistrationPage.tsx",
     "src/pages/PublicCollectionPage.tsx",
     "src/pages/PublicComparisonPage.tsx",
     "src/pages/PublicDossierPage.tsx",
@@ -67406,7 +67371,8 @@
     "src/pages/admin/AdminCooperativasPage.tsx",
     "src/pages/admin/AdminExternalDbPage.tsx",
     "src/pages/admin/AdminLoginAttemptsPage.tsx",
-    "src/pages/admin/AdminMigracaoPapeisPage.tsx"
+    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
+    "src/pages/admin/AdminNewsletterPage.tsx"
    ]
   },
   {
@@ -68713,7 +68679,6 @@
    },
    "connection_test_history": {
     "select": [
-     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
      "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
      "src/components/admin/connections/IntegrationsHealthCard.tsx",
      "src/components/admin/connections/useIncidentDetails.ts",
@@ -68911,7 +68876,6 @@
    "discount_approval_requests": {
     "select": [
      "src/components/admin/DiscountApprovalHeaderBadge.tsx",
-     "src/components/admin/DiscountApprovalQueue.tsx",
      "src/components/dashboard/MyDiscountRequestsWidget.tsx",
      "src/components/layout/SidebarReorganized.tsx",
      "src/hooks/useDiscountApproval.ts",
@@ -68920,11 +68884,10 @@
      "tests/integration/discountApprovalFlow.test.ts",
      "tests/scripts/check-seller-scope.test.ts"
     ],
-    "update": [
-     "src/components/admin/DiscountApprovalQueue.tsx",
+    "insert": [
      "tests/integration/discountApprovalFlow.test.ts"
     ],
-    "insert": [
+    "update": [
      "tests/integration/discountApprovalFlow.test.ts"
     ]
    },
@@ -68992,7 +68955,6 @@
    },
    "external_connections": {
     "select": [
-     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
      "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
      "src/components/admin/connections/DataSourceDebugTab.tsx",
      "src/components/admin/connections/IntegrationsHealthCard.tsx",
@@ -69875,7 +69837,6 @@
     "select": [
      "scripts/test-rls.mjs",
      "src/components/admin/DiscountManagementPanel.tsx",
-     "src/components/admin/SellerDiscountLimitsPanel.tsx",
      "src/components/admin/security/RecentAuditTable.tsx",
      "src/components/admin/security/keys/audit/useAutoRevocations.ts",
      "src/components/admin/security/keys/audit/useMcpAuditFeed.ts",
@@ -70328,12 +70289,10 @@
    },
    "seller_discount_limits": {
     "select": [
-     "src/components/admin/SellerDiscountLimitsPanel.tsx",
      "src/hooks/useSellerDiscountLimits.ts",
      "src/pages/admin/SellerDiscountLimitsAdminPage.tsx"
     ],
     "upsert": [
-     "src/components/admin/SellerDiscountLimitsPanel.tsx",
      "src/hooks/useSellerDiscountLimits.ts",
      "src/pages/admin/SellerDiscountLimitsAdminPage.tsx"
     ],
@@ -74562,14 +74521,6 @@
     "chain": []
    },
    {
-    "file": "src/components/product-registration/productFormTypes.ts",
-    "name": "productFormSchema",
-    "kind": "object",
-    "body": "{ name: z.string().min(3, \"Nome deve ter pelo menos 3 caracteres\"), sku: z.string().min(2, \"SKU deve ter pelo menos 2 caracteres\"), price: z.number().min(0.01, \"Preço deve ser maior que zero\"), supplier_id: z.string().min(1, \"Selecione um fornecedor\"), category_id: z.string().min(1, \"Selecione uma categoria\"), images: z.array(z.object({ url: z.string().url(\"URL inválida\"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum([\"main\", \"gallery\", \"detail\", \"mockup\"]).optional(), })).min(1, \"Adicione pelo menos uma imagem\"), colors: z.array(z.string()).min(1, \"Selecione pelo menos uma cor\"), materials: z.array(z.string()).min(1, \"Selecione pelo menos um material\"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …",
-    "refines": [],
-    "chain": []
-   },
-   {
     "file": "src/lib/validations/authSchema.ts",
     "name": "loginSchema",
     "kind": "object",
@@ -75843,11 +75794,6 @@
     "values": "recent | oldest | price-asc | price-desc | name-asc | name-desc | category"
    },
    {
-    "file": "src/components/inventory/StockBadge.tsx",
-    "name": "StockStatus",
-    "values": "in-stock | low-stock | out-of-stock | pre-order | incoming"
-   },
-   {
     "file": "src/components/inventory/risk/types.ts",
     "name": "RiskSeverity",
     "values": "critical | warning | ok"
@@ -75926,16 +75872,6 @@
     "file": "src/contexts/ThemeContext.tsx",
     "name": "Theme",
     "values": "light | dark | auto"
-   },
-   {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "name": "ImportMode",
-    "values": "template | custom"
-   },
-   {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "name": "ImportStep",
-    "values": "upload | mapping | preview | importing | results"
    },
    {
     "file": "src/hooks/useCatalogMarketing.ts",
@@ -77456,10 +77392,6 @@
     "msg": "sem resposta"
    },
    {
-    "file": "src/components/admin/SellerDiscountLimitsPanel.tsx",
-    "msg": "Não autenticado"
-   },
-   {
     "file": "src/components/admin/SystemFeatureToggles.tsx",
     "msg": "Erro ao carregar flags do sistema"
    },
@@ -78768,14 +78700,6 @@
     "msg": "Erro ao enviar foto: "
    },
    {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "msg": ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
-   },
-   {
-    "file": "src/components/product-registration/sections/MediaAttributesSection.tsx",
-    "msg": "URL inválida"
-   },
-   {
     "file": "src/components/products/ProductPersonalizationRules.tsx",
     "msg": "Erro ao exportar ${format === "
    },
@@ -79144,22 +79068,6 @@
     "msg": "Not authenticated"
    },
    {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "msg": "Arquivo vazio ou sem dados"
-   },
-   {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "msg": "Erro ao ler CSV: ${error.message}"
-   },
-   {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "msg": "Formato não suportado. Use CSV ou XLSX."
-   },
-   {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "msg": "Planilha vazia ou sem abas"
-   },
-   {
     "file": "src/hooks/useCatalogMarketing.ts",
     "msg": "Classificações de marketing excederam ${MAX_PAGES * PAGE_SIZE} vínculos"
    },
@@ -79498,14 +79406,6 @@
    {
     "file": "src/hooks/useProductFreshnessOverride.ts",
     "msg": "Validade inválida — use 30, 60 ou 90 dias."
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "msg": "Falha ao criar produto"
-   },
-   {
-    "file": "src/hooks/useProductRegistrationImport.ts",
-    "msg": "${progress.failed} produto(s) falharam na importação"
    },
    {
     "file": "src/hooks/useProductSeoAI.ts",
@@ -82408,20 +82308,12 @@
     "text": "* Visível apenas para devs. Em ambiente saudável, renderiza um banner"
    },
    {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "text": "* DiscountApprovalQueue — fila administrativa de solicitações de desconto pendentes."
-   },
-   {
     "file": "src/components/admin/ImageUploadButton.tsx",
     "text": "🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real"
    },
    {
     "file": "src/components/admin/ProductsManager.tsx",
     "text": "* Consulta paginada do catálogo mestre, com modo somente leitura."
-   },
-   {
-    "file": "src/components/admin/SellerDiscountLimitsPanel.tsx",
-    "text": "* SellerDiscountLimitsPanel — gestão administrativa do limite máximo de desconto por vendedor."
    },
    {
     "file": "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
@@ -98716,12 +98608,6 @@
     "kind": "filtra"
    },
    {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "field": "status",
-    "value": "pending",
-    "kind": "filtra"
-   },
-   {
     "file": "src/components/admin/DiscountManagementPanel.tsx",
     "field": "status",
     "value": "pending",
@@ -98822,12 +98708,6 @@
     "field": "status",
     "value": "rejected",
     "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/SellerDiscountLimitsPanel.tsx",
-    "field": "role",
-    "value": "vendedor",
-    "kind": "filtra"
    },
    {
     "file": "src/components/admin/categories/CategoriesManager.tsx",
@@ -100738,12 +100618,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/components/inventory/StockBadge.tsx",
-    "field": "status",
-    "value": "low-stock",
-    "kind": "compara"
-   },
-   {
     "file": "src/components/inventory/StockDashboard.tsx",
     "field": "status",
     "value": "all",
@@ -101270,42 +101144,6 @@
     "field": "type",
     "value": "complementary",
     "kind": "escreve"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "upload",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "upload",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "mapping",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "preview",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "importing",
-    "kind": "compara"
-   },
-   {
-    "file": "src/components/product-registration/BulkImportPanel.tsx",
-    "field": "step",
-    "value": "results",
-    "kind": "compara"
    },
    {
     "file": "src/components/products/BulkActionBar.tsx",
@@ -102928,12 +102766,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useBulkImportFile.ts",
-    "field": "type",
-    "value": "array",
-    "kind": "escreve"
-   },
-   {
     "file": "src/hooks/useClientOrdersHistory.ts",
     "field": "status",
     "value": "cancelado",
@@ -103549,132 +103381,6 @@
     "file": "src/hooks/useProductIntelligenceBadges.ts",
     "field": "type",
     "value": "last-units",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "list",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "list",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "list",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "text",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useProductRegistration.ts",
-    "field": "type",
-    "value": "number",
     "kind": "escreve"
    },
    {
@@ -110154,30 +109860,6 @@
     "body": "const { isAdmin } = useAuth(); const navigate = useNavigate(); const { data: count = 0 } = useQuery({ queryKey: QUERY_KEY, queryFn: async () => { const { count } = await supabase // rls-allow: admin-only via has_role; RLS filtra .from(\"discount_approval_requests\") .select(\"*\", { count: \"exact\", head: true }) .eq(\"status\", \"pending\"); return count || 0; }, enabled: isAdmin, refetchInterval: 60_000, staleTime: 15_000, }); useDiscountApprovalRealtime(isAdmin); if (!isAdmin || count === 0) return nu …"
    },
    {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "name": "DiscountHeader",
-    "params": "{ quote, hasMarkup, apparent, realPct, markup, limit }: { quote?: QuoteSummary | null; hasMarkup: boolean; apparent: num",
-    "body": "const title = hasMarkup ? `Real: ${realPct.toFixed(2)}% · Aparente: ${apparent.toFixed(1)}% · Markup: +${markup.toFixed(1)}%` : undefined; return ( <CardHeader className=\"pb-3\"><CardTitle className=\"text-base flex items-center justify-between gap-2 flex-wrap\"> <span>Orçamento {quote?.quote_number ?? \"—\"}</span> <div className=\"flex gap-1.5 flex-wrap\"> {hasMarkup && <Badge variant=\"outline\" className=\"bg-warning/10 text-warning border-warning/30\">Aparente {apparent.toFixed(1)}%</Badge>} <Badge va …"
-   },
-   {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "name": "DiscountRequestCard",
-    "params": "{ notes, onNotesChange, onRespond, pending, request }: DiscountRequestCardProps",
-    "body": "const quote = request.quotes; const markup = Number(quote?.negotiation_markup_percent ?? 0); const apparent = Number(quote?.discount_percent ?? 0); const realPct = Number(quote?.real_discount_percent ?? request.requested_discount_percent); const hasMarkup = markup > 0; return ( <Card> <DiscountHeader quote={quote} hasMarkup={hasMarkup} apparent={apparent} realPct={realPct} markup={markup} limit={request.max_allowed_percent} /> <CardContent className=\"space-y-3\"> <ClientSummary quote={quote} /> < …"
-   },
-   {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "name": "fetchDiscountApprovalQueue",
-    "params": "",
-    "body": "const { data, error } = await supabase // rls-allow: fila exclusiva de supervisor; policy valida a cooperativa .from(\"discount_approval_requests\") .select(\"*, quotes:quote_id(quote_number, client_name, client_company, total, subtotal, discount_percent, negotiation_markup_percent, real_subtotal, real_discount_percent)\") .eq(\"status\", \"pending\") .order(\"created_at\", { ascending: true }); if (error) throw error; return data || [];"
-   },
-   {
-    "file": "src/components/admin/DiscountApprovalQueue.tsx",
-    "name": "DiscountApprovalQueue",
-    "params": "",
-    "body": "const [notes, setNotes] = useState<Record<string, string>>({}); const { data, isLoading, respond } = useDiscountApprovalQueue(notes); if (isLoading) { return <div className=\"space-y-3\">{[0, 1].map((i) => <Skeleton key={i} className=\"h-32\" />)}</div>; } if (!data?.length) { return ( <Card> <CardContent className=\"py-12 text-center\"> <ShieldAlert className=\"h-10 w-10 mx-auto text-muted-foreground mb-2\" /> <p className=\"text-sm text-muted-foreground\">Nenhuma solicitação pendente.</p> </CardContent> …"
-   },
-   {
     "file": "src/components/admin/DiscountManagementPanel.tsx",
     "name": "formatCurrency",
     "params": "value: number",
@@ -111736,18 +111418,6 @@
     "name": "calculateMatchScore",
     "params": "source: Product, candidate: Product",
     "body": "score: number; reasons: string[]"
-   },
-   {
-    "file": "src/hooks/useProductRegistrationImport.ts",
-    "name": "validateIdentity",
-    "params": "row: BulkImportRow, errors: string[]",
-    "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
-   },
-   {
-    "file": "src/hooks/useProductRegistrationImport.ts",
-    "name": "parsePrice",
-    "params": "value: string | number, errors: string[]",
-    "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
    },
    {
     "file": "src/hooks/useProductSeoAI.ts",
@@ -165453,10 +165123,6 @@
     "limit": "100"
    },
    {
-    "file": "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-    "limit": "1"
-   },
-   {
     "file": "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
     "limit": "50"
    },
@@ -166866,7 +166532,6 @@
      ],
      "text": [
       "escreve:src/components/admin/InlineEditField.tsx",
-      "escreve:src/hooks/useProductRegistration.ts",
       "escreve:supabase/functions/analyze-logo-colors/index.ts",
       "escreve:supabase/functions/generate-ad-image/index.ts",
       "escreve:supabase/functions/generate-mockup/index.ts",
@@ -166879,7 +166544,6 @@
       "compara:src/components/admin/products/SupplierFiscalInfo.tsx",
       "compara:src/lib/telemetry/bridgeCallMetrics.ts",
       "escreve:src/components/admin/categories/CategoriesManager.tsx",
-      "escreve:src/hooks/useProductRegistration.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/mcp-server/index.ts",
       "escreve:supabase/functions/voice-agent/systemPrompt.ts"
@@ -166971,7 +166635,6 @@
      ],
      "array": [
       "escreve:src/components/admin/products/bulk-import/StepUpload.tsx",
-      "escreve:src/hooks/useBulkImportFile.ts",
       "escreve:src/lib/admin-export-utils.ts",
       "escreve:supabase/functions/comparison-ai-advisor/index.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
@@ -167274,9 +166937,6 @@
      "last-units": [
       "escreve:src/hooks/useProductIntelligenceBadges.ts"
      ],
-     "list": [
-      "escreve:src/hooks/useProductRegistration.ts"
-     ],
      "quote_comment": [
       "escreve:src/hooks/useQuoteComments.ts"
      ],
@@ -167577,7 +167237,6 @@
       "escreve:src/components/admin/users/CreateUserDialog.tsx",
       "escreve:src/services/sicoob/userService.ts",
       "escreve:supabase/functions/sicoob-seed-qa/index.ts",
-      "filtra:src/components/admin/SellerDiscountLimitsPanel.tsx",
       "filtra:src/pages/admin/SellerDiscountLimitsAdminPage.tsx"
      ],
      "agente": [
@@ -167800,7 +167459,6 @@
       "escreve:supabase/functions/send-notification/index.ts",
       "escreve:supabase/functions/sicoob-seed-qa/index.ts",
       "filtra:src/components/admin/DiscountApprovalHeaderBadge.tsx",
-      "filtra:src/components/admin/DiscountApprovalQueue.tsx",
       "filtra:src/components/dashboard/MyPendingOrdersWidget.tsx",
       "filtra:src/components/layout/SidebarReorganized.tsx",
       "filtra:src/hooks/quotes/usePendingQuotesCount.ts",
@@ -168161,7 +167819,6 @@
       "compara:src/components/compare/ComparisonRadarChart.tsx",
       "compara:src/components/compare/StockRiskBadge.tsx",
       "compara:src/components/compare/SupplierComparisonModal.tsx",
-      "compara:src/components/inventory/StockBadge.tsx",
       "compara:src/components/products/ProductListItem.tsx",
       "compara:src/components/products/ProductQuickView.tsx",
       "compara:src/components/products/ProductTableView.tsx",
@@ -168718,23 +168375,19 @@
     },
     "step": {
      "mapping": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx",
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "complete": [
       "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "upload": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx",
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "preview": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx",
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "importing": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx",
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "loading": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
@@ -168744,9 +168397,6 @@
      ],
      "otp": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
-     ],
-     "results": [
-      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "intro": [
       "compara:src/components/security/MfaEnrollmentDialog.tsx"
@@ -173281,13 +172931,6 @@
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
      "src/hooks/useCatalogMarketing.ts"
-    ]
-   },
-   {
-    "table": "discount_approval_requests",
-    "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
-    "files": [
-     "src/components/admin/DiscountApprovalQueue.tsx"
     ]
    },
    {
@@ -182861,6 +182504,15 @@
    },
    {
     "kind": "status",
+    "msg": "valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/inventory/StockDashboard.tsx",
+     "compara:src/hooks/useVariantStock.ts",
+     "compara:src/types/stock.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/kit-builder/VolumeIndicator.tsx"
@@ -183659,13 +183311,6 @@
     "msg": "`catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/hooks/useCatalogMarketing.ts"
-    ]
-   },
-   {
-    "kind": "rls",
-    "msg": "`discount_approval_requests`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
-    "where": [
-     "src/components/admin/DiscountApprovalQueue.tsx"
     ]
    },
    {
@@ -191539,62 +191184,6 @@
     }
    ]
   },
-  "src/components/admin/DiscountApprovalQueue.tsx": {
-   "path": "src/components/admin/DiscountApprovalQueue.tsx",
-   "lines": 180,
-   "exports": [
-    "function DiscountApprovalQueue"
-   ],
-   "tables": [
-    {
-     "table": "discount_approval_requests",
-     "op": "select"
-    },
-    {
-     "table": "discount_approval_requests",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "discount_approval_requests": [
-     "id",
-     "status"
-    ]
-   },
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "* DiscountApprovalQueue — fila administrativa de solicitações de desconto pendentes."
-   ],
-   "doc": "DiscountApprovalQueue — fila administrativa de solicitações de desconto pendentes.",
-   "calc_fns": [
-    {
-     "name": "DiscountHeader",
-     "params": "{ quote, hasMarkup, apparent, realPct, markup, limit }: { quote?: QuoteSummary | null; hasMarkup: boolean; apparent: num",
-     "body": "const title = hasMarkup ? `Real: ${realPct.toFixed(2)}% · Aparente: ${apparent.toFixed(1)}% · Markup: +${markup.toFixed(1)}%` : undefined; return ( <CardHeader className=\"pb-3\"><CardTitle className=\"text-base flex items-center justify-between gap-2 flex-wrap\"> <span>Orçamento {quote?.quote_number ?? \"—\"}</span> <div className=\"flex gap-1.5 flex-wrap\"> {hasMarkup && <Badge variant=\"outline\" className=\"bg-warning/10 text-warning border-warning/30\">Aparente {apparent.toFixed(1)}%</Badge>} <Badge va …"
-    },
-    {
-     "name": "DiscountRequestCard",
-     "params": "{ notes, onNotesChange, onRespond, pending, request }: DiscountRequestCardProps",
-     "body": "const quote = request.quotes; const markup = Number(quote?.negotiation_markup_percent ?? 0); const apparent = Number(quote?.discount_percent ?? 0); const realPct = Number(quote?.real_discount_percent ?? request.requested_discount_percent); const hasMarkup = markup > 0; return ( <Card> <DiscountHeader quote={quote} hasMarkup={hasMarkup} apparent={apparent} realPct={realPct} markup={markup} limit={request.max_allowed_percent} /> <CardContent className=\"space-y-3\"> <ClientSummary quote={quote} /> < …"
-    },
-    {
-     "name": "fetchDiscountApprovalQueue",
-     "params": "",
-     "body": "const { data, error } = await supabase // rls-allow: fila exclusiva de supervisor; policy valida a cooperativa .from(\"discount_approval_requests\") .select(\"*, quotes:quote_id(quote_number, client_name, client_company, total, subtotal, discount_percent, negotiation_markup_percent, real_subtotal, real_discount_percent)\") .eq(\"status\", \"pending\") .order(\"created_at\", { ascending: true }); if (error) throw error; return data || [];"
-    },
-    {
-     "name": "DiscountApprovalQueue",
-     "params": "",
-     "body": "const [notes, setNotes] = useState<Record<string, string>>({}); const { data, isLoading, respond } = useDiscountApprovalQueue(notes); if (isLoading) { return <div className=\"space-y-3\">{[0, 1].map((i) => <Skeleton key={i} className=\"h-32\" />)}</div>; } if (!data?.length) { return ( <Card> <CardContent className=\"py-12 text-center\"> <ShieldAlert className=\"h-10 w-10 mx-auto text-muted-foreground mb-2\" /> <p className=\"text-sm text-muted-foreground\">Nenhuma solicitação pendente.</p> </CardContent> …"
-    }
-   ]
-  },
   "src/components/admin/DiscountManagementPanel.tsx": {
    "path": "src/components/admin/DiscountManagementPanel.tsx",
    "lines": 656,
@@ -191954,53 +191543,6 @@
    ],
    "doc": "RlsIntegrationTestsDialog — Dispara a edge function `rls-integration-tests` que valida policies RLS executando SELECT/INSERT/UPDATE/DELETE como vendedor (próprios e alheios) e como admin (invocador), exibindo a matriz de resultados."
   },
-  "src/components/admin/SellerDiscountLimitsPanel.tsx": {
-   "path": "src/components/admin/SellerDiscountLimitsPanel.tsx",
-   "lines": 78,
-   "exports": [
-    "function SellerDiscountLimitsPanel"
-   ],
-   "tables": [
-    {
-     "table": "profiles",
-     "op": "select"
-    },
-    {
-     "table": "seller_discount_limits",
-     "op": "select"
-    },
-    {
-     "table": "seller_discount_limits",
-     "op": "upsert"
-    }
-   ],
-   "table_cols": {
-    "profiles": [
-     "email",
-     "full_name",
-     "role",
-     "user_id"
-    ],
-    "seller_discount_limits": [
-     "max_discount_percent",
-     "user_id"
-    ]
-   },
-   "errors": [
-    "Não autenticado"
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "vendedor",
-     "kind": "filtra"
-    }
-   ],
-   "rule_comments": [
-    "* SellerDiscountLimitsPanel — gestão administrativa do limite máximo de desconto por vendedor."
-   ],
-   "doc": "SellerDiscountLimitsPanel — gestão administrativa do limite máximo de desconto por vendedor."
-  },
   "src/components/admin/SortableItem.tsx": {
    "path": "src/components/admin/SortableItem.tsx",
    "lines": 56,
@@ -192291,46 +191833,6 @@
    ],
    "rule_comments": [
     "* Mostra **apenas** dados não-sensíveis:"
-   ]
-  },
-  "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx": {
-   "path": "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-   "lines": 263,
-   "exports": [
-    "function ConnectionErrorDetailsDialog"
-   ],
-   "tables": [
-    {
-     "table": "external_connections",
-     "op": "select"
-    },
-    {
-     "table": "external_connections",
-     "op": "select"
-    },
-    {
-     "table": "connection_test_history",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "external_connections": [
-     "id",
-     "type"
-    ],
-    "connection_test_history": [
-     "connection_id",
-     "error_kind",
-     "error_message",
-     "id",
-     "latency_ms",
-     "status_code",
-     "success",
-     "tested_at"
-    ]
-   },
-   "pagination": [
-    "1"
    ]
   },
   "src/components/admin/connections/ConnectionPreflightAlert.tsx": {
@@ -195124,13 +194626,6 @@
     "function CategoryCascadeSelector"
    ],
    "doc": "CategoryCascadeSelector — Seleção de categoria com cascata de 2+ níveis, breadcrumb persistente e navegação em árvore via dialog."
-  },
-  "src/components/admin/products/CategorySelect.tsx": {
-   "path": "src/components/admin/products/CategorySelect.tsx",
-   "lines": 245,
-   "exports": [
-    "function CategorySelect"
-   ]
   },
   "src/components/admin/products/HorizontalStepper.tsx": {
    "path": "src/components/admin/products/HorizontalStepper.tsx",
@@ -200453,25 +199948,6 @@
     "function SyncedZoomGallery"
    ]
   },
-  "src/components/dashboard/DraggableDashboard.tsx": {
-   "path": "src/components/dashboard/DraggableDashboard.tsx",
-   "lines": 369,
-   "exports": [
-    "interface DashboardWidget",
-    "interface WidgetConfig",
-    "interface DraggableDashboardProps",
-    "interface DraggableWidgetProps",
-    "interface UseDashboardWidgetsOptions",
-    "function useDashboardWidgets",
-    "function DraggableWidget",
-    "interface WidgetPickerProps",
-    "function WidgetPicker",
-    "function DraggableDashboard"
-   ],
-   "hooks": [
-    "useDashboardWidgets"
-   ]
-  },
   "src/components/dashboard/MyClientsWidget.tsx": {
    "path": "src/components/dashboard/MyClientsWidget.tsx",
    "lines": 253,
@@ -200764,11 +200240,6 @@
     "/filtros",
     "/filtros?datasComemorativas="
    ]
-  },
-  "src/components/dashboard/index.ts": {
-   "path": "src/components/dashboard/index.ts",
-   "lines": 15,
-   "doc": "Draggable dashboard components"
   },
   "src/components/dashboard/widget-filters/WidgetFiltersBar.tsx": {
    "path": "src/components/dashboard/widget-filters/WidgetFiltersBar.tsx",
@@ -202391,37 +201862,6 @@
     "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);",
     "useEffect(() => { void fetchAll(); const interval = setInterval(() => void fetchAll(), 5 * 60 * 1000); return () => clearInterval(interval); }, [fetchAll]);"
    ]
-  },
-  "src/components/inventory/StockBadge.tsx": {
-   "path": "src/components/inventory/StockBadge.tsx",
-   "lines": 187,
-   "exports": [
-    "type StockStatus",
-    "const StockBadge",
-    "function getStockStatus",
-    "const StockIndicator"
-   ],
-   "enums": [
-    {
-     "name": "StockStatus",
-     "values": "in-stock | low-stock | out-of-stock | pre-order | incoming"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "low-stock",
-     "kind": "compara"
-    }
-   ]
-  },
-  "src/components/inventory/StockCategoryTreeSelect.tsx": {
-   "path": "src/components/inventory/StockCategoryTreeSelect.tsx",
-   "lines": 140,
-   "exports": [
-    "function StockCategoryTreeSelect"
-   ],
-   "doc": "StockCategoryTreeSelect — Compact hierarchical category selector for stock filters. Uses useCategoriesTree to show full tree with expand/collapse."
   },
   "src/components/inventory/StockDashboard.tsx": {
    "path": "src/components/inventory/StockDashboard.tsx",
@@ -205765,118 +205205,6 @@
     "/** Limiar alto: se faltar ≤15%, prioridade alta */",
     "/** Limiar: só sugere próxima faixa se faltar ≤30% da quantidade atual */"
    ]
-  },
-  "src/components/product-registration/BulkImportPanel.tsx": {
-   "path": "src/components/product-registration/BulkImportPanel.tsx",
-   "lines": 155,
-   "exports": [
-    "function BulkImportPanel"
-   ],
-   "errors": [
-    ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
-   ],
-   "status_values": [
-    {
-     "field": "step",
-     "value": "upload",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "upload",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "mapping",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "preview",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "importing",
-     "kind": "compara"
-    },
-    {
-     "field": "step",
-     "value": "results",
-     "kind": "compara"
-    }
-   ],
-   "doc": "BulkImportPanel — Refactored to use useBulkImportFile hook. UI-only: delegates file parsing/mapping logic to the hook."
-  },
-  "src/components/product-registration/BulkImportSteps.tsx": {
-   "path": "src/components/product-registration/BulkImportSteps.tsx",
-   "lines": 172,
-   "exports": [
-    "function MappingStep",
-    "function PreviewStep",
-    "function ImportingStep",
-    "function ResultsStep"
-   ],
-   "doc": "Import step components extracted from BulkImportPanel"
-  },
-  "src/components/product-registration/ProductRegistrationForm.tsx": {
-   "path": "src/components/product-registration/ProductRegistrationForm.tsx",
-   "lines": 70,
-   "exports": [
-    "function ProductRegistrationForm"
-   ],
-   "doc": "ProductRegistrationForm — Orchestrator (refactored) Sections extracted to ./sections/"
-  },
-  "src/components/product-registration/index.ts": {
-   "path": "src/components/product-registration/index.ts",
-   "lines": 3
-  },
-  "src/components/product-registration/productFormTypes.ts": {
-   "path": "src/components/product-registration/productFormTypes.ts",
-   "lines": 49,
-   "exports": [
-    "const productFormSchema",
-    "type ProductFormSchema",
-    "interface ReferenceDataState"
-   ],
-   "zod": [
-    {
-     "name": "productFormSchema",
-     "kind": "object",
-     "body": "{ name: z.string().min(3, \"Nome deve ter pelo menos 3 caracteres\"), sku: z.string().min(2, \"SKU deve ter pelo menos 2 caracteres\"), price: z.number().min(0.01, \"Preço deve ser maior que zero\"), supplier_id: z.string().min(1, \"Selecione um fornecedor\"), category_id: z.string().min(1, \"Selecione uma categoria\"), images: z.array(z.object({ url: z.string().url(\"URL inválida\"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum([\"main\", \"gallery\", \"detail\", \"mockup\"]).optional(), })).min(1, \"Adicione pelo menos uma imagem\"), colors: z.array(z.string()).min(1, \"Selecione pelo menos uma cor\"), materials: z.array(z.string()).min(1, \"Selecione pelo menos um material\"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …",
-     "refines": [],
-     "chain": []
-    }
-   ],
-   "doc": "Shared types for product registration form"
-  },
-  "src/components/product-registration/sections/BasicDataSection.tsx": {
-   "path": "src/components/product-registration/sections/BasicDataSection.tsx",
-   "lines": 69,
-   "exports": [
-    "function BasicDataSection"
-   ],
-   "doc": "BasicDataSection — Dados básicos + Fornecedor/Categoria do formulário de registro"
-  },
-  "src/components/product-registration/sections/DetailsSection.tsx": {
-   "path": "src/components/product-registration/sections/DetailsSection.tsx",
-   "lines": 69,
-   "exports": [
-    "function DetailsSection"
-   ],
-   "doc": "DetailsSection — Descrição, Dimensões, Estoque"
-  },
-  "src/components/product-registration/sections/MediaAttributesSection.tsx": {
-   "path": "src/components/product-registration/sections/MediaAttributesSection.tsx",
-   "lines": 75,
-   "exports": [
-    "function MediaAttributesSection"
-   ],
-   "errors": [
-    "URL inválida"
-   ],
-   "doc": "MediaAttributesSection — Imagens, Cores, Materiais, Técnicas"
   },
   "src/components/products/BulkActionBar.tsx": {
    "path": "src/components/products/BulkActionBar.tsx",
@@ -212176,43 +211504,6 @@
     "useBridgeStatusBanner"
    ]
   },
-  "src/hooks/useBulkImportFile.ts": {
-   "path": "src/hooks/useBulkImportFile.ts",
-   "lines": 161,
-   "exports": [
-    "type ImportMode",
-    "type ImportStep",
-    "interface ParsedData",
-    "function useBulkImportFile"
-   ],
-   "errors": [
-    "Arquivo vazio ou sem dados",
-    "Erro ao ler CSV: ${error.message}",
-    "Formato não suportado. Use CSV ou XLSX.",
-    "Planilha vazia ou sem abas"
-   ],
-   "enums": [
-    {
-     "name": "ImportMode",
-     "values": "template | custom"
-    },
-    {
-     "name": "ImportStep",
-     "values": "upload | mapping | preview | importing | results"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "array",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "useBulkImportFile — Encapsulates file parsing, column mapping, and data transformation for the BulkImportPanel component.",
-   "hooks": [
-    "useBulkImportFile"
-   ]
-  },
   "src/hooks/useBulkSelection.ts": {
    "path": "src/hooks/useBulkSelection.ts",
    "lines": 50,
@@ -216653,158 +215944,6 @@
    ],
    "pagination": [
     "20"
-   ]
-  },
-  "src/hooks/useProductRegistration.ts": {
-   "path": "src/hooks/useProductRegistration.ts",
-   "lines": 233,
-   "exports": [
-    "interface ProductFormData",
-    "interface ProductImageInput",
-    "interface BulkImportRow",
-    "interface ImportValidationResult",
-    "interface ColumnMapping",
-    "function useProductRegistration",
-    "const PRODUCT_FIELDS"
-   ],
-   "errors": [
-    "Falha ao criar produto"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "list",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "list",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "list",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "text",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    }
-   ],
-   "hooks": [
-    "useProductRegistration"
-   ]
-  },
-  "src/hooks/useProductRegistrationImport.ts": {
-   "path": "src/hooks/useProductRegistrationImport.ts",
-   "lines": 176,
-   "exports": [
-    "function useProductImport"
-   ],
-   "errors": [
-    "${progress.failed} produto(s) falharam na importação"
-   ],
-   "doc": "Import-related logic extracted from useProductRegistration",
-   "hooks": [
-    "useProductImport"
-   ],
-   "calc_fns": [
-    {
-     "name": "validateIdentity",
-     "params": "row: BulkImportRow, errors: string[]",
-     "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
-    },
-    {
-     "name": "parsePrice",
-     "params": "value: string | number, errors: string[]",
-     "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
-    }
    ]
   },
   "src/hooks/useProductSeoAI.ts": {
@@ -228396,14 +227535,6 @@
     "/produto/"
    ],
    "doc": "ProductMatchPage — \"Match\" tool for sellers. Side-by-side layout: selected product on the left, matches on the right. v3: Sub-components extracted to product-match/ folder."
-  },
-  "src/pages/ProductRegistrationPage.tsx": {
-   "path": "src/pages/ProductRegistrationPage.tsx",
-   "lines": 40,
-   "exports": [
-    "function ProductRegistrationPage"
-   ],
-   "doc": "ProductRegistrationPage — wrapper de página para o formulário de cadastro de produtos."
   },
   "src/pages/PublicCollectionPage.tsx": {
    "path": "src/pages/PublicCollectionPage.tsx",
@@ -265801,10 +264932,38 @@
   }
  },
  "git": {
-  "sha": "69f202e82c155cc196a46170bf6bc541dd6e790e",
+  "sha": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "001247e",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
+    "files": [
+     "src/components/admin/DiscountApprovalQueue.tsx",
+     "src/components/admin/SellerDiscountLimitsPanel.tsx",
+     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
+     "src/components/admin/products/CategorySelect.tsx",
+     "src/components/dashboard/DraggableDashboard.tsx",
+     "src/components/dashboard/index.ts",
+     "src/components/inventory/StockBadge.tsx",
+     "src/components/inventory/StockCategoryTreeSelect.tsx",
+     "src/components/product-registration/BulkImportPanel.tsx",
+     "src/components/product-registration/BulkImportSteps.tsx",
+     "src/components/product-registration/ProductRegistrationForm.tsx",
+     "src/components/product-registration/index.ts",
+     "src/components/product-registration/productFormTypes.ts",
+     "src/components/product-registration/sections/BasicDataSection.tsx",
+     "src/components/product-registration/sections/DetailsSection.tsx",
+     "src/components/product-registration/sections/MediaAttributesSection.tsx",
+     "src/hooks/useBulkImportFile.ts",
+     "src/hooks/useProductRegistration.ts",
+     "src/hooks/useProductRegistrationImport.ts",
+     "src/pages/ProductRegistrationPage.tsx"
+    ]
+   },
    {
     "sha": "69f202e",
     "date": "2026-11-29",
@@ -266137,19 +265296,6 @@
      "supabase/functions/send-notification/index.ts",
      "tests/lib/web-push.test.ts"
     ]
-   },
-   {
-    "sha": "fcebed9",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: inscreve o navegador no Web Push e persiste o endpoint (#486)",
-    "files": [
-     "src/components/security/PushNotificationSettings.tsx",
-     "src/components/security/SecurityDashboardSections.tsx",
-     "src/hooks/usePushNotifications.tsx",
-     "src/lib/push-subscription.ts",
-     "tests/lib/push-subscription.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266166,71 +265312,71 @@
     2
    ],
    [
-    "docs/pendencias/DOC-01-pdf-link-p-blico-de-aprova-o-e-vers-es-do-or-ame.md",
+    "src/components/admin/DiscountApprovalQueue.tsx",
     1
    ],
    [
-    "docs/pendencias/PLC-01-ci-hospedada-n-o-executa-na-main-startup-failure.md",
+    "src/components/admin/SellerDiscountLimitsPanel.tsx",
     1
    ],
    [
-    "docs/pendencias/PLC-02-prote-o-da-main-sem-checks-obrigat-rios-com-bypa.md",
+    "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
     1
    ],
    [
-    "docs/pendencias/QA-11-gate-e2e-praticamente-nunca-verde-2-sucessos-em-.md",
+    "src/components/admin/products/CategorySelect.tsx",
     1
    ],
    [
-    "docs/pendencias/QA-38-head-dc08200-entrou-na-main-sem-ci-conclu-do-pr-.md",
+    "src/components/dashboard/DraggableDashboard.tsx",
     1
    ],
    [
-    "docs/pendencias/QA-56-main-sem-status-checks-obrigat-rios-valida-o-p-s.md",
+    "src/components/dashboard/index.ts",
     1
    ],
    [
-    "docs/pendencias/SIC-040-convers-o-de-or-amento-em-pedido-barrada-pelo-gu.md",
+    "src/components/inventory/StockBadge.tsx",
     1
    ],
    [
-    "docs/pendencias/SIC-041-or-amento-aprovado-n-o-congela-itens-nem-valores.md",
+    "src/components/inventory/StockCategoryTreeSelect.tsx",
     1
    ],
    [
-    "docs/pendencias/SIC-060-resposta-pelo-link-p-blico-barrada-pelo-guard.md",
+    "src/components/product-registration/BulkImportPanel.tsx",
     1
    ],
    [
-    "src/components/admin/TechniquesManager.tsx",
+    "src/components/product-registration/BulkImportSteps.tsx",
     1
    ],
    [
-    "src/components/admin/products/ProductFormFullscreen.tsx",
+    "src/components/product-registration/ProductRegistrationForm.tsx",
     1
    ],
    [
-    "src/components/admin/products/ProductFormStepContent.tsx",
+    "src/components/product-registration/index.ts",
     1
    ],
    [
-    "src/components/admin/products/useProductsManager.ts",
+    "src/components/product-registration/productFormTypes.ts",
     1
    ],
    [
-    "src/components/admin/techniques-manager/TechniqueTable.tsx",
+    "src/components/product-registration/sections/BasicDataSection.tsx",
     1
    ],
    [
-    "src/pages/admin/AdminProductFormPage.tsx",
+    "src/components/product-registration/sections/DetailsSection.tsx",
     1
    ],
    [
-    "tests/lib/private-storage-persistence.test.ts",
+    "src/components/product-registration/sections/MediaAttributesSection.tsx",
     1
    ],
    [
-    "docs/pendencias/ADM-34-bi-360-apresenta-n-meros-fict-cios-como-reais.md",
+    "src/hooks/useBulkImportFile.ts",
     1
    ]
   ]

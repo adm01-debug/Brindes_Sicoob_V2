@@ -6,13 +6,13 @@
    "src/pages (127)"
   ],
   "componentes": [
-   "src/components (1006)",
-   "src/pages (160)",
+   "src/components (993)",
+   "src/pages (159)",
    "src/contexts (9)"
   ],
   "hooks": [
-   "src/hooks (289)",
-   "src/components (66)",
+   "src/hooks (286)",
+   "src/components (64)",
    "src/pages (22)"
   ],
   "servicos_logica": [
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1178)"
+  ".tsx (1164)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
    "chore: fecha 9 pendências P0 com evidência verificada (#515)",
    "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)",
    "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)",
-   "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)",
-   "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)"
+   "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

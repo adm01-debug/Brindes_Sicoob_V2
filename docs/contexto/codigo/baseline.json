@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "69f202e82c155cc196a46170bf6bc541dd6e790e",
+  "commit": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
   "branch": "main",
-  "data_commit": "2026-11-29T00:01:16-03:00",
+  "data_commit": "2026-11-29T00:31:40-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "001247e",
+    "data": "2026-11-29",
+    "assunto": "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)"
+   },
    {
     "sha": "69f202e",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "534160d",
     "data": "2026-11-28",
     "assunto": "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)"
-   },
-   {
-    "sha": "5a891ad",
-    "data": "2026-11-28",
-    "assunto": "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)"
    }
   ],
-  "arquivos_mudados_7d": 408,
+  "arquivos_mudados_7d": 428,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 326
+    "mudancas": 330
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5397,
-  "arquivos_codigo": 3267,
-  "linhas_codigo": 519239,
+  "arquivos_total": 5377,
+  "arquivos_codigo": 3247,
+  "linhas_codigo": 516490,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
-  "modulos": 146,
-  "componentes": 1178,
-  "hooks": 396,
+  "modulos": 145,
+  "componentes": 1164,
+  "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 643,
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1138,
-   "linhas": 169366
+   "arquivos": 1122,
+   "linhas": 167227
   },
   "src/constants": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 316,
-   "linhas": 48941
+   "arquivos": 313,
+   "linhas": 48371
   },
   "src/integrations": {
    "arquivos": 3,
@@ -815,8 +815,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 196,
-   "linhas": 51800
+   "arquivos": 195,
+   "linhas": 51760
   },
   "src/routes": {
    "arquivos": 9,
@@ -1422,12 +1422,9 @@
   ],
   "componentes_orfaos": [
    "src/components/admin/CatalogQualityDashboard.tsx",
-   "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-   "src/components/admin/DiscountApprovalQueue.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/admin/products/CategoryCascadeSelector.tsx",
-   "src/components/admin/products/CategorySelect.tsx",
    "src/components/admin/products/HorizontalStepper.tsx",
    "src/components/admin/products/ProductPreviewPanel.tsx",
    "src/components/admin/products/sections/ProductClassificationSection.tsx",
@@ -1442,7 +1439,6 @@
    "src/components/admin/products/sections/ProductPriceSection.tsx",
    "src/components/admin/products/sections/ProductSeoSection.tsx",
    "src/components/admin/products/sections/ProductSupplierSection.tsx",
-   "src/components/admin/SellerDiscountLimitsPanel.tsx",
    "src/components/auth/PasskeyLogin.tsx",
    "src/components/auth/QuickTestLogin.tsx",
    "src/components/auth/SocialLoginButtons.tsx",
@@ -1466,8 +1462,6 @@
    "src/components/goals/SalesGoalsCard.tsx",
    "src/components/intelligence/SegmentAnalysis.tsx",
    "src/components/intelligence/TopClients.tsx",
-   "src/components/inventory/StockBadge.tsx",
-   "src/components/inventory/StockCategoryTreeSelect.tsx",
    "src/components/kit-builder/KitComparisonDialog.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/mockup/ArtFileUpload.tsx",
@@ -1543,7 +1537,6 @@
    "SkipToContent",
    "SmartSuggestions",
    "StatCard",
-   "StockBadge",
    "TableRowSkeleton",
    "TableSkeleton",
    "TechniqueCard",
@@ -1571,7 +1564,7 @@
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 15,
+  "ciclos_de_import": 14,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:103"
   ]

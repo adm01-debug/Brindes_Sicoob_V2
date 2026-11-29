@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3039)",
+   "TypeScript (3019)",
    "Markdown (976)",
    "SQL (708)",
    "JSON (296)",
@@ -1547,10 +1547,6 @@
     "arquivos": 2
    },
    {
-    "host": "exemplo.com",
-    "arquivos": 2
-   },
-   {
     "host": "exemplo.invalid",
     "arquivos": 2
    },
@@ -1708,6 +1704,10 @@
    },
    {
     "host": "example.test",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.com",
     "arquivos": 1
    },
    {
@@ -2002,16 +2002,16 @@
     "ocorrencias": 11
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 7
-   },
-   {
     "papel": "img",
     "ocorrencias": 7
    },
    {
     "papel": "region",
     "ocorrencias": 7
+   },
+   {
+    "papel": "combobox",
+    "ocorrencias": 6
    },
    {
     "papel": "progressbar",

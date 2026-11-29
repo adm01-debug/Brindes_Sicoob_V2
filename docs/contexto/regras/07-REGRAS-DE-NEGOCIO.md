@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `69f202e82c` · branch `main` · 2026-11-29 03:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `001247e01d` · branch `main` · 2026-11-29 03:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1152,7 +1152,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `add_position` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `type` | `agent` | compara, escreve | `src/components/workflows/WorkflowCanvas.tsx`<br>`src/components/workflows/WorkflowEditDialog.tsx` |
 | `type` | `apparel` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`src/hooks/useBulkImportFile.ts`<br>`src/lib/admin-export-utils.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>… +3 |
+| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`src/lib/admin-export-utils.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>… +2 |
 | `type` | `auth_error` | escreve | `tests/p0/_mocks.ts` |
 | `type` | `bag` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `best` | compara | `src/components/compare/ComparisonHighlights.tsx` |
@@ -1193,7 +1193,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `json_object` | escreve | `supabase/functions/ai-recommendations/index.ts` |
 | `type` | `kit` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `last-units` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
-| `type` | `list` | escreve | `src/hooks/useProductRegistration.ts` |
 | `type` | `low_stock` | compara, escreve | `src/components/inventory/StockAlertDialogs.tsx`<br>`src/hooks/stock/stockAlerts.ts` |
 | `type` | `main` | compara | `src/lib/external-db/products.ts` |
 | `type` | `mcp` | compara, escreve | `src/components/admin/connections/SecretField.tsx`<br>`supabase/functions/_shared/connection-test-runner.ts` |
@@ -1207,7 +1206,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `new-arrival` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `normal` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `notebook` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useProductRegistration.ts`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>… +3 |
+| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>… +2 |
 | `type` | `object` | compara, escreve | `src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/kit-identity-suggest/index.ts`<br>… +5 |
 | `type` | `on-sale` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `opaque` | compara | `public/sw.js` |
@@ -1253,7 +1252,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `tag` | escreve | `tests/a11y/axe-helper.ts` |
 | `type` | `tech` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `technique_upgrade` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
-| `type` | `text` | escreve | `src/components/admin/InlineEditField.tsx`<br>`src/hooks/useProductRegistration.ts`<br>`supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>… +3 |
+| `type` | `text` | escreve | `src/components/admin/InlineEditField.tsx`<br>`supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>`supabase/functions/magic-up-score/index.ts`<br>… +2 |
 | `type` | `textile` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `toggle_active` | compara, escreve | `src/components/admin/products/useProductVariants.ts`<br>`src/components/products/VariantGridMatrix.tsx` |
 | `type` | `tool` | compara | `src/components/workflows/WorkflowCanvas.tsx` |
@@ -1296,7 +1295,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `supervisor` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>… +5 |
 | `role` | `system` | escreve | `supabase/functions/ai-recommendations/index.ts`<br>`supabase/functions/bi-copilot/index.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/expert-chat/index.ts`<br>`supabase/functions/generate-ad-prompt/index.ts`<br>… +8 |
 | `role` | `user` | compara, escreve | `src/components/ai/AIChat.tsx`<br>`src/components/bi/BIAiCopilot.tsx`<br>`src/components/expert/chat/ChatMessageList.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/hooks/useExpertConversations.tsx`<br>… +19 |
-| `role` | `vendedor` | compara, escreve, filtra | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/SellerDiscountLimitsPanel.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/CreateUserDialog.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>… +8 |
+| `role` | `vendedor` | compara, escreve, filtra | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/CreateUserDialog.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/components/admin/users/UserTable.tsx`<br>… +7 |
 | `status` | `Achado` | compara, escreve | `src/pages/admin/AuditEvidenceDashboard.tsx` |
 | `status` | `Pendente` | compara, escreve | `src/components/search/GlobalSearch.tsx`<br>`src/pages/admin/AuditEvidenceDashboard.tsx` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtimeSync.ts` |
@@ -1357,7 +1356,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `loading` | compara, escreve | `src/components/ui/StatusBadge.tsx`<br>`src/pages/PublicDossierPage.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `local_sem_ledger` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `logistic` | compara | `src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/services/sicoob/logisticsReportService.ts` |
-| `status` | `low-stock` | compara | `src/components/compare/CompareTableView.tsx`<br>`src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/inventory/StockBadge.tsx`<br>… +4 |
+| `status` | `low-stock` | compara | `src/components/compare/CompareTableView.tsx`<br>`src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductListItem.tsx`<br>… +3 |
 | `status` | `low_stock` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/hooks/useVariantStock.ts`<br>`src/types/stock.ts` |
 | `status` | `missing` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
 | `status` | `nome_divergente` | escreve | `tests/scenarios/migration-ledger.mjs` |
@@ -1376,7 +1375,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pass` | compara, escreve | `src/pages/TestDashboard.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts` |
 | `status` | `passed` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx` |
 | `status` | `paused` | compara | `src/pages/admin/AdminCampanhasPage.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountApprovalQueue.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>… +41 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/admin/DiscountApprovalHeaderBadge.tsx`<br>`src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/MyPendingOrdersWidget.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>… +40 |
 | `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
 | `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
@@ -1411,7 +1410,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| … +109 linhas — lista completa em `context.json` | | | |
+| `status` | `unknown` | compara, escreve | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/utils/price-freshness.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
+| … +107 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1450,7 +1450,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CONTACT_ROLES | 'Proprietário', 'Diretor', 'Gerente', 'Vendedor', 'Financeiro', 'Compras', 'Logística', 'Suporte', 'Outro', | `src/components/admin/suppliers-manager/types.ts` |
 | BulkWizardMode | cart \| quote \| favorite \| compare \| collection | `src/components/catalog/BulkVariantWizard.tsx` |
 | FavoritesSort | recent \| oldest \| price-asc \| price-desc \| name-asc \| name-desc \| category | `src/components/favorites/FavoritesSortBar.tsx` |
-| StockStatus | in-stock \| low-stock \| out-of-stock \| pre-order \| incoming | `src/components/inventory/StockBadge.tsx` |
 | RiskSeverity | critical \| warning \| ok | `src/components/inventory/risk/types.ts` |
 | Occasion | welcome \| year-end \| event \| birthday \| vip \| reactivation | `src/components/kit-builder/KitOccasionSelector.tsx` |
 | SortOption | recent \| price-desc \| name-asc \| usage-desc \| last-used | `src/components/kit-library/KitLibraryFilters.tsx` |
@@ -1467,8 +1466,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SearchResultType | product \| client \| quote \| order \| collection \| kit \| mockup \| art_file \| cart_template \| reminder \| conversation \| magic_up \| category \| component \| media | `src/components/search/useGlobalSearch.ts` |
 | StatVariant | default \| success \| warning \| danger \| info \| orange | `src/components/ui/StatCard.tsx` |
 | Theme | light \| dark \| auto | `src/contexts/ThemeContext.tsx` |
-| ImportMode | template \| custom | `src/hooks/useBulkImportFile.ts` |
-| ImportStep | upload \| mapping \| preview \| importing \| results | `src/hooks/useBulkImportFile.ts` |
 | CatalogMarketingCategory | publico_alvo \| endomarketing \| tema_sicoob | `src/hooks/useCatalogMarketing.ts` |
 | ConnectionType | supabase \| bitrix24 \| n8n \| mcp \| webhook_outbound | `src/hooks/useConnectionTester.ts` |
 | ErrorKind | timeout \| network \| dns \| http \| auth \| config \| unknown | `src/hooks/useConnectionTester.ts` |
@@ -1617,10 +1614,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **forgotPasswordSchema** (`src/components/auth/ForgotPasswordForm.tsx`, z.object):
   ```ts
   { email: z.string().email('Email inválido'), }
-  ```
-- **productFormSchema** (`src/components/product-registration/productFormTypes.ts`, z.object):
-  ```ts
-  { name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"), sku: z.string().min(2, "SKU deve ter pelo menos 2 caracteres"), price: z.number().min(0.01, "Preço deve ser maior que zero"), supplier_id: z.string().min(1, "Selecione um fornecedor"), category_id: z.string().min(1, "Selecione uma categoria"), images: z.array(z.object({ url: z.string().url("URL inválida"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum(["main", "gallery", "detail", "mockup"]).optional(), })).min(1, "Adicione pelo menos uma imagem"), colors: z.array(z.string()).min(1, "Selecione pelo menos uma cor"), materials: z.array(z.string()).min(1, "Selecione pelo menos um material"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …
   ```
 - **loginSchema** (`src/lib/validations/authSchema.ts`, z.object):
   ```ts
@@ -2084,22 +2077,6 @@ _nenhum item encontrado_
 - **DiscountApprovalHeaderBadge()** — `src/components/admin/DiscountApprovalHeaderBadge.tsx`
   ```
   const { isAdmin } = useAuth(); const navigate = useNavigate(); const { data: count = 0 } = useQuery({ queryKey: QUERY_KEY, queryFn: async () => { const { count } = await supabase // rls-allow: admin-only via has_role; RLS filtra .from("discount_approval_requests") .select("*", { count: "exact", head: true }) .eq("status", "pending"); return count || 0; }, enabled: isAdmin, refetchInterval: 60_000, staleTime: 15_000, }); useDiscountApprovalRealtime(isAdmin); if (!isAdmin || count === 0) return nu …
-  ```
-- **DiscountHeader({ quote, hasMarkup, apparent, realPct, markup, limit }: { quote?: QuoteSummary | null; hasMarkup: boolean; apparent: num)** — `src/components/admin/DiscountApprovalQueue.tsx`
-  ```
-  const title = hasMarkup ? `Real: ${realPct.toFixed(2)}% · Aparente: ${apparent.toFixed(1)}% · Markup: +${markup.toFixed(1)}%` : undefined; return ( <CardHeader className="pb-3"><CardTitle className="text-base flex items-center justify-between gap-2 flex-wrap"> <span>Orçamento {quote?.quote_number ?? "—"}</span> <div className="flex gap-1.5 flex-wrap"> {hasMarkup && <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30">Aparente {apparent.toFixed(1)}%</Badge>} <Badge va …
-  ```
-- **DiscountRequestCard({ notes, onNotesChange, onRespond, pending, request }: DiscountRequestCardProps)** — `src/components/admin/DiscountApprovalQueue.tsx`
-  ```
-  const quote = request.quotes; const markup = Number(quote?.negotiation_markup_percent ?? 0); const apparent = Number(quote?.discount_percent ?? 0); const realPct = Number(quote?.real_discount_percent ?? request.requested_discount_percent); const hasMarkup = markup > 0; return ( <Card> <DiscountHeader quote={quote} hasMarkup={hasMarkup} apparent={apparent} realPct={realPct} markup={markup} limit={request.max_allowed_percent} /> <CardContent className="space-y-3"> <ClientSummary quote={quote} /> < …
-  ```
-- **fetchDiscountApprovalQueue()** — `src/components/admin/DiscountApprovalQueue.tsx`
-  ```
-  const { data, error } = await supabase // rls-allow: fila exclusiva de supervisor; policy valida a cooperativa .from("discount_approval_requests") .select("*, quotes:quote_id(quote_number, client_name, client_company, total, subtotal, discount_percent, negotiation_markup_percent, real_subtotal, real_discount_percent)") .eq("status", "pending") .order("created_at", { ascending: true }); if (error) throw error; return data || [];
-  ```
-- **DiscountApprovalQueue()** — `src/components/admin/DiscountApprovalQueue.tsx`
-  ```
-  const [notes, setNotes] = useState<Record<string, string>>({}); const { data, isLoading, respond } = useDiscountApprovalQueue(notes); if (isLoading) { return <div className="space-y-3">{[0, 1].map((i) => <Skeleton key={i} className="h-32" />)}</div>; } if (!data?.length) { return ( <Card> <CardContent className="py-12 text-center"> <ShieldAlert className="h-10 w-10 mx-auto text-muted-foreground mb-2" /> <p className="text-sm text-muted-foreground">Nenhuma solicitação pendente.</p> </CardContent> …
   ```
 - **formatCurrency(value: number)** — `src/components/admin/DiscountManagementPanel.tsx`
   ```
@@ -3140,14 +3117,6 @@ _nenhum item encontrado_
 - **calculateMatchScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
   ```
   score: number; reasons: string[]
-  ```
-- **validateIdentity(row: BulkImportRow, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
-  ```
-  if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');
-  ```
-- **parsePrice(value: string | number, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
-  ```
-  const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;
   ```
 - **applySeoResult(data: SeoAIResult, setValue: UseFormSetValue<ProductFormData>,)** — `src/hooks/useProductSeoAI.ts`
   ```
@@ -5267,7 +5236,6 @@ _nenhum item encontrado_
 | Limite | Arquivo |
 |---|---|
 | 100 | `src/components/admin/CatalogQualityDashboard.tsx` |
-| 1 | `src/components/admin/connections/ConnectionErrorDetailsDialog.tsx` |
 | 50 | `src/components/admin/connections/ConnectionTimelineDrawer.tsx` |
 | 500 | `src/components/admin/connections/InboundEventsPanel.tsx` |
 | 1 | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
@@ -5608,7 +5576,6 @@ _nenhum item encontrado_
 | Falha ao rodar testes: ${(e as Error).message} | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
 | RLS ${res.summary.failed} falha(s) em ${res.summary.total} casos | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
 | sem resposta | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
-| Não autenticado | `src/components/admin/SellerDiscountLimitsPanel.tsx` |
 | Erro ao carregar flags do sistema | `src/components/admin/SystemFeatureToggles.tsx` |
 | Erro ao salvar alteração | `src/components/admin/SystemFeatureToggles.tsx` |
 | A ordem não pode ser um valor negativo | `src/components/admin/categories/CategoriesManager.tsx` |
@@ -5694,7 +5661,8 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1041 linhas — lista completa em `context.json` | |
+| Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
+| … +1032 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6304,10 +6272,8 @@ _nenhum item encontrado_
 | Falha de registro não deve interromper a navegação. | `src/main.tsx` |
 | * Caminho bloqueado (apenas pathname, ex: "/admin/telemetria"). */ | `src/components/access/DevAccessDeniedPage.tsx` |
 | * Visível apenas para devs. Em ambiente saudável, renderiza um banner | `src/components/admin/DevAccessAuditAlert.tsx` |
-| * DiscountApprovalQueue — fila administrativa de solicitações de desconto pendentes. | `src/components/admin/DiscountApprovalQueue.tsx` |
 | 🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real | `src/components/admin/ImageUploadButton.tsx` |
 | * Consulta paginada do catálogo mestre, com modo somente leitura. | `src/components/admin/ProductsManager.tsx` |
-| * SellerDiscountLimitsPanel — gestão administrativa do limite máximo de desconto por vendedor. | `src/components/admin/SellerDiscountLimitsPanel.tsx` |
 | ativos/inativos, faixa de preço e estoque mínimo, com paginação server-side | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | (limit/offset) e contagem exata para revisar o catálogo externo sem precisar | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | * Erro do hook ao listar segredos (sem permissão / sessão expirada / rede). */ | `src/components/admin/connections/CardSourceDiagnostic.tsx` |
@@ -6591,4 +6557,6 @@ _nenhum item encontrado_
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| … +380 linhas — lista completa em `context.json` | |
+| IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
+| origem deve ser feita via body/URL, não via header global. | `src/integrations/supabase/client.ts` |
+| … +378 linhas — lista completa em `context.json` | |
