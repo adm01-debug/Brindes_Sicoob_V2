@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62b3dc200d` · branch `main` · 2026-11-29 06:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57df4a619` · branch `main` · 2026-11-29 06:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1310,6 +1310,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `approved` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/OrderPilotWorkflow.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>… +23 |
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
+| `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
 | `status` | `blocked` | compara, escreve | `src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/send-scheduled-reports/index.ts`<br>`supabase/functions/send-scheduled-reports/report-delivery.ts` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>`src/pages/GestorApprovalsPage.tsx` |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/common/StatusTimeline.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>… +6 |
@@ -1410,8 +1411,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `super` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
-| `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| … +108 linhas — lista completa em `context.json` | | | |
+| … +109 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1518,6 +1518,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StepUpErrorKind | step_up_required \| step_up_invalid \| dev_role_required | `src/lib/auth/step-up-error.ts` |
 | SalesScope | all \| team \| self | `src/lib/auth/visibility-scope.ts` |
 | BICategorySlug | garrafas \| canetas \| mochilas \| agendas \| eletronicos \| blocos \| vestuario \| kits \| necessaires \| outros | `src/lib/bi/categoryResolver.ts` |
+| ClientSort | name \| created \| volume \| lastOrder | `src/lib/crm/client-sort.ts` |
 | ImportMode | insert \| upsert | `src/lib/external-db/batch-import.ts` |
 | BridgeStatusType | degraded \| unavailable \| recovered | `src/lib/external-db/bridge-status-events.ts` |
 | Operation | select \| insert \| update \| delete \| upsert \| batch_insert | `src/lib/external-db/bridge.ts` |
@@ -5670,7 +5671,7 @@ _nenhum item encontrado_
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
 | Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1034 linhas — lista completa em `context.json` | |
+| … +1035 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5772,7 +5773,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7741 testes em 800 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7760 testes em 804 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6076,7 +6077,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| … +500 linhas — lista completa em `context.json` | | |
+| … +504 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6565,4 +6566,4 @@ _nenhum item encontrado_
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
 | IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| … +378 linhas — lista completa em `context.json` | |
+| … +380 linhas — lista completa em `context.json` | |

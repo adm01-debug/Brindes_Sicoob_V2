@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 994,
+ "total": 998,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 756
+  "unit": 760
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 736
+   "arquivos": 740
   },
   {
    "padrao": "e2e/",
@@ -2563,6 +2563,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/components/catalog/active-filters-category-label.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/components/catalog/CatalogActiveFilters.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/components/catalog/CatalogStorefrontExperience.test.tsx",
    "tipo": "unit",
    "linhas": 81,
@@ -3116,6 +3125,15 @@
     "src/hooks/index.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/components/orders/order-filters-apply.test.tsx",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "src/components/orders/OrderFilters.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/components/orders/OrderAuditTimeline.test.tsx",
@@ -6048,6 +6066,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/client-sort.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/crm/client-sort.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/lib/cloud-status.test.ts",
    "tipo": "unit",
    "linhas": 167,
@@ -6343,6 +6370,16 @@
     "src/lib/kit-builder/volume-calculator.ts"
    ],
    "casos": 19
+  },
+  {
+   "arquivo": "tests/lib/kit-status-ciclo-vida.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/lib/kit-builder/custom-kit-payload.ts",
+    "src/lib/kit-builder/status.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/lib/logger.test.ts",
@@ -8771,6 +8808,7 @@
   "src/components/cart/CartHeaderButton.tsx": 1,
   "src/components/cart/cart-company-options.ts": 1,
   "src/components/cart/cart-utils/CartExport.ts": 1,
+  "src/components/catalog/CatalogActiveFilters.tsx": 1,
   "src/components/catalog/CatalogContent.tsx": 1,
   "src/components/catalog/CatalogHeader.tsx": 1,
   "src/components/catalog/CatalogStorefrontHero.tsx": 1,
@@ -8832,6 +8870,7 @@
   "src/components/orders/ApprovalKanbanBoard.tsx": 1,
   "src/components/orders/FinancialPanel.tsx": 1,
   "src/components/orders/OrderAuditTimeline.tsx": 1,
+  "src/components/orders/OrderFilters.tsx": 1,
   "src/components/orders/OrderStatsBar.tsx": 1,
   "src/components/pricing/ProductPriceSimulator.tsx": 1,
   "src/components/pricing/QuantityPriceCalculator.tsx": 1,
@@ -9069,6 +9108,7 @@
   "src/lib/cloud-status.ts": 2,
   "src/lib/connection-error-copy.ts": 1,
   "src/lib/crm-db.ts": 4,
+  "src/lib/crm/client-sort.ts": 1,
   "src/lib/date-utils.ts": 2,
   "src/lib/error-kind-inference.ts": 1,
   "src/lib/error-reporter.ts": 1,
@@ -9087,11 +9127,11 @@
   "src/lib/external-rpc.ts": 5,
   "src/lib/format.ts": 3,
   "src/lib/image-converter.ts": 2,
-  "src/lib/kit-builder/custom-kit-payload.ts": 1,
+  "src/lib/kit-builder/custom-kit-payload.ts": 2,
   "src/lib/kit-builder/index.ts": 4,
   "src/lib/kit-builder/price-calculator.ts": 2,
   "src/lib/kit-builder/saida-da-tela.ts": 1,
-  "src/lib/kit-builder/status.ts": 1,
+  "src/lib/kit-builder/status.ts": 2,
   "src/lib/kit-builder/types.ts": 3,
   "src/lib/kit-builder/volume-calculator.ts": 1,
   "src/lib/logger.ts": 1,

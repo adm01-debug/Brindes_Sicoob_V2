@@ -4798,9 +4798,11 @@
     "CatalogActiveFilters"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 144,
    "dominio": "components/catalog",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useExternalCategoriesQuery"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8364,7 +8366,7 @@
     "KitCardData"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 131,
    "dominio": "components/kit-library",
    "hooks_locais": [],
    "tabelas": [],
@@ -10095,7 +10097,7 @@
     "OrderFilters"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 247,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -16927,7 +16929,7 @@
     "ClientsPage"
    ],
    "export_default": "ClientsPage",
-   "linhas": 274,
+   "linhas": 271,
    "dominio": "pages",
    "hooks_locais": [
     "useClientsPortfolioKpis",
@@ -17261,7 +17263,7 @@
     "KitLibraryPage"
    ],
    "export_default": "KitLibraryPage",
-   "linhas": 646,
+   "linhas": 708,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "62b3dc200d187f53b5142918b5321110eeb90b4f",
+  "sha": "c57df4a6193129f71ff57c2cc291f81230b9439e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 06:40 UTC",
-  "files_total": 5388,
-  "code_files": 3945,
-  "code_lines": 584479
+  "generated_at": "2026-11-29 06:48 UTC",
+  "files_total": 5393,
+  "code_files": 3950,
+  "code_lines": 584780
  },
  "version": "1.3.2",
- "facts_hash": "9723909fc8895e64",
+ "facts_hash": "d6a9f6e42951b9ec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,8 +355,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1535,
-   ".tsx": 1489,
+   ".ts": 1539,
+   ".tsx": 1490,
    ".sql": 709,
    ".mjs": 146,
    ".py": 73,
@@ -56989,7 +56989,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -63594,7 +63594,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1302,
+  "components_count": 1304,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66414,7 +66414,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167289,
+   "lines": 167307,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66749,7 +66749,7 @@
   {
    "module": "src/hooks",
    "files": 313,
-   "lines": 48538,
+   "lines": 48572,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67025,8 +67025,8 @@
   },
   {
    "module": "src/lib",
-   "files": 172,
-   "lines": 23487,
+   "files": 173,
+   "lines": 23537,
    "tables": [
     "admin_audit_log",
     "push_subscriptions",
@@ -67195,7 +67195,7 @@
   {
    "module": "src/pages",
    "files": 197,
-   "lines": 52181,
+   "lines": 52240,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68201,8 +68201,8 @@
   },
   {
    "module": "tests",
-   "files": 760,
-   "lines": 101303,
+   "files": 764,
+   "lines": 101443,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76197,6 +76197,11 @@
     "values": "garrafas | canetas | mochilas | agendas | eletronicos | blocos | vestuario | kits | necessaires | outros"
    },
    {
+    "file": "src/lib/crm/client-sort.ts",
+    "name": "ClientSort",
+    "values": "name | created | volume | lastOrder"
+   },
+   {
     "file": "src/lib/external-db/batch-import.ts",
     "name": "ImportMode",
     "values": "insert | upsert"
@@ -79203,6 +79208,10 @@
    {
     "file": "src/hooks/useCustomKitPersistence.ts",
     "msg": "Erro ao alterar destaque"
+   },
+   {
+    "file": "src/hooks/useCustomKitPersistence.ts",
+    "msg": "Erro ao arquivar: ${err.message}"
    },
    {
     "file": "src/hooks/useCustomKitPersistence.ts",
@@ -83709,6 +83718,10 @@
     "text": "Usado pelo ExecutiveSummaryButton no módulo Business Analytic."
    },
    {
+    "file": "src/lib/crm/client-sort.ts",
+    "text": "externo e somente leitura daqui (ver `lib/crm-db.ts`), a ordem e aplicada"
+   },
+   {
     "file": "src/lib/external-db/bridge-telemetry-client.ts",
     "text": "Fire-and-forget — falha de telemetria não pode quebrar o app."
    },
@@ -83991,6 +84004,10 @@
    {
     "file": "src/pages/ClientsPage.tsx",
     "text": "de negócio que não existe no repositório. Eram os dois números digitados à"
+   },
+   {
+    "file": "src/pages/ClientsPage.tsx",
+    "text": "A base de clientes vem do CRM externo (somente leitura aqui):"
    },
    {
     "file": "src/pages/FavoritesPage.tsx",
@@ -105543,6 +105560,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/pages/KitLibraryPage.tsx",
+    "field": "status",
+    "value": "archived",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/KitLibraryPage.tsx",
+    "field": "status",
+    "value": "archived",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/OrderAuditPage.tsx",
     "field": "role",
     "value": "all",
@@ -123941,6 +123970,26 @@
     "name": "limpa o histórico pelo cabeçalho"
    },
    {
+    "file": "tests/components/catalog/active-filters-category-label.test.ts",
+    "name": "resolveCategoryLabel (FE-021)"
+   },
+   {
+    "file": "tests/components/catalog/active-filters-category-label.test.ts",
+    "name": "devolve o nome da categoria vinda do banco"
+   },
+   {
+    "file": "tests/components/catalog/active-filters-category-label.test.ts",
+    "name": "cobre categoria real fora da lista fixa de 12 do mock"
+   },
+   {
+    "file": "tests/components/catalog/active-filters-category-label.test.ts",
+    "name": "degrada para o id quando a categoria sumiu do banco"
+   },
+   {
+    "file": "tests/components/catalog/active-filters-category-label.test.ts",
+    "name": "degrada para o id quando a lista ainda está carregando"
+   },
+   {
     "file": "tests/components/command/GlobalCommandBar.test.tsx",
     "name": "GlobalCommandBar"
    },
@@ -124847,6 +124896,18 @@
    {
     "file": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
     "name": "conta os pedidos quando a consulta responde"
+   },
+   {
+    "file": "tests/components/orders/order-filters-apply.test.tsx",
+    "name": "OrderFilters (FE-091)"
+   },
+   {
+    "file": "tests/components/orders/order-filters-apply.test.tsx",
+    "name": "fecha o popover ao clicar em Aplicar"
+   },
+   {
+    "file": "tests/components/orders/order-filters-apply.test.tsx",
+    "name": "mantem os filtros aplicados ao fechar"
    },
    {
     "file": "tests/components/pages/AdvancedPriceSearchPage.test.tsx",
@@ -135633,6 +135694,34 @@
     "name": "não ativa uma consulta sem seleção"
    },
    {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "sortClients (FE-100)"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "ordena por nome usando razao_social quando falta nome_fantasia"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "ordena por data de cadastro, mais recente primeiro"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "ordena por volume de compras"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "ordena por ultimo pedido"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "nao muta o array original"
+   },
+   {
+    "file": "tests/lib/client-sort.test.ts",
+    "name": "todos os criterios exibidos no menu tem rotulo"
+   },
+   {
     "file": "tests/lib/cloud-status.test.ts",
     "name": "cloud-status"
    },
@@ -137515,6 +137604,22 @@
    {
     "file": "tests/lib/kit-builder-volume.test.ts",
     "name": "returns appropriate labels"
+   },
+   {
+    "file": "tests/lib/kit-status-ciclo-vida.test.ts",
+    "name": "ciclo de vida do kit (FE-110)"
+   },
+   {
+    "file": "tests/lib/kit-status-ciclo-vida.test.ts",
+    "name": "kit valido e gravado como ready, nunca como complete"
+   },
+   {
+    "file": "tests/lib/kit-status-ciclo-vida.test.ts",
+    "name": "archived e um estado aceito pelo gatilho do banco"
+   },
+   {
+    "file": "tests/lib/kit-status-ciclo-vida.test.ts",
+    "name": "a biblioteca separa arquivados dos ativos"
    },
    {
     "file": "tests/lib/logger.test.ts",
@@ -168429,6 +168534,9 @@
       "filtra:src/pages/GestorApprovalsPage.tsx",
       "filtra:src/services/OrderService.ts"
      ],
+     "archived": [
+      "compara:src/pages/KitLibraryPage.tsx"
+     ],
      "invalid": [
       "compara:src/pages/PublicDossierPage.tsx",
       "escreve:src/pages/PublicDossierPage.tsx",
@@ -182924,6 +183032,13 @@
      "compara:src/lib/quote-status-config.ts",
      "compara:supabase/functions/process-batch-export/index.ts",
      "compara:supabase/functions/send-transactional-email/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `archived` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/KitLibraryPage.tsx"
     ]
    },
    {
@@ -198954,8 +199069,9 @@
   },
   "src/components/catalog/CatalogActiveFilters.tsx": {
    "path": "src/components/catalog/CatalogActiveFilters.tsx",
-   "lines": 132,
+   "lines": 144,
    "exports": [
+    "function resolveCategoryLabel",
     "function CatalogActiveFilters"
    ]
   },
@@ -202918,7 +203034,7 @@
   },
   "src/components/kit-library/KitCard.tsx": {
    "path": "src/components/kit-library/KitCard.tsx",
-   "lines": 130,
+   "lines": 131,
    "exports": [
     "interface KitCardData",
     "function KitCard"
@@ -204534,7 +204650,7 @@
   },
   "src/components/orders/OrderFilters.tsx": {
    "path": "src/components/orders/OrderFilters.tsx",
-   "lines": 242,
+   "lines": 247,
    "exports": [
     "interface OrderFilterValues",
     "function OrderFilters"
@@ -213394,7 +213510,7 @@
   },
   "src/hooks/useCustomKitPersistence.ts": {
    "path": "src/hooks/useCustomKitPersistence.ts",
-   "lines": 192,
+   "lines": 226,
    "exports": [
     "interface CustomKitRow",
     "function useCustomKitPersistence"
@@ -213411,6 +213527,10 @@
     {
      "table": "custom_kits",
      "op": "delete"
+    },
+    {
+     "table": "custom_kits",
+     "op": "update"
     },
     {
      "table": "custom_kits",
@@ -213448,6 +213568,7 @@
    ],
    "errors": [
     "Erro ao alterar destaque",
+    "Erro ao arquivar: ${err.message}",
     "Erro ao remover: ${err.message}",
     "Erro ao salvar kit: ${err.message}",
     "Usuário não autenticado"
@@ -224310,6 +224431,26 @@
     "slide.addText(trend.productName, { x: 7.6, y: 2.2 + index * 0.85, w: 3.2, h: 0.3, fontSize: 12, color: C.text, bold: true });"
    ]
   },
+  "src/lib/crm/client-sort.ts": {
+   "path": "src/lib/crm/client-sort.ts",
+   "lines": 50,
+   "exports": [
+    "type ClientSort",
+    "const CLIENT_SORT_LABELS",
+    "interface SortableClient",
+    "function sortClients"
+   ],
+   "enums": [
+    {
+     "name": "ClientSort",
+     "values": "name | created | volume | lastOrder"
+    }
+   ],
+   "rule_comments": [
+    "externo e somente leitura daqui (ver `lib/crm-db.ts`), a ordem e aplicada"
+   ],
+   "doc": "Ordenacao da lista de clientes. O dropdown \"Ordenar por\" da `ClientsPage` era decorativo: os quatro itens nao tinham handler e a lista sempre saia como o CRM devolvia. Como o CRM externo e somente leitura daqui (ver `lib/crm-db.ts`), a ordem e aplicada no cliente, sobre o que ja veio."
+  },
   "src/lib/external-db/batch-import.ts": {
    "path": "src/lib/external-db/batch-import.ts",
    "lines": 237,
@@ -227240,7 +227381,7 @@
   },
   "src/pages/ClientsPage.tsx": {
    "path": "src/pages/ClientsPage.tsx",
-   "lines": 274,
+   "lines": 271,
    "exports": [
     "function ClientsPage"
    ],
@@ -227249,7 +227390,8 @@
     "/clientes/"
    ],
    "rule_comments": [
-    "de negócio que não existe no repositório. Eram os dois números digitados à"
+    "de negócio que não existe no repositório. Eram os dois números digitados à",
+    "A base de clientes vem do CRM externo (somente leitura aqui):"
    ],
    "calc_fns": [
     {
@@ -227679,7 +227821,7 @@
   },
   "src/pages/KitLibraryPage.tsx": {
    "path": "src/pages/KitLibraryPage.tsx",
-   "lines": 646,
+   "lines": 708,
    "exports": [
     "function KitLibraryPage"
    ],
@@ -227720,6 +227862,16 @@
      "field": "status",
      "value": "draft",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "archived",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "archived",
+     "kind": "compara"
     }
    ],
    "doc": "Kit Library — Biblioteca unificada de kits do vendedor + sugeridos pelo sistema. 3 abas (Meus / Sugeridos / Favoritos) com busca, filtros visuais, categorias e ordenação. Inclui pin/destaque, ordenação por uso recente e badge de adoção (admin-only)."
@@ -253264,6 +253416,19 @@
     "limpa o histórico pelo cabeçalho"
    ]
   },
+  "tests/components/catalog/active-filters-category-label.test.ts": {
+   "path": "tests/components/catalog/active-filters-category-label.test.ts",
+   "lines": 31,
+   "is_test": true,
+   "doc": "FE-021 — os chips de categoria ativa precisam mostrar o nome real da categoria do banco. Antes vinha de `CATEGORIES` (mock de 12 itens fixos), então categoria real com outro id ficava ativa e invisível na tela.",
+   "tests": [
+    "resolveCategoryLabel (FE-021)",
+    "devolve o nome da categoria vinda do banco",
+    "cobre categoria real fora da lista fixa de 12 do mock",
+    "degrada para o id quando a categoria sumiu do banco",
+    "degrada para o id quando a lista ainda está carregando"
+   ]
+  },
   "tests/components/command/GlobalCommandBar.test.tsx": {
    "path": "tests/components/command/GlobalCommandBar.test.tsx",
    "lines": 107,
@@ -253781,6 +253946,17 @@
     "mantém os números já medidos quando só a atualização falha",
     "mantém zeros confirmados quando só a atualização falha",
     "conta os pedidos quando a consulta responde"
+   ]
+  },
+  "tests/components/orders/order-filters-apply.test.tsx": {
+   "path": "tests/components/orders/order-filters-apply.test.tsx",
+   "lines": 35,
+   "is_test": true,
+   "doc": "FE-091 — o botao \"Aplicar\" do popover de filtros de pedido nao tinha handler: os filtros ja aplicam ao mudar, mas o popover ficava aberto em cima da lista. Agora ele confirma e fecha.",
+   "tests": [
+    "OrderFilters (FE-091)",
+    "fecha o popover ao clicar em Aplicar",
+    "mantem os filtros aplicados ao fechar"
    ]
   },
   "tests/components/pages/AdvancedPriceSearchPage.test.tsx": {
@@ -259340,6 +259516,21 @@
     "não ativa uma consulta sem seleção"
    ]
   },
+  "tests/lib/client-sort.test.ts": {
+   "path": "tests/lib/client-sort.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "doc": "FE-100 — o dropdown \"Ordenar por\" da tela de clientes nao tinha handler: os quatro criterios eram texto morto e a lista sempre saia na ordem do CRM.",
+   "tests": [
+    "sortClients (FE-100)",
+    "ordena por nome usando razao_social quando falta nome_fantasia",
+    "ordena por data de cadastro, mais recente primeiro",
+    "ordena por volume de compras",
+    "ordena por ultimo pedido",
+    "nao muta o array original",
+    "todos os criterios exibidos no menu tem rotulo"
+   ]
+  },
   "tests/lib/cloud-status.test.ts": {
    "path": "tests/lib/cloud-status.test.ts",
    "lines": 167,
@@ -260082,6 +260273,18 @@
     "returns success below 85%",
     "getVolumeStatusLabel",
     "returns appropriate labels"
+   ]
+  },
+  "tests/lib/kit-status-ciclo-vida.test.ts": {
+   "path": "tests/lib/kit-status-ciclo-vida.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "doc": "FE-110 — o estado `archived` existe no banco (gatilho trg_validate_kit_status) mas nenhum codigo o produzia: nao dava para tirar um kit velho da biblioteca sem apagar de vez. Estes testes cobrem o filtro da listagem e a montagem do estado que a mutation grava.",
+   "tests": [
+    "ciclo de vida do kit (FE-110)",
+    "kit valido e gravado como ready, nunca como complete",
+    "archived e um estado aceito pelo gatilho do banco",
+    "a biblioteca separa arquivados dos ativos"
    ]
   },
   "tests/lib/logger.test.ts": {
@@ -265516,10 +265719,30 @@
   }
  },
  "git": {
-  "sha": "62b3dc200d187f53b5142918b5321110eeb90b4f",
+  "sha": "c57df4a6193129f71ff57c2cc291f81230b9439e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c57df4a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "src/components/catalog/CatalogActiveFilters.tsx",
+     "src/components/kit-library/KitCard.tsx",
+     "src/components/orders/OrderFilters.tsx",
+     "src/hooks/useCustomKitPersistence.ts",
+     "src/lib/crm/client-sort.ts",
+     "src/pages/ClientsPage.tsx",
+     "src/pages/KitLibraryPage.tsx",
+     "tests/components/catalog/active-filters-category-label.test.ts",
+     "tests/components/orders/order-filters-apply.test.tsx",
+     "tests/lib/client-sort.test.ts",
+     "tests/lib/kit-status-ciclo-vida.test.ts"
+    ]
+   },
    {
     "sha": "62b3dc2",
     "date": "2026-11-29",
@@ -265883,34 +266106,24 @@
      "tests/admin/admin-route-contract.test.ts",
      "tests/hooks/useMonthlySalesGoal.test.ts"
     ]
-   },
-   {
-    "sha": "e2e4ce7",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)",
-    "files": [
-     "src/routes/config/admin.ts",
-     "tests/admin/admin-route-contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "tests/admin/admin-route-contract.test.ts",
-    7
+    6
    ],
    [
-    "src/routes/config/admin.ts",
-    5
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    4
    ],
    [
     "src/lib/rbac/route-matrix.ts",
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    3
+    "src/routes/config/admin.ts",
+    4
    ],
    [
     "supabase/functions/bi-copilot/index.ts",
@@ -265919,6 +266132,50 @@
    [
     "src/App.tsx",
     2
+   ],
+   [
+    "src/components/catalog/CatalogActiveFilters.tsx",
+    1
+   ],
+   [
+    "src/components/kit-library/KitCard.tsx",
+    1
+   ],
+   [
+    "src/components/orders/OrderFilters.tsx",
+    1
+   ],
+   [
+    "src/hooks/useCustomKitPersistence.ts",
+    1
+   ],
+   [
+    "src/lib/crm/client-sort.ts",
+    1
+   ],
+   [
+    "src/pages/ClientsPage.tsx",
+    1
+   ],
+   [
+    "src/pages/KitLibraryPage.tsx",
+    1
+   ],
+   [
+    "tests/components/catalog/active-filters-category-label.test.ts",
+    1
+   ],
+   [
+    "tests/components/orders/order-filters-apply.test.tsx",
+    1
+   ],
+   [
+    "tests/lib/client-sort.test.ts",
+    1
+   ],
+   [
+    "tests/lib/kit-status-ciclo-vida.test.ts",
+    1
    ],
    [
     "src/components/intelligence/OpportunitiesCard.tsx",
@@ -265930,50 +266187,6 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    1
-   ],
-   [
-    "public/sw.js",
-    1
-   ],
-   [
-    "src/lib/sw-register.ts",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    1
-   ],
-   [
-    "src/components/auth/PasskeyLogin.tsx",
-    1
-   ],
-   [
-    "src/hooks/useWebAuthn.ts",
-    1
-   ],
-   [
-    "supabase/functions/comparison-ai-advisor/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/kit-ai-builder/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/kit-identity-suggest/index.ts",
-    1
-   ],
-   [
-    "src/components/auth/SocialLoginButtons.tsx",
-    1
-   ],
-   [
-    "src/components/layout/Header.tsx",
-    1
-   ],
-   [
-    "src/pages/MeuPerfilPage.tsx",
     1
    ]
   ]

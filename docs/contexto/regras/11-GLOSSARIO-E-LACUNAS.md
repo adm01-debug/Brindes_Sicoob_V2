@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `62b3dc200d` · branch `main` · 2026-11-29 06:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57df4a619` · branch `main` · 2026-11-29 06:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
 | `fulfillment_status` (enum) | not_started, picking, packing, shipped, delivered |  | banco |
 | `org_role` (enum) | owner, admin, member |  | banco |
-| … +178 linhas — lista completa em `context.json` | | | |
+| … +179 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -342,6 +342,7 @@ _nenhum item encontrado_
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `disconnected` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/cloud-status.ts`<br>`compara:src/lib/quote-status-config.ts`<br>`compara:supabase/functions/process-batch-export/index.ts`<br>`compara:supabase/functions/send-transactional-email/index.ts` |
+| status | valor `archived` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/KitLibraryPage.tsx` |
 | status | valor `Achado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/AuditEvidenceDashboard.tsx`<br>`escreve:src/pages/admin/AuditEvidenceDashboard.tsx` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/pages/admin/RLSAuditPage.tsx` |
 | status | valor `pending_seller` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |

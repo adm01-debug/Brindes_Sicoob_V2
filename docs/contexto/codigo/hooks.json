@@ -5108,7 +5108,7 @@
    "hooks_exportados": [
     "useCustomKitPersistence"
    ],
-   "linhas": 192,
+   "linhas": 226,
    "dominio": "hooks",
    "tabelas": [
     "custom_kits"
@@ -5486,9 +5486,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/admin/products/CategoryCascadeSelector.tsx",
+    "src/components/catalog/CatalogActiveFilters.tsx",
     "src/components/filters/ExternalCategoryFilter.tsx",
     "src/components/products/SimilarProducts.tsx",
     "src/hooks/useSearch.ts"

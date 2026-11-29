@@ -16,12 +16,12 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (172)",
+   "src/lib (173)",
    "src/utils (37)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (736)",
+   "tests/ (740)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)",
    "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)",
    "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)",
    "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)",
-   "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)",
-   "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)"
+   "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

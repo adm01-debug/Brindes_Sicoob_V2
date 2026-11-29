@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "62b3dc200d187f53b5142918b5321110eeb90b4f",
+  "commit": "c57df4a6193129f71ff57c2cc291f81230b9439e",
   "branch": "main",
-  "data_commit": "2026-11-29T03:26:01-03:00",
+  "data_commit": "2026-11-29T03:37:24-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c57df4a",
+    "data": "2026-11-29",
+    "assunto": "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)"
+   },
    {
     "sha": "62b3dc2",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "ab8d28a",
     "data": "2026-11-28",
     "assunto": "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)"
-   },
-   {
-    "sha": "ccb8551",
-    "data": "2026-11-28",
-    "assunto": "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -180,12 +180,12 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/components/sicoob",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 40
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 39
+    "pasta": "src/components/sicoob",
+    "mudancas": 40
    },
    {
     "pasta": "src/components/bi",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/qa/postgres_ready.py",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5385,
-  "arquivos_codigo": 3254,
-  "linhas_codigo": 517757,
+  "arquivos_total": 5390,
+  "arquivos_codigo": 3259,
+  "linhas_codigo": 518058,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
-  "modulos": 145,
+  "modulos": 146,
   "componentes": 1166,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 644,
   "cron_jobs": 30,
-  "testes": 994,
+  "testes": 998,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167289
+   "linhas": 167307
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,15 +800,15 @@
   },
   "src/hooks": {
    "arquivos": 313,
-   "linhas": 48538
+   "linhas": 48572
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 172,
-   "linhas": 23487
+   "arquivos": 173,
+   "linhas": 23537
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52181
+   "linhas": 52240
   },
   "src/routes": {
    "arquivos": 9,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 179,
-   "linhas": 31352
+   "arquivos": 181,
+   "linhas": 31418
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 86,
-   "linhas": 10398
+   "arquivos": 88,
+   "linhas": 10472
   },
   "tests/load": {
    "arquivos": 1,

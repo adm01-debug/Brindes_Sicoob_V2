@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2260,
- "arestas": 9179,
+ "nos": 2261,
+ "arestas": 9181,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -443,7 +443,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 78,
+   "depende_de": 79,
    "importado_por": 3
   },
   {
@@ -502,14 +502,14 @@
    "importado_por": 23
   },
   {
-   "modulo": "components/catalog",
-   "depende_de": 14,
-   "importado_por": 9
-  },
-  {
    "modulo": "components/common",
    "depende_de": 10,
    "importado_por": 13
+  },
+  {
+   "modulo": "components/catalog",
+   "depende_de": 13,
+   "importado_por": 9
   },
   {
    "modulo": "components/quotes",

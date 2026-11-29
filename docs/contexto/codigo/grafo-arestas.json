@@ -2834,7 +2834,7 @@
   "src/components/catalog/CatalogActiveFilters.tsx": [
    "src/components/filters/FilterPanel.tsx",
    "src/components/ui/badge.tsx",
-   "src/data/mockData.ts"
+   "src/hooks/useExternalCategoriesQuery.ts"
   ],
   "src/components/catalog/CatalogBulkModals.tsx": [
    "src/components/catalog/BulkAddToCartModal.tsx",
@@ -8557,7 +8557,8 @@
    "src/hooks/useKitAutoSave.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/kit-builder/custom-kit-payload.ts",
-   "src/lib/kit-builder/index.ts"
+   "src/lib/kit-builder/index.ts",
+   "src/lib/kit-builder/status.ts"
   ],
   "src/hooks/useCustomKitsRealtime.ts": [
    "src/contexts/AuthContext.tsx",
@@ -9830,6 +9831,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useClientsPortfolioKpis.ts",
    "src/hooks/useCrmCompanies.ts",
+   "src/lib/crm/client-sort.ts",
    "src/types/crm.ts"
   ],
   "src/pages/CollectionDetailPage.tsx": [
