@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
+  "sha": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 03:35 UTC",
-  "files_total": 5380,
-  "code_files": 3937,
-  "code_lines": 583192
+  "generated_at": "2026-11-29 03:46 UTC",
+  "files_total": 5381,
+  "code_files": 3938,
+  "code_lines": 583310
  },
  "version": "1.3.2",
- "facts_hash": "d8e59e5ad0b65fca",
+ "facts_hash": "93a4996a778e5688",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1531,
-   ".tsx": 1486,
+   ".tsx": 1487,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -63545,7 +63545,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1301,
+  "components_count": 1302,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66365,7 +66365,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167227,
+   "lines": 167236,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67795,7 +67795,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 37635,
+   "lines": 37645,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68152,8 +68152,8 @@
   },
   {
    "module": "tests",
-   "files": 756,
-   "lines": 100937,
+   "files": 757,
+   "lines": 101036,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73782,7 +73782,8 @@
    ],
    "secure-upload": [
     "src/components/admin/ImageUploadButton.tsx",
-    "src/components/admin/security/SecureUploadManager.tsx"
+    "src/components/admin/security/SecureUploadManager.tsx",
+    "src/components/mockup/ArtFileUpload.tsx"
    ],
    "semantic-search": [
     "src/components/search/useGlobalSearch.ts"
@@ -124566,6 +124567,22 @@
     "name": "renders with mockup data"
    },
    {
+    "file": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+    "name": "ArtFileUpload usa o scanner de seguranca"
+   },
+   {
+    "file": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+    "name": "envia o arquivo para secure-upload com o bucket de arte"
+   },
+   {
+    "file": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+    "name": "nao grava direto no bucket (sem scanner)"
+   },
+   {
+    "file": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+    "name": "bloqueia o registro quando o scanner recusa o arquivo"
+   },
+   {
     "file": "tests/components/novelties/NoveltyCards.test.tsx",
     "name": "NoveltyGridCard — label changes (PR)"
    },
@@ -146680,6 +146697,10 @@
    {
     "file": "src/components/magic-up/PromptGenerator.tsx",
     "call": "notifyAreaSelection"
+   },
+   {
+    "file": "src/components/mockup/ArtFileUpload.tsx",
+    "call": "invoke("
    },
    {
     "file": "src/components/search/VisualSearchButton.tsx",
@@ -203206,7 +203227,7 @@
   },
   "src/components/mockup/ArtFileUpload.tsx": {
    "path": "src/components/mockup/ArtFileUpload.tsx",
-   "lines": 240,
+   "lines": 249,
    "exports": [
     "interface ArtFileAttachment",
     "function ArtFileUpload"
@@ -203227,6 +203248,9 @@
     ]
    },
    "dyn_from": 1,
+   "invokes": [
+    "secure-upload"
+   ],
    "errors": [
     "${file.name}: excede ${MAX_SIZE_MB}MB",
     "${file.name}: formato não suportado (${ACCEPTED_EXTENSIONS.join(",
@@ -203253,6 +203277,9 @@
      "params": "file: File",
      "body": "const extension = `.${file.name.split(\".\").pop()?.toLowerCase() ?? \"\"}`; if (!ACCEPTED_EXTENSIONS.includes(extension)) { toast.error(`${file.name}: formato não suportado (${ACCEPTED_EXTENSIONS.join(\", \")})`); return null; } if (file.size > MAX_SIZE_MB * 1024 * 1024) { toast.error(`${file.name}: excede ${MAX_SIZE_MB}MB`); return null; } return extension;"
     }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/components/mockup/GenerateButton.tsx": {
@@ -244056,7 +244083,7 @@
   },
   "supabase/functions/secure-upload/index.ts": {
    "path": "supabase/functions/secure-upload/index.ts",
-   "lines": 201,
+   "lines": 211,
    "tables": [
     {
      "table": "file_scan_logs",
@@ -253166,6 +253193,18 @@
     "renders empty state",
     "renders loading state",
     "renders with mockup data"
+   ]
+  },
+  "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx": {
+   "path": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "doc": "SIC-072: o upload de arte (AI/EPS/PDF/SVG/CDR) precisa passar pela edge `secure-upload` (hash + VirusTotal + quarentena + file_scan_logs). Gravar direto no bucket deixava entrar arquivo nao escaneado.",
+   "tests": [
+    "ArtFileUpload usa o scanner de seguranca",
+    "envia o arquivo para secure-upload com o bucket de arte",
+    "nao grava direto no bucket (sem scanner)",
+    "bloqueia o registro quando o scanner recusa o arquivo"
    ]
   },
   "tests/components/novelties/NoveltyCards.test.tsx": {
@@ -264932,10 +264971,21 @@
   }
  },
  "git": {
-  "sha": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
+  "sha": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "25177c5",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)",
+    "files": [
+     "src/components/mockup/ArtFileUpload.tsx",
+     "supabase/functions/secure-upload/index.ts",
+     "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx"
+    ]
+   },
    {
     "sha": "001247e",
     "date": "2026-11-29",
@@ -265284,18 +265334,6 @@
      "src/components/admin/users/RoleAuditLogPanel.tsx",
      "src/pages/admin/AdminUsuariosPage.tsx"
     ]
-   },
-   {
-    "sha": "6098796",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: envio real de web push pelo send-notification (#488)",
-    "files": [
-     "docs/secrets.md",
-     "supabase/functions/_shared/web-push.ts",
-     "supabase/functions/send-notification/index.ts",
-     "tests/lib/web-push.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265310,6 +265348,18 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "src/components/mockup/ArtFileUpload.tsx",
+    1
+   ],
+   [
+    "supabase/functions/secure-upload/index.ts",
+    1
+   ],
+   [
+    "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
+    1
    ],
    [
     "src/components/admin/DiscountApprovalQueue.tsx",
@@ -265365,18 +265415,6 @@
    ],
    [
     "src/components/product-registration/sections/BasicDataSection.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/sections/DetailsSection.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/sections/MediaAttributesSection.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBulkImportFile.ts",
     1
    ]
   ]

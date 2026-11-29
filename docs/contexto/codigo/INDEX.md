@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `001247e01d3c7a77b2ce1f625434c2cdcc35a291` (2026-11-29T00:31:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95` (2026-11-29T00:46:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3019), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
+- linguagens: TypeScript (3020), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5377 |
-| arquivos_codigo | 3247 |
-| linhas_codigo | 516490 |
+| arquivos_total | 5378 |
+| arquivos_codigo | 3248 |
+| linhas_codigo | 516608 |
 | rotas | 150 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 295 |
 | migrations | 643 |
 | cron_jobs | 30 |
-| testes | 990 |
+| testes | 991 |
 | workflows | 17 |
 | scripts | 121 |
 | docs_md | 976 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (993), src/pages (159), src/contexts (9)
 - hooks: src/hooks (286), src/components (64), src/pages (22)
 - servicos_logica: src/lib (171), src/utils (37), src/services (26)
-- testes: tests/ (732), e2e/ (150), outro (58)
+- testes: tests/ (733), e2e/ (150), outro (58)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -90,7 +90,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/kit-library | 0 | 0 | 6 | 5 | 3 | 4 |
 | components/layout | 0 | 0 | 19 | 349 | 22 | 82 |
 | components/magic-up | 0 | 0 | 18 | 15 | 5 | 5 |
-| components/mockup | 0 | 0 | 41 | 24 | 4 | 2 |
+| components/mockup | 0 | 0 | 41 | 24 | 5 | 2 |
 | components/notifications | 0 | 0 | 6 | 9 | 3 | 4 |
 | components/novelties | 0 | 0 | 5 | 37 | 5 | 8 |
 | components/orders | 0 | 0 | 32 | 43 | 8 | 40 |
@@ -397,7 +397,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `rls-integration-tests` — tabelas: user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `rls-matrix-export` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `secrets-manager` — tabelas: admin_audit_log, integration_credentials, secret_rotation_log, user_roles; chamada por 4 arquivo(s) do front
-- `secure-upload` — tabelas: file_scan_logs; chamada por 2 arquivo(s) do front
+- `secure-upload` — tabelas: file_scan_logs; chamada por 3 arquivo(s) do front
 - `semantic-search` — tabelas: -; chamada por 1 arquivo(s) do front
 - `send-digest` (verify_jwt=false) — tabelas: workspace_notifications; chamada por 0 arquivo(s) do front
 - `send-notification` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, push_subscriptions, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front
@@ -485,8 +485,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37451 nós · 62271 arestas · 2857 comunidades · grafo do commit `001247e0`
-- comunidades maiores: ref_components (694), ref_integrations (510), ref_lib (332), ref_hooks (302), lucide-react (288), react (286), ref_node_fs (248), framer-motion (213), expert-chat/index.ts (191), ref_stores (169), getCorsHeaders (169), ref_node_assert (160)
+- 37455 nós · 62277 arestas · 2792 comunidades · grafo do commit `25177c5b`
+- comunidades maiores: ref_hooks (649), ref_components (460), ref_lib (320), ref_integrations (296), ref_node_fs (277), react-router-dom (272), sonner (246), getCorsHeaders (223), ref_contexts (201), react (198), ref_services (155), external-db-bridge/index.ts (148)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `25177c5` fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)
 - 2026-11-29 `001247e` chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)
 - 2026-11-29 `69f202e` chore: fecha 9 pendências P0 com evidência verificada (#515)
 - 2026-11-28 `bce9105` fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `3609d39` fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)
 - 2026-11-28 `bd2d0f9` feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)
 - 2026-11-28 `ef4dd60` feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)
-- 2026-11-28 `ab8d28a` feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

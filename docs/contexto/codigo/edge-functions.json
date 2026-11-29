@@ -2839,7 +2839,7 @@
    "nome": "secure-upload",
    "entrada": "supabase/functions/secure-upload/index.ts",
    "arquivos": 1,
-   "linhas": 201,
+   "linhas": 211,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2864,7 +2864,8 @@
    ],
    "chamada_pelo_front": [
     "src/components/admin/ImageUploadButton.tsx",
-    "src/components/admin/security/SecureUploadManager.tsx"
+    "src/components/admin/security/SecureUploadManager.tsx",
+    "src/components/mockup/ArtFileUpload.tsx"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

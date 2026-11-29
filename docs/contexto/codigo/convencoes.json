@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (732)",
+   "tests/ (733)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)",
    "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
    "chore: fecha 9 pendências P0 com evidência verificada (#515)",
    "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)",
-   "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)",
-   "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)"
+   "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

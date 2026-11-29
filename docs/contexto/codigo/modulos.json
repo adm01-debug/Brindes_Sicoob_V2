@@ -4397,7 +4397,7 @@
    "modulo": "components/mockup",
    "arquivos": 41,
    "testes": 0,
-   "linhas": 6229,
+   "linhas": 6238,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4438,6 +4438,7 @@
     "analyze-logo-colors",
     "external-db-bridge",
     "generate-mockup",
+    "secure-upload",
     "system-healthcheck"
    ],
    "tabelas": [
@@ -4467,7 +4468,9 @@
     "tooltip"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "secure-upload"
+    ],
     "tabelas": [
      "art_file_attachments",
      "generated_mockups"

@@ -9171,13 +9171,15 @@
     "ArtFileUpload"
    ],
    "export_default": null,
-   "linhas": 240,
+   "linhas": 249,
    "dominio": "components/mockup",
    "hooks_locais": [],
    "tabelas": [
     "art_file_attachments"
    ],
-   "edges": [],
+   "edges": [
+    "secure-upload"
+   ],
    "usado_por": 0,
    "orfao": true
   },

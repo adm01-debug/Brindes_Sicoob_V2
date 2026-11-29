@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "001247e01d3c7a77b2ce1f625434c2cdcc35a291",
+  "commit": "25177c5ba7d2b0edfd8a8bded5caf5d1db1f9f95",
   "branch": "main",
-  "data_commit": "2026-11-29T00:31:40-03:00",
+  "data_commit": "2026-11-29T00:46:07-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "25177c5",
+    "data": "2026-11-29",
+    "assunto": "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)"
+   },
    {
     "sha": "001247e",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "16ab2ac",
     "data": "2026-11-28",
     "assunto": "chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)"
-   },
-   {
-    "sha": "534160d",
-    "data": "2026-11-28",
-    "assunto": "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)"
    }
   ],
-  "arquivos_mudados_7d": 428,
+  "arquivos_mudados_7d": 431,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -172,12 +172,12 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/pages/sicoob",
+    "pasta": "src/components/mockup",
     "mudancas": 45
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 44
+    "pasta": "src/pages/sicoob",
+    "mudancas": 45
    },
    {
     "pasta": "src/components/sicoob",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5377,
-  "arquivos_codigo": 3247,
-  "linhas_codigo": 516490,
+  "arquivos_total": 5378,
+  "arquivos_codigo": 3248,
+  "linhas_codigo": 516608,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 990,
+  "testes": 991,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167227
+   "linhas": 167236
   },
   "src/constants": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37635
+   "linhas": 37645
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 178,
-   "linhas": 31253
+   "arquivos": 179,
+   "linhas": 31352
   },
   "tests/contexts": {
    "arquivos": 3,
