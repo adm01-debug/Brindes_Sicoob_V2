@@ -95,7 +95,9 @@ describe('verifyPublishedFunctions', () => {
     // rodavam em produção sem passar pela verificação de publicação.
     // `webhook-inbound` fechou a lista: é o recebedor do webhook anunciado em
     // `WebhooksTab` e também rodava sem republicação verificada.
-    expect(requiredFunctions).toHaveLength(22);
+    // `send-notification` (DND/digest + Web Push) e `trends-insights` entraram
+    // depois: rodavam em producao por deploy manual, fora da verificacao.
+    expect(requiredFunctions).toHaveLength(24);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
