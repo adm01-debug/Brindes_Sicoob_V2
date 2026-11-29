@@ -698,7 +698,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 16. Autenticação e conta
 
 #### FE-160  Login social (Google/SSO) desligado
-- Status: ORFA
+- Status: COMPLETA — a decisão de provedor já foi tomada e implementada: **SSO Sicoob**, rota `/sso/callback` → `SSOCallbackPage` (`src/routes/config/public.ts:37`), com o banner de fallback para e-mail/senha em `Auth.tsx`. O item errado era o `SocialLoginButtons.tsx` (Google via `integrations/lovable`), órfão com `redirect_uri` para `/auth/callback` — rota que **não existe** (`grep` em `src/routes/` só acha `/sso/callback`). Removido.
+- ~~Status original: ORFA~~
 - Origem: README.md:229 ("Google OAuth como login social"); `docs/SCOPE_ALIGNMENT.md` ("Email/SSO Sicoob").
 - Evidência no código: `src/components/auth/SocialLoginButtons.tsx` tem 0 importadores, e o `redirect_uri` aponta para `/auth/callback` (`:24`), que não existe. A rota real é `/sso/callback` (`src/routes/config/public.ts:36-39`, página `SSOCallbackPage.tsx`). `src/pages/Auth.tsx:172,421-438` mantém o banner "Fallback social → email/senha" ativo. `src/integrations/lovable/index.ts` só é usado pelo componente órfão.
 - O que falta: decisão sobre o provedor (Google ou SSO Sicoob), botão na tela de login e redirect correto.
