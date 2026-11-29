@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { useSellerCartContext } from "@/contexts/SellerCartContext";
+import { useOptionalSellerCartContext } from "@/contexts/SellerCartContext";
 import { CartCompanyPicker } from "./CartCompanyPicker";
 import { CartPaBudgetBalance } from "./CartPaBudgetBalance";
 import { CartApprovalThresholdNotice } from "./CartApprovalThresholdNotice";
@@ -80,7 +80,50 @@ function CartSummaryCard({ cart, active, onActivate, onDelete, removeItem, updat
   return <div data-testid="cart-tab" data-cart-id={cart.id} data-active={active ? "true" : "false"} className={cn("rounded-xl border transition-all duration-200 cursor-pointer group", active ? "border-primary/30 bg-primary/5" : "border-border/40 hover:border-border/60 hover:bg-muted/30")} onClick={onActivate}><div className="flex items-center gap-2.5 px-3 py-2.5"><CartLogo cart={cart} active={active} /><div className="min-w-0 flex-1"><p className={cn("text-[13px] font-semibold truncate leading-tight", active ? "text-primary" : undefined)}>{cart.company_name}</p>{cart.company_location ? <p className="text-[11px] text-muted-foreground mt-0.5">{cart.company_location}</p> : null}</div><div className="flex items-center gap-1.5 flex-shrink-0"><CartCount count={cart.items.length} active={active} />{active && cart.items.length > 0 ? <Tooltip><TooltipTrigger asChild><button className="h-7 w-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors" aria-label={`Limpar seleção de ${cart.company_name}`} onClick={clear}><Eraser className="h-3.5 w-3.5" /></button></TooltipTrigger><TooltipContent side="top" className="text-[11px]">Limpar seleção</TooltipContent></Tooltip> : null}<Tooltip><TooltipTrigger asChild><button className="h-7 w-7 flex items-center justify-center rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label={`Excluir orçamento de ${cart.company_name}`} style={{ opacity: active ? 1 : undefined }} onClick={remove}><Trash2 className="h-3.5 w-3.5" /></button></TooltipTrigger><TooltipContent side="top" className="text-[11px]">Excluir orçamento em preparação</TooltipContent></Tooltip></div></div><CartItemsPreview cart={cart} active={active} removeItem={removeItem} updateQuantity={updateQuantity} /></div>;
 }
 
+/**
+ * ADM-19: quando `feature_cart_system` está desligado o Provider não monta,
+ * então o contexto vem `null`. O botão some em vez de estourar, e o resto do
+ * componente recebe valores neutros.
+ */
+const CARRINHO_VAZIO = {
+  carts: [] as SellerCart[],
+  activeCart: null as SellerCart | null,
+  activeCartId: null as string | null,
+  totalItems: 0,
+  canCreateCart: false,
+  setActiveCartId: (_id: string | null) => {},
+  deleteCart: async (_id: string) => {},
+  removeItem: async (_id: string) => {},
+  updateItemQuantity: async (_id: string, _qtd: number) => {},
+};
+
+const CARRINHO_DA_FLAG = { cartDisponivel: true } as const;
+
+function useCartDaFlag() {
+  const contexto = useOptionalSellerCartContext();
+  if (contexto) return { ...CARRINHO_DA_FLAG, ...contexto };
+  return { cartDisponivel: false, ...CARRINHO_VAZIO };
+}
+
 export function CartHeaderButton() {
+  // ADM-19: flag `feature_cart_system` desligada = botão não aparece.
+  const { cartDisponivel } = useCartDaFlag();
+  if (!cartDisponivel) return null;
+  return <CartHeaderButtonConteudo />;
+}
+
+function CartHeaderButtonConteudo() {
+  const {
+    carts,
+    activeCart,
+    activeCartId,
+    totalItems,
+    canCreateCart,
+    setActiveCartId,
+    deleteCart,
+    removeItem,
+    updateItemQuantity,
+  } = useCartDaFlag();
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -104,18 +147,6 @@ export function CartHeaderButton() {
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, []);
-  const {
-    carts,
-    activeCart,
-    activeCartId,
-    totalItems,
-    canCreateCart,
-    setActiveCartId,
-    deleteCart,
-    removeItem,
-    updateItemQuantity,
-  } = useSellerCartContext();
-
   // Sem itens no orçamento ativo não existe rodapé: a lista fica com todo o
   // espaço que sobra, em vez de reservar uma altura que ninguém ocupa.
   const hasCheckoutFooter = Boolean(activeCart && activeCart.items.length > 0);

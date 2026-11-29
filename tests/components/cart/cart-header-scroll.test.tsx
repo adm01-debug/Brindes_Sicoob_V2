@@ -66,6 +66,8 @@ beforeEach(() => {
 
 vi.mock("@/contexts/SellerCartContext", () => ({
   useSellerCartContext: () => cartContext,
+  // CartHeaderButton consulta a flag por aqui (ADM-19).
+  useOptionalSellerCartContext: () => cartContext,
 }));
 
 vi.mock("@/contexts/AuthContext", () => ({
