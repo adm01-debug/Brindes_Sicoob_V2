@@ -1,4 +1,6 @@
-import { getCorsHeaders } from "../_shared/cors.ts";
+import { getCorsHeaders } from '../_shared/cors.ts';
+import { authenticateRequest } from '../_shared/auth.ts';
+import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 // ============================================================
 // EDGE FUNCTION: kit-ai-builder
 // Recebe um prompt natural e devolve uma sugestão estruturada de kit
@@ -18,21 +20,23 @@ Deno.serve(async (req: Request) => {
   const corsHeaders = getCorsHeaders(req);
 
   try {
+    const auth = await authenticateRequest(req);
+
     const body = (await req.json().catch(() => ({}))) as RequestBody;
     const prompt = (body.prompt ?? '').trim();
     if (!prompt || prompt.length < 6 || prompt.length > 2000) {
-      return new Response(
-        JSON.stringify({ error: 'prompt inválido (6–2000 chars)' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return new Response(JSON.stringify({ error: 'prompt inválido (6–2000 chars)' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
     if (!LOVABLE_API_KEY) {
-      return new Response(
-        JSON.stringify({ error: 'LOVABLE_API_KEY não configurado' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return new Response(JSON.stringify({ error: 'LOVABLE_API_KEY não configurado' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     const systemPrompt = `Você é especialista em montagem de kits corporativos de brindes promocionais brasileiros.
@@ -44,91 +48,115 @@ Receba a descrição do cliente e devolva sugestões objetivas de:
 - narrative: 1 frase vendedora explicando o conceito.
 Use português do Brasil. Seja conciso e prático.`;
 
-    const aiRes = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
+    let aiRes: Response;
+    try {
+      aiRes = await callAiWithTracking({
+        userId: auth.userId,
+        functionName: 'kit-ai-builder',
         model: 'google/gemini-2.5-flash',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: prompt },
-        ],
-        tools: [
-          {
-            type: 'function',
-            function: {
-              name: 'suggest_kit',
-              description: 'Devolve sugestão estruturada de kit',
-              parameters: {
-                type: 'object',
-                properties: {
-                  kit_type: { type: 'string', enum: ['montado', 'original', 'simples'] },
-                  box_keywords: { type: 'array', items: { type: 'string' }, maxItems: 4 },
-                  item_keywords: { type: 'array', items: { type: 'string' }, minItems: 3, maxItems: 6 },
-                  target_price_brl: {
-                    type: 'object',
-                    properties: {
-                      min: { type: 'number' },
-                      max: { type: 'number' },
+        apiKey: LOVABLE_API_KEY,
+        requestBody: {
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: prompt },
+          ],
+          tools: [
+            {
+              type: 'function',
+              function: {
+                name: 'suggest_kit',
+                description: 'Devolve sugestão estruturada de kit',
+                parameters: {
+                  type: 'object',
+                  properties: {
+                    kit_type: { type: 'string', enum: ['montado', 'original', 'simples'] },
+                    box_keywords: { type: 'array', items: { type: 'string' }, maxItems: 4 },
+                    item_keywords: {
+                      type: 'array',
+                      items: { type: 'string' },
+                      minItems: 3,
+                      maxItems: 6,
                     },
-                    required: ['min', 'max'],
+                    target_price_brl: {
+                      type: 'object',
+                      properties: {
+                        min: { type: 'number' },
+                        max: { type: 'number' },
+                      },
+                      required: ['min', 'max'],
+                    },
+                    narrative: { type: 'string' },
                   },
-                  narrative: { type: 'string' },
+                  required: [
+                    'kit_type',
+                    'box_keywords',
+                    'item_keywords',
+                    'target_price_brl',
+                    'narrative',
+                  ],
+                  additionalProperties: false,
                 },
-                required: ['kit_type', 'box_keywords', 'item_keywords', 'target_price_brl', 'narrative'],
-                additionalProperties: false,
               },
             },
-          },
-        ],
-        tool_choice: { type: 'function', function: { name: 'suggest_kit' } },
-      }),
-    });
+          ],
+          tool_choice: { type: 'function', function: { name: 'suggest_kit' } },
+        },
+      });
+    } catch (error) {
+      if (error instanceof QuotaExceededError) {
+        return new Response(
+          JSON.stringify({
+            error: 'Cota de IA do seu papel foi atingida. Fale com o administrador.',
+          }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+        );
+      }
+      throw error;
+    }
 
     if (!aiRes.ok) {
       if (aiRes.status === 429) {
         return new Response(
-          JSON.stringify({ error: 'Limite de uso temporariamente excedido. Tente novamente em alguns instantes.' }),
-          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          JSON.stringify({
+            error: 'Limite de uso temporariamente excedido. Tente novamente em alguns instantes.',
+          }),
+          { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
         );
       }
       if (aiRes.status === 402) {
         return new Response(
           JSON.stringify({ error: 'Créditos de IA esgotados. Adicione créditos ao workspace.' }),
-          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          { status: 402, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
         );
       }
       const errText = await aiRes.text();
       console.error('AI gateway error', aiRes.status, errText);
-      return new Response(
-        JSON.stringify({ error: 'Erro ao consultar IA' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return new Response(JSON.stringify({ error: 'Erro ao consultar IA' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     const aiJson = await aiRes.json();
     const toolCall = aiJson?.choices?.[0]?.message?.tool_calls?.[0];
     const argsStr = toolCall?.function?.arguments;
     if (!argsStr) {
-      return new Response(
-        JSON.stringify({ error: 'Resposta vazia da IA' }),
-        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
+      return new Response(JSON.stringify({ error: 'Resposta vazia da IA' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
     const suggestion = JSON.parse(argsStr);
 
-    return new Response(
-      JSON.stringify({ suggestion }),
-      { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return new Response(JSON.stringify({ suggestion }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
   } catch (e) {
     console.error('kit-ai-builder error:', e);
     return new Response(
       JSON.stringify({ error: e instanceof Error ? e.message : 'Erro desconhecido' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
   }
 });

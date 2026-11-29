@@ -6,6 +6,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
+import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
 
 const ProductSchema = z.object({
   id: z.union([z.string(), z.number()]).transform(String),
@@ -95,22 +96,31 @@ ${products.map((p, i) => `${i + 1}. ${p.name} — R$ ${p.price.toFixed(2)} — e
 
 Considere preço, estoque, quantidade mínima, variedade de cores e disponibilidade. Use SOMENTE os nomes exatos passados acima ao indicar produtos.`;
 
-    const aiResp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    let aiResp: Response;
+    try {
+      aiResp = await callAiWithTracking({
+        userId: auth.userId,
+        functionName: "comparison-ai-advisor",
         model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: "Você responde sempre em português brasileiro de forma direta e prática." },
-          { role: "user", content: userPrompt },
-        ],
-        tools: [ToolSchema],
-        tool_choice: { type: "function", function: { name: "comparison_recommendation" } },
-      }),
-    });
+        apiKey: LOVABLE_API_KEY,
+        requestBody: {
+          messages: [
+            { role: "system", content: "Você responde sempre em português brasileiro de forma direta e prática." },
+            { role: "user", content: userPrompt },
+          ],
+          tools: [ToolSchema],
+          tool_choice: { type: "function", function: { name: "comparison_recommendation" } },
+        },
+      });
+    } catch (error) {
+      if (error instanceof QuotaExceededError) {
+        return new Response(JSON.stringify({ error: "quota_exceeded" }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      throw error;
+    }
 
     if (aiResp.status === 429) {
       return new Response(JSON.stringify({ error: "rate_limited" }), {
