@@ -21,6 +21,9 @@ export interface IndustryTopProduct {
   unique_sellers: number;
   total_revenue: number;
   avg_unit_price: number;
+  /** Quantidade orçada na janela anterior de mesmo tamanho. */
+  previous_quantity: number | null;
+  previous_clients: number | null;
 }
 
 export interface IndustryTrendItem {
@@ -31,8 +34,10 @@ export interface IndustryTrendItem {
   unitsSold: number;
   ordersCount: number;
   avgPrice: number;
-  /** `null` = o RPC devolve agregado de 90 dias, sem série temporal: não há variação medida. */
+  /** `null` = sem janela anterior para comparar: não há variação medida. */
   trend: "up" | "stable" | "down" | null;
+  /** Variação percentual de unidades contra a janela anterior. `null` quando não dá para medir. */
+  deltaPct?: number | null;
 }
 
 export interface IndustryTrendsResult {
@@ -71,6 +76,25 @@ function deriveCategory(name: string): string {
   if (/bloco/.test(lower)) return "Blocos";
   if (/kit/.test(lower)) return "Kits";
   return "Outros";
+}
+
+/**
+ * Variação de unidades contra a janela anterior. Sem quantidade anterior não há
+ * base de comparação — devolver "stable" nesse caso inventaria estabilidade.
+ * A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades.
+ */
+const TREND_DEADBAND_PCT = 10;
+
+export function computeTrend(
+  current: number,
+  previous: number | null | undefined,
+): { trend: "up" | "stable" | "down" | null; deltaPct: number | null } {
+  const base = Number(previous) || 0;
+  if (base <= 0) return { trend: null, deltaPct: null };
+  const deltaPct = ((current - base) / base) * 100;
+  if (deltaPct > TREND_DEADBAND_PCT) return { trend: "up", deltaPct };
+  if (deltaPct < -TREND_DEADBAND_PCT) return { trend: "down", deltaPct };
+  return { trend: "stable", deltaPct };
 }
 
 function mockToItem(m: MockIndustryTrend): IndustryTrendItem {
@@ -144,7 +168,7 @@ export function useIndustryTrends(ramoAtividade?: string | null, clientId?: stri
               unitsSold: Number(p.total_quantity) || 0,
               ordersCount: Number(p.unique_clients) || 0,
               avgPrice: Number(p.avg_unit_price) || 0,
-              trend: null,
+              ...computeTrend(Number(p.total_quantity) || 0, p.previous_quantity),
             })),
           };
         }
