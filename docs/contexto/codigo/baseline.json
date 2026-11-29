@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
+  "commit": "3a77adff516c27a270a328883d97c1b7558e3f56",
   "branch": "main",
-  "data_commit": "2026-11-29T05:25:52-03:00",
+  "data_commit": "2026-11-29T05:38:02-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3a77adf",
+    "data": "2026-11-29",
+    "assunto": "fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)"
+   },
    {
     "sha": "ae7ff26",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "5679c39",
     "data": "2026-11-28",
     "assunto": "fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)"
-   },
-   {
-    "sha": "a93a3eb",
-    "data": "2026-11-28",
-    "assunto": "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 482,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -172,16 +172,16 @@
     "mudancas": 46
    },
    {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 45
+   },
+   {
     "pasta": "src/components/mockup",
     "mudancas": 45
    },
    {
     "pasta": "src/pages/sicoob",
     "mudancas": 45
-   },
-   {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 44
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",

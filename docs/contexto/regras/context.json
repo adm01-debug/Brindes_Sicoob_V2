@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
+  "sha": "3a77adff516c27a270a328883d97c1b7558e3f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 08:26 UTC",
+  "generated_at": "2026-11-29 08:43 UTC",
   "files_total": 5386,
   "code_files": 3942,
   "code_lines": 583863
@@ -265388,10 +265388,21 @@
   }
  },
  "git": {
-  "sha": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
+  "sha": "3a77adff516c27a270a328883d97c1b7558e3f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3a77adf",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/search/GlobalSearch.tsx",
+     "src/hooks/useContextualSuggestions.ts"
+    ]
+   },
    {
     "sha": "ae7ff26",
     "date": "2026-11-29",
@@ -265762,17 +265773,6 @@
      "src/pages/admin/AdminSegurancaPage.tsx",
      "tests/admin/admin-route-contract.test.ts"
     ]
-   },
-   {
-    "sha": "ef4dd60",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)",
-    "files": [
-     "src/pages/QuotesListPage.tsx",
-     "src/routes/config/quotes.ts",
-     "tests/admin/admin-route-contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265781,12 +265781,12 @@
     6
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    2
+    "src/lib/rbac/route-matrix.ts",
+    3
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
@@ -265801,8 +265801,12 @@
     2
    ],
    [
-    "tests/admin/admin-route-contract.test.ts",
-    2
+    "src/components/search/GlobalSearch.tsx",
+    1
+   ],
+   [
+    "src/hooks/useContextualSuggestions.ts",
+    1
    ],
    [
     "src/lib/admin-export-utils.ts",
@@ -265850,10 +265854,6 @@
    ],
    [
     ".github/workflows/despublicar-funcoes-inertes.yml",
-    1
-   ],
-   [
-    "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
     1
    ]
   ]
