@@ -280,7 +280,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-032  Componentes de produto planejados e não ligados
-- Status: ORFA
+- Status: COMPLETA — `ProductSectionNav` ligado em `ProductDetail.tsx:336` com âncoras `sec-historico`/`sec-preco`/`sec-similares`. Os demais: configurador em 4 etapas já está em produção via `ProductCustomizationOptions`→`LocationPanel`→`LocationCard`/`ConfigurationPanel`; vistos recentemente já existe pela `RecentlyViewedPopover` (`CatalogHeader.tsx:3`). `ProductVariations`, `ZoomableGallery`, `EnhancedProductCard`, `KitVisualComposition`, `RelatedProducts`/`useRelatedProducts` e `ProductHoverPreview` seguem órfãos, cobertos por componentes vivos equivalentes (galeria, card, similares).
+- ~~Status original: ORFA~~
 - Origem e evidência (0 importadores ou só via barrel órfão `components/products/index.ts`):
   - `ProductVariations.tsx` (chips de variante)
   - `ZoomableGallery.tsx` (+ `zoomable-gallery/*`)
