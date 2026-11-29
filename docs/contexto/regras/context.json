@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
+  "sha": "69f202e82c155cc196a46170bf6bc541dd6e790e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 02:49 UTC",
+  "generated_at": "2026-11-29 03:18 UTC",
   "files_total": 5400,
   "code_files": 3957,
   "code_lines": 585941
@@ -265801,10 +265801,27 @@
   }
  },
  "git": {
-  "sha": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
+  "sha": "69f202e82c155cc196a46170bf6bc541dd6e790e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "69f202e",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: fecha 9 pendências P0 com evidência verificada (#515)",
+    "files": [
+     "docs/pendencias/DOC-01-pdf-link-p-blico-de-aprova-o-e-vers-es-do-or-ame.md",
+     "docs/pendencias/PLC-01-ci-hospedada-n-o-executa-na-main-startup-failure.md",
+     "docs/pendencias/PLC-02-prote-o-da-main-sem-checks-obrigat-rios-com-bypa.md",
+     "docs/pendencias/QA-11-gate-e2e-praticamente-nunca-verde-2-sucessos-em-.md",
+     "docs/pendencias/QA-38-head-dc08200-entrou-na-main-sem-ci-conclu-do-pr-.md",
+     "docs/pendencias/QA-56-main-sem-status-checks-obrigat-rios-valida-o-p-s.md",
+     "docs/pendencias/SIC-040-convers-o-de-or-amento-em-pedido-barrada-pelo-gu.md",
+     "docs/pendencias/SIC-041-or-amento-aprovado-n-o-congela-itens-nem-valores.md",
+     "docs/pendencias/SIC-060-resposta-pelo-link-p-blico-barrada-pelo-guard.md"
+    ]
+   },
    {
     "sha": "bce9105",
     "date": "2026-11-28",
@@ -266133,23 +266150,6 @@
      "src/lib/push-subscription.ts",
      "tests/lib/push-subscription.test.ts"
     ]
-   },
-   {
-    "sha": "978aef0",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: painel de tentativas de acesso indevido às chaves MCP (#487)",
-    "files": [
-     ".env.production.example",
-     "src/components/admin/connections/McpAccessViolationsPanel.tsx",
-     "src/components/admin/connections/McpTab.tsx",
-     "src/components/security/PushNotificationSettings.tsx",
-     "src/hooks/usePushNotifications.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/lib/push-subscription.ts",
-     "tests/components/McpAccessViolationsPanel.test.tsx",
-     "tests/lib/push-subscription.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266166,20 +266166,40 @@
     2
    ],
    [
-    "src/components/security/PushNotificationSettings.tsx",
-    2
+    "docs/pendencias/DOC-01-pdf-link-p-blico-de-aprova-o-e-vers-es-do-or-ame.md",
+    1
    ],
    [
-    "src/hooks/usePushNotifications.tsx",
-    2
+    "docs/pendencias/PLC-01-ci-hospedada-n-o-executa-na-main-startup-failure.md",
+    1
    ],
    [
-    "src/lib/push-subscription.ts",
-    2
+    "docs/pendencias/PLC-02-prote-o-da-main-sem-checks-obrigat-rios-com-bypa.md",
+    1
    ],
    [
-    "tests/lib/push-subscription.test.ts",
-    2
+    "docs/pendencias/QA-11-gate-e2e-praticamente-nunca-verde-2-sucessos-em-.md",
+    1
+   ],
+   [
+    "docs/pendencias/QA-38-head-dc08200-entrou-na-main-sem-ci-conclu-do-pr-.md",
+    1
+   ],
+   [
+    "docs/pendencias/QA-56-main-sem-status-checks-obrigat-rios-valida-o-p-s.md",
+    1
+   ],
+   [
+    "docs/pendencias/SIC-040-convers-o-de-or-amento-em-pedido-barrada-pelo-gu.md",
+    1
+   ],
+   [
+    "docs/pendencias/SIC-041-or-amento-aprovado-n-o-congela-itens-nem-valores.md",
+    1
+   ],
+   [
+    "docs/pendencias/SIC-060-resposta-pelo-link-p-blico-barrada-pelo-guard.md",
+    1
    ],
    [
     "src/components/admin/TechniquesManager.tsx",
@@ -266211,26 +266231,6 @@
    ],
    [
     "docs/pendencias/ADM-34-bi-360-apresenta-n-meros-fict-cios-como-reais.md",
-    1
-   ],
-   [
-    "src/components/bi/BIAiCopilot.tsx",
-    1
-   ],
-   [
-    "supabase/functions/bi-copilot/index.ts",
-    1
-   ],
-   [
-    "tests/bi/copilot-declara-dado-simulado.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-38-criar-or-amento-com-sugest-es-perde-cliente-e-it.md",
-    1
-   ],
-   [
-    "src/hooks/quote/quote-url-prefill.ts",
     1
    ]
   ]

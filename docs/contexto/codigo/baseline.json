@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
+  "commit": "69f202e82c155cc196a46170bf6bc541dd6e790e",
   "branch": "main",
-  "data_commit": "2026-11-28T23:48:19-03:00",
+  "data_commit": "2026-11-29T00:01:16-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "69f202e",
+    "data": "2026-11-29",
+    "assunto": "chore: fecha 9 pendências P0 com evidência verificada (#515)"
+   },
    {
     "sha": "bce9105",
     "data": "2026-11-28",
@@ -126,74 +131,69 @@
     "sha": "5a891ad",
     "data": "2026-11-28",
     "assunto": "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)"
-   },
-   {
-    "sha": "1fea5d7",
-    "data": "2026-11-27",
-    "assunto": "fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)"
    }
   ],
-  "arquivos_mudados_7d": 399,
+  "arquivos_mudados_7d": 408,
   "pastas_mais_mudadas_30d": [
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 326
+   },
+   {
+    "pasta": "docs/execucao/evidencias",
+    "mudancas": 113
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 109
+   },
+   {
+    "pasta": "src/components/products",
+    "mudancas": 97
+   },
+   {
+    "pasta": "src/components/quotes",
+    "mudancas": 91
+   },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 43
+    "mudancas": 85
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 38
+    "pasta": "src/components/ui",
+    "mudancas": 60
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 32
-   },
-   {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "pasta": "src/components/kit-builder",
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 26
+    "mudancas": 45
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 23
-   },
-   {
-    "pasta": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016",
-    "mudancas": 23
+    "pasta": "src/components/mockup",
+    "mudancas": 44
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 21
-   },
-   {
-    "pasta": "src/hooks/bi",
-    "mudancas": 20
-   },
-   {
-    "pasta": "src/services/sicoob",
-    "mudancas": 19
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 18
+    "mudancas": 40
    },
    {
     "pasta": "src/components/bi",
-    "mudancas": 17
+    "mudancas": 39
    },
    {
-    "pasta": "tests/components/bi",
-    "mudancas": 17
+    "pasta": "src/components/common",
+    "mudancas": 37
    },
    {
-    "pasta": "package.json",
-    "mudancas": 16
+    "pasta": "src/components/intelligence",
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,22 +203,18 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 14
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 13
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "package-lock.json",
     "mudancas": 12
    },
    {
@@ -226,11 +222,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "RELATORIO_CI.md",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
     "mudancas": 10
    },
    {
@@ -266,14 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 7
    },
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/codeql.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 283
    },
    {
     "autor": "dependabot[bot]",

@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: fecha 9 pendências P0 com evidência verificada (#515)",
    "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)",
    "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)",
    "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)",
-   "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)",
-   "fix: publica webhook-inbound, send-notification e trends-insights (#509)"
+   "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

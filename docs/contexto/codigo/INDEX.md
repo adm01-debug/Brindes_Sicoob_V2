@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bce91051f2da88e8e5f3128d30c733b0e68d15cf` (2026-11-28T23:48:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `69f202e82c155cc196a46170bf6bc541dd6e790e` (2026-11-29T00:01:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -486,21 +486,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37612 nós · 62634 arestas · 2783 comunidades · grafo do commit `bce91051`
-- comunidades maiores: ref_lib (620), ref_integrations (498), ref_components (355), lucide-react (327), react (238), ref_node_fs (238), getCorsHeaders (233), framer-motion (200), ref_contexts (183), react-router-dom (183), date-fns (177), ref_stores (167)
+- 37612 nós · 62636 arestas · 2774 comunidades · grafo do commit `69f202e8`
+- comunidades maiores: ref_lib (528), ref_components (394), @tanstack/react-query (360), lucide-react (293), ref_integrations (237), react (226), getCorsHeaders (220), sonner (213), framer-motion (195), ref_contexts (185), ref_node_fs (184), react-router-dom (183)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (28)
-- package.json (17)
+- package.json (16)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
-- package-lock.json (13)
 - .github/workflows/ci.yml (12)
-- PENDENCIAS.md (12)
+- package-lock.json (12)
 - scripts/automation.config.json (12)
-- RELATORIO_CI.md (11)
+- PENDENCIAS.md (11)
 - .github/workflows/deploy-sicoob-functions.yml (10)
+- RELATORIO_CI.md (10)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `69f202e` chore: fecha 9 pendências P0 com evidência verificada (#515)
 - 2026-11-28 `bce9105` fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)
 - 2026-11-28 `29b1418` feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)
 - 2026-11-28 `8a758a8` fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `ef4dd60` feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)
 - 2026-11-28 `ab8d28a` feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)
 - 2026-11-28 `ccb8551` chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)
-- 2026-11-28 `bbef329` chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
