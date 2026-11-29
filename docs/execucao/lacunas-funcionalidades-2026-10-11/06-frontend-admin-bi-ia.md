@@ -30,7 +30,7 @@ Números de apoio:
 2. **ADM-02 (P1):** o cadastro de produto, a importação em massa, os fornecedores, a mídia, as variantes, os kits e a gravação gravam no catálogo externo via `external-db-bridge`. A bridge recusa toda escrita com `CATALOG_READ_ONLY` (403), então **nada é salvo**.
 3. **ADM-01 (P1):** o menu "Cadastros › Produtos/Fornecedores/Gravação" abre o formulário simples `ProductRegistrationPage`, que ignora `?tab=`. A gestão completa de catálogo (`AdminCadastrosPage` + cerca de 19 mil linhas) está órfã.
 4. **ADM-27 (P1):** as preferências de notificação (e-mail, WhatsApp, Não Perturbe, resumo) não têm efeito. `send-notification` nunca é chamada, e as filas de DND e de resumo não têm despachante.
-5. **ADM-19 (P1):** os feature flags do admin, inclusive "Validação de Verbas (PAC)", gravam `system_settings` mas nenhum código os lê.
+5. ~~**ADM-19 (P1):** os feature flags do admin gravam `system_settings` mas nenhum código os lê.~~ Resolvido (2026-12-01): carrinho e newsletter passaram a respeitar a flag; chat/blog/verba saíram do catálogo por não terem alvo real.
 6. **ADM-43 (P1):** "Tendências" abre em **modo demo por padrão** (`?demo=0` desliga) para todos os usuários. Seis cards, KPIs e gráficos mostram dados fictícios.
 7. **ADM-35 (P1):** o BI cria notificações reais de "pico sazonal" a partir de sazonalidade simulada (menos de 3 meses de histórico).
 8. **ADM-38 (P1):** "Criar orçamento com sugestões" do BI abre o Quote Builder vazio, porque o builder não lê `clientId` nem `productIds` da URL.
@@ -228,11 +228,20 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-19 — Feature flags do sistema sem efeito
-- Status: ORFA
+- Status: **COMPLETA (2026-12-01)** — PR #548.
 - Origem: aba "Configurações do sistema" em `AdminUsuariosPage.tsx:218-220`; seed em `supabase/migrations/20260504182837_a8f0e9b4-…sql:53-57`.
-- Evidência no código: `src/components/admin/SystemFeatureToggles.tsx:98-125` alterna `feature_cart_system`, `feature_direct_chat`, `feature_cms_blog` e `feature_budget_enforcement` em `system_settings`. Nenhum outro arquivo de `src/` ou `supabase/` lê essas chaves (grep). `feature_marketing_newsletter` é semeado sem toggle.
-- O que falta: ler os flags nos pontos de decisão (carrinho, chat, blog, trava de verba) ou remover a tela.
-- Impacto no negócio: o admin desliga "Validação de Verbas (PAC)" ou "Carrinho" e nada muda, o que dá falsa sensação de controle.
+- Evidência original: `src/components/admin/SystemFeatureToggles.tsx:98-125` alternava `feature_cart_system`, `feature_direct_chat`, `feature_cms_blog` e `feature_budget_enforcement` em `system_settings`. Nenhum outro arquivo de `src/` ou `supabase/` lia essas chaves (grep). `feature_marketing_newsletter` era semeado sem toggle. **Em produção `system_settings` estava vazia (`count(*)=0`)**, então o toggle fazia `UPDATE` em zero linhas e "salvava" sem efeito.
+- O que foi feito:
+  - `src/lib/system-features.ts` — catálogo tipado (`SYSTEM_FEATURES`), `defaultFeatureState()`, `resolveFeatureState()`. Só aceita `typeof value === "boolean"`; qualquer outro formato (string `"false"`) cai no default, nunca liga módulo por acidente.
+  - `src/contexts/SystemFeaturesContext.tsx` — `SystemFeaturesProvider` (react-query, `staleTime` 5 min) + `useSystemFeature(key)`.
+  - `src/components/cart/CartHeaderButton.tsx` — sem `SellerCartProvider` (flag off) o botão não aparece; `SellerCartContext` ganhou `useOptionalSellerCartContext()`.
+  - `src/components/layout/MainLayout.tsx` — `SellerCartProvider` só monta com `feature_cart_system` ligada.
+  - `src/pages/admin/AdminNewsletterPage.tsx` — flag off mostra `FeatureDisabledPage`; `SidebarReorganized.tsx` esconde o item de menu correspondente.
+  - `SystemFeatureToggles.tsx` — os toggles agora são renderizados de `SYSTEM_FEATURES` (fonte única) e usam `resolveFeatureState` na leitura.
+  - `supabase/migrations/20261201091000_seed_feature_flags.sql` — semeia as duas chaves em produção (`ON CONFLICT (key) DO NOTHING`) com bloco `DO $assert$`.
+- Escopo reduzido por decisão técnica: `feature_direct_chat` e `feature_cms_blog` **não têm alvo no código** (não existe chat direto nem CMS/blog em `src/`) — foram removidas do catálogo em vez de fingir efeito. `feature_budget_enforcement` governa a trigger `validate_sicoob_order_budget` no banco, não o front; ligá-la na UI daria meio-efeito enganoso, então também saiu do catálogo.
+- Verificado: `tsc -p tsconfig.app.json` limpo; `check-typecheck-baseline.mjs` sem regressão; `tests/lib/system-features.test.ts` (6 casos) e `tests/pages/adminNewsletterPageFeatureFlag.test.tsx` (2 casos) verdes; `tests/components/cart` + `tests/components/layout` 29 testes verdes; migration aplicada em `BEGIN…ROLLBACK` no banco de produção semeando as 2 chaves.
+- Ressalva: a leitura das flags depende de RLS de `system_settings` (SELECT para `is_supervisor_or_above`). Para usuário sem esse papel o `useQuery` falha e o default assume — comportamento seguro, mas o admin é a única visão que alterna.
 - Esforço: M
 - Prioridade: P1
 

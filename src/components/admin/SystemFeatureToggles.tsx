@@ -3,19 +3,27 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
-import { 
-  Zap, 
-  MessageSquare, 
+import {
   Settings, 
-  ShieldCheck,
   Package,
   Code2,
-  RefreshCw
+  RefreshCw,
+  Mail,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { SYSTEM_FEATURES, resolveFeatureState, type SystemFeatureKey } from "@/lib/system-features";
+
+/**
+ * ADM-19: a lista de flags vem de `SYSTEM_FEATURES` (fonte única usada pelo
+ * app inteiro). Aqui só ficam o rótulo e o ícone de cada uma.
+ */
+const APRESENTACAO: Record<SystemFeatureKey, { label: string; icon: ReactNode }> = {
+  feature_cart_system: { label: "Sistema de Carrinho (B2C/Legado)", icon: <Package className="h-4 w-4" /> },
+  feature_marketing_newsletter: { label: "Captura de Newsletter", icon: <Mail className="h-4 w-4" /> },
+};
 
 export function SystemFeatureToggles() {
   const { isDev } = useAuth();
@@ -32,11 +40,9 @@ export function SystemFeatureToggles() {
       
       if (error) throw error;
 
-      const featureMap: Record<string, boolean> = {};
-      data?.forEach(item => {
-        featureMap[item.key] = !!item.value;
-      });
-      setFeatures(featureMap);
+      // resolveFeatureState ignora valores fora do formato boolean (ex.: "false"
+      // como string) e cai no default da flag, evitando ligar módulo por acidente.
+      setFeatures(resolveFeatureState(data));
     } catch (error) {
       console.error("Error fetching features:", error);
       toast.error("Erro ao carregar flags do sistema");
@@ -49,7 +55,7 @@ export function SystemFeatureToggles() {
     if (isDev) fetchFeatures();
   }, [isDev]);
 
-  const toggleFeature = async (key: string) => {
+  const toggleFeature = async (key: SystemFeatureKey) => {
     const newValue = !features[key];
     
     // Optimistic update
@@ -95,34 +101,16 @@ export function SystemFeatureToggles() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <FeatureToggle 
-            icon={<Package className="h-4 w-4" />}
-            label="Sistema de Carrinho (B2C/Legado)"
-            description="Controla o carrinho legado B2C; o portal Sicoob usa a jornada de orçamento."
-            enabled={!!features.feature_cart_system}
-            onToggle={() => toggleFeature('feature_cart_system')}
-          />
-          <FeatureToggle 
-            icon={<MessageSquare className="h-4 w-4" />}
-            label="Chat Direto Vendedor-Cliente"
-            description="Canal de comunicação persistente em tempo real."
-            enabled={!!features.feature_direct_chat}
-            onToggle={() => toggleFeature('feature_direct_chat')}
-          />
-          <FeatureToggle 
-            icon={<Zap className="h-4 w-4" />}
-            label="Módulo de Blog & CMS Público"
-            description="Ativa páginas institucionais dinâmicas."
-            enabled={!!features.feature_cms_blog}
-            onToggle={() => toggleFeature('feature_cms_blog')}
-          />
-          <FeatureToggle 
-            icon={<ShieldCheck className="h-4 w-4" />}
-            label="Validação de Verbas (PAC)"
-            description="Trava orçamentos acima do saldo do PA."
-            enabled={!!features.feature_budget_enforcement}
-            onToggle={() => toggleFeature('feature_budget_enforcement')}
-          />
+          {SYSTEM_FEATURES.map((feature) => (
+            <FeatureToggle
+              key={feature.key}
+              icon={APRESENTACAO[feature.key].icon}
+              label={APRESENTACAO[feature.key].label}
+              description={feature.description}
+              enabled={!!features[feature.key]}
+              onToggle={() => toggleFeature(feature.key)}
+            />
+          ))}
         </div>
 
         <div className="pt-4 border-t border-border/40">
