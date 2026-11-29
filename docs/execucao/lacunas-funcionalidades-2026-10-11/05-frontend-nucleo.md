@@ -538,7 +538,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 10. Clientes
 
 #### FE-100  Tela de Clientes com KPIs fictícios e botões sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — KPIs vindos de `useClientsPortfolioKpis` com "—" quando nao medido; ordenacao real nos 4 criterios (`lib/crm/client-sort.ts`); botoes de cadastro fantasma removidos (o CRM externo e a fonte unica).
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/pages/ClientsPage.tsx:45` (comentário "Indicadores mockados para demonstração de excelência visual").
 - Evidência no código:
   - `:47-50` traz literais: "Novos (Mês)" = 12, "Ticket Médio" = "R$ 4.2k", "Taxa Retenção" = "94%".
