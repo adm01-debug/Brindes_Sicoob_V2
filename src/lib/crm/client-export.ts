@@ -4,8 +4,7 @@
  * Sai do componente para ser testavel sem montar a pagina e para garantir que
  * a planilha carregue exatamente a lista filtrada que o usuario esta vendo.
  */
-import type { CrmCompany } from "@/types/crm";
-import { getCompanyDisplayName } from "@/types/crm";
+import { getCompanyDisplayName, type CrmCompany } from "@/types/crm";
 
 export const CLIENT_EXPORT_COLUMNS = [
   "Nome",

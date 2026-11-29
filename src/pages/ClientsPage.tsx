@@ -128,11 +128,11 @@ export default function ClientsPage() {
 
   const exportarClientes = () => {
     import('@/utils/excelExport').then(({ exportToExcel }) => {
-      import('@/lib/crm/client-export').then(({ CLIENT_EXPORT_COLUMNS, buildClientExportRows }) => {
+      import('@/lib/crm/client-export').then((mod) => {
         exportToExcel({
           filename: 'clientes',
-          columns: CLIENT_EXPORT_COLUMNS.map((key) => ({ key, header: key })),
-          data: buildClientExportRows(filtered),
+          columns: mod.CLIENT_EXPORT_COLUMNS.map((key) => ({ key, header: key })),
+          data: mod.buildClientExportRows(filtered),
         });
       });
     });
