@@ -626,12 +626,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### Dashboard pessoal
 
 ### ADM-57 — Dashboard pessoal (`/dashboard`) sem entrada na navegação
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` §8.1 "Dashboard Customizável"; `route-matrix.ts:59` ("Dashboard pessoal").
-- Evidência no código: rota em `App.tsx:102` (`CustomizableDashboard` com os widgets de `components/dashboard/*`). Nenhum link, item de menu ou atalho aponta para `/dashboard` (grep só encontra uso em layout e skeleton). `QuickActionsPanel`, `MyClientsWidget`, `UpcomingDatesWidget` etc. só aparecem ali.
-- O que falta: item de menu ou home do vendedor.
-- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas existe, mas ninguém chega até ele.
-- Esforço: P
+- Evidência no código: `SidebarReorganized.tsx` passou a ter `{ icon: LayoutDashboard, label: 'Meu painel', href: '/dashboard' }` como primeiro item do grupo "Portal SICOOB", **sem `allowedRoles`** — ou seja, todo usuário autenticado vê. A rota `/dashboard` já existia em `App.tsx:119` (`CustomizableDashboard`) com os widgets de `components/dashboard/*`.
+- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas agora é alcançável pelo menu.
+- Esforço: —
 - Prioridade: P2
 
 > Nota de escopo: `GeoBlockingManager` e `IPRestrictionManager` (abas de `SecurityDashboardSections.tsx:687-690`) estão implementados com tabelas reais, embora `docs/SCOPE_ALIGNMENT.md` §2 os declare fora de escopo. Não entraram como "não executados", mas convém decidir se permanecem.

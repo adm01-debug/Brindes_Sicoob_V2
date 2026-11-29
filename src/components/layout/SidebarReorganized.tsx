@@ -48,6 +48,7 @@ import {
   Mail,
   Wallet,
   ShieldAlert,
+  LayoutDashboard,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -79,6 +80,7 @@ export const navGroups: NavGroup[] = [
     icon: Landmark,
     defaultOpen: true,
     items: [
+      { icon: LayoutDashboard, label: 'Meu painel', href: '/dashboard' },
       {
         icon: Gauge,
         label: 'Painel Gestor',
