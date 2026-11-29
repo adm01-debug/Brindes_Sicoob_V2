@@ -476,29 +476,27 @@ Números de apoio:
 Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, `orders`, `order_items`, `quote_items` em `src/hooks/useCommercialIntelligence.ts`) e o histórico de estoque do catálogo externo (`stock_daily_summary` via bridge, `useMarketIntelligenceMacro.ts:158`). Os insights de IA vêm de `market-intelligence-insights` e `trends-insights`, que tratam 402/429. As Tendências usam `search_analytics` e `product_views`, mas abrem em modo demo.
 
 ### ADM-43 — Tendências abre em modo demo para todos
-- Status: STUB/MOCK
+- Status: COMPLETA
 - Origem: `src/pages/trends/is-demo-mode.ts:1-12` ("Demo ligado por padrão (avaliação de viabilidade do módulo). Para desligar: `/tendencias?demo=0`").
-- Evidência no código: `isDemoMode()` é `true` salvo `?demo=0`. Com isso, `ConversionFunnel.tsx:67`, `HotSearchesCard.tsx:35`, `TopCategoriesCard.tsx:48`, `TrendsHeatmap.tsx:26`, `TrendsInsightsCard.tsx:33` e `UnmetDemandCard.tsx:33` usam `pages/trends/trends-mock.ts`, e `TrendsPage.tsx:228` desliga as queries reais. A página mostra `DemoBadge` (`:577`). O menu "Insights › Tendências" (`SidebarReorganized.tsx:178`) não passa `demo=0`.
-- O que falta: decidir o fim da avaliação e inverter o padrão (demo só por opt-in).
-- Impacto no negócio: buscas em alta, funil e demanda não atendida exibidos ao time são fictícios.
-- Esforço: P
+- Evidência no código: o padrão **já foi invertido**. `is-demo-mode.ts:10-13` agora retorna `demo === '1' || demo === 'true'` — dados reais são o padrão e o demo é opt-in (`?demo=1`). `TrendsPage.tsx:143` e os seis cards (`ConversionFunnel`, `UnmetDemandCard`, `TrendsInsightsCard`, `HotSearchesCard`, `TopCategoriesCard`, `TrendsHeatmap`) consomem essa flag.
+- Impacto no negócio: buscas em alta, funil e demanda não atendida saem do banco real.
+- Esforço: —
 - Prioridade: P1
 
 ### ADM-44 — Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico
-- Status: STUB/MOCK
+- Status: COMPLETA
 - Origem: `src/components/intelligence/MarketIntelligenceChart.tsx:5` ("Inclui mock data quando não há dados reais").
-- Evidência no código: `:70-110` (`generateMockMarketData`) usa `Math.random()` e fornecedores fictícios ("Brasil Brindes", "Master Promo"). `:136-139` usa o mock sempre que `stock_daily_summary` vem vazio. O badge "dados ilustrativos" aparece (`:176`).
-- O que falta: estado vazio em vez de série aleatória, que muda a cada render de período.
-- Impacto no negócio: KPIs de demanda ("Mercado Aquecido 🚀") podem ser pura aleatoriedade.
-- Esforço: P
+- Evidência no código: `grep -n "Math.random\|generateMock"` no arquivo → **0 ocorrências**. Sem série real, `useMarketChartModel` cai em `EMPTY_MARKET_DATA` e a UI mostra `EmptyCard` ("Sem movimentações de mercado no período selecionado"). O badge de dados ilustrativos também saiu.
+- Impacto no negócio: os KPIs de demanda deixaram de ser aleatórios.
+- Esforço: —
 - Prioridade: P2
 
 ### ADM-45 — Segmentação, Top clientes, Oportunidades e Tendência de receita não ligados
-- Status: ORFA
+- Status: PARCIAL
 - Origem: hooks de `src/hooks/useCommercialIntelligence.ts:305` (`useSegmentAnalysis`), `:335` (`useOpportunities`), `:377` (`useRevenueTrend`) e `:399` (`useTopClients`).
-- Evidência no código: `components/intelligence/SegmentAnalysis.tsx` e `TopClients.tsx` não têm importador. `useOpportunities` e `useRevenueTrend` não têm nenhum consumidor. `CommercialIntelligencePage` só monta KPIs, vendas, ranking de categoria/fornecedor/produto e o gráfico macro.
-- O que falta: incluir os blocos na página.
-- Impacto no negócio: perde-se "quais produtos têm muito orçamento e pouco pedido" (oportunidade) e "quem são os maiores clientes".
+- Evidência no código: `CommercialIntelligencePage.tsx` agora monta `SegmentAnalysis` + `TopClients` (grid 6+7) e o novo `OpportunitiesCard` (bloco 8, componente criado em `src/components/intelligence/OpportunitiesCard.tsx`). Resta `useRevenueTrend` sem consumidor — a série diária orçamento×pedido já é entregue por `SalesOverviewChart` (`useSalesOverview`), então o hook virou duplicata e deve ser removido ou fundido.
+- O que falta: decidir entre remover `useRevenueTrend` (redundante) ou substituir `SalesOverviewChart` por ele.
+- Impacto no negócio: "quais produtos têm muito orçamento e pouco pedido" e "quem são os maiores clientes" já aparecem na tela.
 - Esforço: P
 - Prioridade: P2
 
