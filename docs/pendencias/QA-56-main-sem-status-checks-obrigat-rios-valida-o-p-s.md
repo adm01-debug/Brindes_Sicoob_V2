@@ -1,7 +1,7 @@
 # QA-56 — `main` sem status checks obrigatórios; validação pós-configuração nunca feita
 
 - Origem: M. Branch protection e governança (Testes, CI e infraestrutura)
-- Status auditoria: NAO_INICIADA | Prioridade: P0 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P0 | Esforco: P
 - Impacto no negocio: qualquer código com teste quebrado pode ser mesclado e publicado, como já aconteceu (QA-38).
 
 ## Estado real conferido
@@ -35,3 +35,4 @@ decidir se `sicoob-gate` entra no perímetro obrigatorio (hoje roda na esteira m
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 2026-11-29 via `GET /repos/adm01-debug/Brindes_Sicoob_V2/branches/main/protection`: `strict=true`, `enforce_admins=true`, `required_conversation_resolution=true`, `allow_force_pushes=false`, `allow_deletions=false` e **10 contextos obrigatorios** (Gitleaks — Secret Scan, npm audit — CVE Scan, Analyze (javascript-typescript), Seguranca/contratos/build, e2e, bundle-stats, lighthouse, Verba e aprovacao transacionais, Entrada e demonstracao responsivas, Validar origem confiavel). Nenhum merge passa sem os 10 verdes, inclusive de administrador. Unico item deliberadamente desligado: `require_last_push_approval` (um colaborador humano — ver docs/BRANCH_PROTECTION.md). Validacao pos-configuracao feita e registrada aqui.
