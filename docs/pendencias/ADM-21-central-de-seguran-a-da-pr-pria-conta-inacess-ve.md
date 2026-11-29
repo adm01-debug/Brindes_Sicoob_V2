@@ -1,10 +1,12 @@
 # ADM-21 — Central de segurança da própria conta inacessível para usuários comuns
 
 - Origem: Usuários, papéis e segurança (Admin, BI e IA)
-- Status auditoria: ORFA | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
 - Impacto no negocio: vendedores e gerentes não conseguem ativar 2FA, ver dispositivos nem histórico de login próprios.
 
 ## Estado real conferido
+
+RESOLVIDO: Aba "Chaves MCP" com `<McpKeysList />` publicada em `src/pages/admin/AdminSegurancaPage.tsx`; a rota `/admin/seguranca/chaves` deixou de estar orfa. PR #503.
 
 NAO IMPLEMENTADO
 

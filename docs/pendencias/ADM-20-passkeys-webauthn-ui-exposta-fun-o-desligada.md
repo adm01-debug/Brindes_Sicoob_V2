@@ -6,6 +6,8 @@
 
 ## Estado real conferido
 
+DECISAO: MANTER DESLIGADO. `src/hooks/useWebAuthn.ts` e stub deliberado (`isSupported: false`); as tabelas reais ficam em `auth.webauthn_credentials`/`auth.webauthn_challenges` e pertencem ao Supabase Auth, nao ao `public`. `PasskeyManager` mostra card "Indisponivel por enquanto" e `PasskeyLogin` nao e usado por ninguem. Nao e trabalho parcial perdido.
+
 NAO IMPLEMENTADO
 
 ## O que falta (auditoria)

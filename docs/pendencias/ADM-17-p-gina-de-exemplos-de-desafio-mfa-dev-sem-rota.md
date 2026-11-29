@@ -6,6 +6,8 @@
 
 ## Estado real conferido
 
+DECISAO: NAO PUBLICAR. `DevChallengeExamplesPage` (439 linhas) e demo de payloads invalidos propositais ("a edge function vai rejeitar a chamada") e nao tem referencia externa. Os fluxos reais (`McpTab`, `IssueMcpKeyForm`, `UpdateMcpKeyDialog`, `RotateMcpKeyDialog`) ja existem e sao usados. Publicar seria expor tela de teste na UI de negocio.
+
 NAO IMPLEMENTADO
 
 ## O que falta (auditoria)
