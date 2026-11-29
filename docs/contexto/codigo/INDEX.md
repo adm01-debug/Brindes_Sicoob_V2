@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d748361cd0441c318a23b3c0952dbaddaf2caa0` (2026-11-28T20:43:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a93a3eb559bd26864a0121000c856477a2586ece` (2026-11-28T21:06:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3037), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
+- linguagens: TypeScript (3038), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5395 |
-| arquivos_codigo | 3265 |
-| linhas_codigo | 520211 |
+| arquivos_total | 5396 |
+| arquivos_codigo | 3266 |
+| linhas_codigo | 520257 |
 | rotas | 150 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 295 |
 | migrations | 643 |
 | cron_jobs | 30 |
-| testes | 985 |
+| testes | 986 |
 | workflows | 17 |
 | scripts | 121 |
 | docs_md | 976 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1008), src/pages (161), src/contexts (9)
 - hooks: src/hooks (289), src/components (66), src/pages (22)
 - servicos_logica: src/lib (171), src/utils (37), src/services (26)
-- testes: tests/ (727), e2e/ (150), outro (58)
+- testes: tests/ (728), e2e/ (150), outro (58)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -486,16 +486,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37672 nós · 62827 arestas · 2793 comunidades · grafo do commit `4d748361`
-- comunidades maiores: ref_lib (679), ref_integrations (480), lucide-react (262), ref_components (249), ref_node_fs (248), react (240), framer-motion (209), react-router-dom (199), getCorsHeaders (198), ref_contexts (193), date-fns (171), ref_stores (165)
+- 37675 nós · 62832 arestas · 2789 comunidades · grafo do commit `a93a3eb5`
+- comunidades maiores: ref_lib (504), ref_integrations (390), ref_components (390), lucide-react (289), react (274), ref_node_fs (246), framer-motion (201), sonner (198), react-router-dom (190), ref_contexts (179), date-fns (172), ai-usage.ts (162)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (28)
 - package.json (19)
-- PENDENCIAS.md (17)
-- RELATORIO_CI.md (16)
+- PENDENCIAS.md (16)
+- RELATORIO_CI.md (15)
 - package-lock.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
 - .github/workflows/ci.yml (12)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `a93a3eb` fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)
 - 2026-11-28 `4d74836` fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)
 - 2026-11-28 `ff1a4de` docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)
 - 2026-11-28 `3609d39` fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `e2e4ce7` fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)
 - 2026-11-28 `169462f` fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)
 - 2026-11-28 `e71713a` infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)
-- 2026-11-28 `16ab2ac` chore(ci): Bump actions/dependency-review-action from 5.0.0 to 5.0.1 (#418)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -14082,7 +14082,7 @@
     "NotificationOmnichannelPanel"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 121,
    "dominio": "components/settings",
    "hooks_locais": [
     "useNotificationOmnichannel"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4d748361cd0441c318a23b3c0952dbaddaf2caa0",
+  "sha": "a93a3eb559bd26864a0121000c856477a2586ece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-28 23:52 UTC",
-  "files_total": 5398,
-  "code_files": 3955,
-  "code_lines": 586913
+  "generated_at": "2026-11-29 00:12 UTC",
+  "files_total": 5399,
+  "code_files": 3956,
+  "code_lines": 586959
  },
  "version": "1.3.2",
- "facts_hash": "16e1f0c0d803a5a3",
+ "facts_hash": "a76cb6375dc13e9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1532,
+   ".ts": 1533,
    ".tsx": 1503,
    ".sql": 708,
    ".mjs": 146,
@@ -66397,7 +66397,7 @@
   {
    "module": "src/components",
    "files": 1140,
-   "lines": 170097,
+   "lines": 170116,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68186,8 +68186,8 @@
   },
   {
    "module": "tests",
-   "files": 751,
-   "lines": 100760,
+   "files": 752,
+   "lines": 100787,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68292,6 +68292,7 @@
     "tests/admin/admin-ref-warning-guard.test.tsx",
     "tests/admin/admin-route-contract.test.ts",
     "tests/admin/aschild-nesting-checker.test.ts",
+    "tests/admin/omnichannel-success-rate-real.test.ts",
     "tests/admin/optimization-queue-no-fake-done.test.ts",
     "tests/admin/react-warning-guard-sanity.test.ts",
     "tests/admin/reduced-app-navigation.test.tsx",
@@ -68350,8 +68351,7 @@
     "tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx",
     "tests/components/ProtectedRoute.test.tsx",
     "tests/components/QuoteApprovalCard.test.tsx",
-    "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
-    "tests/components/QuoteBuilderSummaryColumn.readOnly.test.tsx"
+    "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx"
    ]
   }
  ],
@@ -102268,6 +102268,24 @@
    {
     "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
     "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
+    "field": "status",
+    "value": "delivered",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/settings/NotificationOmnichannelPanel.tsx",
+    "field": "status",
     "value": "scheduled",
     "kind": "compara"
    },
@@ -119962,6 +119980,22 @@
    {
     "file": "tests/admin/aschild-nesting-checker.test.ts",
     "name": "não detecta aninhamento <Trigger asChild><Trigger asChild> sem wrapper"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-real.test.ts",
+    "name": "taxa de sucesso do painel Omnichannel vem dos logs (ADM-28)"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-real.test.ts",
+    "name": "nao exibe percentual fixo no JSX"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-real.test.ts",
+    "name": "calcula a taxa a partir dos logs carregados"
+   },
+   {
+    "file": "tests/admin/omnichannel-success-rate-real.test.ts",
+    "name": "avisa quando nao ha envio registrado em vez de inventar numero"
    },
    {
     "file": "tests/admin/optimization-queue-no-fake-done.test.ts",
@@ -168060,6 +168094,7 @@
      ],
      "delivered": [
       "compara:src/components/common/StatusTimeline.tsx",
+      "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/pages/sicoob/LogisticsReportPage.tsx",
       "compara:src/services/sicoob/logisticsReportService.ts",
       "escreve:supabase/functions/semantic-search/index.ts"
@@ -209697,11 +209732,26 @@
   },
   "src/components/settings/NotificationOmnichannelPanel.tsx": {
    "path": "src/components/settings/NotificationOmnichannelPanel.tsx",
-   "lines": 102,
+   "lines": 121,
    "exports": [
     "function NotificationOmnichannelPanel"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "delivered",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "scheduled",
@@ -250896,6 +250946,17 @@
     "não detecta aninhamento <Trigger asChild><Trigger asChild> sem wrapper"
    ]
   },
+  "tests/admin/omnichannel-success-rate-real.test.ts": {
+   "path": "tests/admin/omnichannel-success-rate-real.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "taxa de sucesso do painel Omnichannel vem dos logs (ADM-28)",
+    "nao exibe percentual fixo no JSX",
+    "calcula a taxa a partir dos logs carregados",
+    "avisa quando nao ha envio registrado em vez de inventar numero"
+   ]
+  },
   "tests/admin/optimization-queue-no-fake-done.test.ts": {
    "path": "tests/admin/optimization-queue-no-fake-done.test.ts",
    "lines": 34,
@@ -265688,10 +265749,20 @@
   }
  },
  "git": {
-  "sha": "4d748361cd0441c318a23b3c0952dbaddaf2caa0",
+  "sha": "a93a3eb559bd26864a0121000c856477a2586ece",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a93a3eb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)",
+    "files": [
+     "src/components/settings/NotificationOmnichannelPanel.tsx",
+     "tests/admin/omnichannel-success-rate-real.test.ts"
+    ]
+   },
    {
     "sha": "4d74836",
     "date": "2026-11-28",
@@ -266028,19 +266099,6 @@
      "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
      "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql"
     ]
-   },
-   {
-    "sha": "7f80db7",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix: cartão de SLA crítico ignora pedido fora da etapa de aprovação (#478)",
-    "files": [
-     "src/lib/sicoob/sla-cycle.ts",
-     "src/pages/sicoob/orders/OrdersPage.tsx",
-     "src/services/sicoob/orderService.ts",
-     "tests/lib/sicoob/sla-cycle.test.ts",
-     "tests/services/sicoobOrderService.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266089,6 +266147,14 @@
     2
    ],
    [
+    "src/components/settings/NotificationOmnichannelPanel.tsx",
+    1
+   ],
+   [
+    "tests/admin/omnichannel-success-rate-real.test.ts",
+    1
+   ],
+   [
     "src/pages/admin/telemetry/useOptimizationQueue.ts",
     1
    ],
@@ -266114,14 +266180,6 @@
    ],
    [
     "src/routes/config/quotes.ts",
-    1
-   ],
-   [
-    "src/pages/admin/AdminAuditPage.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/qa/PreflightPage.tsx",
     1
    ]
   ]

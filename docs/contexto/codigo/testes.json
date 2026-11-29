@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 985,
+ "total": 986,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 747
+  "unit": 748
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 727
+   "arquivos": 728
   },
   {
    "padrao": "e2e/",
@@ -2035,6 +2035,13 @@
    "linhas": 30,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/admin/omnichannel-success-rate-real.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/admin/optimization-queue-no-fake-done.test.ts",

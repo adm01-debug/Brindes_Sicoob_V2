@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (727)",
+   "tests/ (728)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)",
    "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)",
    "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)",
    "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)",
-   "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)",
-   "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)"
+   "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
