@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fbd10fc53d5a455f02cdea8597a47d261fb2746b",
+  "commit": "239b3774f77f465023274a021c14325764d4e0b4",
   "branch": "main",
-  "data_commit": "2026-11-29T02:33:28-03:00",
+  "data_commit": "2026-11-29T02:52:56-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "239b377",
+    "data": "2026-11-29",
+    "assunto": "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)"
+   },
    {
     "sha": "fbd10fc",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "65d8cc4",
     "data": "2026-11-28",
     "assunto": "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)"
-   },
-   {
-    "sha": "3abac13",
-    "data": "2026-11-28",
-    "assunto": "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)"
    }
   ],
-  "arquivos_mudados_7d": 450,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/common",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5384,
   "arquivos_codigo": 3253,
-  "linhas_codigo": 517697,
+  "linhas_codigo": 517671,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -476,7 +476,7 @@
   },
   "public/sw.js": {
    "arquivos": 1,
-   "linhas": 209
+   "linhas": 202
   },
   "scripts/ai-context": {
    "arquivos": 3,
@@ -808,7 +808,7 @@
   },
   "src/lib": {
    "arquivos": 172,
-   "linhas": 23506
+   "linhas": 23487
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1163,10 +1163,10 @@
  ],
  "qualidade": {
   "any": 527,
-  "console_log": 488,
+  "console_log": 484,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 17,
+  "todos": 16,
   "arquivos_acima_500_linhas": 76
  },
  "todos": [
@@ -1175,12 +1175,6 @@
    "linha": 4,
    "tipo": "TODO",
    "texto": "orçamento, coleção, lista de favoritos, kit ou cart"
-  },
-  {
-   "arquivo": "public/sw.js",
-   "linha": 205,
-   "tipo": "TODO",
-   "texto": "Implementar lógica de sync"
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",

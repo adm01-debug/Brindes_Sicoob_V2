@@ -5103,11 +5103,10 @@
    "exports": [
     "isPWA",
     "registerServiceWorker",
-    "requestNotificationPermission",
     "unregisterServiceWorker"
    ],
    "export_default": null,
-   "linhas": 94,
+   "linhas": 75,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

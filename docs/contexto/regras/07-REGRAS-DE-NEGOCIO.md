@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fbd10fc53d` · branch `main` · 2026-11-29 05:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `239b3774f7` · branch `main` · 2026-11-29 05:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1270,6 +1270,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `warning` | compara, escreve | `src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/orders/SmartAlertsPanel.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/useDiscountApproval.ts`<br>`src/lib/access/log-access-denied.ts`<br>… +2 |
 | `type` | `webhook_outbound` | compara | `supabase/functions/_shared/connection-test-runner.ts` |
 | `type` | `weekly` | compara | `src/hooks/useSalesGoals.ts` |
+| `type` | `window` | escreve | `public/sw.js` |
 | `type` | `xml` | escreve | `src/components/sicoob/orders/OrderInvoicesTab.tsx` |
 | `role` | `admin` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useDiscountApproval.ts`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`src/lib/rbac/route-matrix.ts`<br>… +8 |
 | `role` | `agent` | compara | `src/components/access/DevAccessDeniedPage.tsx` |
@@ -1410,8 +1411,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| `status` | `unknown` | compara, escreve | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/utils/price-freshness.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
-| … +107 linhas — lista completa em `context.json` | | | |
+| … +108 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5706,8 +5706,6 @@ _nenhum item encontrado_
 | `supervisor` | `src/hooks/useRBAC.tsx` |
 | `user` | `src/lib/assistant-message-window.ts` |
 | `denied` | `src/lib/push-subscription.ts` |
-| `denied` | `src/lib/sw-register.ts` |
-| `granted` | `src/lib/sw-register.ts` |
 | `admin` | `src/lib/access/role-policy.ts` |
 | `manager` | `src/lib/access/role-policy.ts` |
 | `supervisor` | `src/lib/auth/visibility-scope.ts` |
@@ -6084,7 +6082,6 @@ _nenhum item encontrado_
 
 | Evento | Arquivo |
 |---|---|
-| `explore` | `public/sw.js` |
 | `recovered` | `src/lib/external-db/bridge-telemetry-client.ts` |
 | `unavailable` | `src/lib/external-db/bridge-telemetry-client.ts` |
 | `companies` | `supabase/functions/crm-db-bridge/index.ts` |
@@ -6568,4 +6565,4 @@ _nenhum item encontrado_
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
 | IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| … +379 linhas — lista completa em `context.json` | |
+| … +378 linhas — lista completa em `context.json` | |
