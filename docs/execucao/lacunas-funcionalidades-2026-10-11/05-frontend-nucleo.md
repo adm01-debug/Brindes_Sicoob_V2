@@ -708,7 +708,10 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-161  Passkeys/biometria: hook stub
-- Status: STUB/MOCK
+- Status: PARCIAL — bloqueio real medido em produção. `select to_regclass('public.user_passkeys')` → **AUSENTE**: a migration `20251231124614_...sql` que cria a tabela nunca foi aplicada.
+- Feito: `useWebAuthn` agora faz detecção **real** via `PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()` (antes `isSupported` era `false` fixo, então o recurso nunca aparecia nem em aparelho compatível). `PasskeyLogin.tsx` (0 importadores) removido — o fluxo antigo autenticava comparando `credential_id`, sem desafio de uso único nem verificação de assinatura.
+- Falta: aplicar a migration de `user_passkeys` (DDL) + registro/login com desafio verificado server-side.
+- ~~Status original: STUB/MOCK~~
 - Origem: `docs/AUTH_PASSKEYS.md` (roadmap: challenge no backend e verificação de assinatura).
 - Evidência no código: `src/hooks/useWebAuthn.ts:1-33` retorna `isSupported: false` e funções que sempre negam. `src/components/auth/PasskeyLogin.tsx` está órfão. `components/security/PasskeyManager.tsx` (fora da fatia) usa o stub.
 - O que falta: Edge Function de challenge e verificação, integração com o Supabase Auth.
