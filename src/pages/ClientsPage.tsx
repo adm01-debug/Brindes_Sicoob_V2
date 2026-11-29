@@ -2,7 +2,7 @@ import { useState } from "react";
 import { sortClients, CLIENT_SORT_LABELS, type ClientSort } from "@/lib/crm/client-sort";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
-import { Users, Search, TrendingUp, DollarSign, Sparkles, Target } from "lucide-react";
+import { Users, Search, TrendingUp, DollarSign, Sparkles, Target, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -131,6 +131,18 @@ export default function ClientsPage() {
 
   const kpis = montarKpis(clients.length, isLoading, kpisQuery);
 
+  const exportarClientes = () => {
+    import('@/utils/excelExport').then(({ exportToExcel }) => {
+      import('@/lib/crm/client-export').then(({ CLIENT_EXPORT_COLUMNS, buildClientExportRows }) => {
+        exportToExcel({
+          filename: 'clientes',
+          columns: CLIENT_EXPORT_COLUMNS.map((key) => ({ key, header: key })),
+          data: buildClientExportRows(filtered),
+        });
+      });
+    });
+  };
+
   return (
     <>
       <PageSEO
@@ -201,6 +213,17 @@ export default function ClientsPage() {
             </div>
             
             <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={exportarClientes}
+                disabled={filtered.length === 0}
+                title="Exportar a lista filtrada para Excel"
+              >
+                <Download className="h-4 w-4" />
+                Exportar Excel
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
