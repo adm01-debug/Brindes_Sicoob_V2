@@ -1,7 +1,7 @@
 # SIC-041 — Orçamento aprovado não congela itens nem valores
 
 - Origem: 5. Carrinho/pedido (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P0 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P0 | Esforco: M
 - Impacto no negocio: valores podem ser trocados depois que a Singular aprovou, e o pedido sai diferente do que foi autorizado.
 
 ## Estado real conferido
