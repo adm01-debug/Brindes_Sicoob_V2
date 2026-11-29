@@ -83,6 +83,8 @@ function getProductHints(params: URLSearchParams): {
     ...params.getAll('product_id'),
     ...params.getAll('produto'),
     ...params.getAll('products').flatMap((value) => value.split(',')),
+    // `productIds` é o formato que o BI usa no atalho "Criar orçamento com sugestões".
+    ...params.getAll('productIds').flatMap((value) => value.split(',')),
   ];
   const uniqueIds = [
     ...new Set(values.map(safeId).filter((value): value is string => Boolean(value))),
@@ -189,7 +191,10 @@ export async function resolveQuoteUrlPrefill(
 
   return {
     items,
-    clientId: params.get('client_id')?.trim().slice(0, 128) || null,
+    clientId:
+      params.get('client_id')?.trim().slice(0, 128) ||
+      params.get('clientId')?.trim().slice(0, 128) ||
+      null,
     unavailableIds,
     truncatedCount: Math.max(0, parsed.hints.length - hints.length),
     invalidCount: parsed.invalidCount,

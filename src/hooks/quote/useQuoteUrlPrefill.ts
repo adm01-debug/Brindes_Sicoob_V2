@@ -42,8 +42,8 @@ export function useQuoteUrlPrefill({
 }: QuoteUrlPrefillParams): void {
   useEffect(() => {
     if (isEditMode) return;
-    const hasProductIds = ['product_id', 'products', 'produto', 'items[]'].some((key) =>
-      searchParams.has(key),
+    const hasProductIds = ['product_id', 'products', 'produto', 'items[]', 'productIds'].some(
+      (key) => searchParams.has(key),
     );
     if (!hasProductIds) return;
 
@@ -54,7 +54,7 @@ export function useQuoteUrlPrefill({
     })
       .then((result) => {
         if (cancelled) return;
-        if (result.clientId && result.items.length > 0) setClientId(result.clientId);
+        if (result.clientId) setClientId(result.clientId);
         if (result.items.length > 0) {
           setItems(result.items);
           setActiveItemIndex(0);
