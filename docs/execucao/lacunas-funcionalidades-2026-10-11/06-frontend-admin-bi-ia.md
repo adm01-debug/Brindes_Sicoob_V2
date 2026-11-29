@@ -185,17 +185,17 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-15 — Links internos quebrados nos componentes da fatia
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: navegação interna.
-- Evidência no código:
-  - `src/components/intelligence/HotSearchesCard.tsx:138` e `UnmetDemandCard.tsx:122` navegam para `/catalogo?busca=…`, rota inexistente. O correto seria `/filtros?search=`.
-  - `src/components/dashboard/MyDiscountRequestsWidget.tsx:109` leva a `/admin/descontos`, que não existe; o redirect real é `/admin/aprovacoes-desconto`.
-  - `src/components/security/MfaEnrollmentDialog.tsx:272` faz `navigate('/admin')`, sem rota.
-  - `src/components/dashboard/UpcomingDatesWidget.tsx:33` usa `/filtros?data=slug`, mas o filtro lê `datasComemorativas` (`src/pages/filters/filters-page-helpers.ts:14`), então o filtro se perde.
-  - O item "Dashboard" da busca global aponta para `url: '/bi'` (`src/components/search/GlobalSearch.tsx:59`); a rota real é `/ferramentas/bi`, e o README (§6) também cita `/bi`.
-- O que falta: corrigir os destinos e os nomes dos parâmetros.
-- Impacto no negócio: cliques em "buscas em alta", "demanda não atendida", "ver todas as solicitações" e "datas comemorativas" terminam em 404 ou em catálogo sem filtro.
-- Esforço: P
+- Estado final, verificado no código:
+  - `HotSearchesCard.tsx:51` e `UnmetDemandCard.tsx:82` navegam para `/filtros?search=…` (rota real). O `/catalogo?busca=` não existe mais — `grep -rn '/catalogo' src/components src/pages` volta vazio.
+  - `MyDiscountRequestsWidget.tsx` não navega para lugar nenhum; o `/admin/descontos` inexistente saiu no refactor. `grep -rn '/admin/descontos' src/` volta vazio.
+  - `MfaEnrollmentDialog.tsx:287` manda para `/login` (rota válida) depois da MFA. Não existe mais `navigate('/admin')`.
+  - `UpcomingDatesWidget.tsx:33` usa `/filtros?datasComemorativas=slug`, que é exatamente o que `filters-page-helpers.ts:14,137` lê.
+  - **Corrigido agora:** `GlobalSearch.tsx:59` mandava o atalho "Dashboard" para `/bi`, que não existe; passa para `/ferramentas/bi` (rota registrada em `src/routes/config/products.ts:66`). `useContextualSuggestions.ts:34` teve a mesma chave corrigida para manter o agrupamento por página funcionando.
+- Verificado: `npx tsc --noEmit` limpo, `eslint` sem erros nos dois arquivos, `npx vitest run tests/components/search/ tests/search/ tests/hooks/useGlobalSearch-voice.test.ts` → **8 arquivos, 82 testes, todos passando**.
+- Impacto no negócio: buscar "dashboard" na busca global agora abre a Inteligência de verdade em vez de uma tela de erro.
+- Esforço: P (feito)
 - Prioridade: P1
 
 ### ADM-16 — Métricas de templates de kit sem rota
@@ -437,12 +437,13 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-38 — "Criar orçamento com sugestões" perde cliente e itens
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: `src/components/bi/ConfirmQuoteSuggestionsModal.tsx` (aberto por `ClientHealthHero.tsx:32`).
-- Evidência no código: `:83-93` navega para `/orcamentos/novo?clientId=…&productIds=…&source=bi-suggestions`. Nenhum arquivo lê `productIds` ou `clientId` da URL no builder (só `BusinessIntelligencePage.tsx:422` e `KitBuilderPage.tsx:145-147` leem parâmetros). As sugestões vindas de `INDUSTRY_RECOMMENDATIONS` não têm `productId`.
-- O que falta: prefill do Quote Builder por query string e mapear as sugestões para produtos reais do catálogo.
-- Impacto no negócio: o atalho "do insight ao orçamento" abre um orçamento em branco.
-- Esforço: P
+- Resolvido na PR #387: `src/hooks/quote/useQuoteInitialization.ts:138` (`parseQuoteSuggestionParams`) lê `source=bi-suggestions`, `clientId` e `productIds` da URL; `:395-430` aplica de forma idempotente (`setClientIdIfEmpty`/`setItemsIfEmpty`, não sobrescreve orçamento já preenchido), busca os produtos reais por id (`loadQuoteProductsByIds`), avisa quantos foram adicionados, avisa quando algum saiu do catálogo e limpa a query string depois de aplicar (`history.replaceState`) para não reaplicar no refresh.
+- Evidência de teste: `tests/hooks/quote/quote-url-prefill-bi.test.ts`, `tests/hooks/quote/useQuoteInitialization.url.test.tsx`, `tests/hooks/useQuoteInitialization.suggestions.test.ts` e `tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx`.
+- Ressalva: o modal bloqueia o envio quando alguma sugestão escolhida não tem `productId` e avisa isso ao usuário — é o comportamento correto dado que `INDUSTRY_RECOMMENDATIONS` ainda tem itens sem vínculo de catálogo (ver ADM-39, agora com curadoria editável).
+- Impacto no negócio: o atalho "do insight ao orçamento" agora abre o orçamento já com cliente e itens.
+- Esforço: P (feito)
 - Prioridade: P1
 
 ### ADM-39 — Recomendações por ramo de atividade: curadoria fixa, editor não feito
