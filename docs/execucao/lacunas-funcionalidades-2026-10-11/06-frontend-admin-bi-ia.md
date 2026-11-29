@@ -511,12 +511,12 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Prioridade: P2
 
 ### ADM-46 — Exportação de relatórios da Inteligência Comercial não existe
-- Status: NAO_INICIADA
+- Status: PARCIAL
 - Origem: README §6 "Exportação de relatórios"; `docs/05_ROADMAP_PROXIMOS_PASSOS.md` §3.4 "Export para Excel ✅".
-- Evidência no código: não há `export`, `xlsx` nem `jspdf` em `pages/CommercialIntelligencePage.tsx` nem em `components/intelligence/*`. Existem só o CSV de Tendências (`TrendsPage.tsx:673`), o CSV de Estoque (`StockDashboard.tsx:234`) e o PPTX do BI. Os filtros por categoria ou fornecedor truncam em 200 produtos (`useCommercialIntelligence.ts:53,191,280,314,343` `.slice(0, 200)`).
-- O que falta: exportação CSV/XLSX/PDF dos rankings e KPIs; filtro sem truncamento (RPC agregada).
-- Impacto no negócio: o gestor não consegue levar os números para reunião; com categorias grandes os totais saem incompletos.
-- Esforço: M
+- Evidência no código: existe agora o menu "Exportar CSV" no header de `CommercialIntelligencePage.tsx`, alimentado por `src/hooks/useIntelligenceExport.ts` (reaproveita `lib/trends-export`). Sete relatórios: KPIs do período, ranking de categorias, produtos em alta, vendas por fornecedor, segmentos, top clientes e oportunidades.
+- O que falta: (1) o filtro por categoria/fornecedor ainda trunca em 200 produtos (`useCommercialIntelligence.ts` `.slice(0, 200)`) — com categorias grandes os totais saem incompletos; precisa de RPC agregada no banco. (2) XLSX e PDF não foram feitos: só CSV.
+- Impacto no negócio: o gestor já leva os números para a reunião; falta a garantia de total exato em categorias grandes.
+- Esforço: M (RPC agregada) / P (XLSX)
 - Prioridade: P2
 
 ### Estoque e reposição
