@@ -7,6 +7,7 @@ import { uploadLogoToStorage, downloadImageAsPdfFromUrl } from "@/lib/mockup-sto
 import { toast } from "sonner";
 import type { PersonalizationArea } from "@/components/mockup/MultiAreaManager";
 import { canonicalPrivateStorageValue, resolvePrivateStorageUrlSafe } from '@/lib/private-storage';
+import { aiErrorMessage, describeAiError } from '@/lib/ai-error-copy';
 
 const MOCKUP_ART_BUCKET = 'mockup-art-files';
 
@@ -233,7 +234,9 @@ function mockupUrlFromResponse(response: unknown): string {
     if (result.data?.errorCode === "SVG_NOT_SUPPORTED") {
       throw new Error(result.data.error || "Logos SVG não são suportados. Use PNG ou JPG.");
     }
-    throw result.error;
+    // 402/429 chegam embrulhados como "non-2xx" pelo supabase-js.
+    const copy = describeAiError(result.error) ?? describeAiError(result.data?.error);
+    throw copy ? new Error(`${copy.title}: ${copy.description}`) : result.error;
   }
   if (!result.data?.mockupUrl) throw new Error("Nenhuma imagem retornada");
   return result.data.mockupUrl;
@@ -257,16 +260,35 @@ async function generateBatchMockups(
   techniquePrompt: string,
 ): Promise<GenerateMockupResult> {
   const results: { areaName: string; url: string }[] = [];
+  // Antes as falhas só iam para o console e o resultado parecia completo.
+  const falhas: { areaName: string; error: unknown }[] = [];
   for (const area of areas) {
     toast.info(`Gerando ${area.name}...`, { duration: 2000 });
     try {
       results.push({ areaName: area.name, url: await generateAreaMockup(params, area, techniquePrompt, false) });
     } catch (error) {
       console.error(`Error generating ${area.name}:`, error);
+      falhas.push({ areaName: area.name, error });
     }
   }
+
+  if (falhas.length > 0) {
+    const nomes = falhas.map(f => f.areaName).join(", ");
+    // Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico.
+    const quota = falhas.map(f => describeAiError(f.error)).find(Boolean);
+    toast.error(
+      quota
+        ? `${quota.title}: ${nomes} não foi(ram) gerada(s). ${quota.description}`
+        : `Não foi possível gerar: ${nomes}. ${aiErrorMessage(falhas[0]?.error, "Tente novamente.")}`,
+      { duration: 6000 },
+    );
+  }
+
   const first = results[0];
-  if (!first) throw new Error("Nenhum mockup gerado no batch");
+  if (!first) {
+    const quota = falhas.map(f => describeAiError(f.error)).find(Boolean);
+    throw new Error(quota ? `${quota.title}: ${quota.description}` : "Nenhum mockup gerado no batch");
+  }
   return { singleUrl: first.url, batchResults: results };
 }
 
