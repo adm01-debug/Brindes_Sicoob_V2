@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a93a3eb559bd26864a0121000c856477a2586ece",
+  "commit": "5679c399cfe8de7bfb19b3510b820854ff546d96",
   "branch": "main",
-  "data_commit": "2026-11-28T21:06:14-03:00",
+  "data_commit": "2026-11-28T21:48:33-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5679c39",
+    "data": "2026-11-28",
+    "assunto": "fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)"
+   },
    {
     "sha": "a93a3eb",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "978aef0",
     "data": "2026-11-27",
     "assunto": "feat: painel de tentativas de acesso indevido às chaves MCP (#487)"
-   },
-   {
-    "sha": "4d74fa8",
-    "data": "2026-11-27",
-    "assunto": "docs: veredito das tabelas sem referência no front (#485)"
    }
   ],
-  "arquivos_mudados_7d": 371,
+  "arquivos_mudados_7d": 379,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -207,15 +207,15 @@
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 16
-   },
-   {
-    "arquivo": "RELATORIO_CI.md",
     "mudancas": 15
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 15
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 277
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5396,
-  "arquivos_codigo": 3266,
-  "linhas_codigo": 520257,
+  "arquivos_total": 5397,
+  "arquivos_codigo": 3267,
+  "linhas_codigo": 520280,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 986,
+  "testes": 987,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1140,
-   "linhas": 170116
+   "linhas": 170119
   },
   "src/constants": {
    "arquivos": 3,
@@ -985,6 +985,10 @@
   "tests/services": {
    "arquivos": 18,
    "linhas": 2172
+  },
+  "tests/settings": {
+   "arquivos": 1,
+   "linhas": 20
   },
   "tests/setup-ref-warning-capture.ts": {
    "arquivos": 1,

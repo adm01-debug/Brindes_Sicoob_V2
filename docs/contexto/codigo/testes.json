@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 986,
+ "total": 987,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 748
+  "unit": 749
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 728
+   "arquivos": 729
   },
   {
    "padrao": "e2e/",
@@ -8032,6 +8032,13 @@
     "src/services/sicoob/statsService.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/settings/notification-channels-honestos.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "tests/setup-ref-warning-capture.ts",
