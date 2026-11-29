@@ -4,6 +4,7 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 // e gera workspace_notifications (categoria "favorites") com dedupe 24h.
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { castSupabaseClient } from "../_shared/supabase-client-adapter.ts";
+import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
 
 const DEDUPE_WINDOW_HOURS = 24;
 const DROP_THRESHOLD_PCT = 5;
@@ -60,16 +61,31 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Busca preços atuais via external bridge (usa products table sincronizada)
+    // Preços vêm do catálogo externo: `products` não existe no banco do portal.
     const productIds = [...new Set(items.map((i) => i.product_id))];
-    const { data: products } = await service
+    const priceMap = new Map<string, { name: string; price: number }>();
+    const catalog = await getReadOnlyCatalogClient();
+    if (!catalog) {
+      console.warn("[favorites-watcher] catálogo não configurado — sem preço para comparar");
+      return new Response(JSON.stringify({ ok: true, scanned: items.length, drops: 0, note: "catalogo_nao_configurado" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { data: products, error: prodErr } = await catalog
       .from("products")
-      .select("id, name, price")
+      .select("id, name, sale_price, price")
       .in("id", productIds);
 
-    const priceMap = new Map<string, { name: string; price: number }>();
-    (products ?? []).forEach((p: { id: string; name: string; price: number | null }) => {
-      if (p.price && p.price > 0) priceMap.set(p.id, { name: p.name, price: p.price });
+    if (prodErr) {
+      console.warn("[favorites-watcher] falha ao ler catálogo:", prodErr.message);
+      return new Response(JSON.stringify({ ok: true, scanned: items.length, drops: 0, note: "catalogo_indisponivel" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    (products ?? []).forEach((p: { id: string; name: string | null; sale_price?: number | null; price?: number | null }) => {
+      const preco = precoDoCatalogo(p);
+      if (preco !== null) priceMap.set(p.id, { name: p.name ?? "Produto", price: preco });
     });
 
     // Agrupa drops por usuário
