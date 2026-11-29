@@ -1,0 +1,81 @@
+name: Despublicar funções inertes
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Digite DESPUBLICAR para remover da produção os endpoints que só respondem 410'
+        required: true
+        type: string
+      simular:
+        description: 'Só listar o que seria removido (s = simulação)'
+        required: false
+        default: 's'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: despublicar-funcoes-inertes
+  cancel-in-progress: false
+
+jobs:
+  despublicar:
+    if: inputs.confirmar == 'DESPUBLICAR' && github.ref == 'refs/heads/main'
+    name: Remover endpoints inertes da produção
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: construction
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+      SIMULAR: ${{ inputs.simular }}
+    steps:
+      - name: Configurar Supabase CLI
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
+        with:
+          version: 2.120.0
+
+      - name: Validar credenciais
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          test -n "$SUPABASE_PROJECT_ID"
+
+      - name: Listar funções publicadas
+        run: |
+          set -euo pipefail
+          supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/antes.json
+          echo "Total publicado: $(python3 -c 'import json;print(len(json.load(open("/tmp/antes.json"))))')"
+
+      - name: Despublicar (410 confirmados)
+        run: |
+          set -euo pipefail
+          # Só endpoints cujo index.ts responde 410 e não tem mais chamador no repositório.
+          INERTES="cleanup-novelties product-webhook quote-public-view"
+          for fn in $INERTES; do
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
+              "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")
+            echo "${fn}: OPTIONS -> ${codigo}"
+            if [ "$codigo" != "410" ] && [ "$codigo" != "200" ] && [ "$codigo" != "204" ]; then
+              echo "  pulando: resposta inesperada (${codigo})"; continue
+            fi
+            if [ "$SIMULAR" = "s" ]; then
+              echo "  [simulação] removeria ${fn}"; continue
+            fi
+            supabase functions delete "$fn" --project-ref "$SUPABASE_PROJECT_ID" --yes
+            echo "  removida"
+          done
+
+      - name: Conferir que as ativas continuam respondendo
+        run: |
+          set -euo pipefail
+          for fn in health-check webhook-inbound external-db-bridge; do
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
+              "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")
+            echo "${fn}: ${codigo}"
+            case "$codigo" in
+              000|404|410) echo "ERRO: ${fn} deveria continuar publicada"; exit 1 ;;
+            esac
+          done
