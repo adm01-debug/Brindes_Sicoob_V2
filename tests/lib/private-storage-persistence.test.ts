@@ -20,7 +20,6 @@ describe('contrato de persistência do Storage privado', () => {
   });
 
   it.each([
-    'src/pages/admin/AdminProductFormPage.tsx',
     'src/hooks/mockup/mockupGenerationService.ts',
   ])('%s recanonicaliza valores temporários antes de salvar', (file) => {
     expect(readFileSync(file, 'utf8')).toContain('canonicalPrivateStorageValue');

@@ -3,10 +3,7 @@
  * Manages fetching, pagination, filtering, bulk selection, and CRUD operations.
  */
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { invokeExternalDbSingle, invokeExternalDbDelete } from "@/lib/external-db";
 import { toast } from "sonner";
-import { useAuditLog } from "@/hooks/admin/useAuditLog";
 import type { ProductFilters } from "../products/ProductFiltersBar";
 import type { PromobrindProduct } from "@/lib/external-db/product-types";
 import { parseMaterials } from "@/utils/product-mapper";
@@ -230,21 +227,15 @@ function formatAdminProduct(
 }
 
 export function useProductsManager() {
-  const navigate = useNavigate();
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [advancedFilters, setAdvancedFilters] = useState<ProductFilters>({});
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [isBulkUpdating, setIsBulkUpdating] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState<number>(50);
   const [totalCount, setTotalCount] = useState<number | null>(null);
-  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
-  const [isImportOpen, setIsImportOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<AdminProduct | null>(null);
 
-  const { logAction } = useAuditLog();
   const totalPages = totalCount ? Math.ceil(totalCount / pageSize) : 1;
   const queryContextRef = useRef({ pageSize, advancedFilters });
   queryContextRef.current = { pageSize, advancedFilters };
@@ -313,25 +304,6 @@ export function useProductsManager() {
 
   const handlePageChange = (page: number) => { setCurrentPage(page); setSelectedIds(new Set()); fetchProducts(page, pageSize, searchTerm); };
   const handlePageSizeChange = (newSize: string) => { const size = parseInt(newSize, 10); setPageSize(size); setCurrentPage(1); fetchProducts(1, size, searchTerm); };
-  const openCreateForm = () => navigate('/admin/cadastros/produto/novo');
-  const openEditForm = (product: AdminProduct) => navigate(`/admin/cadastros/produto/${product.id}`);
-  const openDeleteDialog = (product: AdminProduct) => { setSelectedProduct(product); setIsDeleteOpen(true); };
-
-  const handleDelete = async () => {
-    if (!selectedProduct) return;
-    try {
-      await invokeExternalDbDelete('products', selectedProduct.id);
-      await logAction({ action: 'DELETE', entityType: 'products', entityId: selectedProduct.id,
-        oldValues: { sku: selectedProduct.sku, name: selectedProduct.name, price: selectedProduct.price }, newValues: null });
-      toast.success("Produto excluído com sucesso");
-      setIsDeleteOpen(false);
-      fetchProducts(currentPage, pageSize, searchTerm);
-    } catch (error: unknown) {
-      console.error("Error deleting product:", error);
-      toast.error(error instanceof Error ? error.message : "Erro ao excluir produto");
-    }
-  };
-
   const toggleSelect = useCallback((id: string) => {
     setSelectedIds(prev => { const next = new Set(prev); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   }, []);
@@ -339,22 +311,6 @@ export function useProductsManager() {
   const toggleSelectAll = useCallback(() => {
     setSelectedIds(prev => prev.size === displayedProducts.length ? new Set() : new Set(displayedProducts.map(p => p.id)));
   }, [displayedProducts]);
-
-  const handleBulkToggleActive = useCallback(async (activate: boolean) => {
-    if (selectedIds.size === 0) return;
-    setIsBulkUpdating(true);
-    try {
-      await Promise.all(Array.from(selectedIds).map(id =>
-        invokeExternalDbSingle({ table: 'products', operation: 'update', id, data: { is_active: activate, active: activate, updated_at: new Date().toISOString() } })
-      ));
-      toast.success(`${selectedIds.size} produto(s) ${activate ? 'ativado(s)' : 'desativado(s)'}`);
-      setSelectedIds(new Set());
-      fetchProducts(currentPage, pageSize, searchTerm);
-    } catch (error: unknown) {
-      console.error('Bulk update error:', error);
-      toast.error(error instanceof Error ? error.message : 'Erro ao atualizar produtos em lote');
-    } finally { setIsBulkUpdating(false); }
-  }, [selectedIds, currentPage, pageSize, searchTerm, fetchProducts]);
 
   const stats = useMemo(() => {
     const active = products.filter(p => p.is_active).length;
@@ -368,11 +324,8 @@ export function useProductsManager() {
     products: displayedProducts, isLoading, searchTerm, setSearchTerm,
     advancedFilters, handleFiltersChange,
     selectedIds, toggleSelect, toggleSelectAll, setSelectedIds,
-    isBulkUpdating, handleBulkToggleActive,
     currentPage, pageSize, totalCount, totalPages, handlePageChange, handlePageSizeChange,
-    isDeleteOpen, setIsDeleteOpen, isImportOpen, setIsImportOpen,
-    selectedProduct, stats,
-    openCreateForm, openEditForm, openDeleteDialog, handleDelete,
+    stats,
     fetchProducts, PAGE_SIZE_OPTIONS,
   };
 }
