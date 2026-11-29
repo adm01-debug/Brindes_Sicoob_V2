@@ -15,7 +15,8 @@ export function isReadOnlyCatalogRequest(body: Record<string, unknown>): boolean
 export function createReadOnlyCatalogFetch(transport: typeof fetch = fetch): typeof fetch {
   return (input, init) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
-    const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
+    const initMethod = (init as RequestInit | undefined)?.method;
+    const method = (initMethod ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
     if (url.origin !== CATALOG_ORIGIN || !url.pathname.startsWith("/rest/v1/") || !["GET", "HEAD"].includes(method)) {
       throw new Error("CATALOG_READ_ONLY: acesso externo fora do contrato de consulta");
     }
