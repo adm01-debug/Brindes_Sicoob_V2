@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b262a3f0c` · branch `main` · 2026-11-29 07:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9baa2a5ea` · branch `main` · 2026-11-29 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -444,7 +444,7 @@ _nenhum item encontrado_
 | tabela | tabela `tools_runtime` usada no código não existe nas migrations/types do repo | `scripts/ai-context/gerar.unit.mjs` |
 | tabela | tabela `tx` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `v_commemorative_dates_with_colors` usada no código não existe nas migrations/types do repo | `supabase/functions/commemorative-dates/index.ts` |
-| rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts`<br>`src/lib/audit-logger.ts` |
+| rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts` |
 | rls | `catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
@@ -489,7 +489,6 @@ _nenhum item encontrado_
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useCommercialIntelligence.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/common/useDuplicateEntity.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
-| dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/lib/storage-resilience.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/MeuPerfilPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/SystemStatusPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/OrderService.ts` |

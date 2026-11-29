@@ -16,12 +16,12 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (173)",
-   "src/utils (37)",
+   "src/lib (167)",
+   "src/utils (34)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (741)",
+   "tests/ (739)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)",
+   "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)",
+   "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)",
    "feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)",
-   "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)",
-   "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)",
-   "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)",
-   "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)"
+   "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

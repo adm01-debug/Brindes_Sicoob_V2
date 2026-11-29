@@ -10210,9 +10210,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 62,
+   "arquivos": 58,
    "testes": 0,
-   "linhas": 8613,
+   "linhas": 8185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10738,7 +10738,6 @@
      "system-healthcheck"
     ],
     "tabelas": [
-     "admin_audit_log",
      "push_subscriptions",
      "telemetry_events"
     ],
@@ -10851,11 +10850,9 @@
     "lib/system",
     "lib/telemetry",
     "lib/validations",
-    "pages",
-    "types"
+    "pages"
    ],
    "pacotes_externos": [
-    "@e965/xlsx",
     "@sentry/react",
     "@tanstack/react-query",
     "clsx",
@@ -11301,9 +11298,9 @@
   },
   {
    "modulo": "lib/navigation",
-   "arquivos": 5,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 330,
+   "linhas": 274,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11626,9 +11623,9 @@
   },
   {
    "modulo": "lib/system",
-   "arquivos": 5,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 310,
+   "linhas": 300,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16320,7 +16317,6 @@
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",
-    "lib",
     "lib/access",
     "lib/pdf",
     "lib/personalization",
@@ -16449,9 +16445,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 35,
+   "arquivos": 32,
    "testes": 0,
-   "linhas": 4849,
+   "linhas": 4577,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16541,7 +16537,6 @@
     "tabelas": [
      "orders",
      "proposals",
-     "quote_items",
      "quotes"
     ],
     "rpcs": []
@@ -16585,7 +16580,6 @@
    ],
    "pacotes_externos": [
     "@e965/xlsx",
-    "date-fns",
     "fuse.js",
     "html2canvas",
     "jspdf",

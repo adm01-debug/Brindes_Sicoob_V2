@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2261,
- "arestas": 9181,
+ "nos": 2252,
+ "arestas": 9170,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 422
+   "importado_por": 419
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -77,12 +77,12 @@
    "importado_por": 81
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/lib/external-db/index.ts",
    "importado_por": 68
   },
   {
-   "arquivo": "src/lib/external-db/index.ts",
-   "importado_por": 68
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 67
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -413,21 +413,12 @@
   "src/hooks/useRecentProducts.ts",
   "src/hooks/useRecentlyViewed.ts",
   "src/integrations/lovable/index.ts",
-  "src/lib/admin-export-utils.ts",
-  "src/lib/audit-logger.ts",
   "src/lib/export-collection-pdf.ts",
   "src/lib/feature-flags.ts",
-  "src/lib/navigation/filter-dev-only-items.ts",
   "src/lib/pdf/whitelabel-comparison.ts",
-  "src/lib/print-area-grouping.ts",
   "src/lib/qa-seed.ts",
-  "src/lib/storage-resilience.ts",
-  "src/lib/system/dev-infra-messages.ts",
   "src/services/encryption.ts",
-  "src/utils/formatters.ts",
   "src/utils/productPdfExport.ts",
-  "src/utils/quote-data-mapper.ts",
-  "src/utils/quotePdfUtils.ts",
   "supabase/functions/process-scheduled-reports/report-scope.ts"
  ],
  "modulos_mais_acoplados": [
@@ -438,7 +429,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 11,
+   "depende_de": 10,
    "importado_por": 93
   },
   {
@@ -464,7 +455,7 @@
   {
    "modulo": "types",
    "depende_de": 6,
-   "importado_por": 45
+   "importado_por": 44
   },
   {
    "modulo": "utils",

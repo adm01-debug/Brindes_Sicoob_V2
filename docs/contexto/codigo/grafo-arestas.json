@@ -9269,10 +9269,6 @@
   "src/lib/access/role-policy.ts": [
    "src/types/users.ts"
   ],
-  "src/lib/audit-logger.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts"
-  ],
   "src/lib/auth/apply-seller-scope.ts": [
    "src/lib/auth/visibility-scope.ts"
   ],
@@ -9510,9 +9506,6 @@
    "src/integrations/supabase/client.ts",
    "src/lib/private-storage.ts"
   ],
-  "src/lib/navigation/filter-dev-only-items.ts": [
-   "src/lib/navigation/restricted-routes.ts"
-  ],
   "src/lib/navigation/filter-restricted-items.ts": [
    "src/lib/access/role-policy.ts",
    "src/lib/navigation/restricted-routes.ts"
@@ -9607,9 +9600,6 @@
    "src/lib/chunk-recovery.ts",
    "src/lib/logger.ts"
   ],
-  "src/lib/print-area-grouping.ts": [
-   "src/types/gravacao.ts"
-  ],
   "src/lib/private-storage.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9674,10 +9664,6 @@
   "src/lib/stock-chart-utils.ts": [
    "src/hooks/useStockHistory.ts"
   ],
-  "src/lib/storage-resilience.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/private-storage.ts"
-  ],
   "src/lib/supabase-untyped.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -9691,9 +9677,6 @@
   ],
   "src/lib/system/dev-gate/providers.ts": [
    "src/lib/system/dev-gate/types.ts"
-  ],
-  "src/lib/system/dev-infra-messages.ts": [
-   "src/lib/system/dev-gate/DevInfraGate.ts"
   ],
   "src/lib/telemetry/bridgeAlertThresholds.ts": [
    "src/lib/telemetry/bridgeCallMetrics.ts"
@@ -12271,17 +12254,9 @@
   "src/utils/quote-calculations.ts": [
    "src/hooks/quotes/useQuotes.ts"
   ],
-  "src/utils/quote-data-mapper.ts": [
-   "src/components/pdf/ProposalHtmlTemplate.tsx",
-   "src/hooks/quotes/quoteTypes.ts"
-  ],
   "src/utils/quoteExportUtils.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/QuoteService.ts"
-  ],
-  "src/utils/quotePdfUtils.ts": [
-   "src/integrations/supabase/client.ts",
-   "src/lib/pdf/auto-table.ts"
   ],
   "src/utils/resilience.ts": [
    "src/lib/diagnostics.ts"

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 999,
+ "total": 997,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 761
+  "unit": 759
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 741
+   "arquivos": 739
   },
   {
    "padrao": "e2e/",
@@ -6289,15 +6289,6 @@
    "casos": 3
   },
   {
-   "arquivo": "tests/lib/filter-dev-only-items.test.ts",
-   "tipo": "unit",
-   "linhas": 192,
-   "testa": [
-    "src/lib/navigation/filter-dev-only-items.ts"
-   ],
-   "casos": 13
-  },
-  {
    "arquivo": "tests/lib/filter-restricted-items.test.ts",
    "tipo": "unit",
    "linhas": 78,
@@ -6503,16 +6494,6 @@
     "src/lib/personalization/rpc-validator.ts"
    ],
    "casos": 8
-  },
-  {
-   "arquivo": "tests/lib/print-area-grouping.test.ts",
-   "tipo": "unit",
-   "linhas": 242,
-   "testa": [
-    "src/lib/print-area-grouping.ts",
-    "src/types/gravacao.ts"
-   ],
-   "casos": 22
   },
   {
    "arquivo": "tests/lib/private-storage-persistence.test.ts",
@@ -9146,7 +9127,6 @@
   "src/lib/logger.ts": 1,
   "src/lib/masked-suffix.ts": 2,
   "src/lib/navigation/dirty-registry.ts": 6,
-  "src/lib/navigation/filter-dev-only-items.ts": 1,
   "src/lib/navigation/filter-restricted-items.ts": 1,
   "src/lib/navigation/restricted-routes.ts": 1,
   "src/lib/notifications-metrics.ts": 8,
@@ -9156,7 +9136,6 @@
   "src/lib/personalization/adapters/schema-detection.ts": 1,
   "src/lib/personalization/rpc-contracts.ts": 1,
   "src/lib/personalization/rpc-validator.ts": 1,
-  "src/lib/print-area-grouping.ts": 1,
   "src/lib/private-storage.ts": 1,
   "src/lib/push-subscription.ts": 1,
   "src/lib/qa-seed.ts": 1,
@@ -9264,7 +9243,6 @@
   "src/stores/useRecentlyViewedStore.ts": 3,
   "src/types/advancedFilters.ts": 1,
   "src/types/domain/simulator-wizard.ts": 1,
-  "src/types/gravacao.ts": 1,
   "src/types/orders.ts": 1,
   "src/types/product-catalog.ts": 7,
   "src/types/sicoob/orders.ts": 3,

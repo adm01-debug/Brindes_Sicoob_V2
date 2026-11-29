@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b262a3f0c0153cde03229768c3436b54393cc7d",
+  "commit": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
   "branch": "main",
-  "data_commit": "2026-11-29T04:03:13-03:00",
+  "data_commit": "2026-11-29T04:40:23-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a9baa2a",
+    "data": "2026-11-29",
+    "assunto": "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)"
+   },
+   {
+    "sha": "b3c9ace",
+    "data": "2026-11-29",
+    "assunto": "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)"
+   },
+   {
+    "sha": "9eb89f3",
+    "data": "2026-11-29",
+    "assunto": "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)"
+   },
    {
     "sha": "4b262a3",
     "data": "2026-11-29",
@@ -116,24 +131,9 @@
     "sha": "4d74836",
     "data": "2026-11-28",
     "assunto": "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)"
-   },
-   {
-    "sha": "ff1a4de",
-    "data": "2026-11-28",
-    "assunto": "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)"
-   },
-   {
-    "sha": "3609d39",
-    "data": "2026-11-28",
-    "assunto": "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)"
-   },
-   {
-    "sha": "bd2d0f9",
-    "data": "2026-11-28",
-    "assunto": "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)"
    }
   ],
-  "arquivos_mudados_7d": 468,
+  "arquivos_mudados_7d": 480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 89
+    "mudancas": 88
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 40
+    "mudancas": 43
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,14 +199,14 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 28
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 27
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 14
    },
    {
@@ -232,6 +232,10 @@
    {
     "arquivo": "package-lock.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -274,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "scripts/qa/postgres_ready.py",
     "mudancas": 7
    },
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5393,
-  "arquivos_codigo": 3260,
-  "linhas_codigo": 518111,
+  "arquivos_total": 5383,
+  "arquivos_codigo": 3249,
+  "linhas_codigo": 516911,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,8 +328,8 @@
   "tabelas": 295,
   "migrations": 646,
   "cron_jobs": 30,
-  "testes": 999,
-  "workflows": 17,
+  "testes": 997,
+  "workflows": 18,
   "scripts": 121,
   "docs_md": 976
  },
@@ -807,8 +807,8 @@
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 173,
-   "linhas": 23537
+   "arquivos": 167,
+   "linhas": 23043
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -843,8 +843,8 @@
    "linhas": 3993
   },
   "src/utils": {
-   "arquivos": 37,
-   "linhas": 5003
+   "arquivos": 34,
+   "linhas": 4731
   },
   "supabase/functions": {
    "arquivos": 226,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 88,
-   "linhas": 10472
+   "arquivos": 86,
+   "linhas": 10038
   },
   "tests/load": {
    "arquivos": 1,
@@ -1162,7 +1162,7 @@
   }
  ],
  "qualidade": {
-  "any": 527,
+  "any": 525,
   "console_log": 484,
   "ts_ignore": 6,
   "eslint_disable": 4,

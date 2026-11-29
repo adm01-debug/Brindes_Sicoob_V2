@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b262a3f0c0153cde03229768c3436b54393cc7d",
+  "sha": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 07:03 UTC",
-  "files_total": 5396,
-  "code_files": 3953,
-  "code_lines": 585061
+  "generated_at": "2026-11-29 07:41 UTC",
+  "files_total": 5386,
+  "code_files": 3942,
+  "code_lines": 583861
  },
  "version": "1.3.2",
- "facts_hash": "b999ab1c9f001a1f",
+ "facts_hash": "954f585772fc2e96",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -296,6 +296,13 @@
     ]
    },
    {
+    "file": ".github/workflows/despublicar-funcoes-inertes.yml",
+    "name": "Despublicar funções inertes",
+    "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/e2e.yml",
     "name": "E2E (Playwright)",
     "triggers": [
@@ -355,7 +362,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1540,
+   ".ts": 1529,
    ".tsx": 1490,
    ".sql": 711,
    ".mjs": 146,
@@ -67101,20 +67108,17 @@
   },
   {
    "module": "src/lib",
-   "files": 173,
-   "lines": 23537,
+   "files": 167,
+   "lines": 23043,
    "tables": [
-    "admin_audit_log",
     "push_subscriptions",
     "quotes",
     "telemetry_events",
     "workspace_notifications"
    ],
    "exports": [
-    "admin-export-utils.ts: exportToExcel, importFromExcel",
     "assistant-message-window.ts: EXPERT_CHAT_MAX_MESSAGES, EXPERT_CHAT_MAX_CONTENT_LENGTH, EXPERT_CHAT_MAX_MESSAGE_LENGTH, AssistantMessageLike, selectExpertChatMessages",
     "assistant-stream.ts: parseExpertStreamLine, readExpertStream",
-    "audit-logger.ts: logAdminAction",
     "catalog-filter-state.ts: canApplyCatalogFilter",
     "chunk-recovery.ts: clearChunkRecoveryState, isChunkLoadError, extractChunkUrl, attemptChunkRecovery, markBootSuccessful",
     "circuit-breaker.ts: CircuitState, CircuitBreakerOptions, CircuitBreaker, getCircuitBreaker",
@@ -67144,13 +67148,15 @@
     "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
     "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay",
     "preview-auto-reload.ts: setupPreviewAutoReload",
-    "print-area-grouping.ts: groupPrintAreasByComponent, getUniqueTechniques, filterGroupsByTechnique, filterGroupsByComponent, FlattenedTechnique, flattenTechniques",
     "private-storage.ts: PrivateStorageBucket, PRIVATE_STORAGE_URL_TTL_SECONDS, clearPrivateStorageUrlCache, createPrivateStorageReference, parsePrivateStorageReference, isPrivateStorageUrl",
     "product-bounds-detector.ts: ProductBounds, detectProductBounds, clearBoundsCache",
     "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva",
     "qa-seed.ts: runQaSeed",
     "query-config.ts: CACHE_TIMES, GC_TIMES, QUERY_KEY_PREFIXES, createQueryClient, getStaleTimeForKey, getGcTimeForKey",
-    "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel"
+    "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel",
+    "request-id-injection.ts: injectRequestId",
+    "roles.ts: AppRole, ROLE_ALIASES, RoleVisual, ROLE_VISUAL, getRoleLabel, getRoleVisual",
+    "routePrefetch.ts: prefetchRoute, getPrefetchHandlers"
    ],
    "docs": [
     "assistant-message-window.ts: Contrato de tamanho aceito pela Edge Function expert-chat.",
@@ -67161,7 +67167,6 @@
     "crm-db.ts: CRM Database Access Layer Acessa o banco externo CRM (pgxfvjmuubtbowutlide) via Edge Function crm-db-bridge. Substitui completamente o acesso a bitrix_clients."
    ],
    "deps": [
-    "@e965/xlsx",
     "@sentry/react",
     "@supabase/supabase-js",
     "@tanstack/react-query",
@@ -67186,10 +67191,8 @@
     "src/types"
    ],
    "file_list": [
-    "src/lib/admin-export-utils.ts",
     "src/lib/assistant-message-window.ts",
     "src/lib/assistant-stream.ts",
-    "src/lib/audit-logger.ts",
     "src/lib/catalog-filter-state.ts",
     "src/lib/chunk-recovery.ts",
     "src/lib/circuit-breaker.ts",
@@ -67220,7 +67223,6 @@
     "src/lib/order-status-config.ts",
     "src/lib/overlay.ts",
     "src/lib/preview-auto-reload.ts",
-    "src/lib/print-area-grouping.ts",
     "src/lib/private-storage.ts",
     "src/lib/product-bounds-detector.ts",
     "src/lib/push-subscription.ts",
@@ -67235,7 +67237,6 @@
     "src/lib/sentry.ts",
     "src/lib/sicoob-status-config.ts",
     "src/lib/stock-chart-utils.ts",
-    "src/lib/storage-resilience.ts",
     "src/lib/supabase-untyped.ts",
     "src/lib/supplier-colors.ts",
     "src/lib/sw-register.ts",
@@ -67265,7 +67266,11 @@
     "src/lib/bi/categoryResolver.ts",
     "src/lib/bi/demoClient.ts",
     "src/lib/bi/dossierPdfGenerator.ts",
-    "src/lib/bi/executive-summary.ts"
+    "src/lib/bi/executive-summary.ts",
+    "src/lib/bi/industryRecommendations.ts",
+    "src/lib/bi/mockData.ts",
+    "src/lib/bi/pptxGenerator.ts",
+    "src/lib/crm/client-sort.ts"
    ]
   },
   {
@@ -67790,11 +67795,10 @@
   },
   {
    "module": "src/utils",
-   "files": 37,
-   "lines": 5003,
+   "files": 34,
+   "lines": 4731,
    "tables": [
     "orders",
-    "quote_items",
     "quotes"
    ],
    "exports": [
@@ -67808,7 +67812,6 @@
     "color-variant-carousel.ts: MatchedColorVariant, resolveAllMatchingColors",
     "colorSorting.ts: sortByColorGroup, sortVariationsByColor, sortColorSummary",
     "excelExport.ts: ExcelExportConfig, ExcelColumn, exportToExcel, exportMultipleSheets, formatCurrency, formatPercentage",
-    "formatters.ts: formatCurrency, formatDate, formatCNPJ, formatPhone",
     "haptics.ts: Haptics",
     "image-utils.ts: CdnVariant, ImageTypeCode, ProductImageMeta, CategorizedImages, getCdnUrl, getSrcSet",
     "imageProxy.ts: getProxiedImageUrl, needsProxy",
@@ -67826,9 +67829,7 @@
     "productPdfExport.ts: exportProductPdf",
     "proposalPdfReactGenerator.ts: generateProposalPDFv2, downloadPDF",
     "quote-calculations.ts: calculateItemPersonalizationTotal, calculateItemPersonalizationCost, calculateItemTotal, calculateItemCost, calculateQuoteTotals, formatCurrency",
-    "quote-data-mapper.ts: mapQuoteToProposalData",
     "quoteExportUtils.ts: exportQuotesAsZip",
-    "quotePdfUtils.ts: generateQuotePDF",
     "resilience.ts: CircuitBreaker, bitrixCircuitBreaker, erpCircuitBreaker, aiCircuitBreaker, databaseCircuitBreaker",
     "templateExport.ts: ExportedTemplate, exportTemplatesToJson, exportSingleTemplate, validateImportedTemplates, readTemplateFile",
     "undoToast.tsx: showUndoToast, showSuccessToast, showErrorToast, showWarningToast, showInfoToast, createUndoableAction",
@@ -67845,7 +67846,6 @@
     "excelExport.ts: src/utils/excelExport.ts"
    ],
    "deps": [
-    "date-fns",
     "fuse.js",
     "jspdf",
     "jspdf-autotable",
@@ -67875,7 +67875,6 @@
     "src/utils/color-variant-carousel.ts",
     "src/utils/colorSorting.ts",
     "src/utils/excelExport.ts",
-    "src/utils/formatters.ts",
     "src/utils/haptics.ts",
     "src/utils/image-utils.ts",
     "src/utils/imageProxy.ts",
@@ -67893,9 +67892,7 @@
     "src/utils/productPdfExport.ts",
     "src/utils/proposalPdfReactGenerator.ts",
     "src/utils/quote-calculations.ts",
-    "src/utils/quote-data-mapper.ts",
     "src/utils/quoteExportUtils.ts",
-    "src/utils/quotePdfUtils.ts",
     "src/utils/resilience.ts",
     "src/utils/templateExport.ts",
     "src/utils/undoToast.tsx",
@@ -68277,8 +68274,8 @@
   },
   {
    "module": "tests",
-   "files": 765,
-   "lines": 101472,
+   "files": 763,
+   "lines": 101038,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68487,7 +68484,6 @@
     ],
     "insert": [
      "src/hooks/useDiscountApproval.ts",
-     "src/lib/audit-logger.ts",
      "supabase/functions/_shared/audit-log.ts",
      "supabase/functions/admin-audit-hook/index.ts",
      "supabase/functions/block-ip-temporarily/index.ts",
@@ -70166,7 +70162,6 @@
      "src/hooks/useSalesHistory.ts",
      "src/hooks/useSalesHistoryMacro.ts",
      "src/services/QuoteService.ts",
-     "src/utils/quotePdfUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/quote-price-attestation/handler.ts",
      "supabase/functions/quote-sync/index.ts",
@@ -70212,7 +70207,6 @@
      "src/services/QuoteService.ts",
      "src/services/quoteStatusTransition.ts",
      "src/utils/quoteExportUtils.ts",
-     "src/utils/quotePdfUtils.ts",
      "supabase/functions/_shared/scheduled-report-data.ts",
      "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/e2e-cleanup/index.ts",
@@ -74102,10 +74096,6 @@
    {
     "file": "src/hooks/orders/extensions/useOrderPilotApprovals.ts",
     "count": 1
-   },
-   {
-    "file": "src/lib/storage-resilience.ts",
-    "count": 2
    },
    {
     "file": "src/pages/MeuPerfilPage.tsx",
@@ -80230,14 +80220,6 @@
     "msg": "Configuração do backend ausente: VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY são obrigatórios."
    },
    {
-    "file": "src/lib/admin-export-utils.ts",
-    "msg": "A planilha não contém abas para importar."
-   },
-   {
-    "file": "src/lib/admin-export-utils.ts",
-    "msg": "Não foi possível ler a primeira aba da planilha."
-   },
-   {
     "file": "src/lib/circuit-breaker.ts",
     "msg": "Circuit breaker "
    },
@@ -81188,10 +81170,6 @@
    {
     "file": "src/utils/quoteExportUtils.ts",
     "msg": "Orçamento ${quote.quote_number} sem PDF aprovado"
-   },
-   {
-    "file": "src/utils/quotePdfUtils.ts",
-    "msg": "Erro ao buscar dados do orçamento"
    },
    {
     "file": "src/utils/resilience.ts",
@@ -83868,14 +83846,6 @@
    {
     "file": "src/lib/navigation/dirty-registry.ts",
     "text": "Quem tem efeito colateral na saida agenda aqui e o portao executa somente"
-   },
-   {
-    "file": "src/lib/navigation/filter-dev-only-items.ts",
-    "text": "1. `devOnly: true`           → visível somente para `isDev`."
-   },
-   {
-    "file": "src/lib/navigation/filter-dev-only-items.ts",
-    "text": "2. `adminOnly: true`         → visível somente para `isAdmin` (ou `isDev`)."
    },
    {
     "file": "src/lib/navigation/restricted-routes.ts",
@@ -97843,16 +97813,6 @@
     "value": "50"
    },
    {
-    "file": "src/lib/storage-resilience.ts",
-    "name": "PRIMARY_BUCKET",
-    "value": "'personalization-images'"
-   },
-   {
-    "file": "src/lib/storage-resilience.ts",
-    "name": "SECONDARY_BUCKET",
-    "value": "'personalization-images-secondary'"
-   },
-   {
     "file": "src/lib/theme-presets.ts",
     "name": "LIGHT_FOREGROUND",
     "value": "'222 25% 10%'"
@@ -104445,12 +104405,6 @@
     "field": "state",
     "value": "suspended",
     "kind": "compara"
-   },
-   {
-    "file": "src/lib/admin-export-utils.ts",
-    "field": "type",
-    "value": "array",
-    "kind": "escreve"
    },
    {
     "file": "src/lib/assistant-message-window.ts",
@@ -112159,24 +112113,6 @@
     "body": "if (typeof document === \"undefined\") return null; try { const canvas = document.createElement(\"canvas\"); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext(\"2d\"); if (!ctx) return null; const color = kitColor(input.color); // Background gradient diagonal const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, color); grad.addColorStop(1, shade(color, -30)); ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630); // Subtle dark overlay for text contrast ctx. …"
    },
    {
-    "file": "src/lib/print-area-grouping.ts",
-    "name": "countTotalAreas",
-    "params": "groups: GroupedPrintArea[]",
-    "body": "let count = 0; for (const g of groups) { for (const loc of g.locations) { count += loc.techniques.length; } } return count;"
-   },
-   {
-    "file": "src/lib/print-area-grouping.ts",
-    "name": "countTotalLocations",
-    "params": "groups: GroupedPrintArea[]",
-    "body": "let count = 0; for (const g of groups) { count += g.locations.length; } return count;"
-   },
-   {
-    "file": "src/lib/print-area-grouping.ts",
-    "name": "countTotalComponents",
-    "params": "groups: GroupedPrintArea[]",
-    "body": "return groups.length;"
-   },
-   {
     "file": "src/lib/product-bounds-detector.ts",
     "name": "scanPixelBounds",
     "params": "{ data, width, height, whiteThreshold, alphaThreshold }: { data: Uint8ClampedArray; width: number; height: number; white",
@@ -112807,12 +112743,6 @@
     "body": "const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }"
    },
    {
-    "file": "src/lib/system/dev-infra-messages.ts",
-    "name": "shouldShowDevInfraMessages",
-    "params": "isDev: boolean",
-    "body": "return devInfraGate.shouldShow(isDev ? [\"dev\"] : []);"
-   },
-   {
     "file": "src/lib/system/dev-gate/DevInfraGate.ts",
     "name": "shouldShow",
     "params": "userRoles: AppRole[]",
@@ -113305,12 +113235,6 @@
     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);"
    },
    {
-    "file": "src/utils/formatters.ts",
-    "name": "formatCurrency",
-    "params": "value: number | null | undefined",
-    "body": "if (value === null || value === undefined) return \"R$ 0,00\"; return value.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
-   },
-   {
     "file": "src/utils/kitPdfGenerator.ts",
     "name": "drawPriceBreakdown",
     "params": "doc: jsPDF, kitState: KitState, kitQuantity: number, y: number",
@@ -113453,30 +113377,6 @@
     "name": "formatCurrency",
     "params": "value: number",
     "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
-   },
-   {
-    "file": "src/utils/quote-data-mapper.ts",
-    "name": "quoteDiscount",
-    "params": "quote: Quote, subtotal: number",
-    "body": "if (quote.discount_percent) { return Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100; } return valueOr(quote.discount_amount, 0);"
-   },
-   {
-    "file": "src/utils/quote-data-mapper.ts",
-    "name": "quoteShipping",
-    "params": "quote: Quote",
-    "body": "const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'; return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;"
-   },
-   {
-    "file": "src/utils/quotePdfUtils.ts",
-    "name": "itemTotal",
-    "params": "item: { quantity: number; unit_price: number | null; subtotal: number | null }",
-    "body": "return item.subtotal ?? item.quantity * (item.unit_price ?? 0);"
-   },
-   {
-    "file": "src/utils/quotePdfUtils.ts",
-    "name": "generateQuotePDF",
-    "params": "quoteId: string",
-    "body": "try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from(\"quotes\") .select(\"*\") .eq(\"id\", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from(\"quote_items\") .select(\"quantity, unit_price, subtotal, product_name, product_sku\") .eq(\"quote_id\", quoteId) .order(\"sort_order\", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …"
    },
    {
     "file": "src/utils/templateExport.ts",
@@ -137173,74 +137073,6 @@
     "name": "não inventa SLA quando a origem não o fornece"
    },
    {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "filterDevOnlyItems — visibilidade por papel"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "dev vê TODOS os itens, inclusive devOnly"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "isItemVisibleForRoles — regras unitárias"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "item devOnly só é visível para dev"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "item adminOnly é visível para admin e dev"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "item sem flags é sempre visível"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "devOnly tem precedência: mesmo admin não vê"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "Defense-in-depth via SSOT: supervisor sem dev nunca vê rota técnica"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "supervisor sem dev é bloqueado em TODAS as rotas técnicas via SSOT, mesmo sem flag devOnly"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "supervisor sem dev é bloqueado mesmo se a flag declarativa não existir"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "dev vê tudo, com ou sem flag declarativa"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "agente puro (sem dev, sem admin) também não vê rotas técnicas via SSOT"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "Regressão: itens reais da Sidebar marcados devOnly"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "vendedor não vê NENHUMA rota técnica da sidebar"
-   },
-   {
-    "file": "tests/lib/filter-dev-only-items.test.ts",
-    "name": "dev vê TODAS as rotas técnicas da sidebar"
-   },
-   {
     "file": "tests/lib/filter-restricted-items.test.ts",
     "name": "filterByRoutePermission"
    },
@@ -138063,126 +137895,6 @@
    {
     "file": "tests/lib/paBudgetCompetence.test.ts",
     "name": "resolve a competência em UTC, como as colunas ano/mes"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "groupPrintAreasByComponent"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "groups areas by component and location"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "puts null component under "
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "sorts primary areas first within locations"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "calculates areaCm2 correctly"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "handles empty array"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "deduplicates identical techniques in same area+location"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "handles null dimensions for areaCm2"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "getUniqueTechniques"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "returns unique technique codes sorted"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "filterGroupsByTechnique"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "filters to only groups containing the technique"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "returns empty for unknown technique"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "counters"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "counts total areas"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "counts total locations"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "counts total components"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "summarizeGroups"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "produces complete summary"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "handles empty groups"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "findLargestArea"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "finds the largest area"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "returns null for empty groups"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "filterGroupsByComponent"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "filters to specific component"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "returns empty for unknown component"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "flattenTechniques"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "flattens hierarchy into a plain list"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "preserves primary and curved flags"
-   },
-   {
-    "file": "tests/lib/print-area-grouping.test.ts",
-    "name": "returns empty for empty groups"
    },
    {
     "file": "tests/lib/private-storage-persistence.test.ts",
@@ -167213,7 +166925,6 @@
      ],
      "array": [
       "escreve:src/components/admin/products/bulk-import/StepUpload.tsx",
-      "escreve:src/lib/admin-export-utils.ts",
       "escreve:supabase/functions/comparison-ai-advisor/index.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/market-intelligence-insights/index.ts",
@@ -173504,8 +173215,7 @@
     "table": "admin_audit_log",
     "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "files": [
-     "src/hooks/useDiscountApproval.ts",
-     "src/lib/audit-logger.ts"
+     "src/hooks/useDiscountApproval.ts"
     ]
    },
    {
@@ -183926,8 +183636,7 @@
     "kind": "rls",
     "msg": "`admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
-     "src/hooks/useDiscountApproval.ts",
-     "src/lib/audit-logger.ts"
+     "src/hooks/useDiscountApproval.ts"
     ]
    },
    {
@@ -184241,13 +183950,6 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/orders/extensions/useOrderPilotApprovals.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "src/lib/storage-resilience.ts"
     ]
    },
    {
@@ -222448,25 +222150,6 @@
     "notify_hardening_regression"
    ]
   },
-  "src/lib/admin-export-utils.ts": {
-   "path": "src/lib/admin-export-utils.ts",
-   "lines": 40,
-   "exports": [
-    "function exportToExcel",
-    "function importFromExcel"
-   ],
-   "errors": [
-    "A planilha não contém abas para importar.",
-    "Não foi possível ler a primeira aba da planilha."
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "array",
-     "kind": "escreve"
-    }
-   ]
-  },
   "src/lib/assistant-message-window.ts": {
    "path": "src/lib/assistant-message-window.ts",
    "lines": 58,
@@ -222521,19 +222204,6 @@
     "function readExpertStream"
    ],
    "doc": "Leitura do stream SSE da edge function `expert-chat` (`data: {\"choices\":[{\"delta\":{\"content\":\"...\"}}]}` terminando em `data: [DONE]`). Compartilhado entre o chat comercial, o assistente de layouts e o `AIChat`."
-  },
-  "src/lib/audit-logger.ts": {
-   "path": "src/lib/audit-logger.ts",
-   "lines": 39,
-   "exports": [
-    "function logAdminAction"
-   ],
-   "tables": [
-    {
-     "table": "admin_audit_log",
-     "op": "insert"
-    }
-   ]
   },
   "src/lib/catalog-filter-state.ts": {
    "path": "src/lib/catalog-filter-state.ts",
@@ -223333,42 +223003,6 @@
     "function setupPreviewAutoReload"
    ]
   },
-  "src/lib/print-area-grouping.ts": {
-   "path": "src/lib/print-area-grouping.ts",
-   "lines": 306,
-   "exports": [
-    "function groupPrintAreasByComponent",
-    "function getUniqueTechniques",
-    "function filterGroupsByTechnique",
-    "function filterGroupsByComponent",
-    "interface FlattenedTechnique",
-    "function flattenTechniques",
-    "function countTotalAreas",
-    "function countTotalLocations",
-    "function countTotalComponents",
-    "interface PrintAreaSummary",
-    "function summarizeGroups",
-    "function findLargestArea"
-   ],
-   "doc": "print-area-grouping — Utilitário para agrupar áreas de personalização por componente e localização, facilitando exibição hierárquica no simulador. Features: - Agrupamento hierárquico: Componente → Localização → Técnicas - Priorização de áreas primárias - Filtragem por técnica - Estatísticas e resumo …",
-   "calc_fns": [
-    {
-     "name": "countTotalAreas",
-     "params": "groups: GroupedPrintArea[]",
-     "body": "let count = 0; for (const g of groups) { for (const loc of g.locations) { count += loc.techniques.length; } } return count;"
-    },
-    {
-     "name": "countTotalLocations",
-     "params": "groups: GroupedPrintArea[]",
-     "body": "let count = 0; for (const g of groups) { count += g.locations.length; } return count;"
-    },
-    {
-     "name": "countTotalComponents",
-     "params": "groups: GroupedPrintArea[]",
-     "body": "return groups.length;"
-    }
-   ]
-  },
   "src/lib/private-storage.ts": {
    "path": "src/lib/private-storage.ts",
    "lines": 189,
@@ -223736,25 +223370,6 @@
     "costPriceClose: 4.5 + seededRandom(baseSeed + dayIdx * 5) * 0.3,",
     "total_depleted_90d: Math.round(depletion30d * 90 * 0.9),",
     "velocity_trend: 0.7 + seededRandom(seed + 4) * 0.8,"
-   ]
-  },
-  "src/lib/storage-resilience.ts": {
-   "path": "src/lib/storage-resilience.ts",
-   "lines": 43,
-   "exports": [
-    "function resilientUpload",
-    "function getResilientUrl"
-   ],
-   "dyn_from": 2,
-   "params": [
-    {
-     "name": "PRIMARY_BUCKET",
-     "value": "'personalization-images'"
-    },
-    {
-     "name": "SECONDARY_BUCKET",
-     "value": "'personalization-images-secondary'"
-    }
    ]
   },
   "src/lib/supabase-untyped.ts": {
@@ -225619,20 +225234,6 @@
     "Quem tem efeito colateral na saida agenda aqui e o portao executa somente"
    ]
   },
-  "src/lib/navigation/filter-dev-only-items.ts": {
-   "path": "src/lib/navigation/filter-dev-only-items.ts",
-   "lines": 56,
-   "exports": [
-    "interface NavFlagItem",
-    "interface NavRoles",
-    "function isItemVisibleForRoles",
-    "function filterDevOnlyItems"
-   ],
-   "rule_comments": [
-    "1. `devOnly: true`           → visível somente para `isDev`.",
-    "2. `adminOnly: true`         → visível somente para `isAdmin` (ou `isDev`)."
-   ]
-  },
   "src/lib/navigation/filter-restricted-items.ts": {
    "path": "src/lib/navigation/filter-restricted-items.ts",
    "lines": 42,
@@ -227049,20 +226650,6 @@
    "rule_comments": [
     "* Etapas em que o SLA de aprovação governa o pedido. Fora delas o prazo já",
     "`find` devolveria o primeiro da ordem recebida: o ciclo certo viria apenas"
-   ]
-  },
-  "src/lib/system/dev-infra-messages.ts": {
-   "path": "src/lib/system/dev-infra-messages.ts",
-   "lines": 10,
-   "exports": [
-    "function shouldShowDevInfraMessages"
-   ],
-   "calc_fns": [
-    {
-     "name": "shouldShowDevInfraMessages",
-     "params": "isDev: boolean",
-     "body": "return devInfraGate.shouldShow(isDev ? [\"dev\"] : []);"
-    }
    ]
   },
   "src/lib/system/request-context.ts": {
@@ -236619,23 +236206,6 @@
     }
    ]
   },
-  "src/utils/formatters.ts": {
-   "path": "src/utils/formatters.ts",
-   "lines": 28,
-   "exports": [
-    "function formatCurrency",
-    "function formatDate",
-    "function formatCNPJ",
-    "function formatPhone"
-   ],
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number | null | undefined",
-     "body": "if (value === null || value === undefined) return \"R$ 0,00\"; return value.toLocaleString(\"pt-BR\", { style: \"currency\", currency: \"BRL\" });"
-    }
-   ]
-  },
   "src/utils/haptics.ts": {
    "path": "src/utils/haptics.ts",
    "lines": 35,
@@ -237137,25 +236707,6 @@
     "const productCost = (item.unit_cost || item.unit_price * 0.7) * item.quantity; // Fallback 70% se não houver custo"
    ]
   },
-  "src/utils/quote-data-mapper.ts": {
-   "path": "src/utils/quote-data-mapper.ts",
-   "lines": 124,
-   "exports": [
-    "function mapQuoteToProposalData"
-   ],
-   "calc_fns": [
-    {
-     "name": "quoteDiscount",
-     "params": "quote: Quote, subtotal: number",
-     "body": "if (quote.discount_percent) { return Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100; } return valueOr(quote.discount_amount, 0);"
-    },
-    {
-     "name": "quoteShipping",
-     "params": "quote: Quote",
-     "body": "const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'; return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;"
-    }
-   ]
-  },
   "src/utils/quoteExportUtils.ts": {
    "path": "src/utils/quoteExportUtils.ts",
    "lines": 68,
@@ -237189,51 +236740,6 @@
      "field": "type",
      "value": "blob",
      "kind": "escreve"
-    }
-   ]
-  },
-  "src/utils/quotePdfUtils.ts": {
-   "path": "src/utils/quotePdfUtils.ts",
-   "lines": 120,
-   "exports": [
-    "function generateQuotePDF"
-   ],
-   "tables": [
-    {
-     "table": "quotes",
-     "op": "select"
-    },
-    {
-     "table": "quote_items",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "quotes": [
-     "id"
-    ],
-    "quote_items": [
-     "product_name",
-     "product_sku",
-     "quantity",
-     "quote_id",
-     "subtotal",
-     "unit_price"
-    ]
-   },
-   "errors": [
-    "Erro ao buscar dados do orçamento"
-   ],
-   "calc_fns": [
-    {
-     "name": "itemTotal",
-     "params": "item: { quantity: number; unit_price: number | null; subtotal: number | null }",
-     "body": "return item.subtotal ?? item.quantity * (item.unit_price ?? 0);"
-    },
-    {
-     "name": "generateQuotePDF",
-     "params": "quoteId: string",
-     "body": "try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from(\"quotes\") .select(\"*\") .eq(\"id\", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from(\"quote_items\") .select(\"quantity, unit_price, subtotal, product_name, product_sku\") .eq(\"quote_id\", quoteId) .order(\"sort_order\", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …"
     }
    ]
   },
@@ -260280,30 +259786,6 @@
     "não inventa SLA quando a origem não o fornece"
    ]
   },
-  "tests/lib/filter-dev-only-items.test.ts": {
-   "path": "tests/lib/filter-dev-only-items.test.ts",
-   "lines": 192,
-   "is_test": true,
-   "tests": [
-    "filterDevOnlyItems — visibilidade por papel",
-    "vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly",
-    "admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly",
-    "dev vê TODOS os itens, inclusive devOnly",
-    "isItemVisibleForRoles — regras unitárias",
-    "item devOnly só é visível para dev",
-    "item adminOnly é visível para admin e dev",
-    "item sem flags é sempre visível",
-    "devOnly tem precedência: mesmo admin não vê",
-    "Defense-in-depth via SSOT: supervisor sem dev nunca vê rota técnica",
-    "supervisor sem dev é bloqueado em TODAS as rotas técnicas via SSOT, mesmo sem flag devOnly",
-    "supervisor sem dev é bloqueado mesmo se a flag declarativa não existir",
-    "dev vê tudo, com ou sem flag declarativa",
-    "agente puro (sem dev, sem admin) também não vê rotas técnicas via SSOT",
-    "Regressão: itens reais da Sidebar marcados devOnly",
-    "vendedor não vê NENHUMA rota técnica da sidebar",
-    "dev vê TODAS as rotas técnicas da sidebar"
-   ]
-  },
   "tests/lib/filter-restricted-items.test.ts": {
    "path": "tests/lib/filter-restricted-items.test.ts",
    "lines": 78,
@@ -260645,43 +260127,6 @@
     "nunca usa competência futura",
     "devolve nulo sem competência ou sem linhas",
     "resolve a competência em UTC, como as colunas ano/mes"
-   ]
-  },
-  "tests/lib/print-area-grouping.test.ts": {
-   "path": "tests/lib/print-area-grouping.test.ts",
-   "lines": 242,
-   "is_test": true,
-   "tests": [
-    "groupPrintAreasByComponent",
-    "groups areas by component and location",
-    "puts null component under ",
-    "sorts primary areas first within locations",
-    "calculates areaCm2 correctly",
-    "handles empty array",
-    "deduplicates identical techniques in same area+location",
-    "handles null dimensions for areaCm2",
-    "getUniqueTechniques",
-    "returns unique technique codes sorted",
-    "filterGroupsByTechnique",
-    "filters to only groups containing the technique",
-    "returns empty for unknown technique",
-    "counters",
-    "counts total areas",
-    "counts total locations",
-    "counts total components",
-    "summarizeGroups",
-    "produces complete summary",
-    "handles empty groups",
-    "findLargestArea",
-    "finds the largest area",
-    "returns null for empty groups",
-    "filterGroupsByComponent",
-    "filters to specific component",
-    "returns empty for unknown component",
-    "flattenTechniques",
-    "flattens hierarchy into a plain list",
-    "preserves primary and curved flags",
-    "returns empty for empty groups"
    ]
   },
   "tests/lib/private-storage-persistence.test.ts": {
@@ -265943,10 +265388,49 @@
   }
  },
  "git": {
-  "sha": "4b262a3f0c0153cde03229768c3436b54393cc7d",
+  "sha": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a9baa2a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "src/lib/admin-export-utils.ts",
+     "src/lib/audit-logger.ts",
+     "src/lib/navigation/filter-dev-only-items.ts",
+     "src/lib/print-area-grouping.ts",
+     "src/lib/storage-resilience.ts",
+     "src/lib/system/dev-infra-messages.ts",
+     "src/utils/formatters.ts",
+     "src/utils/quote-data-mapper.ts",
+     "src/utils/quotePdfUtils.ts",
+     "tests/lib/filter-dev-only-items.test.ts",
+     "tests/lib/print-area-grouping.test.ts"
+    ]
+   },
+   {
+    "sha": "b3c9ace",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md"
+    ]
+   },
+   {
+    "sha": "9eb89f3",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)",
+    "files": [
+     ".github/workflows/despublicar-funcoes-inertes.yml",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
+    ]
+   },
    {
     "sha": "4b262a3",
     "date": "2026-11-29",
@@ -266291,61 +265775,27 @@
      "src/routes/config/admin.ts",
      "tests/admin/admin-route-contract.test.ts"
     ]
-   },
-   {
-    "sha": "ccb8551",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)",
-    "files": [
-     "docs/pendencias/ADM-12-p-gina-dedicada-de-status-de-conex-es-substitu-d.md",
-     "src/pages/admin/AdminConexoesStatusPage.tsx"
-    ]
-   },
-   {
-    "sha": "bbef329",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)",
-    "files": [
-     "src/components/quotes/QuoteCommentsThread.tsx",
-     "src/components/quotes/QuoteHistoryTimeline.tsx",
-     "src/components/quotes/QuoteManagerApprovalBanner.tsx",
-     "src/components/quotes/QuoteVersionsList.tsx",
-     "src/pages/QuoteDetailPage.tsx",
-     "tests/components/QuoteHistoryTimeline.test.tsx"
-    ]
-   },
-   {
-    "sha": "65d8cc4",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)",
-    "files": [
-     "src/App.tsx",
-     "tests/admin/admin-route-contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    4
-   ],
-   [
-    "tests/admin/admin-route-contract.test.ts",
-    4
+    6
    ],
    [
     "src/lib/rbac/route-matrix.ts",
     3
    ],
    [
-    "supabase/functions/bi-copilot/index.ts",
+    "tests/admin/admin-route-contract.test.ts",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
    ],
    [
-    "src/App.tsx",
+    "supabase/functions/bi-copilot/index.ts",
     2
    ],
    [
@@ -266353,59 +265803,59 @@
     2
    ],
    [
+    "src/lib/admin-export-utils.ts",
+    1
+   ],
+   [
+    "src/lib/audit-logger.ts",
+    1
+   ],
+   [
+    "src/lib/navigation/filter-dev-only-items.ts",
+    1
+   ],
+   [
+    "src/lib/print-area-grouping.ts",
+    1
+   ],
+   [
+    "src/lib/storage-resilience.ts",
+    1
+   ],
+   [
+    "src/lib/system/dev-infra-messages.ts",
+    1
+   ],
+   [
+    "src/utils/formatters.ts",
+    1
+   ],
+   [
+    "src/utils/quote-data-mapper.ts",
+    1
+   ],
+   [
+    "src/utils/quotePdfUtils.ts",
+    1
+   ],
+   [
+    "tests/lib/filter-dev-only-items.test.ts",
+    1
+   ],
+   [
+    "tests/lib/print-area-grouping.test.ts",
+    1
+   ],
+   [
+    ".github/workflows/despublicar-funcoes-inertes.yml",
+    1
+   ],
+   [
     "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
     1
    ],
    [
     "src/hooks/bi/useIndustryTrends.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
-    1
-   ],
-   [
-    "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
-    1
-   ],
-   [
-    "src/components/catalog/CatalogActiveFilters.tsx",
-    1
-   ],
-   [
-    "src/components/kit-library/KitCard.tsx",
-    1
-   ],
-   [
-    "src/components/orders/OrderFilters.tsx",
-    1
-   ],
-   [
-    "src/hooks/useCustomKitPersistence.ts",
-    1
-   ],
-   [
-    "src/lib/crm/client-sort.ts",
-    1
-   ],
-   [
-    "src/pages/ClientsPage.tsx",
-    1
-   ],
-   [
-    "src/pages/KitLibraryPage.tsx",
-    1
-   ],
-   [
-    "tests/components/catalog/active-filters-category-label.test.ts",
-    1
-   ],
-   [
-    "tests/components/orders/order-filters-apply.test.tsx",
-    1
-   ],
-   [
-    "tests/lib/client-sort.test.ts",
     1
    ]
   ]

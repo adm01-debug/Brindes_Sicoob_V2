@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b262a3f0c` · branch `main` · 2026-11-29 07:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a9baa2a5ea` · branch `main` · 2026-11-29 07:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1153,7 +1153,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `add_position` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `type` | `agent` | compara, escreve | `src/components/workflows/WorkflowCanvas.tsx`<br>`src/components/workflows/WorkflowEditDialog.tsx` |
 | `type` | `apparel` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`src/lib/admin-export-utils.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>… +2 |
+| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>`supabase/functions/process-batch-export/index.ts`<br>… +1 |
 | `type` | `auth_error` | escreve | `tests/p0/_mocks.ts` |
 | `type` | `bag` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `best` | compara | `src/components/compare/ComparisonHighlights.tsx` |
@@ -3444,18 +3444,6 @@ _nenhum item encontrado_
   ```
   if (typeof document === "undefined") return null; try { const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext("2d"); if (!ctx) return null; const color = kitColor(input.color); // Background gradient diagonal const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, color); grad.addColorStop(1, shade(color, -30)); ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630); // Subtle dark overlay for text contrast ctx. …
   ```
-- **countTotalAreas(groups: GroupedPrintArea[])** — `src/lib/print-area-grouping.ts`
-  ```
-  let count = 0; for (const g of groups) { for (const loc of g.locations) { count += loc.techniques.length; } } return count;
-  ```
-- **countTotalLocations(groups: GroupedPrintArea[])** — `src/lib/print-area-grouping.ts`
-  ```
-  let count = 0; for (const g of groups) { count += g.locations.length; } return count;
-  ```
-- **countTotalComponents(groups: GroupedPrintArea[])** — `src/lib/print-area-grouping.ts`
-  ```
-  return groups.length;
-  ```
 - **scanPixelBounds({ data, width, height, whiteThreshold, alphaThreshold }: { data: Uint8ClampedArray; width: number; height: number; white)** — `src/lib/product-bounds-detector.ts`
   ```
   const bounds: PixelBounds = { minX: width, maxX: 0, minY: height, maxY: 0, productPixels: 0 }; for (let y = 0; y < height; y += 1) { for (let x = 0; x < width; x += 1) { if (!isProductPixel(data, (y * width + x) * 4, whiteThreshold, alphaThreshold)) continue; bounds.productPixels += 1; bounds.minX = Math.min(bounds.minX, x); bounds.maxX = Math.max(bounds.maxX, x); bounds.minY = Math.min(bounds.minY, y); bounds.maxY = Math.max(bounds.maxY, y); } } return bounds;
@@ -3876,10 +3864,6 @@ _nenhum item encontrado_
   ```
   const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }
   ```
-- **shouldShowDevInfraMessages(isDev: boolean)** — `src/lib/system/dev-infra-messages.ts`
-  ```
-  return devInfraGate.shouldShow(isDev ? ["dev"] : []);
-  ```
 - **shouldShow(userRoles: AppRole[])** — `src/lib/system/dev-gate/DevInfraGate.ts`
   ```
   if (!this.hasAccess(userRoles)) return false; const cacheKey = this.generateCacheKey(userRoles); const cachedResult = this.cache.get(cacheKey); if (cachedResult !== undefined) return cachedResult; const finalResult = this.evaluateProviders(); // Cache limitado para evitar crescimento infinito do Map se roles variarem muito (leak prevention) if (this.cache.size > 100) this.cache.clear(); this.cache.set(cacheKey, finalResult); return finalResult;
@@ -4208,10 +4192,6 @@ _nenhum item encontrado_
   ```
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
   ```
-- **formatCurrency(value: number | null | undefined)** — `src/utils/formatters.ts`
-  ```
-  if (value === null || value === undefined) return "R$ 0,00"; return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-  ```
 - **drawPriceBreakdown(doc: jsPDF, kitState: KitState, kitQuantity: number, y: number)** — `src/utils/kitPdfGenerator.ts`
   ```
   const { box, items, personalization } = kitState; const breakdown = generatePriceBreakdown(box, items, personalization, kitQuantity); const pricing = calculateTotalKitPrice(box, items, personalization, kitQuantity); y = drawSectionTitle(doc, 'Detalhamento de Preços', y); const rows = breakdown.map((item) => [ item.isPersonalization ? ` ↳ ${item.label}` : item.label, item.quantity ? String(item.quantity) : '-', formatCurrency(item.unitPrice), formatCurrency(item.totalPrice), ]); autoTable(doc, { …
@@ -4307,22 +4287,6 @@ _nenhum item encontrado_
 - **formatCurrency(value: number)** — `src/utils/quote-calculations.ts`
   ```
   return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
-  ```
-- **quoteDiscount(quote: Quote, subtotal: number)** — `src/utils/quote-data-mapper.ts`
-  ```
-  if (quote.discount_percent) { return Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100; } return valueOr(quote.discount_amount, 0);
-  ```
-- **quoteShipping(quote: Quote)** — `src/utils/quote-data-mapper.ts`
-  ```
-  const includesShipping = quote.shipping_type === 'fob' || quote.shipping_type === 'fob_pre'; return includesShipping ? valueOr(quote.shipping_cost, 0) : 0;
-  ```
-- **itemTotal(item: { quantity: number; unit_price: number | null; subtotal: number | null })** — `src/utils/quotePdfUtils.ts`
-  ```
-  return item.subtotal ?? item.quantity * (item.unit_price ?? 0);
-  ```
-- **generateQuotePDF(quoteId: string)** — `src/utils/quotePdfUtils.ts`
-  ```
-  try { const [quoteResult, itemsResult] = await Promise.all([ supabase // rls-allow: documento por id; RLS valida ownership e organização .from("quotes") .select("*") .eq("id", quoteId) .single(), supabase // rls-allow: itens pertencem ao orçamento cuja visibilidade é protegida por RLS .from("quote_items") .select("quantity, unit_price, subtotal, product_name, product_sku") .eq("quote_id", quoteId) .order("sort_order", { ascending: true }), ]); const quote = quoteResult.data; if (quoteResult.erro …
   ```
 - **validateImportedTemplates(data: unknown)** — `src/utils/templateExport.ts`
   ```
@@ -4937,7 +4901,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
 | `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
 | `MAX_ENTRIES` | `5` | `src/hooks/voice/useVoiceHistory.ts` |
-| … +202 linhas — lista completa em `context.json` | | |
+| … +200 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5677,7 +5641,7 @@ _nenhum item encontrado_
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
 | Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1035 linhas — lista completa em `context.json` | |
+| … +1032 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5779,7 +5743,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7765 testes em 805 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7718 testes em 803 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5823,7 +5787,6 @@ _nenhum item encontrado_
 | `tests/e2e/performance.test.ts` | 31 | E2E Performance — Lazy Loading · MainLayout lazy loads 12+ components · E2E Performance — Query Limits · app page size < supabase limit … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
 | `tests/lib/kit-builder-volume.test.ts` | 30 | kit-builder volume-calculator · calculateVolume · returns w*h*d · calculateUsableVolume … |
-| `tests/lib/print-area-grouping.test.ts` | 30 | groupPrintAreasByComponent · groups areas by component and location · puts null component under  · sorts primary areas first within locations … |
 | `tests/e2e/analytics-bi.test.ts` | 29 | E2E Analytics — BI Metrics · total = approved + rejected + pending · conversion rate is correct · avg ticket = revenue / approved … |
 | `tests/lib/masked-suffix.test.ts` | 29 | normalizeMaskedSuffix — paridade de comprimento · 0 chars (null) →  · 1 char  · 2 chars  … |
 | `tests/pages/ProductDetail.test.ts` | 29 | mapPromobrindToProduct — full integration · maps basic fields correctly · maps colors with hex, code, images · maps materials from comma-separated string … |
@@ -5894,7 +5857,6 @@ _nenhum item encontrado_
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
-| `tests/lib/filter-dev-only-items.test.ts` | 17 | filterDevOnlyItems — visibilidade por papel · vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly · admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly · dev vê TODOS os itens, inclusive devOnly … |
 | `tests/utils/price-freshness-coverage.test.ts` | 17 | getPriceFreshness — bordas de threshold · dia exatamente no meio do threshold ainda é  · um dia após o meio do threshold vira  · dia exatamente no threshold ainda é  … |
 | `tests/components/DevRoute.test.tsx` | 16 | DevRoute — loading e anônimo · mostra spinner enquanto isLoading=true · redireciona anon para /login (sem expor a página técnica) · DevRoute — DEV passa por telemetria, conexões e MCP … |
 | `tests/components/admin/SecretField.test.tsx` | 16 | SecretField — banner de sufixo inválido (<4 chars) · constante MIN_SUFFIX_LENGTH é 4 (premissa do banner) · não exibe banner quando o input está vazio · exibe banner para %i char(s) com a contagem correta (%s) … |
@@ -6083,7 +6045,9 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| … +505 linhas — lista completa em `context.json` | | |
+| `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
+| `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
+| … +503 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6572,4 +6536,4 @@ _nenhum item encontrado_
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
 | IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| … +380 linhas — lista completa em `context.json` | |
+| … +378 linhas — lista completa em `context.json` | |
