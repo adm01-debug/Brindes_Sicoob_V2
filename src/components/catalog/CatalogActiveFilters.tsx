@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import type { FilterState } from "@/components/filters/FilterPanel";
-import { CATEGORIES } from "@/data/mockData";
+import { useExternalCategoriesQuery } from "@/hooks/useExternalCategoriesQuery";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface CatalogActiveFiltersProps {
@@ -9,7 +9,20 @@ interface CatalogActiveFiltersProps {
   activeFiltersCount: number;
 }
 
+/**
+ * Nome exibivel de uma categoria ativa. O id pode ser de qualquer categoria do
+ * catalogo (nao so das 12 fixas do mock), por isso a busca e sempre no banco.
+ */
+export function resolveCategoryLabel(
+  categoryId: string,
+  categories: ReadonlyArray<{ id: string; name: string }>,
+): string {
+  const found = categories.find((c) => c.id === categoryId);
+  return found?.name ?? categoryId;
+}
+
 export function CatalogActiveFilters({ filters, setFilters, activeFiltersCount }: CatalogActiveFiltersProps) {
+  const { data: categories = [] } = useExternalCategoriesQuery();
   if (activeFiltersCount === 0) return null;
 
   return (
@@ -71,8 +84,7 @@ export function CatalogActiveFilters({ filters, setFilters, activeFiltersCount }
           </motion.div>
         ))}
         {filters.categories.map((catId) => {
-          const cat = CATEGORIES.find((c) => c.id === catId);
-          return cat ? (
+          return (
             <motion.div
               key={catId}
               initial={{ opacity: 0, scale: 0.8 }}
@@ -85,11 +97,11 @@ export function CatalogActiveFilters({ filters, setFilters, activeFiltersCount }
                 className="cursor-pointer hover:bg-destructive/10 border-muted-foreground/20 text-muted-foreground"
                 onClick={() => setFilters({ ...filters, categories: filters.categories.filter((c) => c !== catId) })}
               >
-                {cat.icon} {cat.name}
+                {resolveCategoryLabel(catId, categories)}
                 <span className="ml-1 opacity-60">×</span>
               </Badge>
             </motion.div>
-          ) : null;
+          );
         })}
         {filters.featured && (
           <motion.div
