@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "80058abada3e0220ee392984b3b9433e945d08b6",
+  "commit": "541c72daa442395238e2094f4681e930fd431bf6",
   "branch": "main",
-  "data_commit": "2026-11-29T06:22:33-03:00",
+  "data_commit": "2026-11-29T07:43:26-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "541c72d",
+    "data": "2026-11-29",
+    "assunto": "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)"
+   },
    {
     "sha": "80058ab",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "8a758a8",
     "data": "2026-11-28",
     "assunto": "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)"
-   },
-   {
-    "sha": "75dc3eb",
-    "data": "2026-11-28",
-    "assunto": "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)"
    }
   ],
-  "arquivos_mudados_7d": 489,
+  "arquivos_mudados_7d": 492,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/kit-builder",
@@ -181,10 +181,6 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 45
-   },
-   {
-    "pasta": "src/components/sicoob",
     "mudancas": 40
    },
    {
@@ -193,6 +189,10 @@
    },
    {
     "pasta": "src/components/common",
+    "mudancas": 37
+   },
+   {
+    "pasta": "src/components/intelligence",
     "mudancas": 37
    }
   ],
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5386,
-  "arquivos_codigo": 3252,
-  "linhas_codigo": 517289,
+  "arquivos_total": 5387,
+  "arquivos_codigo": 3253,
+  "linhas_codigo": 517419,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 646,
   "cron_jobs": 30,
-  "testes": 999,
+  "testes": 1000,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167337
+   "linhas": 167350
   },
   "src/constants": {
    "arquivos": 3,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 181,
-   "linhas": 31416
+   "arquivos": 182,
+   "linhas": 31533
   },
   "tests/contexts": {
    "arquivos": 3,

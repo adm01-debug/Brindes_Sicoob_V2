@@ -6498,7 +6498,7 @@
     "ChatInputBar"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 93,
    "dominio": "components/expert",
    "hooks_locais": [],
    "tabelas": [],

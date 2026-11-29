@@ -3518,7 +3518,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/expert/chat/ChatInputBar.tsx": [
-   "src/components/ui/button.tsx"
+   "src/components/ui/button.tsx",
+   "src/hooks/voice/webSpeechFallback.ts"
   ],
   "src/components/expert/chat/ChatMessageList.tsx": [
    "src/components/expert/ProductLinkRenderer.tsx",

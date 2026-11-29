@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "80058abada3e0220ee392984b3b9433e945d08b6",
+  "sha": "541c72daa442395238e2094f4681e930fd431bf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 09:23 UTC",
-  "files_total": 5389,
-  "code_files": 3945,
-  "code_lines": 584239
+  "generated_at": "2026-11-29 10:44 UTC",
+  "files_total": 5390,
+  "code_files": 3946,
+  "code_lines": 584369
  },
  "version": "1.3.2",
- "facts_hash": "7ea98713e0388cfd",
+ "facts_hash": "a5ded84949495e37",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -363,7 +363,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1531,
-   ".tsx": 1491,
+   ".tsx": 1492,
    ".sql": 711,
    ".mjs": 146,
    ".py": 73,
@@ -63677,7 +63677,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1304,
+  "components_count": 1305,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66497,7 +66497,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167337,
+   "lines": 167350,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68274,8 +68274,8 @@
   },
   {
    "module": "tests",
-   "files": 765,
-   "lines": 101249,
+   "files": 766,
+   "lines": 101366,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -82751,6 +82751,10 @@
    {
     "file": "src/components/errors/EnhancedErrorBoundary.tsx",
     "text": "Preserva tokens auth do supabase para não deslogar; remove apenas chaves de cache de app"
+   },
+   {
+    "file": "src/components/expert/chat/ChatInputBar.tsx",
+    "text": "Permissão negada, rede ou falta de fala chegam com a causa real."
    },
    {
     "file": "src/components/favorites/FavoritesSortBar.tsx",
@@ -124065,6 +124069,22 @@
    {
     "file": "tests/components/expert/ExpertChatDialog.test.tsx",
     "name": "renders open state"
+   },
+   {
+    "file": "tests/components/expert/chatInputBarVoice.test.tsx",
+    "name": "ChatInputBar — microfone do Flow (ADM-56)"
+   },
+   {
+    "file": "tests/components/expert/chatInputBarVoice.test.tsx",
+    "name": "transcrição concluída marca a pergunta como vinda de voz"
+   },
+   {
+    "file": "tests/components/expert/chatInputBarVoice.test.tsx",
+    "name": "permissão negada mostra a causa real, não um erro genérico"
+   },
+   {
+    "file": "tests/components/expert/chatInputBarVoice.test.tsx",
+    "name": "sem suporte no navegador o erro é dito na hora"
    },
    {
     "file": "tests/components/favorites/FavoritesSortBar.chip.test.tsx",
@@ -201009,13 +201029,16 @@
   },
   "src/components/expert/chat/ChatInputBar.tsx": {
    "path": "src/components/expert/chat/ChatInputBar.tsx",
-   "lines": 80,
+   "lines": 93,
    "exports": [
     "function ChatInputBar"
    ],
    "errors": [
     "Não foi possível captar o áudio",
     "Seu navegador não suporta reconhecimento de voz"
+   ],
+   "rule_comments": [
+    "Permissão negada, rede ou falta de fala chegam com a causa real."
    ]
   },
   "src/components/expert/chat/ChatMessageList.tsx": {
@@ -253266,6 +253289,20 @@
     "renders open state"
    ]
   },
+  "tests/components/expert/chatInputBarVoice.test.tsx": {
+   "path": "tests/components/expert/chatInputBarVoice.test.tsx",
+   "lines": 117,
+   "is_test": true,
+   "temporal": [
+    "{ timeout: 2000 },"
+   ],
+   "tests": [
+    "ChatInputBar — microfone do Flow (ADM-56)",
+    "transcrição concluída marca a pergunta como vinda de voz",
+    "permissão negada mostra a causa real, não um erro genérico",
+    "sem suporte no navegador o erro é dito na hora"
+   ]
+  },
   "tests/components/favorites/FavoritesSortBar.chip.test.tsx": {
    "path": "tests/components/favorites/FavoritesSortBar.chip.test.tsx",
    "lines": 39,
@@ -265478,10 +265515,23 @@
   }
  },
  "git": {
-  "sha": "80058abada3e0220ee392984b3b9433e945d08b6",
+  "sha": "541c72daa442395238e2094f4681e930fd431bf6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "541c72d",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/expert/ExpertChatDialog.tsx",
+     "src/components/expert/chat/ChatInputBar.tsx",
+     "src/components/expert/chat/useExpertChat.ts",
+     "tests/components/expert/chatInputBarVoice.test.tsx"
+    ]
+   },
    {
     "sha": "80058ab",
     "date": "2026-11-29",
@@ -265860,15 +265910,6 @@
      "src/pages/admin/telemetry/useOptimizationQueue.ts",
      "tests/admin/optimization-queue-no-fake-done.test.ts"
     ]
-   },
-   {
-    "sha": "ff1a4de",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)",
-    "files": [
-     "docs/audits/AUDITORIA_10_10_2026-11-28.md"
-    ]
    }
   ],
   "hot_files": [
@@ -265878,7 +265919,7 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    4
+    5
    ],
    [
     "src/pages/ClientsPage.tsx",
@@ -265899,6 +265940,22 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "src/components/expert/ExpertChatDialog.tsx",
+    1
+   ],
+   [
+    "src/components/expert/chat/ChatInputBar.tsx",
+    1
+   ],
+   [
+    "src/components/expert/chat/useExpertChat.ts",
+    1
+   ],
+   [
+    "tests/components/expert/chatInputBarVoice.test.tsx",
+    1
    ],
    [
     "src/components/replenishments/ReplenishmentProductGrid.tsx",
@@ -265934,22 +265991,6 @@
    ],
    [
     "src/hooks/useContextualSuggestions.ts",
-    1
-   ],
-   [
-    "src/lib/admin-export-utils.ts",
-    1
-   ],
-   [
-    "src/lib/audit-logger.ts",
-    1
-   ],
-   [
-    "src/lib/navigation/filter-dev-only-items.ts",
-    1
-   ],
-   [
-    "src/lib/print-area-grouping.ts",
     1
    ]
   ]

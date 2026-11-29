@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `80058abada` · branch `main` · 2026-11-29 09:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `541c72daa4` · branch `main` · 2026-11-29 10:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5744,7 +5744,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7727 testes em 805 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7731 testes em 806 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6048,7 +6048,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +505 linhas — lista completa em `context.json` | | |
+| … +506 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6326,6 +6326,7 @@ _nenhum item encontrado_
 | Se o recovery atingir o limite de reloads na janela de 30s, ele | `src/components/errors/EnhancedErrorBoundary.tsx` |
 | Ignora o limite de reloads aqui pois é uma ação manual do usuário. | `src/components/errors/EnhancedErrorBoundary.tsx` |
 | Preserva tokens auth do supabase para não deslogar; remove apenas chaves de cache de app | `src/components/errors/EnhancedErrorBoundary.tsx` |
+| Permissão negada, rede ou falta de fala chegam com a causa real. | `src/components/expert/chat/ChatInputBar.tsx` |
 | * Filtro: mostrar apenas items com queda de preço */ | `src/components/favorites/FavoritesSortBar.tsx` |
 | VERSÃO COMPACTA (apenas swatches inline) | `src/components/filters/ColorGroupFilter.tsx` |
 | Mostra apenas datas que estão no período de campanha (baseado em campaign_start_days) | `src/components/filters/CommemorativeDateFilter.tsx` |
@@ -6536,5 +6537,4 @@ _nenhum item encontrado_
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| … +378 linhas — lista completa em `context.json` | |
+| … +379 linhas — lista completa em `context.json` | |
