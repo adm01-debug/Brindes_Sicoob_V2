@@ -10,6 +10,9 @@ import { TrendingProducts } from "@/components/intelligence/TrendingProducts";
 import { ProductRankingSearch } from "@/components/intelligence/ProductRankingSearch";
 import { CategoryRanking } from "@/components/intelligence/CategoryRanking";
 import { SupplierSales } from "@/components/intelligence/SupplierSales";
+import { SegmentAnalysis } from "@/components/intelligence/SegmentAnalysis";
+import { TopClients } from "@/components/intelligence/TopClients";
+import { OpportunitiesCard } from "@/components/intelligence/OpportunitiesCard";
 import { Brain, Clock } from "lucide-react";
 import { useDebouncedFilters } from "@/hooks/useDebouncedFilters";
 
@@ -114,6 +117,17 @@ export default function CommercialIntelligencePage() {
         {/* 5. Vendas Internas */}
         <div className="animate-fade-in" style={{ animationDelay: "350ms" }}>
           <SalesOverviewChart days={filters.days} productId={filters.productId} />
+        </div>
+
+        {/* 6+7. Segmentação de clientes + Top clientes */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in" style={{ animationDelay: "400ms" }}>
+          <SegmentAnalysis days={filters.days} categoryId={filters.categoryId} supplierId={filters.supplierId} />
+          <TopClients days={filters.days} categoryId={filters.categoryId} supplierId={filters.supplierId} />
+        </div>
+
+        {/* 8. Oportunidades — cotado e não vendido */}
+        <div className="animate-fade-in" style={{ animationDelay: "450ms" }}>
+          <OpportunitiesCard days={filters.days} categoryId={filters.categoryId} supplierId={filters.supplierId} productId={filters.productId} />
         </div>
       </div>
     </>
