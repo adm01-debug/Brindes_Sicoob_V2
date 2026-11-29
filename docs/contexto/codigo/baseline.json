@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5679c399cfe8de7bfb19b3510b820854ff546d96",
+  "commit": "c9055890e607735c5e56cc1e7c170020f487e27a",
   "branch": "main",
-  "data_commit": "2026-11-28T21:48:33-03:00",
+  "data_commit": "2026-11-28T22:13:44-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c905589",
+    "data": "2026-11-28",
+    "assunto": "fix: publica webhook-inbound, send-notification e trends-insights (#509)"
+   },
    {
     "sha": "5679c39",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "fcebed9",
     "data": "2026-11-27",
     "assunto": "feat: inscreve o navegador no Web Push e persiste o endpoint (#486)"
-   },
-   {
-    "sha": "978aef0",
-    "data": "2026-11-27",
-    "assunto": "feat: painel de tentativas de acesso indevido às chaves MCP (#487)"
    }
   ],
-  "arquivos_mudados_7d": 379,
+  "arquivos_mudados_7d": 385,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -206,20 +206,20 @@
     "mudancas": 19
    },
    {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 15
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
    {
-    "arquivo": "RELATORIO_CI.md",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 14
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 14
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -231,6 +231,10 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
    {
@@ -254,15 +258,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 277
+    "commits": 278
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5397,
   "arquivos_codigo": 3267,
-  "linhas_codigo": 520280,
+  "linhas_codigo": 520287,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -584,7 +584,7 @@
   },
   "scripts/ci": {
    "arquivos": 3,
-   "linhas": 280
+   "linhas": 285
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/scripts": {
    "arquivos": 35,
-   "linhas": 3375
+   "linhas": 3377
   },
   "tests/search": {
    "arquivos": 1,

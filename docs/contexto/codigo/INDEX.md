@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5679c399cfe8de7bfb19b3510b820854ff546d96` (2026-11-28T21:48:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c9055890e607735c5e56cc1e7c170020f487e27a` (2026-11-28T22:13:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5397 |
 | arquivos_codigo | 3267 |
-| linhas_codigo | 520280 |
+| linhas_codigo | 520287 |
 | rotas | 150 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -486,27 +486,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37677 nós · 62836 arestas · 2766 comunidades · grafo do commit `5679c399`
-- comunidades maiores: ref_lib (635), ref_integrations (494), ref_components (432), react (402), lucide-react (276), react-router-dom (197), framer-motion (196), date-fns (188), ref_stores (185), ref_node_fs (183), ai-usage.ts (166), getCorsHeaders (155)
+- 37677 nós · 62842 arestas · 2773 comunidades · grafo do commit `c9055890`
+- comunidades maiores: ref_lib (617), ref_components (536), ref_integrations (422), lucide-react (358), sonner (203), react-router-dom (192), ref_contexts (187), ref_node_fs (183), framer-motion (176), ai-usage.ts (166), ref_stores (163), getCorsHeaders (155)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), SectionCard() (src/components/admin/products/ProductFormHelpers.tsx)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (28)
 - package.json (19)
-- PENDENCIAS.md (15)
 - package-lock.json (15)
-- RELATORIO_CI.md (14)
+- PENDENCIAS.md (14)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
+- RELATORIO_CI.md (13)
 - .github/workflows/ci.yml (12)
 - scripts/automation.config.json (12)
-- .github/workflows/deploy-sicoob-functions.yml (9)
+- .github/workflows/deploy-sicoob-functions.yml (10)
+- scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - .github/workflows/codeql.yml (8)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
-- scripts/ci/verify-supabase-functions-published.mjs (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-28 `c905589` fix: publica webhook-inbound, send-notification e trends-insights (#509)
 - 2026-11-28 `5679c39` fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)
 - 2026-11-28 `a93a3eb` fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)
 - 2026-11-28 `4d74836` fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `3abac13` fix: rota e link para as metricas de templates de kit (ADM-16) (#497)
 - 2026-11-28 `2210829` feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)
 - 2026-11-28 `e2e4ce7` fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)
-- 2026-11-28 `169462f` fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

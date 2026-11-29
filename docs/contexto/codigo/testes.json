@@ -7782,7 +7782,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 131,
+   "linhas": 133,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],

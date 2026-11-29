@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: publica webhook-inbound, send-notification e trends-insights (#509)",
    "fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)",
    "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)",
    "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)",
-   "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)",
-   "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)"
+   "docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
