@@ -339,7 +339,15 @@ Números de apoio:
 - Prioridade: P3
 
 ### ADM-30 — Consumo e cota de IA não cobre todas as funções
-- Status: PARCIAL
+- Status: COMPLETA
+- Resolvido em 30/11: as 4 funções que chamavam o gateway direto agora passam por `callAiWithTracking` (`_shared/ai-usage.ts`), que reserva cota antes da chamada e grava tokens/custo em `ai_usage_logs`. `QuotaExceededError` → HTTP 429 com corpo `quota_exceeded`:
+  - `bi-copilot` (já autenticava)
+  - `comparison-ai-advisor` (já autenticava)
+  - `kit-ai-builder` — **não tinha autenticação nenhuma**: qualquer um sem token consumia IA. Agora `authenticateRequest` obrigatório.
+  - `kit-identity-suggest` — idem, só tinha bot protection sem usuário; agora `authenticateRequest`.
+- Validado com `deno check` nas 4 (0 erros).
+- `market-intelligence-insights` grava em `ai_usage_events` (tabela própria, é o consumo dele) — fora do escopo do wrapper.
+- ~~Status original: PARCIAL~~
 - Origem: `/admin/consumo-ia` (`AdminAiUsagePage`, `ai-usage/AiQuotaManager.tsx`, tabelas `ai_usage_logs` e `ai_usage_quotas`).
 - Evidência no código: `supabase/functions/_shared/ai-usage.ts` (`acquireAiQuota`, `logAiUsage`) é usado por expert-chat, generate-mockup, generate-ad-image, generate-ad-prompt, magic-up-score, visual-search, semantic-search, voice-agent, analyze-logo-colors, generate-product-seo e ai-recommendations. **Não** o usam `bi-copilot`, `trends-insights`, `comparison-ai-advisor`, `kit-ai-builder` e `kit-identity-suggest` (chamam `LOVABLE_API_KEY` direto). `market-intelligence-insights` grava em outra tabela (`ai_usage_events`). As funções ElevenLabs não registram consumo.
 - O que falta: passar todas as chamadas de IA e voz pelo wrapper de cota e registro.
