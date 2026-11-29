@@ -534,11 +534,13 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Prioridade: P2
 
 ### ADM-48 — Reposições limitadas a 200 registros e progresso fictício
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: `/reposicao` (`ReplenishmentsPage`).
-- Evidência no código: `src/components/replenishments/ReplenishmentProductGrid.tsx:62` e `RecentReplenishmentsWidget.tsx:79` usam `useReplenishmentsWithDetails({ limit: 200 })`, sem paginação. `ReplenishmentProductGrid.tsx:27-49` usa uma barra de progresso com `Math.random()`.
-- O que falta: paginação ou infinite scroll no servidor; progresso real ou indeterminado.
-- Impacto no negócio: reposições além das 200 primeiras não aparecem.
+- Evidência no código (antes): `ReplenishmentProductGrid.tsx:62` e `RecentReplenishmentsWidget.tsx:79` usavam `useReplenishmentsWithDetails({ limit: 200 })` sem paginação; `ReplenishmentProductGrid.tsx:27-49` (`useLoadingProgress`) sorteava `Math.random() * 12 + 3` a cada 300ms.
+- Resolvido em: `src/hooks/useReplenishments.ts` — `useReplenishmentsWithDetails` agora pagina por offset com `useQueries` (uma query cacheada por página), acumula sem duplicar por `replenishment_id` e expõe `hasMore`, `loadMore`, `loadedCount`. O grid renderiza `ReplenishmentLoadMore` ("Carregar mais reposições" / "Todas as N reposições do período foram carregadas"). `useLoadingProgress` foi removido; a espera agora é barra indeterminada (`animate-shimmer`, reutilizando keyframes já existentes) e spinner na toolbar, sem percentual inventado.
+- Testes: `tests/hooks/useReplenishmentsPagination.test.tsx` (offset 0 → 2, acúmulo sem duplicata, `hasMore=false` em página incompleta, `loadMore` no-op sem dados) e `tests/components/ReplenishmentToolbar.test.tsx` (spinner no lugar do percentual).
+- Nota: `RecentReplenishmentsWidget` segue pedindo só a primeira página — comportamento correto para um widget de "recentes".
+- Impacto no negócio: reposições além das 200 primeiras passam a ser acessíveis, sem barra de progresso enganosa.
 - Esforço: P
 - Prioridade: P3
 
