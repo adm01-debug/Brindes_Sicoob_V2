@@ -26,6 +26,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { IntelligenceBadges } from "@/components/common/IntelligenceBadges";
 import { useProductIntelligenceBadges } from "@/hooks/useProductIntelligenceBadges";
 import { useProductPriceHistory } from "@/hooks/useProductPriceHistory";
+import { ProductSectionNav } from "@/components/products/ProductSectionNav";
 import { PriceHistoryChart } from "@/components/products/PriceHistoryChart";
 import { FloatingCompareBar } from "@/components/compare/FloatingCompareBar";
 import { MobileProductActions } from "@/components/mobile/MobileProductActions";
@@ -332,6 +333,14 @@ function LoadedProductDetail({
           onRetry={onRetryIntelligence}
         />
 
+        <ProductSectionNav
+          tabs={[
+            { id: "sec-historico", label: "Histórico & Tendências" },
+            { id: "sec-preco", label: "Histórico de Preço" },
+            { id: "sec-similares", label: "Similares" },
+          ]}
+        />
+
         <ProductDetailHero
           product={product} id={id || ''} selectedVariation={selectedVariation}
           setSelectedVariation={setSelectedVariation} isFavorite={isFavorite}
@@ -341,18 +350,18 @@ function LoadedProductDetail({
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
 
-        <div className="pt-6 xl:pt-8 border-t border-border/60">
+        <div id="sec-similares" className="pt-6 xl:pt-8 border-t border-border/60">
           <SimilarProducts currentProduct={product} />
         </div>
 
         <ProductRecommendations productId={product.id} candidates={aiCandidates} navigate={navigate} />
 
-        <div className="grid md:grid-cols-2 gap-4 xl:gap-6 pt-6 xl:pt-8 border-t border-border/60">
+        <div id="sec-historico" className="grid md:grid-cols-2 gap-4 xl:gap-6 pt-6 xl:pt-8 border-t border-border/60">
           <StockHistoryChart productId={product.id} productName={product.name} />
           <SalesHistoryChart productId={product.id} productSku={product.sku} productName={product.name} />
         </div>
 
-        <div className="pt-6 xl:pt-8">
+        <div id="sec-preco" className="pt-6 xl:pt-8">
           <PriceHistoryChart data={priceHistory.data ?? []} />
         </div>
 
