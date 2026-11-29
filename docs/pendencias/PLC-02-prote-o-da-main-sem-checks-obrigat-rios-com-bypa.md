@@ -1,7 +1,7 @@
 # PLC-02 — Proteção da `main` sem checks obrigatórios, com bypass de admin e ajustes de repositório pendentes
 
 - Origem: A. CI/CD, GitHub e governança de entrega (Planos de melhorias e correções)
-- Status auditoria: NAO_INICIADA | Prioridade: P0 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P0 | Esforco: P
 - Impacto no negocio: qualquer merge, inclusive de administrador, chega à produção sem passar pelos testes.
 
 ## Estado real conferido
@@ -35,3 +35,4 @@ exigir os checks (`Segurança, contratos e build`, `sicoob-gate`, `e2e`, `Gitlea
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 2026-11-29 via API de protecao de branch: **nao ha bypass**. `enforce_admins=true` (nem administrador mergeia sem os gates), `strict=true` (branch precisa estar atualizada com a `main`), `allow_force_pushes=false`, `allow_deletions=false`, `required_conversation_resolution=true` e 10 contextos obrigatorios. As 3 PRs deste dia (#512, #513, #514) so entraram depois dos checks verdes — nenhuma foi mergeada em estado `BLOCKED`. Nenhuma acao pendente.
