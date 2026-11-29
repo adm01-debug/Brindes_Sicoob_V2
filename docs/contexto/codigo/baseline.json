@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f6483dfcecb43aae6a8658c482c2d621e3084630",
+  "commit": "1b255ee8041220b648d1b641552fb28f08b98ca4",
   "branch": "main",
-  "data_commit": "2026-11-29T01:47:35-03:00",
+  "data_commit": "2026-11-29T02:16:25-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1b255ee",
+    "data": "2026-11-29",
+    "assunto": "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)"
+   },
    {
     "sha": "f6483df",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "2210829",
     "data": "2026-11-28",
     "assunto": "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)"
-   },
-   {
-    "sha": "e2e4ce7",
-    "data": "2026-11-28",
-    "assunto": "fix: publica a tela de trilha de auditoria administrativa (ADM-07) (#496)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -222,15 +222,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 10
    },
    {
     "arquivo": "RELATORIO_CI.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 14
+    "commits": 13
    },
    {
     "autor": "github-actions[bot]",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5386,
-  "arquivos_codigo": 3255,
-  "linhas_codigo": 517694,
+  "arquivos_total": 5385,
+  "arquivos_codigo": 3254,
+  "linhas_codigo": 517615,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
   "modulos": 145,
-  "componentes": 1167,
+  "componentes": 1166,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1123,
-   "linhas": 167345
+   "arquivos": 1122,
+   "linhas": 167266
   },
   "src/constants": {
    "arquivos": 3,
@@ -1440,7 +1440,6 @@
    "src/components/admin/products/sections/ProductSupplierSection.tsx",
    "src/components/auth/PasskeyLogin.tsx",
    "src/components/auth/QuickTestLogin.tsx",
-   "src/components/auth/SocialLoginButtons.tsx",
    "src/components/bi/ExportDossierButton.tsx",
    "src/components/cart/BundleSuggestionCard.tsx",
    "src/components/cart/MiniCart.tsx",

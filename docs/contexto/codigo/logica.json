@@ -641,10 +641,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "components/auth"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 0,
    "orfao": false
   },
@@ -1067,9 +1065,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "components/auth",
     "contexts",
     "hooks/auth",
     "pages"

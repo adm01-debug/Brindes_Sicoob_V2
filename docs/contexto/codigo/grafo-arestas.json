@@ -2466,12 +2466,6 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],
-  "src/components/auth/SocialLoginButtons.tsx": [
-   "src/components/ui/button.tsx",
-   "src/hooks/use-toast.ts",
-   "src/integrations/lovable/index.ts",
-   "src/lib/auth/auth-debug.ts"
-  ],
   "src/components/auth/StepUpAuthDialog.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",

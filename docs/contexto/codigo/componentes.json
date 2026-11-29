@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1167,
- "orfaos": 80,
+ "total": 1166,
+ "orfaos": 79,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -4120,22 +4120,6 @@
     "auth-integrity-check",
     "sicoob-seed"
    ],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/auth/SocialLoginButtons.tsx",
-   "exports": [
-    "SocialLoginButtons"
-   ],
-   "export_default": null,
-   "linhas": 79,
-   "dominio": "components/auth",
-   "hooks_locais": [
-    "useToast"
-   ],
-   "tabelas": [],
-   "edges": [],
    "usado_por": 0,
    "orfao": true
   },
@@ -14819,7 +14803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 628,
+   "usado_por": 627,
    "orfao": false
   },
   {

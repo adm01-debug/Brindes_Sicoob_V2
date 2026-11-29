@@ -726,13 +726,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 7,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 982,
+   "linhas": 903,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 6,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -809,10 +809,8 @@
     "components/ui",
     "contexts",
     "hooks",
-    "integrations/lovable",
     "integrations/supabase",
-    "lib",
-    "lib/auth"
+    "lib"
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
@@ -10108,9 +10106,7 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [
-    "components/auth"
-   ],
+   "importado_por_outros_modulos": [],
    "depende_de_modulos": [
     "integrations/supabase"
    ],
@@ -10983,7 +10979,6 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
-    "components/auth",
     "components/common",
     "components/intelligence",
     "components/orders",

@@ -3905,7 +3905,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 37,
    "usado_por_arquivos": [
     "src/components/admin/security/ActiveIpsList.tsx",
     "src/components/admin/security/BlockIpButton.tsx",
@@ -3917,7 +3917,6 @@
     "src/components/auth/ForgotPasswordForm.tsx",
     "src/components/auth/KnownDevicesManager.tsx",
     "src/components/auth/QuickTestLogin.tsx",
-    "src/components/auth/SocialLoginButtons.tsx",
     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
     "src/components/intelligence/SavedViewsManager.tsx",
     "src/components/intelligence/TrendsInsightsCard.tsx",
@@ -3936,7 +3935,8 @@
     "src/components/ui/toaster.tsx",
     "src/hooks/useCatalogState.ts",
     "src/hooks/usePasswordResetRequests.ts",
-    "src/pages/Auth.tsx"
+    "src/pages/Auth.tsx",
+    "src/pages/PermissionsPage.tsx"
    ],
    "coberto_por_testes": 0
   },

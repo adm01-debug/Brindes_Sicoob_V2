@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f6483dfcecb43aae6a8658c482c2d621e3084630",
+  "sha": "1b255ee8041220b648d1b641552fb28f08b98ca4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 04:48 UTC",
-  "files_total": 5389,
-  "code_files": 3946,
-  "code_lines": 584416
+  "generated_at": "2026-11-29 05:17 UTC",
+  "files_total": 5388,
+  "code_files": 3945,
+  "code_lines": 584337
  },
  "version": "1.3.2",
- "facts_hash": "856917938428bfc3",
+ "facts_hash": "8d7941ae5c84d72d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1535,
-   ".tsx": 1490,
+   ".tsx": 1489,
    ".sql": 709,
    ".mjs": 146,
    ".py": 73,
@@ -63595,7 +63595,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1303,
+  "components_count": 1302,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66414,8 +66414,8 @@
   },
   {
    "module": "src/components",
-   "files": 1123,
-   "lines": 167345,
+   "files": 1122,
+   "lines": 167266,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -96385,11 +96385,6 @@
     "file": "src/components/admin/telemetry/WebVitalsPanel.tsx",
     "name": "NEEDS_IMPROVEMENT",
     "value": "'needs-improvement'"
-   },
-   {
-    "file": "src/components/auth/SocialLoginButtons.tsx",
-    "name": "SOCIAL_LOGIN_LOG_SCOPE",
-    "value": "\"social-login\""
    },
    {
     "file": "src/components/cart/CartCompanyPickerDialog.tsx",
@@ -198208,19 +198203,6 @@
     "invoke("
    ]
   },
-  "src/components/auth/SocialLoginButtons.tsx": {
-   "path": "src/components/auth/SocialLoginButtons.tsx",
-   "lines": 79,
-   "exports": [
-    "const SocialLoginButtons"
-   ],
-   "params": [
-    {
-     "name": "SOCIAL_LOGIN_LOG_SCOPE",
-     "value": "\"social-login\""
-    }
-   ]
-  },
   "src/components/auth/StepUpAuthDialog.tsx": {
    "path": "src/components/auth/StepUpAuthDialog.tsx",
    "lines": 148,
@@ -265561,10 +265543,20 @@
   }
  },
  "git": {
-  "sha": "f6483dfcecb43aae6a8658c482c2d621e3084630",
+  "sha": "1b255ee8041220b648d1b641552fb28f08b98ca4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1b255ee",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "src/components/auth/SocialLoginButtons.tsx"
+    ]
+   },
    {
     "sha": "f6483df",
     "date": "2026-11-29",
@@ -265919,21 +265911,6 @@
     "files": [
      ".github/workflows/codeql.yml"
     ]
-   },
-   {
-    "sha": "5a891ad",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: despachos do worker de aprovações marcados como sem resposta por corrida de relógio (#489)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
-     "supabase/functions/sicoob-approval-reconciliation/index.ts",
-     "supabase/migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql",
-     "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
-     "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
-     "tests/scripts/apply-sicoob-migrations-scanner.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265952,6 +265929,14 @@
    [
     "src/App.tsx",
     2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    1
+   ],
+   [
+    "src/components/auth/SocialLoginButtons.tsx",
+    1
    ],
    [
     "src/components/layout/Header.tsx",
@@ -266007,14 +265992,6 @@
    ],
    [
     "src/components/mockup/ArtFileUpload.tsx",
-    1
-   ],
-   [
-    "supabase/functions/secure-upload/index.ts",
-    1
-   ],
-   [
-    "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
     1
    ]
   ]

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2261,
- "arestas": 9172,
+ "nos": 2260,
+ "arestas": 9168,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 632
+   "importado_por": 631
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -122,7 +122,7 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 38
+   "importado_por": 37
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
@@ -329,7 +329,6 @@
   "src/components/audit/index.ts",
   "src/components/auth/PasskeyLogin.tsx",
   "src/components/auth/QuickTestLogin.tsx",
-  "src/components/auth/SocialLoginButtons.tsx",
   "src/components/bi/ExportDossierButton.tsx",
   "src/components/cart/BundleSuggestionCard.tsx",
   "src/components/cart/MiniCart.tsx",
@@ -416,6 +415,7 @@
   "src/hooks/useQuotes.ts",
   "src/hooks/useRecentProducts.ts",
   "src/hooks/useRecentlyViewed.ts",
+  "src/integrations/lovable/index.ts",
   "src/lib/admin-export-utils.ts",
   "src/lib/audit-logger.ts",
   "src/lib/export-collection-pdf.ts",
@@ -530,9 +530,9 @@
    "importado_por": 11
   },
   {
-   "modulo": "lib/auth",
-   "depende_de": 6,
-   "importado_por": 13
+   "modulo": "services",
+   "depende_de": 8,
+   "importado_por": 11
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"
