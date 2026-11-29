@@ -16929,7 +16929,7 @@
     "ClientsPage"
    ],
    "export_default": "ClientsPage",
-   "linhas": 271,
+   "linhas": 294,
    "dominio": "pages",
    "hooks_locais": [
     "useClientsPortfolioKpis",

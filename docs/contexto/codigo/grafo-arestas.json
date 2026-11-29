@@ -9333,6 +9333,9 @@
    "src/lib/telemetry/bridgeCallMetrics.ts",
    "src/lib/telemetry/requestId.ts"
   ],
+  "src/lib/crm/client-export.ts": [
+   "src/types/crm.ts"
+  ],
   "src/lib/diagnostics.ts": [
    "src/lib/chunk-recovery.ts"
   ],
@@ -9814,8 +9817,10 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useClientsPortfolioKpis.ts",
    "src/hooks/useCrmCompanies.ts",
+   "src/lib/crm/client-export.ts",
    "src/lib/crm/client-sort.ts",
-   "src/types/crm.ts"
+   "src/types/crm.ts",
+   "src/utils/excelExport.ts"
   ],
   "src/pages/CollectionDetailPage.tsx": [
    "src/components/collections/CollectionDetailHeader.tsx",

@@ -11064,9 +11064,9 @@
   },
   {
    "modulo": "lib/crm",
-   "arquivos": 1,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 50,
+   "linhas": 90,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11089,7 +11089,9 @@
    "importado_por_outros_modulos": [
     "pages"
    ],
-   "depende_de_modulos": [],
+   "depende_de_modulos": [
+    "types"
+   ],
    "pacotes_externos": []
   },
   {
@@ -11770,7 +11772,7 @@
    "modulo": "pages",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 19808,
+   "linhas": 19831,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -16319,6 +16321,7 @@
     "hooks/stock",
     "hooks/tecnicas",
     "lib/access",
+    "lib/crm",
     "lib/pdf",
     "lib/personalization",
     "pages",

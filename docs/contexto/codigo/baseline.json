@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a77adff516c27a270a328883d97c1b7558e3f56",
+  "commit": "15d107c200ef5675f29cb978ec54ebd8af4e867c",
   "branch": "main",
-  "data_commit": "2026-11-29T05:38:02-03:00",
+  "data_commit": "2026-11-29T05:53:24-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "15d107c",
+    "data": "2026-11-29",
+    "assunto": "feat: exportacao Excel da lista de clientes (FE-192) (#531)"
+   },
    {
     "sha": "3a77adf",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "c905589",
     "data": "2026-11-28",
     "assunto": "fix: publica webhook-inbound, send-notification e trends-insights (#509)"
-   },
-   {
-    "sha": "5679c39",
-    "data": "2026-11-28",
-    "assunto": "fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 484,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -168,12 +168,12 @@
     "mudancas": 60
    },
    {
-    "pasta": "src/components/kit-builder",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 46
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 45
+    "pasta": "src/components/kit-builder",
+    "mudancas": 46
    },
    {
     "pasta": "src/components/mockup",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -226,15 +226,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5383,
-  "arquivos_codigo": 3249,
-  "linhas_codigo": 516913,
+  "arquivos_total": 5385,
+  "arquivos_codigo": 3251,
+  "linhas_codigo": 517058,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 646,
   "cron_jobs": 30,
-  "testes": 997,
+  "testes": 998,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 976
@@ -807,8 +807,8 @@
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 167,
-   "linhas": 23043
+   "arquivos": 168,
+   "linhas": 23083
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52240
+   "linhas": 52263
   },
   "src/routes": {
    "arquivos": 9,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 86,
-   "linhas": 10038
+   "arquivos": 87,
+   "linhas": 10120
   },
   "tests/load": {
    "arquivos": 1,

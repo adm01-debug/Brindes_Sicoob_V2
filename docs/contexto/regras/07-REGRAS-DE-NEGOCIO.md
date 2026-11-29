@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3a77adff51` · branch `main` · 2026-11-29 08:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15d107c200` · branch `main` · 2026-11-29 08:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1519,6 +1519,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StepUpErrorKind | step_up_required \| step_up_invalid \| dev_role_required | `src/lib/auth/step-up-error.ts` |
 | SalesScope | all \| team \| self | `src/lib/auth/visibility-scope.ts` |
 | BICategorySlug | garrafas \| canetas \| mochilas \| agendas \| eletronicos \| blocos \| vestuario \| kits \| necessaires \| outros | `src/lib/bi/categoryResolver.ts` |
+| CLIENT_EXPORT_COLUMNS | "Nome", "Razão Social", "CNPJ", "Ramo", "Cidade", "UF", "Telefone", "E-mail", "Cadastrado em", | `src/lib/crm/client-export.ts` |
 | ClientSort | name \| created \| volume \| lastOrder | `src/lib/crm/client-sort.ts` |
 | ImportMode | insert \| upsert | `src/lib/external-db/batch-import.ts` |
 | BridgeStatusType | degraded \| unavailable \| recovered | `src/lib/external-db/bridge-status-events.ts` |
@@ -5743,7 +5744,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7718 testes em 803 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7723 testes em 804 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6047,7 +6048,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +503 linhas — lista completa em `context.json` | | |
+| … +504 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
