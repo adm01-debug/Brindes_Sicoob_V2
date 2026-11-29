@@ -56,6 +56,7 @@ const RouteSuspense = ({ children }: { children: ReactNode }) => {
 
 const Index = lazyWithRetry(() => import("./pages/Index"));
 const CustomizableDashboard = lazyWithRetry(() => import("./pages/CustomizableDashboard"));
+const MeuPerfilPage = lazyWithRetry(() => import("./pages/MeuPerfilPage"));
 const OrdersPage = lazyWithRetry(() => import("./pages/OrdersPage").then((module) => ({ default: module.OrdersPage })));
 const OrderDetailPage = lazyWithRetry(() => import("./pages/OrderDetailPage"));
 const ClientsPage = lazyWithRetry(() => import("./pages/ClientsPage"));
@@ -107,8 +108,6 @@ const router = createBrowserRouter([
                         ))}
 
                         {/* Static Redirects */}
-                        <Route path="/configuracoes" element={<Navigate to="/admin/usuarios" replace />} />
-                        <Route path="/perfil" element={<Navigate to="/admin/usuarios" replace />} />
                         <Route path="/403" element={<RouteSuspense><ForbiddenPage /></RouteSuspense>} />
                         <Route path="*" element={<RouteSuspense><NotFound /></RouteSuspense>} />
 
@@ -118,6 +117,8 @@ const router = createBrowserRouter([
                           <Route element={<RouteSuspense><MainLayout /></RouteSuspense>}>
                             <Route path="/" element={<RouteSuspense><Index /></RouteSuspense>} />
                             <Route path="/dashboard" element={<RouteSuspense><CustomizableDashboard /></RouteSuspense>} />
+                            <Route path="/perfil" element={<RouteSuspense><MeuPerfilPage /></RouteSuspense>} />
+                            <Route path="/configuracoes" element={<RouteSuspense><MeuPerfilPage /></RouteSuspense>} />
 
                             {/* Feature Modules */}
                             {productRoutes.map(r => (
