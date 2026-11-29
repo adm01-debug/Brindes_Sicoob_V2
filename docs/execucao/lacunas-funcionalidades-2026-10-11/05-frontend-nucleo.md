@@ -687,7 +687,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-151  Relatórios agendados sem disparo
-- Status: PARCIAL
+- Status: PARCIAL — **o disparo existe e está ativo.** `cron.job` em produção tem `scheduled-reports-worker` (`*/10 * * * *`, `active = t`) e o `job_run_details` registra **12 execuções nas últimas 2 horas**. Os segredos `sicoob_project_url` e `sicoob_internal_function_secret` estão no Vault. O que resta é só a credencial: `RESEND_API_KEY` (`send-scheduled-reports/index.ts:39`) — sem ela a função roda e não envia e-mail. Não é mais falta de cron.
+- ~~Status original: PARCIAL~~
 - Origem: `src/components/reports/ScheduledReportsManager.tsx` (widget "Relatórios Agendados" em `CustomizableDashboard.tsx:60,72`), `src/hooks/useScheduledReports.ts:47`.
 - Evidência no código: a UI grava agendamentos, mas nenhuma migration agenda `process-scheduled-reports`/`send-scheduled-reports` (declaradas em `supabase/config.toml:50-53`). O envio depende de `RESEND_API_KEY` (`supabase/functions/send-scheduled-reports/index.ts:24`).
 - O que falta: cron e credencial do provedor de e-mail.
