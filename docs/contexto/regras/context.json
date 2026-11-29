@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8a758a83cc5a2ed3fd10b971c893c12eeedf678b",
+  "sha": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 02:19 UTC",
-  "files_total": 5403,
-  "code_files": 3960,
-  "code_lines": 587208
+  "generated_at": "2026-11-29 02:49 UTC",
+  "files_total": 5400,
+  "code_files": 3957,
+  "code_lines": 585941
  },
  "version": "1.3.2",
- "facts_hash": "2f9d7b0fbf07ea84",
+ "facts_hash": "73775711f6edc964",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1537,
-   ".tsx": 1503,
+   ".tsx": 1500,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -63561,7 +63561,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1319,
+  "components_count": 1317,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66396,8 +66396,8 @@
   },
   {
    "module": "src/components",
-   "files": 1140,
-   "lines": 170203,
+   "files": 1138,
+   "lines": 169366,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67179,8 +67179,8 @@
   },
   {
    "module": "src/pages",
-   "files": 197,
-   "lines": 52229,
+   "files": 196,
+   "lines": 51800,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68187,7 +68187,7 @@
   {
    "module": "tests",
    "files": 756,
-   "lines": 100938,
+   "lines": 100937,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80528,14 +80528,6 @@
     "msg": "Nome, código e singular são obrigatórios"
    },
    {
-    "file": "src/pages/admin/AdminProductFormPage.tsx",
-    "msg": "Erro ao carregar produto"
-   },
-   {
-    "file": "src/pages/admin/AdminProductFormPage.tsx",
-    "msg": "Produto não encontrado"
-   },
-   {
     "file": "src/pages/admin/AdminRbacRoutesPage.tsx",
     "msg": ";\nimport { useAuth } from "
    },
@@ -82602,6 +82594,10 @@
    {
     "file": "src/components/admin/suppliers-manager/useSuppliersManager.ts",
     "text": "1024 * 1024) return 'Imagem deve ter no máximo 2MB';"
+   },
+   {
+    "file": "src/components/admin/techniques-manager/TechniqueTable.tsx",
+    "text": "* O catálogo de origem é somente leitura: nenhuma gravação sai do app. */"
    },
    {
     "file": "src/components/admin/telemetry/BridgesLiveCard.tsx",
@@ -99462,12 +99458,6 @@
     "field": "step",
     "value": "complete",
     "kind": "compara"
-   },
-   {
-    "file": "src/components/admin/products/ProductFormFullscreen.tsx",
-    "field": "type",
-    "value": "number",
-    "kind": "escreve"
    },
    {
     "file": "src/components/admin/products/SupplierFiscalInfo.tsx",
@@ -166889,7 +166879,6 @@
       "compara:src/components/admin/products/SupplierFiscalInfo.tsx",
       "compara:src/lib/telemetry/bridgeCallMetrics.ts",
       "escreve:src/components/admin/categories/CategoriesManager.tsx",
-      "escreve:src/components/admin/products/ProductFormFullscreen.tsx",
       "escreve:src/hooks/useProductRegistration.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/mcp-server/index.ts",
@@ -192048,7 +192037,7 @@
   },
   "src/components/admin/TechniquesManager.tsx": {
    "path": "src/components/admin/TechniquesManager.tsx",
-   "lines": 48,
+   "lines": 53,
    "exports": [
     "function TechniquesManager"
    ],
@@ -195208,21 +195197,6 @@
     }
    ]
   },
-  "src/components/admin/products/ProductFormFullscreen.tsx": {
-   "path": "src/components/admin/products/ProductFormFullscreen.tsx",
-   "lines": 618,
-   "exports": [
-    "function ProductFormFullscreen"
-   ],
-   "status_values": [
-    {
-     "field": "type",
-     "value": "number",
-     "kind": "escreve"
-    }
-   ],
-   "doc": "ProductFormFullscreen — Stepper horizontal com preview lateral Refatorado: conteúdo das etapas em ProductFormStepContent.tsx"
-  },
   "src/components/admin/products/ProductFormHelpers.tsx": {
    "path": "src/components/admin/products/ProductFormHelpers.tsx",
    "lines": 120,
@@ -195263,14 +195237,6 @@
    "rule_comments": [
     "Expirações dos flags (null = sem limite)"
    ]
-  },
-  "src/components/admin/products/ProductFormStepContent.tsx": {
-   "path": "src/components/admin/products/ProductFormStepContent.tsx",
-   "lines": 179,
-   "exports": [
-    "function ProductFormStepContent"
-   ],
-   "doc": "ProductFormStepContent — Renderiza o conteúdo de cada etapa do formulário"
   },
   "src/components/admin/products/ProductMarketingSection.tsx": {
    "path": "src/components/admin/products/ProductMarketingSection.tsx",
@@ -195505,14 +195471,10 @@
   },
   "src/components/admin/products/useProductsManager.ts": {
    "path": "src/components/admin/products/useProductsManager.ts",
-   "lines": 379,
+   "lines": 332,
    "exports": [
     "interface AdminProduct",
     "function useProductsManager"
-   ],
-   "navigates": [
-    "/admin/cadastros/produto/",
-    "/admin/cadastros/produto/novo"
    ],
    "errors": [
     "Erro ao carregar produtos"
@@ -197562,9 +197524,12 @@
   },
   "src/components/admin/techniques-manager/TechniqueTable.tsx": {
    "path": "src/components/admin/techniques-manager/TechniqueTable.tsx",
-   "lines": 111,
+   "lines": 113,
    "exports": [
     "function TechniqueTable"
+   ],
+   "rule_comments": [
+    "* O catálogo de origem é somente leitura: nenhuma gravação sai do app. */"
    ]
   },
   "src/components/admin/telemetry/AppHealthDashboard.tsx": {
@@ -229668,23 +229633,6 @@
     "1000"
    ]
   },
-  "src/pages/admin/AdminProductFormPage.tsx": {
-   "path": "src/pages/admin/AdminProductFormPage.tsx",
-   "lines": 429,
-   "exports": [
-    "function AdminProductFormPage"
-   ],
-   "navigates": [
-    "/admin/cadastros",
-    "/admin/cadastros/produto/",
-    "/admin/cadastros/produto/novo"
-   ],
-   "errors": [
-    "Erro ao carregar produto",
-    "Produto não encontrado"
-   ],
-   "doc": "AdminProductFormPage — Página full-screen para criar/editar produtos Substitui o Dialog modal por uma experiência imersiva com sidebar de navegação"
-  },
   "src/pages/admin/AdminPromoverUsuarioPage.tsx": {
    "path": "src/pages/admin/AdminPromoverUsuarioPage.tsx",
    "lines": 265,
@@ -260610,7 +260558,7 @@
   },
   "tests/lib/private-storage-persistence.test.ts": {
    "path": "tests/lib/private-storage-persistence.test.ts",
-   "lines": 41,
+   "lines": 40,
    "is_test": true,
    "tests": [
     "contrato de persistência do Storage privado",
@@ -265853,10 +265801,32 @@
   }
  },
  "git": {
-  "sha": "8a758a83cc5a2ed3fd10b971c893c12eeedf678b",
+  "sha": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "bce9105",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)",
+    "files": [
+     "src/components/admin/TechniquesManager.tsx",
+     "src/components/admin/products/ProductFormFullscreen.tsx",
+     "src/components/admin/products/ProductFormStepContent.tsx",
+     "src/components/admin/products/useProductsManager.ts",
+     "src/components/admin/techniques-manager/TechniqueTable.tsx",
+     "src/pages/admin/AdminProductFormPage.tsx",
+     "tests/lib/private-storage-persistence.test.ts"
+    ]
+   },
+   {
+    "sha": "29b1418",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)",
+    "files": []
+   },
    {
     "sha": "8a758a8",
     "date": "2026-11-28",
@@ -266180,31 +266150,6 @@
      "tests/components/McpAccessViolationsPanel.test.tsx",
      "tests/lib/push-subscription.test.ts"
     ]
-   },
-   {
-    "sha": "4d74fa8",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "docs: veredito das tabelas sem referência no front (#485)",
-    "files": [
-     "docs/agentes/cobertura-tabelas.md"
-    ]
-   },
-   {
-    "sha": "d4ee2a4",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "feat: detalhar lançamentos que compõem o saldo de verba do PA (#483)",
-    "files": [
-     "docs/agentes/regras-dominio.md",
-     "scripts/db/.inventory-cache.json",
-     "src/components/sicoob/BudgetAuditCard.tsx",
-     "src/components/sicoob/BudgetEntriesDialog.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-     "tests/unit/budget-entries-dialog.test.ts",
-     "tests/unit/budgets-tab-totais.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266237,8 +266182,32 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "src/components/admin/TechniquesManager.tsx",
+    1
+   ],
+   [
+    "src/components/admin/products/ProductFormFullscreen.tsx",
+    1
+   ],
+   [
+    "src/components/admin/products/ProductFormStepContent.tsx",
+    1
+   ],
+   [
+    "src/components/admin/products/useProductsManager.ts",
+    1
+   ],
+   [
+    "src/components/admin/techniques-manager/TechniqueTable.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/AdminProductFormPage.tsx",
+    1
+   ],
+   [
+    "tests/lib/private-storage-persistence.test.ts",
+    1
    ],
    [
     "docs/pendencias/ADM-34-bi-360-apresenta-n-meros-fict-cios-como-reais.md",
@@ -266262,30 +266231,6 @@
    ],
    [
     "src/hooks/quote/quote-url-prefill.ts",
-    1
-   ],
-   [
-    "src/hooks/quote/useQuoteUrlPrefill.ts",
-    1
-   ],
-   [
-    "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
-    1
-   ],
-   [
-    "tests/hooks/quote/quote-url-prefill-bi.test.ts",
-    1
-   ],
-   [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-13-matriz-rbac-exibida-em-auditoria-rbac-diverge-da.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-17-p-gina-de-exemplos-de-desafio-mfa-dev-sem-rota.md",
     1
    ]
   ]

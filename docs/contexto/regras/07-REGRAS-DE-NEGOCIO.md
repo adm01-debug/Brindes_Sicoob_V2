@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8a758a83cc` · branch `main` · 2026-11-29 02:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bce91051f2` · branch `main` · 2026-11-29 02:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1207,7 +1207,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `new-arrival` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `normal` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `notebook` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/ProductFormFullscreen.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useProductRegistration.ts`<br>… +4 |
+| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useProductRegistration.ts`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>… +3 |
 | `type` | `object` | compara, escreve | `src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/kit-identity-suggest/index.ts`<br>… +5 |
 | `type` | `on-sale` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `opaque` | compara | `public/sw.js` |
@@ -5694,7 +5694,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1043 linhas — lista completa em `context.json` | |
+| … +1041 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6351,6 +6351,7 @@ _nenhum item encontrado_
 | - Somente FULL (chaves com escopo *) | `src/components/admin/security/keys/McpKeysFilters.tsx` |
 | * Improvement: Strictly typed operational logic and improved validation feedback. | `src/components/admin/security/role-migration/RoleMigrationPanel.tsx` |
 | 1024 * 1024) return 'Imagem deve ter no máximo 2MB'; | `src/components/admin/suppliers-manager/useSuppliersManager.ts` |
+| * O catálogo de origem é somente leitura: nenhuma gravação sai do app. */ | `src/components/admin/techniques-manager/TechniqueTable.tsx` |
 | * Sem persistência (memória apenas). Atualiza em tempo real via subscribe. | `src/components/admin/telemetry/BridgesLiveCard.tsx` |
 | ultrapassa o limite configurado, mostra um alerta destacado com | `src/components/admin/telemetry/PlatformFailureAlertBanner.tsx` |
 | - obriga justificativa (mínimo 10 caracteres) | `src/components/admin/users/PromotionDialog.tsx` |
@@ -6590,5 +6591,4 @@ _nenhum item encontrado_
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| IMPORTANTE: USA SOMENTE O BD EXTERNO PROMOBRIND! | `src/hooks/tecnicas/useTecnicasList.ts` |
-| … +379 linhas — lista completa em `context.json` | |
+| … +380 linhas — lista completa em `context.json` | |

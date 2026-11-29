@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8a758a83cc5a2ed3fd10b971c893c12eeedf678b",
+  "commit": "bce91051f2da88e8e5f3128d30c733b0e68d15cf",
   "branch": "main",
-  "data_commit": "2026-11-28T23:17:38-03:00",
+  "data_commit": "2026-11-28T23:48:19-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "bce9105",
+    "data": "2026-11-28",
+    "assunto": "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)"
+   },
+   {
+    "sha": "29b1418",
+    "data": "2026-11-28",
+    "assunto": "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)"
+   },
    {
     "sha": "8a758a8",
     "data": "2026-11-28",
@@ -121,19 +131,9 @@
     "sha": "1fea5d7",
     "data": "2026-11-27",
     "assunto": "fix: status do CRM mostra conexao pendente em vez de tabelas ausentes (#492)"
-   },
-   {
-    "sha": "c89d884",
-    "data": "2026-11-27",
-    "assunto": "fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)"
-   },
-   {
-    "sha": "966da0e",
-    "data": "2026-11-27",
-    "assunto": "feat: expoe a trilha bruta de admin_config_audit na tela de usuarios (#490)"
    }
   ],
-  "arquivos_mudados_7d": 392,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -145,14 +145,14 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 37
-   },
-   {
-    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "mudancas": 38
    },
    {
     "pasta": "src/components/admin",
+    "mudancas": 32
+   },
+   {
+    "pasta": "scripts/db/apply-sicoob-migrations.mjs",
     "mudancas": 27
    },
    {
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -211,10 +211,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
     "mudancas": 13
    },
    {
@@ -222,12 +218,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "RELATORIO_CI.md",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -244,10 +244,6 @@
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/codeql.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -268,6 +264,10 @@
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/codeql.yml",
+    "mudancas": 7
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 280
+    "commits": 282
    },
    {
     "autor": "dependabot[bot]",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5400,
-  "arquivos_codigo": 3270,
-  "linhas_codigo": 520506,
+  "arquivos_total": 5397,
+  "arquivos_codigo": 3267,
+  "linhas_codigo": 519239,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
   "modulos": 146,
-  "componentes": 1181,
+  "componentes": 1178,
   "hooks": 396,
   "edge_functions": 107,
   "tabelas": 295,
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1140,
-   "linhas": 170203
+   "arquivos": 1138,
+   "linhas": 169366
   },
   "src/constants": {
    "arquivos": 3,
@@ -815,8 +815,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 197,
-   "linhas": 52229
+   "arquivos": 196,
+   "linhas": 51800
   },
   "src/routes": {
    "arquivos": 9,
@@ -936,7 +936,7 @@
   },
   "tests/lib": {
    "arquivos": 85,
-   "linhas": 10252
+   "linhas": 10251
   },
   "tests/load": {
    "arquivos": 1,
@@ -1167,7 +1167,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 17,
-  "arquivos_acima_500_linhas": 77
+  "arquivos_acima_500_linhas": 76
  },
  "todos": [
   {
@@ -1426,7 +1426,22 @@
    "src/components/admin/DiscountApprovalQueue.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
+   "src/components/admin/products/CategoryCascadeSelector.tsx",
    "src/components/admin/products/CategorySelect.tsx",
+   "src/components/admin/products/HorizontalStepper.tsx",
+   "src/components/admin/products/ProductPreviewPanel.tsx",
+   "src/components/admin/products/sections/ProductClassificationSection.tsx",
+   "src/components/admin/products/sections/ProductDimensionsSection.tsx",
+   "src/components/admin/products/sections/ProductEngravingSection.tsx",
+   "src/components/admin/products/sections/ProductFiscalSection.tsx",
+   "src/components/admin/products/sections/ProductFlagsSection.tsx",
+   "src/components/admin/products/sections/ProductInfoSection.tsx",
+   "src/components/admin/products/sections/ProductMarketingTextsSection.tsx",
+   "src/components/admin/products/sections/ProductMediaSection.tsx",
+   "src/components/admin/products/sections/ProductPackagingSection.tsx",
+   "src/components/admin/products/sections/ProductPriceSection.tsx",
+   "src/components/admin/products/sections/ProductSeoSection.tsx",
+   "src/components/admin/products/sections/ProductSupplierSection.tsx",
    "src/components/admin/SellerDiscountLimitsPanel.tsx",
    "src/components/auth/PasskeyLogin.tsx",
    "src/components/auth/QuickTestLogin.tsx",

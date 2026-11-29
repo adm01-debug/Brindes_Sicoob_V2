@@ -581,10 +581,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/admin/products/ProductFormFullscreen.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -602,10 +600,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/admin/products/ProductFormFullscreen.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -684,17 +680,15 @@
    "hooks_exportados": [
     "useProductsManager"
    ],
-   "linhas": 379,
+   "linhas": 332,
    "dominio": "components/admin",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
-    "useAuditLog",
     "useCallback",
     "useEffect",
     "useMemo",
-    "useNavigate",
     "useRef",
     "useState"
    ],
@@ -2100,13 +2094,11 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/admin/products/useProductsManager.ts",
     "src/components/audit/AuditHistory.tsx",
     "src/hooks/index.ts",
-    "src/hooks/useProductRegistration.ts",
-    "src/pages/admin/AdminProductFormPage.tsx"
+    "src/hooks/useProductRegistration.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -7385,10 +7377,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/components/admin/products/ProductFormFullscreen.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

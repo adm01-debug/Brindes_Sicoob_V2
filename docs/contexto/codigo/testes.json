@@ -6444,7 +6444,7 @@
   {
    "arquivo": "tests/lib/private-storage-persistence.test.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 40,
    "testa": [],
    "casos": 4
   },

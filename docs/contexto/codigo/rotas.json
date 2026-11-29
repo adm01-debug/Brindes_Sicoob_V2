@@ -6,7 +6,7 @@
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 88,
-  "lazy": 79
+  "lazy": 73
  },
  "urls": [
   {
@@ -748,15 +748,11 @@
    "arquivo": "src/pages/admin/AdminCadastrosPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
-    "useAuditLog",
-    "useAuth",
-    "useAuthAAL",
     "useCallback",
     "useCatalogMarketingOptions",
     "useCatalogMarketingProductFilter",
     "useCategoriasTecnicas",
     "useCategoryProductIds",
-    "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useCustomizationPricing",
@@ -766,7 +762,6 @@
     "useInvalidateTecnicas",
     "useMemo",
     "useMutation",
-    "useNavigate",
     "useNomesTecnicasPreco",
     "usePersonalizationManager",
     "usePrecoCalculation",
@@ -796,14 +791,9 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas",
-    "useUserProfile",
-    "useUserRoles"
+    "useTecnicasUnificadas"
    ],
    "hooks_locais": [
-    "useAuditLog",
-    "useAuth",
-    "useAuthAAL",
     "useCatalogMarketingOptions",
     "useCatalogMarketingProductFilter",
     "useCategoriasTecnicas",
@@ -832,43 +822,33 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas",
-    "useUserProfile",
-    "useUserRoles"
+    "useTecnicasUnificadas"
    ],
    "tabelas": [
-    "audit_log",
     "catalog_marketing_term_usage",
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "product_components",
     "product_group_members",
-    "product_groups",
-    "profiles",
-    "user_roles"
+    "product_groups"
    ],
    "rpcs": [
-    "copy_group_personalization_to_product",
-    "get_sicoob_access_state"
+    "copy_group_personalization_to_product"
    ],
    "edges": [
     "cnpj-lookup",
-    "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt",
     "secure-upload",
     "system-healthcheck"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
-    "admin",
     "alert",
     "dialog",
-    "img",
-    "manager"
+    "img"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -12820,7 +12800,6 @@
   "AdminTemasPage": "src/pages/admin/AdminTemasPage.tsx",
   "AppHealthDashboard": "src/components/admin/telemetry/AppHealthDashboard.tsx",
   "AppLogsTable": "src/components/admin/telemetry/AppLogsTable.tsx",
-  "AuditHistory": "src/components/audit/AuditHistory.tsx",
   "AuthenticatedShell": "src/components/layout/AuthenticatedShell.tsx",
   "BreakerStatusCard": "src/components/admin/telemetry/BreakerStatusCard.tsx",
   "BridgeAlertsCard": "src/components/admin/telemetry/BridgeAlertsCard.tsx",
@@ -12871,11 +12850,6 @@
   "PersistentBreadcrumbs": "src/components/common/PersistentBreadcrumbs.tsx",
   "PlatformFailureAlertBanner": "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx",
   "PlatformFailureCards": "src/components/admin/telemetry/PlatformFailureCards.tsx",
-  "ProductClassificationSection": "src/components/admin/products/sections/ProductClassificationSection.tsx",
-  "ProductEngravingSection": "src/components/admin/products/sections/ProductEngravingSection.tsx",
-  "ProductFormFullscreen": "src/components/admin/products/ProductFormFullscreen.tsx",
-  "ProductKitComponentsSection": "src/components/admin/products/kit-components/ProductKitComponentsSection.tsx",
-  "ProductMediaSection": "src/components/admin/products/sections/ProductMediaSection.tsx",
   "ProductsListingLatencyAlert": "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
   "ProductsManager": "src/components/admin/ProductsManager.tsx",
   "QuickQuoteFAB": "src/components/quote/QuickQuoteFAB.tsx",

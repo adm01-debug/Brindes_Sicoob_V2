@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2280,
- "arestas": 9289,
+ "nos": 2277,
+ "arestas": 9244,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 643
+   "importado_por": 640
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 564
+   "importado_por": 563
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 403
+   "importado_por": 401
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
-   "importado_por": 185
+   "importado_por": 184
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
@@ -38,11 +38,11 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 156
+   "importado_por": 155
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 154
+   "importado_por": 153
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
-   "importado_por": 118
+   "importado_por": 117
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -77,11 +77,11 @@
    "importado_por": 82
   },
   {
-   "arquivo": "src/lib/external-db/index.ts",
-   "importado_por": 70
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 69
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/lib/external-db/index.ts",
    "importado_por": 69
   },
   {
@@ -90,11 +90,11 @@
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
-   "importado_por": 56
+   "importado_por": 55
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 54
+   "importado_por": 53
   },
   {
    "arquivo": "src/lib/kit-builder/index.ts",
@@ -319,8 +319,25 @@
   "src/components/admin/SellerDiscountLimitsPanel.tsx",
   "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
+  "src/components/admin/products/CategoryCascadeSelector.tsx",
   "src/components/admin/products/CategorySelect.tsx",
+  "src/components/admin/products/HorizontalStepper.tsx",
+  "src/components/admin/products/ProductPreviewPanel.tsx",
+  "src/components/admin/products/hooks/useProductFormDraft.ts",
+  "src/components/admin/products/hooks/useSkuValidation.ts",
   "src/components/admin/products/kit-components/index.ts",
+  "src/components/admin/products/sections/ProductClassificationSection.tsx",
+  "src/components/admin/products/sections/ProductDimensionsSection.tsx",
+  "src/components/admin/products/sections/ProductEngravingSection.tsx",
+  "src/components/admin/products/sections/ProductFiscalSection.tsx",
+  "src/components/admin/products/sections/ProductFlagsSection.tsx",
+  "src/components/admin/products/sections/ProductInfoSection.tsx",
+  "src/components/admin/products/sections/ProductMarketingTextsSection.tsx",
+  "src/components/admin/products/sections/ProductMediaSection.tsx",
+  "src/components/admin/products/sections/ProductPackagingSection.tsx",
+  "src/components/admin/products/sections/ProductPriceSection.tsx",
+  "src/components/admin/products/sections/ProductSeoSection.tsx",
+  "src/components/admin/products/sections/ProductSupplierSection.tsx",
   "src/components/audit/index.ts",
   "src/components/auth/PasskeyLogin.tsx",
   "src/components/auth/QuickTestLogin.tsx",
@@ -409,6 +426,7 @@
   "src/hooks/useComparison.ts",
   "src/hooks/useFavorites.ts",
   "src/hooks/useInfiniteScroll.ts",
+  "src/hooks/useProductSeoAI.ts",
   "src/hooks/useProdutoPersonalizacao.ts",
   "src/hooks/useProdutoRamoAtividade.ts",
   "src/hooks/useQuotes.ts",
@@ -426,6 +444,7 @@
   "src/lib/system/dev-infra-messages.ts",
   "src/services/encryption.ts",
   "src/utils/formatters.ts",
+  "src/utils/productPdfExport.ts",
   "src/utils/quote-data-mapper.ts",
   "src/utils/quotePdfUtils.ts",
   "supabase/functions/process-scheduled-reports/report-scope.ts"
@@ -488,7 +507,7 @@
   },
   {
    "modulo": "pages/admin",
-   "depende_de": 25,
+   "depende_de": 23,
    "importado_por": 3
   },
   {

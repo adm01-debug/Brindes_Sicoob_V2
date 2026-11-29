@@ -2164,7 +2164,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 68,
+   "usado_por": 67,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2182,7 +2182,6 @@
     "hooks/tecnicas",
     "lib/personalization",
     "pages",
-    "pages/admin",
     "pages/advanced-price-search",
     "utils"
    ],
@@ -3020,9 +3019,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 17,
    "usado_por_modulos": [
-    "components/admin",
     "components/catalog",
     "components/layout",
     "components/quote",
@@ -4184,7 +4182,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 24,
+   "usado_por": 23,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -4194,7 +4192,6 @@
     "hooks/mockup",
     "lib",
     "lib/external-db",
-    "pages/admin",
     "services"
    ],
    "coberto_por_testes": 1,
@@ -5594,7 +5591,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 562,
+   "usado_por": 561,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -7622,12 +7619,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages/admin"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 0,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/utils/proposalPdfReactGenerator.ts",
