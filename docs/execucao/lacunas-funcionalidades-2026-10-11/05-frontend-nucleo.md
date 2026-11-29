@@ -843,7 +843,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-192  Exportação Excel da lista de clientes (guia de integração não executado)
-- Status: NAO_INICIADA
+- Status: COMPLETA — botão "Exportar Excel" em `ClientsPage.tsx` usa `exportToExcel` (o mesmo caminho de `QuotesListPage`) com `buildClientExportRows`/`CLIENT_EXPORT_COLUMNS` (`src/lib/crm/client-export.ts`). Exporta a lista **filtrada** que está na tela, 9 colunas. Teste: `tests/lib/client-export.test.ts` (4 casos).
+- ~~Status original: NAO_INICIADA~~
 - Origem: `docs/EXCEL_INTEGRATION_GUIDE.md:3-8` (diz que `src/components/export/ExportExcelButton.tsx` já foi criado) e `:70-98` ("3. ClientList").
 - Evidência no código: `src/components/export/` não existe. `ClientsPage.tsx` não exporta nada. `src/utils/excelExport.ts:135` (`exportMultipleSheets`) não tem uso. Orçamentos e pedidos exportam por outro caminho.
 - O que falta: exportar clientes e atualizar o guia.
