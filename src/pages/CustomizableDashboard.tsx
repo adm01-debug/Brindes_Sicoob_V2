@@ -23,6 +23,7 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from '@/components/seo/PageSEO';
+import { SmartAlertsWidget } from '@/components/dashboard/SmartAlertsWidget';
 import { UpcomingDatesWidget } from '@/components/dashboard/UpcomingDatesWidget';
 import { QuickActionsPanel } from '@/components/dashboard/QuickActionsPanel';
 import { RecentKitsWidget } from '@/components/dashboard/RecentKitsWidget';
@@ -49,6 +50,7 @@ interface WidgetConfig {
 const DEFAULT_WIDGETS: WidgetConfig[] = [
   { id: 'quick-actions', title: 'Ações Rápidas', visible: true, order: 0 },
   { id: 'upcoming-dates', title: 'Datas Comemorativas', visible: true, order: 1 },
+  { id: 'smart-alerts', title: 'Alertas Inteligentes', visible: true, order: 1.5 },
   { id: 'recent-kits', title: 'Kits Recentes', visible: true, order: 2 },
   { id: 'my-quotes', title: 'Minhas Propostas Recentes', visible: true, order: 3 },
   { id: 'my-orders', title: 'Meus Pedidos em Andamento', visible: true, order: 4 },
@@ -64,6 +66,7 @@ const LAYOUT_KEY = 'dashboard_layout';
 const STATIC_WIDGET_RENDERERS: Record<string, () => ReactNode> = {
   'quick-actions': () => <QuickActionsPanel />,
   'upcoming-dates': () => <UpcomingDatesWidget variant="compact" daysAhead={60} maxItems={6} />,
+  'smart-alerts': () => <SmartAlertsWidget />,
   'recent-kits': () => <RecentKitsWidget />,
   'my-quotes': () => <MyRecentQuotesWidget />,
   'my-orders': () => <MyPendingOrdersWidget />,
