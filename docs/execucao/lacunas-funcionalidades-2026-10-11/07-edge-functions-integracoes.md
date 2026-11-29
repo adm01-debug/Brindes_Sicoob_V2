@@ -268,7 +268,12 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-07  Funções que leem `products` local (inexistente) e `price_history` não alimentado
-- Status: PARCIAL
+- Status: PARCIAL — corrigido o que dava para corrigir sem DDL.
+- Em 30/11, medido em produção: `select count(*) from price_history` → **0 linhas**. Nada alimentava a série, então "avise-me quando baixar de preço" e o comparador mostravam tela vazia para todo produto.
+- Feito: novo `supabase/functions/_shared/catalog-client.ts` (`getReadOnlyCatalogClient`, credencial DB-first + `createReadOnlyCatalogFetch`, supabase-js 2.49.4 igual ao bridge) e `precoDoCatalogo` (`sale_price` é o campo canônico; `price` fica como legado). `favorites-watcher`, `collections-watcher` e `comparison-price-watcher` leem preço dele em vez da tabela `products` inexistente; `visual-search` usa o mesmo cliente no plano B. `comparison-price-watcher` agora **grava** um ponto por produto/dia em `price_history` — é o que faz a série ter dado real.
+- Falta: nenhuma DDL. Confirmar após o 1º ciclo do cron diário que `price_history` cresce.
+- `_shared/external-read-only.ts`: corrigida a tipagem de `init.method` (erro herdado que impedia `deno check` de passar no próprio `external-db-bridge`).
+- ~~Status original: PARCIAL~~
 - Origem: `collections-watcher/index.ts:3-4`, `favorites-watcher/index.ts:3-4`, `comparison-price-watcher/index.ts:3-7` (alertas de queda de preço); `docs/execucao/evidencias/products_companies_fix_20260917.md` (front migrado para o catálogo externo).
 - Evidência no código: `.from("products")` com cliente local em `collections-watcher/index.ts:73`, `favorites-watcher/index.ts:66`, `visual-search/index.ts:181-186` (fallback); o tipo gerado do banco canônico não tem tabela `products` (`src/integrations/supabase/types.ts`, só `price_history` na linha 6634); nenhuma rotina grava `price_history` a partir do catálogo externo (`product-webhook` está 410).
 - O que falta: ler preços do catálogo externo via `createReadOnlyCatalogFetch`; definir processo que alimente `price_history`; só então agendar (EDG-41).
