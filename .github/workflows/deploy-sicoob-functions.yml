@@ -61,7 +61,9 @@ jobs:
             process-batch-export \
             send-scheduled-reports \
             connections-health-check \
-            webhook-inbound
+            webhook-inbound \
+            send-notification \
+            trends-insights
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
           done
