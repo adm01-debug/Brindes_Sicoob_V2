@@ -849,7 +849,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-193  Utilitários de infraestrutura planejados sem uso
-- Status: ORFA
+- Status: COMPLETA — removidos 9 arquivos com 0 importadores (`admin-export-utils`, `audit-logger`, `storage-resilience`, `print-area-grouping`, `quotePdfUtils`, `quote-data-mapper`, `formatters`, `filter-dev-only-items`, `dev-infra-messages`) e os 2 testes que só os exercitavam. Suíte: 682 arquivos / 7.384 testes verdes. **Mantidos** por terem consumidor: `resilience.ts` (`bitrixCircuitBreaker` em `QuoteBitrixSync.ts:10`) e `templateExport.ts` (3 telas de templates).
+- ~~Status original: ORFA~~
 - Origem e evidência (0 importadores ou exports sem uso):
   - `src/lib/admin-export-utils.ts` (`exportToExcel`/`importFromExcel` genéricos)
   - `src/lib/audit-logger.ts` (`logAdminAction`)
