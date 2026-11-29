@@ -1,0 +1,115 @@
+/**
+ * ADM-27: despachante das notificações adiadas.
+ *
+ * Chamado pelo pg_cron (`notification-queue-dispatch`). Antes, o Não Perturbe
+ * gravava em `scheduled_notifications` e o resumo em `notification_digests`,
+ * e nada nunca lia essas tabelas — a notificação se perdia.
+ */
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { processarFila, type Agendada, type Digest, type RunnerDeps } from "./queue-runner.ts";
+import type { NotificationPreferences } from "./notification-channels.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
+
+  const denied = await requireInternalService(req);
+  if (denied) return denied;
+
+  const supabase = createClient(
+    Deno.env.get("SUPABASE_URL") ?? "",
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+  );
+  const agora = new Date().toISOString();
+
+  const deps: RunnerDeps = {
+    resendKey: Deno.env.get("RESEND_API_KEY"),
+    buscarVencidas: async (limite) => {
+      const { data, error } = await supabase
+        .from("scheduled_notifications")
+        .select("id, user_id, payload")
+        .eq("status", "scheduled")
+        .lte("scheduled_for", agora)
+        .order("scheduled_for", { ascending: true })
+        .limit(limite);
+      if (error) throw error;
+      return (data ?? []) as Agendada[];
+    },
+    buscarDigests: async (limite) => {
+      const { data, error } = await supabase
+        .from("notification_digests")
+        .select("id, user_id, subject, content_data")
+        .eq("status", "pending")
+        .lte("scheduled_for", agora)
+        .order("scheduled_for", { ascending: true })
+        .limit(limite);
+      if (error) throw error;
+      return (data ?? []) as Digest[];
+    },
+    buscarPreferencias: async (userId) => {
+      const { data } = await supabase
+        .from("notification_preferences")
+        .select("email_enabled, push_enabled, whatsapp_enabled, dnd_enabled, dnd_start, dnd_end, digest_enabled, digest_frequency")
+        .eq("user_id", userId)
+        .maybeSingle();
+      return (data ?? null) as NotificationPreferences | null;
+    },
+    buscarEmail: async (userId) => {
+      const { data } = await supabase.auth.admin.getUserById(userId);
+      return data?.user?.email ?? undefined;
+    },
+    inserirNoApp: async (userId, notificacao) => {
+      await supabase.from("workspace_notifications").insert({
+        user_id: userId,
+        title: notificacao.title,
+        message: notificacao.message,
+        type: "info",
+        category: "system",
+        action_url: notificacao.action_url ?? null,
+        is_read: false,
+      });
+    },
+    marcarAgendada: async (id, status, erro) => {
+      await supabase
+        .from("scheduled_notifications")
+        .update({ status, last_attempt: new Date().toISOString(), error_message: erro ?? null })
+        .eq("id", id);
+    },
+    marcarDigest: async (id, status, erro) => {
+      await supabase
+        .from("notification_digests")
+        .update({ status, sent_at: status === "sent" ? new Date().toISOString() : null, error_log: erro ?? null })
+        .eq("id", id);
+    },
+    logar: async (entrada) => {
+      await supabase.from("notification_logs").insert({
+        user_id: entrada.user_id,
+        channel: entrada.channel,
+        status: entrada.status,
+        error_code: entrada.motivo ?? null,
+        provider_response: { contexto: entrada.contexto },
+      });
+    },
+  };
+
+  try {
+    const resultado = await processarFila(deps);
+    return json({ success: true, ...resultado });
+  } catch (erro) {
+    const mensagem = erro instanceof Error ? erro.message : "erro desconhecido";
+    return json({ error: mensagem }, 500);
+  }
+});
