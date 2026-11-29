@@ -441,7 +441,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-085  "Editar" item no resumo do construtor sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — `onClick` chama `setActiveItemIndex(index)`, abrindo o item no painel de edicao.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/quotes/QuoteBuilderSummaryColumn.tsx:163`.
 - Evidência no código: `<Button … aria-label="Editar">` sem `onClick` (o botão "Excluir" ao lado funciona).
 - O que falta: abrir o item para edição (quantidade, cor, personalização).
@@ -480,7 +481,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-091  Filtro de pedidos: botão "Aplicar" sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — popover controlado; "Aplicar" confirma e fecha (`OrderFilters.tsx`), coberto por `tests/components/orders/order-filters-apply.test.tsx`.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/orders/OrderFilters.tsx:194`.
 - Evidência no código: `<Button className="flex-1">Aplicar</Button>` sem `onClick` (os filtros já aplicam ao mudar e o popover não fecha).
 - O que falta: fechar o popover ou aplicar em lote.
