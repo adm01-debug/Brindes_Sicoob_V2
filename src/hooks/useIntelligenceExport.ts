@@ -14,6 +14,7 @@ import {
   useSegmentAnalysis,
   useTopClients,
   useOpportunities,
+  type CategoryRankingItem,
 } from '@/hooks/useCommercialIntelligence';
 
 interface ExportFiltros {
@@ -51,7 +52,9 @@ export function useIntelligenceExport(filtros: ExportFiltros) {
   }, [kpis, days]);
 
   const exportarCategorias = useCallback(() => {
-    const itens = categorias ?? [];
+    // useCategoryRanking devolve `{ items, marketAvailable, marketError }`; sem sessão o
+    // hook expõe `never[]`, por isso o formato é estreitado aqui.
+    const itens: CategoryRankingItem[] = Array.isArray(categorias) ? categorias : categorias?.items ?? [];
     if (!itens.length) return false;
     exportTrendsCsv(
       'inteligencia_comercial_categorias',
