@@ -7910,12 +7910,18 @@
     "useReplenishmentStats",
     "useReplenishmentsWithDetails"
    ],
-   "linhas": 351,
+   "linhas": 425,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
-   "hooks_internos": [],
+   "hooks_internos": [
+    "useCallback",
+    "useMemo",
+    "usePaginatedReplenishmentPages",
+    "useQueries",
+    "useState"
+   ],
    "canais_realtime": [],
    "usado_por": 7,
    "usado_por_arquivos": [
@@ -7927,7 +7933,7 @@
     "src/components/replenishments/VirtualizedReplenishmentList.tsx",
     "src/hooks/useReplenishmentsSelectionMode.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useReplenishmentsSelectionMode.ts",

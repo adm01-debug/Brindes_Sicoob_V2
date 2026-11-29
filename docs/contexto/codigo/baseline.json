@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15d107c200ef5675f29cb978ec54ebd8af4e867c",
+  "commit": "80058abada3e0220ee392984b3b9433e945d08b6",
   "branch": "main",
-  "data_commit": "2026-11-29T05:53:24-03:00",
+  "data_commit": "2026-11-29T06:22:33-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "80058ab",
+    "data": "2026-11-29",
+    "assunto": "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)"
+   },
    {
     "sha": "15d107c",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "75dc3eb",
     "data": "2026-11-28",
     "assunto": "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)"
-   },
-   {
-    "sha": "c905589",
-    "data": "2026-11-28",
-    "assunto": "fix: publica webhook-inbound, send-notification e trends-insights (#509)"
    }
   ],
-  "arquivos_mudados_7d": 484,
+  "arquivos_mudados_7d": 489,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/components/kit-builder",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5385,
-  "arquivos_codigo": 3251,
-  "linhas_codigo": 517058,
+  "arquivos_total": 5386,
+  "arquivos_codigo": 3252,
+  "linhas_codigo": 517289,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 646,
   "cron_jobs": 30,
-  "testes": 998,
+  "testes": 999,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167309
+   "linhas": 167337
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 313,
-   "linhas": 48596
+   "linhas": 48670
   },
   "src/integrations": {
    "arquivos": 3,
@@ -888,7 +888,7 @@
   },
   "tests/components": {
    "arquivos": 181,
-   "linhas": 31418
+   "linhas": 31416
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 167,
-   "linhas": 19028
+   "arquivos": 168,
+   "linhas": 19159
   },
   "tests/integration": {
    "arquivos": 4,

@@ -13218,7 +13218,7 @@
     "ReplenishmentProductGrid"
    ],
    "export_default": null,
-   "linhas": 274,
+   "linhas": 303,
    "dominio": "components/replenishments",
    "hooks_locais": [
     "useComparisonStore",
@@ -13253,7 +13253,7 @@
     "ReplenishmentToolbar"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 121,
    "dominio": "components/replenishments",
    "hooks_locais": [],
    "tabelas": [],

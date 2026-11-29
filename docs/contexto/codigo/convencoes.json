@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (740)",
+   "tests/ (741)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)",
    "feat: exportacao Excel da lista de clientes (FE-192) (#531)",
    "fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)",
    "feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)",
-   "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)",
-   "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)"
+   "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

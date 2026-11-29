@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "15d107c200ef5675f29cb978ec54ebd8af4e867c",
+  "sha": "80058abada3e0220ee392984b3b9433e945d08b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 08:53 UTC",
-  "files_total": 5388,
-  "code_files": 3944,
-  "code_lines": 584008
+  "generated_at": "2026-11-29 09:23 UTC",
+  "files_total": 5389,
+  "code_files": 3945,
+  "code_lines": 584239
  },
  "version": "1.3.2",
- "facts_hash": "da28a78c15131b0a",
+ "facts_hash": "7ea98713e0388cfd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -363,7 +363,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1531,
-   ".tsx": 1490,
+   ".tsx": 1491,
    ".sql": 711,
    ".mjs": 146,
    ".py": 73,
@@ -66497,7 +66497,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167309,
+   "lines": 167337,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66832,7 +66832,7 @@
   {
    "module": "src/hooks",
    "files": 313,
-   "lines": 48596,
+   "lines": 48670,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68274,8 +68274,8 @@
   },
   {
    "module": "tests",
-   "files": 764,
-   "lines": 101120,
+   "files": 765,
+   "lines": 101249,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -97428,6 +97428,11 @@
     "value": "86"
    },
    {
+    "file": "src/hooks/useReplenishments.ts",
+    "name": "REPLENISHMENT_PAGE_SIZE",
+    "value": "200"
+   },
+   {
     "file": "src/hooks/useRetestCooldownSetting.ts",
     "name": "DEFAULT_MS",
     "value": "3000"
@@ -122055,7 +122060,7 @@
    },
    {
     "file": "tests/components/ReplenishmentToolbar.test.tsx",
-    "name": "shows progress bar when loading with progress"
+    "name": "shows an indeterminate spinner while loading instead of a fake percentage"
    },
    {
     "file": "tests/components/ReplenishmentToolbar.test.tsx",
@@ -134056,6 +134061,22 @@
    {
     "file": "tests/hooks/useReplenishments.test.ts",
     "name": "does not highlight after 5 days"
+   },
+   {
+    "file": "tests/hooks/useReplenishmentsPagination.test.tsx",
+    "name": "useReplenishmentsWithDetails — paginação"
+   },
+   {
+    "file": "tests/hooks/useReplenishmentsPagination.test.tsx",
+    "name": "carrega mais uma página com offset e acumula sem duplicar"
+   },
+   {
+    "file": "tests/hooks/useReplenishmentsPagination.test.tsx",
+    "name": "sinaliza hasMore=false quando a página vem incompleta"
+   },
+   {
+    "file": "tests/hooks/useReplenishmentsPagination.test.tsx",
+    "name": "não busca página nova quando não há mais dados"
    },
    {
     "file": "tests/hooks/useReplenishmentsSelectionMode.test.ts",
@@ -208369,7 +208390,7 @@
   },
   "src/components/replenishments/ReplenishmentProductGrid.tsx": {
    "path": "src/components/replenishments/ReplenishmentProductGrid.tsx",
-   "lines": 274,
+   "lines": 303,
    "exports": [
     "function ReplenishmentProductGrid"
    ],
@@ -208392,7 +208413,7 @@
   },
   "src/components/replenishments/ReplenishmentToolbar.tsx": {
    "path": "src/components/replenishments/ReplenishmentToolbar.tsx",
-   "lines": 122,
+   "lines": 121,
    "exports": [
     "function ReplenishmentToolbar"
    ],
@@ -217352,7 +217373,7 @@
   },
   "src/hooks/useReplenishments.ts": {
    "path": "src/hooks/useReplenishments.ts",
-   "lines": 351,
+   "lines": 425,
    "exports": [
     "type ReplenishmentStatus",
     "type StockStatus",
@@ -217381,6 +217402,10 @@
     {
      "name": "MIN_REPLENISHMENT_DELTA_MS",
      "value": "86"
+    },
+    {
+     "name": "REPLENISHMENT_PAGE_SIZE",
+     "value": "200"
     }
    ],
    "hooks": [
@@ -252146,14 +252171,14 @@
   },
   "tests/components/ReplenishmentToolbar.test.tsx": {
    "path": "tests/components/ReplenishmentToolbar.test.tsx",
-   "lines": 182,
+   "lines": 180,
    "is_test": true,
    "tests": [
     "ReplenishmentToolbar",
     "renders title and count badge",
     "shows loading state when isLoading with zero total",
     "shows filtered/total when hasActiveFilters",
-    "shows progress bar when loading with progress",
+    "shows an indeterminate spinner while loading instead of a fake percentage",
     "toggles selection mode on button click",
     "shows ",
     "calls onSearchChange when typing in search",
@@ -258183,6 +258208,18 @@
     "is_highlighted flag",
     "highlights when restocked within 5 days",
     "does not highlight after 5 days"
+   ]
+  },
+  "tests/hooks/useReplenishmentsPagination.test.tsx": {
+   "path": "tests/hooks/useReplenishmentsPagination.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "doc": "ADM-48: a lista de reposições precisava de \"carregar mais\" — antes o componente pedia um teto fixo de 200 e não havia como ver o restante do período. Estes testes cobrem a paginação acumulativa do hook.",
+   "tests": [
+    "useReplenishmentsWithDetails — paginação",
+    "carrega mais uma página com offset e acumula sem duplicar",
+    "sinaliza hasMore=false quando a página vem incompleta",
+    "não busca página nova quando não há mais dados"
    ]
   },
   "tests/hooks/useReplenishmentsSelectionMode.test.ts": {
@@ -265441,10 +265478,24 @@
   }
  },
  "git": {
-  "sha": "15d107c200ef5675f29cb978ec54ebd8af4e867c",
+  "sha": "80058abada3e0220ee392984b3b9433e945d08b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "80058ab",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/replenishments/ReplenishmentProductGrid.tsx",
+     "src/components/replenishments/ReplenishmentToolbar.tsx",
+     "src/hooks/useReplenishments.ts",
+     "tests/components/ReplenishmentToolbar.test.tsx",
+     "tests/hooks/useReplenishmentsPagination.test.tsx"
+    ]
+   },
    {
     "sha": "15d107c",
     "date": "2026-11-29",
@@ -265818,16 +265869,6 @@
     "files": [
      "docs/audits/AUDITORIA_10_10_2026-11-28.md"
     ]
-   },
-   {
-    "sha": "3609d39",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)",
-    "files": [
-     "src/lib/rbac/route-matrix.ts",
-     "tests/sicoob/rbac-routes-integrity.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265837,11 +265878,7 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    3
-   ],
-   [
-    "src/lib/rbac/route-matrix.ts",
-    3
+    4
    ],
    [
     "src/pages/ClientsPage.tsx",
@@ -265858,6 +265895,30 @@
    [
     "supabase/functions/bi-copilot/index.ts",
     2
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    2
+   ],
+   [
+    "src/components/replenishments/ReplenishmentProductGrid.tsx",
+    1
+   ],
+   [
+    "src/components/replenishments/ReplenishmentToolbar.tsx",
+    1
+   ],
+   [
+    "src/hooks/useReplenishments.ts",
+    1
+   ],
+   [
+    "tests/components/ReplenishmentToolbar.test.tsx",
+    1
+   ],
+   [
+    "tests/hooks/useReplenishmentsPagination.test.tsx",
+    1
    ],
    [
     "src/lib/crm/client-export.ts",
@@ -265889,26 +265950,6 @@
    ],
    [
     "src/lib/print-area-grouping.ts",
-    1
-   ],
-   [
-    "src/lib/storage-resilience.ts",
-    1
-   ],
-   [
-    "src/lib/system/dev-infra-messages.ts",
-    1
-   ],
-   [
-    "src/utils/formatters.ts",
-    1
-   ],
-   [
-    "src/utils/quote-data-mapper.ts",
-    1
-   ],
-   [
-    "src/utils/quotePdfUtils.ts",
     1
    ]
   ]

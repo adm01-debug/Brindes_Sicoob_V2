@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 998,
+ "total": 999,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 760
+  "unit": 761
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 740
+   "arquivos": 741
   },
   {
    "padrao": "e2e/",
@@ -3632,7 +3632,7 @@
   {
    "arquivo": "tests/components/ReplenishmentToolbar.test.tsx",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 180,
    "testa": [
     "src/components/replenishments/ReplenishmentToolbar.tsx"
    ],
@@ -5635,6 +5635,15 @@
    "linhas": 142,
    "testa": [],
    "casos": 19
+  },
+  {
+   "arquivo": "tests/hooks/useReplenishmentsPagination.test.tsx",
+   "tipo": "unit",
+   "linhas": 131,
+   "testa": [
+    "src/hooks/useReplenishments.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/hooks/useReplenishmentsSelectionMode.test.ts",
@@ -9063,7 +9072,7 @@
   "src/hooks/useQuotes.ts": 5,
   "src/hooks/useRBAC.tsx": 1,
   "src/hooks/useRealtimeSync.ts": 1,
-  "src/hooks/useReplenishments.ts": 1,
+  "src/hooks/useReplenishments.ts": 2,
   "src/hooks/useReplenishmentsSelectionMode.ts": 1,
   "src/hooks/useSalesGoals.ts": 1,
   "src/hooks/useScheduledReports.ts": 2,
