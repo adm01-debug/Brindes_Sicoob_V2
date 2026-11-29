@@ -163,7 +163,7 @@
   {
    "arquivo": "scripts/check-edge-authorization.mjs",
    "descricao": "* check-edge-authorization",
-   "linhas": 248,
+   "linhas": 281,
    "env": [
     "GITHUB_ACTIONS"
    ],
@@ -385,7 +385,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 117,
+   "linhas": 123,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -827,7 +827,7 @@
   {
    "arquivo": "scripts/lib/edge-authorization-contract.mjs",
    "descricao": "Evidência estática de chamadas reais; não substitui execução por ator nem análise de fluxo de controle (uma chamada pode estar em um ramo não alcançado).",
-   "linhas": 146,
+   "linhas": 160,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

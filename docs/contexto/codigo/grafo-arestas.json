@@ -12421,6 +12421,7 @@
    "supabase/functions/crm-db-bridge/search-query.ts"
   ],
   "supabase/functions/detect-new-device/index.ts": [
+   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/dropbox-list/index.ts": [

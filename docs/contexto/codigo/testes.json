@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1000,
+ "total": 1001,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 762
+  "unit": 763
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 742
+   "arquivos": 743
   },
   {
    "padrao": "e2e/",
@@ -6889,7 +6889,7 @@
   {
    "arquivo": "tests/p0/webhooks-resilience.test.ts",
    "tipo": "unit",
-   "linhas": 122,
+   "linhas": 120,
    "testa": [],
    "casos": 10
   },
@@ -7743,6 +7743,13 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/scripts/edge-authenticated-gate.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/scripts/edge-runtime-contract.test.ts",
    "tipo": "contrato",
    "linhas": 106,
@@ -7899,7 +7906,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 139,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],

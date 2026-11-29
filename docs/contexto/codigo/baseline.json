@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "541c72daa442395238e2094f4681e930fd431bf6",
+  "commit": "9ecd06e718e626a9041375cf67adb87cbdf8b842",
   "branch": "main",
-  "data_commit": "2026-11-29T07:43:26-03:00",
+  "data_commit": "2026-11-29T14:10:20-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9ecd06e",
+    "data": "2026-11-29",
+    "assunto": "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)"
+   },
    {
     "sha": "541c72d",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "29b1418",
     "data": "2026-11-28",
     "assunto": "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)"
-   },
-   {
-    "sha": "8a758a8",
-    "data": "2026-11-28",
-    "assunto": "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)"
    }
   ],
-  "arquivos_mudados_7d": 492,
+  "arquivos_mudados_7d": 500,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -222,6 +222,10 @@
     "mudancas": 11
    },
    {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 10
+   },
+   {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 10
    },
@@ -234,12 +238,8 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -248,6 +248,14 @@
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -266,11 +274,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5387,
-  "arquivos_codigo": 3253,
-  "linhas_codigo": 517419,
+  "arquivos_total": 5388,
+  "arquivos_codigo": 3254,
+  "linhas_codigo": 517552,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 646,
   "cron_jobs": 30,
-  "testes": 1000,
+  "testes": 1001,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 976
@@ -516,7 +516,7 @@
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
-   "linhas": 248
+   "linhas": 281
   },
   "scripts/check-edge-functions-health.mjs": {
    "arquivos": 1,
@@ -584,7 +584,7 @@
   },
   "scripts/ci": {
    "arquivos": 3,
-   "linhas": 285
+   "linhas": 291
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -672,7 +672,7 @@
   },
   "scripts/lib": {
    "arquivos": 7,
-   "linhas": 748
+   "linhas": 762
   },
   "scripts/load-test.mjs": {
    "arquivos": 1,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37750
+   "linhas": 37772
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -948,7 +948,7 @@
   },
   "tests/p0": {
    "arquivos": 8,
-   "linhas": 874
+   "linhas": 872
   },
   "tests/pages": {
    "arquivos": 36,
@@ -975,8 +975,8 @@
    "linhas": 3271
   },
   "tests/scripts": {
-   "arquivos": 35,
-   "linhas": 3377
+   "arquivos": 36,
+   "linhas": 3437
   },
   "tests/search": {
    "arquivos": 1,
@@ -1163,7 +1163,7 @@
  ],
  "qualidade": {
   "any": 525,
-  "console_log": 484,
+  "console_log": 486,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 16,
@@ -1311,7 +1311,6 @@
    "qa-block-monitor",
    "quote-price-attestation",
    "quote-public-view",
-   "quote-sync",
    "rate-limit-check",
    "rls-audit",
    "rls-integration-tests",

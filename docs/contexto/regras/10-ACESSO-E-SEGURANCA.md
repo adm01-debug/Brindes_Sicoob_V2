@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `541c72daa4` · branch `main` · 2026-11-29 10:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9ecd06e718` · branch `main` · 2026-11-29 17:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -854,6 +854,11 @@
 - `webhook-dispatcher`
 - `health-check`
 - `webhook-inbound`
+- `external-connections-sync`
+- `quote-sync`
+- `detect-new-device`
+- `kit-ai-builder`
+- `kit-identity-suggest`
 
 ## Rotas protegidas no front
 

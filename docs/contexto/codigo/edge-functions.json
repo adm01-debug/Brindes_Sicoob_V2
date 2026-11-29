@@ -9,10 +9,13 @@
   "comparison-price-watcher",
   "connections-health-check",
   "crm-db-bridge",
+  "detect-new-device",
   "expert-chat",
   "external-db-bridge",
   "favorites-watcher",
   "health-check",
+  "kit-ai-builder",
+  "kit-identity-suggest",
   "migrate-helper",
   "monthly-health-report",
   "ownership-audit",
@@ -21,6 +24,7 @@
   "process-scheduled-reports",
   "quote-approval",
   "quote-followup-reminders",
+  "quote-sync",
   "send-digest",
   "send-notification",
   "send-scheduled-reports",
@@ -858,8 +862,8 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 144,
-   "verify_jwt": true,
+   "linhas": 153,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -877,6 +881,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authorize.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -1718,7 +1723,7 @@
    "entrada": "supabase/functions/kit-ai-builder/index.ts",
    "arquivos": 1,
    "linhas": 163,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -1748,7 +1753,7 @@
    "entrada": "supabase/functions/kit-identity-suggest/index.ts",
    "arquivos": 1,
    "linhas": 199,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -2641,8 +2646,8 @@
    "nome": "quote-sync",
    "entrada": "supabase/functions/quote-sync/index.ts",
    "arquivos": 1,
-   "linhas": 352,
-   "verify_jwt": true,
+   "linhas": 365,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -2672,7 +2677,7 @@
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
