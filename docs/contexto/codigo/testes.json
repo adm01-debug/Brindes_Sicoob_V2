@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 987,
+ "total": 989,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 749
+  "unit": 751
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 729
+   "arquivos": 731
   },
   {
    "padrao": "e2e/",
@@ -2143,6 +2143,13 @@
    "linhas": 191,
    "testa": [],
    "casos": 26
+  },
+  {
+   "arquivo": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/color-navigation.test.ts",
@@ -4470,6 +4477,15 @@
     "src/hooks/useProductIntelligenceBadges.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/hooks/quote/quote-url-prefill.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/hooks/quote/quote-url-prefill.test.ts",
@@ -8866,7 +8882,7 @@
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
-  "src/hooks/quote/quote-url-prefill.ts": 1,
+  "src/hooks/quote/quote-url-prefill.ts": 2,
   "src/hooks/quote/useQuoteInitialization.ts": 4,
   "src/hooks/quote/useQuoteProductSearch.ts": 1,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,

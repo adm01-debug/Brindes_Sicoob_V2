@@ -9427,7 +9427,7 @@
    "modulo": "hooks/quote",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 1000,
+   "linhas": 1005,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

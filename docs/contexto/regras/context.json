@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c9055890e607735c5e56cc1e7c170020f487e27a",
+  "sha": "75dc3eb328cc3073d7baff0fdd20fd1603848266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 01:26 UTC",
-  "files_total": 5400,
-  "code_files": 3957,
-  "code_lines": 586989
+  "generated_at": "2026-11-29 01:49 UTC",
+  "files_total": 5402,
+  "code_files": 3959,
+  "code_lines": 587077
  },
  "version": "1.3.2",
- "facts_hash": "831bb4aeaa7151be",
+ "facts_hash": "882743465b716fd1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,7 +355,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1534,
+   ".ts": 1536,
    ".tsx": 1503,
    ".sql": 708,
    ".mjs": 146,
@@ -66733,7 +66733,7 @@
   {
    "module": "src/hooks",
    "files": 316,
-   "lines": 48936,
+   "lines": 48941,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68186,8 +68186,8 @@
   },
   {
    "module": "tests",
-   "files": 753,
-   "lines": 100809,
+   "files": 755,
+   "lines": 100892,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68303,6 +68303,7 @@
     "tests/admin/skeleton-fallbacks-ref-warning.test.tsx",
     "tests/admin/skeleton-navigation-integration.test.tsx",
     "tests/admin/skeleton-snapshots.test.tsx",
+    "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
     "tests/components/AdminConexoesAccess.test.tsx",
     "tests/components/AdminRoute.test.tsx",
     "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx",
@@ -68350,8 +68351,7 @@
     "tests/components/PriceFreshnessBadge.thresholdHosts.test.tsx",
     "tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx",
     "tests/components/ProtectedRoute.test.tsx",
-    "tests/components/QuoteApprovalCard.test.tsx",
-    "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx"
+    "tests/components/QuoteApprovalCard.test.tsx"
    ]
   }
  ],
@@ -120370,6 +120370,22 @@
     "name": "snapshot: estrutura sumarizada de cada skeleton (forma compacta)"
    },
    {
+    "file": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    "name": "ADM-35 pico sazonal nao notifica dado simulado"
+   },
+   {
+    "file": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    "name": "o hook aborta quando isMock"
+   },
+   {
+    "file": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    "name": "a pagina BI propaga seasonality.isMock para o hook"
+   },
+   {
+    "file": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    "name": "dado real nunca e marcado como mock e cliente demo sempre e"
+   },
+   {
     "file": "tests/components/AdminConexoesAccess.test.tsx",
     "name": "Acesso a /admin/conexoes"
    },
@@ -135244,6 +135260,22 @@
    {
     "file": "tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx",
     "name": "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   },
+   {
+    "file": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+    "name": "ADM-38 atalho do BI abre o orçamento preenchido"
+   },
+   {
+    "file": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+    "name": "reconhece productIds e clientId que o modal do BI envia"
+   },
+   {
+    "file": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+    "name": "nao preenche quando a URL do BI nao traz produto nenhum"
+   },
+   {
+    "file": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+    "name": "o hook dispara o prefill para productIds e aplica o cliente mesmo sem itens resolvidos"
    },
    {
     "file": "tests/hooks/quote/quote-url-prefill.test.ts",
@@ -221153,7 +221185,7 @@
   },
   "src/hooks/quote/quote-url-prefill.ts": {
    "path": "src/hooks/quote/quote-url-prefill.ts",
-   "lines": 198,
+   "lines": 203,
    "exports": [
     "interface QuotePrefillProduct",
     "interface QuoteUrlPrefillResult",
@@ -251427,6 +251459,17 @@
     "snapshot: estrutura sumarizada de cada skeleton (forma compacta)"
    ]
   },
+  "tests/bi/seasonal-peak-nao-notifica-mock.test.ts": {
+   "path": "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "tests": [
+    "ADM-35 pico sazonal nao notifica dado simulado",
+    "o hook aborta quando isMock",
+    "a pagina BI propaga seasonality.isMock para o hook",
+    "dado real nunca e marcado como mock e cliente demo sempre e"
+   ]
+  },
   "tests/components/AdminConexoesAccess.test.tsx": {
    "path": "tests/components/AdminConexoesAccess.test.tsx",
    "lines": 165,
@@ -259285,6 +259328,17 @@
     "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
    ]
   },
+  "tests/hooks/quote/quote-url-prefill-bi.test.ts": {
+   "path": "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "ADM-38 atalho do BI abre o orçamento preenchido",
+    "reconhece productIds e clientId que o modal do BI envia",
+    "nao preenche quando a URL do BI nao traz produto nenhum",
+    "o hook dispara o prefill para productIds e aplica o cliente mesmo sem itens resolvidos"
+   ]
+  },
   "tests/hooks/quote/quote-url-prefill.test.ts": {
    "path": "tests/hooks/quote/quote-url-prefill.test.ts",
    "lines": 136,
@@ -265771,10 +265825,23 @@
   }
  },
  "git": {
-  "sha": "c9055890e607735c5e56cc1e7c170020f487e27a",
+  "sha": "75dc3eb328cc3073d7baff0fdd20fd1603848266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "75dc3eb",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)",
+    "files": [
+     "docs/pendencias/ADM-38-criar-or-amento-com-sugest-es-perde-cliente-e-it.md",
+     "src/hooks/quote/quote-url-prefill.ts",
+     "src/hooks/quote/useQuoteUrlPrefill.ts",
+     "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+     "tests/hooks/quote/quote-url-prefill-bi.test.ts"
+    ]
+   },
    {
     "sha": "c905589",
     "date": "2026-11-28",
@@ -266109,19 +266176,6 @@
      "src/pages/admin/AdminSegurancaAcessoPage.tsx",
      "tests/unit/database-integrity-card.test.ts"
     ]
-   },
-   {
-    "sha": "c5128f4",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix: devolve a main ao verde no gate de complexidade do ESLint (#481)",
-    "files": [
-     ".gitignore",
-     ".impeccable/hook.cache.json",
-     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx",
-     "src/pages/sicoob/orders/OrderDetailPage.tsx",
-     "tests/unit/sla-closed-label.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266158,6 +266212,26 @@
     2
    ],
    [
+    "docs/pendencias/ADM-38-criar-or-amento-com-sugest-es-perde-cliente-e-it.md",
+    1
+   ],
+   [
+    "src/hooks/quote/quote-url-prefill.ts",
+    1
+   ],
+   [
+    "src/hooks/quote/useQuoteUrlPrefill.ts",
+    1
+   ],
+   [
+    "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    1
+   ],
+   [
+    "tests/hooks/quote/quote-url-prefill-bi.test.ts",
+    1
+   ],
+   [
     ".github/workflows/deploy-sicoob-functions.yml",
     1
    ],
@@ -266183,26 +266257,6 @@
    ],
    [
     "docs/pendencias/ADM-29-fila-de-otimiza-o-executa-sem-otimizar-nada.md",
-    1
-   ],
-   [
-    "scripts/ci/verify-supabase-functions-published.mjs",
-    1
-   ],
-   [
-    "tests/scripts/verify-supabase-functions-published.test.ts",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-22-push-de-seguran-a-s-com-a-aba-aberta-sem-web-pus.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-23-varredura-antiv-rus-de-uploads-depende-de-chave-.md",
-    1
-   ],
-   [
-    "docs/pendencias/ADM-24-aba-bitrix24-depende-de-decis-o-de-escopo.md",
     1
    ]
   ]

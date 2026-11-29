@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c9055890e607735c5e56cc1e7c170020f487e27a",
+  "commit": "75dc3eb328cc3073d7baff0fdd20fd1603848266",
   "branch": "main",
-  "data_commit": "2026-11-28T22:13:44-03:00",
+  "data_commit": "2026-11-28T22:39:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "75dc3eb",
+    "data": "2026-11-28",
+    "assunto": "fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)"
+   },
    {
     "sha": "c905589",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "6098796",
     "data": "2026-11-27",
     "assunto": "feat: envio real de web push pelo send-notification (#488)"
-   },
-   {
-    "sha": "fcebed9",
-    "data": "2026-11-27",
-    "assunto": "feat: inscreve o navegador no Web Push e persiste o endpoint (#486)"
    }
   ],
-  "arquivos_mudados_7d": 385,
+  "arquivos_mudados_7d": 388,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -218,11 +218,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 13
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "RELATORIO_CI.md",
     "mudancas": 12
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 279
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5397,
-  "arquivos_codigo": 3267,
-  "linhas_codigo": 520287,
+  "arquivos_total": 5399,
+  "arquivos_codigo": 3269,
+  "linhas_codigo": 520375,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 987,
+  "testes": 989,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 316,
-   "linhas": 48936
+   "linhas": 48941
   },
   "src/integrations": {
    "arquivos": 3,
@@ -878,6 +878,10 @@
    "arquivos": 1,
    "linhas": 191
   },
+  "tests/bi": {
+   "arquivos": 1,
+   "linhas": 35
+  },
   "tests/color-navigation.test.ts": {
    "arquivos": 1,
    "linhas": 348
@@ -923,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 164,
-   "linhas": 18864
+   "arquivos": 165,
+   "linhas": 18912
   },
   "tests/integration": {
    "arquivos": 4,
