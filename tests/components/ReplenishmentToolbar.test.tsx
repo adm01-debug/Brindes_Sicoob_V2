@@ -12,7 +12,6 @@ const baseProps = {
   totalCount: 200,
   filteredCount: 150,
   isLoading: false,
-  loadingProgress: 0,
   searchQuery: "",
   onSearchChange: vi.fn(),
   selectedSupplier: "all",
@@ -60,11 +59,10 @@ describe("ReplenishmentToolbar", () => {
     expect(screen.getByText("/200")).toBeInTheDocument();
   });
 
-  it("shows progress bar when loading with progress", () => {
-    renderWithProviders(
-      <ReplenishmentToolbar {...baseProps} isLoading loadingProgress={45} />
-    );
-    expect(screen.getByText("45%")).toBeInTheDocument();
+  it("shows an indeterminate spinner while loading instead of a fake percentage", () => {
+    renderWithProviders(<ReplenishmentToolbar {...baseProps} isLoading />);
+    expect(screen.getByText("Carregando reposições")).toBeInTheDocument();
+    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
   });
 
   it("toggles selection mode on button click", () => {
