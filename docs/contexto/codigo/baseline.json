@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b255ee8041220b648d1b641552fb28f08b98ca4",
+  "commit": "fbd10fc53d5a455f02cdea8597a47d261fb2746b",
   "branch": "main",
-  "data_commit": "2026-11-29T02:16:25-03:00",
+  "data_commit": "2026-11-29T02:33:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "fbd10fc",
+    "data": "2026-11-29",
+    "assunto": "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)"
+   },
    {
     "sha": "1b255ee",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "3abac13",
     "data": "2026-11-28",
     "assunto": "fix: rota e link para as metricas de templates de kit (ADM-16) (#497)"
-   },
-   {
-    "sha": "2210829",
-    "data": "2026-11-28",
-    "assunto": "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)"
    }
   ],
-  "arquivos_mudados_7d": 444,
+  "arquivos_mudados_7d": 450,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -188,12 +188,12 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/components/common",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 37
    },
    {
-    "pasta": "src/components/intelligence",
-    "mudancas": 36
+    "pasta": "src/components/common",
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 13
+    "commits": 12
    },
    {
     "autor": "github-actions[bot]",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5385,
-  "arquivos_codigo": 3254,
-  "linhas_codigo": 517615,
+  "arquivos_total": 5384,
+  "arquivos_codigo": 3253,
+  "linhas_codigo": 517697,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
   "modulos": 145,
-  "componentes": 1166,
+  "componentes": 1165,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1122,
-   "linhas": 167266
+   "arquivos": 1121,
+   "linhas": 167217
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 313,
-   "linhas": 48512
+   "linhas": 48538
   },
   "src/integrations": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37645
+   "linhas": 37750
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1438,7 +1438,6 @@
    "src/components/admin/products/sections/ProductPriceSection.tsx",
    "src/components/admin/products/sections/ProductSeoSection.tsx",
    "src/components/admin/products/sections/ProductSupplierSection.tsx",
-   "src/components/auth/PasskeyLogin.tsx",
    "src/components/auth/QuickTestLogin.tsx",
    "src/components/bi/ExportDossierButton.tsx",
    "src/components/cart/BundleSuggestionCard.tsx",

@@ -223,7 +223,7 @@
    "nome": "bi-copilot",
    "entrada": "supabase/functions/bi-copilot/index.ts",
    "arquivos": 1,
-   "linhas": 138,
+   "linhas": 148,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -235,10 +235,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-usage.ts",
     "auth.ts",
     "cors.ts",
     "rate-limiter.ts"
@@ -573,7 +572,7 @@
    "nome": "comparison-ai-advisor",
    "entrada": "supabase/functions/comparison-ai-advisor/index.ts",
    "arquivos": 1,
-   "linhas": 161,
+   "linhas": 171,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -585,10 +584,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-usage.ts",
     "auth.ts",
     "cors.ts",
     "rate-limiter.ts"
@@ -1719,7 +1717,7 @@
    "nome": "kit-ai-builder",
    "entrada": "supabase/functions/kit-ai-builder/index.ts",
    "arquivos": 1,
-   "linhas": 135,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1731,10 +1729,10 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-usage.ts",
+    "auth.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -1749,7 +1747,7 @@
    "nome": "kit-identity-suggest",
    "entrada": "supabase/functions/kit-identity-suggest/index.ts",
    "arquivos": 1,
-   "linhas": 142,
+   "linhas": 199,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1761,10 +1759,10 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-usage.ts",
+    "auth.ts",
     "bot-protection.ts",
     "cors.ts",
     "zod-validate.ts"

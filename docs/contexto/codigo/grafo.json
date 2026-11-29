@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2260,
- "arestas": 9168,
+ "nos": 2259,
+ "arestas": 9172,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 631
+   "importado_por": 630
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -327,7 +327,6 @@
   "src/components/admin/products/sections/ProductSeoSection.tsx",
   "src/components/admin/products/sections/ProductSupplierSection.tsx",
   "src/components/audit/index.ts",
-  "src/components/auth/PasskeyLogin.tsx",
   "src/components/auth/QuickTestLogin.tsx",
   "src/components/bi/ExportDossierButton.tsx",
   "src/components/cart/BundleSuggestionCard.tsx",

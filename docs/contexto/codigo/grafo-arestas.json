@@ -2448,10 +2448,6 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useDeviceDetection.ts"
   ],
-  "src/components/auth/PasskeyLogin.tsx": [
-   "src/components/ui/button.tsx",
-   "src/hooks/useWebAuthn.ts"
-  ],
   "src/components/auth/PasswordStrengthIndicator.tsx": [
    "src/hooks/useDebounce.ts",
    "src/hooks/usePasswordBreachCheck.tsx",
@@ -12347,6 +12343,7 @@
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/bi-copilot/index.ts": [
+   "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limiter.ts"
@@ -12389,6 +12386,7 @@
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/comparison-ai-advisor/index.ts": [
+   "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limiter.ts"
@@ -12571,9 +12569,13 @@
    "supabase/functions/_shared/external-fetch.ts"
   ],
   "supabase/functions/kit-ai-builder/index.ts": [
+   "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/kit-identity-suggest/index.ts": [
+   "supabase/functions/_shared/ai-usage.ts",
+   "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/zod-validate.ts"

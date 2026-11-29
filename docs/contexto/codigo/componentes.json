@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1166,
- "orfaos": 79,
+ "total": 1165,
+ "orfaos": 78,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -4069,22 +4069,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/auth/PasskeyLogin.tsx",
-   "exports": [
-    "PasskeyLogin"
-   ],
-   "export_default": null,
-   "linhas": 49,
-   "dominio": "components/auth",
-   "hooks_locais": [
-    "useWebAuthn"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/auth/PasswordStrengthIndicator.tsx",
@@ -14803,7 +14787,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 627,
+   "usado_por": 626,
    "orfao": false
   },
   {

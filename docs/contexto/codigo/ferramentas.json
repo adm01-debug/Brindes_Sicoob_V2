@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3026)",
+   "TypeScript (3025)",
    "Markdown (976)",
    "SQL (709)",
    "JSON (296)",
@@ -1487,10 +1487,6 @@
     "arquivos": 7
    },
    {
-    "host": "ai.gateway.lovable.dev",
-    "arquivos": 6
-   },
-   {
     "host": "simulacao.invalid",
     "arquivos": 6
    },
@@ -1529,6 +1525,10 @@
    {
     "host": "youtube.com",
     "arquivos": 3
+   },
+   {
+    "host": "ai.gateway.lovable.dev",
+    "arquivos": 2
    },
    {
     "host": "api.elevenlabs.io",

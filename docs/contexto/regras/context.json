@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b255ee8041220b648d1b641552fb28f08b98ca4",
+  "sha": "fbd10fc53d5a455f02cdea8597a47d261fb2746b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 05:17 UTC",
-  "files_total": 5388,
-  "code_files": 3945,
-  "code_lines": 584337
+  "generated_at": "2026-11-29 05:44 UTC",
+  "files_total": 5387,
+  "code_files": 3944,
+  "code_lines": 584419
  },
  "version": "1.3.2",
- "facts_hash": "8d7941ae5c84d72d",
+ "facts_hash": "caf686651080e817",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -356,7 +356,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1535,
-   ".tsx": 1489,
+   ".tsx": 1488,
    ".sql": 709,
    ".mjs": 146,
    ".py": 73,
@@ -59196,16 +59196,15 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "ai_usage_logs",
      "user_roles"
     ],
     "env": [
      "LOVABLE_API_KEY"
     ],
-    "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -59460,16 +59459,15 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "ai_usage_logs",
      "user_roles"
     ],
     "env": [
      "LOVABLE_API_KEY"
     ],
-    "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -60293,14 +60291,15 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
-    "tables": [],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "ai_usage_logs",
+     "user_roles"
+    ],
     "env": [
      "LOVABLE_API_KEY"
     ],
-    "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -60314,16 +60313,16 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "bot_detection_log"
+     "ai_usage_logs",
+     "bot_detection_log",
+     "user_roles"
     ],
     "env": [
      "LOVABLE_API_KEY"
     ],
-    "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -63595,7 +63594,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1302,
+  "components_count": 1301,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66414,8 +66413,8 @@
   },
   {
    "module": "src/components",
-   "files": 1122,
-   "lines": 167266,
+   "files": 1121,
+   "lines": 167217,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66750,7 +66749,7 @@
   {
    "module": "src/hooks",
    "files": 313,
-   "lines": 48512,
+   "lines": 48538,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67845,7 +67844,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 37645,
+   "lines": 37750,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73965,10 +73964,6 @@
    ],
    "https://ai.gateway.lovable.dev": [
     "supabase/functions/_shared/ai-usage.ts",
-    "supabase/functions/bi-copilot/index.ts",
-    "supabase/functions/comparison-ai-advisor/index.ts",
-    "supabase/functions/kit-ai-builder/index.ts",
-    "supabase/functions/kit-identity-suggest/index.ts",
     "supabase/functions/market-intelligence-insights/index.ts"
    ],
    "https://api.github.com": [
@@ -198136,13 +198131,6 @@
     "Não foi possível remover o dispositivo."
    ]
   },
-  "src/components/auth/PasskeyLogin.tsx": {
-   "path": "src/components/auth/PasskeyLogin.tsx",
-   "lines": 49,
-   "exports": [
-    "const PasskeyLogin"
-   ]
-  },
   "src/components/auth/PasswordStrengthIndicator.tsx": {
    "path": "src/components/auth/PasswordStrengthIndicator.tsx",
    "lines": 98,
@@ -218989,9 +218977,10 @@
   },
   "src/hooks/useWebAuthn.ts": {
    "path": "src/hooks/useWebAuthn.ts",
-   "lines": 34,
+   "lines": 60,
    "exports": [
     "interface Passkey",
+    "interface AuthenticateResult",
     "function useWebAuthn"
    ],
    "rule_comments": [
@@ -238860,10 +238849,7 @@
   },
   "supabase/functions/bi-copilot/index.ts": {
    "path": "supabase/functions/bi-copilot/index.ts",
-   "lines": 138,
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
-   ],
+   "lines": 148,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -239331,10 +239317,7 @@
   },
   "supabase/functions/comparison-ai-advisor/index.ts": {
    "path": "supabase/functions/comparison-ai-advisor/index.ts",
-   "lines": 161,
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
-   ],
+   "lines": 171,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -242197,10 +242180,7 @@
   },
   "supabase/functions/kit-ai-builder/index.ts": {
    "path": "supabase/functions/kit-ai-builder/index.ts",
-   "lines": 135,
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
-   ],
+   "lines": 163,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -242279,10 +242259,7 @@
   },
   "supabase/functions/kit-identity-suggest/index.ts": {
    "path": "supabase/functions/kit-identity-suggest/index.ts",
-   "lines": 142,
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
-   ],
+   "lines": 199,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -265543,10 +265520,26 @@
   }
  },
  "git": {
-  "sha": "1b255ee8041220b648d1b641552fb28f08b98ca4",
+  "sha": "fbd10fc53d5a455f02cdea8597a47d261fb2746b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "fbd10fc",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/auth/PasskeyLogin.tsx",
+     "src/hooks/useWebAuthn.ts",
+     "supabase/functions/bi-copilot/index.ts",
+     "supabase/functions/comparison-ai-advisor/index.ts",
+     "supabase/functions/kit-ai-builder/index.ts",
+     "supabase/functions/kit-identity-suggest/index.ts"
+    ]
+   },
    {
     "sha": "1b255ee",
     "date": "2026-11-29",
@@ -265902,15 +265895,6 @@
     "files": [
      ".github/workflows/dependency-review.yml"
     ]
-   },
-   {
-    "sha": "534160d",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "chore(ci): sobe init, autobuild e analyze do CodeQL juntos para 4.39.4 (#480)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -265927,11 +265911,39 @@
     4
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    2
+   ],
+   [
+    "supabase/functions/bi-copilot/index.ts",
+    2
+   ],
+   [
     "src/App.tsx",
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    1
+   ],
+   [
+    "src/components/auth/PasskeyLogin.tsx",
+    1
+   ],
+   [
+    "src/hooks/useWebAuthn.ts",
+    1
+   ],
+   [
+    "supabase/functions/comparison-ai-advisor/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/kit-ai-builder/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/kit-identity-suggest/index.ts",
     1
    ],
    [
@@ -265964,34 +265976,6 @@
    ],
    [
     "src/lib/external-db/catalog-quality.ts",
-    1
-   ],
-   [
-    "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
-    1
-   ],
-   [
-    "tests/lib/external-db-catalog-quality.test.ts",
-    1
-   ],
-   [
-    "src/components/dashboard/SmartAlertsWidget.tsx",
-    1
-   ],
-   [
-    "src/hooks/bi/useSmartAlerts.ts",
-    1
-   ],
-   [
-    "src/pages/CustomizableDashboard.tsx",
-    1
-   ],
-   [
-    "tests/hooks/bi/smart-alerts.test.ts",
-    1
-   ],
-   [
-    "src/components/mockup/ArtFileUpload.tsx",
     1
    ]
   ]
