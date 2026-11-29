@@ -8,10 +8,10 @@ import { useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
-import { AlertTriangle, CheckCircle2, ImageOff, FolderX, Tag, ListFilter, Activity, RefreshCw } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ImageOff, FolderX, Tag, ListFilter, Activity, RefreshCw, FileX } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { fetchPromobrindProducts } from "@/lib/external-db";
+import { auditCatalog, healthPercentage } from "@/lib/external-db/catalog-quality";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
@@ -22,9 +22,12 @@ interface QualityMetrics {
   totalRecordsProcessed: number;
   totalRecordsFailed: number;
   catalogSize: number;
+  scanned: number;
   missingImages: number;
   missingCategories: number;
+  missingDescription: number;
   duplicatedSkus: number;
+  partial: boolean;
 }
 
 function healthBarClass(score: number): string {
@@ -33,8 +36,8 @@ function healthBarClass(score: number): string {
   return 'bg-red-500';
 }
 
-function qualityPercentage(missing: number, catalogSize: number): number {
-  return 100 - Math.round((missing / Math.max(1, catalogSize)) * 100);
+function qualityPercentage(missing: number, scanned: number): number {
+  return healthPercentage(missing, scanned);
 }
 
 function formatLastRun(lastRunAt: string | null): string {
@@ -50,30 +53,30 @@ export function CatalogQualityDashboard() {
   const { data: metrics, isLoading, isError, refetch, isRefetching } = useQuery({
     queryKey: ["catalog-quality-metrics"],
     queryFn: async (): Promise<QualityMetrics> => {
-      const [syncLogsResult, productCountResult] = await Promise.all([
+      const [syncLogsResult, catalogAudit] = await Promise.all([
         supabase
           .from("product_sync_logs")
           .select("status, records_processed, records_failed, created_at")
           .order("created_at", { ascending: false })
           .limit(100),
-        fetchPromobrindProducts({ limit: 1, returnCount: true })
+        auditCatalog(),
       ]);
 
       const rows = syncLogsResult.data || [];
-      const catalogSize = productCountResult.count || 0;
 
-      // In a real enterprise scenario, these would be separate count queries in the bridge
-      // For now we simulate with heuristic or placeholders to keep it performant
       return {
         totalSyncRuns: rows.length,
         failedRuns: rows.filter((r) => r.status === "failed").length,
         lastRunAt: rows[0]?.created_at ?? null,
         totalRecordsProcessed: rows.reduce((sum, r) => sum + (r.records_processed || 0), 0),
         totalRecordsFailed: rows.reduce((sum, r) => sum + (r.records_failed || 0), 0),
-        catalogSize,
-        missingImages: Math.round(catalogSize * 0.02), // Heuristic: 2%
-        missingCategories: Math.round(catalogSize * 0.01), // Heuristic: 1%
-        duplicatedSkus: 0, // Hardened: Duplicates blocked at bridge level
+        catalogSize: catalogAudit.catalogSize ?? catalogAudit.scanned,
+        scanned: catalogAudit.scanned,
+        missingImages: catalogAudit.missingImages,
+        missingCategories: catalogAudit.missingCategories,
+        missingDescription: catalogAudit.missingDescription,
+        duplicatedSkus: catalogAudit.duplicatedSkus,
+        partial: catalogAudit.partial,
       };
     },
     staleTime: 1000 * 60 * 5, // 5 minutes cache
@@ -83,7 +86,7 @@ export function CatalogQualityDashboard() {
     if (!metrics) return 100;
     if (metrics.totalSyncRuns === 0) return 100;
     const syncHealth = 100 - Math.round((metrics.failedRuns / metrics.totalSyncRuns) * 100);
-    const dataHealth = 100 - Math.round(((metrics.missingImages + metrics.missingCategories) / (metrics.catalogSize || 1)) * 100);
+    const dataHealth = healthPercentage(metrics.missingImages + metrics.missingCategories, metrics.scanned);
     return Math.max(0, Math.round((syncHealth + dataHealth) / 2));
   }, [metrics]);
 
@@ -183,7 +186,43 @@ export function CatalogQualityDashboard() {
             <p className="text-[10px] text-muted-foreground mt-1">SKUs disponíveis no banco externo</p>
           </CardContent>
         </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+              Sem Descrição
+              <FileX className="h-4 w-4 text-muted-foreground" />
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{metrics.missingDescription}</div>
+            <p className="text-[10px] text-muted-foreground mt-1">produtos sem descrição longa nem curta</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-xs font-medium uppercase tracking-wider text-muted-foreground flex items-center justify-between">
+              SKUs Duplicados
+              <Tag className="h-4 w-4 text-muted-foreground" />
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{metrics.duplicatedSkus}</div>
+            <p className="text-[10px] text-muted-foreground mt-1">códigos repetidos entre os produtos varridos</p>
+          </CardContent>
+        </Card>
       </div>)}
+
+      {metrics.partial && (
+        <div className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-xs text-amber-700 dark:text-amber-400">
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+          <span>
+            Varredura parcial: {metrics.scanned.toLocaleString()} de {metrics.catalogSize.toLocaleString()} produtos.
+            Os números abaixo refletem só o que foi examinado — reabra o painel para continuar.
+          </span>
+        </div>
+      )}
 
       {(<div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card>
@@ -223,12 +262,12 @@ export function CatalogQualityDashboard() {
             <div className="space-y-1">
               <div className="flex justify-between text-xs mb-1">
                 <span>Categorização</span>
-                <span>{qualityPercentage(metrics.missingCategories, metrics.catalogSize)}%</span>
+                <span>{qualityPercentage(metrics.missingCategories, metrics.scanned)}%</span>
               </div>
               <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary"
-                  style={{ width: `${qualityPercentage(metrics.missingCategories, metrics.catalogSize)}%` }}
+                  style={{ width: `${qualityPercentage(metrics.missingCategories, metrics.scanned)}%` }}
                 />
               </div>
             </div>
@@ -236,12 +275,12 @@ export function CatalogQualityDashboard() {
             <div className="space-y-1">
               <div className="flex justify-between text-xs mb-1">
                 <span>Imagens & Thumbnails</span>
-                <span>{qualityPercentage(metrics.missingImages, metrics.catalogSize)}%</span>
+                <span>{qualityPercentage(metrics.missingImages, metrics.scanned)}%</span>
               </div>
               <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden">
                 <div
                   className="h-full bg-primary"
-                  style={{ width: `${qualityPercentage(metrics.missingImages, metrics.catalogSize)}%` }}
+                  style={{ width: `${qualityPercentage(metrics.missingImages, metrics.scanned)}%` }}
                 />
               </div>
             </div>
