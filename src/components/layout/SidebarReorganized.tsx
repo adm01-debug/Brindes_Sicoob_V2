@@ -268,6 +268,7 @@ export const navGroups: NavGroup[] = [
           { icon: Truck, label: 'Fornecedores', href: '/admin/cadastros?tab=suppliers' },
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
+          { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
         ],
       },
       {

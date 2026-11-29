@@ -1340,6 +1340,89 @@ export type Database = {
         }
         Relationships: []
       }
+      industry_recommendation_products: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          name: string
+          position: number
+          price_from: number
+          price_to: number
+          reason: string
+          recommendation_id: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          id?: string
+          name: string
+          position?: number
+          price_from?: number
+          price_to?: number
+          reason?: string
+          recommendation_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          name?: string
+          position?: number
+          price_from?: number
+          price_to?: number
+          reason?: string
+          recommendation_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "industry_recommendation_products_recommendation_id_fkey"
+            columns: ["recommendation_id"]
+            isOneToOne: false
+            referencedRelation: "industry_recommendations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      industry_recommendations: {
+        Row: {
+          aliases: string[]
+          categories: string[]
+          created_at: string
+          id: string
+          is_active: boolean
+          is_fallback: boolean
+          ramo: string
+          rationale: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          aliases?: string[]
+          categories?: string[]
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_fallback?: boolean
+          ramo: string
+          rationale?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          aliases?: string[]
+          categories?: string[]
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          is_fallback?: boolean
+          ramo?: string
+          rationale?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       ai_insights_cache: {
         Row: {
           cache_key: string
