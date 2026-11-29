@@ -5,6 +5,7 @@ import { z } from '../_shared/zod-validate.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { sanitizeIlikeValue } from '../_shared/pgrest-filter.ts';
+import { getReadOnlyCatalogClient } from '../_shared/catalog-client.ts';
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -178,12 +179,15 @@ Responda APENAS em JSON com este formato:
     if (finalProducts.length === 0) {
       console.log("No semantic results, trying direct query...");
       
-      const { data: directProducts, error: directError } = await supabase
-        .from("products")
-        .select("id, name, sku, category_name, subcategory, description, price, colors, materials, tags, images")
-        .eq("is_active", true)
-        .or(`name.ilike.%${sanitizeIlikeValue(productAnalysis.productType ?? "")}%,category_name.ilike.%${sanitizeIlikeValue(productAnalysis.category ?? "")}%`)
-        .limit(20);
+      const catalog = await getReadOnlyCatalogClient();
+      const { data: directProducts, error: directError } = catalog
+        ? await catalog
+          .from("products")
+          .select("id, name, sku, category_name, subcategory, description, sale_price, colors, materials, tags, images")
+          .eq("is_active", true)
+          .or(`name.ilike.%${sanitizeIlikeValue(productAnalysis.productType ?? "")}%,category_name.ilike.%${sanitizeIlikeValue(productAnalysis.category ?? "")}%`)
+          .limit(20)
+        : { data: null, error: null };
 
       if (!directError && directProducts) {
         finalProducts = directProducts.map(p => ({ ...p, relevance: 0.5 }));

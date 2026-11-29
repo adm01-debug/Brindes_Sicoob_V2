@@ -2,10 +2,15 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 /**
  * comparison-price-watcher (C6 #7) — Cron diário.
- * Cruza user_comparisons ativas com price_history; se houve queda > 5% nos
- * últimos 7d em produto comparado, cria notificação em workspace_notifications.
+ *
+ * 1. Alimenta `price_history` com o preço de venda atual lido do catálogo
+ *    externo (o portal não tem tabela `products`): é o que faz a série de
+ *    preço e o comparador terem dado real.
+ * 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira
+ *    notificação em `workspace_notifications`.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
+import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
 
 const THRESHOLD_PCT = 5;
 const LOOKBACK_DAYS = 7;
@@ -26,7 +31,7 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
   );
 
-  const stats = { comparisons: 0, products: 0, drops: 0, notifications: 0, errors: 0 };
+  const stats = { comparisons: 0, products: 0, snapshots: 0, drops: 0, notifications: 0, errors: 0 };
 
   try {
     const { data: comparisons, error: cmpErr } = await supabase
@@ -53,6 +58,43 @@ Deno.serve(async (req) => {
       }
     }
     stats.products = productSet.size;
+
+    // 1. Alimenta a série de preço com o valor de hoje. Um ponto por produto
+    // por dia: rodar o cron duas vezes não duplica a série.
+    const catalog = await getReadOnlyCatalogClient();
+    if (catalog && productSet.size > 0) {
+      const { data: catalogProducts, error: catErr } = await catalog
+        .from("products")
+        .select("id, sale_price, price")
+        .in("id", Array.from(productSet));
+
+      if (catErr) {
+        console.warn("[comparison-price-watcher] falha ao ler catálogo:", catErr.message);
+      } else {
+        const inicioDoDia = new Date();
+        inicioDoDia.setUTCHours(0, 0, 0, 0);
+        const { data: jaGravados } = await supabase
+          .from("price_history")
+          .select("product_id")
+          .in("product_id", Array.from(productSet))
+          .gte("recorded_at", inicioDoDia.toISOString());
+        const comPontoHoje = new Set((jaGravados ?? []).map((r: { product_id: string }) => r.product_id));
+
+        const novos = (catalogProducts ?? [])
+          .map((p: { id: string; sale_price?: number | null; price?: number | null }) => ({
+            product_id: p.id,
+            price: precoDoCatalogo(p),
+          }))
+          .filter((p: { product_id: string; price: number | null }) =>
+            p.price !== null && !comPontoHoje.has(p.product_id));
+
+        if (novos.length > 0) {
+          const { error: histInsertErr } = await supabase.from("price_history").insert(novos);
+          if (histInsertErr) console.warn("[comparison-price-watcher] falha ao gravar price_history:", histInsertErr.message);
+          else stats.snapshots = novos.length;
+        }
+      }
+    }
 
     if (productSet.size === 0) {
       return new Response(JSON.stringify({ ok: true, stats }), {
