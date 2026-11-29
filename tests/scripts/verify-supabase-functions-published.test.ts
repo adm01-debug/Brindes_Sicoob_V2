@@ -97,7 +97,9 @@ describe('verifyPublishedFunctions', () => {
     // `WebhooksTab` e também rodava sem republicação verificada.
     // `send-notification` (DND/digest + Web Push) e `trends-insights` entraram
     // depois: rodavam em producao por deploy manual, fora da verificacao.
-    expect(requiredFunctions).toHaveLength(24);
+    // As 4 que aceitavam chamada anônima (auditoria de 28/11/2026) entraram
+    // para que a autenticação no handler chegue ao ar.
+    expect(requiredFunctions).toHaveLength(28);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -114,6 +116,10 @@ describe('verifyPublishedFunctions', () => {
       'send-scheduled-reports',
       'connections-health-check',
       'webhook-inbound',
+      'quote-sync',
+      'detect-new-device',
+      'kit-ai-builder',
+      'kit-identity-suggest',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }
