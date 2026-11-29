@@ -4263,7 +4263,7 @@
     "BIAiCopilot"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 385,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientAffinity",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75dc3eb328cc3073d7baff0fdd20fd1603848266",
+  "commit": "8a758a83cc5a2ed3fd10b971c893c12eeedf678b",
   "branch": "main",
-  "data_commit": "2026-11-28T22:39:34-03:00",
+  "data_commit": "2026-11-28T23:17:38-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8a758a8",
+    "data": "2026-11-28",
+    "assunto": "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)"
+   },
    {
     "sha": "75dc3eb",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "966da0e",
     "data": "2026-11-27",
     "assunto": "feat: expoe a trilha bruta de admin_config_audit na tela de usuarios (#490)"
-   },
-   {
-    "sha": "6098796",
-    "data": "2026-11-27",
-    "assunto": "feat: envio real de web push pelo send-notification (#488)"
    }
   ],
-  "arquivos_mudados_7d": 388,
+  "arquivos_mudados_7d": 392,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -184,15 +184,15 @@
     "mudancas": 18
    },
    {
+    "pasta": "src/components/bi",
+    "mudancas": 17
+   },
+   {
     "pasta": "tests/components/bi",
     "mudancas": 17
    },
    {
     "pasta": "package.json",
-    "mudancas": 16
-   },
-   {
-    "pasta": "src/components/bi",
     "mudancas": 16
    }
   ],
@@ -203,19 +203,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 14
+    "mudancas": 18
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 14
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 280
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5399,
-  "arquivos_codigo": 3269,
-  "linhas_codigo": 520375,
+  "arquivos_total": 5400,
+  "arquivos_codigo": 3270,
+  "linhas_codigo": 520506,
   "rotas": 150,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 989,
+  "testes": 990,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1140,
-   "linhas": 170119
+   "linhas": 170203
   },
   "src/constants": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37634
+   "linhas": 37635
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -879,8 +879,8 @@
    "linhas": 191
   },
   "tests/bi": {
-   "arquivos": 1,
-   "linhas": 35
+   "arquivos": 2,
+   "linhas": 81
   },
   "tests/color-navigation.test.ts": {
    "arquivos": 1,

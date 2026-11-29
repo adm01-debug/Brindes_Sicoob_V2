@@ -223,7 +223,7 @@
    "nome": "bi-copilot",
    "entrada": "supabase/functions/bi-copilot/index.ts",
    "arquivos": 1,
-   "linhas": 137,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
