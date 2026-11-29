@@ -2,6 +2,8 @@
 // O fluxo antigo comparava somente credential_id e podia declarar um user_id
 // autenticado sem verificar resposta, origem, RP ID ou contador.
 // Mantemos a interface até a integração segura com Supabase Auth estar pronta.
+import { useCallback } from "react";
+
 export interface Passkey {
   id: string;
   user_id: string;
@@ -14,20 +16,44 @@ export interface Passkey {
   last_used_at: string | null;
 }
 
-const indisponivel = async (_value?: string, _extra?: string) => false;
-const nenhumaPasskey = async (_userId: string): Promise<Passkey[]> => [];
-const autenticacaoNegada = async (_email: string): Promise<{ success: boolean; userId?: string }> => ({ success: false });
+export interface AuthenticateResult {
+  success: boolean;
+  userId?: string;
+}
 
+const nenhumaPasskey = async (_userId: string): Promise<Passkey[]> => [];
+const autenticacaoNegada = async (_email: string): Promise<AuthenticateResult> => ({ success: false });
+const semEfeito = async (_a?: string, _b?: string) => false;
+
+/**
+ * As passkeys ainda não estão ativas: falta desafio de uso único e verificação
+ * de assinatura no servidor. Até lá só entregamos a detecção real de suporte,
+ * para que a UI possa esconder o recurso em vez de anunciá-lo quebrado.
+ */
 export function useWebAuthn() {
+  const isSupported =
+    typeof window !== "undefined" &&
+    typeof window.PublicKeyCredential !== "undefined" &&
+    typeof navigator?.credentials !== "undefined";
+
+  const checkPlatformAuthenticator = useCallback(async () => {
+    if (!isSupported) return false;
+    try {
+      return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    } catch {
+      return false;
+    }
+  }, [isSupported]);
+
   return {
-    isSupported: false,
+    isSupported,
     isLoading: false,
     passkeys: [] as Passkey[],
-    checkPlatformAuthenticator: indisponivel,
+    checkPlatformAuthenticator,
     fetchPasskeys: nenhumaPasskey,
-    registerPasskey: indisponivel,
+    registerPasskey: semEfeito,
     authenticateWithPasskey: autenticacaoNegada,
-    deletePasskey: indisponivel,
-    hasPasskeys: indisponivel,
+    deletePasskey: semEfeito,
+    hasPasskeys: semEfeito,
   };
 }
