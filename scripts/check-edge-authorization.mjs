@@ -148,6 +148,39 @@ for (const fn of fns) {
   }
 }
 
+// 4c) Categoria `authenticated`: o handler precisa autenticar o chamador.
+// O gateway não basta: com verify_jwt=false ele aceita qualquer um, e com true
+// aceita a chave anon do projeto (também é um JWT assinado). Até 28/11/2026
+// este gate só olhava supervisor/dev, e kit-ai-builder, kit-identity-suggest
+// e quote-sync (`authenticated`) aceitavam chamada anônima. Prova por AST
+// (inspectAuthorization) em cada .ts da função, exceto testes: authorize()
+// ou authenticateUser() com resultado usado, authenticateRequest() aguardado,
+// ou auth.getUser(). Também passam o stub inerte que só responde 410 e a
+// autenticação própria declarada (`enforcedBy: "custom"`) atrás de gateway
+// fechado (`gatewayVerifyJwt: true`, conferido contra o config.toml no passo 3).
+const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+for (const fn of fns) {
+  const entry = entries.get(fn);
+  if (entry?.category !== 'authenticated') continue;
+  if (entry.enforcedBy === 'custom' && entry.gatewayVerifyJwt === true) continue;
+  const dir = join(FN_DIR, fn);
+  const sources = readdirSync(dir)
+    .filter((f) => f.endsWith('.ts') && !/\.test\.ts$|_test\.ts$/.test(f))
+    .map((f) => readFileSync(join(dir, f), 'utf8'));
+  const authenticates = sources.some((code) => {
+    const evidence = inspectAuthorization(code);
+    return evidence.sharedAuth || evidence.validatesIdentity;
+  });
+  const code = sources.map(stripComments).join('\n');
+  const inertStub = /status:\s*410/.test(code) && !/createClient|Deno\.env\.get|\bfetch\s*\(/.test(code);
+  if (!authenticates && !inertStub) {
+    errors.push(
+      `[enforcement] ${fn} (categoria=authenticated): nenhuma chamada efetiva a authorize(), ` +
+        `authenticateUser(), authenticateRequest() ou auth.getUser() no handler; qualquer anônimo chama a função.`,
+    );
+  }
+}
+
 // 4.1) Anti-exfiltração: nenhuma edge pode devolver credenciais de serviço
 // no corpo da resposta (incidente migrate-helper). Detecta o uso das envs
 // sensíveis fora de um client Supabase (createClient) legítimo.
