@@ -259,7 +259,8 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-06  Seis funções leem o catálogo só por variável de ambiente
-- Status: PARCIAL
+- Status: COMPLETA — verificado em 30/11 contra `main`. `grep -rn "Deno.env.get('EXTERNAL_SUPABASE" supabase/functions/` retorna **vazio**: nenhuma leitura direta de `EXTERNAL_SUPABASE_URL`/`_SERVICE_KEY` sobrou. As telas passam por `createExternalCatalogClient()` (DB-first) e `expert-chat` tem 4 chamadas a `resolveCredential`. `categories-api` responde `503 CATALOG_NOT_CONFIGURED` explícito em vez de lista vazia.
+- ~~Status original: PARCIAL~~
 - Origem: `docs/RUNBOOK_CONNECTIONS.md:174` ("Todas usam `resolveCredential()` — DB-first") e `_shared/credentials.ts:32-41` (aliases).
 - Evidência no código: `Deno.env.get('EXTERNAL_SUPABASE_URL'|'EXTERNAL_SUPABASE_SERVICE_KEY')` em `categories-api/index.ts:31-32`, `commemorative-dates/index.ts:54-58`, `materials-api/index.ts:58-73`, `external-db-inspect/index.ts:46-49`, `health-check/index.ts:37-38`, `expert-chat/index.ts:832-833,1092-1093`; `materials-api`, `commemorative-dates` e `external-db-inspect` devolvem payload vazio com HTTP 200 quando ausente.
 - O que falta: trocar por `resolveCredential("EXTERNAL_PROMOBRIND_URL"/"_SERVICE_ROLE_KEY")` como no `external-db-bridge`; responder erro explícito em vez de lista vazia.
@@ -277,7 +278,10 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-08  Endpoints inertes (410) ainda publicados e página morta chamando um deles
-- Status: ORFA
+- Status: PARCIAL — a página morta já saiu (`src/pages/public-approval/` não existe mais; `sed` confirma `ls: cannot access`). Falta a remoção em produção.
+- Em 30/11: as 3 funções continuam publicadas (medido com `curl -X OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>`): `cleanup-novelties` → 410, `product-webhook` → 410, `quote-public-view` → 200 (OPTIONS/preflight). Fonte criado: `.github/workflows/despublicar-funcoes-inertes.yml` (`workflow_dispatch`, `simular` por padrão, confere que `health-check`/`webhook-inbound`/`external-db-bridge` seguem no ar).
+- Falta: rodar o workflow com `DESPUBLICAR` + `simular=n` (rule 8, workflows).
+- ~~Status original: ORFA~~
 - Origem: `docs/EDGE_FUNCTIONS.md:21,47,48` descrevem `cleanup-novelties`, `product-webhook` e `quote-public-view` como ativos.
 - Evidência no código: `cleanup-novelties/index.ts:1-8`, `product-webhook/index.ts:1-6`, `quote-public-view/index.ts:12-27` (todos 410); publicadas (não constam de `nao_publicadas` em `paridade-online-20260928.json`); `src/pages/public-approval/usePublicQuoteApproval.ts:80` ainda invoca `quote-public-view`, mas `PublicQuoteApprovalPage` não está roteada.
 - O que falta: despublicar as 3 rotas (libera 3 das 100 vagas, EDG-55) e apagar `PublicQuoteApprovalPage`/`usePublicQuoteApproval`.

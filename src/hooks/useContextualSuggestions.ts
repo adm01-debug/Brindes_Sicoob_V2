@@ -31,7 +31,7 @@ const ROUTE_PATTERNS: Record<string, RouteContext['section']> = {
   '/colecoes': 'collections',
   '/favoritos': 'products',
   '/admin': 'admin',
-  '/bi': 'admin',
+  '/ferramentas/bi': 'admin',
   '/simulador': 'products',
   '/mockup': 'products',
 };

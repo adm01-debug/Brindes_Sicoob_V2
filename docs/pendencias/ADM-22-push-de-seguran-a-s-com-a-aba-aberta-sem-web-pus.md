@@ -6,6 +6,8 @@
 
 ## Estado real conferido
 
+PARCIAL: o emissor Web Push existe e funciona (`src/lib/push-subscription.ts`, `src/lib/sw-register.ts`, `supabase/functions/_shared/web-push.ts`, `send-notification` com `enviarParaDispositivos`). O que faltava era o elo: nada chamava a edge. A PR #510 liga os triggers de notificacao ao funil `enqueue_notification_push` (migration ainda nao aplicada). Bloqueio externo: as variaveis `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` nao existem nos secrets do repo nem no Vault - sem elas a edge registra `skipped` com motivo `VAPID nao configurado` e nenhum push sai. `push_subscriptions` esta com 0 linhas porque ninguem assinou ainda.
+
 NAO IMPLEMENTADO
 
 ## O que falta (auditoria)

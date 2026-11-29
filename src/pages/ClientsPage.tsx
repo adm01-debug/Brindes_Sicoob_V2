@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { sortClients, CLIENT_SORT_LABELS, type ClientSort } from "@/lib/crm/client-sort";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
-import { Users, Search, Plus, Filter, TrendingUp, DollarSign, Sparkles, Target } from "lucide-react";
+import { Users, Search, TrendingUp, DollarSign, Sparkles, Target, Download } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -111,20 +112,36 @@ function montarKpis(totalClientes: number, carregandoLista: boolean, kpisQuery: 
 export default function ClientsPage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<ClientSort>("name");
   const { data: clients = [], isLoading } = useCrmCompanies({ is_customer: true });
   const kpisQuery = useClientsPortfolioKpis();
 
-  const filtered = clients.filter((c) => {
-    if (!search) return true;
-    const q = search.toLowerCase();
-    return (
-      getCompanyDisplayName(c).toLowerCase().includes(q) ||
-      (c.cnpj ?? "").toLowerCase().includes(q) ||
-      (c.cidade ?? "").toLowerCase().includes(q)
-    );
-  });
+  const filtered = sortClients(
+    clients.filter((c) => {
+      if (!search) return true;
+      const q = search.toLowerCase();
+      return (
+        getCompanyDisplayName(c).toLowerCase().includes(q) ||
+        (c.cnpj ?? "").toLowerCase().includes(q) ||
+        (c.cidade ?? "").toLowerCase().includes(q)
+      );
+    }),
+    sort,
+  );
 
   const kpis = montarKpis(clients.length, isLoading, kpisQuery);
+
+  const exportarClientes = () => {
+    import('@/utils/excelExport').then(({ exportToExcel }) => {
+      import('@/lib/crm/client-export').then((mod) => {
+        exportToExcel({
+          filename: 'clientes',
+          columns: mod.CLIENT_EXPORT_COLUMNS.map((key) => ({ key, header: key })),
+          data: mod.buildClientExportRows(filtered),
+        });
+      });
+    });
+  };
 
   return (
     <>
@@ -162,12 +179,6 @@ export default function ClientsPage() {
           </div>
           
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" className="hidden sm:flex gap-2">
-              <Filter className="h-4 w-4" /> Filtros Avançados
-            </Button>
-            <Button size="sm" className="gap-2 shadow-lg shadow-primary/20">
-              <Plus className="h-4 w-4" /> Novo Cliente
-            </Button>
           </div>
         </div>
 
@@ -202,19 +213,31 @@ export default function ClientsPage() {
             </div>
             
             <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Button
+                variant="outline"
+                size="sm"
+                className="gap-2"
+                onClick={exportarClientes}
+                disabled={filtered.length === 0}
+                title="Exportar a lista filtrada para Excel"
+              >
+                <Download className="h-4 w-4" />
+                Exportar Excel
+              </Button>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-foreground">
-                    Ordenar por: <span className="font-semibold text-foreground">Nome</span>
+                    Ordenar por: <span className="font-semibold text-foreground">{CLIENT_SORT_LABELS[sort]}</span>
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   <DropdownMenuLabel>Critério</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem>Nome (A-Z)</DropdownMenuItem>
-                  <DropdownMenuItem>Data de Cadastro</DropdownMenuItem>
-                  <DropdownMenuItem>Volume de Compras</DropdownMenuItem>
-                  <DropdownMenuItem>Último Pedido</DropdownMenuItem>
+                  {(Object.keys(CLIENT_SORT_LABELS) as ClientSort[]).map((option) => (
+                    <DropdownMenuItem key={option} onClick={() => setSort(option)}>
+                      {CLIENT_SORT_LABELS[option]}
+                    </DropdownMenuItem>
+                  ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -248,11 +271,8 @@ export default function ClientsPage() {
                     ? `Não encontramos resultados para "${search}". Verifique a ortografia ou tente termos mais genéricos.` 
                     : "Comece adicionando seu primeiro cliente para gerenciar pedidos e analisar indicadores."}
                 </p>
-                {!search && (
-                  <Button className="mt-6 gap-2">
-                    <Plus className="h-4 w-4" /> Adicionar Primeiro Cliente
-                  </Button>
-                )}
+                {/* A base de clientes vem do CRM externo (somente leitura aqui):
+                    botão de cadastro nesta tela prometeria algo que não existe. */}
               </CardContent>
             </Card>
           ) : (

@@ -72,22 +72,3 @@ export function isPWA(): boolean {
          window.navigator.standalone === true;
 }
 
-/**
- * Solicita permissão para notificações (para futura implementação)
- */
-export async function requestNotificationPermission(): Promise<NotificationPermission> {
-  if (!('Notification' in window)) {
-    logger.warn('⚠️ Notificações não suportadas');
-    return 'denied';
-  }
-
-  if (Notification.permission === 'granted') {
-    return 'granted';
-  }
-
-  if (Notification.permission !== 'denied') {
-    return await Notification.requestPermission();
-  }
-
-  return Notification.permission;
-}

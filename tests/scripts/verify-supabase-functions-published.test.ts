@@ -95,9 +95,11 @@ describe('verifyPublishedFunctions', () => {
     // rodavam em produção sem passar pela verificação de publicação.
     // `webhook-inbound` fechou a lista: é o recebedor do webhook anunciado em
     // `WebhooksTab` e também rodava sem republicação verificada.
+    // `send-notification` (DND/digest + Web Push) e `trends-insights` entraram
+    // depois: rodavam em producao por deploy manual, fora da verificacao.
     // As 4 que aceitavam chamada anônima (auditoria de 28/11/2026) entraram
     // para que a autenticação no handler chegue ao ar.
-    expect(requiredFunctions).toHaveLength(26);
+    expect(requiredFunctions).toHaveLength(28);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',

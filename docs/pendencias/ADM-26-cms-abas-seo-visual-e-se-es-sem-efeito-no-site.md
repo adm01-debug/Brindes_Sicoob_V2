@@ -6,6 +6,8 @@
 
 ## Estado real conferido
 
+NAO IMPLEMENTADO, dependencia clara: `seo_global` e `visual_identity` sao gravados por `AdminCMSPage.tsx` e nao sao lidos por nenhum componente do site (unica ocorrencia no repo e a propria pagina de admin). Aplicar exige tocar no app inteiro (meta tags, tema, Google Analytics) - nao e bug, e funcionalidade a construir.
+
 NAO IMPLEMENTADO
 
 ## O que falta (auditoria)

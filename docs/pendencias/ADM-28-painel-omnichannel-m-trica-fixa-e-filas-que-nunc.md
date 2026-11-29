@@ -1,10 +1,12 @@
 # ADM-28 — Painel "Omnichannel": métrica fixa e filas que nunca andam
 
 - Origem: Notificações e configurações (Admin, BI e IA)
-- Status auditoria: STUB/MOCK | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: indicador de saúde inventado.
 
 ## Estado real conferido
+
+RESOLVIDO: A taxa fixa de 99,4% foi removida; `successRate(logs)` calcula sobre os logs reais e mostra "Sem dados" quando nao ha envio. PR #507.
 
 NAO IMPLEMENTADO
 

@@ -13,8 +13,8 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const RAIZ = resolve(__dirname, '../..');
-const ALVO = 'supabase/functions/kit-ai-builder/index.ts';
-const AUTH = "  const auth = await authorize(req, { requireRole: 'agente', enforceServerSide: true });\n  if (!auth.ok) return auth.response;\n";
+const ALVO = 'supabase/functions/detect-new-device/index.ts';
+const AUTH = '  const auth = await authorize(req);\n  if (!auth.ok) return auth.response;\n';
 
 /** Cópia da árvore onde o handler pode ser estragado sem tocar no repo. */
 function arvore(mudarHandler: (fonte: string) => string) {
@@ -27,7 +27,7 @@ function arvore(mudarHandler: (fonte: string) => string) {
   // partir de /tmp e o processo morreria antes de validar coisa alguma.
   symlinkSync(join(RAIZ, 'node_modules'), join(dir, 'node_modules'), 'dir');
   const fonte = readFileSync(join(RAIZ, ALVO), 'utf8');
-  expect(fonte, 'trecho de autenticação esperado em kit-ai-builder').toContain(AUTH);
+  expect(fonte, 'trecho de autenticação esperado em detect-new-device').toContain(AUTH);
   writeFileSync(join(dir, ALVO), mudarHandler(fonte));
   return dir;
 }
@@ -48,6 +48,6 @@ describe('gate 4c — authenticated exige autenticação efetiva no handler', ()
   ])('%s reprova', (_caso, troca) => {
     const r = rodar(arvore((f) => f.replace(AUTH, troca)));
     expect(r.status, r.stdout).toBe(1);
-    expect(r.stdout + r.stderr).toContain('[enforcement] kit-ai-builder (categoria=authenticated)');
+    expect(r.stdout + r.stderr).toContain('[enforcement] detect-new-device (categoria=authenticated)');
   });
 });

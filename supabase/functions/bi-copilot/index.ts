@@ -1,6 +1,7 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
+import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
 /**
  * Edge function `bi-copilot` — responde perguntas do vendedor sobre um cliente
  * com base no contexto BI (score, sazonalidade, afinidade, tendências, benchmarks).
@@ -69,6 +70,7 @@ REGRAS:
 - Sempre baseie a resposta nos dados do CONTEXTO. Se faltar dado, diga "não tenho esse dado, mas posso dizer que...".
 - Termine com uma SUGESTÃO DE AÇÃO acionável (ligar, enviar amostra, agendar, etc.).
 - Use números reais do contexto. Não invente.
+- Se o contexto trouxer isMock=true, diga explicitamente que aquele dado é de demonstração antes de qualquer conclusão — nunca apresente como histórico do cliente.
 - Não use jargão; fale como vendedor sênior orientando colega.
 
 CONTEXTO DO CLIENTE:
@@ -80,19 +82,28 @@ ${JSON.stringify(body.context, null, 2)}`;
       { role: "user" as const, content: body.question },
     ];
 
-    const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    let aiResponse: Response;
+    try {
+      aiResponse = await callAiWithTracking({
+        userId: auth.userId,
+        functionName: "bi-copilot",
         model: MODEL,
-        messages,
-        temperature: 0.4,
-        max_tokens: 400,
-      }),
-    });
+        apiKey: LOVABLE_API_KEY,
+        requestBody: {
+          messages,
+          temperature: 0.4,
+          max_tokens: 400,
+        },
+      });
+    } catch (error) {
+      if (error instanceof QuotaExceededError) {
+        return new Response(JSON.stringify({ error: "quota_exceeded" }), {
+          status: 429,
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      throw error;
+    }
 
     if (!aiResponse.ok) {
       const errText = await aiResponse.text();

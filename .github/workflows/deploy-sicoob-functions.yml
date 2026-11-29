@@ -62,6 +62,8 @@ jobs:
             send-scheduled-reports \
             connections-health-check \
             webhook-inbound \
+            send-notification \
+            trends-insights \
             quote-sync \
             detect-new-device \
             kit-ai-builder \

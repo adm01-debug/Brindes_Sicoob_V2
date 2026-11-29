@@ -105,7 +105,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-007  Command palette (⌘K) com destinos e ações sem efeito
-- Status: STUB/MOCK
+- Status: PARCIAL — destinos do ⌘K religados; ações mortas removidas.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/command/commandActions.tsx` (montada em `src/components/layout/MainLayout.tsx:49-51,81`).
 - Evidência no código:
   - Rotas inexistentes: `/catalogo` (`:100`), `/tecnicas` (`:129`), `/datas-comemorativas` (`:165`), `/relatorios` (`:174`), `/ajuda` (`:241`).
@@ -120,7 +121,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-008  Central de Ajuda inexistente
-- Status: NAO_INICIADA
+- Status: COMPLETA — `/ajuda` serve `HelpCenterPage` (`src/routes/config/tools.ts:10`).
+- ~~Status original: NAO_INICIADA~~
 - Origem: menu do usuário "Ajuda" (`src/components/layout/Header.tsx:130`), palette "Central de Ajuda" `/ajuda` (`commandActions.tsx:236-243`), texto do tour "use o botão de ajuda (?) no canto inferior direito" (`src/constants/onboarding.ts:116`).
 - Evidência no código: o `DropdownMenuItem` "Ajuda" não tem `onClick`. Não existe rota `/ajuda`. O botão flutuante de reiniciar tour (`src/components/onboarding/RestartTourButton.tsx`) está órfão, exportado só por `components/onboarding/index.ts`, que tem 0 importadores.
 - O que falta: uma página ou drawer de ajuda (FAQ, tutoriais, contato) e o botão (?) prometido no tour.
@@ -167,7 +169,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-012  Admin/supervisor cai em "acesso negado" logo após o login
-- Status: PARCIAL
+- Status: COMPLETA — `getDefaultRouteByRole("supervisor")` devolve `/admin/usuarios` e há teste em `tests/lib/sicoob-navigation-policy.test.ts:10`.
+- ~~Status original: PARCIAL~~
 - Origem: `src/lib/auth/auth-utils.ts:57-75` (`getDefaultRouteByRole`: `dev` e `supervisor` → `/admin/telemetria`), usado em `src/pages/Auth.tsx:81`.
 - Evidência no código: `/admin/telemetria` fica em `devRoutes` (`src/routes/config/dev.ts:10-13`) e em `DEV_ONLY_ROUTE_PREFIXES` (`src/lib/navigation/restricted-routes.ts:15`). `DevRoute.tsx:101-104` renderiza `DeniedDevRoute` para quem não é dev. `normalizeAssignedRoles` converte `admin`/`manager` em `supervisor` (`role-policy.ts:7-9`).
 - O que falta: uma rota inicial própria para supervisor/admin (ex.: `/admin/usuarios` ou `/gestor`).
@@ -176,7 +179,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-013  "Minha conta" / perfil do usuário não existe (redirects temporários)
-- Status: NAO_INICIADA
+- Status: COMPLETA — página `/perfil` com nome, telefone, foto e senha (PR #523); policy do bucket `avatars` em migration pendente de `APLICAR`.
+- ~~Status original: NAO_INICIADA~~
 - Origem: `src/App.tsx:92-93` (`/configuracoes` e `/perfil` → `<Navigate to="/admin/usuarios">`); `src/hooks/useCurrentSection.ts:20`; skeleton planejado `src/components/layout/SkeletonLoaders.tsx:260-262` (`ProfileSkeleton`); schema planejado `src/lib/validations/profileSchema.ts` (órfão).
 - Evidência no código: o único caminho de edição de nome e avatar é administrativo (`src/services/admin/UserService.ts:75-101`). Não existe troca de senha com o usuário logado; `supabase.auth.updateUser` só aparece em `ResetPassword.tsx:75`. O header mostra `profile.avatar_url` (`Header.tsx:124`), mas não há upload próprio.
 - O que falta: uma página de perfil (nome, telefone, avatar, senha, preferências) acessível a todos os papéis.
@@ -236,7 +240,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-021  Chips de categoria ativa usam lista mockada
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/catalog/CatalogActiveFilters.tsx:3,73-74`.
 - Evidência no código: `CATEGORIES.find(...)` vem de `src/data/mockData.ts:155-169` ("DADOS MOCKADOS", 12 categorias fixas). Categorias reais com outros IDs não geram chip. `mockData.ts` também alimenta `components/admin/products/ProductMarketingSection.tsx:18` (fora da fatia), com listas fixas de público-alvo, datas e endomarketing.
 - O que falta: usar `useExternalCategoriesQuery` (como `useSearch.ts:41-48` já faz).
@@ -401,7 +405,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-081  Limite de desconto exibido fixo em 10%
-- Status: STUB/MOCK
+- Status: COMPLETA — limite vem de `seller_discount_limits` via `useSellerDiscountLimits`, consumido em `useQuoteBuilderState.ts:506`; o banner com 10% fixo foi removido.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/pages/QuoteDetailPage.tsx:136` (`maxDiscountPercent={10}`).
 - Evidência no código: o banner (`components/quotes/QuoteManagerApprovalBanner.tsx:35`) mostra "excede o limite do vendedor (10%)". O limite real por vendedor existe em `seller_discount_limits` (`hooks/useSellerDiscountLimits`, `components/admin/SellerDiscountLimitsPanel.tsx:25`).
 - O que falta: ler o limite do vendedor do orçamento.
@@ -436,7 +441,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-085  "Editar" item no resumo do construtor sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — `onClick` chama `setActiveItemIndex(index)`, abrindo o item no painel de edicao.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/quotes/QuoteBuilderSummaryColumn.tsx:163`.
 - Evidência no código: `<Button … aria-label="Editar">` sem `onClick` (o botão "Excluir" ao lado funciona).
 - O que falta: abrir o item para edição (quantidade, cor, personalização).
@@ -465,7 +471,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 9. Pedidos e gestão de compras
 
 #### FE-090  Painel financeiro do pedido com margem fixa de 32%
-- Status: STUB/MOCK
+- Status: COMPLETA — `FinancialPanel.tsx` deixou de exibir margem inventada e passou a declarar "não calculada neste pedido".
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/orders/FinancialPanel.tsx:38-41` ("Margem estimada: 32%").
 - Evidência no código: valor literal, usado em `OrderDetailSheet.tsx:8` (Kanban de aprovação `ApprovalKanbanBoard.tsx:117`).
 - O que falta: calcular a margem com custo real ou remover.
@@ -474,7 +481,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-091  Filtro de pedidos: botão "Aplicar" sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — popover controlado; "Aplicar" confirma e fecha (`OrderFilters.tsx`), coberto por `tests/components/orders/order-filters-apply.test.tsx`.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/components/orders/OrderFilters.tsx:194`.
 - Evidência no código: `<Button className="flex-1">Aplicar</Button>` sem `onClick` (os filtros já aplicam ao mudar e o popover não fecha).
 - O que falta: fechar o popover ou aplicar em lote.
@@ -530,7 +538,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 10. Clientes
 
 #### FE-100  Tela de Clientes com KPIs fictícios e botões sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — KPIs vindos de `useClientsPortfolioKpis` com "—" quando nao medido; ordenacao real nos 4 criterios (`lib/crm/client-sort.ts`); botoes de cadastro fantasma removidos (o CRM externo e a fonte unica).
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/pages/ClientsPage.tsx:45` (comentário "Indicadores mockados para demonstração de excelência visual").
 - Evidência no código:
   - `:47-50` traz literais: "Novos (Mês)" = 12, "Ticket Médio" = "R$ 4.2k", "Taxa Retenção" = "94%".
@@ -545,7 +554,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 11. Kits
 
 #### FE-110  Salvar kit completo grava status inválido; ciclo de vida do kit não implementado
-- Status: PARCIAL
+- Status: COMPLETA — `customKitStatus` grava `ready`/`draft` (`lib/kit-builder/custom-kit-payload.ts`); arquivar e restaurar implementados em `useCustomKitPersistence.archiveKit` + aba "Arquivados" em `KitLibraryPage`.
+- ~~Status original: PARCIAL~~
 - Origem: trigger `validate_status_fields` em `custom_kits` (status `draft`, `ready`, `shared`, `archived`): `supabase/migrations/20260927200207_duplicate_order_atomic.sql:143-146`, aplicado por `trg_validate_kit_status` (`20260412231951_…sql:61-63`).
 - Evidência no código: `src/hooks/useCustomKitPersistence.ts:63` grava `status: kitState.isValid ? 'complete' : 'draft'` (usado em `components/kit-builder/KitPresentablePreview.tsx:39`). Nenhum código produz `ready`, `shared` ou `archived`. A biblioteca de kits (`KitLibraryPage.tsx`) não tem arquivar.
 - O que falta: mapear para `ready`, marcar `shared` ao gerar link e permitir arquivar.
@@ -678,7 +688,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 15. Notificações e relatórios
 
 #### FE-150  Push e sincronização offline do PWA não implementados
-- Status: NAO_INICIADA
+- Status: PARCIAL — Web Push concluído: o handler `push` do SW agora lê o JSON de `send-notification` (`{title, body, url, tag}`), usa os ícones que existem (`/favicon.svg`) e o clique abre/foca a `url`. Antes exibia `event.data.text()` cru, com título fixo "Gifts Store" e 3 ícones inexistentes. `requestNotificationPermission` (morto, a permissão é pedida em `usePushNotifications`) foi removido. **Falta:** fila offline de orçamentos — handler `sync` removido em vez de manter um TODO eterno; depende de decisão de produto sobre gravação local.
+- ~~Status original: NAO_INICIADA~~
 - Origem: `public/sw.js:149` ("Push notifications (para futura implementação)"), `:193-206` ("Background sync (para futura implementação)", `syncQuotes()` com `// TODO: Implementar lógica de sync`); `src/lib/sw-register.ts:76-92` (`requestNotificationPermission`, "para futura implementação").
 - Evidência no código: `requestNotificationPermission` nunca é chamada. Não há assinatura de push nem `SyncManager`. O SW usa ícones inexistentes (`/icon-192x192.png`, `/icon-72x72.png`, `/icon-96x96.png`; em `public/` só há `favicon.svg`/`.ico`) e título "Gifts Store".
 - O que falta: assinatura Web Push (VAPID e backend), envio e fila offline de orçamentos.
@@ -687,7 +698,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-151  Relatórios agendados sem disparo
-- Status: PARCIAL
+- Status: PARCIAL — **o disparo existe e está ativo.** `cron.job` em produção tem `scheduled-reports-worker` (`*/10 * * * *`, `active = t`) e o `job_run_details` registra **12 execuções nas últimas 2 horas**. Os segredos `sicoob_project_url` e `sicoob_internal_function_secret` estão no Vault. O que resta é só a credencial: `RESEND_API_KEY` (`send-scheduled-reports/index.ts:39`) — sem ela a função roda e não envia e-mail. Não é mais falta de cron.
+- ~~Status original: PARCIAL~~
 - Origem: `src/components/reports/ScheduledReportsManager.tsx` (widget "Relatórios Agendados" em `CustomizableDashboard.tsx:60,72`), `src/hooks/useScheduledReports.ts:47`.
 - Evidência no código: a UI grava agendamentos, mas nenhuma migration agenda `process-scheduled-reports`/`send-scheduled-reports` (declaradas em `supabase/config.toml:50-53`). O envio depende de `RESEND_API_KEY` (`supabase/functions/send-scheduled-reports/index.ts:24`).
 - O que falta: cron e credencial do provedor de e-mail.
@@ -698,7 +710,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 16. Autenticação e conta
 
 #### FE-160  Login social (Google/SSO) desligado
-- Status: ORFA
+- Status: COMPLETA — a decisão de provedor já foi tomada e implementada: **SSO Sicoob**, rota `/sso/callback` → `SSOCallbackPage` (`src/routes/config/public.ts:37`), com o banner de fallback para e-mail/senha em `Auth.tsx`. O item errado era o `SocialLoginButtons.tsx` (Google via `integrations/lovable`), órfão com `redirect_uri` para `/auth/callback` — rota que **não existe** (`grep` em `src/routes/` só acha `/sso/callback`). Removido.
+- ~~Status original: ORFA~~
 - Origem: README.md:229 ("Google OAuth como login social"); `docs/SCOPE_ALIGNMENT.md` ("Email/SSO Sicoob").
 - Evidência no código: `src/components/auth/SocialLoginButtons.tsx` tem 0 importadores, e o `redirect_uri` aponta para `/auth/callback` (`:24`), que não existe. A rota real é `/sso/callback` (`src/routes/config/public.ts:36-39`, página `SSOCallbackPage.tsx`). `src/pages/Auth.tsx:172,421-438` mantém o banner "Fallback social → email/senha" ativo. `src/integrations/lovable/index.ts` só é usado pelo componente órfão.
 - O que falta: decisão sobre o provedor (Google ou SSO Sicoob), botão na tela de login e redirect correto.
@@ -707,7 +720,10 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-161  Passkeys/biometria: hook stub
-- Status: STUB/MOCK
+- Status: PARCIAL — bloqueio real medido em produção. `select to_regclass('public.user_passkeys')` → **AUSENTE**: a migration `20251231124614_...sql` que cria a tabela nunca foi aplicada.
+- Feito: `useWebAuthn` agora faz detecção **real** via `PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()` (antes `isSupported` era `false` fixo, então o recurso nunca aparecia nem em aparelho compatível). `PasskeyLogin.tsx` (0 importadores) removido — o fluxo antigo autenticava comparando `credential_id`, sem desafio de uso único nem verificação de assinatura.
+- Falta: aplicar a migration de `user_passkeys` (DDL) + registro/login com desafio verificado server-side.
+- ~~Status original: STUB/MOCK~~
 - Origem: `docs/AUTH_PASSKEYS.md` (roadmap: challenge no backend e verificação de assinatura).
 - Evidência no código: `src/hooks/useWebAuthn.ts:1-33` retorna `isSupported: false` e funções que sempre negam. `src/components/auth/PasskeyLogin.tsx` está órfão. `components/security/PasskeyManager.tsx` (fora da fatia) usa o stub.
 - O que falta: Edge Function de challenge e verificação, integração com o Supabase Auth.
@@ -839,7 +855,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-192  Exportação Excel da lista de clientes (guia de integração não executado)
-- Status: NAO_INICIADA
+- Status: COMPLETA — botão "Exportar Excel" em `ClientsPage.tsx` usa `exportToExcel` (o mesmo caminho de `QuotesListPage`) com `buildClientExportRows`/`CLIENT_EXPORT_COLUMNS` (`src/lib/crm/client-export.ts`). Exporta a lista **filtrada** que está na tela, 9 colunas. Teste: `tests/lib/client-export.test.ts` (4 casos).
+- ~~Status original: NAO_INICIADA~~
 - Origem: `docs/EXCEL_INTEGRATION_GUIDE.md:3-8` (diz que `src/components/export/ExportExcelButton.tsx` já foi criado) e `:70-98` ("3. ClientList").
 - Evidência no código: `src/components/export/` não existe. `ClientsPage.tsx` não exporta nada. `src/utils/excelExport.ts:135` (`exportMultipleSheets`) não tem uso. Orçamentos e pedidos exportam por outro caminho.
 - O que falta: exportar clientes e atualizar o guia.
@@ -848,7 +865,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-193  Utilitários de infraestrutura planejados sem uso
-- Status: ORFA
+- Status: COMPLETA — removidos 9 arquivos com 0 importadores (`admin-export-utils`, `audit-logger`, `storage-resilience`, `print-area-grouping`, `quotePdfUtils`, `quote-data-mapper`, `formatters`, `filter-dev-only-items`, `dev-infra-messages`) e os 2 testes que só os exercitavam. Suíte: 682 arquivos / 7.384 testes verdes. **Mantidos** por terem consumidor: `resilience.ts` (`bitrixCircuitBreaker` em `QuoteBitrixSync.ts:10`) e `templateExport.ts` (3 telas de templates).
+- ~~Status original: ORFA~~
 - Origem e evidência (0 importadores ou exports sem uso):
   - `src/lib/admin-export-utils.ts` (`exportToExcel`/`importFromExcel` genéricos)
   - `src/lib/audit-logger.ts` (`logAdminAction`)

@@ -6,6 +6,8 @@
 
 ## Estado real conferido
 
+DECISAO DE ESCOPO PENDENTE: `N8nTab.tsx` guarda URL e token de n8n em `integration_credentials`, mas nenhuma edge consome essas credenciais. E configuracao sem consumidor.
+
 NAO IMPLEMENTADO
 
 ## O que falta (auditoria)

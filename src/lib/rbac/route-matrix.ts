@@ -57,6 +57,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   // ─── Autenticadas (qualquer papel logado) ────────────────────────────
   { path: "/", label: "Início / Catálogo", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "catalog" },
   { path: "/dashboard", label: "Dashboard pessoal", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
+  { path: "/perfil", label: "Meu perfil", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Nome, telefone, foto e senha pelo próprio usuário (FE-013)." },
   { path: "/ajuda", label: "Central de Ajuda", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
   { path: "/instalar", label: "Instalar aplicativo", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
   { path: "/produtos", label: "Produtos", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "catalog" },
@@ -95,6 +96,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/qa/run/:id", label: "Detalhe de execucao de QA", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Le qa_runs e qa_run_steps." },
   { path: "/admin/video-variantes", label: "Vídeos por variante", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/categories", label: "Categorias", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/admin/qualidade-catalogo", label: "Qualidade do catálogo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "catalog", notes: "Contagens reais via varredura paginada do catálogo (ADM-32)." },
   { path: "/admin/cms", label: "CMS", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/verbas", label: "Verbas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob", label: "Gestão SICOOB", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },

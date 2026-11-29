@@ -1,0 +1,381 @@
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/contexts/AuthContext";
+import { profileSchema, type ProfileFormData } from "@/lib/validations/profileSchema";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Loader2, Upload, Trash2, KeyRound, User } from "lucide-react";
+import { toast } from "sonner";
+import { PageSEO } from "@/components/seo/PageSEO";
+
+const AVATAR_BUCKET = "avatars";
+const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+const AVATAR_MIME_TYPES = ["image/png", "image/jpeg", "image/webp"];
+const MIN_PASSWORD_LENGTH = 8;
+const SESSION_EXPIRED_MESSAGE = "Sessão expirada. Entre novamente.";
+const AVATAR_ACCEPT = AVATAR_MIME_TYPES.join(",");
+
+function initialsOf(name: string | null | undefined): string {
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  const first = parts[0]?.[0] ?? "";
+  const last = parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "";
+  return (first + last).toUpperCase() || "?";
+}
+
+function validateAvatarFile(file: File): string | null {
+  if (!AVATAR_MIME_TYPES.includes(file.type)) return "Use uma imagem PNG, JPG ou WEBP.";
+  if (file.size > AVATAR_MAX_BYTES) return "A imagem precisa ter no máximo 2 MB.";
+  return null;
+}
+
+interface AvatarSectionProps {
+  userId: string | undefined;
+  avatarUrl: string | null;
+  displayName: string;
+  onSaved: (url: string | null) => void;
+}
+
+function AvatarSection({ userId, avatarUrl, displayName, onSaved }: AvatarSectionProps) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const upload = useMutation({
+    mutationFn: async (file: File) => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const invalid = validateAvatarFile(file);
+      if (invalid) throw new Error(invalid);
+
+      const ext = file.name.split(".").pop()?.toLowerCase() ?? "png";
+      const path = `${userId}/avatar.${ext}`;
+      const { error: uploadError } = await supabase.storage
+        .from(AVATAR_BUCKET)
+        .upload(path, file, { upsert: true, contentType: file.type });
+      if (uploadError) throw uploadError;
+
+      const { data } = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(path);
+      const publicUrl = `${data.publicUrl}?t=${Date.now()}`;
+      const { error } = await supabase.from("profiles").update({ avatar_url: publicUrl }).eq("user_id", userId);
+      if (error) throw error;
+      return publicUrl;
+    },
+    onSuccess: (url) => {
+      onSaved(url);
+      toast.success("Foto atualizada.");
+    },
+    onError: (error: Error) => toast.error(error.message || "Falha ao enviar a foto."),
+  });
+
+  const remove = useMutation({
+    mutationFn: async () => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const { error } = await supabase.from("profiles").update({ avatar_url: null }).eq("user_id", userId);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      onSaved(null);
+      toast.success("Foto removida.");
+    },
+    onError: (error: Error) => toast.error(error.message || "Falha ao remover a foto."),
+  });
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (file) upload.mutate(file);
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Foto</CardTitle>
+        <CardDescription>PNG, JPG ou WEBP, até 2 MB.</CardDescription>
+      </CardHeader>
+      <CardContent className="flex flex-wrap items-center gap-4">
+        <Avatar className="h-20 w-20">
+          {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName || "Foto de perfil"} /> : null}
+          <AvatarFallback className="text-lg">{initialsOf(displayName)}</AvatarFallback>
+        </Avatar>
+        <div className="flex flex-wrap gap-2">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={AVATAR_ACCEPT}
+            className="hidden"
+            onChange={handleFileChange}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            disabled={upload.isPending}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            {upload.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+            Enviar foto
+          </Button>
+          {avatarUrl ? (
+            <Button type="button" variant="ghost" disabled={remove.isPending} onClick={() => remove.mutate()}>
+              <Trash2 className="h-4 w-4" /> Remover
+            </Button>
+          ) : null}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+interface ProfileDataCardProps {
+  userId: string | undefined;
+  email: string;
+  form: ProfileFormData;
+  onChange: (next: ProfileFormData) => void;
+  errors: Record<string, string>;
+  onSaved: () => void;
+  onInvalid: (errors: Record<string, string>) => void;
+}
+
+function ProfileDataCard({ userId, email, form, onChange, errors, onSaved, onInvalid }: ProfileDataCardProps) {
+  const save = useMutation({
+    mutationFn: async (data: ProfileFormData) => {
+      if (!userId) throw new Error(SESSION_EXPIRED_MESSAGE);
+      const payload = { full_name: data.full_name.trim(), phone: data.phone?.trim() || null };
+      const { error } = await supabase.from("profiles").update(payload).eq("user_id", userId);
+      if (error) throw error;
+      const { error: authError } = await supabase.auth.updateUser({ data: { full_name: payload.full_name } });
+      if (authError) throw authError;
+    },
+    onSuccess: () => {
+      toast.success("Perfil atualizado.");
+      onSaved();
+    },
+    onError: (error: Error) => toast.error(error.message || "Não foi possível salvar o perfil."),
+  });
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base">Dados pessoais</CardTitle>
+        <CardDescription>O nome aparece nos orçamentos e aprovações.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form
+          onSubmit={(event: FormEvent) => {
+            event.preventDefault();
+            const parsed = profileSchema.safeParse(form);
+            if (!parsed.success) {
+              onInvalid(collectErrors(form));
+              return;
+            }
+            save.mutate(parsed.data);
+          }}
+          className="space-y-4"
+          noValidate
+        >
+          <div className="space-y-2">
+            <Label htmlFor="profile-name">Nome completo</Label>
+            <Input
+              id="profile-name"
+              value={form.full_name}
+              onChange={(event) => onChange({ ...form, full_name: event.target.value })}
+              aria-invalid={Boolean(errors.full_name)}
+              autoComplete="name"
+            />
+            {errors.full_name ? <p className="text-xs text-destructive">{errors.full_name}</p> : null}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="profile-phone">Telefone</Label>
+            <Input
+              id="profile-phone"
+              value={form.phone ?? ""}
+              onChange={(event) => onChange({ ...form, phone: event.target.value })}
+              placeholder="(11) 99999-9999"
+              aria-invalid={Boolean(errors.phone)}
+              autoComplete="tel"
+            />
+            {errors.phone ? <p className="text-xs text-destructive">{errors.phone}</p> : null}
+            <UsabilityNote />
+          </div>
+
+          <div className="space-y-1">
+            <Label>E-mail</Label>
+            <div className="flex items-center gap-2">
+              <Input value={email} readOnly disabled />
+              <Badge variant="secondary">Não editável</Badge>
+            </div>
+            <p className="text-xs text-muted-foreground">Para trocar o e-mail, peça ao administrador.</p>
+          </div>
+
+          <Button type="submit" disabled={save.isPending}>
+            {save.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            Salvar dados
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+function UsabilityNote() {
+  return <p className="text-xs text-muted-foreground">Usado para avisos e notificações por WhatsApp.</p>;
+}
+
+function PasswordCard() {
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+
+  const change = useMutation({
+    mutationFn: async (password: string) => {
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      setNewPassword("");
+      setConfirmPassword("");
+      toast.success("Senha alterada.");
+    },
+    onError: (error: Error) => toast.error(error.message || "Não foi possível trocar a senha."),
+  });
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (newPassword.length < MIN_PASSWORD_LENGTH) {
+      toast.error(`A senha precisa ter pelo menos ${MIN_PASSWORD_LENGTH} caracteres.`);
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error("As senhas não conferem.");
+      return;
+    }
+    change.mutate(newPassword);
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base flex items-center gap-2">
+          <KeyRound className="h-4 w-4" /> Senha
+        </CardTitle>
+        <CardDescription>Mínimo de {MIN_PASSWORD_LENGTH} caracteres.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={submit} className="space-y-4" noValidate>
+          <div className="space-y-2">
+            <Label htmlFor="new-password">Nova senha</Label>
+            <Input
+              id="new-password"
+              type="password"
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="confirm-password">Confirme a nova senha</Label>
+            <Input
+              id="confirm-password"
+              type="password"
+              value={confirmPassword}
+              onChange={(event) => setConfirmPassword(event.target.value)}
+              autoComplete="new-password"
+            />
+          </div>
+          <Separator />
+          <Button type="submit" variant="outline" disabled={change.isPending || !newPassword || !confirmPassword}>
+            {change.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+            Trocar senha
+          </Button>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
+
+function collectErrors(data: ProfileFormData): Record<string, string> {
+  const parsed = profileSchema.safeParse(data);
+  if (parsed.success) return {};
+  const next: Record<string, string> = {};
+  for (const issue of parsed.error.issues) next[String(issue.path[0])] = issue.message;
+  return next;
+}
+
+interface InitialProfileState {
+  name: string;
+  phone: string;
+  avatar: string | null;
+}
+
+export function deriveInitialState(
+  profile: { full_name?: string | null; phone?: string | null; avatar_url?: string | null } | null,
+  metadataName: unknown,
+): InitialProfileState {
+  const metadata = typeof metadataName === "string" ? metadataName : "";
+  return {
+    name: profile?.full_name || metadata || "",
+    phone: profile?.phone || "",
+    avatar: profile?.avatar_url || null,
+  };
+}
+
+export default function MeuPerfilPage() {
+  const { user, profile, refreshProfile } = useAuth();
+  const [form, setForm] = useState<ProfileFormData>({ full_name: "", phone: "" });
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
+
+  const initial = deriveInitialState(profile, user?.user_metadata?.full_name);
+  const initialKey = `${initial.name}\u0000${initial.phone}\u0000${initial.avatar ?? ""}`;
+
+  useEffect(() => {
+    setForm({ full_name: initial.name, phone: initial.phone });
+    setAvatarUrl(initial.avatar);
+  }, [initialKey]);
+
+  const handleSaved = () => void refreshProfile();
+
+  return (
+    <>
+      <PageSEO title="Meu perfil" description="Edite seu nome, telefone, foto e senha." />
+      <div className="container mx-auto max-w-3xl space-y-6 p-4 md:p-6">
+        <div>
+          <h1 className="font-display text-2xl font-bold flex items-center gap-2">
+            <User className="h-6 w-6" /> Meu perfil
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            Seus dados de contato e acesso — sem precisar pedir ao administrador.
+          </p>
+        </div>
+
+        <AvatarSection
+          userId={user?.id}
+          avatarUrl={avatarUrl}
+          displayName={form.full_name}
+          onSaved={(url) => {
+            setAvatarUrl(url);
+            handleSaved();
+          }}
+        />
+
+        <ProfileDataCard
+          userId={user?.id}
+          email={profile?.email ?? user?.email ?? ""}
+          form={form}
+          errors={validationErrors}
+          onChange={setForm}
+          onSaved={() => {
+            setValidationErrors({});
+            handleSaved();
+          }}
+          onInvalid={setValidationErrors}
+        />
+
+        <PasswordCard />
+      </div>
+    </>
+  );
+}

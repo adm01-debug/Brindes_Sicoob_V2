@@ -9,7 +9,7 @@ import { useTecnicasUnificadas, useCategoriasTecnicas } from "@/hooks/useTecnica
 import { TechniqueFormDialog } from "./techniques-manager/TechniqueFormDialog";
 import { TechniqueTable } from "./techniques-manager/TechniqueTable";
 
-export function TechniquesManager() {
+export function TechniquesManager({ readOnly = true }: { readOnly?: boolean }) {
   const { tecnicas, isLoading, toggleStatus, create, isCreating, update, remove, isRemoving } = useTecnicasUnificadas();
   const categorias = useCategoriasTecnicas();
 
@@ -23,9 +23,13 @@ export function TechniquesManager() {
               Técnicas de Personalização
               <Badge variant="outline" className="ml-2 gap-1"><Database className="h-3 w-3" />BD Externo</Badge>
             </CardTitle>
-            <CardDescription>Gerencie as técnicas disponíveis no catálogo Promobrind</CardDescription>
+            <CardDescription>
+              {readOnly
+                ? "Consulta das técnicas do catálogo Promobrind — a origem é somente leitura."
+                : "Gerencie as técnicas disponíveis no catálogo Promobrind"}
+            </CardDescription>
           </div>
-          <TechniqueFormDialog categorias={categorias} isCreating={isCreating} onCreate={create} />
+          {!readOnly && <TechniqueFormDialog categorias={categorias} isCreating={isCreating} onCreate={create} />}
         </div>
       </CardHeader>
       <CardContent>
@@ -36,6 +40,7 @@ export function TechniquesManager() {
           onToggleStatus={toggleStatus}
           onUpdate={update}
           onRemove={remove}
+          readOnly={readOnly}
         />
         <div className="mt-4 pt-4 border-t text-xs text-muted-foreground flex items-center gap-2">
           <Database className="h-3 w-3" />
