@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a9baa2a5ea569aeaaabe81c450fb1b9d314df660` (2026-11-29T04:40:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ae7ff26b71d3692445f3d91132f8a36825ef0166` (2026-11-29T05:25:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,11 +36,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5383 |
 | arquivos_codigo | 3249 |
-| linhas_codigo | 516911 |
+| linhas_codigo | 516913 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
-| itens_menu | 89 |
+| itens_menu | 90 |
 | modulos | 146 |
 | componentes | 1166 |
 | hooks | 391 |
@@ -126,7 +126,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 33 | 80 | 67 | 382 | 33 | 99 |
+| pages | 34 | 80 | 67 | 382 | 33 | 99 |
 | pages/admin | 27 | 46 | 69 | 141 | 27 | 91 |
 | pages/quotes | 0 | 1 | 1 | 5 | 5 | 7 |
 | pages/sicoob | 15 | 22 | 22 | 32 | 8 | 36 |
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37470 nós · 62320 arestas · 2791 comunidades · grafo do commit `a9baa2a5`
+- 37470 nós · 62320 arestas · 2791 comunidades · grafo do commit `ae7ff26b`
 - comunidades maiores: ref_components (688), ref_lib (286), ref_integrations (280), react (270), ref_node_fs (256), ref_hooks (245), sonner (245), @tanstack/react-query (225), lucide-react (223), framer-motion (217), react-router-dom (212), getCorsHeaders (202)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -496,9 +496,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
 - PENDENCIAS.md (11)
-- .github/workflows/deploy-sicoob-functions.yml (10)
 - RELATORIO_CI.md (10)
 - package-lock.json (10)
+- .github/workflows/deploy-sicoob-functions.yml (9)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (9)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/integrations/supabase/types.ts (9)
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `ae7ff26` feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)
 - 2026-11-29 `a9baa2a` chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)
 - 2026-11-29 `b3c9ace` chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)
 - 2026-11-29 `9eb89f3` infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `f6483df` feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)
 - 2026-11-29 `a80007a` feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)
 - 2026-11-29 `1b3f07f` feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)
-- 2026-11-29 `25177c5` fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

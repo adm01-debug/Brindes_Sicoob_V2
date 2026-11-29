@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
+  "commit": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
   "branch": "main",
-  "data_commit": "2026-11-29T04:40:23-03:00",
+  "data_commit": "2026-11-29T05:25:52-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae7ff26",
+    "data": "2026-11-29",
+    "assunto": "feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)"
+   },
    {
     "sha": "a9baa2a",
     "data": "2026-11-29",
@@ -126,11 +131,6 @@
     "sha": "a93a3eb",
     "data": "2026-11-28",
     "assunto": "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)"
-   },
-   {
-    "sha": "4d74836",
-    "data": "2026-11-28",
-    "assunto": "fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)"
    }
   ],
   "arquivos_mudados_7d": 480,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/sicoob",
@@ -222,16 +222,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 10
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 7
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
    }
   ],
@@ -316,11 +316,11 @@
  "contagens": {
   "arquivos_total": 5383,
   "arquivos_codigo": 3249,
-  "linhas_codigo": 516911,
+  "linhas_codigo": 516913,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 89,
+  "itens_menu": 90,
   "modulos": 146,
   "componentes": 1166,
   "hooks": 391,
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167307
+   "linhas": 167309
   },
   "src/constants": {
    "arquivos": 3,

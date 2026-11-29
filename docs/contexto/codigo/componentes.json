@@ -8730,7 +8730,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 706,
+   "linhas": 708,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth"

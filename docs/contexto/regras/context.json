@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
+  "sha": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 07:41 UTC",
+  "generated_at": "2026-11-29 08:26 UTC",
   "files_total": 5386,
   "code_files": 3942,
-  "code_lines": 583861
+  "code_lines": 583863
  },
  "version": "1.3.2",
- "facts_hash": "954f585772fc2e96",
+ "facts_hash": "d0e57eae1f93ed49",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66497,7 +66497,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167307,
+   "lines": 167309,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -203116,7 +203116,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 706,
+   "lines": 708,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -265388,10 +265388,20 @@
   }
  },
  "git": {
-  "sha": "a9baa2a5ea569aeaaabe81c450fb1b9d314df660",
+  "sha": "ae7ff26b71d3692445f3d91132f8a36825ef0166",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ae7ff26",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/layout/SidebarReorganized.tsx"
+    ]
+   },
    {
     "sha": "a9baa2a",
     "date": "2026-11-29",
@@ -265763,18 +265773,6 @@
      "src/routes/config/quotes.ts",
      "tests/admin/admin-route-contract.test.ts"
     ]
-   },
-   {
-    "sha": "ab8d28a",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)",
-    "files": [
-     "src/pages/admin/AdminAuditPage.tsx",
-     "src/pages/admin/qa/PreflightPage.tsx",
-     "src/routes/config/admin.ts",
-     "tests/admin/admin-route-contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265787,8 +265785,12 @@
     3
    ],
    [
-    "tests/admin/admin-route-contract.test.ts",
-    3
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    2
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -265799,7 +265801,7 @@
     2
    ],
    [
-    "src/routes/config/admin.ts",
+    "tests/admin/admin-route-contract.test.ts",
     2
    ],
    [
@@ -265852,10 +265854,6 @@
    ],
    [
     "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
-    1
-   ],
-   [
-    "src/hooks/bi/useIndustryTrends.ts",
     1
    ]
   ]
