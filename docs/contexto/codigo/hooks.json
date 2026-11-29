@@ -2415,7 +2415,7 @@
    "hooks_exportados": [
     "useIndustryTrends"
    ],
-   "linhas": 163,
+   "linhas": 187,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [
@@ -2435,7 +2435,7 @@
     "src/lib/bi/dossierPdfGenerator.ts",
     "src/lib/bi/pptxGenerator.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/bi/useSeasonalPeakNotifications.ts",

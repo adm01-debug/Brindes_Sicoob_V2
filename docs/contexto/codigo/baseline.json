@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c57df4a6193129f71ff57c2cc291f81230b9439e",
+  "commit": "661e165a242a889c279107b5c5b2b42008cb1f18",
   "branch": "main",
-  "data_commit": "2026-11-29T03:37:24-03:00",
+  "data_commit": "2026-11-29T03:50:57-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "661e165",
+    "data": "2026-11-29",
+    "assunto": "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)"
+   },
    {
     "sha": "c57df4a",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "ef4dd60",
     "data": "2026-11-28",
     "assunto": "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)"
-   },
-   {
-    "sha": "ab8d28a",
-    "data": "2026-11-28",
-    "assunto": "feat: publica evidencias de auditoria e detalhe de execucao de QA (#502)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5390,
-  "arquivos_codigo": 3259,
-  "linhas_codigo": 518058,
+  "arquivos_total": 5392,
+  "arquivos_codigo": 3260,
+  "linhas_codigo": 518111,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
-  "migrations": 644,
+  "migrations": 645,
   "cron_jobs": 30,
-  "testes": 998,
+  "testes": 999,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 313,
-   "linhas": 48572
+   "linhas": 48596
   },
   "src/integrations": {
    "arquivos": 3,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 166,
-   "linhas": 18999
+   "arquivos": 167,
+   "linhas": 19028
   },
   "tests/integration": {
    "arquivos": 4,

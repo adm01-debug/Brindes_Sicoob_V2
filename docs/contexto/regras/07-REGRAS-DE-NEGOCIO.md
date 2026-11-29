@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57df4a619` · branch `main` · 2026-11-29 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `661e165a24` · branch `main` · 2026-11-29 06:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3263,6 +3263,10 @@ _nenhum item encontrado_
   ```
   return sources.some((source) => source.isLoading);
   ```
+- **computeTrend(current: number, previous: number | null | undefined,)** — `src/hooks/bi/useIndustryTrends.ts`
+  ```
+  trend: "up" | "stable" | "down" | null; deltaPct: number | null
+  ```
 - **formatPrice(value: number | null | undefined)** — `src/hooks/gravacao/gravacao-constants.ts`
   ```
   if (value === null || value === undefined) return '-'; return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
@@ -4567,6 +4571,7 @@ _nenhum item encontrado_
 | `* - Share-of-wallet 10% (estimativa)` | `src/hooks/bi/useClientHealthScore.ts` |
 | `* - Ticket vs setor 20%` | `src/hooks/bi/useClientHealthScore.ts` |
 | `const THRESHOLD = 15; // ±15% = "na média"` | `src/hooks/bi/useClientVsIndustry.ts` |
+| `* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades.` | `src/hooks/bi/useIndustryTrends.ts` |
 | `/** Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */` | `src/hooks/quotes/quoteTypes.ts` |
 | `* Projeta `forecastDays` à frente. Usa intervalo de confiança ~95% (1.96 * residualStd).` | `src/lib/forecast.ts` |
 | `avg_daily_depletion_90d: Math.round(depletion30d * 0.9 * 10) / 10,` | `src/lib/stock-chart-utils.ts` |
@@ -4911,6 +4916,7 @@ _nenhum item encontrado_
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
 | `MAX_TRENDS` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
+| `TREND_DEADBAND_PCT` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
 | `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
 | `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
 | `VOLUME_WINDOW_DAYS` | `7` | `src/hooks/bi/useSmartAlerts.ts` |
@@ -4930,8 +4936,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
 | `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
 | `MAX_ENTRIES` | `5` | `src/hooks/voice/useVoiceHistory.ts` |
-| `EXPERT_CHAT_MAX_MESSAGES` | `30` | `src/lib/assistant-message-window.ts` |
-| … +201 linhas — lista completa em `context.json` | | |
+| … +202 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5773,7 +5778,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7760 testes em 804 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7765 testes em 805 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6077,7 +6082,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| … +504 linhas — lista completa em `context.json` | | |
+| … +505 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

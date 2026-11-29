@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c57df4a619` · branch `main` · 2026-11-29 06:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `661e165a24` · branch `main` · 2026-11-29 06:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -871,7 +871,7 @@ Middleware matcher (Next.js): nenhum
 |---|---|---|---|
 | grant | anon, authenticated | execute | `get_sicoob_invitation` |
 | grant | anon, authenticated, service_role | execute | `search_products_semantic`, `get_public_quote_approval`, `submit_quote_response`, `submit_signed_quote_response`, `get_quote_token_by_value`, `set_postgrest_request_timeout`, `get_public_favorite_list`, `get_public_favorite_reactions`, `get_public_favorite_reactions` |
-| grant | authenticated | execute | `seed_discount_test_users`, `cleanup_discount_test_data`, `get_bundle_suggestions`, `get_client_top_products`, `get_industry_top_products`, `get_industry_benchmark_stats`, `get_web_vitals_summary`, `check_hardening_status`, `get_top_favorited_products`, `get_favorites_weekly_count`, `set_connections_auto_test_interval`, `get_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_connection_failure_window_minutes`, `get_auto_test_job_status` … +128 |
+| grant | authenticated | execute | `seed_discount_test_users`, `cleanup_discount_test_data`, `get_bundle_suggestions`, `get_client_top_products`, `get_industry_top_products`, `get_industry_benchmark_stats`, `get_web_vitals_summary`, `check_hardening_status`, `get_top_favorited_products`, `get_favorites_weekly_count`, `set_connections_auto_test_interval`, `get_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_connection_failure_window_minutes`, `get_auto_test_job_status` … +129 |
 | grant | authenticated | insert, select | `telemetry_events`, `telemetry_logs` |
 | grant | authenticated | select | `test_suites_runs`, `sicoob_approval_delegations`, `sicoob_invitations`, `sicoob_invitation_events`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `access_blocked_log` |
 | grant | authenticated | select, insert | `quote_save_idempotency`, `search_analytics`, `search_analytics`, `pa_budget_entries`, `limit_increase_requests` |

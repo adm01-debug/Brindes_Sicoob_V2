@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c57df4a6193129f71ff57c2cc291f81230b9439e",
+  "sha": "661e165a242a889c279107b5c5b2b42008cb1f18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 06:48 UTC",
-  "files_total": 5393,
-  "code_files": 3950,
-  "code_lines": 584780
+  "generated_at": "2026-11-29 06:51 UTC",
+  "files_total": 5395,
+  "code_files": 3952,
+  "code_lines": 584945
  },
  "version": "1.3.2",
- "facts_hash": "d6a9f6e42951b9ec",
+ "facts_hash": "081d5bc4702605cd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,9 +355,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1539,
+   ".ts": 1540,
    ".tsx": 1490,
-   ".sql": 709,
+   ".sql": 710,
    ".mjs": 146,
    ".py": 73,
    ".cjs": 7,
@@ -37450,20 +37450,6 @@
      "quotes"
     ]
    },
-   "get_industry_top_products": {
-    "args": "_company_ids text[], _days integer DEFAULT 90, _limit integer DEFAULT 10",
-    "returns": "TABLE (\n  product_id text,\n  product_name text,\n  product_image_url text,\n  total_quantity bigint,\n  unique_clients bigint,\n  unique_sellers bigint,\n  total_revenue numeric,\n  avg_unit_price numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260417005020_610a80ab-3d49-431a-bafa-f5025b5cd99a.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT qi.product_id, qi.product_name, MAX(qi.product_image_url) AS product_image_url, SUM(qi.quantity)::bigint AS total_quantity, COUNT(DISTINCT q.client_id)::bigint AS unique_clients, COUNT(DISTINCT q.seller_id)::bigint AS unique_sellers, SUM(COALESCE(qi.subtotal, qi.quantity * qi.unit_price))::numeric AS total_revenue, AVG(qi.unit_price)::numeric AS avg_unit_price FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE q.client_id = ANY(_company_ids) AND q.status IN ('sent','viewed','approved','converted','pending_approval') AND q.created_at >= now() - (GREATEST(_days, 1) || ' days')::interval AND ( auth.uid() IS NOT NULL ) GROUP BY qi.product_id, qi.product_name ORDER …",
-    "raises": [],
-    "tables": [
-     "quote_items",
-     "quotes"
-    ]
-   },
    "get_industry_benchmark_stats": {
     "args": "_company_ids text[], _days integer DEFAULT 180",
     "returns": "TABLE (\n  total_clients_sampled bigint,\n  avg_ltv numeric,\n  avg_ticket numeric,\n  avg_quotes_per_client numeric,\n  avg_items_per_quote numeric,\n  top_product_name text,\n  total_revenue numeric\n)",
@@ -42764,6 +42750,26 @@
     ],
     "tables": [
      "pa_budgets"
+    ]
+   },
+   "get_industry_top_products": {
+    "args": "_company_ids text[], _days integer DEFAULT 90, _limit integer DEFAULT 1000",
+    "returns": "TABLE (\n  product_id text,\n  product_name text,\n  product_image_url text,\n  total_quantity bigint,\n  unique_clients bigint,\n  unique_sellers bigint,\n  total_revenue numeric,\n  avg_unit_price numeric,\n  previous_quantity bigint,\n  previous_clients bigint\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH janela AS ( SELECT GREATEST(_days, 1) AS dias, now() - (GREATEST(_days, 1) || ' days')::interval AS inicio_atual ), base AS ( SELECT qi.product_id, qi.product_name, qi.product_image_url, qi.quantity, qi.subtotal, qi.unit_price, q.client_id, q.seller_id, q.created_at FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id CROSS JOIN janela j WHERE q.client_id = ANY(_company_ids) AND q.status IN ('sent','viewed','approved','converted','pending_approval') AND q.created_at >= j.inicio_atual - (j.dias || ' days')::interval AND auth.uid() IS NOT NULL ), atual AS ( SELECT b.* FROM base b, janela j WHERE b.created_at >= j.inicio_atual ), anterior AS ( SELECT b.product_id, b.quanti …",
+    "raises": [],
+    "tables": [
+     "agg_anterior",
+     "agg_atual",
+     "anterior",
+     "atual",
+     "base",
+     "janela",
+     "quote_items",
+     "quotes"
     ]
    },
    "check_migration_status": {
@@ -48949,6 +48955,7 @@
    "supabase/migrations/20261127153000_fix_approval_dispatch_response_skew.sql",
    "supabase/migrations/20261127190000_prune_cron_job_run_details.sql",
    "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
+   "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
    "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
@@ -55938,6 +55945,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql"
    }
   ],
   "raises": [
@@ -56773,7 +56788,7 @@
    "column:quotes.real_subtotal": "Subtotal real (sem markup). Usado para auditoria e alçada.",
    "column:quotes.real_discount_percent": "Desconto efetivo real vs real_subtotal. Usado para validar a alçada do vendedor.",
    "function:get_client_top_products": "BI: top produtos orçados/aprovados por cliente. Restrito ao próprio vendedor ou admin/manager.",
-   "function:get_industry_top_products": "BI: top produtos vendidos para um conjunto de empresas (mesmo ramo de atividade). Visível a qualquer autenticado.",
+   "function:get_industry_top_products": "BI: top produtos orcados para empresas do mesmo ramo. Traz a janela atual (_days) e a anterior de mesmo tamanho (previous_*) para que a tendencia seja medida, nao estimada.",
    "function:get_industry_benchmark_stats": "BI Fase 2: estatísticas agregadas de um conjunto de empresas do mesmo ramo para benchmarking cliente vs setor.",
    "column:connection_test_history.error_kind": "Structured error category: timeout | network | dns | http | auth | config | unknown. Null for legacy rows or successes.",
    "column:connection_test_history.attempts": "Number of attempts performed for this test (1 = first try succeeded; 2 = retry after a transient failure).",
@@ -66749,7 +66764,7 @@
   {
    "module": "src/hooks",
    "files": 313,
-   "lines": 48572,
+   "lines": 48596,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68096,8 +68111,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 644,
-   "lines": 58699,
+   "files": 645,
+   "lines": 58811,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68201,8 +68216,8 @@
   },
   {
    "module": "tests",
-   "files": 764,
-   "lines": 101443,
+   "files": 765,
+   "lines": 101472,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -97517,6 +97532,11 @@
     "value": "10"
    },
    {
+    "file": "src/hooks/bi/useIndustryTrends.ts",
+    "name": "TREND_DEADBAND_PCT",
+    "value": "10"
+   },
+   {
     "file": "src/hooks/bi/useSmartAlerts.ts",
     "name": "PRODUCTION_STALL_DAYS",
     "value": "5"
@@ -111808,6 +111828,12 @@
     "body": "return sources.some((source) => source.isLoading);"
    },
    {
+    "file": "src/hooks/bi/useIndustryTrends.ts",
+    "name": "computeTrend",
+    "params": "current: number, previous: number | null | undefined,",
+    "body": "trend: \"up\" | \"stable\" | \"down\" | null; deltaPct: number | null"
+   },
+   {
     "file": "src/hooks/gravacao/gravacao-constants.ts",
     "name": "formatPrice",
     "params": "value: number | null | undefined",
@@ -115590,6 +115616,10 @@
    {
     "file": "src/hooks/bi/useClientVsIndustry.ts",
     "line": "const THRESHOLD = 15; // ±15% = \"na média\""
+   },
+   {
+    "file": "src/hooks/bi/useIndustryTrends.ts",
+    "line": "* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades."
    },
    {
     "file": "src/hooks/quotes/quoteTypes.ts",
@@ -135172,6 +135202,26 @@
    {
     "file": "tests/hooks/bi/useIndustryTrends.erro-crm.test.tsx",
     "name": "setor que respondeu sem produto continua sem erro"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    "name": "computeTrend — janela atual contra a anterior"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    "name": "marca "
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    "name": "marca "
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    "name": "trata variação pequena como estável, em vez de inventar tendência"
+   },
+   {
+    "file": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    "name": "devolve null quando não há janela anterior para comparar"
    },
    {
     "file": "tests/hooks/bi/useIndustryTrends.test.tsx",
@@ -159300,20 +159350,6 @@
      "quotes"
     ]
    },
-   "get_industry_top_products": {
-    "args": "_company_ids text[], _days integer DEFAULT 90, _limit integer DEFAULT 10",
-    "returns": "TABLE (\n  product_id text,\n  product_name text,\n  product_image_url text,\n  total_quantity bigint,\n  unique_clients bigint,\n  unique_sellers bigint,\n  total_revenue numeric,\n  avg_unit_price numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260417005020_610a80ab-3d49-431a-bafa-f5025b5cd99a.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT qi.product_id, qi.product_name, MAX(qi.product_image_url) AS product_image_url, SUM(qi.quantity)::bigint AS total_quantity, COUNT(DISTINCT q.client_id)::bigint AS unique_clients, COUNT(DISTINCT q.seller_id)::bigint AS unique_sellers, SUM(COALESCE(qi.subtotal, qi.quantity * qi.unit_price))::numeric AS total_revenue, AVG(qi.unit_price)::numeric AS avg_unit_price FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE q.client_id = ANY(_company_ids) AND q.status IN ('sent','viewed','approved','converted','pending_approval') AND q.created_at >= now() - (GREATEST(_days, 1) || ' days')::interval AND ( auth.uid() IS NOT NULL ) GROUP BY qi.product_id, qi.product_name ORDER …",
-    "raises": [],
-    "tables": [
-     "quote_items",
-     "quotes"
-    ]
-   },
    "get_industry_benchmark_stats": {
     "args": "_company_ids text[], _days integer DEFAULT 180",
     "returns": "TABLE (\n  total_clients_sampled bigint,\n  avg_ltv numeric,\n  avg_ticket numeric,\n  avg_quotes_per_client numeric,\n  avg_items_per_quote numeric,\n  top_product_name text,\n  total_revenue numeric\n)",
@@ -164614,6 +164650,26 @@
     ],
     "tables": [
      "pa_budgets"
+    ]
+   },
+   "get_industry_top_products": {
+    "args": "_company_ids text[], _days integer DEFAULT 90, _limit integer DEFAULT 1000",
+    "returns": "TABLE (\n  product_id text,\n  product_name text,\n  product_image_url text,\n  total_quantity bigint,\n  unique_clients bigint,\n  unique_sellers bigint,\n  total_revenue numeric,\n  avg_unit_price numeric,\n  previous_quantity bigint,\n  previous_clients bigint\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH janela AS ( SELECT GREATEST(_days, 1) AS dias, now() - (GREATEST(_days, 1) || ' days')::interval AS inicio_atual ), base AS ( SELECT qi.product_id, qi.product_name, qi.product_image_url, qi.quantity, qi.subtotal, qi.unit_price, q.client_id, q.seller_id, q.created_at FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id CROSS JOIN janela j WHERE q.client_id = ANY(_company_ids) AND q.status IN ('sent','viewed','approved','converted','pending_approval') AND q.created_at >= j.inicio_atual - (j.dias || ' days')::interval AND auth.uid() IS NOT NULL ), atual AS ( SELECT b.* FROM base b, janela j WHERE b.created_at >= j.inicio_atual ), anterior AS ( SELECT b.product_id, b.quanti …",
+    "raises": [],
+    "tables": [
+     "agg_anterior",
+     "agg_atual",
+     "anterior",
+     "atual",
+     "base",
+     "janela",
+     "quote_items",
+     "quotes"
     ]
    },
    "check_migration_status": {
@@ -180792,6 +180848,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql"
    }
   ],
   "guards": [
@@ -219739,11 +219803,12 @@
   },
   "src/hooks/bi/useIndustryTrends.ts": {
    "path": "src/hooks/bi/useIndustryTrends.ts",
-   "lines": 163,
+   "lines": 187,
    "exports": [
     "interface IndustryTopProduct",
     "interface IndustryTrendItem",
     "interface IndustryTrendsResult",
+    "function computeTrend",
     "function useIndustryTrends"
    ],
    "rpc": [
@@ -219761,6 +219826,10 @@
     {
      "name": "MAX_TRENDS",
      "value": "10"
+    },
+    {
+     "name": "TREND_DEADBAND_PCT",
+     "value": "10"
     }
    ],
    "rule_comments": [
@@ -219772,8 +219841,18 @@
    "hooks": [
     "useIndustryTrends"
    ],
+   "calc_fns": [
+    {
+     "name": "computeTrend",
+     "params": "current: number, previous: number | null | undefined,",
+     "body": "trend: \"up\" | \"stable\" | \"down\" | null; deltaPct: number | null"
+    }
+   ],
    "temporal": [
     "staleTime: 10 * 60 * 1000,"
+   ],
+   "percents": [
+    "* A faixa morta de 10% evita chamar de tendência o ruído de poucas unidades."
    ]
   },
   "src/hooks/bi/useSeasonalPeakNotifications.ts": {
@@ -250129,6 +250208,10 @@
    "lines": 44,
    "uses_service_role": true
   },
+  "supabase/migrations/20261130120000_adm40_industry_trend_window.sql": {
+   "path": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+   "lines": 112
+  },
   "supabase/migrations/20261130140000_fe013_avatar_proprio.sql": {
    "path": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "lines": 20
@@ -259131,6 +259214,18 @@
     "setor que respondeu sem produto continua sem erro"
    ]
   },
+  "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts": {
+   "path": "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "computeTrend — janela atual contra a anterior",
+    "marca ",
+    "marca ",
+    "trata variação pequena como estável, em vez de inventar tendência",
+    "devolve null quando não há janela anterior para comparar"
+   ]
+  },
   "tests/hooks/bi/useIndustryTrends.test.tsx": {
    "path": "tests/hooks/bi/useIndustryTrends.test.tsx",
    "lines": 76,
@@ -265719,10 +265814,21 @@
   }
  },
  "git": {
-  "sha": "c57df4a6193129f71ff57c2cc291f81230b9439e",
+  "sha": "661e165a242a889c279107b5c5b2b42008cb1f18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "661e165",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)",
+    "files": [
+     "src/hooks/bi/useIndustryTrends.ts",
+     "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+     "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts"
+    ]
+   },
    {
     "sha": "c57df4a",
     "date": "2026-11-29",
@@ -266092,26 +266198,12 @@
      "src/routes/config/admin.ts",
      "tests/admin/admin-route-contract.test.ts"
     ]
-   },
-   {
-    "sha": "2210829",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: dashboard executivo publicado e meta mensal editavel (ADM-10) (#498)",
-    "files": [
-     "src/components/admin/GoalTracker.tsx",
-     "src/hooks/useMonthlySalesGoal.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/routes/config/admin.ts",
-     "tests/admin/admin-route-contract.test.ts",
-     "tests/hooks/useMonthlySalesGoal.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "tests/admin/admin-route-contract.test.ts",
-    6
+    5
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -266119,11 +266211,11 @@
    ],
    [
     "src/lib/rbac/route-matrix.ts",
-    4
+    3
    ],
    [
     "src/routes/config/admin.ts",
-    4
+    3
    ],
    [
     "supabase/functions/bi-copilot/index.ts",
@@ -266132,6 +266224,18 @@
    [
     "src/App.tsx",
     2
+   ],
+   [
+    "src/hooks/bi/useIndustryTrends.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+    1
+   ],
+   [
+    "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts",
+    1
    ],
    [
     "src/components/catalog/CatalogActiveFilters.tsx",
@@ -266175,18 +266279,6 @@
    ],
    [
     "tests/lib/kit-status-ciclo-vida.test.ts",
-    1
-   ],
-   [
-    "src/components/intelligence/OpportunitiesCard.tsx",
-    1
-   ],
-   [
-    "src/pages/CommercialIntelligencePage.tsx",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     1
    ]
   ]
