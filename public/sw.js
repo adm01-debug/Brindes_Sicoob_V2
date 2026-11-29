@@ -146,63 +146,56 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Push notifications (para futura implementação)
+// Push notifications — payload enviado por supabase/functions/send-notification
+// ({ title, body, url, tag }). Antes o handler exibia event.data.text() cru e
+// apontava para ícones (/icon-192x192.png, /icon-72x72.png, /icon-96x96.png)
+// que nunca existiram em public/: a notificação chegava sem ícone.
+function lerPayloadPush(event) {
+  if (!event.data) return {};
+  try {
+    return event.data.json() || {};
+  } catch {
+    return { body: event.data.text() };
+  }
+}
+
 self.addEventListener('push', (event) => {
-  console.log('[SW] Push notification received');
-  
+  const payload = lerPayloadPush(event);
+  const url = typeof payload.url === 'string' && payload.url ? payload.url : '/';
+
   const options = {
-    body: event.data ? event.data.text() : 'Nova notificação',
-    icon: '/icon-192x192.png',
-    badge: '/icon-72x72.png',
+    body: payload.body || payload.message || 'Você tem uma nova notificação.',
+    icon: '/favicon.svg',
+    badge: '/favicon.svg',
     vibrate: [200, 100, 200],
-    data: {
-      dateOfArrival: Date.now(),
-      primaryKey: 1
-    },
-    actions: [
-      {
-        action: 'explore',
-        title: 'Ver',
-        icon: '/icon-96x96.png'
-      },
-      {
-        action: 'close',
-        title: 'Fechar',
-        icon: '/icon-96x96.png'
-      }
-    ]
+    tag: payload.tag || undefined,
+    data: { url },
+    actions: [{ action: 'open', title: 'Abrir' }],
   };
 
   event.waitUntil(
-    self.registration.showNotification('Gifts Store', options)
+    self.registration.showNotification(payload.title || 'Brindes Sicoob', options)
   );
 });
 
-// Notification click
+// Notification click — abre (ou foca) a URL da notificação.
 self.addEventListener('notificationclick', (event) => {
-  console.log('[SW] Notification click:', event.action);
   event.notification.close();
+  const destino = event.notification.data?.url || '/';
 
-  if (event.action === 'explore') {
-    event.waitUntil(
-      clients.openWindow('/')
-    );
-  }
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((janelas) => {
+      const existente = janelas.find((j) => new URL(j.url).origin === self.location.origin);
+      if (existente) {
+        return existente.focus().then(() => (existente.navigate ? existente.navigate(destino) : null));
+      }
+      return clients.openWindow(destino);
+    })
+  );
 });
 
-// Background sync (para futura implementação)
-self.addEventListener('sync', (event) => {
-  console.log('[SW] Background sync:', event.tag);
-  
-  if (event.tag === 'sync-quotes') {
-    event.waitUntil(syncQuotes());
-  }
-});
-
-async function syncQuotes() {
-  // Sincronizar orçamentos offline quando conexão retornar
-  console.log('[SW] Syncing quotes...');
-  // TODO: Implementar lógica de sync
-}
+// Fila offline de orçamentos nao e suportada: o app grava direto no Supabase e
+// mostra erro com retry na propria tela. Handler `sync` removido para nao fingir
+// uma sincronizacao que nunca acontecia.
 
 console.log('[SW] Service Worker loaded');

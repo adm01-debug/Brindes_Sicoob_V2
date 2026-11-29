@@ -678,7 +678,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 15. Notificações e relatórios
 
 #### FE-150  Push e sincronização offline do PWA não implementados
-- Status: NAO_INICIADA
+- Status: PARCIAL — Web Push concluído: o handler `push` do SW agora lê o JSON de `send-notification` (`{title, body, url, tag}`), usa os ícones que existem (`/favicon.svg`) e o clique abre/foca a `url`. Antes exibia `event.data.text()` cru, com título fixo "Gifts Store" e 3 ícones inexistentes. `requestNotificationPermission` (morto, a permissão é pedida em `usePushNotifications`) foi removido. **Falta:** fila offline de orçamentos — handler `sync` removido em vez de manter um TODO eterno; depende de decisão de produto sobre gravação local.
+- ~~Status original: NAO_INICIADA~~
 - Origem: `public/sw.js:149` ("Push notifications (para futura implementação)"), `:193-206` ("Background sync (para futura implementação)", `syncQuotes()` com `// TODO: Implementar lógica de sync`); `src/lib/sw-register.ts:76-92` (`requestNotificationPermission`, "para futura implementação").
 - Evidência no código: `requestNotificationPermission` nunca é chamada. Não há assinatura de push nem `SyncManager`. O SW usa ícones inexistentes (`/icon-192x192.png`, `/icon-72x72.png`, `/icon-96x96.png`; em `public/` só há `favicon.svg`/`.ico`) e título "Gifts Store".
 - O que falta: assinatura Web Push (VAPID e backend), envio e fila offline de orçamentos.
