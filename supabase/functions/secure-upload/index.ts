@@ -8,6 +8,10 @@ function privateStorageReference(bucket: string, path: string): string {
   return `supabase-storage://${bucket}/${encodedPath}`;
 }
 
+// Buckets que aceitam upload verificado. Qualquer outro valor vindo do cliente
+// cai em `personalization-images`, para que o formData não escolha destino.
+const VERIFIED_UPLOAD_BUCKETS = ["personalization-images", "mockup-art-files"] as const;
+
 interface ScanLog {
   user_id: string;
   bucket: string;
@@ -49,6 +53,12 @@ Deno.serve(async (req) => {
     const formData = await req.formData();
     const file = formData.get("file") as File;
     const folder = (formData.get("folder") as string) || "uploads";
+    const requestedBucket = formData.get("bucket") as string | null;
+    const destinationBucket = VERIFIED_UPLOAD_BUCKETS.includes(
+      requestedBucket as (typeof VERIFIED_UPLOAD_BUCKETS)[number],
+    )
+      ? (requestedBucket as string)
+      : "personalization-images";
 
     if (!file) throw new Error("Arquivo obrigatório");
 
@@ -60,7 +70,7 @@ Deno.serve(async (req) => {
 
     auditData = {
       user_id: auth.userId,
-      bucket: "personalization-images",
+      bucket: destinationBucket,
       path: `verified/${folder}/${file.name}`,
       hash: hashHex,
       status_code: 200,
@@ -72,7 +82,7 @@ Deno.serve(async (req) => {
       source: "VirusTotal",
       checked_at: new Date().toISOString(),
     };
-    let targetBucket = "personalization-images";
+    let targetBucket = destinationBucket;
     let targetPrefix = "verified";
     const vtApiKey = Deno.env.get("VIRUSTOTAL_API_KEY");
 
