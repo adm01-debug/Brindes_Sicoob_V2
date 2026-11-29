@@ -86,6 +86,45 @@ interface ContextSource {
   refetch: () => Promise<unknown>;
 }
 
+/**
+ * Quais blocos do contexto vieram do cenário fictício. O copiloto recebe isso
+ * junto do payload para não apresentar número de demonstração como dado do
+ * cliente — antes o contexto misturava os dois e a IA respondia como se fosse
+ * tudo real.
+ */
+export function buildCopilotMockFlags(sources: {
+  biIsMock: boolean;
+  affinityIsMock: boolean;
+  trendsIsMock: boolean;
+  seasonalityIsMock: boolean;
+  vsIsMock: boolean;
+}): { isMock: boolean; mockedSources: string[] } {
+  const labels: Record<string, string> = {
+    biIsMock: "histórico",
+    affinityIsMock: "afinidade",
+    trendsIsMock: "tendências do setor",
+    seasonalityIsMock: "sazonalidade",
+    vsIsMock: "comparativo com o setor",
+  };
+  const mockedSources = Object.entries(sources)
+    .filter(([, mocked]) => mocked)
+    .map(([key]) => labels[key]);
+  return { isMock: mockedSources.length > 0, mockedSources };
+}
+
+function CopilotMockNotice({ mockedSources }: { readonly mockedSources: string[] }) {
+  if (mockedSources.length === 0) return null;
+  return (
+    <p
+      role="note"
+      className="rounded-lg border border-amber-500/40 bg-amber-500/5 p-3 text-xs text-amber-700 dark:text-amber-400"
+    >
+      Respostas sobre {mockedSources.join(", ")} usam o cenário de demonstração, não o histórico
+      real deste cliente.
+    </p>
+  );
+}
+
 function CopilotSourcesStatus({ loading, failedSources, onRetry }: {
   readonly loading: boolean;
   readonly failedSources: ContextSource[];
@@ -131,6 +170,13 @@ export function BIAiCopilot({ open, onOpenChange, clientId, clientName, ramoAtiv
   const contextLoading = health.isLoading || contextSources.some((source) => source.isLoading);
   const failedContextSources = contextSources.filter((source) => source.isError);
   const contextReady = !contextLoading && failedContextSources.length === 0;
+  const mockFlags = buildCopilotMockFlags({
+    biIsMock: bi.isMock,
+    affinityIsMock: affinity.data?.isMock ?? false,
+    trendsIsMock: trends.data?.isMock ?? false,
+    seasonalityIsMock: seas.isMock,
+    vsIsMock: vs.isMock,
+  });
 
   const retryFailedContextSources = async () => {
     await Promise.all(failedContextSources.map((source) => source.refetch()));
@@ -153,6 +199,7 @@ export function BIAiCopilot({ open, onOpenChange, clientId, clientName, ramoAtiv
       const context = {
         clientName,
         ramoAtividade,
+        ...mockFlags,
         ...buildCopilotHealthContext(health),
         ...buildCopilotHistoryContext(bi),
         topCategories: affinity.data?.categories?.slice(0, 3).map((c) => ({
@@ -207,6 +254,7 @@ export function BIAiCopilot({ open, onOpenChange, clientId, clientName, ramoAtiv
         <ScrollArea className="flex-1" ref={scrollRef as RefObject<HTMLDivElement>}>
           <div className="p-4 space-y-3">
             <CopilotSourcesStatus loading={contextLoading} failedSources={failedContextSources} onRetry={() => void retryFailedContextSources()} />
+            {mockFlags.isMock && <CopilotMockNotice mockedSources={mockFlags.mockedSources} />}
             {messages.length === 0 && (
               <div className="space-y-3">
                 <div className="rounded-lg border border-dashed p-4 text-center space-y-2">
