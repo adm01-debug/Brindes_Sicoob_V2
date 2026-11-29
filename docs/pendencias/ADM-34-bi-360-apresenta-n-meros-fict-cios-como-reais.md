@@ -1,7 +1,7 @@
 # ADM-34 — BI 360 apresenta números fictícios como reais
 
 - Origem: BI (`/ferramentas/bi`) — origem dos números (tarefa 4) (Admin, BI e IA)
-- Status auditoria: STUB/MOCK | Prioridade: P0 | Esforco: M
+- Status auditoria: RESOLVIDO (PR claude/fix-adm34-bi-copilot-mock) | Prioridade: P0 | Esforco: M
 - Impacto no negocio: o vendedor vê saúde, risco de churn e pitch de IA inventados para um cliente novo e pode agir com base neles.
 
 ## Estado real conferido
@@ -37,3 +37,17 @@ estado vazio honesto ("cliente sem histórico"), propagar `isMock` a todos os pa
 ## Estado final
 
 - PRONTO (em main)
+
+## Corrigido (copiloto)
+
+O `BIAiCopilot` nunca recebia `isMock`: o contexto enviado a edge `bi-copilot`
+misturava historico, afinidade, tendencias, sazonalidade e comparativo com o
+setor sem dizer quais vinham do cenario de demonstracao. A IA respondia como se
+tudo fosse dado real do cliente.
+
+- `src/components/bi/BIAiCopilot.tsx`: `buildCopilotMockFlags` + `mockFlagsFromHooks`
+  produzem `{ isMock, mockedSources }`, que entra no payload; aviso visivel
+  (`CopilotMockNotice`) lista quais blocos sao demo.
+- `supabase/functions/bi-copilot/index.ts`: regra no system prompt obrigando
+  declarar o dado de demonstracao antes de concluir.
+- Prova: `tests/bi/copilot-declara-dado-simulado.test.ts` (3 casos).
