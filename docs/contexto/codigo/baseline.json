@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "239b3774f77f465023274a021c14325764d4e0b4",
+  "commit": "ffaece6fd56c746f41f520ed519b6ac9029c450f",
   "branch": "main",
-  "data_commit": "2026-11-29T02:52:56-03:00",
+  "data_commit": "2026-11-29T03:12:04-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ffaece6",
+    "data": "2026-11-29",
+    "assunto": "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)"
+   },
    {
     "sha": "239b377",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "bbef329",
     "data": "2026-11-28",
     "assunto": "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)"
-   },
-   {
-    "sha": "65d8cc4",
-    "data": "2026-11-28",
-    "assunto": "fix: /admin/temas no grupo de rotas compartilhadas (ADM-14) (#495)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -184,12 +184,12 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/components/bi",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 39
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 38
+    "pasta": "src/components/bi",
+    "mudancas": 39
    },
    {
     "pasta": "src/components/common",

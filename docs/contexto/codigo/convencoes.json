@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)",
    "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)",
    "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)",
    "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)",
-   "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)",
-   "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)"
+   "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

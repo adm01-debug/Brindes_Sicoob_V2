@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `239b3774f77f465023274a021c14325764d4e0b4` (2026-11-29T02:52:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ffaece6fd56c746f41f520ed519b6ac9029c450f` (2026-11-29T03:12:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -486,7 +486,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37516 nós · 62394 arestas · 2796 comunidades · grafo do commit `239b3774`
+- 37516 nós · 62394 arestas · 2796 comunidades · grafo do commit `ffaece6f`
 - comunidades maiores: ref_integrations (514), ref_lib (416), ref_components (401), lucide-react (316), ref_hooks (313), react (298), react-router-dom (204), framer-motion (192), date-fns (187), ref_node_assert (172), ref_node_fs (171), ai-usage.ts (157)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `ffaece6` docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)
 - 2026-11-29 `239b377` fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)
 - 2026-11-29 `fbd10fc` fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)
 - 2026-11-29 `1b255ee` chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `8a758a8` fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)
 - 2026-11-28 `75dc3eb` fix: atalho do BI abre o orcamento com cliente e produtos (ADM-38) (#512)
 - 2026-11-28 `c905589` fix: publica webhook-inbound, send-notification e trends-insights (#509)
-- 2026-11-28 `5679c39` fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
