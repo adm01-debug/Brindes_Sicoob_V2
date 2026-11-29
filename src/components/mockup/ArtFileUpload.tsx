@@ -64,8 +64,19 @@ function validArtExtension(file: File) {
   return extension;
 }
 
-function fileContentType(file: File) {
-  return file.type.length > 0 ? file.type : "application/octet-stream";
+// O upload de arte passa pela edge `secure-upload` (hash SHA-256 + VirusTotal +
+// quarentena + file_scan_logs). O storage direto permitia arquivo não escaneado.
+async function uploadArtToQuarantine(file: File): Promise<{ path: string } | null> {
+  const body = new FormData();
+  body.append("file", file);
+  body.append("folder", "mockup-art");
+  body.append("bucket", ART_FILES_BUCKET);
+  const { data, error } = await supabase.functions.invoke("secure-upload", { body });
+  if (error || !data?.path || typeof data.path !== "string") {
+    console.error("[ArtFileUpload] secure-upload falhou", error ?? data);
+    return null;
+  }
+  return { path: data.path };
 }
 
 function insertFailed(row: unknown, error: unknown) {
@@ -75,14 +86,12 @@ function insertFailed(row: unknown, error: unknown) {
 async function uploadArtFile(file: File, { userId, mockupId, quoteId }: Pick<ArtFileUploadProps, "userId" | "mockupId" | "quoteId">): Promise<ArtFileAttachment | null> {
   const extension = validArtExtension(file);
   if (!extension) return null;
-  const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, "_");
-  const path = `${userId}/${Date.now()}-${safeName}`;
-  const { error: uploadError } = await supabase.storage.from(ART_FILES_BUCKET).upload(path, file, { contentType: fileContentType(file), upsert: false });
-  if (uploadError) {
-    console.error("[ArtFileUpload] upload error", uploadError);
+  const scanned = await uploadArtToQuarantine(file);
+  if (!scanned) {
     toast.error(`Falha ao enviar ${file.name}`);
     return null;
   }
+  const path = scanned.path;
   const storageReference = createPrivateStorageReference(ART_FILES_BUCKET, path);
   const { data: row, error: insertError } = await supabase.from("art_file_attachments").insert({ user_id: userId, mockup_id: mockupId ?? null, quote_id: quoteId ?? null, file_url: storageReference, file_path: path, original_name: file.name, mime_type: file.type.length > 0 ? file.type : null, file_size_bytes: file.size, file_extension: extension }).select().single();
   if (insertFailed(row, insertError)) {
