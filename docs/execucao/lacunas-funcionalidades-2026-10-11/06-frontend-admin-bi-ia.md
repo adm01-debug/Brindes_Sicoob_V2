@@ -185,17 +185,17 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-15 — Links internos quebrados nos componentes da fatia
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: navegação interna.
-- Evidência no código:
-  - `src/components/intelligence/HotSearchesCard.tsx:138` e `UnmetDemandCard.tsx:122` navegam para `/catalogo?busca=…`, rota inexistente. O correto seria `/filtros?search=`.
-  - `src/components/dashboard/MyDiscountRequestsWidget.tsx:109` leva a `/admin/descontos`, que não existe; o redirect real é `/admin/aprovacoes-desconto`.
-  - `src/components/security/MfaEnrollmentDialog.tsx:272` faz `navigate('/admin')`, sem rota.
-  - `src/components/dashboard/UpcomingDatesWidget.tsx:33` usa `/filtros?data=slug`, mas o filtro lê `datasComemorativas` (`src/pages/filters/filters-page-helpers.ts:14`), então o filtro se perde.
-  - O item "Dashboard" da busca global aponta para `url: '/bi'` (`src/components/search/GlobalSearch.tsx:59`); a rota real é `/ferramentas/bi`, e o README (§6) também cita `/bi`.
-- O que falta: corrigir os destinos e os nomes dos parâmetros.
-- Impacto no negócio: cliques em "buscas em alta", "demanda não atendida", "ver todas as solicitações" e "datas comemorativas" terminam em 404 ou em catálogo sem filtro.
-- Esforço: P
+- Estado final, verificado no código:
+  - `HotSearchesCard.tsx:51` e `UnmetDemandCard.tsx:82` navegam para `/filtros?search=…` (rota real). O `/catalogo?busca=` não existe mais — `grep -rn '/catalogo' src/components src/pages` volta vazio.
+  - `MyDiscountRequestsWidget.tsx` não navega para lugar nenhum; o `/admin/descontos` inexistente saiu no refactor. `grep -rn '/admin/descontos' src/` volta vazio.
+  - `MfaEnrollmentDialog.tsx:287` manda para `/login` (rota válida) depois da MFA. Não existe mais `navigate('/admin')`.
+  - `UpcomingDatesWidget.tsx:33` usa `/filtros?datasComemorativas=slug`, que é exatamente o que `filters-page-helpers.ts:14,137` lê.
+  - **Corrigido agora:** `GlobalSearch.tsx:59` mandava o atalho "Dashboard" para `/bi`, que não existe; passa para `/ferramentas/bi` (rota registrada em `src/routes/config/products.ts:66`). `useContextualSuggestions.ts:34` teve a mesma chave corrigida para manter o agrupamento por página funcionando.
+- Verificado: `npx tsc --noEmit` limpo, `eslint` sem erros nos dois arquivos, `npx vitest run tests/components/search/ tests/search/ tests/hooks/useGlobalSearch-voice.test.ts` → **8 arquivos, 82 testes, todos passando**.
+- Impacto no negócio: buscar "dashboard" na busca global agora abre a Inteligência de verdade em vez de uma tela de erro.
+- Esforço: P (feito)
 - Prioridade: P1
 
 ### ADM-16 — Métricas de templates de kit sem rota
@@ -408,12 +408,14 @@ Números de apoio:
 - Prioridade: P0
 
 ### ADM-35 — Notificação de "pico sazonal" disparada por dado simulado
-- Status: STUB/MOCK
+- Status: BLOQUEADA_EXTERNA (a parte que dava para resolver foi resolvida)
 - Origem: `src/hooks/bi/useSeasonalPeakNotifications.ts:1-10` ("notificação proativa").
-- Evidência no código: `src/pages/BusinessIntelligencePage.tsx:367-373` passa `seasonality.daysToNextPeak` sem checar `isMock`. Com menos de 3 meses de dados, `useClientSeasonality.ts:190-196` usa `getMockSeasonality()`. O hook insere em `workspace_notifications` (`:26`). Também não há cron: só dispara quando alguém abre o BI daquele cliente.
-- O que falta: não notificar quando `isMock` e mover a regra para um job agendado.
-- Impacto no negócio: a equipe recebe alertas de "momento ideal para orçamento" baseados em sazonalidade inventada.
-- Esforço: P
+- Resolvido: **dado simulado não notifica mais.** `BusinessIntelligencePage.tsx:373` passou a repassar `isMock: seasonality.isMock` e o hook aborta em `:94` (`if (isMock) return;`). Vale também para o outro lado: `resolveSeasonalityResult` deixou de inventar pico com amostra curta (menos de 3 meses devolve `daysToNextPeak: null` e `hasEnoughData: false`, não mais `getMockSeasonality()`), então a equipe não recebe mais alerta de "momento ideal para orçamento" calcado em sazonalidade fictícia. Coberto por `tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx` (regressão: modo demo nunca grava).
+- O que **continua** faltando: não há job agendado — o alerta só nasce quando alguém abre o BI daquele cliente, então quem não abre nunca é avisado.
+- Por que não foi para um cron nesta rodada: verificado em produção (`cfmzkthhgliqelozlmwu`), o CRM de clientes é **externo** (`useCrmCompanies.ts:6` → `selectCrm('companies')` via `lib/crm-db`) e `public.quotes.client_id` está **100% vazio** (`select count(*) ... where client_id is not null` → 0). O `clientId` do BI é o `id` de um registro do CRM externo, e `get_client_seasonality` conta orçamentos por `quotes.client_id`. Um worker no banco não tem como enumerar clientes nem achar o histórico deles enquanto o CRM não estiver conectado. Ou seja, o cron herda exatamente o bloqueio do ADM-42.
+- O que falta (quando o CRM entrar): worker diário que percorre as empresas do CRM, chama a mesma lógica de `findNextPeak`, e grava em `workspace_notifications` em nome do responsável pela carteira.
+- Impacto no negócio: **sem alerta falso** (ganho); ainda sem alerta antecipado para quem não abre a tela.
+- Esforço: P (feito) / M (cron, depende do CRM)
 - Prioridade: P1
 
 ### ADM-36 — Exportar dossiê do cliente em PDF desligado
@@ -435,12 +437,13 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-38 — "Criar orçamento com sugestões" perde cliente e itens
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: `src/components/bi/ConfirmQuoteSuggestionsModal.tsx` (aberto por `ClientHealthHero.tsx:32`).
-- Evidência no código: `:83-93` navega para `/orcamentos/novo?clientId=…&productIds=…&source=bi-suggestions`. Nenhum arquivo lê `productIds` ou `clientId` da URL no builder (só `BusinessIntelligencePage.tsx:422` e `KitBuilderPage.tsx:145-147` leem parâmetros). As sugestões vindas de `INDUSTRY_RECOMMENDATIONS` não têm `productId`.
-- O que falta: prefill do Quote Builder por query string e mapear as sugestões para produtos reais do catálogo.
-- Impacto no negócio: o atalho "do insight ao orçamento" abre um orçamento em branco.
-- Esforço: P
+- Resolvido na PR #387: `src/hooks/quote/useQuoteInitialization.ts:138` (`parseQuoteSuggestionParams`) lê `source=bi-suggestions`, `clientId` e `productIds` da URL; `:395-430` aplica de forma idempotente (`setClientIdIfEmpty`/`setItemsIfEmpty`, não sobrescreve orçamento já preenchido), busca os produtos reais por id (`loadQuoteProductsByIds`), avisa quantos foram adicionados, avisa quando algum saiu do catálogo e limpa a query string depois de aplicar (`history.replaceState`) para não reaplicar no refresh.
+- Evidência de teste: `tests/hooks/quote/quote-url-prefill-bi.test.ts`, `tests/hooks/quote/useQuoteInitialization.url.test.tsx`, `tests/hooks/useQuoteInitialization.suggestions.test.ts` e `tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx`.
+- Ressalva: o modal bloqueia o envio quando alguma sugestão escolhida não tem `productId` e avisa isso ao usuário — é o comportamento correto dado que `INDUSTRY_RECOMMENDATIONS` ainda tem itens sem vínculo de catálogo (ver ADM-39, agora com curadoria editável).
+- Impacto no negócio: o atalho "do insight ao orçamento" agora abre o orçamento já com cliente e itens.
+- Esforço: P (feito)
 - Prioridade: P1
 
 ### ADM-39 — Recomendações por ramo de atividade: curadoria fixa, editor não feito
@@ -511,12 +514,12 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Prioridade: P2
 
 ### ADM-46 — Exportação de relatórios da Inteligência Comercial não existe
-- Status: NAO_INICIADA
+- Status: PARCIAL
 - Origem: README §6 "Exportação de relatórios"; `docs/05_ROADMAP_PROXIMOS_PASSOS.md` §3.4 "Export para Excel ✅".
-- Evidência no código: não há `export`, `xlsx` nem `jspdf` em `pages/CommercialIntelligencePage.tsx` nem em `components/intelligence/*`. Existem só o CSV de Tendências (`TrendsPage.tsx:673`), o CSV de Estoque (`StockDashboard.tsx:234`) e o PPTX do BI. Os filtros por categoria ou fornecedor truncam em 200 produtos (`useCommercialIntelligence.ts:53,191,280,314,343` `.slice(0, 200)`).
-- O que falta: exportação CSV/XLSX/PDF dos rankings e KPIs; filtro sem truncamento (RPC agregada).
-- Impacto no negócio: o gestor não consegue levar os números para reunião; com categorias grandes os totais saem incompletos.
-- Esforço: M
+- Evidência no código: existe agora o menu "Exportar CSV" no header de `CommercialIntelligencePage.tsx`, alimentado por `src/hooks/useIntelligenceExport.ts` (reaproveita `lib/trends-export`). Sete relatórios: KPIs do período, ranking de categorias, produtos em alta, vendas por fornecedor, segmentos, top clientes e oportunidades.
+- O que falta: (1) o filtro por categoria/fornecedor ainda trunca em 200 produtos (`useCommercialIntelligence.ts` `.slice(0, 200)`) — com categorias grandes os totais saem incompletos; precisa de RPC agregada no banco. (2) XLSX e PDF não foram feitos: só CSV.
+- Impacto no negócio: o gestor já leva os números para a reunião; falta a garantia de total exato em categorias grandes.
+- Esforço: M (RPC agregada) / P (XLSX)
 - Prioridade: P2
 
 ### Estoque e reposição
@@ -626,12 +629,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### Dashboard pessoal
 
 ### ADM-57 — Dashboard pessoal (`/dashboard`) sem entrada na navegação
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` §8.1 "Dashboard Customizável"; `route-matrix.ts:59` ("Dashboard pessoal").
-- Evidência no código: rota em `App.tsx:102` (`CustomizableDashboard` com os widgets de `components/dashboard/*`). Nenhum link, item de menu ou atalho aponta para `/dashboard` (grep só encontra uso em layout e skeleton). `QuickActionsPanel`, `MyClientsWidget`, `UpcomingDatesWidget` etc. só aparecem ali.
-- O que falta: item de menu ou home do vendedor.
-- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas existe, mas ninguém chega até ele.
-- Esforço: P
+- Evidência no código: `SidebarReorganized.tsx` passou a ter `{ icon: LayoutDashboard, label: 'Meu painel', href: '/dashboard' }` como primeiro item do grupo "Portal SICOOB", **sem `allowedRoles`** — ou seja, todo usuário autenticado vê. A rota `/dashboard` já existia em `App.tsx:119` (`CustomizableDashboard`) com os widgets de `components/dashboard/*`.
+- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas agora é alcançável pelo menu.
+- Esforço: —
 - Prioridade: P2
 
 > Nota de escopo: `GeoBlockingManager` e `IPRestrictionManager` (abas de `SecurityDashboardSections.tsx:687-690`) estão implementados com tabelas reais, embora `docs/SCOPE_ALIGNMENT.md` §2 os declare fora de escopo. Não entraram como "não executados", mas convém decidir se permanecem.

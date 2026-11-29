@@ -56,7 +56,7 @@ const categoryConfig = {
 const quickActions = [
   { id: 'new-quote', label: 'Novo Orçamento', url: '/orcamentos/novo', icon: FileText },
   { id: 'products', label: 'Catálogo de Produtos', url: '/filtros', icon: Package },
-  { id: 'dashboard', label: 'Dashboard', url: '/bi', icon: TrendingUp },
+  { id: 'dashboard', label: 'Dashboard', url: '/ferramentas/bi', icon: TrendingUp },
 ];
 
 const SEARCH_FILTERS = [
