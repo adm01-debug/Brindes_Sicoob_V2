@@ -40,6 +40,7 @@ evidência atual.
 
 - [Planos de implementação](./plano-implementacao/README.md)
 - [Lacunas funcionais identificadas em 11/10/2026](./execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md)
+- [Auditoria exaustiva de funcionalidades planejadas × implementadas (20–29/11/2026)](./execucao/lacunas-funcionalidades-2026-11-29/README.md) — reverifica as 683 lacunas de 11/10, mais varredura multimodal e revalidação contra os 92 commits mesclados até 28/11; 1.090 itens não implementados ou parciais de 1.155 verificados.
 - [Auditorias e revisões de execução](./execucao/)
 - [Pendências e decisões de produto](./execucao/decisoes_pendentes.md)
 
