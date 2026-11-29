@@ -62,6 +62,7 @@ jobs:
             send-scheduled-reports \
             connections-health-check \
             webhook-inbound \
+            bi-share-dossier \
             send-notification \
             trends-insights
           do

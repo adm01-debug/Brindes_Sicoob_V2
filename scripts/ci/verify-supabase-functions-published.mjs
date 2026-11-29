@@ -29,6 +29,9 @@ export const requiredFunctions = [
   // Recebe webhook externo: fora da allowlist nunca seria republicado nem
   // remedido, e a URL anunciada em `WebhooksTab` ficaria sem verificacao.
   'webhook-inbound',
+  // Link publico do dossie BI (`/dossie/:token`): sem esta funcao publicada o
+  // botao "Compartilhar" do BI responde 404.
+  'bi-share-dossier',
   // Emissores de notificacao: `send-notification` respeita
   // `notification_preferences` (DND/digest) e entrega Web Push; `trends-insights`
   // alimenta o card de tendencias. Sem allowlist, um redeploy nao os cobriria.
