@@ -2636,13 +2636,13 @@
   },
   {
    "modulo": "components/intelligence",
-   "arquivos": 25,
+   "arquivos": 26,
    "testes": 0,
-   "linhas": 3692,
+   "linhas": 3764,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 25,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -11745,7 +11745,7 @@
    "modulo": "pages",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 19735,
+   "linhas": 19749,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",

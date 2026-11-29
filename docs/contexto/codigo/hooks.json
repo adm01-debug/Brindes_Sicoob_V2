@@ -4696,10 +4696,11 @@
     "useSalesScope"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/intelligence/CategoryRanking.tsx",
     "src/components/intelligence/IntelligenceKPICards.tsx",
+    "src/components/intelligence/OpportunitiesCard.tsx",
     "src/components/intelligence/ProductRankingSearch.tsx",
     "src/components/intelligence/RankingResultRow.tsx",
     "src/components/intelligence/SegmentAnalysis.tsx",

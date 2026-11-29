@@ -3886,6 +3886,12 @@
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/intelligence/OpportunitiesCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useCommercialIntelligence.ts"
+  ],
   "src/components/intelligence/ProductRankingSearch.tsx": [
    "src/components/intelligence/RankingFilterToolbar.tsx",
    "src/components/intelligence/RankingResultRow.tsx",
@@ -9876,9 +9882,12 @@
    "src/components/intelligence/IntelligenceKPICards.tsx",
    "src/components/intelligence/MarketIntelligenceChart.tsx",
    "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
+   "src/components/intelligence/OpportunitiesCard.tsx",
    "src/components/intelligence/ProductRankingSearch.tsx",
    "src/components/intelligence/SalesOverviewChart.tsx",
+   "src/components/intelligence/SegmentAnalysis.tsx",
    "src/components/intelligence/SupplierSales.tsx",
+   "src/components/intelligence/TopClients.tsx",
    "src/components/intelligence/TrendingProducts.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/hooks/useDebouncedFilters.ts"

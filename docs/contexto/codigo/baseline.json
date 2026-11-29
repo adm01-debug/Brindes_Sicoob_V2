@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ffaece6fd56c746f41f520ed519b6ac9029c450f",
+  "commit": "62b3dc200d187f53b5142918b5321110eeb90b4f",
   "branch": "main",
-  "data_commit": "2026-11-29T03:12:04-03:00",
+  "data_commit": "2026-11-29T03:26:01-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "62b3dc2",
+    "data": "2026-11-29",
+    "assunto": "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)"
+   },
    {
     "sha": "ffaece6",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "ccb8551",
     "data": "2026-11-28",
     "assunto": "chore: remove a pagina de status de conexoes substituida pelo hub (ADM-12) (#500)"
-   },
-   {
-    "sha": "bbef329",
-    "data": "2026-11-28",
-    "assunto": "chore: remove QuoteDetailPage e os 4 componentes que so ele usava (#499)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,15 +314,15 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5384,
-  "arquivos_codigo": 3253,
-  "linhas_codigo": 517671,
+  "arquivos_total": 5385,
+  "arquivos_codigo": 3254,
+  "linhas_codigo": 517757,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 89,
   "modulos": 145,
-  "componentes": 1165,
+  "componentes": 1166,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1121,
-   "linhas": 167217
+   "arquivos": 1122,
+   "linhas": 167289
   },
   "src/constants": {
    "arquivos": 3,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52167
+   "linhas": 52181
   },
   "src/routes": {
    "arquivos": 9,
@@ -1451,8 +1451,6 @@
    "src/components/favorites/QuickListPicker.tsx",
    "src/components/filters/FilterSection.tsx",
    "src/components/goals/SalesGoalsCard.tsx",
-   "src/components/intelligence/SegmentAnalysis.tsx",
-   "src/components/intelligence/TopClients.tsx",
    "src/components/kit-builder/KitComparisonDialog.tsx",
    "src/components/layout/PageHeader.tsx",
    "src/components/mockup/ArtFileUpload.tsx",

@@ -6,7 +6,7 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (992)",
+   "src/components (993)",
    "src/pages (161)",
    "src/contexts (9)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1165)"
+  ".tsx (1166)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)",
    "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)",
    "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)",
    "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)",
-   "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)",
-   "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)"
+   "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

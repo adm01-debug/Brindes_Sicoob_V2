@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2259,
- "arestas": 9172,
+ "nos": 2260,
+ "arestas": 9179,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 512
+   "importado_por": 513
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 396
+   "importado_por": 397
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 152
+   "importado_por": 153
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -350,8 +350,6 @@
   "src/components/filters/FilterSection.tsx",
   "src/components/filters/index.ts",
   "src/components/goals/SalesGoalsCard.tsx",
-  "src/components/intelligence/SegmentAnalysis.tsx",
-  "src/components/intelligence/TopClients.tsx",
   "src/components/kit-builder/KitComparisonDialog.tsx",
   "src/components/layout/PageHeader.tsx",
   "src/components/layout/index.ts",

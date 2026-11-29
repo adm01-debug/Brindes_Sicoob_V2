@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1165,
- "orfaos": 78,
+ "total": 1166,
+ "orfaos": 76,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -7256,6 +7256,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/intelligence/OpportunitiesCard.tsx",
+   "exports": [
+    "OpportunitiesCard"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "dominio": "components/intelligence",
+   "hooks_locais": [
+    "useOpportunities"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/intelligence/ProductRankingSearch.tsx",
    "exports": [
     "ProductRankingSearch"
@@ -7367,8 +7383,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/intelligence/SupplierSales.tsx",
@@ -7399,8 +7415,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/intelligence/TopProductFamiliesCard.tsx",
@@ -14752,7 +14768,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 510,
+   "usado_por": 511,
    "orfao": false
   },
   {
@@ -14821,7 +14837,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 393,
+   "usado_por": 394,
    "orfao": false
   },
   {
@@ -15401,7 +15417,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -16966,7 +16982,7 @@
     "CommercialIntelligencePage"
    ],
    "export_default": "CommercialIntelligencePage",
-   "linhas": 122,
+   "linhas": 136,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedFilters"
