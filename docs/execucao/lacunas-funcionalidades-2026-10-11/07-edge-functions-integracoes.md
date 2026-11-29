@@ -259,7 +259,8 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-06  Seis funções leem o catálogo só por variável de ambiente
-- Status: PARCIAL
+- Status: COMPLETA — verificado em 30/11 contra `main`. `grep -rn "Deno.env.get('EXTERNAL_SUPABASE" supabase/functions/` retorna **vazio**: nenhuma leitura direta de `EXTERNAL_SUPABASE_URL`/`_SERVICE_KEY` sobrou. As telas passam por `createExternalCatalogClient()` (DB-first) e `expert-chat` tem 4 chamadas a `resolveCredential`. `categories-api` responde `503 CATALOG_NOT_CONFIGURED` explícito em vez de lista vazia.
+- ~~Status original: PARCIAL~~
 - Origem: `docs/RUNBOOK_CONNECTIONS.md:174` ("Todas usam `resolveCredential()` — DB-first") e `_shared/credentials.ts:32-41` (aliases).
 - Evidência no código: `Deno.env.get('EXTERNAL_SUPABASE_URL'|'EXTERNAL_SUPABASE_SERVICE_KEY')` em `categories-api/index.ts:31-32`, `commemorative-dates/index.ts:54-58`, `materials-api/index.ts:58-73`, `external-db-inspect/index.ts:46-49`, `health-check/index.ts:37-38`, `expert-chat/index.ts:832-833,1092-1093`; `materials-api`, `commemorative-dates` e `external-db-inspect` devolvem payload vazio com HTTP 200 quando ausente.
 - O que falta: trocar por `resolveCredential("EXTERNAL_PROMOBRIND_URL"/"_SERVICE_ROLE_KEY")` como no `external-db-bridge`; responder erro explícito em vez de lista vazia.
