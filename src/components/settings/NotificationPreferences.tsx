@@ -27,8 +27,11 @@ function NotificationChannels({ preferences, update }: { preferences: Preference
   return (
     <>
       <ChannelToggle icon={<Mail className="h-5 w-5 text-muted-foreground" />} id="email-notifications" title="E-mail" description="Receba resumos e alertas importantes por e-mail." checked={preferences?.email_enabled} onChange={(checked) => update({ email_enabled: checked })} />
-      <ChannelToggle bordered icon={<Bell className="h-5 w-5 text-muted-foreground" />} id="app-notifications" title="Notificações no App" description="Alertas em tempo real dentro da plataforma." checked={preferences?.push_enabled} onChange={(checked) => update({ push_enabled: checked })} />
-      <ChannelToggle bordered icon={<MessageSquare className="h-5 w-5 text-muted-foreground" />} id="whatsapp-notifications" title="WhatsApp (Beta)" description="Receba atualizações de status via WhatsApp." checked={preferences?.whatsapp_enabled} onChange={(checked) => update({ whatsapp_enabled: checked })} />
+      <ChannelToggle bordered icon={<Bell className="h-5 w-5 text-muted-foreground" />} id="app-notifications" title="Push no navegador" description="Entrega no dispositivo mesmo com o sistema fechado, respeitando o Não Perturbe." checked={preferences?.push_enabled} onChange={(checked) => update({ push_enabled: checked })} />
+      <div className="flex items-center justify-between space-x-4 border-t pt-6">
+        <div className="flex items-center space-x-4"><MessageSquare className="h-5 w-5 text-muted-foreground" /><div className="space-y-0.5"><Label>WhatsApp</Label><p className="text-xs text-muted-foreground">Canal ainda não disponível: sua conta não tem número cadastrado e o envio não existe.</p></div></div>
+        <Switch id="whatsapp-notifications" checked={false} disabled />
+      </div>
     </>
   );
 }
