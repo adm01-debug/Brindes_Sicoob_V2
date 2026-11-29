@@ -408,12 +408,14 @@ Números de apoio:
 - Prioridade: P0
 
 ### ADM-35 — Notificação de "pico sazonal" disparada por dado simulado
-- Status: STUB/MOCK
+- Status: BLOQUEADA_EXTERNA (a parte que dava para resolver foi resolvida)
 - Origem: `src/hooks/bi/useSeasonalPeakNotifications.ts:1-10` ("notificação proativa").
-- Evidência no código: `src/pages/BusinessIntelligencePage.tsx:367-373` passa `seasonality.daysToNextPeak` sem checar `isMock`. Com menos de 3 meses de dados, `useClientSeasonality.ts:190-196` usa `getMockSeasonality()`. O hook insere em `workspace_notifications` (`:26`). Também não há cron: só dispara quando alguém abre o BI daquele cliente.
-- O que falta: não notificar quando `isMock` e mover a regra para um job agendado.
-- Impacto no negócio: a equipe recebe alertas de "momento ideal para orçamento" baseados em sazonalidade inventada.
-- Esforço: P
+- Resolvido: **dado simulado não notifica mais.** `BusinessIntelligencePage.tsx:373` passou a repassar `isMock: seasonality.isMock` e o hook aborta em `:94` (`if (isMock) return;`). Vale também para o outro lado: `resolveSeasonalityResult` deixou de inventar pico com amostra curta (menos de 3 meses devolve `daysToNextPeak: null` e `hasEnoughData: false`, não mais `getMockSeasonality()`), então a equipe não recebe mais alerta de "momento ideal para orçamento" calcado em sazonalidade fictícia. Coberto por `tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx` (regressão: modo demo nunca grava).
+- O que **continua** faltando: não há job agendado — o alerta só nasce quando alguém abre o BI daquele cliente, então quem não abre nunca é avisado.
+- Por que não foi para um cron nesta rodada: verificado em produção (`cfmzkthhgliqelozlmwu`), o CRM de clientes é **externo** (`useCrmCompanies.ts:6` → `selectCrm('companies')` via `lib/crm-db`) e `public.quotes.client_id` está **100% vazio** (`select count(*) ... where client_id is not null` → 0). O `clientId` do BI é o `id` de um registro do CRM externo, e `get_client_seasonality` conta orçamentos por `quotes.client_id`. Um worker no banco não tem como enumerar clientes nem achar o histórico deles enquanto o CRM não estiver conectado. Ou seja, o cron herda exatamente o bloqueio do ADM-42.
+- O que falta (quando o CRM entrar): worker diário que percorre as empresas do CRM, chama a mesma lógica de `findNextPeak`, e grava em `workspace_notifications` em nome do responsável pela carteira.
+- Impacto no negócio: **sem alerta falso** (ganho); ainda sem alerta antecipado para quem não abre a tela.
+- Esforço: P (feito) / M (cron, depende do CRM)
 - Prioridade: P1
 
 ### ADM-36 — Exportar dossiê do cliente em PDF desligado
@@ -511,12 +513,12 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Prioridade: P2
 
 ### ADM-46 — Exportação de relatórios da Inteligência Comercial não existe
-- Status: NAO_INICIADA
+- Status: PARCIAL
 - Origem: README §6 "Exportação de relatórios"; `docs/05_ROADMAP_PROXIMOS_PASSOS.md` §3.4 "Export para Excel ✅".
-- Evidência no código: não há `export`, `xlsx` nem `jspdf` em `pages/CommercialIntelligencePage.tsx` nem em `components/intelligence/*`. Existem só o CSV de Tendências (`TrendsPage.tsx:673`), o CSV de Estoque (`StockDashboard.tsx:234`) e o PPTX do BI. Os filtros por categoria ou fornecedor truncam em 200 produtos (`useCommercialIntelligence.ts:53,191,280,314,343` `.slice(0, 200)`).
-- O que falta: exportação CSV/XLSX/PDF dos rankings e KPIs; filtro sem truncamento (RPC agregada).
-- Impacto no negócio: o gestor não consegue levar os números para reunião; com categorias grandes os totais saem incompletos.
-- Esforço: M
+- Evidência no código: existe agora o menu "Exportar CSV" no header de `CommercialIntelligencePage.tsx`, alimentado por `src/hooks/useIntelligenceExport.ts` (reaproveita `lib/trends-export`). Sete relatórios: KPIs do período, ranking de categorias, produtos em alta, vendas por fornecedor, segmentos, top clientes e oportunidades.
+- O que falta: (1) o filtro por categoria/fornecedor ainda trunca em 200 produtos (`useCommercialIntelligence.ts` `.slice(0, 200)`) — com categorias grandes os totais saem incompletos; precisa de RPC agregada no banco. (2) XLSX e PDF não foram feitos: só CSV.
+- Impacto no negócio: o gestor já leva os números para a reunião; falta a garantia de total exato em categorias grandes.
+- Esforço: M (RPC agregada) / P (XLSX)
 - Prioridade: P2
 
 ### Estoque e reposição
@@ -626,12 +628,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### Dashboard pessoal
 
 ### ADM-57 — Dashboard pessoal (`/dashboard`) sem entrada na navegação
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` §8.1 "Dashboard Customizável"; `route-matrix.ts:59` ("Dashboard pessoal").
-- Evidência no código: rota em `App.tsx:102` (`CustomizableDashboard` com os widgets de `components/dashboard/*`). Nenhum link, item de menu ou atalho aponta para `/dashboard` (grep só encontra uso em layout e skeleton). `QuickActionsPanel`, `MyClientsWidget`, `UpcomingDatesWidget` etc. só aparecem ali.
-- O que falta: item de menu ou home do vendedor.
-- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas existe, mas ninguém chega até ele.
-- Esforço: P
+- Evidência no código: `SidebarReorganized.tsx` passou a ter `{ icon: LayoutDashboard, label: 'Meu painel', href: '/dashboard' }` como primeiro item do grupo "Portal SICOOB", **sem `allowedRoles`** — ou seja, todo usuário autenticado vê. A rota `/dashboard` já existia em `App.tsx:119` (`CustomizableDashboard`) com os widgets de `components/dashboard/*`.
+- Impacto no negócio: o painel com orçamentos recentes, pedidos pendentes, clientes e datas comemorativas agora é alcançável pelo menu.
+- Esforço: —
 - Prioridade: P2
 
 > Nota de escopo: `GeoBlockingManager` e `IPRestrictionManager` (abas de `SecurityDashboardSections.tsx:687-690`) estão implementados com tabelas reais, embora `docs/SCOPE_ALIGNMENT.md` §2 os declare fora de escopo. Não entraram como "não executados", mas convém decidir se permanecem.
