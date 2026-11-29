@@ -624,8 +624,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### ADM-56 — Entrada por voz do Flow: indicador não acionado e STT diferente do agente
 - Status: PARCIAL
 - Origem: estado `isFromVoice` em `useExpertChat.ts:296` (usado em `ChatMessageList.tsx:15,134`).
-- Evidência no código: `src/components/expert/ExpertChatDialog.tsx:102` passa `setIsFromVoice={() => {}}`, um handler vazio. O microfone do Flow (`chat/ChatInputBar.tsx:23-45`) usa Web Speech direto, sem Scribe nem tratamento de permissão negada.
-- O que falta: ligar o setter real e unificar o STT com o agente de voz.
+- Status: **COMPLETA (2026-12-01)**.
+- Evidência original: `src/components/expert/ExpertChatDialog.tsx:102` passava `setIsFromVoice={() => {}}`, um handler vazio. O microfone do Flow (`chat/ChatInputBar.tsx:23-45`) usava Web Speech direto, sem tratamento de permissão negada.
+- O que foi feito: o dialog passa `chat.setIsFromVoice` (o hook agora expõe o setter); `ChatInputBar` deixou de instanciar `SpeechRecognition` por conta própria e usa `startWebSpeech`/`isWebSpeechSupported`/`stopWebSpeech` de `@/hooks/voice/webSpeechFallback` — o mesmo reconhecedor do agente. Erros chegam com a causa real ("Permissão do microfone negada.", "Erro de rede…") em vez de um genérico, e o microfone é encerrado ao desmontar a barra.
+- Verificado: `tests/components/expert/chatInputBarVoice.test.tsx` (3 casos) verdes no código novo e **falhando no código antigo** (transcrição não marcava voz e a permissão negada caía no erro genérico).
+- Ressalva: o Flow continua usando o reconhecedor nativo do navegador (não o Scribe/ElevenLabs do agente), por decisão de custo — o Scribe é cobrado por minuto e o microfone do chat é uso livre.
 - Impacto no negócio: a interface não indica que a pergunta veio por voz, e a qualidade de transcrição é inferior à do agente.
 - Esforço: P
 - Prioridade: P3
