@@ -260,7 +260,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 3. Produto
 
 #### FE-030  Selos de inteligência de mercado com dados fictícios na página do produto
-- Status: STUB/MOCK
+- Status: COMPLETA — o hook e `IntelligenceBadges` não chamam mais `generateMock*`; sem linha nas MVs os selos mostram estado vazio (`isEmpty`). `generateMockIntelligence`/`generateMockVelocities` seguem em `src/lib/stock-chart-utils.ts` com 0 consumidores.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/hooks/useProductIntelligenceBadges.ts:1-5` ("falling back to mock data when MVs aren't populated").
 - Evidência no código: `:103-119` usa `generateMockIntelligence` e `generateMockVelocities` (`src/lib/stock-chart-utils.ts:51-230`, fornecedores inventados como "Spot Promo" e "Asia Import") sempre que `mv_product_intelligence`/`mv_stock_velocity` vêm vazias. Isso produz "Best-Seller", "Emergente", "Últimas Unidades" e um score de giro. É renderizado em `src/pages/ProductDetail.tsx:217,311`. O único aviso é um selo cinza "dados ilustrativos" (`components/common/IntelligenceBadges.tsx:124-128`). O mesmo mock alimenta `components/inventory/risk/ProductRiskDetail.tsx:35-37,188-190` (fora da fatia).
 - O que falta: popular e agendar a atualização das MVs e, sem dado real, não exibir selos de mercado.
@@ -269,7 +270,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-031  Histórico de preço do produto não exibido
-- Status: ORFA
+- Status: COMPLETA — `PriceHistoryChart` ligado na página de produto via `useProductPriceHistory` (`src/pages/ProductDetail.tsx:356`), lendo `price_history` (180d, 180 pontos). Vazio = card "Sem histórico de preços disponível".
+- ~~Status original: ORFA~~
 - Origem: `src/components/products/PriceHistoryChart.tsx` ("gráfico de linha do histórico de preços").
 - Evidência no código: 0 importadores. A tabela `price_history` existe (migrations `20251227100008_product_price_history.sql`) e só é lida pelo sparkline do comparador (`components/compare/PriceSparkline.tsx:24`).
 - O que falta: incluir o gráfico na página de produto e confirmar que `price_history` é populada.
