@@ -1,7 +1,7 @@
-import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Package, AlertTriangle } from "lucide-react";
+import { Package, AlertTriangle, Loader2 } from "lucide-react";
 import { useReplenishmentsWithDetails } from "@/hooks/useReplenishments";
 import { useReplenishmentsSelectionMode, replenishmentToProduct } from "@/hooks/useReplenishmentsSelectionMode";
 import { getDefaultColumns, type ColumnCount } from "@/components/products/ColumnSelector";
@@ -24,30 +24,6 @@ function hasReplenishmentFilters(supplier: string, category: string, query: stri
   return supplier !== "all" || category !== "all" || query.trim() !== "";
 }
 
-function useLoadingProgress(isLoading: boolean): number {
-  const [progress, setProgress] = useState(0);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  useEffect(() => {
-    if (isLoading) {
-      setProgress(0);
-      intervalRef.current = setInterval(() => {
-        setProgress(prev => {
-          if (prev >= 90) { if (intervalRef.current) clearInterval(intervalRef.current); return prev; }
-          return prev + Math.random() * 12 + 3;
-        });
-      }, 300);
-    } else {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      setProgress(100);
-      const t = setTimeout(() => setProgress(0), 800);
-      return () => clearTimeout(t);
-    }
-    return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [isLoading]);
-
-  return progress;
-}
 
 export function ReplenishmentProductGrid() {
   const navigate = useNavigate();
@@ -59,9 +35,17 @@ export function ReplenishmentProductGrid() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectionMode, setSelectionMode] = useState(false);
 
-  const { data: replenishments, isLoading, isFetching, error } = useReplenishmentsWithDetails({ limit: 200 });
+  const {
+    data: replenishments,
+    isLoading,
+    isFetching,
+    error,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+    loadedCount,
+  } = useReplenishmentsWithDetails({ limit: 200 });
   const products = useMemo(() => replenishments ?? [], [replenishments]);
-  const loadingProgress = useLoadingProgress(isLoading);
 
   const { suppliers, categories } = useMemo(() => {
     const supMap = new Map<string, { id: string; name: string; count: number }>();
@@ -124,16 +108,21 @@ export function ReplenishmentProductGrid() {
     return map;
   }, [filteredProducts]);
 
+  const mostrarRodape = !isLoading && !hasActiveFilters && products.length > 0;
+
   const renderContent = () => {
     if (isLoading && products.length === 0) {
       return (
         <div className="space-y-4" role="status" aria-label="Carregando produtos">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-            <span className="text-sm text-muted-foreground">Carregando {Math.round(loadingProgress)}% dos produtos…</span>
+            <span className="text-sm text-muted-foreground">Carregando produtos…</span>
           </div>
-          <div className="w-64 h-1.5 bg-muted/50 rounded-full overflow-hidden mb-4" role="progressbar" aria-valuenow={Math.round(loadingProgress)} aria-valuemin={0} aria-valuemax={100}>
-            <div className="h-full bg-gradient-to-r from-primary/60 to-primary rounded-full transition-all duration-300" style={{ width: `${loadingProgress}%` }} />
+          {/* Barra indeterminada: o catálogo é lido em uma única chamada, então
+              não existe porcentagem real para exibir. O número anterior era
+              sorteado com Math.random() a cada 300ms. */}
+          <div className="w-64 h-1.5 bg-muted/50 rounded-full overflow-hidden mb-4" role="progressbar" aria-label="Carregando produtos" aria-valuetext="Carregando">
+            <div className="h-full w-1/3 bg-gradient-to-r from-primary/60 to-primary rounded-full animate-shimmer" />
           </div>
           <div className={`grid ${getGridColsClass(gridColumns)} ${getGridGapClass(gridColumns)}`}>
             {Array.from({ length: 10 }).map((_, i) => (
@@ -221,7 +210,6 @@ export function ReplenishmentProductGrid() {
         totalCount={products.length}
         filteredCount={filteredProducts.length}
         isLoading={isLoading}
-        loadingProgress={loadingProgress}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         selectedSupplier={selectedSupplier}
@@ -262,12 +250,59 @@ export function ReplenishmentProductGrid() {
         </AnimatePresence>
       </div>
 
+      <ReplenishmentLoadMore
+        visible={mostrarRodape}
+        hasMore={hasMore}
+        isLoadingMore={isLoadingMore}
+        loadedCount={loadedCount}
+        onLoadMore={loadMore}
+      />
+
       {selectionMode && (
         <BulkActionBar selectedCount={sel.selectedCount} totalCount={filteredProducts.length} onSelectAll={sel.selectAll} onClearSelection={sel.clearSelection} onBulkFavorite={sel.handleBulkFavorite} onBulkCompare={sel.handleBulkCompare} onBulkCollection={sel.handleBulkCollection} onBulkCart={sel.handleBulkCart} onBulkQuote={sel.handleBulkQuote} />
       )}
       <BulkVariantWizard open={sel.variantWizardOpen} onOpenChange={sel.setVariantWizardOpen} products={sel.selectedProducts} mode={sel.wizardMode} onComplete={sel.handleWizardComplete} />
       <BulkAddToCartModal open={sel.cartModalOpen} onOpenChange={sel.setCartModalOpen} products={sel.bulkCartProducts} variantSelections={sel.wizardSelections} onDone={sel.clearSelection} />
       <AddToCollectionModal open={sel.collectionModalOpen} onOpenChange={sel.setCollectionModalOpen} productId={sel.firstSelectedId} productName={sel.firstSelectedProduct?.product_name ?? ""} />
+    </div>
+  );
+}
+
+function ReplenishmentLoadMore({
+  visible,
+  hasMore,
+  isLoadingMore,
+  loadedCount,
+  onLoadMore,
+}: {
+  visible: boolean;
+  hasMore: boolean;
+  isLoadingMore: boolean;
+  loadedCount: number;
+  onLoadMore: () => Promise<void>;
+}) {
+  if (!visible) return null;
+
+  if (!hasMore) {
+    return (
+      <p className="text-center text-[11px] text-muted-foreground pt-2">
+        Todas as {loadedCount} reposições do período foram carregadas.
+      </p>
+    );
+  }
+
+  return (
+    <div className="flex justify-center pt-2">
+      <Button variant="outline" size="sm" onClick={() => void onLoadMore()} disabled={isLoadingMore}>
+        {isLoadingMore ? (
+          <>
+            <Loader2 className="h-3.5 w-3.5 mr-2 animate-spin" />
+            Carregando…
+          </>
+        ) : (
+          "Carregar mais reposições"
+        )}
+      </Button>
     </div>
   );
 }
