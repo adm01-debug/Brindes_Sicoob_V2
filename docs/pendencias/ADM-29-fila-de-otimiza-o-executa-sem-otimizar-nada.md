@@ -1,10 +1,12 @@
 # ADM-29 — Fila de otimização "executa" sem otimizar nada
 
 - Origem: Dev tools, telemetria e IA (administração) (Admin, BI e IA)
-- Status auditoria: STUB/MOCK | Prioridade: P3 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
 - Impacto no negocio: o painel marca otimizações como "feitas" sem que nada tenha sido feito.
 
 ## Estado real conferido
+
+RESOLVIDO: `runOne` nao fecha mais item como `done`: marca `skipped` com `reason: no_executor` e o loop para com aviso. Nao existe executor de otimizacao no projeto. PR #506.
 
 NAO IMPLEMENTADO
 
