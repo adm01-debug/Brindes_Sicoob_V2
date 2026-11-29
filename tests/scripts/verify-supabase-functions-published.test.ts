@@ -97,7 +97,7 @@ describe('verifyPublishedFunctions', () => {
     // `WebhooksTab` e também rodava sem republicação verificada.
     // `send-notification` (DND/digest + Web Push) e `trends-insights` entraram
     // depois: rodavam em producao por deploy manual, fora da verificacao.
-    expect(requiredFunctions).toHaveLength(24);
+    expect(requiredFunctions).toHaveLength(25);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
