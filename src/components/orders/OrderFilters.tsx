@@ -49,6 +49,9 @@ export function OrderFilters({ onFiltersChange, initialValues }: OrderFiltersPro
     buildInitialFilters(initialValues),
   );
 
+  // Os campos aplicam ao mudar; "Aplicar" só confirma e fecha o popover.
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
   const updateFilters = (updates: Partial<OrderFilterValues>) => {
     const newFilters = { ...filters, ...updates };
     setFilters(newFilters);
@@ -186,7 +189,7 @@ export function OrderFilters({ onFiltersChange, initialValues }: OrderFiltersPro
         </div>
 
         {/* Botão de Filtros */}
-        <Popover>
+        <Popover open={filtersOpen} onOpenChange={setFiltersOpen}>
           <PopoverTrigger asChild>
             <Button
               variant="outline"
@@ -216,7 +219,9 @@ export function OrderFilters({ onFiltersChange, initialValues }: OrderFiltersPro
                 <Button variant="outline" className="flex-1" onClick={clearFilters}>
                   Limpar
                 </Button>
-                <Button className="flex-1">Aplicar</Button>
+                <Button className="flex-1" onClick={() => setFiltersOpen(false)}>
+                  Aplicar
+                </Button>
               </div>
             </div>
           </PopoverContent>
