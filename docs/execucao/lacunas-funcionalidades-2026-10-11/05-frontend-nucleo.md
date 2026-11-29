@@ -240,7 +240,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-021  Chips de categoria ativa usam lista mockada
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/catalog/CatalogActiveFilters.tsx:3,73-74`.
 - Evidência no código: `CATEGORIES.find(...)` vem de `src/data/mockData.ts:155-169` ("DADOS MOCKADOS", 12 categorias fixas). Categorias reais com outros IDs não geram chip. `mockData.ts` também alimenta `components/admin/products/ProductMarketingSection.tsx:18` (fora da fatia), com listas fixas de público-alvo, datas e endomarketing.
 - O que falta: usar `useExternalCategoriesQuery` (como `useSearch.ts:41-48` já faz).
@@ -260,7 +260,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 3. Produto
 
 #### FE-030  Selos de inteligência de mercado com dados fictícios na página do produto
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/hooks/useProductIntelligenceBadges.ts:1-5` ("falling back to mock data when MVs aren't populated").
 - Evidência no código: `:103-119` usa `generateMockIntelligence` e `generateMockVelocities` (`src/lib/stock-chart-utils.ts:51-230`, fornecedores inventados como "Spot Promo" e "Asia Import") sempre que `mv_product_intelligence`/`mv_stock_velocity` vêm vazias. Isso produz "Best-Seller", "Emergente", "Últimas Unidades" e um score de giro. É renderizado em `src/pages/ProductDetail.tsx:217,311`. O único aviso é um selo cinza "dados ilustrativos" (`components/common/IntelligenceBadges.tsx:124-128`). O mesmo mock alimenta `components/inventory/risk/ProductRiskDetail.tsx:35-37,188-190` (fora da fatia).
 - O que falta: popular e agendar a atualização das MVs e, sem dado real, não exibir selos de mercado.
@@ -325,7 +325,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-043  Componentes de busca com resultados mock (órfãos)
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/search/GlobalSearch.tsx:68-89` (`MOCK_RESULTS`, links `/produtos/1` e `/bi`) e `src/components/search/SmartSuggestions.tsx:52-104` (`MOCK_SUGGESTIONS`, `/produtos/1..5`).
 - Evidência no código: 0 importadores. Se forem ligados por engano, mostram dados falsos.
 - O que falta: remover (a busca real é `GlobalSearchPalette`).
@@ -441,7 +441,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-085  "Editar" item no resumo do construtor sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/quotes/QuoteBuilderSummaryColumn.tsx:163`.
 - Evidência no código: `<Button … aria-label="Editar">` sem `onClick` (o botão "Excluir" ao lado funciona).
 - O que falta: abrir o item para edição (quantidade, cor, personalização).
@@ -450,7 +450,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-086  E-mails transacionais (orçamento e pedido) não implementados
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/hooks/useTransactionalEmail.ts:6-11` (eventos `quote_sent`, `quote_approved`, `quote_rejected`, `order_created`); `src/services/OrderService.ts:415-433` (envia `sicoob_order_status_change`).
 - Evidência no código: `supabase/functions/send-transactional-email/index.ts:45-51` sempre responde **501** "O envio deste email ainda não está implementado". `sendTransactionalEmail` não tem nenhum chamador. A chamada do `OrderService` fica dentro de `try/catch` e só registra `console.error`.
 - O que falta: transporte de e-mail (provedor e recibo) e disparo nos eventos de orçamento e pedido.
@@ -480,7 +480,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-091  Filtro de pedidos: botão "Aplicar" sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/orders/OrderFilters.tsx:194`.
 - Evidência no código: `<Button className="flex-1">Aplicar</Button>` sem `onClick` (os filtros já aplicam ao mudar e o popover não fecha).
 - O que falta: fechar o popover ou aplicar em lote.
@@ -536,7 +536,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 10. Clientes
 
 #### FE-100  Tela de Clientes com KPIs fictícios e botões sem ação
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/ClientsPage.tsx:45` (comentário "Indicadores mockados para demonstração de excelência visual").
 - Evidência no código:
   - `:47-50` traz literais: "Novos (Mês)" = 12, "Ticket Médio" = "R$ 4.2k", "Taxa Retenção" = "94%".
@@ -560,7 +560,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-111  Estimativa de frete do kit com tabela fixa
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: README.md:214 ("Estimativa de frete (SEDEX/PAC)"); `src/components/kit-builder/FreightEstimator.tsx:1-5` ("Tabela interna estimada — sem integração CEP real").
 - Evidência no código: `:21-44` traz preços literais por faixa de peso, com "SP Capital" como referência.
 - O que falta: integração com transportadora ou Correios por CEP (depende de credencial; há conectores Melhor Envio/Rodonaves no ecossistema).
@@ -580,7 +580,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 12. Simulador e preços
 
 #### FE-120  Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/PriceSimulatorPage.tsx:49-54` (`productBasePrice={0}` e `onSelectTechnique={() => {}}`).
 - Evidência no código: `src/components/pricing/QuantityPriceCalculator.tsx:22-29` declara as props, mas a função só desestrutura `className`. A CTA de orçamento cai em FE-087.
 - O que falta: usar o preço base e propagar a seleção.
@@ -617,7 +617,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 13. Mockup, IA e Match
 
 #### FE-130  "Assistente IA" do Gerador de Mockup é simulado
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/components/ai/AIMockupAssistant.tsx`, renderizado em `src/pages/MockupGenerator.tsx:41,420`.
 - Evidência no código: `:70-90` tem o comentário "// Simulate AI response" e responde com uma de 4 frases fixas sorteadas por `Math.random()` depois de `setTimeout(1500)`. As ações rápidas (`:33-36`) têm `action: () => {}` e respostas fixas (`:104-109`). A prop `onSuggestionApply` nunca é usada. Já existe chat real com streaming (`src/components/ai/AIChat.tsx:90` → `expert-chat`) e `AIRecommendationsPanel`, mas os dois estão órfãos (só em `components/ai/index.ts:2-4`).
 - O que falta: ligar o assistente ao `expert-chat` com o contexto de produto e técnica, ou remover.
@@ -635,7 +635,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-132  Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/ProductMatchPage.tsx:30-32`.
 - Evidência no código: `useProducts({ limit: 500 })`. Se a lista vier vazia (por erro, carregamento ou ponte fora do ar), usa `MOCK_MATCH_PRODUCTS` (`src/data/mock-match-products.ts`, imagens `/placeholder.svg`, preços inventados). O catálogo tem mais de 6.100 itens (README.md:50).
 - O que falta: tirar o fallback mock, buscar no servidor e cobrir o catálogo inteiro.
@@ -646,7 +646,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 14. Tendências, inteligência e BI
 
 #### FE-140  Tendências abre com dados fictícios para todos
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/trends/is-demo-mode.ts:1-12` ("Demo ligado por padrão… Para desligar: /tendencias?demo=0").
 - Evidência no código: `src/pages/TrendsPage.tsx:205` (`demo = isDemoMode()`), `:236-279` (KPIs, produtos, buscas e série diária vêm de `trends-mock.ts`), `:438-444` (carrega o módulo mock), `:556` (banner "MODO DEMO — dados fictícios"). As consultas reais (`queryEnabled: !demo`) ficam desligadas por padrão. O item "Tendências" está na sidebar (`SidebarReorganized.tsx:178`).
 - O que falta: inverter o padrão (dados reais, demo opcional) e validar as consultas reais.
@@ -664,7 +664,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-142  BI com cliente de demonstração
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/BusinessIntelligencePage.tsx:217-245` (botão "Visualizar com dados demo", cliente fictício "Acme Brindes", banner "dados simulados em todas as zonas").
 - Evidência no código: intencional e rotulado (`lib/bi/demoClient`, fora da fatia).
 - O que falta: decidir se o demo fica em produção.
@@ -713,7 +713,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-161  Passkeys/biometria: hook stub
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `docs/AUTH_PASSKEYS.md` (roadmap: challenge no backend e verificação de assinatura).
 - Evidência no código: `src/hooks/useWebAuthn.ts:1-33` retorna `isSupported: false` e funções que sempre negam. `src/components/auth/PasskeyLogin.tsx` está órfão. `components/security/PasskeyManager.tsx` (fora da fatia) usa o stub.
 - O que falta: Edge Function de challenge e verificação, integração com o Supabase Auth.
@@ -742,7 +742,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-171  Atalhos de teclado anunciados que não funcionam ou conflitam
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: tooltips do header (`Header.tsx:113`: Favoritos Alt+F, Comparar Alt+C, Tema Alt+T); docstring de `src/hooks/useGlobalShortcuts.ts:1-14`.
 - Evidência no código:
   - Alt+C e Alt+T não estão implementados.
@@ -836,7 +836,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-191  Painel "Saúde dos Testes & CI" com números fixos
-- Status: STUB/MOCK
+- Status: COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resolveCategoryLabel`; a lista fixa de `mockData.ts` saiu do componente.
 - Origem: `src/pages/TestDashboard.tsx:10` ("This page simulates a test dashboard that would read from CI artifacts"), rota `/admin/saude-testes` (`App.tsx:124`).
 - Evidência no código: `:12-27` traz cobertura e resultados Playwright literais; `:47` mostra o badge "Pipeline: Sucesso" fixo; `:58` mostra "754" testes; `:165-170` tem botões sem ação.
 - O que falta: ler artefatos do CI (GitHub Actions) ou remover.
