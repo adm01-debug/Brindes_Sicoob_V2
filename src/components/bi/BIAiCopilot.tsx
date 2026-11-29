@@ -123,8 +123,8 @@ export function buildCopilotMockFlags(sources: {
     vsIsMock: "comparativo com o setor",
   };
   const mockedSources = Object.entries(sources)
-    .filter(([, mocked]) => mocked)
-    .map(([key]) => labels[key]);
+    .filter(([key, mocked]) => mocked && key in labels)
+    .map(([key]) => labels[key] as string);
   return { isMock: mockedSources.length > 0, mockedSources };
 }
 
