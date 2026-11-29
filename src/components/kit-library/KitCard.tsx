@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
  * Kit Card — Cartão visual rico para "Meus Kits" e "Sugeridos".
  */
 import * as Lucide from 'lucide-react';
-import { Star, Pencil, Copy, Trash2, Wand2, Tag as TagIcon, Layers, Pin, Eye } from 'lucide-react';
+import { Star, Pencil, Copy, Trash2, Wand2, Tag as TagIcon, Layers, Pin, Eye, Archive } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -38,6 +38,7 @@ interface Props {
   onDelete?: () => void;
   onToggleFavorite?: () => void;
   onTogglePin?: () => void;
+  onArchive?: () => void;
   onUseTemplate?: () => void;
   isBusy?: boolean;
 }
@@ -59,13 +60,13 @@ function KitHeaderActions({ data, variant, onTogglePin, onToggleFavorite }: Pick
   return <div className="flex items-center gap-0.5 shrink-0">{onTogglePin && <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8" onClick={onTogglePin} aria-label={data.isPinned ? 'Desafixar' : 'Fixar em destaque'}><Pin className={cn('h-4 w-4 transition-colors', data.isPinned ? 'fill-primary text-primary' : 'text-muted-foreground')} /></Button></TooltipTrigger><TooltipContent>{data.isPinned ? 'Desafixar' : 'Fixar em destaque'}</TooltipContent></Tooltip></TooltipProvider>}{onToggleFavorite && <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onToggleFavorite} aria-label={data.isFavorite ? 'Remover dos favoritos' : 'Favoritar'}><Star className={cn('h-4 w-4 transition-colors', data.isFavorite ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground')} /></Button>}</div>;
 }
 
-function KitFooterActions(props: Pick<Props, 'variant' | 'onEdit' | 'onDuplicate' | 'onDelete' | 'onUseTemplate' | 'isBusy'>) {
+function KitFooterActions(props: Pick<Props, 'variant' | 'onEdit' | 'onDuplicate' | 'onDelete' | 'onArchive' | 'onUseTemplate' | 'isBusy'>) {
   if (props.variant === 'template') return <Button size="sm" onClick={props.onUseTemplate} disabled={props.isBusy} className="gap-1"><Wand2 className="h-3.5 w-3.5" />Usar</Button>;
-  return <><Button variant="ghost" size="icon" className="h-8 w-8" onClick={props.onEdit} aria-label="Editar"><Pencil className="h-4 w-4" /></Button><Button variant="ghost" size="icon" className="h-8 w-8" onClick={props.onDuplicate} aria-label="Duplicar"><Copy className="h-4 w-4" /></Button><Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={props.onDelete} aria-label="Excluir"><Trash2 className="h-4 w-4" /></Button></>;
+  return <>{props.onArchive && <TooltipProvider><Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8" onClick={props.onArchive} aria-label="Arquivar"><Archive className="h-4 w-4" /></Button></TooltipTrigger><TooltipContent>Arquivar</TooltipContent></Tooltip></TooltipProvider>}<Button variant="ghost" size="icon" className="h-8 w-8" onClick={props.onEdit} aria-label="Editar"><Pencil className="h-4 w-4" /></Button><Button variant="ghost" size="icon" className="h-8 w-8" onClick={props.onDuplicate} aria-label="Duplicar"><Copy className="h-4 w-4" /></Button><Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={props.onDelete} aria-label="Excluir"><Trash2 className="h-4 w-4" /></Button></>;
 }
 
 export function KitCard({
-  data, variant, onEdit, onDuplicate, onDelete, onToggleFavorite, onTogglePin, onUseTemplate, isBusy,
+  data, variant, onEdit, onDuplicate, onDelete, onArchive, onToggleFavorite, onTogglePin, onUseTemplate, isBusy,
 }: Props) {
   const Icon =
     (Lucide as unknown as Record<string, ComponentType<{ className?: string }>>)[data.icon] ||
@@ -120,7 +121,7 @@ export function KitCard({
           </div>
 
           <div className="flex items-center gap-1">
-            <KitFooterActions variant={variant} onEdit={onEdit} onDuplicate={onDuplicate} onDelete={onDelete} onUseTemplate={onUseTemplate} isBusy={isBusy} />
+            <KitFooterActions variant={variant} onEdit={onEdit} onDuplicate={onDuplicate} onDelete={onDelete} onArchive={onArchive} onUseTemplate={onUseTemplate} isBusy={isBusy} />
           </div>
         </div>
       </CardContent>
