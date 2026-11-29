@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b3f07f3e7` · branch `main` · 2026-11-29 04:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a80007a52e` · branch `main` · 2026-11-29 04:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4470,8 +4470,6 @@ _nenhum item encontrado_
 | Trecho | Arquivo |
 |---|---|
 | `// Preservamos o score >= 0,90 e uma margem de 4% para ruído do runner.` | `.lighthouserc.cjs` |
-| `missingCategories: Math.round(catalogSize * 0.01), // Heuristic: 1%` | `src/components/admin/CatalogQualityDashboard.tsx` |
-| `missingImages: Math.round(catalogSize * 0.02), // Heuristic: 2%` | `src/components/admin/CatalogQualityDashboard.tsx` |
 | `<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `transition={{ delay: idx * 0.02 }}` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `ocorrem 100% no servidor — apenas administradores podem` | `src/components/admin/connections/McpTab.tsx` |
@@ -4575,6 +4573,7 @@ _nenhum item encontrado_
 | `slide.addText(`${trend.category} · ${trend.unitsSold.toLocaleString("pt-BR")}u`, { x: 7.6, y: 2.5 + index * 0.85, w: 3.2, h: 0.3, fontSize: 9, color: C.muted }) …` | `src/lib/bi/pptxGenerator.ts` |
 | `slide.addText(fmtBRL(trend.avgPrice), { x: 11.0, y: 2.3 + index * 0.85, w: 1.6, h: 0.4, fontSize: 12, color: C.primary, bold: true, align: "right" });` | `src/lib/bi/pptxGenerator.ts` |
 | `slide.addText(trend.productName, { x: 7.6, y: 2.2 + index * 0.85, w: 3.2, h: 0.3, fontSize: 12, color: C.text, bold: true });` | `src/lib/bi/pptxGenerator.ts` |
+| `* fixos (2% sem foto, 1% sem categoria), ou seja, inventava o número. Aqui as` | `src/lib/external-db/catalog-quality.ts` |
 | `// Backoff acelerado: 80 → 160 → 320 → 500 → 500 (cap 500ms) com jitter ±20%.` | `src/lib/external-db/health-check.ts` |
 | `const jitter = base * (0.8 + Math.random() * 0.4);` | `src/lib/external-db/health-check.ts` |
 | `// Fator de folga para empacotamento (itens não ocupam 100% do volume)` | `src/lib/kit-builder/volume-calculator.ts` |
@@ -4925,7 +4924,7 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
 | `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
 | `MAX_ENTRIES` | `5` | `src/hooks/voice/useVoiceHistory.ts` |
-| … +197 linhas — lista completa em `context.json` | | |
+| … +199 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5769,7 +5768,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7717 testes em 798 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7734 testes em 799 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5882,6 +5881,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.invalid-dates.test.tsx` | 17 | PriceFreshnessBadge — datas ausentes/inválidas · variant inline (PDP, sempre renderiza) · mostra  · mostra  … |
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
+| `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
 | `tests/lib/filter-dev-only-items.test.ts` | 17 | filterDevOnlyItems — visibilidade por papel · vendedor (não-dev, não-admin) NÃO vê nenhum item devOnly · admin (não-dev) NÃO vê itens devOnly, mas vê adminOnly · dev vê TODOS os itens, inclusive devOnly … |
 | `tests/utils/price-freshness-coverage.test.ts` | 17 | getPriceFreshness — bordas de threshold · dia exatamente no meio do threshold ainda é  · um dia após o meio do threshold vira  · dia exatamente no threshold ainda é  … |
@@ -6072,8 +6072,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
-| … +498 linhas — lista completa em `context.json` | | |
+| … +499 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

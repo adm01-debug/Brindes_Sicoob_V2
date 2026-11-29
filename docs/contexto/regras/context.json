@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
+  "sha": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 04:07 UTC",
-  "files_total": 5383,
-  "code_files": 3940,
-  "code_lines": 583610
+  "generated_at": "2026-11-29 04:27 UTC",
+  "files_total": 5386,
+  "code_files": 3943,
+  "code_lines": 583979
  },
  "version": "1.3.2",
- "facts_hash": "655e388e980a034b",
+ "facts_hash": "1fb46a382c08fa23",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -355,8 +355,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1532,
-   ".tsx": 1488,
+   ".ts": 1534,
+   ".tsx": 1489,
    ".sql": 708,
    ".mjs": 146,
    ".py": 73,
@@ -62213,6 +62213,13 @@
     "file": "src/routes/config/admin.ts"
    },
    {
+    "path": "/admin/qualidade-catalogo",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/rate-limit",
     "component": "lazyWithRetry",
     "guard": "",
@@ -66381,7 +66388,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167305,
+   "lines": 167345,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66992,8 +66999,8 @@
   },
   {
    "module": "src/lib",
-   "files": 171,
-   "lines": 23349,
+   "files": 172,
+   "lines": 23505,
    "tables": [
     "admin_audit_log",
     "push_subscriptions",
@@ -67161,8 +67168,8 @@
   },
   {
    "module": "src/pages",
-   "files": 195,
-   "lines": 51763,
+   "files": 196,
+   "lines": 51785,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67394,7 +67401,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 559,
+   "lines": 563,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -68168,8 +68175,8 @@
   },
   {
    "module": "tests",
-   "files": 758,
-   "lines": 101123,
+   "files": 759,
+   "lines": 101270,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -97865,6 +97872,16 @@
     "value": "10"
    },
    {
+    "file": "src/lib/external-db/catalog-quality.ts",
+    "name": "CATALOG_AUDIT_PAGE_SIZE",
+    "value": "200"
+   },
+   {
+    "file": "src/lib/external-db/catalog-quality.ts",
+    "name": "CATALOG_AUDIT_MAX_PAGES",
+    "value": "50"
+   },
+   {
     "file": "src/lib/external-db/cold-start-recorder.ts",
     "name": "MAX_INCIDENTS",
     "value": "25"
@@ -105054,6 +105071,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -115119,14 +115142,6 @@
     "line": "// Preservamos o score >= 0,90 e uma margem de 4% para ruído do runner."
    },
    {
-    "file": "src/components/admin/CatalogQualityDashboard.tsx",
-    "line": "missingCategories: Math.round(catalogSize * 0.01), // Heuristic: 1%"
-   },
-   {
-    "file": "src/components/admin/CatalogQualityDashboard.tsx",
-    "line": "missingImages: Math.round(catalogSize * 0.02), // Heuristic: 2%"
-   },
-   {
     "file": "src/components/admin/DiscountManagementPanel.tsx",
     "line": "<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>"
    },
@@ -115537,6 +115552,10 @@
    {
     "file": "src/lib/bi/pptxGenerator.ts",
     "line": "slide.addText(trend.productName, { x: 7.6, y: 2.2 + index * 0.85, w: 3.2, h: 0.3, fontSize: 12, color: C.text, bold: true });"
+   },
+   {
+    "file": "src/lib/external-db/catalog-quality.ts",
+    "line": "* fixos (2% sem foto, 1% sem categoria), ou seja, inventava o número. Aqui as"
    },
    {
     "file": "src/lib/external-db/health-check.ts",
@@ -136575,6 +136594,74 @@
    {
     "file": "tests/lib/external-db-bridge-telemetry.test.ts",
     "name": "error queries ARE persisted"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "catálogo: detecção de campos ausentes"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "considera foto em qualquer das três fontes"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "aceita categoria principal ou principal secundária"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "aceita descrição longa ou curta"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "normaliza SKU para comparar duplicata"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "catálogo: acumulação de contagens"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "conta problemas reais e duplicatas ignorando caixa"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "não apaga o total quando a página seguinte não informa count"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "ignora produtos sem SKU no cálculo de duplicata"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "catálogo: varredura paginada"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "percorre todas as páginas e soma as contagens"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "para quando uma página volta vazia"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "respeita o teto de páginas e marca resultado parcial"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "não marca parcial quando a varredura cobre o total informado"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "catálogo: percentual de saúde"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "devolve 100 para catálogo vazio em vez de dividir por zero"
+   },
+   {
+    "file": "tests/lib/external-db-catalog-quality.test.ts",
+    "name": "arredonda o percentual de produtos saudáveis"
    },
    {
     "file": "tests/lib/external-db-immutable-cache.test.ts",
@@ -191199,7 +191286,7 @@
   },
   "src/components/admin/CatalogQualityDashboard.tsx": {
    "path": "src/components/admin/CatalogQualityDashboard.tsx",
-   "lines": 259,
+   "lines": 298,
    "exports": [
     "function CatalogQualityDashboard"
    ],
@@ -191225,10 +191312,6 @@
     }
    ],
    "doc": "CatalogQualityDashboard — Enterprise grade panel showing catalog health metrics. Optimized for performance with >5000 SKUs using react-query caching and specific aggregate queries.",
-   "percents": [
-    "missingCategories: Math.round(catalogSize * 0.01), // Heuristic: 1%",
-    "missingImages: Math.round(catalogSize * 0.02), // Heuristic: 2%"
-   ],
    "pagination": [
     "100"
    ]
@@ -202932,7 +203015,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 705,
+   "lines": 706,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -224285,6 +224368,41 @@
    ],
    "doc": "External DB Bridge — Core invocation layer. Re-routes to the high-performance implementation in invoke.ts. Kept for backward compatibility."
   },
+  "src/lib/external-db/catalog-quality.ts": {
+   "path": "src/lib/external-db/catalog-quality.ts",
+   "lines": 155,
+   "exports": [
+    "const CATALOG_AUDIT_PAGE_SIZE",
+    "const CATALOG_AUDIT_MAX_PAGES",
+    "interface CatalogQualitySnapshot",
+    "interface CatalogAuditProduct",
+    "function hasCatalogImage",
+    "function hasCatalogCategory",
+    "function hasCatalogDescription",
+    "function normalizeSku",
+    "function emptySnapshot",
+    "interface AccumulatedQuality",
+    "function accumulateQuality",
+    "interface FetchCatalogPage",
+    "interface CatalogPage",
+    "function auditCatalog",
+    "function healthPercentage"
+   ],
+   "params": [
+    {
+     "name": "CATALOG_AUDIT_PAGE_SIZE",
+     "value": "200"
+    },
+    {
+     "name": "CATALOG_AUDIT_MAX_PAGES",
+     "value": "50"
+    }
+   ],
+   "doc": "Auditoria de qualidade do catálogo — contagens reais. Antes o painel do admin multiplicava o tamanho do catálogo por percentuais fixos (2% sem foto, 1% sem categoria), ou seja, inventava o número. Aqui as contagens vêm da varredura paginada do próprio catálogo.",
+   "percents": [
+    "* fixos (2% sem foto, 1% sem categoria), ou seja, inventava o número. Aqui as"
+   ]
+  },
   "src/lib/external-db/cold-start-recorder.ts": {
    "path": "src/lib/external-db/cold-start-recorder.ts",
    "lines": 118,
@@ -225753,7 +225871,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 169,
+   "lines": 170,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -225966,6 +226084,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -229021,6 +229144,13 @@
     "function AdminPromptsIAPage"
    ],
    "doc": "import { MainLayout } from \"@/components/layout/MainLayout\";"
+  },
+  "src/pages/admin/AdminQualidadeCatalogoPage.tsx": {
+   "path": "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+   "lines": 22,
+   "exports": [
+    "function AdminQualidadeCatalogoPage"
+   ]
   },
   "src/pages/admin/AdminRbacRoutesPage.tsx": {
    "path": "src/pages/admin/AdminRbacRoutesPage.tsx",
@@ -232708,7 +232838,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 110,
+   "lines": 114,
    "exports": [
     "const adminRoutes"
    ],
@@ -232739,6 +232869,12 @@
     },
     {
      "path": "/admin/categories",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/qualidade-catalogo",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -259438,6 +259574,30 @@
     "error queries ARE persisted"
    ]
   },
+  "tests/lib/external-db-catalog-quality.test.ts": {
+   "path": "tests/lib/external-db-catalog-quality.test.ts",
+   "lines": 147,
+   "is_test": true,
+   "tests": [
+    "catálogo: detecção de campos ausentes",
+    "considera foto em qualquer das três fontes",
+    "aceita categoria principal ou principal secundária",
+    "aceita descrição longa ou curta",
+    "normaliza SKU para comparar duplicata",
+    "catálogo: acumulação de contagens",
+    "conta problemas reais e duplicatas ignorando caixa",
+    "não apaga o total quando a página seguinte não informa count",
+    "ignora produtos sem SKU no cálculo de duplicata",
+    "catálogo: varredura paginada",
+    "percorre todas as páginas e soma as contagens",
+    "para quando uma página volta vazia",
+    "respeita o teto de páginas e marca resultado parcial",
+    "não marca parcial quando a varredura cobre o total informado",
+    "catálogo: percentual de saúde",
+    "devolve 100 para catálogo vazio em vez de dividir por zero",
+    "arredonda o percentual de produtos saudáveis"
+   ]
+  },
   "tests/lib/external-db-immutable-cache.test.ts": {
    "path": "tests/lib/external-db-immutable-cache.test.ts",
    "lines": 263,
@@ -265192,10 +265352,25 @@
   }
  },
  "git": {
-  "sha": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
+  "sha": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a80007a",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)",
+    "files": [
+     "src/components/admin/CatalogQualityDashboard.tsx",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/lib/external-db/catalog-quality.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+     "src/routes/config/admin.ts",
+     "tests/lib/external-db-catalog-quality.test.ts"
+    ]
+   },
    {
     "sha": "1b3f07f",
     "date": "2026-11-29",
@@ -265547,16 +265722,6 @@
      "src/pages/SystemStatusPage.tsx",
      "tests/lib/crm-db-fixed.test.ts"
     ]
-   },
-   {
-    "sha": "c89d884",
-    "date": "2026-11-27",
-    "author": "adm01-debug",
-    "subject": "fix: recupera 7 migrations e 1 teste de PRs fechadas sem merge (#491)",
-    "files": [
-     "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
-     "tests/hooks/useProductIntelligenceBadges.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265566,11 +265731,31 @@
    ],
    [
     "src/routes/config/admin.ts",
-    5
+    6
    ],
    [
     "src/lib/rbac/route-matrix.ts",
-    2
+    3
+   ],
+   [
+    "src/components/admin/CatalogQualityDashboard.tsx",
+    1
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    1
+   ],
+   [
+    "src/lib/external-db/catalog-quality.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+    1
+   ],
+   [
+    "tests/lib/external-db-catalog-quality.test.ts",
+    1
    ],
    [
     "src/components/dashboard/SmartAlertsWidget.tsx",
@@ -265618,26 +265803,6 @@
    ],
    [
     "src/components/dashboard/DraggableDashboard.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/index.ts",
-    1
-   ],
-   [
-    "src/components/inventory/StockBadge.tsx",
-    1
-   ],
-   [
-    "src/components/inventory/StockCategoryTreeSelect.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/BulkImportPanel.tsx",
-    1
-   ],
-   [
-    "src/components/product-registration/BulkImportSteps.tsx",
     1
    ]
   ]

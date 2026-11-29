@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 259,
+ "total": 260,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 171,
+  "lib": 172,
   "python": 12,
   "services": 26,
   "stores": 6,
@@ -2037,6 +2037,43 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/external-db/catalog-quality.ts",
+   "camada": "lib",
+   "exports": [
+    "AccumulatedQuality",
+    "CATALOG_AUDIT_MAX_PAGES",
+    "CATALOG_AUDIT_PAGE_SIZE",
+    "CatalogAuditProduct",
+    "CatalogPage",
+    "CatalogQualitySnapshot",
+    "FetchCatalogPage",
+    "accumulateQuality",
+    "auditCatalog",
+    "emptySnapshot",
+    "hasCatalogCategory",
+    "hasCatalogDescription",
+    "hasCatalogImage",
+    "healthPercentage",
+    "normalizeSku"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/external-db/cold-start-recorder.ts",
    "camada": "lib",
    "exports": [
@@ -2164,7 +2201,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 67,
+   "usado_por": 66,
    "usado_por_modulos": [
     "components/admin",
     "components/expert",
@@ -2363,7 +2400,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
     "lib/external-db"
    ],
@@ -4382,7 +4419,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 170,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

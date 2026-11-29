@@ -237,7 +237,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
-   "src/lib/external-db/index.ts"
+   "src/lib/external-db/catalog-quality.ts"
   ],
   "src/components/admin/CouponManager.tsx": [
    "src/components/ui/badge.tsx",
@@ -9377,6 +9377,9 @@
   "src/lib/external-db/bridge.ts": [
    "src/lib/external-db/invoke.ts"
   ],
+  "src/lib/external-db/catalog-quality.ts": [
+   "src/lib/external-db/products.ts"
+  ],
   "src/lib/external-db/cold-start-recorder.ts": [
    "src/lib/external-db/bridge-status-events.ts"
   ],
@@ -10928,6 +10931,10 @@
    "src/components/admin/MockupPromptManager.tsx",
    "src/components/seo/PageSEO.tsx"
   ],
+  "src/pages/admin/AdminQualidadeCatalogoPage.tsx": [
+   "src/components/admin/CatalogQualityDashboard.tsx",
+   "src/components/seo/PageSEO.tsx"
+  ],
   "src/pages/admin/AdminRbacRoutesPage.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -11915,6 +11922,7 @@
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
    "src/pages/admin/AdminPromoverUsuarioPage.tsx",
+   "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
    "src/pages/admin/AdminSingularesPage.tsx",
    "src/pages/admin/AdminUsuariosPage.tsx",
    "src/pages/admin/AdminVerbasPage.tsx",

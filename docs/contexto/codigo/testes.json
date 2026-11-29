@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 992,
+ "total": 993,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 754
+  "unit": 755
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 734
+   "arquivos": 735
   },
   {
    "padrao": "e2e/",
@@ -6176,6 +6176,15 @@
    "casos": 67
   },
   {
+   "arquivo": "tests/lib/external-db-catalog-quality.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/lib/external-db/catalog-quality.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "tests/lib/external-db-immutable-cache.test.ts",
    "tipo": "unit",
    "linhas": 263,
@@ -9057,6 +9066,7 @@
   "src/lib/external-db-prewarm.ts": 1,
   "src/lib/external-db/bridge-status-events.ts": 4,
   "src/lib/external-db/bridge.ts": 5,
+  "src/lib/external-db/catalog-quality.ts": 1,
   "src/lib/external-db/cold-start-recorder.ts": 1,
   "src/lib/external-db/immutableCache.ts": 2,
   "src/lib/external-db/index.ts": 2,
@@ -9333,6 +9343,7 @@
    "src/pages/admin/AdminPerformancePage.tsx",
    "src/pages/admin/AdminPromoverUsuarioPage.tsx",
    "src/pages/admin/AdminPromptsIAPage.tsx",
+   "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
    "src/pages/admin/AdminRbacRoutesPage.tsx",
    "src/pages/admin/AdminSegurancaAcessoPage.tsx",
    "src/pages/admin/AdminSegurancaChavesPage.tsx",

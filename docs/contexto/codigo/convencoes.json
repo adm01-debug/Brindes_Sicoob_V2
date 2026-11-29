@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (127)"
+   "src/pages (128)"
   ],
   "componentes": [
    "src/components (994)",
-   "src/pages (159)",
+   "src/pages (160)",
    "src/contexts (9)"
   ],
   "hooks": [
@@ -16,12 +16,12 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (171)",
+   "src/lib (172)",
    "src/utils (37)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (734)",
+   "tests/ (735)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1165)"
+  ".tsx (1166)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)",
    "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)",
    "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)",
    "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
-   "chore: fecha 9 pendências P0 com evidência verificada (#515)",
-   "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)"
+   "chore: fecha 9 pendências P0 com evidência verificada (#515)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

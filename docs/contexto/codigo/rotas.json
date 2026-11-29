@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 150,
+  "urls": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 88,
+  "itens_menu": 89,
   "lazy": 73
  },
  "urls": [
@@ -1962,6 +1962,35 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 9
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/qualidade-catalogo",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useMemo",
+    "useQuery"
+   ],
+   "hooks_locais": [],
+   "tabelas": [
+    "product_sync_logs"
+   ],
+   "rpcs": [],
+   "edges": [
+    "external-db-bridge",
+    "system-healthcheck"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,
@@ -12680,6 +12709,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/qa/PreflightPage.tsx"
+  },
+  {
+   "rotulo": "Qualidade do catálogo",
+   "destino": "/admin/qualidade-catalogo",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminQualidadeCatalogoPage.tsx"
   },
   {
    "rotulo": "Reconciliação SICOOB",

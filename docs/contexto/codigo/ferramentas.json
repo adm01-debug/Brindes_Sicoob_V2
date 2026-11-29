@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3022)",
+   "TypeScript (3025)",
    "Markdown (976)",
    "SQL (708)",
    "JSON (296)",
@@ -2293,6 +2293,7 @@
    "/admin/centrais",
    "/admin/kit-templates/metricas",
    "/admin/qa/run/:id",
+   "/admin/qualidade-catalogo",
    "/admin/usuarios/promover",
    "/approve/:token",
    "/colecao-publica/:token",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2258,
- "arestas": 9156,
+ "nos": 2260,
+ "arestas": 9160,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
-   "importado_por": 116
+   "importado_por": 117
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -77,11 +77,11 @@
    "importado_por": 81
   },
   {
-   "arquivo": "src/lib/external-db/index.ts",
-   "importado_por": 69
+   "arquivo": "src/integrations/supabase/types.ts",
+   "importado_por": 68
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/lib/external-db/index.ts",
    "importado_por": 68
   },
   {
@@ -306,7 +306,6 @@
   "public/sw.js",
   "src/components/BridgeStatusBanner.tsx",
   "src/components/LoadingScreen.tsx",
-  "src/components/admin/CatalogQualityDashboard.tsx",
   "src/components/admin/ProductPersonalizationManager.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
   "src/components/admin/products/CategoryCascadeSelector.tsx",

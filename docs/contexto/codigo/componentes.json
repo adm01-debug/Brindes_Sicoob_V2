@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1165,
- "orfaos": 81,
+ "total": 1166,
+ "orfaos": 80,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -344,15 +344,15 @@
     "CatalogQualityDashboard"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 298,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
     "product_sync_logs"
    ],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/categories/CategoriesManager.tsx",
@@ -8744,7 +8744,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 705,
+   "linhas": 706,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth"
@@ -13841,7 +13841,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "orfao": false
   },
   {
@@ -16184,6 +16184,20 @@
    ],
    "export_default": "AdminPromptsIAPage",
    "linhas": 26,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+   "exports": [
+    "AdminQualidadeCatalogoPage"
+   ],
+   "export_default": "AdminQualidadeCatalogoPage",
+   "linhas": 22,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],

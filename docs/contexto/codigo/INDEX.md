@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c` (2026-11-29T01:06:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a80007a52e640cc36f9b65a0daadb0e4d154684c` (2026-11-29T01:27:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3022), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
+- linguagens: TypeScript (3025), Markdown (976), SQL (708), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5380 |
-| arquivos_codigo | 3250 |
-| linhas_codigo | 516908 |
-| rotas | 150 |
+| arquivos_total | 5383 |
+| arquivos_codigo | 3253 |
+| linhas_codigo | 517277 |
+| rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
-| itens_menu | 88 |
+| itens_menu | 89 |
 | modulos | 145 |
-| componentes | 1165 |
+| componentes | 1166 |
 | hooks | 391 |
 | edge_functions | 107 |
 | tabelas | 295 |
 | migrations | 643 |
 | cron_jobs | 30 |
-| testes | 992 |
+| testes | 993 |
 | workflows | 17 |
 | scripts | 121 |
 | docs_md | 976 |
 
 ## Onde ficam as coisas
-- telas: src/pages (127)
-- componentes: src/components (994), src/pages (159), src/contexts (9)
+- telas: src/pages (128)
+- componentes: src/components (994), src/pages (160), src/contexts (9)
 - hooks: src/hooks (286), src/components (64), src/pages (22)
-- servicos_logica: src/lib (171), src/utils (37), src/services (26)
-- testes: tests/ (734), e2e/ (150), outro (58)
+- servicos_logica: src/lib (172), src/utils (37), src/services (26)
+- testes: tests/ (735), e2e/ (150), outro (58)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -120,7 +120,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib | 0 | 0 | 62 | 319 | 22 | 78 |
 | lib/auth | 0 | 0 | 10 | 6 | 3 | 2 |
 | lib/bi | 0 | 0 | 7 | 9 | 0 | 1 |
-| lib/external-db | 0 | 0 | 18 | 3 | 2 | 0 |
+| lib/external-db | 0 | 0 | 19 | 3 | 2 | 0 |
 | lib/kit-builder | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/navigation | 0 | 0 | 5 | 0 | 0 | 0 |
 | lib/personalization | 0 | 0 | 20 | 3 | 2 | 0 |
@@ -129,11 +129,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
 | pages | 33 | 78 | 66 | 382 | 33 | 99 |
-| pages/admin | 26 | 45 | 68 | 141 | 27 | 90 |
+| pages/admin | 27 | 46 | 69 | 141 | 27 | 91 |
 | pages/quotes | 0 | 1 | 1 | 5 | 5 | 7 |
 | pages/sicoob | 15 | 22 | 22 | 32 | 8 | 36 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 447 | 53 | 153 |
+| routes/config | 0 | 0 | 8 | 447 | 53 | 154 |
 | services | 0 | 0 | 7 | 5 | 4 | 15 |
 | services/sicoob | 0 | 0 | 15 | 0 | 2 | 18 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -173,6 +173,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/qa/preflight` [tela] → src/pages/admin/qa/PreflightPage.tsx (protegida)
 - `/admin/qa/release-evidences` [tela] → src/pages/admin/qa/ReleaseEvidencesPage.tsx (protegida)
 - `/admin/qa/run/:id` [tela] → src/pages/admin/qa/QARunDetailPage.tsx
+- `/admin/qualidade-catalogo` [tela] → src/pages/admin/AdminQualidadeCatalogoPage.tsx
 - `/admin/rate-limit` [tela] → src/pages/RateLimitDashboardPage.tsx (protegida)
 - `/admin/rbac-rotas` [tela] → src/pages/admin/AdminRbacRoutesPage.tsx (protegida)
 - `/admin/rls-denials` [tela] → src/pages/admin/RlsDenialsAdminPage.tsx (protegida)
@@ -464,7 +465,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: alert (71), status (58), dev (45), supervisor (32), user (29), vendedor (27), admin (23), agente (17), system (16), button (14), dialog (13), group (11), list (11), listitem (11), img (7), region (7), combobox (6), progressbar (6), tab (6), tablist (6), authenticated (5), manager (5), navigation (5), radio (5), radiogroup (5), alertdialog (4), assistant (4), gerente_pa (4), listbox (4), public (4), switch (4), gestor_compras (3), main (3), presentation (3), separator (3), agent (2), all (2), anon (2), gestor_pa (2), log (2), option (2), owner (2), string (2), toolbar (2), tooltip (2), article (1), banner (1), complementary (1), comprador_singular (1), contentinfo (1), document (1), editor (1), gestor_singular (1), grid (1), gridcell (1), heading (1), link (1), menu (1), none (1), note (1), publico (1), seller (1), service_role (1), sicoob_central (1), sicoob_gestor (1), sicoob_pa (1), sicoob_singular (1), sup (1)
 - enums de papel: app_role: admin|manager|vendedor|supervisor|dev|gestor_compras|gerente_pa|comprador_pac|comprador_singular|comprador_pac|comprador_singular; org_role: owner|admin|member; role_migration_status: pending|running|completed|failed|partial|dry_run; role_migration_item_status: pending|success|failed|skipped|dry_run
-- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 111 · públicas: /*, /*, /403, /admin/auditoria, /admin/auditoria/evidencias, /admin/business, /admin/centrais, /admin/kit-templates/metricas, /admin/qa/run/:id, /admin/usuarios/promover, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /convite/:token, /demonstracao, /dossie/:token, /gestor/alertas, /gestor/verbas, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /orcamentos/historico-aprovacoes, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao
+- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 111 · públicas: /*, /*, /403, /admin/auditoria, /admin/auditoria/evidencias, /admin/business, /admin/centrais, /admin/kit-templates/metricas, /admin/qa/run/:id, /admin/qualidade-catalogo, /admin/usuarios/promover, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /convite/:token, /demonstracao, /dossie/:token, /gestor/alertas, /gestor/verbas, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /orcamentos/historico-aprovacoes, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao
 - feature flags: ENABLE_DEMO_PAGES, ENABLE_RLS, FEATURE_GROUPS, FEATURE_X, nova-tela, novo-inbox
 
 ## Alertas (baseline.json → alertas)
@@ -477,7 +478,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
 - tabelas_com_drift_migration_vs_types: 39 — ex.: admin_settings, art_file_attachments, audit_log
 - rpcs_sem_definicao: 10 — ex.: fn_get_customization_price, fn_get_product_customization_options, get_active_commemorative_dates
-- componentes_orfaos: 81 — ex.: src/components/admin/CatalogQualityDashboard.tsx, src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx
+- componentes_orfaos: 80 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategoryCascadeSelector.tsx
 - componentes_com_nome_duplicado: 39 — ex.: BreadcrumbItem, BulkAction, CardSkeleton
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 17 — ex.: DEV, MODE, PROD
@@ -485,8 +486,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37481 nós · 62319 arestas · 2784 comunidades · grafo do commit `1b3f07f3`
-- comunidades maiores: ref_hooks (708), ref_components (460), ref_integrations (371), ref_lib (292), sonner (234), react-router-dom (205), react (194), framer-motion (194), date-fns (182), expert-chat/index.ts (173), ref_stores (168), getCorsHeaders (151)
+- 37505 nós · 62357 arestas · 2819 comunidades · grafo do commit `a80007a5`
+- comunidades maiores: ref_hooks (672), react (369), ref_lib (279), ref_components (246), ref_integrations (241), lucide-react (220), sonner (220), getCorsHeaders (219), framer-motion (217), react-router-dom (217), ref_node_fs (201), date-fns (177)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -495,9 +496,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (16)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
 - .github/workflows/ci.yml (12)
-- package-lock.json (12)
 - scripts/automation.config.json (12)
 - PENDENCIAS.md (11)
+- package-lock.json (11)
 - .github/workflows/deploy-sicoob-functions.yml (10)
 - RELATORIO_CI.md (10)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
@@ -709,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `a80007a` feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)
 - 2026-11-29 `1b3f07f` feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)
 - 2026-11-29 `25177c5` fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)
 - 2026-11-29 `001247e` chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)
@@ -723,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `4d74836` fix: fila de otimizacao deixa de marcar como concluido o que nao executou (ADM-29) (#506)
 - 2026-11-28 `ff1a4de` docs(auditoria): registra auditoria técnica 10/10 de 28/11/2026 (#505)
 - 2026-11-28 `3609d39` fix: sincroniza a matriz RBAC com as rotas realmente registradas (ADM-13) (#504)
-- 2026-11-28 `bd2d0f9` feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

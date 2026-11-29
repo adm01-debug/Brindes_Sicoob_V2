@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b3f07f3e7bbd6c3154ef2fc0d182f76c8df4b3c",
+  "commit": "a80007a52e640cc36f9b65a0daadb0e4d154684c",
   "branch": "main",
-  "data_commit": "2026-11-29T01:06:39-03:00",
+  "data_commit": "2026-11-29T01:27:09-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a80007a",
+    "data": "2026-11-29",
+    "assunto": "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)"
+   },
    {
     "sha": "1b3f07f",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "169462f",
     "data": "2026-11-28",
     "assunto": "fix: registra rota /admin/usuarios/promover que levava a 404 (ADM-06) (#494)"
-   },
-   {
-    "sha": "e71713a",
-    "data": "2026-11-28",
-    "assunto": "infra: cenarios de SQL real rodam contra o PostgreSQL do job de CI (#441)"
    }
   ],
-  "arquivos_mudados_7d": 435,
+  "arquivos_mudados_7d": 439,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 330
+    "mudancas": 331
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 109
+    "mudancas": 110
    },
    {
     "pasta": "src/components/products",
@@ -214,15 +214,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
     "arquivo": "PENDENCIAS.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5380,
-  "arquivos_codigo": 3250,
-  "linhas_codigo": 516908,
-  "rotas": 150,
+  "arquivos_total": 5383,
+  "arquivos_codigo": 3253,
+  "linhas_codigo": 517277,
+  "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 88,
+  "itens_menu": 89,
   "modulos": 145,
-  "componentes": 1165,
+  "componentes": 1166,
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 643,
   "cron_jobs": 30,
-  "testes": 992,
+  "testes": 993,
   "workflows": 17,
   "scripts": 121,
   "docs_md": 976
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167305
+   "linhas": 167345
   },
   "src/constants": {
    "arquivos": 3,
@@ -807,20 +807,20 @@
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 171,
-   "linhas": 23349
+   "arquivos": 172,
+   "linhas": 23505
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 195,
-   "linhas": 51763
+   "arquivos": 196,
+   "linhas": 51785
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 559
+   "linhas": 563
   },
   "src/services": {
    "arquivos": 26,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 85,
-   "linhas": 10251
+   "arquivos": 86,
+   "linhas": 10398
   },
   "tests/load": {
    "arquivos": 1,
@@ -1421,7 +1421,6 @@
    "get_variants_for_commemorative_date"
   ],
   "componentes_orfaos": [
-   "src/components/admin/CatalogQualityDashboard.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/admin/products/CategoryCascadeSelector.tsx",
