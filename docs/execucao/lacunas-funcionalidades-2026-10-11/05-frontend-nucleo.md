@@ -553,7 +553,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 11. Kits
 
 #### FE-110  Salvar kit completo grava status inválido; ciclo de vida do kit não implementado
-- Status: PARCIAL
+- Status: COMPLETA — `customKitStatus` grava `ready`/`draft` (`lib/kit-builder/custom-kit-payload.ts`); arquivar e restaurar implementados em `useCustomKitPersistence.archiveKit` + aba "Arquivados" em `KitLibraryPage`.
+- ~~Status original: PARCIAL~~
 - Origem: trigger `validate_status_fields` em `custom_kits` (status `draft`, `ready`, `shared`, `archived`): `supabase/migrations/20260927200207_duplicate_order_atomic.sql:143-146`, aplicado por `trg_validate_kit_status` (`20260412231951_…sql:61-63`).
 - Evidência no código: `src/hooks/useCustomKitPersistence.ts:63` grava `status: kitState.isValid ? 'complete' : 'draft'` (usado em `components/kit-builder/KitPresentablePreview.tsx:39`). Nenhum código produz `ready`, `shared` ou `archived`. A biblioteca de kits (`KitLibraryPage.tsx`) não tem arquivar.
 - O que falta: mapear para `ready`, marcar `shared` ao gerar link e permitir arquivar.
