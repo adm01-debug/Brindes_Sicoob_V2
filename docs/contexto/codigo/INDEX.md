@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `661e165a242a889c279107b5c5b2b42008cb1f18` (2026-11-29T03:50:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b262a3f0c0153cde03229768c3436b54393cc7d` (2026-11-29T04:03:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3032), Markdown (976), SQL (710), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
+- linguagens: TypeScript (3032), Markdown (976), SQL (711), JSON (296), JavaScript (158), Python (73), YAML (24), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5392 |
+| arquivos_total | 5393 |
 | arquivos_codigo | 3260 |
 | linhas_codigo | 518111 |
 | rotas | 151 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 391 |
 | edge_functions | 107 |
 | tabelas | 295 |
-| migrations | 645 |
+| migrations | 646 |
 | cron_jobs | 30 |
 | testes | 999 |
 | workflows | 17 |
@@ -401,7 +401,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `secure-upload` — tabelas: file_scan_logs; chamada por 3 arquivo(s) do front
 - `semantic-search` — tabelas: -; chamada por 1 arquivo(s) do front
 - `send-digest` (verify_jwt=false) — tabelas: workspace_notifications; chamada por 0 arquivo(s) do front
-- `send-notification` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, push_subscriptions, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front
+- `send-notification` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, push_subscriptions, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
 - `send-scheduled-reports` (verify_jwt=false) — tabelas: profiles, scheduled_reports, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `send-transactional-email` — tabelas: profiles, quote_approval_tokens; chamada por 1 arquivo(s) do front
 - `sicoob-approval-notifications` (verify_jwt=false) — tabelas: sicoob_approval_requests; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -486,8 +486,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37539 nós · 62430 arestas · 2750 comunidades · grafo do commit `661e165a`
-- comunidades maiores: ref_components (850), ref_integrations (533), lucide-react (318), ref_hooks (304), react (268), react-router-dom (214), ref_contexts (209), ai-usage.ts (160), date-fns (160), ref_node_fs (152), getCorsHeaders (150), external-db-bridge/index.ts (139)
+- 37544 nós · 62434 arestas · 2750 comunidades · grafo do commit `4b262a3f`
+- comunidades maiores: ref_integrations (476), ref_lib (432), ref_components (375), react (329), lucide-react (327), ref_hooks (323), ref_node_fs (270), react-router-dom (213), ref_pages (179), cors.ts (163), date-fns (159), ref_node_assert (156)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -710,6 +710,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-29 `4b262a3` feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)
 - 2026-11-29 `661e165` feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)
 - 2026-11-29 `c57df4a` fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)
 - 2026-11-29 `62b3dc2` feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)
@@ -724,7 +725,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `001247e` chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)
 - 2026-11-29 `69f202e` chore: fecha 9 pendências P0 com evidência verificada (#515)
 - 2026-11-28 `bce9105` fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)
-- 2026-11-28 `29b1418` feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

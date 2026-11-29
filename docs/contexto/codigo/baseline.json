@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "661e165a242a889c279107b5c5b2b42008cb1f18",
+  "commit": "4b262a3f0c0153cde03229768c3436b54393cc7d",
   "branch": "main",
-  "data_commit": "2026-11-29T03:50:57-03:00",
+  "data_commit": "2026-11-29T04:03:13-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b262a3",
+    "data": "2026-11-29",
+    "assunto": "feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)"
+   },
    {
     "sha": "661e165",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "bd2d0f9",
     "data": "2026-11-28",
     "assunto": "feat: alcanca a gestao de chaves MCP pela central de seguranca (ADM-21) (#503)"
-   },
-   {
-    "sha": "ef4dd60",
-    "data": "2026-11-28",
-    "assunto": "feat: publica o historico de alcadas dos orcamentos (tela orfa) (#501)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 468,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 75
    },
    {
     "pasta": "src/components/ui",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5392,
+  "arquivos_total": 5393,
   "arquivos_codigo": 3260,
   "linhas_codigo": 518111,
   "rotas": 151,
@@ -326,7 +326,7 @@
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
-  "migrations": 645,
+  "migrations": 646,
   "cron_jobs": 30,
   "testes": 999,
   "workflows": 17,

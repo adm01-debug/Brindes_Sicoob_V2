@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 645,
+ "migrations": 646,
  "seeds": [],
  "avisos": [
   "49 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -220,6 +220,7 @@
   "enforce_seller_id_owner",
   "enforce_user_id_owner",
   "enqueue_due_sicoob_scheduled_exports",
+  "enqueue_notification_push",
   "enqueue_optimization",
   "enqueue_sicoob_approval_event",
   "enqueue_sicoob_approval_notifications",
@@ -488,6 +489,7 @@
   "transition_sicoob_order_status",
   "trg_auto_revoke_mcp_on_role_loss",
   "trg_sync_external_connections",
+  "trg_workspace_notification_push",
   "trim_connection_test_history",
   "update_notification_updated_at",
   "update_saved_filters_updated_at",
@@ -1920,6 +1922,13 @@
    "evento": "insert or update or delete",
    "tabela": "user_roles",
    "funcao": "fn_audit_config_change"
+  },
+  {
+   "nome": "trg_workspace_notification_push",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "workspace_notifications",
+   "funcao": "trg_workspace_notification_push"
   }
  ],
  "cron_jobs": [
@@ -41072,7 +41081,9 @@
     "send-digest",
     "send-notification"
    ],
-   "triggers": [],
+   "triggers": [
+    "trg_workspace_notification_push"
+   ],
    "sem_rls": false,
    "nao_usada": false
   }

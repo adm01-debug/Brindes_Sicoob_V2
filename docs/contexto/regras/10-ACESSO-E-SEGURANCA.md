@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `661e165a24` · branch `main` · 2026-11-29 06:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b262a3f0c` · branch `main` · 2026-11-29 07:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -314,7 +314,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 318 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 319 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -466,7 +466,7 @@
 - `supabase/functions/webhook-dispatcher/index.ts`
 - `supabase/functions/webhook-inbound/index.ts`
 - `supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql`
-- … +168 (lista completa em `context.json`)
+- … +169 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -572,6 +572,7 @@
 - `enforce_seller_id_owner`
 - `enforce_user_id_owner`
 - `enqueue_due_sicoob_scheduled_exports`
+- `enqueue_notification_push`
 - `enqueue_optimization`
 - `enqueue_sicoob_approval_event`
 - `enqueue_sicoob_approval_notifications`
@@ -808,6 +809,7 @@
 - `tg_validate_order_allocations`
 - `trg_auto_revoke_mcp_on_role_loss`
 - `trg_sync_external_connections`
+- `trg_workspace_notification_push`
 - `trim_connection_test_history`
 - `upsert_sicoob_order_shipment`
 - `user_can_access_cooperativa`
@@ -883,7 +885,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | select, insert, update, delete | `personalization_simulations` |
 | grant | postgres, service_role | execute | `retry_failed_webhook_deliveries`, `cleanup_webhook_logs`, `auto_revoke_orphan_full_keys`, `cleanup_webhook_logs`, `retry_failed_webhook_deliveries` |
 | grant | service_role | all | `telemetry_events`, `telemetry_logs`, `test_suites_runs`, `notification_preferences`, `search_analytics`, `search_analytics`, `limit_increase_requests` |
-| grant | service_role | execute | `cleanup_old_notifications`, `record_public_token_failure`, `check_sicoob_access_matrix`, `cleanup_test_auth_orphans`, `qa_preflight_check`, `public`, `check_tables_rls`, `refresh_mv_benchmark_setorial`, `reorder_sicoob_order_as_quote`, `create_sicoob_order_artwork_version`, `create_sicoob_kit_quote`, `get_sicoob_reorder_idempotency`, `reorder_sicoob_order_as_quote`, `get_sicoob_kit_quote_idempotency`, `create_sicoob_kit_quote` … +67 |
+| grant | service_role | execute | `cleanup_old_notifications`, `record_public_token_failure`, `check_sicoob_access_matrix`, `cleanup_test_auth_orphans`, `qa_preflight_check`, `public`, `check_tables_rls`, `refresh_mv_benchmark_setorial`, `reorder_sicoob_order_as_quote`, `create_sicoob_order_artwork_version`, `create_sicoob_kit_quote`, `get_sicoob_reorder_idempotency`, `reorder_sicoob_order_as_quote`, `get_sicoob_kit_quote_idempotency`, `create_sicoob_kit_quote` … +68 |
 | grant | service_role | insert | `access_blocked_log` |
 | grant | service_role | select | `quote_approval_evidence_keys`, `sicoob_approval_delivery_archive` |
 | grant | service_role | select, insert, update, delete | `sicoob_approval_deliveries` |
@@ -915,7 +917,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `seed_discount_test_users`, `cleanup_discount_test_data`, `search_products_semantic`, `audit_rls_coverage`, `audit_rls_matrix` |
 | revoke | public | execute | `cleanup_test_auth_orphans` |
 | revoke | public, anon | all | `execute_role_migration_batch` |
-| revoke | public, anon, authenticated | all | `record_public_token_failure` |
+| revoke | public, anon, authenticated | all | `record_public_token_failure`, `enqueue_notification_push`, `trg_workspace_notification_push` |
 
 ## Riscos de acesso detectados
 

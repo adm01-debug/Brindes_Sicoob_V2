@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `661e165a24` · branch `main` · 2026-11-29 06:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b262a3f0c` · branch `main` · 2026-11-29 07:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -832,6 +832,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_pa_budget_respects_cooperativa_ceiling | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, VERBA_PLANEJADA, ANO, MES, PA_ID | `pa_budgets` | `tg_pa_budget_respects_cooperativa_ceiling` |  |
 | trg_cooperativa_budget_not_below_distributed | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, ANO, MES | `cooperativa_budgets` | `tg_cooperativa_budget_not_below_distributed` |  |
 | trg_pa_transfer_respects_cooperativa_ceiling | AFTER UPDATE OF COOPERATIVA_ID | `postos_atendimento` | `tg_pa_transfer_respects_cooperativa_ceiling` |  |
+| trg_workspace_notification_push | AFTER INSERT | `workspace_notifications` | `trg_workspace_notification_push` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
