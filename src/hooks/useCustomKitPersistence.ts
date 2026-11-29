@@ -10,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 import type { KitState } from '@/lib/kit-builder';
 import { buildCustomKitPayload } from '@/lib/kit-builder/custom-kit-payload';
+import { CUSTOM_KIT_STATUS } from '@/lib/kit-builder/status';
 import { updateWithOptimisticLock } from '@/hooks/useKitAutoSave';
 
 // ============================================
@@ -132,10 +133,42 @@ export function useCustomKitPersistence() {
     },
   });
 
+  // Arquivar/desarquivar. O estado `archived` existe no banco desde o gatilho
+  // trg_validate_kit_status, mas nada o produzia: o vendedor não tinha como
+  // tirar um kit velho da biblioteca sem apagar de vez.
+  const archiveMutation = useMutation({
+    mutationFn: async ({ kitId, archived }: { kitId: string; archived: boolean }) => {
+      if (!user?.id) throw new Error('Usuário não autenticado');
+      const { error } = await supabase
+        .from('custom_kits')
+        .update({
+          status: archived ? CUSTOM_KIT_STATUS.ARCHIVED : CUSTOM_KIT_STATUS.READY,
+          is_pinned: false,
+        } as never)
+        .eq('id', kitId)
+        .eq('user_id', user.id);
+      if (error) throw error;
+    },
+    onSuccess: (_data, variables) => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+      // A biblioteca (KitLibraryPage) usa a chave ['custom-kits', userId].
+      queryClient.invalidateQueries({ queryKey: ['custom-kits'] });
+      toast.success(variables.archived ? 'Kit arquivado' : 'Kit restaurado');
+    },
+    onError: (err: Error) => {
+      toast.error(`Erro ao arquivar: ${err.message}`);
+    },
+  });
+
   const saveKit = useCallback(
     (kitState: KitState, kitQuantity: number, kitId?: string, expectedUpdatedAt?: string | null) =>
       saveMutation.mutateAsync({ kitId, kitState, kitQuantity, expectedUpdatedAt }),
     [saveMutation]
+  );
+
+  const archiveKit = useCallback(
+    (kitId: string, archived: boolean) => archiveMutation.mutateAsync({ kitId, archived }),
+    [archiveMutation]
   );
 
   const deleteKit = useCallback(
@@ -183,6 +216,7 @@ export function useCustomKitPersistence() {
     isLoadingKits,
     saveKit,
     deleteKit,
+    archiveKit,
     bumpLastUsed,
     togglePinned,
     isSaving: saveMutation.isPending,

@@ -3,10 +3,10 @@
  * 3 abas (Meus / Sugeridos / Favoritos) com busca, filtros visuais, categorias e ordenação.
  * Inclui pin/destaque, ordenação por uso recente e badge de adoção (admin-only).
  */
-import { useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus, Search, Library, Sparkles, Star, Pin } from 'lucide-react';
+import { Plus, Search, Library, Sparkles, Star, Pin, Archive, Undo2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -79,10 +79,11 @@ interface CustomKitActions {
   remove: (kit: CustomKitRow) => void;
   favorite: (kit: CustomKitRow) => void;
   pin: (kit: CustomKitRow, value: boolean) => void;
+  archive: (kit: CustomKitRow) => void;
 }
 
-function getVisibleFilterColors(tab: 'mine' | 'suggested' | 'favorites', colors: string[]) {
-  return tab === 'suggested' ? [] : colors;
+function getVisibleFilterColors(tab: 'mine' | 'suggested' | 'favorites' | 'archived', colors: string[]) {
+  return tab === 'suggested' || tab === 'archived' ? [] : colors;
 }
 
 function matchesCustomKit(
@@ -131,6 +132,7 @@ function CustomKitCard({
       onDelete={() => actions.remove(kit)}
       onToggleFavorite={() => actions.favorite(kit)}
       onTogglePin={() => actions.pin(kit, pinValue)}
+      onArchive={() => actions.archive(kit)}
     />
   );
 }
@@ -212,6 +214,41 @@ function MineKitsTab({
   );
 }
 
+function ArchivedKitsTab({
+  kits,
+  onRestore,
+}: {
+  kits: CustomKitRow[];
+  onRestore: (kit: CustomKitRow) => void;
+}) {
+  if (kits.length === 0) {
+    return (
+      <EmptyState
+        icon={<Archive className="h-10 w-10" />}
+        title="Nenhum kit arquivado"
+        description="Kits arquivados saem da biblioteca sem serem apagados. Use Arquivar quando o kit já não estiver em uso."
+      />
+    );
+  }
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {kits.map((kit) => (
+        <Card key={kit.id} className="flex flex-col justify-between gap-3 p-4">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium">{kit.name}</p>
+            <p className="text-xs text-muted-foreground">
+              Arquivado · {new Date(kit.updated_at).toLocaleDateString('pt-BR')}
+            </p>
+          </div>
+          <Button variant="outline" size="sm" className="gap-1 self-start" onClick={() => onRestore(kit)}>
+            <Undo2 className="h-3.5 w-3.5" /> Restaurar
+          </Button>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
 function SuggestedKitsTab({
   isLoading,
   templates,
@@ -287,9 +324,9 @@ export default function KitLibraryPage() {
   const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { togglePinned } = useCustomKitPersistence();
+  const { togglePinned, archiveKit } = useCustomKitPersistence();
   const [search, setSearch] = useState('');
-  const [tab, setTab] = useState<'mine' | 'suggested' | 'favorites'>('mine');
+  const [tab, setTab] = useState<'mine' | 'suggested' | 'favorites' | 'archived'>('mine');
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
@@ -360,6 +397,16 @@ export default function KitLibraryPage() {
     onError: () => toast.error('Erro ao duplicar'),
   });
 
+  // Kits arquivados saem da listagem principal; ficam na aba "Arquivados".
+  const activeKits = useMemo(
+    () => myKits.filter((kit) => kit.status !== 'archived'),
+    [myKits],
+  );
+  const archivedKits = useMemo(
+    () => applySort(myKits.filter((kit) => kit.status === 'archived'), sort),
+    [myKits, sort],
+  );
+
   // Derived
   const availableTags = useMemo(() => {
     const set = new Set<string>();
@@ -374,11 +421,11 @@ export default function KitLibraryPage() {
 
   const availableColors = useMemo(() => {
     const set = new Set<string>();
-    myKits.forEach((k) => {
+    activeKits.forEach((k) => {
       if (k.color) set.add(k.color);
     });
     return Array.from(set);
-  }, [myKits]);
+  }, [activeKits]);
 
   const availableCategories = useMemo(() => {
     const set = new Set<string>();
@@ -392,30 +439,30 @@ export default function KitLibraryPage() {
   const q = search.trim().toLowerCase();
   const pinnedKit = useMemo(
     () =>
-      myKits.find((kit) => kit.is_pinned && matchesCustomKit(kit, q, selectedTag, selectedColor)) ??
+      activeKits.find((kit) => kit.is_pinned && matchesCustomKit(kit, q, selectedTag, selectedColor)) ??
       null,
-    [myKits, q, selectedTag, selectedColor],
+    [activeKits, q, selectedTag, selectedColor],
   );
 
   const filteredMine = useMemo(
     () =>
       applySort(
-        myKits.filter(
+        activeKits.filter(
           (kit) => !kit.is_pinned && matchesCustomKit(kit, q, selectedTag, selectedColor),
         ),
         sort,
       ),
-    [myKits, q, selectedTag, selectedColor, sort],
+    [activeKits, q, selectedTag, selectedColor, sort],
   );
   const filteredFavs = useMemo(
     () =>
       applySort(
-        myKits.filter(
+        activeKits.filter(
           (kit) => kit.is_favorite && matchesCustomKit(kit, q, selectedTag, selectedColor),
         ),
         sort,
       ),
-    [myKits, q, selectedTag, selectedColor, sort],
+    [activeKits, q, selectedTag, selectedColor, sort],
   );
   const filteredTpls = useMemo(
     () =>
@@ -473,7 +520,12 @@ export default function KitLibraryPage() {
     remove: (kit) => setDeleteId(kit.id),
     favorite: (kit) => favoriteMutation.mutate({ id: kit.id, value: !kit.is_favorite }),
     pin: (kit, value) => togglePinned(kit.id, value),
+    archive: (kit) => void archiveKit(kit.id, true),
   };
+
+  const restoreKit = useCallback((kit: CustomKitRow) => {
+    void archiveKit(kit.id, false);
+  }, [archiveKit]);
 
   const hasMineFilters = Boolean(q || selectedTag || selectedColor);
   const visibleFilterColors = getVisibleFilterColors(tab, availableColors);
@@ -544,7 +596,7 @@ export default function KitLibraryPage() {
         <TabsList>
           <TabsTrigger value="mine" className="gap-2">
             <Library className="h-4 w-4" /> Meus Kits
-            <span className="ml-1 text-[10px] opacity-60">({myKits.length})</span>
+            <span className="ml-1 text-[10px] opacity-60">({activeKits.length})</span>
           </TabsTrigger>
           <TabsTrigger value="suggested" className="gap-2">
             <Sparkles className="h-4 w-4" /> Sugeridos
@@ -553,9 +605,15 @@ export default function KitLibraryPage() {
           <TabsTrigger value="favorites" className="gap-2">
             <Star className="h-4 w-4" /> Favoritos
             <span className="ml-1 text-[10px] opacity-60">
-              ({myKits.filter((k) => k.is_favorite).length})
+              ({activeKits.filter((k) => k.is_favorite).length})
             </span>
           </TabsTrigger>
+          {archivedKits.length > 0 && (
+            <TabsTrigger value="archived" className="gap-2">
+              <Archive className="h-4 w-4" /> Arquivados
+              <span className="ml-1 text-[10px] opacity-60">({archivedKits.length})</span>
+            </TabsTrigger>
+          )}
         </TabsList>
 
         <TabsContent value="mine" className="space-y-4">
@@ -583,6 +641,10 @@ export default function KitLibraryPage() {
 
         <TabsContent value="favorites">
           <FavoriteKitsTab kits={filteredFavs} toCard={toCard} actions={customKitActions} />
+        </TabsContent>
+
+        <TabsContent value="archived" className="space-y-4">
+          <ArchivedKitsTab kits={archivedKits} onRestore={restoreKit} />
         </TabsContent>
       </Tabs>
 
