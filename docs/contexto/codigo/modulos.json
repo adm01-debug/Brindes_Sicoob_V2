@@ -10189,7 +10189,6 @@
     "pages",
     "pages/admin",
     "pages/kit-builder",
-    "pages/quote-view",
     "pages/quotes-dashboard",
     "pages/sicoob",
     "pages/trends",
@@ -12309,7 +12308,6 @@
     "sicoob-document-ingest",
     "sicoob-kit-quote",
     "sicoob-reorder",
-    "sync-quote-bitrix",
     "system-healthcheck",
     "trends-insights",
     "validate-access",
@@ -14078,7 +14076,7 @@
    "modulo": "pages/quote-view",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 450,
+   "linhas": 372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -14108,14 +14106,12 @@
     "log-login-attempt",
     "send-transactional-email",
     "sicoob-reorder",
-    "sync-quote-bitrix",
     "system-healthcheck"
    ],
    "tabelas": [
     "organization_members",
     "organizations",
     "profiles",
-    "proposals",
     "quote_approval_tokens",
     "quote_item_personalizations",
     "quote_items",
@@ -14134,9 +14130,7 @@
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested"
    ],
-   "buckets": [
-    "proposals"
-   ],
+   "buckets": [],
    "canais_realtime": [],
    "env": [
     "DEV",
@@ -14156,12 +14150,8 @@
     "supervisor"
    ],
    "diretos": {
-    "edges": [
-     "sync-quote-bitrix"
-    ],
-    "tabelas": [
-     "proposals"
-    ],
+    "edges": [],
+    "tabelas": [],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -14172,7 +14162,6 @@
     "contexts",
     "hooks",
     "hooks/quotes",
-    "integrations/supabase",
     "lib",
     "services",
     "types",
@@ -15317,7 +15306,6 @@
     "sicoob-document-ingest",
     "sicoob-kit-quote",
     "sicoob-reorder",
-    "sync-quote-bitrix",
     "system-healthcheck",
     "trends-insights",
     "validate-access",

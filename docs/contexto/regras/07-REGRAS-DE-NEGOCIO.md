@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `45f2423af8` · branch `main` · 2026-11-30 14:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e70fe6c24c` · branch `main` · 2026-11-30 18:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1335,7 +1335,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `disconnected` | compara | `src/hooks/useVoiceAgent.ts` |
 | `status` | `done` | compara | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
-| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>… +19 |
+| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>… +18 |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>`src/lib/auth/invoke-full-scope.ts`<br>… +15 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
@@ -6189,7 +6189,6 @@ _nenhum item encontrado_
 | `enqueue(` | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `invoke(` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
 | `notifyQuoteCreated` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
-| `invoke(` | `src/pages/quote-view/QuoteBitrixSync.ts` |
 | `notifyStatusChange` | `src/services/OrderService.ts` |
 | `invoke(` | `src/services/QuoteService.ts` |
 | `invoke(` | `src/services/admin/UserService.ts` |

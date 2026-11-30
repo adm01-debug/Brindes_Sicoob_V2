@@ -11555,14 +11555,9 @@
    "src/lib/format.ts"
   ],
   "src/pages/quote-view/QuoteBitrixSync.ts": [
-   "src/components/pdf/ProposalHtmlTemplate.tsx",
    "src/hooks/quotes/useQuotes.ts",
    "src/hooks/useTransactionalEmail.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts",
-   "src/services/quoteStatusTransition.ts",
-   "src/utils/proposalPdfReactGenerator.ts",
-   "src/utils/resilience.ts"
+   "src/services/quoteStatusTransition.ts"
   ],
   "src/pages/quote-view/useQuoteViewData.ts": [
    "src/components/pdf/ProposalHtmlTemplate.tsx",

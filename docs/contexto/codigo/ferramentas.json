@@ -1464,7 +1464,7 @@
    "build": null,
    "rewrites": 1,
    "redirects": 0,
-   "headers": 1,
+   "headers": 2,
    "ignore_command": null,
    "crons": []
   }

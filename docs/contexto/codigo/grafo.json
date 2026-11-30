@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2253,
- "arestas": 9175,
+ "arestas": 9170,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 419
+   "importado_por": 418
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -69,11 +69,11 @@
    "importado_por": 84
   },
   {
-   "arquivo": "src/lib/logger.ts",
-   "importado_por": 82
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 81
   },
   {
-   "arquivo": "src/components/ui/table.tsx",
+   "arquivo": "src/lib/logger.ts",
    "importado_por": 81
   },
   {
@@ -419,6 +419,7 @@
   "src/lib/qa-seed.ts",
   "src/services/encryption.ts",
   "src/utils/productPdfExport.ts",
+  "src/utils/resilience.ts",
   "supabase/functions/process-scheduled-reports/report-scope.ts"
  ],
  "modulos_mais_acoplados": [
@@ -445,7 +446,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 0,
-   "importado_por": 63
+   "importado_por": 62
   },
   {
    "modulo": "contexts",

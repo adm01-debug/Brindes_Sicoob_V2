@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 401,
+   "usado_por": 400,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -721,7 +721,6 @@
     "pages",
     "pages/admin",
     "pages/kit-builder",
-    "pages/quote-view",
     "pages/quotes-dashboard",
     "pages/sicoob",
     "pages/trends",
@@ -3089,7 +3088,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 81,
+   "usado_por": 80,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -3114,7 +3113,6 @@
     "lib/security",
     "pages",
     "pages/admin",
-    "pages/quote-view",
     "services",
     "stores"
    ],
@@ -7557,7 +7555,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "usado_por_modulos": [
     "components/quotes",
     "pages/quote-view"
@@ -7643,12 +7641,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages/quote-view"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 0,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/utils/sicoob/orderDossierExport.ts",

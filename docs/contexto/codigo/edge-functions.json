@@ -3463,12 +3463,10 @@
     "structured-logger.ts",
     "zod-validate.ts"
    ],
-   "chamada_pelo_front": [
-    "src/pages/quote-view/QuoteBitrixSync.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {

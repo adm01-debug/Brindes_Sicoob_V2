@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `45f2423af8bc06ef869d714be2ff4d7e1ab802ab` (2026-11-30T10:28:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e70fe6c24cb8fd8c3d5244f84c820317bb1ac340` (2026-11-30T18:50:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5388 |
 | arquivos_codigo | 3254 |
-| linhas_codigo | 517552 |
+| linhas_codigo | 517474 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -126,12 +126,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 34 | 80 | 67 | 382 | 33 | 99 |
+| pages | 34 | 80 | 67 | 382 | 32 | 99 |
 | pages/admin | 27 | 46 | 69 | 141 | 27 | 91 |
 | pages/quotes | 0 | 1 | 1 | 5 | 5 | 7 |
 | pages/sicoob | 15 | 22 | 22 | 32 | 8 | 36 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 447 | 53 | 154 |
+| routes/config | 0 | 0 | 8 | 447 | 52 | 154 |
 | services | 0 | 0 | 7 | 5 | 4 | 15 |
 | services/sicoob | 0 | 0 | 15 | 0 | 2 | 18 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -412,7 +412,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sicoob-seed-debug` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sicoob-seed-qa` — tabelas: cooperativas, pa_budgets, postos_atendimento, profiles, qa_run_steps, qa_runs, sicoob_approval_requests, sicoob_orders, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `step-up-verify` — tabelas: step_up_audit_log, step_up_challenges; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `sync-quote-bitrix` — tabelas: companies, product_variants, quote_item_personalizations, quote_items, quotes; chamada por 1 arquivo(s) do front
+- `sync-quote-bitrix` — tabelas: companies, product_variants, quote_item_personalizations, quote_items, quotes; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `system-healthcheck` — tabelas: profiles; chamada por 1 arquivo(s) do front
 - `trends-insights` — tabelas: product_views, profiles, search_analytics; chamada por 1 arquivo(s) do front
 - `validate-access` — tabelas: access_blocked_log, access_security_settings, city_whitelist, ip_whitelist, login_attempts; chamada por 1 arquivo(s) do front
@@ -470,7 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 1 — ex.: /*
 - componentes_ambiguos: 0
 - menu_sem_destino: 14 — ex.: Ação -> #fab, Bem-vindo ao Brindes Sicoob! -> welcome, Busca Inteligente -> search
-- edges_orfas: 31 — ex.: ai-recommendations, bitrix-sync, cleanup-novelties
+- edges_orfas: 32 — ex.: ai-recommendations, bitrix-sync, cleanup-novelties
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 18 — ex.: admin_audit_log_default, admin_audit_log_y2024, admin_audit_log_y2025
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
@@ -484,8 +484,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37496 nós · 62372 arestas · 2773 comunidades · grafo do commit `45f2423a`
-- comunidades maiores: ref_components (669), ref_integrations (455), ref_lib (279), ref_node_fs (278), lucide-react (267), sonner (227), framer-motion (223), react-router-dom (209), ref_contexts (204), react (196), ref_stores (175), ref_node_assert (174)
+- 37490 nós · 62354 arestas · 2801 comunidades · grafo do commit `e70fe6c2`
+- comunidades maiores: ref_lib (682), ref_components (397), lucide-react (305), sonner (300), react (218), framer-motion (212), ref_integrations (207), react-router-dom (202), ref_contexts (201), getCorsHeaders (191), date-fns (176), ref_stores (150)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -495,13 +495,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (14)
 - scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
-- PENDENCIAS.md (11)
-- .github/workflows/deploy-sicoob-functions.yml (10)
-- RELATORIO_CI.md (10)
+- PENDENCIAS.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - package-lock.json (10)
 - scripts/ci/verify-supabase-functions-published.mjs (10)
+- .github/workflows/deploy-sicoob-functions.yml (9)
 - AGENTS.md (9)
+- RELATORIO_CI.md (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - tests/scripts/verify-supabase-functions-published.test.ts (9)
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `e70fe6c` feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)
 - 2026-11-30 `45f2423` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)
 - 2026-11-30 `ec47f4f` chore(inventario): estado real do banco e do codigo [auto] (#553)
 - 2026-11-29 `9ecd06e` fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `4b262a3` feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)
 - 2026-11-29 `661e165` feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)
 - 2026-11-29 `c57df4a` fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)
-- 2026-11-29 `62b3dc2` feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -9663,7 +9663,7 @@
    "hooks_exportados": [
     "useQuoteViewData"
    ],
-   "linhas": 315,
+   "linhas": 312,
    "dominio": "pages/quote-view",
    "tabelas": [],
    "rpcs": [],

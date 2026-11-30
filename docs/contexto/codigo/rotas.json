@@ -8109,7 +8109,6 @@
     "log-login-attempt",
     "send-transactional-email",
     "sicoob-reorder",
-    "sync-quote-bitrix",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -8124,7 +8123,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 157
+   "arquivos_puxados": 156
   },
   {
    "protegida": true,
@@ -8445,7 +8444,6 @@
     "log-login-attempt",
     "send-transactional-email",
     "sicoob-reorder",
-    "sync-quote-bitrix",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -8460,7 +8458,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 157
+   "arquivos_puxados": 156
   },
   {
    "protegida": true,
