@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(inventario): estado real do banco e do codigo [auto] (#553)",
    "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)",
    "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)",
    "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)",
-   "feat: exportacao Excel da lista de clientes (FE-192) (#531)",
-   "fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)"
+   "feat: exportacao Excel da lista de clientes (FE-192) (#531)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

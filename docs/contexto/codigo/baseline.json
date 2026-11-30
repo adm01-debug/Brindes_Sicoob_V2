@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9ecd06e718e626a9041375cf67adb87cbdf8b842",
+  "commit": "ec47f4f1d776e61a8c317278c8475bc84fb128b6",
   "branch": "main",
-  "data_commit": "2026-11-29T14:10:20-03:00",
+  "data_commit": "2026-11-30T10:54:27Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ec47f4f",
+    "data": "2026-11-30",
+    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#553)"
+   },
    {
     "sha": "9ecd06e",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "bce9105",
     "data": "2026-11-28",
     "assunto": "fix: telas de cadastro do catalogo param de tentar gravar na origem read-only (EDG-05) (#517)"
-   },
-   {
-    "sha": "29b1418",
-    "data": "2026-11-28",
-    "assunto": "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)"
    }
   ],
-  "arquivos_mudados_7d": 500,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },

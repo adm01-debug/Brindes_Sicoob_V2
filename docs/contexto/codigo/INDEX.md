@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9ecd06e718e626a9041375cf67adb87cbdf8b842` (2026-11-29T14:10:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ec47f4f1d776e61a8c317278c8475bc84fb128b6` (2026-11-30T10:54:27Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -144,14 +144,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/*` [tela] → **ARQUIVO NÃO RESOLVIDO**
 - `/403` [tela] → src/pages/ForbiddenPage.tsx
 - `/admin/aprovacoes-desconto` [redirect] → **ARQUIVO NÃO RESOLVIDO** (protegida)
-- `/admin/auditoria` [tela] → src/pages/admin/AdminAuditPage.tsx
+- `/admin/auditoria` [tela] → src/pages/admin/AdminAuditPage.tsx (protegida)
 - `/admin/auditoria-propriedade` [tela] → src/pages/admin/OwnershipAuditAdminPage.tsx (protegida)
-- `/admin/auditoria/evidencias` [tela] → src/pages/admin/AuditEvidenceDashboard.tsx
-- `/admin/business` [tela] → src/pages/admin/AdminBusinessDashboardPage.tsx
+- `/admin/auditoria/evidencias` [tela] → src/pages/admin/AuditEvidenceDashboard.tsx (protegida)
+- `/admin/business` [tela] → src/pages/admin/AdminBusinessDashboardPage.tsx (protegida)
 - `/admin/cadastros` [tela] → src/pages/admin/AdminCadastrosPage.tsx (protegida)
 - `/admin/campanhas` [tela] → src/pages/admin/AdminCampanhasPage.tsx (protegida)
 - `/admin/categories` [tela] → src/pages/admin/AdminCategoriesPage.tsx (protegida)
-- `/admin/centrais` [tela] → src/pages/admin/AdminCentraisPage.tsx
+- `/admin/centrais` [tela] → src/pages/admin/AdminCentraisPage.tsx (protegida)
 - `/admin/cms` [tela] → src/pages/admin/AdminCMSPage.tsx (protegida)
 - `/admin/conexoes` [tela] → src/pages/admin/AdminConexoesPage.tsx (protegida)
 - `/admin/conexoes/status` [tela] → src/pages/admin/AdminConexoesPage.tsx (protegida)
@@ -160,7 +160,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/design-system/colors` [tela] → src/pages/admin/ColorDocumentationPage.tsx (protegida)
 - `/admin/external-db` [tela] → src/pages/admin/AdminExternalDbPage.tsx (protegida)
 - `/admin/kit-templates` [tela] → src/pages/admin/KitTemplatesAdminPage.tsx (protegida)
-- `/admin/kit-templates/metricas` [tela] → src/pages/admin/KitTemplatesMetricsPage.tsx
+- `/admin/kit-templates/metricas` [tela] → src/pages/admin/KitTemplatesMetricsPage.tsx (protegida)
 - `/admin/limites-desconto` [tela] → src/pages/admin/SellerDiscountLimitsAdminPage.tsx (protegida)
 - `/admin/login-attempts` [tela] → src/pages/admin/AdminLoginAttemptsPage.tsx (protegida)
 - `/admin/newsletter` [tela] → src/pages/admin/AdminNewsletterPage.tsx (protegida)
@@ -170,8 +170,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/prompts-ia` [tela] → src/pages/admin/AdminPromptsIAPage.tsx (protegida)
 - `/admin/qa/preflight` [tela] → src/pages/admin/qa/PreflightPage.tsx (protegida)
 - `/admin/qa/release-evidences` [tela] → src/pages/admin/qa/ReleaseEvidencesPage.tsx (protegida)
-- `/admin/qa/run/:id` [tela] → src/pages/admin/qa/QARunDetailPage.tsx
-- `/admin/qualidade-catalogo` [tela] → src/pages/admin/AdminQualidadeCatalogoPage.tsx
+- `/admin/qa/run/:id` [tela] → src/pages/admin/qa/QARunDetailPage.tsx (protegida)
+- `/admin/qualidade-catalogo` [tela] → src/pages/admin/AdminQualidadeCatalogoPage.tsx (protegida)
 - `/admin/rate-limit` [tela] → src/pages/RateLimitDashboardPage.tsx (protegida)
 - `/admin/rbac-rotas` [tela] → src/pages/admin/AdminRbacRoutesPage.tsx (protegida)
 - `/admin/rls-denials` [tela] → src/pages/admin/RlsDenialsAdminPage.tsx (protegida)
@@ -189,7 +189,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/admin/telemetria` [tela] → src/pages/admin/AdminTelemetriaPage.tsx (protegida)
 - `/admin/temas` [tela] → src/pages/admin/AdminTemasPage.tsx (protegida)
 - `/admin/usuarios` [tela] → src/pages/admin/AdminUsuariosPage.tsx (protegida)
-- `/admin/usuarios/promover` [tela] → src/pages/admin/AdminPromoverUsuarioPage.tsx
+- `/admin/usuarios/promover` [tela] → src/pages/admin/AdminPromoverUsuarioPage.tsx (protegida)
 - `/admin/validade-precos` [tela] → src/pages/admin/PriceFreshnessSettings.tsx (protegida)
 - `/admin/verbas` [tela] → src/pages/admin/AdminVerbasPage.tsx (protegida)
 - `/admin/video-variantes` [tela] → src/pages/admin/AdminVideoVariantsPage.tsx (protegida)
@@ -206,7 +206,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/colecoes/:id` [tela] → src/pages/CollectionDetailPage.tsx (protegida)
 - `/comparar` [tela] → src/pages/ComparePage.tsx (protegida)
 - `/comparar-publica/:token` [tela] → src/pages/PublicComparisonPage.tsx
-- `/configuracoes` [tela] → src/pages/MeuPerfilPage.tsx
+- `/configuracoes` [tela] → src/pages/MeuPerfilPage.tsx (protegida)
 - `/convite/:token` [tela] → src/pages/sicoob/SicoobInvitationAcceptPage.tsx
 - `/dashboard` [tela] → src/pages/CustomizableDashboard.tsx (protegida)
 - `/dashboard-pa` [tela] → src/pages/sicoob/PADashboardPage.tsx (protegida)
@@ -221,7 +221,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/filtros` [tela] → src/pages/FiltersPage.tsx (protegida)
 - `/gestor` [tela] → src/pages/sicoob/GestorDashboardPage.tsx (protegida)
 - `/gestor/agregados` [tela] → src/pages/sicoob/GestorConsolidatedOrdersPage.tsx (protegida)
-- `/gestor/alertas` [tela] → src/pages/sicoob/GestorAlertsPage.tsx
+- `/gestor/alertas` [tela] → src/pages/sicoob/GestorAlertsPage.tsx (protegida)
 - `/gestor/aprovacoes` [tela] → src/pages/sicoob/GestorApprovalsPage.tsx (protegida)
 - `/gestor/auditoria` [tela] → src/pages/sicoob/GestorAuditPage.tsx (protegida)
 - `/gestor/centros-custo` [tela] → src/pages/sicoob/admin/CostCentersPage.tsx (protegida)
@@ -229,7 +229,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/gestor/convites` [tela] → src/pages/sicoob/SicoobInvitationsPage.tsx (protegida)
 - `/gestor/delegacoes` [tela] → src/pages/sicoob/GestorDelegationsPage.tsx (protegida)
 - `/gestor/orcamentos` [tela] → src/pages/GestorOrcamentos.tsx (protegida)
-- `/gestor/verbas` [tela] → src/pages/sicoob/GestorBudgetsPage.tsx
+- `/gestor/verbas` [tela] → src/pages/sicoob/GestorBudgetsPage.tsx (protegida)
 - `/instalar` [tela] → src/pages/PWAInstallPage.tsx (protegida)
 - `/inteligencia-comercial` [tela] → src/pages/CommercialIntelligencePage.tsx (protegida)
 - `/kit/:token` [tela] → src/pages/PublicKitViewPage.tsx
@@ -252,7 +252,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/orcamentos/:id/editar` [tela] → src/pages/QuoteBuilderPage.tsx (protegida)
 - `/orcamentos/:id/visualizar` [tela] → src/pages/QuoteViewPage.tsx (protegida)
 - `/orcamentos/dashboard` [tela] → src/pages/QuotesDashboardPage.tsx (protegida)
-- `/orcamentos/historico-aprovacoes` [tela] → src/pages/quotes/QuoteApprovalHistoryPage.tsx
+- `/orcamentos/historico-aprovacoes` [tela] → src/pages/quotes/QuoteApprovalHistoryPage.tsx (protegida)
 - `/orcamentos/kanban` [tela] → src/pages/QuotesKanbanPage.tsx (protegida)
 - `/orcamentos/lista` [tela] → src/pages/QuotesListPage.tsx (protegida)
 - `/orcamentos/novo` [tela] → src/pages/QuoteBuilderPage.tsx (protegida)
@@ -261,7 +261,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `/pedidos` [tela] → src/pages/OrdersPage.tsx (protegida)
 - `/pedidos/:id` [tela] → src/pages/OrderDetailPage.tsx (protegida)
 - `/pedidos/:id/auditoria` [tela] → src/pages/OrderAuditPage.tsx (protegida)
-- `/perfil` [tela] → src/pages/MeuPerfilPage.tsx
+- `/perfil` [tela] → src/pages/MeuPerfilPage.tsx (protegida)
 - `/produto/:id` [tela] → src/pages/ProductDetail.tsx (protegida)
 - `/produtos` [tela] → src/pages/FiltersPage.tsx (protegida)
 - `/proposta/:token` [tela] → src/pages/QuoteApprovalPage.tsx
@@ -463,7 +463,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Permissões / papéis
 - papéis no código: alert (71), status (58), dev (45), supervisor (32), user (29), vendedor (27), admin (23), agente (17), system (16), button (14), dialog (13), group (11), list (11), listitem (11), img (7), region (7), combobox (6), progressbar (6), tab (6), tablist (6), authenticated (5), manager (5), navigation (5), radio (5), radiogroup (5), alertdialog (4), assistant (4), gerente_pa (4), listbox (4), public (4), switch (4), gestor_compras (3), main (3), presentation (3), separator (3), agent (2), all (2), anon (2), gestor_pa (2), log (2), option (2), owner (2), string (2), toolbar (2), tooltip (2), article (1), banner (1), complementary (1), comprador_singular (1), contentinfo (1), document (1), editor (1), gestor_singular (1), grid (1), gridcell (1), heading (1), link (1), menu (1), none (1), note (1), publico (1), seller (1), service_role (1), sicoob_central (1), sicoob_gestor (1), sicoob_pa (1), sicoob_singular (1), sup (1)
 - enums de papel: app_role: admin|manager|vendedor|supervisor|dev|gestor_compras|gerente_pa|comprador_pac|comprador_singular|comprador_pac|comprador_singular; org_role: owner|admin|member; role_migration_status: pending|running|completed|failed|partial|dry_run; role_migration_item_status: pending|success|failed|skipped|dry_run
-- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 111 · públicas: /*, /*, /403, /admin/auditoria, /admin/auditoria/evidencias, /admin/business, /admin/centrais, /admin/kit-templates/metricas, /admin/qa/run/:id, /admin/qualidade-catalogo, /admin/usuarios/promover, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /configuracoes, /convite/:token, /demonstracao, /dossie/:token, /gestor/alertas, /gestor/verbas, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /orcamentos/historico-aprovacoes, /perfil, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao
+- guards: src/components/admin/telemetry/RegressionGuardrailBanner.tsx, src/components/layout/ProtectedRoute.tsx, src/components/routing/GlobalExitGuard.tsx · rotas protegidas: 124 · públicas: /*, /*, /403, /approve/:token, /colecao-publica/:token, /comparar-publica/:token, /convite/:token, /demonstracao, /dossie/:token, /kit/:token, /lista-publica/:token, /login, /login, /loja-demo, /proposta/:token, /public/colecao/:token, /public/comparativo/:token, /public/dossie/:token, /public/favoritos/:token, /public/kit/:token, /public/orcamento/:token/aprovacao, /reset-password, /reset-password, /sso/callback, /sso/callback, /verificacao, /verificacao
 - feature flags: ENABLE_DEMO_PAGES, ENABLE_RLS, FEATURE_GROUPS, FEATURE_X, nova-tela, novo-inbox
 
 ## Alertas (baseline.json → alertas)
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37495 nós · 62371 arestas · 2820 comunidades · grafo do commit `9ecd06e7`
+- 37495 nós · 62371 arestas · 2820 comunidades · grafo do commit `ec47f4f1`
 - comunidades maiores: ref_components (778), ref_integrations (516), ref_hooks (318), lucide-react (303), react (283), react-router-dom (222), framer-motion (204), cors.ts (172), ref_node_fs (167), ref_utils (157), getCorsHeaders (152), ref_node_assert (152)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-11-30 `ec47f4f` chore(inventario): estado real do banco e do codigo [auto] (#553)
 - 2026-11-29 `9ecd06e` fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)
 - 2026-11-29 `541c72d` fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)
 - 2026-11-29 `80058ab` fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `c57df4a` fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)
 - 2026-11-29 `62b3dc2` feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)
 - 2026-11-29 `ffaece6` docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)
-- 2026-11-29 `239b377` fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

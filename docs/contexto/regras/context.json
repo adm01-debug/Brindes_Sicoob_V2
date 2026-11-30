@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9ecd06e718e626a9041375cf67adb87cbdf8b842",
+  "sha": "ec47f4f1d776e61a8c317278c8475bc84fb128b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-29 17:11 UTC",
+  "generated_at": "2026-11-30 11:16 UTC",
   "files_total": 5391,
   "code_files": 3947,
   "code_lines": 584502
@@ -265547,10 +265547,21 @@
   }
  },
  "git": {
-  "sha": "9ecd06e718e626a9041375cf67adb87cbdf8b842",
+  "sha": "ec47f4f1d776e61a8c317278c8475bc84fb128b6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ec47f4f",
+    "date": "2026-11-30",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#553)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "9ecd06e",
     "date": "2026-11-29",
@@ -265945,16 +265956,6 @@
      "src/components/settings/NotificationPreferences.tsx",
      "tests/settings/notification-channels-honestos.test.ts"
     ]
-   },
-   {
-    "sha": "a93a3eb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: taxa de sucesso do painel Omnichannel passa a ser calculada (ADM-28) (#507)",
-    "files": [
-     "src/components/settings/NotificationOmnichannelPanel.tsx",
-     "tests/admin/omnichannel-success-rate-real.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265999,6 +266000,18 @@
     2
    ],
    [
+    "inventario/estado/banco.json",
+    1
+   ],
+   [
+    "inventario/estado/edges.json",
+    1
+   ],
+   [
+    "inventario/estado/rotas.json",
+    1
+   ],
+   [
     "AGENTS.md",
     1
    ],
@@ -266024,18 +266037,6 @@
    ],
    [
     "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    1
-   ],
-   [
-    "supabase/functions/detect-new-device/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/quote-sync/index.ts",
     1
    ]
   ]

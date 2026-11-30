@@ -551,7 +551,7 @@
    "arquivos_puxados": 0
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -613,7 +613,7 @@
    "arquivos_puxados": 14
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -639,7 +639,7 @@
    "arquivos_puxados": 9
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -938,7 +938,7 @@
    "arquivos_puxados": 51
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -1601,7 +1601,7 @@
    "arquivos_puxados": 48
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -1933,7 +1933,7 @@
    "arquivos_puxados": 9
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -1964,7 +1964,7 @@
    "arquivos_puxados": 9
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -2860,7 +2860,7 @@
    "arquivos_puxados": 81
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -4235,7 +4235,7 @@
    "arquivos_puxados": 50
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [
     "RouteSuspense"
    ],
@@ -5688,7 +5688,7 @@
    "arquivos_puxados": 41
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -6388,7 +6388,7 @@
    "arquivos_puxados": 133
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -8560,7 +8560,7 @@
    "arquivos_puxados": 88
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [],
    "pai": null,
    "indice": false,
@@ -9647,7 +9647,7 @@
    "arquivos_puxados": 55
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [
     "RouteSuspense"
    ],
