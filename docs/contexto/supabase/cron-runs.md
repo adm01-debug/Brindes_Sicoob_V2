@@ -12,18 +12,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-30 06:00:00 | succeeded | 0.07 | 1 row |
+| 2026-11-30 05:00:00 | succeeded | 0.07 | 1 row |
 | 2026-11-30 04:00:00 | succeeded | 0.11 | 1 row |
-| 2026-11-30 03:00:00 | succeeded | 0.07 | 1 row |
-| 2026-11-30 02:00:00 | succeeded | 0.07 | 1 row |
 
 
 ## 3 · cleanup-expired-step-up
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:15:00 | succeeded | 0.03 | 1 row |
-| 2026-11-30 04:00:00 | succeeded | 0.05 | 1 row |
-| 2026-11-30 03:45:00 | succeeded | 0.04 | 1 row |
+| 2026-11-30 06:30:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:15:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 5 · cleanup-expired-collection-trash
@@ -93,18 +93,18 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:21:00 | succeeded | 0.07 | 1 row |
-| 2026-11-30 04:20:00 | succeeded | 0.06 | 1 row |
-| 2026-11-30 04:19:00 | succeeded | 0.04 | 1 row |
+| 2026-11-30 06:35:00 | succeeded | 0.06 | 1 row |
+| 2026-11-30 06:34:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 06:33:00 | succeeded | 0.11 | 1 row |
 
 
 ## 18 · sicoob-materialize-overdue-payments
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-11-30 06:17:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 05:17:00 | succeeded | 0.03 | 1 row |
 | 2026-11-30 04:17:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 03:17:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 02:17:00 | succeeded | 0.05 | 1 row |
 
 
 ## 19 · sicoob-approval-outbox-retention
@@ -120,45 +120,45 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:20:00 | succeeded | 0.11 | 1 row |
-| 2026-11-30 04:18:00 | succeeded | 0.07 | 1 row |
-| 2026-11-30 04:16:00 | succeeded | 0.09 | 1 row |
+| 2026-11-30 06:34:00 | succeeded | 1.46 | 1 row |
+| 2026-11-30 06:32:00 | succeeded | 0.09 | 1 row |
+| 2026-11-30 06:30:00 | succeeded | 0.10 | 1 row |
 
 
 ## 23 · process-export-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:21:00 | succeeded | 0.05 | 1 row |
-| 2026-11-30 04:20:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 04:19:00 | succeeded | 0.04 | 1 row |
+| 2026-11-30 06:35:00 | succeeded | 0.05 | 1 row |
+| 2026-11-30 06:34:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 06:33:00 | succeeded | 0.09 | 1 row |
 
 
 ## 26 · external-db-bridge-keepalive
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:20:00 | succeeded | 0.05 | 1 row |
-| 2026-11-30 04:16:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 04:12:00 | succeeded | 0.14 | 1 row |
+| 2026-11-30 06:32:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:28:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 06:24:00 | succeeded | 0.03 | 1 row |
 
 
 ## 27 · connections-auto-test
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:15:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 04:00:00 | succeeded | 0.08 | 1 row |
-| 2026-11-30 03:45:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:30:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:15:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 36 · scheduled-reports-worker
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:20:00 | succeeded | 0.03 | 1 row |
-| 2026-11-30 04:10:00 | succeeded | 0.02 | 1 row |
-| 2026-11-30 04:00:00 | succeeded | 0.11 | 1 row |
+| 2026-11-30 06:30:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 06:20:00 | succeeded | 0.04 | 1 row |
+| 2026-11-30 06:10:00 | succeeded | 0.02 | 1 row |
 
 
 ## 37 · prune-cron-job-run-details
@@ -174,15 +174,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:15:00 | succeeded | 0.02 | 1 row |
-| 2026-11-30 04:00:00 | succeeded | 0.05 | 1 row |
-| 2026-11-30 03:45:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:30:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:15:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 06:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 39 · connections-health-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-11-30 04:07:00 | succeeded | 0.04 | 1 row |
-| 2026-11-30 03:52:00 | succeeded | 0.08 | 1 row |
-| 2026-11-30 03:37:00 | succeeded | 0.03 | 1 row |
+| 2026-11-30 06:22:00 | succeeded | 0.01 | 1 row |
+| 2026-11-30 06:07:00 | succeeded | 0.02 | 1 row |
+| 2026-11-30 05:52:00 | succeeded | 0.06 | 1 row |
