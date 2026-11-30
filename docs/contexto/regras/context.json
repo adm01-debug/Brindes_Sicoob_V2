@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ec47f4f1d776e61a8c317278c8475bc84fb128b6",
+  "sha": "45f2423af8bc06ef869d714be2ff4d7e1ab802ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-11-30 11:16 UTC",
+  "generated_at": "2026-11-30 14:17 UTC",
   "files_total": 5391,
   "code_files": 3947,
   "code_lines": 584502
@@ -265547,10 +265547,19 @@
   }
  },
  "git": {
-  "sha": "ec47f4f1d776e61a8c317278c8475bc84fb128b6",
+  "sha": "45f2423af8bc06ef869d714be2ff4d7e1ab802ab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "45f2423",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "ec47f4f",
     "date": "2026-11-30",
@@ -265940,22 +265949,6 @@
      "scripts/ci/verify-supabase-functions-published.mjs",
      "tests/scripts/verify-supabase-functions-published.test.ts"
     ]
-   },
-   {
-    "sha": "5679c39",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: canais de notificacao so oferecem o que existe (ADM-27) (#511)",
-    "files": [
-     "docs/pendencias/ADM-22-push-de-seguran-a-s-com-a-aba-aberta-sem-web-pus.md",
-     "docs/pendencias/ADM-23-varredura-antiv-rus-de-uploads-depende-de-chave-.md",
-     "docs/pendencias/ADM-24-aba-bitrix24-depende-de-decis-o-de-escopo.md",
-     "docs/pendencias/ADM-25-n8n-credenciais-de-api-configur-veis-sem-consumi.md",
-     "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
-     "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
-     "src/components/settings/NotificationPreferences.tsx",
-     "tests/settings/notification-channels-honestos.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265966,6 +265959,10 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     5
+   ],
+   [
+    "AGENTS.md",
+    2
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -266009,10 +266006,6 @@
    ],
    [
     "inventario/estado/rotas.json",
-    1
-   ],
-   [
-    "AGENTS.md",
     1
    ],
    [
