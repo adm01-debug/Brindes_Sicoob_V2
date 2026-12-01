@@ -1,4 +1,3 @@
-import React from 'react';
 import { Truck } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MultiLevelTracker } from './MultiLevelTracker';

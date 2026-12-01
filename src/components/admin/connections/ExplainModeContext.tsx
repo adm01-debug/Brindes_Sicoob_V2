@@ -10,7 +10,7 @@
  *  - Ícones de info ficam visíveis ao lado dos valores
  *  - shortcut: pressionar "?" alterna o modo
  */
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 interface ExplainModeContextValue {
   enabled: boolean;
@@ -21,7 +21,7 @@ interface ExplainModeContextValue {
 const STORAGE_KEY = "connections.explain-mode";
 const ExplainModeContext = createContext<ExplainModeContextValue | null>(null);
 
-export function ExplainModeProvider({ children }: { children: React.ReactNode }) {
+export function ExplainModeProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabledState] = useState<boolean>(() => {
     try {
       return localStorage.getItem(STORAGE_KEY) === "1";

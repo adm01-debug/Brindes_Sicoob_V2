@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,7 +22,7 @@ function TagList({ tags, readonly, onRemove }: { tags: string[]; readonly: boole
   </div>;
 }
 
-function TagInput({ value, onChange, onAdd, onKeyDown }: { value: string; onChange: (value: string) => void; onAdd: () => void; onKeyDown: (event: React.KeyboardEvent) => void }) {
+function TagInput({ value, onChange, onAdd, onKeyDown }: { value: string; onChange: (value: string) => void; onAdd: () => void; onKeyDown: (event: KeyboardEvent) => void }) {
   return <div className="flex items-center gap-2"><div className="relative flex-1"><TagIcon className="absolute left-2 top-1/2 -translate-y-1/2 h-3 w-3 text-muted-foreground" />
     <Input aria-label="Adicionar etiqueta" value={value} onChange={(event) => onChange(event.target.value)} onKeyDown={onKeyDown}
       placeholder="Adicionar etiqueta..." className="h-7 text-xs pl-7 pr-2" /></div>
@@ -45,7 +45,7 @@ export function TagManager({ tags = [], onChange, className, readonly = false }:
     onChange(tags.filter((t) => t !== tagToRemove));
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Enter") {
       e.preventDefault();
       addTag();
