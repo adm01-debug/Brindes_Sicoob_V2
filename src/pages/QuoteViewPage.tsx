@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, type NavigateFunction } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ArrowLeft, Copy, CreditCard, Edit2, Eye, FileText, History, Loader2, Monitor, MoreHorizontal, Package, Printer, RefreshCw, Shield, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import { ArrowLeft, Copy, CreditCard, Edit2, Eye, FileText, History, Loader2, Monitor, MoreHorizontal, Package, Printer, Send, Shield, ShieldCheck, Truck, Undo2 } from "lucide-react";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { ProposalHtmlTemplate, formatPaymentTerms, formatDeliveryTime } from "@/components/pdf/ProposalHtmlTemplate";
@@ -57,9 +57,9 @@ function MissingQuote({ navigate }: { navigate: NavigateFunction }) {
 async function cancelSync(state: QuoteViewState, quote: Quote) {
   if (!quote.id) return;
   try {
-    await updateQuoteStatusAtomically(quote.id, "pending", "Sincronização com Bitrix24 cancelada");
+    await updateQuoteStatusAtomically(quote.id, "pending", "Envio ao cliente cancelado");
     state.setQuote((current) => current ? { ...current, status: "pending" } : current);
-    toast.success("Sincronização cancelada");
+    toast.success("Envio cancelado");
   } catch (error: unknown) {
     toast.error("Erro ao cancelar", { description: error instanceof Error ? error.message : "Erro" });
   }
@@ -77,7 +77,7 @@ async function duplicateQuote(state: QuoteViewState, quoteId: string, navigate: 
 function QuoteMoreActions({ state, quote, quoteId, navigate }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction }) {
   const canCancelSync = quote.status === "sent" || state.isSyncing;
   const editable = isQuoteCommerciallyEditable(quote.status, quote.is_latest_version);
-  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="icon" aria-label="Mais opções"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{canCancelSync && <DropdownMenuItem onClick={() => cancelSync(state, quote)} className="text-destructive focus:text-destructive"><Undo2 className="h-4 w-4 mr-2" /> Cancelar Sincronização</DropdownMenuItem>}<DropdownMenuItem disabled={!editable} onClick={() => editable && navigate(`/orcamentos/${quoteId}/editar`)}><Edit2 className="h-4 w-4 mr-2" /> Editar</DropdownMenuItem><DropdownMenuItem onClick={() => duplicateQuote(state, quoteId, navigate)}><Copy className="h-4 w-4 mr-2" /> Duplicar</DropdownMenuItem><DropdownMenuItem onClick={() => state.setShowPresentation(true)}><Monitor className="h-4 w-4 mr-2" /> Modo Apresentação</DropdownMenuItem><QuoteAuditSheet quote={quote} quoteId={quoteId} /></DropdownMenuContent></DropdownMenu>;
+  return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="icon" aria-label="Mais opções"><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger><DropdownMenuContent align="end">{canCancelSync && <DropdownMenuItem onClick={() => cancelSync(state, quote)} className="text-destructive focus:text-destructive"><Undo2 className="h-4 w-4 mr-2" /> Cancelar Envio</DropdownMenuItem>}<DropdownMenuItem disabled={!editable} onClick={() => editable && navigate(`/orcamentos/${quoteId}/editar`)}><Edit2 className="h-4 w-4 mr-2" /> Editar</DropdownMenuItem><DropdownMenuItem onClick={() => duplicateQuote(state, quoteId, navigate)}><Copy className="h-4 w-4 mr-2" /> Duplicar</DropdownMenuItem><DropdownMenuItem onClick={() => state.setShowPresentation(true)}><Monitor className="h-4 w-4 mr-2" /> Modo Apresentação</DropdownMenuItem><QuoteAuditSheet quote={quote} quoteId={quoteId} /></DropdownMenuContent></DropdownMenu>;
 }
 
 function refreshQuote(state: QuoteViewState, quoteId: string) {
@@ -90,7 +90,7 @@ function QuotePrimaryActions({ state, quote, quoteId }: { state: QuoteViewState;
     state.setQuote((current) => current ? { ...current, status: newStatus as Quote["status"], approved_pdf_url: pdfUrl } : current);
     state.fetchQuote(quoteId);
   };
-  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{state.isSyncing ? "Sincronizando..." : "Sincronizar"}</Button></div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
+  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{state.isSyncing ? "Enviando..." : "Enviar ao cliente"}</Button></div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
 }
 
 function QuoteHeader({ state, quote, quoteId, navigate }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction }) {

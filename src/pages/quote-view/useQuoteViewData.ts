@@ -249,7 +249,6 @@ function useApprovalShare(input: ApprovalShareInput) {
 
 interface BitrixSyncInput {
   quote: Quote | null;
-  proposalData: ProposalTemplateData | null;
   setQuote: Dispatch<SetStateAction<Quote | null>>;
   logQuoteHistory: HistoryLogger;
 }
@@ -257,13 +256,12 @@ interface BitrixSyncInput {
 function useBitrixSync(input: BitrixSyncInput) {
   const [isSyncing, setIsSyncing] = useState(false);
   const handleSyncBitrix = async () => {
-    if (!input.quote || !input.proposalData) return;
+    if (!input.quote) return;
     setIsSyncing(true);
     try {
-      const { syncQuoteToBitrix } = await import('./QuoteBitrixSync');
-      const result = await syncQuoteToBitrix({
+      const { sendQuoteToClient } = await import('./QuoteBitrixSync');
+      const result = await sendQuoteToClient({
         quote: input.quote,
-        proposalData: input.proposalData,
         logQuoteHistory: input.logQuoteHistory,
       });
       if (result.success && result.updatedQuote) {
@@ -271,7 +269,7 @@ function useBitrixSync(input: BitrixSyncInput) {
       }
     } catch (error: unknown) {
       const description = error instanceof Error ? error.message : 'erro desconhecido';
-      toast.error('Erro ao sincronizar', { description });
+      toast.error('Erro ao enviar', { description });
     } finally {
       setIsSyncing(false);
     }
@@ -293,7 +291,6 @@ export function useQuoteViewData(id: string | undefined) {
   });
   const bitrix = useBitrixSync({
     quote: loaded.quote,
-    proposalData,
     setQuote: loaded.setQuote,
     logQuoteHistory,
   });
