@@ -7,6 +7,8 @@
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { processarFila, type Agendada, type Digest, type RunnerDeps } from "./queue-runner.ts";
 import type { NotificationPreferences } from "./notification-channels.ts";
 
@@ -24,10 +26,21 @@ function json(body: unknown, status = 200) {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
+
+  const requestId = getOrCreateRequestId(req);
+  const log = createStructuredLogger({ fn: "dispatch-notification-queue", requestId, req });
+  log.info("request_start");
+
+  if (req.method !== "POST") {
+    log.warn("metodo_nao_permitido", { method: req.method });
+    return log.respond(json({ error: "metodo_nao_permitido" }, 405));
+  }
 
   const denied = await requireInternalService(req);
-  if (denied) return denied;
+  if (denied) {
+    log.warn("chamador_nao_autorizado", { status: denied.status });
+    return log.respond(denied);
+  }
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
@@ -107,9 +120,11 @@ Deno.serve(async (req: Request) => {
 
   try {
     const resultado = await processarFila(deps);
-    return json({ success: true, ...resultado });
+    log.info("fila_processada", { ...resultado });
+    return log.respond(json({ success: true, ...resultado }));
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : "erro desconhecido";
-    return json({ error: mensagem }, 500);
+    log.error("fila_falhou", { err: erro });
+    return log.respond(json({ error: mensagem }, 500));
   }
 });
