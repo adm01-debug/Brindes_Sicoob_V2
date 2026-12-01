@@ -28,6 +28,7 @@ const PageTransition = lazyWithRetry(() =>
 
 // Context providers must be imported synchronously (consumers render inside them)
 import { SellerCartProvider } from '@/contexts/SellerCartContext';
+import { useSystemFeature } from '@/contexts/SystemFeaturesContext';
 import { OnboardingProvider } from '@/contexts/OnboardingContext';
 
 // Lazy-loaded non-critical UI components
@@ -75,14 +76,18 @@ interface MainLayoutProps {
 
 export function MainLayout({ children }: MainLayoutProps) {
   const state = useMainLayoutState();
+  const carrinhoLigado = useSystemFeature('feature_cart_system');
   const layoutContent = <LayoutContent state={state}>{children}</LayoutContent>;
+  // ADM-19: com "Sistema de Carrinho" desligado o Provider sai de cena; o
+  // consumidor (CartHeaderButton) se esconde em vez de estourar sem contexto.
+  const conteudo = (
+    <Suspense fallback={layoutContent}>
+      <GlobalCommandBar>{layoutContent}</GlobalCommandBar>
+    </Suspense>
+  );
   return (
     <OnboardingProvider>
-      <SellerCartProvider>
-        <Suspense fallback={layoutContent}>
-          <GlobalCommandBar>{layoutContent}</GlobalCommandBar>
-        </Suspense>
-      </SellerCartProvider>
+      {carrinhoLigado ? <SellerCartProvider>{conteudo}</SellerCartProvider> : conteudo}
     </OnboardingProvider>
   );
 }
