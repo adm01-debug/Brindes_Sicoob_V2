@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b943bb2a43a319a5269a4d5824a50d30126a9911",
+  "sha": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 19:31 UTC",
+  "generated_at": "2026-12-01 20:51 UTC",
   "files_total": 5397,
   "code_files": 3950,
   "code_lines": 585052
@@ -265728,10 +265728,20 @@
   }
  },
  "git": {
-  "sha": "b943bb2a43a319a5269a4d5824a50d30126a9911",
+  "sha": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8f8b622",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "b943bb2",
     "date": "2026-12-01",
@@ -266085,18 +266095,6 @@
      "src/routes/config/admin.ts",
      "tests/lib/external-db-catalog-quality.test.ts"
     ]
-   },
-   {
-    "sha": "1b3f07f",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)",
-    "files": [
-     "src/components/dashboard/SmartAlertsWidget.tsx",
-     "src/hooks/bi/useSmartAlerts.ts",
-     "src/pages/CustomizableDashboard.tsx",
-     "tests/hooks/bi/smart-alerts.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266111,6 +266109,10 @@
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
+   ],
+   [
+    "package-lock.json",
+    2
    ],
    [
     "AGENTS.md",
@@ -266131,6 +266133,10 @@
    [
     "src/lib/rbac/route-matrix.ts",
     2
+   ],
+   [
+    "package.json",
+    1
    ],
    [
     "supabase/functions/manage-users/index.ts",
@@ -266170,14 +266176,6 @@
    ],
    [
     "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
-    1
-   ],
-   [
-    "tests/scenarios/business-realtime-contract.scenario.mjs",
-    1
-   ],
-   [
-    "tests/scenarios/supabase-sql-client.scenario.mjs",
     1
    ]
   ]

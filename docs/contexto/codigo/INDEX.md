@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b943bb2a43a319a5269a4d5824a50d30126a9911` (2026-12-01T19:31:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8f8b622f61556a5d71a4fa62658bc3bbb0519054` (2026-12-01T20:50:55Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -484,27 +484,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37986 nós · 63359 arestas · 2823 comunidades · grafo do commit `b943bb2a`
-- comunidades maiores: ref_components (696), ref_lib (354), lucide-react (274), ref_integrations (261), react-router-dom (256), sonner (234), react (216), @tanstack/react-query (201), ai-usage.ts (180), getCorsHeaders (179), ref_node_fs (166), ref_pages (159)
+- 37987 nós · 63360 arestas · 2755 comunidades · grafo do commit `8f8b622f`
+- comunidades maiores: ref_lib (431), ref_components (385), lucide-react (308), ref_hooks (287), @tanstack/react-query (275), ref_node_fs (262), react (261), ref_integrations (227), ref_contexts (214), sonner (213), react-router-dom (207), getCorsHeaders (201)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (27)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (14)
-- package.json (13)
+- package.json (14)
 - scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
+- package-lock.json (11)
 - PENDENCIAS.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
-- package-lock.json (10)
 - AGENTS.md (9)
 - RELATORIO_CI.md (9)
-- scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - .github/workflows/deploy-sicoob-functions.yml (8)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `8f8b622` fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)
 - 2026-12-01 `b943bb2` fix(manage-users): supervisor não cria nem assume conta dev (#565)
 - 2026-12-01 `e462e21` docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)
 - 2026-12-01 `f56dc0a` fix(credenciais): tira a tabela de segredos do realtime e revoga a leitura do valor (#567)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `541c72d` fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)
 - 2026-11-29 `80058ab` fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)
 - 2026-11-29 `15d107c` feat: exportacao Excel da lista de clientes (FE-192) (#531)
-- 2026-11-29 `3a77adf` fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

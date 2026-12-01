@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b943bb2a43a319a5269a4d5824a50d30126a9911",
+  "commit": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
   "branch": "main",
-  "data_commit": "2026-12-01T19:31:02Z",
+  "data_commit": "2026-12-01T20:50:55Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f8b622",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)"
+   },
    {
     "sha": "b943bb2",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "ffaece6",
     "data": "2026-11-29",
     "assunto": "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)"
-   },
-   {
-    "sha": "239b377",
-    "data": "2026-11-29",
-    "assunto": "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)"
    }
   ],
   "arquivos_mudados_7d": 444,
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -215,6 +215,10 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -226,19 +230,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
     "arquivo": "RELATORIO_CI.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
    {
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 8
    },
    {
