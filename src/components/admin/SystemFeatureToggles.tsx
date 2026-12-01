@@ -62,16 +62,25 @@ export function SystemFeatureToggles() {
     setFeatures(prev => ({ ...prev, [key]: newValue }));
 
     try {
-      const { error } = await supabase
+      // `.select()` devolve as linhas afetadas. Sem isso, um UPDATE que não
+      // encontra a chave volta sem erro e a tela dizia "atualizado" sem ter
+      // gravado nada — era a cara do ADM-19 antes do seed. A linha é criada por
+      // migration (20261201091000), nunca pelo cliente, para não furar o ledger.
+      const { data: gravadas, error } = await supabase
         .from('system_settings')
         .update({ value: newValue })
-        .eq('key', key);
-      
+        .eq('key', key)
+        .select('key');
+
       if (error) throw error;
+      if (!gravadas || gravadas.length === 0) {
+        throw new Error(`A flag ${key} não existe em system_settings; aplique a migration de seed.`);
+      }
       toast.success(`${key} atualizado`);
     } catch (error) {
       console.error("Error updating feature:", error);
-      toast.error("Erro ao salvar alteração");
+      const motivo = error instanceof Error ? error.message : undefined;
+      toast.error("Erro ao salvar alteração", motivo ? { description: motivo } : undefined);
       // Rollback
       setFeatures(prev => ({ ...prev, [key]: !newValue }));
     }
