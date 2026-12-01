@@ -7,7 +7,7 @@ import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 
 const BodySchema = z.object({
   productImageUrl: z.string().url(),
-  logoBase64: z.string().max(5_000_000).optional(),
+  logoBase64: z.string().optional(),
   logoUrl: z.string().url().optional(),
   productName: z.string().max(300).optional(),
   productColor: z.string().max(120).optional(),

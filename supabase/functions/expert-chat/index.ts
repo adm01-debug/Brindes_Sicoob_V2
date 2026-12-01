@@ -1212,9 +1212,11 @@ ${generalPool.map(p => buildProductDescription(p)).join("\n\n")}
 
       const { data: bgProducts } = await q.limit(30);
       if (bgProducts?.length) {
+        // Linhas do catálogo externo: limita cada campo antes de entrar no bloco,
+        // que é escapado por escapePromptDataBlock(productsContext, 24000) a jusante.
         productsContext = `
 PRODUTOS DO CATÁLOGO (amostra geral):
-${bgProducts.map((p: any) => `ID: ${p.id} | Nome: ${p.name} | SKU: ${p.sku} | Preço: R$ ${Number(p.sale_price || 0).toFixed(2)} | ${p.primary_image_url ? `Imagem: ${p.primary_image_url}` : ""}`).join("\n")}
+${bgProducts.map((p: any) => `ID: ${p.id} | Nome: ${String(p.name).slice(0, 200)} | SKU: ${String(p.sku).slice(0, 60)} | Preço: R$ ${Number(p.sale_price || 0).toFixed(2)} | ${p.primary_image_url ? `Imagem: ${String(p.primary_image_url).slice(0, 300)}` : ""}`).join("\n")}
 `;
       }
     }
