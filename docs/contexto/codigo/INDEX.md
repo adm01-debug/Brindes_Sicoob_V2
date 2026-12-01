@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd94d791d5afc591d99f363c8a6160edf4f502fc` (2026-12-01T22:46:41Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `054ad4cd58084b31033a135d6e90efa9b059af17` (2026-12-01T20:30:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3041), Markdown (979), SQL (713), JSON (296), JavaScript (158), Python (73), YAML (25), CSS (7)
+- linguagens: TypeScript (3046), Markdown (979), SQL (714), JSON (296), JavaScript (158), Python (73), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5408 |
-| arquivos_codigo | 3269 |
-| linhas_codigo | 519431 |
+| arquivos_total | 5414 |
+| arquivos_codigo | 3274 |
+| linhas_codigo | 519952 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -44,11 +44,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 146 |
 | componentes | 1167 |
 | hooks | 393 |
-| edge_functions | 107 |
+| edge_functions | 108 |
 | tabelas | 295 |
-| migrations | 648 |
-| cron_jobs | 30 |
-| testes | 1011 |
+| migrations | 649 |
+| cron_jobs | 31 |
+| testes | 1012 |
 | workflows | 18 |
 | scripts | 121 |
 | docs_md | 979 |
@@ -338,6 +338,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `connections-hub-audit` — tabelas: -; chamada por 1 arquivo(s) do front
 - `crm-db-bridge` (verify_jwt=false) — tabelas: companies, contact_emails, contact_phones, contacts, profiles, quotes, user_roles; chamada por 1 arquivo(s) do front
 - `detect-new-device` (verify_jwt=false) — tabelas: device_login_notifications, user_known_devices, workspace_notifications; chamada por 1 arquivo(s) do front
+- `dispatch-notification-queue` — tabelas: notification_digests, notification_logs, notification_preferences, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
 - `dropbox-list` — tabelas: -; chamada por 1 arquivo(s) do front
 - `e2e-auth-test` — tabelas: pa_budgets, postos_atendimento, profiles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `e2e-cleanup` — tabelas: e2e_cleanup_audit, quotes, seller_cart_items, seller_carts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -441,6 +442,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ensure-admin-audit-log-partitions` 0 3 1 * * (20260916120000_admin_audit_log_operations.sql)
 - `external-db-bridge-keepalive` */4 * * * * → edge external-db-bridge (20260424154125_0988f1e1-658b-423c-ae58-d4166a59fc10.sql)
 - `hardening-regression-check-daily` 0 4 * * * (20260419121414_3259f186-81ef-478e-80da-0d5950fc86fe.sql)
+- `notification-queue-dispatch` */5 * * * * (20261130210000_dispatch_notification_queue.sql)
 - `process-export-queue` * * * * * → edge process-batch-export (20260503155739_dc1cd5cb-7912-499a-847e-9c792abb6777.sql)
 - `prune-cron-job-run-details` 17 3 * * * (20261127190000_prune_cron_job_run_details.sql)
 - `scheduled-reports-worker` */10 * * * * (20261122180000_schedule_scheduled_reports_worker.sql)
@@ -456,7 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, cfmzkthhgliqelozlmwu.supabase.co, api.resend.com, simulacao.invalid, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, api.supabase.com, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev, api.elevenlabs.io
+- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, api.supabase.com, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev, api.elevenlabs.io
 - webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-health-check, crm-db-bridge, detect-new-device, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BITRIX24_WEBHOOK_URL, BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
 
@@ -484,13 +486,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38059 nós · 63511 arestas · 2804 comunidades · grafo do commit `fd94d791`
-- comunidades maiores: ref_integrations (499), ref_components (453), ref_lib (381), lucide-react (285), ref_hooks (280), react (273), framer-motion (196), react-router-dom (194), expert-chat/index.ts (181), ref_node_fs (180), date-fns (177), getCorsHeaders (173)
+- 38096 nós · 63593 arestas · 2833 comunidades · grafo do commit `054ad4cd`
+- comunidades maiores: ref_hooks (702), ref_components (473), ref_lib (320), ref_node_fs (274), sonner (252), ref_integrations (239), react-router-dom (209), ref_contexts (203), framer-motion (196), date-fns (181), ai-usage.ts (176), react (175)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/db/apply-sicoob-migrations.mjs (27)
+- scripts/db/apply-sicoob-migrations.mjs (28)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (15)
 - package-lock.json (12)
 - package.json (12)
@@ -498,13 +500,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (11)
 - .github/workflows/ci.yml (10)
 - PENDENCIAS.md (10)
+- .github/workflows/deploy-sicoob-functions.yml (9)
 - RELATORIO_CI.md (9)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (9)
+- scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
-- .github/workflows/deploy-sicoob-functions.yml (8)
-- docs/RECUPERACAO/anexo-testes-orfaos.md (8)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
+- tests/scripts/verify-supabase-functions-published.test.ts (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -709,6 +711,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `054ad4c` feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)
 - 2026-12-01 `fd94d79` chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)
 - 2026-12-01 `f09d08a` chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)
 - 2026-12-01 `d44f7a0` fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)
@@ -723,7 +726,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `e462e21` docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)
 - 2026-12-01 `f56dc0a` fix(credenciais): tira a tabela de segredos do realtime e revoga a leitura do valor (#567)
 - 2026-12-01 `9f0987a` fix(db): guarda do apply não cancela mais todo lote por ordem da allowlist (#563)
-- 2026-12-01 `4d16763` chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd94d791d5` · branch `main` · 2026-12-01 22:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `054ad4cd58` · branch `main` · 2026-12-01 23:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
 | `fulfillment_status` (enum) | not_started, picking, packing, shipped, delivered |  | banco |
 | `org_role` (enum) | owner, admin, member |  | banco |
-| … +182 linhas — lista completa em `context.json` | | | |
+| … +183 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

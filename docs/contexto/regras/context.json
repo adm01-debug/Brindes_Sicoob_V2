@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd94d791d5afc591d99f363c8a6160edf4f502fc",
+  "sha": "054ad4cd58084b31033a135d6e90efa9b059af17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 22:47 UTC",
-  "files_total": 5411,
-  "code_files": 3964,
-  "code_lines": 586752
+  "generated_at": "2026-12-01 23:31 UTC",
+  "files_total": 5417,
+  "code_files": 3970,
+  "code_lines": 587388
  },
  "version": "1.3.2",
- "facts_hash": "fedaf6a880b19baf",
+ "facts_hash": "f51bb2f9a163b293",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,9 +362,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1538,
+   ".ts": 1543,
    ".tsx": 1501,
-   ".sql": 713,
+   ".sql": 714,
    ".mjs": 146,
    ".py": 73,
    ".cjs": 7,
@@ -42820,6 +42820,22 @@
      "quotes"
     ]
    },
+   "dispatch_notification_queue": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Fila de notificações não configurada no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/func …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -48234,6 +48250,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql"
+   },
+   {
+    "name": "idx_scheduled_notifications_due",
+    "table": "scheduled_notifications",
+    "columns": "scheduled_for",
+    "unique": false,
+    "where": "WHERE status = 'scheduled'",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
+   },
+   {
+    "name": "idx_notification_digests_due",
+    "table": "notification_digests",
+    "columns": "scheduled_for",
+    "unique": false,
+    "where": "WHERE status = 'pending'",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
    }
   ],
   "cron_jobs": [
@@ -49006,6 +49038,7 @@
    "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
    "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
    "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
+   "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -56031,6 +56064,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_notification_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_notification_queue",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "select, insert, update",
     "object": "integration_credentials",
     "objkind": "table",
@@ -59795,6 +59844,33 @@
     "external": [],
     "invokes": [],
     "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "dispatch-notification-queue",
+    "file": "supabase/functions/dispatch-notification-queue/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "notification_digests",
+     "notification_logs",
+     "notification_preferences",
+     "scheduled_notifications",
+     "workspace_notifications"
+    ],
+    "env": [
+     "RESEND_API_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "ADM-27: despachante das notificações adiadas. Chamado pelo pg_cron (`notification-queue-dispatch`). Antes, o Não Perturbe gravava em `scheduled_notifications` e o resumo em `notification_digests`, e nada nunca lia essas tabelas — a notificação se perdia.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -66304,7 +66380,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42196,
+   "lines": 42204,
    "tables": [
     "a",
     "admin_audit_log",
@@ -67960,8 +68036,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 226,
-   "lines": 38003,
+   "files": 231,
+   "lines": 38513,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68214,8 +68290,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 648,
-   "lines": 59298,
+   "files": 649,
+   "lines": 59413,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68320,7 +68396,7 @@
   {
    "module": "tests",
    "files": 777,
-   "lines": 102296,
+   "lines": 102299,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69549,9 +69625,11 @@
    "notification_digests": {
     "select": [
      "src/hooks/useNotificationOmnichannel.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "update": [
+     "supabase/functions/dispatch-notification-queue/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "insert": [
@@ -69563,12 +69641,14 @@
      "src/hooks/useNotificationOmnichannel.ts"
     ],
     "insert": [
+     "supabase/functions/dispatch-notification-queue/index.ts",
      "supabase/functions/send-notification/index.ts"
     ]
    },
    "notification_preferences": {
     "select": [
      "src/hooks/infrastructure/useNotificationPreferences.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "insert": [
@@ -70379,10 +70459,12 @@
    },
    "scheduled_notifications": {
     "select": [
-     "src/hooks/useNotificationOmnichannel.ts"
+     "src/hooks/useNotificationOmnichannel.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts"
     ],
     "update": [
-     "src/hooks/useNotificationOmnichannel.ts"
+     "src/hooks/useNotificationOmnichannel.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts"
     ],
     "insert": [
      "supabase/functions/send-notification/index.ts"
@@ -70895,6 +70977,7 @@
      "supabase/functions/collections-watcher/index.ts",
      "supabase/functions/connections-health-check/index.ts",
      "supabase/functions/detect-new-device/index.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts",
      "supabase/functions/error-monitor/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
      "supabase/functions/process-batch-export/index.ts",
@@ -71515,12 +71598,23 @@
     "id"
    ],
    "notification_digests": [
+    "content_data",
     "id",
+    "scheduled_for",
     "status",
+    "subject",
     "user_id"
    ],
    "notification_preferences": [
-    "user_id"
+    "digest_enabled",
+    "digest_frequency",
+    "dnd_enabled",
+    "dnd_end",
+    "dnd_start",
+    "email_enabled",
+    "push_enabled",
+    "user_id",
+    "whatsapp_enabled"
    ],
    "notifications": [
     "category",
@@ -71959,7 +72053,11 @@
     "id"
    ],
    "scheduled_notifications": [
-    "id"
+    "id",
+    "payload",
+    "scheduled_for",
+    "status",
+    "user_id"
    ],
    "scheduled_reports": [
     "id",
@@ -72771,6 +72869,7 @@
     "scripts/ai-context/gerar.unit.mjs",
     "supabase/functions/_shared/approval-delivery.ts",
     "supabase/functions/_shared/step-up-otp-delivery.ts",
+    "supabase/functions/dispatch-notification-queue/index.ts",
     "supabase/functions/process-scheduled-reports/index.ts",
     "supabase/functions/send-scheduled-reports/index.ts",
     "supabase/functions/send-transactional-email/deliver.ts",
@@ -72955,6 +73054,7 @@
     "supabase/functions/connections-hub-audit/index.ts",
     "supabase/functions/crm-db-bridge/index.ts",
     "supabase/functions/detect-new-device/index.ts",
+    "supabase/functions/dispatch-notification-queue/index.ts",
     "supabase/functions/e2e-cleanup/index.ts",
     "supabase/functions/error-monitor/index.ts",
     "supabase/functions/favorites-public-react/index.ts",
@@ -73038,6 +73138,7 @@
     "supabase/functions/connections-hub-audit/index.ts",
     "supabase/functions/crm-db-bridge/index.ts",
     "supabase/functions/detect-new-device/index.ts",
+    "supabase/functions/dispatch-notification-queue/index.ts",
     "supabase/functions/e2e-cleanup/index.ts",
     "supabase/functions/error-monitor/index.ts",
     "supabase/functions/favorites-public-react/index.ts",
@@ -76713,6 +76814,11 @@
     "file": "supabase/functions/crm-db-bridge/index.ts",
     "name": "InsertResultShape",
     "values": "rows | empty-array | null | generic-string-error | single-object | primitive | unknown"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "name": "NotificationChannel",
+    "values": "app | email | whatsapp"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/report-types.ts",
@@ -98631,6 +98737,11 @@
     "value": "\"id, first_name, last_name, full_name, cargo\""
    },
    {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "name": "BATCH_LIMIT",
+    "value": "25"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "name": "CACHE_TTL_MS",
     "value": "60"
@@ -108026,6 +108137,144 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/dispatch-notification-queue/index.ts",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/index.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/index.ts",
+    "field": "status",
+    "value": "scheduled",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/index.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "imediato",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "agendado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "resumo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "agendado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "resumo",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "field": "tipo",
+    "value": "imediato",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/e2e-cleanup/index.ts",
     "field": "status",
     "value": "rate_limited",
@@ -113680,6 +113929,12 @@
     "body": "const now = new Date(); const yearShort = String(now.getFullYear()).slice(-2); const { data: lastQuotes } = await crm .from(\"quotes\") .select(\"quote_number\") .ilike(\"quote_number\", `%/${yearShort}`) .order(\"quote_number\", { ascending: false }) .limit(50); let maxNum = 10000; if (lastQuotes?.length) { for (const row of lastQuotes) { const parsed = parseInt((row.quote_number || \"\").replace(/\\s+/g, \"\").split(\"/\")[0] || \"0\", 10); if (!isNaN(parsed) && parsed > maxNum) maxNum = parsed; } } const gene …"
    },
    {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "name": "canaisHabilitados",
+    "params": "prefs: NotificationPreferences | null",
+    "body": "if (!prefs) return DEFAULT_CHANNELS; const canais: NotificationChannel[] = [\"app\"]; if (prefs.email_enabled) canais.push(\"email\"); if (prefs.whatsapp_enabled) canais.push(\"whatsapp\"); return canais;"
+   },
+   {
     "file": "supabase/functions/expert-chat/index.ts",
     "name": "applyProductFilters",
     "params": "products: any[], filters: { categoryFilters: string[]; materialFilters: string[]; colorFilters: string[]; genderFilters:",
@@ -117868,6 +118123,46 @@
    {
     "file": "supabase/functions/crm-db-bridge/singleton-client.test.ts",
     "name": "crm-db-bridge: chamadas sequenciais também reutilizam o client"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "canal padrao entrega app e e-mail quando nao ha preferencias"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "canais respeitam as chaves habilitadas"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "DND atravessa a meia-noite"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "DND desabilitado nunca bloqueia"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "fim do DND cai no horario de termino"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "resumo diario agendado para as 8h do dia seguinte"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "roteamento prioriza DND, depois resumo, depois imediato"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "fila despacha agendada e digest, gravando no app mesmo sem Resend"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "usuario que desativou e-mail nao recebe e-mail mas ve no app"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "falha do provedor marca como failed e conta falha"
    },
    {
     "file": "supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts",
@@ -164994,6 +165289,22 @@
      "quotes"
     ]
    },
+   "dispatch_notification_queue": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Fila de notificações não configurada no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/func …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -167511,7 +167822,8 @@
       "escreve:src/lib/access/request-dev-access.ts",
       "escreve:src/lib/auth/auth-debug.ts",
       "escreve:src/lib/diagnostics.ts",
-      "escreve:src/services/OrderService.ts"
+      "escreve:src/services/OrderService.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/index.ts"
      ],
      "request": [
       "compara:src/components/dev/DiagnosticOverlay.tsx",
@@ -168273,6 +168585,7 @@
       "filtra:src/services/sicoob/approvalService.ts",
       "filtra:src/services/sicoob/managerStatsService.ts",
       "filtra:src/services/sicoob/statsService.ts",
+      "filtra:supabase/functions/dispatch-notification-queue/index.ts",
       "filtra:supabase/functions/send-notification/index.ts"
      ],
      "approved": [
@@ -168434,6 +168747,8 @@
       "compara:supabase/functions/validate-access/index.ts",
       "escreve:supabase/functions/_shared/ai-usage.ts",
       "escreve:supabase/functions/_shared/audit-log.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/notification-email.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/queue-runner.ts",
       "escreve:supabase/functions/manage-users/index.ts",
       "escreve:supabase/functions/mcp-keys-issue/index.ts",
       "escreve:supabase/functions/mcp-keys-revoke/index.ts",
@@ -168474,12 +168789,14 @@
       "compara:src/pages/SystemStatusPage.tsx",
       "compara:supabase/functions/_shared/ai-usage.ts",
       "compara:supabase/functions/_shared/external-db-telemetry.ts",
+      "compara:supabase/functions/dispatch-notification-queue/queue-runner.ts",
       "compara:supabase/functions/full-op-diagnostics/index.ts",
       "escreve:src/lib/auth/invoke-full-scope.ts",
       "escreve:src/pages/SystemStatusPage.tsx",
       "escreve:src/pages/admin/DevChallengeExamplesPage.tsx",
       "escreve:src/pages/admin/telemetry/useRegressionGuardrail.ts",
       "escreve:supabase/functions/_shared/ai-usage.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/notification-email.ts",
       "escreve:supabase/functions/e2e-cleanup/index.ts",
       "escreve:supabase/functions/external-db-bridge/index.ts",
       "escreve:supabase/functions/full-op-diagnostics/index.ts",
@@ -168521,6 +168838,8 @@
       "compara:supabase/functions/system-healthcheck/index.ts",
       "escreve:src/components/admin/connections/SmokeTestChecklist.tsx",
       "escreve:src/pages/admin/telemetry/useOptimizationQueue.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/notification-email.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/queue-runner.ts",
       "escreve:supabase/functions/full-op-diagnostics/index.ts",
       "escreve:supabase/functions/process-scheduled-reports/index.ts",
       "escreve:supabase/functions/send-notification/index.ts",
@@ -168679,8 +168998,10 @@
       "compara:src/pages/QuoteViewPage.tsx",
       "compara:src/pages/quote-view/QuoteBitrixSync.ts",
       "compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
+      "compara:supabase/functions/dispatch-notification-queue/index.ts",
       "compara:supabase/functions/expert-chat/index.ts",
       "escreve:src/pages/quote-view/QuoteBitrixSync.ts",
+      "escreve:supabase/functions/dispatch-notification-queue/queue-runner.ts",
       "escreve:supabase/functions/process-scheduled-reports/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts",
       "filtra:src/hooks/useSalesHistory.ts",
@@ -168839,7 +169160,8 @@
      ],
      "scheduled": [
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
-      "escreve:supabase/functions/send-notification/index.ts"
+      "escreve:supabase/functions/send-notification/index.ts",
+      "filtra:supabase/functions/dispatch-notification-queue/index.ts"
      ],
      "logistic": [
       "compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx",
@@ -169363,6 +169685,15 @@
      ],
      "Aleatória": [
       "compara:src/utils/pixMask.ts"
+     ],
+     "imediato": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "agendado": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "resumo": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
      ]
     },
     "delivery_status": {
@@ -173860,6 +174191,7 @@
    "supabase/functions/crm-db-bridge/creds_health.test.ts",
    "supabase/functions/crm-db-bridge/index.ts",
    "supabase/functions/detect-new-device/index.ts",
+   "supabase/functions/dispatch-notification-queue/index.ts",
    "supabase/functions/e2e-cleanup/index.ts",
    "supabase/functions/error-monitor/index.ts",
    "supabase/functions/expert-chat/index.ts",
@@ -174043,6 +174375,7 @@
    "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
    "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
    "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+   "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -174174,6 +174507,7 @@
    "current_user_pa_id",
    "decide_limit_increase_request",
    "decide_sicoob_order_artwork",
+   "dispatch_notification_queue",
    "dispatch_quote_webhook_event",
    "dispatch_scheduled_reports",
    "dispatch_sicoob_approval_worker",
@@ -181212,6 +181546,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_notification_queue",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_notification_queue",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
    },
    {
     "kind": "revoke",
@@ -189351,7 +189701,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 123,
+   "lines": 127,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -189367,7 +189717,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1897,
+   "lines": 1901,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -238201,7 +238551,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 237,
+   "lines": 238,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -240957,6 +241307,274 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/dispatch-notification-queue/index.ts": {
+   "path": "supabase/functions/dispatch-notification-queue/index.ts",
+   "lines": 131,
+   "tables": [
+    {
+     "table": "scheduled_notifications",
+     "op": "select"
+    },
+    {
+     "table": "notification_digests",
+     "op": "select"
+    },
+    {
+     "table": "notification_preferences",
+     "op": "select"
+    },
+    {
+     "table": "workspace_notifications",
+     "op": "insert"
+    },
+    {
+     "table": "scheduled_notifications",
+     "op": "update"
+    },
+    {
+     "table": "notification_digests",
+     "op": "update"
+    },
+    {
+     "table": "notification_logs",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "scheduled_notifications": [
+     "id",
+     "payload",
+     "scheduled_for",
+     "status",
+     "user_id"
+    ],
+    "notification_digests": [
+     "content_data",
+     "id",
+     "scheduled_for",
+     "status",
+     "subject",
+     "user_id"
+    ],
+    "notification_preferences": [
+     "digest_enabled",
+     "digest_frequency",
+     "dnd_enabled",
+     "dnd_end",
+     "dnd_start",
+     "email_enabled",
+     "push_enabled",
+     "user_id",
+     "whatsapp_enabled"
+    ]
+   },
+   "env": [
+    "RESEND_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "scheduled",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "ADM-27: despachante das notificações adiadas. Chamado pelo pg_cron (`notification-queue-dispatch`). Antes, o Não Perturbe gravava em `scheduled_notifications` e o resumo em `notification_digests`, e nada nunca lia essas tabelas — a notificação se perdia.",
+   "uses_service_role": true
+  },
+  "supabase/functions/dispatch-notification-queue/notification-channels.ts": {
+   "path": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+   "lines": 91,
+   "exports": [
+    "type NotificationChannel",
+    "interface NotificationPreferences",
+    "const DEFAULT_CHANNELS",
+    "function canaisHabilitados",
+    "function dentroDoDnd",
+    "function fimDoDnd",
+    "function proximoResumo",
+    "type Roteamento",
+    "function rotearNotificacao"
+   ],
+   "enums": [
+    {
+     "name": "NotificationChannel",
+     "values": "app | email | whatsapp"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "imediato",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "agendado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resumo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "agendado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "resumo",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "imediato",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "ADM-27: preferências de notificação (canal, Não Perturbe, resumo) eram gravadas na UI e nunca aplicadas — nada lia `notification_preferences`. Este módulo concentra a decisão de canal usada pelo despachante.",
+   "calc_fns": [
+    {
+     "name": "canaisHabilitados",
+     "params": "prefs: NotificationPreferences | null",
+     "body": "if (!prefs) return DEFAULT_CHANNELS; const canais: NotificationChannel[] = [\"app\"]; if (prefs.email_enabled) canais.push(\"email\"); if (prefs.whatsapp_enabled) canais.push(\"whatsapp\"); return canais;"
+    }
+   ]
+  },
+  "supabase/functions/dispatch-notification-queue/notification-email.ts": {
+   "path": "supabase/functions/dispatch-notification-queue/notification-email.ts",
+   "lines": 66,
+   "exports": [
+    "interface EmailNotificacao",
+    "function montarHtml",
+    "interface ResultadoEnvio",
+    "function enviarEmailNotificacoes"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Envio de e-mail de notificação via Resend, reaproveitando o mesmo provedor e idempotência dos relatórios agendados."
+  },
+  "supabase/functions/dispatch-notification-queue/notification-queue.test.ts": {
+   "path": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+   "lines": 117,
+   "is_test": true,
+   "doc": "ADM-27: preferências (canal, DND, resumo) nunca eram aplicadas.",
+   "tests": [
+    "canal padrao entrega app e e-mail quando nao ha preferencias",
+    "canais respeitam as chaves habilitadas",
+    "DND atravessa a meia-noite",
+    "DND desabilitado nunca bloqueia",
+    "fim do DND cai no horario de termino",
+    "resumo diario agendado para as 8h do dia seguinte",
+    "roteamento prioriza DND, depois resumo, depois imediato",
+    "fila despacha agendada e digest, gravando no app mesmo sem Resend",
+    "usuario que desativou e-mail nao recebe e-mail mas ve no app",
+    "falha do provedor marca como failed e conta falha"
+   ]
+  },
+  "supabase/functions/dispatch-notification-queue/queue-runner.ts": {
+   "path": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+   "lines": 104,
+   "exports": [
+    "interface RunnerDeps",
+    "interface Agendada",
+    "interface Digest",
+    "interface RunnerResultado",
+    "function processarFila"
+   ],
+   "params": [
+    {
+     "name": "BATCH_LIMIT",
+     "value": "25"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "compara"
+    }
+   ],
+   "doc": "ADM-27: `scheduled_notifications` (Não Perturbe) e `notification_digests` (resumo) acumulavam linhas e nenhum job as despachava."
   },
   "supabase/functions/dropbox-list/index.ts": {
    "path": "supabase/functions/dropbox-list/index.ts",
@@ -250606,6 +251224,11 @@
   "supabase/migrations/20261130140000_fe013_avatar_proprio.sql": {
    "path": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "lines": 20
+  },
+  "supabase/migrations/20261130210000_dispatch_notification_queue.sql": {
+   "path": "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+   "lines": 115,
+   "uses_service_role": true
   },
   "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql": {
    "path": "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
@@ -264626,7 +265249,7 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 139,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "verifyPublishedFunctions",
@@ -266366,10 +266989,29 @@
   }
  },
  "git": {
-  "sha": "fd94d791d5afc591d99f363c8a6160edf4f502fc",
+  "sha": "054ad4cd58084b31033a135d6e90efa9b059af17",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "054ad4c",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts",
+     "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+     "supabase/functions/dispatch-notification-queue/notification-email.ts",
+     "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+     "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+     "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
    {
     "sha": "fd94d79",
     "date": "2026-12-01",
@@ -266728,21 +267370,16 @@
      ".github/workflows/despublicar-funcoes-inertes.yml",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
     ]
-   },
-   {
-    "sha": "4b262a3",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)",
-    "files": [
-     "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     7
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
     "package-lock.json",
@@ -266757,8 +267394,20 @@
     3
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
+    ".github/workflows/deploy-sicoob-functions.yml",
+    2
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    2
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    2
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -266773,51 +267422,35 @@
     2
    ],
    [
+    "supabase/functions/dispatch-notification-queue/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    1
+   ],
+   [
+    "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    1
+   ],
+   [
+    "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+    1
+   ],
+   [
     "src/hooks/mockup/mockupGenerationService.ts",
     1
    ],
    [
     "src/hooks/useMagicUpGeneration.ts",
-    1
-   ],
-   [
-    "src/lib/ai-error-copy.ts",
-    1
-   ],
-   [
-    "tests/lib/ai-error-copy.test.ts",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    1
-   ],
-   [
-    "src/components/bi/BIBriefingMode.tsx",
-    1
-   ],
-   [
-    "src/components/bi/BIDataSourceBadge.tsx",
-    1
-   ],
-   [
-    "src/components/bi/ChurnRiskBanner.tsx",
-    1
-   ],
-   [
-    "src/components/bi/ClientHealthHero.tsx",
-    1
-   ],
-   [
-    "src/components/bi/ClientLookalikes.tsx",
-    1
-   ],
-   [
-    "src/components/bi/EnrichedOrdersTimeline.tsx",
-    1
-   ],
-   [
-    "src/components/bi/ExecutiveSummaryButton.tsx",
     1
    ]
   ]

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 107,
+ "total": 108,
  "verify_jwt_false": [
   "cleanup-notifications",
   "collections-watcher",
@@ -894,6 +894,45 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 0
+  },
+  {
+   "nome": "dispatch-notification-queue",
+   "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
+   "arquivos": 4,
+   "linhas": 392,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "notification_digests",
+    "notification_logs",
+    "notification_preferences",
+    "scheduled_notifications",
+    "workspace_notifications"
+   ],
+   "rpcs": [],
+   "env": [
+    "RESEND_API_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "api.resend.com"
+   ],
+   "usa_shared": [
+    "internal-service-auth.ts",
+    "request-id.ts",
+    "structured-logger.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "dropbox-list",

@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1011,
+ "total": 1012,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 773
+  "unit": 774
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 48
+   "arquivos": 49
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1831,6 +1831,16 @@
     "supabase/functions/crm-db-bridge/index.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [
+    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "supabase/functions/dispatch-notification-queue/queue-runner.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts",
@@ -7987,7 +7997,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 139,
+   "linhas": 142,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -9433,6 +9443,8 @@
   "supabase/functions/connections-hub-audit/audit-core.ts": 1,
   "supabase/functions/crm-db-bridge/index.ts": 3,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
+  "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
+  "supabase/functions/dispatch-notification-queue/queue-runner.ts": 1,
   "supabase/functions/external-db-bridge/index.ts": 4,
   "supabase/functions/health-check/contract.ts": 1,
   "supabase/functions/migration-health-check/contract.ts": 1,

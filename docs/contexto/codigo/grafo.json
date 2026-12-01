@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2258,
- "arestas": 9200,
+ "nos": 2262,
+ "arestas": 9207,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -129,11 +129,11 @@
    "importado_por": 35
   },
   {
-   "arquivo": "src/components/admin/utils/nullish.ts",
-   "importado_por": 31
+   "arquivo": "supabase/functions/_shared/structured-logger.ts",
+   "importado_por": 32
   },
   {
-   "arquivo": "supabase/functions/_shared/structured-logger.ts",
+   "arquivo": "src/components/admin/utils/nullish.ts",
    "importado_por": 31
   },
   {
@@ -161,8 +161,8 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/components/products/PriceFreshnessBadge.tsx",
-   "importado_por": 26
+   "arquivo": "supabase/functions/_shared/request-id.ts",
+   "importado_por": 27
   }
  ],
  "ciclos": {

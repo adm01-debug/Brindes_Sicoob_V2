@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 648,
+ "migrations": 649,
  "seeds": [],
  "avisos": [
   "49 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -206,6 +206,7 @@
   "decide_limit_increase_request",
   "decide_sicoob_order_artwork",
   "determine_sicoob_order_flow_status",
+  "dispatch_notification_queue",
   "dispatch_quote_webhook_event",
   "dispatch_scheduled_reports",
   "dispatch_sicoob_approval_worker",
@@ -2023,6 +2024,11 @@
    "nome": "hardening-regression-check-daily",
    "agenda": "0 4 * * *",
    "migration": "20260419121414_3259f186-81ef-478e-80da-0d5950fc86fe.sql"
+  },
+  {
+   "nome": "notification-queue-dispatch",
+   "agenda": "*/5 * * * *",
+   "migration": "20261130210000_dispatch_notification_queue.sql"
   },
   {
    "nome": "process-export-queue",
@@ -17106,6 +17112,11 @@
      "nome": "idx_digests_user_status",
      "colunas": "user_id, status",
      "unico": false
+    },
+    {
+     "nome": "idx_notification_digests_due",
+     "colunas": "scheduled_for",
+     "unico": false
     }
    ],
    "fks": [
@@ -17129,6 +17140,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "dispatch-notification-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -17230,6 +17242,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "dispatch-notification-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -17462,6 +17475,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "dispatch-notification-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -31603,6 +31617,11 @@
      "nome": "idx_scheduled_notif_status_time",
      "colunas": "status, scheduled_for",
      "unico": false
+    },
+    {
+     "nome": "idx_scheduled_notifications_due",
+     "colunas": "scheduled_for",
+     "unico": false
     }
    ],
    "fks": [
@@ -31628,6 +31647,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "dispatch-notification-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -41075,6 +41095,7 @@
     "comparison-price-watcher",
     "connections-health-check",
     "detect-new-device",
+    "dispatch-notification-queue",
     "error-monitor",
     "favorites-watcher",
     "process-batch-export",

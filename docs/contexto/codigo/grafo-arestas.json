@@ -12455,6 +12455,17 @@
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts"
   ],
+  "supabase/functions/dispatch-notification-queue/index.ts": [
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+   "supabase/functions/dispatch-notification-queue/queue-runner.ts"
+  ],
+  "supabase/functions/dispatch-notification-queue/queue-runner.ts": [
+   "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+   "supabase/functions/dispatch-notification-queue/notification-email.ts"
+  ],
   "supabase/functions/dropbox-list/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/external-fetch.ts"

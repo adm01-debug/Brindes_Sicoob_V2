@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3041)",
+   "TypeScript (3046)",
    "Markdown (979)",
-   "SQL (713)",
+   "SQL (714)",
    "JSON (296)",
    "JavaScript (158)",
    "Python (73)",
@@ -1503,12 +1503,12 @@
     "arquivos": 14
    },
    {
-    "host": "cfmzkthhgliqelozlmwu.supabase.co",
+    "host": "api.resend.com",
     "arquivos": 8
    },
    {
-    "host": "api.resend.com",
-    "arquivos": 7
+    "host": "cfmzkthhgliqelozlmwu.supabase.co",
+    "arquivos": 8
    },
    {
     "host": "simulacao.invalid",
