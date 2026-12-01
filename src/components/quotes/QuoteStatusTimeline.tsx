@@ -16,7 +16,7 @@ const steps = [
   { key: "pending_approval",         label: "Alçada Admin",          icon: Shield },
   { key: "pending_singular_approval", label: "Análise Singular",      icon: Shield },
   { key: "pending",                  label: "Pendente",              icon: Clock },
-  { key: "syncing",                  label: "Sincronizando",         icon: RefreshCw },
+  { key: "syncing",                  label: "Enviando",              icon: RefreshCw },
   { key: "sent",                     label: "Enviado",               icon: Send },
 ];
 

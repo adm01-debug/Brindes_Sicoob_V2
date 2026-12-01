@@ -7,6 +7,12 @@ const migration = readFileSync(
   'utf8',
 );
 const service = readFileSync('src/services/sicoob/commonService.ts', 'utf8');
+// 01/12/2026: integration_credentials saiu da publicação porque a linha inteira
+// (REPLICA IDENTITY FULL) levava secret_value em texto puro ao navegador.
+const removeCredenciais = readFileSync(
+  'supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql',
+  'utf8',
+);
 
 const expectedTables = [
   'custom_kits',
@@ -23,6 +29,9 @@ const expectedTables = [
   'sicoob_orders',
 ];
 
+/** Inventário vigente: as 12 originais menos integration_credentials. */
+const currentTables = expectedTables.filter((t) => t !== 'integration_credentials');
+
 test('Realtime publica somente o inventário assinado após validar RLS', () => {
   for (const table of expectedTables) assert.match(migration, new RegExp(`'${table}'`));
   assert.match(migration, /c\.relrowsecurity/);
@@ -30,7 +39,33 @@ test('Realtime publica somente o inventário assinado após validar RLS', () => 
   assert.match(migration, /NOT puballtables/);
 });
 
-test('monitor de hardening audita as mesmas 12 tabelas publicadas', () => {
+test('migration de 01/12 retira integration_credentials da publicação', () => {
+  assert.match(
+    removeCredenciais,
+    /ALTER PUBLICATION supabase_realtime DROP TABLE public\.integration_credentials/,
+  );
+  assert.match(
+    removeCredenciais,
+    /ALTER TABLE public\.integration_credentials REPLICA IDENTITY DEFAULT/,
+  );
+  assert.match(removeCredenciais, /Contrato invalido: integration_credentials continua publicada/);
+});
+
+test('monitor recriado audita as 11 tabelas que seguem publicadas', () => {
+  const start = removeCredenciais.indexOf(
+    'CREATE OR REPLACE FUNCTION public.notify_hardening_regression()',
+  );
+  const end = removeCredenciais.indexOf('DO $contract$', start);
+  assert.ok(start > -1 && end > start, 'monitor recriado não encontrado na migration nova');
+  const monitor = removeCredenciais.slice(start, end);
+
+  for (const table of currentTables) assert.match(monitor, new RegExp(`'${table}'`));
+  assert.doesNotMatch(monitor, /'integration_credentials'/);
+  assert.match(monitor, /publication_table\.tablename IS NULL/);
+  assert.match(monitor, /'ok', false/);
+});
+
+test('monitor de 18/11 auditava as 12 tabelas publicadas na época', () => {
   const monitorStart = migration.indexOf(
     'CREATE OR REPLACE FUNCTION public.notify_hardening_regression()',
   );
