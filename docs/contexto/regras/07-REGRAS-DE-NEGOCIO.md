@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10304ec26c` · branch `main` · 2026-12-01 23:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f33a182989` · branch `main` · 2026-12-01 23:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1514,6 +1514,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
 | SicoobFulfillmentStatus | in_production \| in_separation \| in_transit \| delivered \| completed \| cancelled | `src/lib/sicoob-status-config.ts` |
 | UntypedTable | product_component_locations \| product_component_location_techniques \| product_group_components \| product_group_locations \| product_group_location_techniques \| password_reset_requests \| roles | `src/lib/supabase-untyped.ts` |
+| SystemFeatureKey | feature_cart_system \| feature_marketing_newsletter | `src/lib/system-features.ts` |
 | DevRouteUxEvent | view \| back \| retry \| fallback \| request_access \| copy_link \| mail \| abandon | `src/lib/access/dev-route-telemetry.ts` |
 | RequiredRole | dev \| supervisor \| agente \| gestor_compras \| gerente_pa \| vendedor | `src/lib/access/role-policy.ts` |
 | SENSITIVE_LOCAL_STORAGE_KEYS | 'product-favorites', 'product-comparison', 'recently-viewed-products', 'duplicate_product', // Histórico de navegação: guarda até 20 entradas com o TÍTULO da página // visitada (useNavigationStore), ou seja, nomes de orçamentos, de kits e de // clientes. Ficava para trás no logout e aparecia para o … | `src/lib/auth/sensitive-browser-data.ts` |
@@ -5571,6 +5572,7 @@ _nenhum item encontrado_
 | Falha ao rodar testes: ${(e as Error).message} | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
 | RLS ${res.summary.failed} falha(s) em ${res.summary.total} casos | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
 | sem resposta | `src/components/admin/RlsIntegrationTestsDialog.tsx` |
+| A flag ${key} não existe em system_settings; aplique a migration de seed. | `src/components/admin/SystemFeatureToggles.tsx` |
 | Erro ao carregar flags do sistema | `src/components/admin/SystemFeatureToggles.tsx` |
 | Erro ao salvar alteração | `src/components/admin/SystemFeatureToggles.tsx` |
 | A ordem não pode ser um valor negativo | `src/components/admin/categories/CategoriesManager.tsx` |
@@ -5656,8 +5658,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1032 linhas — lista completa em `context.json` | |
+| … +1033 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5762,7 +5763,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7808 testes em 818 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7822 testes em 821 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6059,14 +6060,14 @@ _nenhum item encontrado_
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
+| `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
 | `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
-| `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +518 linhas — lista completa em `context.json` | | |
+| … +521 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6555,4 +6556,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +391 linhas — lista completa em `context.json` | |
+| … +392 linhas — lista completa em `context.json` | |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1167,
+ "total": 1169,
  "orfaos": 74,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -171,7 +171,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 202,
+   "linhas": 205,
    "dominio": null,
    "hooks_locais": [
     "useGlobalErrorCatcher",
@@ -3443,7 +3443,7 @@
     "SystemFeatureToggles"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 168,
    "dominio": "components/admin",
    "hooks_locais": [
     "useAuth"
@@ -4649,10 +4649,10 @@
     "CartHeaderButton"
    ],
    "export_default": null,
-   "linhas": 332,
+   "linhas": 363,
    "dominio": "components/cart",
    "hooks_locais": [
-    "useSellerCartContext"
+    "useOptionalSellerCartContext"
    ],
    "tabelas": [],
    "edges": [],
@@ -5369,6 +5369,20 @@
    ],
    "export_default": null,
    "linhas": 157,
+   "dominio": "components/common",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/common/FeatureDisabledPage.tsx",
+   "exports": [
+    "FeatureDisabledPage"
+   ],
+   "export_default": null,
+   "linhas": 33,
    "dominio": "components/common",
    "hooks_locais": [],
    "tabelas": [],
@@ -8562,14 +8576,15 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 323,
+   "linhas": 328,
    "dominio": "components/layout",
    "hooks_locais": [
     "useGlobalShortcuts",
     "usePullToRefresh",
     "useScrollDirection",
     "useScrollLockFix",
-    "useSwipeBack"
+    "useSwipeBack",
+    "useSystemFeature"
    ],
    "tabelas": [],
    "edges": [],
@@ -8746,10 +8761,11 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 708,
+   "linhas": 712,
    "dominio": "components/layout",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useSystemFeatures"
    ],
    "tabelas": [
     "discount_approval_requests",
@@ -14821,7 +14837,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 628,
+   "usado_por": 629,
    "orfao": false
   },
   {
@@ -14855,7 +14871,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 394,
+   "usado_por": 395,
    "orfao": false
   },
   {
@@ -15854,15 +15870,35 @@
     "SellerCartProvider"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 196,
    "dominio": "contexts",
    "hooks_locais": [
+    "useOptionalSellerCartContext",
     "useSellerCartContext",
     "useSellerCarts"
    ],
    "tabelas": [],
    "edges": [],
    "usado_por": 7,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/contexts/SystemFeaturesContext.tsx",
+   "exports": [
+    "SystemFeaturesProvider"
+   ],
+   "export_default": null,
+   "linhas": 65,
+   "dominio": "contexts",
+   "hooks_locais": [
+    "useSystemFeature",
+    "useSystemFeatures"
+   ],
+   "tabelas": [
+    "system_settings"
+   ],
+   "edges": [],
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -16119,9 +16155,11 @@
     "AdminNewsletterPage"
    ],
    "export_default": "AdminNewsletterPage",
-   "linhas": 215,
+   "linhas": 221,
    "dominio": "pages/admin",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useSystemFeature"
+   ],
    "tabelas": [
     "newsletter_subscribers"
    ],

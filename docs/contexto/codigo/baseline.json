@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10304ec26cdfc1a8b72d5152a664542a827868bd",
+  "commit": "f33a1829893957114daff5ba346667c67cc76909",
   "branch": "main",
-  "data_commit": "2026-12-01T20:43:11-03:00",
+  "data_commit": "2026-12-01T20:57:04-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f33a182",
+    "data": "2026-12-01",
+    "assunto": "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)"
+   },
    {
     "sha": "10304ec",
     "data": "2026-12-01",
@@ -126,18 +131,13 @@
     "sha": "541c72d",
     "data": "2026-11-29",
     "assunto": "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)"
-   },
-   {
-    "sha": "80058ab",
-    "data": "2026-11-29",
-    "assunto": "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 331
+    "mudancas": 332
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 110
+    "mudancas": 111
    },
    {
     "pasta": "src/components/products",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "src/components/bi",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/common",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/components/intelligence",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -230,15 +230,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 9
    },
    {
     "arquivo": "RELATORIO_CI.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 9
    },
    {
@@ -266,16 +266,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 8
    },
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5416,
-  "arquivos_codigo": 3275,
-  "linhas_codigo": 520149,
+  "arquivos_total": 5423,
+  "arquivos_codigo": 3281,
+  "linhas_codigo": 520562,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 90,
   "modulos": 146,
-  "componentes": 1167,
-  "hooks": 393,
+  "componentes": 1169,
+  "hooks": 394,
   "edge_functions": 108,
   "tabelas": 295,
-  "migrations": 650,
+  "migrations": 651,
   "cron_jobs": 31,
-  "testes": 1013,
+  "testes": 1016,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3593
+   "linhas": 3597
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -776,23 +776,23 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 202
+   "linhas": 205
   },
   "src/AuthEntry.tsx": {
    "arquivos": 1,
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1123,
-   "linhas": 167590
+   "arquivos": 1124,
+   "linhas": 167660
   },
   "src/constants": {
    "arquivos": 3,
    "linhas": 242
   },
   "src/contexts": {
-   "arquivos": 10,
-   "linhas": 1562
+   "arquivos": 11,
+   "linhas": 1635
   },
   "src/data": {
    "arquivos": 3,
@@ -807,8 +807,8 @@
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 169,
-   "linhas": 23196
+   "arquivos": 170,
+   "linhas": 23255
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52256
+   "linhas": 52262
   },
   "src/routes": {
    "arquivos": 9,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 186,
-   "linhas": 31849
+   "arquivos": 187,
+   "linhas": 31931
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 88,
-   "linhas": 10185
+   "arquivos": 89,
+   "linhas": 10247
   },
   "tests/load": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 872
   },
   "tests/pages": {
-   "arquivos": 36,
-   "linhas": 3974
+   "arquivos": 37,
+   "linhas": 4028
   },
   "tests/product-form-improvements.test.ts": {
    "arquivos": 1,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1905
+   "linhas": 1909
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -1157,8 +1157,8 @@
    "linhas": 713
   },
   {
-   "arquivo": "scripts/maintenance/run.mjs",
-   "linhas": 711
+   "arquivo": "src/components/layout/SidebarReorganized.tsx",
+   "linhas": 712
   }
  ],
  "qualidade": {

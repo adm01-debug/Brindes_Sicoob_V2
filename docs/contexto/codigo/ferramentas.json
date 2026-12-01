@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3046)",
+   "TypeScript (3052)",
    "Markdown (979)",
-   "SQL (715)",
+   "SQL (716)",
    "JSON (296)",
    "JavaScript (159)",
    "Python (73)",
@@ -1999,7 +1999,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 24
+    "ocorrencias": 25
    },
    {
     "papel": "agente",
@@ -2448,7 +2448,7 @@
   ]
  },
  "feature_flags": {
-  "total": 6,
+  "total": 7,
   "flags": [
    {
     "flag": "ENABLE_DEMO_PAGES",
@@ -2464,6 +2464,10 @@
    },
    {
     "flag": "FEATURE_X",
+    "arquivos": 1
+   },
+   {
+    "flag": "feature_marketing_newsletter",
     "arquivos": 1
    },
    {
@@ -2500,6 +2504,7 @@
    "ProductsProvider",
    "QueryClientProvider",
    "RouterProvider",
+   "SystemFeaturesProvider",
    "ThemeProvider",
    "TooltipProvider"
   ]

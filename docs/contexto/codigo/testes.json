@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1013,
+ "total": 1016,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 775
+  "unit": 778
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 754
+   "arquivos": 757
   },
   {
    "padrao": "e2e/",
@@ -2591,7 +2591,7 @@
   {
    "arquivo": "tests/components/cart/cart-header-scroll.test.tsx",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 155,
    "testa": [
     "src/components/cart/CartHeaderButton.tsx",
     "src/components/ui/scroll-area.tsx",
@@ -3903,6 +3903,15 @@
     "src/pages/product-detail/ProductDetailHeroSections.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/components/admin/SystemFeatureToggles.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/components/TelemetryCharts.test.tsx",
@@ -6813,6 +6822,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/lib/system-features.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/system-features.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
    "tipo": "unit",
    "linhas": 708,
@@ -6992,6 +7010,15 @@
     "src/pages/admin/AdminLoginAttemptsPage.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/pages/admin/AdminNewsletterPage.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/pages/AdminTelemetriaPage.test.tsx",
@@ -8903,6 +8930,7 @@
   "src/components/admin/OwnershipRepairDialog.tsx": 1,
   "src/components/admin/ProductsManager.tsx": 1,
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,
+  "src/components/admin/SystemFeatureToggles.tsx": 1,
   "src/components/admin/connections/CardSourceDiagnostic.tsx": 1,
   "src/components/admin/connections/CredentialsSourceFilterContext.tsx": 3,
   "src/components/admin/connections/ExplainModeContext.tsx": 1,
@@ -9309,6 +9337,7 @@
   "src/lib/sicoob/sla-cycle.ts": 1,
   "src/lib/supabase-untyped.ts": 1,
   "src/lib/supplier-colors.ts": 1,
+  "src/lib/system-features.ts": 1,
   "src/lib/system/dev-gate/DevInfraGate.ts": 4,
   "src/lib/system/dev-gate/providers.ts": 1,
   "src/lib/system/dev-gate/types.ts": 2,
@@ -9341,6 +9370,7 @@
   "src/pages/TrendsPage.tsx": 1,
   "src/pages/admin/AdminCentraisPage.tsx": 1,
   "src/pages/admin/AdminLoginAttemptsPage.tsx": 1,
+  "src/pages/admin/AdminNewsletterPage.tsx": 1,
   "src/pages/admin/AdminTelemetriaPage.tsx": 1,
   "src/pages/admin/AdminVerbasPage.tsx": 1,
   "src/pages/admin/AdminVideoVariantsPage.tsx": 1,
@@ -9532,7 +9562,6 @@
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminExternalDbPage.tsx",
    "src/pages/admin/AdminMigracaoPapeisPage.tsx",
-   "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
    "src/pages/admin/AdminPerformancePage.tsx",
    "src/pages/admin/AdminPromoverUsuarioPage.tsx",
@@ -9637,6 +9666,7 @@
    "src/contexts/BICategoryFocusContext.tsx",
    "src/contexts/DevChallengeContext.tsx",
    "src/contexts/OnboardingContext.tsx",
+   "src/contexts/SystemFeaturesContext.tsx",
    "src/contexts/ThemeContext.tsx",
    "src/hooks/admin/useAccessSecurity.ts",
    "src/hooks/admin/useAdminPermissions.ts",

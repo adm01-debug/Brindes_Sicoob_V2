@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10304ec26cdfc1a8b72d5152a664542a827868bd",
+  "sha": "f33a1829893957114daff5ba346667c67cc76909",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 23:43 UTC",
-  "files_total": 5419,
-  "code_files": 3972,
-  "code_lines": 587665
+  "generated_at": "2026-12-01 23:57 UTC",
+  "files_total": 5426,
+  "code_files": 3979,
+  "code_lines": 588105
  },
  "version": "1.3.2",
- "facts_hash": "ad07bc4e430dc203",
+ "facts_hash": "d12172e75d917479",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,9 +362,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1543,
-   ".tsx": 1501,
-   ".sql": 715,
+   ".ts": 1545,
+   ".tsx": 1505,
+   ".sql": 716,
    ".mjs": 147,
    ".py": 73,
    ".cjs": 7,
@@ -49039,6 +49039,7 @@
    "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
    "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+   "supabase/migrations/20261201091000_seed_feature_flags.sql",
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
@@ -56930,7 +56931,14 @@
     "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
    }
   ],
-  "seed": [],
+  "seed": [
+   {
+    "table": "system_settings",
+    "columns": "key, value, description",
+    "values": "('feature_cart_system', 'true'::jsonb, 'Ativa o sistema de carrinhos persistentes (B2C/Legado)'), ('feature_marketing_newsletter', 'true'::jsonb, 'Ativa o módulo de captura de newsletter') ON CONFLICT (key) DO NOTHING",
+    "src": "supabase/migrations/20261201091000_seed_feature_flags.sql"
+   }
+  ],
   "comments": {
    "table:saved_filters": "Filtros salvos por usuários para diferentes entidades",
    "column:saved_filters.entity_type": "Tipo de entidade (ex: produtos, pedidos, colaboradores)",
@@ -57025,6 +57033,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57036,7 +57045,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 80
+    "deps_count": 83
    },
    {
     "path": "",
@@ -57047,6 +57056,7 @@
      "profiles",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -57065,7 +57075,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 120
+    "deps_count": 122
    },
    {
     "path": "",
@@ -57075,6 +57085,7 @@
      "orders",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57089,7 +57100,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 68
+    "deps_count": 71
    },
    {
     "path": "",
@@ -57130,6 +57141,7 @@
      "seller_carts",
      "sicoob_order_invoices",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57155,7 +57167,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 99
+    "deps_count": 101
    },
    {
     "path": "",
@@ -57167,6 +57179,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57177,7 +57190,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -57216,6 +57229,7 @@
      "quote_items",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57230,7 +57244,7 @@
      "get_sicoob_access_state",
      "get_top_collected_products"
     ],
-    "deps_count": 159
+    "deps_count": 161
    },
    {
     "path": "",
@@ -57246,6 +57260,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57258,7 +57273,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 122
+    "deps_count": 124
    },
    {
     "path": "",
@@ -57268,6 +57283,7 @@
      "price_history",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_comparisons",
      "user_onboarding"
     ],
@@ -57283,7 +57299,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -57303,6 +57319,7 @@
      "seller_cart_items",
      "seller_carts",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57322,7 +57339,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 119
+    "deps_count": 121
    },
    {
     "path": "",
@@ -57359,6 +57376,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57370,7 +57388,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 59
+    "deps_count": 61
    },
    {
     "path": "",
@@ -57386,6 +57404,7 @@
      "profiles",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57401,7 +57420,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 182
+    "deps_count": 184
    },
    {
     "path": "",
@@ -57419,6 +57438,7 @@
      "saved_filters",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "voice_command_logs"
     ],
@@ -57435,7 +57455,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 256
+    "deps_count": 258
    },
    {
     "path": "",
@@ -57453,6 +57473,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57463,7 +57484,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 67
+    "deps_count": 69
    },
    {
     "path": "",
@@ -57510,6 +57531,7 @@
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57540,7 +57562,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 147
+    "deps_count": 149
    },
    {
     "path": "",
@@ -57559,6 +57581,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57580,7 +57603,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 137
+    "deps_count": 139
    },
    {
     "path": "",
@@ -57648,6 +57671,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57664,7 +57688,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 179
+    "deps_count": 181
    },
    {
     "path": "",
@@ -57698,6 +57722,7 @@
      "profiles",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57710,7 +57735,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 130
+    "deps_count": 132
    },
    {
     "path": "",
@@ -57753,6 +57778,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57775,7 +57801,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 118
+    "deps_count": 120
    },
    {
     "path": "",
@@ -57787,6 +57813,7 @@
      "profiles",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57801,7 +57828,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 151
+    "deps_count": 153
    },
    {
     "path": "",
@@ -57841,6 +57868,7 @@
      "scheduled_notifications",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "workspace_notifications"
     ],
@@ -57851,7 +57879,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -57862,6 +57890,7 @@
      "collections",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -57870,7 +57899,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 129
+    "deps_count": 131
    },
    {
     "path": "",
@@ -57894,6 +57923,7 @@
      "sicoob_order_artwork_versions",
      "sicoob_order_invoices",
      "sicoob_order_payments",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57914,7 +57944,7 @@
      "record_sicoob_order_payment",
      "refund_sicoob_order_payment"
     ],
-    "deps_count": 82
+    "deps_count": 84
    },
    {
     "path": "",
@@ -57957,6 +57987,7 @@
      "sicoob_order_invoices",
      "sicoob_order_payments",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -57987,7 +58018,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 128
+    "deps_count": 130
    },
    {
     "path": "",
@@ -58028,6 +58059,7 @@
      "seller_carts",
      "sicoob_order_invoices",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58054,7 +58086,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 117
+    "deps_count": 119
    },
    {
     "path": "",
@@ -58063,6 +58095,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58071,7 +58104,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "",
@@ -58098,6 +58131,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58109,7 +58143,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 120
+    "deps_count": 123
    },
    {
     "path": "",
@@ -58128,6 +58162,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58140,7 +58175,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 181
+    "deps_count": 183
    },
    {
     "path": "",
@@ -58149,6 +58184,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58160,7 +58196,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 82
+    "deps_count": 85
    },
    {
     "path": "",
@@ -58278,6 +58314,7 @@
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -58306,7 +58343,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 171
+    "deps_count": 173
    },
    {
     "path": "",
@@ -58318,6 +58355,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58331,7 +58369,7 @@
      "bulk_update_quote_status_atomic",
      "get_sicoob_access_state"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -58365,6 +58403,7 @@
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -58398,7 +58437,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 166
+    "deps_count": 168
    },
    {
     "path": "",
@@ -58414,6 +58453,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58432,7 +58472,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 94
+    "deps_count": 96
    },
    {
     "path": "",
@@ -58447,6 +58487,7 @@
      "role_permissions",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58468,7 +58509,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -58513,6 +58554,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58521,7 +58563,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 49
+    "deps_count": 51
    },
    {
     "path": "",
@@ -58532,6 +58574,7 @@
      "collections",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58540,7 +58583,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 108
+    "deps_count": 110
    },
    {
     "path": "",
@@ -58569,6 +58612,7 @@
      "profiles",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58579,7 +58623,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 106
+    "deps_count": 108
    },
    {
     "path": "",
@@ -58589,6 +58633,7 @@
      "seller_cart_items",
      "seller_carts",
      "simulator_wizard_drafts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58598,7 +58643,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 95
+    "deps_count": 97
    },
    {
     "path": "",
@@ -58608,6 +58653,7 @@
      "category_icons",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58617,7 +58663,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 88
+    "deps_count": 91
    },
    {
     "path": "",
@@ -58637,6 +58683,7 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -58645,7 +58692,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 46
+    "deps_count": 49
    },
    {
     "path": "",
@@ -58659,6 +58706,7 @@
      "search_analytics",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58671,7 +58719,7 @@
      "get_sicoob_access_state",
      "has_role"
     ],
-    "deps_count": 93
+    "deps_count": 95
    },
    {
     "path": "",
@@ -58782,6 +58830,7 @@
      "orders",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding",
      "workspace_notifications"
     ],
@@ -58799,7 +58848,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 111
+    "deps_count": 113
    },
    {
     "path": "",
@@ -58858,6 +58907,7 @@
      "sicoob_order_item_logs",
      "sicoob_order_items",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58885,7 +58935,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 131
+    "deps_count": 133
    },
    {
     "path": "",
@@ -58957,6 +59007,7 @@
      "seller_carts",
      "sicoob_order_invoices",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -58974,7 +59025,7 @@
      "log_rls_denial",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 103
+    "deps_count": 105
    },
    {
     "path": "",
@@ -59010,6 +59061,7 @@
      "seller_carts",
      "sicoob_order_invoices",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -59027,7 +59079,7 @@
      "log_rls_denial",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 102
+    "deps_count": 104
    },
    {
     "path": "",
@@ -59063,6 +59115,7 @@
      "seller_carts",
      "sicoob_order_invoices",
      "sicoob_orders",
+     "system_settings",
      "user_onboarding",
      "user_roles"
     ],
@@ -59080,7 +59133,7 @@
      "log_rls_denial",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 102
+    "deps_count": 104
    },
    {
     "path": "",
@@ -59089,11 +59142,12 @@
     "tables_transitive": [
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 40
+    "deps_count": 43
    },
    {
     "path": "",
@@ -59110,6 +59164,7 @@
      "quotes",
      "seller_cart_items",
      "seller_carts",
+     "system_settings",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -59119,7 +59174,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 152
+    "deps_count": 154
    },
    {
     "path": "",
@@ -59183,6 +59238,23 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 4
+   },
+   {
+    "path": "",
+    "file": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+    "component": "adminNewsletterPageFeatureFlag.test",
+    "tables_transitive": [
+     "newsletter_subscribers",
+     "seller_cart_items",
+     "seller_carts",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [
+     "admin-audit-hook"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 52
    },
    {
     "path": "",
@@ -63821,7 +63893,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1310,
+  "components_count": 1312,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -64110,6 +64182,18 @@
    {
     "name": "useSellerCartContext",
     "file": "src/contexts/SellerCartContext.tsx"
+   },
+   {
+    "name": "useOptionalSellerCartContext",
+    "file": "src/contexts/SellerCartContext.tsx"
+   },
+   {
+    "name": "useSystemFeatures",
+    "file": "src/contexts/SystemFeaturesContext.tsx"
+   },
+   {
+    "name": "useSystemFeature",
+    "file": "src/contexts/SystemFeaturesContext.tsx"
    },
    {
     "name": "useTheme",
@@ -66413,7 +66497,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42208,
+   "lines": 42212,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66612,7 +66696,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 424,
+   "lines": 427,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -66648,8 +66732,8 @@
   },
   {
    "module": "src/components",
-   "files": 1123,
-   "lines": 167590,
+   "files": 1124,
+   "lines": 167660,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66908,11 +66992,12 @@
   },
   {
    "module": "src/contexts",
-   "files": 10,
-   "lines": 1562,
+   "files": 11,
+   "lines": 1635,
    "tables": [
     "organization_members",
-    "organizations"
+    "organizations",
+    "system_settings"
    ],
    "exports": [
     "AuthContext.tsx: AuthProvider, useAuth",
@@ -66923,7 +67008,8 @@
     "OrganizationContext.tsx: Organization, OrgMember, OrganizationProvider, useOrganization",
     "ProductsContext.tsx: ProductsProvider",
     "ProductsContextDef.ts: ProductsContextType, ProductsContext, useProductsContext, useProductsContextSafe",
-    "SellerCartContext.tsx: SellerCartProvider, useSellerCartContext",
+    "SellerCartContext.tsx: SellerCartProvider, useSellerCartContext, useOptionalSellerCartContext",
+    "SystemFeaturesContext.tsx: SystemFeaturesProvider, useSystemFeatures, useSystemFeature",
     "ThemeContext.tsx: Theme, ThemeProvider, useTheme"
    ],
    "docs": [
@@ -66932,6 +67018,7 @@
    ],
    "deps": [
     "@supabase/supabase-js",
+    "@tanstack/react-query",
     "react",
     "sonner"
    ],
@@ -66953,6 +67040,7 @@
     "src/contexts/ProductsContext.tsx",
     "src/contexts/ProductsContextDef.ts",
     "src/contexts/SellerCartContext.tsx",
+    "src/contexts/SystemFeaturesContext.tsx",
     "src/contexts/ThemeContext.tsx"
    ]
   },
@@ -67261,8 +67349,8 @@
   },
   {
    "module": "src/lib",
-   "files": 169,
-   "lines": 23196,
+   "files": 170,
+   "lines": 23255,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -67394,6 +67482,7 @@
     "src/lib/supabase-untyped.ts",
     "src/lib/supplier-colors.ts",
     "src/lib/sw-register.ts",
+    "src/lib/system-features.ts",
     "src/lib/textUtils.ts",
     "src/lib/theme-presets.ts",
     "src/lib/trending-score.ts",
@@ -67422,14 +67511,13 @@
     "src/lib/bi/dossierPdfGenerator.ts",
     "src/lib/bi/executive-summary.ts",
     "src/lib/bi/industryRecommendations.ts",
-    "src/lib/bi/mockData.ts",
-    "src/lib/bi/pptxGenerator.ts"
+    "src/lib/bi/mockData.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 197,
-   "lines": 52256,
+   "lines": 52262,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68323,8 +68411,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 650,
-   "lines": 59493,
+   "files": 651,
+   "lines": 59520,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68428,8 +68516,8 @@
   },
   {
    "module": "tests",
-   "files": 778,
-   "lines": 102492,
+   "files": 781,
+   "lines": 102690,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70779,7 +70867,8 @@
    },
    "system_settings": {
     "select": [
-     "src/components/admin/SystemFeatureToggles.tsx"
+     "src/components/admin/SystemFeatureToggles.tsx",
+     "src/contexts/SystemFeaturesContext.tsx"
     ],
     "update": [
      "src/components/admin/SystemFeatureToggles.tsx"
@@ -76420,6 +76509,11 @@
     "values": "product_component_locations | product_component_location_techniques | product_group_components | product_group_locations | product_group_location_techniques | password_reset_requests | roles"
    },
    {
+    "file": "src/lib/system-features.ts",
+    "name": "SystemFeatureKey",
+    "values": "feature_cart_system | feature_marketing_newsletter"
+   },
+   {
     "file": "src/lib/access/dev-route-telemetry.ts",
     "name": "DevRouteUxEvent",
     "values": "view | back | retry | fallback | request_access | copy_link | mail | abandon"
@@ -77736,6 +77830,10 @@
    {
     "file": "src/components/admin/RlsIntegrationTestsDialog.tsx",
     "msg": "sem resposta"
+   },
+   {
+    "file": "src/components/admin/SystemFeatureToggles.tsx",
+    "msg": "A flag ${key} não existe em system_settings; aplique a migration de seed."
    },
    {
     "file": "src/components/admin/SystemFeatureToggles.tsx",
@@ -83936,6 +84034,10 @@
    {
     "file": "src/lib/sw-register.ts",
     "text": "* Deve ser chamado no main.tsx após setupLocale()"
+   },
+   {
+    "file": "src/lib/system-features.ts",
+    "text": "nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não"
    },
    {
     "file": "src/lib/trending-score.ts",
@@ -123685,6 +123787,18 @@
     "name": "produto sem prazo no catálogo não ganha selo inventado"
    },
    {
+    "file": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+    "name": "SystemFeatureToggles só diz "
+   },
+   {
+    "file": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+    "name": "acusa erro e desfaz o toggle quando o UPDATE não encontra a chave"
+   },
+   {
+    "file": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+    "name": "confirma quando o UPDATE devolve a linha gravada"
+   },
+   {
     "file": "tests/components/useStockChartData.real-data.test.tsx",
     "name": "useStockChartData"
    },
@@ -139505,6 +139619,38 @@
     "name": "includes border class for known suppliers"
    },
    {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "catálogo de feature flags (ADM-19)"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "só expõe flags que têm efeito real no app"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "reconhece as chaves do catálogo e rejeita o resto"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "resolveFeatureState"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "sem linhas devolve exatamente o default do catálogo"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "aceita boolean vindo do JSONB"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "valor fora do formato boolean cai no default em vez de ligar a feature"
+   },
+   {
+    "file": "tests/lib/system-features.test.ts",
+    "name": "ignora chave que saiu do catálogo"
+   },
+   {
     "file": "tests/lib/telemetry-logic.test.ts",
     "name": "formatDuration"
    },
@@ -142043,6 +142189,18 @@
    {
     "file": "tests/pages/TrendsKpiCards.test.tsx",
     "name": "preserva o snapshot em cache quando a atualização falha"
+   },
+   {
+    "file": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+    "name": "AdminNewsletterPage respeita feature_marketing_newsletter (ADM-19)"
+   },
+   {
+    "file": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+    "name": "mostra a tela de módulo desativado quando a flag está off"
+   },
+   {
+    "file": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+    "name": "renderiza a página normal quando a flag está on"
    },
    {
     "file": "tests/pages/filters-page-helpers.test.ts",
@@ -189803,7 +189961,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1905,
+   "lines": 1909,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -191969,7 +192127,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 202,
+   "lines": 205,
    "exports": [
     "default App"
    ],
@@ -192857,7 +193015,7 @@
   },
   "src/components/admin/SystemFeatureToggles.tsx": {
    "path": "src/components/admin/SystemFeatureToggles.tsx",
-   "lines": 171,
+   "lines": 168,
    "exports": [
     "function SystemFeatureToggles"
    ],
@@ -192868,7 +193026,7 @@
     },
     {
      "table": "system_settings",
-     "op": "update"
+     "op": "select,update"
     }
    ],
    "table_cols": {
@@ -192878,6 +193036,7 @@
     ]
    },
    "errors": [
+    "A flag ${key} não existe em system_settings; aplique a migration de seed.",
     "Erro ao carregar flags do sistema",
     "Erro ao salvar alteração"
    ]
@@ -199716,7 +199875,7 @@
   },
   "src/components/cart/CartHeaderButton.tsx": {
    "path": "src/components/cart/CartHeaderButton.tsx",
-   "lines": 332,
+   "lines": 363,
    "exports": [
     "function CartHeaderButton"
    ],
@@ -200486,6 +200645,13 @@
    ],
    "temporal": [
     "setTimeout(() => this.setState({ copied: false }), 3000);"
+   ]
+  },
+  "src/components/common/FeatureDisabledPage.tsx": {
+   "path": "src/components/common/FeatureDisabledPage.tsx",
+   "lines": 33,
+   "exports": [
+    "function FeatureDisabledPage"
    ]
   },
   "src/components/common/FloatingBackButton.tsx": {
@@ -204049,7 +204215,7 @@
   },
   "src/components/layout/MainLayout.tsx": {
    "path": "src/components/layout/MainLayout.tsx",
-   "lines": 323,
+   "lines": 328,
    "exports": [
     "function MainLayout"
    ],
@@ -204118,7 +204284,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 708,
+   "lines": 712,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -212290,10 +212456,11 @@
   },
   "src/contexts/SellerCartContext.tsx": {
    "path": "src/contexts/SellerCartContext.tsx",
-   "lines": 188,
+   "lines": 196,
    "exports": [
     "function SellerCartProvider",
-    "function useSellerCartContext"
+    "function useSellerCartContext",
+    "function useOptionalSellerCartContext"
    ],
    "errors": [
     "Selecione uma cooperativa ou unidade antes de adicionar produtos",
@@ -212301,7 +212468,33 @@
    ],
    "doc": "SellerCartContext - Contexto global para carrinhos de vendedor Expõe dados e operações do carrinho em toda a aplicação",
    "hooks": [
-    "useSellerCartContext"
+    "useSellerCartContext",
+    "useOptionalSellerCartContext"
+   ]
+  },
+  "src/contexts/SystemFeaturesContext.tsx": {
+   "path": "src/contexts/SystemFeaturesContext.tsx",
+   "lines": 65,
+   "exports": [
+    "function SystemFeaturesProvider",
+    "function useSystemFeatures",
+    "function useSystemFeature"
+   ],
+   "tables": [
+    {
+     "table": "system_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "system_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "hooks": [
+    "useSystemFeatures",
+    "useSystemFeature"
    ]
   },
   "src/contexts/ThemeContext.tsx": {
@@ -224544,6 +224737,29 @@
    ],
    "doc": "src/lib/sw-register.ts"
   },
+  "src/lib/system-features.ts": {
+   "path": "src/lib/system-features.ts",
+   "lines": 59,
+   "exports": [
+    "type SystemFeatureKey",
+    "interface SystemFeatureDefinition",
+    "const SYSTEM_FEATURES",
+    "type SystemFeatureState",
+    "function defaultFeatureState",
+    "function isSystemFeatureKey",
+    "function resolveFeatureState"
+   ],
+   "enums": [
+    {
+     "name": "SystemFeatureKey",
+     "values": "feature_cart_system | feature_marketing_newsletter"
+    }
+   ],
+   "rule_comments": [
+    "nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não"
+   ],
+   "doc": "ADM-19: feature flags de `system_settings` eram gravadas pelo admin e nenhum código as lia — desligar \"Carrinho\" ou \"Validação de Verbas\" não mudava nada. Este módulo concentra a leitura e o catálogo de flags em um só lugar, com default explícito para quando a chave não existe."
+  },
   "src/lib/textUtils.ts": {
    "path": "src/lib/textUtils.ts",
    "lines": 20,
@@ -230228,7 +230444,7 @@
   },
   "src/pages/admin/AdminNewsletterPage.tsx": {
    "path": "src/pages/admin/AdminNewsletterPage.tsx",
-   "lines": 215,
+   "lines": 221,
    "exports": [
     "function AdminNewsletterPage"
    ],
@@ -251316,6 +251532,10 @@
    "lines": 115,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201091000_seed_feature_flags.sql": {
+   "path": "supabase/migrations/20261201091000_seed_feature_flags.sql",
+   "lines": 27
+  },
   "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql": {
    "path": "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "lines": 243,
@@ -254056,6 +254276,16 @@
     "produto sem prazo no catálogo não ganha selo inventado"
    ]
   },
+  "tests/components/systemFeatureTogglesPersistencia.test.tsx": {
+   "path": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "SystemFeatureToggles só diz ",
+    "acusa erro e desfaz o toggle quando o UPDATE não encontra a chave",
+    "confirma quando o UPDATE devolve a linha gravada"
+   ]
+  },
   "tests/components/useStockChartData.real-data.test.tsx": {
    "path": "tests/components/useStockChartData.real-data.test.tsx",
    "lines": 89,
@@ -254649,7 +254879,7 @@
   },
   "tests/components/cart/cart-header-scroll.test.tsx": {
    "path": "tests/components/cart/cart-header-scroll.test.tsx",
-   "lines": 153,
+   "lines": 155,
    "is_test": true,
    "tests": [
     "ScrollArea",
@@ -262119,6 +262349,21 @@
     "includes border class for known suppliers"
    ]
   },
+  "tests/lib/system-features.test.ts": {
+   "path": "tests/lib/system-features.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "catálogo de feature flags (ADM-19)",
+    "só expõe flags que têm efeito real no app",
+    "reconhece as chaves do catálogo e rejeita o resto",
+    "resolveFeatureState",
+    "sem linhas devolve exatamente o default do catálogo",
+    "aceita boolean vindo do JSONB",
+    "valor fora do formato boolean cai no default em vez de ligar a feature",
+    "ignora chave que saiu do catálogo"
+   ]
+  },
   "tests/lib/telemetry-logic.test.ts": {
    "path": "tests/lib/telemetry-logic.test.ts",
    "lines": 708,
@@ -263450,6 +263695,16 @@
     "estado dos indicadores de tendências",
     "não apresenta atividade zero durante carregamento nem em uma falha inicial",
     "preserva o snapshot em cache quando a atualização falha"
+   ]
+  },
+  "tests/pages/adminNewsletterPageFeatureFlag.test.tsx": {
+   "path": "tests/pages/adminNewsletterPageFeatureFlag.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "AdminNewsletterPage respeita feature_marketing_newsletter (ADM-19)",
+    "mostra a tela de módulo desativado quando a flag está off",
+    "renderiza a página normal quando a flag está on"
    ]
   },
   "tests/pages/filters-page-helpers.test.ts": {
@@ -267103,10 +267358,35 @@
   }
  },
  "git": {
-  "sha": "10304ec26cdfc1a8b72d5152a664542a827868bd",
+  "sha": "f33a1829893957114daff5ba346667c67cc76909",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f33a182",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/App.tsx",
+     "src/components/admin/SystemFeatureToggles.tsx",
+     "src/components/cart/CartHeaderButton.tsx",
+     "src/components/common/FeatureDisabledPage.tsx",
+     "src/components/layout/MainLayout.tsx",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/contexts/SellerCartContext.tsx",
+     "src/contexts/SystemFeaturesContext.tsx",
+     "src/lib/system-features.ts",
+     "src/pages/admin/AdminNewsletterPage.tsx",
+     "supabase/migrations/20261201091000_seed_feature_flags.sql",
+     "tests/components/cart/cart-header-scroll.test.tsx",
+     "tests/components/systemFeatureTogglesPersistencia.test.tsx",
+     "tests/lib/system-features.test.ts",
+     "tests/pages/adminNewsletterPageFeatureFlag.test.tsx"
+    ]
+   },
    {
     "sha": "10304ec",
     "date": "2026-12-01",
@@ -267476,37 +267756,32 @@
      "tests/lib/filter-dev-only-items.test.ts",
      "tests/lib/print-area-grouping.test.ts"
     ]
-   },
-   {
-    "sha": "b3c9ace",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    7
+    8
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    5
+    6
    ],
    [
     "package-lock.json",
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    4
-   ],
-   [
     "package.json",
     3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    3
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    2
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -267533,39 +267808,35 @@
     2
    ],
    [
-    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+    "src/App.tsx",
     1
    ],
    [
-    "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    "src/components/admin/SystemFeatureToggles.tsx",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/index.ts",
+    "src/components/cart/CartHeaderButton.tsx",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "src/components/common/FeatureDisabledPage.tsx",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/notification-email.ts",
+    "src/components/layout/MainLayout.tsx",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "src/contexts/SellerCartContext.tsx",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "src/contexts/SystemFeaturesContext.tsx",
     1
    ],
    [
-    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
-    1
-   ],
-   [
-    "src/hooks/mockup/mockupGenerationService.ts",
+    "src/lib/system-features.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10304ec26c` · branch `main` · 2026-12-01 23:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f33a182989` · branch `main` · 2026-12-01 23:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,11 +307,13 @@
 | `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
 | `fulfillment_status` (enum) | not_started, picking, packing, shipped, delivered |  | banco |
 | `org_role` (enum) | owner, admin, member |  | banco |
-| … +183 linhas — lista completa em `context.json` | | | |
+| … +184 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
-_nenhum item encontrado_
+| Tabela | Colunas | Valores | Origem |
+|---|---|---|---|
+| `system_settings` | `key, value, description` | `('feature_cart_system', 'true'::jsonb, 'Ativa o sistema de carrinhos persistentes (B2C/Legado)'), ('feature_marketing_newsletter', 'true'::jsonb, 'Ativa o módulo de captura de newsletter') ON CONFLICT (key) DO NOTHING` | `supabase/migrations/20261201091000_seed_feature_flags.sql` |
 
 ## Auditoria de consistência (código × schema) — trate como NÃO VERIFICADO
 

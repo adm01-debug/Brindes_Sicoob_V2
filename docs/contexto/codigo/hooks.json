@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 393,
+ "total": 394,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1903,9 +1903,10 @@
   {
    "arquivo": "src/contexts/SellerCartContext.tsx",
    "hooks_exportados": [
+    "useOptionalSellerCartContext",
     "useSellerCartContext"
    ],
-   "linhas": 188,
+   "linhas": 196,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -1927,6 +1928,33 @@
     "src/pages/seller-carts/useSellerCartsPage.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/contexts/SystemFeaturesContext.tsx",
+   "hooks_exportados": [
+    "useSystemFeature",
+    "useSystemFeatures"
+   ],
+   "linhas": 65,
+   "dominio": "contexts",
+   "tabelas": [
+    "system_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useContext",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/App.tsx",
+    "src/components/layout/MainLayout.tsx",
+    "src/components/layout/SidebarReorganized.tsx",
+    "src/pages/admin/AdminNewsletterPage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/contexts/ThemeContext.tsx",

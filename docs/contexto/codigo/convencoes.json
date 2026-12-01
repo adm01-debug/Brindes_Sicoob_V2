@@ -6,9 +6,9 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (994)",
+   "src/components (995)",
    "src/pages (161)",
-   "src/contexts (9)"
+   "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (288)",
@@ -16,12 +16,12 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (169)",
+   "src/lib (170)",
    "src/utils (34)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (754)",
+   "tests/ (757)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1167)"
+  ".tsx (1169)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)",
    "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)",
    "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)",
    "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
-   "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)",
-   "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)"
+   "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

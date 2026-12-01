@@ -164,6 +164,7 @@
    "src/components/ui/toaster.tsx",
    "src/components/ui/tooltip.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/contexts/SystemFeaturesContext.tsx",
    "src/contexts/ThemeContext.tsx",
    "src/hooks/infrastructure/useWebVitals.ts",
    "src/hooks/useErrorHandler.ts",
@@ -405,6 +406,7 @@
    "src/components/ui/switch.tsx",
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/system-features.ts",
    "src/lib/utils.ts"
   ],
   "src/components/admin/TechniquesManager.tsx": [
@@ -3096,6 +3098,10 @@
    "src/lib/error-reporter.ts",
    "src/lib/telemetry/structuredLogger.ts"
   ],
+  "src/components/common/FeatureDisabledPage.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx"
+  ],
   "src/components/common/FloatingBackButton.tsx": [
    "src/components/common/BackButton.tsx",
    "src/hooks/useScroll.ts",
@@ -4580,6 +4586,7 @@
    "src/components/quote/QuickQuoteFAB.tsx",
    "src/contexts/OnboardingContext.tsx",
    "src/contexts/SellerCartContext.tsx",
+   "src/contexts/SystemFeaturesContext.tsx",
    "src/hooks/useGlobalShortcuts.ts",
    "src/hooks/usePullToRefresh.ts",
    "src/hooks/useScroll.ts",
@@ -4626,6 +4633,7 @@
    "src/components/navigation/OrganizationSwitcher.tsx",
    "src/components/ui/button.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/contexts/SystemFeaturesContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/access/role-policy.ts",
    "src/lib/navigation/active-match.ts",
@@ -7899,6 +7907,10 @@
   "src/contexts/SellerCartContext.tsx": [
    "src/hooks/useSellerCarts.ts"
   ],
+  "src/contexts/SystemFeaturesContext.tsx": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/system-features.ts"
+  ],
   "src/contexts/ThemeContext.tsx": [
    "src/lib/theme-presets.ts"
   ],
@@ -10920,9 +10932,11 @@
   "src/pages/admin/AdminNewsletterPage.tsx": [
    "src/components/admin/common/AdminDataTable.tsx",
    "src/components/admin/common/ImportExportManager.tsx",
+   "src/components/common/FeatureDisabledPage.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/contexts/SystemFeaturesContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/stores/useConfirmDialogStore.ts",
