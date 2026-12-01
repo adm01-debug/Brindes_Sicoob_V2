@@ -2158,7 +2158,7 @@
    "hooks_exportados": [
     "useChurnRisk"
    ],
-   "linhas": 62,
+   "linhas": 78,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [],
@@ -2172,7 +2172,7 @@
    "usado_por_arquivos": [
     "src/components/bi/ChurnRiskBanner.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/bi/useClientAffinity.ts",
@@ -2271,7 +2271,7 @@
    "hooks_exportados": [
     "useClientHealthScore"
    ],
-   "linhas": 377,
+   "linhas": 381,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [],

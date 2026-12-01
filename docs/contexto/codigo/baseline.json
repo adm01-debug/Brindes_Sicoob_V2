@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16abbf46ac000fd63f1a068f4082de754cee3d15",
+  "commit": "6e1642c7c1eac0f4f9837e479268c5813caa5968",
   "branch": "main",
-  "data_commit": "2026-12-01T21:57:56Z",
+  "data_commit": "2026-12-01T22:08:16Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e1642c",
+    "data": "2026-12-01",
+    "assunto": "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)"
+   },
    {
     "sha": "16abbf4",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "b3c9ace",
     "data": "2026-11-29",
     "assunto": "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)"
-   },
-   {
-    "sha": "9eb89f3",
-    "data": "2026-11-29",
-    "assunto": "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,11 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 51
+    "mudancas": 53
+   },
+   {
+    "pasta": "src/components/bi",
+    "mudancas": 46
    },
    {
     "pasta": "src/components/kit-builder",
@@ -182,10 +186,6 @@
    {
     "pasta": "src/pages/sicoob",
     "mudancas": 40
-   },
-   {
-    "pasta": "src/components/bi",
-    "mudancas": 39
    },
    {
     "pasta": "src/components/common",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -250,6 +250,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 8
    },
@@ -270,14 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5401,
-  "arquivos_codigo": 3262,
-  "linhas_codigo": 518720,
+  "arquivos_total": 5406,
+  "arquivos_codigo": 3267,
+  "linhas_codigo": 519239,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 90,
   "modulos": 146,
-  "componentes": 1166,
+  "componentes": 1167,
   "hooks": 393,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1006,
+  "testes": 1010,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -783,8 +783,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1122,
-   "linhas": 167464
+   "arquivos": 1123,
+   "linhas": 167590
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 316,
-   "linhas": 49001
+   "linhas": 49021
   },
   "src/integrations": {
    "arquivos": 3,
@@ -808,7 +808,7 @@
   },
   "src/lib": {
    "arquivos": 168,
-   "linhas": 23083
+   "linhas": 23098
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 183,
-   "linhas": 31567
+   "arquivos": 186,
+   "linhas": 31849
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 171,
-   "linhas": 19437
+   "arquivos": 172,
+   "linhas": 19513
   },
   "tests/integration": {
    "arquivos": 4,

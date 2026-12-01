@@ -1420,7 +1420,7 @@
     "generateBIPptx"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 451,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5527,7 +5527,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 554,
+   "usado_por": 555,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",

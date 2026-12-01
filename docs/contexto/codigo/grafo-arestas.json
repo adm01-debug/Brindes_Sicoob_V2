@@ -2486,6 +2486,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/bi/BIBriefingMode.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -2499,6 +2500,10 @@
    "src/hooks/bi/useClientVsIndustry.ts",
    "src/hooks/bi/useIndustryCategoryTrends.ts",
    "src/hooks/bi/useIndustryTrends.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/bi/BIDataSourceBadge.tsx": [
+   "src/components/ui/badge.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/bi/BIProductCard.tsx": [
@@ -2524,6 +2529,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/bi/ChurnRiskBanner.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2563,6 +2569,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/bi/ClientHealthHero.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/bi/ConfirmQuoteSuggestionsModal.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2578,6 +2585,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/bi/ClientLookalikes.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2642,6 +2650,7 @@
    "src/lib/bi/industryRecommendations.ts"
   ],
   "src/components/bi/EnrichedOrdersTimeline.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
@@ -2651,6 +2660,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/bi/ExecutiveSummaryButton.tsx": [
+   "src/components/bi/BIDataSourceBadge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/bi/useClientAffinity.ts",

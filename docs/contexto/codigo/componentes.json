@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1166,
+ "total": 1167,
  "orfaos": 74,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -4152,7 +4152,7 @@
     "BIBriefingMode"
    ],
    "export_default": null,
-   "linhas": 423,
+   "linhas": 428,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientAffinity",
@@ -4167,6 +4167,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/bi/BIDataSourceBadge.tsx",
+   "exports": [
+    "BIDataSourceBadge",
+    "BIDataSourceKind",
+    "BIDataSourceState"
+   ],
+   "export_default": null,
+   "linhas": 76,
+   "dominio": "components/bi",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -4239,7 +4255,7 @@
     "ChurnRiskBanner"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 140,
    "dominio": "components/bi",
    "hooks_locais": [
     "useChurnRisk",
@@ -4307,7 +4323,7 @@
     "ClientHealthHero"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 487,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientAffinity",
@@ -4327,7 +4343,7 @@
     "ClientLookalikes"
    ],
    "export_default": null,
-   "linhas": 175,
+   "linhas": 182,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientAffinity",
@@ -4439,7 +4455,7 @@
     "EnrichedOrdersTimeline"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 163,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientBI"
@@ -4455,7 +4471,7 @@
     "ExecutiveSummaryButton"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 229,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientAffinity",
@@ -14770,7 +14786,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 511,
+   "usado_por": 512,
    "orfao": false
   },
   {

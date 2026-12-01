@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16abbf46ac` · branch `main` · 2026-12-01 21:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e1642c7c1` · branch `main` · 2026-12-01 22:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1449,6 +1449,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AuditAction | mcp_key.issued \| mcp_key.rotated \| mcp_key.updated \| mcp_key.revoked \| mcp_key.scope_escalated \| mcp_key.issue_denied \| mcp_key.issue_error \| mcp_key.revoke_denied \| mcp_key.revoke_error \| mcp_key.update_denied \| mcp_key.update_error \| mcp_key.rotate_denied \| mcp_key.rotate_error \| mcp_tool.granted \| mcp_tool.denied \| mcp_tool.error | `src/components/admin/security/keys/audit/useMcpAuditFeed.ts` |
 | StepUpReason | step_up_required \| step_up_invalid | `src/components/admin/security/keys/audit/useStepUpAttempts.ts` |
 | CONTACT_ROLES | 'Proprietário', 'Diretor', 'Gerente', 'Vendedor', 'Financeiro', 'Compras', 'Logística', 'Suporte', 'Outro', | `src/components/admin/suppliers-manager/types.ts` |
+| BIDataSourceKind | simulado \| indisponivel \| sem-pedidos \| real | `src/components/bi/BIDataSourceBadge.tsx` |
 | BulkWizardMode | cart \| quote \| favorite \| compare \| collection | `src/components/catalog/BulkVariantWizard.tsx` |
 | FavoritesSort | recent \| oldest \| price-asc \| price-desc \| name-asc \| name-desc \| category | `src/components/favorites/FavoritesSortBar.tsx` |
 | RiskSeverity | critical \| warning \| ok | `src/components/inventory/risk/types.ts` |
@@ -5755,7 +5756,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7758 testes em 812 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7785 testes em 816 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5961,6 +5962,7 @@ _nenhum item encontrado_
 | `tests/components/supplier-trust-badges.test.tsx` | 10 | DynamicTrustBadges com dado do catálogo · mostra o prazo real quando o produto tem lead time · não mostra selo nenhum quando o catálogo não tem prazo · não inventa fornecedor verificado nem avaliação … |
 | `tests/components/admin/SecretField.a11y.test.tsx` | 10 | SecretField — banner de sufixo inválido (a11y) · expõe role= · é programaticamente focável (tabIndex=-1) para que screen readers/ações possam direcionar foco · expõe estilo de foco visível (focus-visible:ring-2 + ring-destructive) para conformidade com WCAG 2.4.7 … |
 | `tests/components/admin/connections/ZoneSection.test.tsx` | 10 | ZoneSection — colapso · renderiza conteúdo visível quando expandido (default) · oculta conteúdo via atributo hidden quando collapsed=true · não renderiza botão de toggle se onToggleCollapse não for fornecido … |
+| `tests/components/bi/BIDataSourceBadge.test.tsx` | 10 | biDataSourceKind · simulado tem precedência sobre falha e sobre histórico vazio · falha de consulta não é  · dado real só quando a consulta deu certo e há histórico … |
 | `tests/components/replenishments/ReplenishmentCards.test.tsx` | 10 | ReplenishmentGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
 | `tests/edge-functions/sicoob-reorder-catalog.test.ts` | 10 | catálogo vigente da recompra Sicoob · soma linhas da mesma variante antes de validar o estoque · usa o preço vigente da variante e preserva cada item de origem · usa o maior mínimo vigente informado pelo catálogo … |
 | `tests/functions/scheduled-report-email.test.ts` | 10 | sendScheduledReportEmail · falha sem chave do provedor e não avança o agendamento · não avança o agendamento quando Resend responde HTTP %s · confirma o ciclo quando o provedor responde 409 para a chave do ciclo … |
@@ -6058,8 +6060,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
-| `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +512 linhas — lista completa em `context.json` | | |
+| … +516 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6312,8 +6313,11 @@ _nenhum item encontrado_
 | - obriga justificativa (mínimo 10 caracteres) | `src/components/admin/users/PromotionDialog.tsx` |
 | * Dados de catálogo (somente rótulos) usados pelo modo `layout`. */ | `src/components/ai/AIChat.tsx` |
 | " value={client.name} onChange={onFieldChange("name")} aria-label="Nome do cliente" required /> | `src/components/ai/AIRecommendationsPanel.tsx` |
+| ADM-34: o veredito do modo de demonstração não pode passar por real. */} | `src/components/bi/ChurnRiskBanner.tsx` |
 | A favorita sai só do histórico do cliente: falha do SETOR não pode escondê-la. | `src/components/bi/ClientHealthHero.tsx` |
+| ADM-34: Health Score sobre histórico de demonstração não pode passar por real. */} | `src/components/bi/ClientHealthHero.tsx` |
 | 50, 0); // estimativa volume mínimo | `src/components/bi/ConfirmQuoteSuggestionsModal.tsx` |
+| não pode sair daqui sem aviso. | `src/components/bi/ExecutiveSummaryButton.tsx` |
 | * Verba cadastrada apenas em competencia futura. O mes do carrinho continua sem | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | `limit > 100` (supabase/functions/_shared/portal-access-policy.ts:99), e essa | `src/components/cart/cart-company-options.ts` |
@@ -6529,6 +6533,7 @@ _nenhum item encontrado_
 | * Alcada numerica aprovada do PA para a competencia pedida (0 e limite real). | `src/hooks/admin/useApprovalThreshold.ts` |
 | `null` = a linha do mes nao tem limite preenchido. | `src/hooks/admin/useApprovalThreshold.ts` |
 | Uma resposta da sessão anterior não pode restaurar seus privilégios. | `src/hooks/auth/useUserRoles.ts` |
+| Falha de leitura não pode virar "sem histórico": são decisões diferentes | `src/hooks/bi/useChurnRisk.ts` |
 | * Falha de consulta nunca deve ser serializada como um cliente sem compras. */ | `src/hooks/bi/useClientBI.ts` |
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
@@ -6544,8 +6549,4 @@ _nenhum item encontrado_
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
 | Desconto REAL: comparado ao subtotal real (usado para alçada) | `src/hooks/quotes/quoteHelpers.ts` |
-| * Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */ | `src/hooks/quotes/quoteTypes.ts` |
-| * Subtotal real (sem markup). Calculado pelo trigger; somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
-| * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
-| Permission check | `src/hooks/quotes/useQuotes.ts` |
-| … +382 linhas — lista completa em `context.json` | |
+| … +386 linhas — lista completa em `context.json` | |

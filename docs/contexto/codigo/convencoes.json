@@ -6,7 +6,7 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (993)",
+   "src/components (994)",
    "src/pages (161)",
    "src/contexts (9)"
   ],
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (748)",
+   "tests/ (752)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1166)"
+  ".tsx (1167)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)",
    "feat: historico de preco do produto na tela (FE-031) (#529)",
    "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)",
    "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)",
-   "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)",
-   "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)"
+   "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

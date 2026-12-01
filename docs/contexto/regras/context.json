@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "16abbf46ac000fd63f1a068f4082de754cee3d15",
+  "sha": "6e1642c7c1eac0f4f9837e479268c5813caa5968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 21:58 UTC",
-  "files_total": 5404,
-  "code_files": 3957,
-  "code_lines": 586041
+  "generated_at": "2026-12-01 22:08 UTC",
+  "files_total": 5409,
+  "code_files": 3962,
+  "code_lines": 586560
  },
  "version": "1.3.2",
- "facts_hash": "0bc8c963932e4b90",
+ "facts_hash": "500b06b12265ac2a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -363,7 +363,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1536,
-   ".tsx": 1496,
+   ".tsx": 1501,
    ".sql": 713,
    ".mjs": 146,
    ".py": 73,
@@ -56983,7 +56983,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -58123,7 +58123,7 @@
      "get_industry_seasonality",
      "get_industry_top_products"
     ],
-    "deps_count": 44
+    "deps_count": 45
    },
    {
     "path": "",
@@ -58717,7 +58717,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -63712,7 +63712,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1306,
+  "components_count": 1310,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66539,8 +66539,8 @@
   },
   {
    "module": "src/components",
-   "files": 1122,
-   "lines": 167464,
+   "files": 1123,
+   "lines": 167590,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66875,7 +66875,7 @@
   {
    "module": "src/hooks",
    "files": 316,
-   "lines": 49001,
+   "lines": 49021,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67153,7 +67153,7 @@
   {
    "module": "src/lib",
    "files": 168,
-   "lines": 23083,
+   "lines": 23098,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -68319,8 +68319,8 @@
   },
   {
    "module": "tests",
-   "files": 772,
-   "lines": 101873,
+   "files": 776,
+   "lines": 102231,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75960,6 +75960,11 @@
     "values": "'Proprietário', 'Diretor', 'Gerente', 'Vendedor', 'Financeiro', 'Compras', 'Logística', 'Suporte', 'Outro',"
    },
    {
+    "file": "src/components/bi/BIDataSourceBadge.tsx",
+    "name": "BIDataSourceKind",
+    "values": "simulado | indisponivel | sem-pedidos | real"
+   },
+   {
     "file": "src/components/catalog/BulkVariantWizard.tsx",
     "name": "BulkWizardMode",
     "values": "cart | quote | favorite | compare | collection"
@@ -82716,12 +82721,24 @@
     "text": "\" value={client.name} onChange={onFieldChange(\"name\")} aria-label=\"Nome do cliente\" required />"
    },
    {
+    "file": "src/components/bi/ChurnRiskBanner.tsx",
+    "text": "ADM-34: o veredito do modo de demonstração não pode passar por real. */}"
+   },
+   {
     "file": "src/components/bi/ClientHealthHero.tsx",
     "text": "A favorita sai só do histórico do cliente: falha do SETOR não pode escondê-la."
    },
    {
+    "file": "src/components/bi/ClientHealthHero.tsx",
+    "text": "ADM-34: Health Score sobre histórico de demonstração não pode passar por real. */}"
+   },
+   {
     "file": "src/components/bi/ConfirmQuoteSuggestionsModal.tsx",
     "text": "50, 0); // estimativa volume mínimo"
+   },
+   {
+    "file": "src/components/bi/ExecutiveSummaryButton.tsx",
+    "text": "não pode sair daqui sem aviso."
    },
    {
     "file": "src/components/cart/CartApprovalThresholdNotice.tsx",
@@ -83582,6 +83599,10 @@
    {
     "file": "src/hooks/auth/useUserRoles.ts",
     "text": "Uma resposta da sessão anterior não pode restaurar seus privilégios."
+   },
+   {
+    "file": "src/hooks/bi/useChurnRisk.ts",
+    "text": "Falha de leitura não pode virar \"sem histórico\": são decisões diferentes"
    },
    {
     "file": "src/hooks/bi/useClientBI.ts",
@@ -123818,6 +123839,46 @@
     "name": "bloqueia briefing com tendência setorial em cache após falha do CRM"
    },
    {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "biDataSourceKind"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "simulado tem precedência sobre falha e sobre histórico vazio"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "falha de consulta não é "
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "dado real só quando a consulta deu certo e há histórico"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "BIDataSourceBadge"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "anuncia dado simulado"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "anuncia histórico indisponível em vez de histórico vazio"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "anuncia histórico vazio"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "no caminho real aparece por padrão e desaparece com somenteQuandoRelevante"
+   },
+   {
+    "file": "tests/components/bi/BIDataSourceBadge.test.tsx",
+    "name": "somenteQuandoRelevante não esconde simulado nem indisponível"
+   },
+   {
     "file": "tests/components/bi/ClientCategoryRadar.industry-error.test.tsx",
     "name": "ClientCategoryRadar — falha na consulta do setor"
    },
@@ -123962,6 +124023,22 @@
     "name": "não publica zeros sentinela quando o Health Score não possui amostra suficiente"
    },
    {
+    "file": "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+    "name": "origem do dado no resumo executivo"
+   },
+   {
+    "file": "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+    "name": "histórico real: sem selo e sem aviso no texto copiado"
+   },
+   {
+    "file": "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+    "name": "histórico simulado: o menu anuncia e o texto copiado começa com o aviso"
+   },
+   {
+    "file": "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+    "name": "histórico simulado: o PPTX é gerado com a origem no payload"
+   },
+   {
     "file": "tests/components/bi/IndustryTrendingProducts.affinity-availability.test.tsx",
     "name": "IndustryTrendingProducts — afinidade indisponível"
    },
@@ -123972,6 +124049,34 @@
    {
     "file": "tests/components/bi/IndustryTrendingProducts.affinity-availability.test.tsx",
     "name": "permanece carregando enquanto consulta afinidade, sem renderizar GAPs"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "origem do dado nos painéis de BI"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "todo painel que lê o histórico do cliente anuncia a origem"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "as exceções declaradas continuam existindo e continuam justificadas"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "o selo compartilhado é usado pelos seis painéis corrigidos"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "ChurnRiskBanner com histórico simulado"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "dado real: sem selo e com o botão de WhatsApp"
+   },
+   {
+    "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
+    "name": "dado simulado: anuncia o selo e não oferece disparo para o cliente real"
    },
    {
     "file": "tests/components/bi/client-vs-industry-origem.test.tsx",
@@ -135320,6 +135425,30 @@
    {
     "file": "tests/hooks/bi/smart-alerts.test.ts",
     "name": "não acusa queda sem semana anterior para comparar"
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "useChurnRisk — origem do dado"
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "propaga isMock do histórico de demonstração"
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "histórico real não é marcado como simulado"
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "falha de consulta não vira "
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "cliente sem pedidos continua dizendo "
+   },
+   {
+    "file": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+    "name": "falha de consulta não deixa resíduo de intervalo médio na tela"
    },
    {
     "file": "tests/hooks/bi/useClientBI.test.ts",
@@ -198642,7 +198771,7 @@
   },
   "src/components/bi/BIBriefingMode.tsx": {
    "path": "src/components/bi/BIBriefingMode.tsx",
-   "lines": 423,
+   "lines": 428,
    "exports": [
     "function buildBriefingHistoryDetail",
     "function BIBriefingMode"
@@ -198652,6 +198781,22 @@
     "Não foi possível copiar."
    ],
    "doc": "BIBriefingMode — view compacta \"1 página pré-reunião\". Health Score grande + 3 talking points + 5 produtos + script de abertura. Otimizado para leitura mobile; aciona via botão \"Modo briefing\" no header."
+  },
+  "src/components/bi/BIDataSourceBadge.tsx": {
+   "path": "src/components/bi/BIDataSourceBadge.tsx",
+   "lines": 76,
+   "exports": [
+    "interface BIDataSourceState",
+    "type BIDataSourceKind",
+    "function biDataSourceKind",
+    "function BIDataSourceBadge"
+   ],
+   "enums": [
+    {
+     "name": "BIDataSourceKind",
+     "values": "simulado | indisponivel | sem-pedidos | real"
+    }
+   ]
   },
   "src/components/bi/BIProductCard.tsx": {
    "path": "src/components/bi/BIProductCard.tsx",
@@ -198703,9 +198848,12 @@
   },
   "src/components/bi/ChurnRiskBanner.tsx": {
    "path": "src/components/bi/ChurnRiskBanner.tsx",
-   "lines": 121,
+   "lines": 140,
    "exports": [
     "function ChurnRiskBanner"
+   ],
+   "rule_comments": [
+    "ADM-34: o veredito do modo de demonstração não pode passar por real. */}"
    ],
    "doc": "ChurnRiskBanner — alerta de risco de churn no topo do BI. Só aparece quando severity === \"high\" ou \"medium\". Inclui linha de \"última categoria comprada\" para dar gancho de reativação."
   },
@@ -198832,12 +198980,13 @@
   },
   "src/components/bi/ClientHealthHero.tsx": {
    "path": "src/components/bi/ClientHealthHero.tsx",
-   "lines": 484,
+   "lines": 487,
    "exports": [
     "function ClientHealthHero"
    ],
    "rule_comments": [
-    "A favorita sai só do histórico do cliente: falha do SETOR não pode escondê-la."
+    "A favorita sai só do histórico do cliente: falha do SETOR não pode escondê-la.",
+    "ADM-34: Health Score sobre histórico de demonstração não pode passar por real. */}"
    ],
    "doc": "ClientHealthHero — primeiro card no topo do BI. Score 0-100 + tier semântico + insight cross-zona + chips de ação + CTA principal.",
    "percents": [
@@ -198846,7 +198995,7 @@
   },
   "src/components/bi/ClientLookalikes.tsx": {
    "path": "src/components/bi/ClientLookalikes.tsx",
-   "lines": 175,
+   "lines": 182,
    "exports": [
     "function excluirJaComprados",
     "function ClientLookalikes"
@@ -198930,7 +199079,7 @@
   },
   "src/components/bi/EnrichedOrdersTimeline.tsx": {
    "path": "src/components/bi/EnrichedOrdersTimeline.tsx",
-   "lines": 158,
+   "lines": 163,
    "exports": [
     "function EnrichedOrdersTimeline"
    ],
@@ -198938,7 +199087,7 @@
   },
   "src/components/bi/ExecutiveSummaryButton.tsx": {
    "path": "src/components/bi/ExecutiveSummaryButton.tsx",
-   "lines": 218,
+   "lines": 229,
    "exports": [
     "function ExecutiveSummaryButton"
    ],
@@ -198946,6 +199095,9 @@
     " className=",
     "Erro ao copiar",
     "Falha ao gerar PPTX"
+   ],
+   "rule_comments": [
+    "não pode sair daqui sem aviso."
    ],
    "doc": "ExecutiveSummaryButton — gera resumo executivo (3 parágrafos) e copia/exporta. Inclui também export PPTX (5 slides) ao lado do PDF dossiê."
   },
@@ -219738,10 +219890,13 @@
   },
   "src/hooks/bi/useChurnRisk.ts": {
    "path": "src/hooks/bi/useChurnRisk.ts",
-   "lines": 62,
+   "lines": 78,
    "exports": [
     "interface ChurnRiskResult",
     "function useChurnRisk"
+   ],
+   "rule_comments": [
+    "Falha de leitura não pode virar \"sem histórico\": são decisões diferentes"
    ],
    "doc": "useChurnRisk — sinal binário de risco de churn baseado em recência + tendência. Critérios: recência > 2× intervalo médio entre pedidos OU recência > 90d combinada com queda recente.",
    "hooks": [
@@ -219835,7 +219990,7 @@
   },
   "src/hooks/bi/useClientHealthScore.ts": {
    "path": "src/hooks/bi/useClientHealthScore.ts",
-   "lines": 377,
+   "lines": 381,
    "exports": [
     "type HealthTier",
     "interface HealthScoreBreakdown",
@@ -224631,7 +224786,7 @@
   },
   "src/lib/bi/pptxGenerator.ts": {
    "path": "src/lib/bi/pptxGenerator.ts",
-   "lines": 436,
+   "lines": 451,
    "exports": [
     "function generateBIPptx"
    ],
@@ -253411,6 +253566,24 @@
     "bloqueia briefing com tendência setorial em cache após falha do CRM"
    ]
   },
+  "tests/components/bi/BIDataSourceBadge.test.tsx": {
+   "path": "tests/components/bi/BIDataSourceBadge.test.tsx",
+   "lines": 68,
+   "is_test": true,
+   "doc": "ADM-34 — selo de origem do dado do BI 360. Os quatro estados precisam ser mutuamente exclusivos e nessa precedência: simulado vence tudo (modo de demonstração), falha de consulta vem antes de \"sem pedidos\" (são decisões diferentes para o vendedor) e só sobra \"dados reais\" quando a consulta deu certo …",
+   "tests": [
+    "biDataSourceKind",
+    "simulado tem precedência sobre falha e sobre histórico vazio",
+    "falha de consulta não é ",
+    "dado real só quando a consulta deu certo e há histórico",
+    "BIDataSourceBadge",
+    "anuncia dado simulado",
+    "anuncia histórico indisponível em vez de histórico vazio",
+    "anuncia histórico vazio",
+    "no caminho real aparece por padrão e desaparece com somenteQuandoRelevante",
+    "somenteQuandoRelevante não esconde simulado nem indisponível"
+   ]
+  },
   "tests/components/bi/ClientCategoryRadar.industry-error.test.tsx": {
    "path": "tests/components/bi/ClientCategoryRadar.industry-error.test.tsx",
    "lines": 74,
@@ -253541,6 +253714,18 @@
     "não publica zeros sentinela quando o Health Score não possui amostra suficiente"
    ]
   },
+  "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx": {
+   "path": "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "doc": "ADM-34 — o resumo executivo e o PPTX saem do portal. O texto é colado em WhatsApp, e-mail ou CRM e o PPTX vai para reunião comercial. Com o cliente de demonstração, LTV, ticket e Health Score vêm de `MOCK_CLIENT_STATS`, e nada no arquivo dizia isso: o número inventado circulava como se fosse do clie …",
+   "tests": [
+    "origem do dado no resumo executivo",
+    "histórico real: sem selo e sem aviso no texto copiado",
+    "histórico simulado: o menu anuncia e o texto copiado começa com o aviso",
+    "histórico simulado: o PPTX é gerado com a origem no payload"
+   ]
+  },
   "tests/components/bi/IndustryTrendingProducts.affinity-availability.test.tsx": {
    "path": "tests/components/bi/IndustryTrendingProducts.affinity-availability.test.tsx",
    "lines": 54,
@@ -253552,6 +253737,27 @@
     "IndustryTrendingProducts — afinidade indisponível",
     "não marca produtos como GAP/oportunidade quando a afinidade falha e permite retry",
     "permanece carregando enquanto consulta afinidade, sem renderizar GAPs"
+   ]
+  },
+  "tests/components/bi/bi-origem-do-dado.test.tsx": {
+   "path": "tests/components/bi/bi-origem-do-dado.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DIR",
+     "value": "'src/components/bi'"
+    }
+   ],
+   "doc": "ADM-34 — catraca: painel do BI 360 que lê o histórico do cliente tem de dizer de onde o número veio. `useClientBI` devolve `MOCK_CLIENT_STATS` para o cliente de demonstração. Seis painéis liam esse número e renderizavam sem nenhum indicativo — o vendedor via saúde, risco de churn, linha do tempo, lo …",
+   "tests": [
+    "origem do dado nos painéis de BI",
+    "todo painel que lê o histórico do cliente anuncia a origem",
+    "as exceções declaradas continuam existindo e continuam justificadas",
+    "o selo compartilhado é usado pelos seis painéis corrigidos",
+    "ChurnRiskBanner com histórico simulado",
+    "dado real: sem selo e com o botão de WhatsApp",
+    "dado simulado: anuncia o selo e não oferece disparo para o cliente real"
    ]
   },
   "tests/components/bi/client-vs-industry-origem.test.tsx": {
@@ -259365,6 +259571,20 @@
     "não fala de meta quando ela não está configurada",
     "acusa queda de ritmo comparando com a semana anterior",
     "não acusa queda sem semana anterior para comparar"
+   ]
+  },
+  "tests/hooks/bi/useChurnRisk.origem.test.tsx": {
+   "path": "tests/hooks/bi/useChurnRisk.origem.test.tsx",
+   "lines": 76,
+   "is_test": true,
+   "doc": "ADM-34 — o veredito de churn tem de dizer de onde veio. O hook calculava severidade, motivo e ação sugerida sobre `bi.daysSinceLastOrder` sem olhar a origem do histórico. Dois efeitos: (1) no modo de demonstração o vendedor via \"risco alto\" de um histórico inventado, sem aviso; (2) quando a consulta …",
+   "tests": [
+    "useChurnRisk — origem do dado",
+    "propaga isMock do histórico de demonstração",
+    "histórico real não é marcado como simulado",
+    "falha de consulta não vira ",
+    "cliente sem pedidos continua dizendo ",
+    "falha de consulta não deixa resíduo de intervalo médio na tela"
    ]
   },
   "tests/hooks/bi/useClientBI.test.ts": {
@@ -266022,10 +266242,34 @@
   }
  },
  "git": {
-  "sha": "16abbf46ac000fd63f1a068f4082de754cee3d15",
+  "sha": "6e1642c7c1eac0f4f9837e479268c5813caa5968",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6e1642c",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/bi/BIBriefingMode.tsx",
+     "src/components/bi/BIDataSourceBadge.tsx",
+     "src/components/bi/ChurnRiskBanner.tsx",
+     "src/components/bi/ClientHealthHero.tsx",
+     "src/components/bi/ClientLookalikes.tsx",
+     "src/components/bi/EnrichedOrdersTimeline.tsx",
+     "src/components/bi/ExecutiveSummaryButton.tsx",
+     "src/hooks/bi/useChurnRisk.ts",
+     "src/hooks/bi/useClientHealthScore.ts",
+     "src/lib/bi/pptxGenerator.ts",
+     "tests/components/bi/BIDataSourceBadge.test.tsx",
+     "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
+     "tests/components/bi/bi-origem-do-dado.test.tsx",
+     "tests/hooks/bi/useChurnRisk.origem.test.tsx"
+    ]
+   },
    {
     "sha": "16abbf4",
     "date": "2026-12-01",
@@ -266377,33 +266621,24 @@
      "src/components/intelligence/OpportunitiesCard.tsx",
      "src/pages/CommercialIntelligencePage.tsx"
     ]
-   },
-   {
-    "sha": "ffaece6",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    6
+   ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     5
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    5
+    "scripts/db/apply-sicoob-migrations.mjs",
+    3
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    3
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
+    2
    ],
    [
     "src/components/expert/chat/ChatInputBar.tsx",
@@ -266426,47 +266661,47 @@
     2
    ],
    [
-    "src/components/products/PriceHistoryChart.tsx",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     1
    ],
    [
-    "src/hooks/useProductPriceHistory.ts",
+    "src/components/bi/BIBriefingMode.tsx",
     1
    ],
    [
-    "src/pages/ProductDetail.tsx",
+    "src/components/bi/BIDataSourceBadge.tsx",
     1
    ],
    [
-    "src/test/setup.ts",
+    "src/components/bi/ChurnRiskBanner.tsx",
     1
    ],
    [
-    "tests/components/products/PriceHistoryChart.test.tsx",
+    "src/components/bi/ClientHealthHero.tsx",
     1
    ],
    [
-    "tests/hooks/useProductPriceHistory.test.tsx",
+    "src/components/bi/ClientLookalikes.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/catalog-client.ts",
+    "src/components/bi/EnrichedOrdersTimeline.tsx",
     1
    ],
    [
-    "supabase/functions/collections-watcher/index.ts",
+    "src/components/bi/ExecutiveSummaryButton.tsx",
     1
    ],
    [
-    "supabase/functions/comparison-price-watcher/index.ts",
+    "src/hooks/bi/useChurnRisk.ts",
     1
    ],
    [
-    "supabase/functions/favorites-watcher/index.ts",
+    "src/hooks/bi/useClientHealthScore.ts",
     1
    ],
    [
-    "supabase/functions/visual-search/index.ts",
+    "src/lib/bi/pptxGenerator.ts",
     1
    ]
   ]
