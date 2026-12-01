@@ -55,6 +55,17 @@ const PayloadSchema = z.discriminatedUnion('action', [
   PromoteRoleSchema,
 ]);
 
+/**
+ * admin e manager sao aliases legados de supervisor (ver comentario de roleSchema).
+ * Sem papel gravado, o padrao do banco e vendedor.
+ */
+function normalizeRole(role: string | null | undefined): string {
+  if (!role) return 'vendedor';
+  return role === 'admin' || role === 'manager' ? 'supervisor' : role;
+}
+
+const DEV_ONLY_ERROR = 'O papel Dev só pode ser alterado por outro Dev em fluxo dedicado';
+
 function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -100,6 +111,49 @@ Deno.serve(async (req) => {
       return jsonRes(corsHeaders, { error: 'Apenas supervisores podem gerenciar usuários' }, 403);
     }
 
+    // `is_supervisor_or_above` e verdadeiro para dev, supervisor e os aliases legados,
+    // entao ele sozinho nao separa supervisor de dev. Carrega o papel de quem chama para
+    // que as acoes abaixo possam recusar alvo dev vindo de quem nao e dev.
+    const { data: callerRoleRows, error: callerRoleErr } = await supabaseAdmin
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', caller.id);
+    if (callerRoleErr) {
+      return jsonRes(corsHeaders, { error: callerRoleErr.message }, 500);
+    }
+    const callerIsDev = normalizeRole(callerRoleRows?.[0]?.role) === 'dev';
+
+    const targetRoleOf = async (userId: string) => {
+      const { data, error } = await supabaseAdmin
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId);
+      return { role: normalizeRole(data?.[0]?.role), error };
+    };
+
+    // Auditoria best-effort, no mesmo formato do bloco de promote_role: uma falha de
+    // escrita aqui nao deve derrubar a operacao que ja foi aplicada.
+    const audit = async (
+      action: string,
+      resourceId: string | null,
+      details: Record<string, unknown>,
+    ) => {
+      await supabaseAdmin.from('admin_audit_log').insert({
+        user_id: caller.id,
+        action,
+        resource_type: 'auth.users',
+        resource_id: resourceId,
+        status: 'success',
+        source: `manage-users.${action.replace(/^user\./, '')}`,
+        details,
+        ip_address:
+          req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+          req.headers.get('x-real-ip') ??
+          null,
+        user_agent: req.headers.get('user-agent') ?? null,
+      });
+    };
+
     // Validate input with Zod
     const rawBody = await req.json();
     const parsed = PayloadSchema.safeParse(rawBody);
@@ -110,6 +164,11 @@ Deno.serve(async (req) => {
     const payload = parsed.data;
 
     if (payload.action === 'create') {
+      // Sem esta guarda um supervisor cria conta dev com a senha que quiser e assume o portal.
+      if (payload.role === 'dev' && !callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+
       const { data: newUser, error: createError } = await supabaseAdmin.auth.admin.createUser({
         email: payload.email,
         password: payload.password,
@@ -128,10 +187,23 @@ Deno.serve(async (req) => {
           .eq('user_id', newUser.user.id);
       }
 
+      await audit('user.create', newUser.user?.id ?? null, {
+        email: payload.email,
+        role_concedido: payload.role ?? 'vendedor',
+      });
+
       return jsonRes(corsHeaders, { success: true, user_id: newUser.user?.id });
     }
 
     if (payload.action === 'update_email') {
+      const target = await targetRoleOf(payload.user_id);
+      if (target.error) {
+        return jsonRes(corsHeaders, { error: target.error.message }, 500);
+      }
+      if (target.role === 'dev' && !callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+
       const { error: updateError } = await supabaseAdmin.auth.admin.updateUserById(
         payload.user_id,
         { email: payload.new_email }
@@ -142,10 +214,20 @@ Deno.serve(async (req) => {
       }
 
       await supabaseAdmin.from('profiles').update({ email: payload.new_email }).eq('user_id', payload.user_id);
+      await audit('user.update_email', payload.user_id, { new_email: payload.new_email });
       return jsonRes(corsHeaders, { success: true });
     }
 
     if (payload.action === 'update_password') {
+      // Trocar a senha da conta dev e tomada de conta: barra antes de chamar o admin API.
+      const target = await targetRoleOf(payload.user_id);
+      if (target.error) {
+        return jsonRes(corsHeaders, { error: target.error.message }, 500);
+      }
+      if (target.role === 'dev' && !callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+
       const { error: updateError } = await supabaseAdmin.auth.admin.updateUserById(
         payload.user_id,
         { password: payload.new_password }
@@ -155,6 +237,8 @@ Deno.serve(async (req) => {
         return jsonRes(corsHeaders, { error: updateError.message }, 400);
       }
 
+      // details nunca carrega a senha.
+      await audit('user.update_password', payload.user_id, { target_user_id: payload.user_id });
       return jsonRes(corsHeaders, { success: true });
     }
 
@@ -163,12 +247,21 @@ Deno.serve(async (req) => {
         return jsonRes(corsHeaders, { error: 'Não é possível excluir seu próprio usuário' }, 400);
       }
 
+      const target = await targetRoleOf(payload.user_id);
+      if (target.error) {
+        return jsonRes(corsHeaders, { error: target.error.message }, 500);
+      }
+      if (target.role === 'dev' && !callerIsDev) {
+        return jsonRes(corsHeaders, { error: DEV_ONLY_ERROR }, 403);
+      }
+
       const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(payload.user_id);
 
       if (deleteError) {
         return jsonRes(corsHeaders, { error: deleteError.message }, 400);
       }
 
+      await audit('user.delete', payload.user_id, { target_role: target.role });
       return jsonRes(corsHeaders, { success: true });
     }
 
