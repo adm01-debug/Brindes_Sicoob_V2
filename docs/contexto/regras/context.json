@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b80dc204a30caac6a6b49c4f05262d7446199407",
+  "sha": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 21:08 UTC",
-  "files_total": 5399,
-  "code_files": 3952,
-  "code_lines": 585336
+  "generated_at": "2026-12-01 21:22 UTC",
+  "files_total": 5401,
+  "code_files": 3954,
+  "code_lines": 585633
  },
  "version": "1.3.2",
- "facts_hash": "6e1aa3da67e97dd6",
+ "facts_hash": "12bc0b9be7ad73ff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,8 +362,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1534,
-   ".tsx": 1493,
+   ".ts": 1535,
+   ".tsx": 1494,
    ".sql": 713,
    ".mjs": 146,
    ".py": 73,
@@ -66525,7 +66525,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167350,
+   "lines": 167399,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66859,8 +66859,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 314,
-   "lines": 48830,
+   "files": 315,
+   "lines": 48955,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67945,7 +67945,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 37865,
+   "lines": 37867,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68302,8 +68302,8 @@
   },
   {
    "module": "tests",
-   "files": 769,
-   "lines": 101636,
+   "files": 770,
+   "lines": 101757,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78638,7 +78638,15 @@
    },
    {
     "file": "src/components/expert/chat/useExpertChatTts.ts",
+    "msg": "Narração indisponível"
+   },
+   {
+    "file": "src/components/expert/chat/useExpertChatTts.ts",
     "msg": "Não foi possível reproduzir o áudio"
+   },
+   {
+    "file": "src/components/expert/chat/useExpertChatTts.ts",
+    "msg": "O navegador bloqueou a reprodução"
    },
    {
     "file": "src/components/favorites/ExportFavoritesButton.tsx",
@@ -80219,14 +80227,6 @@
    {
     "file": "src/hooks/tecnicas/useTecnicaMutations.ts",
     "msg": "Erro: ${error.message}"
-   },
-   {
-    "file": "src/hooks/voice/playTtsAudio.ts",
-    "msg": "Empty audio response"
-   },
-   {
-    "file": "src/hooks/voice/playTtsAudio.ts",
-    "msg": "TTS failed: ${ttsResponse.status} - ${errBody}"
    },
    {
     "file": "src/hooks/voice/processTranscript.ts",
@@ -132319,6 +132319,22 @@
    {
     "file": "tests/hooks/useErrorHandler.test.ts",
     "name": "handles non-Error objects gracefully"
+   },
+   {
+    "file": "tests/hooks/useExpertChatTtsFallback.test.tsx",
+    "name": "useExpertChatTts — fallback de voz (ADM-55)"
+   },
+   {
+    "file": "tests/hooks/useExpertChatTtsFallback.test.tsx",
+    "name": "falha de servidor cai para a voz do navegador sem acusar o navegador"
+   },
+   {
+    "file": "tests/hooks/useExpertChatTtsFallback.test.tsx",
+    "name": "autoplay bloqueado pede novo toque em vez de cair para o navegador"
+   },
+   {
+    "file": "tests/hooks/useExpertChatTtsFallback.test.tsx",
+    "name": "sucesso na ElevenLabs não aciona a voz do navegador"
    },
    {
     "file": "tests/hooks/useExpertConversations.test.tsx",
@@ -201367,12 +201383,14 @@
   },
   "src/components/expert/chat/useExpertChatTts.ts": {
    "path": "src/components/expert/chat/useExpertChatTts.ts",
-   "lines": 55,
+   "lines": 104,
    "exports": [
     "function useExpertChatTts"
    ],
    "errors": [
-    "Não foi possível reproduzir o áudio"
+    "Narração indisponível",
+    "Não foi possível reproduzir o áudio",
+    "O navegador bloqueou a reprodução"
    ],
    "doc": "useExpertChatTts — TTS playback logic extracted from useExpertChat",
    "hooks": [
@@ -222219,13 +222237,9 @@
   },
   "src/hooks/voice/playTtsAudio.ts": {
    "path": "src/hooks/voice/playTtsAudio.ts",
-   "lines": 214,
+   "lines": 223,
    "exports": [
     "function playTtsAudio"
-   ],
-   "errors": [
-    "Empty audio response",
-    "TTS failed: ${ttsResponse.status} - ${errBody}"
    ],
    "doc": "playTtsAudio — Fetches TTS audio from the edge function and plays it. Returns a promise that resolves when audio finishes or rejects on error. Includes user auth token for authenticated edge functions.",
    "temporal": [
@@ -222296,6 +222310,16 @@
    "side_effects": [
     "invoke("
    ]
+  },
+  "src/hooks/voice/speechSynthesisFallback.ts": {
+   "path": "src/hooks/voice/speechSynthesisFallback.ts",
+   "lines": 116,
+   "exports": [
+    "interface SpeechSynthesisOptions",
+    "function isSpeechSynthesisSupported",
+    "function speakWithBrowser"
+   ],
+   "doc": "ADM-55: fallback de síntese de voz do próprio navegador (`speechSynthesis`). Antes, qualquer falha da `elevenlabs-tts` (crédito esgotado, chave ausente, 5xx) virava \"o navegador bloqueou a reprodução\" — mensagem errada que mandava o usuário tentar de novo sem chance de sucesso. Agora o texto é lido …"
   },
   "src/hooks/voice/types.ts": {
    "path": "src/hooks/voice/types.ts",
@@ -238079,7 +238103,7 @@
   },
   "supabase/functions/_shared/external-read-only.ts": {
    "path": "supabase/functions/_shared/external-read-only.ts",
-   "lines": 25,
+   "lines": 27,
    "exports": [
     "const CATALOG_ORIGIN",
     "function isReadOnlyCatalogRequest",
@@ -257474,6 +257498,20 @@
     "handles non-Error objects gracefully"
    ]
   },
+  "tests/hooks/useExpertChatTtsFallback.test.tsx": {
+   "path": "tests/hooks/useExpertChatTtsFallback.test.tsx",
+   "lines": 121,
+   "is_test": true,
+   "rule_comments": [
+    "jsdom não tem speechSynthesis: montamos um mínimo controlável."
+   ],
+   "tests": [
+    "useExpertChatTts — fallback de voz (ADM-55)",
+    "falha de servidor cai para a voz do navegador sem acusar o navegador",
+    "autoplay bloqueado pede novo toque em vez de cair para o navegador",
+    "sucesso na ElevenLabs não aciona a voz do navegador"
+   ]
+  },
   "tests/hooks/useExpertConversations.test.tsx": {
    "path": "tests/hooks/useExpertConversations.test.tsx",
    "lines": 42,
@@ -265773,10 +265811,24 @@
   }
  },
  "git": {
-  "sha": "b80dc204a30caac6a6b49c4f05262d7446199407",
+  "sha": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5b1b14b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "src/components/expert/chat/useExpertChatTts.ts",
+     "src/hooks/voice/playTtsAudio.ts",
+     "src/hooks/voice/speechSynthesisFallback.ts",
+     "supabase/functions/_shared/external-read-only.ts",
+     "tests/hooks/useExpertChatTtsFallback.test.tsx"
+    ]
+   },
    {
     "sha": "b80dc20",
     "date": "2026-12-01",
@@ -266122,20 +266174,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
      "src/components/auth/SocialLoginButtons.tsx"
     ]
-   },
-   {
-    "sha": "f6483df",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)",
-    "files": [
-     "src/App.tsx",
-     "src/components/layout/Header.tsx",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/MeuPerfilPage.tsx",
-     "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
-     "tests/pages/meu-perfil-initial-state.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266145,7 +266183,7 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    5
+    6
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -266170,6 +266208,26 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
+   ],
+   [
+    "src/components/expert/chat/useExpertChatTts.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/playTtsAudio.ts",
+    1
+   ],
+   [
+    "src/hooks/voice/speechSynthesisFallback.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/external-read-only.ts",
+    1
+   ],
+   [
+    "tests/hooks/useExpertChatTtsFallback.test.tsx",
+    1
    ],
    [
     "src/hooks/useIntelligenceExport.ts",
@@ -266197,26 +266255,6 @@
    ],
    [
     "docs/qa/01-INVENTARIO.md",
-    1
-   ],
-   [
-    "docs/qa/02-CENARIOS.md",
-    1
-   ],
-   [
-    "docs/qa/03-ACHADOS.md",
-    1
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    1
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
     1
    ]
   ]

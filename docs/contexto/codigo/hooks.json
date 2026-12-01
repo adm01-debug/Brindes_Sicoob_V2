@@ -1086,7 +1086,7 @@
    "hooks_exportados": [
     "useExpertChatTts"
    ],
-   "linhas": 55,
+   "linhas": 104,
    "dominio": "components/expert",
    "tabelas": [],
    "rpcs": [],
@@ -1099,7 +1099,7 @@
    "usado_por_arquivos": [
     "src/components/expert/chat/useExpertChat.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/filters/filter-panel/useFilterPanelState.ts",

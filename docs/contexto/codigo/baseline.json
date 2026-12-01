@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b80dc204a30caac6a6b49c4f05262d7446199407",
+  "commit": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
   "branch": "main",
-  "data_commit": "2026-12-01T21:04:38Z",
+  "data_commit": "2026-12-01T21:21:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5b1b14b",
+    "data": "2026-12-01",
+    "assunto": "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)"
+   },
    {
     "sha": "b80dc20",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "c57df4a",
     "data": "2026-11-29",
     "assunto": "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)"
-   },
-   {
-    "sha": "62b3dc2",
-    "data": "2026-11-29",
-    "assunto": "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)"
    }
   ],
-  "arquivos_mudados_7d": 446,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "src/components/kit-builder",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -230,10 +230,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "RELATORIO_CI.md",
     "mudancas": 9
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "AGENTS.md",
     "mudancas": 8
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 7
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5396,
-  "arquivos_codigo": 3257,
-  "linhas_codigo": 518015,
+  "arquivos_total": 5398,
+  "arquivos_codigo": 3259,
+  "linhas_codigo": 518312,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1003,
+  "testes": 1004,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167350
+   "linhas": 167399
   },
   "src/constants": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 314,
-   "linhas": 48830
+   "arquivos": 315,
+   "linhas": 48955
   },
   "src/integrations": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37865
+   "linhas": 37867
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 169,
-   "linhas": 19234
+   "arquivos": 170,
+   "linhas": 19355
   },
   "tests/integration": {
    "arquivos": 4,

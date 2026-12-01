@@ -3538,7 +3538,8 @@
    "src/lib/external-db/index.ts"
   ],
   "src/components/expert/chat/useExpertChatTts.ts": [
-   "src/hooks/voice/playTtsAudio.ts"
+   "src/hooks/voice/playTtsAudio.ts",
+   "src/hooks/voice/speechSynthesisFallback.ts"
   ],
   "src/components/favorites/CreateListDialog.tsx": [
    "src/components/favorites/FavoritesClientPicker.tsx",
@@ -9248,6 +9249,9 @@
   ],
   "src/hooks/voice/scribeTokenCache.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/voice/speechSynthesisFallback.ts": [
    "src/lib/logger.ts"
   ],
   "src/hooks/voice/useVoiceHistory.ts": [
