@@ -1614,7 +1614,7 @@ comando rodado nesta sessão — ver `02-CENARIOS.md`, Parte A2.
 
 **Ocorrências:** 6 · **pior severidade:** Alta · **IDs:** F-200 a F-205
 
-#### F-200 — Vulnerabilidade crítica de dependência entrou na árvore e vai reprovar o próximo CI
+#### F-200 — Vulnerabilidade crítica na árvore de dependências, que o gate local acusa e o gate do CI não vê
 
 - **Severidade:** Alta · **Confiança:** confirmado · **Status:** EXECUTADO
 - **Camada:** Infra e CI
@@ -1626,11 +1626,24 @@ comando rodado nesta sessão — ver `02-CENARIOS.md`, Parte A2.
 - **Causa raiz:** o advisory é novo e o range do `eslint` não alcança versão corrigida; a política do
   repositório (`scripts/lib/npm-audit-policy.mjs:4,8`) tem `ALLOWLIST` vazia e `ALLOWED_ADVISORIES` sem
   essa entrada, então o gate bloqueia.
-- **Impacto no negócio:** o próximo envio de código para o sistema vai ser recusado pela verificação de
-  segurança, travando a fila de correções — mesmo sendo uma falha que só afeta máquina Windows de
-  desenvolvedor, não o portal em produção.
-- **Verificação adversarial:** medido em execução direta, não por leitura. O CI da `main` ainda mostra
-  `npm audit — CVE Scan` verde porque aquele run é anterior ao advisory.
+- **Impacto no negócio:** a falha em si só afeta máquina Windows de desenvolvedor, não o portal em
+  produção. O que importa é o segundo fato: a verificação de segurança do sistema de entrega **não
+  enxerga** essa vulnerabilidade, então ela não serve de proteção — passa verde com uma vulnerabilidade
+  crítica na árvore.
+- **Correção desta auditoria (01/12, depois do levantamento):** o texto anterior deste achado afirmava
+  que o próximo run do CI reprovaria, e **isso estava errado**. Medido no run
+  [46667899073](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/46667899073): o job
+  `npm audit — CVE Scan` instalou os mesmos 943 pacotes do mesmo `package-lock.json`
+  (`added 943 packages, and audited 946 packages in 10s`) e o gate imprimiu
+  `✅ SECURITY GATE PASSED.` 0,7 s depois de `🛡️ SECURITY GATE: Running npm audit...` (14:31:49 →
+  14:31:50). Na mesma máquina desta sessão, o mesmo comando sobre o mesmo lockfile devolve
+  `{"critical":1,"total":1}`. Os dois checks obrigatórios que chamam esse gate
+  (`.github/workflows/ci.yml:76` e `.github/workflows/security.yml:47`) portanto não barram o pacote.
+- **Causa da divergência: NÃO VERIFICADO.** Duas hipóteses, nenhuma comprovada: o `cache: 'npm'` do
+  `actions/setup-node` restaura um `_cacache` com a resposta de advisories anterior à publicação do
+  GHSA, ou o endpoint de advisories responde diferente para o registry que o lockfile fixa
+  (`europe-west1-npm.pkg.dev`, 57 entradas). Confirmar exige rodar `npm audit --json` dentro do CI com
+  a saída crua publicada como artefato — não foi feito nesta sessão.
 - **Etapas previstas no plano:** 2
 
 #### F-201 — `check-security-definer-acl.mjs` termina com sucesso sem auditar nada
