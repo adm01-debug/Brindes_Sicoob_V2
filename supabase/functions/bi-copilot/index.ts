@@ -2,6 +2,7 @@ import { getCorsHeaders } from "../_shared/cors.ts";
 import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
 import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 /**
  * Edge function `bi-copilot` — responde perguntas do vendedor sobre um cliente
  * com base no contexto BI (score, sazonalidade, afinidade, tendências, benchmarks).
@@ -12,6 +13,11 @@ import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
 
 const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 const MODEL = "google/gemini-2.5-flash";
+
+// O front envia as 6 ultimas mensagens do chat; limites explicitos porque o corpo
+// da requisicao e controlado pelo chamador, nao pelo front.
+const MAX_HISTORY_MESSAGES = 12;
+const MAX_HISTORY_CONTENT = 2000;
 
 interface RequestBody {
   question: string;
@@ -60,6 +66,25 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+    // body.history vem do corpo da requisição: valida papel (bloqueia "system"),
+    // quantidade de mensagens e tamanho de cada conteúdo antes de montar o prompt.
+    const history = body.history ?? [];
+    if (
+      !Array.isArray(history) ||
+      history.length > MAX_HISTORY_MESSAGES ||
+      history.some(
+        (m) =>
+          !m ||
+          (m.role !== "user" && m.role !== "assistant") ||
+          typeof m.content !== "string" ||
+          m.content.length > MAX_HISTORY_CONTENT,
+      )
+    ) {
+      return new Response(JSON.stringify({ error: "Histórico inválido." }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     const systemPrompt = `Você é um copiloto de Business Intelligence comercial para vendedores B2B de brindes corporativos.
 Você analisa dados reais de UM cliente específico e responde perguntas estratégicas com clareza, brevidade e ação.
@@ -74,12 +99,15 @@ REGRAS:
 - Não use jargão; fale como vendedor sênior orientando colega.
 
 CONTEXTO DO CLIENTE:
-${JSON.stringify(body.context, null, 2)}`;
+${escapePromptDataBlock(JSON.stringify(body.context ?? {}, null, 2))}`;
 
     const messages = [
       { role: "system" as const, content: systemPrompt },
-      ...(body.history ?? []).map((m) => ({ role: m.role, content: m.content })),
-      { role: "user" as const, content: body.question },
+      ...history.map((m) => ({
+        role: m.role,
+        content: escapePromptDataBlock(m.content, MAX_HISTORY_CONTENT),
+      })),
+      { role: "user" as const, content: escapePromptDataBlock(body.question, 500) },
     ];
 
     let aiResponse: Response;

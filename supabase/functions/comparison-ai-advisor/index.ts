@@ -7,6 +7,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 import { rateLimiters, applyRateLimit } from "../_shared/rate-limiter.ts";
 import { callAiWithTracking, QuotaExceededError } from "../_shared/ai-usage.ts";
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 
 const ProductSchema = z.object({
   id: z.union([z.string(), z.number()]).transform(String),
@@ -15,9 +16,9 @@ const ProductSchema = z.object({
   stock: z.number().nonnegative().optional().default(0),
   minQuantity: z.number().nonnegative().optional().default(1),
   colorsCount: z.number().nonnegative().optional().default(0),
-  stockStatus: z.string().optional().default("in-stock"),
+  stockStatus: z.string().max(40).optional().default("in-stock"),
   category: z.string().optional().nullable(),
-  supplier: z.string().optional().nullable(),
+  supplier: z.string().max(200).optional().nullable(),
 });
 
 const BodySchema = z.object({
@@ -87,12 +88,14 @@ serve(async (req) => {
       });
     }
 
+    // Dados externos: products[] vem do corpo da requisicao (origem = catalogo externo
+    // Promobrind), portanto name/stockStatus/supplier sao escapados antes de entrar no prompt.
     const products = parsed.data.products;
     const userPrompt = `Você é um especialista em brindes corporativos B2B.
 Analise estes produtos e devolva insights práticos para um vendedor decidir qual recomendar ao cliente.
 
 Produtos:
-${products.map((p, i) => `${i + 1}. ${p.name} — R$ ${p.price.toFixed(2)} — estoque: ${p.stock} — qtd mín: ${p.minQuantity} — cores: ${p.colorsCount} — status: ${p.stockStatus} — fornecedor: ${p.supplier ?? "—"}`).join("\n")}
+${products.map((p, i) => `${i + 1}. ${escapePromptDataBlock(p.name, 300)} — R$ ${p.price.toFixed(2)} — estoque: ${p.stock} — qtd mín: ${p.minQuantity} — cores: ${p.colorsCount} — status: ${escapePromptDataBlock(p.stockStatus, 40)} — fornecedor: ${p.supplier ? escapePromptDataBlock(p.supplier, 200) : "—"}`).join("\n")}
 
 Considere preço, estoque, quantidade mínima, variedade de cores e disponibilidade. Use SOMENTE os nomes exatos passados acima ao indicar produtos.`;
 

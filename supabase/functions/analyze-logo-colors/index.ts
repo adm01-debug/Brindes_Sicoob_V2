@@ -42,6 +42,11 @@ Deno.serve(async (req) => {
     }
     const { imageBase64 } = parsed.data;
 
+    // Teto de bytes para imagem buscada em host externo: o max(10_000_000) do schema
+    // so limita a string recebida na requisicao, nao o conteudo que a URL devolve.
+    // 7,5 MB brutos viram ~10 MB em base64, o mesmo teto do campo imageBase64.
+    const MAX_REMOTE_IMAGE_BYTES = 7_500_000;
+
     // Handle HTTP URLs: fetch the image and convert to base64
     let imageContent = imageBase64;
     if (imageBase64.startsWith("http://") || imageBase64.startsWith("https://")) {
@@ -59,8 +64,31 @@ Deno.serve(async (req) => {
           });
         }
         
-        const arrayBuffer = await imgResponse.arrayBuffer();
-        const uint8Array = new Uint8Array(arrayBuffer);
+        // Le o corpo em pedacos para rejeitar antes de materializar a imagem inteira:
+        // host externo pode omitir content-length e inflar o payload mandado ao modelo.
+        const reader = imgResponse.body?.getReader();
+        if (!reader) throw new Error("Empty image body");
+        const chunks: Uint8Array[] = [];
+        let totalBytes = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          totalBytes += value.byteLength;
+          if (totalBytes > MAX_REMOTE_IMAGE_BYTES) {
+            await reader.cancel();
+            return new Response(JSON.stringify({ error: "Image too large" }), {
+              status: 400,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
+          }
+          chunks.push(value);
+        }
+        const uint8Array = new Uint8Array(totalBytes);
+        let chunkOffset = 0;
+        for (const chunk of chunks) {
+          uint8Array.set(chunk, chunkOffset);
+          chunkOffset += chunk.byteLength;
+        }
         let binary = "";
         for (let i = 0; i < uint8Array.length; i++) {
           binary += String.fromCharCode(uint8Array[i]);
