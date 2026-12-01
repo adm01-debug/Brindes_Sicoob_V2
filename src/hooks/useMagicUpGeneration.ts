@@ -1,6 +1,7 @@
 /**
  * Generation + download/share/favorite handlers extracted from useMagicUpState
  */
+import { aiErrorMessage, describeAiError } from '@/lib/ai-error-copy';
 import { useState, useCallback } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -201,8 +202,8 @@ async function generateVariation(
     headers: log.headers(),
     body: generationRequestBody(deps, batch, inputs),
   });
-  if (error) throw error;
-  if (!data?.imageUrl) throw new Error(data?.error || "Nenhuma imagem retornada");
+  if (error) throw traduzErroDeIa(error, data?.error);
+  if (!data?.imageUrl) throw new Error(aiErrorMessage(data?.error, "Nenhuma imagem retornada"));
   const diagnosis = await analyzeQuality(data.imageUrl, inputs.brief, inputs.controls);
   const id = await saveGeneration(deps, batch, inputs, data, diagnosis);
   log.info('generate_ok', { qualityScore: diagnosis.total, hasGenId: !!id });
@@ -256,7 +257,7 @@ export function useMagicUpGeneration(deps: GenerationDeps) {
       toast.success("🎉 Imagem publicitária gerada com sucesso!");
     } catch (err: unknown) {
       createClientLogger('magicUp.generate').error('generate_failed', { err });
-      toast.error(err instanceof Error ? err.message : "Erro ao gerar imagem");
+      toast.error(aiErrorMessage(err, "Erro ao gerar imagem"));
     } finally {
       setGenerating(false);
     }
@@ -390,4 +391,10 @@ export function useMagicUpGeneration(deps: GenerationDeps) {
     handleToggleFavorite, handleToggleHistoryFavorite,
     handleDeleteHistory, handleSelectHistory,
   };
+}
+
+/** 402/429 chegam do supabase-js como "non-2xx"; traduz antes de propagar. */
+function traduzErroDeIa(error: unknown, corpo: string | undefined): unknown {
+  const copy = describeAiError(error) ?? describeAiError(corpo);
+  return copy ? new Error(`${copy.title}: ${copy.description}`) : error;
 }

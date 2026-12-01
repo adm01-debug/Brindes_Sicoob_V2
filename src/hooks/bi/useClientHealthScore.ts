@@ -31,6 +31,8 @@ export interface ClientHealthScoreResult {
   error: unknown;
   refetch: () => Promise<unknown>;
   unavailableReason: "source-error" | "insufficient-data" | null;
+  /** Score calculado sobre o histórico de demonstração, não sobre o do cliente (ADM-34). */
+  isMock: boolean;
   score: number; // 0-100
   tier: HealthTier;
   breakdown: HealthScoreBreakdown;
@@ -141,6 +143,7 @@ function unavailableHealthResult(
     error: sourceError,
     refetch: healthRefetch(...sources),
     unavailableReason: isLoading ? null : isError ? "source-error" : "insufficient-data",
+    isMock: sources[0].isMock,
     score: 0,
     tier: "unknown",
     breakdown: {
@@ -342,6 +345,7 @@ export function buildHealthResult(
     error: null,
     refetch: healthRefetch(...sources),
     unavailableReason: null,
+    isMock: bi.isMock,
     score,
     tier: tierFromScore(score),
     breakdown: {
