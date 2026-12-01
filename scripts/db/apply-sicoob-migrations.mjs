@@ -308,6 +308,14 @@ const TARGETS = [
     file: "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
+  {
+    file: "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
+    sha256: "23db7107e966a8e3143e336ee3e2ecff86bd3b078eebb614cb6852c75310922d",
+  },
+  {
+    file: "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
+    sha256: "5f7b73627f162fe132cee95b365b5d455620b74bed9267bdda183ced8174a4fd",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
