@@ -30,7 +30,7 @@ export type ResultadoEnvio =
 
 const encoder = new TextEncoder();
 
-export function base64UrlParaBytes(valor: string): Uint8Array {
+export function base64UrlParaBytes(valor: string): Uint8Array<ArrayBuffer> {
   const normalizado = valor.replace(/-/g, '+').replace(/_/g, '/');
   const comPadding = normalizado + '='.repeat((4 - (normalizado.length % 4)) % 4);
   const binario = atob(comPadding);
@@ -46,13 +46,13 @@ export function bytesParaBase64Url(bytes: Uint8Array): string {
 }
 
 /** WebCrypto exige `ArrayBuffer` (não `ArrayBufferLike`); copia para garantir o tipo. */
-function copiarBuffer(bytes: Uint8Array): Uint8Array {
+function copiarBuffer(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
   const saida = new Uint8Array(new ArrayBuffer(bytes.length));
   saida.set(bytes);
   return saida;
 }
 
-function concatenar(...partes: Uint8Array[]): Uint8Array {
+function concatenar(...partes: Uint8Array[]): Uint8Array<ArrayBuffer> {
   const total = partes.reduce((soma, p) => soma + p.length, 0);
   const saida = new Uint8Array(new ArrayBuffer(total));
   let offset = 0;
@@ -124,7 +124,7 @@ export async function cifrarCarga(
   carga: CargaPush,
   inscricao: InscricaoPush,
   saltFixo?: Uint8Array,
-): Promise<Uint8Array> {
+): Promise<Uint8Array<ArrayBuffer>> {
   const textoPlano = encoder.encode(cargaQueCabe(carga));
 
   const chaveServidor = await crypto.subtle.generateKey(
@@ -251,7 +251,7 @@ export async function enviarPush(
   fetchImpl: typeof fetch = fetch,
 ): Promise<ResultadoEnvio> {
   let cabecalho: string;
-  let corpo: Uint8Array;
+  let corpo: Uint8Array<ArrayBuffer>;
   try {
     cabecalho = await montarCabecalhoVapid({
       endpoint: inscricao.endpoint,
