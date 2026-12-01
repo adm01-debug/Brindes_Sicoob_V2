@@ -25,6 +25,9 @@ import { ProductDetailSkeleton } from "@/components/products/ProductDetailSkelet
 import { EmptyState } from "@/components/ui/EmptyState";
 import { IntelligenceBadges } from "@/components/common/IntelligenceBadges";
 import { useProductIntelligenceBadges } from "@/hooks/useProductIntelligenceBadges";
+import { useProductPriceHistory } from "@/hooks/useProductPriceHistory";
+import { ProductSectionNav } from "@/components/products/ProductSectionNav";
+import { PriceHistoryChart } from "@/components/products/PriceHistoryChart";
 import { FloatingCompareBar } from "@/components/compare/FloatingCompareBar";
 import { MobileProductActions } from "@/components/mobile/MobileProductActions";
 import { useRecentlyViewedStore } from "@/stores/useRecentlyViewedStore";
@@ -308,6 +311,8 @@ function LoadedProductDetail({
   supplierCompareOpen, setSupplierCompareOpen, futureStockOpen, setFutureStockOpen,
   packagingModalOpen, setPackagingModalOpen, favPickerOpen, setFavPickerOpen, onFavoriteVariant,
 }: LoadedProductDetailProps) {
+  const priceHistory = useProductPriceHistory(product.id);
+
   return (
     <>
       <ProductMetadata product={product} />
@@ -328,6 +333,14 @@ function LoadedProductDetail({
           onRetry={onRetryIntelligence}
         />
 
+        <ProductSectionNav
+          tabs={[
+            { id: "sec-historico", label: "Histórico & Tendências" },
+            { id: "sec-preco", label: "Histórico de Preço" },
+            { id: "sec-similares", label: "Similares" },
+          ]}
+        />
+
         <ProductDetailHero
           product={product} id={id || ''} selectedVariation={selectedVariation}
           setSelectedVariation={setSelectedVariation} isFavorite={isFavorite}
@@ -337,15 +350,24 @@ function LoadedProductDetail({
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
 
-        <div className="pt-6 xl:pt-8 border-t border-border/60">
+        <div id="sec-similares" className="pt-6 xl:pt-8 border-t border-border/60">
           <SimilarProducts currentProduct={product} />
         </div>
 
         <ProductRecommendations productId={product.id} candidates={aiCandidates} navigate={navigate} />
 
-        <div className="grid md:grid-cols-2 gap-4 xl:gap-6 pt-6 xl:pt-8 border-t border-border/60">
+        <div id="sec-historico" className="grid md:grid-cols-2 gap-4 xl:gap-6 pt-6 xl:pt-8 border-t border-border/60">
           <StockHistoryChart productId={product.id} productName={product.name} />
           <SalesHistoryChart productId={product.id} productSku={product.sku} productName={product.name} />
+        </div>
+
+        <div id="sec-preco" className="pt-6 xl:pt-8">
+          <PriceHistoryChart
+            data={priceHistory.data ?? []}
+            isLoading={priceHistory.isPending}
+            isError={priceHistory.isError}
+            onRetry={() => { void priceHistory.refetch(); }}
+          />
         </div>
 
         <ProductDialogs product={product} supplierCompareOpen={supplierCompareOpen} setSupplierCompareOpen={setSupplierCompareOpen}
