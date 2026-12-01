@@ -11,6 +11,22 @@ Atualizado em: 2026-10-30
 Cada seção abaixo descreve um workflow que falha por motivo externo ao código do repositório.
 O erro exato foi extraído do run mais recente disponível em main.
 
+> **Rechecagem de 2026-12-01 — prevalece sobre tudo abaixo.** Medido no GitHub e no Supabase
+> oficial na mesma data:
+>
+> | item | estado em 01/12/2026 |
+> |---|---|
+> | `npm audit — CVE Scan` | **verde**. Estava vermelho por `minimatch (high)` (GHSA-cf2h-pxjq-68xw): o override do repositório fixava `^11.0.5`, dentro da faixa vulnerável. Corrigido na #568 (`minimatch ^11.0.10` + override novo `ws ^8.23.1`, GHSA-37g9-w4hg-h9qr). |
+> | `Segurança, contratos e build` | **verde**. Falhava pela mesma causa de dependência (é o passo `check:npm-audit` dentro do job), não por contrato nem por build. |
+> | `compliance-audit` | **vermelho**, causa única e conhecida: `get_industry_top_products(text[],integer,integer)` com EXECUTE para `anon` e `PUBLIC` — resíduo do `DROP`+`CREATE` de `20261130120000`. Fica verde quando a PR dessa ACL mergear **e** a migration for aplicada. |
+> | `Supabase Preview` | **vermelho e não é regressão nova**: `ERROR: column "entity_type" does not exist (42703)` no índice `idx_saved_filters_entity_type`. Há **71 tabelas criadas em mais de uma migration** com definições diferentes (ledger: 187 versões × 590 arquivos), então replay do histórico é estruturalmente impossível. Detalhe e decisão em `docs/pendencias/DB-01` e `PLC-24`. |
+> | `CodeQL` / `Analyze (javascript-typescript)` | os três passos do `codeql-action` precisam do **mesmo SHA**; subir um só dá `JOB_STATUS_CONFIGURATION_ERROR`. Tratado subindo init+autobuild+analyze juntos para 4.39.5. |
+> | `pg_cron` | **21 jobs, 48 h de histórico, zero falhas** (`cron.job_run_details`). Nenhum worker quebrado. |
+> | RLS | **243 tabelas em `public`, 0 sem RLS, 0 com RLS e sem policy**, 0 views sem `security_invoker`, 0 extensões em `public`. |
+> | SECURITY DEFINER | 4 funções de notificação sem `search_path` fixo (`get_unread_count`, `is_dnd_active(uuid)`, `mark_all_notifications_read`, `mark_notification_read`) — único passivo de hardening além da ACL acima. |
+> | E2E autenticado | continua sem rodar: o check obrigatório `e2e` executa só specs públicos (`e2e.yml:34-36`); o job autenticado é `workflow_dispatch` e depende de secrets/variável que o dono precisa configurar (`e2e.yml:82-112`). |
+> | Ledger de migrations | aplicado até `20261201126000` em 01/12/2026 (run 46746356567 de `apply-sicoob-migrations.yml`). |
+
 > **Rechecagem atual (2026-10-30):** as seções antigas deste arquivo registram o
 > histórico de 22/10. Abaixo está o inventário mais recente confirmado no GitHub
 > MCP; ele prevalece quando houver conflito com o histórico.
