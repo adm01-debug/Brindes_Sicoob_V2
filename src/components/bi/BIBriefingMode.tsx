@@ -33,6 +33,7 @@ import {
 import { cn } from "@/lib/utils";
 import { getAvailableHealthScore, useClientHealthScore } from "@/hooks/bi/useClientHealthScore";
 import { getAvailableClientHistory, useClientBI } from "@/hooks/bi/useClientBI";
+import { BIDataSourceBadge } from "./BIDataSourceBadge";
 import { useClientAffinity } from "@/hooks/bi/useClientAffinity";
 import { useIndustryTrends } from "@/hooks/bi/useIndustryTrends";
 import { useClientCategoryAffinity } from "@/hooks/bi/useClientCategoryAffinity";
@@ -267,10 +268,14 @@ export function BIBriefingMode({ open, onOpenChange, clientId, clientName, ramoA
                 </span>
               </div>
               <div className="flex-1 min-w-0">
-                <Badge variant="outline" className={cn("border-0 mb-2", tierStyles.bg, tierStyles.color)}>
-                  <TierIcon className="h-3 w-3 mr-1" />
-                  {tierStyles.label}
-                </Badge>
+                <div className="flex items-center gap-2 flex-wrap mb-2">
+                  <Badge variant="outline" className={cn("border-0", tierStyles.bg, tierStyles.color)}>
+                    <TierIcon className="h-3 w-3 mr-1" />
+                    {tierStyles.label}
+                  </Badge>
+                  {/* ADM-34: o briefing é lido antes da visita; a origem do número vai junto. */}
+                  <BIDataSourceBadge isMock={bi.isMock} isUnavailable={bi.isUnavailable} hasData={bi.hasData} somenteQuandoRelevante />
+                </div>
                 <p className="text-xs leading-relaxed text-foreground/90">{health.crossZoneInsight}</p>
               </div>
             </div>
