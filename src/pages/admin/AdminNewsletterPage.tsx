@@ -12,6 +12,8 @@ import { ImportExportManager } from "@/components/admin/common/ImportExportManag
 import { logAdminAction } from "@/utils/adminAudit";
 import type { Tables, TablesInsert } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { useSystemFeature } from '@/contexts/SystemFeaturesContext';
+import { FeatureDisabledPage } from '@/components/common/FeatureDisabledPage';
 
 type NewsletterSubscriber = Tables<"newsletter_subscribers">;
 type NewsletterImportRow = Record<string, unknown>;
@@ -25,6 +27,8 @@ const readText = (row: NewsletterImportRow, ...keys: string[]): string | undefin
 };
 
 export default function AdminNewsletterPage() {
+  // ADM-19: "Módulo de captura de newsletter" desligado = área fechada.
+  const newsletterLigado = useSystemFeature('feature_marketing_newsletter');
   const [subscribers, setSubscribers] = useState<NewsletterSubscriber[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -171,6 +175,8 @@ export default function AdminNewsletterPage() {
       )
     }
   ];
+
+  if (!newsletterLigado) return <FeatureDisabledPage module="Newsletter" />;
 
   return (
     <>

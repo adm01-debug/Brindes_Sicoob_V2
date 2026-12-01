@@ -185,3 +185,11 @@ export function useSellerCartContext() {
   }
   return context;
 }
+
+/**
+ * ADM-19: variante que tolera a ausencia do Provider — usada por componentes
+ * que continuam montados quando a flag `feature_cart_system` esta desligada.
+ */
+export function useOptionalSellerCartContext() {
+  return useContext(SellerCartContext);
+}
