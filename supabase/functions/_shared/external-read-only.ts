@@ -13,8 +13,10 @@ export function isReadOnlyCatalogRequest(body: Record<string, unknown>): boolean
 
 /** A origem e o método são conferidos antes de encaminhar qualquer credencial. */
 export function createReadOnlyCatalogFetch(transport: typeof fetch = fetch): typeof fetch {
-  return (input, init) => {
+  return (input: RequestInfo | URL, init?: RequestInit) => {
     const url = new URL(input instanceof Request ? input.url : String(input));
+    // `init.method` pode vir tipado como RequestInit["method"] | undefined; o fallback
+    // cobre o init genérico do tipo global (supabase-js) que o Deno não estreita.
     const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
     if (url.origin !== CATALOG_ORIGIN || !url.pathname.startsWith("/rest/v1/") || !["GET", "HEAD"].includes(method)) {
       throw new Error("CATALOG_READ_ONLY: acesso externo fora do contrato de consulta");
