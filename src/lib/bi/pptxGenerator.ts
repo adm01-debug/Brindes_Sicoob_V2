@@ -41,6 +41,19 @@ const C = {
 
 type Slide = ReturnType<PptxGenJS['addSlide']>;
 
+/**
+ * ADM-34: o dossiê sai do portal e vai para reunião comercial. Se o histórico é
+ * o de demonstração, o arquivo precisa dizer isso na capa — o slide de
+ * categorias já marcava só a própria seção.
+ */
+function addDemoWatermark(slide: Slide, isMock: boolean): void {
+  if (!isMock) return;
+  slide.addText("DADOS DE DEMONSTRAÇÃO — NÃO USAR COM CLIENTE", {
+    x: 0.8, y: 6.7, w: 11.5, h: 0.4,
+    fontSize: 12, fontFace: "Calibri", color: C.warn, bold: true, charSpacing: 1,
+  });
+}
+
 function addBusinessSector(slide: Slide, sector: string | null): void {
   if (!sector) return;
   slide.addText(sector, {
@@ -137,6 +150,8 @@ export async function generateBIPptx({
     fontSize: 40, fontFace: "Calibri", color: "FFFFFF", bold: true,
   });
   addBusinessSector(s1, ramoAtividade);
+
+  addDemoWatermark(s1, bi.isMock);
 
   // Score circular grande
   s1.addShape("ellipse", {
