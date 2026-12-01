@@ -80756,6 +80756,18 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.admin_audit_log_y2027_m03.Admins can insert audit logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.admin_audit_log_y2027_m03.Admins can view audit logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Admins can delete component media",
         "severity": "BAIXA"
       },
@@ -82546,25 +82558,23 @@
         "name": "Admins can insert audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2027_m03",
         "using": null,
-        "with_check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)"
+        "with_check": "has_role(auth.uid(), 'admin'::app_role)"
       },
       {
         "cmd": "SELECT",
         "name": "Admins can view audit logs",
         "permissive": "PERMISSIVE",
         "roles": [
-          "authenticated",
-          "service_role"
+          "public"
         ],
         "schema": "public",
         "table": "admin_audit_log_y2027_m03",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
       {

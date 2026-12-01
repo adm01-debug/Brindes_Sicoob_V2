@@ -45,8 +45,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.admin_audit_log_y2027_m01 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.admin_audit_log_y2027_m02 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
 | public.admin_audit_log_y2027_m02 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| public.admin_audit_log_y2027_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | authenticated, service_role |  | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
-| public.admin_audit_log_y2027_m03 | Admins can view audit logs | SELECT | PERMISSIVE | authenticated, service_role | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
+| public.admin_audit_log_y2027_m03 | Admins can insert audit logs | INSERT | PERMISSIVE | public |  | `has_role(auth.uid(), 'admin'::app_role)` |
+| public.admin_audit_log_y2027_m03 | Admins can view audit logs | SELECT | PERMISSIVE | public | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | public.admin_config_audit | sicoob_merged_a388eff262f75596_select | SELECT | PERMISSIVE | authenticated, service_role | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (EXISTS ( SELECT 1    FROM profiles   WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = ANY (ARRAY['admin'::text, 'manager'::text])))))))` |  |
 | public.admin_settings | Admins can insert admin_settings | INSERT | PERMISSIVE | authenticated |  | `is_admin(( SELECT auth.uid() AS uid))` |
 | public.admin_settings | Admins can update admin_settings | UPDATE | PERMISSIVE | authenticated | `is_admin(( SELECT auth.uid() AS uid))` | `is_admin(( SELECT auth.uid() AS uid))` |

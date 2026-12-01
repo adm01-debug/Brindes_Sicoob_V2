@@ -68,9 +68,9 @@
 |---|---|
 | comando | INSERT |
 | tipo | PERMISSIVE |
-| roles | authenticated, service_role |
+| roles | public |
 | USING |  |
-| WITH CHECK | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| WITH CHECK | `has_role(auth.uid(), 'admin'::app_role)` |
 
 ### `Admins can view audit logs`
 
@@ -78,8 +78,8 @@
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | authenticated, service_role |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
+| roles | public |
+| USING | `has_role(auth.uid(), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 

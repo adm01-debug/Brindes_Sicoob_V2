@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 03:28 UTC
+
+- **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.admin_audit_log_y2027_m03.Admins can insert audit logs`, `policy_auth_fn_not_wrapped:public.admin_audit_log_y2027_m03.Admins can view audit logs`
+- **policies (RLS)** alterado (2): `public.admin_audit_log_y2027_m03.Admins can insert audit logs`, `public.admin_audit_log_y2027_m03.Admins can view audit logs`
+
 ## 2026-11-29 15:15 UTC
 
 - **realtime** adicionado (4): `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
