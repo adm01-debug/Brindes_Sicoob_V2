@@ -189,3 +189,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129120000 | [push_real_para_notificacoes_de_negocio](migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql) | 1 |
 | 20261130120000 | [adm40_industry_trend_window](migrations/20261130120000_adm40_industry_trend_window.sql) | 1 |
 | 20261130140000 | [fe013_avatar_proprio](migrations/20261130140000_fe013_avatar_proprio.sql) | 1 |
+| 20261201125000 | [remover_credenciais_do_realtime](migrations/20261201125000_remover_credenciais_do_realtime.sql) | 1 |
+| 20261201126000 | [revogar_leitura_do_valor_do_segredo](migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql) | 1 |

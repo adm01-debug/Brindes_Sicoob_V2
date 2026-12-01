@@ -83,7 +83,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.hardening_health_snapshots](tables/public/hardening_health_snapshots.md) | table | sim | 1 | 7 | não |  |
 | [public.inbound_webhook_endpoints](tables/public/inbound_webhook_endpoints.md) | table | sim | 1 | 14 | não |  |
 | [public.inbound_webhook_events](tables/public/inbound_webhook_events.md) | table | sim | 2 | 9 | não |  |
-| [public.integration_credentials](tables/public/integration_credentials.md) | table | sim | 4 | 9 | sim |  |
+| [public.integration_credentials](tables/public/integration_credentials.md) | table | sim | 4 | 9 | não |  |
 | [public.ip_access_control](tables/public/ip_access_control.md) | table | sim | 2 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 1 | 7 | não |  |
 | [public.kit_collaborators](tables/public/kit_collaborators.md) | table | sim | 4 | 8 | não |  |

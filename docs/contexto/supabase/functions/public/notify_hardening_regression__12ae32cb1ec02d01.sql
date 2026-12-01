@@ -19,7 +19,6 @@ DECLARE
     'custom_kits',
     'device_login_notifications',
     'discount_approval_requests',
-    'integration_credentials',
     'kit_comments',
     'login_attempts',
     'notifications',

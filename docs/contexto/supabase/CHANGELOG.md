@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 21:21 UTC
+
+- **functions** alterado (1): `public.notify_hardening_regression()`
+- **migrations** adicionado (2): `20261201125000_remover_credenciais_do_realtime`, `20261201126000_revogar_leitura_do_valor_do_segredo`
+- **realtime** removido (1): `supabase_realtime:public.integration_credentials`
+- **tabelas** alterado (1): `public.integration_credentials`
+
 ## 2026-12-01 19:20 UTC
 
 - **functions** alterado (1): `public.notify_hardening_regression()`

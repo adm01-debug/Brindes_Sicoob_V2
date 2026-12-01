@@ -60902,7 +60902,7 @@
           "search_path=pg_catalog, public"
         ],
         "definition": null,
-        "definition_sha": "ef4086ccf7298259",
+        "definition_sha": "e2af7c98b4b8f02b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -82168,6 +82168,18 @@
         "statements": 1,
         "statements_sha": "00acf152879f3bc6",
         "version": "20261130140000"
+      },
+      {
+        "name": "remover_credenciais_do_realtime",
+        "statements": 1,
+        "statements_sha": "448c541e834d1ddc",
+        "version": "20261201125000"
+      },
+      {
+        "name": "revogar_leitura_do_valor_do_segredo",
+        "statements": 1,
+        "statements_sha": "8b947896d2772eae",
+        "version": "20261201126000"
       }
     ],
     "policies": [
@@ -90629,11 +90641,6 @@
         {
           "publication": "supabase_realtime",
           "schema": "public",
-          "table": "integration_credentials"
-        },
-        {
-          "publication": "supabase_realtime",
-          "schema": "public",
           "table": "kit_comments"
         },
         {
@@ -92315,7 +92322,7 @@
         "parent": null,
         "partition_bound": null,
         "partition_key": null,
-        "replica_identity": "full",
+        "replica_identity": "default",
         "rls_enabled": true,
         "rls_forced": false,
         "schema": "public"

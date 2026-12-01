@@ -7,8 +7,8 @@
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
 | policies | 4 |
-| realtime (publication) | sim |
-| replica identity | full |
+| realtime (publication) | não |
+| replica identity | default |
 | vem de extensão | não |
 
 
