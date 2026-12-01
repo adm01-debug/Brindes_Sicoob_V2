@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `054ad4cd58` · branch `main` · 2026-12-01 23:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10304ec26c` · branch `main` · 2026-12-01 23:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4917,7 +4917,7 @@ _nenhum item encontrado_
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
 | `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| … +204 linhas — lista completa em `context.json` | | |
+| … +206 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6555,4 +6555,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +389 linhas — lista completa em `context.json` | |
+| … +391 linhas — lista completa em `context.json` | |

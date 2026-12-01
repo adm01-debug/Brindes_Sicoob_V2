@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "054ad4cd58084b31033a135d6e90efa9b059af17",
+  "sha": "10304ec26cdfc1a8b72d5152a664542a827868bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 23:31 UTC",
-  "files_total": 5417,
-  "code_files": 3970,
-  "code_lines": 587388
+  "generated_at": "2026-12-01 23:43 UTC",
+  "files_total": 5419,
+  "code_files": 3972,
+  "code_lines": 587665
  },
  "version": "1.3.2",
- "facts_hash": "f51bb2f9a163b293",
+ "facts_hash": "ad07bc4e430dc203",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,8 +364,8 @@
   "languages": {
    ".ts": 1543,
    ".tsx": 1501,
-   ".sql": 714,
-   ".mjs": 146,
+   ".sql": 715,
+   ".mjs": 147,
    ".py": 73,
    ".cjs": 7,
    ".js": 6
@@ -49041,6 +49041,7 @@
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
+   "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -56093,6 +56094,38 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
    }
   ],
   "raises": [
@@ -66380,7 +66413,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42204,
+   "lines": 42208,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68290,8 +68323,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 649,
-   "lines": 59413,
+   "files": 650,
+   "lines": 59493,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68395,8 +68428,8 @@
   },
   {
    "module": "tests",
-   "files": 777,
-   "lines": 102299,
+   "files": 778,
+   "lines": 102492,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -72916,6 +72949,7 @@
    ],
    "SICOOB_TEST_DATABASE_URL": [
     "tests/scenarios/contract-guard-postgres.scenario.mjs",
+    "tests/scenarios/industry-top-products-acl.scenario.mjs",
     "tests/scenarios/notification-guard-postgres.scenario.mjs",
     "tests/scenarios/notification-helpers-acl.scenario.mjs",
     "tests/scenarios/push-subscriptions-initplan.scenario.mjs"
@@ -85302,6 +85336,14 @@
    {
     "file": "tests/scenarios/email-transacional-legado.mjs",
     "text": "é checada depois dela. O que não pode acontecer é o e-mail sair."
+   },
+   {
+    "file": "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    "text": "execução usa um banco próprio quando pode criar banco; sem essa permissão cai para"
+   },
+   {
+    "file": "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    "text": "(PUBLIC não é papel, não pode ir em has_function_privilege)."
    },
    {
     "file": "tests/scenarios/notification-helpers-acl.scenario.mjs",
@@ -98885,6 +98927,16 @@
     "file": "tests/scenarios/edge-runtime-contract.scenario.mjs",
     "name": "MANIFEST",
     "value": "'supabase/functions/_shared/edge-authz-manifest.ts'"
+   },
+   {
+    "file": "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    "name": "VERSION",
+    "value": "\"20261201210000\""
+   },
+   {
+    "file": "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    "name": "ASSINATURA",
+    "value": "\"public.get_industry_top_products(text[], integer, integer)\""
    },
    {
     "file": "tests/scenarios/notification-helpers-acl.scenario.mjs",
@@ -174377,6 +174429,7 @@
    "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
+   "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -174388,6 +174441,7 @@
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tests/scenarios/contract-guard-postgres.scenario.mjs",
    "tests/scenarios/core-rls-audit.scenario.mjs",
+   "tests/scenarios/industry-top-products-acl.scenario.mjs",
    "tests/scenarios/notificacoes-aprovacao.mjs",
    "tests/scenarios/notification-guard-postgres.scenario.mjs",
    "tests/scenarios/notification-helpers-acl.scenario.mjs",
@@ -181578,6 +181632,38 @@
     "objkind": "table",
     "roles": "anon",
     "src": "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_industry_top_products",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
    }
   ],
   "guards": [
@@ -189717,7 +189803,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1901,
+   "lines": 1905,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -251245,6 +251331,11 @@
    "lines": 128,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql": {
+   "path": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+   "lines": 80,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -264052,6 +264143,29 @@
     "has_role"
    ]
   },
+  "tests/scenarios/industry-top-products-acl.scenario.mjs": {
+   "path": "tests/scenarios/industry-top-products-acl.scenario.mjs",
+   "lines": 193,
+   "env": [
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "VERSION",
+     "value": "\"20261201210000\""
+    },
+    {
+     "name": "ASSINATURA",
+     "value": "\"public.get_industry_top_products(text[], integer, integer)\""
+    }
+   ],
+   "rule_comments": [
+    "execução usa um banco próprio quando pode criar banco; sem essa permissão cai para",
+    "(PUBLIC não é papel, não pode ir em has_function_privilege)."
+   ],
+   "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável os casos são pulados, para não exigir servidor de banco no runner padrão. Cobre a migration 20261201210000_revogar_public_do_get_industry_top_products.sql. O cenário reproduz a causa real: 2026 …",
+   "uses_service_role": true
+  },
   "tests/scenarios/manager-approval-delegation-route.scenario.mjs": {
    "path": "tests/scenarios/manager-approval-delegation-route.scenario.mjs",
    "lines": 16
@@ -266989,10 +267103,21 @@
   }
  },
  "git": {
-  "sha": "054ad4cd58084b31033a135d6e90efa9b059af17",
+  "sha": "10304ec26cdfc1a8b72d5152a664542a827868bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "10304ec",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+     "tests/scenarios/industry-top-products-acl.scenario.mjs"
+    ]
+   },
    {
     "sha": "054ad4c",
     "date": "2026-12-01",
@@ -267360,16 +267485,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md"
     ]
-   },
-   {
-    "sha": "9eb89f3",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)",
-    "files": [
-     ".github/workflows/despublicar-funcoes-inertes.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -267379,7 +267494,7 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    5
    ],
    [
     "package-lock.json",
@@ -267410,16 +267525,20 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    2
-   ],
-   [
     "src/components/expert/chat/ChatInputBar.tsx",
     2
    ],
    [
     "AGENTS.md",
     2
+   ],
+   [
+    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+    1
+   ],
+   [
+    "tests/scenarios/industry-top-products-acl.scenario.mjs",
+    1
    ],
    [
     "supabase/functions/dispatch-notification-queue/index.ts",
@@ -267447,10 +267566,6 @@
    ],
    [
     "src/hooks/mockup/mockupGenerationService.ts",
-    1
-   ],
-   [
-    "src/hooks/useMagicUpGeneration.ts",
     1
    ]
   ]

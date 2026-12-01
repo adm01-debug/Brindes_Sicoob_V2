@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "054ad4cd58084b31033a135d6e90efa9b059af17",
+  "commit": "10304ec26cdfc1a8b72d5152a664542a827868bd",
   "branch": "main",
-  "data_commit": "2026-12-01T20:30:45-03:00",
+  "data_commit": "2026-12-01T20:43:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "10304ec",
+    "data": "2026-12-01",
+    "assunto": "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)"
+   },
    {
     "sha": "054ad4c",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "80058ab",
     "data": "2026-11-29",
     "assunto": "fix: paginacao real e progresso honesto nas reposicoes (ADM-48) (#544)"
-   },
-   {
-    "sha": "15d107c",
-    "data": "2026-11-29",
-    "assunto": "feat: exportacao Excel da lista de clientes (FE-192) (#531)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5414,
-  "arquivos_codigo": 3274,
-  "linhas_codigo": 519952,
+  "arquivos_total": 5416,
+  "arquivos_codigo": 3275,
+  "linhas_codigo": 520149,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 393,
   "edge_functions": 108,
   "tabelas": 295,
-  "migrations": 649,
+  "migrations": 650,
   "cron_jobs": 31,
-  "testes": 1012,
+  "testes": 1013,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3589
+   "linhas": 3593
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -971,8 +971,8 @@
    "linhas": 267
   },
   "tests/scenarios": {
-   "arquivos": 38,
-   "linhas": 3321
+   "arquivos": 39,
+   "linhas": 3514
   },
   "tests/scripts": {
    "arquivos": 36,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1901
+   "linhas": 1905
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

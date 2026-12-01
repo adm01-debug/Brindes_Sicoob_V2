@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (753)",
+   "tests/ (754)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)",
    "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)",
    "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
    "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)",
-   "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)",
-   "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)"
+   "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
