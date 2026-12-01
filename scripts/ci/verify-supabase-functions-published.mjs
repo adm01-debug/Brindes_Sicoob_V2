@@ -34,6 +34,12 @@ export const requiredFunctions = [
   // alimenta o card de tendencias. Sem allowlist, um redeploy nao os cobriria.
   'send-notification',
   'trends-insights',
+  // Publicadas com verify_jwt=false e sem autenticação no handler até 28/11/2026
+  // (auditoria, dimensão 3): sem caminho oficial, a correção não chegava ao ar.
+  'quote-sync',
+  'detect-new-device',
+  'kit-ai-builder',
+  'kit-identity-suggest',
 ];
 
 function getFunctions(payload, label) {
