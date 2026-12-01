@@ -120,3 +120,19 @@ verify_jwt = true
 
 [functions.external-connections-sync]
 verify_jwt = true
+
+# Publicadas com verify_jwt=false antes de entrarem na allowlist (28/11/2026).
+# A barreira fica no handler (authorize(); quote-sync só responde 410) e o gate
+# check-edge-authorization cobra essa prova. Declarar aqui impede que o deploy
+# aplique o padrão do CLI e mude o gateway sem registro.
+[functions.quote-sync]
+verify_jwt = false
+
+[functions.detect-new-device]
+verify_jwt = false
+
+[functions.kit-ai-builder]
+verify_jwt = false
+
+[functions.kit-identity-suggest]
+verify_jwt = false
