@@ -40,6 +40,11 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // EDG-41: as duas rotinas diarias que persistem resultado e passaram a ter
+  // job de pg_cron (migration 20261201230000). Fora da allowlist, correcao
+  // nelas nunca chegaria ao ar e o cron seguiria chamando a versao publicada.
+  'quote-followup-reminders',
+  'ownership-audit',
 ];
 
 function getFunctions(payload, label) {

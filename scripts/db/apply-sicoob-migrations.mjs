@@ -316,6 +316,10 @@ const TARGETS = [
     file: "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
     sha256: "5f7b73627f162fe132cee95b365b5d455620b74bed9267bdda183ced8174a4fd",
   },
+  {
+    file: "supabase/migrations/20261201230000_agenda_followup_e_auditoria_de_dono.sql",
+    sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

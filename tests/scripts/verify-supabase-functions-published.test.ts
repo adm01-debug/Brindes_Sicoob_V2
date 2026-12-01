@@ -99,7 +99,7 @@ describe('verifyPublishedFunctions', () => {
     // depois: rodavam em producao por deploy manual, fora da verificacao.
     // As 4 que aceitavam chamada anônima (auditoria de 28/11/2026) entraram
     // para que a autenticação no handler chegue ao ar.
-    expect(requiredFunctions).toHaveLength(28);
+    expect(requiredFunctions).toHaveLength(30);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -120,6 +120,8 @@ describe('verifyPublishedFunctions', () => {
       'detect-new-device',
       'kit-ai-builder',
       'kit-identity-suggest',
+      'quote-followup-reminders',
+      'ownership-audit',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }
