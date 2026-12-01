@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e70fe6c24cb8fd8c3d5244f84c820317bb1ac340` (2026-11-30T18:50:48Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab30f8aabc8cbee0b253d8f3723fe1cf20e85038` (2026-12-01T08:17:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 37490 nós · 62354 arestas · 2801 comunidades · grafo do commit `e70fe6c2`
+- 37490 nós · 62354 arestas · 2801 comunidades · grafo do commit `ab30f8aa`
 - comunidades maiores: ref_lib (682), ref_components (397), lucide-react (305), sonner (300), react (218), framer-motion (212), ref_integrations (207), react-router-dom (202), ref_contexts (201), getCorsHeaders (191), date-fns (176), ref_stores (150)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -495,9 +495,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (14)
 - scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
+- package-lock.json (11)
 - PENDENCIAS.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
-- package-lock.json (10)
 - scripts/ci/verify-supabase-functions-published.mjs (10)
 - .github/workflows/deploy-sicoob-functions.yml (9)
 - AGENTS.md (9)
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `ab30f8a` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#559)
 - 2026-11-30 `e70fe6c` feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)
 - 2026-11-30 `45f2423` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)
 - 2026-11-30 `ec47f4f` chore(inventario): estado real do banco e do codigo [auto] (#553)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `9eb89f3` infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)
 - 2026-11-29 `4b262a3` feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)
 - 2026-11-29 `661e165` feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)
-- 2026-11-29 `c57df4a` fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

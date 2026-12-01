@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#559)",
    "feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)",
    "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)",
    "chore(inventario): estado real do banco e do codigo [auto] (#553)",
-   "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)",
-   "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)"
+   "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
