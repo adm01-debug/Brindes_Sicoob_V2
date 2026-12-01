@@ -1,4 +1,5 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 // Edge function: trends-insights
 // Agrega métricas de Tendências e gera narrativa via Lovable AI Gateway.
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
@@ -170,7 +171,7 @@ Deno.serve(async (req) => {
     const prompt = `Você é um analista comercial sênior. Com base nas métricas abaixo de um catálogo B2B de brindes, gere insights acionáveis em português brasileiro. Seja específico, cite produtos/termos reais, e foque em ações práticas.
 
 DADOS (últimos ${days} dias):
-${JSON.stringify(summary, null, 2)}
+${escapePromptDataBlock(JSON.stringify(summary, null, 2))}
 
 Retorne via tool call.`;
 

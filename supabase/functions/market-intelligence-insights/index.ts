@@ -1,4 +1,5 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 // supabase/functions/market-intelligence-insights/index.ts
 // Generates AI-powered insights for the Market Intelligence dashboard.
 // v2: server-side cache, structured logging, telemetry, quota check, smart empty state.
@@ -289,7 +290,7 @@ Deno.serve(async (req) => {
         model: "google/gemini-2.5-flash",
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: `Dados:\n${JSON.stringify(summary, null, 2)}` },
+          { role: "user", content: `Dados:\n${escapePromptDataBlock(JSON.stringify(summary, null, 2))}` },
         ],
         tools: [
           {
