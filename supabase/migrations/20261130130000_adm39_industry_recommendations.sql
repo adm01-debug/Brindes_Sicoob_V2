@@ -69,15 +69,18 @@ DROP POLICY IF EXISTS "industry_rec_prods_leitura_autenticada" ON public.industr
 CREATE POLICY "industry_rec_prods_leitura_autenticada"
   ON public.industry_recommendation_products FOR SELECT TO authenticated USING (true);
 
--- Escrita: somente admin, espelhando o padrao de admin_settings.
+-- Escrita: supervisor ou acima, pelo helper semantico. AGENTS.md proibe
+-- has_role(auth.uid(),'admin') em policy nova; `admin` e alias legado de
+-- supervisor (src/lib/roles.ts:32-36) e is_admin e alias de
+-- is_supervisor_or_above (docs/RBAC_HELPERS.md:13).
 DROP POLICY IF EXISTS "industry_recs_escrita_admin" ON public.industry_recommendations;
 CREATE POLICY "industry_recs_escrita_admin"
   ON public.industry_recommendations FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.is_supervisor_or_above(auth.uid()))
+  WITH CHECK (public.is_supervisor_or_above(auth.uid()));
 
 DROP POLICY IF EXISTS "industry_rec_prods_escrita_admin" ON public.industry_recommendation_products;
 CREATE POLICY "industry_rec_prods_escrita_admin"
   ON public.industry_recommendation_products FOR ALL TO authenticated
-  USING (public.has_role(auth.uid(), 'admin'))
-  WITH CHECK (public.has_role(auth.uid(), 'admin'));
+  USING (public.is_supervisor_or_above(auth.uid()))
+  WITH CHECK (public.is_supervisor_or_above(auth.uid()));
