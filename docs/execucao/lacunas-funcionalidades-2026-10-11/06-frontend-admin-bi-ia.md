@@ -534,11 +534,13 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Prioridade: P2
 
 ### ADM-48 — Reposições limitadas a 200 registros e progresso fictício
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: `/reposicao` (`ReplenishmentsPage`).
-- Evidência no código: `src/components/replenishments/ReplenishmentProductGrid.tsx:62` e `RecentReplenishmentsWidget.tsx:79` usam `useReplenishmentsWithDetails({ limit: 200 })`, sem paginação. `ReplenishmentProductGrid.tsx:27-49` usa uma barra de progresso com `Math.random()`.
-- O que falta: paginação ou infinite scroll no servidor; progresso real ou indeterminado.
-- Impacto no negócio: reposições além das 200 primeiras não aparecem.
+- Evidência no código (antes): `ReplenishmentProductGrid.tsx:62` e `RecentReplenishmentsWidget.tsx:79` usavam `useReplenishmentsWithDetails({ limit: 200 })` sem paginação; `ReplenishmentProductGrid.tsx:27-49` (`useLoadingProgress`) sorteava `Math.random() * 12 + 3` a cada 300ms.
+- Resolvido em: `src/hooks/useReplenishments.ts` — `useReplenishmentsWithDetails` agora pagina por offset com `useQueries` (uma query cacheada por página), acumula sem duplicar por `replenishment_id` e expõe `hasMore`, `loadMore`, `loadedCount`. O grid renderiza `ReplenishmentLoadMore` ("Carregar mais reposições" / "Todas as N reposições do período foram carregadas"). `useLoadingProgress` foi removido; a espera agora é barra indeterminada (`animate-shimmer`, reutilizando keyframes já existentes) e spinner na toolbar, sem percentual inventado.
+- Testes: `tests/hooks/useReplenishmentsPagination.test.tsx` (offset 0 → 2, acúmulo sem duplicata, `hasMore=false` em página incompleta, `loadMore` no-op sem dados) e `tests/components/ReplenishmentToolbar.test.tsx` (spinner no lugar do percentual).
+- Nota: `RecentReplenishmentsWidget` segue pedindo só a primeira página — comportamento correto para um widget de "recentes".
+- Impacto no negócio: reposições além das 200 primeiras passam a ser acessíveis, sem barra de progresso enganosa.
 - Esforço: P
 - Prioridade: P3
 
@@ -620,8 +622,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### ADM-56 — Entrada por voz do Flow: indicador não acionado e STT diferente do agente
 - Status: PARCIAL
 - Origem: estado `isFromVoice` em `useExpertChat.ts:296` (usado em `ChatMessageList.tsx:15,134`).
-- Evidência no código: `src/components/expert/ExpertChatDialog.tsx:102` passa `setIsFromVoice={() => {}}`, um handler vazio. O microfone do Flow (`chat/ChatInputBar.tsx:23-45`) usa Web Speech direto, sem Scribe nem tratamento de permissão negada.
-- O que falta: ligar o setter real e unificar o STT com o agente de voz.
+- Status: **COMPLETA (2026-12-01)**.
+- Evidência original: `src/components/expert/ExpertChatDialog.tsx:102` passava `setIsFromVoice={() => {}}`, um handler vazio. O microfone do Flow (`chat/ChatInputBar.tsx:23-45`) usava Web Speech direto, sem tratamento de permissão negada.
+- O que foi feito: o dialog passa `chat.setIsFromVoice` (o hook agora expõe o setter); `ChatInputBar` deixou de instanciar `SpeechRecognition` por conta própria e usa `startWebSpeech`/`isWebSpeechSupported`/`stopWebSpeech` de `@/hooks/voice/webSpeechFallback` — o mesmo reconhecedor do agente. Erros chegam com a causa real ("Permissão do microfone negada.", "Erro de rede…") em vez de um genérico, e o microfone é encerrado ao desmontar a barra.
+- Verificado: `tests/components/expert/chatInputBarVoice.test.tsx` (3 casos) verdes no código novo e **falhando no código antigo** (transcrição não marcava voz e a permissão negada caía no erro genérico).
+- Ressalva: o Flow continua usando o reconhecedor nativo do navegador (não o Scribe/ElevenLabs do agente), por decisão de custo — o Scribe é cobrado por minuto e o microfone do chat é uso livre.
 - Impacto no negócio: a interface não indica que a pergunta veio por voz, e a qualidade de transcrição é inferior à do agente.
 - Esforço: P
 - Prioridade: P3

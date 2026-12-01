@@ -2,7 +2,12 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Send, Loader2, Mic, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import type { KeyboardEvent, MutableRefObject, RefObject } from "react";
+import { useEffect, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
+import {
+  isWebSpeechSupported,
+  startWebSpeech,
+  stopWebSpeech,
+} from "@/hooks/voice/webSpeechFallback";
 
 interface ChatInputBarProps {
   input: string;
@@ -20,28 +25,36 @@ export function ChatInputBar({
   input, setInput, isLoading, inputRef, isFromVoiceRef,
   onKeyDown, onSend, onStopGenerating, setIsFromVoice,
 }: ChatInputBarProps) {
+  // Ao fechar o Flow ou desmontar a barra, o microfone precisa parar — antes
+  // o reconhecimento seguia aberto sem ninguém escutando o resultado.
+  useEffect(() => () => stopWebSpeech(), []);
+
   const handleVoiceInput = () => {
-    const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognitionCtor) { toast.error("Seu navegador não suporta reconhecimento de voz"); return; }
-    const recognition = new SpeechRecognitionCtor();
-    recognition.lang = "pt-BR";
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
+    stopWebSpeech();
+    if (isWebSpeechSupported() === false) {
+      toast.error("Seu navegador não suporta reconhecimento de voz");
+      return;
+    }
+
     toast.info("🎙️ Ouvindo… fale agora", { duration: 3000 });
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      const transcript = event.results[0]?.[0]?.transcript;
-      if (transcript) {
-        setInput(transcript);
+    startWebSpeech({
+      onSessionStarted: () => {},
+      onPartialTranscript: (texto) => setInput(texto),
+      onCommittedTranscript: (texto) => {
+        setInput(texto);
         isFromVoiceRef.current = true;
         setIsFromVoice(true);
         setTimeout(() => {
           const sendBtn = document.querySelector('[data-oracle-send]') as HTMLButtonElement;
           sendBtn?.click();
         }, 100);
-      }
-    };
-    recognition.onerror = () => toast.error("Não foi possível captar o áudio");
-    recognition.start();
+      },
+      onError: (erro) => {
+        // Permissão negada, rede ou falta de fala chegam com a causa real.
+        toast.error("Não foi possível captar o áudio", { description: erro.message });
+      },
+      onDisconnect: () => {},
+    });
   };
 
   return (

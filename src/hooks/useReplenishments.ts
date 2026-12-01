@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueries } from '@tanstack/react-query';
+import { useCallback, useMemo, useState } from 'react';
 import { invokeExternalDb } from '@/lib/external-db/bridge';
 import { resolveProductImageRecords } from '@/lib/external-db/product-record-images';
 
@@ -225,40 +226,113 @@ async function enrichReplenishments(items: ReplenishmentWithDetails[]): Promise<
 export interface UseReplenishmentsOptions {
   readonly limit?: number;
   readonly onlyHighlighted?: boolean;
+  /** Quantas páginas carregar de imediato (1 = só a primeira). */
+  readonly initialPages?: number;
 }
 
+const REPLENISHMENT_PAGE_SIZE = 200;
+
+/**
+ * Lista de reposições paginada por offset. Cada página é cacheada
+ * separadamente e os resultados são acumulados, então "carregar mais"
+ * não refaz as páginas anteriores.
+ */
 export function useReplenishmentsWithDetails(options: UseReplenishmentsOptions = {}) {
-  const { limit = 200, onlyHighlighted = false } = options;
+  const { limit = REPLENISHMENT_PAGE_SIZE, onlyHighlighted = false, initialPages = 1 } = options;
+  const pageSize = limit;
+  const [pageCount, setPageCount] = useState(() => Math.max(1, initialPages));
 
-  return useQuery<ReplenishmentWithDetails[], Error>({
-    queryKey: ['replenishments-details', limit, onlyHighlighted],
-    queryFn: async () => {
-      const cutoff = getCutoffDate();
+  const paginatedQuery = usePaginatedReplenishmentPages(pageSize, onlyHighlighted, pageCount);
 
-      const result = await invokeExternalDb<RawProduct>({
-        table: 'products',
-        operation: 'select',
-        select: REPLENISHMENT_SELECT,
-        filters: { is_active: true, updated_at: `gte.${cutoff}` },
-        orderBy: { column: 'updated_at', ascending: false },
-        limit,
-      });
+  const pages = useMemo(
+    () => paginatedQuery.map(q => q.data).filter((d): d is ReplenishmentWithDetails[] => Array.isArray(d)),
+    [paginatedQuery],
+  );
 
-      const records = await resolveProductImageRecords(result.records);
-      let items = records
-        .filter(isReplenishment)
-        .map(toReplenishment)
-        .filter(n => n.is_active);
+  const items = useMemo(() => dedupeReplenishments(pages, pageCount), [pages, pageCount]);
 
-      if (onlyHighlighted) {
-        items = items.filter(n => n.is_highlighted);
-      }
+  const lastPage = pages[pageCount - 1] ?? [];
+  const hasMore = lastPage.length === pageSize;
 
-      return enrichReplenishments(items);
-    },
-    staleTime: 2 * 60 * 1000,
-    retry: 2,
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const loadMore = useCallback(async () => {
+    if (isLoadingMore || !hasMore) return;
+    setIsLoadingMore(true);
+    try {
+      await setPageCount(c => c + 1);
+    } finally {
+      setIsLoadingMore(false);
+    }
+  }, [hasMore, isLoadingMore]);
+
+  const refetch = useCallback(async () => {
+    await Promise.all(paginatedQuery.map(q => q.refetch()));
+  }, [paginatedQuery]);
+
+  return {
+    data: items,
+    isLoading: paginatedQuery.some(q => q.isLoading),
+    isFetching: paginatedQuery.some(q => q.isFetching),
+    error: (paginatedQuery.find(q => q.error)?.error as Error | null) ?? null,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+    refetch,
+    pageSize,
+    loadedCount: items.length,
+  };
+}
+
+function dedupeReplenishments(
+  pages: ReplenishmentWithDetails[][],
+  pageCount: number,
+): ReplenishmentWithDetails[] {
+  const vistos = new Set<string>();
+  const saida: ReplenishmentWithDetails[] = [];
+  for (const pagina of pages.slice(0, pageCount)) {
+    for (const item of pagina) {
+      if (vistos.has(item.replenishment_id)) continue;
+      vistos.add(item.replenishment_id);
+      saida.push(item);
+    }
+  }
+  return saida;
+}
+
+function usePaginatedReplenishmentPages(pageSize: number, onlyHighlighted: boolean, pageCount: number) {
+  return useQueries({
+    queries: Array.from({ length: pageCount }, (_, i) => ({
+      queryKey: ['replenishments-details', pageSize, onlyHighlighted, i],
+      queryFn: () => fetchReplenishmentPage(pageSize, onlyHighlighted, i * pageSize),
+      staleTime: 2 * 60 * 1000,
+      retry: 2,
+    })),
   });
+}
+
+async function fetchReplenishmentPage(pageSize: number, onlyHighlighted: boolean, offset: number) {
+  const cutoff = getCutoffDate();
+  const result = await invokeExternalDb<RawProduct>({
+    table: 'products',
+    operation: 'select',
+    select: REPLENISHMENT_SELECT,
+    filters: { is_active: true, updated_at: `gte.${cutoff}` },
+    orderBy: { column: 'updated_at', ascending: false },
+    limit: pageSize,
+    offset,
+  });
+
+  const records = await resolveProductImageRecords(result.records);
+  let items = records
+    .filter(isReplenishment)
+    .map(toReplenishment)
+    .filter(n => n.is_active);
+
+  if (onlyHighlighted) {
+    items = items.filter(n => n.is_highlighted);
+  }
+
+  return enrichReplenishments(items);
 }
 
 export function useReplenishmentStats() {
