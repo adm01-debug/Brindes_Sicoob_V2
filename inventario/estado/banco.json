@@ -2,12 +2,6 @@
   "alertas": [
     {
       "detalhe": [
-        "233791 linhas com mais de 7 dias"
-      ],
-      "tipo": "historico_cron_sem_limpeza"
-    },
-    {
-      "detalhe": [
         "e2e-auth-test",
         "error-monitor",
         "generate-mockup-nanobanana",
@@ -27,10 +21,10 @@
     },
     "disponivel": true,
     "historico": {
-      "bytes": 53657600,
-      "linhas": 263907,
-      "mais_antigo": "2026-09-16T14:15:00Z",
-      "mais_de_7_dias": 233791
+      "bytes": 6692864,
+      "linhas": 32174,
+      "mais_antigo": "2026-10-06T15:18:00Z",
+      "mais_de_7_dias": 1341
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -184,7 +178,7 @@
         "chama": [
           "public.dispatch_sicoob_connections_auto_test"
         ],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 96,
         "execucoes_7d": 672,
         "falhas_24h": 0,
@@ -202,7 +196,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 96,
-        "execucoes_7d": 660,
+        "execucoes_7d": 246,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "connections-health-check",
@@ -232,7 +226,7 @@
         "chama": [
           "public.dispatch_sicoob_external_db_keepalive"
         ],
-        "duracao_max_s_7d": 0,
+        "duracao_max_s_7d": 1,
         "execucoes_24h": 360,
         "execucoes_7d": 2520,
         "falhas_24h": 0,
@@ -248,12 +242,42 @@
         "chama": [
           "public.dispatch_sicoob_export_worker"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 2,
         "execucoes_24h": 1440,
         "execucoes_7d": 10080,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "process-export-queue",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "17 3 * * *",
+        "ativo": true,
+        "chama": [],
+        "duracao_max_s_7d": 3,
+        "execucoes_24h": 1,
+        "execucoes_7d": 3,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "prune-cron-job-run-details",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "*/10 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.dispatch_scheduled_reports"
+        ],
+        "duracao_max_s_7d": 0,
+        "execucoes_24h": 144,
+        "execucoes_7d": 455,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "scheduled-reports-worker",
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
@@ -321,6 +345,22 @@
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
+      },
+      {
+        "agenda": "*/15 * * * *",
+        "ativo": true,
+        "chama": [
+          "public.refresh_sicoob_order_sla_status"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 96,
+        "execucoes_7d": 247,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "sicoob-refresh-order-sla",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       }
     ]
   },
@@ -358,18 +398,18 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "auth-integrity-check",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 15
+        "versao": 17
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T17:11Z",
         "slug": "bi-copilot",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 15
+        "versao": 18
       },
       {
         "atualizada_em": "2026-09-28T13:29Z",
@@ -442,11 +482,11 @@
         "versao": 8
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T17:11Z",
         "slug": "comparison-ai-advisor",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 15
+        "versao": 18
       },
       {
         "atualizada_em": "2026-09-28T13:24Z",
@@ -470,18 +510,18 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "connections-auto-test",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 11
       },
       {
-        "atualizada_em": "2026-11-25T10:22Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "connections-health-check",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 11
       },
       {
         "atualizada_em": "2026-09-28T13:24Z",
@@ -491,18 +531,18 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "crm-db-bridge",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 17
+        "versao": 19
       },
       {
-        "atualizada_em": "2026-09-28T13:29Z",
+        "atualizada_em": "2026-11-29T17:12Z",
         "slug": "detect-new-device",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 7
+        "versao": 8
       },
       {
         "atualizada_em": "2026-09-28T13:30Z",
@@ -533,11 +573,11 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:21Z",
         "slug": "expert-chat",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 22
+        "versao": 24
       },
       {
         "atualizada_em": "2026-09-28T13:30Z",
@@ -547,11 +587,11 @@
         "versao": 4
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:21Z",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 21
+        "versao": 23
       },
       {
         "atualizada_em": "2026-10-15T10:06Z",
@@ -617,11 +657,11 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "get-app-logs",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 15
+        "versao": 17
       },
       {
         "atualizada_em": "2026-11-19T10:26Z",
@@ -659,18 +699,18 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-09-28T13:31Z",
+        "atualizada_em": "2026-11-29T17:12Z",
         "slug": "kit-ai-builder",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 7
+        "versao": 8
       },
       {
-        "atualizada_em": "2026-09-28T13:31Z",
+        "atualizada_em": "2026-11-29T17:12Z",
         "slug": "kit-identity-suggest",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 7
+        "versao": 8
       },
       {
         "atualizada_em": "2026-09-28T13:31Z",
@@ -778,11 +818,11 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:22Z",
+        "atualizada_em": "2026-11-27T02:58Z",
         "slug": "process-batch-export",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 10
+        "versao": 11
       },
       {
         "atualizada_em": "2026-09-28T13:25Z",
@@ -827,11 +867,11 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-09-28T13:32Z",
+        "atualizada_em": "2026-11-29T17:12Z",
         "slug": "quote-sync",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 7
+        "versao": 8
       },
       {
         "atualizada_em": "2026-09-28T13:32Z",
@@ -869,11 +909,11 @@
         "versao": 8
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T17:11Z",
         "slug": "secure-upload",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 16
+        "versao": 19
       },
       {
         "atualizada_em": "2026-09-28T13:32Z",
@@ -890,67 +930,67 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-09-28T13:32Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "send-notification",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 8
-      },
-      {
-        "atualizada_em": "2026-11-25T10:22Z",
-        "slug": "send-scheduled-reports",
         "status": "ACTIVE",
         "verify_jwt": false,
         "versao": 9
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
+        "slug": "send-scheduled-reports",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 11
+      },
+      {
+        "atualizada_em": "2026-11-29T01:21Z",
         "slug": "send-transactional-email",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 12
+      },
+      {
+        "atualizada_em": "2026-11-27T02:58Z",
+        "slug": "sicoob-approval-notifications",
         "status": "ACTIVE",
         "verify_jwt": false,
         "versao": 10
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
-        "slug": "sicoob-approval-notifications",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 9
-      },
-      {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:21Z",
         "slug": "sicoob-approval-reconciliation",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 13
-      },
-      {
-        "atualizada_em": "2026-11-25T10:21Z",
-        "slug": "sicoob-artwork-register",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 13
-      },
-      {
-        "atualizada_em": "2026-11-25T10:21Z",
-        "slug": "sicoob-document-ingest",
         "status": "ACTIVE",
         "verify_jwt": true,
         "versao": 15
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:21Z",
+        "slug": "sicoob-artwork-register",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 15
+      },
+      {
+        "atualizada_em": "2026-11-29T01:22Z",
+        "slug": "sicoob-document-ingest",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 17
+      },
+      {
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "sicoob-kit-quote",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 14
+        "versao": 16
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "sicoob-reorder",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 14
+        "versao": 16
       },
       {
         "atualizada_em": "2026-09-28T13:26Z",
@@ -988,11 +1028,11 @@
         "versao": 8
       },
       {
-        "atualizada_em": "2026-10-16T11:25Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "trends-insights",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 10
       },
       {
         "atualizada_em": "2026-09-28T13:33Z",
@@ -1023,25 +1063,25 @@
         "versao": 7
       },
       {
-        "atualizada_em": "2026-11-25T10:21Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "webhook-dispatcher",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 11
       },
       {
-        "atualizada_em": "2026-11-25T10:22Z",
+        "atualizada_em": "2026-11-29T01:22Z",
         "slug": "webhook-inbound",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 9
+        "versao": 11
       }
     ],
     "publicadas_sem_codigo_no_repo": []
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-11-25T10:45:14Z",
+  "medido_em": "2026-11-30T10:44:43Z",
   "operacao": {
     "filas": [
       {
@@ -1141,8 +1181,8 @@
         "tabela": "webhook_retry_claims"
       },
       {
-        "bytes": 6135808,
-        "linhas": 9546,
+        "bytes": 6168576,
+        "linhas": 9605,
         "por_status": null,
         "tabela": "workspace_notifications"
       }
@@ -1150,24 +1190,24 @@
   },
   "origem": {
     "fonte": "src/integrations/supabase/types.ts",
-    "migrations_no_repo": 629,
-    "tabelas_em_comum_com_types": 242,
-    "tabelas_em_types": 242
+    "migrations_no_repo": 646,
+    "tabelas_em_comum_com_types": 243,
+    "tabelas_em_types": 243
   },
   "projeto": "cfmzkthhgliqelozlmwu",
   "resumo": {
-    "cron_ativos": 18,
-    "cron_jobs": 18,
-    "funcoes_public": 379,
-    "ledger_registros": 165,
-    "ledger_versao_max": "20261124142500",
+    "cron_ativos": 21,
+    "cron_jobs": 21,
+    "funcoes_public": 396,
+    "ledger_registros": 178,
+    "ledger_versao_max": "20261127190000",
     "max_connections": 60,
-    "policies": 622,
+    "policies": 630,
     "postgres": "17.6",
     "tabelas_public": 244,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 245582995,
-    "triggers_public": 201,
+    "tamanho_bytes": 199191699,
+    "triggers_public": 206,
     "views_public": 5
   },
   "tabelas": [
@@ -1228,7 +1268,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 16,
-        "src": 12
+        "src": 11
       }
     },
     {
@@ -1513,7 +1553,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -1528,7 +1568,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 3
+        "src": 6
       }
     },
     {
@@ -1684,7 +1724,7 @@
     {
       "bytes": 131072,
       "citada_no_banco": true,
-      "linhas": 7,
+      "linhas": 27,
       "linhas_exatas": true,
       "nome": "bot_detection_log",
       "policies": 2,
@@ -1937,9 +1977,9 @@
       }
     },
     {
-      "bytes": 229376,
+      "bytes": 270336,
       "citada_no_banco": true,
-      "linhas": 298,
+      "linhas": 400,
       "linhas_exatas": true,
       "nome": "connection_test_history",
       "policies": 3,
@@ -1948,7 +1988,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 9,
-        "src": 8
+        "src": 7
       }
     },
     {
@@ -1960,10 +2000,10 @@
       "policies": 9,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 3
       }
     },
     {
@@ -1978,7 +2018,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 4,
-        "src": 13
+        "src": 14
       }
     },
     {
@@ -2038,7 +2078,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 1,
-        "src": 18
+        "src": 19
       }
     },
     {
@@ -2068,7 +2108,7 @@
       "triggers": 5,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 11
+        "src": 9
       }
     },
     {
@@ -2173,7 +2213,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 14,
-        "src": 11
+        "src": 8
       }
     },
     {
@@ -2353,7 +2393,7 @@
       "triggers": 2,
       "uso_no_codigo": {
         "edges": 6,
-        "src": 1
+        "src": 0
       }
     },
     {
@@ -2463,17 +2503,17 @@
     },
     {
       "bytes": 40960,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "limit_increase_requests",
-      "policies": 2,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 3
       }
     },
     {
@@ -2599,7 +2639,7 @@
     {
       "bytes": 1040384,
       "citada_no_banco": true,
-      "linhas": 2054,
+      "linhas": 2066,
       "linhas_exatas": true,
       "nome": "mcp_access_violations",
       "policies": 1,
@@ -2608,7 +2648,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 2
       }
     },
     {
@@ -2872,7 +2912,7 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "order_audit_events",
-      "policies": 4,
+      "policies": 5,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -3178,7 +3218,7 @@
       "triggers": 3,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -3190,10 +3230,10 @@
       "policies": 10,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
         "edges": 4,
-        "src": 13
+        "src": 10
       }
     },
     {
@@ -3217,13 +3257,13 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "pa_notification_settings",
-      "policies": 4,
+      "policies": 6,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 2
+        "src": 1
       }
     },
     {
@@ -3325,7 +3365,7 @@
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 2,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 5,
         "src": 16
@@ -3538,7 +3578,7 @@
       "triggers": 4,
       "uso_no_codigo": {
         "edges": 15,
-        "src": 48
+        "src": 50
       }
     },
     {
@@ -3567,8 +3607,8 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 0,
-        "src": 0
+        "edges": 2,
+        "src": 3
       }
     },
     {
@@ -3602,9 +3642,9 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 32768,
       "citada_no_banco": true,
-      "linhas": 0,
+      "linhas": 1,
       "linhas_exatas": true,
       "nome": "qa_rls_audits",
       "policies": 1,
@@ -3613,7 +3653,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 1
       }
     },
     {
@@ -3643,13 +3683,13 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 3,
-        "src": 1
+        "src": 2
       }
     },
     {
       "bytes": 45801472,
       "citada_no_banco": true,
-      "linhas": 64965,
+      "linhas": 64989,
       "linhas_exatas": true,
       "nome": "query_telemetry",
       "policies": 3,
@@ -3718,7 +3758,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 7
+        "src": 5
       }
     },
     {
@@ -3748,7 +3788,7 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 3
+        "src": 2
       }
     },
     {
@@ -3778,7 +3818,7 @@
       "triggers": 3,
       "uso_no_codigo": {
         "edges": 5,
-        "src": 18
+        "src": 17
       }
     },
     {
@@ -3823,13 +3863,13 @@
       "triggers": 18,
       "uso_no_codigo": {
         "edges": 38,
-        "src": 37
+        "src": 34
       }
     },
     {
       "bytes": 163840,
       "citada_no_banco": true,
-      "linhas": 1,
+      "linhas": 0,
       "linhas_exatas": true,
       "nome": "request_rate_limits",
       "policies": 2,
@@ -4063,7 +4103,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 8
+        "src": 6
       }
     },
     {
@@ -4138,7 +4178,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 0
+        "src": 3
       }
     },
     {
@@ -4157,9 +4197,9 @@
       }
     },
     {
-      "bytes": 16531456,
+      "bytes": 16744448,
       "citada_no_banco": true,
-      "linhas": 41496,
+      "linhas": 42985,
       "linhas_exatas": true,
       "nome": "sicoob_approval_worker_dispatches",
       "policies": 1,
@@ -4167,7 +4207,7 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 0,
+        "edges": 1,
         "src": 0
       }
     },
@@ -4177,7 +4217,7 @@
       "linhas": 7,
       "linhas_exatas": true,
       "nome": "sicoob_centrais",
-      "policies": 1,
+      "policies": 4,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -4347,7 +4387,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 2,
         "src": 2
       }
     },
@@ -4420,10 +4460,10 @@
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 13,
+      "triggers": 15,
       "uso_no_codigo": {
         "edges": 5,
-        "src": 17
+        "src": 18
       }
     },
     {
@@ -4577,7 +4617,7 @@
       }
     },
     {
-      "bytes": 16384,
+      "bytes": 32768,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -4592,9 +4632,9 @@
       }
     },
     {
-      "bytes": 50069504,
+      "bytes": 50184192,
       "citada_no_banco": false,
-      "linhas": 100659,
+      "linhas": 100857,
       "linhas_exatas": true,
       "nome": "telemetry_events",
       "policies": 2,
@@ -4708,7 +4748,7 @@
       "triggers": 5,
       "uso_no_codigo": {
         "edges": 24,
-        "src": 5
+        "src": 7
       }
     },
     {
@@ -4817,9 +4857,9 @@
       }
     },
     {
-      "bytes": 6135808,
+      "bytes": 6168576,
       "citada_no_banco": true,
-      "linhas": 9546,
+      "linhas": 9605,
       "linhas_exatas": true,
       "nome": "workspace_notifications",
       "policies": 4,
@@ -4866,7 +4906,6 @@
       "pa_singularidades",
       "pontos_atendimento",
       "portfolio_items",
-      "push_subscriptions",
       "singulares",
       "telemetry_logs",
       "test_suites_runs",

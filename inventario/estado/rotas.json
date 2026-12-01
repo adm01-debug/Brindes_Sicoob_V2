@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/routes/config/*.ts, src/App.tsx, src/components/layout/SidebarReorganized.tsx e os imports de cada pagina)",
   "resumo": {
-    "rotas": 135,
+    "rotas": 146,
     "grupos": 8,
     "grupos_nao_montados": 0,
-    "itens_de_menu": 66,
-    "hooks_distintos": 339,
-    "problemas": 41
+    "itens_de_menu": 71,
+    "hooks_distintos": 342,
+    "problemas": 47
   },
   "rotas": [
     {
@@ -114,6 +114,79 @@
       "componente": null
     },
     {
+      "caminho": "/admin/auditoria",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminAuditPage.tsx",
+      "importado": "@/pages/admin/AdminAuditPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 131,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "admin_audit_log",
+        "discount_approval_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/auditoria-propriedade",
       "origem": "src/routes/config/dev.ts",
       "grupo": "devRoutes",
@@ -190,6 +263,172 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/auditoria/evidencias",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AuditEvidenceDashboard.tsx",
+      "importado": "@/pages/admin/AuditEvidenceDashboard",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 130,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "discount_approval_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "rls_denial_log",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/business",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminBusinessDashboardPage.tsx",
+      "importado": "@/pages/admin/AdminBusinessDashboardPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 147,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useMonthlySalesGoal",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useQuoteFunnel",
+        "useQuotes",
+        "useRBAC",
+        "useRealtimeSync",
+        "useRecentlyViewedStore",
+        "useSalesScope",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "send-transactional-email",
+        "sicoob-reorder",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "append_quote_history_note",
+        "bulk_update_quote_status_atomic",
+        "consolidate_sicoob_quotes",
+        "create_organization_with_owner",
+        "get_quote_save_idempotent_replay",
+        "get_sicoob_access_state",
+        "save_quote_atomic_attested",
+        "save_quote_atomic_idempotent_attested"
+      ],
+      "tabelas": [
+        "admin_settings",
+        "discount_approval_requests",
+        "orders",
+        "organization_members",
+        "organizations",
+        "product_views",
+        "profiles",
+        "quote_item_personalizations",
+        "quote_items",
+        "quotes",
+        "role_permissions",
+        "search_analytics",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/cadastros",
       "origem": "src/routes/config/admin.ts",
       "grupo": "adminRoutes",
@@ -219,10 +458,9 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 138,
+      "arquivos_lidos": 137,
       "hooks": [
         "useAriaLive",
-        "useAuditLog",
         "useAuth",
         "useAuthAAL",
         "useCatalogMarketingOptions",
@@ -267,7 +505,6 @@
         "get_sicoob_access_state"
       ],
       "tabelas": [
-        "audit_log",
         "catalog_marketing_term_usage",
         "catalog_marketing_terms",
         "catalog_product_marketing",
@@ -461,6 +698,46 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/admin/centrais",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminCentraisPage.tsx",
+      "importado": "@/pages/admin/AdminCentraisPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/centrais",
+          "rotulo": "Centrais",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": "Estrutura SICOOB",
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 3,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [
+        "sicoob_centrais"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/admin/cms",
       "origem": "src/routes/config/admin.ts",
       "grupo": "adminRoutes",
@@ -580,7 +857,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 119,
       "hooks": [
         "useCanGrantMcpFull",
         "useConnectionsOverview",
@@ -636,6 +913,7 @@
         "external_connections_sync_log",
         "inbound_webhook_endpoints",
         "inbound_webhook_events",
+        "mcp_access_violations",
         "mcp_api_keys",
         "outbound_webhooks",
         "products",
@@ -661,7 +939,7 @@
       "importado": "@/pages/admin/AdminConexoesPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 118,
+      "arquivos_lidos": 119,
       "hooks": [
         "useCanGrantMcpFull",
         "useConnectionsOverview",
@@ -717,6 +995,7 @@
         "external_connections_sync_log",
         "inbound_webhook_endpoints",
         "inbound_webhook_events",
+        "mcp_access_violations",
         "mcp_api_keys",
         "outbound_webhooks",
         "products",
@@ -973,6 +1252,81 @@
       "rpcs": [],
       "tabelas": [
         "kit_templates"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/kit-templates/metricas",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/KitTemplatesMetricsPage.tsx",
+      "importado": "@/pages/admin/KitTemplatesMetricsPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 135,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "custom_kits",
+        "discount_approval_requests",
+        "kit_share_tokens",
+        "kit_templates",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -1431,6 +1785,7 @@
         "organization_members",
         "organizations",
         "profiles",
+        "qa_runs",
         "quotes",
         "seller_cart_items",
         "seller_carts",
@@ -1526,6 +1881,124 @@
         "seller_carts",
         "user_onboarding",
         "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/qa/run/:id",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/qa/QARunDetailPage.tsx",
+      "importado": "@/pages/admin/qa/QARunDetailPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 130,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "discount_approval_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "qa_run_steps",
+        "qa_runs",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/qualidade-catalogo",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
+      "importado": "@/pages/admin/AdminQualidadeCatalogoPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/admin/qualidade-catalogo",
+          "rotulo": "Qualidade do catálogo",
+          "grupo": "Admin",
+          "grupo_id": "admin",
+          "pai": "Cadastros",
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 22,
+      "hooks": [],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "system-healthcheck"
+      ],
+      "rpcs": [],
+      "tabelas": [
+        "product_sync_logs"
       ],
       "imports_quebrados": []
     },
@@ -1803,7 +2276,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -2013,20 +2486,23 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 143,
+      "arquivos_lidos": 156,
       "hooks": [
         "useAccessSecurity",
         "useAllowedIPs",
         "useAriaLive",
         "useAuth",
         "useAuthAAL",
+        "useCanGrantMcpFull",
         "useComparisonStore",
         "useConfirmDialogStore",
         "useCurrentSection",
+        "useDevChallenge",
         "useDevGate",
         "useFavoritesStore",
         "useGlobalShortcuts",
         "useIsScrolled",
+        "useMcpKeys",
         "useNavigationStore",
         "useOnboardingContext",
         "useOnboardingHook",
@@ -2053,6 +2529,9 @@
         "crm-db-bridge",
         "external-db-bridge",
         "log-login-attempt",
+        "mcp-keys-issue",
+        "mcp-keys-revoke",
+        "mcp-keys-update",
         "secure-upload",
         "system-healthcheck"
       ],
@@ -2063,11 +2542,13 @@
       "tabelas": [
         "access_blocked_log",
         "access_security_settings",
+        "admin_audit_log",
         "city_whitelist",
         "discount_approval_requests",
         "file_scan_logs",
         "ip_whitelist",
         "login_attempts",
+        "mcp_api_keys",
         "notifications",
         "organization_members",
         "organizations",
@@ -2112,7 +2593,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 141,
+      "arquivos_lidos": 142,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2154,7 +2635,9 @@
         "system-healthcheck"
       ],
       "rpcs": [
+        "audit_security_definer_acl",
         "check_hardening_status",
+        "check_security_health",
         "create_organization_with_owner",
         "get_sicoob_access_state"
       ],
@@ -2170,6 +2653,7 @@
         "organizations",
         "profiles",
         "public_token_failures",
+        "qa_rls_audits",
         "quote_approval_tokens",
         "quotes",
         "request_rate_limits",
@@ -2459,7 +2943,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 37,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -2475,18 +2959,24 @@
         "log-login-attempt"
       ],
       "rpcs": [
+        "cooperativa_verba_distribuida",
         "create_sicoob_approval_delegation",
         "get_sicoob_access_state",
         "list_sicoob_approval_delegate_candidates",
-        "revoke_sicoob_approval_delegation"
+        "revoke_sicoob_approval_delegation",
+        "salvar_verba_pa",
+        "sicoob_pa_notification_settings_set",
+        "sicoob_pa_slack_webhook"
       ],
       "tabelas": [
+        "cooperativa_budgets",
         "cooperativas",
         "pa_budgets",
         "pa_notification_settings",
         "postos_atendimento",
         "profiles",
         "sicoob_approval_delegations",
+        "sicoob_approval_policies",
         "sicoob_centrais",
         "sicoob_temas",
         "user_roles"
@@ -2810,6 +3300,7 @@
       ],
       "tabelas": [
         "admin_audit_log",
+        "admin_config_audit",
         "coupons",
         "discount_approval_requests",
         "organization_members",
@@ -2825,6 +3316,82 @@
         "user_onboarding",
         "user_roles",
         "workspace_notifications"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/admin/usuarios/promover",
+      "origem": "src/routes/config/admin.ts",
+      "grupo": "adminRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "AdminRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/admin/AdminPromoverUsuarioPage.tsx",
+      "importado": "@/pages/admin/AdminPromoverUsuarioPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 136,
+      "hooks": [
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserManagement",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [
+        "avatars"
+      ],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "manage-users",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "create_organization_with_owner",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "discount_approval_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "user_onboarding",
+        "user_roles"
       ],
       "imports_quebrados": []
     },
@@ -2887,7 +3454,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 130,
+      "arquivos_lidos": 131,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -2927,11 +3494,14 @@
         "system-healthcheck"
       ],
       "rpcs": [
+        "cooperativa_verba_distribuida",
         "create_organization_with_owner",
-        "get_sicoob_access_state"
+        "get_sicoob_access_state",
+        "salvar_verba_pa"
       ],
       "tabelas": [
         "admin_audit_log",
+        "cooperativa_budgets",
         "discount_approval_requests",
         "organization_members",
         "organizations",
@@ -3077,7 +3647,7 @@
       "importado": "@/pages/HelpCenterPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 31,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -4448,7 +5018,7 @@
       "importado": "@/pages/CollectionDetailPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 108,
+      "arquivos_lidos": 109,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -4783,12 +5353,16 @@
       "caminho": "/configuracoes",
       "origem": "src/App.tsx",
       "grupo": null,
-      "guardas": [],
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout"
+      ],
       "montada_no_app": true,
       "condicional": false,
       "arquivo": null,
       "importado": null,
-      "redireciona": "/admin/usuarios",
+      "redireciona": null,
       "menu": null,
       "arquivos_lidos": 0,
       "hooks": [],
@@ -4797,7 +5371,7 @@
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": [],
-      "componente": null
+      "componente": "MeuPerfilPage"
     },
     {
       "caminho": "/convite/:token",
@@ -4810,7 +5384,7 @@
       "importado": "@/pages/sicoob/SicoobInvitationAcceptPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -4850,7 +5424,21 @@
       "arquivo": null,
       "importado": null,
       "redireciona": null,
-      "menu": null,
+      "menu": [
+        {
+          "href": "/dashboard",
+          "rotulo": "Meu painel",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
       "arquivos_lidos": 0,
       "hooks": [],
       "buckets": [],
@@ -4890,7 +5478,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 35,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6630,7 +7218,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 32,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6697,7 +7285,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 27,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6724,6 +7312,65 @@
         "order_consolidations",
         "profiles",
         "sicoob_orders",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "caminho": "/gestor/alertas",
+      "origem": "src/routes/config/sicoob-rbac.ts",
+      "grupo": "sicoobRbacRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "SicoobRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/sicoob/GestorAlertsPage.tsx",
+      "importado": "@/pages/sicoob/GestorAlertsPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/gestor/alertas",
+          "rotulo": "Alertas e avisos",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras",
+            "comprador_singular"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 29,
+      "hooks": [
+        "useAuth",
+        "useAuthAAL",
+        "useNavigationStore",
+        "useRecentlyViewedStore",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt"
+      ],
+      "rpcs": [
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "profiles",
         "user_roles"
       ],
       "imports_quebrados": []
@@ -6765,7 +7412,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 131,
+      "arquivos_lidos": 132,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -6806,7 +7453,9 @@
       ],
       "rpcs": [
         "approve_sicoob_order",
+        "can_decide_limit_increase",
         "create_organization_with_owner",
+        "decide_limit_increase_request",
         "get_sicoob_access_state",
         "reject_sicoob_order",
         "reject_sicoob_order_without_approval",
@@ -6844,7 +7493,7 @@
       "importado": "@/pages/sicoob/GestorAuditPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 130,
+      "arquivos_lidos": 133,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -6885,16 +7534,21 @@
       ],
       "rpcs": [
         "create_organization_with_owner",
-        "get_sicoob_access_state"
+        "get_sicoob_access_state",
+        "pa_budget_reconcile"
       ],
       "tabelas": [
         "discount_approval_requests",
         "organization_members",
         "organizations",
+        "pa_budget_entries",
+        "pa_budgets",
+        "postos_atendimento",
         "profiles",
         "quotes",
         "seller_cart_items",
         "seller_carts",
+        "sicoob_budget_audit",
         "sicoob_manager_audit",
         "sicoob_orders",
         "user_onboarding",
@@ -6937,7 +7591,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 28,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -6982,7 +7636,7 @@
       "importado": "@/pages/GestorCompras",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 340,
+      "arquivos_lidos": 344,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -7174,6 +7828,7 @@
         "access_blocked_log",
         "access_security_settings",
         "admin_audit_log",
+        "admin_settings",
         "audit_log",
         "cart_items",
         "cart_templates",
@@ -7277,7 +7932,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 28,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -7613,6 +8268,66 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/gestor/verbas",
+      "origem": "src/routes/config/sicoob-rbac.ts",
+      "grupo": "sicoobRbacRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout",
+        "SicoobRoute"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/sicoob/GestorBudgetsPage.tsx",
+      "importado": "@/pages/sicoob/GestorBudgetsPage",
+      "redireciona": null,
+      "menu": [
+        {
+          "href": "/gestor/verbas",
+          "rotulo": "Verbas dos PAs",
+          "grupo": "Portal SICOOB",
+          "grupo_id": "sicoob-portal",
+          "pai": null,
+          "papeis": [
+            "dev",
+            "supervisor",
+            "gestor_compras"
+          ],
+          "atalho": null,
+          "exato": false,
+          "so_admin": false,
+          "so_dev": false,
+          "cabecalho": false
+        }
+      ],
+      "arquivos_lidos": 32,
+      "hooks": [
+        "useAuth",
+        "useAuthAAL",
+        "useNavigationStore",
+        "useRecentlyViewedStore",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt"
+      ],
+      "rpcs": [
+        "cooperativa_verba_distribuida",
+        "get_sicoob_access_state"
+      ],
+      "tabelas": [
+        "cooperativa_budgets",
+        "profiles",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/instalar",
       "origem": "src/routes/config/tools.ts",
       "grupo": "toolRoutes",
@@ -7883,7 +8598,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 323,
+      "arquivos_lidos": 326,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -7960,6 +8675,7 @@
         "useNoveltyProductIds",
         "useOnboardingContext",
         "useOnboardingHook",
+        "useOpportunities",
         "useOracleVoiceBridge",
         "useOrdersList",
         "useOrganization",
@@ -8001,6 +8717,7 @@
         "useScrollDirection",
         "useScrollLockFix",
         "useSearch",
+        "useSegmentAnalysis",
         "useSellerCartContext",
         "useSellerCarts",
         "useSellerCartsPage",
@@ -8016,6 +8733,7 @@
         "useTemplateSnapshot",
         "useTheme",
         "useToast",
+        "useTopClients",
         "useTrendingProducts",
         "useUndoableReducer",
         "useUndoStack",
@@ -8270,7 +8988,7 @@
       "importado": "@/pages/Auth",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -8847,7 +9565,7 @@
       "importado": "@/pages/KitLibraryPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 46,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -9415,7 +10133,7 @@
       "importado": "@/pages/MockupHistoryPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -10012,7 +10730,7 @@
       "importado": "@/pages/QuotesListPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 84,
+      "arquivos_lidos": 85,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -10077,7 +10795,7 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 349,
+      "arquivos_lidos": 350,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -10337,7 +11055,7 @@
       "importado": "@/pages/QuoteBuilderPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 327,
+      "arquivos_lidos": 328,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -10588,7 +11306,7 @@
       "importado": "@/pages/QuoteViewPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 349,
+      "arquivos_lidos": 350,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -11076,6 +11794,95 @@
       "imports_quebrados": []
     },
     {
+      "caminho": "/orcamentos/historico-aprovacoes",
+      "origem": "src/routes/config/quotes.ts",
+      "grupo": "quoteRoutes",
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout"
+      ],
+      "montada_no_app": true,
+      "condicional": false,
+      "arquivo": "src/pages/quotes/QuoteApprovalHistoryPage.tsx",
+      "importado": "@/pages/quotes/QuoteApprovalHistoryPage",
+      "redireciona": null,
+      "menu": null,
+      "arquivos_lidos": 136,
+      "hooks": [
+        "useApprovalRequests",
+        "useAriaLive",
+        "useAuth",
+        "useAuthAAL",
+        "useComparisonStore",
+        "useConfirmDialogStore",
+        "useCurrentSection",
+        "useDevGate",
+        "useFavoritesStore",
+        "useGlobalShortcuts",
+        "useIsScrolled",
+        "useNavigationStore",
+        "useOnboardingContext",
+        "useOnboardingHook",
+        "useOracleVoiceBridge",
+        "useOrganization",
+        "useProducts",
+        "useProductsContextSafe",
+        "usePullToRefresh",
+        "usePWAInstall",
+        "useRecentlyViewedStore",
+        "useScrollDirection",
+        "useScrollLockFix",
+        "useSellerCarts",
+        "useSmartNavigation",
+        "useSwipeBack",
+        "useTheme",
+        "useToast",
+        "useUserProfile",
+        "useUserRoles"
+      ],
+      "buckets": [],
+      "edges": [
+        "crm-db-bridge",
+        "external-db-bridge",
+        "log-login-attempt",
+        "send-transactional-email",
+        "sicoob-reorder",
+        "system-healthcheck"
+      ],
+      "rpcs": [
+        "approve_sicoob_order",
+        "can_decide_limit_increase",
+        "confirm_sicoob_order",
+        "create_organization_with_owner",
+        "decide_limit_increase_request",
+        "get_sicoob_access_state",
+        "prepare_sicoob_order_confirmation",
+        "reject_sicoob_order",
+        "reject_sicoob_order_without_approval",
+        "request_sicoob_order_approval",
+        "sicoob_current_actor_approval_authority",
+        "transition_sicoob_order_status"
+      ],
+      "tabelas": [
+        "discount_approval_requests",
+        "limit_increase_requests",
+        "organization_members",
+        "organizations",
+        "profiles",
+        "quotes",
+        "seller_cart_items",
+        "seller_carts",
+        "sicoob_approval_requests",
+        "sicoob_order_item_logs",
+        "sicoob_order_items",
+        "sicoob_orders",
+        "user_onboarding",
+        "user_roles"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "caminho": "/orcamentos/kanban",
       "origem": "src/routes/config/quotes.ts",
       "grupo": "quoteRoutes",
@@ -11334,7 +12141,7 @@
       "importado": "@/pages/QuotesListPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 84,
+      "arquivos_lidos": 85,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -11413,7 +12220,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 327,
+      "arquivos_lidos": 328,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -11948,7 +12755,9 @@
       ],
       "rpcs": [
         "approve_sicoob_order",
+        "can_decide_limit_increase",
         "create_organization_with_owner",
+        "decide_limit_increase_request",
         "get_sicoob_access_state",
         "reject_sicoob_order",
         "reject_sicoob_order_without_approval",
@@ -11967,6 +12776,7 @@
         "seller_cart_items",
         "seller_carts",
         "sicoob_approval_requests",
+        "sicoob_budget_audit",
         "user_onboarding",
         "user_roles"
       ],
@@ -12048,12 +12858,16 @@
       "caminho": "/perfil",
       "origem": "src/App.tsx",
       "grupo": null,
-      "guardas": [],
+      "guardas": [
+        "ProtectedRoute",
+        "AuthenticatedShell",
+        "MainLayout"
+      ],
       "montada_no_app": true,
       "condicional": false,
       "arquivo": null,
       "importado": null,
-      "redireciona": "/admin/usuarios",
+      "redireciona": null,
       "menu": null,
       "arquivos_lidos": 0,
       "hooks": [],
@@ -12062,7 +12876,7 @@
       "rpcs": [],
       "tabelas": [],
       "imports_quebrados": [],
-      "componente": null
+      "componente": "MeuPerfilPage"
     },
     {
       "caminho": "/produto/:id",
@@ -13198,7 +14012,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 132,
+      "arquivos_lidos": 133,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -13293,7 +14107,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 135,
+      "arquivos_lidos": 136,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -13375,7 +14189,7 @@
       "importado": "@/pages/sicoob/orders/OrderDetailPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 110,
+      "arquivos_lidos": 111,
       "hooks": [
         "useApprovalRequests",
         "useApprovalThreshold",
@@ -13420,8 +14234,10 @@
       "rpcs": [
         "add_sicoob_order_invoice",
         "approve_sicoob_order",
+        "can_decide_limit_increase",
         "confirm_sicoob_order",
         "convert_quote_to_sicoob_order",
+        "decide_limit_increase_request",
         "decide_sicoob_order_artwork",
         "duplicate_order_atomic",
         "get_sicoob_access_state",
@@ -13497,7 +14313,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 134,
+      "arquivos_lidos": 135,
       "hooks": [
         "useAriaLive",
         "useAuth",
@@ -13630,6 +14446,7 @@
         "organization_members",
         "organizations",
         "profiles",
+        "qa_runs",
         "quotes",
         "seller_cart_items",
         "seller_carts",
@@ -13654,7 +14471,7 @@
       "importado": "@/pages/sicoob/orders/SellerPanelPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 29,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -13966,7 +14783,7 @@
           "cabecalho": false
         }
       ],
-      "arquivos_lidos": 334,
+      "arquivos_lidos": 335,
       "hooks": [
         "useAdvancedPriceSearch",
         "useAriaLive",
@@ -14213,7 +15030,7 @@
       "importado": "@/pages/SSOCallbackPage",
       "redireciona": null,
       "menu": null,
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 27,
       "hooks": [
         "useAuth",
         "useAuthAAL",
@@ -14780,6 +15597,19 @@
       "cabecalho": false
     },
     {
+      "href": "/admin/centrais",
+      "rotulo": "Centrais",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": "Estrutura SICOOB",
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/admin/cms",
       "rotulo": "CMS",
       "grupo": "Admin",
@@ -14881,6 +15711,19 @@
       "exato": false,
       "so_admin": false,
       "so_dev": true,
+      "cabecalho": false
+    },
+    {
+      "href": "/admin/qualidade-catalogo",
+      "rotulo": "Qualidade do catálogo",
+      "grupo": "Admin",
+      "grupo_id": "admin",
+      "pai": "Cadastros",
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
       "cabecalho": false
     },
     {
@@ -15105,6 +15948,19 @@
       "cabecalho": false
     },
     {
+      "href": "/dashboard",
+      "rotulo": "Meu painel",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/dashboard-pa",
       "rotulo": "Painel PA",
       "grupo": "Portal SICOOB",
@@ -15208,6 +16064,24 @@
       "cabecalho": false
     },
     {
+      "href": "/gestor/alertas",
+      "rotulo": "Alertas e avisos",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras",
+        "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
       "href": "/gestor/aprovacoes",
       "rotulo": "Aprovações",
       "grupo": "Orçamentos",
@@ -15292,6 +16166,23 @@
         "supervisor",
         "gestor_compras",
         "comprador_singular"
+      ],
+      "atalho": null,
+      "exato": false,
+      "so_admin": false,
+      "so_dev": false,
+      "cabecalho": false
+    },
+    {
+      "href": "/gestor/verbas",
+      "rotulo": "Verbas dos PAs",
+      "grupo": "Portal SICOOB",
+      "grupo_id": "sicoob-portal",
+      "pai": null,
+      "papeis": [
+        "dev",
+        "supervisor",
+        "gestor_compras"
       ],
       "atalho": null,
       "exato": false,
@@ -15654,6 +16545,7 @@
     "useApprovalRequests": {
       "arquivo": "src/hooks/useSicoobApprovals.ts",
       "rotas": [
+        "/orcamentos/historico-aprovacoes",
         "/sicoob/pedidos/:id"
       ]
     },
@@ -15666,18 +16558,23 @@
     "useAriaLive": {
       "arquivo": "src/components/a11y/index.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -15687,6 +16584,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -15718,6 +16616,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -15736,27 +16635,26 @@
         "/vendedor/dashboard"
       ]
     },
-    "useAuditLog": {
-      "arquivo": "src/hooks/admin/useAuditLog.ts",
-      "rotas": [
-        "/admin/cadastros"
-      ]
-    },
     "useAuth": {
       "arquivo": "src/contexts/AuthContext.tsx",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -15768,6 +16666,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -15788,12 +16687,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -15811,6 +16712,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -15836,18 +16738,23 @@
     "useAuthAAL": {
       "arquivo": "src/hooks/auth/useAuthAAL.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -15859,6 +16766,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -15879,12 +16787,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -15902,6 +16812,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -15966,6 +16877,7 @@
       "rotas": [
         "/admin/conexoes",
         "/admin/conexoes/status",
+        "/admin/seguranca",
         "/admin/seguranca/chaves"
       ]
     },
@@ -16842,18 +17754,23 @@
     "useComparisonStore": {
       "arquivo": "src/stores/useComparisonStore.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -16863,6 +17780,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -16895,6 +17813,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -16957,18 +17876,23 @@
     "useConfirmDialogStore": {
       "arquivo": "src/stores/useConfirmDialogStore.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -16978,6 +17902,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -17009,6 +17934,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -17112,18 +18038,23 @@
     "useCurrentSection": {
       "arquivo": "src/hooks/useCurrentSection.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -17133,6 +18064,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -17164,6 +18096,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -17426,24 +18359,30 @@
       "rotas": [
         "/admin/conexoes",
         "/admin/conexoes/status",
+        "/admin/seguranca",
         "/admin/seguranca/chaves"
       ]
     },
     "useDevGate": {
       "arquivo": "src/hooks/useDevGate.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -17453,6 +18392,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -17484,6 +18424,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -18147,18 +19088,23 @@
     "useFavoritesStore": {
       "arquivo": "src/stores/useFavoritesStore.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -18168,6 +19114,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -18200,6 +19147,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -18372,18 +19320,23 @@
     "useGlobalShortcuts": {
       "arquivo": "src/hooks/useGlobalShortcuts.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -18393,6 +19346,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -18424,6 +19378,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -18495,18 +19450,23 @@
     "useIsScrolled": {
       "arquivo": "src/hooks/useScroll.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -18516,6 +19476,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -18547,6 +19508,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -19220,6 +20182,7 @@
     "useMcpKeys": {
       "arquivo": "src/components/admin/security/keys/useMcpKeys.ts",
       "rotas": [
+        "/admin/seguranca",
         "/admin/seguranca/chaves"
       ]
     },
@@ -19305,22 +20268,33 @@
         "/tendencias"
       ]
     },
+    "useMonthlySalesGoal": {
+      "arquivo": "src/hooks/useMonthlySalesGoal.ts",
+      "rotas": [
+        "/admin/business"
+      ]
+    },
     "useNavigationStore": {
       "arquivo": "src/stores/useNavigationStore.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/permissoes",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -19334,6 +20308,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -19354,12 +20329,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -19377,6 +20354,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -19461,18 +20439,23 @@
     "useOnboardingContext": {
       "arquivo": "src/contexts/OnboardingContext.tsx",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -19482,6 +20465,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -19514,6 +20498,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -19535,18 +20520,23 @@
     "useOnboardingHook": {
       "arquivo": "src/hooks/useOnboarding.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -19556,6 +20546,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -19588,6 +20579,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -19606,6 +20598,12 @@
         "/vendedor/dashboard"
       ]
     },
+    "useOpportunities": {
+      "arquivo": "src/hooks/useCommercialIntelligence.ts",
+      "rotas": [
+        "/inteligencia-comercial"
+      ]
+    },
     "useOptimizationMetrics": {
       "arquivo": "src/pages/admin/telemetry/useOptimizationMetrics.ts",
       "rotas": [
@@ -19621,18 +20619,23 @@
     "useOracleVoiceBridge": {
       "arquivo": "src/stores/oracleVoiceBridge.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -19642,6 +20645,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -19673,6 +20677,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -19777,18 +20782,23 @@
     "useOrganization": {
       "arquivo": "src/contexts/OrganizationContext.tsx",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -19798,6 +20808,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -19830,6 +20841,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -19852,18 +20864,23 @@
     "usePWAInstall": {
       "arquivo": "src/hooks/usePWAInstall.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -19873,6 +20890,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -19904,6 +20922,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -20183,18 +21202,23 @@
     "useProducts": {
       "arquivo": "src/types/product-catalog.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -20204,6 +21228,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -20236,6 +21261,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -20669,18 +21695,23 @@
     "useProductsContextSafe": {
       "arquivo": "src/contexts/ProductsContext.tsx",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -20690,6 +21721,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -20721,6 +21753,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -20802,18 +21835,23 @@
     "usePullToRefresh": {
       "arquivo": "src/hooks/usePullToRefresh.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -20823,6 +21861,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -20854,6 +21893,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -20951,6 +21991,7 @@
     "useQuoteFunnel": {
       "arquivo": "src/hooks/useQuoteFunnel.ts",
       "rotas": [
+        "/admin/business",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21222,6 +22263,7 @@
     "useQuotes": {
       "arquivo": "src/hooks/quotes/useQuotes.ts",
       "rotas": [
+        "/admin/business",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21313,6 +22355,7 @@
     "useRBAC": {
       "arquivo": "src/hooks/useRBAC.tsx",
       "rotas": [
+        "/admin/business",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21370,6 +22413,7 @@
     "useRealtimeSync": {
       "arquivo": "src/hooks/useRealtimeSync.ts",
       "rotas": [
+        "/admin/business",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21420,18 +22464,23 @@
     "useRecentlyViewedStore": {
       "arquivo": "src/stores/useRecentlyViewedStore.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -21443,6 +22492,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -21463,12 +22513,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -21486,6 +22538,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -21613,6 +22666,7 @@
     "useSalesScope": {
       "arquivo": "src/lib/auth/visibility-scope.ts",
       "rotas": [
+        "/admin/business",
         "/admin/rate-limit",
         "/busca-preco",
         "/carrinhos",
@@ -21697,18 +22751,23 @@
     "useScrollDirection": {
       "arquivo": "src/hooks/useScroll.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -21718,6 +22777,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -21749,6 +22809,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -21770,18 +22831,23 @@
     "useScrollLockFix": {
       "arquivo": "src/hooks/useScrollLockFix.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -21791,6 +22857,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -21822,6 +22889,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -21900,6 +22968,12 @@
         "/admin/seguranca"
       ]
     },
+    "useSegmentAnalysis": {
+      "arquivo": "src/hooks/useCommercialIntelligence.ts",
+      "rotas": [
+        "/inteligencia-comercial"
+      ]
+    },
     "useSegmentosCompletos": {
       "arquivo": "src/hooks/useRamoAtividadeFilho.ts",
       "rotas": [
@@ -21951,18 +23025,23 @@
     "useSellerCarts": {
       "arquivo": "src/hooks/useSellerCarts.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -21972,6 +23051,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -22003,6 +23083,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -22223,19 +23304,24 @@
     "useSmartNavigation": {
       "arquivo": "src/hooks/useSmartNavigation.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/permissoes",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/role-permissoes",
@@ -22247,6 +23333,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -22278,6 +23365,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -22451,18 +23539,23 @@
     "useSwipeBack": {
       "arquivo": "src/hooks/useSwipeBack.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -22472,6 +23565,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -22503,6 +23597,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -22642,18 +23737,23 @@
     "useTheme": {
       "arquivo": "src/contexts/ThemeContext.tsx",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/seguranca",
@@ -22663,6 +23763,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -22694,6 +23795,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -22715,19 +23817,24 @@
     "useToast": {
       "arquivo": "src/hooks/use-toast.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/permissoes",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rls-denials",
         "/admin/role-permissoes",
@@ -22738,6 +23845,7 @@
         "/admin/seguranca/rls",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/busca-preco",
@@ -22771,6 +23879,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/novo",
         "/orcamentos/templates",
@@ -22789,6 +23898,12 @@
         "/simulador-precos",
         "/tendencias",
         "/vendedor/dashboard"
+      ]
+    },
+    "useTopClients": {
+      "arquivo": "src/hooks/useCommercialIntelligence.ts",
+      "rotas": [
+        "/inteligencia-comercial"
       ]
     },
     "useTrendingProducts": {
@@ -23035,24 +24150,30 @@
     "useUserManagement": {
       "arquivo": "src/components/admin/users/useUserManagement.ts",
       "rotas": [
-        "/admin/usuarios"
+        "/admin/usuarios",
+        "/admin/usuarios/promover"
       ]
     },
     "useUserProfile": {
       "arquivo": "src/hooks/auth/useUserProfile.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -23064,6 +24185,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -23084,12 +24206,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -23107,6 +24231,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -23132,18 +24257,23 @@
     "useUserRoles": {
       "arquivo": "src/hooks/auth/useUserRoles.ts",
       "rotas": [
+        "/admin/auditoria",
         "/admin/auditoria-propriedade",
+        "/admin/auditoria/evidencias",
+        "/admin/business",
         "/admin/cadastros",
         "/admin/campanhas",
         "/admin/categories",
         "/admin/cms",
         "/admin/consumo-ia",
         "/admin/cooperativas",
+        "/admin/kit-templates/metricas",
         "/admin/limites-desconto",
         "/admin/newsletter",
         "/admin/prompts-ia",
         "/admin/qa/preflight",
         "/admin/qa/release-evidences",
+        "/admin/qa/run/:id",
         "/admin/rate-limit",
         "/admin/rbac-rotas",
         "/admin/rls-denials",
@@ -23155,6 +24285,7 @@
         "/admin/sicoob",
         "/admin/telemetria",
         "/admin/usuarios",
+        "/admin/usuarios/promover",
         "/admin/verbas",
         "/admin/workflows",
         "/ajuda",
@@ -23175,12 +24306,14 @@
         "/filtros",
         "/gestor",
         "/gestor/agregados",
+        "/gestor/alertas",
         "/gestor/aprovacoes",
         "/gestor/auditoria",
         "/gestor/centros-custo",
         "/gestor/compras",
         "/gestor/convites",
         "/gestor/orcamentos",
+        "/gestor/verbas",
         "/instalar",
         "/inteligencia-comercial",
         "/kpis/sicoob",
@@ -23198,6 +24331,7 @@
         "/orcamentos/:id/editar",
         "/orcamentos/:id/visualizar",
         "/orcamentos/dashboard",
+        "/orcamentos/historico-aprovacoes",
         "/orcamentos/kanban",
         "/orcamentos/lista",
         "/orcamentos/novo",
@@ -23394,8 +24528,23 @@
   "problemas": [
     {
       "tipo": "rota_sem_menu",
+      "id": "/admin/auditoria",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
       "id": "/admin/auditoria-propriedade",
       "detalhe": "src/routes/config/dev.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/admin/auditoria/evidencias",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/admin/business",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
       "tipo": "rota_sem_menu",
@@ -23415,6 +24564,11 @@
     {
       "tipo": "rota_sem_menu",
       "id": "/admin/kit-templates",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/admin/kit-templates/metricas",
       "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
@@ -23466,6 +24620,11 @@
       "tipo": "rota_sem_menu",
       "id": "/admin/seguranca/migracao-papeis",
       "detalhe": "src/routes/config/dev.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/admin/usuarios/promover",
+      "detalhe": "src/routes/config/admin.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
       "tipo": "rota_sem_menu",
@@ -23540,6 +24699,11 @@
     {
       "tipo": "rota_sem_menu",
       "id": "/orcamentos/dashboard",
+      "detalhe": "src/routes/config/quotes.ts declara a rota, mas nenhum item do menu aponta para ela"
+    },
+    {
+      "tipo": "rota_sem_menu",
+      "id": "/orcamentos/historico-aprovacoes",
       "detalhe": "src/routes/config/quotes.ts declara a rota, mas nenhum item do menu aponta para ela"
     },
     {
