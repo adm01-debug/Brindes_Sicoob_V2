@@ -40,6 +40,10 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // Trabalhador de pg_cron criado pela migration 20261130210000: despacha o que
+  // o Não Perturbe e o resumo diário deixavam parado. Fora da allowlist, o job
+  // chamaria uma função nunca publicada.
+  'dispatch-notification-queue',
 ];
 
 function getFunctions(payload, label) {
