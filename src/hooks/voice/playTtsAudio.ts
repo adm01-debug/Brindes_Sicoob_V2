@@ -119,12 +119,17 @@ export function playTtsAudio(
     
     if (!ttsResponse.ok) {
       const errBody = await ttsResponse.text().catch(() => "");
-      throw new Error(`TTS failed: ${ttsResponse.status} - ${errBody}`);
+      // ADM-55: marca a origem da falha para o chamador decidir entre cair
+      // para a voz do navegador (servidor) ou pedir um novo toque (autoplay).
+      throw Object.assign(new Error(`TTS failed: ${ttsResponse.status} - ${errBody}`), {
+        ttsFailure: "server" as const,
+        status: ttsResponse.status,
+      });
     }
 
     const blob = await ttsResponse.blob();
     if (blob.size === 0) {
-      throw new Error("Empty audio response");
+      throw Object.assign(new Error("Empty audio response"), { ttsFailure: "server" as const });
     }
 
     await primingPromise;
@@ -157,7 +162,7 @@ export function playTtsAudio(
 
       activeAudio.onerror = () => {
         cleanup();
-        reject(new Error("Audio playback error"));
+        reject(Object.assign(new Error("Audio playback error"), { ttsFailure: "playback" as const }));
       };
 
       Promise.resolve(activeAudio.play())
@@ -166,7 +171,11 @@ export function playTtsAudio(
         })
         .catch((err) => {
           cleanup();
-          reject(err);
+          // `NotAllowedError` = autoplay barrado; o resto é falha do áudio.
+          const bloqueado = err instanceof DOMException && err.name === "NotAllowedError";
+          reject(Object.assign(err instanceof Error ? err : new Error(String(err)), {
+            ttsFailure: bloqueado ? ("autoplay" as const) : ("playback" as const),
+          }));
         });
     });
   })();
