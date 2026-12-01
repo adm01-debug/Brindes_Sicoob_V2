@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "fd31b328c832fa16ad541696b03348417c8f7e2d",
+  "commit": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
   "branch": "main",
-  "data_commit": "2026-12-01T21:32:57Z",
+  "data_commit": "2026-12-01T21:47:34Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8eb412e",
+    "data": "2026-12-01",
+    "assunto": "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)"
+   },
    {
     "sha": "fd31b32",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "4b262a3",
     "data": "2026-11-29",
     "assunto": "feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)"
-   },
-   {
-    "sha": "661e165",
-    "data": "2026-11-29",
-    "assunto": "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)"
    }
   ],
-  "arquivos_mudados_7d": 443,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 77
+    "mudancas": 78
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/components/kit-builder",
@@ -274,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5398,
   "arquivos_codigo": 3259,
-  "linhas_codigo": 518329,
+  "linhas_codigo": 518465,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37867
+   "linhas": 38003
   },
   "tailwind.config.ts": {
    "arquivos": 1,

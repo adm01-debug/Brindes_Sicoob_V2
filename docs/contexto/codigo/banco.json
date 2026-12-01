@@ -25985,6 +25985,7 @@
    "usada_em_edges": [
     "categories-api",
     "collections-watcher",
+    "comparison-price-watcher",
     "expert-chat",
     "external-db-bridge",
     "favorites-watcher",

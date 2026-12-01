@@ -512,7 +512,7 @@
    "nome": "collections-watcher",
    "entrada": "supabase/functions/collections-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 143,
+   "linhas": 160,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -533,6 +533,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "catalog-client.ts",
     "cors.ts",
     "internal-service-auth.ts",
     "supabase-client-adapter.ts"
@@ -607,7 +608,7 @@
    "nome": "comparison-price-watcher",
    "entrada": "supabase/functions/comparison-price-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 122,
+   "linhas": 164,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -615,6 +616,7 @@
    ],
    "tabelas": [
     "price_history",
+    "products",
     "user_comparisons",
     "workspace_notifications"
    ],
@@ -627,6 +629,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "catalog-client.ts",
     "cors.ts",
     "internal-service-auth.ts"
    ],
@@ -1298,7 +1301,7 @@
    "nome": "favorites-watcher",
    "entrada": "supabase/functions/favorites-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 141,
+   "linhas": 157,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1318,6 +1321,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "catalog-client.ts",
     "cors.ts",
     "internal-service-auth.ts",
     "supabase-client-adapter.ts"
@@ -3613,7 +3617,7 @@
    "nome": "visual-search",
    "entrada": "supabase/functions/visual-search/index.ts",
    "arquivos": 1,
-   "linhas": 222,
+   "linhas": 232,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3634,6 +3638,7 @@
     "ai-usage.ts",
     "auth.ts",
     "bot-protection.ts",
+    "catalog-client.ts",
     "cors.ts",
     "pgrest-filter.ts",
     "rate-limiter.ts",

@@ -12298,7 +12298,8 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
-   "supabase/functions/_shared/external-read-only.ts"
+   "supabase/functions/_shared/external-read-only.ts",
+   "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/_shared/connection-test-runner.ts": [
    "supabase/functions/_shared/connection-timeouts.ts",
@@ -12376,6 +12377,7 @@
    "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/collections-watcher/index.ts": [
+   "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
@@ -12391,6 +12393,7 @@
    "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/comparison-price-watcher/index.ts": [
+   "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts"
   ],
@@ -12503,6 +12506,7 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/favorites-watcher/index.ts": [
+   "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
@@ -12886,6 +12890,7 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
+   "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/pgrest-filter.ts",
    "supabase/functions/_shared/rate-limiter.ts",

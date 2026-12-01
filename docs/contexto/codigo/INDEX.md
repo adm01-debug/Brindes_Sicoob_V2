@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd31b328c832fa16ad541696b03348417c8f7e2d` (2026-12-01T21:32:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8eb412ea95501279f9f652fec0131ef8d1a5dae3` (2026-12-01T21:47:34Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5398 |
 | arquivos_codigo | 3259 |
-| linhas_codigo | 518329 |
+| linhas_codigo | 518465 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -330,7 +330,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `collections-watcher` (verify_jwt=false) — tabelas: collection_items, collections, products, workspace_notifications; chamada por 0 arquivo(s) do front
 - `commemorative-dates` — tabelas: v_commemorative_dates_with_colors; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `comparison-ai-advisor` — tabelas: -; chamada por 1 arquivo(s) do front
-- `comparison-price-watcher` (verify_jwt=false) — tabelas: price_history, user_comparisons, workspace_notifications; chamada por 0 arquivo(s) do front
+- `comparison-price-watcher` (verify_jwt=false) — tabelas: price_history, products, user_comparisons, workspace_notifications; chamada por 0 arquivo(s) do front
 - `comparisons-public-react` — tabelas: bot_detection_log, comparison_reactions, user_comparisons; chamada por 1 arquivo(s) do front
 - `connection-tester` — tabelas: connection_test_history, external_connections, user_roles; chamada por 4 arquivo(s) do front
 - `connections-auto-test` — tabelas: external_connections; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -484,8 +484,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38008 nós · 63392 arestas · 2804 comunidades · grafo do commit `fd31b328`
-- comunidades maiores: ref_hooks (685), ref_components (461), ref_integrations (387), ref_lib (294), react (214), framer-motion (200), react-router-dom (197), getCorsHeaders (194), ref_contexts (183), date-fns (162), ref_node_fs (160), ref_stores (157)
+- 38011 nós · 63413 arestas · 2814 comunidades · grafo do commit `8eb412ea`
+- comunidades maiores: ref_hooks (619), ref_components (560), ref_integrations (531), ref_lib (315), react (236), react-router-dom (219), ref_contexts (199), framer-motion (194), getCorsHeaders (191), ref_node_fs (191), ref_types (162), ref_stores (156)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `8eb412e` fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)
 - 2026-12-01 `fd31b32` fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)
 - 2026-12-01 `5b1b14b` fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)
 - 2026-12-01 `b80dc20` feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-30 `e70fe6c` feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)
 - 2026-11-30 `45f2423` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)
 - 2026-11-30 `ec47f4f` chore(inventario): estado real do banco e do codigo [auto] (#553)
-- 2026-11-29 `9ecd06e` fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

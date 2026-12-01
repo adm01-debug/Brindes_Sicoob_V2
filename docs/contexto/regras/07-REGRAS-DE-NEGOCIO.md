@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `fd31b328c8` · branch `main` · 2026-12-01 21:33 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8eb412ea95` · branch `main` · 2026-12-01 21:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4297,6 +4297,10 @@ _nenhum item encontrado_
   ```
   cancelled = true; await Promise.all([ reader.cancel(reason), finalize("error", reason), ]);
   ```
+- **precoDoCatalogo(p: { sale_price?: number | null; price?: number | null })** — `supabase/functions/_shared/catalog-client.ts`
+  ```
+  const valor = Number(p.sale_price ?? p.price ?? 0); return Number.isFinite(valor) && valor > 0 ? valor : null;
+  ```
 - **canRequest()** — `supabase/functions/_shared/circuit-breaker.ts`
   ```
   const now = Date.now(); if (this.state === "OPEN") { if (now - this.openedAt >= this.cfg.openDurationMs) { this.state = "HALF_OPEN"; return true; } return false; } return true;
@@ -4592,7 +4596,7 @@ _nenhum item encontrado_
 | `// "Consultar prazo" cravado no código para 100% dos produtos. Em listagem o` | `supabase/functions/_shared/external-product-contract.ts` |
 | `* Aceita qualquer Database / SchemaName, com default "public" — cobre 100%` | `supabase/functions/_shared/supabase-client-adapter.ts` |
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
-| `* Cruza user_comparisons ativas com price_history; se houve queda > 5% nos` | `supabase/functions/comparison-price-watcher/index.ts` |
+| `* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira` | `supabase/functions/comparison-price-watcher/index.ts` |
 | `http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s` | `tests/load/basic-smoke.js` |
 | `http_req_failed: ['rate<0.01'], // Error rate below 1%` | `tests/load/basic-smoke.js` |
 
@@ -6540,4 +6544,4 @@ _nenhum item encontrado_
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| … +380 linhas — lista completa em `context.json` | |
+| … +381 linhas — lista completa em `context.json` | |

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "fd31b328c832fa16ad541696b03348417c8f7e2d",
+  "sha": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 21:33 UTC",
+  "generated_at": "2026-12-01 21:48 UTC",
   "files_total": 5401,
   "code_files": 3954,
-  "code_lines": 585650
+  "code_lines": 585786
  },
  "version": "1.3.2",
- "facts_hash": "18ff6e7c100a170d",
+ "facts_hash": "2ceefd6661e4de34",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -59523,7 +59523,9 @@
     "tables": [
      "collection_items",
      "collections",
+     "integration_credentials",
      "products",
+     "user_roles",
      "workspace_notifications"
     ],
     "env": [
@@ -59589,7 +59591,11 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "user_comparisons"
+     "integration_credentials",
+     "price_history",
+     "products",
+     "user_comparisons",
+     "user_roles"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -60070,7 +60076,9 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "favorite_items",
+     "integration_credentials",
      "products",
+     "user_roles",
      "workspace_notifications"
     ],
     "env": [
@@ -61771,6 +61779,7 @@
     "tables": [
      "ai_usage_logs",
      "bot_detection_log",
+     "integration_credentials",
      "products",
      "user_roles"
     ],
@@ -67945,7 +67954,7 @@
   {
    "module": "supabase/functions",
    "files": 226,
-   "lines": 37867,
+   "lines": 38003,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68006,6 +68015,7 @@
     "ownership_repair_logs",
     "pa_budgets",
     "postos_atendimento",
+    "price_history",
     "product_categories",
     "product_category_assignments",
     "product_images",
@@ -68060,7 +68070,7 @@
     "authorize.ts: AppRole, AuthorizeOptions, AuthorizeResult, authorize",
     "background-task.ts: deferBackgroundTask",
     "bot-protection.ts: BotCheckResult, detectBot, getClientIp, BotProtectionResult, runBotProtection",
-    "catalog-client.ts: prepareAuthenticatedCatalogRequest, createExternalCatalogClient, catalogFunctionErrorResponse",
+    "catalog-client.ts: resetCatalogClientCache, getReadOnlyCatalogClient, precoDoCatalogo, prepareAuthenticatedCatalogRequest, createExternalCatalogClient, catalogFunctionErrorResponse",
     "catalog-redaction.ts: INTERNAL_CATALOG_FIELDS, redactInternalCatalogFields",
     "circuit-breaker.ts: getAllBreakerStatuses, getBreaker, circuitOpenResponse",
     "connection-test-runner.ts: TriggeredBy, ErrorKind, RunOptions, TRANSIENT_ERROR_KINDS, isTransientFailure, RunResult",
@@ -69831,7 +69841,11 @@
    "price_history": {
     "select": [
      "src/components/compare/HistoricalPriceOverlay.tsx",
-     "src/components/compare/PriceSparkline.tsx"
+     "src/components/compare/PriceSparkline.tsx",
+     "supabase/functions/comparison-price-watcher/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/comparison-price-watcher/index.ts"
     ]
    },
    "product_categories": {
@@ -69972,6 +69986,7 @@
      "src/components/admin/connections/DataSourceDebugTab.tsx",
      "supabase/functions/categories-api/index.ts",
      "supabase/functions/collections-watcher/index.ts",
+     "supabase/functions/comparison-price-watcher/index.ts",
      "supabase/functions/expert-chat/index.ts",
      "supabase/functions/external-db-bridge/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
@@ -85051,6 +85066,10 @@
    {
     "file": "supabase/functions/visual-search/index.ts",
     "text": "Rate limit: 20 req/min por usuário"
+   },
+   {
+    "file": "supabase/functions/visual-search/index.ts",
+    "text": "campo de origem no catálogo e não pode vazar no lugar de `price`."
    },
    {
     "file": "supabase/migrations/20260317221652_1ff31fef-03db-459a-9831-8b011ed78067.sql",
@@ -113479,6 +113498,12 @@
     "body": "cancelled = true; await Promise.all([ reader.cancel(reason), finalize(\"error\", reason), ]);"
    },
    {
+    "file": "supabase/functions/_shared/catalog-client.ts",
+    "name": "precoDoCatalogo",
+    "params": "p: { sale_price?: number | null; price?: number | null }",
+    "body": "const valor = Number(p.sale_price ?? p.price ?? 0); return Number.isFinite(valor) && valor > 0 ? valor : null;"
+   },
+   {
     "file": "supabase/functions/_shared/circuit-breaker.ts",
     "name": "canRequest",
     "params": "",
@@ -115892,7 +115917,7 @@
    },
    {
     "file": "supabase/functions/comparison-price-watcher/index.ts",
-    "line": "* Cruza user_comparisons ativas com price_history; se houve queda > 5% nos"
+    "line": "* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira"
    },
    {
     "file": "tests/load/basic-smoke.js",
@@ -237443,11 +237468,22 @@
   },
   "supabase/functions/_shared/catalog-client.ts": {
    "path": "supabase/functions/_shared/catalog-client.ts",
-   "lines": 68,
+   "lines": 119,
    "exports": [
+    "function resetCatalogClientCache",
+    "function getReadOnlyCatalogClient",
+    "function precoDoCatalogo",
     "function prepareAuthenticatedCatalogRequest",
     "function createExternalCatalogClient",
     "function catalogFunctionErrorResponse"
+   ],
+   "doc": "Cliente de leitura do catálogo externo (`doufsxqlfjyuvxuezpln`). O portal local NÃO tem tabela `products` — ela vive no sistema de origem. Credencial resolvida DB-first (`integration_credentials`), com fallback para env, igual ao `external-db-bridge`.",
+   "calc_fns": [
+    {
+     "name": "precoDoCatalogo",
+     "params": "p: { sale_price?: number | null; price?: number | null }",
+     "body": "const valor = Number(p.sale_price ?? p.price ?? 0); return Number.isFinite(valor) && valor > 0 ? valor : null;"
+    }
    ],
    "uses_service_role": true
   },
@@ -239333,7 +239369,7 @@
   },
   "supabase/functions/collections-watcher/index.ts": {
    "path": "supabase/functions/collections-watcher/index.ts",
-   "lines": 143,
+   "lines": 160,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -239376,7 +239412,8 @@
     "products": [
      "id",
      "name",
-     "price"
+     "price",
+     "sale_price"
     ]
    },
    "env": [
@@ -239524,11 +239561,23 @@
   },
   "supabase/functions/comparison-price-watcher/index.ts": {
    "path": "supabase/functions/comparison-price-watcher/index.ts",
-   "lines": 122,
+   "lines": 164,
    "tables": [
     {
      "table": "user_comparisons",
      "op": "select"
+    },
+    {
+     "table": "products",
+     "op": "select"
+    },
+    {
+     "table": "price_history",
+     "op": "select"
+    },
+    {
+     "table": "price_history",
+     "op": "insert"
     }
    ],
    "table_cols": {
@@ -239536,6 +239585,15 @@
      "id",
      "items",
      "user_id"
+    ],
+    "products": [
+     "id",
+     "price",
+     "sale_price"
+    ],
+    "price_history": [
+     "product_id",
+     "recorded_at"
     ]
    },
    "env": [
@@ -239560,7 +239618,7 @@
     }
    ],
    "percents": [
-    "* Cruza user_comparisons ativas com price_history; se houve queda > 5% nos"
+    "* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira"
    ],
    "pagination": [
     "500"
@@ -241615,7 +241673,7 @@
   },
   "supabase/functions/favorites-watcher/index.ts": {
    "path": "supabase/functions/favorites-watcher/index.ts",
-   "lines": 141,
+   "lines": 157,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -241651,7 +241709,8 @@
     "products": [
      "id",
      "name",
-     "price"
+     "price",
+     "sale_price"
     ]
    },
    "env": [
@@ -246790,7 +246849,7 @@
   },
   "supabase/functions/visual-search/index.ts": {
    "path": "supabase/functions/visual-search/index.ts",
-   "lines": 222,
+   "lines": 232,
    "tables": [
     {
      "table": "products",
@@ -246808,6 +246867,7 @@
      "materials",
      "name",
      "price",
+     "sale_price",
      "sku",
      "subcategory",
      "tags"
@@ -246858,7 +246918,8 @@
    ],
    "rule_comments": [
     "Anti-scraping (UA blacklist + IP rate limit + bot logging)",
-    "Rate limit: 20 req/min por usuário"
+    "Rate limit: 20 req/min por usuário",
+    "campo de origem no catálogo e não pode vazar no lugar de `price`."
    ],
    "pagination": [
     "20"
@@ -265811,10 +265872,24 @@
   }
  },
  "git": {
-  "sha": "fd31b328c832fa16ad541696b03348417c8f7e2d",
+  "sha": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8eb412e",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "supabase/functions/_shared/catalog-client.ts",
+     "supabase/functions/collections-watcher/index.ts",
+     "supabase/functions/comparison-price-watcher/index.ts",
+     "supabase/functions/favorites-watcher/index.ts",
+     "supabase/functions/visual-search/index.ts"
+    ]
+   },
    {
     "sha": "fd31b32",
     "date": "2026-12-01",
@@ -266157,32 +266232,20 @@
      "public/sw.js",
      "src/lib/sw-register.ts"
     ]
-   },
-   {
-    "sha": "fbd10fc",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "src/components/auth/PasskeyLogin.tsx",
-     "src/hooks/useWebAuthn.ts",
-     "supabase/functions/bi-copilot/index.ts",
-     "supabase/functions/comparison-ai-advisor/index.ts",
-     "supabase/functions/kit-ai-builder/index.ts",
-     "supabase/functions/kit-identity-suggest/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    6
+    5
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    6
+    5
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    3
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -266209,8 +266272,24 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    2
+    "supabase/functions/_shared/catalog-client.ts",
+    1
+   ],
+   [
+    "supabase/functions/collections-watcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/comparison-price-watcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/favorites-watcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/visual-search/index.ts",
+    1
    ],
    [
     "src/components/expert/chat/useExpertChatTts.ts",
@@ -266234,26 +266313,6 @@
    ],
    [
     "src/hooks/useIntelligenceExport.ts",
-    1
-   ],
-   [
-    "tests/hooks/useIntelligenceExport.test.tsx",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "supabase/functions/manage-users/index.ts",
-    1
-   ],
-   [
-    "tests/security/manage-users-authz.test.ts",
-    1
-   ],
-   [
-    "docs/qa/00-RESUMO.md",
     1
    ]
   ]
