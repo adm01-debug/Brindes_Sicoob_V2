@@ -614,9 +614,11 @@ IA e voz: Flow em `components/expert/chat/useExpertChat.ts:200` → `expert-chat
 ### ADM-55 — TTS sem fallback e com mensagem de erro enganosa
 - Status: PARCIAL
 - Origem: README §4 "TTS (Text-to-Speech)".
-- Evidência no código: `src/components/expert/chat/useExpertChatTts.ts:27-32`: qualquer falha de `elevenlabs-tts` (chave ausente, crédito, 5xx) vira "O navegador bloqueou a reprodução". Não há fallback para `speechSynthesis`, enquanto o STT tem fallback Web Speech.
-- O que falta: diferenciar erro de servidor de autoplay bloqueado e cair para síntese do navegador.
-- Impacto no negócio: sem crédito ElevenLabs, o "ouvir resposta" do Flow some e a mensagem culpa o navegador.
+- Status: **COMPLETA (2026-12-01)**.
+- Evidência original: `src/components/expert/chat/useExpertChatTts.ts:27-32`: qualquer falha de `elevenlabs-tts` (chave ausente, crédito, 5xx) virava "O navegador bloqueou a reprodução".
+- O que foi feito: `src/hooks/voice/speechSynthesisFallback.ts` (novo) lê o texto com a voz nativa do navegador. `playTtsAudio.ts` marca cada falha com `ttsFailure` (`server` | `autoplay` | `playback`), e `useExpertChatTts` só cai para o navegador quando a falha é de servidor — autoplay bloqueado continua pedindo um novo toque, agora com a mensagem certa. A mensagem de erro passou a dizer a causa real.
+- Verificado: `tests/hooks/useExpertChatTtsFallback.test.tsx` (3 casos: servidor → navegador, autoplay → pede toque, sucesso → não aciona navegador). `tsc -p tsconfig.app.json` limpo, baseline de tipagem sem regressão.
+- Impacto no negócio: sem crédito ElevenLabs o "ouvir resposta" do Flow continua funcionando, com voz do dispositivo.
 - Esforço: P
 - Prioridade: P3
 
