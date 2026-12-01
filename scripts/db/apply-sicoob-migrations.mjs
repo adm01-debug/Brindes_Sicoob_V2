@@ -292,6 +292,22 @@ const TARGETS = [
     file: "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql",
     sha256: "705624daf4195c21391d63cb3aa02acb19782f8b3ec68adfb53e520509a1508b",
   },
+  {
+    file: "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
+    sha256: "9202328384d55c3bc71566db236159a239252bbce9019d53a17c38335d9e1f73",
+  },
+  {
+    file: "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+    sha256: "b04192a43002b19c64abbb3f479edc9730f5e5151b75cdcbf5dc71ea8bcee15c",
+  },
+  {
+    file: "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+    sha256: "254ceb6ab2909c2fcbe98134e91d09b80bb4bbe4f6d49452f3eb996954a2b2aa",
+  },
+  {
+    file: "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
+    sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1155,7 +1171,10 @@ export function buildManagementApiBatch(targets, before) {
     .map((target) => {
       const row = before.get(target.version);
       return { version: row.version, name: row.name, statements: row.statements };
-    });
+    })
+    // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist não está em ordem de
+    // versão, e array jsonb compara por posição — fora de ordem a guarda cancelava todo lote.
+    .sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
   const versions = targets.map((target) => dollarQuote(target.version, "version")).join(", ");
   const expectedState = dollarQuote(JSON.stringify(currentRows), "expected_state");
   const pending = targets.filter((target) => !before.has(target.version));
