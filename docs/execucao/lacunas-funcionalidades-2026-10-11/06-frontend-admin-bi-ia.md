@@ -569,11 +569,12 @@ IA: `useMockupGenerator.ts` → `hooks/mockup/mockupGenerationService.ts:240` �
 - Prioridade: P2
 
 ### ADM-51 — Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole falhas
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: as edge functions devolvem 402/429 (`generate-mockup/index.ts:233-243`, `generate-ad-image/index.ts:222-231`).
-- Evidência no código: `mockupGenerationService.ts:219-229` relança o erro genérico do `supabase-js` ("non-2xx") sem ler o corpo nem o status. `:253-257` só faz `console.error` quando uma área falha no lote. `useMagicUpGeneration.ts:204` faz `if (error) throw error` e `:259` mostra a mensagem crua. Já `MarketIntelligenceInsightsCard.tsx:46-47`, `TrendsInsightsCard.tsx:43-46` e `hooks/voice/retry.ts:47-48` tratam o caso corretamente.
-- O que falta: utilitário comum que mapeie 402/429 para "créditos esgotados" ou "aguarde" e liste as áreas que falharam no lote.
-- Impacto no negócio: quando acaba o crédito, o vendedor vê "erro" genérico e tenta de novo, sem entender a causa.
+- Evidência no código (antes): `mockupGenerationService.ts` relançava o erro genérico do `supabase-js` ("non-2xx") sem ler o status; o lote só fazia `console.error` quando uma área falhava. `useMagicUpGeneration.ts` fazia `if (error) throw error` e mostrava a mensagem crua.
+- Resolvido em: `src/lib/ai-error-copy.ts` — `detectAiErrorCode`/`describeAiError`/`aiErrorMessage`. Lê o status real do `FunctionsHttpError` em `error.context.status` (a mensagem do `supabase-js` é sempre "Edge Function returned a non-2xx status code") e também reconhece o código no corpo (`insufficient_credits`, `rate_limit_exceeded`) e no 500 de "not configured". Aplicado em `mockupGenerationService.ts` (erro do invoke + lote agora lista as áreas que falharam num `toast.error` e, quando a causa é quota, reporta a causa) e em `useMagicUpGeneration.ts` (`traduzErroDeIa` + `aiErrorMessage` no toast).
+- Testes: `tests/lib/ai-error-copy.test.ts` (10 casos: 402/429 via `context`, corpo com código, 500 não classificado, `blocksRetry`, fallback).
+- Impacto no negócio: quando o crédito acaba, o vendedor lê "Sem créditos de IA" e sabe que não adianta repetir; no lote ele vê exatamente quais áreas falharam.
 - Esforço: P
 - Prioridade: P2
 
