@@ -5,7 +5,7 @@ import { z } from '../_shared/zod-validate.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { sanitizeIlikeValue } from '../_shared/pgrest-filter.ts';
-import { getReadOnlyCatalogClient } from '../_shared/catalog-client.ts';
+import { getReadOnlyCatalogClient, precoDoCatalogo } from '../_shared/catalog-client.ts';
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -183,14 +183,20 @@ Responda APENAS em JSON com este formato:
       const { data: directProducts, error: directError } = catalog
         ? await catalog
           .from("products")
-          .select("id, name, sku, category_name, subcategory, description, sale_price, colors, materials, tags, images")
+          .select("id, name, sku, category_name, subcategory, description, sale_price, price, colors, materials, tags, images")
           .eq("is_active", true)
           .or(`name.ilike.%${sanitizeIlikeValue(productAnalysis.productType ?? "")}%,category_name.ilike.%${sanitizeIlikeValue(productAnalysis.category ?? "")}%`)
           .limit(20)
         : { data: null, error: null };
 
       if (!directError && directProducts) {
-        finalProducts = directProducts.map(p => ({ ...p, relevance: 0.5 }));
+        // O contrato devolvido ao front é `price` (o mesmo do RPC semântico, consumido
+        // por src/components/search/VisualSearchButton.tsx:30). `sale_price` é só o
+        // campo de origem no catálogo e não pode vazar no lugar de `price`.
+        finalProducts = directProducts.map((p: Record<string, unknown> & { sale_price?: number | null; price?: number | null }) => {
+          const { sale_price: _salePrice, ...resto } = p;
+          return { ...resto, price: precoDoCatalogo(p) ?? 0, relevance: 0.5 };
+        });
       }
     }
 
