@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { Send, Loader2, Mic, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useEffect, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
+import { useEffect, useRef, type KeyboardEvent, type MutableRefObject, type RefObject } from "react";
 import {
   isWebSpeechSupported,
   startWebSpeech,
@@ -25,9 +25,24 @@ export function ChatInputBar({
   input, setInput, isLoading, inputRef, isFromVoiceRef,
   onKeyDown, onSend, onStopGenerating, setIsFromVoice,
 }: ChatInputBarProps) {
+  // O envio automático depois do ditado é agendado com setTimeout; sem guardar o
+  // id, o timer sobrevivia ao desmonte e disparava `document.querySelector` num
+  // DOM que não existe mais (clique fantasma no envio; no Vitest, erro não
+  // tratado `document is not defined` que reprovava a suíte inteira).
+  const envioPorVozRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   // Ao fechar o Flow ou desmontar a barra, o microfone precisa parar — antes
   // o reconhecimento seguia aberto sem ninguém escutando o resultado.
-  useEffect(() => () => stopWebSpeech(), []);
+  useEffect(
+    () => () => {
+      stopWebSpeech();
+      if (envioPorVozRef.current !== null) {
+        clearTimeout(envioPorVozRef.current);
+        envioPorVozRef.current = null;
+      }
+    },
+    [],
+  );
 
   const handleVoiceInput = () => {
     stopWebSpeech();
@@ -44,8 +59,10 @@ export function ChatInputBar({
         setInput(texto);
         isFromVoiceRef.current = true;
         setIsFromVoice(true);
-        setTimeout(() => {
-          const sendBtn = document.querySelector('[data-oracle-send]') as HTMLButtonElement;
+        if (envioPorVozRef.current !== null) clearTimeout(envioPorVozRef.current);
+        envioPorVozRef.current = setTimeout(() => {
+          envioPorVozRef.current = null;
+          const sendBtn = document.querySelector('[data-oracle-send]') as HTMLButtonElement | null;
           sendBtn?.click();
         }, 100);
       },
