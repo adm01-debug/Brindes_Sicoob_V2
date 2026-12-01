@@ -60,7 +60,8 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    if (!body.question || body.question.length > 500) {
+    // body.question vem do corpo da requisição: exige string antes do escape.
+    if (typeof body.question !== "string" || !body.question || body.question.length > 500) {
       return new Response(JSON.stringify({ error: "Pergunta inválida." }), {
         status: 400,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
