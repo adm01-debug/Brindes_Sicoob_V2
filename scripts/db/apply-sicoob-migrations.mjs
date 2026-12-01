@@ -309,6 +309,10 @@ const TARGETS = [
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
   {
+    file: "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+    sha256: "b0101789d2d8ccd4c8280a67c97afb7b1a565ddd9eb72e1f78c911c1375ef911",
+  },
+  {
     file: "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
     sha256: "23db7107e966a8e3143e336ee3e2ecff86bd3b078eebb614cb6852c75310922d",
   },

@@ -40,6 +40,10 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // ADM-27: worker de pg_cron (migration 20261130210000) que despacha o Nao
+  // Perturbe e o resumo diario. Sem allowlist a funcao nunca e publicada e o
+  // agendamento bate em 404.
+  'dispatch-notification-queue',
 ];
 
 function getFunctions(payload, label) {

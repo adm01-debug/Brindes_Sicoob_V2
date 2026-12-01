@@ -7,6 +7,8 @@
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { createStructuredLogger, withStructuredLogging } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { processarFila, type Agendada, type Digest, type RunnerDeps } from "./queue-runner.ts";
 import type { NotificationPreferences } from "./notification-channels.ts";
 
@@ -22,12 +24,18 @@ function json(body: unknown, status = 200) {
   });
 }
 
-Deno.serve(async (req: Request) => {
+const handler = async (req: Request): Promise<Response> => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
 
   const denied = await requireInternalService(req);
   if (denied) return denied;
+
+  const log = createStructuredLogger({
+    fn: "dispatch-notification-queue",
+    requestId: getOrCreateRequestId(req),
+    req,
+  });
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL") ?? "",
@@ -107,9 +115,14 @@ Deno.serve(async (req: Request) => {
 
   try {
     const resultado = await processarFila(deps);
+    // Contadores apenas: nada de user_id, e-mail ou corpo de notificacao no log.
+    log.info("fila_despachada", { ...resultado });
     return json({ success: true, ...resultado });
   } catch (erro) {
     const mensagem = erro instanceof Error ? erro.message : "erro desconhecido";
+    log.error("fila_falhou", { motivo: mensagem });
     return json({ error: mensagem }, 500);
   }
-});
+};
+
+Deno.serve(withStructuredLogging("dispatch-notification-queue", handler));
