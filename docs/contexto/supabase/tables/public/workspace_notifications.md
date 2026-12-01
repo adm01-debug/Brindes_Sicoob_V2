@@ -89,7 +89,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_workspace_notification_push | AFTER | INSERT | ROW | enabled | public.trg_workspace_notification_push |
 
 
 ## Grants

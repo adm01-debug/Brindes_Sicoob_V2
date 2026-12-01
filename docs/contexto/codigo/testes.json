@@ -7585,12 +7585,12 @@
   {
    "arquivo": "tests/scenarios/supabase-sql-client.scenario.mjs",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 201,
    "testa": [
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/supabase-sql-client.mjs"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "tests/scenarios/view-notification-hardening.scenario.mjs",

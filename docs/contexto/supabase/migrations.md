@@ -167,6 +167,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261118150000 | [fix_connections_auto_test_interval_hourly](migrations/20261118150000_fix_connections_auto_test_interval_hourly.sql) | 1 |
 | 20261119140000 | [fix_compliance_rls_scan](migrations/20261119140000_fix_compliance_rls_scan.sql) | 1 |
 | 20261122120000 | [pa_budget_full_lifecycle](migrations/20261122120000_pa_budget_full_lifecycle.sql) | 1 |
+| 20261122180000 | [schedule_scheduled_reports_worker](migrations/20261122180000_schedule_scheduled_reports_worker.sql) | 1 |
+| 20261122210000 | [allow_worker_deactivate_revoked_report](migrations/20261122210000_allow_worker_deactivate_revoked_report.sql) | 1 |
 | 20261123090000 | [notify_singular_quote_decision](migrations/20261123090000_notify_singular_quote_decision.sql) | 1 |
 | 20261124142500 | [revoke_execute_pa_budget_triggers](migrations/20261124142500_revoke_execute_pa_budget_triggers.sql) | 1 |
 | 20261125100000 | [notification_functions_contract](migrations/20261125100000_notification_functions_contract.sql) | 1 |
@@ -179,6 +181,11 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261126140000 | [grant_admin_write_sicoob_centrais](migrations/20261126140000_grant_admin_write_sicoob_centrais.sql) | 1 |
 | 20261126160000 | [sicoob_escopo_gerente_papeis_reais](migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql) | 1 |
 | 20261126170000 | [cooperativa_budget_ceiling](migrations/20261126170000_cooperativa_budget_ceiling.sql) | 1 |
+| 20261127120000 | [limit_increase_requests_escopo_por_pa](migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql) | 1 |
 | 20261127150000 | [approval_worker_health_ignores_empty_timeouts](migrations/20261127150000_approval_worker_health_ignores_empty_timeouts.sql) | 1 |
 | 20261127153000 | [fix_approval_dispatch_response_skew](migrations/20261127153000_fix_approval_dispatch_response_skew.sql) | 1 |
 | 20261127190000 | [prune_cron_job_run_details](migrations/20261127190000_prune_cron_job_run_details.sql) | 1 |
+| 20261127223000 | [cleanup_old_notifications_drop_before_create](migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql) | 1 |
+| 20261129120000 | [push_real_para_notificacoes_de_negocio](migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql) | 1 |
+| 20261130120000 | [adm40_industry_trend_window](migrations/20261130120000_adm40_industry_trend_window.sql) | 1 |
+| 20261130140000 | [fe013_avatar_proprio](migrations/20261130140000_fe013_avatar_proprio.sql) | 1 |

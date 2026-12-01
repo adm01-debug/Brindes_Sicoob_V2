@@ -50486,15 +50486,6 @@
         },
         {
           "active": true,
-          "command": "SELECT public.dispatch_scheduled_reports();",
-          "database": "postgres",
-          "jobid": 36,
-          "jobname": "scheduled-reports-worker",
-          "schedule": "*/10 * * * *",
-          "username": "postgres"
-        },
-        {
-          "active": true,
           "command": "\n    DELETE FROM cron.job_run_details\n    WHERE end_time < now() - interval '7 days';\n  ",
           "database": "postgres",
           "jobid": 37,
@@ -50518,6 +50509,15 @@
           "jobid": 39,
           "jobname": "connections-health-check",
           "schedule": "7,22,37,52 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_scheduled_reports();",
+          "database": "postgres",
+          "jobid": 41,
+          "jobname": "scheduled-reports-worker",
+          "schedule": "*/10 * * * *",
           "username": "postgres"
         }
       ]
@@ -54995,7 +54995,7 @@
           ],
           "code_total_files": 2,
           "cron": [
-            "36:scheduled-reports-worker"
+            "41:scheduled-reports-worker"
           ],
           "db": [],
           "triggers": [],
@@ -55483,6 +55483,43 @@
         "name": "enqueue_due_sicoob_scheduled_exports",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_user_id uuid, _title text, _message text, _type text, _category text, _action_url text, _metadata jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.trg_workspace_notification_push"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "486f7542ccb2577a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "enqueue_notification_push",
+        "owner": "postgres",
+        "returns": "bigint",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56578,21 +56615,21 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "BI: top produtos orcados para empresas do mesmo ramo. Traz a janela atual (_days) e a anterior de mesmo tamanho (previous_*) para que a tendencia seja medida, nao estimada.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b66a9dc38b0ee55b",
-        "execute_api_roles": "authenticated, service_role",
-        "execute_public": false,
+        "definition_sha": "62468dc6d89ffcf7",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
         "leakproof": false,
         "name": "get_industry_top_products",
         "owner": "postgres",
-        "returns": "TABLE(product_id text, product_name text, product_image_url text, total_quantity bigint, unique_clients bigint, unique_sellers bigint, total_revenue numeric, avg_unit_price numeric)",
+        "returns": "TABLE(product_id text, product_name text, product_image_url text, total_quantity bigint, unique_clients bigint, unique_sellers bigint, total_revenue numeric, avg_unit_price numeric, previous_quantity bigint, previous_clients bigint)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -66417,6 +66454,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "trg_sync_external_connections",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.workspace_notifications.trg_workspace_notification_push"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "0183775fc1d60f7d",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "trg_workspace_notification_push",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -80978,6 +81052,12 @@
       {
         "code": "rpc_anon_executable",
         "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
         "object": "public.get_public_favorite_list(_token text)",
         "severity": "INFO"
       },
@@ -81954,6 +82034,18 @@
         "version": "20261122120000"
       },
       {
+        "name": "schedule_scheduled_reports_worker",
+        "statements": 1,
+        "statements_sha": "aa5a1e70a4a39cea",
+        "version": "20261122180000"
+      },
+      {
+        "name": "allow_worker_deactivate_revoked_report",
+        "statements": 1,
+        "statements_sha": "9ad8c3e4ad2927bd",
+        "version": "20261122210000"
+      },
+      {
         "name": "notify_singular_quote_decision",
         "statements": 1,
         "statements_sha": "d07ade5d7c293e93",
@@ -82026,6 +82118,12 @@
         "version": "20261126170000"
       },
       {
+        "name": "limit_increase_requests_escopo_por_pa",
+        "statements": 1,
+        "statements_sha": "22589f4b0f6334e9",
+        "version": "20261127120000"
+      },
+      {
         "name": "approval_worker_health_ignores_empty_timeouts",
         "statements": 1,
         "statements_sha": "296562975c194d75",
@@ -82042,6 +82140,30 @@
         "statements": 1,
         "statements_sha": "e50bfb79a3e12943",
         "version": "20261127190000"
+      },
+      {
+        "name": "cleanup_old_notifications_drop_before_create",
+        "statements": 1,
+        "statements_sha": "3d1cb5caa1368666",
+        "version": "20261127223000"
+      },
+      {
+        "name": "push_real_para_notificacoes_de_negocio",
+        "statements": 1,
+        "statements_sha": "1a298bb34120c4c8",
+        "version": "20261129120000"
+      },
+      {
+        "name": "adm40_industry_trend_window",
+        "statements": 1,
+        "statements_sha": "06b745e07c5a2012",
+        "version": "20261130120000"
+      },
+      {
+        "name": "fe013_avatar_proprio",
+        "statements": 1,
+        "statements_sha": "00acf152879f3bc6",
+        "version": "20261130140000"
       }
     ],
     "policies": [
@@ -84596,7 +84718,7 @@
         "schema": "public",
         "table": "limit_increase_requests",
         "using": null,
-        "with_check": "(user_can_access_pa(pa_id) AND (requested_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (approved_by IS NULL) AND (rejection_reason IS NULL))"
+        "with_check": "((requested_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (approved_by IS NULL) AND (rejection_reason IS NULL) AND (is_admin(( SELECT auth.uid() AS uid)) OR (pa_id = current_user_pa_id()) OR ((has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'comprador_singular'::app_role)) AND (EXISTS ( SELECT 1\n   FROM postos_atendimento service_point\n  WHERE ((service_point.id = limit_increase_requests.pa_id) AND (service_point.is_active IS TRUE) AND (service_point.cooperativa_id = current_user_cooperativa_id())))))))"
       },
       {
         "cmd": "SELECT",
@@ -84607,7 +84729,7 @@
         ],
         "schema": "public",
         "table": "limit_increase_requests",
-        "using": "(user_can_access_pa(pa_id) AND (has_role(( SELECT auth.uid() AS uid), 'gerente_pa'::app_role) OR (requested_by = ( SELECT auth.uid() AS uid))))",
+        "using": "((requested_by = ( SELECT auth.uid() AS uid)) OR is_admin(( SELECT auth.uid() AS uid)) OR (has_role(( SELECT auth.uid() AS uid), 'gerente_pa'::app_role) AND (pa_id = current_user_pa_id())) OR ((has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'comprador_singular'::app_role)) AND (EXISTS ( SELECT 1\n   FROM postos_atendimento service_point\n  WHERE ((service_point.id = limit_increase_requests.pa_id) AND (service_point.is_active IS TRUE) AND (service_point.cooperativa_id = current_user_cooperativa_id()))))))",
         "with_check": null
       },
       {
@@ -90315,6 +90437,18 @@
         "table": "objects",
         "using": "((bucket_id = 'avatars'::text) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)))",
         "with_check": "((bucket_id = 'avatars'::text) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role)))"
+      },
+      {
+        "cmd": "ALL",
+        "name": "avatars_own_write",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "with_check": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))"
       },
       {
         "cmd": "SELECT",
@@ -96945,6 +97079,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "user_roles",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_workspace_notification_push AFTER INSERT ON workspace_notifications FOR EACH ROW EXECUTE FUNCTION trg_workspace_notification_push()",
+        "events": "INSERT",
+        "function": "public.trg_workspace_notification_push",
+        "level": "ROW",
+        "name": "trg_workspace_notification_push",
+        "schema": "public",
+        "status": "enabled",
+        "table": "workspace_notifications",
         "timing": "AFTER"
       },
       {

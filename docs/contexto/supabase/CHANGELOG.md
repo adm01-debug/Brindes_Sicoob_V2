@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 13:24 UTC
+
+- **cron jobs** adicionado (1): `41:scheduled-reports-worker`
+- **cron jobs** removido (1): `36:scheduled-reports-worker`
+- **functions** adicionado (2): `public.enqueue_notification_push(_user_id uuid, _title text, _message text, _type text, _category text, _action_url text, _metadata jsonb)`, `public.trg_workspace_notification_push()`
+- **functions** alterado (2): `public.dispatch_scheduled_reports()`, `public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)`
+- **lints** adicionado (1): `rpc_anon_executable:public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)`
+- **migrations** adicionado (7): `20261122180000_schedule_scheduled_reports_worker`, `20261122210000_allow_worker_deactivate_revoked_report`, `20261127120000_limit_increase_requests_escopo_por_pa`, `20261127223000_cleanup_old_notifications_drop_before_create`, `20261129120000_push_real_para_notificacoes_de_negocio`, `20261130120000_adm40_industry_trend_window`, `20261130140000_fe013_avatar_proprio`
+- **policies (RLS)** adicionado (1): `storage.objects.avatars_own_write`
+- **policies (RLS)** alterado (2): `public.limit_increase_requests.PA Managers can insert limit requests`, `public.limit_increase_requests.Users can view their own PA limit requests`
+- **triggers** adicionado (1): `public.workspace_notifications.trg_workspace_notification_push`
+
 ## 2026-12-01 03:28 UTC
 
 - **lints** adicionado (2): `policy_auth_fn_not_wrapped:public.admin_audit_log_y2027_m03.Admins can insert audit logs`, `policy_auth_fn_not_wrapped:public.admin_audit_log_y2027_m03.Admins can view audit logs`

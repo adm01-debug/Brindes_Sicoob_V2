@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d16763f2d202a2bd74551f0abd727897ddc7dd1",
+  "commit": "9f0987abbb6b929e819fa260dd82425d31a331d7",
   "branch": "main",
-  "data_commit": "2026-12-01T09:23:15-03:00",
+  "data_commit": "2026-12-01T09:51:31-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9f0987a",
+    "data": "2026-12-01",
+    "assunto": "fix(db): guarda do apply não cancela mais todo lote por ordem da allowlist (#563)"
+   },
    {
     "sha": "4d16763",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "f6483df",
     "data": "2026-11-29",
     "assunto": "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)"
-   },
-   {
-    "sha": "a80007a",
-    "data": "2026-11-29",
-    "assunto": "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)"
    }
   ],
   "arquivos_mudados_7d": 454,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5388,
   "arquivos_codigo": 3254,
-  "linhas_codigo": 517490,
+  "linhas_codigo": 517508,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3574
+   "linhas": 3577
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/scenarios": {
    "arquivos": 38,
-   "linhas": 3271
+   "linhas": 3286
   },
   "tests/scripts": {
    "arquivos": 36,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1886
+   "linhas": 1889
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
