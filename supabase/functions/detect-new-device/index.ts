@@ -1,6 +1,7 @@
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+import { authorize } from '../_shared/authorize.ts';
 
 const DeviceInfoSchema = z.object({
   fingerprint: z.string().min(1).max(256),
@@ -29,6 +30,11 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return new Response(null, { headers: corsHeaders });
   }
 
+  // Só o próprio usuário registra o dispositivo dele: o userId do corpo
+  // precisa ser o do JWT, senão qualquer um gravaria em nome de terceiros.
+  const auth = await authorize(req);
+  if (!auth.ok) return auth.response;
+
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -45,6 +51,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     }
 
     const { userId, userEmail, deviceInfo } = parsed.data;
+    if (userId !== auth.user.id) {
+      return jsonRes(corsHeaders, { error: "forbidden", message: "userId não corresponde ao usuário autenticado" }, 403);
+    }
 
     // Check if device is already known
     const { data: existingDevice, error: fetchError } = await supabase

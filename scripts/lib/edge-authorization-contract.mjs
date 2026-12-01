@@ -5,21 +5,35 @@ import ts from 'typescript';
 export function inspectAuthorization(source) {
   const ast = ts.createSourceFile('index.ts', source, ts.ScriptTarget.Latest, true);
   const importedNames = new Set();
+  // Helpers de _shared/auth.ts: `authenticateRequest` LANÇA em falha (qualquer chamada aguardada
+  // barra o anônimo); `authenticateUser` devolve `{ ok }` e precisa ter o resultado usado.
+  const throwingAuthNames = new Set();
+  const resultAuthNames = new Set();
   for (const node of ast.statements) {
-    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier) || node.moduleSpecifier.text !== '../_shared/authorize.ts') continue;
+    if (!ts.isImportDeclaration(node) || !ts.isStringLiteral(node.moduleSpecifier)) continue;
+    const from = node.moduleSpecifier.text;
+    if (from !== '../_shared/authorize.ts' && from !== '../_shared/auth.ts') continue;
     const bindings = node.importClause?.namedBindings;
     if (!bindings || !ts.isNamedImports(bindings)) continue;
     for (const binding of bindings.elements) {
-      if ((binding.propertyName ?? binding.name).text === 'authorize') importedNames.add(binding.name.text);
+      const imported = (binding.propertyName ?? binding.name).text;
+      if (from === '../_shared/authorize.ts' && imported === 'authorize') importedNames.add(binding.name.text);
+      if (from === '../_shared/auth.ts' && imported === 'authenticateRequest') throwingAuthNames.add(binding.name.text);
+      if (from === '../_shared/auth.ts' && imported === 'authenticateUser') resultAuthNames.add(binding.name.text);
     }
   }
-  const result = { sharedRoles: [], validatesIdentity: false, validatesRole: false };
+  // sharedAuth: identidade validada por helper compartilhado (com ou sem requireRole).
+  const result = { sharedRoles: [], sharedAuth: false, validatesIdentity: false, validatesRole: false };
   function visit(node) {
     if (ts.isCallExpression(node)) {
       const callee = node.expression;
       // `authorize` NÃO lança: devolve `{ ok: false, response }`. `await authorize(...)` como statement
       // (resultado descartado) deixa a função aberta e antes contava como enforcement.
-      if (ts.isIdentifier(callee) && importedNames.has(callee.text) && ts.isAwaitExpression(node.parent) && !ts.isExpressionStatement(node.parent.parent)) {
+      const awaited = ts.isAwaitExpression(node.parent);
+      const resultUsed = awaited && !ts.isExpressionStatement(node.parent.parent);
+      if (ts.isIdentifier(callee) && ((throwingAuthNames.has(callee.text) && awaited) || (resultAuthNames.has(callee.text) && resultUsed))) result.sharedAuth = true;
+      if (ts.isIdentifier(callee) && importedNames.has(callee.text) && resultUsed) {
+        result.sharedAuth = true;
         const opts = node.arguments[1];
         if (opts && ts.isObjectLiteralExpression(opts)) {
           for (const property of opts.properties) {
