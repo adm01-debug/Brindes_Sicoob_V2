@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab30f8aabc8cbee0b253d8f3723fe1cf20e85038",
+  "commit": "4d16763f2d202a2bd74551f0abd727897ddc7dd1",
   "branch": "main",
-  "data_commit": "2026-12-01T08:17:57-03:00",
+  "data_commit": "2026-12-01T09:23:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d16763",
+    "data": "2026-12-01",
+    "assunto": "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)"
+   },
+   {
+    "sha": "ea77909",
+    "data": "2026-12-01",
+    "assunto": "fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)"
+   },
    {
     "sha": "ab30f8a",
     "data": "2026-12-01",
@@ -121,16 +131,6 @@
     "sha": "a80007a",
     "data": "2026-11-29",
     "assunto": "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)"
-   },
-   {
-    "sha": "1b3f07f",
-    "data": "2026-11-29",
-    "assunto": "feat: alertas inteligentes com regras reais no painel (ADM-41) (#520)"
-   },
-   {
-    "sha": "25177c5",
-    "data": "2026-11-29",
-    "assunto": "fix: arte do mockup passa pelo scanner de segurança (SIC-072) (#516)"
    }
   ],
   "arquivos_mudados_7d": 454,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 113
+    "mudancas": 112
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -230,19 +230,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
     "arquivo": "RELATORIO_CI.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
    {
@@ -254,8 +250,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 9
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -274,11 +270,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 7
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 8
    },
    {
-    "arquivo": "scripts/qa/postgres_ready.py",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 7
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5388,
   "arquivos_codigo": 3254,
-  "linhas_codigo": 517474,
+  "linhas_codigo": 517490,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3558
+   "linhas": 3574
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1073,12 +1073,12 @@
    "linhas": 1954
   },
   {
-   "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1879
+   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+   "linhas": 1886
   },
   {
-   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1870
+   "arquivo": "scripts/supabase_snapshot/snapshot.py",
+   "linhas": 1879
   },
   {
    "arquivo": "supabase/functions/expert-chat/index.ts",

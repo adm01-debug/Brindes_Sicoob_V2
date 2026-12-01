@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ab30f8aabc8cbee0b253d8f3723fe1cf20e85038",
+  "sha": "4d16763f2d202a2bd74551f0abd727897ddc7dd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 11:20 UTC",
+  "generated_at": "2026-12-01 12:29 UTC",
   "files_total": 5391,
   "code_files": 3947,
-  "code_lines": 584424
+  "code_lines": 584440
  },
  "version": "1.3.2",
- "facts_hash": "bf152e76a3a09687",
+ "facts_hash": "a49360cccb4ef008",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66267,7 +66267,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42169,
+   "lines": 42185,
    "tables": [
     "a",
     "admin_audit_log",
@@ -188893,7 +188893,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1870,
+   "lines": 1886,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -265507,10 +265507,28 @@
   }
  },
  "git": {
-  "sha": "ab30f8aabc8cbee0b253d8f3723fe1cf20e85038",
+  "sha": "4d16763f2d202a2bd74551f0abd727897ddc7dd1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4d16763",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs"
+    ]
+   },
+   {
+    "sha": "ea77909",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)",
+    "files": [
+     "scripts/db/.inventory-cache.json"
+    ]
+   },
    {
     "sha": "ab30f8a",
     "date": "2026-12-01",
@@ -265883,25 +265901,6 @@
      "src/pages/admin/AdminProductFormPage.tsx",
      "tests/lib/private-storage-persistence.test.ts"
     ]
-   },
-   {
-    "sha": "29b1418",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "feat: dossie do BI exporta PDF e gera link publico (ADM-36/ADM-37) (#514)",
-    "files": []
-   },
-   {
-    "sha": "8a758a8",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: copiloto do BI declara quando o dado e de demonstracao (ADM-34) (#513)",
-    "files": [
-     "docs/pendencias/ADM-34-bi-360-apresenta-n-meros-fict-cios-como-reais.md",
-     "src/components/bi/BIAiCopilot.tsx",
-     "supabase/functions/bi-copilot/index.ts",
-     "tests/bi/copilot-declara-dado-simulado.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -265930,12 +265929,16 @@
     2
    ],
    [
-    "supabase/functions/bi-copilot/index.ts",
+    "src/lib/rbac/route-matrix.ts",
     2
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    2
+    "scripts/db/apply-sicoob-migrations.mjs",
+    1
+   ],
+   [
+    "scripts/db/.inventory-cache.json",
+    1
    ],
    [
     "package-lock.json",
@@ -265979,10 +265982,6 @@
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
-    1
-   ],
-   [
-    "README.md",
     1
    ]
   ]

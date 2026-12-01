@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)",
+   "fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#559)",
    "feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)",
-   "chore(inventario): estado real do banco e do codigo [auto] (#553)",
-   "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)"
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
