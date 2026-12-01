@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d44f7a0dd7a90fcac4313b3f29f10697ae28835f",
+  "commit": "f09d08aab9d20ed92e4a2c816042dc3f8a623341",
   "branch": "main",
-  "data_commit": "2026-12-01T22:20:27Z",
+  "data_commit": "2026-12-01T22:31:10Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f09d08a",
+    "data": "2026-12-01",
+    "assunto": "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)"
+   },
    {
     "sha": "d44f7a0",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "ae7ff26",
     "data": "2026-11-29",
     "assunto": "feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)"
-   },
-   {
-    "sha": "a9baa2a",
-    "data": "2026-11-29",
-    "assunto": "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)"
    }
   ],
   "arquivos_mudados_7d": 471,
@@ -206,6 +206,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 12
    },
@@ -215,10 +219,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 12
    },
    {
     "autor": "github-actions[bot]",
