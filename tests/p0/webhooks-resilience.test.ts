@@ -46,27 +46,25 @@ describe("P0 — webhooks resilientes", () => {
     ]);
   });
 
-  it("sincronização n8n: resposta não OK vira falha explícita", () => {
+  // quote-sync foi desativada em 28/11/2026 (aceitava chamada anônima e gravava
+  // no CRM externo). Enquanto o corpo antigo não sai, no desligamento do
+  // Bitrix24, o contrato P0 é o desligamento: nada roda antes do 410.
+  it("quote-sync desativada: responde 410 antes de criar client ou chamar n8n", () => {
     const quoteSync = source("supabase/functions/quote-sync/index.ts");
-    const sendToN8n = quoteSync.slice(quoteSync.indexOf("async function sendToN8N"));
 
-    expectInOrder(sendToN8n, [
-      "async function sendToN8N",
-      "await fetch(n8nWebhookUrl",
-      "if (!response.ok)",
-      "throw new Error(`N8N webhook failed:",
+    expectContract(quoteSync, ["const QUOTE_SYNC_DISABLED = true;"]);
+    expectInOrder(quoteSync, [
+      "Deno.serve(async (req) => {",
+      "if (QUOTE_SYNC_DISABLED) {",
+      "status: 410",
+      "createClient(supabaseUrl, supabaseServiceKey)",
     ]);
   });
 
-  it("sincronização n8n: falha do webhook não interrompe a persistência do fluxo", () => {
-    const quoteSync = source("supabase/functions/quote-sync/index.ts");
+  it("quote-sync desativada: o manifesto a trata como stub público de 410", () => {
+    const manifest = source("supabase/functions/_shared/edge-authz-manifest.ts");
 
-    expectInOrder(quoteSync, [
-      "try { n8nResponse = await sendToN8N(quoteData); }",
-      'catch (err) { console.error("N8N sync failed (non-blocking):", err); }',
-      "await sendToSalesPro(quoteData)",
-      "await updateCRMSyncStatus(quoteId, n8nResponse)",
-    ]);
+    expectContract(manifest, ['"quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410']);
   });
 
   it("sync-quote-bitrix: deriva destinos persistidos e protege o webhook", () => {

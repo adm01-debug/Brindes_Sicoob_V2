@@ -322,7 +322,7 @@ O publicador oficial do frontend é o **Vercel** (decisão de 08/11/2026 — ver
 
 1. Merge em `main` → build automático via Vite → deploy em produção, **sem esperar o CI**.
 2. Preview automático por PR.
-3. Edge Functions **não** são automáticas: só via workflow dedicado, allowlist de 13 funções —
+3. Edge Functions **não** são automáticas: só via workflow dedicado, allowlist de 28 funções —
    ver `docs/DEPLOYMENT.md` > "Publicar Edge Functions Sicoob".
 
 ### URLs
