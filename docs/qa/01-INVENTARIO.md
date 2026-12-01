@@ -131,3 +131,46 @@ para o que ficou de fora.
 | **Suíte Playwright (e2e autenticado)** | O destino E2E isolado não está configurado (`E2E_SUPABASE_PROJECT_ID`, `E2E_SUPABASE_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY`, `E2E_SUPABASE_SERVICE_ROLE_KEY` ausentes, conforme `PENDENCIAS.md` e `RELATORIO_CI.md`), e o cleanup global grava/exclui dados. Rodar apontando para produção violaria a regra de auditoria somente-leitura. |
 | **Entrega real de webhook e de e-mail** | Exige segredo de ambiente e serviço externo; não há ambiente de homologação provisionado. |
 | **Medição de performance em produção** | Sem acesso a métricas do banco oficial nem a run de Lighthouse válido (último run disponível está com logs expirados). |
+
+---
+
+## 8. Atualização de 01/12/2026 — remedição no código atual
+
+O inventário acima foi medido em 22–23/11 contra `54e7819`. A `main` avançou **124 commits e 497
+arquivos** até `e70fe6c`. Tudo foi recontado; o que mudou:
+
+| Item | 23/11 | 01/12 | Observação |
+|---|---:|---:|---|
+| Arquivos `.ts`/`.tsx` em `src/` | 1.938 | 1.930 | estável |
+| Páginas | 163 | **165** | duas telas novas |
+| Rotas distintas em `src/routes/config/` | 101 | **105** | quatro rotas novas |
+| Hooks | 314 | 314 | estável |
+| Edge functions (diretórios) | 110 | 110 | estável |
+| Entradas no `edge-authz-manifest.ts` | 107 | 107 | **3 funções ainda fora do manifesto** |
+| Funções com `verify_jwt = false` | 22 | **27** | cresceu cinco |
+| Funções na allowlist de `deploy-sicoob-functions.yml` | 13 (doc) | **28** | agora inclui `quote-sync`, `detect-new-device`, `kit-ai-builder` e `kit-identity-suggest`, as quatro edges anônimas — ou seja, a correção delas já tem caminho para produção |
+| Migrations | 624 | **646** | 22 novas |
+| Arquivos de teste | 351 | **685** | contagem agora inclui `.test.tsx`; a suíte passou de 6.882 para 7.424 testes |
+| Arquivos em `e2e/` | 153 | 154 | estável |
+| Workflows de CI | 17 | **18** | um novo (`despublicar-funcoes-inertes.yml`) |
+
+### Documento de auditoria interna que apareceu nesse intervalo
+
+`docs/audits/AUDITORIA_10_10_2026-11-28.md` (28/11, commit auditado `ab8d28aa59`, nota ponderada
+**5,2/10**): 20 dimensões, 5 auditores e verificação cética dos achados críticos. Esta auditoria o
+tratou como **segunda fonte**, não como concorrente: as 92 ações corretivas que ele propõe foram
+verificadas uma a uma contra o código de hoje (resultado em `03-ACHADOS.md` e no plano).
+
+**Resultado dessa verificação: nenhuma das 92 ações foi concluída** — 77 continuam pendentes e 15 estão
+parciais. É o dado mais relevante do intervalo: o diagnóstico de 28/11 não virou execução.
+
+### Cobertura adicional desta rodada
+
+| Item | Status | Observação |
+|---|---|---|
+| Revalidação dos 144 achados de 22/11 contra `e70fe6c` | revisado | 113 confirmados, 31 caídos (21 corrigidos pelo time) |
+| Verificação das 92 ações da auditoria de 28/11 | revisado | 77 pendentes, 15 parciais, 0 feitas |
+| Execuções (typecheck, lint, gates, audit, build, Vitest) | **EXECUTADO** | ver `02-CENARIOS.md`, Parte A2 |
+| Estado dos checks obrigatórios na `main` | **EXECUTADO** | 2 em `failure` por segredo ausente |
+| Banco de produção `cfmzkthhgliqelozlmwu` | **não coberto** | segue sem MCP e sem `SUPABASE_ACCESS_TOKEN` nesta sessão |
+| Suíte Playwright autenticada | **não coberto** | ambiente `e2e-qa` segue sem segredos |
