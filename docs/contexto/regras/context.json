@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "f56dc0a37b089282b44ca46dac5c843e7719fd74",
+  "sha": "e462e21ee80b75df0d64a719bf938f6e1ed83b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 19:03 UTC",
-  "files_total": 5393,
+  "generated_at": "2026-12-01 19:18 UTC",
+  "files_total": 5396,
   "code_files": 3949,
   "code_lines": 584872
  },
@@ -265565,10 +265565,24 @@
   }
  },
  "git": {
-  "sha": "f56dc0a37b089282b44ca46dac5c843e7719fd74",
+  "sha": "e462e21ee80b75df0d64a719bf938f6e1ed83b37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e462e21",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)",
+    "files": [
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/02-CENARIOS.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "f56dc0a",
     "date": "2026-12-01",
@@ -265921,34 +265935,6 @@
      "supabase/functions/secure-upload/index.ts",
      "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx"
     ]
-   },
-   {
-    "sha": "001247e",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove componentes e formulario de produto orfaos (ADM-33) (#519)",
-    "files": [
-     "src/components/admin/DiscountApprovalQueue.tsx",
-     "src/components/admin/SellerDiscountLimitsPanel.tsx",
-     "src/components/admin/connections/ConnectionErrorDetailsDialog.tsx",
-     "src/components/admin/products/CategorySelect.tsx",
-     "src/components/dashboard/DraggableDashboard.tsx",
-     "src/components/dashboard/index.ts",
-     "src/components/inventory/StockBadge.tsx",
-     "src/components/inventory/StockCategoryTreeSelect.tsx",
-     "src/components/product-registration/BulkImportPanel.tsx",
-     "src/components/product-registration/BulkImportSteps.tsx",
-     "src/components/product-registration/ProductRegistrationForm.tsx",
-     "src/components/product-registration/index.ts",
-     "src/components/product-registration/productFormTypes.ts",
-     "src/components/product-registration/sections/BasicDataSection.tsx",
-     "src/components/product-registration/sections/DetailsSection.tsx",
-     "src/components/product-registration/sections/MediaAttributesSection.tsx",
-     "src/hooks/useBulkImportFile.ts",
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useProductRegistrationImport.ts",
-     "src/pages/ProductRegistrationPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -265985,6 +265971,30 @@
     2
    ],
    [
+    "docs/qa/00-RESUMO.md",
+    1
+   ],
+   [
+    "docs/qa/01-INVENTARIO.md",
+    1
+   ],
+   [
+    "docs/qa/02-CENARIOS.md",
+    1
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
+    1
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    1
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    1
+   ],
+   [
     "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
     1
    ],
@@ -266006,30 +266016,6 @@
    ],
    [
     "package-lock.json",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteMobileActionBar.tsx",
-    1
-   ],
-   [
-    "src/components/quotes/QuoteStatusTimeline.tsx",
-    1
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
-    1
-   ],
-   [
-    "src/pages/quote-view/QuoteBitrixSync.ts",
-    1
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
-    1
-   ],
-   [
-    "vercel.json",
     1
    ]
   ]

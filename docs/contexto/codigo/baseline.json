@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f56dc0a37b089282b44ca46dac5c843e7719fd74",
+  "commit": "e462e21ee80b75df0d64a719bf938f6e1ed83b37",
   "branch": "main",
-  "data_commit": "2026-12-01T16:02:23-03:00",
+  "data_commit": "2026-12-01T19:16:20Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e462e21",
+    "data": "2026-12-01",
+    "assunto": "docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)"
+   },
    {
     "sha": "f56dc0a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "fbd10fc",
     "data": "2026-11-29",
     "assunto": "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)"
-   },
-   {
-    "sha": "1b255ee",
-    "data": "2026-11-29",
-    "assunto": "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)"
    }
   ],
-  "arquivos_mudados_7d": 436,
+  "arquivos_mudados_7d": 442,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5390,
+  "arquivos_total": 5393,
   "arquivos_codigo": 3254,
   "linhas_codigo": 517551,
   "rotas": 151,
@@ -331,7 +331,7 @@
   "testes": 1001,
   "workflows": 18,
   "scripts": 121,
-  "docs_md": 976
+  "docs_md": 979
  },
  "por_pasta": {
   "docs/execucao": {

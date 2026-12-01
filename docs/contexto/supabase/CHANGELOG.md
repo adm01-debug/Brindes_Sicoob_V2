@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 19:20 UTC
+
+- **functions** alterado (1): `public.notify_hardening_regression()`
+
 ## 2026-12-01 13:24 UTC
 
 - **cron jobs** adicionado (1): `41:scheduled-reports-worker`

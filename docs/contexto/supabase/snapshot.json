@@ -60885,9 +60885,13 @@
             {
               "file": "supabase/migrations/20261118130100_enable_scoped_business_realtime.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
