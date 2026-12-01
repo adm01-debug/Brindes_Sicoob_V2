@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e462e21ee8` · branch `main` · 2026-12-01 19:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b943bb2a43` · branch `main` · 2026-12-01 19:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1273,7 +1273,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `weekly` | compara | `src/hooks/useSalesGoals.ts` |
 | `type` | `window` | escreve | `public/sw.js` |
 | `type` | `xml` | escreve | `src/components/sicoob/orders/OrderInvoicesTab.tsx` |
-| `role` | `admin` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useDiscountApproval.ts`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`src/lib/rbac/route-matrix.ts`<br>… +8 |
+| `role` | `admin` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useDiscountApproval.ts`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`src/lib/rbac/route-matrix.ts`<br>… +9 |
 | `role` | `agent` | compara | `src/components/access/DevAccessDeniedPage.tsx` |
 | `role` | `agente` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/services/admin/UserService.ts`<br>`supabase/functions/sync-quote-bitrix/index.ts`<br>`tests/scenarios/email-transacional-legado.mjs` |
 | `role` | `all` | compara, escreve | `src/pages/OrderAuditPage.tsx`<br>`src/pages/admin/AdminRbacRoutesPage.tsx` |
@@ -1281,12 +1281,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `authenticated` | escreve | `src/lib/rbac/route-matrix.ts` |
 | `role` | `comprador_pac` | compara | `src/lib/auth/auth-utils.ts` |
 | `role` | `comprador_singular` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
-| `role` | `dev` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +5 |
+| `role` | `dev` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +6 |
 | `role` | `gerente_pa` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_compras` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_pa` | escreve | `src/services/sicoob/userService.ts` |
 | `role` | `gestor_singular` | escreve | `src/services/sicoob/userService.ts` |
-| `role` | `manager` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts` |
+| `role` | `manager` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`supabase/functions/manage-users/index.ts` |
 | `role` | `owner` | escreve | `src/contexts/OrganizationContext.tsx` |
 | `role` | `public` | compara, escreve | `src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx` |
 | `role` | `sicoob_central` | escreve | `src/components/auth/QuickTestLogin.tsx` |
@@ -5707,6 +5707,9 @@ _nenhum item encontrado_
 | `dev` | `supabase/functions/force-global-logout/index.ts` |
 | `supervisor` | `supabase/functions/force-global-logout/index.ts` |
 | `admin` | `supabase/functions/github-credentials-test/index.ts` |
+| `admin` | `supabase/functions/manage-users/index.ts` |
+| `dev` | `supabase/functions/manage-users/index.ts` |
+| `manager` | `supabase/functions/manage-users/index.ts` |
 | `supervisor` | `supabase/functions/manage-users/index.ts` |
 | `vendedor` | `supabase/functions/manage-users/index.ts` |
 | `admin` | `supabase/functions/rls-integration-tests/index.ts` |
@@ -5744,7 +5747,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7733 testes em 807 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7741 testes em 808 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6048,7 +6051,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +507 linhas — lista completa em `context.json` | | |
+| … +508 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6537,4 +6540,4 @@ _nenhum item encontrado_
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
 | * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| … +379 linhas — lista completa em `context.json` | |
+| … +380 linhas — lista completa em `context.json` | |

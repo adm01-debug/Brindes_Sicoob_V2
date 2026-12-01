@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e462e21ee80b75df0d64a719bf938f6e1ed83b37",
+  "commit": "b943bb2a43a319a5269a4d5824a50d30126a9911",
   "branch": "main",
-  "data_commit": "2026-12-01T19:16:20Z",
+  "data_commit": "2026-12-01T19:31:02Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b943bb2",
+    "data": "2026-12-01",
+    "assunto": "fix(manage-users): supervisor não cria nem assume conta dev (#565)"
+   },
    {
     "sha": "e462e21",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "239b377",
     "data": "2026-11-29",
     "assunto": "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)"
-   },
-   {
-    "sha": "fbd10fc",
-    "data": "2026-11-29",
-    "assunto": "fix: cota e registro de IA nas 4 funções que chamavam o gateway direto (ADM-30) (#536)"
    }
   ],
-  "arquivos_mudados_7d": 442,
+  "arquivos_mudados_7d": 444,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -218,15 +218,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "PENDENCIAS.md",
     "mudancas": 10
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5393,
-  "arquivos_codigo": 3254,
-  "linhas_codigo": 517551,
+  "arquivos_total": 5394,
+  "arquivos_codigo": 3255,
+  "linhas_codigo": 517731,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1001,
+  "testes": 1002,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 226,
-   "linhas": 37772
+   "linhas": 37865
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -983,8 +983,8 @@
    "linhas": 54
   },
   "tests/security": {
-   "arquivos": 9,
-   "linhas": 1469
+   "arquivos": 10,
+   "linhas": 1556
   },
   "tests/services": {
    "arquivos": 18,

@@ -1886,7 +1886,7 @@
    "nome": "manage-users",
    "entrada": "supabase/functions/manage-users/index.ts",
    "arquivos": 1,
-   "linhas": 266,
+   "linhas": 359,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

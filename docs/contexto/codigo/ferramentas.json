@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3026)",
+   "TypeScript (3027)",
    "Markdown (979)",
    "SQL (713)",
    "JSON (296)",
@@ -1983,7 +1983,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 45
+    "ocorrencias": 47
    },
    {
     "papel": "supervisor",
@@ -1999,7 +1999,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 23
+    "ocorrencias": 24
    },
    {
     "papel": "agente",
@@ -2034,6 +2034,10 @@
     "ocorrencias": 7
    },
    {
+    "papel": "manager",
+    "ocorrencias": 7
+   },
+   {
     "papel": "region",
     "ocorrencias": 7
    },
@@ -2055,10 +2059,6 @@
    },
    {
     "papel": "authenticated",
-    "ocorrencias": 5
-   },
-   {
-    "papel": "manager",
     "ocorrencias": 5
    },
    {
