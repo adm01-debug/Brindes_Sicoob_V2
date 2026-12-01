@@ -47,4 +47,45 @@ sobram nesta parte são de **gate**: três verificações passam sem garantir o 
 um erro real de lint; A17 termina com sucesso sem ter verificado nada) e um artefato medido está
 desatualizado (A16).
 
+---
+
+## Parte A2 — Reexecução no código atual (01/12/2026, `main` em `e70fe6c`)
+
+A varredura original rodou em 22–23/11 contra `54e7819`. Entre aquela data e esta, a `main` recebeu
+**124 commits e 497 arquivos alterados**, então todas as medições foram repetidas. Ambiente: Node
+v22.23.5, npm 10.9.9, 4 CPUs, `npm ci` com 943 pacotes.
+
+| # | Verificação | Comando | Resultado em 01/12 | Mudou desde 23/11? |
+|---|---|---|---|---|
+| B1 | Tipagem | `npm run typecheck` | exit 0 | igual |
+| B2 | Lint de `src` | `npx eslint src` | exit 0 — **0 erros**, 1 aviso corrigível | ✅ **resolvido**: o erro `complexity 13` em `OrderInvoicesTab.tsx` saiu no commit `54e7819` (PR #404), que extraiu `src/components/sicoob/orders/utils/amount.ts` |
+| B3 | Gate de regressão de lint | `node scripts/check-eslint-baseline.mjs` | exit 0 — "0 erro(s) globais", 5 arquivos alterados analisados | ✅ coerente agora |
+| B4 | **Vulnerabilidade de dependência** | `npm audit --audit-level=high` | exit 1 — **1 vulnerabilidade crítica**: `cross-spawn` 7.0.0–7.0.6 (GHSA-ghv9-86vm-4v8m, injeção de comando no Windows ao executar arquivos `.bat`), puxada por `eslint@9.39.4` | ❌ **novo achado**: em 23/11 eram 0 |
+| B5 | Gate de segurança do repo | `node scripts/check-npm-audit.mjs` | imprime `❌ SECURITY GATE FAILED: 1 critical/high vulnerabilities: cross-spawn (critical)` | ❌ **novo**: esse é check obrigatório; o próximo run do CI reprova |
+| B6 | `npm audit fix --dry-run` | — | não propõe nenhuma troca de pacote: não há versão corrigida alcançável pelo range atual | — |
+| B7 | Orçamento de skip de teste crítico | `node scripts/check-critical-test-skip-budget.mjs` | exit 0 | igual |
+| B8 | Escopo de vendedor | `node scripts/check-seller-scope.mjs` | exit 0 | igual |
+| B9 | `errorElement` nas rotas | `node scripts/check-route-error-element.mjs` | exit 0 | igual |
+| B10 | Autorização de edge functions | `node scripts/check-edge-authorization.mjs` | exit 0 | igual |
+| B11 | Logging estruturado de edge | `node scripts/check-edge-structured-logging.mjs` | exit 0 | igual |
+| B12 | Cores hardcoded Sicoob | `node scripts/check-sicoob-hardcoded-colors.mjs` | exit 0 | igual |
+| B13 | ACL de `SECURITY DEFINER` | `node scripts/check-security-definer-acl.mjs` | exit 0 **sem verificar**: "VITE_SUPABASE_URL/SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY são obrigatórios. Execução local ignorada." | ⚠️ **persiste**: gate termina com sucesso sem ter auditado nada |
+| B14 | Inventário de rotas medido | `node scripts/inventario/gerar-rotas.mjs --check` | exit 1 — "`inventario/estado/rotas.json` desatualizado" | ⚠️ **persiste** 8 dias depois |
+| B15 | Build de produção | `npm run build` | exit 0, com "Some chunks are larger than 600 kB after minification" | igual |
+| B16 | Suíte Vitest completa | `npx vitest run --reporter=dot --silent` | exit 0 — **688 arquivos aprovados, 4 ignorados (692); 7.424 testes aprovados, 68 ignorados (7.492)**, em 284 s | ✅ cresceu de 6.882 para 7.424 testes |
+| B17 | Estado dos checks na `main` | `gh api repos/.../commits/<sha>/check-runs` | 2 em **failure**: `drift-check` e `performance-audit` | ❌ **achado atual** |
+| B18 | Causa do `drift-check` vermelho | log do job 142444805300 | `::error::Secret SUPABASE_ACCESS_TOKEN não configurado` e depois `exit code 1` em `check-migration-ledger-drift.mjs` | ❌ o gate que detecta DDL fora do fluxo está **cego** |
+| B19 | Causa do `performance-audit` vermelho | log do job 142281734112 | `::error::Secrets ausentes:$MISSING. Configure em Settings > Secrets and variables > Actions` | ❌ auditoria de performance do banco não roda |
+| B20 | Projeto Supabase alcançável | `get_project_url` nos MCPs | segue `doufsxqlfjyuvxuezpln` (catálogo) e `pgxfvjmuubtbowutlide` (CRM); o oficial `cfmzkthhgliqelozlmwu` continua fora | ⛔ igual |
+| B21 | `npm ci` em ambiente sem o registry privado | `npm ci` | falhou até liberar `europe-west1-npm.pkg.dev` no proxy: o `package-lock.json` resolve **57 pacotes** nesse host (`npm error 404 ... /lovable-core-prod/sandbox-npm-cache/...`) | ❌ **achado com evidência de execução** — a auditoria de 28/11 classificou isso como refutado ("o CI instala normalmente"); no CI instala, mas em qualquer ambiente sem acesso àquele host a instalação não completa |
+| B22 | Suíte Playwright | — | **não executada**: destino E2E isolado ainda sem segredos | ⛔ igual |
+
+### O que a Parte A2 estabelece
+
+O núcleo de qualidade melhorou: lint zerou, a suíte cresceu 8% e segue verde, tipagem e build passam.
+Os problemas que sobram nesta parte são de **vigilância**: uma vulnerabilidade crítica entrou na árvore
+e vai reprovar o próximo CI (B4/B5); dois checks obrigatórios estão vermelhos na `main` por falta de
+segredo, um deles justamente o que detectaria DDL aplicado fora do fluxo (B17–B19); e dois gates
+continuam dando "sucesso" sem verificar o que prometem (B13/B14).
+
 <!-- CENARIOS:PARTE-B -->
