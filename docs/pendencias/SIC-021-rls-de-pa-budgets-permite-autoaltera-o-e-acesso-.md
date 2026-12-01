@@ -36,4 +36,21 @@ RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a pr�
 
 ## Estado final
 
-- CONFIRMADO em 2026-11-21 via `pg_policies` (SQL direto, Management API): guards RESTRICTIVE aplicados em pa_budgets e cooperativa_budgets — `pa_budgets_anon_deny`/`cooperativa_budgets_anon_deny` (ALL, role anon, qual=false), `pa_budgets_active_scope_{insert,select,update,delete}_guard`, `cooperativa_budgets_active_scope_*_guard`, consolidados `sicoob_merged_*`. Migration 20261013115605 APLICADA no banco de producao. Comportamento de autoedicao bloqueada NAO exercitado (sem dados reais; tabelas de verba preservadas).
+
+- CONFIRMADO em 2026-11-21 via `pg_policies` (SQL direto, Management API): guards RESTRICTIVE
+  aplicados em `pa_budgets` e `cooperativa_budgets` — `pa_budgets_anon_deny`/
+  `cooperativa_budgets_anon_deny` (ALL, role anon, qual=false),
+  `pa_budgets_active_scope_{insert,select,update,delete}_guard`,
+  `cooperativa_budgets_active_scope_*_guard`, consolidados `sicoob_merged_*`. Migration
+  20261013115605 APLICADA no banco de producao.
+- **Comportamento EXERCITADO — a ressalva anterior estava desatualizada (medido em 01/12/2026).**
+  `scripts/qa/simular-autoridade-verbas-sicoob.py` (292 linhas) roda **no CI**, no passo
+  "Simular autoridade e isolamento das verbas Sicoob" de `.github/workflows/ci.yml`, contra um
+  PostgreSQL descartavel, e cobre justamente o que faltava: gestor da cooperativa A altera o PA da
+  propria cooperativa e nao enxerga nem altera o da B (`:136-139`); gerente do PA nao consegue
+  mexer no proprio `limite_alcada` (`:142`); `verba_consumida` recusado por permissao para gestor e
+  gerente (`:146-156`); gestor com vinculo inativo nao enxerga nada (`:158`). Nao e necessario
+  escrever cenario novo nem exercitar em producao.
+- Observacao de dado: `pa_budgets` tem 6 linhas e `cooperativa_budgets` 1 em producao (contagem de
+  01/12/2026) — a frase "sem dados reais" tambem estava desatualizada. Mesmo assim o exercicio de
+  escrita pertence ao banco descartavel, nunca a producao.
