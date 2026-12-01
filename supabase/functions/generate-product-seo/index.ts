@@ -64,15 +64,17 @@ Responda APENAS com o JSON solicitado, sem markdown.`;
     // O produto vem do catálogo externo (`doufsxqlfjyuvxuezpln`), que não é
     // editado aqui: nome e descrição são dado de terceiro e vão para dentro do
     // prompt. Cada campo passa pelo escape antes de ser anexado.
-    const campo = (valor: unknown): string => {
+    // O limite acompanha o `max` do schema para não cortar texto que antes
+    // chegava inteiro ao modelo (descrição vai até 5000).
+    const campo = (valor: unknown, limite = 2000): string => {
       const texto = valor === null || valor === undefined || valor === "" ? "N/A" : String(valor);
-      return escapePromptDataBlock(texto, 2000);
+      return escapePromptDataBlock(texto, limite);
     };
 
     const userPrompt = `Dados do produto:
 - Nome: ${campo(product.name)}
 - SKU: ${campo(product.sku)}
-- Descrição: ${campo(product.description)}
+- Descrição: ${campo(product.description, 5000)}
 - Descrição curta: ${campo(product.short_description)}
 - Marca: ${campo(product.brand)}
 - Categoria: ${campo(product.category_name)}

@@ -131,7 +131,10 @@ Deno.serve(async (req) => {
     });
     const topProducts = Array.from(productCount.entries())
       .sort((a, b) => b[1] - a[1]).slice(0, 5)
-      .map(([name, count]) => ({ name, count }));
+      // product_name vem do insert do cliente em product_views (src/hooks/useProductAnalytics.ts)
+      // e nao tem limite de tamanho. Sem este corte, um nome gigante estoura o limite global do
+      // escape e o corte silencioso descarta top_searches/unmet_demand, que vem depois no JSON.
+      .map(([name, count]) => ({ name: name.slice(0, 200), count }));
 
     // Top 5 buscas + sem resultado
     const searchCount = new Map<string, { count: number; zero: number }>();

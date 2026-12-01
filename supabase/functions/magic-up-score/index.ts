@@ -5,13 +5,20 @@ import { runBotProtection } from '../_shared/bot-protection.ts';
 import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
-/** Teto de caracteres do JSON serializado de cada objeto livre do corpo da requisição. */
-const MAX_OBJETO_SERIALIZADO = 8000;
+/** Teto do JSON de cada objeto livre do corpo da requisição. brandKit chega com o logo em data
+ *  URL base64 (src/hooks/useMagicUpState.ts:647 e 569), que estoura qualquer teto: o objeto é
+ *  cortado, não rejeitado, porque rejeitar derrubaria o score para o fallback silencioso do hook.
+ *  Os tetos somados ficam abaixo do corte de 30000 do escapePromptDataBlock, para nenhum dos 8
+ *  campos cair fora do prompt. */
+const MAX_OBJETO_SERIALIZADO = 4000;
 
-const ObjetoLivreSchema = z.record(z.unknown()).refine(
-  (value) => JSON.stringify(value).length <= MAX_OBJETO_SERIALIZADO,
-  { message: `Objeto excede ${MAX_OBJETO_SERIALIZADO} caracteres serializados` },
-);
+/** Objeto livre do corpo da requisição, cortado no teto antes de entrar no JSON do prompt. */
+function limitarObjetoLivre(value: Record<string, unknown> | null | undefined) {
+  if (!value) return value;
+  const serializado = JSON.stringify(value);
+  if (serializado.length <= MAX_OBJETO_SERIALIZADO) return value;
+  return `${serializado.slice(0, MAX_OBJETO_SERIALIZADO)}...[cortado]`;
+}
 
 const CriterionSchema = z.object({
   id: z.string().min(1),
@@ -29,9 +36,9 @@ const BodySchema = z.object({
   imageUrl: z.string().min(10),
   productName: z.string().max(300).optional().nullable(),
   clientName: z.string().max(300).optional().nullable(),
-  campaignBrief: ObjetoLivreSchema.optional().nullable(),
-  brandKit: ObjetoLivreSchema.optional().nullable(),
-  creativeControls: ObjetoLivreSchema.optional().nullable(),
+  campaignBrief: z.record(z.unknown()).optional().nullable(),
+  brandKit: z.record(z.unknown()).optional().nullable(),
+  creativeControls: z.record(z.unknown()).optional().nullable(),
   promptText: z.string().max(8000).optional().nullable(),
   channel: z.string().max(120).optional().nullable(),
   aspectRatio: z.string().max(40).optional().nullable(),
@@ -82,9 +89,9 @@ Deno.serve(async (req) => {
     const context = JSON.stringify({
       productName: parsed.data.productName,
       clientName: parsed.data.clientName,
-      campaignBrief: parsed.data.campaignBrief,
-      brandKit: parsed.data.brandKit,
-      creativeControls: parsed.data.creativeControls,
+      campaignBrief: limitarObjetoLivre(parsed.data.campaignBrief),
+      brandKit: limitarObjetoLivre(parsed.data.brandKit),
+      creativeControls: limitarObjetoLivre(parsed.data.creativeControls),
       promptText: parsed.data.promptText,
       channel: parsed.data.channel,
       aspectRatio: parsed.data.aspectRatio,
