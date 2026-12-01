@@ -13,6 +13,7 @@ import { LineChart, Line, ResponsiveContainer, Tooltip as RTooltip } from "recha
 import { cn } from "@/lib/utils";
 import { useClientBI } from "@/hooks/bi/useClientBI";
 import { resolveBICategory } from "@/lib/bi/categoryResolver";
+import { BIDataSourceBadge } from "./BIDataSourceBadge";
 
 interface Props {
   clientId: string;
@@ -107,7 +108,11 @@ export function EnrichedOrdersTimeline({ clientId }: Props) {
               <ShoppingBag className="h-4 w-4 text-primary" />
             </div>
             <div>
-              <h3 className="font-display font-semibold text-sm">Linha do tempo de pedidos</h3>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-display font-semibold text-sm">Linha do tempo de pedidos</h3>
+                {/* ADM-34: a linha do tempo do modo de demonstração é inventada. */}
+                <BIDataSourceBadge isMock={bi.isMock} isUnavailable={bi.isUnavailable} hasData={bi.hasData} somenteQuandoRelevante />
+              </div>
               <p className="text-xs text-muted-foreground">
                 Últimos {bi.recentOrders.length} fechamentos · evolução de ticket
               </p>
