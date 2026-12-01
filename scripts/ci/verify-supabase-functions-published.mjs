@@ -40,6 +40,13 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // EDG-41: os tres watchers de queda de preco. Estavam publicados e parados
+  // (nenhum job de pg_cron os chamava) e o codigo que le o catalogo externo so
+  // chega ao ar por aqui; sem allowlist o cron novo bateria na versao antiga,
+  // que consulta uma tabela `products` local inexistente.
+  'comparison-price-watcher',
+  'favorites-watcher',
+  'collections-watcher',
 ];
 
 function getFunctions(payload, label) {
