@@ -15,6 +15,7 @@ import { useClientBI } from "@/hooks/bi/useClientBI";
 import { useClientAffinity } from "@/hooks/bi/useClientAffinity";
 import { useClientCategoryAffinity } from "@/hooks/bi/useClientCategoryAffinity";
 import { useIndustryCategoryTrends } from "@/hooks/bi/useIndustryCategoryTrends";
+import { BIDataSourceBadge } from "./BIDataSourceBadge";
 
 interface Props {
   clientId: string;
@@ -102,12 +103,17 @@ function LookalikeProduct({ product }: { product: IndustryProductRow }) {
   );
 }
 
-function LookalikesCard({ data, ramoAtividade, sharedCategories }: { data: LookalikeData; ramoAtividade: string; sharedCategories: string[] }) {
+function LookalikesCard({ data, ramoAtividade, sharedCategories, origem }: { data: LookalikeData; ramoAtividade: string; sharedCategories: string[]; origem: { isMock: boolean; isUnavailable: boolean; hasData: boolean } }) {
   return (
     <Card className="border-[1.5px]"><CardContent className="p-5 space-y-4">
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2"><div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center"><Users className="h-4 w-4 text-blue-600 dark:text-blue-400" /></div><div><h2 className="font-display font-semibold">Clientes parecidos também compram</h2><p className="text-xs text-muted-foreground">Produtos comprados por outras {data.lookalikeCount} empresas de <span className="font-medium">{ramoAtividade}</span> · que este cliente ainda NÃO leva</p></div></div>
-        <Badge variant="outline" className="gap-1 border-blue-500/40 text-blue-700 dark:text-blue-300 text-[10px]"><Sparkles className="h-3 w-3" /> Gap de oportunidade</Badge>
+        <div className="flex items-center gap-2 flex-wrap">
+          {/* ADM-34: o recorte de pares usa o ticket médio do cliente; no modo de
+              demonstração esse ticket é simulado, e o vendedor precisa saber. */}
+          <BIDataSourceBadge {...origem} somenteQuandoRelevante />
+          <Badge variant="outline" className="gap-1 border-blue-500/40 text-blue-700 dark:text-blue-300 text-[10px]"><Sparkles className="h-3 w-3" /> Gap de oportunidade</Badge>
+        </div>
       </div>
       <SharedCategories categories={sharedCategories} />
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">{data.products.map((product) => <LookalikeProduct key={`${product.product_id}-${product.product_name}`} product={product} />)}</div>
@@ -123,19 +129,20 @@ function LookalikesUnavailable({ onRetry }: { onRetry: () => void }) {
   return <Card className="border-[1.5px]"><CardContent className="flex flex-col items-center gap-2 py-8 text-center" role="alert"><AlertCircle className="h-6 w-6 text-destructive" /><p className="text-sm text-destructive">Não foi possível consultar clientes semelhantes do setor.</p><Button variant="outline" size="sm" onClick={onRetry}><RefreshCw className="mr-1.5 h-3.5 w-3.5" />Tentar novamente</Button></CardContent></Card>;
 }
 
-function LookalikesResult({ ramoAtividade, data, loading, unavailable, sharedCategories, onRetry }: {
+function LookalikesResult({ ramoAtividade, data, loading, unavailable, sharedCategories, origem, onRetry }: {
   ramoAtividade: string | null;
   data: LookalikeData | undefined;
   loading: boolean;
   unavailable: boolean;
   sharedCategories: string[];
+  origem: { isMock: boolean; isUnavailable: boolean; hasData: boolean };
   onRetry: () => void;
 }) {
   if (!ramoAtividade) return null;
   if (loading) return <LookalikesSkeleton />;
   if (unavailable) return <LookalikesUnavailable onRetry={onRetry} />;
   if (!data || data.products.length === 0) return null;
-  return <LookalikesCard data={data} ramoAtividade={ramoAtividade} sharedCategories={sharedCategories} />;
+  return <LookalikesCard data={data} ramoAtividade={ramoAtividade} sharedCategories={sharedCategories} origem={origem} />;
 }
 
 export function ClientLookalikes({ clientId, ramoAtividade }: Props) {
@@ -170,5 +177,5 @@ export function ClientLookalikes({ clientId, ramoAtividade }: Props) {
   };
   const retry = () => Promise.allSettled([refetch(), affinity.refetch()]);
 
-  return <LookalikesResult ramoAtividade={ramoAtividade} data={data} loading={isLoading || affinity.isLoading} unavailable={isError || affinity.isError} sharedCategories={sharedCategories} onRetry={() => { void retry(); }} />;
+  return <LookalikesResult ramoAtividade={ramoAtividade} data={data} loading={isLoading || affinity.isLoading} unavailable={isError || affinity.isError} sharedCategories={sharedCategories} origem={{ isMock: bi.isMock, isUnavailable: bi.isUnavailable, hasData: bi.hasData }} onRetry={() => { void retry(); }} />;
 }
