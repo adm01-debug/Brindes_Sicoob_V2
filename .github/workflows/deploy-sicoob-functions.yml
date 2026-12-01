@@ -67,7 +67,8 @@ jobs:
             quote-sync \
             detect-new-device \
             kit-ai-builder \
-            kit-identity-suggest
+            kit-identity-suggest \
+            dispatch-notification-queue
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
           done
