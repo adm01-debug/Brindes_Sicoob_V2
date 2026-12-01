@@ -1614,37 +1614,36 @@ comando rodado nesta sessão — ver `02-CENARIOS.md`, Parte A2.
 
 **Ocorrências:** 6 · **pior severidade:** Alta · **IDs:** F-200 a F-205
 
-#### F-200 — Vulnerabilidade crítica na árvore de dependências, que o gate local acusa e o gate do CI não vê
+#### F-200 — Vulnerabilidade crítica de dependência, levantada em 01/12 e **já corrigida na `main`**
 
-- **Severidade:** Alta · **Confiança:** confirmado · **Status:** EXECUTADO
+- **Severidade:** Alta · **Confiança:** confirmado e depois **resolvido pelo time** · **Status:** EXECUTADO
 - **Camada:** Infra e CI
-- **Evidência (01/12):** `npm audit --audit-level=high` sai 1 e aponta `cross-spawn` 7.0.0–7.0.6
-  (GHSA-ghv9-86vm-4v8m, injeção de comando no Windows ao executar `.bat`), puxada por `eslint@9.39.4`
-  (`npm ls cross-spawn`). `node scripts/check-npm-audit.mjs` imprime
+- **Evidência do levantamento (01/12, manhã, sobre `e70fe6c`):** `npm audit --audit-level=high` saía 1 e
+  apontava `cross-spawn` 7.0.0–7.0.6 (GHSA-ghv9-86vm-4v8m, injeção de comando no Windows ao executar
+  `.bat`), puxada por `eslint` (`npm ls cross-spawn`). `node scripts/check-npm-audit.mjs` imprimia
   `❌ SECURITY GATE FAILED: 1 critical/high vulnerabilities: cross-spawn (critical)`.
-  `npm audit fix --dry-run` não propõe nenhuma troca de pacote.
-- **Causa raiz:** o advisory é novo e o range do `eslint` não alcança versão corrigida; a política do
-  repositório (`scripts/lib/npm-audit-policy.mjs:4,8`) tem `ALLOWLIST` vazia e `ALLOWED_ADVISORIES` sem
-  essa entrada, então o gate bloqueia.
-- **Impacto no negócio:** a falha em si só afeta máquina Windows de desenvolvedor, não o portal em
-  produção. O que importa é o segundo fato: a verificação de segurança do sistema de entrega **não
-  enxerga** essa vulnerabilidade, então ela não serve de proteção — passa verde com uma vulnerabilidade
-  crítica na árvore.
-- **Correção desta auditoria (01/12, depois do levantamento):** o texto anterior deste achado afirmava
-  que o próximo run do CI reprovaria, e **isso estava errado**. Medido no run
-  [46667899073](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/46667899073): o job
-  `npm audit — CVE Scan` instalou os mesmos 943 pacotes do mesmo `package-lock.json`
-  (`added 943 packages, and audited 946 packages in 10s`) e o gate imprimiu
-  `✅ SECURITY GATE PASSED.` 0,7 s depois de `🛡️ SECURITY GATE: Running npm audit...` (14:31:49 →
-  14:31:50). Na mesma máquina desta sessão, o mesmo comando sobre o mesmo lockfile devolve
-  `{"critical":1,"total":1}`. Os dois checks obrigatórios que chamam esse gate
-  (`.github/workflows/ci.yml:76` e `.github/workflows/security.yml:47`) portanto não barram o pacote.
-- **Causa da divergência: NÃO VERIFICADO.** Duas hipóteses, nenhuma comprovada: o `cache: 'npm'` do
-  `actions/setup-node` restaura um `_cacache` com a resposta de advisories anterior à publicação do
-  GHSA, ou o endpoint de advisories responde diferente para o registry que o lockfile fixa
-  (`europe-west1-npm.pkg.dev`, 57 entradas). Confirmar exige rodar `npm audit --json` dentro do CI com
-  a saída crua publicada como artefato — não foi feito nesta sessão.
-- **Etapas previstas no plano:** 2
+- **Estado atual (01/12, 15:15, sobre `9f0987a`):** **corrigido.** `package-lock.json:5868-5870` traz
+  `cross-spawn` **7.1.2**, posto pelo commit `ab30f8a` — "fix(deps): cross-spawn 7.1.2 fecha
+  vulnerabilidade crítica"
+  ([#559](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/559)), mesclado depois de `e70fe6c`.
+  Na `main` o gate imprime `✅ SECURITY GATE PASSED.` com
+  `{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}` sobre 1.011 dependências.
+- **Duas afirmações anteriores deste achado estavam erradas e ficam retratadas:**
+  1. "vai reprovar o próximo CI" — não reprovou;
+  2. "o gate do CI não enxerga a vulnerabilidade" — enxergava, sim. O job
+     [46667899073](https://github.com/adm01-debug/Brindes_Sicoob_V2/actions/runs/46667899073) passou
+     porque, no evento `pull_request`, o CI audita o **merge da PR com a `main`**, e a `main` já tinha o
+     `cross-spawn` 7.1.2. A medição que reprovava era a desta sessão, rodada sobre o
+     `package-lock.json` da branch de auditoria, criada de `e70fe6c` — anterior ao `ab30f8a`.
+     Não há falso "tudo certo" no gate: `scripts/check-npm-audit.mjs` e
+     `scripts/lib/npm-audit-policy.mjs` estão corretos e nada neles precisa mudar.
+- **Lição para quem executar o plano:** o CI audita o merge com a `main`, e a `main` deste repositório
+  anda várias vezes por dia. Antes de tratar divergência entre o que você mede na sua branch e o que o
+  CI reporta, rode `git log --oneline <base-da-sua-branch>..origin/main -- <arquivo>` no arquivo em
+  disputa. Foi o que fechou este caso.
+- **Impacto no negócio:** nenhum, hoje. Fica registrado porque mostra o único ponto que importa: medição
+  em branch defasada produz achado fantasma.
+- **Etapas previstas no plano:** 2 — **obsoletas** (ver nota na Etapa 278 de `04-PLANO.md`).
 
 #### F-201 — `check-security-definer-acl.mjs` termina com sucesso sem auditar nada
 

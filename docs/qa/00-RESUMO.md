@@ -107,13 +107,11 @@ Três camadas ficaram sem cobertura direta, e o motivo é de acesso, não de esc
 3. **Comportamento das edge functions em produção.** Não foi feita nenhuma chamada real às funções de
    servidor; os achados de autorização e contrato vêm do código versionado.
 
-Além disso, três verificações automáticas do próprio sistema de entrega não protegem nada hoje:
-`drift-check` e `performance-audit` falham por falta de segredo (`SUPABASE_ACCESS_TOKEN`), e a
-verificação de vulnerabilidade de dependência **passa verde no sistema de entrega enquanto a mesma
-verificação, rodada aqui sobre o mesmo arquivo de dependências, acusa uma falha crítica** — medido no
-run 46667899073 em 01/12. Por que a mesma verificação dá resultados diferentes dentro e fora do sistema
-de entrega é uma pergunta que esta auditoria **não respondeu**. Os três estão registrados com a saída do
-log em `03-ACHADOS.md` (`F-200`, `F-202`).
+Além disso, duas verificações automáticas do próprio sistema de entrega não protegem nada hoje:
+`drift-check` e `performance-audit` falham por falta de segredo (`SUPABASE_ACCESS_TOKEN`). Estão
+registradas com a saída do log em `03-ACHADOS.md` (`F-202`). A verificação de vulnerabilidade de
+dependência, que esta auditoria chegou a apontar como falha, **está funcionando**: o achado `F-200`
+registra a retratação e o commit que corrigiu a vulnerabilidade.
 
 ## Uma divergência que vale a sua atenção
 

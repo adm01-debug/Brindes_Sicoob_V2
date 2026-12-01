@@ -60,8 +60,8 @@ v22.23.5, npm 10.9.9, 4 CPUs, `npm ci` com 943 pacotes.
 | B1 | Tipagem | `npm run typecheck` | exit 0 | igual |
 | B2 | Lint de `src` | `npx eslint src` | exit 0 — **0 erros**, 1 aviso corrigível | ✅ **resolvido**: o erro `complexity 13` em `OrderInvoicesTab.tsx` saiu no commit `54e7819` (PR #404), que extraiu `src/components/sicoob/orders/utils/amount.ts` |
 | B3 | Gate de regressão de lint | `node scripts/check-eslint-baseline.mjs` | exit 0 — "0 erro(s) globais", 5 arquivos alterados analisados | ✅ coerente agora |
-| B4 | **Vulnerabilidade de dependência** | `npm audit --audit-level=high` | exit 1 — **1 vulnerabilidade crítica**: `cross-spawn` 7.0.0–7.0.6 (GHSA-ghv9-86vm-4v8m, injeção de comando no Windows ao executar arquivos `.bat`), puxada por `eslint@9.39.4` | ❌ **novo achado**: em 23/11 eram 0 |
-| B5 | Gate de segurança do repo | `node scripts/check-npm-audit.mjs` | imprime `❌ SECURITY GATE FAILED: 1 critical/high vulnerabilities: cross-spawn (critical)` | ❌ **novo**: o mesmo gate, no CI (run 46667899073, 01/12 14:31), imprimiu `✅ SECURITY GATE PASSED.` sobre o mesmo lockfile — ver `F-200` em `03-ACHADOS.md` |
+| B4 | **Vulnerabilidade de dependência** | `npm audit --audit-level=high` | exit 1 sobre `e70fe6c` — **1 vulnerabilidade crítica**: `cross-spawn` 7.0.0–7.0.6 (GHSA-ghv9-86vm-4v8m, injeção de comando no Windows ao executar arquivos `.bat`), puxada por `eslint` | ✅ **corrigido na `main`** pelo commit `ab30f8a` (PR #559): sobre `9f0987a` o mesmo comando devolve `total: 0` |
+| B5 | Gate de segurança do repo | `node scripts/check-npm-audit.mjs` | sobre `e70fe6c` imprimia `❌ SECURITY GATE FAILED: cross-spawn (critical)`; sobre `9f0987a` imprime `✅ SECURITY GATE PASSED.` | ✅ o gate está correto; a divergência com o CI era a branch de auditoria defasada, não o gate — ver `F-200` |
 | B6 | `npm audit fix --dry-run` | — | não propõe nenhuma troca de pacote: não há versão corrigida alcançável pelo range atual | — |
 | B7 | Orçamento de skip de teste crítico | `node scripts/check-critical-test-skip-budget.mjs` | exit 0 | igual |
 | B8 | Escopo de vendedor | `node scripts/check-seller-scope.mjs` | exit 0 | igual |

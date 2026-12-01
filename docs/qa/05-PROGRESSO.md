@@ -286,8 +286,8 @@ Legenda: `[ ]` não iniciada · `[~]` em andamento (PR aberta) · `[x]` concluí
 | [ ] | 275 | Medir a cobertura real de src/** e versionar o piso medido com um script de catraca | 8 | Alta | | |
 | [ ] | 276 | Fazer o piso global de src/** e os 80% dos 9 arquivos críticos coexistirem no vitest.config.ts | 8 | Alta | | |
 | [ ] | 277 | Pendurar a catraca de cobertura no CI, para o piso não poder descer | 8 | Alta | | |
-| [ ] | 278 | Subir cross-spawn para 7.1.0 ou maior via override e lockfile | 8 | Alta | | |
-| [ ] | 279 | Mergear a correcao e provar os dois checks de dependencia verdes na main | 8 | Alta | | |
+| [-] | 278 | Subir cross-spawn para 7.1.0 ou maior via override e lockfile | 8 | Alta | — | obsoleta: feita na `main` pelo commit `ab30f8a` (PR #559) |
+| [-] | 279 | Mergear a correcao e provar os dois checks de dependencia verdes na main | 8 | Alta | — | obsoleta: feita na `main` pelo commit `ab30f8a` (PR #559) |
 | [ ] | 280 | Destravar o check Migration ledger drift aplicando as 7 migrations autorizadas pendentes | 8 | Alta | | |
 | [ ] | 281 | Destravar o check Monthly DB Audit regerando o snapshot do contrato da Data API | 8 | Alta | | |
 | [ ] | 282 | Liberar o dominio do Sentry em connect-src nas tres ocorrencias de CSP | 8 | Alta | | |
@@ -328,4 +328,4 @@ trecho reescrito). Registre o estado atual com `arquivo:linha` e marque a etapa 
 
 | Data | Etapa | Estado atual encontrado (arquivo:linha) |
 |---|---|---|
-| | | |
+| 01/12/2026 | 278 e 279 (`F-200`) | `package-lock.json:5868-5870` já traz `cross-spawn` 7.1.2, posto pelo commit `ab30f8a` (PR #559). Na `main` `9f0987a` o gate imprime `✅ SECURITY GATE PASSED.` com `total: 0`. Nada a fazer. |

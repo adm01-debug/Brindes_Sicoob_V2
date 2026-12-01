@@ -12775,6 +12775,14 @@ Risco médio-alto: acrescenta gate a required check; qualquer queda de cobertura
 
 ### Etapa 278 — Subir cross-spawn para 7.1.0 ou maior via override e lockfile
 
+> **OBSOLETA (01/12/2026).** Já feita pelo time: `package-lock.json:5868-5870` traz `cross-spawn`
+> **7.1.2**, posto pelo commit `ab30f8a` (PR
+> [#559](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/559)). Na `main` `9f0987a` o gate
+> imprime `✅ SECURITY GATE PASSED.` com `total: 0`. **Não execute esta etapa**; confirme com
+> `grep -n '"node_modules/cross-spawn"' -A2 package-lock.json` e siga para a 279. Vale o mesmo para a
+> Etapa 279, que era a confirmação dessa correção.
+
+
 | Campo | Valor |
 |---|---|
 | Onda | 8 — Higiene: código morto, CI, observabilidade |
@@ -12818,6 +12826,11 @@ Risco baixo: cross-spawn e dependencia so de build (entra via eslint, nao vai pa
 ---
 
 ### Etapa 279 — Mergear a correcao e provar os dois checks de dependencia verdes na main
+
+> **OBSOLETA (01/12/2026).** A correção já está mesclada (`ab30f8a`, PR #559) e os dois checks de
+> dependência (`Segurança, contratos e build` e `npm audit — CVE Scan`) estão verdes na `main`.
+> **Não execute esta etapa.**
+
 
 | Campo | Valor |
 |---|---|
