@@ -14805,7 +14805,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 626,
+   "usado_por": 627,
    "orfao": false
   },
   {
@@ -15003,7 +15003,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -16984,10 +16984,12 @@
     "CommercialIntelligencePage"
    ],
    "export_default": "CommercialIntelligencePage",
-   "linhas": 136,
+   "linhas": 185,
    "dominio": "pages",
    "hooks_locais": [
-    "useDebouncedFilters"
+    "useDebouncedFilters",
+    "useIntelligenceExport",
+    "useToast"
    ],
    "tabelas": [],
    "edges": [],

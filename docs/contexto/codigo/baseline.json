@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
+  "commit": "b80dc204a30caac6a6b49c4f05262d7446199407",
   "branch": "main",
-  "data_commit": "2026-12-01T20:50:55Z",
+  "data_commit": "2026-12-01T21:04:38Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b80dc20",
+    "data": "2026-12-01",
+    "assunto": "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)"
+   },
    {
     "sha": "8f8b622",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "62b3dc2",
     "data": "2026-11-29",
     "assunto": "feat: liga segmentacao, top clientes e oportunidades na Inteligencia Comercial (ADM-45) (#540)"
-   },
-   {
-    "sha": "ffaece6",
-    "data": "2026-11-29",
-    "assunto": "docs: marca EDG-06 como completo apos conferir que nao sobrou leitura direta de env (EDG-06) (#538)"
    }
   ],
-  "arquivos_mudados_7d": 444,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5394,
-  "arquivos_codigo": 3255,
-  "linhas_codigo": 517731,
+  "arquivos_total": 5396,
+  "arquivos_codigo": 3257,
+  "linhas_codigo": 518015,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 90,
   "modulos": 146,
   "componentes": 1166,
-  "hooks": 391,
+  "hooks": 392,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1002,
+  "testes": 1003,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -799,8 +799,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 313,
-   "linhas": 48670
+   "arquivos": 314,
+   "linhas": 48830
   },
   "src/integrations": {
    "arquivos": 3,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52185
+   "linhas": 52234
   },
   "src/routes": {
    "arquivos": 9,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 168,
-   "linhas": 19159
+   "arquivos": 169,
+   "linhas": 19234
   },
   "tests/integration": {
    "arquivos": 4,

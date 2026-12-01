@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1002,
+ "total": 1003,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 764
+  "unit": 765
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 744
+   "arquivos": 745
   },
   {
    "padrao": "e2e/",
@@ -5207,6 +5207,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/hooks/useIntelligenceExport.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/hooks/useIntelligenceExport.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/hooks/useIPValidation.test.ts",
    "tipo": "unit",
    "linhas": 82,
@@ -9060,6 +9069,7 @@
   "src/hooks/useGlobalShortcuts.ts": 1,
   "src/hooks/useGravacaoPriceV2.ts": 3,
   "src/hooks/useIPValidation.ts": 1,
+  "src/hooks/useIntelligenceExport.ts": 1,
   "src/hooks/useKitAutoSave.ts": 2,
   "src/hooks/useKitBuilder.ts": 1,
   "src/hooks/useKitStockForecast.ts": 1,

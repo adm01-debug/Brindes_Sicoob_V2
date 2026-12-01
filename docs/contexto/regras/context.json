@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
+  "sha": "b80dc204a30caac6a6b49c4f05262d7446199407",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 20:51 UTC",
-  "files_total": 5397,
-  "code_files": 3950,
-  "code_lines": 585052
+  "generated_at": "2026-12-01 21:08 UTC",
+  "files_total": 5399,
+  "code_files": 3952,
+  "code_lines": 585336
  },
  "version": "1.3.2",
- "facts_hash": "b7bce7086fbe3a57",
+ "facts_hash": "6e1aa3da67e97dd6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,8 +362,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1533,
-   ".tsx": 1492,
+   ".ts": 1534,
+   ".tsx": 1493,
    ".sql": 713,
    ".mjs": 146,
    ".py": 73,
@@ -57176,7 +57176,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 120
+    "deps_count": 122
    },
    {
     "path": "",
@@ -64996,6 +64996,10 @@
     "file": "src/hooks/useInfiniteScroll.ts"
    },
    {
+    "name": "useIntelligenceExport",
+    "file": "src/hooks/useIntelligenceExport.ts"
+   },
+   {
     "name": "useKitAutoSave",
     "file": "src/hooks/useKitAutoSave.ts"
    },
@@ -66855,8 +66859,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 313,
-   "lines": 48670,
+   "files": 314,
+   "lines": 48830,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67300,7 +67304,7 @@
   {
    "module": "src/pages",
    "files": 197,
-   "lines": 52185,
+   "lines": 52234,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68298,8 +68302,8 @@
   },
   {
    "module": "tests",
-   "files": 768,
-   "lines": 101561,
+   "files": 769,
+   "lines": 101636,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80331,6 +80335,10 @@
    {
     "file": "src/pages/CollectionDetailPage.tsx",
     "msg": "Não foi possível restaurar"
+   },
+   {
+    "file": "src/pages/CommercialIntelligencePage.tsx",
+    "msg": "Nada para exportar em ${rotulo.toLowerCase()}."
    },
    {
     "file": "src/pages/GestorApprovalsPage.tsx",
@@ -132611,6 +132619,18 @@
    {
     "file": "tests/hooks/useIPValidation.test.ts",
     "name": "logLoginAttempt invoca a edge function correta"
+   },
+   {
+    "file": "tests/hooks/useIntelligenceExport.test.tsx",
+    "name": "useIntelligenceExport — categorias"
+   },
+   {
+    "file": "tests/hooks/useIntelligenceExport.test.tsx",
+    "name": "exporta as categorias do formato { items }"
+   },
+   {
+    "file": "tests/hooks/useIntelligenceExport.test.tsx",
+    "name": "nao exporta nada quando o hook devolve lista vazia (sem sessao)"
    },
    {
     "file": "tests/hooks/useKitAutoSave.test.tsx",
@@ -214763,6 +214783,17 @@
     "useInfiniteScroll"
    ]
   },
+  "src/hooks/useIntelligenceExport.ts": {
+   "path": "src/hooks/useIntelligenceExport.ts",
+   "lines": 160,
+   "exports": [
+    "function useIntelligenceExport"
+   ],
+   "doc": "Exportação CSV da Inteligência Comercial. Cobre o que o gestor precisa levar para reunião: KPIs, ranking de categorias, produtos em alta, fornecedores, segmentos, top clientes e oportunidades. Reaproveita o exportador genérico de `lib/trends-export` (BOM UTF-8 + escape).",
+   "hooks": [
+    "useIntelligenceExport"
+   ]
+  },
   "src/hooks/useKitAutoSave.ts": {
    "path": "src/hooks/useKitAutoSave.ts",
    "lines": 608,
@@ -227467,9 +227498,12 @@
   },
   "src/pages/CommercialIntelligencePage.tsx": {
    "path": "src/pages/CommercialIntelligencePage.tsx",
-   "lines": 136,
+   "lines": 185,
    "exports": [
     "function CommercialIntelligencePage"
+   ],
+   "errors": [
+    "Nada para exportar em ${rotulo.toLowerCase()}."
    ]
   },
   "src/pages/ComparePage.tsx": {
@@ -257595,6 +257629,17 @@
     "logLoginAttempt invoca a edge function correta"
    ]
   },
+  "tests/hooks/useIntelligenceExport.test.tsx": {
+   "path": "tests/hooks/useIntelligenceExport.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "doc": "ADM-46: a exportação de Inteligência Comercial precisa ler o formato real devolvido por `useCategoryRanking` ({ items, marketAvailable, marketError }). Antes a exportação tratava a resposta como lista, então o CSV de categorias saía vazio (ou estourava no `.map`) sempre que havia ranking.",
+   "tests": [
+    "useIntelligenceExport — categorias",
+    "exporta as categorias do formato { items }",
+    "nao exporta nada quando o hook devolve lista vazia (sem sessao)"
+   ]
+  },
   "tests/hooks/useKitAutoSave.test.tsx": {
    "path": "tests/hooks/useKitAutoSave.test.tsx",
    "lines": 865,
@@ -265728,10 +265773,21 @@
   }
  },
  "git": {
-  "sha": "8f8b622f61556a5d71a4fa62658bc3bbb0519054",
+  "sha": "b80dc204a30caac6a6b49c4f05262d7446199407",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b80dc20",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)",
+    "files": [
+     "src/hooks/useIntelligenceExport.ts",
+     "src/pages/CommercialIntelligencePage.tsx",
+     "tests/hooks/useIntelligenceExport.test.tsx"
+    ]
+   },
    {
     "sha": "8f8b622",
     "date": "2026-12-01",
@@ -266080,21 +266136,6 @@
      "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
      "tests/pages/meu-perfil-initial-state.test.ts"
     ]
-   },
-   {
-    "sha": "a80007a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: qualidade do catalogo com contagens reais e tela no admin (ADM-32) (#522)",
-    "files": [
-     "src/components/admin/CatalogQualityDashboard.tsx",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/lib/external-db/catalog-quality.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
-     "src/routes/config/admin.ts",
-     "tests/lib/external-db-catalog-quality.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266111,6 +266152,10 @@
     3
    ],
    [
+    "src/pages/CommercialIntelligencePage.tsx",
+    2
+   ],
+   [
     "package-lock.json",
     2
    ],
@@ -266123,16 +266168,16 @@
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    2
+    "src/hooks/useIntelligenceExport.ts",
+    1
+   ],
+   [
+    "tests/hooks/useIntelligenceExport.test.tsx",
+    1
    ],
    [
     "package.json",
@@ -266172,10 +266217,6 @@
    ],
    [
     "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
     1
    ]
   ]

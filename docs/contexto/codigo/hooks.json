@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 391,
+ "total": 392,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3905,7 +3905,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/components/admin/security/ActiveIpsList.tsx",
     "src/components/admin/security/BlockIpButton.tsx",
@@ -3936,7 +3936,7 @@
     "src/hooks/useCatalogState.ts",
     "src/hooks/usePasswordResetRequests.ts",
     "src/pages/Auth.tsx",
-    "src/pages/PermissionsPage.tsx"
+    "src/pages/CommercialIntelligencePage.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -4696,7 +4696,7 @@
     "useSalesScope"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/intelligence/CategoryRanking.tsx",
     "src/components/intelligence/IntelligenceKPICards.tsx",
@@ -4706,7 +4706,8 @@
     "src/components/intelligence/SegmentAnalysis.tsx",
     "src/components/intelligence/SupplierSales.tsx",
     "src/components/intelligence/TopClients.tsx",
-    "src/components/intelligence/TrendingProducts.tsx"
+    "src/components/intelligence/TrendingProducts.tsx",
+    "src/hooks/useIntelligenceExport.ts"
    ],
    "coberto_por_testes": 2
   },
@@ -5953,6 +5954,33 @@
    "usado_por": 0,
    "usado_por_arquivos": [],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useIntelligenceExport.ts",
+   "hooks_exportados": [
+    "useIntelligenceExport"
+   ],
+   "linhas": 160,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useCategoryRanking",
+    "useCommercialKPIs",
+    "useOpportunities",
+    "useSegmentAnalysis",
+    "useSupplierSales",
+    "useTopClients",
+    "useTrendingProducts"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/CommercialIntelligencePage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useIPValidation.ts",

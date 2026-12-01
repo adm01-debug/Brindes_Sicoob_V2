@@ -6532,6 +6532,7 @@
     "useExternalTags",
     "useExternalTechniques",
     "useFilteredProductIds",
+    "useIntelligenceExport",
     "useMarketChartModel",
     "useMarketInsights",
     "useMarketIntelligenceMacro",
@@ -6597,6 +6598,7 @@
     "useExternalSuppliers",
     "useExternalTags",
     "useExternalTechniques",
+    "useIntelligenceExport",
     "useMarketIntelligenceMacro",
     "useOpportunities",
     "useOrganization",
@@ -6653,7 +6655,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 118
   },
   {
    "protegida": false,

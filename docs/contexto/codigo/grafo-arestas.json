@@ -8682,6 +8682,10 @@
   "src/hooks/useIPValidation.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useIntelligenceExport.ts": [
+   "src/hooks/useCommercialIntelligence.ts",
+   "src/lib/trends-export.ts"
+  ],
   "src/hooks/useKitAutoSave.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
@@ -9881,7 +9885,11 @@
    "src/components/intelligence/TopClients.tsx",
    "src/components/intelligence/TrendingProducts.tsx",
    "src/components/seo/PageSEO.tsx",
-   "src/hooks/useDebouncedFilters.ts"
+   "src/components/ui/button.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/hooks/use-toast.ts",
+   "src/hooks/useDebouncedFilters.ts",
+   "src/hooks/useIntelligenceExport.ts"
   ],
   "src/pages/ComparePage.tsx": [
    "src/components/compare/AIComparisonAdvisor.tsx",

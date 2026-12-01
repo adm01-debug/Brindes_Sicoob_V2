@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2253,
- "arestas": 9170,
+ "nos": 2254,
+ "arestas": 9176,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 630
+   "importado_por": 631
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -118,11 +118,11 @@
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 37
+   "importado_por": 38
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
