@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "f09d08aab9d20ed92e4a2c816042dc3f8a623341",
+  "sha": "fd94d791d5afc591d99f363c8a6160edf4f502fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 22:31 UTC",
+  "generated_at": "2026-12-01 22:47 UTC",
   "files_total": 5411,
   "code_files": 3964,
   "code_lines": 586752
@@ -266366,10 +266366,20 @@
   }
  },
  "git": {
-  "sha": "f09d08aab9d20ed92e4a2c816042dc3f8a623341",
+  "sha": "fd94d791d5afc591d99f363c8a6160edf4f502fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "fd94d79",
+    "date": "2026-12-01",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "f09d08a",
     "date": "2026-12-01",
@@ -266727,17 +266737,6 @@
     "files": [
      "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql"
     ]
-   },
-   {
-    "sha": "661e165",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)",
-    "files": [
-     "src/hooks/bi/useIndustryTrends.ts",
-     "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
-     "tests/hooks/bi/useIndustryTrends.janela-anterior.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -266746,20 +266745,20 @@
     7
    ],
    [
+    "package-lock.json",
+    4
+   ],
+   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     4
    ],
    [
-    "package-lock.json",
+    "package.json",
     3
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
-   ],
-   [
-    "package.json",
-    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",

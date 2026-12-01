@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
    "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)",
    "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)",
    "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)",
-   "feat: historico de preco do produto na tela (FE-031) (#529)",
-   "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)"
+   "feat: historico de preco do produto na tela (FE-031) (#529)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f09d08aab9d20ed92e4a2c816042dc3f8a623341",
+  "commit": "fd94d791d5afc591d99f363c8a6160edf4f502fc",
   "branch": "main",
-  "data_commit": "2026-12-01T22:31:10Z",
+  "data_commit": "2026-12-01T22:46:41Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd94d79",
+    "data": "2026-12-01",
+    "assunto": "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)"
+   },
    {
     "sha": "f09d08a",
     "data": "2026-12-01",
@@ -126,11 +131,6 @@
     "sha": "3a77adf",
     "data": "2026-11-29",
     "assunto": "fix: busca global leva ao BI real e vereditos de links (ADM-15) (#543)"
-   },
-   {
-    "sha": "ae7ff26",
-    "data": "2026-11-29",
-    "assunto": "feat: entrada Meu painel no menu e veredito do alerta sazonal (ADM-57, ADM-35) (#542)"
    }
   ],
   "arquivos_mudados_7d": 471,
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 13
    },
    {
     "autor": "github-actions[bot]",

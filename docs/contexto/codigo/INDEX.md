@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f09d08aab9d20ed92e4a2c816042dc3f8a623341` (2026-12-01T22:31:10Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd94d791d5afc591d99f363c8a6160edf4f502fc` (2026-12-01T22:46:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -484,7 +484,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38059 nós · 63511 arestas · 2804 comunidades · grafo do commit `f09d08aa`
+- 38059 nós · 63511 arestas · 2804 comunidades · grafo do commit `fd94d791`
 - comunidades maiores: ref_integrations (499), ref_components (453), ref_lib (381), lucide-react (285), ref_hooks (280), react (273), framer-motion (196), react-router-dom (194), expert-chat/index.ts (181), ref_node_fs (180), date-fns (177), getCorsHeaders (173)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -709,6 +709,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-01 `fd94d79` chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)
 - 2026-12-01 `f09d08a` chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)
 - 2026-12-01 `d44f7a0` fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)
 - 2026-12-01 `6e1642c` fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)
@@ -723,7 +724,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `f56dc0a` fix(credenciais): tira a tabela de segredos do realtime e revoga a leitura do valor (#567)
 - 2026-12-01 `9f0987a` fix(db): guarda do apply não cancela mais todo lote por ordem da allowlist (#563)
 - 2026-12-01 `4d16763` chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)
-- 2026-12-01 `ea77909` fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
