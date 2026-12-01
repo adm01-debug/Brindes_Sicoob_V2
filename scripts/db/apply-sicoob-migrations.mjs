@@ -1155,7 +1155,10 @@ export function buildManagementApiBatch(targets, before) {
     .map((target) => {
       const row = before.get(target.version);
       return { version: row.version, name: row.name, statements: row.statements };
-    });
+    })
+    // Mesma ordem do jsonb_agg(... ORDER BY version) da guarda: a allowlist não está em ordem de
+    // versão, e array jsonb compara por posição — fora de ordem a guarda cancelava todo lote.
+    .sort((a, b) => (a.version < b.version ? -1 : a.version > b.version ? 1 : 0));
   const versions = targets.map((target) => dollarQuote(target.version, "version")).join(", ");
   const expectedState = dollarQuote(JSON.stringify(currentRows), "expected_state");
   const pending = targets.filter((target) => !before.has(target.version));
