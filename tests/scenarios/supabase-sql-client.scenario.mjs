@@ -162,6 +162,21 @@ test("confirma o contrato de cleanup_old_notifications dentro do lote atômico",
   assert.doesNotMatch(semContrato, /sicoob_notification_guard/);
 });
 
+test("estado esperado do ledger sai em ordem de versão, como o jsonb_agg da guarda", () => {
+  const targets = loadAuthorizedTargets();
+  const posicao = (v) => targets.findIndex((target) => target.version === v);
+  // Pré-condição que causava o falso "ledger mudou": allowlist fora de ordem de versão.
+  assert.ok(posicao("20261127190000") < posicao("20261127153000"));
+  const before = new Map(
+    targets.map((target) => [target.version, { version: target.version, name: target.name, statements: ["x"] }]),
+  );
+  const batch = buildManagementApiBatch(targets, before);
+  const m = batch.match(/\$sicoob_expected_state\d*\$([\s\S]*?)\$sicoob_expected_state\d*\$/);
+  assert.ok(m, "estado esperado presente no lote");
+  const versoes = JSON.parse(m[1]).map((row) => row.version);
+  assert.deepEqual(versoes, [...versoes].sort());
+});
+
 test("valida marcador criptográfico registrado pelo executor administrativo", () => {
   const sql = "select 1;";
   const sha256 = createHash("sha256").update(sql).digest("hex");
