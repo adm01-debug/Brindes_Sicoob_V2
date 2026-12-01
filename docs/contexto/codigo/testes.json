@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1010,
+ "total": 1011,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 772
+  "unit": 773
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 752
+   "arquivos": 753
   },
   {
    "padrao": "e2e/",
@@ -6092,6 +6092,15 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/lib/ai-error-copy.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/lib/ai-error-copy.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "tests/lib/approval-link-target.test.ts",
    "tipo": "unit",
    "linhas": 34,
@@ -9208,6 +9217,7 @@
   "src/integrations/supabase/client.ts": 18,
   "src/lib/access/dev-route-telemetry.ts": 1,
   "src/lib/access/role-policy.ts": 5,
+  "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
   "src/lib/auth/apply-seller-scope.ts": 2,
   "src/lib/auth/auth-utils.ts": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e1642c7c1` · branch `main` · 2026-12-01 22:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d44f7a0dd7` · branch `main` · 2026-12-01 22:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1366,7 +1366,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `normal` | escreve | `src/components/sicoob/orders/SLABadge.tsx` |
 | `status` | `not_found` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `novo` | escreve | `src/hooks/useSellerCarts.ts` |
-| `status` | `number` | compara | `src/components/admin/ImageUploadButton.tsx`<br>`src/components/admin/connections/SecretsManagerHealthPanel.tsx`<br>`src/components/admin/connections/TestAllConnectionsButton.tsx`<br>`src/components/admin/telemetry/BridgeCallDetailDrawer.tsx`<br>`src/lib/error-kind-inference.ts`<br>… +1 |
+| `status` | `number` | compara | `src/components/admin/ImageUploadButton.tsx`<br>`src/components/admin/connections/SecretsManagerHealthPanel.tsx`<br>`src/components/admin/connections/TestAllConnectionsButton.tsx`<br>`src/components/admin/telemetry/BridgeCallDetailDrawer.tsx`<br>`src/lib/ai-error-copy.ts`<br>… +2 |
 | `status` | `offline` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `ok` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/connections/KeysValidationTab.tsx`<br>`src/components/admin/connections/LastSyncRunPanel.tsx`<br>`src/components/admin/telemetry/PlatformFailureCards.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>… +8 |
 | `status` | `order` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
@@ -1500,6 +1500,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BridgeMetricsFilter | all \| slow \| errors | `src/hooks/dev/useBridgeMetrics.ts` |
 | BridgeMetricsTab | calls \| longtasks | `src/hooks/dev/useBridgeMetrics.ts` |
 | VoiceAgentPhase | idle \| listening \| processing \| speaking \| error | `src/hooks/voice/types.ts` |
+| AiErrorCode | no-credits \| rate-limited \| not-configured | `src/lib/ai-error-copy.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `src/lib/circuit-breaker.ts` |
 | CloudStatus | healthy \| warming \| degraded \| down \| unknown | `src/lib/cloud-status.ts` |
 | ErrorTone | timeout \| network \| dns \| auth \| http \| config \| unknown | `src/lib/connection-error-copy.ts` |
@@ -3308,7 +3309,7 @@ _nenhum item encontrado_
   ```
 - **generateBatchMockups(params: GenerateMockupParams, areas: PersonalizationArea[], techniquePrompt: string,)** — `src/hooks/mockup/mockupGenerationService.ts`
   ```
-  const results: { areaName: string; url: string }[] = []; for (const area of areas) { toast.info(`Gerando ${area.name}...`, { duration: 2000 }); try { results.push({ areaName: area.name, url: await generateAreaMockup(params, area, techniquePrompt, false) }); } catch (error) { console.error(`Error generating ${area.name}:`, error); } } const first = results[0]; if (!first) throw new Error("Nenhum mockup gerado no batch"); return { singleUrl: first.url, batchResults: results };
+  const results: { areaName: string; url: string }[] = []; // Antes as falhas só iam para o console e o resultado parecia completo. const falhas: { areaName: string; error: unknown }[] = []; for (const area of areas) { toast.info(`Gerando ${area.name}...`, { duration: 2000 }); try { results.push({ areaName: area.name, url: await generateAreaMockup(params, area, techniquePrompt, false) }); } catch (error) { console.error(`Error generating ${area.name}:`, error); falhas.push({ areaName: area.name, e …
   ```
 - **generateMockupApi(params: GenerateMockupParams)** — `src/hooks/mockup/mockupGenerationService.ts`
   ```
@@ -5651,7 +5652,7 @@ _nenhum item encontrado_
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
 | Erro ao adicionar localização | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1033 linhas — lista completa em `context.json` | |
+| … +1032 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5756,7 +5757,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7785 testes em 816 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7798 testes em 817 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5904,6 +5905,7 @@ _nenhum item encontrado_
 | `tests/hooks/useAutoSave.test.tsx` | 13 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
 | `tests/hooks/useProductMatch-gaps.test.ts` | 13 | FIX 1: useSupplierComparison — price zero guard · should not produce Infinity when base product price is 0 · FIX 2: name similarity edge cases · should NOT match empty-named products as complementary … |
+| `tests/lib/ai-error-copy.test.ts` | 13 | detectAiErrorCode · lê o 402 do context do FunctionsHttpError · lê o 429 do context do FunctionsHttpError · reconhece o código no corpo devolvido pela função … |
 | `tests/lib/push-subscription.test.ts` | 13 | pushSubscriptions · reporta navegador sem suporte quando PushManager não existe · não inscreve quando a permissão foi negada · cria a inscrição e persiste com a chave natural (user_id, endpoint) … |
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
@@ -6059,8 +6061,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
-| … +516 linhas — lista completa em `context.json` | | |
+| … +517 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6544,9 +6545,9 @@ _nenhum item encontrado_
 | depois do `ORDER BY total_quantity DESC LIMIT` do banco: com um teto curto, produto elegível que cai | `src/hooks/bi/useIndustryTrends.ts` |
 | A falha do CRM nao pode virar "setor sem tendencia": sem propagar, o | `src/hooks/bi/useIndustryTrends.ts` |
 | (3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx) | `src/hooks/catalog/useCatalogDisplay.ts` |
+| Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
 | validação. O contato fica vazio até seleção real no formulário. | `src/hooks/quote/useQuoteInitialization.ts` |
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| Desconto REAL: comparado ao subtotal real (usado para alçada) | `src/hooks/quotes/quoteHelpers.ts` |
-| … +386 linhas — lista completa em `context.json` | |
+| … +389 linhas — lista completa em `context.json` | |

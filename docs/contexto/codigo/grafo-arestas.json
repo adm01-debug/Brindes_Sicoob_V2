@@ -8109,6 +8109,7 @@
   "src/hooks/mockup/mockupGenerationService.ts": [
    "src/components/mockup/MultiAreaManager.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/ai-error-copy.ts",
    "src/lib/mockup-storage.ts",
    "src/lib/private-storage.ts"
   ],
@@ -8764,6 +8765,7 @@
    "src/hooks/useMagicUpState.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/ai-error-copy.ts",
    "src/lib/telemetry/structuredLogger.ts",
    "src/pages/magic-up/magicUpStrategy.ts"
   ],

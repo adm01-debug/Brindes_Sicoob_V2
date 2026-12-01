@@ -6392,7 +6392,7 @@
    "hooks_exportados": [
     "useMagicUpGeneration"
    ],
-   "linhas": 394,
+   "linhas": 401,
    "dominio": "hooks",
    "tabelas": [
     "magic_up_generations"

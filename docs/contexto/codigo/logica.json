@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 253,
+ "total": 254,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 168,
+  "lib": 169,
   "python": 12,
   "services": 26,
   "stores": 6,
@@ -908,6 +908,34 @@
     "pages/sicoob"
    ],
    "coberto_por_testes": 5,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/ai-error-copy.ts",
+   "camada": "lib",
+   "exports": [
+    "AiErrorCode",
+    "AiErrorCopy",
+    "aiErrorMessage",
+    "describeAiError",
+    "detectAiErrorCode"
+   ],
+   "export_default": null,
+   "linhas": 98,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "hooks/mockup"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

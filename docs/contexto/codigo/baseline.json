@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e1642c7c1eac0f4f9837e479268c5813caa5968",
+  "commit": "d44f7a0dd7a90fcac4313b3f29f10697ae28835f",
   "branch": "main",
-  "data_commit": "2026-12-01T22:08:16Z",
+  "data_commit": "2026-12-01T22:20:27Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d44f7a0",
+    "data": "2026-12-01",
+    "assunto": "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)"
+   },
    {
     "sha": "6e1642c",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "a9baa2a",
     "data": "2026-11-29",
     "assunto": "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)"
-   },
-   {
-    "sha": "b3c9ace",
-    "data": "2026-11-29",
-    "assunto": "chore: registra que o cron de relatorios agendados ja roda (FE-151) (#533)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/components/bi",
@@ -234,6 +234,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5406,
-  "arquivos_codigo": 3267,
-  "linhas_codigo": 519239,
+  "arquivos_total": 5408,
+  "arquivos_codigo": 3269,
+  "linhas_codigo": 519431,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1010,
+  "testes": 1011,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -800,15 +800,15 @@
   },
   "src/hooks": {
    "arquivos": 316,
-   "linhas": 49021
+   "linhas": 49050
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 13770
   },
   "src/lib": {
-   "arquivos": 168,
-   "linhas": 23098
+   "arquivos": 169,
+   "linhas": 23196
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -935,8 +935,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 87,
-   "linhas": 10120
+   "arquivos": 88,
+   "linhas": 10185
   },
   "tests/load": {
    "arquivos": 1,
