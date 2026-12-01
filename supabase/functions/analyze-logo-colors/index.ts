@@ -53,8 +53,12 @@ Deno.serve(async (req) => {
       try {
         const imgResponse = await fetch(imageBase64);
         if (!imgResponse.ok) throw new Error(`Failed to fetch image: ${imgResponse.status}`);
-        const contentType = imgResponse.headers.get("content-type") || "image/png";
-        
+        // content-type vem do host da URL recebida na requisicao (dado externo):
+        // normaliza sem caso antes de checar, porque "image/SVG+xml" passava
+        // pelo includes("svg") e virava bloco de texto/XML no payload do modelo.
+        const rawContentType = imgResponse.headers.get("content-type") || "image/png";
+        const contentType = rawContentType.split(";")[0].trim().toLowerCase();
+
         if (contentType.includes("svg")) {
           return new Response(JSON.stringify({ 
             error: "Formato SVG não é suportado para análise de cores. Por favor, envie a logo em PNG, JPG ou WEBP." 
@@ -94,7 +98,10 @@ Deno.serve(async (req) => {
           binary += String.fromCharCode(uint8Array[i]);
         }
         const base64 = btoa(binary);
-        imageContent = `data:${contentType};base64,${base64}`;
+        // So MIME de imagem entra no data URL: o host externo nao pode rotular
+        // o corpo que devolveu como text/plain para que o modelo o leia como texto.
+        const safeContentType = /^image\/[a-z0-9.+-]+$/.test(contentType) ? contentType : "image/png";
+        imageContent = `data:${safeContentType};base64,${base64}`;
       } catch (fetchErr) {
         console.error("Error fetching image URL:", fetchErr);
         return new Response(JSON.stringify({ error: "Failed to fetch image from URL" }), {
@@ -104,7 +111,12 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (imageContent.startsWith("data:image/svg")) {
+    // MIME do data URL mandado pelo cliente (dado externo): exige imagem e
+    // compara sem caso, porque "data:Image/SVG+xml" escapava do startsWith.
+    const declaredMime = imageContent.toLowerCase().startsWith("data:")
+      ? imageContent.slice(5).split(/[;,]/)[0].trim().toLowerCase()
+      : "image/png";
+    if (declaredMime.includes("svg") || !declaredMime.startsWith("image/")) {
       return new Response(JSON.stringify({ 
         error: "Formato SVG não é suportado para análise de cores. Por favor, envie a logo em PNG, JPG ou WEBP." 
       }), {

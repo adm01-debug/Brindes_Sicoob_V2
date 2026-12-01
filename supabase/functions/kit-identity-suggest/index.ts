@@ -10,6 +10,7 @@ import { z } from '../_shared/zod-validate.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
 import { authenticateRequest } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 
 const PALETTE = [
   '#3B82F6',
@@ -118,7 +119,9 @@ Paleta cores: ${PALETTE.join(', ')}.
 Ícones disponíveis: ${ICONS.join(', ')}.
 Escolha o que melhor combina com o tema. Tag deve ser MARKETING, ex.: ONBOARDING, NATAL, VIP.`;
 
-    const userPrompt = `Kit: "${name || 'sem nome'}"\nItens: ${itemList || 'nenhum'}\n${parsed.data.description ? `Descrição: ${parsed.data.description}` : ''}`;
+    // name/description vêm do corpo da requisição (digitados pelo usuário) e
+    // itemList vem de nomes de produtos do catálogo externo: escapar antes do prompt.
+    const userPrompt = `Kit: "${escapePromptDataBlock(name || 'sem nome', 2000)}"\nItens: ${escapePromptDataBlock(itemList || 'nenhum', 2000)}\n${parsed.data.description ? `Descrição: ${escapePromptDataBlock(parsed.data.description, 2000)}` : ''}`;
 
     let aiRes: Response;
     try {

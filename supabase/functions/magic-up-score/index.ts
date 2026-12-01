@@ -2,7 +2,16 @@ import { getCorsHeaders } from '../_shared/cors.ts';
 import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+
+/** Teto de caracteres do JSON serializado de cada objeto livre do corpo da requisição. */
+const MAX_OBJETO_SERIALIZADO = 8000;
+
+const ObjetoLivreSchema = z.record(z.unknown()).refine(
+  (value) => JSON.stringify(value).length <= MAX_OBJETO_SERIALIZADO,
+  { message: `Objeto excede ${MAX_OBJETO_SERIALIZADO} caracteres serializados` },
+);
 
 const CriterionSchema = z.object({
   id: z.string().min(1),
@@ -13,16 +22,19 @@ const CriterionSchema = z.object({
   recommendation: z.string().min(1),
 });
 
+// Limites de tamanho: todo campo abaixo vem do corpo da requisição e entra no prompt.
+// imageUrl não tem max porque generate-ad-image devolve data URL base64 (megabytes) e
+// ela não é bloco de texto do prompt.
 const BodySchema = z.object({
   imageUrl: z.string().min(10),
-  productName: z.string().optional().nullable(),
-  clientName: z.string().optional().nullable(),
-  campaignBrief: z.record(z.unknown()).optional().nullable(),
-  brandKit: z.record(z.unknown()).optional().nullable(),
-  creativeControls: z.record(z.unknown()).optional().nullable(),
-  promptText: z.string().optional().nullable(),
-  channel: z.string().optional().nullable(),
-  aspectRatio: z.string().optional().nullable(),
+  productName: z.string().max(300).optional().nullable(),
+  clientName: z.string().max(300).optional().nullable(),
+  campaignBrief: ObjetoLivreSchema.optional().nullable(),
+  brandKit: ObjetoLivreSchema.optional().nullable(),
+  creativeControls: ObjetoLivreSchema.optional().nullable(),
+  promptText: z.string().max(8000).optional().nullable(),
+  channel: z.string().max(120).optional().nullable(),
+  aspectRatio: z.string().max(40).optional().nullable(),
 });
 
 const DiagnosisSchema = z.object({
@@ -88,7 +100,9 @@ Deno.serve(async (req) => {
         messages: [{
           role: 'user',
           content: [
-            { type: 'text', text: `Avalie esta peça publicitária B2B para brindes personalizados. Retorne somente JSON válido com total, label, summary, criteria, strengths, risks e recommendations. Critérios obrigatórios: clareza do produto, visibilidade do logo, adequação ao canal, coerência com marca, qualidade visual, potencial comercial, realismo e espaço para copy/CTA. Contexto:\n${context}` },
+            // context agrega 8 campos do corpo da requisição (nome de cliente do CRM, produto do
+            // catálogo externo, brief/brandKit/controles livres): escapado antes de virar prompt.
+            { type: 'text', text: `Avalie esta peça publicitária B2B para brindes personalizados. Retorne somente JSON válido com total, label, summary, criteria, strengths, risks e recommendations. Critérios obrigatórios: clareza do produto, visibilidade do logo, adequação ao canal, coerência com marca, qualidade visual, potencial comercial, realismo e espaço para copy/CTA. Contexto:\n${escapePromptDataBlock(context)}` },
             { type: 'image_url', image_url: { url: parsed.data.imageUrl } },
           ],
         }],

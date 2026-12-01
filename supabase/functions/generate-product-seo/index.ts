@@ -31,7 +31,9 @@ Deno.serve(async (req) => {
         category_name: z.string().max(200).optional(),
         country_of_origin: z.string().max(100).optional(),
         materials: z.string().max(500).optional(),
-        sale_price: z.union([z.string(), z.number()]).optional(),
+        // Preço vem do corpo da requisição (dado externo) e entra no prompt:
+        // a variante string precisa de limite explícito como os campos vizinhos.
+        sale_price: z.union([z.string().max(50), z.number()]).optional(),
       }),
     });
 
