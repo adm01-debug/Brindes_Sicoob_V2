@@ -1,4 +1,4 @@
-import { Download, Loader2, MessageCircle, RefreshCw, Share2 } from "lucide-react";
+import { Download, Loader2, MessageCircle, Send, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface QuoteMobileActionBarProps {
@@ -37,8 +37,8 @@ export function QuoteMobileActionBar({ onDownloadPDF, onWhatsApp, onShare, onSyn
           disabled={isSyncing}
           className="flex-1 gap-1 bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
         >
-          {isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-          {isSyncing ? "..." : "Sincronizar"}
+          {isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+          {isSyncing ? "..." : "Enviar"}
         </Button>
       )}
       <Button
