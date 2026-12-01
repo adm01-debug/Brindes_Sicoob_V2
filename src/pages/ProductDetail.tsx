@@ -362,7 +362,12 @@ function LoadedProductDetail({
         </div>
 
         <div id="sec-preco" className="pt-6 xl:pt-8">
-          <PriceHistoryChart data={priceHistory.data ?? []} />
+          <PriceHistoryChart
+            data={priceHistory.data ?? []}
+            isLoading={priceHistory.isPending}
+            isError={priceHistory.isError}
+            onRetry={() => { void priceHistory.refetch(); }}
+          />
         </div>
 
         <ProductDialogs product={product} supplierCompareOpen={supplierCompareOpen} setSupplierCompareOpen={setSupplierCompareOpen}

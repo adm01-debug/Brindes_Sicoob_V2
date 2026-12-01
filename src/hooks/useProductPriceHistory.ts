@@ -36,8 +36,9 @@ export function useProductPriceHistory(productId: string | undefined) {
         .order("recorded_at", { ascending: true })
         .limit(PRICE_HISTORY_LIMIT);
 
-      // Tabela ausente ou sem linhas nao e erro de tela: o grafico mostra o vazio.
-      if (error) return [];
+      // Falha de consulta nao pode virar "sem historico": o grafico tem estado de
+      // erro proprio, com botao de tentar de novo.
+      if (error) throw error;
       return toPricePoints(data);
     },
   });
