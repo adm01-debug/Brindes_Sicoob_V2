@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
+  "sha": "fd31b328c832fa16ad541696b03348417c8f7e2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 21:22 UTC",
+  "generated_at": "2026-12-01 21:33 UTC",
   "files_total": 5401,
   "code_files": 3954,
-  "code_lines": 585633
+  "code_lines": 585650
  },
  "version": "1.3.2",
- "facts_hash": "12bc0b9be7ad73ff",
+ "facts_hash": "18ff6e7c100a170d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -66525,7 +66525,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167399,
+   "lines": 167416,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -201199,7 +201199,7 @@
   },
   "src/components/expert/chat/ChatInputBar.tsx": {
    "path": "src/components/expert/chat/ChatInputBar.tsx",
-   "lines": 93,
+   "lines": 110,
    "exports": [
     "function ChatInputBar"
    ],
@@ -265811,10 +265811,19 @@
   }
  },
  "git": {
-  "sha": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
+  "sha": "fd31b328c832fa16ad541696b03348417c8f7e2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "fd31b32",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)",
+    "files": [
+     "src/components/expert/chat/ChatInputBar.tsx"
+    ]
+   },
    {
     "sha": "5b1b14b",
     "date": "2026-12-01",
@@ -266164,30 +266173,24 @@
      "supabase/functions/kit-ai-builder/index.ts",
      "supabase/functions/kit-identity-suggest/index.ts"
     ]
-   },
-   {
-    "sha": "1b255ee",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "src/components/auth/SocialLoginButtons.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    7
-   ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     6
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    6
+   ],
+   [
     "scripts/db/apply-sicoob-migrations.mjs",
     3
+   ],
+   [
+    "src/components/expert/chat/ChatInputBar.tsx",
+    2
    ],
    [
     "src/pages/CommercialIntelligencePage.tsx",
@@ -266251,10 +266254,6 @@
    ],
    [
     "docs/qa/00-RESUMO.md",
-    1
-   ],
-   [
-    "docs/qa/01-INVENTARIO.md",
     1
    ]
   ]

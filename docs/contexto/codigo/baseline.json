@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b1b14b4fb333a82a2a667515db9db58fd7916c1",
+  "commit": "fd31b328c832fa16ad541696b03348417c8f7e2d",
   "branch": "main",
-  "data_commit": "2026-12-01T21:21:50Z",
+  "data_commit": "2026-12-01T21:32:57Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "fd31b32",
+    "data": "2026-12-01",
+    "assunto": "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)"
+   },
    {
     "sha": "5b1b14b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "661e165",
     "data": "2026-11-29",
     "assunto": "feat: tendencia setorial medida contra a janela anterior (ADM-40) (#518)"
-   },
-   {
-    "sha": "c57df4a",
-    "data": "2026-11-29",
-    "assunto": "fix: ordenacao real e remocao de botoes fantasma na tela de clientes (FE-100) (#528)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 443,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -214,12 +214,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "PENDENCIAS.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5398,
   "arquivos_codigo": 3259,
-  "linhas_codigo": 518312,
+  "linhas_codigo": 518329,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167399
+   "linhas": 167416
   },
   "src/constants": {
    "arquivos": 3,

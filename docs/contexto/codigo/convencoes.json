@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)",
    "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)",
    "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)",
    "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)",
-   "fix(manage-users): supervisor não cria nem assume conta dev (#565)",
-   "docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)"
+   "fix(manage-users): supervisor não cria nem assume conta dev (#565)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
