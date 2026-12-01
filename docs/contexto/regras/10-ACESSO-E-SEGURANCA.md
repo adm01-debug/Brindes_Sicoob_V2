@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f0987abbb` · branch `main` · 2026-12-01 13:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f56dc0a37b` · branch `main` · 2026-12-01 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -314,7 +314,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 319 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 320 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -466,7 +466,7 @@
 - `supabase/functions/webhook-dispatcher/index.ts`
 - `supabase/functions/webhook-inbound/index.ts`
 - `supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql`
-- … +169 (lista completa em `context.json`)
+- … +170 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -907,6 +907,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC,anon,authenticated | all | `enqueue_sicoob_approval_event`, `claim_sicoob_approval_delivery`, `validate_sicoob_order_document`, `preserve_sicoob_artwork_requirement`, `sicoob_approval_worker_dispatches`, `dispatch_sicoob_approval_worker`, `monitor_sicoob_approval_worker`, `register_sicoob_clean_document`, `validate_sicoob_order_document`, `register_sicoob_clean_document` |
 | revoke | anon | all | `get_webhook_delivery_summary`, `get_app_health_summary`, `lookup_request_id`, `sales_goals`, `notification_preferences`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_product_marketing`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `search_analytics`, `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert` … +2 |
 | revoke | anon | execute | `check_sicoob_access_matrix`, `public`, `sync_external_connections_from_credentials`, `sync_external_connections_from_credentials`, `seed_qa_scenario`, `send_notification`, `ensure_default_favorite_list`, `acquire_ai_quota`, `create_organization_with_owner`, `generate_sicoob_performance_report` |
+| revoke | anon | select, insert, update | `integration_credentials` |
 | revoke | anon, authenticated | all | `sicoob_approval_delegations` |
 | revoke | anon, authenticated | execute | `cleanup_old_notifications`, `inspect_query_plan`, `cleanup_test_auth_orphans`, `archive_old_admin_audit_logs`, `audit_all_rls_compliance`, `audit_sicoob_rls_policies`, `auto_block_extreme_offenders`, `auto_revoke_orphan_full_keys`, `cleanup_discount_test_data`, `cleanup_expired_collection_trash`, `cleanup_expired_favorite_trash`, `cleanup_expired_public_comparisons`, `cleanup_expired_step_up`, `cleanup_old_notifications`, `cleanup_rate_limits` … +18 |
 | revoke | anon, authenticated | insert | `favorite_item_reactions` |
@@ -916,6 +917,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | all | `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert`, `process_export_queue_v3` |
 | revoke | authenticated | execute | `check_sicoob_access_matrix` |
 | revoke | authenticated | insert, update, delete | `pa_budgets`, `cooperativa_budgets` |
+| revoke | authenticated | select, insert, update | `integration_credentials` |
 | revoke | authenticated, anon | all | `e2e_cleanup_check_rate_limit` |
 | revoke | authenticated, anon | insert, update, delete | `sicoob_quote_reorder_requests` |
 | revoke | authenticated, anon | select | `pa_notification_settings` |

@@ -7351,9 +7351,9 @@
   {
    "arquivo": "tests/scenarios/business-realtime-contract.scenario.mjs",
    "tipo": "contrato",
-   "linhas": 55,
+   "linhas": 90,
    "testa": [],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "tests/scenarios/catalogo-somente-leitura.mjs",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f0987abbb6b929e819fa260dd82425d31a331d7",
+  "commit": "f56dc0a37b089282b44ca46dac5c843e7719fd74",
   "branch": "main",
-  "data_commit": "2026-12-01T09:51:31-03:00",
+  "data_commit": "2026-12-01T16:02:23-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f56dc0a",
+    "data": "2026-12-01",
+    "assunto": "fix(credenciais): tira a tabela de segredos do realtime e revoga a leitura do valor (#567)"
+   },
    {
     "sha": "9f0987a",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "1b255ee",
     "data": "2026-11-29",
     "assunto": "chore: remove botao de login Google apontando para rota inexistente (FE-160) (#534)"
-   },
-   {
-    "sha": "f6483df",
-    "data": "2026-11-29",
-    "assunto": "feat: pagina Meu perfil com nome, telefone, foto e senha (FE-013) (#523)"
    }
   ],
-  "arquivos_mudados_7d": 454,
+  "arquivos_mudados_7d": 436,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5388,
+  "arquivos_total": 5390,
   "arquivos_codigo": 3254,
-  "linhas_codigo": 517508,
+  "linhas_codigo": 517551,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 391,
   "edge_functions": 107,
   "tabelas": 295,
-  "migrations": 646,
+  "migrations": 648,
   "cron_jobs": 30,
   "testes": 1001,
   "workflows": 18,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3577
+   "linhas": 3585
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -972,7 +972,7 @@
   },
   "tests/scenarios": {
    "arquivos": 38,
-   "linhas": 3286
+   "linhas": 3321
   },
   "tests/scripts": {
    "arquivos": 36,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1889
+   "linhas": 1897
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

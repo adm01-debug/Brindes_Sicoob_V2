@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f0987abbb` · branch `main` · 2026-12-01 13:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f56dc0a37b` · branch `main` · 2026-12-01 19:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5208,7 +5208,7 @@ _nenhum item encontrado_
 | `constructor(ttlMs: number = 5 * 60 * 1000, maxEntries: number = 1000) {` | `supabase/functions/semantic-search/index.ts` |
 | `const BRASILIA_OFFSET_MS = 3 * 60 * 60 * 1000;` | `supabase/functions/send-scheduled-reports/report-types.ts` |
 | `return new Date(reference.getTime() - days * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/send-scheduled-reports/report-types.ts` |
-| … +101 linhas — lista completa em `context.json` | |
+| … +102 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6226,6 +6226,7 @@ _nenhum item encontrado_
 | `notify_singular_quote_submission` | `supabase/migrations/20261029200521_harden_singular_quote_notification_recipients.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261118130100_enable_scoped_business_realtime.sql` |
 | `notify_singular_quote_decision` | `supabase/migrations/20261123090000_notify_singular_quote_decision.sql` |
+| `notify_hardening_regression` | `supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql` |
 | `notify_hardening_regression` | `tests/scenarios/business-realtime-contract.scenario.mjs` |
 | `slack.com` | `tests/scenarios/notificacoes-aprovacao.mjs` |
 | `notify_approval_request` | `tests/scenarios/sql/sicoob-approval-policy-fixture.sql` |
