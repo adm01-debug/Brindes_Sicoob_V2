@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
+  "sha": "16abbf46ac000fd63f1a068f4082de754cee3d15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 21:48 UTC",
-  "files_total": 5401,
-  "code_files": 3954,
-  "code_lines": 585786
+  "generated_at": "2026-12-01 21:58 UTC",
+  "files_total": 5404,
+  "code_files": 3957,
+  "code_lines": 586041
  },
  "version": "1.3.2",
- "facts_hash": "2ceefd6661e4de34",
+ "facts_hash": "0bc8c963932e4b90",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,8 +362,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1535,
-   ".tsx": 1494,
+   ".ts": 1536,
+   ".tsx": 1496,
    ".sql": 713,
    ".mjs": 146,
    ".py": 73,
@@ -58037,6 +58037,7 @@
      "category_icons",
      "order_items",
      "orders",
+     "price_history",
      "product_components",
      "product_group_members",
      "product_price_freshness_overrides",
@@ -58057,7 +58058,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 178
+    "deps_count": 181
    },
    {
     "path": "",
@@ -59019,6 +59020,7 @@
     "tables_transitive": [
      "order_items",
      "orders",
+     "price_history",
      "product_price_freshness_overrides",
      "product_views",
      "profiles",
@@ -59035,7 +59037,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 149
+    "deps_count": 152
    },
    {
     "path": "",
@@ -63710,7 +63712,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1305,
+  "components_count": 1306,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65277,6 +65279,10 @@
     "file": "src/hooks/useProductMatch.ts"
    },
    {
+    "name": "useProductPriceHistory",
+    "file": "src/hooks/useProductPriceHistory.ts"
+   },
+   {
     "name": "useProductRecommendations",
     "file": "src/hooks/useProductRecommendations.ts"
    },
@@ -66534,7 +66540,7 @@
   {
    "module": "src/components",
    "files": 1122,
-   "lines": 167416,
+   "lines": 167464,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -66868,8 +66874,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 315,
-   "lines": 48955,
+   "files": 316,
+   "lines": 49001,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -66921,6 +66927,7 @@
     "pa_budgets",
     "pa_category_thresholds",
     "personalization_simulations",
+    "price_history",
     "product_component_locations",
     "product_components",
     "product_price_freshness_overrides",
@@ -67313,7 +67320,7 @@
   {
    "module": "src/pages",
    "files": 197,
-   "lines": 52234,
+   "lines": 52256,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67717,7 +67724,7 @@
   {
    "module": "src/test",
    "files": 1,
-   "lines": 33,
+   "lines": 56,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68312,8 +68319,8 @@
   },
   {
    "module": "tests",
-   "files": 770,
-   "lines": 101757,
+   "files": 772,
+   "lines": 101873,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69842,6 +69849,7 @@
     "select": [
      "src/components/compare/HistoricalPriceOverlay.tsx",
      "src/components/compare/PriceSparkline.tsx",
+     "src/hooks/useProductPriceHistory.ts",
      "supabase/functions/comparison-price-watcher/index.ts"
     ],
     "insert": [
@@ -83422,6 +83430,10 @@
    {
     "file": "src/hooks/useProductIntelligenceBadges.ts",
     "text": "só vale quando há selo/valor na tela — e isso vem apenas da inteligência."
+   },
+   {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "text": "Falha de consulta nao pode virar \"sem historico\": o grafico tem estado de"
    },
    {
     "file": "src/hooks/usePushNotifications.tsx",
@@ -97460,6 +97472,16 @@
     "value": "60"
    },
    {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "name": "PRICE_HISTORY_DAYS",
+    "value": "180"
+   },
+   {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "name": "PRICE_HISTORY_LIMIT",
+    "value": "180"
+   },
+   {
     "file": "src/hooks/useProductSupplierSources.ts",
     "name": "BRIDGE_TABLE",
     "value": "'variant_supplier_sources'"
@@ -111106,8 +111128,8 @@
    {
     "file": "src/components/products/PriceHistoryChart.tsx",
     "name": "PriceHistoryChart",
-    "params": "{ data, title = \"Histórico de Preços\" }: PriceHistoryChartProps",
-    "body": "if (!data?.length) { return ( <Card> <CardHeader> <CardTitle className=\"text-base flex items-center gap-2\"> <TrendingUp className=\"h-4 w-4\" /> {title} </CardTitle> </CardHeader> <CardContent className=\"py-8 text-center text-sm text-muted-foreground\"> Sem histórico de preços disponível. </CardContent> </Card> ); } return ( <Card> <CardHeader> <CardTitle className=\"text-base flex items-center gap-2\"> <TrendingUp className=\"h-4 w-4 text-primary\" /> {title} </CardTitle> </CardHeader> <CardContent> < …"
+    "params": "{ data, title = \"Histórico de Preços\", isLoading = false, isError = false, onRetry, }: PriceHistoryChartProps",
+    "body": "if (isLoading) { return ( <ChartFrame title={title}> <Skeleton className=\"h-[220px] w-full\" data-testid=\"price-history-loading\" /> </ChartFrame> ); } if (isError) { return ( <ChartFrame title={title}> <div className=\"py-8 text-center text-sm text-muted-foreground space-y-3\"> <p>Não foi possível carregar o histórico de preços.</p> {onRetry && ( <Button variant=\"outline\" size=\"sm\" onClick={onRetry}> Tentar novamente </Button> )} </div> </ChartFrame> ); } if (!data?.length) { return ( <Card> <CardH …"
    },
    {
     "file": "src/components/products/ProductCard.tsx",
@@ -111738,6 +111760,12 @@
     "name": "calculateMatchScore",
     "params": "source: Product, candidate: Product",
     "body": "score: number; reasons: string[]"
+   },
+   {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "name": "toPricePoints",
+    "params": "rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null",
+    "body": "return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString(\"pt-BR\", { day: \"2-digit\", month: \"2-digit\" }), price: Number(row.price ?? 0), }));"
    },
    {
     "file": "src/hooks/useProductSeoAI.ts",
@@ -114420,6 +114448,14 @@
    {
     "file": "src/hooks/useProductInsights.ts",
     "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "line": "const since = new Date(Date.now() - PRICE_HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/useProductPriceHistory.ts",
+    "line": "staleTime: 10 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useProductRecommendations.ts",
@@ -125266,6 +125302,26 @@
     "name": "ignores invalid persisted values and falls back to screen-based default"
    },
    {
+    "file": "tests/components/products/PriceHistoryChart.test.tsx",
+    "name": "PriceHistoryChart"
+   },
+   {
+    "file": "tests/components/products/PriceHistoryChart.test.tsx",
+    "name": "carregando mostra esqueleto, sem declarar vazio"
+   },
+   {
+    "file": "tests/components/products/PriceHistoryChart.test.tsx",
+    "name": "erro mostra a falha e o botão de tentar novamente"
+   },
+   {
+    "file": "tests/components/products/PriceHistoryChart.test.tsx",
+    "name": "sem pontos mostra o vazio"
+   },
+   {
+    "file": "tests/components/products/PriceHistoryChart.test.tsx",
+    "name": "com pontos renderiza o gráfico em vez do vazio"
+   },
+   {
     "file": "tests/components/products/ProductCard.test.tsx",
     "name": "ProductCard"
    },
@@ -133588,6 +133644,26 @@
    {
     "file": "tests/hooks/useProductMatch.test.ts",
     "name": "handles 1000 candidates in reasonable time"
+   },
+   {
+    "file": "tests/hooks/useProductPriceHistory.test.tsx",
+    "name": "useProductPriceHistory"
+   },
+   {
+    "file": "tests/hooks/useProductPriceHistory.test.tsx",
+    "name": "não consulta sem productId"
+   },
+   {
+    "file": "tests/hooks/useProductPriceHistory.test.tsx",
+    "name": "converte as linhas em pontos com data pt-BR e preço numérico"
+   },
+   {
+    "file": "tests/hooks/useProductPriceHistory.test.tsx",
+    "name": "série vazia é sucesso com lista vazia, não erro"
+   },
+   {
+    "file": "tests/hooks/useProductPriceHistory.test.tsx",
+    "name": "falha de consulta vira isError, para a tela não chamar de "
    },
    {
     "file": "tests/hooks/useProducts.search-relevance.test.tsx",
@@ -206061,7 +206137,7 @@
   },
   "src/components/products/PriceHistoryChart.tsx": {
    "path": "src/components/products/PriceHistoryChart.tsx",
-   "lines": 58,
+   "lines": 106,
    "exports": [
     "interface PricePoint",
     "function PriceHistoryChart"
@@ -206070,8 +206146,8 @@
    "calc_fns": [
     {
      "name": "PriceHistoryChart",
-     "params": "{ data, title = \"Histórico de Preços\" }: PriceHistoryChartProps",
-     "body": "if (!data?.length) { return ( <Card> <CardHeader> <CardTitle className=\"text-base flex items-center gap-2\"> <TrendingUp className=\"h-4 w-4\" /> {title} </CardTitle> </CardHeader> <CardContent className=\"py-8 text-center text-sm text-muted-foreground\"> Sem histórico de preços disponível. </CardContent> </Card> ); } return ( <Card> <CardHeader> <CardTitle className=\"text-base flex items-center gap-2\"> <TrendingUp className=\"h-4 w-4 text-primary\" /> {title} </CardTitle> </CardHeader> <CardContent> < …"
+     "params": "{ data, title = \"Histórico de Preços\", isLoading = false, isError = false, onRetry, }: PriceHistoryChartProps",
+     "body": "if (isLoading) { return ( <ChartFrame title={title}> <Skeleton className=\"h-[220px] w-full\" data-testid=\"price-history-loading\" /> </ChartFrame> ); } if (isError) { return ( <ChartFrame title={title}> <div className=\"py-8 text-center text-sm text-muted-foreground space-y-3\"> <p>Não foi possível carregar o histórico de preços.</p> {onRetry && ( <Button variant=\"outline\" size=\"sm\" onClick={onRetry}> Tentar novamente </Button> )} </div> </ChartFrame> ); } if (!data?.length) { return ( <Card> <CardH …"
     }
    ]
   },
@@ -216503,6 +216579,54 @@
      "params": "source: Product, candidate: Product",
      "body": "score: number; reasons: string[]"
     }
+   ]
+  },
+  "src/hooks/useProductPriceHistory.ts": {
+   "path": "src/hooks/useProductPriceHistory.ts",
+   "lines": 46,
+   "exports": [
+    "function useProductPriceHistory"
+   ],
+   "tables": [
+    {
+     "table": "price_history",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "price_history": [
+     "price",
+     "product_id",
+     "recorded_at"
+    ]
+   },
+   "params": [
+    {
+     "name": "PRICE_HISTORY_DAYS",
+     "value": "180"
+    },
+    {
+     "name": "PRICE_HISTORY_LIMIT",
+     "value": "180"
+    }
+   ],
+   "rule_comments": [
+    "Falha de consulta nao pode virar \"sem historico\": o grafico tem estado de"
+   ],
+   "doc": "Serie de precos de um produto para o grafico da pagina de detalhe. A tabela `price_history` ja era populada e lida pelo sparkline do comparador (`components/compare/PriceSparkline.tsx`), mas o grafico completo (`components/products/PriceHistoryChart.tsx`) nunca foi ligado em lugar nenhum: o vendedor …",
+   "hooks": [
+    "useProductPriceHistory"
+   ],
+   "calc_fns": [
+    {
+     "name": "toPricePoints",
+     "params": "rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null",
+     "body": "return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString(\"pt-BR\", { day: \"2-digit\", month: \"2-digit\" }), price: Number(row.price ?? 0), }));"
+    }
+   ],
+   "temporal": [
+    "const since = new Date(Date.now() - PRICE_HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();",
+    "staleTime: 10 * 60 * 1000,"
    ]
   },
   "src/hooks/useProductRecommendations.ts": {
@@ -228246,7 +228370,7 @@
   },
   "src/pages/ProductDetail.tsx": {
    "path": "src/pages/ProductDetail.tsx",
-   "lines": 438,
+   "lines": 460,
    "exports": [
     "function ProductDetail"
    ],
@@ -235574,7 +235698,7 @@
   },
   "src/test/setup.ts": {
    "path": "src/test/setup.ts",
-   "lines": 33,
+   "lines": 56,
    "is_test": true
   },
   "src/tests/hooks/useFavorites.test.ts": {
@@ -254242,6 +254366,19 @@
     "ignores invalid persisted values and falls back to screen-based default"
    ]
   },
+  "tests/components/products/PriceHistoryChart.test.tsx": {
+   "path": "tests/components/products/PriceHistoryChart.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "doc": "FE-031: os quatro estados do gráfico de histórico de preço.",
+   "tests": [
+    "PriceHistoryChart",
+    "carregando mostra esqueleto, sem declarar vazio",
+    "erro mostra a falha e o botão de tentar novamente",
+    "sem pontos mostra o vazio",
+    "com pontos renderiza o gráfico em vez do vazio"
+   ]
+  },
   "tests/components/products/ProductCard.test.tsx": {
    "path": "tests/components/products/ProductCard.test.tsx",
    "lines": 319,
@@ -258196,6 +258333,19 @@
     "Performance considerations",
     "handles 500 candidates without error",
     "handles 1000 candidates in reasonable time"
+   ]
+  },
+  "tests/hooks/useProductPriceHistory.test.tsx": {
+   "path": "tests/hooks/useProductPriceHistory.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "doc": "FE-031: a série de preço da página de produto. Cobre o que a tela precisa distinguir: vazio (produto sem ponto gravado) é diferente de falha de consulta — a primeira versão do hook devolvia [] nos dois casos e o gráfico dizia \"sem histórico\" quando a consulta tinha falhado.",
+   "tests": [
+    "useProductPriceHistory",
+    "não consulta sem productId",
+    "converte as linhas em pontos com data pt-BR e preço numérico",
+    "série vazia é sucesso com lista vazia, não erro",
+    "falha de consulta vira isError, para a tela não chamar de "
    ]
   },
   "tests/hooks/useProducts.search-relevance.test.tsx": {
@@ -265872,10 +266022,25 @@
   }
  },
  "git": {
-  "sha": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
+  "sha": "16abbf46ac000fd63f1a068f4082de754cee3d15",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "16abbf4",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat: historico de preco do produto na tela (FE-031) (#529)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "src/components/products/PriceHistoryChart.tsx",
+     "src/hooks/useProductPriceHistory.ts",
+     "src/pages/ProductDetail.tsx",
+     "src/test/setup.ts",
+     "tests/components/products/PriceHistoryChart.test.tsx",
+     "tests/hooks/useProductPriceHistory.test.tsx"
+    ]
+   },
    {
     "sha": "8eb412e",
     "date": "2026-12-01",
@@ -266221,26 +266386,15 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
     ]
-   },
-   {
-    "sha": "239b377",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: push do PWA exibe titulo, corpo e link reais (FE-150) (#530)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "public/sw.js",
-     "src/lib/sw-register.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     5
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     5
    ],
    [
@@ -266272,6 +266426,30 @@
     2
    ],
    [
+    "src/components/products/PriceHistoryChart.tsx",
+    1
+   ],
+   [
+    "src/hooks/useProductPriceHistory.ts",
+    1
+   ],
+   [
+    "src/pages/ProductDetail.tsx",
+    1
+   ],
+   [
+    "src/test/setup.ts",
+    1
+   ],
+   [
+    "tests/components/products/PriceHistoryChart.test.tsx",
+    1
+   ],
+   [
+    "tests/hooks/useProductPriceHistory.test.tsx",
+    1
+   ],
+   [
     "supabase/functions/_shared/catalog-client.ts",
     1
    ],
@@ -266289,30 +266467,6 @@
    ],
    [
     "supabase/functions/visual-search/index.ts",
-    1
-   ],
-   [
-    "src/components/expert/chat/useExpertChatTts.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/playTtsAudio.ts",
-    1
-   ],
-   [
-    "src/hooks/voice/speechSynthesisFallback.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/external-read-only.ts",
-    1
-   ],
-   [
-    "tests/hooks/useExpertChatTtsFallback.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useIntelligenceExport.ts",
     1
    ]
   ]

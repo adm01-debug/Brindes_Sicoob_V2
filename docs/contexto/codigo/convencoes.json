@@ -11,7 +11,7 @@
    "src/contexts (9)"
   ],
   "hooks": [
-   "src/hooks (287)",
+   "src/hooks (288)",
    "src/components (64)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (746)",
+   "tests/ (748)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: historico de preco do produto na tela (FE-031) (#529)",
    "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)",
    "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)",
    "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)",
-   "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)",
-   "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)"
+   "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

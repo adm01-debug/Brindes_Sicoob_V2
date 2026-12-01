@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1166,
- "orfaos": 76,
+ "orfaos": 74,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -11230,13 +11230,13 @@
     "PricePoint"
    ],
    "export_default": null,
-   "linhas": 58,
+   "linhas": 106,
    "dominio": "components/products",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 2,
+   "orfao": false
   },
   {
    "arquivo": "src/components/products/ProductCard.tsx",
@@ -11558,8 +11558,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/products/ProductSparkline.tsx",
@@ -14805,7 +14805,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 627,
+   "usado_por": 628,
    "orfao": false
   },
   {
@@ -15419,7 +15419,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -17671,13 +17671,14 @@
     "ProductDetail"
    ],
    "export_default": "ProductDetail",
-   "linhas": 438,
+   "linhas": 460,
    "dominio": "pages",
    "hooks_locais": [
     "useFavoritesStore",
     "useProduct",
     "useProductAnalytics",
     "useProductIntelligenceBadges",
+    "useProductPriceHistory",
     "useRecentlyViewedStore",
     "useSimilarProducts",
     "useToast"

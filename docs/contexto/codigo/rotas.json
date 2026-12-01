@@ -9750,6 +9750,7 @@
     "useProductInsights",
     "useProductIntelligenceBadges",
     "useProductIntelligenceData",
+    "useProductPriceHistory",
     "useProductPrintAreasV2",
     "useProductRecommendations",
     "useProductRuleSource",
@@ -9766,6 +9767,7 @@
     "useSalesHistory",
     "useSalesScope",
     "useSearchParams",
+    "useSectionObserver",
     "useSellerCartContext",
     "useSellerCarts",
     "useSimilarProducts",
@@ -9810,6 +9812,7 @@
     "useProductInsights",
     "useProductIntelligenceBadges",
     "useProductIntelligenceData",
+    "useProductPriceHistory",
     "useProductPrintAreasV2",
     "useProductRecommendations",
     "useProductVariantsWithStock",
@@ -9837,6 +9840,7 @@
     "category_icons",
     "order_items",
     "orders",
+    "price_history",
     "product_components",
     "product_group_members",
     "product_price_freshness_overrides",
@@ -9872,7 +9876,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 188
+   "arquivos_puxados": 191
   },
   {
    "protegida": true,

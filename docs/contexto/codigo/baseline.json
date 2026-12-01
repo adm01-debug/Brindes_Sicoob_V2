@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8eb412ea95501279f9f652fec0131ef8d1a5dae3",
+  "commit": "16abbf46ac000fd63f1a068f4082de754cee3d15",
   "branch": "main",
-  "data_commit": "2026-12-01T21:47:34Z",
+  "data_commit": "2026-12-01T21:57:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "16abbf4",
+    "data": "2026-12-01",
+    "assunto": "feat: historico de preco do produto na tela (FE-031) (#529)"
+   },
    {
     "sha": "8eb412e",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "9eb89f3",
     "data": "2026-11-29",
     "assunto": "infra: workflow para despublicar os 3 endpoints inertes (EDG-08) (#537)"
-   },
-   {
-    "sha": "4b262a3",
-    "data": "2026-11-29",
-    "assunto": "feat: notificacoes de negocio passam a disparar Web Push de verdade (ADM-22/ADM-27) (#510)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 97
+    "mudancas": 98
    },
    {
     "pasta": "src/components/quotes",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/components/kit-builder",
@@ -214,6 +214,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 11
    },
@@ -223,10 +227,6 @@
    },
    {
     "arquivo": "PENDENCIAS.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 10
    },
    {
@@ -243,10 +243,6 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "AGENTS.md",
     "mudancas": 8
    },
    {
@@ -272,6 +268,10 @@
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5398,
-  "arquivos_codigo": 3259,
-  "linhas_codigo": 518465,
+  "arquivos_total": 5401,
+  "arquivos_codigo": 3262,
+  "linhas_codigo": 518720,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 90,
   "modulos": 146,
   "componentes": 1166,
-  "hooks": 392,
+  "hooks": 393,
   "edge_functions": 107,
   "tabelas": 295,
   "migrations": 648,
   "cron_jobs": 30,
-  "testes": 1004,
+  "testes": 1006,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1122,
-   "linhas": 167416
+   "linhas": 167464
   },
   "src/constants": {
    "arquivos": 3,
@@ -799,8 +799,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 315,
-   "linhas": 48955
+   "arquivos": 316,
+   "linhas": 49001
   },
   "src/integrations": {
    "arquivos": 3,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52234
+   "linhas": 52256
   },
   "src/routes": {
    "arquivos": 9,
@@ -832,7 +832,7 @@
   },
   "src/test": {
    "arquivos": 1,
-   "linhas": 33
+   "linhas": 56
   },
   "src/tests": {
    "arquivos": 3,
@@ -887,8 +887,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 182,
-   "linhas": 31533
+   "arquivos": 183,
+   "linhas": 31567
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -927,8 +927,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 170,
-   "linhas": 19355
+   "arquivos": 171,
+   "linhas": 19437
   },
   "tests/integration": {
    "arquivos": 4,
@@ -1467,8 +1467,6 @@
    "src/components/orders/RevisionRequest.tsx",
    "src/components/personalization/ThemeCustomization.tsx",
    "src/components/products/KitVisualComposition.tsx",
-   "src/components/products/PriceHistoryChart.tsx",
-   "src/components/products/ProductSectionNav.tsx",
    "src/components/products/ProductVariations.tsx",
    "src/components/quote/MarginInsightBadge.tsx",
    "src/components/quotes/ClientPicker.tsx",

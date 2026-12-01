@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8eb412ea95` · branch `main` · 2026-12-01 21:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `16abbf46ac` · branch `main` · 2026-12-01 21:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2701,9 +2701,9 @@ _nenhum item encontrado_
   ```
   const { isAdmin } = useAuth(); const [open, setOpen] = useState(false); const { data: override, isLoading } = useProductFreshnessOverride(productId); const upsert = useUpsertFreshnessOverride(); const remove = useDeleteFreshnessOverride(); // Estado local controla a seleção dentro do popover. const initial = resolveInitialThreshold(override?.threshold_days, currentEffectiveDays); const [selected, setSelected] = useState<FreshnessThreshold>(initial); if (!isAdmin) return null; const isOverride = …
   ```
-- **PriceHistoryChart({ data, title = "Histórico de Preços" }: PriceHistoryChartProps)** — `src/components/products/PriceHistoryChart.tsx`
+- **PriceHistoryChart({ data, title = "Histórico de Preços", isLoading = false, isError = false, onRetry, }: PriceHistoryChartProps)** — `src/components/products/PriceHistoryChart.tsx`
   ```
-  if (!data?.length) { return ( <Card> <CardHeader> <CardTitle className="text-base flex items-center gap-2"> <TrendingUp className="h-4 w-4" /> {title} </CardTitle> </CardHeader> <CardContent className="py-8 text-center text-sm text-muted-foreground"> Sem histórico de preços disponível. </CardContent> </Card> ); } return ( <Card> <CardHeader> <CardTitle className="text-base flex items-center gap-2"> <TrendingUp className="h-4 w-4 text-primary" /> {title} </CardTitle> </CardHeader> <CardContent> < …
+  if (isLoading) { return ( <ChartFrame title={title}> <Skeleton className="h-[220px] w-full" data-testid="price-history-loading" /> </ChartFrame> ); } if (isError) { return ( <ChartFrame title={title}> <div className="py-8 text-center text-sm text-muted-foreground space-y-3"> <p>Não foi possível carregar o histórico de preços.</p> {onRetry && ( <Button variant="outline" size="sm" onClick={onRetry}> Tentar novamente </Button> )} </div> </ChartFrame> ); } if (!data?.length) { return ( <Card> <CardH …
   ```
 - **formatPrice(price: number)** — `src/components/products/ProductCard.tsx`
   ```
@@ -3124,6 +3124,10 @@ _nenhum item encontrado_
 - **calculateMatchScore(source: Product, candidate: Product)** — `src/hooks/useProductMatch.ts`
   ```
   score: number; reasons: string[]
+  ```
+- **toPricePoints(rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null)** — `src/hooks/useProductPriceHistory.ts`
+  ```
+  return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), price: Number(row.price ?? 0), }));
   ```
 - **applySeoResult(data: SeoAIResult, setValue: UseFormSetValue<ProductFormData>,)** — `src/hooks/useProductSeoAI.ts`
   ```
@@ -4851,6 +4855,8 @@ _nenhum item encontrado_
 | `PRODUCT_IMAGE_BUCKET` | `'personalization-images'` | `src/hooks/useProductImages.ts` |
 | `SEGMENT_LOOKUP_CHUNK` | `8` | `src/hooks/useProductInsights.ts` |
 | `SEGMENT_LOOKUP_CAP` | `60` | `src/hooks/useProductInsights.ts` |
+| `PRICE_HISTORY_DAYS` | `180` | `src/hooks/useProductPriceHistory.ts` |
+| `PRICE_HISTORY_LIMIT` | `180` | `src/hooks/useProductPriceHistory.ts` |
 | `BRIDGE_TABLE` | `'variant_supplier_sources'` | `src/hooks/useProductSupplierSources.ts` |
 | `CATALOG_INITIAL_PAGE_SIZE` | `100` | `src/hooks/useProductsLightweight.ts` |
 | `CATALOG_PAGE_SIZE` | `800` | `src/hooks/useProductsLightweight.ts` |
@@ -4904,9 +4910,7 @@ _nenhum item encontrado_
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
 | `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| `EXTERNAL_DB_BRIDGE_FUNCTION` | `'external-db-bridge'` | `src/hooks/tecnicas/useTecnicasList.ts` |
-| `CACHE_TTL_MS` | `12` | `src/hooks/voice/scribeTokenCache.ts` |
-| … +201 linhas — lista completa em `context.json` | | |
+| … +203 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5087,6 +5091,8 @@ _nenhum item encontrado_
 | `staleTime: 15 * 60 * 1000,` | `src/hooks/useProductImages.ts` |
 | `staleTime: 15 * 60 * 1000, // Aumentado para 15 min (dados estáveis)` | `src/hooks/useProductImages.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useProductInsights.ts` |
+| `const since = new Date(Date.now() - PRICE_HISTORY_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useProductPriceHistory.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/hooks/useProductPriceHistory.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useProductRecommendations.ts` |
 | `staleTime: 15 * 60 * 1000,` | `src/hooks/useProductRecommendations.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useProductRecommendations.ts` |
@@ -5210,9 +5216,7 @@ _nenhum item encontrado_
 | `const timeoutId = setTimeout(() => controller.abort(), 10000);` | `supabase/functions/secure-upload/index.ts` |
 | `const searchCache = new TTLCache<SearchIntent>(5 * 60 * 1000, 1000);` | `supabase/functions/semantic-search/index.ts` |
 | `constructor(ttlMs: number = 5 * 60 * 1000, maxEntries: number = 1000) {` | `supabase/functions/semantic-search/index.ts` |
-| `const BRASILIA_OFFSET_MS = 3 * 60 * 60 * 1000;` | `supabase/functions/send-scheduled-reports/report-types.ts` |
-| `return new Date(reference.getTime() - days * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/send-scheduled-reports/report-types.ts` |
-| … +102 linhas — lista completa em `context.json` | |
+| … +104 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5751,7 +5755,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7748 testes em 810 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7758 testes em 812 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6055,7 +6059,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +510 linhas — lista completa em `context.json` | | |
+| … +512 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6487,6 +6491,7 @@ _nenhum item encontrado_
 | * Hook para buscar apenas a imagem principal | `src/hooks/useProductImages.ts` |
 | Falha de uma das consultas não pode virar "produto sem indicadores": o painel | `src/hooks/useProductIntelligenceBadges.ts` |
 | só vale quando há selo/valor na tela — e isso vem apenas da inteligência. | `src/hooks/useProductIntelligenceBadges.ts` |
+| Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
@@ -6543,5 +6548,4 @@ _nenhum item encontrado_
 | * Subtotal real (sem markup). Calculado pelo trigger; somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | * Desconto efetivo real vs real_subtotal (validado contra alçada). Somente leitura. */ | `src/hooks/quotes/quoteTypes.ts` |
 | Permission check | `src/hooks/quotes/useQuotes.ts` |
-| * Fallback heurístico (legado): usado APENAS quando o RPC oficial falha | `src/hooks/simulation/simulationPriceFetcher.ts` |
-| … +381 linhas — lista completa em `context.json` | |
+| … +382 linhas — lista completa em `context.json` | |

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2255,
- "arestas": 9183,
+ "nos": 2256,
+ "arestas": 9190,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 631
+   "importado_por": 632
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 418
+   "importado_por": 419
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 153
+   "importado_por": 154
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -372,8 +372,6 @@
   "src/components/personalization/index.ts",
   "src/components/pricing/index.ts",
   "src/components/products/KitVisualComposition.tsx",
-  "src/components/products/PriceHistoryChart.tsx",
-  "src/components/products/ProductSectionNav.tsx",
   "src/components/products/ProductVariations.tsx",
   "src/components/products/customization/index.ts",
   "src/components/products/index.ts",
@@ -425,7 +423,7 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 51,
+   "depende_de": 52,
    "importado_por": 73
   },
   {
@@ -464,14 +462,14 @@
    "importado_por": 21
   },
   {
+   "modulo": "components/products",
+   "depende_de": 17,
+   "importado_por": 15
+  },
+  {
    "modulo": "components/layout",
    "depende_de": 30,
    "importado_por": 1
-  },
-  {
-   "modulo": "components/products",
-   "depende_de": 17,
-   "importado_por": 14
   },
   {
    "modulo": "components/admin",
