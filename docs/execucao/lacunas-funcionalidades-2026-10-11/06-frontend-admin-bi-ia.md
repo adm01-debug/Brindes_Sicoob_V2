@@ -26,7 +26,7 @@ Números de apoio:
 - **Nenhum `TODO/FIXME/HACK`** na fatia. As pendências aparecem como textos "em breve", heurísticas fixas, `isMock`, `Math.random` e flags sem consumidor.
 
 ### 10 achados mais graves
-1. **ADM-34 (P0):** o BI 360 mostra LTV, ticket, pedidos, Health Score, risco de churn, briefing e respostas do Copilot calculados sobre `MOCK_CLIENT_STATS` quando o cliente não tem pedidos ou quando uma RPC falha. Só 1 de cerca de 8 painéis avisa "Dados simulados".
+1. ~~**ADM-34 (P0):** o BI 360 mostra LTV, ticket, pedidos, Health Score, risco de churn, briefing e respostas do Copilot calculados sobre `MOCK_CLIENT_STATS` quando o cliente não tem pedidos ou quando uma RPC falha. Só 1 de cerca de 8 painéis avisa "Dados simulados".~~ **Resolvido:** simulado só no cliente de demonstração, erro separado de "sem dados", e selo de origem em todos os painéis que leem o histórico. Resta a categoria real por pedido (ver ADM-34 abaixo).
 2. **ADM-02 (P1):** o cadastro de produto, a importação em massa, os fornecedores, a mídia, as variantes, os kits e a gravação gravam no catálogo externo via `external-db-bridge`. A bridge recusa toda escrita com `CATALOG_READ_ONLY` (403), então **nada é salvo**.
 3. **ADM-01 (P1):** o menu "Cadastros › Produtos/Fornecedores/Gravação" abre o formulário simples `ProductRegistrationPage`, que ignora `?tab=`. A gestão completa de catálogo (`AdminCadastrosPage` + cerca de 19 mil linhas) está órfã.
 4. **ADM-27 (P1):** as preferências de notificação (e-mail, WhatsApp, Não Perturbe, resumo) não têm efeito. `send-notification` nunca é chamada, e as filas de DND e de resumo não têm despachante.
@@ -399,7 +399,9 @@ Números de apoio:
 | Exportação | PPTX (`ExecutiveSummaryButton` + `lib/bi/pptxGenerator.ts`) existe; PDF órfão (ADM-36); link público não é gerado (ADM-37) | | |
 
 ### ADM-34 — BI 360 apresenta números fictícios como reais
-- Status: STUB/MOCK
+- Status: PARCIAL — o "fictício como real" acabou; falta só a categoria real. `useClientBI` só devolve `MOCK_CLIENT_STATS` para o cliente de demonstração (`isDemoClient`), cliente sem pedidos sai com `hasData: false` e zeros, e falha de consulta sai com `isUnavailable: true` (não mais mock silencioso). O selo de origem virou componente único (`src/components/bi/BIDataSourceBadge.tsx`, 4 estados: simulado / indisponível / sem pedidos / dados dos pedidos) e entrou nos seis painéis que liam o histórico sem avisar: `ClientHealthHero`, `ChurnRiskBanner`, `EnrichedOrdersTimeline`, `ClientLookalikes`, `BIBriefingMode` e `ExecutiveSummaryButton`. `useChurnRisk` e `useClientHealthScore` passaram a expor `isMock`, e o churn deixou de responder "sem histórico" quando o que houve foi erro de leitura. O que sai do portal também é marcado: o texto de WhatsApp começa com "DADOS DE DEMONSTRAÇÃO — não enviar ao cliente" e a capa do PPTX traz o mesmo aviso. `ChurnRiskBanner` não oferece mais o disparo de WhatsApp quando o veredito vem de histórico simulado. Catraca em `tests/components/bi/bi-origem-do-dado.test.tsx`: painel novo que leia o histórico e não anuncie a origem reprova.
+- O que **continua** faltando: `useClientBI.topCategories` devolve `[]` no caminho de dado real (`src/hooks/bi/useClientBI.ts:187`) porque o hook lê só o cabeçalho do pedido; a categoria por pedido exige `order_items` + categoria do produto. Consequência medida: `useClientsComparison.ts:106` cai no fallback e a coluna "categoria principal" da comparação de clientes fica vazia para todo cliente real. Não é número inventado (o mock saiu), é dado ausente. `useClientCategoryAffinity` já calcula categoria real por outro caminho e é o que alimenta o radar.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/hooks/bi/useClientBI.ts:3` ("se vazio, retorna mock").
 - Evidência no código: `useClientBI.ts:52-82` devolve `MOCK_CLIENT_STATS` (LTV R$ 48.750, 15 pedidos, última compra há 22 dias, deltas +25%) quando `ordersCount === 0`. `:124-125` usa sempre categorias mock ("Categorias reais ainda não temos"). Health Score (`useClientHealthScore.ts:226`), churn (`useChurnRisk.ts:56`), Briefing (`BIBriefingMode.tsx:53`), Lookalikes (`ClientLookalikes.tsx:109`) e Copilot (`BIAiCopilot.tsx:65-66` monta o contexto e `:52-55` envia esse contexto para `bi-copilot`) não verificam `isMock`. Falhas de RPC também caem em mock silenciosamente (`useClientCategoryAffinity.ts:193`; `useIndustryTrends.ts:85-118`).
 - O que falta: estado vazio honesto ("cliente sem histórico"), propagar `isMock` a todos os painéis e ao Copilot, separar "erro" de "sem dados" e calcular categorias reais (order_items + categoria).
@@ -567,11 +569,12 @@ IA: `useMockupGenerator.ts` → `hooks/mockup/mockupGenerationService.ts:240` �
 - Prioridade: P2
 
 ### ADM-51 — Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole falhas
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: as edge functions devolvem 402/429 (`generate-mockup/index.ts:233-243`, `generate-ad-image/index.ts:222-231`).
-- Evidência no código: `mockupGenerationService.ts:219-229` relança o erro genérico do `supabase-js` ("non-2xx") sem ler o corpo nem o status. `:253-257` só faz `console.error` quando uma área falha no lote. `useMagicUpGeneration.ts:204` faz `if (error) throw error` e `:259` mostra a mensagem crua. Já `MarketIntelligenceInsightsCard.tsx:46-47`, `TrendsInsightsCard.tsx:43-46` e `hooks/voice/retry.ts:47-48` tratam o caso corretamente.
-- O que falta: utilitário comum que mapeie 402/429 para "créditos esgotados" ou "aguarde" e liste as áreas que falharam no lote.
-- Impacto no negócio: quando acaba o crédito, o vendedor vê "erro" genérico e tenta de novo, sem entender a causa.
+- Evidência no código (antes): `mockupGenerationService.ts` relançava o erro genérico do `supabase-js` ("non-2xx") sem ler o status; o lote só fazia `console.error` quando uma área falhava. `useMagicUpGeneration.ts` fazia `if (error) throw error` e mostrava a mensagem crua.
+- Resolvido em: `src/lib/ai-error-copy.ts` — `detectAiErrorCode`/`describeAiError`/`aiErrorMessage`. Lê o status real do `FunctionsHttpError` em `error.context.status` (a mensagem do `supabase-js` é sempre "Edge Function returned a non-2xx status code") e também reconhece o código no corpo (`insufficient_credits`, `rate_limit_exceeded`) e no 500 de "not configured". Aplicado em `mockupGenerationService.ts` (erro do invoke + lote agora lista as áreas que falharam num `toast.error` e, quando a causa é quota, reporta a causa) e em `useMagicUpGeneration.ts` (`traduzErroDeIa` + `aiErrorMessage` no toast).
+- Testes: `tests/lib/ai-error-copy.test.ts` (10 casos: 402/429 via `context`, corpo com código, 500 não classificado, `blocksRetry`, fallback).
+- Impacto no negócio: quando o crédito acaba, o vendedor lê "Sem créditos de IA" e sabe que não adianta repetir; no lote ele vê exatamente quais áreas falharam.
 - Esforço: P
 - Prioridade: P2
 

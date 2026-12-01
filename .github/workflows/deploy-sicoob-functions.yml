@@ -68,6 +68,7 @@ jobs:
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
+            dispatch-notification-queue \
             comparison-price-watcher \
             favorites-watcher \
             collections-watcher

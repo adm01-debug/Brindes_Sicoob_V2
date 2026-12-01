@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useClientHealthScore } from '@/hooks/bi/useClientHealthScore';
+import { BIDataSourceBadge } from './BIDataSourceBadge';
 import { useClientAffinity } from '@/hooks/bi/useClientAffinity';
 import { useIndustryTrends } from '@/hooks/bi/useIndustryTrends';
 import { useClientCategoryAffinity } from '@/hooks/bi/useClientCategoryAffinity';
@@ -298,6 +299,8 @@ export function ClientHealthHero({ clientId, ramoAtividade, clientName }: Props)
                     <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
                       Diagnóstico do cliente
                     </span>
+                    {/* ADM-34: Health Score sobre histórico de demonstração não pode passar por real. */}
+                    <BIDataSourceBadge isMock={health.isMock} isUnavailable={health.unavailableReason === 'source-error'} hasData={health.unavailableReason === null} somenteQuandoRelevante />
                   </div>
                   <h2 className="mt-1 max-w-[40ch] truncate font-display text-lg font-bold sm:text-xl">
                     {clientName}
