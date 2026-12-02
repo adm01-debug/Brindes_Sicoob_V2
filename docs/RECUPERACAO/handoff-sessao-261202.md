@@ -505,6 +505,22 @@ auditado (1), string que virou tipo (1), mensagem reescrita (1), capacidade movi
 (1), versão antiga e mais estreita do mesmo relatório (1) e nome de papel que o banco **já não
 aceita** (1).
 
+**Varredura numérica, feita pela outra sessão e conferida por mim.** Literal numérico atravessa a
+transpilação igual a literal entre aspas, então ela mediu também os números de 3+ dígitos nos 541
+módulos. Resultado: **nenhum caso novo** — os 2 números vivos sem fonte caem dentro das 8 já
+conhecidas. Conferi os dois:
+
+- `process-scheduled-reports`, o `100`: produção faz `.limit(100)` inline; o repositório tem
+  `const ROW_LIMIT = 100` (`_shared/scheduled-report-data.ts:19`). **Mesmo limite, agora nomeado** —
+  o literal "falta" porque virou constante. O repositório ainda acrescenta `SCAN_LIMIT = 5000` e um
+  `.limit(2000)`.
+- `health-check`, o `503`: aqui há uma consequência a declarar. O repositório responde 204/405/200
+  no `health-check` e 405/200/**500** no `system-healthcheck`; **ninguém devolve 503**. O front não
+  distingue (chama por `functions.invoke`, que trata qualquer não-2xx como erro —
+  `src/lib/cloud-status.ts:137`), então para o produto é indiferente. **Mas um monitor externo de
+  uptime que dependa de 503 não aparece no repositório** — se existir, deixa de ver degradação. É a
+  única pergunta do lote que o repositório não consegue responder sozinho.
+
 **A única mudança visível ao usuário em todo o lote** é o assunto do e-mail de relatório agendado:
 de `"Relatório de Orçamentos"` / `"Relatório de Pedidos"` para `Relatório — <nome do relatório>`.
 Vale avisar o dono; não é perda de função.
