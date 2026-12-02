@@ -1,14 +1,14 @@
 {
   "gerado_por": "scripts/db/classify-migrations-manifest.mjs",
   "etapa": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-  "medido_em": "2026-12-02T14:07:41.650Z",
+  "medido_em": "2026-12-02T14:43:06.512Z",
   "projeto": "cfmzkthhgliqelozlmwu",
   "total": 676,
   "por_rotulo": {
-    "aplicada": 345,
-    "conflitante": 73,
+    "aplicada": 348,
+    "superada": 25,
     "nunca-aplicada": 238,
-    "superada": 20
+    "conflitante": 65
   },
   "no_ledger": 195,
   "rotulos": {
@@ -83,8 +83,8 @@
       "caminho": "supabase/migrations/20241231000000_saved_filters.sql",
       "arquivada": false,
       "sha256": "469293cee5bd6c995061419b9a2e87e3424ad55bd88468efe89890370465cc41",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42703 INDEX em saved_filters(entity_type) — coluna não existe; 42703 INDEX em saved_filters(entity_type) — coluna não existe; 42703 INDEX em saved_filters(entity_type) — coluna não existe",
+      "rotulo": "superada",
+      "porque": "filtros salvos passaram ao desenho de 20260317213620 (mesmas colunas, na mesma ordem, de produção); a coluna entity_type deste arquivo não existe e o front usa `context` (src/components/filters/FilterPresets.ts:39)",
       "objetos_declarados": 13,
       "conflitos": [
         "42703 INDEX em saved_filters(entity_type) — coluna não existe",
@@ -368,8 +368,8 @@
       "caminho": "supabase/migrations/20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
       "arquivada": false,
       "sha256": "72d55e3d4bcdd85fb13f5de46e293cad11bd5905352213f1623e47b0a1e5c004",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE product_sync_logs já existe",
+      "rotulo": "superada",
+      "porque": "catálogo local (tabela products) superado pelo catálogo externo doufsxqlfjyuvxuezpln (supabase/functions/_shared/external-db-config.ts:19-20); product_sync_logs foi refeita por 20260416200310, que bate coluna por coluna com produção",
       "objetos_declarados": 15,
       "conflitos": [
         "42P07 CREATE TABLE product_sync_logs já existe"
@@ -469,8 +469,8 @@
       "caminho": "supabase/migrations/20251215011449_730d6884-f2e8-4fe0-96e6-b03c13694aa4.sql",
       "arquivada": false,
       "sha256": "e9ff2b6cf4e749d1bbede7bd26ac5d2419355e757665dc40f026db7f0b1597ee",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE generated_mockups já existe",
+      "rotulo": "superada",
+      "porque": "generated_mockups passou ao desenho de 20260312115440:3-33, que bate com as 20 colunas e os tipos de produção",
       "objetos_declarados": 7,
       "conflitos": [
         "42P07 CREATE TABLE generated_mockups já existe"
@@ -491,8 +491,8 @@
       "caminho": "supabase/migrations/20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
       "arquivada": false,
       "sha256": "97e4bd3c5e3283628d67b06eb0729db5b7d1f52921f36ddb576dde682270f418",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE product_views já existe; 42P07 CREATE TABLE search_analytics já existe",
+      "rotulo": "superada",
+      "porque": "product_views passou a 20260305220938:15-27 e search_analytics a 20260416231127, ambas com a forma que está em produção",
       "objetos_declarados": 13,
       "conflitos": [
         "42P07 CREATE TABLE product_views já existe",
@@ -504,8 +504,8 @@
       "caminho": "supabase/migrations/20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
       "arquivada": false,
       "sha256": "648851c30f07cc098da1a276e1da5b18452870b8bef802cf3ad6ee531c9ea79d",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE quote_templates já existe",
+      "rotulo": "superada",
+      "porque": "quote_templates recriada por 20260320171208:138-160 com a mesma lista de colunas, já em `CREATE TABLE IF NOT EXISTS`",
       "objetos_declarados": 6,
       "conflitos": [
         "42P07 CREATE TABLE quote_templates já existe"
@@ -1371,8 +1371,8 @@
       "caminho": "supabase/migrations/20260304014416_bbad6fe9-94ed-41cb-9ca2-0aba506fdab9.sql",
       "arquivada": false,
       "sha256": "aee516b73cfbefbb091c936a86c1a73bfcc1533050da03bf2664642e4589aaca",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE user_onboarding já existe; 42P07 CREATE TABLE expert_conversations já existe; 42P07 CREATE TABLE expert_messages já existe; 42P07 CREATE TABLE seller_carts já existe; 42P07 CREATE TABLE seller_cart_items já existe",
+      "rotulo": "aplicada",
+      "porque": "user_onboarding, expert_conversations, expert_messages e seller_carts existem em produção com a forma deste arquivo; versão ausente do ledger",
       "objetos_declarados": 12,
       "conflitos": [
         "42P07 CREATE TABLE user_onboarding já existe",
@@ -1387,8 +1387,8 @@
       "caminho": "supabase/migrations/20260304014707_95817329-52c7-48ca-960b-90a29516b4cb.sql",
       "arquivada": false,
       "sha256": "4872ecd6f255c99ca73ecf02270c6d665401dbe51f1749d781d3fd8123b5539c",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE mockup_drafts já existe; 42P07 CREATE TABLE magic_up_generations já existe",
+      "rotulo": "aplicada",
+      "porque": "mockup_drafts e magic_up_generations existem em produção com a forma deste arquivo, com as 2 policies que ele declara; versão ausente do ledger",
       "objetos_declarados": 4,
       "conflitos": [
         "42P07 CREATE TABLE mockup_drafts já existe",
@@ -2587,8 +2587,8 @@
       "caminho": "supabase/migrations/20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql",
       "arquivada": false,
       "sha256": "d9a2ef2d6eee86a5a5c7650faa7c7b6adad354c520745a099af9745b5cc346ef",
-      "rotulo": "conflitante",
-      "porque": "não aplica no estado atual: 42P07 CREATE TABLE saved_trends_views já existe",
+      "rotulo": "aplicada",
+      "porque": "saved_trends_views existe em produção com as 6 colunas e a policy deste arquivo; versão ausente do ledger",
       "objetos_declarados": 4,
       "conflitos": [
         "42P07 CREATE TABLE saved_trends_views já existe"
