@@ -1402,6 +1402,14 @@
       "manual": ["node", "scripts/validate-wcag-colors.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: scripts/enterprise-dossier-builder.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "cobertura-allowlist-edges",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-edge-allowlist-coverage.mjs"],
+      "manual": ["node", "scripts/ci/check-edge-allowlist-coverage.mjs"],
+      "triggers": ["manual"],
+      "reason": "Não é código legado: é catraca de contrato com entrypoint próprio, encadeada em package.json pelos aliases check:edge-allowlist e check:edge-allowlist:listar. Registrada como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher e kind helper exige caller dentro de scripts/. O dispatcher não executa esta operação."
     }
   ],
   "ci": [

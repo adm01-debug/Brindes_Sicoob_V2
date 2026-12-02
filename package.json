@@ -67,6 +67,8 @@
     "check:security-definer-acl": "node scripts/check-security-definer-acl.mjs",
     "check:critical-test-skips": "node scripts/check-critical-test-skip-budget.mjs",
     "check:npm-audit": "node scripts/check-npm-audit.mjs",
+    "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
+    "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
     "check:agents-md": "node scripts/ci/check-agents-md-integrity.mjs",
     "graph:setup": "bash scripts/graphify/setup.sh",
     "graph:update": "graphify update .",
