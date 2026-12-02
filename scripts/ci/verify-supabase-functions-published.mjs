@@ -41,9 +41,15 @@ export const requiredFunctions = [
   'kit-ai-builder',
   'kit-identity-suggest',
   // As 10 edges de IA que a PR #580 endureceu contra injecao de prompt e que NAO
-  // tinham caminho de publicacao: o fix chegou a 6 de 16 e estas seguiam no ar
-  // (todas 200 no ping de 02/12/2026) com o codigo vulneravel. Sem entrar aqui,
+  // tinham caminho de publicacao: o fix chegou a 6 de 16. Sem entrar aqui,
   // correcao nelas fica no repositorio para sempre.
+  // NAO afirmo que servem codigo vulneravel hoje, e a versao anterior deste
+  // comentario afirmava: nao tenho como medir. O endpoint de versao da
+  // Management API responde `does not have the necessary privileges` para o
+  // token desta sessao, e a `verify-email` provou que funcao FORA da allowlist
+  // pode perfeitamente estar atualizada (invocada em 02/12 responde o 410 novo).
+  // O que esta allowlist corrige e a INCERTEZA: estar fora dela nao significa
+  // "servindo versao velha", significa "sem garantia de qual versao serve".
   // Todas JA estao publicadas, logo o deploy as ATUALIZA em vez de criar e nao
   // bate no teto do plano (402 entitlement_required, que derrubou o deploy de
   // 01/12).
