@@ -106,7 +106,9 @@ describe('verifyPublishedFunctions', () => {
     // diárias que persistem resultado (20261201230000).
     // +10 edges de IA (PR #580): sem elas na allowlist, o endurecimento
     // contra injecao de prompt nao chega a producao.
-    expect(requiredFunctions).toHaveLength(44);
+    // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
+    // CORS por requisicao (#596) e rate limit antes da auditoria (#595).
+    expect(requiredFunctions).toHaveLength(54);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -142,6 +144,16 @@ describe('verifyPublishedFunctions', () => {
       'market-intelligence-insights',
       'semantic-search',
       'voice-agent',
+      'block-ip-temporarily',
+      'force-global-logout',
+      'mcp-keys-issue',
+      'mcp-keys-revoke',
+      'mcp-keys-rotate',
+      'mcp-keys-update',
+      'ownership-repair',
+      'rls-matrix-export',
+      'secrets-manager',
+      'step-up-verify',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }

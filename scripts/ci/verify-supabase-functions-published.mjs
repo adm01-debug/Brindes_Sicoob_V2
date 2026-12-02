@@ -73,6 +73,21 @@ export const requiredFunctions = [
   // nelas nunca chegaria ao ar e o cron seguiria chamando a versao publicada.
   'quote-followup-reminders',
   'ownership-audit',
+  // Correcoes ja mescladas na `main` que nao chegavam ao ar por falta de
+  // allowlist: CORS por requisicao (PR #596, 9 destas 10) e rate limit antes da
+  // escrita de auditoria (PR #595, `secrets-manager` e as 3 `mcp-keys-*`). Todas
+  // respondem 200 ao ping em producao hoje, logo entrar aqui e atualizacao de
+  // versao, nao slot novo.
+  'block-ip-temporarily',
+  'force-global-logout',
+  'mcp-keys-issue',
+  'mcp-keys-revoke',
+  'mcp-keys-rotate',
+  'mcp-keys-update',
+  'ownership-repair',
+  'rls-matrix-export',
+  'secrets-manager',
+  'step-up-verify',
 ];
 
 function getFunctions(payload, label) {

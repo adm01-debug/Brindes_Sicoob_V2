@@ -83,7 +83,17 @@ jobs:
             favorites-watcher \
             collections-watcher \
             quote-followup-reminders \
-            ownership-audit
+            ownership-audit \
+            block-ip-temporarily \
+            force-global-logout \
+            mcp-keys-issue \
+            mcp-keys-revoke \
+            mcp-keys-rotate \
+            mcp-keys-update \
+            ownership-repair \
+            rls-matrix-export \
+            secrets-manager \
+            step-up-verify
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
           done
