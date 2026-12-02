@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `116ca4b78f` · branch `main` · 2026-12-02 00:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1c50e591b7` · branch `main` · 2026-12-02 00:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1277,7 +1277,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `agent` | compara | `src/components/access/DevAccessDeniedPage.tsx` |
 | `role` | `agente` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/services/admin/UserService.ts`<br>`supabase/functions/sync-quote-bitrix/index.ts`<br>`tests/scenarios/email-transacional-legado.mjs` |
 | `role` | `all` | compara, escreve | `src/pages/OrderAuditPage.tsx`<br>`src/pages/admin/AdminRbacRoutesPage.tsx` |
-| `role` | `assistant` | compara, escreve | `src/components/ai/AIChat.tsx`<br>`src/components/bi/BIAiCopilot.tsx`<br>`src/components/expert/chat/ChatMessageList.tsx`<br>`src/components/expert/chat/useExpertChat.ts` |
+| `role` | `assistant` | compara, escreve | `src/components/ai/AIChat.tsx`<br>`src/components/bi/BIAiCopilot.tsx`<br>`src/components/expert/chat/ChatMessageList.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`supabase/functions/bi-copilot/index.ts` |
 | `role` | `authenticated` | escreve | `src/lib/rbac/route-matrix.ts` |
 | `role` | `comprador_pac` | compara | `src/lib/auth/auth-utils.ts` |
 | `role` | `comprador_singular` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
@@ -1798,12 +1798,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/generate-ad-image/index.ts`, z.object, encadeia refine):
   ```ts
-  { productImageUrl: z.string().url(), logoBase64: z.string().optional(), logoUrl: z.string().url().optional(), productName: z.string().optional(), productColor: z.string().optional(), techniqueName: z.string().optional(), locationName: z.string().optional(), scenePrompt: z.string().min(1, "Scene prompt is required"), sceneCategory: z.string().optional(), brandColorHex: z.string().optional(), brandColorName: z.string().optional(), campaignBrief: z.record(z.unknown()).optional(), outputChannel: z.string().optional(), aspectRatio: z.string().optional(), qualityMode: z.string().optional(), compositionMode: z.string().optional(), creativeMode: z.string().optional(), negativePrompt: z.array(z.string()).optional(), brandKit: z.object({ primaryColor: z.string().nullable().optional(), secondaryColor …
+  { productImageUrl: z.string().url(), logoBase64: z.string().optional(), logoUrl: z.string().url().optional(), productName: z.string().max(300).optional(), productColor: z.string().max(120).optional(), techniqueName: z.string().max(120).optional(), locationName: z.string().max(120).optional(), scenePrompt: z.string().min(1, "Scene prompt is required").max(4000), sceneCategory: z.string().max(120).optional(), brandColorHex: z.string().max(60).optional(), brandColorName: z.string().max(120).optional(), campaignBrief: z.record(z.unknown()).refine( value => JSON.stringify(value).length <= 20000, { message: "campaignBrief exceeds 20000 characters" }, ).optional(), outputChannel: z.string().max(120).optional(), aspectRatio: z.string().max(40).optional(), qualityMode: z.string().max(120).optional( …
   ```
-  - Regras cruzadas (refine): “Either logoBase64 or logoUrl must be provided”
+  - Regras cruzadas (refine): “campaignBrief exceeds 20000 characters” · “batchVariant exceeds 8000 characters” · “Either logoBase64 or logoUrl must be provided”
 - **AdPromptSchema** (`supabase/functions/generate-ad-prompt/index.ts`, z.object):
   ```ts
-  { productName: z.string().trim().min(1, 'Product name is required').max(255), productColor: z.string().max(100).optional(), productCategory: z.string().max(100).optional(), techniqueName: z.string().max(100).optional(), locationName: z.string().max(100).optional(), maxWidth: z.union([z.string(), z.number()]).optional(), maxHeight: z.union([z.string(), z.number()]).optional(), dimensionUnit: z.string().max(10).optional(), isCurved: z.boolean().optional(), clientSegment: z.string().max(200).optional(), clientName: z.string().max(200).optional(), brandColorName: z.string().max(100).optional(), objective: z.string().max(500).optional(), tone: z.string().max(100).optional(), targetAudience: z.string().max(200).optional(), season: z.string().max(100).optional(), numberOfPrompts: z.number().int() …
+  { productName: z.string().trim().min(1, 'Product name is required').max(255), productColor: z.string().max(100).optional(), productCategory: z.string().max(100).optional(), techniqueName: z.string().max(100).optional(), locationName: z.string().max(100).optional(), maxWidth: z.union([z.string().max(20), z.number().finite()]).optional(), maxHeight: z.union([z.string().max(20), z.number().finite()]).optional(), dimensionUnit: z.string().max(10).optional(), isCurved: z.boolean().optional(), clientSegment: z.string().max(200).optional(), clientName: z.string().max(200).optional(), brandColorName: z.string().max(100).optional(), objective: z.string().max(500).optional(), tone: z.string().max(100).optional(), targetAudience: z.string().max(200).optional(), season: z.string().max(100).optional(), …
   ```
 - **MockupBodySchema** (`supabase/functions/generate-mockup/index.ts`, z.object):
   ```ts
@@ -1811,7 +1811,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **ProductSeoSchema** (`supabase/functions/generate-product-seo/index.ts`, z.object):
   ```ts
-  { product: z.object({ name: z.string().trim().min(1, 'Nome do produto é obrigatório').max(255), sku: z.string().max(100).optional(), description: z.string().max(5000).optional(), short_description: z.string().max(1000).optional(), brand: z.string().max(200).optional(), category_name: z.string().max(200).optional(), country_of_origin: z.string().max(100).optional(), materials: z.string().max(500).optional(), sale_price: z.union([z.string(), z.number()]).optional(), }), }
+  { product: z.object({ name: z.string().trim().min(1, 'Nome do produto é obrigatório').max(255), sku: z.string().max(100).optional(), description: z.string().max(5000).optional(), short_description: z.string().max(1000).optional(), brand: z.string().max(200).optional(), category_name: z.string().max(200).optional(), country_of_origin: z.string().max(100).optional(), materials: z.string().max(500).optional(), // Preço vem do corpo da requisição (dado externo) e entra no prompt: // a variante string precisa de limite explícito como os campos vizinhos. sale_price: z.union([z.string().max(50), z.number()]).optional(), }), }
   ```
 - **BodySchema** (`supabase/functions/kit-identity-suggest/index.ts`, z.object):
   ```ts
@@ -1831,7 +1831,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/magic-up-score/index.ts`, z.object):
   ```ts
-  { imageUrl: z.string().min(10), productName: z.string().optional().nullable(), clientName: z.string().optional().nullable(), campaignBrief: z.record(z.unknown()).optional().nullable(), brandKit: z.record(z.unknown()).optional().nullable(), creativeControls: z.record(z.unknown()).optional().nullable(), promptText: z.string().optional().nullable(), channel: z.string().optional().nullable(), aspectRatio: z.string().optional().nullable(), }
+  { imageUrl: z.string().min(10), productName: z.string().max(300).optional().nullable(), clientName: z.string().max(300).optional().nullable(), campaignBrief: z.record(z.unknown()).optional().nullable(), brandKit: z.record(z.unknown()).optional().nullable(), creativeControls: z.record(z.unknown()).optional().nullable(), promptText: z.string().max(8000).optional().nullable(), channel: z.string().max(120).optional().nullable(), aspectRatio: z.string().max(40).optional().nullable(), }
   ```
 - **DiagnosisSchema** (`supabase/functions/magic-up-score/index.ts`, z.object):
   ```ts
@@ -4918,7 +4918,7 @@ _nenhum item encontrado_
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
 | `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| … +207 linhas — lista completa em `context.json` | | |
+| … +214 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5658,7 +5658,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 |  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1034 linhas — lista completa em `context.json` | |
+| … +1035 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5714,6 +5714,8 @@ _nenhum item encontrado_
 | `true` | `src/services/sicoob/approvalService.ts` |
 | `undefined` | `src/services/sicoob/userService.ts` |
 | `null` | `supabase/functions/_shared/authorize.ts` |
+| `assistant` | `supabase/functions/bi-copilot/index.ts` |
+| `user` | `supabase/functions/bi-copilot/index.ts` |
 | `admin` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `admin` | `supabase/functions/connection-tester/index.ts` |
 | `dev` | `supabase/functions/connection-tester/index.ts` |
@@ -5763,7 +5765,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7822 testes em 821 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7826 testes em 821 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6556,4 +6558,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +392 linhas — lista completa em `context.json` | |
+| … +396 linhas — lista completa em `context.json` | |

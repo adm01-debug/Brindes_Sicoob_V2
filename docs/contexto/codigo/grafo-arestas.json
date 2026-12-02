@@ -12361,6 +12361,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/zod-validate.ts"
   ],
@@ -12381,6 +12382,7 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/bi-share-dossier/index.ts": [
@@ -12425,6 +12427,7 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/comparison-price-watcher/index.ts": [
@@ -12567,26 +12570,30 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts"
   ],
   "supabase/functions/generate-ad-prompt/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/generate-mockup/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts"
   ],
   "supabase/functions/generate-product-seo/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/get-app-logs/index.ts": [
@@ -12621,13 +12628,15 @@
   "supabase/functions/kit-ai-builder/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts"
   ],
   "supabase/functions/kit-identity-suggest/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/kit-public-view/index.ts": [
@@ -12644,7 +12653,8 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts"
   ],
   "supabase/functions/manage-users/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -12653,6 +12663,7 @@
   "supabase/functions/market-intelligence-insights/index.ts": [
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/materials-api/index.ts": [
@@ -12806,6 +12817,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts",
    "supabase/functions/_shared/zod-validate.ts"
@@ -12923,6 +12935,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/pii-redaction.ts",
    "supabase/functions/_shared/portal-access-policy.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/trends-insights/pagination.ts"
   ],
@@ -12947,6 +12960,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/prompt-safety.ts",
    "supabase/functions/voice-agent/parseAiResponse.ts",
    "supabase/functions/voice-agent/systemPrompt.ts"
   ],

@@ -130,7 +130,7 @@
    "nome": "ai-recommendations",
    "entrada": "supabase/functions/ai-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 255,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -148,6 +148,7 @@
     "auth.ts",
     "bot-protection.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "rate-limiter.ts",
     "zod-validate.ts"
    ],
@@ -161,7 +162,7 @@
    "nome": "analyze-logo-colors",
    "entrada": "supabase/functions/analyze-logo-colors/index.ts",
    "arquivos": 1,
-   "linhas": 180,
+   "linhas": 220,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -227,7 +228,7 @@
    "nome": "bi-copilot",
    "entrada": "supabase/functions/bi-copilot/index.ts",
    "arquivos": 1,
-   "linhas": 148,
+   "linhas": 177,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -244,6 +245,7 @@
     "ai-usage.ts",
     "auth.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "rate-limiter.ts"
    ],
    "chamada_pelo_front": [
@@ -577,7 +579,7 @@
    "nome": "comparison-ai-advisor",
    "entrada": "supabase/functions/comparison-ai-advisor/index.ts",
    "arquivos": 1,
-   "linhas": 171,
+   "linhas": 174,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -594,6 +596,7 @@
     "ai-usage.ts",
     "auth.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "rate-limiter.ts"
    ],
    "chamada_pelo_front": [
@@ -1136,7 +1139,7 @@
    "nome": "expert-chat",
    "entrada": "supabase/functions/expert-chat/index.ts",
    "arquivos": 1,
-   "linhas": 1371,
+   "linhas": 1386,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1444,36 +1447,7 @@
    "nome": "generate-ad-image",
    "entrada": "supabase/functions/generate-ad-image/index.ts",
    "arquivos": 1,
-   "linhas": 271,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [],
-   "rpcs": [],
-   "env": [
-    "LOVABLE_API_KEY"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "ai-usage.ts",
-    "auth.ts",
-    "bot-protection.ts",
-    "cors.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 1
-  },
-  {
-   "nome": "generate-ad-prompt",
-   "entrada": "supabase/functions/generate-ad-prompt/index.ts",
-   "arquivos": 1,
-   "linhas": 208,
+   "linhas": 280,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1491,6 +1465,37 @@
     "auth.ts",
     "bot-protection.ts",
     "cors.ts",
+    "prompt-safety.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 1
+  },
+  {
+   "nome": "generate-ad-prompt",
+   "entrada": "supabase/functions/generate-ad-prompt/index.ts",
+   "arquivos": 1,
+   "linhas": 213,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "LOVABLE_API_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "ai-usage.ts",
+    "auth.ts",
+    "bot-protection.ts",
+    "cors.ts",
+    "prompt-safety.ts",
     "zod-validate.ts"
    ],
    "chamada_pelo_front": [
@@ -1505,7 +1510,7 @@
    "nome": "generate-mockup",
    "entrada": "supabase/functions/generate-mockup/index.ts",
    "arquivos": 1,
-   "linhas": 288,
+   "linhas": 295,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1526,7 +1531,8 @@
     "ai-usage.ts",
     "auth.ts",
     "bot-protection.ts",
-    "cors.ts"
+    "cors.ts",
+    "prompt-safety.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/mockup/mockupGenerationService.ts"
@@ -1560,7 +1566,7 @@
    "nome": "generate-product-seo",
    "entrada": "supabase/functions/generate-product-seo/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 176,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1578,6 +1584,7 @@
     "auth.ts",
     "bot-protection.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "zod-validate.ts"
    ],
    "chamada_pelo_front": [
@@ -1765,7 +1772,7 @@
    "nome": "kit-ai-builder",
    "entrada": "supabase/functions/kit-ai-builder/index.ts",
    "arquivos": 1,
-   "linhas": 163,
+   "linhas": 166,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1781,7 +1788,8 @@
    "usa_shared": [
     "ai-usage.ts",
     "auth.ts",
-    "cors.ts"
+    "cors.ts",
+    "prompt-safety.ts"
    ],
    "chamada_pelo_front": [
     "src/components/kit-builder/KitAIPromptDialog.tsx"
@@ -1795,7 +1803,7 @@
    "nome": "kit-identity-suggest",
    "entrada": "supabase/functions/kit-identity-suggest/index.ts",
    "arquivos": 1,
-   "linhas": 199,
+   "linhas": 202,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1813,6 +1821,7 @@
     "auth.ts",
     "bot-protection.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "zod-validate.ts"
    ],
    "chamada_pelo_front": [
@@ -1900,7 +1909,7 @@
    "nome": "magic-up-score",
    "entrada": "supabase/functions/magic-up-score/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 141,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1917,7 +1926,8 @@
     "ai-usage.ts",
     "auth.ts",
     "bot-protection.ts",
-    "cors.ts"
+    "cors.ts",
+    "prompt-safety.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1967,7 +1977,7 @@
    "nome": "market-intelligence-insights",
    "entrada": "supabase/functions/market-intelligence-insights/index.ts",
    "arquivos": 1,
-   "linhas": 413,
+   "linhas": 428,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1993,6 +2003,7 @@
    "usa_shared": [
     "auth.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [
@@ -2922,7 +2933,7 @@
    "nome": "semantic-search",
    "entrada": "supabase/functions/semantic-search/index.ts",
    "arquivos": 1,
-   "linhas": 392,
+   "linhas": 395,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2944,6 +2955,7 @@
     "auth.ts",
     "bot-protection.ts",
     "cors.ts",
+    "prompt-safety.ts",
     "rate-limiter.ts",
     "supabase-client-adapter.ts",
     "zod-validate.ts"
@@ -3554,7 +3566,7 @@
    "nome": "trends-insights",
    "entrada": "supabase/functions/trends-insights/index.ts",
    "arquivos": 2,
-   "linhas": 314,
+   "linhas": 318,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3580,6 +3592,7 @@
     "cors.ts",
     "pii-redaction.ts",
     "portal-access-policy.ts",
+    "prompt-safety.ts",
     "rate-limiter.ts"
    ],
    "chamada_pelo_front": [
@@ -3695,7 +3708,7 @@
    "nome": "voice-agent",
    "entrada": "supabase/functions/voice-agent/index.ts",
    "arquivos": 3,
-   "linhas": 283,
+   "linhas": 286,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3712,7 +3725,8 @@
     "ai-usage.ts",
     "auth.ts",
     "bot-protection.ts",
-    "cors.ts"
+    "cors.ts",
+    "prompt-safety.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

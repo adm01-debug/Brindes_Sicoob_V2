@@ -1666,11 +1666,11 @@
   {
    "arquivo": "supabase/functions/_shared/prompt-safety.test.ts",
    "tipo": "unit",
-   "linhas": 13,
+   "linhas": 36,
    "testa": [
     "supabase/functions/_shared/prompt-safety.ts"
    ],
-   "casos": 2
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/_shared/read-limited-body.test.ts",

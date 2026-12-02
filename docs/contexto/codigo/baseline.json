@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "116ca4b78f4b83e1eca99ab4a4c5ada3f5371768",
+  "commit": "1c50e591b7a2c3b4ec6a5b3455c4b88be6e1b93d",
   "branch": "main",
-  "data_commit": "2026-12-01T21:44:11-03:00",
+  "data_commit": "2026-12-02T00:55:36Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1c50e59",
+    "data": "2026-12-02",
+    "assunto": "fix(ia): fecha injeção de prompt em 16 edges de IA (dado externo entrava no prompt sem escape) (#580)"
+   },
    {
     "sha": "116ca4b",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "ab30f8a",
     "data": "2026-12-01",
     "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#559)"
-   },
-   {
-    "sha": "e70fe6c",
-    "data": "2026-11-30",
-    "assunto": "feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)"
    }
   ],
-  "arquivos_mudados_7d": 580,
+  "arquivos_mudados_7d": 593,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 79
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5428,
   "arquivos_codigo": 3282,
-  "linhas_codigo": 520668,
+  "linhas_codigo": 520882,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -848,7 +848,7 @@
   },
   "supabase/functions": {
    "arquivos": 231,
-   "linhas": 38513
+   "linhas": 38727
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1082,7 +1082,7 @@
   },
   {
    "arquivo": "supabase/functions/expert-chat/index.ts",
-   "linhas": 1371
+   "linhas": 1386
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/index.ts",
@@ -1162,7 +1162,7 @@
   }
  ],
  "qualidade": {
-  "any": 525,
+  "any": 520,
   "console_log": 486,
   "ts_ignore": 6,
   "eslint_disable": 4,

@@ -2058,6 +2058,10 @@
     "ocorrencias": 6
    },
    {
+    "papel": "assistant",
+    "ocorrencias": 5
+   },
+   {
     "papel": "authenticated",
     "ocorrencias": 5
    },
@@ -2075,10 +2079,6 @@
    },
    {
     "papel": "alertdialog",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "assistant",
     "ocorrencias": 4
    },
    {
