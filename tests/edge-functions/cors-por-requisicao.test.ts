@@ -29,6 +29,7 @@ const CORRIGIDAS = [
   { nome: "ownership-repair", aux: "json", fabrica: "criarJson" },
   { nome: "rls-matrix-export", aux: "json", fabrica: "criarJson" },
   { nome: "step-up-verify", aux: "json", fabrica: "criarJson" },
+  { nome: "crm-db-bridge", aux: "jsonResponse", fabrica: "criarJsonResponse" },
 ] as const;
 
 describe.each(CORRIGIDAS)("$nome: cabeçalho de CORS por requisição", ({ nome, aux, fabrica }) => {
@@ -51,6 +52,41 @@ describe.each(CORRIGIDAS)("$nome: cabeçalho de CORS por requisição", ({ nome,
   it("tem a fábrica do auxiliar e a liga aos cabeçalhos daquela requisição", () => {
     expect(fonte).toMatch(new RegExp(`function ${fabrica}\\(corsHeaders: Record<string, string>\\)`));
     expect(fonte).toMatch(new RegExp(`const ${aux} = ${fabrica}\\(corsHeaders\\);`));
+  });
+});
+
+describe("crm-db-bridge: o caso que precisou de parâmetro, não de closure", () => {
+  const fonte = readFileSync("supabase/functions/crm-db-bridge/index.ts", "utf8");
+
+  // Aqui o auxiliar é usado por 13 funções de escopo de MÓDULO, não só pelo
+  // handler. Closure não alcança essas — `deno check` reprova com TS2552 — então
+  // os cabeçalhos passam a ser o primeiro parâmetro de cada uma, e cada função
+  // liga a sua própria instância. Os pontos de chamada de `jsonResponse` dentro
+  // delas (38) seguem intactos; mudaram 18 chamadas das 13 funções.
+  const COM_PARAMETRO = [
+    "authenticateRequest",
+    "createOptionalSelectFallback",
+    "createOptionalWriteError",
+    "handleBatch",
+    "handleInsert",
+    "handleUpdate",
+    "handleDelete",
+    "handleSelect",
+    "handleSearch",
+    "handleQuoteCompanies",
+    "handleQuoteContacts",
+    "handleIndustryPeers",
+    "handleQuoteDirectory",
+  ];
+
+  it.each(COM_PARAMETRO)("%s recebe os cabeçalhos por parâmetro", (fn) => {
+    expect(fonte).toMatch(new RegExp(`function ${fn}\\(corsHeaders: Record<string, string>`));
+  });
+
+  it("cada função liga a própria instância do auxiliar", () => {
+    const ligacoes = fonte.match(/const jsonResponse = criarJsonResponse\(corsHeaders\);/g) ?? [];
+    // 13 funções + o handler.
+    expect(ligacoes.length).toBe(COM_PARAMETRO.length + 1);
   });
 });
 
