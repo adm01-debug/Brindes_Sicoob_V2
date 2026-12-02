@@ -175,10 +175,22 @@ Convenções de comando: `SUPABASE_PROJECT=cfmzkthhgliqelozlmwu`; consultas via 
 
 | rótulo | arquivos | o que significa |
 |---|---|---|
-| `aplicada` | 345 | versão no ledger, **ou** fora dele com todo objeto declarado existindo em produção (aplicada pelo dashboard, fora do fluxo versionado) |
+| `aplicada` | 348 | versão no ledger, **ou** fora dele com todo objeto declarado existindo em produção (aplicada pelo dashboard, fora do fluxo versionado) |
 | `nunca-aplicada` | 238 | objeto declarado não existe e não há evidência de substituição |
-| `conflitante` | 73 | **não aplica** no estado atual (42P07 `CREATE TABLE` de tabela existente, 42703 índice sobre coluna inexistente) — é exatamente o que mantém `Supabase Preview` vermelho |
-| `superada` | 20 | objeto não existe **e** a capacidade mudou de lugar; só sai da lista curada `SUPERADAS_CURADAS`, nunca de heurística |
+| `conflitante` | 65 | **não aplica** no estado atual (42P07 `CREATE TABLE` de tabela existente, 42703 índice sobre coluna inexistente) — é exatamente o que mantém `Supabase Preview` vermelho |
+| `superada` | 25 | objeto não existe **e** a capacidade mudou de lugar; só sai da lista curada `SUPERADAS_CURADAS`, nunca de heurística |
+
+**Lote curado de 02/12/2026:** 28 dos arquivos `conflitante` foram classificados com prova lida no
+banco oficial e com um cético encarregado de derrubar **cada** veredito de arquivamento — porque
+arquivar errado esconde a intenção de outro agente. O cético barrou **19** e manteve 1; **8**
+passaram e entraram nas listas curadas: 5 em `SUPERADAS_CURADAS`
+(`20241231000000` filtros salvos → desenho de `20260317213620`; `20251214200524` catálogo local →
+catálogo externo; `20251215011449` `generated_mockups` → `20260312115440`; `20251215164521`
+`product_views`/`search_analytics` → `20260305220938`/`20260416231127`; `20251220110803`
+`quote_templates` → `20260320171208`) e 3 em `APLICADAS_POR_FORA_CURADAS` (`20260304014416`,
+`20260304014707`, `20260416232134` — objetos existem com a forma do arquivo, versão fora do ledger).
+Com isso o conjunto que trava o replay caiu de **73 para 65**. Os outros 45 `conflitante` estão na
+mesma fila de classificação.
 
 O total é 676 e não 503 porque o repositório cresceu: 656 em `supabase/migrations/` mais 20 em
 `supabase/migrations_archive/`. O ledger de produção tem 195 versões, então **461 arquivos nunca foram
@@ -191,9 +203,10 @@ Dois cuidados que valem para quem continuar, os dois aprendidos errando:
   `CREATE TABLE` citado dentro do corpo de uma função era contado como tabela declarada, e isso rotulava
   6 arquivos como `nunca-aplicada` indevidamente;
 - `conflitante` é decidido **antes** de ausência, de propósito: um arquivo que não aplica no estado atual
-  não é pendência legítima e não deve entrar na fila de "falta aplicar".
-
-**Depende de:** 7, 8 · **Risco se pulada:** tratar legado como faltante (ou vice-versa) gera migrations erradas.
+  não é pendência legítima e não deve entrar na fila de "falta aplicar";
+- mas o **veredito curado vem antes do conflito mecânico**: um arquivo superado conflita justamente
+  porque a capacidade mudou de lugar, e rotular só `conflitante` esconderia o que fazer com ele. O
+  conflito não se perde — segue registrado no campo `conflitos` da entrada.
 
 **Depende de:** 7, 8 · **Risco se pulada:** tratar legado como faltante (ou vice-versa) gera migrations erradas.
 **Objetivo:** cada arquivo recebe exatamente um rótulo: `aplicada`, `superada`, `nunca-aplicada`, `conflitante`.
