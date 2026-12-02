@@ -490,8 +490,8 @@ Conclusão revista, em dois lotes — **e os 8 casos foram abertos um por um, co
 
 | função | valor que só existe em produção | leitura depois de abrir |
 | --- | --- | --- |
-| `process-scheduled-reports` | `"Relatório de Orçamentos"`, `"Relatório de Pedidos"` e as duas listas de SELECT (`id, quote_number, status, total, created_at, client_name, client_company` e `id, order_number, status, total, created_at, client_name`) | **custo real.** Publicar muda a forma do e-mail agendado. Lote B. |
-| `sicoob-seed` | `sicoob_pa`, `sicoob_singular`, `sicoob_central`, `sicoob_gestor` | **custo real.** São os papéis que o seed cria e o seed do repositório não os tem. Lote B. |
+| `process-scheduled-reports` | `"Relatório de Orçamentos"`, `"Relatório de Pedidos"` e duas listas de SELECT | **falso positivo, com uma mudança visível.** O repositório moveu os dados para `_shared/scheduled-report-data.ts` (583 linhas), que seleciona **mais** colunas (`quote_number, client_name, client_company, status, total, created_at`) e lê **duas** fontes de pedido (`orders` e `sicoob_orders`, com `source_quote_snapshot`); produção tem a versão antiga e mais estreita. O assunto saiu de título fixo para `` `Relatório — ${report.report_name}` `` (`index.ts:106`). Publicar **amplia o conteúdo**; o que muda de fato é o texto do assunto. |
+| `sicoob-seed` | `sicoob_pa`, `sicoob_singular`, `sicoob_central`, `sicoob_gestor` | **falso positivo — e produção é que está quebrada.** O enum de papel do banco contém `supervisor, gestor_compras, gerente_pa, comprador_pac, comprador_singular` e **não contém nenhum dos quatro `sicoob_*`**. O seed do repositório usa os nomes válidos (`index.ts:27,35,43,51`). Os quatro são resíduo de antes de uma renomeação de papel e o banco de hoje os recusaria. Publicar **conserta** o seed. |
 | `visual-search` | `id, name, sku, category_name, subcategory, description, price, colors, materials, tags, images` | **falso positivo.** Conferido coluna por coluna: as 11 de produção estão todas nas 12 do repositório, que só acrescenta `sale_price`. Superconjunto — publicar amplia. |
 | `health-check` | `"No credentials"` | **falso positivo.** Produção roda a sonda completa antiga; o repositório tem 4 linhas de liveness de propósito, porque **a sonda completa virou `system-healthcheck`** (128 linhas), é ela que o front chama (`src/lib/cloud-status.ts:137`) e ela está idêntica em produção. Nenhum consumidor lê `checks.external_db`. |
 | `bi-share-dossier` | `"Server not configured (missing secret)"`, `"[bi-share-dossier] error"` | **falso positivo.** O repositório diz o mesmo com mais precisão: `"BI_SHARE_SECRET is not configured"` e `"[bi-share-dossier] request failed"`. |
@@ -499,11 +499,20 @@ Conclusão revista, em dois lotes — **e os 8 casos foram abertos um por um, co
 | `admin-audit-hook` | `"authorization, x-client-info, apikey, content-type, traceparent"` | **falso positivo.** `_shared/cors.ts:30` permite esses **e mais** (`tracestate`, `baggage`). |
 | `connections-hub-audit` | `retry_failed_webhook_deliveries`, `cleanup_webhook_logs` e 3 rótulos de estado | **falso positivo.** Produção audita nome de função; o repositório audita nome de job do `pg_cron` (`index.ts:55-58`). Mesma capacidade, nome corrigido. |
 
-- **Lote A — 62 funções, seguro.** Allowlist direto: as no-op, as que só somam comportamento e as 6
-  acima cujo "valor exclusivo de produção" é superconjunto, renomeação ou mensagem reescrita.
-- **Lote B — 2 funções, código antes.** `process-scheduled-reports` e `sicoob-seed`. Entrar na
-  allowlist sem antes repor esses valores no repositório **seria regressão**. O caminho é PR de
-  código com os dois títulos, as duas listas de SELECT e os quatro papéis, e só depois a allowlist.
+**Depois de abrir os 8, o lote B ficou vazio: as 64 podem entrar na allowlist.** Nenhum dos 8
+"valores vivos sem fonte" é capacidade a preservar — são superconjunto (2), renomeação de alvo
+auditado (1), string que virou tipo (1), mensagem reescrita (1), capacidade movida para outro slug
+(1), versão antiga e mais estreita do mesmo relatório (1) e nome de papel que o banco **já não
+aceita** (1).
+
+**A única mudança visível ao usuário em todo o lote** é o assunto do e-mail de relatório agendado:
+de `"Relatório de Orçamentos"` / `"Relatório de Pedidos"` para `Relatório — <nome do relatório>`.
+Vale avisar o dono; não é perda de função.
+
+**Por que a conclusão voltou a ser 64 e isso não é recuo:** a primeira vez eu disse 64 sem ter
+medido o sentido inverso; aí a medição da outra sessão apontou 8 casos e eu reduzi para 58, depois
+para 62; agora os 8 foram **abertos um por um** e explicados. É o mesmo número com evidência
+diferente — antes era suposição, agora é caso fechado.
 
 **O lote B é piso, não teto.** A medição do sentido inverso enxerga só literal entre aspas, então
 valor trocado dentro de template literal, ou número solto, escapa das duas ferramentas. Pode haver
