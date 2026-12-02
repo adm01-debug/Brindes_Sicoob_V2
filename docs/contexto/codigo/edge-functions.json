@@ -92,6 +92,7 @@
   "supabase/functions/_shared/tests/integration.test.ts",
   "supabase/functions/_shared/validate.ts",
   "supabase/functions/_shared/web-push.ts",
+  "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
   "supabase/functions/_shared/webhook-dispatcher-contract.ts",
   "supabase/functions/_shared/zod-validate.ts"
  ],
@@ -3738,7 +3739,7 @@
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
    "arquivos": 1,
-   "linhas": 300,
+   "linhas": 337,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -3758,6 +3759,7 @@
    "usa_shared": [
     "authorize.ts",
     "cors.ts",
+    "credentials.ts",
     "external-fetch.ts",
     "internal-service-auth.ts",
     "read-limited-body.ts",
@@ -3776,7 +3778,7 @@
    "nome": "webhook-inbound",
    "entrada": "supabase/functions/webhook-inbound/index.ts",
    "arquivos": 1,
-   "linhas": 148,
+   "linhas": 160,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3796,6 +3798,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "credentials.ts",
     "read-limited-body.ts"
    ],
    "chamada_pelo_front": [],

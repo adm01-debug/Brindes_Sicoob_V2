@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
+  "commit": "a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4",
   "branch": "main",
-  "data_commit": "2026-12-02T01:20:06Z",
+  "data_commit": "2026-12-01T22:33:59-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a6fe90b",
+    "data": "2026-12-01",
+    "assunto": "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)"
+   },
    {
     "sha": "48d12d7",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "9f0987a",
     "data": "2026-12-01",
     "assunto": "fix(db): guarda do apply não cancela mais todo lote por ordem da allowlist (#563)"
-   },
-   {
-    "sha": "4d16763",
-    "data": "2026-12-01",
-    "assunto": "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)"
    }
   ],
-  "arquivos_mudados_7d": 593,
+  "arquivos_mudados_7d": 591,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
@@ -214,6 +214,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 11
    },
@@ -232,10 +236,6 @@
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "PENDENCIAS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5432,
-  "arquivos_codigo": 3285,
-  "linhas_codigo": 521066,
+  "arquivos_total": 5433,
+  "arquivos_codigo": 3286,
+  "linhas_codigo": 521203,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1020,
+  "testes": 1021,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -847,8 +847,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 231,
-   "linhas": 38727
+   "arquivos": 232,
+   "linhas": 38864
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1166,7 +1166,7 @@
   "console_log": 486,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 16,
+  "todos": 17,
   "arquivos_acima_500_linhas": 76
  },
  "todos": [
@@ -1205,6 +1205,12 @@
    "linha": 72,
    "tipo": "TODO",
    "texto": "|PREENCHER|REPLACE_ME|YOUR[_ -].*)$/i.test(trimmed) ||"
+  },
+  {
+   "arquivo": "supabase/functions/webhook-inbound/index.ts",
+   "linha": 94,
+   "tipo": "TODO",
+   "texto": "evento chegava com `signature_valid = false`. A recusa ja era"
   },
   {
    "arquivo": "tests/admin/skeleton-snapshots.test.tsx",

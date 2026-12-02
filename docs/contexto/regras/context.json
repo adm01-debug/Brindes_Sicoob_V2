@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
+  "sha": "a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 01:20 UTC",
-  "files_total": 5435,
-  "code_files": 3988,
-  "code_lines": 589276
+  "generated_at": "2026-12-02 01:35 UTC",
+  "files_total": 5436,
+  "code_files": 3989,
+  "code_lines": 589413
  },
  "version": "1.3.2",
- "facts_hash": "0db330e116aa2a83",
+ "facts_hash": "63322c2cf023bb5c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,7 +362,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1547,
+   ".ts": 1548,
    ".tsx": 1505,
    ".sql": 721,
    ".mjs": 149,
@@ -62184,6 +62184,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "integration_credentials",
      "outbound_webhooks",
      "user_roles",
      "webhook_deliveries"
@@ -62209,7 +62210,8 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "inbound_webhook_endpoints",
-     "inbound_webhook_events"
+     "inbound_webhook_events",
+     "integration_credentials"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -68327,8 +68329,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 231,
-   "lines": 38727,
+   "files": 232,
+   "lines": 38864,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68555,6 +68557,7 @@
     "supabase/functions/_shared/supabase-client-adapter.ts",
     "supabase/functions/_shared/validate.ts",
     "supabase/functions/_shared/web-push.ts",
+    "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
     "supabase/functions/_shared/zod-validate.ts",
     "supabase/functions/_shared/tests/integration.test.ts",
@@ -68575,8 +68578,7 @@
     "supabase/functions/collections-watcher/index.ts",
     "supabase/functions/commemorative-dates/index.ts",
     "supabase/functions/comparison-ai-advisor/index.ts",
-    "supabase/functions/comparison-price-watcher/index.ts",
-    "supabase/functions/comparisons-public-react/index.ts"
+    "supabase/functions/comparison-price-watcher/index.ts"
    ]
   },
   {
@@ -85139,6 +85141,18 @@
     "text": "404/410 = inscricao morta no provedor (navegador desinstalado, permissao revogada)."
    },
    {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+    "text": "* Quando preenchido, a entrega nao pode acontecer. */"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+    "text": "apenas `if (secret)`. Um `secret_ref` cadastrado pelo portal, cujo valor vive"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+    "text": "* Regra: quem declara `secret_ref` exige segredo; sem valor a entrega e"
+   },
+   {
     "file": "supabase/functions/_shared/zod-validate.ts",
     "text": "* Shared Zod validation utilities for edge functions."
    },
@@ -85553,6 +85567,10 @@
    {
     "file": "supabase/functions/visual-search/index.ts",
     "text": "campo de origem no catálogo e não pode vazar no lugar de `price`."
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/index.ts",
+    "text": "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
    },
    {
     "file": "supabase/migrations/20260317221652_1ff31fef-03db-459a-9831-8b011ed78067.sql",
@@ -118292,6 +118310,26 @@
    {
     "file": "supabase/functions/_shared/scheduled-report-email.test.ts",
     "name": "a chave respeita o limite aceito pelo provedor"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "name": "webhook sem secret_ref nao exige assinatura e entrega"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "name": "webhook com secret_ref e segredo resolvido assina"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "name": "webhook com secret_ref e sem segredo NAO entrega"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "name": "secret_ref com espaco em volta nao vira webhook sem assinatura"
+   },
+   {
+    "file": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "name": "os modos de despacho seguem exclusivos"
    },
    {
     "file": "supabase/functions/_shared/tests/integration.test.ts",
@@ -240264,12 +240302,31 @@
     "const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);"
    ]
   },
+  "supabase/functions/_shared/webhook-dispatcher-contract.test.ts": {
+   "path": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "webhook sem secret_ref nao exige assinatura e entrega",
+    "webhook com secret_ref e segredo resolvido assina",
+    "webhook com secret_ref e sem segredo NAO entrega",
+    "secret_ref com espaco em volta nao vira webhook sem assinatura",
+    "os modos de despacho seguem exclusivos"
+   ]
+  },
   "supabase/functions/_shared/webhook-dispatcher-contract.ts": {
    "path": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
-   "lines": 23,
+   "lines": 63,
    "exports": [
     "interface WebhookDispatchModes",
-    "function validateWebhookDispatchModes"
+    "function validateWebhookDispatchModes",
+    "interface DecisaoDeAssinatura",
+    "function decidirAssinatura"
+   ],
+   "rule_comments": [
+    "* Quando preenchido, a entrega nao pode acontecer. */",
+    "apenas `if (secret)`. Um `secret_ref` cadastrado pelo portal, cujo valor vive",
+    "* Regra: quem declara `secret_ref` exige segredo; sem valor a entrega e"
    ],
    "calc_fns": [
     {
@@ -248908,7 +248965,7 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 300,
+   "lines": 337,
    "tables": [
     {
      "table": "outbound_webhooks",
@@ -248921,6 +248978,10 @@
     {
      "table": "outbound_webhooks",
      "op": "select"
+    },
+    {
+     "table": "webhook_deliveries",
+     "op": "insert"
     },
     {
      "table": "webhook_deliveries",
@@ -248989,12 +249050,15 @@
      "kind": "escreve"
     }
    ],
+   "rule_comments": [
+    "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
+   ],
    "doc": "webhook-dispatcher: dispatches an event to all active outbound_webhooks subscribed to that event. HMAC signs payload with webhook secret. Retries with backoff and logs each attempt to webhook_deliveries. Called publicly from DB triggers (no JWT) — but only acts on events declared in outbound_webhook …",
    "uses_service_role": true
   },
   "supabase/functions/webhook-inbound/index.ts": {
    "path": "supabase/functions/webhook-inbound/index.ts",
-   "lines": 148,
+   "lines": 160,
    "tables": [
     {
      "table": "inbound_webhook_endpoints",
@@ -267940,10 +268004,23 @@
   }
  },
  "git": {
-  "sha": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
+  "sha": "a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a6fe90b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/functions/webhook-inbound/index.ts"
+    ]
+   },
    {
     "sha": "48d12d7",
     "date": "2026-12-01",
@@ -268432,17 +268509,6 @@
     "files": [
      "AGENTS.md"
     ]
-   },
-   {
-    "sha": "ec47f4f",
-    "date": "2026-11-30",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): estado real do banco e do codigo [auto] (#553)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
    }
   ],
   "hot_files": [
@@ -268495,6 +268561,26 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+    1
+   ],
+   [
+    "supabase/functions/webhook-dispatcher/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/webhook-inbound/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
     1
    ],
@@ -268504,26 +268590,6 @@
    ],
    [
     "e2e/fixtures/auth.setup.ts",
-    1
-   ],
-   [
-    "e2e/helpers/auth.ts",
-    1
-   ],
-   [
-    "e2e/helpers/user-credentials.ts",
-    1
-   ],
-   [
-    "tests/e2e/user-credentials.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/prompt-safety.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/prompt-safety.ts",
     1
    ]
   ]

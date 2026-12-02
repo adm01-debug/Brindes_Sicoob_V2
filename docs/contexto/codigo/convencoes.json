@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)",
    "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)",
    "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)",
    "fix(ia): fecha injeção de prompt em 16 edges de IA (dado externo entrava no prompt sem escape) (#580)",
-   "fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)",
-   "fix(db): fixa o search_path das 4 últimas SECURITY DEFINER de notificação (#577)"
+   "fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

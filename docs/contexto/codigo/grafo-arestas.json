@@ -12967,12 +12967,14 @@
   "supabase/functions/webhook-dispatcher/index.ts": [
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/external-fetch.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/read-limited-body.ts",
    "supabase/functions/_shared/webhook-dispatcher-contract.ts"
   ],
   "supabase/functions/webhook-inbound/index.ts": [
+   "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/read-limited-body.ts"
   ]
  }
