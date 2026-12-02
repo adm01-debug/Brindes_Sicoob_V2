@@ -166,8 +166,34 @@ Convenções de comando: `SUPABASE_PROJECT=cfmzkthhgliqelozlmwu`; consultas via 
 - [ ] Teste de aplicação em Postgres 17 descartável com contagens iguais
 - [ ] README do baseline escrito
 
-### Etapa 9 — Classificar as 503 migrations históricas ⏳ (parcial — 42/503 classificados em 16/09/2026)
-**Status real:** cluster `20250103_*` (19 arquivos, schema legado de gamificação) confirmado `superada` ao vivo — nenhuma de `products/categories/companies/roles/gamification_points/badges/achievements` existe no banco — e arquivado em `supabase/migrations_archive/2025/`. Clusters `20251227_*`/`20251228_*` (23 arquivos): 21 classificados `nunca-aplicada` (tabela-alvo não existe), 2 `aplicada` (`quote_comments`, `scheduled_reports` existem, mas não entraram no ledger — ver Etapa 12). Os **461 arquivos restantes não foram classificados** — sem evidência de que sejam superados, apenas não auditados nesta sessão.
+### Etapa 9 — Classificar as migrations históricas ⏳ (parcial — 676/676 rotulados em 02/12/2026; falta a revisão de domínio)
+**Status de 16/09/2026 (do autor original):** cluster `20250103_*` (19 arquivos, schema legado de gamificação) confirmado `superada` ao vivo — nenhuma de `products/categories/companies/roles/gamification_points/badges/achievements` existe no banco — e arquivado em `supabase/migrations_archive/2025/`. Clusters `20251227_*`/`20251228_*` (23 arquivos): 21 classificados `nunca-aplicada` (tabela-alvo não existe), 2 `aplicada` (`quote_comments`, `scheduled_reports` existem, mas não entraram no ledger — ver Etapa 12). Os 461 arquivos restantes não foram classificados nessa sessão.
+
+**Status de 02/12/2026 (continuação):** a parte mecânica está fechada. `scripts/db/classify-migrations-manifest.mjs`
+(`npm run check:migrations-manifest`) rotula **todos** os arquivos e grava
+`supabase/migrations_manifest.json` com SHA-256 por arquivo. Medido contra o banco oficial:
+
+| rótulo | arquivos | o que significa |
+|---|---|---|
+| `aplicada` | 345 | versão no ledger, **ou** fora dele com todo objeto declarado existindo em produção (aplicada pelo dashboard, fora do fluxo versionado) |
+| `nunca-aplicada` | 238 | objeto declarado não existe e não há evidência de substituição |
+| `conflitante` | 73 | **não aplica** no estado atual (42P07 `CREATE TABLE` de tabela existente, 42703 índice sobre coluna inexistente) — é exatamente o que mantém `Supabase Preview` vermelho |
+| `superada` | 20 | objeto não existe **e** a capacidade mudou de lugar; só sai da lista curada `SUPERADAS_CURADAS`, nunca de heurística |
+
+O total é 676 e não 503 porque o repositório cresceu: 656 em `supabase/migrations/` mais 20 em
+`supabase/migrations_archive/`. O ledger de produção tem 195 versões, então **461 arquivos nunca foram
+aplicados** — número que confere com o que o autor de 16/09 havia estimado.
+
+Dois cuidados que valem para quem continuar, os dois aprendidos errando:
+- extrair nome de objeto por regex do SQL cru conta comentário como código. O script usa `normalizedSql`
+  (de `check-migration-ledger-drift.mjs`, que já existia) para remover comentário e **depois**
+  `semCorpoNemLiteral` para remover corpo com dollar-quote e literal — sem a segunda etapa, um
+  `CREATE TABLE` citado dentro do corpo de uma função era contado como tabela declarada, e isso rotulava
+  6 arquivos como `nunca-aplicada` indevidamente;
+- `conflitante` é decidido **antes** de ausência, de propósito: um arquivo que não aplica no estado atual
+  não é pendência legítima e não deve entrar na fila de "falta aplicar".
+
+**Depende de:** 7, 8 · **Risco se pulada:** tratar legado como faltante (ou vice-versa) gera migrations erradas.
 
 **Depende de:** 7, 8 · **Risco se pulada:** tratar legado como faltante (ou vice-versa) gera migrations erradas.
 **Objetivo:** cada arquivo recebe exatamente um rótulo: `aplicada`, `superada`, `nunca-aplicada`, `conflitante`.
@@ -176,11 +202,11 @@ Convenções de comando: `SUPABASE_PROJECT=cfmzkthhgliqelozlmwu`; consultas via 
 2. Tratar explicitamente o legado de jan/2025 (`20250102000000_gifts_production.sql`, `20250103_complete_schema.sql`, `20250103_schema_no_gamification.sql`): as 95 tabelas ausentes incluem `products`, `categories`, `companies`, `roles`, gamificação etc. Confirmar com `src/hooks/useProducts.ts` e `src/utils/price-freshness.ts` que produtos vêm do catálogo externo → rotular como `superada`.
 3. Rotular as 12 migrations de `20260911`–`20260913` (Sicoob) como `nunca-aplicada`.
 4. Registrar o resultado em `supabase/migrations_manifest.json` com hash SHA-256 de cada arquivo.
-**Aceite:** manifesto cobre 503 arquivos; zero arquivos sem rótulo; lista de `superada` revisada por alguém que conhece o domínio.
-- [ ] Script de classificação versionado
-- [ ] Manifesto com 503 entradas e hashes
-- [ ] Legado jan/2025 confirmado como superado (evidência de código)
-- [ ] Revisão de domínio assinada
+**Aceite:** manifesto cobre todos os arquivos; zero arquivos sem rótulo; lista de `superada` revisada por alguém que conhece o domínio.
+- [x] Script de classificação versionado — `scripts/db/classify-migrations-manifest.mjs`, com teste em `tests/scripts/classify-migrations-manifest.test.ts` (24 casos)
+- [x] Manifesto com 676 entradas e hashes — `supabase/migrations_manifest.json`; o teste confere o SHA-256 contra o arquivo em disco e falha se houver entrada sem rótulo
+- [x] Legado jan/2025 confirmado como superado (evidência de código) — feito em 16/09/2026 pelo autor original; `SUPERADAS_CURADAS` cita a evidência dele em vez de reafirmar
+- [ ] **Revisão de domínio assinada** — falta: as 20 `superada` precisam de alguém que conheça o negócio dizer que a capacidade de fato mudou de lugar. É o único item desta etapa que não se resolve medindo.
 
 ### Etapa 10 — Resolver prefixos de versão duplicados ✅ (concluído em 16/09/2026)
 **Status real:** as 3 colisões apontadas pelo PR #8 (`20250103`, `20251227`, `20251228`) resolvidas — a primeira por arquivamento (Etapa 9), as outras 2 por renome com sufixo de segundos (`HHMMSS`), ordem preservada por `git log --diff-filter=A --follow` (desempate alfabético nos 8 arquivos commitados juntos, sem ordem real a preservar). `ls supabase/migrations | grep -oE '^[0-9]+' | sort | uniq -d` confirmado vazio.
