@@ -726,13 +726,13 @@
   },
   {
    "modulo": "components/auth",
-   "arquivos": 5,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 854,
+   "linhas": 615,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 4,
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
@@ -748,12 +748,10 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "auth-integrity-check",
     "crm-db-bridge",
     "detect-new-device",
     "external-db-bridge",
-    "log-login-attempt",
-    "sicoob-seed"
+    "log-login-attempt"
    ],
    "tabelas": [
     "profiles",
@@ -771,11 +769,6 @@
     "PROD",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
-    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-    "VITE_SICOOB_TEST_EMAIL_GESTOR",
-    "VITE_SICOOB_TEST_EMAIL_PA",
-    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-    "VITE_SICOOB_TEST_USER_PASSWORD",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -784,17 +777,10 @@
     "admin",
     "alert",
     "dialog",
-    "manager",
-    "sicoob_central",
-    "sicoob_gestor",
-    "sicoob_pa",
-    "sicoob_singular"
+    "manager"
    ],
    "diretos": {
-    "edges": [
-     "auth-integrity-check",
-     "sicoob-seed"
-    ],
+    "edges": [],
     "tabelas": [],
     "rpcs": []
    },
@@ -806,9 +792,7 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "contexts",
     "hooks",
-    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
@@ -7118,7 +7102,6 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
-    "components/auth",
     "components/bi",
     "components/cart",
     "components/catalog",
@@ -10173,7 +10156,6 @@
    "importado_por_outros_modulos": [
     "components/admin",
     "components/ai",
-    "components/auth",
     "components/bi",
     "components/cart",
     "components/collections",
@@ -15701,9 +15683,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 7,
+   "arquivos": 6,
    "testes": 0,
-   "linhas": 1765,
+   "linhas": 1665,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15758,7 +15740,6 @@
     "DEV",
     "MODE",
     "PROD",
-    "VITE_APP_ENCRYPTION_KEY",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",

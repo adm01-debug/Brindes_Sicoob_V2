@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1026,
+ "total": 1027,
  "por_tipo": {
   "contrato": 13,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 785
+  "unit": 786
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 765
+   "arquivos": 766
   },
   {
    "padrao": "e2e/",
@@ -7723,6 +7723,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+   "tipo": "unit",
+   "linhas": 360,
+   "testa": [
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
    "tipo": "unit",
    "linhas": 113,
@@ -8991,7 +9000,7 @@
   "scripts/check-smoke-tags.mjs": 1,
   "scripts/ci/check-edge-allowlist-coverage.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
-  "scripts/db/apply-sicoob-migrations.mjs": 8,
+  "scripts/db/apply-sicoob-migrations.mjs": 9,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,

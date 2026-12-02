@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f533198deb75c4899b615b4a00f474cf6f0594f0",
+  "sha": "615d97d71a689f77e8b6393d70f25a00721a13f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 03:20 UTC",
-  "files_total": 5454,
-  "code_files": 3997,
-  "code_lines": 590639
+  "generated_at": "2026-12-02 04:15 UTC",
+  "files_total": 5453,
+  "code_files": 3996,
+  "code_lines": 590649
  },
  "version": "1.3.2",
- "facts_hash": "c243a32a111afb70",
+ "facts_hash": "d721d8e0df3f2881",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,10 +366,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1550,
-   ".tsx": 1508,
+   ".ts": 1549,
+   ".tsx": 1507,
    ".sql": 721,
-   ".mjs": 152,
+   ".mjs": 153,
    ".py": 73,
    ".cjs": 7,
    ".js": 6
@@ -64068,7 +64068,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1314,
+  "components_count": 1313,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66675,7 +66675,7 @@
   {
    "module": "scripts",
    "files": 178,
-   "lines": 42771,
+   "lines": 42765,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66874,7 +66874,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 427,
+   "lines": 422,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -66910,8 +66910,8 @@
   },
   {
    "module": "src/components",
-   "files": 1124,
-   "lines": 167673,
+   "files": 1123,
+   "lines": 167434,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67961,8 +67961,8 @@
   },
   {
    "module": "src/services",
-   "files": 26,
-   "lines": 4094,
+   "files": 25,
+   "lines": 3994,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -68000,7 +68000,6 @@
     "OrderService.ts: ConvertQuoteToOrderParams, ConvertedOrder, OrderService",
     "QuoteService.ts: ROTA_ATESTADO_DE_PRECO, QuoteService",
     "authService.ts: authService",
-    "encryption.ts: encryptData, decryptData, protectPII, revealPII",
     "materialService.ts: MaterialGroup, MaterialType, MaterialComplete, materialService",
     "quoteStatusTransition.ts: updateQuoteStatusAtomically, approveQuoteWithPdfAtomically",
     "ramoAtividadeService.ts: ramoAtividadeService",
@@ -68024,7 +68023,6 @@
     "userService.ts: APP_ROLE_BY_UI_ROLE, PRESERVED_APP_ROLES, SICOOB_UI_ROLE_CHOICES, ROLE_GRANT_APP_ROLES, PROFILE_AUTHORITY_APP_ROLES, PROFILE_SELF_AUTHORITY_APP_ROLES"
    ],
    "docs": [
-    "encryption.ts: Encryption Service (App Layer) Provides AES-GCM encryption/decryption for sensitive data. Used to protect PII before storage in accordance with P2 audit gap.",
     "managerStatsService.ts: Indicadores da Singular (gestor): PAs vinculados, aprovações pendentes, verba da competência corrente e os últimos pedidos. Nasceu inline em `src/pages/sicoob/GestorDashboardPage.tsx`, onde só o painel de indicadores conseguia usá-lo. A tela de compras precisa dos mesmos números e não tinha como lê- …"
    ],
    "deps": [],
@@ -68039,7 +68037,6 @@
     "src/services/OrderService.ts",
     "src/services/QuoteService.ts",
     "src/services/authService.ts",
-    "src/services/encryption.ts",
     "src/services/materialService.ts",
     "src/services/quoteStatusTransition.ts",
     "src/services/ramoAtividadeService.ts",
@@ -68694,8 +68691,8 @@
   },
   {
    "module": "tests",
-   "files": 789,
-   "lines": 103509,
+   "files": 790,
+   "lines": 103869,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73212,6 +73209,7 @@
     "tests/scenarios/industry-top-products-acl.scenario.mjs",
     "tests/scenarios/notification-guard-postgres.scenario.mjs",
     "tests/scenarios/notification-helpers-acl.scenario.mjs",
+    "tests/scenarios/pa-budget-autoridade.scenario.mjs",
     "tests/scenarios/push-subscriptions-initplan.scenario.mjs"
    ],
    "SICOOB_TEST_EMAIL_CENTRAL": [
@@ -73533,9 +73531,6 @@
    "VITE_ANON": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
-   "VITE_APP_ENCRYPTION_KEY": [
-    "src/services/encryption.ts"
-   ],
    "VITE_C": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -73561,21 +73556,6 @@
    ],
    "VITE_SHOW_DEV_INFRA_MESSAGES": [
     "src/lib/system/dev-gate/providers.ts"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_GESTOR": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_PA": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
-   "VITE_SICOOB_TEST_USER_PASSWORD": [
-    "src/components/auth/QuickTestLogin.tsx"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
     "scripts/maintenance/maintenance.unit.mjs",
@@ -74193,9 +74173,6 @@
    "analyze-logo-colors": [
     "src/hooks/useLogoColorAnalysis.ts"
    ],
-   "auth-integrity-check": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
    "bi-copilot": [
     "src/components/bi/BIAiCopilot.tsx"
    ],
@@ -74385,9 +74362,6 @@
    "sicoob-reorder": [
     "src/services/QuoteService.ts",
     "src/services/sicoob/orderService.ts"
-   ],
-   "sicoob-seed": [
-    "src/components/auth/QuickTestLogin.tsx"
    ],
    "sicoob-seed-qa": [
     "scripts/seed-qa.mjs"
@@ -78901,10 +78875,6 @@
     "msg": "Não foi possível remover o dispositivo."
    },
    {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "msg": ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
-   },
-   {
     "file": "src/components/auth/StepUpAuthDialog.tsx",
     "msg": ";\nimport { ShieldCheck, Mail, KeyRound, Loader2 } from "
    },
@@ -82899,6 +82869,10 @@
     "value": "admin"
    },
    {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "value": "admin"
+   },
+   {
     "file": "tests/scenarios/sql/audit-controls-fixture.sql",
     "value": "dev"
    },
@@ -85711,6 +85685,18 @@
    {
     "file": "tests/scenarios/notification-helpers-acl.scenario.mjs",
     "text": "(PUBLIC não é papel, não pode ir em has_function_privilege)."
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "text": "tabelas de verba vazias, então a prova não pode ser feita lá."
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "text": "// Aqui o esquema mínimo é montado num banco descartável, com uma policy permissiva"
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "text": "Esquema mínimo: só o que a migration 20261013115605 referencia. As colunas são as"
    },
    {
     "file": "tests/scenarios/relatorios-agendados-cron.mjs",
@@ -98924,11 +98910,6 @@
     "value": "'sicoob-kit-quote'"
    },
    {
-    "file": "src/services/encryption.ts",
-    "name": "ALGORITHM",
-    "value": "'AES-GCM'"
-   },
-   {
     "file": "src/services/sicoob/approvalService.ts",
     "name": "UNAUTHENTICATED_MESSAGE",
     "value": "\"Usuário não autenticado\""
@@ -99337,6 +99318,46 @@
     "file": "tests/scenarios/notification-helpers-acl.scenario.mjs",
     "name": "VERSION",
     "value": "\"20261125193000\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "VERSION",
+    "value": "\"20261013115605\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "COOP_A",
+    "value": "\"11111111-1111-4111-8111-111111111111\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "COOP_B",
+    "value": "\"22222222-2222-4222-8222-222222222222\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "PA_A",
+    "value": "\"33333333-3333-4333-8333-333333333333\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "PA_B",
+    "value": "\"44444444-4444-4444-8444-444444444444\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "GERENTE_PA_A",
+    "value": "\"55555555-5555-4555-8555-555555555555\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "GESTOR_COOP_A",
+    "value": "\"66666666-6666-4666-8666-666666666666\""
+   },
+   {
+    "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+    "name": "GESTOR_COOP_B",
+    "value": "\"77777777-7777-4777-8777-777777777777\""
    },
    {
     "file": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
@@ -100649,30 +100670,6 @@
     "file": "src/components/audit/AuditHistory.tsx",
     "field": "status",
     "value": "Status",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_pa",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_singular",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_central",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "field": "role",
-    "value": "sicoob_gestor",
     "kind": "escreve"
    },
    {
@@ -111284,12 +111281,6 @@
     "name": "canGenerateRecommendations",
     "params": "client: ClientProfile, productCount: number, isLoading: boolean",
     "body": "return Boolean(client.name.trim()) && productCount > 0 && !isLoading;"
-   },
-   {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "name": "validateTestUsers",
-    "params": "attempt: number, setValidating: (value: boolean",
-    "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
    },
    {
     "file": "src/components/bi/BIAiCopilot.tsx",
@@ -148452,10 +148443,6 @@
     "call": "invoke("
    },
    {
-    "file": "src/components/auth/QuickTestLogin.tsx",
-    "call": "invoke("
-   },
-   {
     "file": "src/components/bi/BIAiCopilot.tsx",
     "call": "invoke("
    },
@@ -169294,18 +169281,6 @@
       "escreve:src/components/bi/BIAiCopilot.tsx",
       "escreve:src/components/expert/chat/useExpertChat.ts"
      ],
-     "sicoob_pa": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_singular": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_central": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
-     "sicoob_gestor": [
-      "escreve:src/components/auth/QuickTestLogin.tsx"
-     ],
      "owner": [
       "escreve:src/contexts/OrganizationContext.tsx"
      ],
@@ -175242,6 +175217,7 @@
    "tests/scenarios/notification-guard-postgres.scenario.mjs",
    "tests/scenarios/notification-helpers-acl.scenario.mjs",
    "tests/scenarios/operacoes-internas-seguras.mjs",
+   "tests/scenarios/pa-budget-autoridade.scenario.mjs",
    "tests/scenarios/relatorios-agendados-cron.mjs",
    "tests/scenarios/sql/access-log-marketing-acl-fixture.sql",
    "tests/scenarios/sql/audit-controls-fixture.sql",
@@ -189652,7 +189628,7 @@
   },
   "scripts/enterprise-dossier-builder.mjs": {
    "path": "scripts/enterprise-dossier-builder.mjs",
-   "lines": 381,
+   "lines": 375,
    "exports": [
     "function validateLink",
     "function getCoverageMetrics"
@@ -193166,7 +193142,7 @@
   },
   "src/vite-env.d.ts": {
    "path": "src/vite-env.d.ts",
-   "lines": 17,
+   "lines": 12,
    "doc": "/ <reference types=\"vite/client\" />"
   },
   "src/components/BridgeStatusBanner.tsx": {
@@ -200085,59 +200061,6 @@
    "lines": 98,
    "exports": [
     "function PasswordStrengthIndicator"
-   ]
-  },
-  "src/components/auth/QuickTestLogin.tsx": {
-   "path": "src/components/auth/QuickTestLogin.tsx",
-   "lines": 239,
-   "exports": [
-    "function QuickTestLogin"
-   ],
-   "invokes": [
-    "auth-integrity-check",
-    "sicoob-seed"
-   ],
-   "env": [
-    "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-    "VITE_SICOOB_TEST_EMAIL_GESTOR",
-    "VITE_SICOOB_TEST_EMAIL_PA",
-    "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-    "VITE_SICOOB_TEST_USER_PASSWORD"
-   ],
-   "errors": [
-    ";\n\nconst TEST_PASSWORD = import.meta.env.VITE_SICOOB_TEST_USER_PASSWORD || "
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "sicoob_pa",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_singular",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_central",
-     "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "sicoob_gestor",
-     "kind": "escreve"
-    }
-   ],
-   "calc_fns": [
-    {
-     "name": "validateTestUsers",
-     "params": "attempt: number, setValidating: (value: boolean",
-     "body": "void, setStatus: (value: IntegrityStatus) => void): Promise<void> {"
-    }
-   ],
-   "side_effects": [
-    "invoke("
    ]
   },
   "src/components/auth/StepUpAuthDialog.tsx": {
@@ -236296,26 +236219,6 @@
     }
    ]
   },
-  "src/services/encryption.ts": {
-   "path": "src/services/encryption.ts",
-   "lines": 100,
-   "exports": [
-    "function encryptData",
-    "function decryptData",
-    "function protectPII",
-    "function revealPII"
-   ],
-   "env": [
-    "VITE_APP_ENCRYPTION_KEY"
-   ],
-   "params": [
-    {
-     "name": "ALGORITHM",
-     "value": "'AES-GCM'"
-    }
-   ],
-   "doc": "Encryption Service (App Layer) Provides AES-GCM encryption/decryption for sensitive data. Used to protect PII before storage in accordance with P2 audit gap."
-  },
   "src/services/materialService.ts": {
    "path": "src/services/materialService.ts",
    "lines": 194,
@@ -265571,6 +265474,57 @@
    ],
    "uses_service_role": true
   },
+  "tests/scenarios/pa-budget-autoridade.scenario.mjs": {
+   "path": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
+   "lines": 360,
+   "env": [
+    "SICOOB_TEST_DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "VERSION",
+     "value": "\"20261013115605\""
+    },
+    {
+     "name": "COOP_A",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    },
+    {
+     "name": "COOP_B",
+     "value": "\"22222222-2222-4222-8222-222222222222\""
+    },
+    {
+     "name": "PA_A",
+     "value": "\"33333333-3333-4333-8333-333333333333\""
+    },
+    {
+     "name": "PA_B",
+     "value": "\"44444444-4444-4444-8444-444444444444\""
+    },
+    {
+     "name": "GERENTE_PA_A",
+     "value": "\"55555555-5555-4555-8555-555555555555\""
+    },
+    {
+     "name": "GESTOR_COOP_A",
+     "value": "\"66666666-6666-4666-8666-666666666666\""
+    },
+    {
+     "name": "GESTOR_COOP_B",
+     "value": "\"77777777-7777-4777-8777-777777777777\""
+    }
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "tabelas de verba vazias, então a prova não pode ser feita lá.",
+    "// Aqui o esquema mínimo é montado num banco descartável, com uma policy permissiva",
+    "Esquema mínimo: só o que a migration 20261013115605 referencia. As colunas são as"
+   ],
+   "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável os casos são pulados, para não exigir servidor de banco no runner padrão. Fecha a lacuna registrada em docs/pendencias/SIC-021: a migration 20261013115605_harden_sicoob_budget_authority.sql est …",
+   "uses_service_role": true
+  },
   "tests/scenarios/push-subscriptions-initplan.scenario.mjs": {
    "path": "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
    "lines": 113,
@@ -268451,10 +268405,33 @@
   }
  },
  "git": {
-  "sha": "f533198deb75c4899b615b4a00f474cf6f0594f0",
+  "sha": "615d97d71a689f77e8b6393d70f25a00721a13f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "615d97d",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)",
+    "files": [
+     ".edge-allowlist-baseline.json",
+     "docs/agentes/servicos.md",
+     "scripts/enterprise-dossier-builder.mjs",
+     "src/components/auth/QuickTestLogin.tsx",
+     "src/services/encryption.ts",
+     "src/vite-env.d.ts"
+    ]
+   },
+   {
+    "sha": "0116605",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)",
+    "files": [
+     "tests/scenarios/pa-budget-autoridade.scenario.mjs"
+    ]
+   },
    {
     "sha": "f533198",
     "date": "2026-12-02",
@@ -268976,34 +268953,12 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "f56dc0a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(credenciais): tira a tabela de segredos do realtime e revoga a leitura do valor (#567)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
-     "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
-     "tests/scenarios/business-realtime-contract.scenario.mjs"
-    ]
-   },
-   {
-    "sha": "9f0987a",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(db): guarda do apply não cancela mais todo lote por ordem da allowlist (#563)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "tests/scenarios/supabase-sql-client.scenario.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    9
+    7
    ],
    [
     "package.json",
@@ -269038,6 +268993,14 @@
     3
    ],
    [
+    ".edge-allowlist-baseline.json",
+    2
+   ],
+   [
+    "src/components/auth/QuickTestLogin.tsx",
+    2
+   ],
+   [
     "AGENTS.md",
     2
    ],
@@ -269054,31 +269017,23 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    "docs/agentes/servicos.md",
     1
    ],
    [
-    "src/components/simulator/wizard/ConfirmedSummary.tsx",
+    "scripts/enterprise-dossier-builder.mjs",
     1
    ],
    [
-    "src/components/simulator/wizard/MobilePersonalizationSummary.tsx",
+    "src/services/encryption.ts",
     1
    ],
    [
-    "src/components/simulator/wizard/PersonalizationSummary.tsx",
+    "src/vite-env.d.ts",
     1
    ],
    [
-    "src/hooks/simulator/useSimulatorWizard.ts",
-    1
-   ],
-   [
-    "src/hooks/simulator/useWizardPricing.ts",
-    1
-   ],
-   [
-    "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+    "tests/scenarios/pa-budget-autoridade.scenario.mjs",
     1
    ]
   ]

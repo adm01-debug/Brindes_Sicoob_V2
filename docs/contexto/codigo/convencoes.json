@@ -6,7 +6,7 @@
    "src/pages (129)"
   ],
   "componentes": [
-   "src/components (995)",
+   "src/components (994)",
    "src/pages (161)",
    "src/contexts (10)"
   ],
@@ -18,10 +18,10 @@
   "servicos_logica": [
    "src/lib (170)",
    "src/utils (34)",
-   "src/services (26)"
+   "src/services (25)"
   ],
   "testes": [
-   "tests/ (765)",
+   "tests/ (766)",
    "e2e/ (151)",
    "outro (58)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1169)"
+  ".tsx (1168)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)",
+   "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)",
    "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)",
    "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)",
-   "feat(release): identidade do build no artefato e manifesto de ambientes (#583)",
-   "docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)",
-   "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)"
+   "feat(release): identidade do build no artefato e manifesto de ambientes (#583)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

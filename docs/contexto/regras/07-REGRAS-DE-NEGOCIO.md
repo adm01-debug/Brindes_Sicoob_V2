@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f533198deb` · branch `main` · 2026-12-02 03:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `615d97d71a` · branch `main` · 2026-12-02 04:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1290,10 +1290,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `manager` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`supabase/functions/manage-users/index.ts` |
 | `role` | `owner` | escreve | `src/contexts/OrganizationContext.tsx` |
 | `role` | `public` | compara, escreve | `src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx` |
-| `role` | `sicoob_central` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_gestor` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_pa` | escreve | `src/components/auth/QuickTestLogin.tsx` |
-| `role` | `sicoob_singular` | escreve | `src/components/auth/QuickTestLogin.tsx` |
 | `role` | `string` | compara | `src/components/access/DevAccessDeniedPage.tsx`<br>`supabase/functions/crm-db-bridge/index.ts` |
 | `role` | `supervisor` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>… +5 |
 | `role` | `system` | escreve | `supabase/functions/ai-recommendations/index.ts`<br>`supabase/functions/bi-copilot/index.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/expert-chat/index.ts`<br>`supabase/functions/generate-ad-prompt/index.ts`<br>… +8 |
@@ -1412,7 +1408,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `success` | compara, escreve, filtra | `src/components/admin/connections/FailedDeliveriesPanel.tsx`<br>`src/components/admin/security/keys/audit/McpAuditRow.tsx`<br>`src/components/kit-builder/VolumeIndicator.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useAiUsage.ts`<br>… +14 |
 | `status` | `super` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
-| … +113 linhas — lista completa em `context.json` | | | |
+| `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
+| `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
+| `status` | `unknown` | compara, escreve | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/utils/price-freshness.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
+| `status` | `unverified` | compara | `src/components/security/MfaEnrollmentDialog.tsx` |
+| … +109 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2300,10 +2300,6 @@ _nenhum item encontrado_
 - **canGenerateRecommendations(client: ClientProfile, productCount: number, isLoading: boolean)** — `src/components/ai/AIRecommendationsPanel.tsx`
   ```
   return Boolean(client.name.trim()) && productCount > 0 && !isLoading;
-  ```
-- **validateTestUsers(attempt: number, setValidating: (value: boolean)** — `src/components/auth/QuickTestLogin.tsx`
-  ```
-  void, setStatus: (value: IntegrityStatus) => void): Promise<void> {
   ```
 - **canSendQuestion(question: string, loading: boolean, contextReady = true)** — `src/components/bi/BIAiCopilot.tsx`
   ```
@@ -4922,7 +4918,7 @@ _nenhum item encontrado_
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
 | `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +221 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5662,7 +5658,7 @@ _nenhum item encontrado_
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1040 linhas — lista completa em `context.json` | |
+| … +1039 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5763,6 +5759,7 @@ _nenhum item encontrado_
 | `manager` | `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql` |
 | `supervisor` | `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql` |
 | `admin` | `supabase/migrations/20261113170000_use_semantic_admin_helper_in_favorite_policies.sql` |
+| `admin` | `tests/scenarios/pa-budget-autoridade.scenario.mjs` |
 | `dev` | `tests/scenarios/sql/audit-controls-fixture.sql` |
 | `admin` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `dev` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
@@ -6130,7 +6127,6 @@ _nenhum item encontrado_
 | `notify` | `src/components/admin/telemetry/BridgeAlertsCard.tsx` |
 | `enqueue(` | `src/components/admin/telemetry/OptimizationQueuePanel.tsx` |
 | `invoke(` | `src/components/admin/users/PromotionDialog.tsx` |
-| `invoke(` | `src/components/auth/QuickTestLogin.tsx` |
 | `invoke(` | `src/components/bi/BIAiCopilot.tsx` |
 | `invoke(` | `src/components/compare/AIComparisonAdvisor.tsx` |
 | `invoke(` | `src/components/intelligence/MarketIntelligenceInsightsCard.tsx` |
@@ -6562,4 +6558,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +401 linhas — lista completa em `context.json` | |
+| … +404 linhas — lista completa em `context.json` | |

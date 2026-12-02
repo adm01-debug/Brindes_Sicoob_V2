@@ -217,12 +217,10 @@
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {
@@ -3374,12 +3372,10 @@
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [
-    "src/components/auth/QuickTestLogin.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 0
   },
   {

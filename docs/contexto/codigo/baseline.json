@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f533198deb75c4899b615b4a00f474cf6f0594f0",
+  "commit": "615d97d71a689f77e8b6393d70f25a00721a13f0",
   "branch": "main",
-  "data_commit": "2026-12-02T03:08:56Z",
+  "data_commit": "2026-12-02T04:01:52Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "615d97d",
+    "data": "2026-12-02",
+    "assunto": "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)"
+   },
+   {
+    "sha": "0116605",
+    "data": "2026-12-02",
+    "assunto": "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)"
+   },
    {
     "sha": "f533198",
     "data": "2026-12-02",
@@ -121,19 +131,9 @@
     "sha": "fd31b32",
     "data": "2026-12-01",
     "assunto": "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)"
-   },
-   {
-    "sha": "5b1b14b",
-    "data": "2026-12-01",
-    "assunto": "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)"
-   },
-   {
-    "sha": "b80dc20",
-    "data": "2026-12-01",
-    "assunto": "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)"
    }
   ],
-  "arquivos_mudados_7d": 630,
+  "arquivos_mudados_7d": 634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5450,
-  "arquivos_codigo": 3297,
-  "linhas_codigo": 522476,
+  "arquivos_total": 5449,
+  "arquivos_codigo": 3296,
+  "linhas_codigo": 522491,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 90,
   "modulos": 146,
-  "componentes": 1169,
+  "componentes": 1168,
   "hooks": 394,
   "edge_functions": 108,
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1026,
+  "testes": 1027,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -628,7 +628,7 @@
   },
   "scripts/enterprise-dossier-builder.mjs": {
    "arquivos": 1,
-   "linhas": 381
+   "linhas": 375
   },
   "scripts/eslint-baseline-generate.mjs": {
    "arquivos": 1,
@@ -787,8 +787,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1124,
-   "linhas": 167673
+   "arquivos": 1123,
+   "linhas": 167434
   },
   "src/constants": {
    "arquivos": 3,
@@ -827,8 +827,8 @@
    "linhas": 563
   },
   "src/services": {
-   "arquivos": 26,
-   "linhas": 4094
+   "arquivos": 25,
+   "linhas": 3994
   },
   "src/stores": {
    "arquivos": 6,
@@ -975,8 +975,8 @@
    "linhas": 267
   },
   "tests/scenarios": {
-   "arquivos": 41,
-   "linhas": 3720
+   "arquivos": 42,
+   "linhas": 4080
   },
   "tests/scripts": {
    "arquivos": 38,
@@ -1300,6 +1300,7 @@
   ],
   "edges_orfas": [
    "ai-recommendations",
+   "auth-integrity-check",
    "bitrix-sync",
    "cleanup-novelties",
    "commemorative-dates",
@@ -1325,6 +1326,7 @@
    "rls-audit",
    "rls-integration-tests",
    "rls-matrix-export",
+   "sicoob-seed",
    "sicoob-seed-debug",
    "sicoob-seed-qa",
    "step-up-verify",
@@ -1442,7 +1444,6 @@
    "src/components/admin/products/sections/ProductPriceSection.tsx",
    "src/components/admin/products/sections/ProductSeoSection.tsx",
    "src/components/admin/products/sections/ProductSupplierSection.tsx",
-   "src/components/auth/QuickTestLogin.tsx",
    "src/components/bi/ExportDossierButton.tsx",
    "src/components/cart/BundleSuggestionCard.tsx",
    "src/components/cart/MiniCart.tsx",
@@ -1546,16 +1547,10 @@
    "DEV",
    "MODE",
    "PROD",
-   "VITE_APP_ENCRYPTION_KEY",
    "VITE_ENABLE_DEMO_PAGES",
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",

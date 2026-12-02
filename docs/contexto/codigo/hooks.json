@@ -1655,7 +1655,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 166,
+   "usado_por": 165,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -1664,7 +1664,6 @@
     "src/components/admin/users/CreateUserDialog.tsx",
     "src/components/admin/users/RoleAuditLogPanel.tsx",
     "src/components/admin/users/RoleChangeDialog.tsx",
-    "src/components/auth/QuickTestLogin.tsx",
     "src/components/cart/CartPaBudgetBalance.tsx",
     "src/components/collections/CollectionsHeatmap.tsx",
     "src/components/command/GlobalCommandBar.tsx",
@@ -1686,7 +1685,8 @@
     "src/components/layout/MfaGate.tsx",
     "src/components/layout/PermissionsError.tsx",
     "src/components/layout/ProtectedRoute.tsx",
-    "src/components/layout/SicoobRoute.tsx"
+    "src/components/layout/SicoobRoute.tsx",
+    "src/components/layout/SidebarReorganized.tsx"
    ],
    "coberto_por_testes": 11
   },
@@ -3933,7 +3933,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 37,
    "usado_por_arquivos": [
     "src/components/admin/security/ActiveIpsList.tsx",
     "src/components/admin/security/BlockIpButton.tsx",
@@ -3944,7 +3944,6 @@
     "src/components/admin/users/SicoobHierarchyTab.tsx",
     "src/components/auth/ForgotPasswordForm.tsx",
     "src/components/auth/KnownDevicesManager.tsx",
-    "src/components/auth/QuickTestLogin.tsx",
     "src/components/intelligence/MarketIntelligenceInsightsCard.tsx",
     "src/components/intelligence/SavedViewsManager.tsx",
     "src/components/intelligence/TrendsInsightsCard.tsx",
@@ -3964,7 +3963,8 @@
     "src/hooks/useCatalogState.ts",
     "src/hooks/usePasswordResetRequests.ts",
     "src/pages/Auth.tsx",
-    "src/pages/CommercialIntelligencePage.tsx"
+    "src/pages/CommercialIntelligencePage.tsx",
+    "src/pages/PermissionsPage.tsx"
    ],
    "coberto_por_testes": 0
   },

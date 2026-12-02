@@ -2461,15 +2461,6 @@
    "src/hooks/usePasswordBreachCheck.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/auth/QuickTestLogin.tsx": [
-   "src/components/ui/alert.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/contexts/AuthContext.tsx",
-   "src/hooks/use-toast.ts",
-   "src/integrations/supabase/client.ts"
-  ],
   "src/components/auth/StepUpAuthDialog.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",

@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 255,
+ "total": 254,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
   "lib": 170,
   "python": 12,
-  "services": 26,
+  "services": 25,
   "stores": 6,
   "utils": 34
  },
@@ -669,11 +669,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 402,
+   "usado_por": 401,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
-    "components/auth",
     "components/bi",
     "components/cart",
     "components/collections",
@@ -5962,32 +5961,6 @@
    ],
    "coberto_por_testes": 0,
    "orfao": false
-  },
-  {
-   "arquivo": "src/services/encryption.ts",
-   "camada": "services",
-   "exports": [
-    "decryptData",
-    "encryptData",
-    "protectPII",
-    "revealPII"
-   ],
-   "export_default": null,
-   "linhas": 100,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [
-    "VITE_APP_ENCRYPTION_KEY"
-   ],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/services/favorites/publicFavoriteListService.ts",

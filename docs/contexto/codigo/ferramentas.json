@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3063)",
+   "TypeScript (3061)",
    "Markdown (982)",
    "SQL (721)",
    "JSON (297)",
-   "JavaScript (164)",
+   "JavaScript (165)",
    "Python (73)",
    "YAML (25)",
    "CSS (7)"
@@ -1318,16 +1318,10 @@
    "DEV",
    "MODE",
    "PROD",
-   "VITE_APP_ENCRYPTION_KEY",
    "VITE_ENABLE_DEMO_PAGES",
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -1407,16 +1401,10 @@
    "DEV",
    "MODE",
    "PROD",
-   "VITE_APP_ENCRYPTION_KEY",
    "VITE_ENABLE_DEMO_PAGES",
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
-   "VITE_SICOOB_TEST_EMAIL_CENTRAL",
-   "VITE_SICOOB_TEST_EMAIL_GESTOR",
-   "VITE_SICOOB_TEST_EMAIL_PA",
-   "VITE_SICOOB_TEST_EMAIL_SINGULAR",
-   "VITE_SICOOB_TEST_USER_PASSWORD",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -2231,22 +2219,6 @@
    },
    {
     "papel": "service_role",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_central",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_gestor",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_pa",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "sicoob_singular",
     "ocorrencias": 1
    },
    {

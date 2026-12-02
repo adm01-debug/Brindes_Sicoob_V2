@@ -637,7 +637,7 @@
   {
    "arquivo": "scripts/enterprise-dossier-builder.mjs",
    "descricao": "* enterprise-dossier-builder.mjs — dossiê de auditoria com evidências conferidas.",
-   "linhas": 381,
+   "linhas": 375,
    "env": [
     "AUDIT_ENV",
     "QA_CHROMIUM_PATH",
