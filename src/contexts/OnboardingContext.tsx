@@ -1,11 +1,11 @@
-import React, { createContext, useContext } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { useOnboarding as useOnboardingHook } from "@/hooks/useOnboarding";
 
 type OnboardingContextType = ReturnType<typeof useOnboardingHook>;
 
 const OnboardingContext = createContext<OnboardingContextType | null>(null);
 
-export function OnboardingProvider({ children }: { children: React.ReactNode }) {
+export function OnboardingProvider({ children }: { children: ReactNode }) {
   const onboarding = useOnboardingHook();
   return (
     <OnboardingContext.Provider value={onboarding}>

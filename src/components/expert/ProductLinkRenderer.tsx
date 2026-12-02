@@ -3,7 +3,7 @@
  * Converts product link syntax to markdown links before ReactMarkdown processes them,
  * then uses a custom <a> component to render them as styled product cards with images.
  */
-import React, { useState } from "react";
+import { useState, type AnchorHTMLAttributes, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { Package, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -52,7 +52,7 @@ function parseProductLink(href: string | undefined): ProductLinkData | null {
   return productId ? { productId, imageUrl: null } : null;
 }
 
-function productName(children: React.ReactNode): string {
+function productName(children: ReactNode): string {
   return (typeof children === "string" ? children : String(children || "")).replace(/^🔗\s*/, "");
 }
 
@@ -79,7 +79,7 @@ function ProductLinkButton({ data, name, imageFailed, onImageError, onNavigate }
  * Custom <a> component for ReactMarkdown that renders product links
  * as styled cards with images and navigation, while passing through regular links.
  */
-export function ProductAwareLink({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { children?: React.ReactNode }) {
+export function ProductAwareLink({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement> & { children?: ReactNode }) {
   const navigate = useNavigate();
   const [imgError, setImgError] = useState(false);
 

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
@@ -253,7 +253,7 @@ interface MetricCardProps {
   title: string;
   value: string | number;
   description: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }
 
 function MetricCard({ title, value, description, icon }: MetricCardProps) {

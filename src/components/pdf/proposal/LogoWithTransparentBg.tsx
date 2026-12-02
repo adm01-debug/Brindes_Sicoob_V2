@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 // ── Module-level cache so the image is processed once and reused instantly ──
 const logoCache = new Map<string, string>();
@@ -54,7 +54,7 @@ export function processLogoTransparent(src: string): Promise<string> {
 
 interface Props {
   src: string;
-  style?: React.CSSProperties;
+  style?: CSSProperties;
   alt?: string;
 }
 

@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useState } from 'react';
+import { forwardRef, useCallback, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { NavLink, type Location, useLocation } from 'react-router-dom';
@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import type { AppRole } from '@/types/users';
 
 export interface NavItem {
-  icon: React.ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string }>;
   label: string;
   href: string;
   tourId?: string;
@@ -31,7 +31,7 @@ export interface NavItem {
 export interface NavGroup {
   id: string;
   label: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: ComponentType<{ className?: string }>;
   items: NavItem[];
   defaultOpen?: boolean;
   adminOnly?: boolean;
@@ -124,7 +124,7 @@ function navItemTestId(href: string): string {
   return `sidebar-link-${slug}`;
 }
 
-function CollapsedTooltip({ item, children }: { item: NavItem; children: React.ReactNode }) {
+function CollapsedTooltip({ item, children }: { item: NavItem; children: ReactNode }) {
   return (
     <Tooltip delayDuration={0}>
       <TooltipTrigger asChild>

@@ -8,7 +8,7 @@ import { SellerCartProvider } from '@/contexts/SellerCartContext';
 import { CollectionsProvider } from '@/contexts/CollectionsContext';
 import { ProductsProvider } from '@/contexts/ProductsContext';
 import { AuthProvider } from '@/contexts/AuthContext';
-import React from 'react';
+import type React from 'react';
 import type { Product } from '@/hooks/useProducts';
 
 const PRODUCT_GRID_LOADING_ID = 'product-grid-loading';

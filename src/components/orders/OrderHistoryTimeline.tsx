@@ -1,4 +1,3 @@
-import React from 'react';
 import { useSicoobOrderHistory } from '@/hooks/useSicoobOrderHistory';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { History, Clock } from 'lucide-react';
