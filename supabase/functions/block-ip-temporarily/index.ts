@@ -1,14 +1,33 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
-// Module-scope CORS headers — atribuído per-request no handler.
-let corsHeaders: Record<string, string> = {};
 
-function jsonRes(body: unknown, status = 200) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
+/**
+ * Fabrica do auxiliar de resposta, ligada aos cabecalhos DAQUELA requisicao.
+ *
+ * Antes, `corsHeaders` era um `let` de escopo de MODULO reatribuido a cada
+ * requisicao, e o auxiliar lia essa variavel compartilhada. Em Deno o laco de
+ * eventos e unico: entre a atribuicao e a resposta existe `await`, e nesse
+ * intervalo outra requisicao sobrescreve a variavel — a resposta de A sai com o
+ * `Access-Control-Allow-Origin` de B. Medido em 02/12/2026 em 12 funcoes, com
+ * janelas de 5 a 39 `await`.
+ *
+ * Nao e roubo de dado entre origens: `getCorsHeaders` so devolve origem da
+ * allowlist, e origem desconhecida recebe o fallback. O efeito e falha
+ * INTERMITENTE de CORS — o navegador bloqueia a resposta porque o cabecalho nao
+ * corresponde a quem pediu. Da chamado de "as vezes nao carrega" que ninguem
+ * reproduz.
+ *
+ * A fabrica mantem todos os pontos de chamada intactos: o `const` dentro do
+ * handler tem o mesmo nome do auxiliar de antes.
+ */
+function criarJsonRes(corsHeaders: Record<string, string>) {
+  return (body: unknown, status = 200) => {
+    return new Response(JSON.stringify(body), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  };
 }
 
 // Aceita IPv4, IPv6 e CIDR (validação leve, banco rejeita malformado via type inet)
@@ -19,7 +38,9 @@ Deno.serve(async (req) => {
     return new Response(null, { headers: getCorsHeaders(req) });
   }
 
-  corsHeaders = getCorsHeaders(req);
+  const corsHeaders = getCorsHeaders(req);
+
+  const jsonRes = criarJsonRes(corsHeaders);
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;

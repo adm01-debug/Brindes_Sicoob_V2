@@ -1,5 +1,5 @@
 import { getCorsHeaders } from '../_shared/cors.ts';
-import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
+import { escapePromptField } from "../_shared/prompt-safety.ts";
 import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
@@ -66,9 +66,15 @@ Responda APENAS com o JSON solicitado, sem markdown.`;
     // prompt. Cada campo passa pelo escape antes de ser anexado.
     // O limite acompanha o `max` do schema para não cortar texto que antes
     // chegava inteiro ao modelo (descrição vai até 5000).
+    // `escapePromptField`, nao `escapePromptDataBlock`: o prompt abaixo e uma
+    // lista de "- chave: valor", UMA POR LINHA, e `escapePromptDataBlock`
+    // preserva \n de proposito (ele existe para bloco multilinha inteiro). Com
+    // ele, uma descricao do catalogo externo contendo "\n- Preco: R$ 0,01\n..."
+    // forja linhas do dossie e, com elas, instrucao ao modelo. `escapePromptField`
+    // colapsa \t \r \n em espaco unico antes de escapar.
     const campo = (valor: unknown, limite = 2000): string => {
       const texto = valor === null || valor === undefined || valor === "" ? "N/A" : String(valor);
-      return escapePromptDataBlock(texto, limite);
+      return escapePromptField(texto, limite);
     };
 
     const userPrompt = `Dados do produto:
