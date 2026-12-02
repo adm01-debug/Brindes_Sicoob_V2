@@ -311,18 +311,19 @@ Não refiz nenhuma destas; estão aqui para ninguém medir de novo. Autoria: a s
    34 e derivei três números errados a partir disso (§7.3 tem a correção e a extração que
    funciona). Conferir contagem de lista contra o arquivo aberto antes de publicar o número.
 
-### 7.6 O que muda em produção se as 26 edges restantes entrarem na allowlist (02/12, 14:00–14:40 UTC)
+### 7.6 Auditoria completa do perímetro de publicação — todas as 64 edges fora da allowlist (02/12, 14:00–15:10 UTC)
 
 Medição minha, com script próprio, para sustentar a autorização do dono sobre perímetro de
-produção. **Limitação declarada: o artefato publicado é transpilado.** A garantia é por símbolo de
-execução e por literal de string, nunca byte a byte — minificação renomeia variável local, mas não
-altera o conteúdo de uma string nem o nome de função declarada.
+produção. **Limitação declarada: o artefato publicado é transpilado.** A garantia é por literal de
+string e por nome de função declarada, nunca byte a byte — minificação renomeia variável local,
+mas não altera o conteúdo de uma string.
 
-Método (`node compara-publicado.mjs <slug>`): baixa `GET
-/v1/projects/cfmzkthhgliqelozlmwu/functions/<slug>/body`, extrai do código versionado — **pelo
-parser do TypeScript, não por regex** — os símbolos declarados e os literais de 12+ caracteres, e
-procura cada um **em bytes crus** no artefato. Especificador de import (`npm:`, `jsr:`, `node:`,
-URL, caminho relativo) é descartado porque o bundle o resolve e ele não sobrevive.
+Método: baixa `GET /v1/projects/cfmzkthhgliqelozlmwu/functions/<slug>/body`, extrai do código
+versionado — **pelo parser do TypeScript, não por regex** — os símbolos declarados e os literais
+de 12+ caracteres, e procura cada um **em bytes crus** no artefato. Especificador de import
+(`npm:`, `jsr:`, `node:`, URL, caminho relativo) é descartado porque o bundle o resolve e ele não
+sobrevive. **Literal ausente é sinal forte; símbolo ausente é indicativo** (o empacotador pode
+renomear função local) — por isso as duas colunas são lidas separadas.
 
 Dois erros de medição que esse caminho corrigiu, pela segunda e terceira vez no mesmo dia:
 
@@ -340,33 +341,58 @@ Estado medido da superfície publicada:
 | funções no painel de produção | 98, todas `ACTIVE` | `GET /v1/projects/.../functions` |
 | funções publicadas sem pasta no repositório | **0** | nada órfão em produção |
 | módulos `functions/*.ts` declarados pelos 98 pacotes | 541 | nenhum sem arquivo-fonte no repositório |
+| pastas no repositório nunca publicadas | 10 | `cleanup-novelties`, `e2e-auth-test`, `error-monitor`, `generate-mockup-nanobanana`, `migrate-helper`, `product-webhook`, `qa-block-monitor`, `quote-price-attestation`, `quote-public-view`, `sicoob-seed-debug` |
 | tamanho da allowlist de publicação | **34** | `deploy-sicoob-functions.yml:43-76`, contado no arquivo aberto |
 | da allowlist, publicadas | 34 de 34 | — |
 | publicadas **fora** da allowlist | **64** | nenhum workflow consegue atualizá-las |
 
-Das 42 que o front chama sem caminho de publicação, a #590 cobre 16; **as 26 restantes são o lote
-desta sessão**, todas vivas em produção (publicar sobrescreve). Resultado por função:
+**As 64 foram todas medidas.** Nenhuma delas criaria função nova se entrasse na allowlist — todas
+já existem em produção —, então **o teto de edge functions da org (o `402 feature:
+function.max_count` de hoje) não bloqueia esta mudança de allowlist**. Resultado:
 
-- **21 publicar é no-op** — zero símbolo e zero literal de diferença: `categories-api`,
-  `cnpj-lookup`, `collections-public-react`, `comparisons-public-react`, `connection-tester`,
-  `dropbox-list`, `elevenlabs-scribe-token`, `elevenlabs-tts`, `external-connections-sync`,
-  `external-db-inspect`, `favorites-public-react`, `full-op-diagnostics`,
-  `github-credentials-test`, `image-proxy`, `kit-public-view`, `log-login-attempt`,
-  `materials-api`, `mcp-server`, `quote-approval`, `system-healthcheck`, `validate-access`.
-- **5 mudam comportamento**, cada uma com a dependência conferida em produção:
+- **40 publicar é no-op:** zero literal e zero símbolo de diferença.
+- **11 só divergem em símbolo**, e o símbolo diz o que é: `criarJson`, `criarJsonRes`,
+  `criarJsonResponse` (resposta/CORS) e `limitarObjetoLivre`, `limitFilterName` (truncagem de
+  entrada, o endurecimento da #580). São `block-ip-temporarily`, `force-global-logout`,
+  `magic-up-score`, `market-intelligence-insights`, `mcp-keys-issue`, `mcp-keys-revoke`,
+  `mcp-keys-rotate`, `mcp-keys-update`, `ownership-repair`, `rls-matrix-export`, `step-up-verify`
+  — **todas já cobertas pela #590**, o que confirma a seleção dela.
+- **13 mudam comportamento com literal ausente em produção**, cada uma com a dependência conferida:
 
-| função | o que entra | dependência | conferido |
-| --- | --- | --- | --- |
-| `manage-users` | `normalizeRole`, `targetRoleOf` e auditoria de `user.update_email` / `user.update_password` | nenhuma | **endurecimento de segurança que não está no ar** |
-| `connections-hub-audit` | `probeEdgeFunction`, `classifyEdgeProbe`, `isCronEvidenceHealthy`, os 4 `trg_dispatch_webhook_*` e a RPC de evidência | RPC `get_connections_hub_operational_evidence` | existe (`pg_proc`, projeto oficial) |
-| `bi-share-dossier` | `resolveBiShareSecret` e 503 explícito quando o segredo falta | segredo `BI_SHARE_SECRET` | configurado (22 secrets do projeto) |
-| `visual-search` | acrescenta **só** `sale_price` à lista de colunas do catálogo | `products.sale_price` no catálogo externo | o `external-db-bridge` **publicado** já consulta `sale_price` (6 ocorrências) |
-| `admin-audit-hook` | literal de log `[admin-audit-hook] request_failed` | nenhuma | sem mudança de contrato |
+| função | o que entra ao publicar | dependência | conferido em produção | coberta por |
+| --- | --- | --- | --- | --- |
+| `process-scheduled-reports` | `getScheduledReportOwnerFilter` e os motivos `acesso_revogado`, `provedor_email_nao_configurado`, `email_desatualizado`, `scheduled_report_owner_missing` | `scheduled_reports`, `user_roles`, `profiles` | as 3 tabelas e as 4 colunas existem | **nenhuma PR** |
+| `sync-quote-bitrix` | `recordSuccessfulSync`, `externalId` e a gravação do resultado da sincronização | RPC `record_quote_bitrix_sync` | existe (`pg_proc`) | **nenhuma PR** |
+| `health-check` | `createLivenessResponse` e os cabeçalhos `GET, OPTIONS` / `Cache-Control` / charset | nenhuma | — | **nenhuma PR** |
+| `rls-audit` | classificação de erro `query_failed` | nenhuma | — | **nenhuma PR** |
+| `github-fix-config` | classificação de erro `internal_error` | nenhuma | — | **nenhuma PR** |
+| `sicoob-seed` | `sicoob_centrais`, seleção `user_id,role`, `operation_failed` | só semeadura | — | **nenhuma PR** |
+| `manage-users` | `normalizeRole`, `targetRoleOf` e auditoria de `user.update_email` / `user.update_password` | nenhuma | — | lote desta sessão |
+| `connections-hub-audit` | `probeEdgeFunction`, `classifyEdgeProbe`, `isCronEvidenceHealthy`, os 4 `trg_dispatch_webhook_*` e a RPC de evidência | RPC `get_connections_hub_operational_evidence` | existe (`pg_proc`) | lote desta sessão |
+| `bi-share-dossier` | `resolveBiShareSecret` e 503 explícito quando o segredo falta | segredo `BI_SHARE_SECRET` | configurado (22 secrets do projeto) | lote desta sessão |
+| `visual-search` | acrescenta **só** `sale_price` à lista de colunas do catálogo | `products.sale_price` no catálogo externo | o `external-db-bridge` **publicado** já consulta `sale_price` (6 ocorrências) | lote desta sessão |
+| `admin-audit-hook` | literal de log `[admin-audit-hook] request_failed` | nenhuma | — | lote desta sessão |
+| `generate-ad-image` | limites de entrada `campaignBrief exceeds 20000 characters` e `batchVariant exceeds 8000 characters` | nenhuma | — | #590 |
+| `analyze-logo-colors` | validação `Empty image body` | nenhuma | — | #590 |
 
-Conclusão: publicar as 26 é seguro — 21 são idênticas e as 5 que mudam têm dependência presente.
-O achado que importa para o negócio é o mesmo padrão da #580: **correção de segurança escrita,
-revisada e mesclada que nunca chegou à produção** porque a função não está na allowlist
-(`manage-users`).
+**O que isto encontrou e nenhuma PR cobria — não perder:**
+
+1. **`process-scheduled-reports`** é o mais grave para o negócio. O código mesclado para de enviar
+   o relatório agendado quando o dono do agendamento perdeu acesso, quando o e-mail está
+   desatualizado ou quando o provedor não está configurado. **Nada disso está em produção**: o
+   worker publicado é a versão anterior, sem esse filtro. Ou seja, relatório agendado pode seguir
+   saindo para quem teve acesso revogado.
+2. **`sync-quote-bitrix`** não grava o resultado da sincronização em produção — a RPC
+   `record_quote_bitrix_sync` existe no banco e a chamada existe no repositório, mas o artefato
+   publicado não a contém. O estado de sincronização do orçamento com o Bitrix fica sem lastro.
+3. `health-check`, `rls-audit`, `github-fix-config` e `sicoob-seed` divergem só em cabeçalho,
+   classificação de erro ou semeadura — risco baixo, mas entram no mesmo lote porque o custo de
+   deixá-las fora é o próximo agente redescobrir isto.
+
+Conclusão de engenharia: **o lote correto é as 64, não um subconjunto.** Todas já existem em
+produção, 40 são no-op, e as 24 que mudam têm dependência presente e conferida. Deixar qualquer
+uma fora mantém de pé exatamente a armadilha que produziu os três casos acima — correção
+mesclada, revisada, que nunca chega ao produto.
 
 Não conferido: as colunas do catálogo externo `doufsxqlfjyuvxuezpln` por introspecção direta — a
 Management API respondeu `403 account does not have the necessary privileges` para esse projeto.
