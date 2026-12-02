@@ -11,6 +11,50 @@ Atualizado em: 2026-10-30
 Cada seção abaixo descreve um workflow que falha por motivo externo ao código do repositório.
 O erro exato foi extraído do run mais recente disponível em main.
 
+> **Rechecagem de 2026-12-02 — as fichas não são confiáveis, e a defasagem corre nos dois
+> sentidos.** Há ficha dizendo pendente o que já está pronto e ficha dizendo pronto o que não
+> está. Uma varredura adversarial dos **173 itens P0/P1** deste dia (um cético atacando cada
+> veredito) devolveu 96 `PARCIAL`, 51 `BLOQUEADO_EXTERNO`, 11 `ABERTO`, 15 `PRONTO` — e
+> **derrubou 22 vereditos de "PRONTO"**. Ao mesmo tempo, as medições abaixo mostram P0 sem item
+> aberto e a maioria das fichas ORFA já ligada. As duas coisas são verdade: o campo
+> `Status auditoria` não serve para decidir trabalho, em nenhuma das duas direções.
+>
+> | medida de 02/12/2026 | resultado |
+> |---|---|
+> | fichas **P0** (20) | **nenhuma aberta**: 10 já constavam resolvidas, 8 dependem de terceiros (antivírus, políticas Sicoob, homologação) e as 2 marcadas `PARCIAL` estão feitas — FE-001 (a `QuoteDetailPage` órfã não existe mais na `main`) e SIC-021 (o comportamento que faltava exercitar roda no CI por `scripts/qa/simular-autoridade-verbas-sicoob.py`, passo obrigatório em `ci.yml:121` e `sicoob-ci.yml:51`) |
+> | fichas **ORFA** que citam um caminho concreto (12) | **7 já ligadas** com rota registrada e entrada de menu. Das 5 restantes, 3 são a mesma falsa lacuna: `/dashboard` está registrado em `src/App.tsx:120` e no menu em `SidebarReorganized.tsx:84` (ADM-57, DOC-21, FE-143). As outras 2 (`/admin/qa/runs/:id` em ADM-04 e `/gestor/aprovacoes/historico` em FE-097) são páginas **propostas**, não código órfão |
+> | amostra de ORFA P2 conferida uma a uma | ADM-03 (`/admin/newsletter` e `/admin/campanhas` registrados em `src/routes/config/admin.ts:54,58`, no menu e atrás da flag `feature_marketing_newsletter`), ADM-06 (`AdminPromoverUsuarioPage` registrada em `admin.ts:91`, com link em `AdminUsuariosPage.tsx:369`), DOC-51 (`/instalar` registrado em `src/routes/config/tools.ts:17`, página `PWAInstallPage.tsx`, na matriz RBAC): **todas ligadas** |
+> | DDL pendente | **nenhum**. As 80 entradas da allowlist de `scripts/db/apply-sicoob-migrations.mjs` estão todas no ledger de produção (`supabase_migrations.schema_migrations`, 191 linhas): `comm -23` devolve vazio |
+> | `cron.job` em produção | **22 jobs, todos ativos, todos com último `status = succeeded`** |
+> | ledger de recuperação (`docs/RECUPERACAO/`) | vencido também: 8 das 11 "capacidades perdidas" foram entregues depois de 19/11. Veredito novo no `README.md` daquele diretório |
+>
+> **Consequência prática para quem for executar:** não trate a ficha como verdade, nem para
+> abrir trabalho nem para fechá-lo. Meça contra a `main` e contra o banco **antes** de escrever
+> código. Trabalhar a lista de cima a baixo sem medir produz retrabalho em cima do que já está
+> pronto; confiar num `PRONTO` escrito sem medir deixa buraco aberto — foi assim que o EDG-16
+> (entrega de webhook saindo sem assinatura) ficou de pé.
+>
+> Exemplo dos dois erros no mesmo dia: a varredura marcou **ADM-19 como ABERTO** alegando que as
+> flags não tinham leitor, mas mediu estado anterior à #548 — hoje `src/lib/system-features.ts`
+> tem exatamente 2 flags e as duas têm leitor real. E marcou **EDG-16** corretamente como aberto
+> num ponto que ninguém havia conferido.
+
+> **Rechecagem de 2026-12-01 — prevalece sobre tudo abaixo.** Medido no GitHub e no Supabase
+> oficial na mesma data:
+>
+> | item | estado em 01/12/2026 |
+> |---|---|
+> | `npm audit — CVE Scan` | **verde**. Estava vermelho por `minimatch (high)` (GHSA-cf2h-pxjq-68xw): o override do repositório fixava `^11.0.5`, dentro da faixa vulnerável. Corrigido na #568 (`minimatch ^11.0.10` + override novo `ws ^8.23.1`, GHSA-37g9-w4hg-h9qr). |
+> | `Segurança, contratos e build` | **verde**. Falhava pela mesma causa de dependência (é o passo `check:npm-audit` dentro do job), não por contrato nem por build. |
+> | `compliance-audit` | **vermelho**, causa única e conhecida: `get_industry_top_products(text[],integer,integer)` com EXECUTE para `anon` e `PUBLIC` — resíduo do `DROP`+`CREATE` de `20261130120000`. Fica verde quando a PR dessa ACL mergear **e** a migration for aplicada. |
+> | `Supabase Preview` | **vermelho e não é regressão nova**: `ERROR: column "entity_type" does not exist (42703)` no índice `idx_saved_filters_entity_type`. Há **71 tabelas criadas em mais de uma migration** com definições diferentes (ledger: 187 versões × 590 arquivos), então replay do histórico é estruturalmente impossível. Detalhe e decisão em `docs/pendencias/DB-01` e `PLC-24`. |
+> | `CodeQL` / `Analyze (javascript-typescript)` | os três passos do `codeql-action` precisam do **mesmo SHA**; subir um só dá `JOB_STATUS_CONFIGURATION_ERROR`. Tratado subindo init+autobuild+analyze juntos para 4.39.5. |
+> | `pg_cron` | **21 jobs, 48 h de histórico, zero falhas** (`cron.job_run_details`). Nenhum worker quebrado. |
+> | RLS | **243 tabelas em `public`, 0 sem RLS, 0 com RLS e sem policy**, 0 views sem `security_invoker`, 0 extensões em `public`. |
+> | SECURITY DEFINER | 4 funções de notificação sem `search_path` fixo (`get_unread_count`, `is_dnd_active(uuid)`, `mark_all_notifications_read`, `mark_notification_read`) — único passivo de hardening além da ACL acima. |
+> | E2E autenticado | continua sem rodar: o check obrigatório `e2e` executa só specs públicos (`e2e.yml:34-36`); o job autenticado é `workflow_dispatch` e depende de secrets/variável que o dono precisa configurar (`e2e.yml:82-112`). |
+> | Ledger de migrations | aplicado até `20261201126000` em 01/12/2026 (run 46746356567 de `apply-sicoob-migrations.yml`). |
+
 > **Rechecagem atual (2026-10-30):** as seções antigas deste arquivo registram o
 > histórico de 22/10. Abaixo está o inventário mais recente confirmado no GitHub
 > MCP; ele prevalece quando houver conflito com o histórico.
