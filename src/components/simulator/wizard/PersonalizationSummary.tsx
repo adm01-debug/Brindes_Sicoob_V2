@@ -45,8 +45,15 @@ interface PersonalizationSummaryProps {
   showAddButton?: boolean;
 }
 
-function SummaryFooter({ totals, onGenerateQuote, hasPersonalizations }: { totals: UseSimulatorWizardReturn['totals']; onGenerateQuote?: () => void; hasPersonalizations: boolean }) {
-  return <div className="shrink-0 pt-3 mt-3 border-t border-border/50 space-y-3"><div className="flex items-baseline justify-between gap-2"><div><span className="font-bold text-base">Total</span><p className="text-[11px] text-muted-foreground">≈{formatCurrency(totals.grandTotalPerUnit)}/un.</p></div><span className="font-bold text-xl text-primary whitespace-nowrap">{formatCurrency(totals.grandTotal)}</span></div>{onGenerateQuote && hasPersonalizations ? <Button size="lg" className="w-full gap-2 h-12 text-sm font-bold bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all" onClick={onGenerateQuote}><FileText className="h-5 w-5" />Gerar Orçamento</Button> : null}</div>;
+/**
+ * `desatualizado` existe porque este "Gerar Orçamento" fica visível AO MESMO
+ * TEMPO que o do resumo confirmado: com produto escolhido, step != 'product' e
+ * personalizações > 0, a barra lateral e o resumo estão os dois montados. Travar
+ * só o do resumo deixava o bug alcançável em um clique ao lado, levando o total
+ * da tiragem antiga para /orcamentos/novo.
+ */
+function SummaryFooter({ totals, onGenerateQuote, hasPersonalizations, desatualizado }: { totals: UseSimulatorWizardReturn['totals']; onGenerateQuote?: () => void; hasPersonalizations: boolean; desatualizado: boolean }) {
+  return <div className="shrink-0 pt-3 mt-3 border-t border-border/50 space-y-3"><div className="flex items-baseline justify-between gap-2"><div><span className="font-bold text-base">Total</span><p className="text-[11px] text-muted-foreground">≈{formatCurrency(totals.grandTotalPerUnit)}/un.</p></div><span className="font-bold text-xl text-primary whitespace-nowrap">{formatCurrency(totals.grandTotal)}</span></div>{onGenerateQuote && hasPersonalizations ? <Button size="lg" className="w-full gap-2 h-12 text-sm font-bold bg-gradient-to-r from-primary to-primary/80 shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30 transition-all" onClick={onGenerateQuote} disabled={desatualizado} data-testid="gerar-orcamento-lateral"><FileText className="h-5 w-5" />Gerar Orçamento</Button> : null}</div>;
 }
 
 /** Extrai nome curto do grupo de técnica (antes do " | ") */
@@ -255,7 +262,7 @@ export function PersonalizationSummary({
         </ScrollArea>
       </div>
 
-      <SummaryFooter totals={totals} onGenerateQuote={onGenerateQuote} hasPersonalizations={personalizations.length > 0} />
+      <SummaryFooter totals={totals} onGenerateQuote={onGenerateQuote} hasPersonalizations={personalizations.length > 0} desatualizado={wizard.precoDesatualizado} />
     </div>
   );
 }
