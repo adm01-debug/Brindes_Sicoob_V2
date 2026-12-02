@@ -6,6 +6,7 @@ import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 
 // ========================================
 // PG_TRGM RE-RANK via RPC search_products_semantic
@@ -293,7 +294,9 @@ Responda APENAS com JSON válido no formato especificado.`;
       requestBody: {
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: `Analise esta busca: "${query}"` }
+          // `query` vem do corpo da requisição (texto digitado pelo usuário na busca global):
+          // escapar antes de entrar no prompt para não virar instrução ao modelo.
+          { role: "user", content: `Analise esta busca: "${escapePromptDataBlock(query, 2000)}"` }
         ],
         tools: [
           {
