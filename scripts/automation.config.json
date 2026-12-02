@@ -134,17 +134,6 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
-      "id": "helper-chain",
-      "kind": "helper",
-      "files": [
-        "scripts/lib/helper-chain.mjs"
-      ],
-      "callers": [
-        "scripts/automation.mjs"
-      ],
-      "triggers": []
-    },
-    {
       "id": "helper-pid-lock",
       "kind": "helper",
       "files": ["scripts/lib/pid-lock.mjs"],
