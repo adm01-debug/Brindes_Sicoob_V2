@@ -138,9 +138,10 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   vendedor, verba de PA, kit/recompra, preço do catálogo, aprovação, upload ou cleanup de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 106 funções, `supabase/migrations/` com
-  590 arquivos), Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no
-  `.gitignore`), Node 24.
+- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 110 funções, das quais 32 sobem por
+  `deploy-sicoob-functions.yml`, `supabase/migrations/` com 652 arquivos, 79 na allowlist de aplicação),
+  Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no `.gitignore`),
+  Node 24. Contagens medidas por `npm run release:manifesto` → `docs/execucao/manifesto-ambientes.json`.
 - `npx vitest run <caminho>`; `node scripts/tscheck-files.mjs <arquivos>` (ou `npm run typecheck`);
   `npx eslint <arquivos>`; `npm run test:scenarios`; `npm run test:e2e:smoke`; `npm run build`;
   `npm run check:agents-md` (integridade deste arquivo e de `docs/agentes/`).

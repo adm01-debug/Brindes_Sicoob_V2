@@ -1,0 +1,128 @@
+{
+  "versao_do_manifesto": 1,
+  "medido_em": "2026-12-02T00:35:05.091Z",
+  "artefato_servido": {
+    "sha": "92b6b59f42f59173d10d4348fe703b5488e198c6",
+    "sha_curto": "92b6b59f4",
+    "ref": "claude/feat-manifesto-release-sha-261202-0035",
+    "origem_do_sha": "git-local",
+    "onde_conferir": [
+      "https://brindes-sicoob-v2.vercel.app/version.json",
+      "GET / e ler <meta name=\"build-sha\">"
+    ],
+    "fonte": "scripts/release/build-version.mjs (gravado no bundle por vite.config.ts)"
+  },
+  "publicador": {
+    "nome": "Vercel",
+    "projeto": "brindes-sicoob-v2",
+    "time": "juca1",
+    "dominio": "brindes-sicoob-v2.vercel.app",
+    "decidido_em": "2026-11-08",
+    "fonte": "docs/DEPLOYMENT.md",
+    "observacao": "Publica a main sem esperar o CI: merge em main e deploy em producao sao o mesmo evento."
+  },
+  "banco": {
+    "canonico": {
+      "id": "cfmzkthhgliqelozlmwu",
+      "fonte": "supabase/config.toml:1"
+    },
+    "proibido_como_alvo_de_e2e": [
+      {
+        "id": "cfmzkthhgliqelozlmwu",
+        "papel": "oficial (produção)"
+      },
+      {
+        "id": "doufsxqlfjyuvxuezpln",
+        "papel": "catálogo externo"
+      },
+      {
+        "id": "pgxfvjmuubtbowutlide",
+        "papel": "CRM"
+      },
+      {
+        "id": "nmojwpihnslkssljowjh",
+        "papel": "legado"
+      },
+      {
+        "id": "bojgeppypmtormfjsyun",
+        "papel": "legado"
+      },
+      {
+        "id": "hgbzltfwozdkcudofypy",
+        "papel": "legado"
+      }
+    ],
+    "somente_leitura_por_codigo": [
+      {
+        "id": "doufsxqlfjyuvxuezpln",
+        "papel": "catalogo externo",
+        "fonte": "docs/agentes/banco.md"
+      },
+      {
+        "id": "pgxfvjmuubtbowutlide",
+        "papel": "CRM",
+        "fonte": "docs/agentes/banco.md"
+      }
+    ],
+    "fonte_da_lista_de_proibidos": "scripts/e2e-target.mjs"
+  },
+  "edges": {
+    "total": 32,
+    "funcoes": [
+      "auth-integrity-check",
+      "bi-copilot",
+      "collections-watcher",
+      "comparison-ai-advisor",
+      "comparison-price-watcher",
+      "connections-auto-test",
+      "connections-health-check",
+      "crm-db-bridge",
+      "detect-new-device",
+      "dispatch-notification-queue",
+      "expert-chat",
+      "external-db-bridge",
+      "favorites-watcher",
+      "get-app-logs",
+      "get-visitor-info",
+      "kit-ai-builder",
+      "kit-identity-suggest",
+      "process-batch-export",
+      "quote-sync",
+      "secure-upload",
+      "send-notification",
+      "send-scheduled-reports",
+      "send-transactional-email",
+      "sicoob-approval-notifications",
+      "sicoob-approval-reconciliation",
+      "sicoob-artwork-register",
+      "sicoob-document-ingest",
+      "sicoob-kit-quote",
+      "sicoob-reorder",
+      "trends-insights",
+      "webhook-dispatcher",
+      "webhook-inbound"
+    ],
+    "fonte": "scripts/ci/verify-supabase-functions-published.mjs",
+    "no_repo": 110,
+    "observacao": "As que nao estao na allowlist nao sobem por deploy-sicoob-functions.yml."
+  },
+  "migrations": {
+    "arquivos_no_repo": 652,
+    "primeiro": "000_notification_functions_replay_guard.sql",
+    "ultimo": "20261201220000_agenda_watchers_de_preco.sql",
+    "na_allowlist_de_aplicacao": 79,
+    "fonte_allowlist": "scripts/db/apply-sicoob-migrations.mjs",
+    "observacao": "O ledger ao vivo (supabase_migrations.schema_migrations) e a verdade; este bloco e so o lado versionado."
+  },
+  "estado_medido": {
+    "disponivel": true,
+    "medido_em": "2026-11-30T10:44:43Z",
+    "projeto": "cfmzkthhgliqelozlmwu",
+    "fonte": "inventario/estado/banco.json"
+  },
+  "regra_de_invalidacao": {
+    "enunciado": "Evidencia colhida contra um SHA diferente de artefato_servido.sha nao vale para este manifesto.",
+    "como_conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir (sai 1 quando o SHA do checkout nao bate com o do manifesto)",
+    "por_que": "O Vercel publica a main sem esperar o CI, entao o artefato no ar pode ser mais novo que a evidencia colhida."
+  }
+}
