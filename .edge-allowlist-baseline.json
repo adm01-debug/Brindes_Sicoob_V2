@@ -1,5 +1,5 @@
 {
-  "medidoEm": "2026-12-02T01:01:35.316Z",
+  "medidoEm": "2026-12-02T02:18:26.406Z",
   "comoRegerar": "node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar",
   "porQue": "deploy-sicoob-functions.yml publica somente requiredFunctions; função fora dela nunca recebe correção em produção.",
   "semCaminhoDePublicacao": [
@@ -32,7 +32,6 @@
     "mcp-keys-issue",
     "mcp-keys-revoke",
     "mcp-keys-update",
-    "ownership-audit",
     "ownership-repair",
     "quote-approval",
     "secrets-manager",
