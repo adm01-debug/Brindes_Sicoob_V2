@@ -2,6 +2,10 @@
 
 Índice e regra em [`README.md`](README.md).
 
+> **Reauditoria de 02/12/2026:** a tabela abaixo é a medição de 19/11 e está vencida. Oito das
+> onze capacidades foram entregues depois (duas por outro desenho, uma é de outro repositório).
+> O estado atual, com evidência, está em [`README.md`](README.md#reauditoria-de-02122026--o-backlog-deste-ledger-está-fechado).
+
 ## As 11 capacidades perdidas
 
 | capacidade | existe na main | ainda faz sentido | esforço |

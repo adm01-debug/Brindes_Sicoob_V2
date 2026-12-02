@@ -53,10 +53,10 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 11 | `cleanup-novelties` | Endpoint inerte (410) | nenhum | — | ORFA | Publicado ocupando vaga (EDG-08). |
 | 12 | `cnpj-lookup` | Consulta CNPJ na CNPJá | src/utils/cnpj-lookup.ts:27 | CNPJA_API_KEY | BLOQUEADA_EXTERNA | EDG-36. |
 | 13 | `collections-public-react` | Reações em coleção pública | src/pages/PublicCollectionPage.tsx:280 | — | OK | CORS `*` inline. |
-| 14 | `collections-watcher` | Alerta queda de preço (coleções) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
+| 14 | `collections-watcher` | Alerta queda de preço (coleções) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
 | 15 | `commemorative-dates` | Datas comemorativas do catálogo | src/hooks/useCommemorativeDates.ts:62 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Sem env devolve vazio silencioso (EDG-06). |
 | 16 | `comparison-ai-advisor` | Conselheiro IA de comparação | src/components/compare/AIComparisonAdvisor.tsx:57 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
-| 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
+| 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
 | 18 | `comparisons-public-react` | Reações em comparação pública | src/pages/PublicComparisonPage.tsx:244 | — | OK | CORS `*` inline. |
 | 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" é fingido (EDG-48). |
 | 20 | `connections-auto-test` | Auto-teste periódico de conectores | cron `connections-auto-test` (migr. 20260923140000:122) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | Cron confirmado ativo em 28/09. |
@@ -75,7 +75,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 33 | `external-db-bridge` | Ponte leitura catálogo externo | ~70 chamadas em src (ex.: src/lib/external-db/invoke.ts:13); cron keepalive | EXTERNAL_PROMOBRIND_URL (DB/env), EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY (DB/env) | PARCIAL | Escritas do admin recusadas (EDG-05). |
 | 34 | `external-db-inspect` | Inspeção de schema externo (dev) | src/pages/admin/AdminExternalDbPage.tsx:29; src/hooks/useExternalDbInspect.ts:33 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Credencial só env (EDG-06). |
 | 35 | `favorites-public-react` | Reações em favoritos públicos | src/hooks/useFavoriteReactions.ts:55 (URL do projeto fixa) | — | OK | URL de projeto hardcoded no front. |
-| 36 | `favorites-watcher` | Alerta queda de preço (favoritos) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
+| 36 | `favorites-watcher` | Alerta queda de preço (favoritos) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
 | 37 | `force-global-logout` | Logout global de usuários | src/components/admin/security/ForceGlobalLogoutDialog.tsx:34 | — | OK | — |
 | 38 | `full-op-diagnostics` | Diagnóstico operacional (dev) | src/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel.tsx:81 | — | OK | — |
 | 39 | `generate-ad-image` | Gera imagem publicitária (IA) | src/hooks/useMagicUpGeneration.ts:200 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
@@ -105,7 +105,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 63 | `migrate-helper` | Endpoint inerte (410) | nenhum | — | ORFA | Fonte não publicável (seção 4). |
 | 64 | `migration-health-check` | Checa migração cooperativas/PA | nenhum | — | ORFA | EDG-49. |
 | 65 | `monthly-health-report` | Relatório mensal de saúde | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Não persiste nem envia (EDG-43/EDG-41). |
-| 66 | `ownership-audit` | Varredura de registros órfãos | src/pages/admin/OwnershipAuditAdminPage.tsx:431 (falha: exige segredo interno) | INTERNAL_FUNCTION_SECRET | PARCIAL | Sem cron e botão manual quebrado (EDG-42). |
+| 66 | `ownership-audit` | Varredura de registros órfãos | `pg_cron` `sicoob-ownership-audit` (20261201230000); src/pages/admin/OwnershipAuditAdminPage.tsx:431 (falha: exige segredo interno) | INTERNAL_FUNCTION_SECRET | PARCIAL | Cron agendado em EDG-41; botão manual quebrado (EDG-42). |
 | 67 | `ownership-repair` | Reparo de órfãos (admin) | src/components/admin/OwnershipRepairDialog.tsx:77 | — | OK | — |
 | 68 | `process-batch-export` | Gera exportações CSV/XLSX/PDF | cron `process-export-queue` (migr. 20260923111000:78) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | PDF textual simplificado. |
 | 69 | `process-queue` | Agrupa notificações não lidas | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | STUB/MOCK | Não processa nada (EDG-26). |
@@ -113,7 +113,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 71 | `product-webhook` | Endpoint inerte (410) | nenhum | — | ORFA | Publicado ocupando vaga (EDG-08). |
 | 72 | `qa-block-monitor` | Monitor de bloqueios/RLS (dev) | nenhum | — | ORFA | Fonte não publicável (EDG-43). |
 | 73 | `quote-approval` | Aprovação/assinatura pública orçamento | src/pages/QuoteApprovalPage.tsx:47; src/hooks/useQuoteApprovalToken.ts:40 | — | PARCIAL | Observação do cliente descartada (EDG-29). |
-| 74 | `quote-followup-reminders` | Lembrete de orçamento não visto | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Marca is_sent sem enviar (EDG-25/EDG-41). |
+| 74 | `quote-followup-reminders` | Lembrete de orçamento não visto | `pg_cron` `sicoob-quote-followup` (20261201230000) | INTERNAL_FUNCTION_SECRET | ORFA | Marca is_sent sem enviar (EDG-25/EDG-41). |
 | 75 | `quote-public-view` | Endpoint legado inerte (410) | src/pages/public-approval/usePublicQuoteApproval.ts:80 (página não roteada) | — | ORFA | EDG-08. |
 | 76 | `quote-sync` | Sync legado orçamento→n8n/SalesPro | src/hooks/quotes/useQuotes.ts:264 (hook nunca usado) | N8N_QUOTE_WEBHOOK_URL, SALESPRO_WEBHOOK_URL, QUOTE_SYNC_API_KEY, EXTERNAL_CRM_URL (DB/env), EXTERNAL_CRM_SERVICE_ROLE_KEY (DB/env), EXTERNAL_CRM_ANON_KEY (DB/env) | ORFA | Sem auth no handler (EDG-11). |
 | 77 | `rate-limit-check` | Consulta de rate-limit genérica | nenhum | — | ORFA | EDG-37. |
@@ -269,7 +269,12 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-07  Funções que leem `products` local (inexistente) e `price_history` não alimentado
-- Status: PARCIAL
+- Status: PARCIAL — corrigido o que dava para corrigir sem DDL.
+- Em 30/11, medido em produção: `select count(*) from price_history` → **0 linhas**. Nada alimentava a série, então "avise-me quando baixar de preço" e o comparador mostravam tela vazia para todo produto.
+- Feito: novo `supabase/functions/_shared/catalog-client.ts` (`getReadOnlyCatalogClient`, credencial DB-first + `createReadOnlyCatalogFetch`, supabase-js 2.49.4 igual ao bridge) e `precoDoCatalogo` (`sale_price` é o campo canônico; `price` fica como legado). `favorites-watcher`, `collections-watcher` e `comparison-price-watcher` leem preço dele em vez da tabela `products` inexistente; `visual-search` usa o mesmo cliente no plano B. `comparison-price-watcher` agora **grava** um ponto por produto/dia em `price_history` — é o que faz a série ter dado real.
+- Falta: nenhuma DDL. Confirmar após o 1º ciclo do cron diário que `price_history` cresce.
+- `_shared/external-read-only.ts`: corrigida a tipagem de `init.method` (erro herdado que impedia `deno check` de passar no próprio `external-db-bridge`).
+- ~~Status original: PARCIAL~~
 - Origem: `collections-watcher/index.ts:3-4`, `favorites-watcher/index.ts:3-4`, `comparison-price-watcher/index.ts:3-7` (alertas de queda de preço); `docs/execucao/evidencias/products_companies_fix_20260917.md` (front migrado para o catálogo externo).
 - Evidência no código: `.from("products")` com cliente local em `collections-watcher/index.ts:73`, `favorites-watcher/index.ts:66`, `visual-search/index.ts:181-186` (fallback); o tipo gerado do banco canônico não tem tabela `products` (`src/integrations/supabase/types.ts`, só `price_history` na linha 6634); nenhuma rotina grava `price_history` a partir do catálogo externo (`product-webhook` está 410).
 - O que falta: ler preços do catálogo externo via `createReadOnlyCatalogFetch`; definir processo que alimente `price_history`; só então agendar (EDG-41).
@@ -590,7 +595,9 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### Saúde / monitoramento
 
 ### EDG-41  13 rotinas "de cron" sem agendamento
-- Status: ORFA
+- Status: COMPLETA — as 13 têm veredito escrito. 7 rodam: `send-scheduled-reports` e `connections-health-check` já tinham job; os 3 watchers de preço entram por `20261201220000_agenda_watchers_de_preco.sql` (job `sicoob-price-watchers`, 05:40 UTC); `quote-followup-reminders` e `ownership-audit` entram por `20261202013000_agenda_followup_e_auditoria_de_dono.sql` (jobs `sicoob-quote-followup` 06:20 UTC e `sicoob-ownership-audit` 06:50 UTC). 1 não é rotina de cron (`send-notification`, chamada por `enqueue_notification_push()`). 5 ficam **deliberadamente sem agendamento**, cada uma com o motivo medido: `cleanup-notifications` e `process-queue` repetem a função SQL `cleanup_old_notifications()`, que o job `cleanup-old-notifications` já executa (agendar seria limpar duas vezes); `process-scheduled-reports` é segunda implementação do trabalho de `send-scheduled-reports` (agendar as duas enviaria o mesmo relatório duas vezes); `send-digest` lê `workspace_notifications`, enquanto o resumo prometido pela UI está em `notification_digests`, coberto pelo worker de ADM-27 — decidir qual fica é escopo de ADM-27/DB-22; `monthly-health-report` só devolve o relatório no corpo da resposta HTTP (`index.ts:57-75`) e não grava em tabela nenhuma, e `net.http_post` descarta o corpo, então um cron produziria zero efeito (precisa de persistência antes de ter agendamento).
+- ~~Status original: ORFA~~
+- Medição em produção (`cfmzkthhgliqelozlmwu`, 01/12/2026): `cron.job` tinha 21 jobs e `pg_get_functiondef` achou 9 despachantes `/functions/v1/`; nenhum dos dois conjuntos cobria os 3 watchers, `quote-followup-reminders` nem `ownership-audit`, e as 5 respondiam ao ping (publicadas e paradas).
 - Origem: manifesto `edge-authz-manifest.ts:93-109` ("pg_cron diário", "pg_cron — price drop watcher" etc.); `docs/EDGE_FUNCTIONS.md:20,45,46,52`; comentário "cron-driven (every 15min)" em `connections-health-check/index.ts:3`.
 - Evidência no código: nenhuma migration, workflow ou função agenda/chama `cleanup-notifications`, `collections-watcher`, `favorites-watcher`, `comparison-price-watcher`, `process-queue`, `process-scheduled-reports`, `send-scheduled-reports`, `send-digest`, `quote-followup-reminders`, `connections-health-check`, `ownership-audit`, `monthly-health-report`, `send-notification` (busca por nome em `supabase/migrations` = 0). Todas exigem `INTERNAL_FUNCTION_SECRET`, então só um despachante do Vault poderia chamá-las. A UI de incidentes espera o cron (`src/components/admin/connections/useRecentIncidents.ts:4-10`).
 - O que falta: decidir quais permanecem, criar despachantes `dispatch_sicoob_*` como em `20260923140000`, e despublicar as demais.

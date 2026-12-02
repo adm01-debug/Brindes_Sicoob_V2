@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { ArrowRight, Send, CheckCircle2, Clock, AlertTriangle, FileEdit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

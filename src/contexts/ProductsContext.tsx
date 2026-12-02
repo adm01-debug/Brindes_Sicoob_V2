@@ -1,4 +1,4 @@
-import React, { type ReactNode, useMemo, useCallback, useState, useEffect, useRef } from "react";
+import { type ReactNode, useMemo, useCallback, useState, useEffect, useRef } from "react";
 import { mapPromobrindToProduct, type Product } from "@/hooks/useProducts";
 import { fetchPromobrindProducts } from "@/lib/external-db";
 import { logger } from "@/lib/logger";

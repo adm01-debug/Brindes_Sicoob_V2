@@ -99,7 +99,12 @@ describe('verifyPublishedFunctions', () => {
     // depois: rodavam em producao por deploy manual, fora da verificacao.
     // As 4 que aceitavam chamada anônima (auditoria de 28/11/2026) entraram
     // para que a autenticação no handler chegue ao ar.
-    expect(requiredFunctions).toHaveLength(28);
+    // `dispatch-notification-queue` é o 7º worker de pg_cron, agendado pela
+    // migration 20261130210000 (ADM-27): sem allowlist, o job chamaria uma
+    // função nunca publicada.
+    // EDG-41 encadeada: +3 watchers de preço (20261201220000) e +2 rotinas
+    // diárias que persistem resultado (20261201230000).
+    expect(requiredFunctions).toHaveLength(34);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -120,6 +125,11 @@ describe('verifyPublishedFunctions', () => {
       'detect-new-device',
       'kit-ai-builder',
       'kit-identity-suggest',
+      'comparison-price-watcher',
+      'favorites-watcher',
+      'collections-watcher',
+      'quote-followup-reminders',
+      'ownership-audit',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }

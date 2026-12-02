@@ -26,11 +26,11 @@ Números de apoio:
 - **Nenhum `TODO/FIXME/HACK`** na fatia. As pendências aparecem como textos "em breve", heurísticas fixas, `isMock`, `Math.random` e flags sem consumidor.
 
 ### 10 achados mais graves
-1. **ADM-34 (P0):** o BI 360 mostra LTV, ticket, pedidos, Health Score, risco de churn, briefing e respostas do Copilot calculados sobre `MOCK_CLIENT_STATS` quando o cliente não tem pedidos ou quando uma RPC falha. Só 1 de cerca de 8 painéis avisa "Dados simulados".
+1. ~~**ADM-34 (P0):** o BI 360 mostra LTV, ticket, pedidos, Health Score, risco de churn, briefing e respostas do Copilot calculados sobre `MOCK_CLIENT_STATS` quando o cliente não tem pedidos ou quando uma RPC falha. Só 1 de cerca de 8 painéis avisa "Dados simulados".~~ **Resolvido:** simulado só no cliente de demonstração, erro separado de "sem dados", e selo de origem em todos os painéis que leem o histórico. Resta a categoria real por pedido (ver ADM-34 abaixo).
 2. **ADM-02 (P1):** o cadastro de produto, a importação em massa, os fornecedores, a mídia, as variantes, os kits e a gravação gravam no catálogo externo via `external-db-bridge`. A bridge recusa toda escrita com `CATALOG_READ_ONLY` (403), então **nada é salvo**.
 3. **ADM-01 (P1):** o menu "Cadastros › Produtos/Fornecedores/Gravação" abre o formulário simples `ProductRegistrationPage`, que ignora `?tab=`. A gestão completa de catálogo (`AdminCadastrosPage` + cerca de 19 mil linhas) está órfã.
 4. **ADM-27 (P1):** as preferências de notificação (e-mail, WhatsApp, Não Perturbe, resumo) não têm efeito. `send-notification` nunca é chamada, e as filas de DND e de resumo não têm despachante.
-5. **ADM-19 (P1):** os feature flags do admin, inclusive "Validação de Verbas (PAC)", gravam `system_settings` mas nenhum código os lê.
+5. ~~**ADM-19 (P1):** os feature flags do admin gravam `system_settings` mas nenhum código os lê.~~ Resolvido (2026-12-01): carrinho e newsletter passaram a respeitar a flag; chat/blog/verba saíram do catálogo por não terem alvo real.
 6. **ADM-43 (P1):** "Tendências" abre em **modo demo por padrão** (`?demo=0` desliga) para todos os usuários. Seis cards, KPIs e gráficos mostram dados fictícios.
 7. **ADM-35 (P1):** o BI cria notificações reais de "pico sazonal" a partir de sazonalidade simulada (menos de 3 meses de histórico).
 8. **ADM-38 (P1):** "Criar orçamento com sugestões" do BI abre o Quote Builder vazio, porque o builder não lê `clientId` nem `productIds` da URL.
@@ -228,11 +228,20 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-19 — Feature flags do sistema sem efeito
-- Status: ORFA
+- Status: **COMPLETA (2026-12-01)** — PR #548.
 - Origem: aba "Configurações do sistema" em `AdminUsuariosPage.tsx:218-220`; seed em `supabase/migrations/20260504182837_a8f0e9b4-…sql:53-57`.
-- Evidência no código: `src/components/admin/SystemFeatureToggles.tsx:98-125` alterna `feature_cart_system`, `feature_direct_chat`, `feature_cms_blog` e `feature_budget_enforcement` em `system_settings`. Nenhum outro arquivo de `src/` ou `supabase/` lê essas chaves (grep). `feature_marketing_newsletter` é semeado sem toggle.
-- O que falta: ler os flags nos pontos de decisão (carrinho, chat, blog, trava de verba) ou remover a tela.
-- Impacto no negócio: o admin desliga "Validação de Verbas (PAC)" ou "Carrinho" e nada muda, o que dá falsa sensação de controle.
+- Evidência original: `src/components/admin/SystemFeatureToggles.tsx:98-125` alternava `feature_cart_system`, `feature_direct_chat`, `feature_cms_blog` e `feature_budget_enforcement` em `system_settings`. Nenhum outro arquivo de `src/` ou `supabase/` lia essas chaves (grep). `feature_marketing_newsletter` era semeado sem toggle. **Em produção `system_settings` estava vazia (`count(*)=0`)**, então o toggle fazia `UPDATE` em zero linhas e "salvava" sem efeito.
+- O que foi feito:
+  - `src/lib/system-features.ts` — catálogo tipado (`SYSTEM_FEATURES`), `defaultFeatureState()`, `resolveFeatureState()`. Só aceita `typeof value === "boolean"`; qualquer outro formato (string `"false"`) cai no default, nunca liga módulo por acidente.
+  - `src/contexts/SystemFeaturesContext.tsx` — `SystemFeaturesProvider` (react-query, `staleTime` 5 min) + `useSystemFeature(key)`.
+  - `src/components/cart/CartHeaderButton.tsx` — sem `SellerCartProvider` (flag off) o botão não aparece; `SellerCartContext` ganhou `useOptionalSellerCartContext()`.
+  - `src/components/layout/MainLayout.tsx` — `SellerCartProvider` só monta com `feature_cart_system` ligada.
+  - `src/pages/admin/AdminNewsletterPage.tsx` — flag off mostra `FeatureDisabledPage`; `SidebarReorganized.tsx` esconde o item de menu correspondente.
+  - `SystemFeatureToggles.tsx` — os toggles agora são renderizados de `SYSTEM_FEATURES` (fonte única) e usam `resolveFeatureState` na leitura.
+  - `supabase/migrations/20261201091000_seed_feature_flags.sql` — semeia as duas chaves em produção (`ON CONFLICT (key) DO NOTHING`) com bloco `DO $assert$`.
+- Escopo reduzido por decisão técnica: `feature_direct_chat` e `feature_cms_blog` **não têm alvo no código** (não existe chat direto nem CMS/blog em `src/`) — foram removidas do catálogo em vez de fingir efeito. `feature_budget_enforcement` governa a trigger `validate_sicoob_order_budget` no banco, não o front; ligá-la na UI daria meio-efeito enganoso, então também saiu do catálogo.
+- Verificado: `tsc -p tsconfig.app.json` limpo; `check-typecheck-baseline.mjs` sem regressão; `tests/lib/system-features.test.ts` (6 casos) e `tests/pages/adminNewsletterPageFeatureFlag.test.tsx` (2 casos) verdes; `tests/components/cart` + `tests/components/layout` 29 testes verdes; migration aplicada em `BEGIN…ROLLBACK` no banco de produção semeando as 2 chaves.
+- Ressalva: a leitura das flags depende de RLS de `system_settings` (SELECT para `is_supervisor_or_above`). Para usuário sem esse papel o `useQuery` falha e o default assume — comportamento seguro, mas o admin é a única visão que alterna.
 - Esforço: M
 - Prioridade: P1
 
@@ -399,7 +408,9 @@ Números de apoio:
 | Exportação | PPTX (`ExecutiveSummaryButton` + `lib/bi/pptxGenerator.ts`) existe; PDF órfão (ADM-36); link público não é gerado (ADM-37) | | |
 
 ### ADM-34 — BI 360 apresenta números fictícios como reais
-- Status: STUB/MOCK
+- Status: PARCIAL — o "fictício como real" acabou; falta só a categoria real. `useClientBI` só devolve `MOCK_CLIENT_STATS` para o cliente de demonstração (`isDemoClient`), cliente sem pedidos sai com `hasData: false` e zeros, e falha de consulta sai com `isUnavailable: true` (não mais mock silencioso). O selo de origem virou componente único (`src/components/bi/BIDataSourceBadge.tsx`, 4 estados: simulado / indisponível / sem pedidos / dados dos pedidos) e entrou nos seis painéis que liam o histórico sem avisar: `ClientHealthHero`, `ChurnRiskBanner`, `EnrichedOrdersTimeline`, `ClientLookalikes`, `BIBriefingMode` e `ExecutiveSummaryButton`. `useChurnRisk` e `useClientHealthScore` passaram a expor `isMock`, e o churn deixou de responder "sem histórico" quando o que houve foi erro de leitura. O que sai do portal também é marcado: o texto de WhatsApp começa com "DADOS DE DEMONSTRAÇÃO — não enviar ao cliente" e a capa do PPTX traz o mesmo aviso. `ChurnRiskBanner` não oferece mais o disparo de WhatsApp quando o veredito vem de histórico simulado. Catraca em `tests/components/bi/bi-origem-do-dado.test.tsx`: painel novo que leia o histórico e não anuncie a origem reprova.
+- O que **continua** faltando: `useClientBI.topCategories` devolve `[]` no caminho de dado real (`src/hooks/bi/useClientBI.ts:187`) porque o hook lê só o cabeçalho do pedido; a categoria por pedido exige `order_items` + categoria do produto. Consequência medida: `useClientsComparison.ts:106` cai no fallback e a coluna "categoria principal" da comparação de clientes fica vazia para todo cliente real. Não é número inventado (o mock saiu), é dado ausente. `useClientCategoryAffinity` já calcula categoria real por outro caminho e é o que alimenta o radar.
+- ~~Status original: STUB/MOCK~~
 - Origem: `src/hooks/bi/useClientBI.ts:3` ("se vazio, retorna mock").
 - Evidência no código: `useClientBI.ts:52-82` devolve `MOCK_CLIENT_STATS` (LTV R$ 48.750, 15 pedidos, última compra há 22 dias, deltas +25%) quando `ordersCount === 0`. `:124-125` usa sempre categorias mock ("Categorias reais ainda não temos"). Health Score (`useClientHealthScore.ts:226`), churn (`useChurnRisk.ts:56`), Briefing (`BIBriefingMode.tsx:53`), Lookalikes (`ClientLookalikes.tsx:109`) e Copilot (`BIAiCopilot.tsx:65-66` monta o contexto e `:52-55` envia esse contexto para `bi-copilot`) não verificam `isMock`. Falhas de RPC também caem em mock silenciosamente (`useClientCategoryAffinity.ts:193`; `useIndustryTrends.ts:85-118`).
 - O que falta: estado vazio honesto ("cliente sem histórico"), propagar `isMock` a todos os painéis e ao Copilot, separar "erro" de "sem dados" e calcular categorias reais (order_items + categoria).
@@ -567,11 +578,12 @@ IA: `useMockupGenerator.ts` → `hooks/mockup/mockupGenerationService.ts:240` �
 - Prioridade: P2
 
 ### ADM-51 — Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole falhas
-- Status: PARCIAL
+- Status: COMPLETA
 - Origem: as edge functions devolvem 402/429 (`generate-mockup/index.ts:233-243`, `generate-ad-image/index.ts:222-231`).
-- Evidência no código: `mockupGenerationService.ts:219-229` relança o erro genérico do `supabase-js` ("non-2xx") sem ler o corpo nem o status. `:253-257` só faz `console.error` quando uma área falha no lote. `useMagicUpGeneration.ts:204` faz `if (error) throw error` e `:259` mostra a mensagem crua. Já `MarketIntelligenceInsightsCard.tsx:46-47`, `TrendsInsightsCard.tsx:43-46` e `hooks/voice/retry.ts:47-48` tratam o caso corretamente.
-- O que falta: utilitário comum que mapeie 402/429 para "créditos esgotados" ou "aguarde" e liste as áreas que falharam no lote.
-- Impacto no negócio: quando acaba o crédito, o vendedor vê "erro" genérico e tenta de novo, sem entender a causa.
+- Evidência no código (antes): `mockupGenerationService.ts` relançava o erro genérico do `supabase-js` ("non-2xx") sem ler o status; o lote só fazia `console.error` quando uma área falhava. `useMagicUpGeneration.ts` fazia `if (error) throw error` e mostrava a mensagem crua.
+- Resolvido em: `src/lib/ai-error-copy.ts` — `detectAiErrorCode`/`describeAiError`/`aiErrorMessage`. Lê o status real do `FunctionsHttpError` em `error.context.status` (a mensagem do `supabase-js` é sempre "Edge Function returned a non-2xx status code") e também reconhece o código no corpo (`insufficient_credits`, `rate_limit_exceeded`) e no 500 de "not configured". Aplicado em `mockupGenerationService.ts` (erro do invoke + lote agora lista as áreas que falharam num `toast.error` e, quando a causa é quota, reporta a causa) e em `useMagicUpGeneration.ts` (`traduzErroDeIa` + `aiErrorMessage` no toast).
+- Testes: `tests/lib/ai-error-copy.test.ts` (10 casos: 402/429 via `context`, corpo com código, 500 não classificado, `blocksRetry`, fallback).
+- Impacto no negócio: quando o crédito acaba, o vendedor lê "Sem créditos de IA" e sabe que não adianta repetir; no lote ele vê exatamente quais áreas falharam.
 - Esforço: P
 - Prioridade: P2
 

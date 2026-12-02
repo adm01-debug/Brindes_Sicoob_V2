@@ -40,6 +40,22 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // Trabalhador de pg_cron criado pela migration 20261130210000: despacha o que
+  // o Não Perturbe e o resumo diário deixavam parado. Fora da allowlist, o job
+  // chamaria uma função nunca publicada.
+  'dispatch-notification-queue',
+  // EDG-41: os tres watchers de queda de preco. Estavam publicados e parados
+  // (nenhum job de pg_cron os chamava) e o codigo que le o catalogo externo so
+  // chega ao ar por aqui; sem allowlist o cron novo bateria na versao antiga,
+  // que consulta uma tabela `products` local inexistente.
+  'comparison-price-watcher',
+  'favorites-watcher',
+  'collections-watcher',
+  // EDG-41: as duas rotinas diarias que persistem resultado e passaram a ter
+  // job de pg_cron (migration 20261201230000). Fora da allowlist, correcao
+  // nelas nunca chegaria ao ar e o cron seguiria chamando a versao publicada.
+  'quote-followup-reminders',
+  'ownership-audit',
 ];
 
 function getFunctions(payload, label) {

@@ -3,7 +3,7 @@
  * Expõe dados e operações do carrinho em toda a aplicação
  */
 
-import React, { createContext, useContext, useState, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 import { useSellerCarts, type SellerCart, type AddToCartInput, type CreateCartInput, type CartStatus } from "@/hooks/useSellerCarts";
 export type { CreateCartInput } from "@/hooks/useSellerCarts";
 import { toast } from "sonner";
@@ -184,4 +184,12 @@ export function useSellerCartContext() {
     throw new Error("useSellerCartContext must be used within SellerCartProvider");
   }
   return context;
+}
+
+/**
+ * ADM-19: variante que tolera a ausencia do Provider — usada por componentes
+ * que continuam montados quando a flag `feature_cart_system` esta desligada.
+ */
+export function useOptionalSellerCartContext() {
+  return useContext(SellerCartContext);
 }
