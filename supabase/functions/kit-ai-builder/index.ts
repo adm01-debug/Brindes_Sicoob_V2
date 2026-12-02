@@ -1,6 +1,7 @@
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { authenticateRequest } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 // ============================================================
 // EDGE FUNCTION: kit-ai-builder
 // Recebe um prompt natural e devolve uma sugestão estruturada de kit
@@ -58,7 +59,9 @@ Use português do Brasil. Seja conciso e prático.`;
         requestBody: {
           messages: [
             { role: 'system', content: systemPrompt },
-            { role: 'user', content: prompt },
+            // prompt vem do corpo da requisição (body.prompt), digitado pelo usuário:
+            // escapado para não injetar instrução no prompt do modelo (tamanho já validado acima)
+            { role: 'user', content: escapePromptDataBlock(prompt, 2000) },
           ],
           tools: [
             {
