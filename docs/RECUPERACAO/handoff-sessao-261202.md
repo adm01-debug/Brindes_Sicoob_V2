@@ -514,8 +514,13 @@ conhecidas. Conferi os dois:
   `const ROW_LIMIT = 100` (`_shared/scheduled-report-data.ts:19`). **Mesmo limite, agora nomeado** —
   o literal "falta" porque virou constante. O repositório ainda acrescenta `SCAN_LIMIT = 5000` e um
   `.limit(2000)`.
-- `health-check`, o `503`: aqui há uma consequência a declarar. O repositório responde 204/405/200
-  no `health-check` e 405/200/**500** no `system-healthcheck`; **ninguém devolve 503**. O front não
+- `health-check`, o `503`: aqui há uma consequência a declarar, e com o escopo exato. O repositório
+  responde 204/405/200 no `health-check` e 405/200/**500** no `system-healthcheck`: **nenhuma das
+  duas funções de sonda emite 503**. Isso **não** quer dizer que o código 503 falte no repositório —
+  ele é usado em pelo menos 6 arquivos de outras edges (`external-db-inspect/index.ts:50`,
+  `process-scheduled-reports/index.ts:143`, `trends-insights/index.ts:76`,
+  `sicoob-seed/index.ts:129`, `webhook-dispatcher/index.ts:150` e 5 ocorrências em
+  `sicoob-document-ingest/scanner.ts`). O que muda é só a sonda de health. O front não
   distingue (chama por `functions.invoke`, que trata qualquer não-2xx como erro —
   `src/lib/cloud-status.ts:137`), então para o produto é indiferente. **Mas um monitor externo de
   uptime que dependa de 503 não aparece no repositório** — se existir, deixa de ver degradação. É a
