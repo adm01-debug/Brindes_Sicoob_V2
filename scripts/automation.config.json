@@ -1410,6 +1410,21 @@
       "manual": ["node", "scripts/ci/check-edge-allowlist-coverage.mjs"],
       "triggers": ["manual"],
       "reason": "Não é código legado: é catraca de contrato com entrypoint próprio, encadeada em package.json pelos aliases check:edge-allowlist e check:edge-allowlist:listar. Registrada como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher e kind helper exige caller dentro de scripts/. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "release-manifesto-ambientes",
+      "kind": "legacy",
+      "files": ["scripts/release/gerar-manifesto-ambientes.mjs"],
+      "manual": ["node", "scripts/release/gerar-manifesto-ambientes.mjs", "--conferir"],
+      "triggers": ["manual"],
+      "reason": "Não é código legado: é script de execução manual com entrypoint próprio, encadeado em package.json pelos aliases release:manifesto e release:manifesto:conferir. Registrado como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher e kind helper exige caller dentro de scripts/. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "helper-release-build-version",
+      "kind": "helper",
+      "files": ["scripts/release/build-version.mjs"],
+      "callers": ["scripts/release/gerar-manifesto-ambientes.mjs"],
+      "triggers": []
     }
   ],
   "ci": [
