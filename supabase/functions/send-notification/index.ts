@@ -6,6 +6,7 @@ import { enviarPush, type InscricaoPush } from "../_shared/web-push.ts";
 import {
   encontrarLinhaJaGravada,
   inicioDaJanela,
+  metadataComEcoDoPush,
 } from "../_shared/notification-loop-guard.ts";
 
 const NotificationSchema = z.object({
@@ -141,7 +142,7 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
         type: payload.type,
         category: payload.category,
         action_url: payload.action_url || null,
-        metadata: payload.metadata || null,
+        metadata: metadataComEcoDoPush(payload.metadata),
         is_read: false,
       })
       .select()
