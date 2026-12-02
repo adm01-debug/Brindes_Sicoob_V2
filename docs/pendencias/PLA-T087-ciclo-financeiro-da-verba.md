@@ -35,3 +35,34 @@ estados planejado, reservado, comprometido, consumido e disponível, com eventos
 ## Estado final
 
 - NAO INICIADO
+
+- Medição de 2026-12-02 — **o mecanismo está provado e tem catraca; o que está zerado é dado de
+  semente.** Em produção `pa_budgets` tem `verba_reservada = 0.00` e `verba_comprometida = 0.00`
+  nas 6 linhas, enquanto `sicoob_orders` agrupado por `pa_budget_estado_do_status(status)` dá
+  **reservado R$ 6.200,00** (1 pedido em `waiting_approval`) e **comprometido R$ 35.050,00**
+  (4 `confirmed` + 1 `in_production` + 1 `in_transit`). Parece divergência de livro, mas não é:
+  - **A base é de construção, não operação.** Os 3 registros de `postos_atendimento` e os 14
+    pedidos têm UUID começando em `00000000-…`; são 14 perfis e 14 usuários. O piloto real ainda
+    é PLA-T098/PLA-T099, os dois `BLOQUEADA_EXTERNA`.
+  - **Os 6 lançamentos de `pa_budget_entries` são uma reconciliação única**, todos
+    `tipo='ajuste'`/`estado='consumido'`, todos no mesmo instante, com motivo "Consumo legado do
+    pedido assumido pelo livro". Ela jogou a posição em voo dentro de `consumido` em vez de
+    distribuir em `reservado`/`comprometido` — e é exatamente por isso que
+    `verba_consumida = 30200,00` casa com o esperado do PA `…f3`/2026-10.
+  - **O ciclo completo é assegurado no CI**, em `scripts/qa/simular-verba-lifecycle.py`, que roda
+    no job **"Verba e aprovação transacionais"** (`.github/workflows/sicoob-ci.yml:41,65`), um dos
+    10 checks obrigatórios. Ele afirma, com Postgres descartável e papéis reais:
+    `draft`/`pending` → reservado 0,00; `waiting_approval` → **reservado 100,00** e
+    `audit_remaining_budget` 750,00; repetir a posição **não duplica** o evento; `confirmed` →
+    reservado 0,00 e **comprometido 100,00**; `completed` → comprometido 0,00 e
+    **consumido 250,00**; pedido consumido não aceita troca de valor nem de PA; `pa_budget_entries`
+    é imutável; e saldo insuficiente recusa a transição mantendo o status em `draft`.
+  - **O caminho direto está fechado**: tentei mover status por `UPDATE` em produção (em transação
+    revertida) e os guardas recusaram — `validate_order_status_transition` ("Transição de status
+    inválida: de draft para waiting_approval") e `guard_sicoob_approval_status_transition`
+    ("A entrada em aprovação exige preparação ou solicitação formal"). Só as RPCs movem a posição,
+    e são elas que lançam no livro.
+- **Decisão: não escrever migration de backfill.** Seria gravar número de fixture dentro de uma
+  migration imutável, numa base que não entrou em operação, contra um mecanismo já coberto por
+  check obrigatório. O que sobra do PLA-T087 é o **fechamento de competência com dado real**, e isso
+  só tem o que medir depois do piloto (PLA-T098/T099).
