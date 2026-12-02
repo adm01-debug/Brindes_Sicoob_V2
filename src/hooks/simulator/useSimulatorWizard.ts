@@ -147,6 +147,19 @@ export function useSimulatorWizard() {
     return { productTotal, customizationTotal, grandTotal, grandTotalPerUnit, maxDays };
   }, [effectivePrice, state.quantity, state.personalizations]);
 
+  /**
+   * Alguma personalização ficou com preço de outra tiragem.
+   *
+   * `_needsRecalc` é marcado pelo reducer quando a quantidade muda e só é
+   * limpo quando o RPC oficial responde. Se o recálculo falhar, a flag
+   * permanece — e sem isto a tela mostrava o total da tiragem anterior sem
+   * nenhum sinal.
+   */
+  const precoDesatualizado = useMemo(
+    () => state.personalizations.some((p) => p.pricing._needsRecalc === true),
+    [state.personalizations],
+  );
+
   const maxColorsForLocation = useMemo(() => {
     if (!state.selectedLocation) return 4;
     const maxColors = state.selectedLocation.availableTechniques.map(t => t.maxColors).filter((c): c is number => c !== null && c > 0);
@@ -155,7 +168,7 @@ export function useSimulatorWizard() {
 
   return {
     ...state, locationsLoading, effectivePrice, stepProgress, canProceed, canGoBack,
-    availableLocationsFiltered, hasAvailableLocations, totals, maxColorsForLocation,
+    availableLocationsFiltered, hasAvailableLocations, totals, maxColorsForLocation, precoDesatualizado,
     undo, redo, canUndo, canRedo,
     setStep, nextStep, previousStep, selectProduct, setQuantity, selectLocation, updateSpecs,
     fetchComparisonPrices, confirmTechnique, removePersonalization, removeAllPersonalizations,
