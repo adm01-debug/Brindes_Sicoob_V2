@@ -3668,7 +3668,7 @@
    "hooks_exportados": [
     "useSimulatorWizard"
    ],
-   "linhas": 192,
+   "linhas": 205,
    "dominio": "hooks/simulator",
    "tabelas": [],
    "rpcs": [],
@@ -3699,7 +3699,7 @@
     "src/hooks/simulator/index.ts",
     "src/pages/SimuladorWizard.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/simulator/useUndoRedo.ts",
@@ -3774,7 +3774,7 @@
    "hooks_exportados": [
     "useWizardPricing"
    ],
-   "linhas": 299,
+   "linhas": 330,
    "dominio": "hooks/simulator",
    "tabelas": [],
    "rpcs": [],
@@ -3788,7 +3788,7 @@
    "usado_por_arquivos": [
     "src/hooks/simulator/useSimulatorWizard.ts"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/tecnicas/index.ts",

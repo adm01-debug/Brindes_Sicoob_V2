@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d277d2b5c` · branch `main` · 2026-12-02 02:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f533198deb` · branch `main` · 2026-12-02 03:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2997,6 +2997,10 @@ _nenhum item encontrado_
   ```
   if (maxPrice <= 0 || result.totalPrice >= maxPrice) return 0; return Math.round(((maxPrice - result.totalPrice) / maxPrice) * 100);
   ```
+- **PrecoDesatualizadoAviso({ desatualizado }: { desatualizado: boolean })** — `src/components/simulator/wizard/ConfirmedSummary.tsx`
+  ```
+  if (!desatualizado) return null; return ( <div role="alert" data-testid="aviso-preco-desatualizado" className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-amber-300 bg-amber-100 px-3 py-2.5 text-amber-900 dark:border-amber-500/60 dark:bg-amber-500/15 dark:text-amber-200" > <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> <div className="flex flex-col gap-0.5 text-xs leading-snug"> <span className="font-semibold">Preço da tiragem anterior</span> <span> O cálculo ofi …
+  ```
 - **canCreatePersonalization(wizard: UseSimulatorWizardReturn)** — `src/components/simulator/wizard/PersonalizationTabs.tsx`
   ```
   if (wizard.isEditingPersonalization) return false; if (!wizard.hasAvailableLocations) return false; return isPersonalizationStep(wizard.currentStep);
@@ -3379,11 +3383,11 @@ _nenhum item encontrado_
   ```
 - **recalculatePersonalization(personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
-  try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing: { unitPric …
+  try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return false; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return false; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing …
   ```
 - **recalculatePersonalizations(personalizations: Personalization[], state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
-  await Promise.all(personalizations.map(item => recalculatePersonalization(item, state, dispatch))); toast.success('Preços recalculados para nova tiragem!');
+  const resultados = await Promise.all( personalizations.map(async (item) => ({ nome: item.technique.name, ok: await recalculatePersonalization(item, state, dispatch), })), ); const falhas = resultados.filter((resultado) => !resultado.ok); if (falhas.length === 0) { toast.success('Preços recalculados para nova tiragem!'); return; } // `_needsRecalc` segue marcado nas que falharam, então o aviso na tela // continua até o recálculo dar certo. toast.error( falhas.length === resultados.length ? 'Não f …
   ```
 - **recalculatePersonalization(state: SimulatorWizardState, personalizationId: string, pricing: SimulatorWizardState['personalizations'][number]['prici)** — `src/hooks/simulator/wizardReducer.ts`
   ```
@@ -5658,7 +5662,7 @@ _nenhum item encontrado_
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1039 linhas — lista completa em `context.json` | |
+| … +1040 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5765,7 +5769,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7866 testes em 825 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7880 testes em 828 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6069,7 +6073,7 @@ _nenhum item encontrado_
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
-| … +525 linhas — lista completa em `context.json` | | |
+| … +528 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

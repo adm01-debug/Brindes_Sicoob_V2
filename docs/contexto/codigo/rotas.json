@@ -11351,6 +11351,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "dialog"
    ],
    "arquivos_puxados": 88

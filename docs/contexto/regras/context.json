@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6d277d2b5c0be8aba08fb7ee6235b3aba71929a9",
+  "sha": "f533198deb75c4899b615b4a00f474cf6f0594f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 02:59 UTC",
-  "files_total": 5451,
-  "code_files": 3994,
-  "code_lines": 590216
+  "generated_at": "2026-12-02 03:20 UTC",
+  "files_total": 5454,
+  "code_files": 3997,
+  "code_lines": 590639
  },
  "version": "1.3.2",
- "facts_hash": "9780efe7fecdb5f2",
+ "facts_hash": "c243a32a111afb70",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1550,
-   ".tsx": 1505,
+   ".tsx": 1508,
    ".sql": 721,
    ".mjs": 152,
    ".py": 73,
@@ -64068,7 +64068,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1312,
+  "components_count": 1314,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66911,7 +66911,7 @@
   {
    "module": "src/components",
    "files": 1124,
-   "lines": 167629,
+   "lines": 167673,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67250,7 +67250,7 @@
   {
    "module": "src/hooks",
    "files": 316,
-   "lines": 49049,
+   "lines": 49093,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68694,8 +68694,8 @@
   },
   {
    "module": "tests",
-   "files": 786,
-   "lines": 103174,
+   "files": 789,
+   "lines": 103509,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -79595,6 +79595,10 @@
    {
     "file": "src/components/simulator/StockAlert.tsx",
     "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/components/simulator/wizard/ConfirmedSummary.tsx",
+    "msg": "\n      data-testid="
    },
    {
     "file": "src/components/simulator/wizard/QuantityRangeComparison.tsx",
@@ -103342,6 +103346,12 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/simulator/wizard/PersonalizationSummary.tsx",
+    "field": "step",
+    "value": "product",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/simulator/wizard/PersonalizationTabs.tsx",
     "field": "step",
     "value": "location",
@@ -112320,6 +112330,12 @@
     "body": "if (maxPrice <= 0 || result.totalPrice >= maxPrice) return 0; return Math.round(((maxPrice - result.totalPrice) / maxPrice) * 100);"
    },
    {
+    "file": "src/components/simulator/wizard/ConfirmedSummary.tsx",
+    "name": "PrecoDesatualizadoAviso",
+    "params": "{ desatualizado }: { desatualizado: boolean }",
+    "body": "if (!desatualizado) return null; return ( <div role=\"alert\" data-testid=\"aviso-preco-desatualizado\" className=\"flex items-start gap-2.5 rounded-xl border-[1.5px] border-amber-300 bg-amber-100 px-3 py-2.5 text-amber-900 dark:border-amber-500/60 dark:bg-amber-500/15 dark:text-amber-200\" > <AlertTriangle className=\"mt-0.5 h-4 w-4 shrink-0\" aria-hidden /> <div className=\"flex flex-col gap-0.5 text-xs leading-snug\"> <span className=\"font-semibold\">Preço da tiragem anterior</span> <span> O cálculo ofi …"
+   },
+   {
     "file": "src/components/simulator/wizard/PersonalizationTabs.tsx",
     "name": "canCreatePersonalization",
     "params": "wizard: UseSimulatorWizardReturn",
@@ -112893,13 +112909,13 @@
     "file": "src/hooks/simulator/useWizardPricing.ts",
     "name": "recalculatePersonalization",
     "params": "personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,",
-    "body": "try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing: { unitPric …"
+    "body": "try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return false; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return false; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing …"
    },
    {
     "file": "src/hooks/simulator/useWizardPricing.ts",
     "name": "recalculatePersonalizations",
     "params": "personalizations: Personalization[], state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,",
-    "body": "await Promise.all(personalizations.map(item => recalculatePersonalization(item, state, dispatch))); toast.success('Preços recalculados para nova tiragem!');"
+    "body": "const resultados = await Promise.all( personalizations.map(async (item) => ({ nome: item.technique.name, ok: await recalculatePersonalization(item, state, dispatch), })), ); const falhas = resultados.filter((resultado) => !resultado.ok); if (falhas.length === 0) { toast.success('Preços recalculados para nova tiragem!'); return; } // `_needsRecalc` segue marcado nas que falharam, então o aviso na tela // continua até o recálculo dar certo. toast.error( falhas.length === resultados.length ? 'Não f …"
    },
    {
     "file": "src/hooks/simulator/wizardReducer.ts",
@@ -127640,6 +127656,42 @@
     "name": "sorts by priority: high > medium > low"
    },
    {
+    "file": "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+    "name": "ConfirmedSummary — preço de outra tiragem"
+   },
+   {
+    "file": "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+    "name": "preço em dia: sem aviso e com as saídas liberadas"
+   },
+   {
+    "file": "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+    "name": "preço desatualizado: avisa e tranca as três saídas"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "barra lateral (PersonalizationSummary)"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "preço em dia: o CTA da lateral fica liberado"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "preço desatualizado: o CTA da lateral tranca junto com o do resumo"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "barra fixa do celular (MobilePersonalizationSummary)"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "preço em dia: o CTA compacto fica liberado"
+   },
+   {
+    "file": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+    "name": "preço desatualizado: o CTA compacto tranca"
+   },
+   {
     "file": "tests/components/ui/Avatar.test.tsx",
     "name": "Avatar"
    },
@@ -136590,6 +136642,26 @@
    {
     "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
     "name": "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
+   },
+   {
+    "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+    "name": "recálculo ao mudar a tiragem"
+   },
+   {
+    "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+    "name": "todas recalculadas: confirma o recálculo e grava o preço novo"
+   },
+   {
+    "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+    "name": "RPC responde success:false: avisa que o preço é da tiragem anterior"
+   },
+   {
+    "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+    "name": "RPC lança: trata como não recalculado"
+   },
+   {
+    "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+    "name": "falha parcial: diz quantas e quais ficaram para trás"
    },
    {
     "file": "tests/hooks/tecnicas/useTecnicasList.smoke.test.ts",
@@ -170309,6 +170381,11 @@
      "verify": [
       "compara:src/components/security/MfaEnrollmentDialog.tsx"
      ],
+     "product": [
+      "compara:src/components/simulator/wizard/PersonalizationSummary.tsx",
+      "compara:src/types/domain/simulator-wizard.ts",
+      "escreve:src/types/domain/simulator-wizard.ts"
+     ],
      "location": [
       "compara:src/components/simulator/wizard/PersonalizationTabs.tsx",
       "compara:src/types/domain/simulator-wizard.ts",
@@ -170354,10 +170431,6 @@
      "cancel": [
       "compara:supabase/functions/step-up-verify/index.ts",
       "escreve:src/hooks/useStepUpAuth.ts"
-     ],
-     "product": [
-      "compara:src/types/domain/simulator-wizard.ts",
-      "escreve:src/types/domain/simulator-wizard.ts"
      ]
     },
     "old_status": {
@@ -212176,9 +212249,12 @@
   },
   "src/components/simulator/wizard/ConfirmedSummary.tsx": {
    "path": "src/components/simulator/wizard/ConfirmedSummary.tsx",
-   "lines": 172,
+   "lines": 203,
    "exports": [
     "function ConfirmedSummary"
+   ],
+   "errors": [
+    "\n      data-testid="
    ],
    "status_values": [
     {
@@ -212190,11 +212266,18 @@
    "rule_comments": [
     "(${formatCurrency(wizard.totals.grandTotalPerUnit)}/un)\\n⏱️ Prazo: ${wizard.totals.maxDays > 0 ? `~${wizard.totals.maxDays} dias úteis` : 'A consultar'}`;"
    ],
-   "doc": "ConfirmedSummary — Resumo pós-confirmação do simulador Extraído de StepComparison.tsx"
+   "doc": "ConfirmedSummary — Resumo pós-confirmação do simulador Extraído de StepComparison.tsx",
+   "calc_fns": [
+    {
+     "name": "PrecoDesatualizadoAviso",
+     "params": "{ desatualizado }: { desatualizado: boolean }",
+     "body": "if (!desatualizado) return null; return ( <div role=\"alert\" data-testid=\"aviso-preco-desatualizado\" className=\"flex items-start gap-2.5 rounded-xl border-[1.5px] border-amber-300 bg-amber-100 px-3 py-2.5 text-amber-900 dark:border-amber-500/60 dark:bg-amber-500/15 dark:text-amber-200\" > <AlertTriangle className=\"mt-0.5 h-4 w-4 shrink-0\" aria-hidden /> <div className=\"flex flex-col gap-0.5 text-xs leading-snug\"> <span className=\"font-semibold\">Preço da tiragem anterior</span> <span> O cálculo ofi …"
+    }
+   ]
   },
   "src/components/simulator/wizard/MobilePersonalizationSummary.tsx": {
    "path": "src/components/simulator/wizard/MobilePersonalizationSummary.tsx",
-   "lines": 92,
+   "lines": 98,
    "exports": [
     "function MobilePersonalizationSummary"
    ],
@@ -212202,9 +212285,16 @@
   },
   "src/components/simulator/wizard/PersonalizationSummary.tsx": {
    "path": "src/components/simulator/wizard/PersonalizationSummary.tsx",
-   "lines": 413,
+   "lines": 420,
    "exports": [
     "function PersonalizationSummary"
+   ],
+   "status_values": [
+    {
+     "field": "step",
+     "value": "product",
+     "kind": "compara"
+    }
    ],
    "rule_comments": [
     "Row 2: Location (only if single group) + Specs */}"
@@ -223322,7 +223412,7 @@
   },
   "src/hooks/simulator/useSimulatorWizard.ts": {
    "path": "src/hooks/simulator/useSimulatorWizard.ts",
-   "lines": 192,
+   "lines": 205,
    "exports": [
     "function useSimulatorWizard",
     "type UseSimulatorWizardReturn"
@@ -223552,7 +223642,7 @@
   },
   "src/hooks/simulator/useWizardPricing.ts": {
    "path": "src/hooks/simulator/useWizardPricing.ts",
-   "lines": 299,
+   "lines": 330,
    "exports": [
     "function useWizardPricing"
    ],
@@ -223620,12 +223710,12 @@
     {
      "name": "recalculatePersonalization",
      "params": "personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,",
-     "body": "try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing: { unitPric …"
+     "body": "try { const technique = findPersonalizationTechnique(state, personalization); if (!technique) return false; const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', wizardRpcParams(technique, personalization.specs, state.quantity), ); if (!result?.success) return false; const price = adaptPriceResponse(result as unknown as Record<string, unknown>); dispatch({ type: 'RECALC_PERSONALIZATION_PRICING', payload: { personalizationId: personalization.id, pricing …"
     },
     {
      "name": "recalculatePersonalizations",
      "params": "personalizations: Personalization[], state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,",
-     "body": "await Promise.all(personalizations.map(item => recalculatePersonalization(item, state, dispatch))); toast.success('Preços recalculados para nova tiragem!');"
+     "body": "const resultados = await Promise.all( personalizations.map(async (item) => ({ nome: item.technique.name, ok: await recalculatePersonalization(item, state, dispatch), })), ); const falhas = resultados.filter((resultado) => !resultado.ok); if (falhas.length === 0) { toast.success('Preços recalculados para nova tiragem!'); return; } // `_needsRecalc` segue marcado nas que falharam, então o aviso na tela // continua até o recálculo dar certo. toast.error( falhas.length === resultados.length ? 'Não f …"
     }
    ]
   },
@@ -257130,6 +257220,36 @@
     "sorts by priority: high > medium > low"
    ]
   },
+  "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx": {
+   "path": "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(aviso.textContent).toMatch(/tiragem anterior/i);\n    expect(screen.getByRole("
+   ],
+   "rule_comments": [
+    "* O resumo confirmado do simulador não pode levar preço de outra tiragem para"
+   ],
+   "doc": "O resumo confirmado do simulador não pode levar preço de outra tiragem para fora do portal. Quando a quantidade muda, o reducer marca `_needsRecalc` e o wizard chama o RPC oficial. Se esse recálculo falha, o total na tela continua sendo o da tiragem anterior — e as três saídas (Gerar Orçamento, Copi …",
+   "tests": [
+    "ConfirmedSummary — preço de outra tiragem",
+    "preço em dia: sem aviso e com as saídas liberadas",
+    "preço desatualizado: avisa e tranca as três saídas"
+   ]
+  },
+  "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx": {
+   "path": "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+   "lines": 120,
+   "is_test": true,
+   "tests": [
+    "barra lateral (PersonalizationSummary)",
+    "preço em dia: o CTA da lateral fica liberado",
+    "preço desatualizado: o CTA da lateral tranca junto com o do resumo",
+    "barra fixa do celular (MobilePersonalizationSummary)",
+    "preço em dia: o CTA compacto fica liberado",
+    "preço desatualizado: o CTA compacto tranca"
+   ]
+  },
   "tests/components/ui/Avatar.test.tsx": {
    "path": "tests/components/ui/Avatar.test.tsx",
    "lines": 16,
@@ -261728,6 +261848,19 @@
     "falls back to legacy heuristic when RPC throws (graceful degradation)",
     "runs multiple techniques in parallel",
     "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
+   ]
+  },
+  "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx": {
+   "path": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "doc": "Recálculo de preço ao mudar a tiragem. `recalculatePersonalization` engolia os três caminhos de falha (técnica não encontrada, `success: false` do RPC e exceção) com um `return` silencioso, e o chamador disparava `toast.success('Preços recalculados para nova tiragem!')` de qualquer jeito. Resultado: …",
+   "tests": [
+    "recálculo ao mudar a tiragem",
+    "todas recalculadas: confirma o recálculo e grava o preço novo",
+    "RPC responde success:false: avisa que o preço é da tiragem anterior",
+    "RPC lança: trata como não recalculado",
+    "falha parcial: diz quantas e quais ficaram para trás"
    ]
   },
   "tests/hooks/tecnicas/useTecnicasList.smoke.test.ts": {
@@ -268318,10 +268451,28 @@
   }
  },
  "git": {
-  "sha": "6d277d2b5c0be8aba08fb7ee6235b3aba71929a9",
+  "sha": "f533198deb75c4899b615b4a00f474cf6f0594f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f533198",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/simulator/wizard/ConfirmedSummary.tsx",
+     "src/components/simulator/wizard/MobilePersonalizationSummary.tsx",
+     "src/components/simulator/wizard/PersonalizationSummary.tsx",
+     "src/hooks/simulator/useSimulatorWizard.ts",
+     "src/hooks/simulator/useWizardPricing.ts",
+     "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
+     "tests/components/simulator/wizard/saidas-paralelas-preco-desatualizado.test.tsx",
+     "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx"
+    ]
+   },
    {
     "sha": "6d277d2",
     "date": "2026-12-01",
@@ -268847,33 +268998,24 @@
      "scripts/db/apply-sicoob-migrations.mjs",
      "tests/scenarios/supabase-sql-client.scenario.mjs"
     ]
-   },
-   {
-    "sha": "4d16763",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    10
+    9
    ],
    [
     "package.json",
     5
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    3
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    4
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -268912,31 +269054,31 @@
     2
    ],
    [
-    ".edge-allowlist-baseline.json",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
     1
    ],
    [
-    "scripts/ci/check-edge-allowlist-coverage.d.mts",
+    "src/components/simulator/wizard/ConfirmedSummary.tsx",
     1
    ],
    [
-    "scripts/ci/check-edge-allowlist-coverage.mjs",
+    "src/components/simulator/wizard/MobilePersonalizationSummary.tsx",
     1
    ],
    [
-    "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "src/components/simulator/wizard/PersonalizationSummary.tsx",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
+    "src/hooks/simulator/useSimulatorWizard.ts",
     1
    ],
    [
-    "docs/execucao/manifesto-ambientes.json",
+    "src/hooks/simulator/useWizardPricing.ts",
     1
    ],
    [
-    "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
+    "tests/components/simulator/wizard/ConfirmedSummary.preco-desatualizado.test.tsx",
     1
    ]
   ]

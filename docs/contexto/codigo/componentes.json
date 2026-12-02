@@ -14474,7 +14474,7 @@
     "ConfirmedSummary"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 203,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
@@ -14488,7 +14488,7 @@
     "MobilePersonalizationSummary"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 98,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
@@ -14502,7 +14502,7 @@
     "PersonalizationSummary"
    ],
    "export_default": null,
-   "linhas": 413,
+   "linhas": 420,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
