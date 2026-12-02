@@ -357,6 +357,10 @@ const TARGETS = [
     sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
   },
   {
+    file: "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+    sha256: "e772bda292407aa15ae4f4167a6070fb889220b3382ec90b6239d6d6a3b47125",
+  },
+  {
     file: "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
     sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
   },
