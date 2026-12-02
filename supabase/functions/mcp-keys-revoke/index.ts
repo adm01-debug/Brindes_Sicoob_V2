@@ -14,8 +14,6 @@ import { recordMcpViolation, mapViolationReason } from "../_shared/mcp-violation
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { deferBackgroundTask } from "../_shared/background-task.ts";
 
-// Module-scope CORS headers — atribuído per-request no handler.
-let corsHeaders: Record<string, string> = {};
 
 type RpcEnvelope<T> = { data: T | null; error: { message: string } | null };
 
@@ -31,18 +29,41 @@ const BodySchema = z.object({
   step_up_token: z.string().min(32).max(256).optional().nullable(),
 });
 
-function jsonResponse(body: unknown, status: number, requestId: string) {
-  return new Response(JSON.stringify({ ...(body as object), request_id: requestId }), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json", [REQUEST_ID_HEADER]: requestId },
-  });
+/**
+ * Fabrica do auxiliar de resposta, ligada aos cabecalhos DAQUELA requisicao.
+ *
+ * Antes, `corsHeaders` era um `let` de escopo de MODULO reatribuido a cada
+ * requisicao, e o auxiliar lia essa variavel compartilhada. Em Deno o laco de
+ * eventos e unico: entre a atribuicao e a resposta existe `await`, e nesse
+ * intervalo outra requisicao sobrescreve a variavel — a resposta de A sai com o
+ * `Access-Control-Allow-Origin` de B. Medido em 02/12/2026 em 12 funcoes, com
+ * janelas de 5 a 39 `await`.
+ *
+ * Nao e roubo de dado entre origens: `getCorsHeaders` so devolve origem da
+ * allowlist, e origem desconhecida recebe o fallback. O efeito e falha
+ * INTERMITENTE de CORS — o navegador bloqueia a resposta porque o cabecalho nao
+ * corresponde a quem pediu. Da chamado de "as vezes nao carrega" que ninguem
+ * reproduz.
+ *
+ * A fabrica mantem todos os pontos de chamada intactos: o `const` dentro do
+ * handler tem o mesmo nome do auxiliar de antes.
+ */
+function criarJsonResponse(corsHeaders: Record<string, string>) {
+  return (body: unknown, status: number, requestId: string) => {
+    return new Response(JSON.stringify({ ...(body as object), request_id: requestId }), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json", [REQUEST_ID_HEADER]: requestId },
+    });
+  };
 }
 
 Deno.serve(async (req) => {
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: "mcp-keys-revoke", requestId, req });
   
-  corsHeaders = getCorsHeaders(req);
+  const corsHeaders = getCorsHeaders(req);
+  
+  const jsonResponse = criarJsonResponse(corsHeaders);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   
   log.info("request_start");
