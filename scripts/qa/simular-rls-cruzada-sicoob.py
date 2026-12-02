@@ -5,6 +5,7 @@ import json
 import subprocess
 import time
 import uuid
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -128,13 +129,21 @@ try:
     assert scalar(sql("SELECT count(*) FROM pg_policies WHERE schemaname='public' AND tablename IN ('sicoob_orders','sicoob_order_items','sicoob_order_history','sicoob_order_item_logs','sicoob_approval_requests') AND cmd='SELECT'")) == "5"
     result["cenario_s20"] = "gestores e comprador PA viram apenas o próprio escopo; UUID alheio, itens, histórico, logs e aprovação cruzada retornaram zero; perfil inativo perdeu acesso; supervisor manteve escopo global explícito"
     result["resultado"] = "aprovado"
+    # Esta simulação roda contra o PostgreSQL DESCARTÁVEL do contêiner acima.
+    # Antes, ao gravar, ela copiava de volta do arquivo anterior os campos
+    # `producao_verificada`, `projeto_canonico`, `postgres_remoto` e
+    # `aplicacao_remota` — e a evidência passava a afirmar, ao lado do
+    # `resultado` de hoje, que a produção foi verificada nesta execução. Não
+    # foi. `evidencia.gravar` não herda nada para a raiz, estampa procedência
+    # (sha, data, origem) e preserva a afirmação antiga, datada, em
+    # `verificacao_anterior`.
     evidence = ROOT / "docs/execucao/evidencias/rls-cruzada-sicoob.json"
-    if evidence.exists():
-        previous = json.loads(evidence.read_text())
-        if previous.get("producao_verificada") is True:
-            for field in ("producao_verificada", "projeto_canonico", "postgres_remoto", "aplicacao_remota"):
-                result[field] = previous[field]
-    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    print(json.dumps(result, ensure_ascii=False))
+    final = gravar_evidencia(
+        evidence,
+        result,
+        root=ROOT,
+        origem=f"postgres descartavel em conteiner ({CONTAINER})",
+    )
+    print(json.dumps(final, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
