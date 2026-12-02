@@ -6240,12 +6240,12 @@
   {
    "arquivo": "tests/lib/auth/sensitive-browser-data.test.ts",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 111,
    "testa": [
     "src/lib/auth/sensitive-browser-data.ts",
     "src/stores/useNavigationStore.ts"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "tests/lib/bi/categoria-sem-comparativo.test.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ee821a763` · branch `main` · 2026-12-02 05:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecc70ad63a` · branch `main` · 2026-12-02 06:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1517,6 +1517,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SystemFeatureKey | feature_cart_system \| feature_marketing_newsletter | `src/lib/system-features.ts` |
 | DevRouteUxEvent | view \| back \| retry \| fallback \| request_access \| copy_link \| mail \| abandon | `src/lib/access/dev-route-telemetry.ts` |
 | RequiredRole | dev \| supervisor \| agente \| gestor_compras \| gerente_pa \| vendedor | `src/lib/access/role-policy.ts` |
+| SENSITIVE_LOCAL_STORAGE_PREFIXES | 'autosave_' | `src/lib/auth/sensitive-browser-data.ts` |
 | SENSITIVE_LOCAL_STORAGE_KEYS | 'product-favorites', 'product-comparison', 'recently-viewed-products', 'duplicate_product', // Histórico de navegação: guarda até 20 entradas com o TÍTULO da página // visitada (useNavigationStore), ou seja, nomes de orçamentos, de kits e de // clientes. Ficava para trás no logout e aparecia para o … | `src/lib/auth/sensitive-browser-data.ts` |
 | SsoFailureReason | provider \| exchange \| timeout \| unexpected | `src/lib/auth/sso-errors.ts` |
 | StepUpErrorKind | step_up_required \| step_up_invalid \| dev_role_required | `src/lib/auth/step-up-error.ts` |
@@ -5768,7 +5769,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7928 testes em 832 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7932 testes em 832 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

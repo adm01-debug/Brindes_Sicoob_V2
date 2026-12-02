@@ -1161,10 +1161,11 @@
    "camada": "lib",
    "exports": [
     "SENSITIVE_LOCAL_STORAGE_KEYS",
+    "SENSITIVE_LOCAL_STORAGE_PREFIXES",
     "clearSensitiveBrowserData"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 61,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
+  "sha": "ecc70ad63adc99ed21d777f22e2076f881014fd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 05:47 UTC",
+  "generated_at": "2026-12-02 06:03 UTC",
   "files_total": 5459,
   "code_files": 4002,
-  "code_lines": 591384
+  "code_lines": 591454
  },
  "version": "1.3.2",
- "facts_hash": "dfe30a4c6e659e85",
+ "facts_hash": "9420722f33cf3c6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -67529,7 +67529,7 @@
   {
    "module": "src/lib",
    "files": 170,
-   "lines": 23255,
+   "lines": 23280,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -68693,7 +68693,7 @@
   {
    "module": "tests",
    "files": 793,
-   "lines": 104152,
+   "lines": 104197,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76679,6 +76679,11 @@
     "file": "src/lib/access/role-policy.ts",
     "name": "RequiredRole",
     "values": "dev | supervisor | agente | gestor_compras | gerente_pa | vendedor"
+   },
+   {
+    "file": "src/lib/auth/sensitive-browser-data.ts",
+    "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
+    "values": "'autosave_'"
    },
    {
     "file": "src/lib/auth/sensitive-browser-data.ts",
@@ -141345,6 +141350,22 @@
    {
     "file": "tests/lib/auth/sensitive-browser-data.test.ts",
     "name": "não propaga erro quando o armazenamento está bloqueado"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "apaga o rascunho de orçamento do autosave, que tem chave dinâmica"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "apaga TODAS as chaves do prefixo, sem pular por reindexação"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "não apaga chave que só contém o prefixo no meio do nome"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "o prefixo do autosave está declarado na lista de prefixos"
    },
    {
     "file": "tests/lib/bi/categoria-sem-comparativo.test.ts",
@@ -226392,12 +226413,17 @@
   },
   "src/lib/auth/sensitive-browser-data.ts": {
    "path": "src/lib/auth/sensitive-browser-data.ts",
-   "lines": 36,
+   "lines": 61,
    "exports": [
+    "const SENSITIVE_LOCAL_STORAGE_PREFIXES",
     "const SENSITIVE_LOCAL_STORAGE_KEYS",
     "function clearSensitiveBrowserData"
    ],
    "enums": [
+    {
+     "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
+     "values": "'autosave_'"
+    },
     {
      "name": "SENSITIVE_LOCAL_STORAGE_KEYS",
      "values": "'product-favorites', 'product-comparison', 'recently-viewed-products', 'duplicate_product', // Histórico de navegação: guarda até 20 entradas com o TÍTULO da página // visitada (useNavigationStore), ou seja, nomes de orçamentos, de kits e de // clientes. Ficava para trás no logout e aparecia para o …"
@@ -264153,7 +264179,7 @@
   },
   "tests/lib/auth/sensitive-browser-data.test.ts": {
    "path": "tests/lib/auth/sensitive-browser-data.test.ts",
-   "lines": 66,
+   "lines": 111,
    "is_test": true,
    "errors": [
     "storage bloqueado"
@@ -264163,7 +264189,11 @@
     "clearSensitiveBrowserData",
     "apaga o histórico de navegação do armazenamento e do store",
     "apaga todas as chaves por usuário e limpa a sessão",
-    "não propaga erro quando o armazenamento está bloqueado"
+    "não propaga erro quando o armazenamento está bloqueado",
+    "apaga o rascunho de orçamento do autosave, que tem chave dinâmica",
+    "apaga TODAS as chaves do prefixo, sem pular por reindexação",
+    "não apaga chave que só contém o prefixo no meio do nome",
+    "o prefixo do autosave está declarado na lista de prefixos"
    ]
   },
   "tests/lib/bi/categoria-sem-comparativo.test.ts": {
@@ -268886,10 +268916,20 @@
   }
  },
  "git": {
-  "sha": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
+  "sha": "ecc70ad63adc99ed21d777f22e2076f881014fd2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ecc70ad",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)",
+    "files": [
+     "src/lib/auth/sensitive-browser-data.ts",
+     "tests/lib/auth/sensitive-browser-data.test.ts"
+    ]
+   },
    {
     "sha": "3ee821a",
     "date": "2026-12-02",
@@ -269423,20 +269463,6 @@
     "files": [
      "src/components/expert/chat/ChatInputBar.tsx"
     ]
-   },
-   {
-    "sha": "5b1b14b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: TTS cai para a voz do navegador e diz a causa real do erro (ADM-55) (#549)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "src/components/expert/chat/useExpertChatTts.ts",
-     "src/hooks/voice/playTtsAudio.ts",
-     "src/hooks/voice/speechSynthesisFallback.ts",
-     "supabase/functions/_shared/external-read-only.ts",
-     "tests/hooks/useExpertChatTtsFallback.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -269453,10 +269479,6 @@
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    4
-   ],
-   [
     ".github/workflows/deploy-sicoob-functions.yml",
     3
    ],
@@ -269470,6 +269492,10 @@
    ],
    [
     "tests/scripts/verify-supabase-functions-published.test.ts",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     3
    ],
    [

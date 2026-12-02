@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
+  "commit": "ecc70ad63adc99ed21d777f22e2076f881014fd2",
   "branch": "main",
-  "data_commit": "2026-12-02T05:45:36Z",
+  "data_commit": "2026-12-02T06:02:31Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ecc70ad",
+    "data": "2026-12-02",
+    "assunto": "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)"
+   },
    {
     "sha": "3ee821a",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "f09d08a",
     "data": "2026-12-01",
     "assunto": "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)"
-   },
-   {
-    "sha": "d44f7a0",
-    "data": "2026-12-01",
-    "assunto": "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)"
    }
   ],
-  "arquivos_mudados_7d": 644,
+  "arquivos_mudados_7d": 646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5455,
   "arquivos_codigo": 3302,
-  "linhas_codigo": 523226,
+  "linhas_codigo": 523296,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 170,
-   "linhas": 23255
+   "linhas": 23280
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -940,7 +940,7 @@
   },
   "tests/lib": {
    "arquivos": 89,
-   "linhas": 10247
+   "linhas": 10292
   },
   "tests/load": {
    "arquivos": 1,
