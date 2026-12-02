@@ -328,6 +328,10 @@ const TARGETS = [
     file: "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
     sha256: "92c25595ebd66fc8d4b73487be99040e4d14cecaa7e432385b3b46713ab56d56",
   },
+  {
+    file: "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+    sha256: "6d8187fe6545f2df07ba54f1d8a097e01fa72b8da1a1a9809e0ef5c85f02030b",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
