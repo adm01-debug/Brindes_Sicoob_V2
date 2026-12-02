@@ -72,6 +72,7 @@
   "supabase/functions/_shared/jwt-structure.ts",
   "supabase/functions/_shared/mcp-scopes.ts",
   "supabase/functions/_shared/mcp-violations.ts",
+  "supabase/functions/_shared/notification-loop-guard.ts",
   "supabase/functions/_shared/pgrest-filter.test.ts",
   "supabase/functions/_shared/pgrest-filter.ts",
   "supabase/functions/_shared/pii-redaction.test.ts",
@@ -3004,7 +3005,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 1,
-   "linhas": 280,
+   "linhas": 312,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3032,6 +3033,7 @@
    "usa_shared": [
     "cors.ts",
     "internal-service-auth.ts",
+    "notification-loop-guard.ts",
     "web-push.ts"
    ],
    "chamada_pelo_front": [],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "33355a9238688446b986a5e8687de2a7ea276448",
+  "commit": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
   "branch": "main",
-  "data_commit": "2026-12-02T04:26:08Z",
+  "data_commit": "2026-12-02T04:58:26Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "bb4210c",
+    "data": "2026-12-02",
+    "assunto": "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)"
+   },
    {
     "sha": "33355a9",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "16abbf4",
     "data": "2026-12-01",
     "assunto": "feat: historico de preco do produto na tela (FE-031) (#529)"
-   },
-   {
-    "sha": "8eb412e",
-    "data": "2026-12-01",
-    "assunto": "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)"
    }
   ],
-  "arquivos_mudados_7d": 636,
+  "arquivos_mudados_7d": 638,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,11 +156,11 @@
     "mudancas": 101
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
-    "mudancas": 85
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 86
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
@@ -206,11 +206,11 @@
     "mudancas": 18
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 13
+    "arquivo": "package-lock.json",
+    "mudancas": 12
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5451,
-  "arquivos_codigo": 3298,
-  "linhas_codigo": 522736,
+  "arquivos_total": 5453,
+  "arquivos_codigo": 3300,
+  "linhas_codigo": 522961,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1028,
+  "testes": 1029,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -851,8 +851,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 234,
-   "linhas": 39109
+   "arquivos": 235,
+   "linhas": 39220
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,8 +915,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 21,
-   "linhas": 1616
+   "arquivos": 22,
+   "linhas": 1730
   },
   "tests/fixtures": {
    "arquivos": 1,

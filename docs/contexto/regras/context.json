@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "33355a9238688446b986a5e8687de2a7ea276448",
+  "sha": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 05:15 UTC",
-  "files_total": 5455,
-  "code_files": 3998,
-  "code_lines": 590894
+  "generated_at": "2026-12-02 05:26 UTC",
+  "files_total": 5457,
+  "code_files": 4000,
+  "code_lines": 591119
  },
  "version": "1.3.2",
- "facts_hash": "57a85b88fe039340",
+ "facts_hash": "78434261c8c61934",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1551,
+   ".ts": 1553,
    ".tsx": 1507,
    ".sql": 721,
    ".mjs": 153,
@@ -68333,8 +68333,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 234,
-   "lines": 39109,
+   "files": 235,
+   "lines": 39220,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68472,6 +68472,7 @@
     "jwt-structure.ts: hasJwtStructure",
     "mcp-scopes.ts: KNOWN_SCOPES, McpScope, FULL_SCOPE, isFullAccess, areScopesValid, FULL_SCOPE_MAX_TTL_MS",
     "mcp-violations.ts: McpViolationReason, RecordMcpViolationInput, recordMcpViolation, mapViolationReason",
+    "notification-loop-guard.ts: JANELA_LINHA_RECENTE_SEGUNDOS, TITULO_MAX, MENSAGEM_MAX, PayloadNotificacao, LinhaCandidata, encontrarLinhaJaGravada",
     "pgrest-filter.ts: sanitizeIlikeValue",
     "pii-redaction.ts: redactPotentialPii",
     "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest",
@@ -68480,8 +68481,7 @@
     "read-limited-body.ts: LimitedBody, readLimitedBody, decodeLimitedBody",
     "request-id.ts: REQUEST_ID_HEADER, TRACEPARENT_HEADER, getOrCreateRequestId, makeRequestLogger, withRequestIdBody, withRequestIdHeader",
     "retry-backoff.ts: RetryOptions, RetryResult, isTransientError, nextDelayMs, retryWithBackoff, retrySupabaseCall",
-    "scheduled-report-data.ts: ScheduledReportRow, generateScheduledReportHtml",
-    "scheduled-report-email.ts: buildScheduledReportIdempotencyKey, DUPLICATE_RECEIPT, sendScheduledReportEmail"
+    "scheduled-report-data.ts: ScheduledReportRow, generateScheduledReportHtml"
    ],
    "docs": [
     "ai-usage.ts: AI Usage Tracking Helper Tracks AI consumption per user with quota checking and cost estimation.",
@@ -68542,6 +68542,7 @@
     "supabase/functions/_shared/jwt-structure.ts",
     "supabase/functions/_shared/mcp-scopes.ts",
     "supabase/functions/_shared/mcp-violations.ts",
+    "supabase/functions/_shared/notification-loop-guard.ts",
     "supabase/functions/_shared/pgrest-filter.test.ts",
     "supabase/functions/_shared/pgrest-filter.ts",
     "supabase/functions/_shared/pii-redaction.test.ts",
@@ -68581,8 +68582,7 @@
     "supabase/functions/cleanup-novelties/index.ts",
     "supabase/functions/cnpj-lookup/index.ts",
     "supabase/functions/collections-public-react/index.ts",
-    "supabase/functions/collections-watcher/index.ts",
-    "supabase/functions/commemorative-dates/index.ts"
+    "supabase/functions/collections-watcher/index.ts"
    ]
   },
   {
@@ -68692,8 +68692,8 @@
   },
   {
    "module": "tests",
-   "files": 790,
-   "lines": 103869,
+   "files": 791,
+   "lines": 103983,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85101,6 +85101,10 @@
     "text": "* Tamanho mínimo da justificativa para chaves full. */"
    },
    {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "text": "edge; aqui fica a regra de correspondência, que é a parte sujeita a erro."
+   },
+   {
     "file": "supabase/functions/_shared/portal-access-policy.ts",
     "text": "* Contrato fechado do diretório de orçamento. O cliente escolhe somente a ação"
    },
@@ -99042,6 +99046,21 @@
     "file": "supabase/functions/_shared/mcp-scopes.ts",
     "name": "FULL_SCOPE_MIN_JUSTIFICATION",
     "value": "20"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "name": "JANELA_LINHA_RECENTE_SEGUNDOS",
+    "value": "120"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "name": "TITULO_MAX",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "name": "MENSAGEM_MAX",
+    "value": "5000"
    },
    {
     "file": "supabase/functions/_shared/request-id.ts",
@@ -131217,6 +131236,74 @@
    {
     "file": "tests/edge-functions/migration-health-check.test.ts",
     "name": "recusa erro RPC, tabela indisponível, resposta vazia e RLS desligado"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "acha a linha idêntica e devolve o id"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "devolve null quando não há candidata — a edge então grava, como antes"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "não confunde notificação de outro assunto"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "não casa quando o tipo difere"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "casa quando a linha não traz tipo nem categoria"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "escolhe a primeira candidata da lista, que a edge ordena por mais recente"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "truncamento: o caso que faria o laço sobreviver só para as notificações longas"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "casa o payload truncado com a linha inteira do banco"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "igualdade simples NÃO casaria — é por isso que a comparação é por prefixo"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "inicioDaJanela"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "recua exatamente a janela configurada"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "a janela cobre com folga o timeout de 5s do net.http_post do trigger"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "a edge consulta antes de gravar"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "procura a linha existente antes do insert"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "só grava quando não achou nada"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "devolve na resposta se reaproveitou, para dar como conferir em produção"
    },
    {
     "file": "tests/edge-functions/parseAiResponse.test.ts",
@@ -167573,6 +167660,10 @@
    {
     "file": "supabase/functions/send-digest/index.ts",
     "limit": "500"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
+    "limit": "20"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/index.ts",
@@ -240169,6 +240260,36 @@
    ],
    "doc": "Helper para registrar tentativas bloqueadas de acesso a chaves MCP. Dispara `record_mcp_access_violation` no banco, que por sua vez verifica o threshold de abuso e gera alertas para admins. Falhas de log são silenciadas para nunca derrubar o caminho de erro."
   },
+  "supabase/functions/_shared/notification-loop-guard.ts": {
+   "path": "supabase/functions/_shared/notification-loop-guard.ts",
+   "lines": 79,
+   "exports": [
+    "const JANELA_LINHA_RECENTE_SEGUNDOS",
+    "const TITULO_MAX",
+    "const MENSAGEM_MAX",
+    "interface PayloadNotificacao",
+    "interface LinhaCandidata",
+    "function encontrarLinhaJaGravada",
+    "function inicioDaJanela"
+   ],
+   "params": [
+    {
+     "name": "JANELA_LINHA_RECENTE_SEGUNDOS",
+     "value": "120"
+    },
+    {
+     "name": "TITULO_MAX",
+     "value": "500"
+    },
+    {
+     "name": "MENSAGEM_MAX",
+     "value": "5000"
+    }
+   ],
+   "rule_comments": [
+    "edge; aqui fica a regra de correspondência, que é a parte sujeita a erro."
+   ]
+  },
   "supabase/functions/_shared/pgrest-filter.test.ts": {
    "path": "supabase/functions/_shared/pgrest-filter.test.ts",
    "lines": 30,
@@ -247282,10 +247403,14 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 280,
+   "lines": 312,
    "tables": [
     {
      "table": "notification_preferences",
+     "op": "select"
+    },
+    {
+     "table": "workspace_notifications",
      "op": "select"
     },
     {
@@ -247323,6 +247448,14 @@
    ],
    "table_cols": {
     "notification_preferences": [
+     "user_id"
+    ],
+    "workspace_notifications": [
+     "category",
+     "id",
+     "message",
+     "title",
+     "type",
      "user_id"
     ],
     "push_subscriptions": [
@@ -247399,6 +247532,9 @@
    ],
    "rule_comments": [
     "Detalhe interno do banco fica so no log; o retorno traz apenas o codigo."
+   ],
+   "pagination": [
+    "20"
    ],
    "uses_service_role": true
   },
@@ -258734,6 +258870,30 @@
     "recusa erro RPC, tabela indisponível, resposta vazia e RLS desligado"
    ]
   },
+  "tests/edge-functions/notification-loop-guard.test.ts": {
+   "path": "tests/edge-functions/notification-loop-guard.test.ts",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar",
+    "acha a linha idêntica e devolve o id",
+    "devolve null quando não há candidata — a edge então grava, como antes",
+    "não confunde notificação de outro assunto",
+    "não casa quando o tipo difere",
+    "casa quando a linha não traz tipo nem categoria",
+    "escolhe a primeira candidata da lista, que a edge ordena por mais recente",
+    "truncamento: o caso que faria o laço sobreviver só para as notificações longas",
+    "casa o payload truncado com a linha inteira do banco",
+    "igualdade simples NÃO casaria — é por isso que a comparação é por prefixo",
+    "inicioDaJanela",
+    "recua exatamente a janela configurada",
+    "a janela cobre com folga o timeout de 5s do net.http_post do trigger",
+    "a edge consulta antes de gravar",
+    "procura a linha existente antes do insert",
+    "só grava quando não achou nada",
+    "devolve na resposta se reaproveitou, para dar como conferir em produção"
+   ]
+  },
   "tests/edge-functions/parseAiResponse.test.ts": {
    "path": "tests/edge-functions/parseAiResponse.test.ts",
    "lines": 176,
@@ -268529,10 +268689,21 @@
   }
  },
  "git": {
-  "sha": "33355a9238688446b986a5e8687de2a7ea276448",
+  "sha": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "bb4210c",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)",
+    "files": [
+     "supabase/functions/_shared/notification-loop-guard.ts",
+     "supabase/functions/send-notification/index.ts",
+     "tests/edge-functions/notification-loop-guard.test.ts"
+    ]
+   },
    {
     "sha": "33355a9",
     "date": "2026-12-02",
@@ -269064,16 +269235,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "b943bb2",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(manage-users): supervisor não cria nem assume conta dev (#565)",
-    "files": [
-     "supabase/functions/manage-users/index.ts",
-     "tests/security/manage-users-authz.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -269142,19 +269303,19 @@
     2
    ],
    [
+    "supabase/functions/_shared/notification-loop-guard.ts",
+    1
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/notification-loop-guard.test.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/comparison-price-watcher-contract.ts",
-    1
-   ],
-   [
-    "docs/agentes/servicos.md",
-    1
-   ],
-   [
-    "scripts/enterprise-dossier-builder.mjs",
     1
    ]
   ]

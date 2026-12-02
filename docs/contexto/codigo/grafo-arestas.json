@@ -12826,6 +12826,7 @@
   "supabase/functions/send-notification/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/notification-loop-guard.ts",
    "supabase/functions/_shared/web-push.ts"
   ],
   "supabase/functions/send-scheduled-reports/index.ts": [

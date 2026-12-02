@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1028,
+ "total": 1029,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 786
+  "unit": 787
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 766
+   "arquivos": 767
   },
   {
    "padrao": "e2e/",
@@ -4336,6 +4336,15 @@
     "supabase/functions/migration-health-check/contract.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/notification-loop-guard.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "supabase/functions/_shared/notification-loop-guard.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "tests/edge-functions/parseAiResponse.test.ts",
@@ -9589,6 +9598,7 @@
   "supabase/functions/_shared/ilike-pattern.ts": 1,
   "supabase/functions/_shared/internal-service-auth.ts": 1,
   "supabase/functions/_shared/jwt-structure.ts": 1,
+  "supabase/functions/_shared/notification-loop-guard.ts": 1,
   "supabase/functions/_shared/pgrest-filter.ts": 1,
   "supabase/functions/_shared/pii-redaction.ts": 1,
   "supabase/functions/_shared/portal-access-policy.ts": 2,
