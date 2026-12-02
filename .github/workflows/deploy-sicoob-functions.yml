@@ -93,7 +93,49 @@ jobs:
             ownership-repair \
             rls-matrix-export \
             secrets-manager \
-            step-up-verify
+            step-up-verify \
+            admin-audit-hook \
+            bi-share-dossier \
+            bitrix-sync \
+            categories-api \
+            cleanup-notifications \
+            cnpj-lookup \
+            collections-public-react \
+            commemorative-dates \
+            comparisons-public-react \
+            connection-tester \
+            connections-hub-audit \
+            dropbox-list \
+            elevenlabs-scribe-token \
+            elevenlabs-tts \
+            external-connections-sync \
+            external-db-inspect \
+            favorites-public-react \
+            full-op-diagnostics \
+            github-credentials-test \
+            github-fix-config \
+            image-proxy \
+            kit-public-view \
+            log-login-attempt \
+            manage-users \
+            materials-api \
+            mcp-server \
+            migration-health-check \
+            monthly-health-report \
+            process-queue \
+            process-scheduled-reports \
+            quote-approval \
+            rate-limit-check \
+            rls-audit \
+            rls-integration-tests \
+            send-digest \
+            sicoob-seed \
+            sicoob-seed-qa \
+            sync-quote-bitrix \
+            system-healthcheck \
+            validate-access \
+            verify-email \
+            visual-search
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
           done

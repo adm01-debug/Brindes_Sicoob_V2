@@ -1,35 +1,8 @@
 {
-  "medidoEm": "2026-12-02T12:33:13.977Z",
+  "medidoEm": "2026-12-02T15:47:39.231Z",
   "comoRegerar": "node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar",
   "porQue": "deploy-sicoob-functions.yml publica somente requiredFunctions; função fora dela nunca recebe correção em produção.",
-  "semCaminhoDePublicacao": [
-    "admin-audit-hook",
-    "bi-share-dossier",
-    "categories-api",
-    "cnpj-lookup",
-    "collections-public-react",
-    "comparisons-public-react",
-    "connection-tester",
-    "connections-hub-audit",
-    "dropbox-list",
-    "elevenlabs-scribe-token",
-    "elevenlabs-tts",
-    "external-connections-sync",
-    "external-db-inspect",
-    "favorites-public-react",
-    "full-op-diagnostics",
-    "github-credentials-test",
-    "image-proxy",
-    "kit-public-view",
-    "log-login-attempt",
-    "manage-users",
-    "materials-api",
-    "mcp-server",
-    "quote-approval",
-    "system-healthcheck",
-    "validate-access",
-    "visual-search"
-  ],
+  "semCaminhoDePublicacao": [],
   "apenasE2ENaoPublicar": [
     "e2e-cleanup"
   ]
