@@ -486,22 +486,24 @@ Ou seja: **publicar a partir do repositório apaga comportamento que só existe 
 e **sai o título atual do e-mail agendado**. No `sicoob-seed`, saem os quatro nomes de papel que o
 seed do repositório não cria.
 
-Conclusão revista, em dois lotes:
+Conclusão revista, em dois lotes — **e os 8 casos foram abertos um por um, com o valor na mão**:
 
-- **Lote A, seguro, 58 funções:** as 40 no-op e as que só somam comportamento, sem valor vivo
-  exclusivo de produção. Publicar fecha a armadilha sem risco de regressão.
-- **Lote B, 6 funções, exige código antes da allowlist:** `process-scheduled-reports`,
-  `visual-search`, `sicoob-seed`, `health-check`, `bi-share-dossier` e `connection-tester`. Para
-  essas, entrar na allowlist **sem antes trazer o que só existe em produção para dentro do
-  repositório seria regressão** — e a regra do dono é explícita de que o sistema não pode perder
-  função. O caminho é PR de código que reponha os títulos, papéis e listas de SELECT, e só depois a
-  entrada na allowlist.
+| função | valor que só existe em produção | leitura depois de abrir |
+| --- | --- | --- |
+| `process-scheduled-reports` | `"Relatório de Orçamentos"`, `"Relatório de Pedidos"` e as duas listas de SELECT (`id, quote_number, status, total, created_at, client_name, client_company` e `id, order_number, status, total, created_at, client_name`) | **custo real.** Publicar muda a forma do e-mail agendado. Lote B. |
+| `sicoob-seed` | `sicoob_pa`, `sicoob_singular`, `sicoob_central`, `sicoob_gestor` | **custo real.** São os papéis que o seed cria e o seed do repositório não os tem. Lote B. |
+| `visual-search` | `id, name, sku, category_name, subcategory, description, price, colors, materials, tags, images` | **falso positivo.** Conferido coluna por coluna: as 11 de produção estão todas nas 12 do repositório, que só acrescenta `sale_price`. Superconjunto — publicar amplia. |
+| `health-check` | `"No credentials"` | **falso positivo.** Produção roda a sonda completa antiga; o repositório tem 4 linhas de liveness de propósito, porque **a sonda completa virou `system-healthcheck`** (128 linhas), é ela que o front chama (`src/lib/cloud-status.ts:137`) e ela está idêntica em produção. Nenhum consumidor lê `checks.external_db`. |
+| `bi-share-dossier` | `"Server not configured (missing secret)"`, `"[bi-share-dossier] error"` | **falso positivo.** O repositório diz o mesmo com mais precisão: `"BI_SHARE_SECRET is not configured"` e `"[bi-share-dossier] request failed"`. |
+| `connection-tester` | `"history insert failed"`, `"auto-upsert failed"`, `"history insert failed (auto)"` | **falso positivo.** O repositório trocou mensagem solta por classe de erro tipada, `ConnectionTestPersistenceError("history" \| "connection", …)` (`_shared/connection-test-runner.ts:71,276,322`). Mesma informação, estruturada. |
+| `admin-audit-hook` | `"authorization, x-client-info, apikey, content-type, traceparent"` | **falso positivo.** `_shared/cors.ts:30` permite esses **e mais** (`tracestate`, `baggage`). |
+| `connections-hub-audit` | `retry_failed_webhook_deliveries`, `cleanup_webhook_logs` e 3 rótulos de estado | **falso positivo.** Produção audita nome de função; o repositório audita nome de job do `pg_cron` (`index.ts:55-58`). Mesma capacidade, nome corrigido. |
 
-Duas das 8 a outra sessão já derrubou conferindo, e não contam como custo: `admin-audit-hook` (era
-casamento exato de string — `_shared/cors.ts:30` do repositório permite `traceparent, tracestate,
-baggage` **e mais**, produção é subconjunto, publicar amplia) e `connections-hub-audit` (produção
-audita nome de função, o repositório audita nome de job do `pg_cron` em `index.ts:55-58` — mesma
-capacidade, nome corrigido).
+- **Lote A — 62 funções, seguro.** Allowlist direto: as no-op, as que só somam comportamento e as 6
+  acima cujo "valor exclusivo de produção" é superconjunto, renomeação ou mensagem reescrita.
+- **Lote B — 2 funções, código antes.** `process-scheduled-reports` e `sicoob-seed`. Entrar na
+  allowlist sem antes repor esses valores no repositório **seria regressão**. O caminho é PR de
+  código com os dois títulos, as duas listas de SELECT e os quatro papéis, e só depois a allowlist.
 
 **O lote B é piso, não teto.** A medição do sentido inverso enxerga só literal entre aspas, então
 valor trocado dentro de template literal, ou número solto, escapa das duas ferramentas. Pode haver
