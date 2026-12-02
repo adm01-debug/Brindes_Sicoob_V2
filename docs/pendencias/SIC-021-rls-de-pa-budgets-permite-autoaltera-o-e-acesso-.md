@@ -54,3 +54,13 @@ RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a pr�
 - Observacao de dado: `pa_budgets` tem 6 linhas e `cooperativa_budgets` 1 em producao (contagem de
   01/12/2026) — a frase "sem dados reais" tambem estava desatualizada. Mesmo assim o exercicio de
   escrita pertence ao banco descartavel, nunca a producao.
+
+- FECHADO em 2026-12-02. O que faltava era exercitar o comportamento, e isso **já roda no CI**:
+  `scripts/qa/simular-autoridade-verbas-sicoob.py` sobe um Postgres descartável e assegura, com
+  papéis reais, que o gestor da cooperativa A só vê a verba dela (l.136-137), consegue alterar a
+  própria verba mas não a da cooperativa B (l.138-139), que o gerente não consegue subir
+  `limite_alcada` (l.142, permanece 500), que nem gestor nem gerente alteram `verba_consumida`
+  (l.154-156) e que gestor inativo não vê nada (l.158). O script é passo obrigatório de
+  `.github/workflows/ci.yml:121` e de `.github/workflows/sicoob-ci.yml:51`. Com a migration
+  20261013115605 já aplicada em produção (confirmado em 21/11 via `pg_policies`), a regra está
+  no banco e a catraca está no CI.
