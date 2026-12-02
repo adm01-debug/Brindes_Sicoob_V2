@@ -194,6 +194,19 @@ export function ehModuloDoProjeto(spec) {
  * Literais numéricos, que também atravessam a transpilação. Fecham metade da
  * lacuna que os literais de texto deixam: um limite trocado a mão (`5` -> `500`)
  * não cria símbolo novo nem cadeia nova e passaria invisível.
+ *
+ * ASSIMETRIA DELIBERADA: ao contrário do literal de texto, o número NÃO é
+ * procurado no repo inteiro, só no mesmo módulo. Número se repete por
+ * coincidência — `503` aparece em `external-db-inspect:50`,
+ * `process-scheduled-reports:143`, `trends-insights:76` e `sicoob-seed:129`,
+ * sem nenhuma relação entre eles. Procurar no repo inteiro silenciaria achado
+ * real: foi o `503` do `health-check`, que ninguém devolve nessa função nem em
+ * `system-healthcheck` e que levantou a única pergunta do lote que o código não
+ * responde (monitor externo de uptime que dependa de 503 deixa de ver
+ * degradação). O preço é um falso positivo conhecido: valor que saiu de inline
+ * para constante nomeada em outro módulo, como o `.limit(100)` que virou
+ * `ROW_LIMIT` em `_shared/scheduled-report-data.ts:19`. Um falso positivo barato
+ * vale mais que um achado escondido. Não "corrija" isto para o repo inteiro.
  * Descarta número de 1 ou 2 dígitos: índice, `0`, `1`, `-1` e afins aparecem em
  * toda parte e só gerariam ruído.
  */
