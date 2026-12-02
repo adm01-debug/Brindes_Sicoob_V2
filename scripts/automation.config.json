@@ -668,6 +668,21 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-qa-test-evidencia",
+      "kind": "legacy",
+      "files": ["scripts/qa/test_evidencia.py"],
+      "manual": ["python3", "scripts/qa/test_evidencia.py"],
+      "triggers": ["manual"],
+      "reason": "Teste do helper de procedência de evidência, no mesmo padrão de scripts/regras_negocio/test_generate.py. Execução manual: o dispatcher não executa esta operação."
+    },
+    {
+      "id": "helper-qa-evidencia",
+      "kind": "helper",
+      "files": ["scripts/qa/evidencia.py"],
+      "callers": ["scripts/qa/simular-rls-cruzada-sicoob.py"],
+      "triggers": []
+    },
+    {
       "id": "legacy-56905d21e50677dd",
       "kind": "legacy",
       "files": ["scripts/qa/postgres_ready.py"],
