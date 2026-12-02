@@ -88,6 +88,7 @@
     "inventario:mudou": "node scripts/inventario/mudou-conteudo.mjs",
     "inventario:test": "node --test scripts/inventario/gerar-banco.unit.mjs scripts/inventario/mudou-conteudo.unit.mjs",
     "check:live-api-inventory": "node scripts/db/check-live-api-inventory.mjs",
+    "check:migrations-manifest": "node scripts/db/classify-migrations-manifest.mjs",
     "seed:qa": "node scripts/seed-qa.mjs",
     "test:rls": "node scripts/test-rls.mjs",
     "healthcheck": "node scripts/healthcheck.mjs",

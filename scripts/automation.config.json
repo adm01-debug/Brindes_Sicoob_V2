@@ -398,6 +398,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-db-classify-migrations-manifest",
+      "kind": "legacy",
+      "files": ["scripts/db/classify-migrations-manifest.mjs"],
+      "manual": ["node", "scripts/db/classify-migrations-manifest.mjs"],
+      "triggers": ["manual"],
+      "reason": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md: rotula cada migration e grava supabase/migrations_manifest.json. Mesmo padrão `legacy` dos vizinhos de scripts/db; referências literais: package.json:scripts (check:migrations-manifest). O dispatcher não executa esta operação porque ela lê o banco de produção."
+    },
+    {
       "id": "legacy-762cd820be3e7504",
       "kind": "legacy",
       "files": ["scripts/db/check-runtime-refs.mjs"],
