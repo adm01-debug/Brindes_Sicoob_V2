@@ -63,6 +63,12 @@ export function detectarInvocadas(funcoes, textoDasOrigens) {
     const padrao = new RegExp(
       `invoke\\(\\s*['"\`]${e}['"\`]` +
         `|invokeEdge\\(\\s*['"\`]${e}['"\`]` +
+        // `getSupabaseFunctionUrl('nome')` monta a URL por helper, entao nao
+        // casa com nenhum dos outros tres padroes. Dez funcoes de `src/` sao
+        // chamadas so por aqui — `ai-recommendations` entre elas, que sem esta
+        // linha era classificada como "so do E2E, nao publicar" enquanto
+        // `src/hooks/useAIRecommendations.ts:108` a chama em producao.
+        `|getSupabaseFunctionUrl\\(\\s*['"\`]${e}['"\`]` +
         `|functions/v1/${e}(?:['"\`/?]|$)`,
       'm',
     );

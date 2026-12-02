@@ -126,9 +126,9 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   Vercel é o publicador oficial (decidido 08/11/2026); nenhum workflow publica o front. CSP
   duplicada em `vercel.json` e `public/_headers` — mexeu em uma, mexa na outra.
 - **Edge functions** — deploy só por `deploy-sicoob-functions.yml` (dispatch com `PUBLICAR`, allowlist de
-  32 funções, incluindo os 7 workers de `pg_cron`); as outras 78 **não sobem por ali**. Confirme o run;
+  34 funções, incluindo os 7 workers de `pg_cron`); as outras 76 **não sobem por ali**. Confirme o run;
   nunca deploy manual. **Corrigir função fora da allowlist não muda nada em produção**: medido em
-  02/12/2026, 38 funções que o front invoca estão fora dela (`npm run check:edge-allowlist:listar`), e
+  02/12/2026, 43 funções que o front invoca estão fora dela (`npm run check:edge-allowlist:listar`), e
   por isso a correção de injeção de prompt da #580 chegou a 6 das 16 edges de IA. Entrar na allowlist é
   mudança de perímetro de produção: vai em lote, com o dono. A catraca
   `npm run check:edge-allowlist` reprova dívida NOVA contra `.edge-allowlist-baseline.json`.

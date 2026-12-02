@@ -12,7 +12,7 @@ import {
 describe('detectarInvocadas — só invocação, nunca menção', () => {
   const funcoes = ['quote-approval', 'manage-users', 'visual-search'];
 
-  it('reconhece as três formas reais de chamar uma edge', () => {
+  it('reconhece as quatro formas reais de chamar uma edge', () => {
     expect(detectarInvocadas(funcoes, `supabase.functions.invoke('quote-approval', {})`)).toEqual([
       'quote-approval',
     ]);
@@ -33,6 +33,23 @@ describe('detectarInvocadas — só invocação, nunca menção', () => {
       `track('edge_chamada', { nome: 'quote-approval' });`,
     ].join('\n');
     expect(detectarInvocadas(funcoes, texto)).toEqual([]);
+  });
+
+  it('reconhece a URL montada por getSupabaseFunctionUrl', () => {
+    // Este era um falso negativo real: a quarta forma de chamar uma edge em
+    // `src/` é o helper que monta a URL, e ele não casa com nenhum dos outros
+    // três padrões. Dez funções de `src/` são chamadas só assim. O caso que
+    // escancarou o furo foi `ai-recommendations`: o E2E a chama pela URL
+    // literal, então a catraca a classificava como "só do E2E, não publicar",
+    // enquanto `src/hooks/useAIRecommendations.ts:108` a chama em produção
+    // justamente por este helper. Sem esta linha, a catraca abençoava
+    // despublicar uma função que o produto usa.
+    expect(
+      detectarInvocadas(funcoes, `fetch(getSupabaseFunctionUrl("quote-approval"), { method: 'POST' })`),
+    ).toEqual(['quote-approval']);
+    expect(detectarInvocadas(funcoes, `getSupabaseFunctionUrl('manage-users')`)).toEqual([
+      'manage-users',
+    ]);
   });
 
   it('não casa nome parcial de outra função', () => {

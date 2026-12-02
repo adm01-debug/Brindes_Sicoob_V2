@@ -1,9 +1,10 @@
 {
-  "medidoEm": "2026-12-02T02:18:26.406Z",
+  "medidoEm": "2026-12-02T02:25:04.359Z",
   "comoRegerar": "node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar",
   "porQue": "deploy-sicoob-functions.yml publica somente requiredFunctions; função fora dela nunca recebe correção em produção.",
   "semCaminhoDePublicacao": [
     "admin-audit-hook",
+    "ai-recommendations",
     "analyze-logo-colors",
     "bi-share-dossier",
     "block-ip-temporarily",
@@ -15,6 +16,7 @@
     "connections-hub-audit",
     "dropbox-list",
     "elevenlabs-scribe-token",
+    "elevenlabs-tts",
     "external-connections-sync",
     "external-db-inspect",
     "favorites-public-react",
@@ -29,20 +31,23 @@
     "log-login-attempt",
     "manage-users",
     "market-intelligence-insights",
+    "materials-api",
     "mcp-keys-issue",
     "mcp-keys-revoke",
     "mcp-keys-update",
+    "mcp-server",
     "ownership-repair",
     "quote-approval",
+    "rls-matrix-export",
     "secrets-manager",
     "semantic-search",
     "sicoob-seed",
     "system-healthcheck",
     "validate-access",
-    "visual-search"
+    "visual-search",
+    "voice-agent"
   ],
   "apenasE2ENaoPublicar": [
-    "ai-recommendations",
     "e2e-cleanup"
   ]
 }
