@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import {
+  APLICADAS_POR_FORA_CURADAS,
   SUPERADAS_CURADAS,
   conflitosComProducao,
   contarDeclarados,
@@ -170,10 +171,55 @@ describe("os quatro rótulos do plano, e só eles", () => {
     expect(comEvidencia.porque).toContain("doufsxqlfjyuvxuezpln");
   });
 
+  it("a lista de aplicadas-por-fora também cita evidência", () => {
+    for (const [versao, motivo] of Object.entries(APLICADAS_POR_FORA_CURADAS)) {
+      expect(motivo.length, versao).toBeGreaterThan(40);
+      expect(motivo, versao).toMatch(/ledger/);
+    }
+  });
+
+  it("veredito curado vence o conflito mecânico", () => {
+    // `20241231000000_saved_filters.sql` conflita (índice sobre coluna inexistente)
+    // JUSTAMENTE porque a capacidade mudou de desenho. Rotular só `conflitante`
+    // esconderia o que fazer com o arquivo.
+    const r = rotular({
+      versao: "20241231000000",
+      declarados: objetosDeclarados("CREATE TABLE public.inexistente (id uuid);"),
+      conflitos: [{ codigo: "42703", detalhe: "INDEX em coluna que não existe" }],
+      noLedger: false,
+      inventario: INVENTARIO,
+    });
+    expect(r.rotulo).toBe("superada");
+  });
+
+  it("curada como aplicada-por-fora não volta a ser conflitante", () => {
+    const r = rotular({
+      versao: "20260304014416",
+      declarados: objetosDeclarados("CREATE TABLE public.user_onboarding (id uuid);"),
+      conflitos: [{ codigo: "42P07", detalhe: "CREATE TABLE user_onboarding já existe" }],
+      noLedger: false,
+      inventario: INVENTARIO,
+    });
+    expect(r.rotulo).toBe("aplicada");
+  });
+
+  it("nenhuma versão está nas duas listas curadas ao mesmo tempo", () => {
+    const repetidas = Object.keys(SUPERADAS_CURADAS)
+      .filter((v) => v in APLICADAS_POR_FORA_CURADAS);
+    expect(repetidas).toEqual([]);
+  });
+
   it("a lista curada aponta para a evidência, não só afirma", () => {
     for (const [versao, motivo] of Object.entries(SUPERADAS_CURADAS)) {
       expect(motivo.length, versao).toBeGreaterThan(40);
-      expect(motivo, versao).toMatch(/doufsxqlfjyuvxuezpln|migrations_archive/);
+      // Fonte verificável = versão de migration, arquivo do repo (com ou sem linha)
+      // ou a ref do catálogo externo. Antes isto exigia uma das duas fontes de 16/09,
+      // o que barrava evidência nova igualmente checável.
+      const citaFonteChecavel =
+        /\b\d{14}\b/.test(motivo) ||
+        /[\w./-]+\.(ts|tsx|sql|md)(:\d+(-\d+)?)?/.test(motivo) ||
+        motivo.includes("doufsxqlfjyuvxuezpln");
+      expect(citaFonteChecavel, `${versao}: ${motivo}`).toBe(true);
     }
   });
 
@@ -214,12 +260,14 @@ describe("o manifesto versionado", () => {
     }
   });
 
-  it("as duas definições incompatíveis de saved_filters caem as duas como conflitante", () => {
+  it("as duas definições incompatíveis de saved_filters seguem incompatíveis, com rótulos diferentes", () => {
     // É a causa do `Supabase Preview` vermelho: `20241231000000` indexa
     // `entity_type` e `20260317213620` recria a tabela com `context`.
+    // O primeiro virou `superada` pelo lote curado de 02/12 — e o conflito
+    // continua registrado, que é a prova de que a curadoria não apaga a medição.
     const por = (v: string) =>
       manifesto.entradas.find((e: { versao: string }) => e.versao === v);
-    expect(por("20241231000000")?.rotulo).toBe("conflitante");
+    expect(por("20241231000000")?.rotulo).toBe("superada");
     expect(por("20241231000000")?.conflitos.join(" ")).toContain("entity_type");
     expect(por("20260317213620")?.rotulo).toBe("conflitante");
     expect(por("20260317213620")?.conflitos.join(" ")).toContain("42P07");
