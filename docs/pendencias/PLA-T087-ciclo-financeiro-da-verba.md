@@ -46,9 +46,24 @@ estados planejado, reservado, comprometido, consumido e disponível, com eventos
     é PLA-T098/PLA-T099, os dois `BLOQUEADA_EXTERNA`.
   - **Os 6 lançamentos de `pa_budget_entries` são uma reconciliação única**, todos
     `tipo='ajuste'`/`estado='consumido'`, todos no mesmo instante, com motivo "Consumo legado do
-    pedido assumido pelo livro". Ela jogou a posição em voo dentro de `consumido` em vez de
-    distribuir em `reservado`/`comprometido` — e é exatamente por isso que
-    `verba_consumida = 30200,00` casa com o esperado do PA `…f3`/2026-10.
+    pedido assumido pelo livro". A aritmética fecha e diz exatamente o que ela fez:
+
+    ```
+    livro:  consumido 45.000,00   comprometido 0,00   reservado 0,00
+    real:   consumido  9.950,00 (completed + delivered)
+            comprometido 35.050,00 (confirmed + in_production + in_transit)
+            reservado     6.200,00 (waiting_approval)
+
+    9.950,00 + 35.050,00 = 45.000,00
+    ```
+
+    Ou seja: ela **somou comprometido + consumido dentro de `consumido`** e **não lançou os
+    6.200,00 de `waiting_approval`**. Não é "a posição em voo toda virou consumido" — é soma de
+    dois estados num, mais um estado não lançado. (Medição cruzada com a outra sessão, que tentou
+    derrubar esta conclusão pelo caminho inverso: mapeou todos os status contra
+    `pa_budget_estado_do_status` e **nenhum devolve NULL**, então não existe estado para o qual o
+    pedido vá sem o livro ter o que lançar; e confirmou **0** registros de `postos_atendimento` e
+    **0** de `sicoob_orders` com id fora do padrão de fixture.)
   - **O ciclo completo é assegurado no CI**, em `scripts/qa/simular-verba-lifecycle.py`, que roda
     no job **"Verba e aprovação transacionais"** (`.github/workflows/sicoob-ci.yml:41,65`), um dos
     10 checks obrigatórios. Ele afirma, com Postgres descartável e papéis reais:
