@@ -326,52 +326,43 @@ Não refiz nenhuma destas; estão aqui para ninguém medir de novo. Autoria: a s
   `tabela for` vindo de **comentário** (a mesma classe de erro de extração que me pegou em §7.3) e
   marcou policies de `storage` como faltantes por filtrar `pg_policies` só em `public` (630 de 686).
 
-### 7.8 O lote da allowlist: pronto, validado e **retido** por duas regras do dono (02/12, 16:00)
+### 7.8 O lote da allowlist **foi feito, dentro da #590** — não refazer (02/12, 15:52)
 
-O dono autorizou o lote. A PR **não** foi aberta, por duas regras dele que valem mais que a
-pressa — e as duas destravam quando a **#590** mergear:
+Eu havia construído e validado o lote num commit local (`28bf38af5`, branch
+`claude/feat-allowlist-lote-64-261202-1600`, nunca empurrada) e o retive por duas regras do dono:
+minha fila estava em 6 PRs, acima do limite de 5, e a **#590** de outra sessão já estava aberta
+exatamente nos mesmos três arquivos. Enquanto isso, a outra sessão recebeu a aprovação do dono na
+sessão dela e **ampliou a própria #590**. **Apaguei a minha branch local; o lote está na #590.**
 
-1. **Limite de fila:** eu estou com **6 PRs abertas** (#599, #600, #601, #602, #604, #606) e a regra
-   é não abrir nova acima de 5. "Esvaziar a fila tem prioridade sobre aumentá-la."
-2. **PR aberta nos mesmos arquivos:** a #590 (de outra sessão) toca exatamente
-   `deploy-sicoob-functions.yml`, `scripts/ci/verify-supabase-functions-published.mjs` e
-   `.edge-allowlist-baseline.json`. A regra é parar e avisar.
+Conferido por mim no `origin`, não por relato:
 
-**O patch está construído e validado** (commit local `28bf38af5`, branch
-`claude/feat-allowlist-lote-64-261202-1600`, não empurrada). Resultado das checagens:
-
-| checagem | resultado |
+| medida na #590 | valor |
 | --- | --- |
-| catraca oficial `npm run check:edge-allowlist` | **de 42 para 0** invocadas pelo front sem caminho de publicação |
-| as duas listas (laço do YAML ↔ `requiredFunctions`) | 97 e 97, mesmo conteúdo **e mesma ordem**, nenhuma duplicada |
-| `tests/scripts/verify-supabase-functions-published.test.ts` | 9 de 9 |
-| `npx eslint` nos arquivos tocados | limpo |
-| `npm run typecheck:baseline` | 0 de 0 |
+| entradas no laço de `deploy-sicoob-functions.yml` | **96**, nenhuma duplicada |
+| `health-check` na lista | **não** (retida de propósito, ver abaixo) |
+| `e2e-cleanup` na lista | **não** (regra do repositório) |
+| `.edge-allowlist-baseline.json` → `semCaminhoDePublicacao` | **0** (furo fechado e travado) |
+| das 63 que eu havia preparado, já na #590 | **62** — a única de fora é `health-check` |
 
-**São 63, não 64:** `e2e-cleanup` fica fora **de propósito**. É função de QA e o próprio repositório
-diz, em `scripts/ci/check-edge-allowlist-coverage.mjs:94`, que publicá-la em produção "seria o erro
-oposto". Das 98 `ACTIVE`, 97 passam a ter caminho de publicação.
+34 + 62 = 96, e 98 publicadas − `health-check` − `e2e-cleanup` = 96. As duas contas fecham.
 
-**Receita para reconstruir o patch**, se esta sessão cair antes de a #590 mergear:
+**Por que `health-check` ficou fora, e isso é a decisão certa:** um `PUBLICAR` sobe o laço **inteiro**,
+então mantê-la dentro obrigaria o dono a esperar a resposta sobre monitor externo antes de publicar
+qualquer coisa. Fora dela, ele dispara agora e as correções de segurança chegam a produção hoje;
+`health-check` entra depois, num lote de uma linha. **O que falta é só a resposta do dono:** existe
+monitor externo de uptime apontando para `health-check`? Se existir, publicar a sonda de liveness do
+repositório faz esse monitor deixar de ver degradação, porque **503 aparece em 33 arquivos de edge e
+em nenhuma das duas sondas**.
 
-1. Lista = as 98 publicadas (`GET /v1/projects/cfmzkthhgliqelozlmwu/functions`) menos as 34 já na
-   allowlist, menos `e2e-cleanup` → 63.
-2. Inserir as 63 **depois** de `ownership-audit` nos dois lugares: no laço de
-   `deploy-sicoob-functions.yml` (aí `ownership-audit` ganha a barra de continuação e a última nova
-   fica sem) e em `requiredFunctions`. **A ordem tem de ser a mesma nos dois**, porque o teste
-   compara com `toEqual`, não como conjunto.
-3. `node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar` para regravar o baseline.
-4. Trocar `expect(requiredFunctions).toHaveLength(34)` por `97` no teste, com o motivo no comentário.
+**O que eu apurei e esgotei sobre essa pergunta:** nenhum arquivo de `src/`, `e2e/`, `tests/`,
+`scripts/` ou `supabase/` invoca a edge `health-check` — o único hit de `grep` era **rótulo de
+timeout** em `src/lib/external-db/health-check.ts:47`, cujo alvo real é `external-db-bridge`;
+nenhum job de `cron` a chama (consulta em `cron.job`); e os endpoints de log da Management API não
+respondem a este token (`410` no removido, "table does not exist" no atual).
 
-**Consequência a declarar no corpo da PR:** publicar `health-check` troca a sonda completa que roda
-em produção pela sonda de liveness de 4 linhas do repositório. Esgotei o que dá para conferir daqui:
-**nenhum arquivo de `src/`, `e2e/`, `tests/`, `scripts/` ou `supabase/` invoca a edge `health-check`**
-— o único hit de `grep` era rótulo de timeout em `src/lib/external-db/health-check.ts:47`, cujo alvo
-real é `external-db-bridge` —, **nenhum job de `cron` a chama** (consulta em `cron.job`), e os
-endpoints de log da Management API não respondem a este token (`410` no removido, "table does not
-exist" no atual). Resta a pergunta que só o dono responde: **monitor externo de uptime apontando para
-`health-check`**. Se existir, deixa de ver degradação, porque nem `health-check` nem
-`system-healthcheck` emitem 503 no repositório.
+**`e2e-cleanup` tem teste que codifica a exclusão:** `tests/scripts/check-edge-allowlist-coverage.test.ts`
+reprova com `expected [] to include 'e2e-cleanup'` se ela entrar. Ficar fora é desenho, não dívida —
+e foi o teste, não o julgamento de ninguém, que barrou a tentativa de incluí-la.
 
 ### 7.7 O que de fato bloqueia merge — e os dois vermelhos que **não** bloqueiam (02/12, 15:40)
 
