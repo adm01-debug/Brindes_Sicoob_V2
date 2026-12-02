@@ -11,9 +11,13 @@ Atualizado em: 2026-10-30
 Cada seção abaixo descreve um workflow que falha por motivo externo ao código do repositório.
 O erro exato foi extraído do run mais recente disponível em main.
 
-> **Rechecagem de 2026-12-02 — o backlog deste repositório está sistematicamente vencido.**
-> Isto não é uma impressão: é o que a medição deste dia devolveu, e muda como as 683 fichas de
-> `docs/pendencias/` devem ser lidas.
+> **Rechecagem de 2026-12-02 — as fichas não são confiáveis, e a defasagem corre nos dois
+> sentidos.** Há ficha dizendo pendente o que já está pronto e ficha dizendo pronto o que não
+> está. Uma varredura adversarial dos **173 itens P0/P1** deste dia (um cético atacando cada
+> veredito) devolveu 96 `PARCIAL`, 51 `BLOQUEADO_EXTERNO`, 11 `ABERTO`, 15 `PRONTO` — e
+> **derrubou 22 vereditos de "PRONTO"**. Ao mesmo tempo, as medições abaixo mostram P0 sem item
+> aberto e a maioria das fichas ORFA já ligada. As duas coisas são verdade: o campo
+> `Status auditoria` não serve para decidir trabalho, em nenhuma das duas direções.
 >
 > | medida de 02/12/2026 | resultado |
 > |---|---|
@@ -24,10 +28,16 @@ O erro exato foi extraído do run mais recente disponível em main.
 > | `cron.job` em produção | **22 jobs, todos ativos, todos com último `status = succeeded`** |
 > | ledger de recuperação (`docs/RECUPERACAO/`) | vencido também: 8 das 11 "capacidades perdidas" foram entregues depois de 19/11. Veredito novo no `README.md` daquele diretório |
 >
-> **Consequência prática para quem for executar:** não trate a ficha como verdade. O campo
-> `Status auditoria` é de uma varredura antiga; o que vale é medir contra a `main` e contra o
-> banco **antes** de escrever código. Trabalhar a lista de cima a baixo sem medir produz
-> retrabalho em cima do que já está pronto.
+> **Consequência prática para quem for executar:** não trate a ficha como verdade, nem para
+> abrir trabalho nem para fechá-lo. Meça contra a `main` e contra o banco **antes** de escrever
+> código. Trabalhar a lista de cima a baixo sem medir produz retrabalho em cima do que já está
+> pronto; confiar num `PRONTO` escrito sem medir deixa buraco aberto — foi assim que o EDG-16
+> (entrega de webhook saindo sem assinatura) ficou de pé.
+>
+> Exemplo dos dois erros no mesmo dia: a varredura marcou **ADM-19 como ABERTO** alegando que as
+> flags não tinham leitor, mas mediu estado anterior à #548 — hoje `src/lib/system-features.ts`
+> tem exatamente 2 flags e as duas têm leitor real. E marcou **EDG-16** corretamente como aberto
+> num ponto que ninguém havia conferido.
 
 > **Rechecagem de 2026-12-01 — prevalece sobre tudo abaixo.** Medido no GitHub e no Supabase
 > oficial na mesma data:
