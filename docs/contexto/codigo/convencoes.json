@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (757)",
+   "tests/ (758)",
    "e2e/ (150)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(edg41): agenda os watchers de queda de preço e os publica (#572)",
    "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)",
    "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)",
    "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)",
-   "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
-   "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)"
+   "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

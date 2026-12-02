@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f33a1829893957114daff5ba346667c67cc76909",
+  "sha": "584c79ba641b49bb24cdd1b1bdf9b36ca59e6c83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-01 23:57 UTC",
-  "files_total": 5426,
-  "code_files": 3979,
-  "code_lines": 588105
+  "generated_at": "2026-12-02 00:11 UTC",
+  "files_total": 5428,
+  "code_files": 3981,
+  "code_lines": 588356
  },
  "version": "1.3.2",
- "facts_hash": "d12172e75d917479",
+ "facts_hash": "0d13e4dccea5c525",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -364,8 +364,8 @@
   "languages": {
    ".ts": 1545,
    ".tsx": 1505,
-   ".sql": 716,
-   ".mjs": 147,
+   ".sql": 717,
+   ".mjs": 148,
    ".py": 73,
    ".cjs": 7,
    ".js": 6
@@ -42836,6 +42836,21 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_price_watchers": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_edge text; v_enfileiradas integer := 0; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Watchers de preco nao configurados no Vault'; RETURN 0; END IF; FOREACH v_edge IN ARRAY ARRAY[ 'comp …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -49043,6 +49058,7 @@
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+   "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -56127,6 +56143,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
    }
   ],
   "raises": [
@@ -66497,7 +66545,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42212,
+   "lines": 42223,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68411,8 +68459,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 651,
-   "lines": 59520,
+   "files": 652,
+   "lines": 59666,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68516,8 +68564,8 @@
   },
   {
    "module": "tests",
-   "files": 781,
-   "lines": 102690,
+   "files": 782,
+   "lines": 102784,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -165515,6 +165563,21 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_price_watchers": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_edge text; v_enfileiradas integer := 0; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Watchers de preco nao configurados no Vault'; RETURN 0; END IF; FOREACH v_edge IN ARRAY ARRAY[ 'comp …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -174588,6 +174651,7 @@
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+   "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -174622,6 +174686,7 @@
    "tests/scenarios/sql/verba-lifecycle-fixture.sql",
    "tests/scenarios/supabase-sql-client.scenario.mjs",
    "tests/scenarios/view-notification-hardening.scenario.mjs",
+   "tests/scenarios/watchers-preco-cron.mjs",
    "tests/scenarios/workers-internos-seguros.mjs",
    "tests/scripts/audit-scripts.test.ts",
    "tests/scripts/e2e-cleanup.test.ts",
@@ -174728,6 +174793,7 @@
    "dispatch_sicoob_export_worker",
    "dispatch_sicoob_external_db_keepalive",
    "dispatch_sicoob_order_consolidation",
+   "dispatch_sicoob_price_watchers",
    "duplicate_order_atomic",
    "e2e_cleanup_check_rate_limit",
    "enforce_created_by_owner",
@@ -181822,6 +181888,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_price_watchers",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
    }
   ],
   "guards": [
@@ -189945,7 +190043,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 127,
+   "lines": 134,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -189961,7 +190059,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1909,
+   "lines": 1913,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -251556,6 +251654,11 @@
    "lines": 80,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql": {
+   "path": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+   "lines": 146,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -264620,6 +264723,12 @@
    "lines": 34,
    "uses_service_role": true
   },
+  "tests/scenarios/watchers-preco-cron.mjs": {
+   "path": "tests/scenarios/watchers-preco-cron.mjs",
+   "lines": 91,
+   "doc": "EDG-41 (fatia dos watchers de preço): contrato do agendamento. Medição que originou a migration (produção `cfmzkthhgliqelozlmwu`, 01/12/2026): `cron.job` tinha 21 jobs e nenhum chamava collections-watcher, favorites-watcher ou comparison-price-watcher; as três respondiam ao ping (publicadas) e nunca …",
+   "uses_service_role": true
+  },
   "tests/scenarios/workers-internos-seguros.mjs": {
    "path": "tests/scenarios/workers-internos-seguros.mjs",
    "lines": 42,
@@ -265618,7 +265727,7 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 142,
+   "lines": 145,
    "is_test": true,
    "tests": [
     "verifyPublishedFunctions",
@@ -267358,10 +267467,25 @@
   }
  },
  "git": {
-  "sha": "f33a1829893957114daff5ba346667c67cc76909",
+  "sha": "584c79ba641b49bb24cdd1b1bdf9b36ca59e6c83",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "584c79b",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(edg41): agenda os watchers de queda de preço e os publica (#572)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+     "tests/scenarios/watchers-preco-cron.mjs",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
    {
     "sha": "f33a182",
     "date": "2026-12-01",
@@ -267736,26 +267860,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
      "src/components/layout/SidebarReorganized.tsx"
     ]
-   },
-   {
-    "sha": "a9baa2a",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "chore: remove utilitarios de frontend sem nenhum consumidor (FE-193) (#532)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "src/lib/admin-export-utils.ts",
-     "src/lib/audit-logger.ts",
-     "src/lib/navigation/filter-dev-only-items.ts",
-     "src/lib/print-area-grouping.ts",
-     "src/lib/storage-resilience.ts",
-     "src/lib/system/dev-infra-messages.ts",
-     "src/utils/formatters.ts",
-     "src/utils/quote-data-mapper.ts",
-     "src/utils/quotePdfUtils.ts",
-     "tests/lib/filter-dev-only-items.test.ts",
-     "tests/lib/print-area-grouping.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -267765,30 +267869,34 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    7
    ],
    [
     "package-lock.json",
     4
    ],
    [
+    ".github/workflows/deploy-sicoob-functions.yml",
+    3
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    3
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
+    3
+   ],
+   [
     "package.json",
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    3
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    2
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    2
-   ],
-   [
-    "scripts/ci/verify-supabase-functions-published.mjs",
     2
    ],
    [
@@ -267796,7 +267904,7 @@
     2
    ],
    [
-    "tests/scripts/verify-supabase-functions-published.test.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     2
    ],
    [
@@ -267806,6 +267914,14 @@
    [
     "AGENTS.md",
     2
+   ],
+   [
+    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+    1
+   ],
+   [
+    "tests/scenarios/watchers-preco-cron.mjs",
+    1
    ],
    [
     "src/App.tsx",
@@ -267825,18 +267941,6 @@
    ],
    [
     "src/components/layout/MainLayout.tsx",
-    1
-   ],
-   [
-    "src/contexts/SellerCartContext.tsx",
-    1
-   ],
-   [
-    "src/contexts/SystemFeaturesContext.tsx",
-    1
-   ],
-   [
-    "src/lib/system-features.ts",
     1
    ]
   ]

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1016,
+ "total": 1017,
  "por_tipo": {
   "contrato": 12,
   "e2e": 176,
   "pytest": 2,
   "qa": 48,
-  "unit": 778
+  "unit": 779
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 757
+   "arquivos": 758
   },
   {
    "padrao": "e2e/",
@@ -7727,6 +7727,16 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/scenarios/watchers-preco-cron.mjs",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "tests/scenarios/workers-internos-seguros.mjs",
    "tipo": "unit",
    "linhas": 42,
@@ -8033,7 +8043,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 142,
+   "linhas": 145,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -8893,8 +8903,8 @@
   "scripts/check-critical-test-skip-budget.mjs": 1,
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
-  "scripts/ci/verify-supabase-functions-published.mjs": 2,
-  "scripts/db/apply-sicoob-migrations.mjs": 6,
+  "scripts/ci/verify-supabase-functions-published.mjs": 3,
+  "scripts/db/apply-sicoob-migrations.mjs": 7,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,
