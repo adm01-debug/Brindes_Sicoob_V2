@@ -4,6 +4,49 @@ Levantamento de 18/11/2026, **revisado no mesmo dia**. Mede, arquivo por arquivo
 existe nas branches e nas PRs fechadas sem merge e **não** existe na `main`, dá veredito a
 cada uma e registra o que já voltou. É a condição para apagar qualquer branch ou PR.
 
+## Reauditoria de 02/12/2026 — o backlog deste ledger está fechado
+
+Medição nova, do zero, contra `origin/main` de 02/12/2026. Método: repositório des-encurtado
+(`git fetch --unshallow`, necessário porque a re-raiz de 11/11 deixa `merge-base` vazio em 498
+branches), e para cada ref `merge-base` → arquivos que ela mudou → `git diff --quiet origin/main
+<ref> -- <esses arquivos>`. Diff vazio = conteúdo igual ao da `main`, byte a byte.
+
+**603 branches remotas e 577 PRs** (459 mergeadas, 110 fechadas sem merge, 8 abertas). Das 110
+fechadas sem merge, **só 26 adicionaram arquivo que a `main` não tem hoje** — 143 arquivos, dos
+quais 39 em `src/`/`supabase/` e ~65 de teste.
+
+As capacidades que este ledger listava como perdidas em 19/11 **foram entregues depois**:
+
+| capacidade (tabela de `capacidades.md`) | estado em 02/12 | evidência |
+|---|---|---|
+| UX Onda 1 e 2: guarda de saída, confirmação unificada, scroll | **entregue** | `src/` tem **0** chamadas de `confirm()` nativo (eram 20 em 19 arquivos); `askConfirm` em 24 arquivos; `useSmartNavigation.precisaConfirmarSaida` decide por `rotaEstaSuja`, não mais por pathname; `GlobalExitGuard` com `useBlocker`; `useScrollRestoration.ts` + `RouteScrollReset.tsx` |
+| Kit Builder: persistência e coordenador de concorrência | **entregue** | veredito de 23/11 em [`kit-builder.md`](kit-builder.md): 13/13 fechadas; CAS do salvamento manual na #428 |
+| Copiloto Sussurro (pr/116) | **obsoleto** | o fechamento da #116 registra escopo de outro repositório (`Zapp_Web_V2`, que já tem `ai-conversation-analysis`/`ai-suggest-reply`); o banco oficial não tem nenhuma tabela `copilot%` |
+| Scripts de QA e verificação de deploy | **entregue com outros nomes** | `scripts/check-edge-functions-health.mjs`, `scripts/healthcheck.mjs`, `scripts/validate-e2e-target.mjs`, `scripts/e2e-target.mjs`, `scripts/ci/verify-supabase-functions-published.mjs` |
+| Hardening de `bi-share-dossier` e `health-check` público | **entregue** | 401 em `supabase/functions/bi-share-dossier/index.ts:131,144`; `tests/edge-functions/public-health-and-bi-share.test.ts` cobre liveness, preflight e o fallback de HMAC |
+| `sicoob-document-ingest`: estado de registro e escape de ILIKE | **entregue** | `supabase/functions/sicoob-document-ingest/registration-state.ts` e seu teste; `_shared/ilike-pattern.ts` e `_shared/pgrest-filter.ts` usados em 8 funções |
+| Busca global, favoritos e cota de IA (pr/145) | **entregue** | `src/components/search/GlobalSearch.tsx`, `src/hooks/useAiUsage.ts` |
+| Suíte de testes perdida | **entregue em parte, resto superado** | os 8 de [`testes-pr119.md`](testes-pr119.md) que passavam já estão na `main`. Os 65 arquivos de teste restantes das PRs fechadas foram materializados sobre a `main` de hoje e executados um por um: **63 falham** por export ou módulo que a `main` não tem (foram escritos contra a implementação da PR fechada, que a `main` resolveu por outro desenho) e 2 passam |
+
+### O bloqueio de arquitetura caiu
+
+[`anexo-testes-orfaos.md`](anexo-testes-orfaos.md) registra que recuperar a pilha de guarda de
+navegação exigiria trocar `BrowserRouter` por `createBrowserRouter`, "decisão de arquitetura
+pendente de autorização". **Essa troca já aconteceu**: `src/App.tsx:9,101,193` usa
+`createBrowserRouter` + `RouterProvider`. O bloqueio não existe mais — mas os módulos daquela
+pilha seguem obsoletos, porque a `main` resolveu o mesmo problema com `dirty-registry` +
+`GlobalExitGuard` + `useConfirmDialogStore`, com teste.
+
+### O que a reauditoria achou de genuinamente perdido
+
+Um item, e ele foi terminado: a **PR #148**. O setup de E2E criava o `storageState` global só com
+`E2E_USER_EMAIL/PASSWORD` (`e2e/fixtures/auth.setup.ts`), enquanto `loginAs('user')` resolvia
+`E2E_VIEWER_EMAIL || E2E_USER_EMAIL` (`e2e/helpers/auth.ts`). Com o par viewer configurado, a
+sessão global e o login do fluxo eram contas diferentes — a `main` só mitigava o sintoma, não
+restaurando um `storageState` de outra conta — e email e senha caíam de volta de forma
+independente, de modo que viewer sem senha produzia email do viewer com senha do user. O helper
+`getUserCredentials` da #148 resolve o par inteiro e agora é usado nos dois lados.
+
 ## A regra
 
 > **Nada é apagado sem estar neste documento com veredito.** Só pode ser apagado o que está
