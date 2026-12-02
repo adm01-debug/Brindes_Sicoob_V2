@@ -175,22 +175,29 @@ Convenções de comando: `SUPABASE_PROJECT=cfmzkthhgliqelozlmwu`; consultas via 
 
 | rótulo | arquivos | o que significa |
 |---|---|---|
-| `aplicada` | 348 | versão no ledger, **ou** fora dele com todo objeto declarado existindo em produção (aplicada pelo dashboard, fora do fluxo versionado) |
+| `aplicada` | 363 | versão no ledger, **ou** fora dele com todo objeto declarado existindo em produção (aplicada pelo dashboard, fora do fluxo versionado) |
 | `nunca-aplicada` | 238 | objeto declarado não existe e não há evidência de substituição |
-| `conflitante` | 65 | **não aplica** no estado atual (42P07 `CREATE TABLE` de tabela existente, 42703 índice sobre coluna inexistente) — é exatamente o que mantém `Supabase Preview` vermelho |
-| `superada` | 25 | objeto não existe **e** a capacidade mudou de lugar; só sai da lista curada `SUPERADAS_CURADAS`, nunca de heurística |
+| `conflitante` | 42 | **não aplica** no estado atual (42P07 `CREATE TABLE` de tabela existente, 42703 índice sobre coluna inexistente) — é exatamente o que mantém `Supabase Preview` vermelho |
+| `superada` | 33 | objeto não existe **e** a capacidade mudou de lugar; só sai da lista curada `SUPERADAS_CURADAS`, nunca de heurística |
 
-**Lote curado de 02/12/2026:** 28 dos arquivos `conflitante` foram classificados com prova lida no
-banco oficial e com um cético encarregado de derrubar **cada** veredito de arquivamento — porque
-arquivar errado esconde a intenção de outro agente. O cético barrou **19** e manteve 1; **8**
-passaram e entraram nas listas curadas: 5 em `SUPERADAS_CURADAS`
-(`20241231000000` filtros salvos → desenho de `20260317213620`; `20251214200524` catálogo local →
-catálogo externo; `20251215011449` `generated_mockups` → `20260312115440`; `20251215164521`
-`product_views`/`search_analytics` → `20260305220938`/`20260416231127`; `20251220110803`
-`quote_templates` → `20260320171208`) e 3 em `APLICADAS_POR_FORA_CURADAS` (`20260304014416`,
-`20260304014707`, `20260416232134` — objetos existem com a forma do arquivo, versão fora do ledger).
-Com isso o conjunto que trava o replay caiu de **73 para 65**. Os outros 45 `conflitante` estão na
-mesma fila de classificação.
+**Lote curado de 02/12/2026:** os **73** arquivos `conflitante` foram classificados com prova lida
+no banco oficial e com um cético encarregado de derrubar **cada** veredito de arquivamento — porque
+arquivar errado esconde a intenção de outro agente, que é o que o dono proibiu. O cético **barrou 36**
+e mandou **manter 6**; **31 passaram** e entraram nas listas curadas:
+
+- **15 em `SUPERADAS_CURADAS`** — a capacidade mudou de desenho e o desenho vencedor está em produção.
+  Exemplos: filtros salvos (`20241231000000`) → `20260317213620`; catálogo local (`20251214200524`) →
+  catálogo externo `doufsxqlfjyuvxuezpln`; agenda de follow-up (`20251220181526`) → `20260317214344:46-65`;
+  token de aprovação (`20251227100002`) → `20260402112639:1-47`; `audit_log` (`20251227100004`,
+  `20260109202835`) → `20260916190000_create_audit_log.sql`; notificações (`20260503151319`) →
+  `001_notification_system.sql` (produção tem `is_read`, não o `read BOOLEAN` do arquivo).
+- **18 em `APLICADAS_POR_FORA_CURADAS`** — os objetos existem em produção com a forma do próprio
+  arquivo, mas a versão não está no ledger. Não são `superada` (nada mudou de lugar) nem
+  `nunca-aplicada` (o efeito está no banco).
+
+Com isso o conjunto que trava o replay do `Supabase Preview` cai de **73 para 42** — e os 42 restantes
+são exatamente os 36 barrados pelo cético mais os 6 que ele mandou manter, ou seja, nenhum ficou sem
+exame. Arquivar os 31 é o que falta para o replay passar dos 42 que sobraram.
 
 O total é 676 e não 503 porque o repositório cresceu: 656 em `supabase/migrations/` mais 20 em
 `supabase/migrations_archive/`. O ledger de produção tem 195 versões, então **461 arquivos nunca foram

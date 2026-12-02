@@ -50,6 +50,16 @@ export const SUPERADAS_CURADAS = {
   '20251215011449': 'generated_mockups passou ao desenho de 20260312115440:3-33, que bate com as 20 colunas e os tipos de produção',
   '20251215164521': 'product_views passou a 20260305220938:15-27 e search_analytics a 20260416231127, ambas com a forma que está em produção',
   '20251220110803': 'quote_templates recriada por 20260320171208:138-160 com a mesma lista de colunas, já em `CREATE TABLE IF NOT EXISTS`',
+  // Segundo lote de 02/12/2026, mesmo método: dos 45 examinados o cético barrou
+  // 17 e mandou manter 5; estes passaram.
+  '20251220181526': 'tabela public.follow_up_reminders passou ao desenho de 20260317214344_7220ff37-54d9-40bb-84f7-024f87321175.sql:46-65, que e o que esta em producao',
+  '20251227100002': 'colunas em quote_approval_tokens passou ao desenho de 20260402112639_5bd2b86f-e2ed-4592-ba30-28e73bd297ef.sql:1-47, que e o que esta em producao',
+  '20251227100004': 'tabela audit_log passou ao desenho de 20260916190000_create_audit_log.sql:15-47, que e o que esta em producao',
+  '20260107013155': 'tabela public.mockup_drafts passou ao desenho de 20260304014707_95817329-52c7-48ca-960b-90a29516b4cb.sql:3-20, que e o que esta em producao',
+  '20260108173818': 'tabela public.category_icons com UNIQUE passou ao desenho de 20260305220938_80f39c81-955b-4452-bbeb-4d133bd3009f.sql:3-13, que e o que esta em producao',
+  '20260109202835': 'tabela public.audit_log passou ao desenho de 20260916190000_create_audit_log.sql:15-43, que e o que esta em producao',
+  '20260208141021': 'bucket storage art-files passou ao desenho de 20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql:45-58, que e o que esta em producao',
+  '20260503151319': 'tipo app_role passou ao desenho de 001_notification_system.sql, que e o que esta em producao',
 };
 
 /**
@@ -62,6 +72,22 @@ export const APLICADAS_POR_FORA_CURADAS = {
   '20260304014416': 'user_onboarding, expert_conversations, expert_messages e seller_carts existem em produção com a forma deste arquivo; versão ausente do ledger',
   '20260304014707': 'mockup_drafts e magic_up_generations existem em produção com a forma deste arquivo, com as 2 policies que ele declara; versão ausente do ledger',
   '20260416232134': 'saved_trends_views existe em produção com as 6 colunas e a policy deste arquivo; versão ausente do ledger',
+  // Segundo lote de 02/12/2026.
+  '20260214005421': 'tabela public.simulator_wizard_drafts existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260216110718': 'tabela public.magic_up_generations existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260220001443': 'tabelas public.ip_whitelist, public.city_whitelist, public existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260226200633': 'TABLE public.cart_templates existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260304004120': 'TYPE public.app_role existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260305220938': 'TABLEs public.category_icons, product_views, product_group existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260314133410': 'TABLE public.query_telemetry existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260317194959': 'TYPE public.org_role existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260405151750': 'tabela public.voice_command_logs existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260406202212': 'tabela public.ai_usage_logs existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260419185334': 'tabela public.connection_test_history existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260420123931': 'tabelas public.favorite_lists, public.favorite_items, publ existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260502144243': 'tabelas public.sicoob_orders, public.sicoob_order_items, p existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260502145927': 'tabela public.sicoob_approval_requests existe em producao com a forma deste arquivo; versao ausente do ledger',
+  '20260513180124': 'renomeia admin_audit_log -> admin_audit_log_old existe em producao com a forma deste arquivo; versao ausente do ledger',
 };
 
 /**
