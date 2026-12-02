@@ -676,11 +676,12 @@
       "reason": "Teste do helper de procedência de evidência, no mesmo padrão de scripts/regras_negocio/test_generate.py. Execução manual: o dispatcher não executa esta operação."
     },
     {
-      "id": "helper-qa-evidencia",
-      "kind": "helper",
+      "id": "legacy-qa-evidencia",
+      "kind": "legacy",
       "files": ["scripts/qa/evidencia.py"],
-      "callers": ["scripts/qa/simular-rls-cruzada-sicoob.py"],
-      "triggers": []
+      "manual": ["python3", "scripts/qa/test_evidencia.py"],
+      "triggers": ["manual"],
+      "reason": "Helper importado pelas simulacoes de scripts/qa/, no mesmo registro de scripts/qa/postgres_ready.py. Nao pode ser kind helper porque a regra de scripts/automation.mjs:521 exige o nome do arquivo COM extensao no corpo do caller, e import de Python nao tem extensao (`from evidencia import gravar`). O dispatcher nao executa esta operacao; a verificacao e scripts/qa/test_evidencia.py."
     },
     {
       "id": "legacy-56905d21e50677dd",
