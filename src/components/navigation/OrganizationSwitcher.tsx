@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import {
   DropdownMenu,
@@ -33,7 +33,7 @@ function useCreateOrganization(createOrganization: OrganizationContext["createOr
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [newOrgName, setNewOrgName] = useState("");
   const [isCreating, setIsCreating] = useState(false);
-  const submit = async (event: React.FormEvent) => {
+  const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!newOrgName.trim()) return;
     setIsCreating(true);

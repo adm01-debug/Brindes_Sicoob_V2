@@ -1,4 +1,3 @@
-import React from "react";
 import { useQuoteTemplates, type QuoteTemplate } from "@/hooks/useQuoteTemplates";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

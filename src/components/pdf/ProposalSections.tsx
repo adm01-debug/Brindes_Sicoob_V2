@@ -2,7 +2,6 @@
  * Sub-sections extracted from ProposalHtmlTemplate:
  * HeaderSection, ClientBar, ProductRow, TotalsSection, NotesSection, FooterSection
  */
-import React from "react";
 import { GREEN, GREEN_DARK, DARK, BLUE, fmt, thStyle, tdStyle, totalsRowStyle } from "./ProposalStyles";
 import { formatPaymentTerms, formatDeliveryTime, formatShipping, type ProposalItem, type ProposalTemplateData } from "./ProposalHtmlTemplate";
 
