@@ -134,7 +134,6 @@ export const requiredFunctions = [
   'sync-quote-bitrix',
   'system-healthcheck',
   'validate-access',
-  'verify-email',
   'visual-search',
 ];
 

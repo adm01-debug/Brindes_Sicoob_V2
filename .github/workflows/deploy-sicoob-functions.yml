@@ -134,7 +134,6 @@ jobs:
             sync-quote-bitrix \
             system-healthcheck \
             validate-access \
-            verify-email \
             visual-search
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"

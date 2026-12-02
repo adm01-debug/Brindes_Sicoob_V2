@@ -126,12 +126,14 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   Vercel é o publicador oficial (decidido 08/11/2026); nenhum workflow publica o front. CSP
   duplicada em `vercel.json` e `public/_headers` — mexeu em uma, mexa na outra.
 - **Edge functions** — deploy só por `deploy-sicoob-functions.yml` (dispatch com `PUBLICAR`, allowlist de
-  96 funções, incluindo os 7 workers de `pg_cron`); as outras 14 **não sobem por ali**. Confirme o run;
+  95 funções, incluindo os 7 workers de `pg_cron`); as outras 15 **não sobem por ali**. Confirme o run;
   nunca deploy manual. **Corrigir função fora da allowlist não muda nada em produção**: medido em
   02/12/2026, **0** funções que o front invoca estão fora dela (`npm run check:edge-allowlist:listar`), e
   por isso as correções das #580, #595 e #596 chegaram a 8 das 28 edges tocadas até a allowlist crescer
-  para 96 (o dono autorizou o lote em 02/12/2026; ficaram fora `health-check`, à espera da resposta
-  sobre monitor externo de uptime, e `e2e-cleanup`, que é auxiliar de E2E e não deve ser publicado).
+  para 95 (o dono autorizou o lote em 02/12/2026; ficaram fora `health-check`, à espera da resposta
+  sobre monitor externo de uptime, `e2e-cleanup`, que é auxiliar de E2E e não deve ser publicado, e
+  `verify-email`, que a #585 **despublica** — publicar a lápide de 410 desfaria aquela PR e deixaria os
+  dois workflows brigando pelo mesmo endpoint).
   Entrar na allowlist é mudança de perímetro de produção: vai em lote, com o dono. A catraca
   `npm run check:edge-allowlist` reprova dívida NOVA contra `.edge-allowlist-baseline.json`.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou workflows
@@ -144,7 +146,7 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   vendedor, verba de PA, kit/recompra, preço do catálogo, aprovação, upload ou cleanup de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 110 funções, das quais 96 sobem por
+- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 110 funções, das quais 95 sobem por
   `deploy-sicoob-functions.yml`, `supabase/migrations/` com 656 arquivos, 83 na allowlist de aplicação),
   Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no `.gitignore`),
   Node 24. Contagens medidas por `npm run release:manifesto` → `docs/execucao/manifesto-ambientes.json`.
