@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1032,
+ "total": 1034,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
-  "qa": 48,
+  "qa": 50,
   "unit": 790
  },
  "onde_ficam": [
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 58
+   "arquivos": 60
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1166,6 +1166,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/qa/evidencia.py",
+   "tipo": "qa",
+   "linhas": 94,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "scripts/qa/login-browser.mjs",
    "tipo": "qa",
    "linhas": 58,
@@ -1392,7 +1399,7 @@
   {
    "arquivo": "scripts/qa/simular-rls-cruzada-sicoob.py",
    "tipo": "qa",
-   "linhas": 141,
+   "linhas": 150,
    "testa": [],
    "casos": 0
   },
@@ -1456,6 +1463,13 @@
    "arquivo": "scripts/qa/simular-webhook-internal-auth.py",
    "tipo": "qa",
    "linhas": 355,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/test_evidencia.py",
+   "tipo": "qa",
+   "linhas": 102,
    "testa": [],
    "casos": 0
   },

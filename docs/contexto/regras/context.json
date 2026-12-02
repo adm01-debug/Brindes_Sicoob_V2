@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f386a86d8dc4e32b254318b0069a702262f8c33",
+  "sha": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 13:13 UTC",
-  "files_total": 5460,
-  "code_files": 4003,
-  "code_lines": 591825
+  "generated_at": "2026-12-02 15:50 UTC",
+  "files_total": 5462,
+  "code_files": 4005,
+  "code_lines": 592030
  },
  "version": "1.3.2",
- "facts_hash": "6cd7ee5aa2755308",
+ "facts_hash": "6e63b5952a615ef8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -370,7 +370,7 @@
    ".tsx": 1507,
    ".sql": 721,
    ".mjs": 153,
-   ".py": 73,
+   ".py": 75,
    ".cjs": 7,
    ".js": 6
   },
@@ -66675,8 +66675,8 @@
   },
   {
    "module": "scripts",
-   "files": 178,
-   "lines": 42765,
+   "files": 180,
+   "lines": 42970,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66735,9 +66735,9 @@
     "playwright-report.mjs: effectiveStatus, runErrors, normalizeSpecPath",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
+    "evidencia.py: sha_do_commit, arquivar_verificacao_anterior, gravar",
     "postgres_ready.py: _flag, docker_is_mandatory, _docker_unavailable, _require_docker, _exit_on_sigterm, _images_from_env",
-    "simular-acl-efetiva.py: command, sql, count",
-    "simular-agendamento-outbox.py: command, sql, scalar"
+    "simular-acl-efetiva.py: command, sql, count"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -191795,6 +191795,18 @@
     "await page.getByRole('heading', { level: 1, name: scenario.heading }).waitFor({ timeout: 30_000 });"
    ]
   },
+  "scripts/qa/evidencia.py": {
+   "path": "scripts/qa/evidencia.py",
+   "lines": 94,
+   "exports": [
+    "def sha_do_commit",
+    "def arquivar_verificacao_anterior",
+    "def gravar"
+   ],
+   "temporal": [
+    "timeout=10,"
+   ]
+  },
   "scripts/qa/login-browser.mjs": {
    "path": "scripts/qa/login-browser.mjs",
    "lines": 58,
@@ -192374,7 +192386,7 @@
   },
   "scripts/qa/simular-rls-cruzada-sicoob.py": {
    "path": "scripts/qa/simular-rls-cruzada-sicoob.py",
-   "lines": 141,
+   "lines": 150,
    "exports": [
     "def command",
     "def sql",
@@ -192609,6 +192621,14 @@
     "lock_holder.join(timeout=10)"
    ],
    "uses_service_role": true
+  },
+  "scripts/qa/test_evidencia.py": {
+   "path": "scripts/qa/test_evidencia.py",
+   "lines": 102,
+   "exports": [
+    "class TestEvidencia"
+   ],
+   "doc": "!/usr/bin/env python3"
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -268983,10 +269003,23 @@
   }
  },
  "git": {
-  "sha": "4f386a86d8dc4e32b254318b0069a702262f8c33",
+  "sha": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4af6b4b",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)",
+    "files": [
+     "docs/execucao/evidencias/rls-cruzada-sicoob.json",
+     "scripts/automation.config.json",
+     "scripts/qa/evidencia.py",
+     "scripts/qa/simular-rls-cruzada-sicoob.py",
+     "scripts/qa/test_evidencia.py"
+    ]
+   },
    {
     "sha": "4f386a8",
     "date": "2026-12-02",
@@ -269527,20 +269560,6 @@
      "tests/components/products/PriceHistoryChart.test.tsx",
      "tests/hooks/useProductPriceHistory.test.tsx"
     ]
-   },
-   {
-    "sha": "8eb412e",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "supabase/functions/_shared/catalog-client.ts",
-     "supabase/functions/collections-watcher/index.ts",
-     "supabase/functions/comparison-price-watcher/index.ts",
-     "supabase/functions/favorites-watcher/index.ts",
-     "supabase/functions/visual-search/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -269557,11 +269576,11 @@
     4
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
+    "scripts/automation.config.json",
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    ".github/workflows/deploy-sicoob-functions.yml",
     3
    ],
    [
@@ -269605,10 +269624,6 @@
     2
    ],
    [
-    "supabase/functions/comparison-price-watcher/index.ts",
-    2
-   ],
-   [
     ".edge-allowlist-baseline.json",
     2
    ],
@@ -269621,7 +269636,11 @@
     2
    ],
    [
-    "scripts/automation.config.json",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    2
+   ],
+   [
+    "src/contexts/SellerCartContext.tsx",
     2
    ]
   ]

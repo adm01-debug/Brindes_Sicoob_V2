@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f386a86d8dc4e32b254318b0069a702262f8c33",
+  "commit": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
   "branch": "main",
-  "data_commit": "2026-12-02T12:12:19Z",
+  "data_commit": "2026-12-02T13:01:39Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4af6b4b",
+    "data": "2026-12-02",
+    "assunto": "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)"
+   },
    {
     "sha": "4f386a8",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "054ad4c",
     "data": "2026-12-01",
     "assunto": "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)"
-   },
-   {
-    "sha": "fd94d79",
-    "data": "2026-12-01",
-    "assunto": "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)"
    }
   ],
-  "arquivos_mudados_7d": 650,
+  "arquivos_mudados_7d": 653,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "src/components/quotes",
@@ -210,6 +210,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5456,
-  "arquivos_codigo": 3303,
-  "linhas_codigo": 523667,
+  "arquivos_total": 5458,
+  "arquivos_codigo": 3305,
+  "linhas_codigo": 523872,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1032,
+  "testes": 1034,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -691,8 +691,8 @@
    "linhas": 161
   },
   "scripts/qa": {
-   "arquivos": 44,
-   "linhas": 11206
+   "arquivos": 46,
+   "linhas": 11411
   },
   "scripts/regras_negocio": {
    "arquivos": 3,

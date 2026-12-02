@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 15:51 UTC
+
+- **colunas** adicionado (11): `private._backup_workspace_notifications_20261202.action_url`, `private._backup_workspace_notifications_20261202.category`, `private._backup_workspace_notifications_20261202.created_at`, `private._backup_workspace_notifications_20261202.id`, `private._backup_workspace_notifications_20261202.is_read`, `private._backup_workspace_notifications_20261202.message`, `private._backup_workspace_notifications_20261202.metadata`, `private._backup_workspace_notifications_20261202.recencia`, `private._backup_workspace_notifications_20261202.title`, `private._backup_workspace_notifications_20261202.type`, `private._backup_workspace_notifications_20261202.user_id`
+- **tabelas** adicionado (1): `private._backup_workspace_notifications_20261202`
+
 ## 2026-12-02 01:30 UTC
 
 - **cron jobs** adicionado (2): `44:sicoob-quote-followup`, `45:sicoob-ownership-audit`
