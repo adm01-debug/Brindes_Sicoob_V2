@@ -3,7 +3,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
-import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
+import { escapePromptField } from '../_shared/prompt-safety.ts';
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -73,12 +73,12 @@ Deno.serve(async (req) => {
 
     // Tudo abaixo é dado externo (catálogo Promobrind, CRM de clientes ou corpo da requisição):
     // escapa antes de entrar no prompt para o modelo não ler o conteúdo como instrução.
-    const esc = (value: string | number, maxLength = 2000) => escapePromptDataBlock(String(value), maxLength);
+    const esc = (value: string | number, maxLength = 2000) => escapePromptField(String(value), maxLength);
 
     const customizationParts: string[] = [];
-    if (techniqueName) customizationParts.push(`Technique: ${esc(techniqueName)}`);
-    if (locationName) customizationParts.push(`Location: ${esc(locationName)}`);
-    if (maxWidth && maxHeight) customizationParts.push(`Max print area: ${esc(maxWidth)}×${esc(maxHeight)}${esc(dimensionUnit || 'cm')}`);
+    if (techniqueName) customizationParts.push(`Technique: ${esc(techniqueName, 100)}`);
+    if (locationName) customizationParts.push(`Location: ${esc(locationName, 100)}`);
+    if (maxWidth && maxHeight) customizationParts.push(`Max print area: ${esc(maxWidth)}×${esc(maxHeight)}${esc(dimensionUnit || 'cm', 10)}`);
     if (isCurved) customizationParts.push(`Surface type: curved/cylindrical`);
     const customizationDetail = customizationParts.length > 0 ? customizationParts.join(' | ') : 'standard printing on front';
 
@@ -116,22 +116,22 @@ RESPOND ONLY with a valid JSON array. No markdown, no explanation. Example:
 
     const userMessage = `Generate ${numPrompts} UNIQUE advertising scene prompts for this product:
 
-PRODUCT: ${esc(productName)}${productColor ? ` (color: ${esc(productColor)})` : ''}${productCategory ? `\nPRODUCT CATEGORY: ${esc(productCategory)}` : ''}
+PRODUCT: ${esc(productName, 255)}${productColor ? ` (color: ${esc(productColor, 100)})` : ''}${productCategory ? `\nPRODUCT CATEGORY: ${esc(productCategory, 100)}` : ''}
 CUSTOMIZATION SPECS: ${customizationDetail}
-${clientName ? `CLIENT: ${esc(clientName)}` : ''}
-${clientSegment ? `CLIENT INDUSTRY: ${esc(clientSegment)}` : ''}
-${brandColorName ? `BRAND COLOR: ${esc(brandColorName)}` : ''}
-${objective ? `CAMPAIGN OBJECTIVE: ${esc(objective)}` : ''}
-${tone ? `DESIRED TONE: ${esc(tone)}` : ''}
-${targetAudience ? `TARGET AUDIENCE: ${esc(targetAudience)}` : ''}
-${season ? `SEASON/OCCASION: ${esc(season)}` : ''}
+${clientName ? `CLIENT: ${esc(clientName, 200)}` : ''}
+${clientSegment ? `CLIENT INDUSTRY: ${esc(clientSegment, 200)}` : ''}
+${brandColorName ? `BRAND COLOR: ${esc(brandColorName, 100)}` : ''}
+${objective ? `CAMPAIGN OBJECTIVE: ${esc(objective, 500)}` : ''}
+${tone ? `DESIRED TONE: ${esc(tone, 100)}` : ''}
+${targetAudience ? `TARGET AUDIENCE: ${esc(targetAudience, 200)}` : ''}
+${season ? `SEASON/OCCASION: ${esc(season, 100)}` : ''}
 
 Create ${numPrompts} distinct scene concepts that:
 - Show the product in different, compelling real-world contexts
 - Range from aspirational to relatable scenarios
 - Would each produce a visually stunning commercial photograph
 - Consider the specific product type, its materials, and how people actually use it
-- The logo/branding MUST be shown applied via ${esc(techniqueName || 'printing')} on the ${esc(locationName || 'front')}${maxWidth && maxHeight ? `, within a ${esc(maxWidth)}×${esc(maxHeight)}${esc(dimensionUnit || 'cm')} area` : ''}
+- The logo/branding MUST be shown applied via ${esc(techniqueName || 'printing', 100)} on the ${esc(locationName || 'front', 100)}${maxWidth && maxHeight ? `, within a ${esc(maxWidth)}×${esc(maxHeight)}${esc(dimensionUnit || 'cm', 10)} area` : ''}
 - If the surface is curved, ensure camera angles show the curved print area prominently
 - If a client industry is given, include at least 2 scenes relevant to that industry`;
 

@@ -5,7 +5,7 @@ import { callAiWithTracking, QuotaExceededError, callAiWithFallback } from '../_
 import { z } from '../_shared/zod-validate.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
-import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
+import { escapePromptField } from '../_shared/prompt-safety.ts';
 
 const ClientSchema = z.object({
   name: z.string().trim().min(1).max(255),
@@ -168,15 +168,15 @@ Ordene por score (maior primeiro). Retorne no máximo 6 recomendações.`;
     // externo. Tudo é escapado e limitado antes de entrar no prompt.
     const userPrompt = `
 ## Perfil do Cliente
-- Nome: ${escapePromptDataBlock(client.name, 2000)}
-${client.company ? `- Empresa: ${escapePromptDataBlock(client.company, 2000)}` : ""}
-${client.industry ? `- Segmento: ${escapePromptDataBlock(client.industry, 2000)}` : ""}
-${client.preferences?.length ? `- Preferências: ${escapePromptDataBlock(client.preferences.join(", "), 2500)}` : ""}
-${client.purchaseHistory?.length ? `- Histórico de Compras: ${escapePromptDataBlock(client.purchaseHistory.join(", "), 16000)}` : ""}
-${client.budget ? `- Orçamento: ${escapePromptDataBlock(client.budget, 2000)}` : ""}
+- Nome: ${escapePromptField(client.name, 255)}
+${client.company ? `- Empresa: ${escapePromptField(client.company, 255)}` : ""}
+${client.industry ? `- Segmento: ${escapePromptField(client.industry, 100)}` : ""}
+${client.preferences?.length ? `- Preferências: ${escapePromptField(client.preferences.join(", "), 2500)}` : ""}
+${client.purchaseHistory?.length ? `- Histórico de Compras: ${escapePromptField(client.purchaseHistory.join(", "), 16000)}` : ""}
+${client.budget ? `- Orçamento: ${escapePromptField(client.budget, 100)}` : ""}
 
 ## Produtos Disponíveis
-${escapePromptDataBlock(products.map(p => `- ID: ${p.id} | ${p.name} | Categoria: ${p.category}${p.tags?.length ? ` | Tags: ${p.tags.join(", ")}` : ""}`).join("\n"), 24000)}
+${products.map(p => `- ID: ${escapePromptField(p.id, 100)} | ${escapePromptField(p.name, 255)} | Categoria: ${escapePromptField(p.category, 100)}${p.tags?.length ? ` | Tags: ${escapePromptField(p.tags.join(", "), 1100)}` : ""}`).join("\n").slice(0, 24000)}
 
 Com base no perfil do cliente, recomende os produtos mais adequados.`;
 

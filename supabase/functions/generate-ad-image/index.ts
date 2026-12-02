@@ -3,7 +3,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { runBotProtection } from '../_shared/bot-protection.ts';
-import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
+import { escapePromptDataBlock, escapePromptField } from '../_shared/prompt-safety.ts';
 
 const BodySchema = z.object({
   productImageUrl: z.string().url(),
@@ -149,19 +149,19 @@ LOGO APPLICATION: ${productHint.logoTip}`
     console.log(`[ad-image] Product type: ${productHint?.type || 'generic'}`);
 
     const brandColorInstruction = brandColorHex
-      ? `\nBRAND COLORS: The client brand uses ${escapePromptDataBlock(brandColorName || brandColorHex, 2000)} (${escapePromptDataBlock(brandColorHex, 2000)}). Subtly incorporate this color in the scene elements (props, background accents, clothing details) for brand harmony.`
+      ? `\nBRAND COLORS: The client brand uses ${escapePromptField(brandColorName || brandColorHex, 120)} (${escapePromptField(brandColorHex, 60)}). Subtly incorporate this color in the scene elements (props, background accents, clothing details) for brand harmony.`
       : '';
 
     const brandKitInstruction = brandKit
-      ? `\nBRAND KIT:\n- Primary color: ${escapePromptDataBlock(brandKit.primaryColor || brandColorHex || 'not provided', 2000)}\n- Secondary color: ${escapePromptDataBlock(brandKit.secondaryColor || 'not provided', 2000)}\n- Tone of voice: ${escapePromptDataBlock(brandKit.toneOfVoice || 'premium consultative', 2000)}\n- Visual style: ${escapePromptDataBlock(brandKit.visualStyle || 'clean corporate', 2000)}\n- Required words/concepts: ${escapePromptDataBlock((brandKit.requiredWords || []).join(', ') || 'none', 16000)}\n- Forbidden words/concepts: ${escapePromptDataBlock((brandKit.forbiddenWords || []).join(', ') || 'none', 16000)}\n- Internal notes: ${escapePromptDataBlock(brandKit.notes || 'none', 4000)}`
+      ? `\nBRAND KIT:\n- Primary color: ${escapePromptField(brandKit.primaryColor || brandColorHex || 'not provided', 60)}\n- Secondary color: ${escapePromptField(brandKit.secondaryColor || 'not provided', 60)}\n- Tone of voice: ${escapePromptField(brandKit.toneOfVoice || 'premium consultative', 500)}\n- Visual style: ${escapePromptField(brandKit.visualStyle || 'clean corporate', 500)}\n- Required words/concepts: ${escapePromptField((brandKit.requiredWords || []).join(', ') || 'none', 16000)}\n- Forbidden words/concepts: ${escapePromptField((brandKit.forbiddenWords || []).join(', ') || 'none', 16000)}\n- Internal notes: ${escapePromptField(brandKit.notes || 'none', 4000)}`
       : '\nBRAND KIT: Use the provided logo and keep a consistent, professional B2B brand expression.';
 
     const refinementBlock = refinementInstruction
-      ? `\nREFINEMENT INSTRUCTION: ${escapePromptDataBlock(refinementInstruction, 4000)}`
+      ? `\nREFINEMENT INSTRUCTION: ${escapePromptField(refinementInstruction, 4000)}`
       : '\nREFINEMENT INSTRUCTION: none';
 
     const batchBlock = batchVariant
-      ? `\nBATCH VARIANT: ${escapePromptDataBlock(JSON.stringify(batchVariant), 8000)}`
+      ? `\nBATCH VARIANT: ${escapePromptField(JSON.stringify(batchVariant), 8000)}`
       : '';
 
     const strategyInstruction = `
@@ -170,27 +170,27 @@ ${campaignBrief ? escapePromptDataBlock(JSON.stringify(campaignBrief, null, 2)) 
 ${brandKitInstruction}
 PRODUCT DIRECTION:
 Product must stay faithful to the reference image, color, material, and personalization area.
-CREATIVE MODE: ${escapePromptDataBlock(creativeMode || 'product hero', 2000)}
-COMPOSITION: ${escapePromptDataBlock(compositionMode || 'clean centered product hero', 2000)}
-FORMAT: ${escapePromptDataBlock(aspectRatio || '1:1', 2000)} for ${escapePromptDataBlock(outputChannel || 'whatsapp', 2000)}
-QUALITY MODE: ${escapePromptDataBlock(qualityMode || 'pro-final', 2000)}
-NEGATIVE PROMPT: ${escapePromptDataBlock((negativePrompt || ['text inside image', 'distorted logo', 'busy background']).join(', '), 16000)}
+CREATIVE MODE: ${escapePromptField(creativeMode || 'product hero', 200)}
+COMPOSITION: ${escapePromptField(compositionMode || 'clean centered product hero', 200)}
+FORMAT: ${escapePromptField(aspectRatio || '1:1', 40)} for ${escapePromptField(outputChannel || 'whatsapp', 120)}
+QUALITY MODE: ${escapePromptField(qualityMode || 'pro-final', 120)}
+NEGATIVE PROMPT: ${escapePromptField((negativePrompt || ['text inside image', 'distorted logo', 'busy background']).join(', '), 16000)}
 ${refinementBlock}${batchBlock}`;
 
     // Dados externos no prompt: produto/cor/tecnica/local vem do catalogo externo e cena/controles
     // vem do corpo da requisicao; tudo escapado. String(productName) mantem o texto anterior quando ausente.
     const prompt = `Create a HIGH-QUALITY commercial advertising photograph for a promotional product company.
 
-PRODUCT: ${escapePromptDataBlock(String(productName), 2000)}${productColor ? ` in ${escapePromptDataBlock(productColor, 2000)} color` : ''}
-CUSTOMIZATION: The product has the company logo applied via ${escapePromptDataBlock(techniqueName || 'printing', 2000)} on the ${escapePromptDataBlock(locationName || 'front', 2000)}.
+PRODUCT: ${escapePromptField(String(productName), 300)}${productColor ? ` in ${escapePromptField(productColor, 120)} color` : ''}
+CUSTOMIZATION: The product has the company logo applied via ${escapePromptField(techniqueName || 'printing', 120)} on the ${escapePromptField(locationName || 'front', 120)}.
 ${materialInstruction}
-SCENE: ${escapePromptDataBlock(scenePrompt, 4000)}
+SCENE: ${escapePromptField(scenePrompt, 4000)}
 ${brandColorInstruction}
 ${strategyInstruction}
 
 CRITICAL REQUIREMENTS:
 1. The product shown in the reference image MUST appear prominently in the scene, clearly visible
-2. The company logo from the second image MUST be visible on the product, applied realistically via ${escapePromptDataBlock(techniqueName || 'printing', 2000)}
+2. The company logo from the second image MUST be visible on the product, applied realistically via ${escapePromptField(techniqueName || 'printing', 120)}
 3. The logo should look naturally integrated into the product surface (not floating or pasted on)${productHint ? `\n4. Render the product with accurate ${productHint.material}` : ''}
 ${productHint ? `5` : `4`}. The overall image should look like a professional advertising campaign photo
 ${productHint ? `6` : `5`}. High resolution, perfect lighting, commercial photography quality
