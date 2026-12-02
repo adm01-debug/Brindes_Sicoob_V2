@@ -1,4 +1,5 @@
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
@@ -30,7 +31,9 @@ Deno.serve(async (req) => {
         category_name: z.string().max(200).optional(),
         country_of_origin: z.string().max(100).optional(),
         materials: z.string().max(500).optional(),
-        sale_price: z.union([z.string(), z.number()]).optional(),
+        // Preço vem do corpo da requisição (dado externo) e entra no prompt:
+        // a variante string precisa de limite explícito como os campos vizinhos.
+        sale_price: z.union([z.string().max(50), z.number()]).optional(),
       }),
     });
 
@@ -58,16 +61,26 @@ Gere conteúdo de alta qualidade, otimizado para buscadores brasileiros (Google 
 Use linguagem profissional, persuasiva e orientada à conversão.
 Responda APENAS com o JSON solicitado, sem markdown.`;
 
+    // O produto vem do catálogo externo (`doufsxqlfjyuvxuezpln`), que não é
+    // editado aqui: nome e descrição são dado de terceiro e vão para dentro do
+    // prompt. Cada campo passa pelo escape antes de ser anexado.
+    // O limite acompanha o `max` do schema para não cortar texto que antes
+    // chegava inteiro ao modelo (descrição vai até 5000).
+    const campo = (valor: unknown, limite = 2000): string => {
+      const texto = valor === null || valor === undefined || valor === "" ? "N/A" : String(valor);
+      return escapePromptDataBlock(texto, limite);
+    };
+
     const userPrompt = `Dados do produto:
-- Nome: ${product.name}
-- SKU: ${product.sku || "N/A"}
-- Descrição: ${product.description || "N/A"}
-- Descrição curta: ${product.short_description || "N/A"}
-- Marca: ${product.brand || "N/A"}
-- Categoria: ${product.category_name || "N/A"}
-- País de origem: ${product.country_of_origin || "N/A"}
-- Materiais: ${product.materials || "N/A"}
-- Preço: ${product.sale_price ? `R$ ${product.sale_price}` : "N/A"}
+- Nome: ${campo(product.name)}
+- SKU: ${campo(product.sku)}
+- Descrição: ${campo(product.description, 5000)}
+- Descrição curta: ${campo(product.short_description)}
+- Marca: ${campo(product.brand)}
+- Categoria: ${campo(product.category_name)}
+- País de origem: ${campo(product.country_of_origin)}
+- Materiais: ${campo(product.materials)}
+- Preço: ${product.sale_price ? `R$ ${campo(product.sale_price)}` : "N/A"}
 
 Gere os seguintes campos SEO e marketing. Use as informações acima como contexto:
 

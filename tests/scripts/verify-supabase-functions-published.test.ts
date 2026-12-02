@@ -102,7 +102,9 @@ describe('verifyPublishedFunctions', () => {
     // `dispatch-notification-queue` é o 7º worker de pg_cron, agendado pela
     // migration 20261130210000 (ADM-27): sem allowlist, o job chamaria uma
     // função nunca publicada.
-    expect(requiredFunctions).toHaveLength(32);
+    // EDG-41 encadeada: +3 watchers de preço (20261201220000) e +2 rotinas
+    // diárias que persistem resultado (20261201230000).
+    expect(requiredFunctions).toHaveLength(34);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -126,6 +128,8 @@ describe('verifyPublishedFunctions', () => {
       'comparison-price-watcher',
       'favorites-watcher',
       'collections-watcher',
+      'quote-followup-reminders',
+      'ownership-audit',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }

@@ -5,6 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { crypto } from "https://deno.land/std@0.224.0/crypto/mod.ts";
 import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
+import { resolveCredential } from "../_shared/credentials.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -87,7 +88,18 @@ Deno.serve(async (req) => {
     const eventType = req.headers.get("x-event") || "unknown";
     const sourceIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
 
-    const secret = Deno.env.get(endpoint.hmac_secret_ref);
+    // EDG-16: o segredo tambem vem do banco primeiro. Antes so o ambiente da
+    // edge era consultado, logo um segredo cadastrado no portal
+    // (`integration_credentials`, tela /admin/conexoes) nunca era encontrado e
+    // TODO evento chegava com `signature_valid = false`. A recusa ja era
+    // fail-closed (`accepted = signatureValid && eventAllowed`), entao o efeito
+    // era o endpoint rejeitar tudo em silencio.
+    const refDoSegredo = typeof endpoint.hmac_secret_ref === "string"
+      ? endpoint.hmac_secret_ref.trim()
+      : "";
+    const secret = refDoSegredo === ""
+      ? null
+      : (await resolveCredential(refDoSegredo)).value;
     let signatureValid = false;
     if (secret) {
       const expected = "sha256=" + await hmacSign(rawBody, secret);
