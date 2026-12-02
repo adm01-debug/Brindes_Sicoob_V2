@@ -4,7 +4,7 @@ import { ProductGridSkeleton } from '@/components/products/ProductCardSkeleton';
 import { CatalogContent } from '@/components/catalog/CatalogContent';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React from 'react';
+import { type ComponentProps, type ReactElement } from 'react';
 
 interface RuntimeConfigGlobal {
   __PORTAL_SICOOB_RUNTIME_CONFIG__?: {
@@ -34,7 +34,7 @@ const queryClient = new QueryClient({
   },
 });
 
-const renderWithProviders = (ui: React.ReactElement) => {
+const renderWithProviders = (ui: ReactElement) => {
   return render(
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
@@ -70,7 +70,7 @@ describe('ProductGrid Loading Visuals', () => {
   });
 
   it('CatalogContent shows skeleton when shouldShowCatalogSkeleton is true', () => {
-    const mockProps: React.ComponentProps<typeof CatalogContent> = {
+    const mockProps: ComponentProps<typeof CatalogContent> = {
       viewMode: 'grid',
       shouldShowCatalogSkeleton: true,
       shouldShowEmptyState: false,

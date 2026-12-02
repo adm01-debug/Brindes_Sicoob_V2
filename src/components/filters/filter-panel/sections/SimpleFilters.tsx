@@ -1,4 +1,4 @@
-import React from "react";
+import { type ReactNode } from 'react';
 import { Search, X, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -11,7 +11,7 @@ import type { CatalogMarketingOption } from "@/hooks/useCatalogMarketing";
 // Searchable Checkbox List (shared pattern)
 // ============================================
 interface SearchableCheckboxListProps {
-  items: Array<{ id: string; label: string; extra?: React.ReactNode }>;
+  items: Array<{ id: string; label: string; extra?: ReactNode }>;
   selected: string[];
   onToggle: (id: string) => void;
   search: string;

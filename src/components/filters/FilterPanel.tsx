@@ -1,4 +1,4 @@
-import React from "react";
+import { type ReactNode } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SORT_OPTIONS } from "@/hooks/useAdvancedFilters";
 import { InlineColorGroupFilter } from "./InlineColorGroupFilter";
@@ -52,7 +52,7 @@ function MarketingOptionsState({ loading, error, onRetry, children }: {
   loading: boolean;
   error: Error | null;
   onRetry: () => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }) {
   if (loading) return <p role="status" className="px-1 text-xs text-muted-foreground">Carregando opções...</p>;
   return <>
@@ -67,7 +67,7 @@ function MarketingOptionsState({ loading, error, onRetry, children }: {
 export function FilterPanel({ filters, onFilterChange, onReset, activeFiltersCount, products = [] }: FilterPanelProps) {
   const state = useFilterPanelState(filters, onFilterChange, products);
 
-  const renderSection = (id: string, renderContent?: () => React.ReactNode) => {
+  const renderSection = (id: string, renderContent?: () => ReactNode) => {
     const config = SECTION_CONFIG[id];
     if (!config || !renderContent) return null;
     if (!state.sectionMatchesSearch(id, config.title)) return null;
@@ -87,7 +87,7 @@ export function FilterPanel({ filters, onFilterChange, onReset, activeFiltersCou
     );
   };
 
-  const sectionRenderers: Record<string, () => React.ReactNode> = {
+  const sectionRenderers: Record<string, () => ReactNode> = {
     cores: () => (
       <InlineColorGroupFilter
         selection={{ groups: filters.colorGroups, variations: filters.colorVariations, nuances: filters.colorNuances }}

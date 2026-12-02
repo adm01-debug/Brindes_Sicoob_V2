@@ -1,4 +1,4 @@
-import React from 'react';
+import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2, Minimize2 } from 'lucide-react';
@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface SidePanelProps {
-  children: React.ReactNode;
+  children: ReactNode;
   isOpen: boolean;
   onClose: () => void;
   title?: string;
@@ -14,7 +14,7 @@ interface SidePanelProps {
   side?: 'left' | 'right';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   overlay?: boolean;
-  footer?: React.ReactNode;
+  footer?: ReactNode;
 }
 
 const SIDE_PANEL_SIZE_CLASSES = { sm: 'w-80', md: 'w-96', lg: 'w-[28rem]', xl: 'w-[32rem]' };
@@ -105,10 +105,10 @@ function SidePanelContent({
 }
 
 interface CollapsibleSidebarProps {
-  children: React.ReactNode;
+  children: ReactNode;
   isCollapsed: boolean;
   onToggle: () => void;
-  collapsedContent?: React.ReactNode;
+  collapsedContent?: ReactNode;
   className?: string;
   side?: 'left' | 'right';
 }
@@ -173,9 +173,9 @@ function SidebarContent({
   collapsed,
   collapsedContent,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   collapsed: boolean;
-  collapsedContent?: React.ReactNode;
+  collapsedContent?: ReactNode;
 }) {
   return (
     <AnimatePresence mode="wait">
@@ -193,7 +193,7 @@ function SidebarContent({
 }
 
 interface ResizablePanelGroupProps {
-  children: React.ReactNode;
+  children: ReactNode;
   direction?: 'horizontal' | 'vertical';
   className?: string;
 }
@@ -220,7 +220,7 @@ export function ResizablePanelGroup({
 }
 
 interface ExpandablePanelProps {
-  children: React.ReactNode;
+  children: ReactNode;
   title: string;
   isExpanded: boolean;
   onToggle: () => void;

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, type KeyboardEvent, type RefObject } from 'react';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Check, X, Pencil } from "lucide-react";
@@ -14,7 +14,7 @@ interface InlineEditFieldProps {
   disabled?: boolean;
 }
 
-function EditingField({ inputRef, type, value, setValue, onKeyDown, onSave, onCancel, className, inputClassName, placeholder }: { inputRef: React.RefObject<HTMLInputElement>; type: "text" | "number"; value: string; setValue: (value: string) => void; onKeyDown: (event: React.KeyboardEvent) => void; onSave: () => void; onCancel: () => void; className?: string; inputClassName?: string; placeholder?: string }) {
+function EditingField({ inputRef, type, value, setValue, onKeyDown, onSave, onCancel, className, inputClassName, placeholder }: { inputRef: RefObject<HTMLInputElement>; type: "text" | "number"; value: string; setValue: (value: string) => void; onKeyDown: (event: KeyboardEvent) => void; onSave: () => void; onCancel: () => void; className?: string; inputClassName?: string; placeholder?: string }) {
   return <div className={cn("flex items-center gap-1", className)}><Input ref={inputRef} type={type} value={value} onChange={event => setValue(event.target.value)} onKeyDown={onKeyDown} onBlur={onSave} className={cn("h-7 text-sm", inputClassName)} placeholder={placeholder} /><Button size="icon" variant="ghost" className="h-6 w-6 text-success hover:text-success/80" onClick={onSave} aria-label="Confirmar"><Check className="h-3 w-3" /></Button><Button size="icon" variant="ghost" className="h-6 w-6 text-destructive" onClick={onCancel} aria-label="Fechar"><X className="h-3 w-3" /></Button></div>;
 }
 
@@ -58,7 +58,7 @@ export function InlineEditField({
     setIsEditing(false);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Enter") {
       handleSave();
     } else if (e.key === "Escape") {

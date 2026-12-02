@@ -1,4 +1,4 @@
-import React from "react";
+import { type ReactNode } from 'react';
 import { ArrowRight, Send, CheckCircle2, Clock, AlertTriangle, FileEdit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,7 @@ interface QuoteNextActionBannerProps {
 type ActionVariant = "primary" | "warning" | "info" | "success" | "destructive";
 
 interface ActionContent {
-  icon: React.ReactNode;
+  icon: ReactNode;
   title: string;
   description: string;
   buttonLabel: string;

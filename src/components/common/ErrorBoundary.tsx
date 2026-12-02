@@ -1,4 +1,4 @@
-import React, { Component, type ErrorInfo, type ReactNode } from 'react';
+import {Component, type ErrorInfo, type ReactNode} from 'react';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, RotateCcw, Home, Copy, Check } from 'lucide-react';
 import { reportError, isTransientEdgeRuntimeError } from '@/lib/error-reporter';

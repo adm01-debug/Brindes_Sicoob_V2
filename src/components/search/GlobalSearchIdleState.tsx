@@ -2,7 +2,7 @@
  * GlobalSearchIdleState — Idle state sections extracted from GlobalSearchPalette
  * (Recent, Popular, Contextual Suggestions, Quick Actions)
  */
-import React from 'react';
+import { type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { CommandItem } from '@/components/ui/command';
 import {
@@ -25,7 +25,7 @@ import { cn } from '@/lib/utils';
 const paletteItemStateClass =
   'border border-transparent [background-color:transparent] transition-[background-color,border-color,color] data-[selected=true]:[background-color:hsl(var(--command-accent-strong))] data-[selected=true]:[border-color:hsl(var(--command-border-strong))] data-[selected=true]:text-foreground';
 
-function staggerStyle(index: number, baseDelay = 0): React.CSSProperties {
+function staggerStyle(index: number, baseDelay = 0): CSSProperties {
   return { animationDelay: `${baseDelay + index * 50}ms` };
 }
 
@@ -36,7 +36,7 @@ function SectionHeader({
   count,
   gradient,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   count?: number;
   gradient?: string;
@@ -101,7 +101,7 @@ interface NavAction {
   id: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   href: string;
   shortcut?: string;
   highlight?: boolean;
@@ -193,7 +193,7 @@ interface GlobalSearchIdleStateProps {
   quickActionsData: NavAction[];
   onSuggestionClick: (text: string) => void;
   onSelect: (href: string, addToHistory?: boolean) => void;
-  onRemoveFromHistory: (e: React.MouseEvent, term: string) => void;
+  onRemoveFromHistory: (e: MouseEvent, term: string) => void;
 }
 
 function RecentSection({

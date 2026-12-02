@@ -1,12 +1,12 @@
 import { PermissionsError } from "./PermissionsError";
-import React from "react";
+import { type FC, type ReactNode } from 'react';
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { normalizeAssignedRoles, rolesForSicoobPath } from "@/lib/access/role-policy";
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface SicoobRouteProps {
-  children?: React.ReactNode;
+  children?: ReactNode;
   allowedRoles?: readonly string[];
 }
 
@@ -19,7 +19,7 @@ function isRoleResolutionPending(isLoading: boolean, hasUser: boolean, rolesLoad
   return isLoading || (hasUser && !rolesLoaded);
 }
 
-export const SicoobRoute: React.FC<SicoobRouteProps> = ({ children, allowedRoles }) => {
+export const SicoobRoute: FC<SicoobRouteProps> = ({ children, allowedRoles }) => {
   const { user, roles, isLoading, rolesLoaded, rolesError } = useAuth();
   const location = useLocation();
 

@@ -10,7 +10,7 @@ import { Building2, Phone, DollarSign, Settings2, MapPin, Globe, UserPlus, Landm
 import { maskCnpj, maskPhone, ESTADOS_BR } from '@/utils/masks';
 import { applyPixMask, pixPlaceholder, validatePixKey } from '@/utils/pixMask';
 import { type Supplier, type SupplierContact, type PixKey, CONTACT_ROLES } from "./types";
-import React from 'react';
+import { type ChangeEvent, type Dispatch, type MutableRefObject, type ReactNode, type RefObject, type SetStateAction } from 'react';
 import { PrivateStorageImage } from '@/components/common/PrivateStorageImage';
 
 interface SupplierFormDialogProps {
@@ -22,7 +22,7 @@ interface SupplierFormDialogProps {
   fetchingCnpj: boolean;
   contacts: SupplierContact[];
   formaPagamento: string[];
-  setFormaPagamento: React.Dispatch<React.SetStateAction<string[]>>;
+  setFormaPagamento: Dispatch<SetStateAction<string[]>>;
   pixKeys: PixKey[];
   foneFixo1: string;
   setFoneFixo1: (v: string) => void;
@@ -45,11 +45,11 @@ interface SupplierFormDialogProps {
   showCarrierDropdown: boolean;
   setShowCarrierDropdown: (v: boolean) => void;
   searchCarriers: (term: string) => void;
-  carrierSearchTimeout: React.MutableRefObject<ReturnType<typeof setTimeout> | undefined>;
-  logoInputRef: React.RefObject<HTMLInputElement>;
+  carrierSearchTimeout: MutableRefObject<ReturnType<typeof setTimeout> | undefined>;
+  logoInputRef: RefObject<HTMLInputElement>;
   updateField: (field: string, value: unknown) => void;
   handleSave: () => void;
-  handleLogoUpload: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  handleLogoUpload: (e: ChangeEvent<HTMLInputElement>) => void;
   handleCnpjLookup: () => void;
   handleCepLookup: (cep: string) => void;
   updateContact: (id: string, field: keyof SupplierContact, value: string) => void;
@@ -92,7 +92,7 @@ function dialogTitle(isNew: boolean, supplierName: string | undefined): string {
   return isNew ? 'Novo Fornecedor' : `Editar: ${supplierName}`;
 }
 
-function loadingIcon(loading: boolean, idleIcon: React.ReactNode): React.ReactNode {
+function loadingIcon(loading: boolean, idleIcon: ReactNode): ReactNode {
   return loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : idleIcon;
 }
 

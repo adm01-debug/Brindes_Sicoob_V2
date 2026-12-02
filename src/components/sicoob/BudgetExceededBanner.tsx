@@ -1,4 +1,4 @@
-import React from "react";
+import { type FC } from 'react';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { useSicoobBudget } from "@/hooks/sicoob/useSicoobBudget";
@@ -8,7 +8,7 @@ interface BudgetExceededBannerProps {
   currentTotal?: number;
 }
 
-export const BudgetExceededBanner: React.FC<BudgetExceededBannerProps> = ({ currentTotal = 0 }) => {
+export const BudgetExceededBanner: FC<BudgetExceededBannerProps> = ({ currentTotal = 0 }) => {
   const { data: budget } = useSicoobBudget();
 
   if (!budget) return null;

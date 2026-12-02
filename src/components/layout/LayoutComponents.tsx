@@ -1,9 +1,9 @@
-import React from 'react';
+import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
 interface ContainerProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
   centered?: boolean;
@@ -41,11 +41,11 @@ export function Container({
 }
 
 interface SectionProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   title?: string;
   description?: string;
-  action?: React.ReactNode;
+  action?: ReactNode;
 }
 
 /**
@@ -79,7 +79,7 @@ export function Section({
 }
 
 interface GridProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   cols?: 1 | 2 | 3 | 4 | 5 | 6;
   gap?: 'sm' | 'md' | 'lg';
@@ -128,7 +128,7 @@ export function Grid({
 }
 
 interface StackProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   direction?: 'vertical' | 'horizontal';
   gap?: 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -255,7 +255,7 @@ export function Spacer({ size = 'md', className }: SpacerProps) {
 }
 
 interface AnimatedContainerProps {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   delay?: number;
 }

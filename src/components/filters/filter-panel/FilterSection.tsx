@@ -1,4 +1,4 @@
-import React from 'react';
+import { type ComponentType, type ReactNode } from 'react';
 import { ChevronUp, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -42,7 +42,7 @@ export const SECTION_TOOLTIPS: Record<string, string> = {
 
 interface SectionHeaderProps {
   title: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   iconColor: string;
   tooltip?: string;
   activeCount?: number;
@@ -78,7 +78,7 @@ function SectionHeader({ title, icon, iconColor, tooltip, activeCount, activeSum
 export function FilterSection({
   id, title, icon, children, openSections, onToggle, activeCount, activeSummary,
 }: {
-  id: string; title: string; icon?: React.ReactNode; children: React.ReactNode;
+  id: string; title: string; icon?: ReactNode; children: ReactNode;
   openSections: string[]; onToggle: (id: string) => void;
   activeCount?: number; activeSummary?: string;
 }) {
@@ -104,7 +104,7 @@ export function FilterSection({
   );
 }
 
-export function GroupSeparator(props: { label: string; icon: React.ComponentType<{ className?: string }> }) {
+export function GroupSeparator(props: { label: string; icon: ComponentType<{ className?: string }> }) {
   const { label } = props;
   const SeparatorIcon = props.icon;
   return (

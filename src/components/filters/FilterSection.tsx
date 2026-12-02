@@ -1,4 +1,4 @@
-import React from "react";
+import { type ReactNode } from 'react';
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -6,11 +6,11 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 interface FilterSectionProps {
   id: string;
   title: string;
-  icon?: React.ReactNode;
+  icon?: ReactNode;
   badge?: number;
   isOpen: boolean;
   onToggle: (id: string) => void;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export function FilterSection({

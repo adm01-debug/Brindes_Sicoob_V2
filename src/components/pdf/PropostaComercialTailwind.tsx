@@ -1,4 +1,4 @@
-import React, { forwardRef } from "react";
+import {forwardRef} from 'react';
 import type { ProposalTemplateData, ProposalItem } from "./ProposalHtmlTemplate";
 import { ProposalHeader } from "./proposal/ProposalHeader";
 import { ProposalClientBar } from "./proposal/ProposalClientBar";

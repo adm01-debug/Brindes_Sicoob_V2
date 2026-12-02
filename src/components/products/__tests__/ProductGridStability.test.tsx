@@ -8,7 +8,7 @@ import { SellerCartProvider } from '@/contexts/SellerCartContext';
 import { CollectionsProvider } from '@/contexts/CollectionsContext';
 import { ProductsProvider } from '@/contexts/ProductsContext';
 import { AuthProvider } from '@/contexts/AuthContext';
-import React from 'react';
+import { type ReactElement } from 'react';
 import type { Product } from '@/hooks/useProducts';
 
 const PRODUCT_GRID_LOADING_ID = 'product-grid-loading';
@@ -21,7 +21,7 @@ const queryClient = new QueryClient({
   },
 });
 
-const renderWithProviders = (ui: React.ReactElement) => {
+const renderWithProviders = (ui: ReactElement) => {
   return render(
     <QueryClientProvider client={queryClient}>
       <AuthProvider>

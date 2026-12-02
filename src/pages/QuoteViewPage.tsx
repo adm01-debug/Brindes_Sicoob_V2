@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from 'react';
 import { useParams, useNavigate, type NavigateFunction } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -119,7 +119,7 @@ function QuoteApprovalSection({ state, quote, quoteId, approval }: { state: Quot
   return <><QuoteNextActionBanner quoteId={quoteId} status={quote.status} onAction={(action) => runNextAction(state, action)} /><QuoteApprovalNotes notes={quote.rejection_notes} status={quote.status} /><QuoteSingularApprovalActions quoteId={quoteId} status={quote.status} quoteNumber={quote.quote_number} onActionComplete={() => refreshQuote(state, quoteId)} /><DiscountApprovalBanner quote={quote} approval={approval} /></>;
 }
 
-function CommercialTerm({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function CommercialTerm({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return <div className="flex items-start gap-3 p-3 rounded-lg bg-muted/30 border border-border/50">{icon}<div><p className="text-xs font-medium text-muted-foreground uppercase tracking-wide">{label}</p><p className="text-sm font-medium mt-0.5">{value}</p></div></div>;
 }
 

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ArrowRight, Info, Calculator } from "lucide-react";
-import React from "react";
+import { type ChangeEvent } from 'react';
 
 interface QuantityCalculatorProps {
   customQuantity: number;
@@ -17,7 +17,7 @@ interface QuantityCalculatorProps {
   compact?: boolean;
 }
 
-type CalculatorViewProps = QuantityCalculatorProps & { handleChange: (event: React.ChangeEvent<HTMLInputElement>) => void };
+type CalculatorViewProps = QuantityCalculatorProps & { handleChange: (event: ChangeEvent<HTMLInputElement>) => void };
 
 function CompactCalculator({ customQuantity, minQuantity, unitPrice, total, formatPrice, handleChange }: CalculatorViewProps) {
   return (
@@ -42,7 +42,7 @@ function StandardCalculator({ customQuantity, minQuantity, unitPrice, total, dis
 export function QuantityCalculator({
   customQuantity, onQuantityChange, minQuantity, unitPrice, total, discount, formatPrice, compact = false,
 }: QuantityCalculatorProps) {
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) =>
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) =>
     onQuantityChange(Math.max(minQuantity, parseInt(e.target.value) || minQuantity));
 
   if (compact) {

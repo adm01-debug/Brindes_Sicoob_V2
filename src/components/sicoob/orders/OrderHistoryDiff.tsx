@@ -1,4 +1,4 @@
-import React from "react";
+import { type FC } from 'react';
 
 
 interface OrderHistoryDiffProps {
@@ -6,7 +6,7 @@ interface OrderHistoryDiffProps {
   newValue: unknown;
 }
 
-export const OrderHistoryDiff: React.FC<OrderHistoryDiffProps> = ({ oldValue, newValue }) => {
+export const OrderHistoryDiff: FC<OrderHistoryDiffProps> = ({ oldValue, newValue }) => {
   if (!oldValue && !newValue) return null;
 
   const renderValue = (val: unknown) => {

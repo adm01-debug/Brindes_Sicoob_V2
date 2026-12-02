@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ function useCountUp(target: number, duration = 600) {
 interface StatCardProps {
   title: string;
   value: number | string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   trend?: { value: number; label: string };
   variant?: 'default' | 'success' | 'warning' | 'error';
   onClick?: () => void;
@@ -103,7 +103,7 @@ function statCardClassName(styles: typeof variantStyles.default, onClick: StatCa
   return cn("group relative w-full overflow-hidden rounded-xl border text-left", "transition-all duration-300 ease-out", styles.base, onClick && "cursor-pointer", styles.hover, "active:scale-[0.97]", isActive && "ring-2 ring-offset-2 ring-offset-background shadow-lg scale-[1.02]", isActive && styles.active, isActive && styles.glowColor);
 }
 
-function StatIcon({ icon, styles, isActive }: { icon: React.ReactNode; styles: typeof variantStyles.default; isActive: boolean | undefined }) {
+function StatIcon({ icon, styles, isActive }: { icon: ReactNode; styles: typeof variantStyles.default; isActive: boolean | undefined }) {
   return <div className={cn("h-12 w-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300", isActive ? `${styles.iconBg} shadow-sm` : "bg-muted/50 group-hover:scale-110", styles.iconColor)} aria-hidden="true">{icon}</div>;
 }
 

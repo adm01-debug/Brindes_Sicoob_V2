@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useRef, useCallback } from 'react';
+import { lazy, Suspense, useState, useEffect, useRef, useCallback, type FormEvent, type RefObject } from 'react';
 import { PageSEO } from '@/components/seo/PageSEO';
 import {
   Link,
@@ -357,8 +357,8 @@ function LoginForm({
   showPassword: boolean;
   isSubmitting: boolean;
   authLoading: boolean;
-  emailInputRef: React.RefObject<HTMLInputElement | null>;
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  emailInputRef: RefObject<HTMLInputElement | null>;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCredentialChange: (field: keyof LoginCredentials, value: string) => void;
   onTogglePassword: () => void;
   onForgotPassword: () => void;
@@ -441,11 +441,11 @@ function AuthenticationCard({
   showPassword: boolean;
   isSubmitting: boolean;
   authLoading: boolean;
-  emailInputRef: React.RefObject<HTMLInputElement | null>;
+  emailInputRef: RefObject<HTMLInputElement | null>;
   onBackFromForgot: () => void;
   onUseEmail: () => void;
   onDismissSocialError: () => void;
-  onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
+  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCredentialChange: (field: keyof LoginCredentials, value: string) => void;
   onTogglePassword: () => void;
   onForgotPassword: () => void;
@@ -625,7 +625,7 @@ export default function Auth() {
     }
   };
 
-  const handleLoginSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleLoginSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const errors = validateLoginCredentials(credentials);
     setFieldErrors(errors);

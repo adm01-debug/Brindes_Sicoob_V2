@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef, type ChangeEvent } from 'react';
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -62,7 +62,7 @@ export function ImageUploadButton({
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = (e.target.files?.[0]);
     if (!file) return;
 

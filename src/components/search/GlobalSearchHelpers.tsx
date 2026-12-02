@@ -1,7 +1,7 @@
 /**
  * Helper components extracted from GlobalSearchPalette.
  */
-import React from "react";
+import { type CSSProperties, type ReactNode } from 'react';
 import { Badge } from "@/components/ui/badge";
 import {
   CommandItem,
@@ -38,7 +38,7 @@ export function RankBadge({ index }: { index: number }) {
 
 /* ── Section Header — premium divider ── */
 export function SectionHeader({ icon, label, count, gradient }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   count?: number;
   gradient?: string;
@@ -63,7 +63,7 @@ export function SectionHeader({ icon, label, count, gradient }: {
 }
 
 /* ── CSS stagger animation style helper ── */
-export function staggerStyle(index: number, baseDelay = 0): React.CSSProperties {
+export function staggerStyle(index: number, baseDelay = 0): CSSProperties {
   return {
     animationDelay: `${baseDelay + index * 50}ms`,
   };
@@ -74,7 +74,7 @@ export interface QuickAction {
   id: string;
   title: string;
   description: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
   href: string;
   shortcut?: string;
   highlight?: boolean;

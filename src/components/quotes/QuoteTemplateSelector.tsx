@@ -1,4 +1,4 @@
-import React from "react";
+import { type MouseEvent } from 'react';
 import { useQuoteTemplates, type QuoteTemplate } from "@/hooks/useQuoteTemplates";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,7 +12,7 @@ interface QuoteTemplateSelectorProps {
 }
 
 function TemplateOption({ template, onSelect, onDelete }: { template: QuoteTemplate; onSelect: (template: QuoteTemplate) => void; onDelete: (id: string) => void }) {
-  const deleteOption = (event: React.MouseEvent) => { event.stopPropagation(); onDelete(template.id); };
+  const deleteOption = (event: MouseEvent) => { event.stopPropagation(); onDelete(template.id); };
   return <Card className="group hover:border-primary/50 transition-colors cursor-pointer" onClick={() => onSelect(template)}>
     <CardHeader className="p-4 pb-2"><div className="flex justify-between items-start gap-2"><div className="space-y-1 min-w-0">
       <CardTitle className="text-sm font-bold truncate">{template.name}</CardTitle>
