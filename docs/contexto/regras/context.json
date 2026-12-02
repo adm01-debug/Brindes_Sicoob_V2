@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4",
+  "sha": "72d3c36bed1ef7aa1628dc6e8709e62ef52e224f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 01:35 UTC",
-  "files_total": 5436,
+  "generated_at": "2026-12-02 02:41 UTC",
+  "files_total": 5440,
   "code_files": 3989,
   "code_lines": 589413
  },
@@ -268004,10 +268004,46 @@
   }
  },
  "git": {
-  "sha": "a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4",
+  "sha": "72d3c36bed1ef7aa1628dc6e8709e62ef52e224f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "72d3c36",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)",
+    "files": [
+     "docs/README.md",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/itens-implementados.csv"
+    ]
+   },
+   {
+    "sha": "7826ef8",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)",
+    "files": [
+     "PENDENCIAS.md",
+     "docs/RECUPERACAO/README.md",
+     "docs/RECUPERACAO/capacidades.md",
+     "docs/RECUPERACAO/handoff-sessao-261202.md",
+     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
+     "docs/pendencias/DB-43-ids-do-pg-net-reciclados-colidem-com-a-constrain.md",
+     "docs/pendencias/DOC-02-copiar-link-e-whatsapp-na-lista-enviam-url-inter.md",
+     "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
+     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
+     "docs/pendencias/FE-005-admin-cadastros-aponta-para-a-p-gina-errada-subm.md",
+     "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
+     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md",
+     "docs/pendencias/QA-16-personas-e-fixtures-por-papel-sicoob-n-o-provisi.md",
+     "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
+     "docs/pendencias/SIC-021-rls-de-pa-budgets-permite-autoaltera-o-e-acesso-.md",
+     "docs/pendencias/SIC-026-al-adas-configur-veis-que-o-servidor-ignora.md"
+    ]
+   },
    {
     "sha": "a6fe90b",
     "date": "2026-12-01",
@@ -268486,29 +268522,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "e70fe6c",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)",
-    "files": [
-     "src/components/quotes/QuoteMobileActionBar.tsx",
-     "src/components/quotes/QuoteStatusTimeline.tsx",
-     "src/pages/QuoteViewPage.tsx",
-     "src/pages/quote-view/QuoteBitrixSync.ts",
-     "src/pages/quote-view/useQuoteViewData.ts",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "45f2423",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)",
-    "files": [
-     "AGENTS.md"
-    ]
    }
   ],
   "hot_files": [
@@ -268553,43 +268566,43 @@
     2
    ],
    [
-    "src/pages/QuoteViewPage.tsx",
-    2
-   ],
-   [
     "src/pages/admin/AdminNewsletterPage.tsx",
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "docs/README.md",
     1
    ],
    [
-    "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
     1
    ],
    [
-    "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
     1
    ],
    [
-    "supabase/functions/webhook-dispatcher/index.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-11-29/itens-implementados.csv",
     1
    ],
    [
-    "supabase/functions/webhook-inbound/index.ts",
+    "PENDENCIAS.md",
     1
    ],
    [
-    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    "docs/RECUPERACAO/README.md",
     1
    ],
    [
-    "tests/scenarios/followup-auditoria-cron.mjs",
+    "docs/RECUPERACAO/capacidades.md",
     1
    ],
    [
-    "e2e/fixtures/auth.setup.ts",
+    "docs/RECUPERACAO/handoff-sessao-261202.md",
+    1
+   ],
+   [
+    "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
     1
    ]
   ]

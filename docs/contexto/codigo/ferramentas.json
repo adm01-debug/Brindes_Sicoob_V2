@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3055)",
-   "Markdown (979)",
+   "Markdown (981)",
    "SQL (721)",
    "JSON (296)",
    "JavaScript (161)",
@@ -891,7 +891,7 @@
   {
    "arquivo": "PENDENCIAS.md",
    "titulo": "Pendências de CI — adm01-debug/Brindes_Sicoob_V2",
-   "linhas": 733
+   "linhas": 777
   },
   {
    "arquivo": "README.md",
@@ -1141,7 +1141,7 @@
   {
    "arquivo": "docs/README.md",
    "titulo": "Documentação do Portal de Brindes Sicoob V2",
-   "linhas": 56
+   "linhas": 57
   },
   {
    "arquivo": "docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md",
@@ -1256,7 +1256,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 92
+   "arquivos_md": 93
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -1264,7 +1264,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 11
+   "arquivos_md": 12
   },
   {
    "pasta": "docs/pesquisa",

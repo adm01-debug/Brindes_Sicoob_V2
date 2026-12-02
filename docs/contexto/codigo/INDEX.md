@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a6fe90baf2d5df4a25a2906b3023a1b1d4c592b4` (2026-12-01T22:33:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72d3c36bed1ef7aa1628dc6e8709e62ef52e224f` (2026-12-02T02:19:10Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3055), Markdown (979), SQL (721), JSON (296), JavaScript (161), Python (73), YAML (25), CSS (7)
+- linguagens: TypeScript (3055), Markdown (981), SQL (721), JSON (296), JavaScript (161), Python (73), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5433 |
+| arquivos_total | 5437 |
 | arquivos_codigo | 3286 |
 | linhas_codigo | 521203 |
 | rotas | 151 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 1021 |
 | workflows | 18 |
 | scripts | 121 |
-| docs_md | 979 |
+| docs_md | 981 |
 
 ## Onde ficam as coisas
 - telas: src/pages (129)
@@ -489,8 +489,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38165 nós · 63708 arestas · 2834 comunidades · grafo do commit `a6fe90ba`
-- comunidades maiores: ref_integrations (540), ref_lib (520), ref_components (491), lucide-react (347), react (287), framer-motion (224), react-router-dom (223), date-fns (193), ref_stores (181), getCorsHeaders (171), ref_node_fs (168), ai-usage.ts (159)
+- 38184 nós · 63751 arestas · 2778 comunidades · grafo do commit `72d3c36b`
+- comunidades maiores: ref_components (548), ref_lib (445), ref_hooks (303), lucide-react (299), @tanstack/react-query (252), sonner (244), ref_integrations (241), framer-motion (223), react-router-dom (221), ref_contexts (215), date-fns (195), expert-chat/index.ts (175)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -498,14 +498,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (16)
 - package-lock.json (12)
-- scripts/automation.config.json (12)
 - .github/workflows/ci.yml (11)
 - .github/workflows/deploy-sicoob-functions.yml (11)
+- PENDENCIAS.md (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (11)
 - package.json (11)
+- scripts/automation.config.json (11)
 - scripts/ci/verify-supabase-functions-published.mjs (11)
 - tests/scripts/verify-supabase-functions-published.test.ts (11)
-- PENDENCIAS.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
 - RELATORIO_CI.md (9)
 - src/integrations/supabase/types.ts (9)
@@ -638,7 +638,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CHANGELOG.md` — Changelog (77 linhas)
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — Guia de Contribuição (115 linhas)
-- `PENDENCIAS.md` — Pendências de CI — adm01-debug/Brindes_Sicoob_V2 (733 linhas)
+- `PENDENCIAS.md` — Pendências de CI — adm01-debug/Brindes_Sicoob_V2 (777 linhas)
 - `README.md` — 🎁 Brindes Sicoob V2 — Portal corporativo de brindes (367 linhas)
 - `RELATORIO_AUDITORIA_EXAUSTIVA.md` — Relatório de Auditoria Exaustiva — Brindes Sicoob V2 (382 linhas)
 - `RELATORIO_CI.md` — Relatório CI — adm01-debug/Brindes_Sicoob_V2 (962 linhas)
@@ -688,7 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/POLITICA_IDIOMA_PT_BR.md` — 🚫 POLÍTICA DE IDIOMA - GIFTS-STORE (232 linhas)
 - `docs/POSTMORTEM_TEMPLATE.md` — Post-Mortem — [Título do Incidente] (47 linhas)
 - `docs/RBAC_HELPERS.md` — Helpers semânticos de RBAC (RLS) (46 linhas)
-- `docs/README.md` — Documentação do Portal de Brindes Sicoob V2 (56 linhas)
+- `docs/README.md` — Documentação do Portal de Brindes Sicoob V2 (57 linhas)
 - `docs/REMOTE_ONLY_MIGRATIONS_STRATEGY.md` — Estratégia para 5 migrations só no remoto (44 linhas)
 - `docs/ROUTES.md` — 🗺️ Mapa Automático de Rotas (155 linhas)
 - `docs/RUNBOOK.md` — 📘 Runbook Operacional — Promo Brindes (212 linhas)
@@ -710,10 +710,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/order-workflow.md` — Workflow de Pedidos - Documentação Técnica (35 linhas)
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (102 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (136 linhas)
-- subpastas de docs/: docs/pendencias (685), docs/execucao (92), docs/plano-implementacao (24), docs/RECUPERACAO (11), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
+- subpastas de docs/: docs/pendencias (685), docs/execucao (93), docs/plano-implementacao (24), docs/RECUPERACAO (12), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `72d3c36` docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)
+- 2026-12-02 `7826ef8` docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)
 - 2026-12-01 `a6fe90b` fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)
 - 2026-12-02 `48d12d7` feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)
 - 2026-12-02 `38c962d` fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)
@@ -727,8 +729,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `054ad4c` feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)
 - 2026-12-01 `fd94d79` chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)
 - 2026-12-01 `f09d08a` chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)
-- 2026-12-01 `d44f7a0` fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)
-- 2026-12-01 `6e1642c` fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
