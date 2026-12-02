@@ -357,6 +357,10 @@ const TARGETS = [
     sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
   },
   {
+    file: "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+    sha256: "f5eaba1092acdd0defec35b06285c984b339930bb38adf568f9325abf44b5bdd",
+  },
+  {
     file: "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
     sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
   },
