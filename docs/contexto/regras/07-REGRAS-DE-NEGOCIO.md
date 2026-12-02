@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f25d473ab` · branch `main` · 2026-12-02 05:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ee821a763` · branch `main` · 2026-12-02 05:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5768,7 +5768,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7921 testes em 831 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7928 testes em 832 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6072,7 +6072,7 @@ _nenhum item encontrado_
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
 | `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
-| … +531 linhas — lista completa em `context.json` | | |
+| … +532 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6560,4 +6560,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +408 linhas — lista completa em `context.json` | |
+| … +416 linhas — lista completa em `context.json` | |

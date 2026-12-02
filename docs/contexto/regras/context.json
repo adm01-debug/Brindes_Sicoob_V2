@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
+  "sha": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 05:41 UTC",
-  "files_total": 5458,
-  "code_files": 4001,
-  "code_lines": 591256
+  "generated_at": "2026-12-02 05:47 UTC",
+  "files_total": 5459,
+  "code_files": 4002,
+  "code_lines": 591384
  },
  "version": "1.3.2",
- "facts_hash": "57dd95a03159cc8c",
+ "facts_hash": "dfe30a4c6e659e85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1554,
+   ".ts": 1555,
    ".tsx": 1507,
    ".sql": 721,
    ".mjs": 153,
@@ -68334,7 +68334,7 @@
   {
    "module": "supabase/functions",
    "files": 235,
-   "lines": 39252,
+   "lines": 39316,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68692,8 +68692,8 @@
   },
   {
    "module": "tests",
-   "files": 792,
-   "lines": 104088,
+   "files": 793,
+   "lines": 104152,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85446,11 +85446,35 @@
    },
    {
     "file": "supabase/functions/mcp-keys-issue/index.ts",
+    "text": "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria"
+   },
+   {
+    "file": "supabase/functions/mcp-keys-issue/index.ts",
+    "text": "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
+   },
+   {
+    "file": "supabase/functions/mcp-keys-issue/index.ts",
     "text": "3. Role check — apenas DEV pode emitir chaves MCP"
    },
    {
     "file": "supabase/functions/mcp-keys-issue/index.ts",
     "text": "4a. Step-up OBRIGATÓRIO para QUALQUER emissão (não apenas full)."
+   },
+   {
+    "file": "supabase/functions/mcp-keys-revoke/index.ts",
+    "text": "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria"
+   },
+   {
+    "file": "supabase/functions/mcp-keys-revoke/index.ts",
+    "text": "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
+   },
+   {
+    "file": "supabase/functions/mcp-keys-update/index.ts",
+    "text": "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria"
+   },
+   {
+    "file": "supabase/functions/mcp-keys-update/index.ts",
+    "text": "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    },
    {
     "file": "supabase/functions/mcp-server/index.ts",
@@ -85507,6 +85531,14 @@
    {
     "file": "supabase/functions/rls-integration-tests/index.ts",
     "text": "admin (invocador) deve conseguir SELECT em ambos (assumindo policy admin-bypass via has_role)"
+   },
+   {
+    "file": "supabase/functions/secrets-manager/index.ts",
+    "text": "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria"
+   },
+   {
+    "file": "supabase/functions/secrets-manager/index.ts",
+    "text": "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    },
    {
     "file": "supabase/functions/semantic-search/index.ts",
@@ -131519,6 +131551,34 @@
     "name": "não trata URL assinada de storage em origem diferente do projeto como privada"
    },
    {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "$nome: teto antes da auditoria"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "importa e declara o próprio limitador"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "aplica o teto ANTES da primeira chamada de auditoria"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "devolve a resposta 429 em vez de seguir adiante"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "RateLimiter: o comportamento em que a ordem se apoia"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "libera até o limite e barra o excedente"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+    "name": "conta por identificador: um IP barrado não barra outro"
+   },
+   {
     "file": "tests/edge-functions/sicoob-artwork-register.test.ts",
     "name": "registro servidor de arte Sicoob"
    },
@@ -175429,6 +175489,7 @@
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
+   "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/rls/critical-tables-rls.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
@@ -245543,7 +245604,7 @@
   },
   "supabase/functions/mcp-keys-issue/index.ts": {
    "path": "supabase/functions/mcp-keys-issue/index.ts",
-   "lines": 403,
+   "lines": 419,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -245612,6 +245673,8 @@
     }
    ],
    "rule_comments": [
+    "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
+    "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate",
     "3. Role check — apenas DEV pode emitir chaves MCP",
     "4a. Step-up OBRIGATÓRIO para QUALQUER emissão (não apenas full)."
    ],
@@ -245698,7 +245761,7 @@
   },
   "supabase/functions/mcp-keys-revoke/index.ts": {
    "path": "supabase/functions/mcp-keys-revoke/index.ts",
-   "lines": 251,
+   "lines": 267,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -245758,6 +245821,10 @@
      "value": "denied",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
+    "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    ],
    "uses_service_role": true
   },
@@ -245850,7 +245917,7 @@
   },
   "supabase/functions/mcp-keys-update/index.ts": {
    "path": "supabase/functions/mcp-keys-update/index.ts",
-   "lines": 340,
+   "lines": 356,
    "tables": [
     {
      "table": "mcp_api_keys",
@@ -245924,6 +245991,10 @@
      "value": "denied",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
+    "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    ],
    "uses_service_role": true
   },
@@ -247129,7 +247200,7 @@
   },
   "supabase/functions/secrets-manager/index.ts": {
    "path": "supabase/functions/secrets-manager/index.ts",
-   "lines": 434,
+   "lines": 450,
    "tables": [
     {
      "table": "user_roles",
@@ -247223,6 +247294,10 @@
    ],
    "role_checks": [
     "dev"
+   ],
+   "rule_comments": [
+    "rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria",
+    "LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate"
    ],
    "pagination": [
     "100"
@@ -259063,6 +259138,24 @@
     "não trata URL assinada de storage em origem diferente do projeto como privada"
    ]
   },
+  "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts": {
+   "path": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "rule_comments": [
+    "limit. Quem não tem credencial podia inserir linha de auditoria à vontade e"
+   ],
+   "tests": [
+    "$nome: teto antes da auditoria",
+    "importa e declara o próprio limitador",
+    "aplica o teto ANTES da primeira chamada de auditoria",
+    "devolve a resposta 429 em vez de seguir adiante",
+    "RateLimiter: o comportamento em que a ordem se apoia",
+    "libera até o limite e barra o excedente",
+    "conta por identificador: um IP barrado não barra outro"
+   ],
+   "uses_service_role": true
+  },
   "tests/edge-functions/sicoob-artwork-register.test.ts": {
    "path": "tests/edge-functions/sicoob-artwork-register.test.ts",
    "lines": 72,
@@ -268793,10 +268886,23 @@
   }
  },
  "git": {
-  "sha": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
+  "sha": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3ee821a",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)",
+    "files": [
+     "supabase/functions/mcp-keys-issue/index.ts",
+     "supabase/functions/mcp-keys-revoke/index.ts",
+     "supabase/functions/mcp-keys-update/index.ts",
+     "supabase/functions/secrets-manager/index.ts",
+     "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts"
+    ]
+   },
    {
     "sha": "4f25d47",
     "date": "2026-12-02",
@@ -269330,17 +269436,6 @@
      "src/hooks/voice/speechSynthesisFallback.ts",
      "supabase/functions/_shared/external-read-only.ts",
      "tests/hooks/useExpertChatTtsFallback.test.tsx"
-    ]
-   },
-   {
-    "sha": "b80dc20",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat: exportacao CSV dos relatorios da Inteligencia Comercial (ADM-46) (#541)",
-    "files": [
-     "src/hooks/useIntelligenceExport.ts",
-     "src/pages/CommercialIntelligencePage.tsx",
-     "tests/hooks/useIntelligenceExport.test.tsx"
     ]
    }
   ],

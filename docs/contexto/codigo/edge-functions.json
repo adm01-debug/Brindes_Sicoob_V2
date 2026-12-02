@@ -2054,7 +2054,7 @@
    "nome": "mcp-keys-issue",
    "entrada": "supabase/functions/mcp-keys-issue/index.ts",
    "arquivos": 1,
-   "linhas": 403,
+   "linhas": 419,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2083,6 +2083,7 @@
     "cors.ts",
     "mcp-scopes.ts",
     "mcp-violations.ts",
+    "rate-limiter.ts",
     "request-id.ts",
     "supabase-client-adapter.ts"
    ],
@@ -2096,7 +2097,7 @@
    "nome": "mcp-keys-revoke",
    "entrada": "supabase/functions/mcp-keys-revoke/index.ts",
    "arquivos": 1,
-   "linhas": 251,
+   "linhas": 267,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2122,6 +2123,7 @@
     "background-task.ts",
     "cors.ts",
     "mcp-violations.ts",
+    "rate-limiter.ts",
     "request-id.ts",
     "structured-logger.ts",
     "supabase-client-adapter.ts"
@@ -2181,7 +2183,7 @@
    "nome": "mcp-keys-update",
    "entrada": "supabase/functions/mcp-keys-update/index.ts",
    "arquivos": 1,
-   "linhas": 340,
+   "linhas": 356,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2210,6 +2212,7 @@
     "cors.ts",
     "mcp-scopes.ts",
     "mcp-violations.ts",
+    "rate-limiter.ts",
     "request-id.ts",
     "supabase-client-adapter.ts"
    ],
@@ -2857,7 +2860,7 @@
    "nome": "secrets-manager",
    "entrada": "supabase/functions/secrets-manager/index.ts",
    "arquivos": 1,
-   "linhas": 434,
+   "linhas": 450,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2882,6 +2885,7 @@
     "background-task.ts",
     "cors.ts",
     "credentials.ts",
+    "rate-limiter.ts",
     "request-id.ts"
    ],
    "chamada_pelo_front": [

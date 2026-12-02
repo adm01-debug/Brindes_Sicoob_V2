@@ -12674,6 +12674,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/mcp-scopes.ts",
    "supabase/functions/_shared/mcp-violations.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
@@ -12682,6 +12683,7 @@
    "supabase/functions/_shared/background-task.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/mcp-violations.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
@@ -12701,6 +12703,7 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/mcp-scopes.ts",
    "supabase/functions/_shared/mcp-violations.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
@@ -12802,6 +12805,7 @@
    "supabase/functions/_shared/background-task.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/rate-limiter.ts",
    "supabase/functions/_shared/request-id.ts"
   ],
   "supabase/functions/secure-upload/index.ts": [

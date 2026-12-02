@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1030,
+ "total": 1031,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 788
+  "unit": 789
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 768
+   "arquivos": 769
   },
   {
    "padrao": "e2e/",
@@ -4389,6 +4389,15 @@
     "supabase/functions/quote-price-attestation/contract.ts"
    ],
    "casos": 20
+  },
+  {
+   "arquivo": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/_shared/rate-limiter.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/edge-functions/sicoob-artwork-register.test.ts",
@@ -9612,6 +9621,7 @@
   "supabase/functions/_shared/pii-redaction.ts": 1,
   "supabase/functions/_shared/portal-access-policy.ts": 2,
   "supabase/functions/_shared/prompt-safety.ts": 2,
+  "supabase/functions/_shared/rate-limiter.ts": 1,
   "supabase/functions/_shared/read-limited-body.ts": 1,
   "supabase/functions/_shared/retry-backoff.ts": 1,
   "supabase/functions/_shared/scheduled-report-data.ts": 2,

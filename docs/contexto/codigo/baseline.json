@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
+  "commit": "3ee821a763a79cc0dd801a94cf8cdfba455ec535",
   "branch": "main",
-  "data_commit": "2026-12-02T05:26:08Z",
+  "data_commit": "2026-12-02T05:45:36Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ee821a",
+    "data": "2026-12-02",
+    "assunto": "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)"
+   },
    {
     "sha": "4f25d47",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "d44f7a0",
     "data": "2026-12-01",
     "assunto": "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)"
-   },
-   {
-    "sha": "6e1642c",
-    "data": "2026-12-01",
-    "assunto": "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)"
    }
   ],
-  "arquivos_mudados_7d": 639,
+  "arquivos_mudados_7d": 644,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -206,10 +206,6 @@
     "mudancas": 18
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 12
    },
@@ -227,6 +223,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5454,
-  "arquivos_codigo": 3301,
-  "linhas_codigo": 523098,
+  "arquivos_total": 5455,
+  "arquivos_codigo": 3302,
+  "linhas_codigo": 523226,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1030,
+  "testes": 1031,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -852,7 +852,7 @@
   },
   "supabase/functions": {
    "arquivos": 235,
-   "linhas": 39252
+   "linhas": 39316
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,8 +915,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 23,
-   "linhas": 1835
+   "arquivos": 24,
+   "linhas": 1899
   },
   "tests/fixtures": {
    "arquivos": 1,

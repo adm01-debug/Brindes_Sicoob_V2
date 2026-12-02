@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f25d473ab0f24074d8a97d994517bfac115ca7d` (2026-12-02T05:26:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ee821a763a79cc0dd801a94cf8cdfba455ec535` (2026-12-02T05:45:36Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3066), Markdown (982), SQL (721), JSON (297), JavaScript (165), Python (73), YAML (25), CSS (7)
+- linguagens: TypeScript (3067), Markdown (982), SQL (721), JSON (297), JavaScript (165), Python (73), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5454 |
-| arquivos_codigo | 3301 |
-| linhas_codigo | 523098 |
+| arquivos_total | 5455 |
+| arquivos_codigo | 3302 |
+| linhas_codigo | 523226 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 295 |
 | migrations | 656 |
 | cron_jobs | 34 |
-| testes | 1030 |
+| testes | 1031 |
 | workflows | 18 |
 | scripts | 124 |
 | docs_md | 982 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (994), src/pages (161), src/contexts (10)
 - hooks: src/hooks (288), src/components (64), src/pages (22)
 - servicos_logica: src/lib (170), src/utils (34), src/services (25)
-- testes: tests/ (768), e2e/ (151), outro (58)
+- testes: tests/ (769), e2e/ (151), outro (58)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -488,20 +488,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38267 nós · 63922 arestas · 2832 comunidades · grafo do commit `4f25d473`
-- comunidades maiores: ref_lib (647), ref_components (384), ref_integrations (332), lucide-react (296), react (222), framer-motion (212), sonner (197), react-router-dom (195), expert-chat/index.ts (188), ref_contexts (179), date-fns (164), getCorsHeaders (156)
+- 38273 nós · 63943 arestas · 2789 comunidades · grafo do commit `3ee821a7`
+- comunidades maiores: ref_components (687), react (357), @tanstack/react-query (321), ref_lib (271), ref_hooks (231), sonner (219), getCorsHeaders (209), react-router-dom (207), framer-motion (206), ref_integrations (205), lucide-react (199), expert-chat/index.ts (185)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (34)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (18)
-- package-lock.json (12)
 - package.json (12)
 - .github/workflows/ci.yml (11)
 - .github/workflows/deploy-sicoob-functions.yml (11)
 - PENDENCIAS.md (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (11)
+- package-lock.json (11)
 - scripts/automation.config.json (11)
 - scripts/ci/verify-supabase-functions-published.mjs (11)
 - tests/scripts/verify-supabase-functions-published.test.ts (11)
@@ -717,6 +717,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `3ee821a` fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)
 - 2026-12-02 `4f25d47` fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)
 - 2026-12-02 `bb4210c` fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)
 - 2026-12-02 `33355a9` fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)
@@ -731,7 +732,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `48d12d7` feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)
 - 2026-12-02 `38c962d` fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)
 - 2026-12-02 `1c50e59` fix(ia): fecha injeção de prompt em 16 edges de IA (dado externo entrava no prompt sem escape) (#580)
-- 2026-12-01 `116ca4b` fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
