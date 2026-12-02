@@ -3,37 +3,44 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptDataBlock, escapePromptField } from '../_shared/prompt-safety.ts';
 
 const BodySchema = z.object({
   productImageUrl: z.string().url(),
   logoBase64: z.string().optional(),
   logoUrl: z.string().url().optional(),
-  productName: z.string().optional(),
-  productColor: z.string().optional(),
-  techniqueName: z.string().optional(),
-  locationName: z.string().optional(),
-  scenePrompt: z.string().min(1, "Scene prompt is required"),
-  sceneCategory: z.string().optional(),
-  brandColorHex: z.string().optional(),
-  brandColorName: z.string().optional(),
-  campaignBrief: z.record(z.unknown()).optional(),
-  outputChannel: z.string().optional(),
-  aspectRatio: z.string().optional(),
-  qualityMode: z.string().optional(),
-  compositionMode: z.string().optional(),
-  creativeMode: z.string().optional(),
-  negativePrompt: z.array(z.string()).optional(),
+  productName: z.string().max(300).optional(),
+  productColor: z.string().max(120).optional(),
+  techniqueName: z.string().max(120).optional(),
+  locationName: z.string().max(120).optional(),
+  scenePrompt: z.string().min(1, "Scene prompt is required").max(4000),
+  sceneCategory: z.string().max(120).optional(),
+  brandColorHex: z.string().max(60).optional(),
+  brandColorName: z.string().max(120).optional(),
+  campaignBrief: z.record(z.unknown()).refine(
+    value => JSON.stringify(value).length <= 20000,
+    { message: "campaignBrief exceeds 20000 characters" },
+  ).optional(),
+  outputChannel: z.string().max(120).optional(),
+  aspectRatio: z.string().max(40).optional(),
+  qualityMode: z.string().max(120).optional(),
+  compositionMode: z.string().max(200).optional(),
+  creativeMode: z.string().max(200).optional(),
+  negativePrompt: z.array(z.string().max(300)).max(40).optional(),
   brandKit: z.object({
-    primaryColor: z.string().nullable().optional(),
-    secondaryColor: z.string().nullable().optional(),
-    toneOfVoice: z.string().optional(),
-    visualStyle: z.string().optional(),
-    requiredWords: z.array(z.string()).optional(),
-    forbiddenWords: z.array(z.string()).optional(),
-    notes: z.string().optional(),
+    primaryColor: z.string().max(60).nullable().optional(),
+    secondaryColor: z.string().max(60).nullable().optional(),
+    toneOfVoice: z.string().max(500).optional(),
+    visualStyle: z.string().max(500).optional(),
+    requiredWords: z.array(z.string().max(200)).max(50).optional(),
+    forbiddenWords: z.array(z.string().max(200)).max(50).optional(),
+    notes: z.string().max(4000).optional(),
   }).optional(),
-  refinementInstruction: z.string().nullable().optional(),
-  batchVariant: z.record(z.unknown()).nullable().optional(),
+  refinementInstruction: z.string().max(4000).nullable().optional(),
+  batchVariant: z.record(z.unknown()).refine(
+    value => JSON.stringify(value).length <= 8000,
+    { message: "batchVariant exceeds 8000 characters" },
+  ).nullable().optional(),
 }).refine(data => data.logoBase64 || data.logoUrl, {
   message: "Either logoBase64 or logoUrl must be provided",
 });
@@ -142,46 +149,48 @@ LOGO APPLICATION: ${productHint.logoTip}`
     console.log(`[ad-image] Product type: ${productHint?.type || 'generic'}`);
 
     const brandColorInstruction = brandColorHex
-      ? `\nBRAND COLORS: The client brand uses ${brandColorName || brandColorHex} (${brandColorHex}). Subtly incorporate this color in the scene elements (props, background accents, clothing details) for brand harmony.`
+      ? `\nBRAND COLORS: The client brand uses ${escapePromptField(brandColorName || brandColorHex, 120)} (${escapePromptField(brandColorHex, 60)}). Subtly incorporate this color in the scene elements (props, background accents, clothing details) for brand harmony.`
       : '';
 
     const brandKitInstruction = brandKit
-      ? `\nBRAND KIT:\n- Primary color: ${brandKit.primaryColor || brandColorHex || 'not provided'}\n- Secondary color: ${brandKit.secondaryColor || 'not provided'}\n- Tone of voice: ${brandKit.toneOfVoice || 'premium consultative'}\n- Visual style: ${brandKit.visualStyle || 'clean corporate'}\n- Required words/concepts: ${(brandKit.requiredWords || []).join(', ') || 'none'}\n- Forbidden words/concepts: ${(brandKit.forbiddenWords || []).join(', ') || 'none'}\n- Internal notes: ${brandKit.notes || 'none'}`
+      ? `\nBRAND KIT:\n- Primary color: ${escapePromptField(brandKit.primaryColor || brandColorHex || 'not provided', 60)}\n- Secondary color: ${escapePromptField(brandKit.secondaryColor || 'not provided', 60)}\n- Tone of voice: ${escapePromptField(brandKit.toneOfVoice || 'premium consultative', 500)}\n- Visual style: ${escapePromptField(brandKit.visualStyle || 'clean corporate', 500)}\n- Required words/concepts: ${escapePromptField((brandKit.requiredWords || []).join(', ') || 'none', 16000)}\n- Forbidden words/concepts: ${escapePromptField((brandKit.forbiddenWords || []).join(', ') || 'none', 16000)}\n- Internal notes: ${escapePromptField(brandKit.notes || 'none', 4000)}`
       : '\nBRAND KIT: Use the provided logo and keep a consistent, professional B2B brand expression.';
 
     const refinementBlock = refinementInstruction
-      ? `\nREFINEMENT INSTRUCTION: ${refinementInstruction}`
+      ? `\nREFINEMENT INSTRUCTION: ${escapePromptField(refinementInstruction, 4000)}`
       : '\nREFINEMENT INSTRUCTION: none';
 
     const batchBlock = batchVariant
-      ? `\nBATCH VARIANT: ${JSON.stringify(batchVariant)}`
+      ? `\nBATCH VARIANT: ${escapePromptField(JSON.stringify(batchVariant), 8000)}`
       : '';
 
     const strategyInstruction = `
 CAMPAIGN BRIEF:
-${campaignBrief ? JSON.stringify(campaignBrief, null, 2) : 'general B2B promotional sales campaign'}
+${campaignBrief ? escapePromptDataBlock(JSON.stringify(campaignBrief, null, 2)) : 'general B2B promotional sales campaign'}
 ${brandKitInstruction}
 PRODUCT DIRECTION:
 Product must stay faithful to the reference image, color, material, and personalization area.
-CREATIVE MODE: ${creativeMode || 'product hero'}
-COMPOSITION: ${compositionMode || 'clean centered product hero'}
-FORMAT: ${aspectRatio || '1:1'} for ${outputChannel || 'whatsapp'}
-QUALITY MODE: ${qualityMode || 'pro-final'}
-NEGATIVE PROMPT: ${(negativePrompt || ['text inside image', 'distorted logo', 'busy background']).join(', ')}
+CREATIVE MODE: ${escapePromptField(creativeMode || 'product hero', 200)}
+COMPOSITION: ${escapePromptField(compositionMode || 'clean centered product hero', 200)}
+FORMAT: ${escapePromptField(aspectRatio || '1:1', 40)} for ${escapePromptField(outputChannel || 'whatsapp', 120)}
+QUALITY MODE: ${escapePromptField(qualityMode || 'pro-final', 120)}
+NEGATIVE PROMPT: ${escapePromptField((negativePrompt || ['text inside image', 'distorted logo', 'busy background']).join(', '), 16000)}
 ${refinementBlock}${batchBlock}`;
 
+    // Dados externos no prompt: produto/cor/tecnica/local vem do catalogo externo e cena/controles
+    // vem do corpo da requisicao; tudo escapado. String(productName) mantem o texto anterior quando ausente.
     const prompt = `Create a HIGH-QUALITY commercial advertising photograph for a promotional product company.
 
-PRODUCT: ${productName}${productColor ? ` in ${productColor} color` : ''}
-CUSTOMIZATION: The product has the company logo applied via ${techniqueName || 'printing'} on the ${locationName || 'front'}.
+PRODUCT: ${escapePromptField(String(productName), 300)}${productColor ? ` in ${escapePromptField(productColor, 120)} color` : ''}
+CUSTOMIZATION: The product has the company logo applied via ${escapePromptField(techniqueName || 'printing', 120)} on the ${escapePromptField(locationName || 'front', 120)}.
 ${materialInstruction}
-SCENE: ${scenePrompt}
+SCENE: ${escapePromptField(scenePrompt, 4000)}
 ${brandColorInstruction}
 ${strategyInstruction}
 
 CRITICAL REQUIREMENTS:
 1. The product shown in the reference image MUST appear prominently in the scene, clearly visible
-2. The company logo from the second image MUST be visible on the product, applied realistically via ${techniqueName || 'printing'}
+2. The company logo from the second image MUST be visible on the product, applied realistically via ${escapePromptField(techniqueName || 'printing', 120)}
 3. The logo should look naturally integrated into the product surface (not floating or pasted on)${productHint ? `\n4. Render the product with accurate ${productHint.material}` : ''}
 ${productHint ? `5` : `4`}. The overall image should look like a professional advertising campaign photo
 ${productHint ? `6` : `5`}. High resolution, perfect lighting, commercial photography quality
