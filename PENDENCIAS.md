@@ -27,6 +27,10 @@ O erro exato foi extraído do run mais recente disponível em main.
 > | DDL pendente | **nenhum**. As 80 entradas da allowlist de `scripts/db/apply-sicoob-migrations.mjs` estão todas no ledger de produção (`supabase_migrations.schema_migrations`, 191 linhas): `comm -23` devolve vazio |
 > | `cron.job` em produção | **22 jobs, todos ativos, todos com último `status = succeeded`** |
 > | ledger de recuperação (`docs/RECUPERACAO/`) | vencido também: 8 das 11 "capacidades perdidas" foram entregues depois de 19/11. Veredito novo no `README.md` daquele diretório |
+> | **medido às 12:20 de 02/12** — SECURITY DEFINER sem `search_path` em `public`/`private` | **0**. As 4 funções de notificação do bloco de 01/12 estão com `search_path=pg_catalog, public` (a #577 resolveu). Aquele bloco está vencido nesse ponto |
+> | **medido às 12:20 de 02/12** — ACL de `get_industry_top_products(text[],integer,integer)` | `postgres / authenticated / service_role`, **sem `anon` e sem `PUBLIC`**: a causa única do `compliance-audit` vermelho não existe mais no banco |
+> | **medido às 12:25 de 02/12** — RPCs e tabelas que o front usa | **81 de 81** RPCs de `.rpc(` existem em `public` com EXECUTE para `authenticated`; **175 de 175** nomes de `.from(` resolvem (tabela/view ou bucket). Zero alvo quebrado |
+> | **medido às 12:30 de 02/12** — allowlist de publicação de edges | **buraco real**: 31 das 48 funções invocadas pelo front estão fora do loop de deploy de `deploy-sicoob-functions.yml`; 10 das 11 edges corrigidas pela #596 estão fora, então o fix de CORS só chegou em `crm-db-bridge`. Detalhe em `docs/RECUPERACAO/handoff-sessao-261202.md` §7.3 |
 >
 > **Consequência prática para quem for executar:** não trate a ficha como verdade, nem para
 > abrir trabalho nem para fechá-lo. Meça contra a `main` e contra o banco **antes** de escrever

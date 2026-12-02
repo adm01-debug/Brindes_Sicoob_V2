@@ -182,3 +182,70 @@ usuário existem; **faltam** `E2E_SUPABASE_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY` 
 4. **`Supabase Preview`** segue vermelho na `main` e não é regressão nova: replay do histórico é
    estruturalmente impossível (71 tabelas criadas em mais de uma migration). Ou desliga a
    integração do Supabase no GitHub, ou autoriza exceção de imutabilidade. Ver `DB-01`/`PLC-24`.
+5. **Autorizar a extensão da allowlist de publicação de edges** (`.github/workflows/`, logo é
+   decisão do dono). Hoje 31 das 48 funções que o front chama estão fora dela, e a correção de CORS
+   da #596 ficou em 1 de 11 funções. Medição e lista exata em §7.3. A #590 já está aberta nesse
+   mesmo bloco: o caminho mais curto é mergear a #590 com as 10 funções da #596 somadas a ela.
+
+## 7. Medições de 02/12/2026, 12:00–12:40 UTC — não refazer
+
+Tudo abaixo foi medido contra `origin/main` em `4f386a86d` e contra o projeto oficial
+`cfmzkthhgliqelozlmwu`. Complementa o §3; onde contradiz ficha ou bloco antigo, **isto prevalece**.
+
+### 7.1 Superfície front ↔ banco: zero quebra
+
+| medida | resultado |
+|---|---|
+| RPCs chamadas por `.rpc(` em `src/` (81 nomes únicos) | **81 existem em `public` e todas com EXECUTE para `authenticated`**: `inexistentes = 0`, `sem_execute_authenticated = 0` |
+| nomes usados em `.from(` em `src/` (175 únicos) | **nenhum alvo quebrado**. 166 são tabela/view em `public`; 8 são bucket de storage cujo nome o regex `[a-zA-Z0-9_]+` truncou no hífen (`mockup`→`mockup-art-files`, `personalization`→`personalization-images`, `qa`→`qa-evidences`, `sicoob`→`sicoob-order-documents`, `supplier`→`supplier-logos`, mais `avatars`, `exports`, `proposals`); `products` aparece só dentro de uma **string de documentação** em `src/components/admin/connections/DataSourceDebugTab.tsx:191`, não é query |
+| buckets em `storage.buckets` | 14, **1 público** (`avatars`, intencional) — confirma o 3 → 1 da #582 |
+
+### 7.2 Hardening de banco: os dois itens do bloco de 01/12 já estão fechados
+
+- **SECURITY DEFINER sem `search_path` fixo em `public`/`private`: 0.** As 4 funções de notificação
+  citadas no bloco de 01/12 (`get_unread_count`, `is_dnd_active(uuid)`,
+  `mark_all_notifications_read`, `mark_notification_read`) estão com
+  `search_path=pg_catalog, public`. A #577 resolveu; o bloco de 01/12 está vencido nesse ponto.
+- **`get_industry_top_products(text[],integer,integer)`**: ACL hoje é
+  `postgres / authenticated / service_role` — **sem `anon` e sem `PUBLIC`**. A causa única que
+  deixava `compliance-audit` vermelho não existe mais no banco.
+- Observação sem ação: as 4 funções de notificação acima **perderam o EXECUTE de `authenticated`**
+  (sobrou `postgres` e `service_role`). Hoje não é regressão porque **nenhuma tem chamador** em
+  `src/` nem em `supabase/functions/` — só a declaração de tipo em
+  `src/integrations/supabase/types.ts:12599,12654,12764,12765`. Quem for ligar notificação na UI
+  precisa do `GRANT EXECUTE ... TO authenticated` no mesmo PR, senão toma `permission denied`.
+
+### 7.3 Buraco real: a allowlist de publicação não cobre o que o front chama
+
+Medido com `scripts/check-edge-authorization.mjs` e com o loop `for function_name in` de
+`.github/workflows/deploy-sicoob-functions.yml`:
+
+- 108 edges no FS, **108 no manifesto de autorização** (gate OK), 4 marcadas source-only
+  (`e2e-auth-test`, `error-monitor`, `qa-block-monitor`, `sicoob-seed-debug`).
+- **Só 33 entram no loop de deploy.** Das 48 funções invocadas por `functions.invoke` no front,
+  **31 estão fora da allowlist** — mudança no repo nessas pastas nunca sobe para produção.
+- Custo já concreto: a **#596** (CORS por requisição) mergeou tocando 11 edges e **10 delas estão
+  fora da allowlist** (`block-ip-temporarily`, `force-global-logout`, `mcp-keys-issue`,
+  `mcp-keys-revoke`, `mcp-keys-rotate`, `mcp-keys-update`, `ownership-audit`, `ownership-repair`,
+  `rls-matrix-export`, `step-up-verify`). O run de PUBLICAR das 12:13 (46878893573) publica as 33,
+  então a correção só chegou em `crm-db-bridge`: **fix mergeado que não deploya**.
+- **Divergência 34 ↔ 33:** `requiredFunctions` de
+  `scripts/ci/verify-supabase-functions-published.mjs` tem 34 slugs e o loop tem 33 — a diferença é
+  exatamente `ownership-audit`. Passa silencioso porque o verificador só exige
+  `status === 'ACTIVE'` e `currentVersion >= previousVersion`
+  (`verify-supabase-functions-published.mjs:104-113`), e ela já está ACTIVE de deploy antigo.
+- Como essas funções **já estão publicadas**, entrar na allowlist é update de versão, não slot
+  novo: não deve bater no teto `function.max_count`.
+- **Por que não abri PR:** a **#590** está aberta exatamente nesse bloco do mesmo arquivo
+  (`+10/-0` em `deploy-sicoob-functions.yml`), e AGENTS.md manda parar e avisar o dono quando há PR
+  aberta nos mesmos arquivos. Repassei a medição à sessão que mantém a #590.
+
+### 7.4 Armadilhas novas
+
+1. **O gateway MCP de SQL devolve `{"statements": 0, "results": []}` quando a query retorna zero
+   linhas** — comprovado com `SELECT 1 AS ok WHERE false`. Não é erro e não é query inválida.
+   Toda checagem de "existe buraco?" deve ser escrita com `count(*)`/agregado, para a resposta
+   vir numa linha e o zero ser uma medição e não um silêncio.
+2. **Fila do Actions saturada com várias sessões ao mesmo tempo:** às 12:30 havia **33 runs
+   `queued` e 22 `in_progress`**. CI de PR leva dezenas de minutos; não interprete `queued` longo
+   como check travado nem re-rode por impaciência.
