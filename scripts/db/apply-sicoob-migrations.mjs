@@ -340,6 +340,10 @@ const TARGETS = [
     file: "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
     sha256: "182309add69d09a3c84e5f4ce8c41f1dbb6d8f87f59ac179598f8e7aad424923",
   },
+  {
+    file: "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
+    sha256: "f66735664495fe6509fe6cae3c43ab5fd19d266d987272413ecd9bb4cafa3147",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
