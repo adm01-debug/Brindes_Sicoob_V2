@@ -49,8 +49,11 @@ dela (previews antigos, por exemplo).
   `VITE_SUPABASE_PROJECT_ID`. Valores reais só no provedor de hospedagem.
 - Outras `VITE_*` lidas pelo código: `VITE_SENTRY_DSN`, `VITE_APP_ENCRYPTION_KEY`, `VITE_LOVABLE_PREVIEW`,
   `VITE_ENABLE_DEMO_PAGES`, `VITE_SHOW_DEV_INFRA_MESSAGES`, `VITE_DEV_CONTACT_EMAIL`,
-  `VITE_EXTERNAL_DB_URL`, `VITE_CRM_BRIDGE_URL`, `VITE_SICOOB_TEST_EMAIL_{PA,SINGULAR,CENTRAL,GESTOR}`,
-  `VITE_SICOOB_TEST_USER_PASSWORD`.
+  `VITE_EXTERNAL_DB_URL`, `VITE_CRM_BRIDGE_URL`, `VITE_VAPID_PUBLIC_KEY`.
+- `VITE_SICOOB_TEST_USER_PASSWORD` e `VITE_SICOOB_TEST_EMAIL_{PA,SINGULAR,CENTRAL,GESTOR}` **saíram do
+  código em 01/12/2026** com o `QuickTestLogin` (etapa 031 de `docs/qa/04-PLANO.md`). Nada mais as lê.
+  Se ainda existirem no painel da Vercel, removê-las é ação do dono; não é necessário para fechar a
+  brecha de código.
 - **Toda `VITE_*` vai para o bundle e é pública.** `VITE_APP_ENCRYPTION_KEY` é `VITE_*` — tratar como
   público, não como segredo.
 - **Nunca** colocar chave de servidor na hospedagem do front: `SUPABASE_SERVICE_ROLE_KEY`, `POSTGRES_*`,

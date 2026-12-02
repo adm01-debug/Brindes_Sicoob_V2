@@ -3,6 +3,10 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "npm:zod@3.23.8";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { enviarPush, type InscricaoPush } from "../_shared/web-push.ts";
+import {
+  encontrarLinhaJaGravada,
+  inicioDaJanela,
+} from "../_shared/notification-loop-guard.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
@@ -106,22 +110,46 @@ Deno.serve(async (req) => {
 });
 
 async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
-  const { data: notification, error } = await supabase
+  // TRAVA DE LAÇO. Esta edge é chamada SÓ por `enqueue_notification_push()`,
+  // que roda num trigger `AFTER INSERT` de `workspace_notifications` — ou seja,
+  // quando ela executa, a linha JÁ EXISTE. Gravar outra fechava o ciclo
+  // trigger → push → INSERT → trigger, que em produção escreveu 52.061 linhas
+  // em 01/12 e seguia a 88 por minuto. Detalhe em
+  // `_shared/notification-loop-guard.ts`.
+  const { data: candidatas } = await supabase
     .from('workspace_notifications')
-    .insert({
-      user_id: payload.user_id,
-      title: payload.title,
-      message: payload.message,
-      type: payload.type,
-      category: payload.category,
-      action_url: payload.action_url || null,
-      metadata: payload.metadata || null,
-      is_read: false,
-    })
-    .select()
-    .single();
+    .select('id, title, message, type, category')
+    .eq('user_id', payload.user_id)
+    .gte('created_at', inicioDaJanela(new Date()))
+    .order('created_at', { ascending: false })
+    .limit(20);
 
-  if (error) throw error;
+  const idExistente = encontrarLinhaJaGravada(payload, candidatas ?? []);
+  let notification: { id: string };
+  let reaproveitada = false;
+
+  if (idExistente) {
+    notification = { id: idExistente };
+    reaproveitada = true;
+  } else {
+    const { data: criada, error } = await supabase
+      .from('workspace_notifications')
+      .insert({
+        user_id: payload.user_id,
+        title: payload.title,
+        message: payload.message,
+        type: payload.type,
+        category: payload.category,
+        action_url: payload.action_url || null,
+        metadata: payload.metadata || null,
+        is_read: false,
+      })
+      .select()
+      .single();
+
+    if (error) throw error;
+    notification = criada;
+  }
 
   // O canal 'push' so pode ser registrado como sucesso se a entrega foi
   // tentada de fato — antes este log dizia 'success' sem enviar nada.
@@ -143,6 +171,10 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
   return jsonRes(corsHeaders, {
     success: true,
     notification_id: notification.id,
+    // `true` significa que a linha já existia e a trava de laço a reaproveitou
+    // em vez de gravar outra. Fica na resposta de propósito: é por aqui que se
+    // confirma, no log de `net._http_response`, que o ciclo está quebrado.
+    linha_reaproveitada: reaproveitada,
     push: {
       status: entrega.status,
       enviados: entrega.enviados,

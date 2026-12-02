@@ -34,4 +34,17 @@ amarrar o deploy do frontend ao SHA e registrar no manifesto (T001).
 
 ## Estado final
 
-- NAO INICIADO
+- ENTREGUE (02/12/2026). O plugin `sicoob-identidade-do-build` em
+  `vite.config.ts` grava a identidade resolvida por
+  `scripts/release/build-version.mjs` em dois pontos do bundle, ambos
+  checaveis de fora com um GET: `dist/version.json` (servido em
+  `/version.json`) e as metas `build-sha`, `build-ref` e `build-time` no
+  `index.html`.
+- Ordem de confiabilidade do SHA: `VERCEL_GIT_COMMIT_SHA` (publicador oficial)
+  -> `GITHUB_SHA` -> `git rev-parse HEAD` -> `desconhecido`. O campo `origem`
+  faz parte do resultado de proposito: `desconhecido` num artefato publicado e
+  sinal de build fora do fluxo oficial.
+- Verificado: `npm run build` exit 0, `dist/version.json` com sha `92b6b59f4` e
+  as tres metas presentes em `dist/index.html`.
+- Nenhum codigo de `src/` referencia constante de build, entao a suite do
+  Vitest nao precisou de `define` novo.

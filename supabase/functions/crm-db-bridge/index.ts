@@ -141,19 +141,39 @@ warmupCrmClient();
 
 // CORS headers are now dynamic — initialized per-request in Deno.serve
 // See _shared/cors.ts for the centralized configuration
-let corsHeaders: Record<string, string> = {};
 
-function jsonResponse(body: unknown, status = 200): Response {
-  const reqId = currentRequestId();
-  // Injeta request_id no body (objeto) e no header — permite ao client
-  // correlacionar com os logs do servidor sem mudar o shape esperado.
-  let finalBody: unknown = body;
-  if (reqId && body && typeof body === "object" && !Array.isArray(body)) {
-    finalBody = { ...(body as Record<string, unknown>), request_id: reqId };
-  }
-  const headers: Record<string, string> = { ...corsHeaders, "Content-Type": "application/json" };
-  if (reqId) headers[REQUEST_ID_HEADER] = reqId;
-  return new Response(JSON.stringify(finalBody), { status, headers });
+/**
+ * Fabrica do auxiliar de resposta, ligada aos cabecalhos DAQUELA requisicao.
+ *
+ * Antes, `corsHeaders` era um `let` de escopo de MODULO reatribuido a cada
+ * requisicao, e o auxiliar lia essa variavel compartilhada. Em Deno o laco de
+ * eventos e unico: entre a atribuicao e a resposta existe `await`, e nesse
+ * intervalo outra requisicao sobrescreve a variavel — a resposta de A sai com o
+ * `Access-Control-Allow-Origin` de B. Medido em 02/12/2026 em 12 funcoes, com
+ * janelas de 5 a 39 `await`.
+ *
+ * Nao e roubo de dado entre origens: `getCorsHeaders` so devolve origem da
+ * allowlist, e origem desconhecida recebe o fallback. O efeito e falha
+ * INTERMITENTE de CORS — o navegador bloqueia a resposta porque o cabecalho nao
+ * corresponde a quem pediu. Da chamado de "as vezes nao carrega" que ninguem
+ * reproduz.
+ *
+ * A fabrica mantem todos os pontos de chamada intactos: o `const` dentro do
+ * handler tem o mesmo nome do auxiliar de antes.
+ */
+function criarJsonResponse(corsHeaders: Record<string, string>) {
+  return (body: unknown, status = 200): Response => {
+    const reqId = currentRequestId();
+    // Injeta request_id no body (objeto) e no header — permite ao client
+    // correlacionar com os logs do servidor sem mudar o shape esperado.
+    let finalBody: unknown = body;
+    if (reqId && body && typeof body === "object" && !Array.isArray(body)) {
+      finalBody = { ...(body as Record<string, unknown>), request_id: reqId };
+    }
+    const headers: Record<string, string> = { ...corsHeaders, "Content-Type": "application/json" };
+    if (reqId) headers[REQUEST_ID_HEADER] = reqId;
+    return new Response(JSON.stringify(finalBody), { status, headers });
+  };
 }
 
 type DiagOp = "ping" | "diag" | "breaker_status" | "creds_health";
@@ -478,7 +498,8 @@ const CrmRequestSchema = z.object({
 // AUTH
 // ============================================
 
-async function authenticateRequest(req: Request): Promise<AuthResult> {
+async function authenticateRequest(corsHeaders: Record<string, string>, req: Request): Promise<AuthResult> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const authHeader = req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     return { userId: null, userRoles: [], error: jsonResponse({ error: "Autenticação necessária" }, 401) };
@@ -587,7 +608,8 @@ function getOptionalTableMessage(table: string): string {
   return `Módulo de orçamentos indisponível no CRM externo (${table})`;
 }
 
-function createOptionalSelectFallback(table: string, isSingleRecord = false): Response {
+function createOptionalSelectFallback(corsHeaders: Record<string, string>, table: string, isSingleRecord = false): Response {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const warning = getOptionalTableMessage(table);
   console.warn(`[crm-db-bridge] ${warning} — retornando fallback vazio para leitura.`);
 
@@ -599,7 +621,8 @@ function createOptionalSelectFallback(table: string, isSingleRecord = false): Re
   });
 }
 
-function createOptionalWriteError(table: string): Response {
+function createOptionalWriteError(corsHeaders: Record<string, string>, table: string): Response {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const error = getOptionalTableMessage(table);
   console.warn(`[crm-db-bridge] ${error} — bloqueando operação de escrita.`);
   return jsonResponse({ error }, 503);
@@ -641,7 +664,8 @@ async function generateQuoteNumber(crm: SupabaseClient, data: Record<string, unk
 // OPERATION HANDLERS
 // ============================================
 
-async function handleBatch(crm: SupabaseClient, queries: BatchQuery[]): Promise<Response> {
+async function handleBatch(corsHeaders: Record<string, string>, crm: SupabaseClient, queries: BatchQuery[]): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   if (!Array.isArray(queries) || queries.length === 0) {
     return jsonResponse({ error: 'Batch requires a non-empty "queries" array' }, 400);
   }
@@ -700,7 +724,8 @@ async function handleBatch(crm: SupabaseClient, queries: BatchQuery[]): Promise<
   return jsonResponse({ success: true, results });
 }
 
-async function handleInsert(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleInsert(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const { table, data, returning } = body;
   if (!data) return jsonResponse({ error: "Insert requires 'data' field" }, 400);
 
@@ -736,7 +761,7 @@ async function handleInsert(crm: SupabaseClient, body: CrmQuery): Promise<Respon
 
   if (error) {
     if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(table);
+      return createOptionalWriteError(corsHeaders, table);
     }
     console.error(`CRM insert error code=${error.code ?? "unknown"}`);
     return jsonResponse({ error: "insert_failed" }, 500);
@@ -744,7 +769,8 @@ async function handleInsert(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   return jsonResponse({ data: result, count: result?.length || 0 });
 }
 
-async function handleUpdate(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleUpdate(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const { table, id, filters, data, returning } = body;
   if (!data) return jsonResponse({ error: "Update requires 'data' field" }, 400);
 
@@ -766,7 +792,7 @@ async function handleUpdate(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   }
   if (error) {
     if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(table);
+      return createOptionalWriteError(corsHeaders, table);
     }
     console.error(`CRM update error code=${error.code ?? "unknown"}`);
     return jsonResponse({ error: "update_failed" }, 500);
@@ -774,7 +800,8 @@ async function handleUpdate(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   return jsonResponse({ data: result, count: result?.length || 0 });
 }
 
-async function handleDelete(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleDelete(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const { table, id, filters } = body;
   let query = crm.from(table).delete();
 
@@ -789,7 +816,7 @@ async function handleDelete(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   const { error } = await query;
   if (error) {
     if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalWriteError(table);
+      return createOptionalWriteError(corsHeaders, table);
     }
     console.error(`CRM delete error code=${error.code ?? "unknown"}`);
     return jsonResponse({ error: "delete_failed" }, 500);
@@ -797,7 +824,8 @@ async function handleDelete(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   return jsonResponse({ data: null, success: true });
 }
 
-async function handleSelect(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleSelect(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const { table, id, filters, select, orderBy, limit, offset, search, relations, count: countMode, head } = body;
   const selectFields = select || (relations ? `${select || "*"}, ${relations}` : "*");
   
@@ -816,7 +844,7 @@ async function handleSelect(crm: SupabaseClient, body: CrmQuery): Promise<Respon
     if (error) {
       console.error(`[SELECT] single error code=${error.code ?? "unknown"}`);
       if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-        return createOptionalSelectFallback(table, true);
+        return createOptionalSelectFallback(corsHeaders, table, true);
       }
       return jsonResponse(
         { error: error.code === "PGRST116" ? "record_not_found" : "select_failed" },
@@ -840,7 +868,7 @@ async function handleSelect(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   
   if (error) {
     if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalSelectFallback(table, false);
+      return createOptionalSelectFallback(corsHeaders, table, false);
     }
     console.error(`CRM select error code=${error.code ?? "unknown"}`);
     return jsonResponse({ error: "select_failed" }, 500);
@@ -848,7 +876,8 @@ async function handleSelect(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   return jsonResponse({ data: data || [], count: resultCount });
 }
 
-async function handleSearch(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleSearch(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const { table, search, select, filters, orderBy, limit } = body;
   if (!search?.column || !search?.term) {
     return jsonResponse({ error: "Search requires 'column' and 'term'" }, 400);
@@ -863,7 +892,7 @@ async function handleSearch(crm: SupabaseClient, body: CrmQuery): Promise<Respon
   const { data, error } = await query;
   if (error) {
     if (isOptionalQuoteTable(table) && isMissingTableError(error, table)) {
-      return createOptionalSelectFallback(table, false);
+      return createOptionalSelectFallback(corsHeaders, table, false);
     }
     console.error(`CRM search error code=${error.code ?? "unknown"}`);
     return jsonResponse({ error: "search_failed" }, 500);
@@ -915,7 +944,8 @@ function firstChannelByContact(
   return result;
 }
 
-async function handleQuoteCompanies(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleQuoteCompanies(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const limit = body.limit ?? 100;
   const offset = body.offset ?? 0;
   let query = crm
@@ -956,7 +986,8 @@ async function handleQuoteCompanies(crm: SupabaseClient, body: CrmQuery): Promis
   return jsonResponse({ data: companies, count: companies.length });
 }
 
-async function handleQuoteContacts(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleQuoteContacts(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const companyId = body.companyId!;
   const companyResult = await crm
     .from("companies")
@@ -1038,7 +1069,8 @@ async function handleQuoteContacts(crm: SupabaseClient, body: CrmQuery): Promise
  * CNPJ, e-mail nem telefone, e nao aceita is_customer: o benchmark precisa do
  * universo do ramo, nao so da carteira.
  */
-async function handleIndustryPeers(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+async function handleIndustryPeers(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
   const ramoAtividade = (body.ramoAtividade ?? "").trim();
   if (ramoAtividade.length < 2) {
     return jsonResponse({ error: "quote_directory_ramo_invalido" }, 400);
@@ -1057,10 +1089,11 @@ async function handleIndustryPeers(crm: SupabaseClient, body: CrmQuery): Promise
   return jsonResponse({ data: peers, count: peers.length });
 }
 
-async function handleQuoteDirectory(crm: SupabaseClient, body: CrmQuery): Promise<Response> {
-  if (body.action === "industry_peers") return handleIndustryPeers(crm, body);
-  if (body.action === "companies") return handleQuoteCompanies(crm, body);
-  if (body.action === "contacts") return handleQuoteContacts(crm, body);
+async function handleQuoteDirectory(corsHeaders: Record<string, string>, crm: SupabaseClient, body: CrmQuery): Promise<Response> {
+  const jsonResponse = criarJsonResponse(corsHeaders);
+  if (body.action === "industry_peers") return handleIndustryPeers(corsHeaders, crm, body);
+  if (body.action === "companies") return handleQuoteCompanies(corsHeaders, crm, body);
+  if (body.action === "contacts") return handleQuoteContacts(corsHeaders, crm, body);
   return jsonResponse({ error: "quote_directory_action_invalid" }, 400);
 }
 
@@ -1074,7 +1107,8 @@ Deno.serve((req) => {
   // possam prefixá-lo via currentRequestId().
   const requestId = getOrCreateRequestId(req);
   return requestCtx.run({ requestId }, async () => {
-    corsHeaders = getCorsHeaders(req);
+    const corsHeaders = getCorsHeaders(req);
+    const jsonResponse = criarJsonResponse(corsHeaders);
     if (req.method === "OPTIONS") {
       return new Response(null, { headers: { ...corsHeaders, [REQUEST_ID_HEADER]: requestId } });
     }
@@ -1098,7 +1132,7 @@ Deno.serve((req) => {
     return jsonResponse({ ok: true, status: crmWarmupCompleted ? "ready" : "starting" });
   }
   if (diagOp) {
-    const diagnosticAuth = await authenticateRequest(req);
+    const diagnosticAuth = await authenticateRequest(corsHeaders, req);
     if (diagnosticAuth.error) return diagnosticAuth.error;
     if (!diagnosticAuth.userRoles.includes("dev")) {
       return jsonResponse({ error: "Diagnóstico restrito a desenvolvedores" }, 403);
@@ -1151,7 +1185,7 @@ Deno.serve((req) => {
     }, corsHeaders);
     if (!protection.allowed) return protection.blockResponse!;
 
-    const auth = await authenticateRequest(req);
+    const auth = await authenticateRequest(corsHeaders, req);
     if (auth.error) return auth.error;
 
     // Autoriza o shape completo antes de resolver qualquer credencial externa.
@@ -1226,11 +1260,11 @@ Deno.serve((req) => {
 
     // Batch handler (no table validation needed — done per-query inside)
     if (operation === "batch") {
-      return handleBatch(crm, body.queries || []);
+      return handleBatch(corsHeaders, crm, body.queries || []);
     }
 
     if (operation === "quote_directory") {
-      const response = await handleQuoteDirectory(crm, body);
+      const response = await handleQuoteDirectory(corsHeaders, crm, body);
       if (response.status >= 500) breaker.recordFailure(); else breaker.recordSuccess();
       return response;
     }
@@ -1243,11 +1277,11 @@ Deno.serve((req) => {
     // Route to operation handler
     let response: Response;
     switch (operation) {
-      case "insert": response = await handleInsert(crm, body); break;
-      case "update": response = await handleUpdate(crm, body); break;
-      case "delete": response = await handleDelete(crm, body); break;
-      case "select": response = await handleSelect(crm, body); break;
-      case "search": response = await handleSearch(crm, body); break;
+      case "insert": response = await handleInsert(corsHeaders, crm, body); break;
+      case "update": response = await handleUpdate(corsHeaders, crm, body); break;
+      case "delete": response = await handleDelete(corsHeaders, crm, body); break;
+      case "select": response = await handleSelect(corsHeaders, crm, body); break;
+      case "search": response = await handleSearch(corsHeaders, crm, body); break;
       default: return jsonResponse({ error: `Operation '${operation}' not supported.` }, 400);
     }
     if (response.status >= 500) breaker.recordFailure(); else breaker.recordSuccess();
