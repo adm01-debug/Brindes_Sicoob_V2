@@ -1513,7 +1513,7 @@
    "nome": "generate-mockup",
    "entrada": "supabase/functions/generate-mockup/index.ts",
    "arquivos": 1,
-   "linhas": 301,
+   "linhas": 316,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1569,7 +1569,7 @@
    "nome": "generate-product-seo",
    "entrada": "supabase/functions/generate-product-seo/index.ts",
    "arquivos": 1,
-   "linhas": 182,
+   "linhas": 189,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1912,7 +1912,7 @@
    "nome": "magic-up-score",
    "entrada": "supabase/functions/magic-up-score/index.ts",
    "arquivos": 1,
-   "linhas": 141,
+   "linhas": 144,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1980,7 +1980,7 @@
    "nome": "market-intelligence-insights",
    "entrada": "supabase/functions/market-intelligence-insights/index.ts",
    "arquivos": 1,
-   "linhas": 428,
+   "linhas": 431,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2940,7 +2940,7 @@
    "nome": "semantic-search",
    "entrada": "supabase/functions/semantic-search/index.ts",
    "arquivos": 1,
-   "linhas": 395,
+   "linhas": 398,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3572,7 +3572,7 @@
    "nome": "trends-insights",
    "entrada": "supabase/functions/trends-insights/index.ts",
    "arquivos": 2,
-   "linhas": 318,
+   "linhas": 327,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
