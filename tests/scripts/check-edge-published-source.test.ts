@@ -1,0 +1,194 @@
+import { describe, expect, it } from "vitest";
+import {
+  classificarDivergencia,
+  compararModulo,
+  lerEszip,
+  literaisEntreAspas,
+  simbolosDeExecucao,
+} from "../../scripts/check-edge-published-source.mjs";
+
+/**
+ * Monta um pacote ESZIP v2.3 igual ao que a Management API devolve, para que o
+ * contrato binário fique travado por teste e não por memória de quem leu o dump.
+ * Layout: magic(8) | u32 optsLen | opts | u32 headerLen | header | u32 npmLen |
+ *         npm | u32 sourcesLen | sources
+ */
+function montarEszip(modulos: Array<{ spec: string; fonte: string }>, opcoes: { npm?: string[] } = {}) {
+  const u32 = (n: number) => {
+    const b = Buffer.alloc(4);
+    b.writeUInt32BE(n);
+    return b;
+  };
+
+  const fontes: Buffer[] = [];
+  const entradas: Buffer[] = [];
+  let offset = 0;
+  for (const m of modulos) {
+    const fonte = Buffer.from(m.fonte, "utf8");
+    fontes.push(fonte);
+    const spec = Buffer.from(m.spec, "utf8");
+    entradas.push(Buffer.concat([
+      u32(spec.length), spec,
+      Buffer.from([0]), // kind 0 = módulo
+      u32(offset), u32(fonte.length),
+      u32(0), u32(0), // sourcemap ausente
+      Buffer.from([0]), // moduleKind
+    ]));
+    offset += fonte.length;
+  }
+  // Entrada npm (kind 2) exercita o salto de 4 bytes do parser.
+  for (const nome of opcoes.npm ?? []) {
+    const spec = Buffer.from(nome, "utf8");
+    entradas.push(Buffer.concat([u32(spec.length), spec, Buffer.from([2]), u32(1)]));
+  }
+
+  const header = Buffer.concat(entradas);
+  const sources = Buffer.concat(fontes);
+  return Buffer.concat([
+    Buffer.from("ESZIP2.3", "latin1"),
+    u32(4), Buffer.from([0x00, 0x00, 0x01, 0x00]), // opções: sem checksum
+    u32(header.length), header,
+    u32(0), // sem npm snapshot
+    u32(sources.length), sources,
+  ]);
+}
+
+describe("leitura do pacote publicado", () => {
+  it("extrai cada módulo com o fonte certo", () => {
+    const pacote = montarEszip([
+      { spec: "functions/exemplo/index.ts", fonte: "export const a = 1;" },
+      { spec: "functions/_shared/cors.ts", fonte: "export function getCorsHeaders() {}" },
+    ]);
+    const mods = lerEszip(pacote);
+    expect(mods.map((m) => m.spec)).toEqual([
+      "functions/exemplo/index.ts",
+      "functions/_shared/cors.ts",
+    ]);
+    expect(mods[0].fonte?.toString("utf8")).toBe("export const a = 1;");
+    expect(mods[1].fonte?.toString("utf8")).toBe("export function getCorsHeaders() {}");
+  });
+
+  it("atravessa entrada npm sem desalinhar as seguintes", () => {
+    const pacote = montarEszip(
+      [{ spec: "functions/a/index.ts", fonte: "const x = 2;" }],
+      { npm: ["@supabase/auth-js@2.69.1"] },
+    );
+    expect(lerEszip(pacote).map((m) => m.spec)).toEqual(["functions/a/index.ts"]);
+  });
+
+  it("recusa buffer que não é eszip em vez de devolver lixo", () => {
+    expect(() => lerEszip(Buffer.from("não sou um pacote eszip de jeito nenhum")))
+      .toThrow(/não é um pacote eszip/);
+  });
+
+  it("acusa seção de fontes truncada em vez de cortar o fonte em silêncio", () => {
+    const pacote = montarEszip([{ spec: "functions/a/index.ts", fonte: "const x = 1;" }]);
+    expect(() => lerEszip(pacote.subarray(0, pacote.length - 5))).toThrow(/truncada/);
+  });
+});
+
+describe("símbolos de execução", () => {
+  it("acha declaração colada no fim de comentário, que é como a transpilação entrega", () => {
+    // Este é o caso que invalidou a primeira medição: ancorar em início de linha
+    // perdia a declaração e fazia 95 de 95 funções parecerem divergentes.
+    const transpilado = "/**\n * doc\n */ export function handleCorsPreflightIfNeeded(req) {\n  return null;\n}";
+    expect(simbolosDeExecucao(transpilado)).toContain("fn:handleCorsPreflightIfNeeded");
+  });
+
+  it("ignora import de tipo, que não existe em runtime", () => {
+    const s = simbolosDeExecucao('import type { SupabaseClient } from "./x.ts";\nimport { createClient } from "./y.ts";');
+    expect(s.has("import:SupabaseClient")).toBe(false);
+    expect(s.has("import:createClient")).toBe(true);
+  });
+
+  it("ignora membro marcado como tipo dentro de import misto", () => {
+    const s = simbolosDeExecucao('import { type Opcoes, resolver } from "./z.ts";');
+    expect(s.has("import:Opcoes")).toBe(false);
+    expect(s.has("import:resolver")).toBe(true);
+  });
+
+  it("usa o nome do alias, que é o que o corpo chama", () => {
+    expect(simbolosDeExecucao('import { json as responder } from "./r.ts";')).toContain("import:responder");
+  });
+});
+
+describe("literais entre aspas", () => {
+  it("não lê conteúdo de template literal, que a transpilação reflui", () => {
+    const comCrase = "const p = `linha um\n    ${x}\n  : \"Nenhum pedido\"`;";
+    expect([...literaisEntreAspas(comCrase)]).toEqual([]);
+  });
+
+  it("não confunde texto de comentário com valor", () => {
+    expect([...literaisEntreAspas('// isto "parece valor" mas e comentario\nconst a = 1;')]).toEqual([]);
+  });
+
+  it("não transforma literal de regex com aspas em valor", () => {
+    // `.replace(/'/g, "\\'")` desalinhava o pareamento de aspas e produzia um
+    // "valor" que era pedaço de código — apareceu em send-transactional-email.
+    const fonte = 'const t = texto.replace(/\'/g, "&apos;");\nconst msg = "assunto do e-mail";';
+    const s = literaisEntreAspas(fonte);
+    expect(s.has("assunto do e-mail")).toBe(true);
+    expect([...s].some((v) => v.includes(".replace("))).toBe(false);
+  });
+
+  it("descarta caminho de dependência, porque esm.sh -> npm: é migração conhecida", () => {
+    const s = literaisEntreAspas('import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";\nconst t = "mensagem de verdade";');
+    expect(s.has("https://esm.sh/@supabase/supabase-js@2.49.4")).toBe(false);
+    expect(s.has("mensagem de verdade")).toBe(true);
+  });
+});
+
+describe("comparação de módulo", () => {
+  const base = { spec: "functions/a/index.ts" };
+
+  it("literal que mudou de arquivo no refactor não é órfão", () => {
+    const d = compararModulo({
+      ...base,
+      publicado: 'const titulo = "Relatório de Pedidos";',
+      repo: 'import { titulo } from "../_shared/relatorio.ts";',
+      fonteInteiro: 'export const titulo = "Relatório de Pedidos";',
+    });
+    expect(d.valoresOrfaos).toEqual([]);
+  });
+
+  it("literal que não existe em nenhum arquivo do repo é órfão", () => {
+    const d = compararModulo({
+      ...base,
+      publicado: 'const t = "comportamento que ninguem versionou";',
+      repo: "const t = 1;",
+      fonteInteiro: "nada aqui",
+    });
+    expect(d.valoresOrfaos).toEqual(["comportamento que ninguem versionou"]);
+    expect(classificarDivergencia(d)).toBe("vivo-sem-fonte");
+  });
+
+  it("repo à frente é o estado normal de quem está fora da allowlist", () => {
+    const d = compararModulo({
+      ...base,
+      publicado: "export function json() {}",
+      repo: "export function json() {}\nexport function criarJsonRes() {}",
+      fonteInteiro: "",
+    });
+    expect(d.simbolosSoNoRepo).toContain("fn:criarJsonRes");
+    expect(d.valoresOrfaos).toEqual([]);
+    expect(classificarDivergencia(d)).toBe("repo-a-frente");
+  });
+
+  it("fonte equivalente não gera achado", () => {
+    const igual = 'export const limite = 50;\nconst msg = "tudo certo aqui";';
+    expect(classificarDivergencia(compararModulo({ ...base, publicado: igual, repo: igual })))
+      .toBe("equivalente");
+  });
+
+  it("renomeação deliberada aparece como símbolo só em produção, não como vivo-sem-fonte", () => {
+    // `jsonRes` -> `criarJsonRes` foi mudança do repo: publicar aplica a intenção.
+    const d = compararModulo({
+      ...base,
+      publicado: "function jsonRes() {}",
+      repo: "function criarJsonRes() {}\nconst jsonRes = criarJsonRes;",
+      fonteInteiro: "",
+    });
+    expect(d.valoresOrfaos).toEqual([]);
+    expect(classificarDivergencia(d)).toBe("simbolo-so-em-producao");
+  });
+});
