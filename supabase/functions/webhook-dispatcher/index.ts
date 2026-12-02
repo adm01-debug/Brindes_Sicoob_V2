@@ -12,7 +12,21 @@ import { authorize } from "../_shared/authorize.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { fetchExternal } from "../_shared/external-fetch.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
-import { validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
+import { decidirAssinatura, validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
+import { resolveCredential } from "../_shared/credentials.ts";
+
+/**
+ * EDG-16: resolve o segredo no banco primeiro e entrega a decisao ao contrato.
+ *
+ * `resolveCredential` consulta `integration_credentials` (o que a tela
+ * /admin/conexoes grava) antes do ambiente da edge. A regra de "pode entregar?"
+ * fica em `decidirAssinatura`, que e pura e tem teste proprio.
+ */
+async function resolverSegredoDeAssinatura(secretRef: string | null | undefined) {
+  const ref = typeof secretRef === "string" ? secretRef.trim() : "";
+  const resolvido = ref === "" ? null : (await resolveCredential(ref)).value;
+  return decidirAssinatura(secretRef, resolvido);
+}
 
 const BodySchema = z.object({
   event: z.string().min(1),
@@ -126,8 +140,18 @@ Deno.serve(async (req) => {
         "X-Webhook-Id": hook.id,
         "X-Test-Mode": "1",
       };
-      const secret = hook.secret_ref ? Deno.env.get(hook.secret_ref) : null;
-      if (secret) headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, secret);
+      const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
+      if (assinatura.erro) {
+        return new Response(JSON.stringify({
+          ok: false,
+          test_mode: true,
+          webhook_id: hook.id,
+          error: assinatura.erro,
+        }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+      if (assinatura.segredo) {
+        headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, assinatura.segredo);
+      }
       const start = Date.now();
       try {
         const res = await fetchExternal(hook.url, { method: "POST", headers, body: bodyJson });
@@ -217,8 +241,21 @@ Deno.serve(async (req) => {
             "X-Webhook-Id": hook.id,
             "X-Delivery-Attempt": String(attempt),
           };
-          const secret = hook.secret_ref ? Deno.env.get(hook.secret_ref) : null;
-          if (secret) headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, secret);
+          const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
+          if (assinatura.erro) {
+            // Tentar de novo nao faz o segredo aparecer: registra e encerra as
+            // tentativas deste webhook sem entregar nada sem assinatura.
+            await supabase.from("webhook_deliveries").insert({
+              webhook_id: hook.id, event, payload: payload ?? null, payload_hash: phash,
+              status_code: null, response_body_truncated: assinatura.erro.slice(0, 4000),
+              attempt, success: false, error_message: assinatura.erro,
+            });
+            attempt = max;
+            break;
+          }
+          if (assinatura.segredo) {
+            headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, assinatura.segredo);
+          }
 
           const res = await fetchExternal(hook.url, { method: "POST", headers, body: bodyJson });
           const responseBody = await readLimitedBody(res.body, MAX_RESPONSE_BODY_BYTES);
