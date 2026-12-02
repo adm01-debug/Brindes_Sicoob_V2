@@ -113,6 +113,18 @@ describe("quais entradas do pacote são módulo do projeto", () => {
     expect(ehModuloDoProjeto("data:text/javascript,1")).toBe(false);
   });
 
+  it("descarta nome solto de pedaço de empacotador", () => {
+    // `i.ts`, `l.ts` e `e.ts` aparecem nos BYTES do pacote (dentro do payload das
+    // dependências, de `.d.ts` e de sourcemap), mas nunca como entrada declarada
+    // do header. Medido nos 98 pacotes: dos 169 especificadores aceitos, nenhum é
+    // nome solto. Varredura textual os encontra; leitura estrutural, não.
+    expect(ehModuloDoProjeto("i.ts")).toBe(false);
+    expect(ehModuloDoProjeto("l.ts")).toBe(false);
+    expect(ehModuloDoProjeto("lib.dom.d.ts")).toBe(false);
+    expect(ehModuloDoProjeto("functions/a/index.ts")).toBe(true);
+    expect(ehModuloDoProjeto("favorites-public-react/index.ts")).toBe(true);
+  });
+
   it("exige extensão de fonte, para entrada sem esquema nem nome de arquivo não passar", () => {
     expect(ehModuloDoProjeto("functions/a/index")).toBe(false);
     expect(ehModuloDoProjeto("functions/a/index.ts")).toBe(true);
