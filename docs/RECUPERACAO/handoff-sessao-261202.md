@@ -370,11 +370,46 @@ Estado medido da superfície publicada:
 | pastas de edge no repositório | 108 | `supabase/functions/` (as 110 entradas menos `graphify-out`, vazia, e `tests/`, que são testes Deno) |
 | funções no painel de produção | 98, todas `ACTIVE` | `GET /v1/projects/.../functions` |
 | funções publicadas sem pasta no repositório | **0** | nada órfão em produção |
-| módulos `functions/*.ts` declarados pelos 98 pacotes | 541 | nenhum sem arquivo-fonte no repositório |
+| módulos `functions/*.ts` declarados pelos pacotes | 541 em **95** dos 98 | nenhum sem arquivo-fonte no repositório; **as outras 3 ficaram sem medir — ver a ressalva abaixo** |
 | pastas no repositório nunca publicadas | 10 | `cleanup-novelties`, `e2e-auth-test`, `error-monitor`, `generate-mockup-nanobanana`, `migrate-helper`, `product-webhook`, `qa-block-monitor`, `quote-price-attestation`, `quote-public-view`, `sicoob-seed-debug` |
 | tamanho da allowlist de publicação | **34** | `deploy-sicoob-functions.yml:43-76`, contado no arquivo aberto |
 | da allowlist, publicadas | 34 de 34 | — |
 | publicadas **fora** da allowlist | **64** | nenhum workflow consegue atualizá-las |
+
+**Ressalva do meu próprio filtro, corrigida com a outra sessão.** Eu extraía os módulos exigindo o
+prefixo `functions/`. Três pacotes declaram o módulo **sem** esse prefixo
+(`collections-public-react/index.ts`, `comparisons-public-react/index.ts`,
+`favorites-public-react/index.ts`), então a varredura registrou **0 módulos** para eles e, como 0 de 0
+faltava, passaram por "limpos" quando na verdade **não foram medidos**. A cobertura correta do censo
+de módulos é **95 de 98**, não 98 de 98.
+
+Fui conferir as três pelo metadado da API, e o que apareceu importa mais que o censo:
+
+| função | `version` | atualizada em | `entrypoint_path` |
+| --- | --- | --- | --- |
+| `collections-public-react` | 7 | 2026-09-28 | `file:///tmp/user_fn_cfmzkthhgliqelozlmwu_…/source/supabase/functions/…` |
+| `comparisons-public-react` | 7 | 2026-09-28 | idem |
+| `favorites-public-react` | 7 | 2026-09-28 | idem |
+| `expert-chat` (controle) | 28 | 2026-12-02 | `file:///home/runner/work/Brindes_Sicoob_V2/…` |
+
+O prefixo do `entrypoint_path` diz **como** a função subiu: `/home/runner/work/...` é o workflow do
+repositório; `/tmp/user_fn_<projeto>_<uuid>/source/...` é publicação **fora do fluxo versionado**.
+As três estão nessa segunda categoria e **paradas na versão 7 desde 28/09** — mais de dois meses.
+Pela comparação por literal, as três **batem com o repositório**: 0 de 30, 0 de 26 e 0 de 30 literais
+do código versionado faltando no artefato. Elas estão nas 64, então entrar na allowlist traz as três
+de volta para o fluxo sancionado — é mais um motivo para o lote ser as 64.
+
+**O que eu não consigo provar, e não vou afirmar:** que produção não tenha nada **a mais** que o
+repositório. Medir o sentido inverso exige pareamento de literais dentro de bundle minificado, e o
+pareamento quebra em `.replace(/'/g, …)` e afins — tentei e as 284 "divergências" que saíram eram
+todas fragmento de código, não literal. A garantia aqui é de uma direção só: **todo literal do
+repositório está no artefato publicado**.
+
+**Censo de módulos sem exigir prefixo não serve** como medida: em `expert-chat` o padrão solto
+devolve mais de 130 entradas, incluindo `fs.d.ts`, `lib.dom.d.ts`, `package.jsonAuthAdminApi.ts` e os
+nomes de pedaço do empacotador `i.ts`, `l.ts`, `e.ts` — nenhum deles tem arquivo no repositório e
+nenhum é módulo da função. Os pacotes também declaram `---EDGE-RUNTIME-METADATA---` e
+`---SUPABASE-ESZIP-VERSION-ESZIP---`, que são controle interno do eszip.
 
 **As 64 foram todas medidas.** Nenhuma delas criaria função nova se entrasse na allowlist — todas
 já existem em produção —, então **o teto de edge functions da org (o `402 feature:
