@@ -11,6 +11,24 @@ Atualizado em: 2026-10-30
 Cada seção abaixo descreve um workflow que falha por motivo externo ao código do repositório.
 O erro exato foi extraído do run mais recente disponível em main.
 
+> **Rechecagem de 2026-12-02 — o backlog deste repositório está sistematicamente vencido.**
+> Isto não é uma impressão: é o que a medição deste dia devolveu, e muda como as 683 fichas de
+> `docs/pendencias/` devem ser lidas.
+>
+> | medida de 02/12/2026 | resultado |
+> |---|---|
+> | fichas **P0** (20) | **nenhuma aberta**: 10 já constavam resolvidas, 8 dependem de terceiros (antivírus, políticas Sicoob, homologação) e as 2 marcadas `PARCIAL` estão feitas — FE-001 (a `QuoteDetailPage` órfã não existe mais na `main`) e SIC-021 (o comportamento que faltava exercitar roda no CI por `scripts/qa/simular-autoridade-verbas-sicoob.py`, passo obrigatório em `ci.yml:121` e `sicoob-ci.yml:51`) |
+> | fichas **ORFA** que citam um caminho concreto (12) | **7 já ligadas** com rota registrada e entrada de menu. Das 5 restantes, 3 são a mesma falsa lacuna: `/dashboard` está registrado em `src/App.tsx:120` e no menu em `SidebarReorganized.tsx:84` (ADM-57, DOC-21, FE-143). As outras 2 (`/admin/qa/runs/:id` em ADM-04 e `/gestor/aprovacoes/historico` em FE-097) são páginas **propostas**, não código órfão |
+> | amostra de ORFA P2 conferida uma a uma | ADM-03 (`/admin/newsletter` e `/admin/campanhas` registrados em `src/routes/config/admin.ts:54,58`, no menu e atrás da flag `feature_marketing_newsletter`), ADM-06 (`AdminPromoverUsuarioPage` registrada em `admin.ts:91`, com link em `AdminUsuariosPage.tsx:369`), DOC-51 (`/instalar` registrado em `src/routes/config/tools.ts:17`, página `PWAInstallPage.tsx`, na matriz RBAC): **todas ligadas** |
+> | DDL pendente | **nenhum**. As 80 entradas da allowlist de `scripts/db/apply-sicoob-migrations.mjs` estão todas no ledger de produção (`supabase_migrations.schema_migrations`, 191 linhas): `comm -23` devolve vazio |
+> | `cron.job` em produção | **22 jobs, todos ativos, todos com último `status = succeeded`** |
+> | ledger de recuperação (`docs/RECUPERACAO/`) | vencido também: 8 das 11 "capacidades perdidas" foram entregues depois de 19/11. Veredito novo no `README.md` daquele diretório |
+>
+> **Consequência prática para quem for executar:** não trate a ficha como verdade. O campo
+> `Status auditoria` é de uma varredura antiga; o que vale é medir contra a `main` e contra o
+> banco **antes** de escrever código. Trabalhar a lista de cima a baixo sem medir produz
+> retrabalho em cima do que já está pronto.
+
 > **Rechecagem de 2026-12-01 — prevalece sobre tudo abaixo.** Medido no GitHub e no Supabase
 > oficial na mesma data:
 >
