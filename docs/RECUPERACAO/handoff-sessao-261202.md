@@ -227,8 +227,15 @@ fiz estava errada):
 - **O loop de deploy da `main` em `4f386a86d` tem 34 entradas**, e `requiredFunctions` de
   `scripts/ci/verify-supabase-functions-published.mjs` tem as **mesmas 34**: `comm -3` entre os dois
   sai **vazio nas duas direções**. Não há divergência entre verificador e loop.
-- Das 48 funções invocadas por `functions.invoke` no front, **30 estão fora da allowlist** —
-  mudança no repo nessas pastas nunca sobe para produção.
+- **Medida oficial, por instrumento do repositório** (`npm run check:edge-allowlist:listar`, que
+  entrou na `main` em 02/12 junto com a catraca `npm run check:edge-allowlist` contra
+  `.edge-allowlist-baseline.json`): `110 funções no repositório, 63 invocadas pelo produto, 34
+  publicáveis, 42 invocadas pelo front sem caminho de publicação (+1 só do E2E)`. **Use esse
+  número**, não o meu: a `AGENTS.md` cita essa medição e vence `docs/`.
+- A minha medição anterior dizia **30 de 48** e a base era mais estreita: `grep` de
+  `functions.invoke(` só em `src/`, ou seja, sem as chamadas de `pg_cron` e sem as de edge para
+  edge. O script conta as 63 do produto inteiro. As duas estão certas para o que mediram; a do
+  script é a que vale porque é a que o CI reprova.
 - Custo já concreto: a **#596** (CORS por requisição) mergeou tocando 11 edges e **9 delas estão
   fora da allowlist** (`block-ip-temporarily`, `force-global-logout`, `mcp-keys-issue`,
   `mcp-keys-revoke`, `mcp-keys-rotate`, `mcp-keys-update`, `ownership-repair`, `rls-matrix-export`,
@@ -244,6 +251,9 @@ fiz estava errada):
 - **Por que não abri PR:** a **#590** está aberta exatamente nesse bloco do mesmo arquivo, e
   AGENTS.md manda parar e avisar o dono quando há PR aberta nos mesmos arquivos. Repassei a
   medição à sessão que mantém a #590, que a incorporou.
+- **Regra nova da `AGENTS.md` sobre isso:** entrar na allowlist é **mudança de perímetro de
+  produção** — vai em lote, com o dono. A catraca reprova dívida nova, não a existente. Então a
+  dívida das 42 não se resolve PR a PR por iniciativa de agente.
 
 > **Correção do meu próprio erro, registrada de propósito.** Na primeira medição eu disse que o
 > loop tinha **33** entradas, que **31** funções do front estavam fora, que **10** das 11 da #596
@@ -265,7 +275,28 @@ fiz estava errada):
 > perde a última entrada, e a perda é **silenciosa**. Conferir a contagem contra o arquivo aberto
 > antes de publicar o número.
 
-### 7.4 Armadilhas novas
+### 7.4 Medições da outra sessão, registradas como dela
+
+Não refiz nenhuma destas; estão aqui para ninguém medir de novo. Autoria: a sessão que mantém a
+#590, em 02/12 entre 13:10 e 13:50 UTC.
+
+- **`SECURITY DEFINER` em `public`: 359 funções, `sem_proconfig = 0`,
+  `proconfig_sem_searchpath = 0`.** Medição mais larga que a minha (eu medi só a existência do
+  buraco, que deu zero); a conclusão é a mesma e agora tem o total.
+- **Dominós do `Supabase Preview`:** 656 migrations no repo, 195 no ledger de produção, 461 nunca
+  aplicadas, **73 travam o replay**; dessas 73, **13** têm todo objeto já existente em produção
+  (arquiváveis com prova) e **60** referenciam objeto que produção não tem. Conclusão dela, que eu
+  acho correta pelo raciocínio: **arquivar não deixa o check verde** — as 13 não resolvem porque as
+  60 continuam falhando, e arquivar as 60 perderia trabalho, porque várias referenciam coisas que
+  produção legitimamente não tem (`public.products` não existe no projeto oficial, porque produto
+  vem do catálogo externo; idem `personalization_techniques` e `entity_versions`). A saída é
+  baseline + reparo de ledger, e desligar preview branches é dashboard do dono: a Management API
+  recusou com `account does not have the necessary privileges`.
+- Ela também corrigiu dois falsos positivos próprios antes de fechar os números: contou
+  `tabela for` vindo de **comentário** (a mesma classe de erro de extração que me pegou em §7.3) e
+  marcou policies de `storage` como faltantes por filtrar `pg_policies` só em `public` (630 de 686).
+
+### 7.5 Armadilhas novas
 
 1. **O gateway MCP de SQL devolve `{"statements": 0, "results": []}` quando a query retorna zero
    linhas** — comprovado com `SELECT 1 AS ok WHERE false`. Não é erro e não é query inválida.
