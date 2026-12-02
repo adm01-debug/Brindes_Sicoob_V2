@@ -100,6 +100,7 @@ jobs:
           # tenta resolver toda a árvore npm novamente e pode divergir do npm ci.
           deno test --no-config supabase/functions/_shared/internal-service-auth.test.ts
           deno test --no-config supabase/functions/_shared/read-limited-body.test.ts
+          deno test --no-config supabase/functions/_shared/webhook-dispatcher-contract.test.ts
           deno test --no-config --allow-env supabase/functions/_shared/authorize_test.ts
           deno test --no-config supabase/functions/send-scheduled-reports/report-types.test.ts
           deno test --no-config supabase/functions/send-scheduled-reports/report-eligibility.test.ts

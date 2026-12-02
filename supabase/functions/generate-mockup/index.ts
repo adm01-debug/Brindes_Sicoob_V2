@@ -4,6 +4,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { z } from "npm:zod@3.23.8";
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 
 const MockupBodySchema = z.object({
   productImageUrl: z.string().url().max(2000),
@@ -160,14 +161,20 @@ Deno.serve(async (req) => {
     }
 
     // Build the final prompt
+    // productName e techniquePrompt vêm do corpo da requisição (o front manda o nome
+    // do produto do catálogo externo e um texto de técnica de mapa constante, mas a
+    // edge aceita qualquer string do chamador): são dados externos e são escapados
+    // antes de entrar no prompt.
+    const safeProductName = escapePromptDataBlock(productName ?? '', 500);
+    const safeTechniquePrompt = escapePromptDataBlock(techniquePrompt ?? '', 5000);
     let prompt: string;
     
     if (promptTemplate) {
       // Replace template variables — todos os valores são coagidos para string
       // (productName/techniquePrompt são opcionais no schema; default '').
       prompt = promptTemplate
-        .replace(/\{\{productName\}\}/g, productName ?? '')
-        .replace(/\{\{techniquePrompt\}\}/g, techniquePrompt ?? '')
+        .replace(/\{\{productName\}\}/g, safeProductName)
+        .replace(/\{\{techniquePrompt\}\}/g, safeTechniquePrompt)
         .replace(/\{\{positionX\}\}/g, String(positionX))
         .replace(/\{\{positionY\}\}/g, String(positionY))
         .replace(/\{\{horizontalPos\}\}/g, horizontalPos)
@@ -182,8 +189,8 @@ Deno.serve(async (req) => {
       // Fallback hardcoded prompt (legacy)
       prompt = `You are a professional product mockup generator. Apply the provided company logo onto the product image at the EXACT position specified.
 
-Product: ${productName}
-Technique: ${techniquePrompt}
+Product: ${safeProductName}
+Technique: ${safeTechniquePrompt}
 
 EXACT LOGO POSITION (this is critical, do NOT deviate):
 - Horizontal: ${positionX}% from the left edge (${horizontalPos})
