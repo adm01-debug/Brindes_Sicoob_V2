@@ -879,7 +879,7 @@ ${clientData.nome_fantasia ? `- Nome Fantasia: ${escapePromptField(clientData.no
 
 DADOS COMERCIAIS (CRM):
 ${customerData ? `- Status: ${customerData.cliente_ativado ? "Ativo" : "Inativo"}
-- Total de pedidos (CRM): ${customerData.total_pedidos || 0}
+- Total de pedidos (CRM): ${Number(customerData.total_pedidos) || 0}
 - Valor total compras: ${customerData.valor_total_compras ? `R$ ${customerData.valor_total_compras.toLocaleString("pt-BR")}` : "N/A"}
 - Ticket médio (CRM): ${customerData.ticket_medio ? `R$ ${customerData.ticket_medio.toFixed(2)}` : "N/A"}
 - Poder de compra: ${escapePromptField(customerData.poder_compra || "N/A", 60)}
