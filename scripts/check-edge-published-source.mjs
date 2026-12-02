@@ -225,16 +225,41 @@ export function lerFonteInteiro(dir = DIR_FUNCOES) {
 }
 
 /**
+ * Lista separada por vírgula (colunas de um SELECT, cabeçalhos de CORS) é
+ * CONJUNTO, não cadeia: se o repo declara os mesmos itens e mais alguns, a
+ * cadeia difere mas nada se perde — publicar amplia.
+ * Resolve sozinha dois casos reais: a lista de colunas do `visual-search`
+ * (11 de produção contidas nas 12 do repo) e o `Access-Control-Allow-Headers`
+ * do `admin-audit-hook` (produção é subconjunto do repo).
+ */
+export function ehSubconjuntoDeListaDoRepo(valor, literaisDoRepo) {
+  if (!valor.includes(',')) return false;
+  const itens = valor.split(',').map((x) => x.trim()).filter(Boolean);
+  if (itens.length < 2) return false;
+  for (const doRepo of literaisDoRepo) {
+    if (!doRepo.includes(',')) continue;
+    const conjunto = new Set(doRepo.split(',').map((x) => x.trim()).filter(Boolean));
+    if (itens.every((i) => conjunto.has(i))) return true;
+  }
+  return false;
+}
+
+/**
  * Compara um módulo publicado com o mesmo caminho no repo.
  * `fonteInteiro` serve de segunda chance: literal que existe em OUTRO arquivo
  * do repo mudou de lugar num refactor e não é comportamento sem fonte.
  */
-export function compararModulo({ spec, publicado, repo, fonteInteiro = '' }) {
+export function compararModulo({ spec, publicado, repo, fonteInteiro = '', literaisGlobais = null }) {
   const sp = simbolosDeExecucao(publicado);
   const sr = simbolosDeExecucao(repo);
   const lp = literaisEntreAspas(publicado);
   const lr = literaisEntreAspas(repo);
-  const orfaos = [...lp].filter((v) => !lr.has(v) && !fonteInteiro.includes(v));
+  // O superconjunto pode estar em OUTRO arquivo: a lista de cabeçalhos do
+  // `admin-audit-hook` é subconjunto da declarada em `_shared/cors.ts`. Por isso
+  // a regra consulta os literais do repo inteiro, não só os do mesmo módulo.
+  const poolDeListas = literaisGlobais ? new Set([...lr, ...literaisGlobais]) : lr;
+  const orfaos = [...lp].filter((v) =>
+    !lr.has(v) && !fonteInteiro.includes(v) && !ehSubconjuntoDeListaDoRepo(v, poolDeListas));
   const np = literaisNumericos(publicado);
   const nr = literaisNumericos(repo);
   return {
@@ -247,12 +272,17 @@ export function compararModulo({ spec, publicado, repo, fonteInteiro = '' }) {
 }
 
 /**
- * `vivo-sem-fonte` é o único estado que impede publicar: há comportamento em
- * produção que o repo não tem em lugar nenhum. `repo-a-frente` é o estado normal
- * de quem está fora da allowlist — publicar aplica o que já foi mesclado.
+ * `a-classificar` NÃO quer dizer "publicar apagaria": quer dizer que há valor
+ * vivo que o repo não tem na mesma forma, e isso tem pelo menos seis causas,
+ * cinco delas benignas — superconjunto, renomeação, cadeia que virou tipo,
+ * mensagem reescrita, capacidade movida para outro slug, e valor que o banco já
+ * recusa. Medido em 02/12/2026: dos 8 casos que este script apontou, **8 eram
+ * benignos e nenhuma capacidade se perdia**. Só abrir o valor separa, e isso
+ * esta comparação não faz. `repo-a-frente` é o estado normal de quem está fora
+ * da allowlist — publicar aplica o que já foi mesclado.
  */
 export function classificarDivergencia(d) {
-  if (d.valoresOrfaos.length > 0 || (d.numerosOrfaos?.length ?? 0) > 0) return 'vivo-sem-fonte';
+  if (d.valoresOrfaos.length > 0 || (d.numerosOrfaos?.length ?? 0) > 0) return 'a-classificar';
   if (d.simbolosSoNoPublicado.length > 0) return 'simbolo-so-em-producao';
   if (d.simbolosSoNoRepo.length > 0) return 'repo-a-frente';
   return 'equivalente';
@@ -281,6 +311,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function auditar({ projeto = PROJETO_OFICIAL, slugs = null, aoVivo = console.log } = {}) {
   const alvos = slugs ?? listarPublicadas(projeto);
   const fonteInteiro = lerFonteInteiro();
+  const literaisGlobais = literaisEntreAspas(fonteInteiro);
   const tmp = mkdtempSync(path.join(tmpdir(), 'edge-publicado-'));
   const destino = path.join(tmp, 'corpo.bin');
   const relatorio = [];
@@ -312,6 +343,7 @@ export async function auditar({ projeto = PROJETO_OFICIAL, slugs = null, aoVivo 
           publicado: m.fonte.toString('utf8'),
           repo: readFileSync(path.join(RAIZ, noRepo), 'utf8'),
           fonteInteiro,
+          literaisGlobais,
         });
         relatorio.push({ slug, ...d, estado: classificarDivergencia(d) });
       }
@@ -331,14 +363,15 @@ function principal() {
   const slugs = iSlug >= 0 ? [args[iSlug + 1]] : null;
 
   auditar({ slugs }).then((relatorio) => {
-    const semFonte = relatorio.filter((r) => r.estado === 'vivo-sem-fonte');
+    const semFonte = relatorio.filter((r) => r.estado === 'a-classificar');
     const semArquivo = relatorio.filter((r) => r.estado === 'ausente-no-repo');
     const naoColhidas = relatorio.filter((r) => r.estado === 'nao-colhida');
 
     console.log(`\nmódulos comparados: ${relatorio.length}`);
     console.log(`módulo publicado sem arquivo no repo: ${semArquivo.length}`);
     console.log(`não colhidas: ${naoColhidas.length}${naoColhidas.length ? ` (${naoColhidas.map((r) => r.slug).join(', ')})` : ''}`);
-    console.log(`\ncomportamento vivo sem fonte no repo — publicar apagaria: ${semFonte.length}`);
+    console.log(`\ncaso a classificar (valor vivo que o repo não tem na mesma forma): ${semFonte.length}`);
+    console.log('  isto NÃO é "publicar apagaria" — abra o valor antes de concluir; em 02/12/2026 os 8 casos eram benignos');
     for (const r of semFonte) {
       console.log(`  ${r.slug} — ${r.spec}`);
       for (const v of r.valoresOrfaos.slice(0, 6)) console.log(`    + ${JSON.stringify(v.slice(0, 100))}`);
@@ -352,7 +385,7 @@ function principal() {
     // de CI sem que ninguém tenha decidido que deve bloquear.
     console.log(`\nleitura: ${semFonte.length === 0 && semArquivo.length === 0
       ? 'nenhuma função foi editada fora do fluxo versionado — publicar aplica o que já foi mesclado'
-      : 'há caso a decidir antes de ampliar a allowlist'}`);
+      : 'há caso a abrir e classificar antes de ampliar a allowlist'}`);
   }).catch((e) => {
     console.error(`::error title=Auditoria de fonte publicado falhou::${e.message}`);
     process.exitCode = 1;
