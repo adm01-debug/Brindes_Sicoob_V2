@@ -76,7 +76,7 @@ perde mesmo que a branch seja apagada.
 
 | branch | SHA | veredito |
 | --- | --- | --- |
-| `claude/feat-etapa9-manifesto-de-migrations-261202-1410` | `ec9face42f64` | **trabalho real de outra sessão, nada na `main`, sem PR.** Fecha a parte mecânica da Etapa 9: `supabase/migrations_manifest.json` com os 676 arquivos rotulados (7.020 linhas), `scripts/db/classify-migrations-manifest.mjs` (380 linhas) e teste de 313 linhas. **NÃO fechar — precisa de PR.** |
+| `claude/feat-etapa9-manifesto-de-migrations-261202-1410` | `ec9face42f64` | **resolvida às 15:12: virou a [#607](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/607)**, aberta pela própria sessão depois que a #566 liberou vaga na fila — 676 arquivos de migration rotulados, os 73 do replay classificados, 42 restantes. **Não abrir outra PR a partir dela**, e não fechar a branch antes de a #607 mergear. |
 | `claude/ci-codeql-4395-trio-261201-2115` | `3c78956e0a21` | redundante com a **#557**, que já está aberta: mesmo arquivo, mesmas 3 linhas, mesmo SHA alvo `915412ff`. Pode fechar. |
 | `claude/dazzling-pascal-8fpt79` | `38e6ce285398` | conteúdo **byte a byte igual** na `main` nos 4 arquivos que toca. Pode fechar. |
 | `claude/fix-adm19-allowlist-261201-2110` | `2324e6aca701` | ADM-19 está inteira na `main`, a migration `20261201091000_seed_feature_flags` está na allowlist **e no ledger**. O que a branch somaria é versão anterior: `import React` que a `main` já removeu, trecho de doc reescrito e `toast.error` antigo. Pode fechar. |
@@ -405,11 +405,27 @@ pareamento quebra em `.replace(/'/g, …)` e afins — tentei e as 284 "divergê
 todas fragmento de código, não literal. A garantia aqui é de uma direção só: **todo literal do
 repositório está no artefato publicado**.
 
-**Censo de módulos sem exigir prefixo não serve** como medida: em `expert-chat` o padrão solto
-devolve mais de 130 entradas, incluindo `fs.d.ts`, `lib.dom.d.ts`, `package.jsonAuthAdminApi.ts` e os
-nomes de pedaço do empacotador `i.ts`, `l.ts`, `e.ts` — nenhum deles tem arquivo no repositório e
-nenhum é módulo da função. Os pacotes também declaram `---EDGE-RUNTIME-METADATA---` e
-`---SUPABASE-ESZIP-VERSION-ESZIP---`, que são controle interno do eszip.
+**Byte não serve para *enumerar* módulo — e isso é limite do meu instrumento, não do pacote.**
+Eu listava módulo varrendo bytes; o certo é ler a tabela de módulos do header do ESZIP. A prova está
+no contexto cru em `expert-chat`:
+
+```
+…module\0…  package.json | AuthAdminApi.ts | vfs://17 | AuthClient…
+```
+
+São cadeias adjacentes com prefixo de tamanho e **sem separador**. Meu padrão leu através da
+fronteira e inventou o "módulo" `package.jsonAuthAdminApi.ts`, que não é nome de arquivo nenhum.
+Pelo mesmo mecanismo apareceram `i.ts`, `l.ts`, `e.ts`: conferido, **`i.ts` tem 0 ocorrência como
+token** nos bytes — era fronteira lida errado. Pela leitura estrutural, `expert-chat` declara 725
+entradas no header, das quais 15 são módulos do projeto, 2 são controle
+(`---SUPABASE-ESZIP-VERSION-ESZIP---`, `---EDGE-RUNTIME-METADATA---`) e 708 têm esquema (`https:`,
+`npm:`, `vfs:`).
+
+Então os dois números valem, cada um para o seu instrumento: **95 de 98 para o meu censo por bytes**
+(os três `*-public-react` deram `total=0`) e **98 de 98, 541 módulos, 0 sem arquivo no repositório**
+para a leitura estrutural da outra sessão, que enxerga os três. Não é uma conta corrigindo a outra.
+O que o meu instrumento mede bem é **presença de literal**, que é teste de subcadeia e por isso
+imune a fronteira; o que ele não faz é **listar** módulo.
 
 **As 64 foram todas medidas.** Nenhuma delas criaria função nova se entrasse na allowlist — todas
 já existem em produção —, então **o teto de edge functions da org (o `402 feature:
@@ -487,9 +503,14 @@ baggage` **e mais**, produção é subconjunto, publicar amplia) e `connections-
 audita nome de função, o repositório audita nome de job do `pg_cron` em `index.ts:55-58` — mesma
 capacidade, nome corrigido).
 
+**O lote B é piso, não teto.** A medição do sentido inverso enxerga só literal entre aspas, então
+valor trocado dentro de template literal, ou número solto, escapa das duas ferramentas. Pode haver
+mais que 6; não há como afirmar que são só 6.
+
 **Lição de método, a quarta do dia:** medir uma direção e concluir sobre as duas. "Todo literal do
 repositório está no artefato" **não implica** "o artefato não tem nada além do repositório". As duas
-perguntas precisam de duas medições.
+perguntas precisam de duas medições — e cada instrumento tem que ser usado para o que ele mede:
+bytes para presença de literal, header do ESZIP para lista de módulos.
 
 Não conferido: as colunas do catálogo externo `doufsxqlfjyuvxuezpln` por introspecção direta — a
 Management API respondeu `403 account does not have the necessary privileges` para esse projeto.
