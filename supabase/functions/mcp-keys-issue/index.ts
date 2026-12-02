@@ -31,6 +31,19 @@ import { recordMcpViolation, mapViolationReason } from "../_shared/mcp-violation
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { deferBackgroundTask } from "../_shared/background-task.ts";
 
+import { RateLimiter, applyRateLimit } from "../_shared/rate-limiter.ts";
+
+// Teto por IP ANTES de qualquer auditoria. Medido em 02/12/2026: estas funcoes
+// gravavam em `admin_audit_log` com service_role ANTES de devolver 401 (para
+// registrar a tentativa, o que e boa pratica) e nao tinham referencia nenhuma a
+// rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria
+// a vontade e poluir a tabela usada para pericia. O precedente no repositorio e
+// a `ai-recommendations`, que limita antes da protecao (index.ts:6-7).
+// LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate
+// (_shared/rate-limiter.ts), entao o teto e por isolate, nao global. Barra a
+// enxurrada do caso comum sem acrescentar escrita nenhuma; nao e cota dura.
+const mcpKeysIssueLimiter = new RateLimiter({ maxRequests: 10, windowMs: 60_000, keyPrefix: "mcp-keys-issue" });
+
 
 type RpcEnvelope<T> = { data: T | null; error: { message: string } | null };
 
@@ -165,6 +178,9 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") {
     return jsonResponse({ error: "method_not_allowed" }, 405, requestId);
   }
+
+  const limitado = await applyRateLimit(req, mcpKeysIssueLimiter);
+  if (limitado) return limitado;
 
   // Cliente service-role inicializado cedo para auditoria de erros
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
