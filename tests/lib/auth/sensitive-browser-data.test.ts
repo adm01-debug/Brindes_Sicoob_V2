@@ -8,6 +8,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   SENSITIVE_LOCAL_STORAGE_KEYS,
+  SENSITIVE_LOCAL_STORAGE_PREFIXES,
   clearSensitiveBrowserData,
 } from '@/lib/auth/sensitive-browser-data';
 import { useNavigationStore } from '@/stores/useNavigationStore';
@@ -61,5 +62,49 @@ describe('clearSensitiveBrowserData', () => {
 
     Storage.prototype.removeItem = original;
     aviso.mockRestore();
+  });
+
+  /**
+   * Chave dinâmica não cabe em lista estática: o autosave grava em
+   * `autosave_quote:<escopo>:<id>`. O payload é o rascunho inteiro — cliente,
+   * itens, preços — e ficava na máquina compartilhada para o vendedor seguinte.
+   */
+  it('apaga o rascunho de orçamento do autosave, que tem chave dinâmica', () => {
+    const rascunho = JSON.stringify({
+      cliente: 'Cooperativa Sicoob Centro',
+      itens: [{ nome: 'Caneta', quantidade: 500, preco: 3.4 }],
+    });
+    localStorage.setItem('autosave_quote:coop-1:orc-abc', rascunho);
+    localStorage.setItem('autosave_draft:coop-1:rascunho-xyz', rascunho);
+
+    clearSensitiveBrowserData();
+
+    expect(localStorage.getItem('autosave_quote:coop-1:orc-abc')).toBeNull();
+    expect(localStorage.getItem('autosave_draft:coop-1:rascunho-xyz')).toBeNull();
+  });
+
+  it('apaga TODAS as chaves do prefixo, sem pular por reindexação', () => {
+    // `localStorage.key(i)` reindexa a cada remoção: remover dentro do laço
+    // pularia chaves. Com 6 rascunhos, o bug deixaria metade para trás.
+    const chaves = Array.from({ length: 6 }, (_, i) => `autosave_quote:coop:orc-${i}`);
+    chaves.forEach((k) => localStorage.setItem(k, '{}'));
+    localStorage.setItem('tema-preferido', 'escuro');
+
+    clearSensitiveBrowserData();
+
+    chaves.forEach((k) => expect(localStorage.getItem(k)).toBeNull());
+    expect(localStorage.getItem('tema-preferido')).toBe('escuro');
+  });
+
+  it('não apaga chave que só contém o prefixo no meio do nome', () => {
+    localStorage.setItem('config_autosave_ativo', 'true');
+
+    clearSensitiveBrowserData();
+
+    expect(localStorage.getItem('config_autosave_ativo')).toBe('true');
+  });
+
+  it('o prefixo do autosave está declarado na lista de prefixos', () => {
+    expect(SENSITIVE_LOCAL_STORAGE_PREFIXES).toContain('autosave_');
   });
 });
