@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   classificarDivergencia,
   ehModuloDoProjeto,
+  ehSubconjuntoDeListaDoRepo,
   ehPseudoModulo,
   compararModulo,
   lerEszip,
@@ -191,6 +192,47 @@ describe("literais entre aspas", () => {
   });
 });
 
+describe("lista separada por vírgula é conjunto, não cadeia", () => {
+  it("colunas de produção contidas nas do repo somem do relatório", () => {
+    // `visual-search`: produção tem 11 colunas, o repo tem as mesmas 11 + `sale_price`.
+    // Como cadeia, difere; como conjunto, publicar amplia e nada se perde.
+    const repo = new Set([
+      "id, name, sku, category_name, subcategory, description, price, sale_price, colors, materials, tags, images",
+    ]);
+    expect(ehSubconjuntoDeListaDoRepo(
+      "id, name, sku, category_name, subcategory, description, price, colors, materials, tags, images",
+      repo,
+    )).toBe(true);
+  });
+
+  it("cabeçalhos de CORS de produção contidos nos do repo somem do relatório", () => {
+    const repo = new Set(["authorization, x-client-info, apikey, content-type, x-request-id, traceparent, tracestate, baggage"]);
+    expect(ehSubconjuntoDeListaDoRepo("authorization, x-client-info, apikey, content-type, traceparent", repo)).toBe(true);
+  });
+
+  it("item que o repo não tem continua sendo achado", () => {
+    const repo = new Set(["id, name, sku"]);
+    expect(ehSubconjuntoDeListaDoRepo("id, coluna_que_o_repo_nao_tem", repo)).toBe(false);
+  });
+
+  it("superconjunto em OUTRO arquivo também derruba o achado", () => {
+    // `admin-audit-hook` declara os cabeçalhos no próprio index; o repo declara a
+    // lista maior em `_shared/cors.ts`. Comparar só dentro do módulo não resolve.
+    const d = compararModulo({
+      spec: "functions/admin-audit-hook/index.ts",
+      publicado: 'const h = "authorization, apikey, content-type, traceparent";',
+      repo: 'import { getCorsHeaders } from "../_shared/cors.ts";',
+      fonteInteiro: "",
+      literaisGlobais: new Set(["authorization, apikey, content-type, x-request-id, traceparent, tracestate"]),
+    });
+    expect(d.valoresOrfaos).toEqual([]);
+  });
+
+  it("valor sem vírgula não entra nessa regra", () => {
+    expect(ehSubconjuntoDeListaDoRepo("mensagem simples", new Set(["a, b, c"]))).toBe(false);
+  });
+});
+
 describe("literais numéricos", () => {
   it("pega limite trocado, que não cria símbolo nem cadeia nova", () => {
     expect([...literaisNumericos("const limite = 500;")]).toEqual(["500"]);
@@ -211,7 +253,7 @@ describe("literais numéricos", () => {
     expect(s.has("12.5")).toBe(true);
   });
 
-  it("número vivo em produção e ausente do repo conta como vivo-sem-fonte", () => {
+  it("número vivo em produção e ausente do repo entra como caso a classificar", () => {
     const d = compararModulo({
       spec: "functions/a/index.ts",
       publicado: "const limite = 500;",
@@ -219,7 +261,7 @@ describe("literais numéricos", () => {
       fonteInteiro: "const limite = 5;",
     });
     expect(d.numerosOrfaos).toEqual(["500"]);
-    expect(classificarDivergencia(d)).toBe("vivo-sem-fonte");
+    expect(classificarDivergencia(d)).toBe("a-classificar");
   });
 });
 
@@ -244,7 +286,7 @@ describe("comparação de módulo", () => {
       fonteInteiro: "nada aqui",
     });
     expect(d.valoresOrfaos).toEqual(["comportamento que ninguem versionou"]);
-    expect(classificarDivergencia(d)).toBe("vivo-sem-fonte");
+    expect(classificarDivergencia(d)).toBe("a-classificar");
   });
 
   it("repo à frente é o estado normal de quem está fora da allowlist", () => {
@@ -265,7 +307,7 @@ describe("comparação de módulo", () => {
       .toBe("equivalente");
   });
 
-  it("renomeação deliberada aparece como símbolo só em produção, não como vivo-sem-fonte", () => {
+  it("renomeação deliberada aparece como símbolo só em produção, não como caso a classificar", () => {
     // `jsonRes` -> `criarJsonRes` foi mudança do repo: publicar aplica a intenção.
     const d = compararModulo({
       ...base,
