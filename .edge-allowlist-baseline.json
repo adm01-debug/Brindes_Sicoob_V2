@@ -1,5 +1,5 @@
 {
-  "medidoEm": "2026-12-02T02:25:04.359Z",
+  "medidoEm": "2026-12-02T03:43:37.924Z",
   "comoRegerar": "node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar",
   "porQue": "deploy-sicoob-functions.yml publica somente requiredFunctions; função fora dela nunca recebe correção em produção.",
   "semCaminhoDePublicacao": [
@@ -41,7 +41,6 @@
     "rls-matrix-export",
     "secrets-manager",
     "semantic-search",
-    "sicoob-seed",
     "system-healthcheck",
     "validate-access",
     "visual-search",
