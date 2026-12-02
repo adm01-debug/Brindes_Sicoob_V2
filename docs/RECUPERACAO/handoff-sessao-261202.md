@@ -310,3 +310,64 @@ Não refiz nenhuma destas; estão aqui para ninguém medir de novo. Autoria: a s
    que exija a barra perde exatamente um item, sem erro. Foi assim que eu publiquei 33 em vez de
    34 e derivei três números errados a partir disso (§7.3 tem a correção e a extração que
    funciona). Conferir contagem de lista contra o arquivo aberto antes de publicar o número.
+
+### 7.6 O que muda em produção se as 26 edges restantes entrarem na allowlist (02/12, 14:00–14:40 UTC)
+
+Medição minha, com script próprio, para sustentar a autorização do dono sobre perímetro de
+produção. **Limitação declarada: o artefato publicado é transpilado.** A garantia é por símbolo de
+execução e por literal de string, nunca byte a byte — minificação renomeia variável local, mas não
+altera o conteúdo de uma string nem o nome de função declarada.
+
+Método (`node compara-publicado.mjs <slug>`): baixa `GET
+/v1/projects/cfmzkthhgliqelozlmwu/functions/<slug>/body`, extrai do código versionado — **pelo
+parser do TypeScript, não por regex** — os símbolos declarados e os literais de 12+ caracteres, e
+procura cada um **em bytes crus** no artefato. Especificador de import (`npm:`, `jsr:`, `node:`,
+URL, caminho relativo) é descartado porque o bundle o resolve e ele não sobrevive.
+
+Dois erros de medição que esse caminho corrigiu, pela segunda e terceira vez no mesmo dia:
+
+- **`strings` só emite ASCII.** Qualquer literal acentuado ("Não autorizado", "Sessão inválida")
+  aparece como ausente em produção. Em `cnpj-lookup` isso fabricou 5 divergências de 6. Busca de
+  bytes crus (`Buffer.includes`) é o caminho; `strings` serve para localizar, não para contar.
+- **Uma coleta interrompida mede errado em silêncio.** `process-batch-export` saiu com 5 e 6
+  módulos em duas linhas da mesma varredura; refeito duas vezes, deu 5 e 5 com bytes idênticos.
+
+Estado medido da superfície publicada:
+
+| medida | número | onde |
+| --- | --- | --- |
+| pastas de edge no repositório | 108 | `supabase/functions/` (as 110 entradas menos `graphify-out`, vazia, e `tests/`, que são testes Deno) |
+| funções no painel de produção | 98, todas `ACTIVE` | `GET /v1/projects/.../functions` |
+| funções publicadas sem pasta no repositório | **0** | nada órfão em produção |
+| módulos `functions/*.ts` declarados pelos 98 pacotes | 541 | nenhum sem arquivo-fonte no repositório |
+| tamanho da allowlist de publicação | **34** | `deploy-sicoob-functions.yml:43-76`, contado no arquivo aberto |
+| da allowlist, publicadas | 34 de 34 | — |
+| publicadas **fora** da allowlist | **64** | nenhum workflow consegue atualizá-las |
+
+Das 42 que o front chama sem caminho de publicação, a #590 cobre 16; **as 26 restantes são o lote
+desta sessão**, todas vivas em produção (publicar sobrescreve). Resultado por função:
+
+- **21 publicar é no-op** — zero símbolo e zero literal de diferença: `categories-api`,
+  `cnpj-lookup`, `collections-public-react`, `comparisons-public-react`, `connection-tester`,
+  `dropbox-list`, `elevenlabs-scribe-token`, `elevenlabs-tts`, `external-connections-sync`,
+  `external-db-inspect`, `favorites-public-react`, `full-op-diagnostics`,
+  `github-credentials-test`, `image-proxy`, `kit-public-view`, `log-login-attempt`,
+  `materials-api`, `mcp-server`, `quote-approval`, `system-healthcheck`, `validate-access`.
+- **5 mudam comportamento**, cada uma com a dependência conferida em produção:
+
+| função | o que entra | dependência | conferido |
+| --- | --- | --- | --- |
+| `manage-users` | `normalizeRole`, `targetRoleOf` e auditoria de `user.update_email` / `user.update_password` | nenhuma | **endurecimento de segurança que não está no ar** |
+| `connections-hub-audit` | `probeEdgeFunction`, `classifyEdgeProbe`, `isCronEvidenceHealthy`, os 4 `trg_dispatch_webhook_*` e a RPC de evidência | RPC `get_connections_hub_operational_evidence` | existe (`pg_proc`, projeto oficial) |
+| `bi-share-dossier` | `resolveBiShareSecret` e 503 explícito quando o segredo falta | segredo `BI_SHARE_SECRET` | configurado (22 secrets do projeto) |
+| `visual-search` | acrescenta **só** `sale_price` à lista de colunas do catálogo | `products.sale_price` no catálogo externo | o `external-db-bridge` **publicado** já consulta `sale_price` (6 ocorrências) |
+| `admin-audit-hook` | literal de log `[admin-audit-hook] request_failed` | nenhuma | sem mudança de contrato |
+
+Conclusão: publicar as 26 é seguro — 21 são idênticas e as 5 que mudam têm dependência presente.
+O achado que importa para o negócio é o mesmo padrão da #580: **correção de segurança escrita,
+revisada e mesclada que nunca chegou à produção** porque a função não está na allowlist
+(`manage-users`).
+
+Não conferido: as colunas do catálogo externo `doufsxqlfjyuvxuezpln` por introspecção direta — a
+Management API respondeu `403 account does not have the necessary privileges` para esse projeto.
+A evidência de `sale_price` é por caminho de produção em uso, não por `information_schema`.
