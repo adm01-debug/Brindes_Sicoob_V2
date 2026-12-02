@@ -164,14 +164,12 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 ### Fase 1 — Governança, ambientes e evidências
 
 ### PLA-T001  Manifesto de referência e ambientes
-- Status: PARCIAL
+- Status: COMPLETA (02/12/2026)
 - Origem do plano: `etapas.csv:2` (T001: "Manifesto versionado identifica cada ambiente…"); origens P001, P011, W062, W066
-- Evidência no código:
-  - Nenhum manifesto versionado (grep `manifest|manifesto` em `docs/execucao/*.md` e `scripts/` sem artefato de ambiente).
-  - O fechamento (`fechamento-tecnico-2026-10-08.md:25`) cita só o projeto `cfmzkthhgliqelozlmwu`.
-  - O domínio `brindes-sicoob-v2.vercel.app` serve CSP com domínios Lovable (`vercel.json:43`), mas o publicador canônico (Vercel × Lovable) não está registrado.
-- O que falta: manifesto com SHA da `main`, artefato servido, domínio, publicador, banco canônico, catálogo somente leitura e data. Também a regra que invalide evidência por mudança de SHA.
-- Impacto no negócio: ninguém consegue afirmar com certeza qual versão do portal o cliente está usando.
+- ~~Status original: PARCIAL~~
+- Entregue: `docs/execucao/manifesto-ambientes.json`, gerado por `scripts/release/gerar-manifesto-ambientes.mjs` (`npm run release:manifesto`). Reúne SHA e ref do artefato servido, publicador canônico (Vercel, decisão de 08/11/2026, lida de `docs/DEPLOYMENT.md`), domínio, banco canônico (`supabase/config.toml:1`), projetos somente leitura e proibidos como alvo de E2E (`scripts/e2e-target.mjs`), allowlist de edges publicadas contra o total no repo (`scripts/ci/verify-supabase-functions-published.mjs`), migrations no repo contra as autorizadas a aplicar (`scripts/db/apply-sicoob-migrations.mjs`), o estado medido de `inventario/estado/banco.json` e a data.
+- Regra de invalidação entregue: `npm run release:manifesto:conferir` sai com 1 quando o SHA do checkout não é o do manifesto, e também quando o manifesto foi gravado sem SHA (build fora do fluxo oficial). Coberto por `tests/scripts/manifesto-ambientes.test.ts`.
+- Nenhum valor é digitado no script além do bloco `publicador`: todo o resto é lido da fonte versionada, para o manifesto não virar cópia que envelhece.
 - Esforço: P
 - Prioridade: P1
 
@@ -565,13 +563,13 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P2
 
 ### PLA-T039  Publicar o lote de orçamentos corrigido (frontend correspondente)
-- Status: PARCIAL
+- Status: COMPLETA (02/12/2026)
 - Origem do plano: `etapas.csv:40`; P039, W058
-- Evidência:
-  - O SQL está no ledger (`fechamento:27`).
-  - Não há prova de que o artefato servido no domínio corresponde ao SHA `dc08200`. O domínio serve a raiz com configuração de headers diferente da versionada (ver T095).
-- O que falta: amarrar o deploy do frontend ao SHA e registrar no manifesto (T001).
-- Impacto no negócio: banco novo com tela antiga, ou o contrário, quebra a jornada de orçamento.
+- ~~Status original: PARCIAL~~
+- Medição antes do fix: nada no artefato servido identificava o commit — `grep -rn "COMMIT_SHA|VERCEL_GIT_COMMIT_SHA|commitSha|__BUILD_SHA__"` em `src/`, `vite.config.ts`, `vercel.json` e `scripts/` não casava nada, e não havia `public/version.json`.
+- Entregue: o plugin `sicoob-identidade-do-build` (`vite.config.ts`) grava a identidade resolvida por `scripts/release/build-version.mjs` em dois pontos do bundle, ambos checáveis de fora com um GET: `dist/version.json` (→ `https://brindes-sicoob-v2.vercel.app/version.json`) e as metas `build-sha`, `build-ref` e `build-time` no `index.html`. A origem do SHA segue a ordem de confiabilidade `VERCEL_GIT_COMMIT_SHA` → `GITHUB_SHA` → `git rev-parse HEAD` → `desconhecido`, e `origem: "desconhecido"` num artefato publicado é sinal de build fora do fluxo oficial.
+- Verificado: `npm run build` exit 0, com `dist/version.json` carregando `sha 92b6b59f4` e as três metas presentes em `dist/index.html`.
+- Nenhum código de `src/` referencia constante de build, então a suíte do Vitest não precisou de `define` novo e o aplicativo não quebra se o SHA faltar.
 - Esforço: P
 - Prioridade: P1
 
