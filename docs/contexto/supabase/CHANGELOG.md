@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 00:48 UTC
+
+- **cron jobs** adicionado (2): `42:notification-queue-dispatch`, `43:sicoob-price-watchers`
+- **functions** adicionado (2): `public.dispatch_notification_queue()`, `public.dispatch_sicoob_price_watchers()`
+- **functions** alterado (7): `public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)`, `public.get_unread_count()`, `public.is_dnd_active()`, `public.is_dnd_active(p_user_id uuid)`, `public.is_supervisor_or_above(_user_id uuid)`, `public.mark_all_notifications_read()`, `public.mark_notification_read(p_notification_id uuid)`
+- **indexes** adicionado (2): `public.idx_notification_digests_due`, `public.idx_scheduled_notifications_due`
+- **lints** adicionado (4): `policy_auth_fn_not_wrapped:storage.objects.Owner manages personalization secondary`, `policy_auth_fn_not_wrapped:storage.objects.Supervisor reads qa evidences`, `policy_auth_fn_not_wrapped:storage.objects.Supervisor removes qa evidences`, `policy_auth_fn_not_wrapped:storage.objects.Supervisor uploads qa evidences`
+- **lints** removido (7): `policy_auth_fn_not_wrapped:storage.objects.Admins can upload QA evidences`, `policy_auth_fn_not_wrapped:storage.objects.Authenticated Upload Secondary`, `rpc_anon_executable:public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)`, `secdef_mutable_search_path:public.get_unread_count()`, `secdef_mutable_search_path:public.is_dnd_active(p_user_id uuid)`, `secdef_mutable_search_path:public.mark_all_notifications_read()`, `secdef_mutable_search_path:public.mark_notification_read(p_notification_id uuid)`
+- **migrations** adicionado (7): `20261130210000_dispatch_notification_queue`, `20261201091000_seed_feature_flags`, `20261201210000_revogar_public_do_get_industry_top_products`, `20261201220000_agenda_watchers_de_preco`, `20261201230000_pin_search_path_helpers_notificacao`, `20261201234000_fecha_bucket_personalizacao_secundario`, `20261202010000_fecha_bucket_qa_evidences`
+- **policies (RLS)** adicionado (6): `storage.objects.Authenticated read personalization secondary`, `storage.objects.Authenticated upload personalization secondary`, `storage.objects.Owner manages personalization secondary`, `storage.objects.Supervisor reads qa evidences`, `storage.objects.Supervisor removes qa evidences`, `storage.objects.Supervisor uploads qa evidences`
+- **policies (RLS)** removido (4): `storage.objects.Admins can upload QA evidences`, `storage.objects.Anyone can view QA evidences`, `storage.objects.Authenticated Upload Secondary`, `storage.objects.Public Access Secondary`
+- **storage buckets** alterado (2): `personalization-images-secondary`, `qa-evidences`
+
 ## 2026-12-01 21:21 UTC
 
 - **functions** alterado (1): `public.notify_hardening_regression()`

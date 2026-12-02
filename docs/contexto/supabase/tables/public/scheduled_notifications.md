@@ -44,6 +44,7 @@
 |---|---|---|---|---|---|---|
 | idx_fk_scheduled_notifications_user_id_fkey | btree | user_id | não | sim |  | `CREATE INDEX idx_fk_scheduled_notifications_user_id_fkey ON public.scheduled_notifications USING btree (user_id)` |
 | idx_scheduled_notif_status_time | btree | status, scheduled_for | não | sim |  | `CREATE INDEX idx_scheduled_notif_status_time ON public.scheduled_notifications USING btree (status, scheduled_for)` |
+| idx_scheduled_notifications_due | btree | scheduled_for | não | sim | `(status = 'scheduled'::text)` | `CREATE INDEX idx_scheduled_notifications_due ON public.scheduled_notifications USING btree (scheduled_for) WHERE (status = 'scheduled'::text)` |
 | scheduled_notifications_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX scheduled_notifications_pkey ON public.scheduled_notifications USING btree (id)` |
 
 

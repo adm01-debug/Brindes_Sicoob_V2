@@ -642,15 +642,14 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | Admins can delete videos | DELETE | PERMISSIVE | public | `((bucket_id = 'product-videos'::text) AND is_supervisor_or_above(auth.uid()))` |  |
 | storage.objects | Admins can list protected buckets | SELECT | PERMISSIVE | public | `((bucket_id = ANY (ARRAY['supplier-logos'::text, 'product-videos'::text, 'personalization-images'::text, 'component-media'::text])) AND is_supervisor_or_above(auth.uid()))` |  |
 | storage.objects | Admins can update component media | UPDATE | PERMISSIVE | public | `((bucket_id = 'component-media'::text) AND is_supervisor_or_above(auth.uid()))` | `((bucket_id = 'component-media'::text) AND is_supervisor_or_above(auth.uid()))` |
-| storage.objects | Admins can upload QA evidences | INSERT | PERMISSIVE | public |  | `((bucket_id = 'qa-evidences'::text) AND (EXISTS ( SELECT 1    FROM profiles   WHERE ((profiles.id = auth.uid()) AND (profiles.role = ANY (ARRAY['admin'::text, 'diretoria'::text]))))))` |
 | storage.objects | Admins can upload component media | INSERT | PERMISSIVE | public |  | `((bucket_id = 'component-media'::text) AND is_supervisor_or_above(auth.uid()))` |
 | storage.objects | Admins can upload videos | INSERT | PERMISSIVE | public |  | `((bucket_id = 'product-videos'::text) AND is_supervisor_or_above(auth.uid()))` |
-| storage.objects | Anyone can view QA evidences | SELECT | PERMISSIVE | public | `(bucket_id = 'qa-evidences'::text)` |  |
-| storage.objects | Authenticated Upload Secondary | INSERT | PERMISSIVE | public |  | `((bucket_id = 'personalization-images-secondary'::text) AND (auth.role() = 'authenticated'::text))` |
 | storage.objects | Authenticated direct read component-media | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'component-media'::text) AND (name IS NOT NULL) AND (length(name) > 0))` |  |
 | storage.objects | Authenticated direct read personalization-images | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images'::text) AND (name IS NOT NULL) AND (length(name) > 0))` |  |
 | storage.objects | Authenticated direct read product-videos | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'product-videos'::text) AND (name IS NOT NULL) AND (length(name) > 0))` |  |
 | storage.objects | Authenticated direct read supplier-logos | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'supplier-logos'::text) AND (name IS NOT NULL) AND (length(name) > 0))` |  |
+| storage.objects | Authenticated read personalization secondary | SELECT | PERMISSIVE | authenticated | `(bucket_id = 'personalization-images-secondary'::text)` |  |
+| storage.objects | Authenticated upload personalization secondary | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = 'personalization-images-secondary'::text)` |
 | storage.objects | Authenticated users can delete own personalization images | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` |  |
 | storage.objects | Authenticated users can update own personalization images | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` | `((bucket_id = 'personalization-images'::text) AND (owner = auth.uid()))` |
 | storage.objects | Authenticated users can upload personalization images | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = 'personalization-images'::text)` |
@@ -660,10 +659,13 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | Only admins can update product videos | UPDATE | PERMISSIVE | public | `((bucket_id = 'product-videos'::text) AND is_supervisor_or_above(auth.uid()))` | `((bucket_id = 'product-videos'::text) AND is_supervisor_or_above(auth.uid()))` |
 | storage.objects | Only admins can update supplier logos | UPDATE | PERMISSIVE | public | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` |
 | storage.objects | Only admins can upload supplier logos | INSERT | PERMISSIVE | public |  | `((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))` |
-| storage.objects | Public Access Secondary | SELECT | PERMISSIVE | public | `(bucket_id = 'personalization-images-secondary'::text)` |  |
+| storage.objects | Owner manages personalization secondary | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'personalization-images-secondary'::text) AND ((owner = auth.uid()) OR is_supervisor_or_above(auth.uid())))` |  |
 | storage.objects | Public can view supplier logos | SELECT | PERMISSIVE | public | `(bucket_id = 'supplier-logos'::text)` |  |
 | storage.objects | Service role full access protected buckets | SELECT | PERMISSIVE | service_role | `(bucket_id = ANY (ARRAY['supplier-logos'::text, 'product-videos'::text, 'personalization-images'::text, 'component-media'::text]))` |  |
 | storage.objects | Sistema pode gerenciar quarentena | ALL | PERMISSIVE | service_role | `(bucket_id = 'quarantine'::text)` | `(bucket_id = 'quarantine'::text)` |
+| storage.objects | Supervisor reads qa evidences | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))` |  |
+| storage.objects | Supervisor removes qa evidences | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))` |  |
+| storage.objects | Supervisor uploads qa evidences | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))` |
 | storage.objects | Supervisores podem visualizar quarentena | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'quarantine'::text) AND ( SELECT is_supervisor_or_above(( SELECT auth.uid() AS uid)) AS is_supervisor_or_above))` |  |
 | storage.objects | Users can delete their own art files | DELETE | PERMISSIVE | authenticated | `((bucket_id = 'mockup-art-files'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text))` |  |
 | storage.objects | Users can upload own personalization images | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'personalization-images'::text) AND ((auth.uid())::text = split_part(name, '/'::text, 1)))` |

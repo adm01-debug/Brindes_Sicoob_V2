@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.get_unread_count()
  RETURNS integer
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public'
 AS $function$
 BEGIN
   RETURN (

@@ -435,6 +435,7 @@ Uso e tamanho em `stats.md`.
 | public.notification_channels | notification_channels_name_key | btree | name | sim | sim |  |
 | public.notification_channels | notification_channels_pkey | btree | id | sim | sim |  |
 | public.notification_digests | idx_digests_user_status | btree | user_id, status | não | sim |  |
+| public.notification_digests | idx_notification_digests_due | btree | scheduled_for | não | sim | `(status = 'pending'::text)` |
 | public.notification_digests | notification_digests_pkey | btree | id | sim | sim |  |
 | public.notification_logs | idx_notification_logs_user_id | btree | user_id | não | sim |  |
 | public.notification_logs | notification_logs_pkey | btree | id | sim | sim |  |
@@ -714,6 +715,7 @@ Uso e tamanho em `stats.md`.
 | public.scheduled_exports | scheduled_exports_pkey | btree | id | sim | sim |  |
 | public.scheduled_notifications | idx_fk_scheduled_notifications_user_id_fkey | btree | user_id | não | sim |  |
 | public.scheduled_notifications | idx_scheduled_notif_status_time | btree | status, scheduled_for | não | sim |  |
+| public.scheduled_notifications | idx_scheduled_notifications_due | btree | scheduled_for | não | sim | `(status = 'scheduled'::text)` |
 | public.scheduled_notifications | scheduled_notifications_pkey | btree | id | sim | sim |  |
 | public.scheduled_reports | idx_scheduled_reports_next_run | btree | next_run_at | não | sim | `(is_active = true)` |
 | public.scheduled_reports | scheduled_reports_pkey | btree | id | sim | sim |  |

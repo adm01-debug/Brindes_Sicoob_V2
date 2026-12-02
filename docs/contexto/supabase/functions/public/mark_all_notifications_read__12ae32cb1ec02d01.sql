@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.mark_all_notifications_read()
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public'
 AS $function$
 BEGIN
   UPDATE notifications

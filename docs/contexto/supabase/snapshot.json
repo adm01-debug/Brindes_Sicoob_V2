@@ -50519,6 +50519,24 @@
           "jobname": "scheduled-reports-worker",
           "schedule": "*/10 * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_notification_queue();",
+          "database": "postgres",
+          "jobid": 42,
+          "jobname": "notification-queue-dispatch",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_sicoob_price_watchers();",
+          "database": "postgres",
+          "jobid": 43,
+          "jobname": "sicoob-price-watchers",
+          "schedule": "40 5 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -54941,6 +54959,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "42:notification-queue-dispatch"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Despacha Não Perturbe e resumo agendados para a Edge Function dispatch-notification-queue; lê URL e segredo do Vault a cada execução.",
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "397e93f1d61ddc76",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_notification_queue",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "scripts/qa/simular-webhook-internal-auth.py",
               "hits": 6
             },
@@ -55244,6 +55299,43 @@
         "name": "dispatch_sicoob_order_consolidation",
         "owner": "postgres",
         "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "43:sicoob-price-watchers"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-41: dispara comparison-price-watcher, favorites-watcher e collections-watcher; le URL e segredo do Vault a cada execucao. Retorna quantas chamadas foram enfileiradas no pg_net.",
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "3ab63923449044e1",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_sicoob_price_watchers",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56607,9 +56699,13 @@
             {
               "file": "src/hooks/bi/useIndustryTrends.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56621,8 +56717,8 @@
         ],
         "definition": null,
         "definition_sha": "62468dc6d89ffcf7",
-        "execute_api_roles": "anon, authenticated, service_role",
-        "execute_public": true,
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
         "language": "sql",
@@ -57472,18 +57568,25 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
         "definition": null,
-        "definition_sha": "079ff897e3a04ae1",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "8fcb3455e32210ca",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -59157,9 +59260,13 @@
             {
               "file": "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59192,18 +59299,24 @@
             {
               "file": "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
         "definition": null,
-        "definition_sha": "7e217a57d22c1414",
+        "definition_sha": "e7e911ddf1f5f56c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -59760,9 +59873,17 @@
             {
               "file": "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 25,
+          "code_total_files": 27,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -60382,18 +60503,25 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
         "definition": null,
-        "definition_sha": "6d374640c3d12e24",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "9ec95a3586f0ed08",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -60410,18 +60538,25 @@
       {
         "args": "p_notification_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
         "comment": null,
-        "config": null,
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
         "definition": null,
-        "definition_sha": "a7a279653cbda60b",
-        "execute_api_roles": "authenticated, service_role",
+        "definition_sha": "a39b44fafbd0c657",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -73787,6 +73922,20 @@
       },
       {
         "columns": [
+          "scheduled_for"
+        ],
+        "definition": "CREATE INDEX idx_notification_digests_due ON public.notification_digests USING btree (scheduled_for) WHERE (status = 'pending'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_notification_digests_due",
+        "predicate": "(status = 'pending'::text)",
+        "schema": "public",
+        "table": "notification_digests"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX notification_digests_pkey ON public.notification_digests USING btree (id)",
@@ -77768,6 +77917,20 @@
       },
       {
         "columns": [
+          "scheduled_for"
+        ],
+        "definition": "CREATE INDEX idx_scheduled_notifications_due ON public.scheduled_notifications USING btree (scheduled_for) WHERE (status = 'scheduled'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_scheduled_notifications_due",
+        "predicate": "(status = 'scheduled'::text)",
+        "schema": "public",
+        "table": "scheduled_notifications"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX scheduled_notifications_pkey ON public.scheduled_notifications USING btree (id)",
@@ -80730,30 +80893,6 @@
     ],
     "lints": [
       {
-        "code": "secdef_mutable_search_path",
-        "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path.",
-        "object": "public.get_unread_count()",
-        "severity": "ALTA"
-      },
-      {
-        "code": "secdef_mutable_search_path",
-        "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path.",
-        "object": "public.is_dnd_active(p_user_id uuid)",
-        "severity": "ALTA"
-      },
-      {
-        "code": "secdef_mutable_search_path",
-        "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path.",
-        "object": "public.mark_all_notifications_read()",
-        "severity": "ALTA"
-      },
-      {
-        "code": "secdef_mutable_search_path",
-        "detail": "SECURITY DEFINER sem `SET search_path`: vulnerável a sequestro de search_path.",
-        "object": "public.mark_notification_read(p_notification_id uuid)",
-        "severity": "ALTA"
-      },
-      {
         "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['actor_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.pa_budget_entries.pa_budget_entries_actor_id_fkey",
@@ -80876,12 +81015,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "storage.objects.Admins can upload QA evidences",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Admins can upload component media",
         "severity": "BAIXA"
       },
@@ -80889,12 +81022,6 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Admins can upload videos",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "storage.objects.Authenticated Upload Secondary",
         "severity": "BAIXA"
       },
       {
@@ -80937,6 +81064,30 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.Only admins can upload supplier logos",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.Owner manages personalization secondary",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.Supervisor reads qa evidences",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.Supervisor removes qa evidences",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.Supervisor uploads qa evidences",
         "severity": "BAIXA"
       },
       {
@@ -81051,12 +81202,6 @@
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.search_analytics",
-        "severity": "INFO"
-      },
-      {
-        "code": "rpc_anon_executable",
-        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
-        "object": "public.get_industry_top_products(_company_ids text[], _days integer, _limit integer)",
         "severity": "INFO"
       },
       {
@@ -82170,6 +82315,18 @@
         "version": "20261130140000"
       },
       {
+        "name": "dispatch_notification_queue",
+        "statements": 1,
+        "statements_sha": "5e24e1bc7852cb3f",
+        "version": "20261130210000"
+      },
+      {
+        "name": "seed_feature_flags",
+        "statements": 1,
+        "statements_sha": "6ee41f23fbdb5efe",
+        "version": "20261201091000"
+      },
+      {
         "name": "remover_credenciais_do_realtime",
         "statements": 1,
         "statements_sha": "448c541e834d1ddc",
@@ -82180,6 +82337,36 @@
         "statements": 1,
         "statements_sha": "8b947896d2772eae",
         "version": "20261201126000"
+      },
+      {
+        "name": "revogar_public_do_get_industry_top_products",
+        "statements": 1,
+        "statements_sha": "4f3e8ecdbccf0db9",
+        "version": "20261201210000"
+      },
+      {
+        "name": "agenda_watchers_de_preco",
+        "statements": 1,
+        "statements_sha": "90ee8a8504bdbcc4",
+        "version": "20261201220000"
+      },
+      {
+        "name": "pin_search_path_helpers_notificacao",
+        "statements": 1,
+        "statements_sha": "73317cbc3868b9e6",
+        "version": "20261201230000"
+      },
+      {
+        "name": "fecha_bucket_personalizacao_secundario",
+        "statements": 1,
+        "statements_sha": "4cbfe88c4e1f2935",
+        "version": "20261201234000"
+      },
+      {
+        "name": "fecha_bucket_qa_evidences",
+        "statements": 1,
+        "statements_sha": "7989409e29304b89",
+        "version": "20261202010000"
       }
     ],
     "policies": [
@@ -90060,18 +90247,6 @@
       },
       {
         "cmd": "INSERT",
-        "name": "Admins can upload QA evidences",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "storage",
-        "table": "objects",
-        "using": null,
-        "with_check": "((bucket_id = 'qa-evidences'::text) AND (EXISTS ( SELECT 1\n   FROM profiles\n  WHERE ((profiles.id = auth.uid()) AND (profiles.role = ANY (ARRAY['admin'::text, 'diretoria'::text]))))))"
-      },
-      {
-        "cmd": "INSERT",
         "name": "Admins can upload component media",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -90093,30 +90268,6 @@
         "table": "objects",
         "using": null,
         "with_check": "((bucket_id = 'product-videos'::text) AND is_supervisor_or_above(auth.uid()))"
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Anyone can view QA evidences",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "storage",
-        "table": "objects",
-        "using": "(bucket_id = 'qa-evidences'::text)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Authenticated Upload Secondary",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "storage",
-        "table": "objects",
-        "using": null,
-        "with_check": "((bucket_id = 'personalization-images-secondary'::text) AND (auth.role() = 'authenticated'::text))"
       },
       {
         "cmd": "SELECT",
@@ -90165,6 +90316,30 @@
         "table": "objects",
         "using": "((bucket_id = 'supplier-logos'::text) AND (name IS NOT NULL) AND (length(name) > 0))",
         "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Authenticated read personalization secondary",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "(bucket_id = 'personalization-images-secondary'::text)",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Authenticated upload personalization secondary",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "(bucket_id = 'personalization-images-secondary'::text)"
       },
       {
         "cmd": "DELETE",
@@ -90275,15 +90450,15 @@
         "with_check": "((bucket_id = 'supplier-logos'::text) AND is_supervisor_or_above(auth.uid()))"
       },
       {
-        "cmd": "SELECT",
-        "name": "Public Access Secondary",
+        "cmd": "DELETE",
+        "name": "Owner manages personalization secondary",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "storage",
         "table": "objects",
-        "using": "(bucket_id = 'personalization-images-secondary'::text)",
+        "using": "((bucket_id = 'personalization-images-secondary'::text) AND ((owner = auth.uid()) OR is_supervisor_or_above(auth.uid())))",
         "with_check": null
       },
       {
@@ -90321,6 +90496,42 @@
         "table": "objects",
         "using": "(bucket_id = 'quarantine'::text)",
         "with_check": "(bucket_id = 'quarantine'::text)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Supervisor reads qa evidences",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "DELETE",
+        "name": "Supervisor removes qa evidences",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "Supervisor uploads qa evidences",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'qa-evidences'::text) AND is_supervisor_or_above(auth.uid()))"
       },
       {
         "cmd": "SELECT",
@@ -91064,10 +91275,10 @@
       {
         "allowed_mime_types": null,
         "created_at": "2026-08-24T20:51:54.375089+00:00",
-        "file_size_limit": null,
+        "file_size_limit": 5242880,
         "id": "personalization-images-secondary",
         "name": "personalization-images-secondary",
-        "public": true
+        "public": false
       },
       {
         "allowed_mime_types": null,
@@ -91088,10 +91299,10 @@
       {
         "allowed_mime_types": null,
         "created_at": "2026-08-24T20:51:54.375089+00:00",
-        "file_size_limit": null,
+        "file_size_limit": 10485760,
         "id": "qa-evidences",
         "name": "qa-evidences",
-        "public": true
+        "public": false
       },
       {
         "allowed_mime_types": null,

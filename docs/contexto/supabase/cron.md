@@ -25,3 +25,5 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 38 | sicoob-refresh-order-sla | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.refresh_sicoob_order_sla_status();` |
 | 39 | connections-health-check | `7,22,37,52 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_connections_health_check();` |
 | 41 | scheduled-reports-worker | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_scheduled_reports();` |
+| 42 | notification-queue-dispatch | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_notification_queue();` |
+| 43 | sicoob-price-watchers | `40 5 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_price_watchers();` |

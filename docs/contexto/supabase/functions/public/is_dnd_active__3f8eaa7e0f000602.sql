@@ -2,6 +2,7 @@ CREATE OR REPLACE FUNCTION public.is_dnd_active(p_user_id uuid)
  RETURNS boolean
  LANGUAGE plpgsql
  SECURITY DEFINER
+ SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
   v_prefs RECORD;

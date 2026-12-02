@@ -41,6 +41,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_digests_user_status | btree | user_id, status | não | sim |  | `CREATE INDEX idx_digests_user_status ON public.notification_digests USING btree (user_id, status)` |
+| idx_notification_digests_due | btree | scheduled_for | não | sim | `(status = 'pending'::text)` | `CREATE INDEX idx_notification_digests_due ON public.notification_digests USING btree (scheduled_for) WHERE (status = 'pending'::text)` |
 | notification_digests_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX notification_digests_pkey ON public.notification_digests USING btree (id)` |
 
 

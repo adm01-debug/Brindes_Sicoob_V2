@@ -189,5 +189,12 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261129120000 | [push_real_para_notificacoes_de_negocio](migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql) | 1 |
 | 20261130120000 | [adm40_industry_trend_window](migrations/20261130120000_adm40_industry_trend_window.sql) | 1 |
 | 20261130140000 | [fe013_avatar_proprio](migrations/20261130140000_fe013_avatar_proprio.sql) | 1 |
+| 20261130210000 | [dispatch_notification_queue](migrations/20261130210000_dispatch_notification_queue.sql) | 1 |
+| 20261201091000 | [seed_feature_flags](migrations/20261201091000_seed_feature_flags.sql) | 1 |
 | 20261201125000 | [remover_credenciais_do_realtime](migrations/20261201125000_remover_credenciais_do_realtime.sql) | 1 |
 | 20261201126000 | [revogar_leitura_do_valor_do_segredo](migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql) | 1 |
+| 20261201210000 | [revogar_public_do_get_industry_top_products](migrations/20261201210000_revogar_public_do_get_industry_top_products.sql) | 1 |
+| 20261201220000 | [agenda_watchers_de_preco](migrations/20261201220000_agenda_watchers_de_preco.sql) | 1 |
+| 20261201230000 | [pin_search_path_helpers_notificacao](migrations/20261201230000_pin_search_path_helpers_notificacao.sql) | 1 |
+| 20261201234000 | [fecha_bucket_personalizacao_secundario](migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql) | 1 |
+| 20261202010000 | [fecha_bucket_qa_evidences](migrations/20261202010000_fecha_bucket_qa_evidences.sql) | 1 |
