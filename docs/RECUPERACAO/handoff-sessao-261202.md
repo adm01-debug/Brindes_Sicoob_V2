@@ -326,6 +326,41 @@ Não refiz nenhuma destas; estão aqui para ninguém medir de novo. Autoria: a s
   `tabela for` vindo de **comentário** (a mesma classe de erro de extração que me pegou em §7.3) e
   marcou policies de `storage` como faltantes por filtrar `pg_policies` só em `public` (630 de 686).
 
+### 7.7 O que de fato bloqueia merge — e os dois vermelhos que **não** bloqueiam (02/12, 15:40)
+
+Lista lida da proteção da `main` pela outra sessão (o meu token devolve `403 Resource not accessible
+by integration` em `branches/main/protection`, e não há ruleset). **Conferência minha:** os 10 nomes
+existem todos como check run na #604 — nenhum ausente, de 17 checks na PR.
+
+Os **10 contextos obrigatórios**: `Gitleaks — Secret Scan`, `npm audit — CVE Scan`,
+`Analyze (javascript-typescript)`, `Segurança, contratos e build`, `e2e`, `bundle-stats`,
+`lighthouse`, `Verba e aprovação transacionais`, `Entrada e demonstração responsivas`,
+`Validar origem confiável`. Mais: `strict=true`, `enforce_admins=true`,
+`required_linear_history=true`, `required_conversation_resolution=true`,
+`required_approving_review_count=0`, `dismiss_stale_reviews=true`.
+
+**`sicoob-gate` não está na lista. `Supabase Preview` não está na lista.** Isso corrige duas crenças
+que vinham guiando prioridade nesta sessão e nas anteriores:
+
+1. O vermelho fabricado do `sicoob-gate` em run cancelado (4 PRs minhas hoje: #600, #601, #604,
+   #606) **nunca bloqueou merge nenhum**. A evidência que me levou a isso antes da lista: a **#566
+   mergeou** com `sicoob-gate: conclusion=null` no head dela. É dano cosmético — sinal morto, não
+   bloqueio. Consertar o agregador continua valendo, mas é terceiro na fila, não primeiro.
+2. O `Supabase Preview` vermelho **também não bloqueia**. Arquivar migrations não "destrava" nada;
+   restaura um sinal de diagnóstico que hoje está permanentemente vermelho e por isso não informa.
+   Mesmo motivo, mesma prioridade baixa.
+
+**Armadilha de proteção de branch, para quem for consertar o gate:** job `skipped` **cria** check run
+com conclusão `skipped`, e `skipped` **satisfaz** contexto obrigatório. Então trocar o `if:` do gate
+para `!cancelled()` é seguro **só** porque `sicoob-gate` não é obrigatório hoje; se um dia entrar na
+lista, esse mesmo diff passa a marcar verde um run que não testou nada. O aviso vai junto do diff.
+
+**O que realmente trava, e onde gastar diagnóstico:** os 10 acima; `strict=true` (PR `behind` não
+mergeia nem verde); conversa de bot não resolvida; histórico não linear. Nada mais. E note que
+`Verba e aprovação transacionais` e `Entrada e demonstração responsivas` são obrigatórios
+**diretamente** — são justamente os dois que o `cancel-in-progress` deixa `cancelled`. Em SHA
+superado é inócuo; em re-run manual sobre o SHA atual, é o que travaria de verdade.
+
 ### 7.5 Armadilhas novas
 
 1. **O gateway MCP de SQL devolve `{"statements": 0, "results": []}` quando a query retorna zero
