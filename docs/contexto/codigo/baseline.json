@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f01c09ade1f973300fad838c400631d11b7a44f",
+  "commit": "6d277d2b5c0be8aba08fb7ee6235b3aba71929a9",
   "branch": "main",
-  "data_commit": "2026-12-02T02:38:25Z",
+  "data_commit": "2026-12-02T02:53:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d277d2",
+    "data": "2026-12-02",
+    "assunto": "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)"
+   },
    {
     "sha": "5f01c09",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "8f8b622",
     "data": "2026-12-01",
     "assunto": "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)"
-   },
-   {
-    "sha": "b943bb2",
-    "data": "2026-12-01",
-    "assunto": "fix(manage-users): supervisor não cria nem assume conta dev (#565)"
    }
   ],
-  "arquivos_mudados_7d": 617,
+  "arquivos_mudados_7d": 621,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -206,11 +206,11 @@
     "mudancas": 17
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 12
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
     "mudancas": 8
    },
@@ -276,10 +280,6 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
    },
    {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5444,
-  "arquivos_codigo": 3291,
-  "linhas_codigo": 521694,
+  "arquivos_total": 5447,
+  "arquivos_codigo": 3294,
+  "linhas_codigo": 522053,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1022,
+  "testes": 1023,
   "workflows": 18,
-  "scripts": 123,
+  "scripts": 124,
   "docs_md": 982
  },
  "por_pasta": {
@@ -583,8 +583,8 @@
    "linhas": 68
   },
   "scripts/ci": {
-   "arquivos": 3,
-   "linhas": 307
+   "arquivos": 5,
+   "linhas": 545
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -979,8 +979,8 @@
    "linhas": 3720
   },
   "tests/scripts": {
-   "arquivos": 37,
-   "linhas": 3570
+   "arquivos": 38,
+   "linhas": 3691
   },
   "tests/search": {
    "arquivos": 1,
@@ -1167,7 +1167,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 488,
+  "console_log": 494,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 17,

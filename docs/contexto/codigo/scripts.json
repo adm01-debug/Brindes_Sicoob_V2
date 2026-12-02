@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 123,
+ "total": 124,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -378,6 +378,18 @@
    ],
    "npm_scripts": [
     "check:agents-md"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-edge-allowlist-coverage.mjs",
+   "descricao": "Função invocada pelo produto e fora da allowlist de publicação é correção que nunca chega ao ar.",
+   "linhas": 218,
+   "env": [],
+   "npm_scripts": [
+    "check:edge-allowlist",
+    "check:edge-allowlist:listar"
    ],
    "workflows": [],
    "orfao": false

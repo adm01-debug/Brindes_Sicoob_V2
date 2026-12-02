@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f01c09ade` · branch `main` · 2026-12-02 02:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d277d2b5c` · branch `main` · 2026-12-02 02:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5765,7 +5765,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7849 testes em 824 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7866 testes em 825 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5879,6 +5879,7 @@ _nenhum item encontrado_
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
+| `tests/scripts/check-edge-allowlist-coverage.test.ts` | 17 | detectarInvocadas — só invocação, nunca menção · reconhece as quatro formas reais de chamar uma edge · NÃO conta menção em comentário, tipo ou string de telemetria · reconhece a URL montada por getSupabaseFunctionUrl … |
 | `tests/utils/price-freshness-coverage.test.ts` | 17 | getPriceFreshness — bordas de threshold · dia exatamente no meio do threshold ainda é  · um dia após o meio do threshold vira  · dia exatamente no threshold ainda é  … |
 | `tests/components/DevRoute.test.tsx` | 16 | DevRoute — loading e anônimo · mostra spinner enquanto isLoading=true · redireciona anon para /login (sem expor a página técnica) · DevRoute — DEV passa por telemetria, conexões e MCP … |
 | `tests/components/admin/SecretField.test.tsx` | 16 | SecretField — banner de sufixo inválido (<4 chars) · constante MIN_SUFFIX_LENGTH é 4 (premissa do banner) · não exibe banner quando o input está vazio · exibe banner para %i char(s) com a contagem correta (%s) … |
@@ -6068,8 +6069,7 @@ _nenhum item encontrado_
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
-| `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
-| … +524 linhas — lista completa em `context.json` | | |
+| … +525 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

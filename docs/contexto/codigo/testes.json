@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1022,
+ "total": 1023,
  "por_tipo": {
   "contrato": 13,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 781
+  "unit": 782
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 761
+   "arquivos": 762
   },
   {
    "padrao": "e2e/",
@@ -7835,6 +7835,16 @@
    "casos": 25
   },
   {
+   "arquivo": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+   "tipo": "unit",
+   "linhas": 121,
+   "testa": [
+    "scripts/ci/check-edge-allowlist-coverage.mjs",
+    "scripts/ci/verify-supabase-functions-published.mjs"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "tests/scripts/check-migration-immutability.test.ts",
    "tipo": "unit",
    "linhas": 116,
@@ -8947,7 +8957,8 @@
   "scripts/check-critical-test-skip-budget.mjs": 1,
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
-  "scripts/ci/verify-supabase-functions-published.mjs": 5,
+  "scripts/ci/check-edge-allowlist-coverage.mjs": 1,
+  "scripts/ci/verify-supabase-functions-published.mjs": 6,
   "scripts/db/apply-sicoob-migrations.mjs": 8,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,

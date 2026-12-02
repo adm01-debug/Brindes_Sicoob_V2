@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5f01c09ade1f973300fad838c400631d11b7a44f",
+  "sha": "6d277d2b5c0be8aba08fb7ee6235b3aba71929a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 02:48 UTC",
-  "files_total": 5447,
-  "code_files": 3992,
-  "code_lines": 589877
+  "generated_at": "2026-12-02 02:59 UTC",
+  "files_total": 5451,
+  "code_files": 3994,
+  "code_lines": 590216
  },
  "version": "1.3.2",
- "facts_hash": "0822c50ed175ff75",
+ "facts_hash": "9780efe7fecdb5f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -166,6 +166,8 @@
    "check:security-definer-acl": "node scripts/check-security-definer-acl.mjs",
    "check:critical-test-skips": "node scripts/check-critical-test-skip-budget.mjs",
    "check:npm-audit": "node scripts/check-npm-audit.mjs",
+   "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
+   "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
    "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
    "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
    "check:agents-md": "node scripts/ci/check-agents-md-integrity.mjs",
@@ -364,10 +366,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1549,
+   ".ts": 1550,
    ".tsx": 1505,
    ".sql": 721,
-   ".mjs": 151,
+   ".mjs": 152,
    ".py": 73,
    ".cjs": 7,
    ".js": 6
@@ -66672,8 +66674,8 @@
   },
   {
    "module": "scripts",
-   "files": 177,
-   "lines": 42553,
+   "files": 178,
+   "lines": 42771,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66710,6 +66712,7 @@
     "gerar.unit.mjs: AppRoutes, useContacts, R",
     "colors-map.mjs: FAMILIES, hasHardcodedColor, mapClass, convertColors",
     "steps.mjs: STEPS",
+    "check-edge-allowlist-coverage.mjs: CAMINHO_BASELINE, listarFuncoes, detectarInvocadas, medirFuro, lerBaseline, comparar",
     "verify-supabase-functions-published.mjs: requiredFunctions, verifyPublishedFunctions",
     "apply-sicoob-migrations.mjs: hasTransactionControl, loadAuthorizedTargets, approvalWorkerMonitorBody, validateLedger, buildManagementApiBatch, sanitizeContractChain",
     "audit-core-rls.mjs: isUnrestrictedPermissivePolicy",
@@ -66733,8 +66736,7 @@
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "postgres_ready.py: _flag, docker_is_mandatory, _docker_unavailable, _require_docker, _exit_on_sigterm, _images_from_env",
     "simular-acl-efetiva.py: command, sql, count",
-    "simular-agendamento-outbox.py: command, sql, scalar",
-    "simular-aprovacao-desconto-atomica.py: run, sql, main"
+    "simular-agendamento-outbox.py: command, sql, scalar"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -66856,6 +66858,7 @@
     "scripts/autofix/run.mjs",
     "scripts/autofix/steps.mjs",
     "scripts/ci/check-agents-md-integrity.mjs",
+    "scripts/ci/check-edge-allowlist-coverage.mjs",
     "scripts/ci/verify-supabase-functions-published.mjs",
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/audit-core-rls.mjs",
@@ -66865,8 +66868,7 @@
     "scripts/db/classify-migration-backlog.mjs",
     "scripts/db/compare-types-api.mjs",
     "scripts/db/import-api-inventory.mjs",
-    "scripts/db/supabase-sql-client.mjs",
-    "scripts/inventario/banco.sql"
+    "scripts/db/supabase-sql-client.mjs"
    ]
   },
   {
@@ -68692,8 +68694,8 @@
   },
   {
    "module": "tests",
-   "files": 785,
-   "lines": 103053,
+   "files": 786,
+   "lines": 103174,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -74336,7 +74338,8 @@
    ],
    "quote-approval": [
     "src/hooks/useQuoteApprovalToken.ts",
-    "src/pages/QuoteApprovalPage.tsx"
+    "src/pages/QuoteApprovalPage.tsx",
+    "tests/scripts/check-edge-allowlist-coverage.test.ts"
    ],
    "rls-audit": [
     "scripts/test-rls.mjs"
@@ -143613,6 +143616,74 @@
     "name": "nenhum spec P0 de E2E está acima do orçamento"
    },
    {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "detectarInvocadas — só invocação, nunca menção"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "reconhece as quatro formas reais de chamar uma edge"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "NÃO conta menção em comentário, tipo ou string de telemetria"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "reconhece a URL montada por getSupabaseFunctionUrl"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "não casa nome parcial de outra função"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "escapa metacaractere em vez de interpretá-lo"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "comparar — catraca, não relatório"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "aprova quando o furo é exatamente o conhecido"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "reprova dívida nova"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "aponta o que saiu do furo, para o baseline apertar e não afrouxar"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "baseline ausente não vira aprovação por omissão"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "estado medido do repositório"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "o baseline versionado bate com o furo de hoje"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "não classifica auxiliar de QA como dívida de publicação"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "o furo e a allowlist são conjuntos disjuntos"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "toda função do baseline existe como pasta no repositório"
+   },
+   {
+    "file": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+    "name": "o baseline registra por que a dívida importa"
+   },
+   {
     "file": "tests/scripts/check-migration-immutability.test.ts",
     "name": "check-migration-immutability"
    },
@@ -190549,6 +190620,32 @@
     "* continua existindo com >=50% do tamanho que tem na base (o limiar do conjunto sozinho nao pega o",
     "* de bytes sem isso), o conjunto AGENTS.md + CLAUDE.md + docs/agentes/*.md nao encolheu >30% em",
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
+   ]
+  },
+  "scripts/ci/check-edge-allowlist-coverage.mjs": {
+   "path": "scripts/ci/check-edge-allowlist-coverage.mjs",
+   "lines": 218,
+   "exports": [
+    "const CAMINHO_BASELINE",
+    "function listarFuncoes",
+    "function detectarInvocadas",
+    "function medirFuro",
+    "function lerBaseline",
+    "function comparar"
+   ],
+   "params": [
+    {
+     "name": "CAMINHO_BASELINE",
+     "value": "'.edge-allowlist-baseline.json'"
+    }
+   ],
+   "rule_comments": [
+    "// `deploy-sicoob-functions.yml` publica SOMENTE o que está em",
+    "* Limite conhecido do detector: ele casa só nome literal. Invocação por"
+   ],
+   "doc": "Função invocada pelo produto e fora da allowlist de publicação é correção que nunca chega ao ar. `deploy-sicoob-functions.yml` publica SOMENTE o que está em `requiredFunctions` (scripts/ci/verify-supabase-functions-published.mjs). Uma função que o front ou o E2E invoca e que não está nessa lista con …",
+   "side_effects": [
+    "invoke("
    ]
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
@@ -265713,6 +265810,39 @@
     "nenhum spec P0 de E2E está acima do orçamento"
    ]
   },
+  "tests/scripts/check-edge-allowlist-coverage.test.ts": {
+   "path": "tests/scripts/check-edge-allowlist-coverage.test.ts",
+   "lines": 121,
+   "is_test": true,
+   "invokes": [
+    "quote-approval"
+   ],
+   "rule_comments": [
+    "oposto ao que esta catraca vigia, então ela não pode entrar no furo."
+   ],
+   "tests": [
+    "detectarInvocadas — só invocação, nunca menção",
+    "reconhece as quatro formas reais de chamar uma edge",
+    "NÃO conta menção em comentário, tipo ou string de telemetria",
+    "reconhece a URL montada por getSupabaseFunctionUrl",
+    "não casa nome parcial de outra função",
+    "escapa metacaractere em vez de interpretá-lo",
+    "comparar — catraca, não relatório",
+    "aprova quando o furo é exatamente o conhecido",
+    "reprova dívida nova",
+    "aponta o que saiu do furo, para o baseline apertar e não afrouxar",
+    "baseline ausente não vira aprovação por omissão",
+    "estado medido do repositório",
+    "o baseline versionado bate com o furo de hoje",
+    "não classifica auxiliar de QA como dívida de publicação",
+    "o furo e a allowlist são conjuntos disjuntos",
+    "toda função do baseline existe como pasta no repositório",
+    "o baseline registra por que a dívida importa"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "tests/scripts/check-migration-immutability.test.ts": {
    "path": "tests/scripts/check-migration-immutability.test.ts",
    "lines": 116,
@@ -268188,10 +268318,25 @@
   }
  },
  "git": {
-  "sha": "5f01c09ade1f973300fad838c400631d11b7a44f",
+  "sha": "6d277d2b5c0be8aba08fb7ee6235b3aba71929a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6d277d2",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)",
+    "files": [
+     ".edge-allowlist-baseline.json",
+     "AGENTS.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/ci/check-edge-allowlist-coverage.d.mts",
+     "scripts/ci/check-edge-allowlist-coverage.mjs",
+     "tests/scripts/check-edge-allowlist-coverage.test.ts"
+    ]
+   },
    {
     "sha": "5f01c09",
     "date": "2026-12-01",
@@ -268711,15 +268856,6 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "ea77909",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)",
-    "files": [
-     "scripts/db/.inventory-cache.json"
-    ]
    }
   ],
   "hot_files": [
@@ -268729,7 +268865,7 @@
    ],
    [
     "package.json",
-    4
+    5
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
@@ -268760,6 +268896,14 @@
     3
    ],
    [
+    "AGENTS.md",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     "src/contexts/SellerCartContext.tsx",
     2
    ],
@@ -268768,7 +268912,19 @@
     2
    ],
    [
-    "AGENTS.md",
+    ".edge-allowlist-baseline.json",
+    1
+   ],
+   [
+    "scripts/ci/check-edge-allowlist-coverage.d.mts",
+    1
+   ],
+   [
+    "scripts/ci/check-edge-allowlist-coverage.mjs",
+    1
+   ],
+   [
+    "tests/scripts/check-edge-allowlist-coverage.test.ts",
     1
    ],
    [
@@ -268781,26 +268937,6 @@
    ],
    [
     "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
-    1
-   ],
-   [
-    "docs/pendencias/PLA-T039-publicar-o-lote-de-or-amentos-corrigido-frontend.md",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
-    1
-   ],
-   [
-    "scripts/release/README.md",
-    1
-   ],
-   [
-    "scripts/release/build-version.d.mts",
-    1
-   ],
-   [
-    "scripts/release/build-version.mjs",
     1
    ]
   ]
