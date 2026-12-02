@@ -50537,6 +50537,24 @@
           "jobname": "sicoob-price-watchers",
           "schedule": "40 5 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_sicoob_quote_followup();",
+          "database": "postgres",
+          "jobid": 44,
+          "jobname": "sicoob-quote-followup",
+          "schedule": "20 6 * * *",
+          "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.dispatch_sicoob_ownership_audit();",
+          "database": "postgres",
+          "jobid": 45,
+          "jobname": "sicoob-ownership-audit",
+          "schedule": "50 6 * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -51685,9 +51703,13 @@
             {
               "file": "supabase/functions/ownership-audit/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53673,9 +53695,13 @@
             {
               "file": "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [
             "8:cleanup-old-notifications"
           ],
@@ -55309,6 +55335,43 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "45:sicoob-ownership-audit"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-41: dispara ownership-audit, que roda audit_ownership_orphans() e grava o resultado em ownership_audit_reports. Le URL e segredo do Vault a cada execucao.",
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "67bcb8d37355b9a4",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_sicoob_ownership_audit",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
               "hits": 3
             }
@@ -55336,6 +55399,43 @@
         "name": "dispatch_sicoob_price_watchers",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "44:sicoob-quote-followup"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "EDG-41: dispara quote-followup-reminders, que grava em follow_up_reminders os orcamentos enviados ha 2+ dias e ainda nao vistos pelo cliente. Le URL e segredo do Vault a cada execucao.",
+        "config": [
+          "search_path=pg_catalog, public, vault, net"
+        ],
+        "definition": null,
+        "definition_sha": "f79f3b1983472f58",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "dispatch_sicoob_quote_followup",
+        "owner": "postgres",
+        "returns": "bigint",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55587,9 +55687,13 @@
             {
               "file": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_workspace_notification_push"
@@ -82367,6 +82471,12 @@
         "statements": 1,
         "statements_sha": "7989409e29304b89",
         "version": "20261202010000"
+      },
+      {
+        "name": "agenda_followup_e_auditoria_de_dono",
+        "statements": 1,
+        "statements_sha": "e74329f2f4a23fd3",
+        "version": "20261202013000"
       }
     ],
     "policies": [

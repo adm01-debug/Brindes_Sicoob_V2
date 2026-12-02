@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-02 01:30 UTC
+
+- **cron jobs** adicionado (2): `44:sicoob-quote-followup`, `45:sicoob-ownership-audit`
+- **functions** adicionado (2): `public.dispatch_sicoob_ownership_audit()`, `public.dispatch_sicoob_quote_followup()`
+- **functions** alterado (3): `public.audit_ownership_orphans(_triggered_by text)`, `public.cleanup_old_notifications()`, `public.enqueue_notification_push(_user_id uuid, _title text, _message text, _type text, _category text, _action_url text, _metadata jsonb)`
+- **migrations** adicionado (1): `20261202013000_agenda_followup_e_auditoria_de_dono`
+
 ## 2026-12-02 00:48 UTC
 
 - **cron jobs** adicionado (2): `42:notification-queue-dispatch`, `43:sicoob-price-watchers`

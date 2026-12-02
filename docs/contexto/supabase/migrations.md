@@ -198,3 +198,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261201230000 | [pin_search_path_helpers_notificacao](migrations/20261201230000_pin_search_path_helpers_notificacao.sql) | 1 |
 | 20261201234000 | [fecha_bucket_personalizacao_secundario](migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql) | 1 |
 | 20261202010000 | [fecha_bucket_qa_evidences](migrations/20261202010000_fecha_bucket_qa_evidences.sql) | 1 |
+| 20261202013000 | [agenda_followup_e_auditoria_de_dono](migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql) | 1 |
