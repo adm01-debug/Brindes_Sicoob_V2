@@ -40,6 +40,23 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  // As 10 edges de IA que a PR #580 endureceu contra injecao de prompt e que NAO
+  // tinham caminho de publicacao: o fix chegou a 6 de 16 e estas seguiam no ar
+  // (todas 200 no ping de 02/12/2026) com o codigo vulneravel. Sem entrar aqui,
+  // correcao nelas fica no repositorio para sempre.
+  // Todas JA estao publicadas, logo o deploy as ATUALIZA em vez de criar e nao
+  // bate no teto do plano (402 entitlement_required, que derrubou o deploy de
+  // 01/12).
+  'ai-recommendations',
+  'analyze-logo-colors',
+  'generate-ad-image',
+  'generate-ad-prompt',
+  'generate-mockup',
+  'generate-product-seo',
+  'magic-up-score',
+  'market-intelligence-insights',
+  'semantic-search',
+  'voice-agent',
   // Trabalhador de pg_cron criado pela migration 20261130210000: despacha o que
   // o Não Perturbe e o resumo diário deixavam parado. Fora da allowlist, o job
   // chamaria uma função nunca publicada.

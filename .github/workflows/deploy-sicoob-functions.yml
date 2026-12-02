@@ -68,6 +68,16 @@ jobs:
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
+            ai-recommendations \
+            analyze-logo-colors \
+            generate-ad-image \
+            generate-ad-prompt \
+            generate-mockup \
+            generate-product-seo \
+            magic-up-score \
+            market-intelligence-insights \
+            semantic-search \
+            voice-agent \
             dispatch-notification-queue \
             comparison-price-watcher \
             favorites-watcher \
