@@ -1,0 +1,184 @@
+# Passagem de bastão — sessão de 01–02/12/2026
+
+Índice e regra do ledger em [`README.md`](README.md).
+
+O dono colou o mesmo pedido em duas sessões por engano, então **duas sessões trabalharam este
+repositório ao mesmo tempo**. Este arquivo é o que a minha sessão mediu, decidiu e entregou, para
+a outra continuar **sem refazer medição e sem reverter decisão sem ler o motivo**.
+
+Tudo aqui é medido contra `origin/main` e contra o projeto oficial `cfmzkthhgliqelozlmwu`, com a
+data ao lado. Onde não houve medição, está escrito que não houve.
+
+## 1. O que entrou na `main` e está confirmado em produção
+
+| PR | o que fecha | confirmação em produção |
+|---|---|---|
+| #568 | `minimatch`/`ws` saem das vulnerabilidades high | `check:npm-audit` → `SECURITY GATE PASSED` |
+| #573 | `ChatInputBar` limpava `setTimeout` depois de desmontar | CI verde; corrige `ReferenceError: document is not defined` |
+| #539 | trio legado de `catalog-client` restaurado para os 6 consumidores | `deno check` em `_shared` |
+| #546 | ADM-27: fila de notificação despachada | migration aplicada (run 46771335182), `cron.job notification-queue-dispatch */5` ativo, ping da função **404 → 200** |
+| #548 | ADM-19: flags com efeito real | `SYSTEM_FEATURES` com 2 chaves, as duas com leitor (`CartHeaderButton`/`MainLayout`/`SellerCartContext` e `SidebarReorganized.tsx:642`) |
+| #577 | `search_path` e ACL das 4 SECURITY DEFINER de notificação | aplicada (run 46779826630); **SECURITY DEFINER sem `search_path`: 4 → 0**; `is_dnd_active()` segue executável por `authenticated` |
+| #578 | zera os 108 erros de ESLint que deixaram a `main` vermelha | gate `Segurança, contratos e build` **`completed/success`** em `32be0a129`; o job imprime `ESLint gate — 0 erro(s) globais` |
+| #582 | fecha os 2 buckets públicos indevidos | aplicadas (run 46781416865); **buckets públicos 3 → 1** (sobra `avatars`, intencional); `qa-evidences` com 0 policies de papel `public` |
+
+Fechadas sem merge por mim, com evidência byte a byte no corpo de cada uma: **#547, #556, #558**
+(redundantes). **Não reabrir** sem ler o comentário de fechamento.
+
+## 2. O que está aberto ou empurrado e **ainda precisa de dono**
+
+### PRs abertas minhas
+- **[#581]** `claude/fix-e2e-identidade-user-261202-0120` — o `storageState` global do E2E nascia
+  com `E2E_USER_EMAIL` enquanto `loginAs('user')` entrava com `E2E_VIEWER_EMAIL`: contas
+  diferentes. Recupera `getUserCredentials` da **PR #148, fechada sem merge**, que resolve o par
+  inteiro. Validado: 2 testes passam, `tscheck` 0, `eslint` 0. Os secrets `E2E_VIEWER_*` existem
+  hoje no repositório, então a divergência é real, não hipotética.
+- **[#584]** `claude/fix-webhook-assinatura-edg16-261202-0045` — **EDG-16**. `webhook-dispatcher`
+  lia o segredo só de `Deno.env.get` e assinava `if (secret)`; como `/admin/conexoes` grava só o
+  **nome** da referência e o valor vive em `integration_credentials`, a entrega saía **sem**
+  `X-Signature-256`. Agora `resolveCredential` (banco → ambiente) e **fail-closed**: quem declara
+  `secret_ref` exige segredo. `webhook-inbound` já era fail-closed mas lia só do ambiente, logo
+  rejeitava tudo em silêncio. Decisão virou função pura `decidirAssinatura` com 5 testes Deno e
+  **sensibilidade provada** (restaurando o comportamento antigo a suíte falha).
+  Medido antes: `outbound_webhooks` 0, `webhook_deliveries` 0, `inbound_webhook_endpoints` 0 —
+  nenhuma integração viva quebra. **Depois do merge precisa de `deploy-sicoob-functions.yml`
+  (PUBLICAR)**; as duas funções já estão na allowlist e publicadas, então é atualização e não
+  consome vaga do teto.
+
+### Branches empurradas **sem PR** (fila estava no limite de 5) — não perder
+- **`claude/docs-pendencias-estado-medido-261201-2200`** — esta documentação. Corrige o estado
+  final de SIC-021, FE-001, SIC-026, PLA-T087, FE-005, DOC-02, DB-43, DOC-24, DB-01, PLC-24,
+  QA-16, QA-62 e acrescenta a rechecagem datada no topo do `PENDENCIAS.md`.
+- **`claude/ci-deno-testes-edge-261202-0030`** (commit `44992a500`) — o CI roda **5 dos 48**
+  arquivos de teste Deno. Rodei todos: **41 passam**; 7 são de integração e pedem `FN_URL`.
+  A branch troca as 5 linhas fixas por um laço com as 7 exclusões nomeadas e piso `total >= 41`
+  para não degradar em silêncio. Flags: `--allow-env --allow-read
+  --allow-net=0.0.0.0,127.0.0.1,localhost` (provei que nenhum dos 41 precisa de internet).
+  Validação local: `arquivos=41`, `TODOS OK`. **É mudança de workflow: precisa do dono.**
+- **`claude/chore-remove-quicktestlogin-etapa031-261201-2215`** (commit `46f2775c1`) — remove
+  `src/components/auth/QuickTestLogin.tsx` (continha `VITE_SICOOB_TEST_USER_PASSWORD ||
+  "password123"` e `pa@teste.com`), `src/services/encryption.ts` (fallback
+  `'sicoob-fallback-secret-2026'`), as 5 linhas `VITE_SICOOB_TEST_*` de `src/vite-env.d.ts` e a
+  entrada morta de `scripts/enterprise-dossier-builder.mjs`. Seguro: **0 importadores** (grep em
+  `src/`, `tests/`, `e2e/`) e **nenhuma das 4 contas existe** em `auth.users` (14 usuários, zero
+  casando).
+- **`claude/test-sic021-verba-autoridade-261201-2140`** (commit `1b15d390d`) — 5 casos de cenário
+  provados sensíveis, mas **redundantes**: `scripts/qa/simular-autoridade-verbas-sicoob.py` já
+  cobre o mesmo no CI obrigatório. **Não abri PR de propósito.** Mantida só como registro.
+
+### PRs de outras sessões que eu estava conduzindo
+**#521** (ADM-39, curadoria de recomendações), **#557** (CodeQL 4.39.5), **#566** (aviso de
+credencial alterada). Verdes, só esperando a vez na fila.
+
+## 3. Medições que custam caro e **não precisam ser refeitas**
+
+### Trabalho fora da `main` — varredura byte a byte (02/12)
+Método: repositório des-encurtado (`git fetch --unshallow`, necessário porque a re-raiz de 11/11
+deixa `merge-base` vazio em 498 branches) e, para cada ref, `merge-base` → arquivos que ela mudou
+→ `git diff --quiet origin/main <ref> -- <esses arquivos>`. Diff vazio = conteúdo igual, byte a
+byte.
+
+- **603 branches remotas** e **577 PRs** (459 mergeadas, 110 fechadas sem merge, 8 abertas).
+- 111 branches **contidas na `main`**, 20 sem mudança.
+- Das 110 fechadas sem merge: **só 26** adicionaram arquivo que a `main` não tem — 143 arquivos,
+  dos quais 39 em `src/`/`supabase/` e ~65 de teste.
+- Os 65 arquivos de teste restantes foram **materializados sobre a `main` de hoje e executados um
+  por um**: **63 falham** por export ou módulo que a `main` não tem (foram escritos contra a
+  implementação da PR fechada, que a `main` resolveu por outro desenho).
+- **Única perda real: a PR #148** → virou a #581.
+
+### As "11 capacidades perdidas" de `capacidades.md` estão vencidas
+Oito foram entregues depois de 19/11. Detalhe com evidência no bloco de reauditoria do
+[`README.md`](README.md). Destaques: `src/` tem **0** chamadas de `confirm()` nativo (eram 20 em
+19 arquivos) e `askConfirm` em 24; Kit Builder 13/13 fechadas; `createBrowserRouter` **já
+migrado** (`src/App.tsx:9,101,193`), o que derruba o bloqueio de arquitetura citado em
+`anexo-testes-orfaos.md`.
+
+### Postura de segurança do banco (02/12)
+| controle | estado |
+|---|---|
+| tabelas em `public` | 243 |
+| sem RLS | **0** |
+| com RLS e sem policy | **0** |
+| SECURITY DEFINER sem `search_path` | **0** (eram 4) |
+| views sem `security_invoker` | **0** |
+| extensões em `public` | **0** |
+| buckets públicos | **1**, intencional (eram 3) |
+| DDL mergeado e **não** aplicado | **0** — as 80 entradas da allowlist estão todas no ledger (191 linhas); `comm -23` vazio |
+| jobs de `cron` ativos com último `status = succeeded` | **22 de 22** |
+
+### Edge functions — necessidade real por chamador
+110 pastas no repo; **58 com chamador** (50 do front via `functions.invoke`, 9 de `cron`/`pg_net`,
+4 de outra edge); **52 sem nenhum chamador**; 6 stubs que só devolvem 410; 33 na allowlist de
+publicação; 32 exigidas pelo verificador.
+
+### Bloqueio de E2E, com exatidão
+**0 variáveis** de Actions no repositório (então `E2E_SUPABASE_PROJECT_ID` e
+`E2E_ALLOWED_PROJECT_ID` não existem em lugar nenhum). Dos 20 secrets, todas as credenciais de
+usuário existem; **faltam** `E2E_SUPABASE_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY` e
+`E2E_SUPABASE_SERVICE_ROLE_KEY`. Ambientes: `construction` tem só `SUPABASE_ACCESS_TOKEN`;
+`e2e-qa` e `e2e-staging` estão **vazios**.
+
+## 4. Decisões tomadas — leia o motivo antes de reverter
+
+- **PLA-T087: não escrever migration de backfill de verba.** Produção mostra
+  `verba_reservada`/`verba_comprometida` em 0,00 com R$ 41.250 em voo, mas (a) a base é de
+  construção — os 3 PAs e os 14 pedidos têm UUID `00000000-…`; (b) o ciclo inteiro é assegurado
+  por `scripts/qa/simular-verba-lifecycle.py` no job obrigatório "Verba e aprovação
+  transacionais", que afirma `waiting_approval → reservado 100,00`, `confirmed → comprometido
+  100,00`, `completed → consumido 250,00`, idempotência, livro imutável e recusa por saldo
+  insuficiente; (c) `UPDATE` direto de status é recusado por `validate_order_status_transition` e
+  `guard_sicoob_approval_status_transition` — só as RPCs movem a posição, e são elas que lançam.
+  O zero vem da reconciliação única de 23/11, que lançou a posição em voo como `consumido`.
+  Backfill seria gravar número de fixture numa migration **imutável**. Detalhe na ficha
+  `docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md`.
+- **DB-19 não tem lacuna de código.** `src/pages/sicoob/orders/OrderDetailPage.tsx:99-100`
+  interrompe a aprovação com toast quando `isOverBudget`, e os dois botões chamam a mesma ação; o
+  gatilho só valida verba quando o pedido sai de `liberado`, então editar item de pedido `pending`
+  não encosta na verba.
+- **SIC-026 está localizado, não resolvido.** Nenhuma das 7 funções que leem `limite_alcada` toca
+  em `quotes`, e nenhum dos 18 gatilhos da tabela valida alçada. O fix pertence a
+  `save_quote_atomic_idempotent_attested` (é SECURITY DEFINER, o
+  `aaa_guard_quote_governance_write` retorna cedo para o dono da tabela) — **não** a um gatilho
+  novo.
+- **EDG-32 é da outra sessão, e a minha branch foi apagada de propósito.** Eu ia acrescentar 3
+  funções à lista `INERTES`, mas `migrate-helper` e `generate-mockup-nanobanana` já respondem 404:
+  só `verify-email` qualifica. A versão da outra sessão é melhor (PR #585).
+- **Teto de edge functions: não dá para resolver por API.** `GET /v1/organizations` devolve só a
+  org `vercel_icfg_…` (12 projetos), sem `cfmzkthhgliqelozlmwu`; o projeto e a org
+  `nvitzmpgluwjntwgcwcg` dão **403**. E a rota de cobrança **não existe**: numa org com acesso,
+  `/v1/organizations/<org>/billing/subscription` → **404 "Cannot GET"**. É painel, e está com o
+  dono. Não gaste tentativa com PAT novo.
+
+## 5. Armadilhas operacionais medidas nesta sessão
+
+1. **`strict: true` + `concurrency: cancel-in-progress` fazem duas sessões cancelarem o CI uma da
+   outra.** Cada `update-branch` cancela o run anterior, e um job `cancelled` faz o `sicoob-gate`
+   reprovar. Acordo com a outra sessão: **cada lado mantém só uma PR atualizada por vez**.
+2. **`scripts/check-migration-immutability.mjs` compara contra a `origin/main` de agora.** Qualquer
+   PR que ainda não integrou um merge que adicionou migration é acusada de ter **removido** aquela
+   migration. Falha por base velha é falso positivo: atualize a branch em vez de investigar.
+3. **Colisão de versão de migration é silenciosa.** A outra sessão tinha
+   `20261201230000_agenda_followup_e_auditoria_de_dono.sql` com o **mesmo prefixo** da minha
+   `20261201230000_pin_search_path_helpers_notificacao.sql`, que mergeou primeiro. O aplicador pula
+   versão já no ledger, então a dela **nunca seria aplicada, sem erro**. Ela renomeou para
+   `20261202013000` e acrescentou asserção de versão única. Varredura das 649 migrations: era a
+   única.
+4. **O gate de lint não pega regressão global numa PR.** Na PR a referência é `origin/<base>` e só
+   os arquivos alterados; no push da `main` o checkout é raso, `HEAD^` não existe e cai no snapshot
+   `.eslint-baseline.json` (`totalErrors: 0`), comparando tudo. Foi assim que a #551 passou verde
+   como PR e deixou a `main` vermelha por 108 erros.
+5. **Migration mergeada não se aplica sozinha.** A #572 de outra sessão mergeou com a migration na
+   allowlist e **nunca foi aplicada** — nenhum job de watcher no `cron`. Eu disparei e fechei.
+   Acordo: **cada sessão aplica a migration da própria PR assim que ela mergear, e avisa o número
+   do run.**
+
+## 6. O que depende do dono
+
+1. **Subir o teto de edge functions** no painel da org `nvitzmpgluwjntwgcwcg` (o link vem do
+   próprio erro `402 ... feature: function.max_count`). Necessidade medida: 58.
+2. **Autorizar a PR do CI dos testes Deno** (`claude/ci-deno-testes-edge-261202-0030`).
+3. **Configurar o Supabase isolado de E2E** (a variável e os 3 secrets do item 3 acima).
+4. **`Supabase Preview`** segue vermelho na `main` e não é regressão nova: replay do histórico é
+   estruturalmente impossível (71 tabelas criadas em mais de uma migration). Ou desliga a
+   integração do Supabase no GitHub, ou autoriza exceção de imutabilidade. Ver `DB-01`/`PLC-24`.

@@ -34,4 +34,13 @@ gerar ou reutilizar o token de `quote_approval_tokens` (`useQuoteApproval`) e en
 
 ## Estado final
 
-- NAO INICIADO
+
+- **RESOLVIDO no codigo (medido em 01/12/2026).** `src/components/quotes/QuoteShareDialog.tsx`
+  busca o token atual do orcamento, oferece "Gerar link publico" quando nao existe e so entao
+  mostra o campo "Link publico de aprovacao" (`:115-117`). "Copiar link" copia esse link
+  (`:119-121`) e "Enviar por WhatsApp" usa o mesmo valor (`:122-124`).
+- A mensagem do WhatsApp e montada por `src/components/quotes/QuoteWhatsAppShare.tsx`
+  (`buildWhatsAppMessage`, `:20`), que recebe `approvalLink` — nao a URL interna — e o telefone
+  passa por `normalizePhoneForWhatsApp`.
+- `src/components/quotes/QuoteApprovalLinkCard.tsx:100` faz a mesma copia na tela de detalhe.
+  Nenhum ponto de compartilhamento usa mais rota interna que pede login.
