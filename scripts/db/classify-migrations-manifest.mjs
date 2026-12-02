@@ -42,6 +42,26 @@ export const SUPERADAS_CURADAS = {
   // Mesmo motivo, ainda em `supabase/migrations/`: declara `products`,
   // `categories` e companhia, que não existem em produção.
   '20250102000000': 'catálogo local superado pelo catálogo externo doufsxqlfjyuvxuezpln (mesma evidência do cluster 20250103)',
+  // Lote classificado em 02/12/2026 com prova no banco oficial e um cético
+  // encarregado de derrubar cada veredito de arquivamento (dos 28 examinados,
+  // o cético barrou 19 e manteve 1 — só estes 5 passaram).
+  '20241231000000': 'filtros salvos passaram ao desenho de 20260317213620 (mesmas colunas, na mesma ordem, de produção); a coluna entity_type deste arquivo não existe e o front usa `context` (src/components/filters/FilterPresets.ts:39)',
+  '20251214200524': 'catálogo local (tabela products) superado pelo catálogo externo doufsxqlfjyuvxuezpln (supabase/functions/_shared/external-db-config.ts:19-20); product_sync_logs foi refeita por 20260416200310, que bate coluna por coluna com produção',
+  '20251215011449': 'generated_mockups passou ao desenho de 20260312115440:3-33, que bate com as 20 colunas e os tipos de produção',
+  '20251215164521': 'product_views passou a 20260305220938:15-27 e search_analytics a 20260416231127, ambas com a forma que está em produção',
+  '20251220110803': 'quote_templates recriada por 20260320171208:138-160 com a mesma lista de colunas, já em `CREATE TABLE IF NOT EXISTS`',
+};
+
+/**
+ * Migrations cujos objetos existem em produção com a forma DESTE arquivo, mas cuja
+ * versão não está no ledger: foram aplicadas fora do fluxo versionado. Não são
+ * `superada` (nada mudou de lugar) nem `nunca-aplicada` (o efeito está no banco).
+ * Mesmo lote e mesmo método de 02/12/2026 das entradas novas acima.
+ */
+export const APLICADAS_POR_FORA_CURADAS = {
+  '20260304014416': 'user_onboarding, expert_conversations, expert_messages e seller_carts existem em produção com a forma deste arquivo; versão ausente do ledger',
+  '20260304014707': 'mockup_drafts e magic_up_generations existem em produção com a forma deste arquivo, com as 2 policies que ele declara; versão ausente do ledger',
+  '20260416232134': 'saved_trends_views existe em produção com as 6 colunas e a policy deste arquivo; versão ausente do ledger',
 };
 
 /**
@@ -167,14 +187,20 @@ export function rotular({ versao, declarados, conflitos, noLedger, inventario })
   const ausentes = objetosAusentes(declarados, inventario);
   const total = contarDeclarados(declarados);
 
+  // Veredito curado vem antes do conflito mecânico de propósito: um arquivo superado
+  // conflita JUSTAMENTE porque a capacidade mudou de lugar, e dizer só `conflitante`
+  // esconde o que fazer com ele. O conflito segue registrado no campo `conflitos`.
+  if (SUPERADAS_CURADAS[versao]) {
+    return { rotulo: 'superada', porque: SUPERADAS_CURADAS[versao] };
+  }
+  if (APLICADAS_POR_FORA_CURADAS[versao]) {
+    return { rotulo: 'aplicada', porque: APLICADAS_POR_FORA_CURADAS[versao] };
+  }
   if (conflitos.length > 0) {
     return {
       rotulo: 'conflitante',
       porque: `não aplica no estado atual: ${conflitos.map((c) => `${c.codigo} ${c.detalhe}`).join('; ')}`,
     };
-  }
-  if (SUPERADAS_CURADAS[versao]) {
-    return { rotulo: 'superada', porque: SUPERADAS_CURADAS[versao] };
   }
   if (total === 0) {
     return {
