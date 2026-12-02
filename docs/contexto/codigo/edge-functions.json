@@ -47,6 +47,8 @@
   "supabase/functions/_shared/catalog-client.ts",
   "supabase/functions/_shared/catalog-redaction.ts",
   "supabase/functions/_shared/circuit-breaker.ts",
+  "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+  "supabase/functions/_shared/comparison-price-watcher-contract.ts",
   "supabase/functions/_shared/connection-test-runner.test.ts",
   "supabase/functions/_shared/connection-test-runner.ts",
   "supabase/functions/_shared/connection-timeouts.ts",
@@ -610,7 +612,7 @@
    "nome": "comparison-price-watcher",
    "entrada": "supabase/functions/comparison-price-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 164,
+   "linhas": 190,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -632,6 +634,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "catalog-client.ts",
+    "comparison-price-watcher-contract.ts",
     "cors.ts",
     "internal-service-auth.ts"
    ],

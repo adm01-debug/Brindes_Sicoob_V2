@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)",
    "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)",
    "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)",
    "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)",
-   "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)",
-   "feat(release): identidade do build no artefato e manifesto de ambientes (#583)"
+   "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

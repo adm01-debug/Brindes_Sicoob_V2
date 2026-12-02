@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "615d97d71a689f77e8b6393d70f25a00721a13f0",
+  "sha": "33355a9238688446b986a5e8687de2a7ea276448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 04:15 UTC",
-  "files_total": 5453,
-  "code_files": 3996,
-  "code_lines": 590649
+  "generated_at": "2026-12-02 05:15 UTC",
+  "files_total": 5455,
+  "code_files": 3998,
+  "code_lines": 590894
  },
  "version": "1.3.2",
- "facts_hash": "d721d8e0df3f2881",
+ "facts_hash": "57a85b88fe039340",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1549,
+   ".ts": 1551,
    ".tsx": 1507,
    ".sql": 721,
    ".mjs": 153,
@@ -59924,7 +59924,8 @@
      "price_history",
      "products",
      "user_comparisons",
-     "user_roles"
+     "user_roles",
+     "workspace_notifications"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -59936,7 +59937,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "comparisons-public-react",
@@ -68332,8 +68333,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 232,
-   "lines": 38864,
+   "files": 234,
+   "lines": 39109,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68452,6 +68453,7 @@
     "catalog-client.ts: resetCatalogClientCache, getReadOnlyCatalogClient, precoDoCatalogo, prepareAuthenticatedCatalogRequest, createExternalCatalogClient, catalogFunctionErrorResponse",
     "catalog-redaction.ts: INTERNAL_CATALOG_FIELDS, redactInternalCatalogFields",
     "circuit-breaker.ts: getAllBreakerStatuses, getBreaker, circuitOpenResponse",
+    "comparison-price-watcher-contract.ts: DEDUPE_WINDOW_HOURS, CATEGORIA, QuedaDeProduto, incidentKeyDoDia, agregarQuedasPorUsuario, NotificacaoDeQueda",
     "connection-test-runner.ts: TriggeredBy, ErrorKind, RunOptions, TRANSIENT_ERROR_KINDS, isTransientFailure, RunResult",
     "connection-timeouts.ts: ConnectionType, DEFAULT_TIMEOUTS_MS, MIN_TIMEOUT_MS, MAX_TIMEOUT_MS, resolveTimeout",
     "cors.ts: getCorsHeaders, handleCorsPreflightIfNeeded, restrictiveCorsHeaders, publicCorsHeaders",
@@ -68479,8 +68481,7 @@
     "request-id.ts: REQUEST_ID_HEADER, TRACEPARENT_HEADER, getOrCreateRequestId, makeRequestLogger, withRequestIdBody, withRequestIdHeader",
     "retry-backoff.ts: RetryOptions, RetryResult, isTransientError, nextDelayMs, retryWithBackoff, retrySupabaseCall",
     "scheduled-report-data.ts: ScheduledReportRow, generateScheduledReportHtml",
-    "scheduled-report-email.ts: buildScheduledReportIdempotencyKey, DUPLICATE_RECEIPT, sendScheduledReportEmail",
-    "step-up-otp-delivery.ts: StepUpOtpDelivery, StepUpOtpDeliveryResult, deliverStepUpOtp"
+    "scheduled-report-email.ts: buildScheduledReportIdempotencyKey, DUPLICATE_RECEIPT, sendScheduledReportEmail"
    ],
    "docs": [
     "ai-usage.ts: AI Usage Tracking Helper Tracks AI consumption per user with quota checking and cost estimation.",
@@ -68516,6 +68517,8 @@
     "supabase/functions/_shared/catalog-client.ts",
     "supabase/functions/_shared/catalog-redaction.ts",
     "supabase/functions/_shared/circuit-breaker.ts",
+    "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "supabase/functions/_shared/comparison-price-watcher-contract.ts",
     "supabase/functions/_shared/connection-test-runner.test.ts",
     "supabase/functions/_shared/connection-test-runner.ts",
     "supabase/functions/_shared/connection-timeouts.ts",
@@ -68579,9 +68582,7 @@
     "supabase/functions/cnpj-lookup/index.ts",
     "supabase/functions/collections-public-react/index.ts",
     "supabase/functions/collections-watcher/index.ts",
-    "supabase/functions/commemorative-dates/index.ts",
-    "supabase/functions/comparison-ai-advisor/index.ts",
-    "supabase/functions/comparison-price-watcher/index.ts"
+    "supabase/functions/commemorative-dates/index.ts"
    ]
   },
   {
@@ -71253,6 +71254,7 @@
      "src/components/admin/connections/useIncidentTimeline72h.ts",
      "src/components/admin/connections/useRecentIncidents.ts",
      "src/hooks/useWorkspaceNotifications.tsx",
+     "supabase/functions/_shared/comparison-price-watcher-contract.ts",
      "supabase/functions/collections-watcher/index.ts",
      "supabase/functions/connections-health-check/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
@@ -81675,6 +81677,10 @@
     "msg": "circuit_open"
    },
    {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "msg": "montarNotificacao exige ao menos uma queda"
+   },
+   {
     "file": "supabase/functions/_shared/connection-test-runner.ts",
     "msg": "Base URL ausente"
    },
@@ -85005,6 +85011,14 @@
    {
     "file": "supabase/functions/_shared/bot-protection.ts",
     "text": "2. Persistent rate limit via DB function"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "text": "não pode ser importado por teste. O mesmo motivo de"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "text": "* Cliente mínimo que o dedupe precisa; permite injetar um falso no teste. */"
    },
    {
     "file": "supabase/functions/_shared/connection-test-runner.ts",
@@ -98958,6 +98972,16 @@
     "file": "src/utils/price-freshness.ts",
     "name": "MS_PER_DAY",
     "value": "1000"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "name": "DEDUPE_WINDOW_HOURS",
+    "value": "24"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "name": "CATEGORIA",
+    "value": "\"comparisons\""
    },
    {
     "file": "supabase/functions/_shared/connection-timeouts.ts",
@@ -118117,6 +118141,38 @@
    {
     "file": "supabase/functions/_shared/background-task.test.ts",
     "name": "deferBackgroundTask absorve falha da tarefa secundária"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "agrega as quedas de um usuario numa unica notificacao"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "mensagem agregada cita a maior queda e o total"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "queda unica mantem o texto no singular"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "corpo da notificacao nao cresce sem limite"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "montarNotificacao recusa lista vazia em vez de inventar numero"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "a chave da ocorrencia muda com o dia"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "dedupe consulta por usuario, category, janela e incident_key"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    "name": "segunda execucao no mesmo dia nao duplica"
    },
    {
     "file": "supabase/functions/_shared/connection-test-runner.test.ts",
@@ -167397,6 +167453,10 @@
    {
     "file": "src/services/sicoob/statsService.ts",
     "limit": "5"
+   },
+   {
+    "file": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    "limit": "1"
    },
    {
     "file": "supabase/functions/_shared/scheduled-report-data.ts",
@@ -239314,6 +239374,70 @@
     }
    ]
   },
+  "supabase/functions/_shared/comparison-price-watcher-contract.test.ts": {
+   "path": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "agrega as quedas de um usuario numa unica notificacao",
+    "mensagem agregada cita a maior queda e o total",
+    "queda unica mantem o texto no singular",
+    "corpo da notificacao nao cresce sem limite",
+    "montarNotificacao recusa lista vazia em vez de inventar numero",
+    "a chave da ocorrencia muda com o dia",
+    "dedupe consulta por usuario, category, janela e incident_key",
+    "segunda execucao no mesmo dia nao duplica"
+   ]
+  },
+  "supabase/functions/_shared/comparison-price-watcher-contract.ts": {
+   "path": "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+   "lines": 122,
+   "exports": [
+    "const DEDUPE_WINDOW_HOURS",
+    "const CATEGORIA",
+    "interface QuedaDeProduto",
+    "function incidentKeyDoDia",
+    "function agregarQuedasPorUsuario",
+    "interface NotificacaoDeQueda",
+    "function montarNotificacao",
+    "interface ConsultaDeNotificacao",
+    "function jaNotificado"
+   ],
+   "tables": [
+    {
+     "table": "workspace_notifications",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "workspace_notifications": [
+     "category",
+     "created_at",
+     "id",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "montarNotificacao exige ao menos uma queda"
+   ],
+   "params": [
+    {
+     "name": "DEDUPE_WINDOW_HOURS",
+     "value": "24"
+    },
+    {
+     "name": "CATEGORIA",
+     "value": "\"comparisons\""
+    }
+   ],
+   "rule_comments": [
+    "não pode ser importado por teste. O mesmo motivo de",
+    "* Cliente mínimo que o dedupe precisa; permite injetar um falso no teste. */"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
   "supabase/functions/_shared/connection-test-runner.test.ts": {
    "path": "supabase/functions/_shared/connection-test-runner.test.ts",
    "lines": 87,
@@ -241398,7 +241522,7 @@
   },
   "supabase/functions/comparison-price-watcher/index.ts": {
    "path": "supabase/functions/comparison-price-watcher/index.ts",
-   "lines": 164,
+   "lines": 190,
    "tables": [
     {
      "table": "user_comparisons",
@@ -268405,10 +268529,21 @@
   }
  },
  "git": {
-  "sha": "615d97d71a689f77e8b6393d70f25a00721a13f0",
+  "sha": "33355a9238688446b986a5e8687de2a7ea276448",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "33355a9",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)",
+    "files": [
+     "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+     "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+     "supabase/functions/comparison-price-watcher/index.ts"
+    ]
+   },
    {
     "sha": "615d97d",
     "date": "2026-12-02",
@@ -268939,20 +269074,6 @@
      "supabase/functions/manage-users/index.ts",
      "tests/security/manage-users-authz.test.ts"
     ]
-   },
-   {
-    "sha": "e462e21",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)",
-    "files": [
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/01-INVENTARIO.md",
-     "docs/qa/02-CENARIOS.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -268993,6 +269114,10 @@
     3
    ],
    [
+    "supabase/functions/comparison-price-watcher/index.ts",
+    2
+   ],
+   [
     ".edge-allowlist-baseline.json",
     2
    ],
@@ -269017,23 +269142,19 @@
     2
    ],
    [
+    "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/comparison-price-watcher-contract.ts",
+    1
+   ],
+   [
     "docs/agentes/servicos.md",
     1
    ],
    [
     "scripts/enterprise-dossier-builder.mjs",
-    1
-   ],
-   [
-    "src/services/encryption.ts",
-    1
-   ],
-   [
-    "src/vite-env.d.ts",
-    1
-   ],
-   [
-    "tests/scenarios/pa-budget-autoridade.scenario.mjs",
     1
    ]
   ]

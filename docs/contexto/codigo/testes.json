@@ -5,9 +5,9 @@
   "vitest",
   "playwright"
  ],
- "total": 1027,
+ "total": 1028,
  "por_tipo": {
-  "contrato": 13,
+  "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 50
+   "arquivos": 51
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1606,6 +1606,15 @@
     "supabase/functions/_shared/background-task.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
+   "tipo": "contrato",
+   "linhas": 97,
+   "testa": [
+    "supabase/functions/_shared/comparison-price-watcher-contract.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/_shared/connection-test-runner.test.ts",
@@ -9565,6 +9574,7 @@
   "supabase/functions/_shared/assistant-context.ts": 1,
   "supabase/functions/_shared/background-task.ts": 1,
   "supabase/functions/_shared/catalog-redaction.ts": 2,
+  "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
   "supabase/functions/_shared/connection-test-runner.ts": 2,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/credentials.ts": 1,

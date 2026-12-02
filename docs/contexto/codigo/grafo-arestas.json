@@ -12429,6 +12429,7 @@
   ],
   "supabase/functions/comparison-price-watcher/index.ts": [
    "supabase/functions/_shared/catalog-client.ts",
+   "supabase/functions/_shared/comparison-price-watcher-contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts"
   ],

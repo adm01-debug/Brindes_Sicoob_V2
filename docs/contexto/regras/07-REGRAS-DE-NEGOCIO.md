@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `615d97d71a` · branch `main` · 2026-12-02 04:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `33355a9238` · branch `main` · 2026-12-02 05:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4918,7 +4918,7 @@ _nenhum item encontrado_
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
 | `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| … +221 linhas — lista completa em `context.json` | | |
+| … +223 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5317,6 +5317,7 @@ _nenhum item encontrado_
 | 10 | `src/services/sicoob/managerStatsService.ts` |
 | 5 | `src/services/sicoob/managerStatsService.ts` |
 | 5 | `src/services/sicoob/statsService.ts` |
+| 1 | `supabase/functions/_shared/comparison-price-watcher-contract.ts` |
 | 1 | `supabase/functions/_shared/scheduled-report-data.ts` |
 | 2000 | `supabase/functions/_shared/scheduled-report-data.ts` |
 | 1 | `supabase/functions/admin-audit-hook/index.ts` |
@@ -5658,7 +5659,7 @@ _nenhum item encontrado_
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1039 linhas — lista completa em `context.json` | |
+| … +1040 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5766,7 +5767,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7880 testes em 828 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7888 testes em 829 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6038,6 +6039,7 @@ _nenhum item encontrado_
 | `e2e/auth.spec.ts` | 8 | Auth — Login Flow · renderiza form de login completo · erro de validação para email vazio · erro de validação para email inválido … |
 | `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
 | `e2e/flows/21-feature-matrix.spec.ts` | 8 | Cross-feature matrix · Catálogo → Produto → Favoritar → Lista de Favoritos · Produto → Comparar → Página de Comparação · Carrinho → Checkout → Confirm dialog renderiza … |
+| `supabase/functions/_shared/comparison-price-watcher-contract.test.ts` | 8 | agrega as quedas de um usuario numa unica notificacao · mensagem agregada cita a maior queda e o total · queda unica mantem o texto no singular · corpo da notificacao nao cresce sem limite … |
 | `supabase/functions/generate-ad-image/index.test.ts` | 8 | rejects empty body · rejects invalid productImageUrl · rejects empty scenePrompt · rejects when neither logoBase64 nor logoUrl provided … |
 | `tests/admin/reduced-app-navigation.test.tsx` | 8 | Reduced App integration — navegação não emite ref warning · monta na home e renderiza Outlet sem warning · navegação protected → admin → dev → protected sem warning · acesso direto a rota dev (deep link) não emite warning … |
 | `tests/admin/route-no-error-element.test.tsx` | 8 | Rotas admin/dev/protected — nenhum elemento renderizado usa  · auto-teste: o coletor consegue detectar  · home (/) — árvore limpa de errorElement · deep-link em todas as rotas relevantes — árvore limpa … |
@@ -6069,8 +6071,7 @@ _nenhum item encontrado_
 | `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
-| `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
-| … +528 linhas — lista completa em `context.json` | | |
+| … +529 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6558,4 +6559,4 @@ _nenhum item encontrado_
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
 | * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
 | Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +404 linhas — lista completa em `context.json` | |
+| … +406 linhas — lista completa em `context.json` | |

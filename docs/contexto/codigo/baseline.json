@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "615d97d71a689f77e8b6393d70f25a00721a13f0",
+  "commit": "33355a9238688446b986a5e8687de2a7ea276448",
   "branch": "main",
-  "data_commit": "2026-12-02T04:01:52Z",
+  "data_commit": "2026-12-02T04:26:08Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "33355a9",
+    "data": "2026-12-02",
+    "assunto": "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)"
+   },
    {
     "sha": "615d97d",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "8eb412e",
     "data": "2026-12-01",
     "assunto": "fix: watchers de preço leem o catálogo externo e alimentam price_history (EDG-07) (#539)"
-   },
-   {
-    "sha": "fd31b32",
-    "data": "2026-12-01",
-    "assunto": "fix(flow): cancela no desmonte o envio automático agendado depois do ditado (#573)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 636,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "mudancas": 85
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -214,10 +214,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
@@ -231,6 +227,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5449,
-  "arquivos_codigo": 3296,
-  "linhas_codigo": 522491,
+  "arquivos_total": 5451,
+  "arquivos_codigo": 3298,
+  "linhas_codigo": 522736,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1027,
+  "testes": 1028,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -851,8 +851,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 232,
-   "linhas": 38864
+   "arquivos": 234,
+   "linhas": 39109
   },
   "tailwind.config.ts": {
    "arquivos": 1,
