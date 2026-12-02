@@ -23,6 +23,7 @@ import { homedir } from 'node:os';
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, randomUUID } from 'node:crypto';
+import { chamaHelper } from './lib/helper-chain.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const APPROVED = join(homedir(), '.local/share/repo-maintenance');
@@ -518,7 +519,7 @@ async function doctor(ctx, staticOnly) {
         if (
           !c.registrations.some((x) => x.id !== r.id && x.files.some((g) => matches(caller, g))) ||
           !path ||
-          !r.files.some((g) => readFileSync(path, 'utf8').includes(g.split('/').at(-1)))
+          !r.files.some((g) => chamaHelper(readFileSync(path, 'utf8'), caller, g))
         )
           issues.push(`helper sem caller encadeado: ${r.id}/${caller}`);
       }
