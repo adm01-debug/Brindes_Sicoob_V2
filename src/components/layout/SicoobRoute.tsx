@@ -1,5 +1,5 @@
 import { PermissionsError } from "./PermissionsError";
-import React from "react";
+import type React from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { normalizeAssignedRoles, rolesForSicoobPath } from "@/lib/access/role-policy";

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -33,7 +33,7 @@ interface CouponTableProps {
 }
 
 function CouponTable({ coupons, isLoading, isDuplicating, onDelete, onDuplicate, onEdit }: CouponTableProps) {
-  let rows: React.ReactNode;
+  let rows: ReactNode;
   if (isLoading) {
     rows = <TableRow><TableCell colSpan={6} className="text-center py-8">Carregando...</TableCell></TableRow>;
   } else if (coupons.length === 0) {

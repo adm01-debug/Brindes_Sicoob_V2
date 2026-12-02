@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { ArrowRight, Info, Calculator } from "lucide-react";
-import React from "react";
+import type React from "react";
 
 interface QuantityCalculatorProps {
   customQuantity: number;

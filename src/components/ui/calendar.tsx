@@ -1,6 +1,6 @@
 // src/components/ui/calendar.tsx
 
-import * as React from "react";
+import type * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";
 import { ptBR } from "date-fns/locale"; // ← ADICIONADO

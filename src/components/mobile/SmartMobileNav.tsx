@@ -1,4 +1,4 @@
-import React, { useState, useEffect, forwardRef } from "react";
+import { useState, useEffect, forwardRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { getPrefetchHandlers } from "@/lib/routePrefetch";
 import { Home, Package, FileText, Plus, Heart, Wand2, ShoppingCart, Calculator, FolderOpen, X } from "lucide-react";

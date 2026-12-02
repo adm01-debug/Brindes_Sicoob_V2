@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SORT_OPTIONS } from "@/hooks/useAdvancedFilters";
 import { InlineColorGroupFilter } from "./InlineColorGroupFilter";

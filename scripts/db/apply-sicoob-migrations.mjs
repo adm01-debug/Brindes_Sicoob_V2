@@ -332,6 +332,18 @@ const TARGETS = [
     file: "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
     sha256: "6d8187fe6545f2df07ba54f1d8a097e01fa72b8da1a1a9809e0ef5c85f02030b",
   },
+  {
+    file: "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+    sha256: "7e3e739fa0d07a3f76566f21b249596fb9154feaf20e3d5a48372005b544d01c",
+  },
+  {
+    file: "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
+    sha256: "182309add69d09a3c84e5f4ce8c41f1dbb6d8f87f59ac179598f8e7aad424923",
+  },
+  {
+    file: "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
+    sha256: "f66735664495fe6509fe6cae3c43ab5fd19d266d987272413ecd9bb4cafa3147",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

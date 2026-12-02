@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { ChevronUp, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';

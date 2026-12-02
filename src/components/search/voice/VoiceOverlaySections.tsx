@@ -1,7 +1,7 @@
 /**
  * Extracted sections from VoiceSearchOverlay — suggestions, text input, footer
  */
-import React, { useRef, useState } from 'react';
+import { useRef, useState, type FormEventHandler, type RefObject } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Keyboard, X } from 'lucide-react';
 import type { VoiceAgentPhase } from '@/hooks/useVoiceAgent';
@@ -82,9 +82,9 @@ interface TextInputProps {
 interface VoiceCommandFormProps {
   command: string;
   disabled: boolean;
-  inputRef: React.RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement>;
   onChange: (value: string) => void;
-  onSubmit: React.FormEventHandler<HTMLFormElement>;
+  onSubmit: FormEventHandler<HTMLFormElement>;
 }
 
 function VoiceCommandForm({
@@ -123,7 +123,7 @@ export function VoiceTextInput({ phase, onSimulateCommand }: TextInputProps) {
   const textInputRef = useRef<HTMLInputElement>(null);
   const disabled = phase === 'processing' || phase === 'speaking';
 
-  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (event) => {
     event.preventDefault();
     if (!textCommand.trim() || !onSimulateCommand) return;
     onSimulateCommand(textCommand.trim());

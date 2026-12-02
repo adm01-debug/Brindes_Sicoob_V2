@@ -1,5 +1,5 @@
 
-import React, { useState, useRef } from 'react';
+import { useState, useRef, type ChangeEvent } from 'react';
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -132,7 +132,7 @@ export function ImportExportManager<T extends Record<string, unknown>>({
     setPreviewData(data.map((row) => ({ ...row })));
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 

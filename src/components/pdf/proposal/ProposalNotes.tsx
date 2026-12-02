@@ -1,4 +1,3 @@
-import React from "react";
 import { type ProposalTemplateData, formatPaymentTerms, formatDeliveryTime, formatShipping } from "../ProposalHtmlTemplate";
 
 function CommercialConditions({ payment, delivery, shipping, validity }: {
