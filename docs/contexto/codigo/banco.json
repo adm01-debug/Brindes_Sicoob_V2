@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 655,
+ "migrations": 656,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -215,7 +215,9 @@
   "dispatch_sicoob_export_worker",
   "dispatch_sicoob_external_db_keepalive",
   "dispatch_sicoob_order_consolidation",
+  "dispatch_sicoob_ownership_audit",
   "dispatch_sicoob_price_watchers",
+  "dispatch_sicoob_quote_followup",
   "duplicate_order_atomic",
   "e2e_cleanup_check_rate_limit",
   "enforce_created_by_owner",
@@ -2068,9 +2070,19 @@
    "migration": "20260922225200_materialize_overdue_sicoob_payments.sql"
   },
   {
+   "nome": "sicoob-ownership-audit",
+   "agenda": "50 6 * * *",
+   "migration": "20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+  },
+  {
    "nome": "sicoob-price-watchers",
    "agenda": "40 5 * * *",
    "migration": "20261201220000_agenda_watchers_de_preco.sql"
+  },
+  {
+   "nome": "sicoob-quote-followup",
+   "agenda": "20 6 * * *",
+   "migration": "20261202013000_agenda_followup_e_auditoria_de_dono.sql"
   },
   {
    "nome": "sicoob-refresh-order-sla",

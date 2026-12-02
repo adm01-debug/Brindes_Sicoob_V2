@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c50e591b7a2c3b4ec6a5b3455c4b88be6e1b93d",
+  "commit": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
   "branch": "main",
-  "data_commit": "2026-12-02T00:55:36Z",
+  "data_commit": "2026-12-02T01:20:06Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "48d12d7",
+    "data": "2026-12-02",
+    "assunto": "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)"
+   },
+   {
+    "sha": "38c962d",
+    "data": "2026-12-02",
+    "assunto": "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)"
+   },
    {
     "sha": "1c50e59",
     "data": "2026-12-02",
@@ -121,16 +131,6 @@
     "sha": "4d16763",
     "data": "2026-12-01",
     "assunto": "chore(banco): autoriza no apply as 4 migrations mescladas que estão fora do ledger (#561)"
-   },
-   {
-    "sha": "ea77909",
-    "data": "2026-12-01",
-    "assunto": "fix(inventario): tira do cache as 10 tabelas do schema storage e inclui 9 RPCs vivas (#560)"
-   },
-   {
-    "sha": "ab30f8a",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#559)"
    }
   ],
   "arquivos_mudados_7d": 593,
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "src/components/bi",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "package-lock.json",
@@ -214,6 +214,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
@@ -222,11 +226,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
@@ -235,14 +243,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5428,
-  "arquivos_codigo": 3282,
-  "linhas_codigo": 520882,
+  "arquivos_total": 5432,
+  "arquivos_codigo": 3285,
+  "linhas_codigo": 521066,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 394,
   "edge_functions": 108,
   "tabelas": 295,
-  "migrations": 655,
-  "cron_jobs": 32,
-  "testes": 1017,
+  "migrations": 656,
+  "cron_jobs": 34,
+  "testes": 1020,
   "workflows": 18,
   "scripts": 121,
   "docs_md": 979
@@ -380,7 +380,7 @@
   },
   "e2e/fixtures": {
    "arquivos": 5,
-   "linhas": 773
+   "linhas": 776
   },
   "e2e/flows": {
    "arquivos": 40,
@@ -395,8 +395,8 @@
    "linhas": 20
   },
   "e2e/helpers": {
-   "arquivos": 8,
-   "linhas": 1848
+   "arquivos": 9,
+   "linhas": 1870
   },
   "e2e/login.spec.ts": {
    "arquivos": 1,
@@ -584,7 +584,7 @@
   },
   "scripts/ci": {
    "arquivos": 3,
-   "linhas": 302
+   "linhas": 307
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3613
+   "linhas": 3621
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -903,8 +903,8 @@
    "linhas": 31
   },
   "tests/e2e": {
-   "arquivos": 25,
-   "linhas": 5115
+   "arquivos": 26,
+   "linhas": 5142
   },
   "tests/e2e-nav-helper.test.ts": {
    "arquivos": 1,
@@ -971,12 +971,12 @@
    "linhas": 267
   },
   "tests/scenarios": {
-   "arquivos": 40,
-   "linhas": 3605
+   "arquivos": 41,
+   "linhas": 3720
   },
   "tests/scripts": {
    "arquivos": 36,
-   "linhas": 3443
+   "linhas": 3447
   },
   "tests/search": {
    "arquivos": 1,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1925
+   "linhas": 1933
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

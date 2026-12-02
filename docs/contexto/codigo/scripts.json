@@ -385,7 +385,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 134,
+   "linhas": 139,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -433,7 +433,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 1925,
+   "linhas": 1933,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",

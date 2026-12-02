@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1017,
+ "total": 1020,
  "por_tipo": {
   "contrato": 12,
-  "e2e": 176,
+  "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 779
+  "unit": 780
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 758
+   "arquivos": 760
   },
   {
    "padrao": "e2e/",
-   "arquivos": 150
+   "arquivos": 151
   },
   {
    "padrao": "outro",
@@ -116,7 +116,7 @@
   {
    "arquivo": "e2e/fixtures/auth.setup.ts",
    "tipo": "e2e",
-   "linhas": 111,
+   "linhas": 114,
    "testa": [],
    "casos": 0
   },
@@ -445,7 +445,7 @@
   {
    "arquivo": "e2e/helpers/auth.ts",
    "tipo": "e2e",
-   "linhas": 345,
+   "linhas": 346,
    "testa": [],
    "casos": 8
   },
@@ -492,6 +492,13 @@
    "linhas": 267,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "e2e/helpers/user-credentials.ts",
+   "tipo": "e2e",
+   "linhas": 21,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "e2e/helpers/waits.ts",
@@ -4203,6 +4210,13 @@
    "casos": 17
   },
   {
+   "arquivo": "tests/e2e/user-credentials.test.ts",
+   "tipo": "e2e",
+   "linhas": 27,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/edge-functions/assistant-context.test.ts",
    "tipo": "unit",
    "linhas": 36,
@@ -7585,6 +7599,16 @@
    "casos": 11
   },
   {
+   "arquivo": "tests/scenarios/followup-auditoria-cron.mjs",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    "scripts/db/apply-sicoob-migrations.mjs"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "tests/scenarios/gate-autorizacao.mjs",
    "tipo": "unit",
    "linhas": 35,
@@ -8043,7 +8067,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 145,
+   "linhas": 149,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -8903,8 +8927,8 @@
   "scripts/check-critical-test-skip-budget.mjs": 1,
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
-  "scripts/ci/verify-supabase-functions-published.mjs": 3,
-  "scripts/db/apply-sicoob-migrations.mjs": 7,
+  "scripts/ci/verify-supabase-functions-published.mjs": 4,
+  "scripts/db/apply-sicoob-migrations.mjs": 8,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
   "scripts/db/check-migration-ledger-drift.mjs": 2,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1c50e591b7a2c3b4ec6a5b3455c4b88be6e1b93d",
+  "sha": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 00:56 UTC",
-  "files_total": 5431,
-  "code_files": 3984,
-  "code_lines": 588886
+  "generated_at": "2026-12-02 01:20 UTC",
+  "files_total": 5435,
+  "code_files": 3988,
+  "code_lines": 589276
  },
  "version": "1.3.2",
- "facts_hash": "65c6c17afebd1c02",
+ "facts_hash": "0db330e116aa2a83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -362,10 +362,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1545,
+   ".ts": 1547,
    ".tsx": 1505,
-   ".sql": 720,
-   ".mjs": 148,
+   ".sql": 721,
+   ".mjs": 149,
    ".py": 73,
    ".cjs": 7,
    ".js": 6
@@ -42871,6 +42871,38 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_quote_followup": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete de follow-up nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/fun …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
+   "dispatch_sicoob_ownership_audit": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Auditoria de dono nao configurada no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/functio …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -49082,6 +49114,7 @@
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
    "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
+   "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -56198,6 +56231,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
    }
   ],
   "raises": [
@@ -66424,8 +66521,8 @@
   },
   {
    "module": "e2e",
-   "files": 150,
-   "lines": 11903,
+   "files": 151,
+   "lines": 11928,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -66443,6 +66540,7 @@
     "favorites.ts: FavoriteItem, readFavoritesStorage, writeFavoritesStorage, openCatalogFavoriteAction, setCatalogFavorite, installFavoritesCleanup",
     "forms.ts: fillIfPresent, clickByText, expectVisibleAny, safeClick",
     "nav.ts: waitForRouteIdle, expectOnRoute, gotoAndSettle, settleAfterAction, waitForVisible, waitForCount",
+    "user-credentials.ts: UserCredentials, getUserCredentials",
     "waits.ts: WaitOpts, waitForTestIdVisible, waitForTestIdHidden, waitForTestIdCount, waitForTestIdPrefixAtLeast, pollUntil",
     "_catalog.ts: SAMPLE_ID, SAMPLE_, RouteEntry, PUBLIC_ROUTES, APP_ROUTES, QUOTES_ROUTES",
     "_factories.ts: PublicTokenRouteSpec, PublicTokenScenario, buildPublicTokenSuite, AuthedRouteSpec, buildAuthedRouteSuite",
@@ -66548,7 +66646,7 @@
     "e2e/helpers/favorites.ts",
     "e2e/helpers/forms.ts",
     "e2e/helpers/nav.ts",
-    "e2e/helpers/waits.ts"
+    "e2e/helpers/user-credentials.ts"
    ]
   },
   {
@@ -66569,7 +66667,7 @@
   {
    "module": "scripts",
    "files": 175,
-   "lines": 42235,
+   "lines": 42248,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68483,8 +68581,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 655,
-   "lines": 59981,
+   "files": 656,
+   "lines": 60187,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68588,8 +68686,8 @@
   },
   {
    "module": "tests",
-   "files": 782,
-   "lines": 102784,
+   "files": 784,
+   "lines": 102930,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -72848,13 +72946,11 @@
     "e2e/helpers/cleanup-client.ts"
    ],
    "E2E_USER_EMAIL": [
-    "e2e/fixtures/auth.setup.ts",
     "e2e/fixtures/test-base.ts",
     "e2e/fixtures/test-user.ts",
     "e2e/flows/22-header-sticky.spec.ts",
     "e2e/flows/p0/06-auth-lifecycle.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
-    "e2e/helpers/auth.ts",
     "e2e/helpers/cleanup-client.ts",
     "e2e/routes/sicoob/vendas-access.spec.ts",
     "playwright.config.ts",
@@ -72864,20 +72960,12 @@
     "e2e/flows/10-admin.spec.ts"
    ],
    "E2E_USER_PASSWORD": [
-    "e2e/fixtures/auth.setup.ts",
     "e2e/fixtures/test-base.ts",
     "e2e/fixtures/test-user.ts",
     "e2e/flows/22-header-sticky.spec.ts",
     "e2e/flows/p0/06-auth-lifecycle.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
-    "e2e/helpers/auth.ts",
     "playwright.config.ts"
-   ],
-   "E2E_VIEWER_EMAIL": [
-    "e2e/helpers/auth.ts"
-   ],
-   "E2E_VIEWER_PASSWORD": [
-    "e2e/helpers/auth.ts"
    ],
    "ELEVENLABS_API_KEY": [
     "supabase/functions/elevenlabs-scribe-token/index.ts",
@@ -73631,7 +73719,8 @@
    ],
    "cleanup_old_notifications": [
     "supabase/functions/cleanup-notifications/index.ts",
-    "supabase/functions/process-queue/index.ts"
+    "supabase/functions/process-queue/index.ts",
+    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
    ],
    "cleanup_test_auth_orphans": [
     "supabase/functions/sicoob-seed/index.ts"
@@ -85544,6 +85633,10 @@
    {
     "file": "tests/scenarios/email-transacional-legado.mjs",
     "text": "é checada depois dela. O que não pode acontecer é o e-mail sair."
+   },
+   {
+    "file": "tests/scenarios/followup-auditoria-cron.mjs",
+    "text": "A versão é derivada do nome do arquivo, e não pode colidir com outra já no"
    },
    {
     "file": "tests/scenarios/industry-top-products-acl.scenario.mjs",
@@ -130761,6 +130854,18 @@
     "name": "button shows loader when loading"
    },
    {
+    "file": "tests/e2e/user-credentials.test.ts",
+    "name": "credenciais da sessão user nos testes E2E"
+   },
+   {
+    "file": "tests/e2e/user-credentials.test.ts",
+    "name": "prioriza o par viewer, igual ao loginAs(user)"
+   },
+   {
+    "file": "tests/e2e/user-credentials.test.ts",
+    "name": "usa o par user quando o par viewer não está completo"
+   },
+   {
     "file": "tests/edge-functions/assistant-context.test.ts",
     "name": "assistantContext normalization"
    },
@@ -165724,6 +165829,38 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_quote_followup": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete de follow-up nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/fun …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
+   "dispatch_sicoob_ownership_audit": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Auditoria de dono nao configurada no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/functio …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -174801,6 +174938,7 @@
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
+   "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -174812,6 +174950,7 @@
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tests/scenarios/contract-guard-postgres.scenario.mjs",
    "tests/scenarios/core-rls-audit.scenario.mjs",
+   "tests/scenarios/followup-auditoria-cron.mjs",
    "tests/scenarios/industry-top-products-acl.scenario.mjs",
    "tests/scenarios/notificacoes-aprovacao.mjs",
    "tests/scenarios/notification-guard-postgres.scenario.mjs",
@@ -174942,7 +175081,9 @@
    "dispatch_sicoob_export_worker",
    "dispatch_sicoob_external_db_keepalive",
    "dispatch_sicoob_order_consolidation",
+   "dispatch_sicoob_ownership_audit",
    "dispatch_sicoob_price_watchers",
+   "dispatch_sicoob_quote_followup",
    "duplicate_order_atomic",
    "e2e_cleanup_check_rate_limit",
    "enforce_created_by_owner",
@@ -182069,6 +182210,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_quote_followup",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_ownership_audit",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
    }
   ],
   "guards": [
@@ -186798,7 +187003,7 @@
   },
   "e2e/fixtures/auth.setup.ts": {
    "path": "e2e/fixtures/auth.setup.ts",
-   "lines": 111,
+   "lines": 114,
    "env": [
     "E2E_ADMIN_EMAIL",
     "E2E_ADMIN_PASSWORD",
@@ -186807,9 +187012,7 @@
     "E2E_DEV_PASSWORD",
     "E2E_DEV_TOTP_SECRET",
     "E2E_MANAGER_EMAIL",
-    "E2E_MANAGER_PASSWORD",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASSWORD"
+    "E2E_MANAGER_PASSWORD"
    ],
    "errors": [
     "Não foi possível persistir a conclusão do onboarding E2E (HTTP ${response.status()})."
@@ -187807,7 +188010,7 @@
   },
   "e2e/helpers/auth.ts": {
    "path": "e2e/helpers/auth.ts",
-   "lines": 345,
+   "lines": 346,
    "exports": [
     "interface LoginCreds",
     "type Role",
@@ -187825,11 +188028,7 @@
     "E2E_DEV_PASSWORD",
     "E2E_DEV_TOTP_SECRET",
     "E2E_MANAGER_EMAIL",
-    "E2E_MANAGER_PASSWORD",
-    "E2E_USER_EMAIL",
-    "E2E_USER_PASSWORD",
-    "E2E_VIEWER_EMAIL",
-    "E2E_VIEWER_PASSWORD"
+    "E2E_MANAGER_PASSWORD"
    ],
    "errors": [
     "A conta E2E administrativa não possui um fator TOTP verificado.",
@@ -188060,6 +188259,14 @@
     "{ timeout: 2_500 },",
     "{ timeout: 4_000 },",
     "{ timeout: 5_000 },"
+   ]
+  },
+  "e2e/helpers/user-credentials.ts": {
+   "path": "e2e/helpers/user-credentials.ts",
+   "lines": 21,
+   "exports": [
+    "interface UserCredentials",
+    "function getUserCredentials"
    ]
   },
   "e2e/helpers/waits.ts": {
@@ -190192,7 +190399,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 134,
+   "lines": 139,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -190208,7 +190415,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1925,
+   "lines": 1933,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -251898,6 +252105,14 @@
    "path": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
    "lines": 89
   },
+  "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql": {
+   "path": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+   "lines": 206,
+   "rpc": [
+    "cleanup_old_notifications"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -257890,6 +258105,16 @@
     "supports type=",
     "E2E UI — Loading States",
     "button shows loader when loading"
+   ]
+  },
+  "tests/e2e/user-credentials.test.ts": {
+   "path": "tests/e2e/user-credentials.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "credenciais da sessão user nos testes E2E",
+    "prioriza o par viewer, igual ao loginAs(user)",
+    "usa o par user quando o par viewer não está completo"
    ]
   },
   "tests/edge-functions/assistant-context.test.ts": {
@@ -264733,6 +264958,15 @@
     "quem não é dono do orçamento recebe 403"
    ]
   },
+  "tests/scenarios/followup-auditoria-cron.mjs": {
+   "path": "tests/scenarios/followup-auditoria-cron.mjs",
+   "lines": 115,
+   "rule_comments": [
+    "A versão é derivada do nome do arquivo, e não pode colidir com outra já no"
+   ],
+   "doc": "EDG-41 (fatia final): contrato do agendamento das duas rotinas que persistem resultado, e registro de por que as outras quatro ficaram fora. Medição em produção (`cfmzkthhgliqelozlmwu`, 01/12/2026): `cron.job` tinha 21 jobs e nenhum chamava quote-followup-reminders ou ownership-audit; as duas respon …",
+   "uses_service_role": true
+  },
   "tests/scenarios/gate-autorizacao.mjs": {
    "path": "tests/scenarios/gate-autorizacao.mjs",
    "lines": 35,
@@ -265966,7 +266200,7 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 145,
+   "lines": 149,
    "is_test": true,
    "tests": [
     "verifyPublishedFunctions",
@@ -267706,10 +267940,38 @@
   }
  },
  "git": {
-  "sha": "1c50e591b7a2c3b4ec6a5b3455c4b88be6e1b93d",
+  "sha": "48d12d7e78e4e9ee6fabe3a5792f26658784e963",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "48d12d7",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+     "tests/scenarios/followup-auditoria-cron.mjs",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
+   {
+    "sha": "38c962d",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)",
+    "files": [
+     "e2e/fixtures/auth.setup.ts",
+     "e2e/helpers/auth.ts",
+     "e2e/helpers/user-credentials.ts",
+     "tests/e2e/user-credentials.test.ts"
+    ]
+   },
    {
     "sha": "1c50e59",
     "date": "2026-12-01",
@@ -268181,52 +268443,16 @@
      "inventario/estado/edges.json",
      "inventario/estado/rotas.json"
     ]
-   },
-   {
-    "sha": "9ecd06e",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "AGENTS.md",
-     "README.md",
-     "docs/agentes/banco.md",
-     "docs/agentes/servicos.md",
-     "scripts/check-edge-authorization.mjs",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/lib/edge-authorization-contract.mjs",
-     "supabase/config.toml",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/quote-sync/index.ts",
-     "tests/p0/webhooks-resilience.test.ts",
-     "tests/scripts/edge-authenticated-gate.test.ts",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
-   },
-   {
-    "sha": "541c72d",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: microfone do Flow marca a pergunta como vinda de voz e diz a causa do erro (ADM-56) (#550)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "src/components/expert/ExpertChatDialog.tsx",
-     "src/components/expert/chat/ChatInputBar.tsx",
-     "src/components/expert/chat/useExpertChat.ts",
-     "tests/components/expert/chatInputBarVoice.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    9
+    10
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    5
+    4
    ],
    [
     "package-lock.json",
@@ -268234,6 +268460,10 @@
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     3
    ],
    [
@@ -268249,6 +268479,10 @@
     3
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    2
+   ],
+   [
     "src/contexts/SellerCartContext.tsx",
     2
    ],
@@ -268261,20 +268495,28 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    2
+    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    1
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    2
+    "tests/scenarios/followup-auditoria-cron.mjs",
+    1
    ],
    [
-    "src/components/expert/chat/ChatInputBar.tsx",
-    2
+    "e2e/fixtures/auth.setup.ts",
+    1
    ],
    [
-    "AGENTS.md",
-    2
+    "e2e/helpers/auth.ts",
+    1
+   ],
+   [
+    "e2e/helpers/user-credentials.ts",
+    1
+   ],
+   [
+    "tests/e2e/user-credentials.test.ts",
+    1
    ],
    [
     "supabase/functions/_shared/prompt-safety.test.ts",
@@ -268282,22 +268524,6 @@
    ],
    [
     "supabase/functions/_shared/prompt-safety.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-recommendations/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/analyze-logo-colors/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/bi-copilot/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/comparison-ai-advisor/index.ts",
     1
    ]
   ]

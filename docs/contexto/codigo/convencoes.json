@@ -21,8 +21,8 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (758)",
-   "e2e/ (150)",
+   "tests/ (760)",
+   "e2e/ (151)",
    "outro (58)"
   ],
   "edge_functions": "supabase/functions",
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)",
+   "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)",
    "fix(ia): fecha injeção de prompt em 16 edges de IA (dado externo entrava no prompt sem escape) (#580)",
    "fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)",
-   "fix(db): fixa o search_path das 4 últimas SECURITY DEFINER de notificação (#577)",
-   "fix(lint): zera os 108 erros de ESLint que a main acumulou no bump do typescript-eslint (#578)",
-   "feat(edg41): agenda os watchers de queda de preço e os publica (#572)"
+   "fix(db): fixa o search_path das 4 últimas SECURITY DEFINER de notificação (#577)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
