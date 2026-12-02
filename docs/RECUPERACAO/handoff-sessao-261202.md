@@ -454,10 +454,42 @@ function.max_count` de hoje) não bloqueia esta mudança de allowlist**. Resulta
    classificação de erro ou semeadura — risco baixo, mas entram no mesmo lote porque o custo de
    deixá-las fora é o próximo agente redescobrir isto.
 
-Conclusão de engenharia: **o lote correto é as 64, não um subconjunto.** Todas já existem em
-produção, 40 são no-op, e as 24 que mudam têm dependência presente e conferida. Deixar qualquer
-uma fora mantém de pé exatamente a armadilha que produziu os três casos acima — correção
-mesclada, revisada, que nunca chega ao produto.
+**Correção de 15:15 — a conclusão anterior desta seção estava incompleta e eu a retiro.** Eu media
+uma direção só: literal do repositório presente no artefato. A outra sessão mediu o sentido inverso
+com ferramenta própria e achou **valor vivo em produção sem arquivo no repositório** em 8 funções.
+Conferi duas por conta própria, por busca de bytes no artefato e `git grep` na `main`:
+
+| literal | em produção | em qualquer arquivo da `main` |
+| --- | --- | --- |
+| `"Relatório de Orçamentos"` (`process-scheduled-reports`) | **sim** | **nenhum** |
+| `"Relatório de Pedidos"` (`process-scheduled-reports`) | **sim** | **nenhum** |
+| `sicoob_pa`, `sicoob_singular`, `sicoob_central`, `sicoob_gestor` (`sicoob-seed`) | **sim** | só em `docs/`, **nenhum no seed** |
+
+Ou seja: **publicar a partir do repositório apaga comportamento que só existe em produção.** No
+`process-scheduled-reports` isso é uma troca, não um ganho puro — entra o filtro de acesso revogado
+e **sai o título atual do e-mail agendado**. No `sicoob-seed`, saem os quatro nomes de papel que o
+seed do repositório não cria.
+
+Conclusão revista, em dois lotes:
+
+- **Lote A, seguro, 58 funções:** as 40 no-op e as que só somam comportamento, sem valor vivo
+  exclusivo de produção. Publicar fecha a armadilha sem risco de regressão.
+- **Lote B, 6 funções, exige código antes da allowlist:** `process-scheduled-reports`,
+  `visual-search`, `sicoob-seed`, `health-check`, `bi-share-dossier` e `connection-tester`. Para
+  essas, entrar na allowlist **sem antes trazer o que só existe em produção para dentro do
+  repositório seria regressão** — e a regra do dono é explícita de que o sistema não pode perder
+  função. O caminho é PR de código que reponha os títulos, papéis e listas de SELECT, e só depois a
+  entrada na allowlist.
+
+Duas das 8 a outra sessão já derrubou conferindo, e não contam como custo: `admin-audit-hook` (era
+casamento exato de string — `_shared/cors.ts:30` do repositório permite `traceparent, tracestate,
+baggage` **e mais**, produção é subconjunto, publicar amplia) e `connections-hub-audit` (produção
+audita nome de função, o repositório audita nome de job do `pg_cron` em `index.ts:55-58` — mesma
+capacidade, nome corrigido).
+
+**Lição de método, a quarta do dia:** medir uma direção e concluir sobre as duas. "Todo literal do
+repositório está no artefato" **não implica** "o artefato não tem nada além do repositório". As duas
+perguntas precisam de duas medições.
 
 Não conferido: as colunas do catálogo externo `doufsxqlfjyuvxuezpln` por introspecção direta — a
 Management API respondeu `403 account does not have the necessary privileges` para esse projeto.
