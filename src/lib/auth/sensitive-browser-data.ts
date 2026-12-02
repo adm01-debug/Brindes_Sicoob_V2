@@ -8,6 +8,20 @@
  */
 import { useNavigationStore } from '@/stores/useNavigationStore';
 
+/**
+ * Prefixos de chave por usuário que o logout tem de varrer.
+ *
+ * Lista estática não alcança chave dinâmica. O autosave de orçamento grava em
+ * `autosave_quote:<escopo>:<id>` e `autosave_draft:<escopo>:<id>`
+ * (`src/components/quotes/QuoteAutoSave.tsx:255-260` monta a chave,
+ * `src/hooks/useAutoSave.ts:36` grava com o prefixo `autosave_`), e o conteúdo
+ * é o rascunho inteiro: cliente, itens e preços. Sem a varredura por prefixo,
+ * esse dado comercial ficava no `localStorage` da máquina compartilhada para o
+ * vendedor seguinte — exatamente o que o comentário acima diz que o logout tem
+ * de impedir.
+ */
+export const SENSITIVE_LOCAL_STORAGE_PREFIXES = ['autosave_'] as const;
+
 export const SENSITIVE_LOCAL_STORAGE_KEYS = [
   'product-favorites',
   'product-comparison',
@@ -29,6 +43,17 @@ export function clearSensitiveBrowserData(): void {
     // senão a chave volta.
     useNavigationStore.getState().clear();
     SENSITIVE_LOCAL_STORAGE_KEYS.forEach((key) => localStorage.removeItem(key));
+    // Varredura por prefixo, para as chaves que não cabem em lista estática.
+    // Coleta antes de remover: `localStorage.key(i)` reindexa a cada remoção, e
+    // remover dentro do laço pularia chaves.
+    const porPrefixo: string[] = [];
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const key = localStorage.key(i);
+      if (key && SENSITIVE_LOCAL_STORAGE_PREFIXES.some((p) => key.startsWith(p))) {
+        porPrefixo.push(key);
+      }
+    }
+    porPrefixo.forEach((key) => localStorage.removeItem(key));
   } catch (error) {
     console.warn('Falha ao limpar armazenamento local no logout', error);
   }
