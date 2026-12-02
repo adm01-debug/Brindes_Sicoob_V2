@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
 import { useSicoobBudget } from "@/hooks/sicoob/useSicoobBudget";

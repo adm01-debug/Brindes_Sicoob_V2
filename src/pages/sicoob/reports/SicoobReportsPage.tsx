@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import {
@@ -298,7 +298,7 @@ function ReportsToolbar({
   onExportExcel,
 }: {
   date?: DateRange;
-  setDate: React.Dispatch<React.SetStateAction<DateRange | undefined>>;
+  setDate: Dispatch<SetStateAction<DateRange | undefined>>;
   isExporting: boolean;
   onExportPDF: () => void;
   onExportExcel: () => void;
@@ -422,7 +422,7 @@ function OrdersExtract({
   isLoading: boolean;
   error: unknown;
 }) {
-  let content: React.ReactNode;
+  let content: ReactNode;
   if (isLoading) {
     content = (
       <TableRow>
