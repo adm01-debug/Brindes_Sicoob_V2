@@ -7,8 +7,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import { deliverStepUpOtp } from "../_shared/step-up-otp-delivery.ts";
 
-// Module-scope CORS headers — atribuído per-request no handler.
-let corsHeaders: Record<string, string> = {};
 
 type RpcEnvelope<T> = { data: T | null; error: { message: string } | null };
 type StepUpChallengeRow = { challenge_id: string; otp_plain: string; expires_at: string };
@@ -40,11 +38,32 @@ interface RequestBody {
   cancel_reason?: string;
 }
 
-function json(data: unknown, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
+/**
+ * Fabrica do auxiliar de resposta, ligada aos cabecalhos DAQUELA requisicao.
+ *
+ * Antes, `corsHeaders` era um `let` de escopo de MODULO reatribuido a cada
+ * requisicao, e o auxiliar lia essa variavel compartilhada. Em Deno o laco de
+ * eventos e unico: entre a atribuicao e a resposta existe `await`, e nesse
+ * intervalo outra requisicao sobrescreve a variavel — a resposta de A sai com o
+ * `Access-Control-Allow-Origin` de B. Medido em 02/12/2026 em 12 funcoes, com
+ * janelas de 5 a 39 `await`.
+ *
+ * Nao e roubo de dado entre origens: `getCorsHeaders` so devolve origem da
+ * allowlist, e origem desconhecida recebe o fallback. O efeito e falha
+ * INTERMITENTE de CORS — o navegador bloqueia a resposta porque o cabecalho nao
+ * corresponde a quem pediu. Da chamado de "as vezes nao carrega" que ninguem
+ * reproduz.
+ *
+ * A fabrica mantem todos os pontos de chamada intactos: o `const` dentro do
+ * handler tem o mesmo nome do auxiliar de antes.
+ */
+function criarJson(corsHeaders: Record<string, string>) {
+  return (data: unknown, status = 200) => {
+    return new Response(JSON.stringify(data), {
+      status,
+      headers: { ...corsHeaders, "Content-Type": "application/json" },
+    });
+  };
 }
 
 /** Trunca strings longas para evitar metadata gigante. */
@@ -56,7 +75,8 @@ function safeLabel(label: string | undefined | null, max = 200): string | null {
 }
 
 Deno.serve(async (req) => {
-  corsHeaders = getCorsHeaders(req);
+  const corsHeaders = getCorsHeaders(req);
+  const json = criarJson(corsHeaders);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
