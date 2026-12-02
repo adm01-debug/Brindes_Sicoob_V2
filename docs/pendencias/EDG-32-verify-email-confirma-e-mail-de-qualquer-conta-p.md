@@ -45,7 +45,12 @@ despublicar e remover; a confirmação nativa do Supabase Auth já cobre o caso.
   `402 entitlement_required / function.max_count`, run 46771480555) e restaram
   2 vagas.
 - Medicao em producao (02/12/2026, por ping):
-  - `verify-email` ................... 200 (publicada e inerte)
+  - `verify-email` ................... 200 ao ping; e o ping nao distingue
+    versao inerte de versao vulneravel, porque `OPTIONS` responde 200 nas
+    duas. Entao invoquei de verdade (02/12/2026, POST com UUID zerado, que
+    nao ativa conta de ninguem): resposta **410 `endpoint_desativado`**. A
+    versao SERVINDO em producao e a inerte, nao so a do repositorio. Isso
+    fecha a duvida: despublicar aqui libera vaga, nao corrige brecha.
   - `migrate-helper` ................. 404 (ja fora)
   - `generate-mockup-nanobanana` ..... 404 (ja fora)
   - `cleanup-novelties`, `product-webhook`, `quote-public-view` ... 404 (01/12)
