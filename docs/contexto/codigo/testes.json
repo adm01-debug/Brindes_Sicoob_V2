@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1021,
+ "total": 1022,
  "por_tipo": {
   "contrato": 13,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 780
+  "unit": 781
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 760
+   "arquivos": 761
   },
   {
    "padrao": "e2e/",
@@ -7951,6 +7951,17 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/scripts/manifesto-ambientes.test.ts",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    "scripts/release/build-version.mjs",
+    "scripts/release/gerar-manifesto-ambientes.mjs"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "tests/scripts/npm-audit-policy.test.ts",
    "tipo": "unit",
    "linhas": 66,
@@ -8936,7 +8947,7 @@
   "scripts/check-critical-test-skip-budget.mjs": 1,
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
-  "scripts/ci/verify-supabase-functions-published.mjs": 4,
+  "scripts/ci/verify-supabase-functions-published.mjs": 5,
   "scripts/db/apply-sicoob-migrations.mjs": 8,
   "scripts/db/audit-core-rls.mjs": 1,
   "scripts/db/check-live-api-inventory.mjs": 1,
@@ -8960,6 +8971,8 @@
   "scripts/lib/playwright-report.mjs": 1,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
+  "scripts/release/build-version.mjs": 1,
+  "scripts/release/gerar-manifesto-ambientes.mjs": 1,
   "scripts/rules/diff.mjs": 2,
   "scripts/rules/lib.mjs": 1,
   "scripts/rules/rules/checkers.mjs": 1,

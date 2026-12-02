@@ -82,6 +82,12 @@
   "scripts/maintenance/typecheck.mjs": [
    "scripts/maintenance/lib.mjs"
   ],
+  "scripts/release/gerar-manifesto-ambientes.d.mts": [
+   "scripts/release/build-version.d.mts"
+  ],
+  "scripts/release/gerar-manifesto-ambientes.mjs": [
+   "scripts/release/build-version.mjs"
+  ],
   "scripts/revisao/lacunas-20260927.cenarios.tsx": [
    "src/components/quotes/QuoteAutoSave.tsx",
    "src/services/QuoteService.ts",
@@ -12976,6 +12982,9 @@
   "supabase/functions/webhook-inbound/index.ts": [
    "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/read-limited-body.ts"
+  ],
+  "vite.config.ts": [
+   "scripts/release/build-version.mjs"
   ]
  }
 }

@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3055)",
-   "Markdown (981)",
+   "TypeScript (3058)",
+   "Markdown (982)",
    "SQL (721)",
-   "JSON (296)",
-   "JavaScript (161)",
+   "JSON (297)",
+   "JavaScript (163)",
    "Python (73)",
    "YAML (25)",
    "CSS (7)"
@@ -105,6 +105,8 @@
    "preview": "vite preview",
    "qa:visual:demo": "node scripts/qa/demo-browser.mjs",
    "qa:visual:login": "node scripts/qa/login-browser.mjs",
+   "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
+   "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
    "seed:qa": "node scripts/seed-qa.mjs",
    "smoke": "node scripts/smoke-tests.mjs",
    "test": "vitest run",
@@ -866,7 +868,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Brindes Sicoob V2",
-   "linhas": 162
+   "linhas": 163
   },
   {
    "arquivo": "AUDIT_EXPORT_FILTERED.md",
@@ -2152,6 +2154,10 @@
    {
     "papel": "tooltip",
     "ocorrencias": 2
+   },
+   {
+    "papel": "CRM",
+    "ocorrencias": 1
    },
    {
     "papel": "article",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "72d3c36bed1ef7aa1628dc6e8709e62ef52e224f",
+  "commit": "5f01c09ade1f973300fad838c400631d11b7a44f",
   "branch": "main",
-  "data_commit": "2026-12-02T02:19:10Z",
+  "data_commit": "2026-12-02T02:38:25Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f01c09",
+    "data": "2026-12-02",
+    "assunto": "feat(release): identidade do build no artefato e manifesto de ambientes (#583)"
+   },
    {
     "sha": "72d3c36",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "b943bb2",
     "data": "2026-12-01",
     "assunto": "fix(manage-users): supervisor não cria nem assume conta dev (#565)"
-   },
-   {
-    "sha": "e462e21",
-    "data": "2026-12-01",
-    "assunto": "docs(qa): auditoria de QA somente-leitura + plano de correção em 300 etapas (#564)"
    }
   ],
-  "arquivos_mudados_7d": 606,
+  "arquivos_mudados_7d": 617,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 58
+    "mudancas": 60
    },
    {
     "pasta": "src/components/bi",
@@ -203,10 +203,18 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -223,14 +231,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5437,
-  "arquivos_codigo": 3286,
-  "linhas_codigo": 521203,
+  "arquivos_total": 5444,
+  "arquivos_codigo": 3291,
+  "linhas_codigo": 521694,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1021,
+  "testes": 1022,
   "workflows": 18,
-  "scripts": 121,
-  "docs_md": 981
+  "scripts": 123,
+  "docs_md": 982
  },
  "por_pasta": {
   "docs/execucao": {
@@ -698,6 +698,10 @@
    "arquivos": 3,
    "linhas": 2612
   },
+  "scripts/release": {
+   "arquivos": 4,
+   "linhas": 332
+  },
   "scripts/revisao": {
    "arquivos": 18,
    "linhas": 2119
@@ -975,8 +979,8 @@
    "linhas": 3720
   },
   "tests/scripts": {
-   "arquivos": 36,
-   "linhas": 3447
+   "arquivos": 37,
+   "linhas": 3570
   },
   "tests/search": {
    "arquivos": 1,
@@ -1052,7 +1056,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 120
+   "linhas": 156
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -1163,7 +1167,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 486,
+  "console_log": 488,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 17,

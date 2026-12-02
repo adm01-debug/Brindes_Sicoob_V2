@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 121,
+ "total": 123,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -980,6 +980,27 @@
    "linhas": 198,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/release/build-version.mjs",
+   "descricao": "Identidade do artefato servido: de qual commit saiu o bundle que está no ar. PLA-T039: antes disto, nada no artefato publicado identificava o commit, então",
+   "linhas": 71,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/release/gerar-manifesto-ambientes.mjs",
+   "descricao": "PLA-T001 / PLA-T097: manifesto único de referência e ambientes. O que está decidido sobre este sistema vive espalhado — publicador em",
+   "linhas": 234,
+   "env": [],
+   "npm_scripts": [
+    "release:manifesto",
+    "release:manifesto:conferir"
+   ],
    "workflows": [],
    "orfao": false
   },

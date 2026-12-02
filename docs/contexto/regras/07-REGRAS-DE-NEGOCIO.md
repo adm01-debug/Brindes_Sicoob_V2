@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72d3c36bed` · branch `main` · 2026-12-02 02:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f01c09ade` · branch `main` · 2026-12-02 02:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1154,6 +1154,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `agent` | compara, escreve | `src/components/workflows/WorkflowCanvas.tsx`<br>`src/components/workflows/WorkflowEditDialog.tsx` |
 | `type` | `apparel` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>`supabase/functions/process-batch-export/index.ts`<br>… +1 |
+| `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `auth_error` | escreve | `tests/p0/_mocks.ts` |
 | `type` | `bag` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `best` | compara | `src/components/compare/ComparisonHighlights.tsx` |
@@ -1411,8 +1412,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `success` | compara, escreve, filtra | `src/components/admin/connections/FailedDeliveriesPanel.tsx`<br>`src/components/admin/security/keys/audit/McpAuditRow.tsx`<br>`src/components/kit-builder/VolumeIndicator.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useAiUsage.ts`<br>… +14 |
 | `status` | `super` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
-| `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
-| … +112 linhas — lista completa em `context.json` | | | |
+| … +113 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5531,6 +5531,10 @@ _nenhum item encontrado_
 | A consulta não retornou valor | `scripts/qa/simular-salvamento-orcamento-atomico.py` |
 | A consulta não retornou o valor esperado | `scripts/qa/simular-versionamento-orcamento-atomico.py` |
 | A consulta não retornou valor | `scripts/qa/simular-webhook-internal-auth.py` |
+| FORBIDDEN_PROJECT_IDS vazio | `scripts/release/gerar-manifesto-ambientes.mjs` |
+| scripts/e2e-target.mjs sem FORBIDDEN_PROJECT_IDS | `scripts/release/gerar-manifesto-ambientes.mjs` |
+| supabase/config.toml sem project_id | `scripts/release/gerar-manifesto-ambientes.mjs` |
+| verify-supabase-functions-published.mjs sem requiredFunctions | `scripts/release/gerar-manifesto-ambientes.mjs` |
 | quota-sintetica | `scripts/revisao/rascunhos-20260924.cenarios.tsx` |
 | Dependência não simulada: ${nome} | `scripts/revisao/simular-lacunas.mjs` |
 | Rede proibida nesta simulação | `scripts/revisao/simular-lacunas.mjs` |
@@ -5654,11 +5658,7 @@ _nenhum item encontrado_
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao remover localização | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao remover técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
-|  className= | `src/components/admin/personalization-manager/ProductPersonalizationManager.tsx` |
-| Erro ao adicionar componente | `src/components/admin/personalization-manager/usePersonalizationManager.ts` |
-| … +1035 linhas — lista completa em `context.json` | |
+| … +1039 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5765,7 +5765,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7834 testes em 823 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7849 testes em 824 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5893,6 +5893,7 @@ _nenhum item encontrado_
 | `tests/lib/format-extended.test.ts` | 15 | formatCurrency · formats zero · formats integer · formats cents … |
 | `tests/lib/purchasing-sla.test.ts` | 15 | métricas canônicas da gestão de compras · calcula pendências, SLA e totais a partir dos pedidos visíveis · fila recém-criada e nenhuma aprovação não viram 100% · não apresenta agregado parcial quando a consulta trunca … |
 | `tests/scripts/check-critical-test-skip-budget.test.ts` | 15 | findSkips — formas de desligar um teste · x %s · evaluate — orçamento por arquivo · aceita exatamente o orçamento … |
+| `tests/scripts/manifesto-ambientes.test.ts` | 15 | manifesto de ambientes (PLA-T001) · lê o projeto canônico da fonte, não de valor digitado · não confunde alvo proibido de E2E com projeto somente leitura · usa a allowlist real do verificador de CI e distingue do que existe no repo … |
 | `tests/unit/budget-entries-dialog.test.ts` | 15 | totalDoLivro · soma so o estado pedido · livro vazio soma zero em vez de quebrar · lancamentosSemPedido … |
 | `tests/utils/colorSorting-extended.test.ts` | 15 | sortByColorGroup · should return empty array for empty input · should sort Preto before Branco before Azul · should sort dark variants before light within same group … |
 | `tests/utils/price-freshness.default-threshold.test.ts` | 15 | getPriceFreshness — default 60d quando threshold não existe · garante que a constante default vale 60 dias (contrato público) · usa default 60d quando threshold é null (cenário real do BD externo) · usa default 60d quando threshold é undefined (campo ausente do payload) … |
@@ -6068,8 +6069,7 @@ _nenhum item encontrado_
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
-| `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
-| … +523 linhas — lista completa em `context.json` | | |
+| … +524 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

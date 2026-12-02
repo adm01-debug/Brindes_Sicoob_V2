@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (760)",
+   "tests/ (761)",
    "e2e/ (151)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(release): identidade do build no artefato e manifesto de ambientes (#583)",
    "docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)",
    "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)",
    "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)",
-   "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)",
-   "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)"
+   "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
