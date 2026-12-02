@@ -53,10 +53,10 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 11 | `cleanup-novelties` | Endpoint inerte (410) | nenhum | — | ORFA | Publicado ocupando vaga (EDG-08). |
 | 12 | `cnpj-lookup` | Consulta CNPJ na CNPJá | src/utils/cnpj-lookup.ts:27 | CNPJA_API_KEY | BLOQUEADA_EXTERNA | EDG-36. |
 | 13 | `collections-public-react` | Reações em coleção pública | src/pages/PublicCollectionPage.tsx:280 | — | OK | CORS `*` inline. |
-| 14 | `collections-watcher` | Alerta queda de preço (coleções) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
+| 14 | `collections-watcher` | Alerta queda de preço (coleções) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
 | 15 | `commemorative-dates` | Datas comemorativas do catálogo | src/hooks/useCommemorativeDates.ts:62 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Sem env devolve vazio silencioso (EDG-06). |
 | 16 | `comparison-ai-advisor` | Conselheiro IA de comparação | src/components/compare/AIComparisonAdvisor.tsx:57 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
-| 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
+| 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
 | 18 | `comparisons-public-react` | Reações em comparação pública | src/pages/PublicComparisonPage.tsx:244 | — | OK | CORS `*` inline. |
 | 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" é fingido (EDG-48). |
 | 20 | `connections-auto-test` | Auto-teste periódico de conectores | cron `connections-auto-test` (migr. 20260923140000:122) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | Cron confirmado ativo em 28/09. |
@@ -75,7 +75,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 33 | `external-db-bridge` | Ponte leitura catálogo externo | ~70 chamadas em src (ex.: src/lib/external-db/invoke.ts:13); cron keepalive | EXTERNAL_PROMOBRIND_URL (DB/env), EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY (DB/env) | PARCIAL | Escritas do admin recusadas (EDG-05). |
 | 34 | `external-db-inspect` | Inspeção de schema externo (dev) | src/pages/admin/AdminExternalDbPage.tsx:29; src/hooks/useExternalDbInspect.ts:33 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Credencial só env (EDG-06). |
 | 35 | `favorites-public-react` | Reações em favoritos públicos | src/hooks/useFavoriteReactions.ts:55 (URL do projeto fixa) | — | OK | URL de projeto hardcoded no front. |
-| 36 | `favorites-watcher` | Alerta queda de preço (favoritos) | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
+| 36 | `favorites-watcher` | Alerta queda de preço (favoritos) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
 | 37 | `force-global-logout` | Logout global de usuários | src/components/admin/security/ForceGlobalLogoutDialog.tsx:34 | — | OK | — |
 | 38 | `full-op-diagnostics` | Diagnóstico operacional (dev) | src/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel.tsx:81 | — | OK | — |
 | 39 | `generate-ad-image` | Gera imagem publicitária (IA) | src/hooks/useMagicUpGeneration.ts:200 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
@@ -595,7 +595,9 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### Saúde / monitoramento
 
 ### EDG-41  13 rotinas "de cron" sem agendamento
-- Status: ORFA
+- Status: PARCIAL — remedido em produção para 5 das 13; os 3 watchers de preço entram por `20261201220000_agenda_watchers_de_preco.sql` (job `sicoob-price-watchers`, diário 05:40 UTC, despachante `dispatch_sicoob_price_watchers()` lendo URL e segredo do Vault). Restam 6 sem decisão: `process-queue`, `process-scheduled-reports`, `send-digest`, `quote-followup-reminders`, `ownership-audit`, `monthly-health-report`.
+- ~~Status original: ORFA~~
+- Medição em produção (`cfmzkthhgliqelozlmwu`, 01/12/2026): `cron.job` tem 21 jobs e `pg_get_functiondef` acha 9 despachantes `/functions/v1/`. Cruzando com as 13 da lista: `send-scheduled-reports` roda (`scheduled-reports-worker`, `dispatch_scheduled_reports`, `*/10 * * * *`); `connections-health-check` roda (`connections-health-check`, `dispatch_sicoob_connections_health_check`, `7,22,37,52 * * * *`); `send-notification` não é rotina de cron — é chamada por `enqueue_notification_push()`; `cleanup-notifications` está coberta pela função SQL `public.cleanup_old_notifications()` (job `cleanup-old-notifications`, `30 3 * * *`), e a edge homônima é redundante; os 3 watchers de preço passam a rodar com esta migration. Os outros 6 seguem sem job e sem despachante.
 - Origem: manifesto `edge-authz-manifest.ts:93-109` ("pg_cron diário", "pg_cron — price drop watcher" etc.); `docs/EDGE_FUNCTIONS.md:20,45,46,52`; comentário "cron-driven (every 15min)" em `connections-health-check/index.ts:3`.
 - Evidência no código: nenhuma migration, workflow ou função agenda/chama `cleanup-notifications`, `collections-watcher`, `favorites-watcher`, `comparison-price-watcher`, `process-queue`, `process-scheduled-reports`, `send-scheduled-reports`, `send-digest`, `quote-followup-reminders`, `connections-health-check`, `ownership-audit`, `monthly-health-report`, `send-notification` (busca por nome em `supabase/migrations` = 0). Todas exigem `INTERNAL_FUNCTION_SECRET`, então só um despachante do Vault poderia chamá-las. A UI de incidentes espera o cron (`src/components/admin/connections/useRecentIncidents.ts:4-10`).
 - O que falta: decidir quais permanecem, criar despachantes `dispatch_sicoob_*` como em `20260923140000`, e despublicar as demais.
