@@ -253,6 +253,22 @@ describe("literais numéricos", () => {
     expect(s.has("12.5")).toBe(true);
   });
 
+  it("número é comparado só no mesmo módulo, de propósito", () => {
+    // Número se repete por coincidência: `503` existe em 4 funções sem relação
+    // entre si. Se a busca fosse no repo inteiro, o `503` do `health-check` -
+    // que ninguém devolve naquela função - desapareceria, e com ele a única
+    // pergunta do lote que o código não responde. O preço aceito é o falso
+    // positivo do valor que virou constante nomeada em outro módulo.
+    const d = compararModulo({
+      spec: "functions/health-check/index.ts",
+      publicado: "const r = new Response(null, { status: 503 });",
+      repo: "const r = new Response(null, { status: 204 });",
+      fonteInteiro: "return jsonResponse({ erro: 1 }, 503);", // 503 existe em OUTRA funcao
+    });
+    expect(d.numerosOrfaos).toEqual(["503"]);
+    expect(classificarDivergencia(d)).toBe("a-classificar");
+  });
+
   it("número vivo em produção e ausente do repo entra como caso a classificar", () => {
     const d = compararModulo({
       spec: "functions/a/index.ts",
