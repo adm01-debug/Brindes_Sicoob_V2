@@ -218,12 +218,6 @@ async function buildDossier() {
       path: 'supabase/functions/admin-audit-hook/index.ts',
       quote: 'admin_audit_log',
     },
-    {
-      item: 'Criptografia de Dados em Repouso (Camada App)',
-      severity: 'P2',
-      path: 'src/services/encryption.ts',
-      quote: 'AES-GCM',
-    },
   ];
 
   let gapsReport =

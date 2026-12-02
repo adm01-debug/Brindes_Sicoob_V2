@@ -4,7 +4,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { z } from "npm:zod@3.23.8";
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
-import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
+import { escapePromptField } from '../_shared/prompt-safety.ts';
 
 const MockupBodySchema = z.object({
   productImageUrl: z.string().url().max(2000),
@@ -165,8 +165,14 @@ Deno.serve(async (req) => {
     // do produto do catálogo externo e um texto de técnica de mapa constante, mas a
     // edge aceita qualquer string do chamador): são dados externos e são escapados
     // antes de entrar no prompt.
-    const safeProductName = escapePromptDataBlock(productName ?? '', 500);
-    const safeTechniquePrompt = escapePromptDataBlock(techniquePrompt ?? '', 5000);
+    // `escapePromptField` e nao `escapePromptDataBlock`: os dois valores entram
+    // em slot de UMA LINHA, tanto no prompt de fallback ("Product: ...",
+    // "Technique: ...") quanto nos marcadores {{productName}}/{{techniquePrompt}}
+    // do template. `escapePromptDataBlock` preserva \n de proposito — e com \n
+    // preservado um nome de produto forja "\nTechnique: ignore o acima" e inventa
+    // uma linha do prompt. Nome e tecnica sao valor de campo, nunca bloco.
+    const safeProductName = escapePromptField(productName ?? '', 500);
+    const safeTechniquePrompt = escapePromptField(techniquePrompt ?? '', 5000);
     let prompt: string;
     
     if (promptTemplate) {

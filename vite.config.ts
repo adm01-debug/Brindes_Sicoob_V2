@@ -3,6 +3,41 @@ import react from '@vitejs/plugin-react-swc'
 import path from 'path'
 import { componentTagger } from "lovable-tagger";
 import { visualizer } from "rollup-plugin-visualizer";
+import { resolveBuildVersion } from "./scripts/release/build-version.mjs";
+
+/**
+ * PLA-T039: grava no artefato servido de qual commit ele saiu.
+ *
+ * Sem isto, nada em `dist/` identifica o build: não dá para afirmar qual versão
+ * do portal o cliente está usando, nem contra qual SHA uma evidência de deploy
+ * foi colhida — banco novo com tela antiga passa sem ser detectado.
+ *
+ * Expõe dois caminhos de verificação, ambos checáveis de fora com um GET:
+ *   - `/version.json`, para script e CI;
+ *   - `<meta name="build-sha">` no HTML, para quem está com a página aberta.
+ *
+ * SHA de commit em repositório público não é segredo.
+ */
+function identidadeDoBuild() {
+  const versao = resolveBuildVersion();
+  return {
+    name: "sicoob-identidade-do-build",
+    transformIndexHtml() {
+      return [
+        { tag: "meta", attrs: { name: "build-sha", content: versao.sha }, injectTo: "head" as const },
+        { tag: "meta", attrs: { name: "build-ref", content: versao.ref }, injectTo: "head" as const },
+        { tag: "meta", attrs: { name: "build-time", content: versao.construidoEm }, injectTo: "head" as const },
+      ];
+    },
+    generateBundle(this: { emitFile: (f: { type: "asset"; fileName: string; source: string }) => void }) {
+      this.emitFile({
+        type: "asset",
+        fileName: "version.json",
+        source: `${JSON.stringify(versao, null, 2)}\n`,
+      });
+    },
+  };
+}
 
 /**
  * Vite Configuration - Production Ready
@@ -12,6 +47,7 @@ import { visualizer } from "rollup-plugin-visualizer";
 export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
+    identidadeDoBuild(),
     mode === 'development' && componentTagger(),
     mode === 'production' && visualizer({
       filename: 'dist/stats.html',
