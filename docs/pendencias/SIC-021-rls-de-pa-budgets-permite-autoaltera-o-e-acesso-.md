@@ -36,4 +36,31 @@ RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a pr�
 
 ## Estado final
 
-- CONFIRMADO em 2026-11-21 via `pg_policies` (SQL direto, Management API): guards RESTRICTIVE aplicados em pa_budgets e cooperativa_budgets — `pa_budgets_anon_deny`/`cooperativa_budgets_anon_deny` (ALL, role anon, qual=false), `pa_budgets_active_scope_{insert,select,update,delete}_guard`, `cooperativa_budgets_active_scope_*_guard`, consolidados `sicoob_merged_*`. Migration 20261013115605 APLICADA no banco de producao. Comportamento de autoedicao bloqueada NAO exercitado (sem dados reais; tabelas de verba preservadas).
+
+- CONFIRMADO em 2026-11-21 via `pg_policies` (SQL direto, Management API): guards RESTRICTIVE
+  aplicados em `pa_budgets` e `cooperativa_budgets` — `pa_budgets_anon_deny`/
+  `cooperativa_budgets_anon_deny` (ALL, role anon, qual=false),
+  `pa_budgets_active_scope_{insert,select,update,delete}_guard`,
+  `cooperativa_budgets_active_scope_*_guard`, consolidados `sicoob_merged_*`. Migration
+  20261013115605 APLICADA no banco de producao.
+- **Comportamento EXERCITADO — a ressalva anterior estava desatualizada (medido em 01/12/2026).**
+  `scripts/qa/simular-autoridade-verbas-sicoob.py` (292 linhas) roda **no CI**, no passo
+  "Simular autoridade e isolamento das verbas Sicoob" de `.github/workflows/ci.yml`, contra um
+  PostgreSQL descartavel, e cobre justamente o que faltava: gestor da cooperativa A altera o PA da
+  propria cooperativa e nao enxerga nem altera o da B (`:136-139`); gerente do PA nao consegue
+  mexer no proprio `limite_alcada` (`:142`); `verba_consumida` recusado por permissao para gestor e
+  gerente (`:146-156`); gestor com vinculo inativo nao enxerga nada (`:158`). Nao e necessario
+  escrever cenario novo nem exercitar em producao.
+- Observacao de dado: `pa_budgets` tem 6 linhas e `cooperativa_budgets` 1 em producao (contagem de
+  01/12/2026) — a frase "sem dados reais" tambem estava desatualizada. Mesmo assim o exercicio de
+  escrita pertence ao banco descartavel, nunca a producao.
+
+- FECHADO em 2026-12-02. O que faltava era exercitar o comportamento, e isso **já roda no CI**:
+  `scripts/qa/simular-autoridade-verbas-sicoob.py` sobe um Postgres descartável e assegura, com
+  papéis reais, que o gestor da cooperativa A só vê a verba dela (l.136-137), consegue alterar a
+  própria verba mas não a da cooperativa B (l.138-139), que o gerente não consegue subir
+  `limite_alcada` (l.142, permanece 500), que nem gestor nem gerente alteram `verba_consumida`
+  (l.154-156) e que gestor inativo não vê nada (l.158). O script é passo obrigatório de
+  `.github/workflows/ci.yml:121` e de `.github/workflows/sicoob-ci.yml:51`. Com a migration
+  20261013115605 já aplicada em produção (confirmado em 21/11 via `pg_policies`), a regra está
+  no banco e a catraca está no CI.
