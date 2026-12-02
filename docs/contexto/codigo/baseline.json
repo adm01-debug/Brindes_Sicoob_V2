@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "32be0a1292f247bf94907c59862ef364d8a73c9c",
+  "commit": "116ca4b78f4b83e1eca99ab4a4c5ada3f5371768",
   "branch": "main",
-  "data_commit": "2026-12-01T21:32:42-03:00",
+  "data_commit": "2026-12-01T21:44:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "116ca4b",
+    "data": "2026-12-01",
+    "assunto": "fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)"
+   },
    {
     "sha": "32be0a1",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "e70fe6c",
     "data": "2026-11-30",
     "assunto": "feat(orcamentos): Enviar ao cliente (sem Bitrix) + headers de segurança na home (#555)"
-   },
-   {
-    "sha": "45f2423",
-    "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#554)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 580,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 121
+    "mudancas": 122
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5426,
+  "arquivos_total": 5428,
   "arquivos_codigo": 3282,
-  "linhas_codigo": 520635,
+  "linhas_codigo": 520668,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 394,
   "edge_functions": 108,
   "tabelas": 295,
-  "migrations": 653,
+  "migrations": 655,
   "cron_jobs": 32,
   "testes": 1017,
   "workflows": 18,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3605
+   "linhas": 3613
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52258
+   "linhas": 52283
   },
   "src/routes": {
    "arquivos": 9,
@@ -1074,7 +1074,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1917
+   "linhas": 1925
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 653,
+ "migrations": 655,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -37518,12 +37518,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Admins can upload QA evidences",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins can upload videos",
      "comando": "insert",
      "para": "public",
@@ -37543,12 +37537,6 @@
     },
     {
      "nome": "Anyone can view personalization images",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Anyone can view QA evidences",
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
@@ -37578,9 +37566,15 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Authenticated Upload Secondary",
+     "nome": "Authenticated read personalization secondary",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Authenticated upload personalization secondary",
      "comando": "insert",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -37716,6 +37710,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "Owner manages personalization secondary",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "proposals_quote_scope_delete",
      "comando": "delete",
      "para": "authenticated",
@@ -37737,12 +37737,6 @@
      "nome": "proposals_quote_scope_update",
      "comando": "update",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Public Access Secondary",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -37827,6 +37821,24 @@
      "nome": "Sistema pode gerenciar quarentena",
      "comando": "all",
      "para": "service_role",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Supervisor reads qa evidences",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Supervisor removes qa evidences",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Supervisor uploads qa evidences",
+     "comando": "insert",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
