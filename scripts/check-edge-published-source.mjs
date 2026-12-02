@@ -182,6 +182,11 @@ export function resolverNoRepo(spec, raiz = RAIZ) {
 export function ehModuloDoProjeto(spec) {
   if (ehPseudoModulo(spec)) return false;
   if (/^[a-z][a-z0-9+.-]*:/i.test(spec)) return false;
+  // Exigir separador descarta nome solto de pedaço de empacotador (`i.ts`, `l.ts`),
+  // que aparece nos BYTES do pacote mas nunca como entrada declarada do header.
+  // Medido nos 98 pacotes: dos 169 especificadores aceitos, 166 são `functions/...`,
+  // 3 são `<slug>/...` e nenhum é nome solto.
+  if (!spec.includes('/')) return false;
   return /\.(ts|tsx|js|mjs|jsx)$/.test(spec);
 }
 
