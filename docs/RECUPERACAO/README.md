@@ -73,6 +73,7 @@ sustenta exclusão. Agora cada item tem a justificativa inteira no anexo corresp
 | [`itens.md`](itens.md) | o inventário arquivo a arquivo: cada caminho fora da `main` e em quais refs aparece |
 | [`testes-pr119.md`](testes-pr119.md) | a suíte de 106 arquivos da PR #119, executada contra a `main`: 8 entram sem mexer em `src/`, 52 são lacuna medida |
 | [`cobertura-refs.md`](cobertura-refs.md) | as 89 branches remotas, uma por uma: onde está o veredito de cada e o que ainda falta nelas |
+| [`handoff-sessao-261202.md`](handoff-sessao-261202.md) | a passagem de bastão de 01–02/12: o que entrou na `main`, o que ficou aberto, as medições que não precisam ser refeitas, as decisões com motivo e as armadilhas de fila |
 | [`evidencias.md`](evidencias.md) | a medição bruta e as refutações, sem corte |
 
 ## O que a segunda rodada mudou
