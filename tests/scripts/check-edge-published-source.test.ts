@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   classificarDivergencia,
+  ehModuloDoProjeto,
+  ehPseudoModulo,
   compararModulo,
   lerEszip,
   literaisEntreAspas,
@@ -84,6 +86,44 @@ describe("leitura do pacote publicado", () => {
   it("acusa seção de fontes truncada em vez de cortar o fonte em silêncio", () => {
     const pacote = montarEszip([{ spec: "functions/a/index.ts", fonte: "const x = 1;" }]);
     expect(() => lerEszip(pacote.subarray(0, pacote.length - 5))).toThrow(/truncada/);
+  });
+});
+
+describe("quais entradas do pacote são módulo do projeto", () => {
+  it("aceita os DOIS prefixos, porque dizem só como a função foi publicada", () => {
+    // `functions/<slug>/...` vem do workflow do repo; `<slug>/...` vem de deploy
+    // feito de outro lugar. Filtrar só o primeiro excluía em silêncio as três
+    // `*-public-react`, que são exatamente as que não passaram pelo fluxo.
+    expect(ehModuloDoProjeto("functions/expert-chat/index.ts")).toBe(true);
+    expect(ehModuloDoProjeto("favorites-public-react/index.ts")).toBe(true);
+  });
+
+  it("descarta dependência remota", () => {
+    expect(ehModuloDoProjeto("https://esm.sh/@supabase/supabase-js@2.45.0")).toBe(false);
+    expect(ehModuloDoProjeto("npm:@supabase/supabase-js@2.49.4")).toBe(false);
+  });
+
+  it("descarta qualquer esquema, inclusive os que eu não previ", () => {
+    // `vfs://N` e `static:` são do runtime da Supabase. A primeira versão do
+    // filtro excluía só http/npm/jsr/node e deixou entrar 26.918 `vfs://`,
+    // cada uma virando um falso "sem arquivo no repo".
+    expect(ehModuloDoProjeto("vfs://0")).toBe(false);
+    expect(ehModuloDoProjeto("static:qualquer-coisa")).toBe(false);
+    expect(ehModuloDoProjeto("file:///tmp/x/index.ts")).toBe(false);
+    expect(ehModuloDoProjeto("data:text/javascript,1")).toBe(false);
+  });
+
+  it("exige extensão de fonte, para entrada sem esquema nem nome de arquivo não passar", () => {
+    expect(ehModuloDoProjeto("functions/a/index")).toBe(false);
+    expect(ehModuloDoProjeto("functions/a/index.ts")).toBe(true);
+    expect(ehModuloDoProjeto("functions/a/util.mjs")).toBe(true);
+  });
+
+  it("descarta entrada de controle do eszip, que não é arquivo", () => {
+    expect(ehPseudoModulo("---EDGE-RUNTIME-METADATA---")).toBe(true);
+    expect(ehPseudoModulo("---SUPABASE-ESZIP-VERSION-ESZIP---")).toBe(true);
+    expect(ehModuloDoProjeto("---EDGE-RUNTIME-METADATA---")).toBe(false);
+    expect(ehPseudoModulo("functions/a/index.ts")).toBe(false);
   });
 });
 

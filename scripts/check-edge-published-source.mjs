@@ -144,6 +144,47 @@ export function literaisEntreAspas(fonte) {
   return s;
 }
 
+/**
+ * Entradas de controle do próprio eszip (`---EDGE-RUNTIME-METADATA---` e
+ * companhia) não são módulo do projeto e não têm arquivo no repo.
+ */
+export function ehPseudoModulo(spec) {
+  return /^-{3}.*-{3}$/.test(spec);
+}
+
+/**
+ * O prefixo do especificador diz COMO a função foi publicada, e os dois casos
+ * existem em produção:
+ *   `functions/<slug>/index.ts` — publicada pelo workflow do repo
+ *      (entrypoint em /home/runner/work/...);
+ *   `<slug>/index.ts`           — publicada de outro lugar, de um diretório
+ *      temporário (entrypoint em /tmp/user_fn_.../source/supabase/functions/...).
+ * Filtrar só o primeiro prefixo excluiria em silêncio justamente as que não
+ * passaram pelo fluxo versionado — que são as que mais importam aqui.
+ */
+export function resolverNoRepo(spec, raiz = RAIZ) {
+  for (const tentativa of [path.join('supabase', spec), path.join('supabase', 'functions', spec)]) {
+    if (existsSync(path.join(raiz, tentativa))) return tentativa;
+  }
+  return null;
+}
+
+/**
+ * Módulo do projeto, em qualquer dos dois prefixos.
+ *
+ * A regra afirma a FORMA do que é nosso em vez de listar esquemas a excluir:
+ * uma lista de exclusão sempre deixa um passar. A primeira versão excluía
+ * `http(s)`, `npm`, `jsr` e `node`, e entraram 26.918 entradas `vfs://N` mais
+ * duas `static:` do runtime da Supabase — que viraram outros tantos falsos
+ * "sem arquivo no repo". Caminho do projeto não tem esquema e termina em
+ * extensão de fonte.
+ */
+export function ehModuloDoProjeto(spec) {
+  if (ehPseudoModulo(spec)) return false;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(spec)) return false;
+  return /\.(ts|tsx|js|mjs|jsx)$/.test(spec);
+}
+
 /** Junta todo o fonte de `supabase/functions`, para saber se um literal só mudou de arquivo. */
 export function lerFonteInteiro(dir = DIR_FUNCOES) {
   let txt = '';
@@ -229,17 +270,17 @@ export async function auditar({ projeto = PROJETO_OFICIAL, slugs = null, aoVivo 
       }
       if (!buf) { relatorio.push({ slug, estado: 'nao-colhida', detalhe: erro }); continue; }
 
-      const modulos = lerEszip(buf).filter((m) => m.spec.startsWith('functions/') && m.fonte);
+      const modulos = lerEszip(buf).filter((m) => m.fonte && ehModuloDoProjeto(m.spec));
       for (const m of modulos) {
-        const noRepo = path.join(RAIZ, 'supabase', m.spec);
-        if (!existsSync(noRepo)) {
+        const noRepo = resolverNoRepo(m.spec);
+        if (!noRepo) {
           relatorio.push({ slug, spec: m.spec, estado: 'ausente-no-repo' });
           continue;
         }
         const d = compararModulo({
           spec: m.spec,
           publicado: m.fonte.toString('utf8'),
-          repo: readFileSync(noRepo, 'utf8'),
+          repo: readFileSync(path.join(RAIZ, noRepo), 'utf8'),
           fonteInteiro,
         });
         relatorio.push({ slug, ...d, estado: classificarDivergencia(d) });
