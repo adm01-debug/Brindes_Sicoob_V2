@@ -76,10 +76,16 @@ export function MobilePersonalizationSummary({
           </Sheet>
 
           {/* Right: CTA */}
+          {/* Mesmo motivo do rodapé da barra lateral: esta barra fica fixa no
+              fundo da tela no mesmo estado em que o resumo confirmado aparece,
+              então sem este `disabled` o preço desatualizado seguiria a um
+              clique de distância no celular. */}
           <Button
             size="sm"
             className="gap-2 shrink-0 rounded-xl shadow-lg shadow-primary/20"
             onClick={onGenerateQuote}
+            disabled={wizard.precoDesatualizado}
+            data-testid="gerar-orcamento-mobile"
           >
             <FileText className="h-4 w-4" />
             Orçamento

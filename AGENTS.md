@@ -126,8 +126,12 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   Vercel é o publicador oficial (decidido 08/11/2026); nenhum workflow publica o front. CSP
   duplicada em `vercel.json` e `public/_headers` — mexeu em uma, mexa na outra.
 - **Edge functions** — deploy só por `deploy-sicoob-functions.yml` (dispatch com `PUBLICAR`, allowlist de
-  28 funções, incluindo os 6 workers de `pg_cron`); as outras ~79 não sobem por ali. Confirme o run;
-  nunca deploy manual.
+  34 funções, incluindo os 7 workers de `pg_cron`); as outras 76 **não sobem por ali**. Confirme o run;
+  nunca deploy manual. **Corrigir função fora da allowlist não muda nada em produção**: medido em
+  02/12/2026, 43 funções que o front invoca estão fora dela (`npm run check:edge-allowlist:listar`), e
+  por isso a correção de injeção de prompt da #580 chegou a 6 das 16 edges de IA. Entrar na allowlist é
+  mudança de perímetro de produção: vai em lote, com o dono. A catraca
+  `npm run check:edge-allowlist` reprova dívida NOVA contra `.edge-allowlist-baseline.json`.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou workflows
   (10 required checks, `strict=true`, `enforce_admins=true`, conversas resolvidas). Mudou perímetro →
   atualize a tabela desse doc na mesma PR.
@@ -138,9 +142,10 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
   vendedor, verba de PA, kit/recompra, preço do catálogo, aprovação, upload ou cleanup de E2E.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
-- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 106 funções, `supabase/migrations/` com
-  590 arquivos), Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no
-  `.gitignore`), Node 24.
+- Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 110 funções, das quais 32 sobem por
+  `deploy-sicoob-functions.yml`, `supabase/migrations/` com 652 arquivos, 79 na allowlist de aplicação),
+  Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no `.gitignore`),
+  Node 24. Contagens medidas por `npm run release:manifesto` → `docs/execucao/manifesto-ambientes.json`.
 - `npx vitest run <caminho>`; `node scripts/tscheck-files.mjs <arquivos>` (ou `npm run typecheck`);
   `npx eslint <arquivos>`; `npm run test:scenarios`; `npm run test:e2e:smoke`; `npm run build`;
   `npm run check:agents-md` (integridade deste arquivo e de `docs/agentes/`).
