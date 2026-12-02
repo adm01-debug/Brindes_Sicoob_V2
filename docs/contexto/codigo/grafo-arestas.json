@@ -675,8 +675,7 @@
   ],
   "src/components/admin/connections/CredentialsChangedBanner.tsx": [
    "src/components/ui/button.tsx",
-   "src/hooks/useSecretsManager.ts",
-   "src/integrations/supabase/client.ts"
+   "src/hooks/useSecretsManager.ts"
   ],
   "src/components/admin/connections/CredentialsSourceFilter.tsx": [
    "src/components/admin/connections/CredentialsSourceFilterContext.tsx",

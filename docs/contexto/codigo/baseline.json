@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
+  "commit": "1431061a694f4d82c2e943a0b6b49ad1130bb815",
   "branch": "main",
-  "data_commit": "2026-12-02T13:01:39Z",
+  "data_commit": "2026-12-02T15:08:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1431061",
+    "data": "2026-12-02",
+    "assunto": "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)"
+   },
    {
     "sha": "4af6b4b",
     "data": "2026-12-02",
@@ -126,18 +131,13 @@
     "sha": "10304ec",
     "data": "2026-12-01",
     "assunto": "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)"
-   },
-   {
-    "sha": "054ad4c",
-    "data": "2026-12-01",
-    "assunto": "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)"
    }
   ],
-  "arquivos_mudados_7d": 653,
+  "arquivos_mudados_7d": 650,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 344
+    "mudancas": 345
    },
    {
     "pasta": "src/pages/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5458,
-  "arquivos_codigo": 3305,
-  "linhas_codigo": 523872,
+  "arquivos_total": 5459,
+  "arquivos_codigo": 3306,
+  "linhas_codigo": 524098,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1034,
+  "testes": 1035,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167434
+   "linhas": 167524
   },
   "src/constants": {
    "arquivos": 3,
@@ -891,8 +891,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 189,
-   "linhas": 32140
+   "arquivos": 190,
+   "linhas": 32276
   },
   "tests/contexts": {
    "arquivos": 3,

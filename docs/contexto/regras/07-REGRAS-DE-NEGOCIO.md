@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4af6b4b287` · branch `main` · 2026-12-02 15:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1431061a69` · branch `main` · 2026-12-02 17:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2125,6 +2125,14 @@ _nenhum item encontrado_
 - **shouldShowInlinePreview(defaultPreview: boolean, expanded: boolean, empty: boolean, hasPending: boolean)** — `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`
   ```
   return defaultPreview && !expanded && (!empty || hasPending);
+  ```
+- **revalidarUmaVez(list: Listar, baselineRef: { current: Snapshot | null })** — `src/components/admin/connections/CredentialsChangedBanner.tsx`
+  ```
+  const secrets = await list(); if (!Array.isArray(secrets)) return null; const previous = baselineRef.current; if (previous && previous.size > 0 && secrets.length === 0) return 'sem-dados' as const; baselineRef.current = snapshotOf(secrets); if (!previous) return null; const resumo = diffSnapshots(previous, baselineRef.current); return resumo.changes === 0 ? null : resumo;
+  ```
+- **revalidate()** — `src/components/admin/connections/CredentialsChangedBanner.tsx`
+  ```
+  const resumo = await revalidarUmaVez(list, baselineRef); if (cancelled || resumo === null) return; if (resumo === 'sem-dados') return stop(); setPending((prev) => ({ count: (prev?.count ?? 0) + resumo.changes, lastEvent: resumo.lastEvent, lastName: resumo.lastName, lastAt: Date.now(), }));
   ```
 - **deliveryTotal(data: FailedDeliveriesData | undefined)** — `src/components/admin/connections/FailedDeliveriesPanel.tsx`
   ```
@@ -4626,6 +4634,7 @@ _nenhum item encontrado_
 | `DEFAULT_PREVIEW_SIZE` | `5` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/admin/connections/CredentialCacheMetricsPanel.tsx` |
+| `REVALIDATE_MS` | `60` | `src/components/admin/connections/CredentialsChangedBanner.tsx` |
 | `PAGE_SIZE` | `25` | `src/components/admin/connections/FailedDeliveriesPanel.tsx` |
 | `SUCCESS_TEXT` | `"text-success"` | `src/components/admin/connections/IncidentDetailsDrawer.tsx` |
 | `WARNING_TEXT` | `"text-warning"` | `src/components/admin/connections/IncidentDetailsDrawer.tsx` |
@@ -4918,8 +4927,7 @@ _nenhum item encontrado_
 | `QUOTE_LOAD_NOT_FOUND` | `"Orçamento não encontrado ou sem permissão de acesso."` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
-| `SESSION_TTL` | `2` | `src/hooks/simulator/useWizardPersistence.ts` |
-| … +227 linhas — lista completa em `context.json` | | |
+| … +228 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5769,7 +5777,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7944 testes em 833 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7951 testes em 834 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6073,7 +6081,7 @@ _nenhum item encontrado_
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
-| … +533 linhas — lista completa em `context.json` | | |
+| … +534 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6284,6 +6292,8 @@ _nenhum item encontrado_
 | Reconstrói apenas headers seguros (servidor já mascarou os sensíveis) | `src/components/admin/connections/ConnectionTestDetailsDialog.tsx` |
 | Limit fetched rows to cover the largest preview size + headroom for filtering | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
 | * Callback quando o estado aberto muda (apenas em modo controlado). */ | `src/components/admin/connections/ConnectionTimelineDrawer.tsx` |
+| permissão: não é exclusão), `null` quando nada mudou, e o resumo da mudança | `src/components/admin/connections/CredentialsChangedBanner.tsx` |
+| devolve apenas `name`/`masked_suffix`/`length`/`updated_at` — nunca o valor. | `src/components/admin/connections/CredentialsChangedBanner.tsx` |
 | * Importante: é apenas leitura, não dispara invocações novas — recebe os | `src/components/admin/connections/CredentialsSourceIndicator.tsx` |
 | * Handler de refresh manual: deve invalidar o cache no servidor | `src/components/admin/connections/CredentialsSourceIndicator.tsx` |
 | via edge function `mcp-keys-issue` — este componente apenas coleta | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
@@ -6559,6 +6569,4 @@ _nenhum item encontrado_
 | Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
 | validação. O contato fica vazio até seleção real no formulário. | `src/hooks/quote/useQuoteInitialization.ts` |
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
-| * Calcula riscos usando somente estoque e variantes retornados pelo catálogo. */ | `src/hooks/quote/useQuotesStockStatus.ts` |
-| Desconto APARENTE aplicado sobre subtotal apresentado | `src/hooks/quotes/quoteHelpers.ts` |
-| … +416 linhas — lista completa em `context.json` | |
+| … +418 linhas — lista completa em `context.json` | |

@@ -1022,6 +1022,8 @@
     "useContext",
     "useControllableOpen",
     "useCredentialCacheMetrics",
+    "useCredentialChangeWatcher",
+    "useCredentialsRefresh",
     "useCredentialsSourceFilter",
     "useCrmCompanies",
     "useDevChallenge",
@@ -1165,9 +1167,7 @@
     "system-healthcheck",
     "webhook-dispatcher"
    ],
-   "canais_realtime": [
-    "admin-conexoes-credentials-changes"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_GROUPS"
    ],
@@ -1209,6 +1209,8 @@
     "useContext",
     "useControllableOpen",
     "useCredentialCacheMetrics",
+    "useCredentialChangeWatcher",
+    "useCredentialsRefresh",
     "useCredentialsSourceFilter",
     "useCrmCompanies",
     "useDevChallenge",
@@ -1352,9 +1354,7 @@
     "system-healthcheck",
     "webhook-dispatcher"
    ],
-   "canais_realtime": [
-    "admin-conexoes-credentials-changes"
-   ],
+   "canais_realtime": [],
    "flags": [
     "FEATURE_GROUPS"
    ],

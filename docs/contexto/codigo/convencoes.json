@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (770)",
+   "tests/ (771)",
    "e2e/ (151)",
    "outro (60)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)",
    "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)",
    "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)",
    "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)",
-   "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)",
-   "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)"
+   "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

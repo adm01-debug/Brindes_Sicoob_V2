@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
+  "sha": "1431061a694f4d82c2e943a0b6b49ad1130bb815",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 15:50 UTC",
-  "files_total": 5462,
-  "code_files": 4005,
-  "code_lines": 592030
+  "generated_at": "2026-12-02 17:47 UTC",
+  "files_total": 5463,
+  "code_files": 4006,
+  "code_lines": 592256
  },
  "version": "1.3.2",
- "facts_hash": "6e63b5952a615ef8",
+ "facts_hash": "8a39900cd28dd7fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -367,7 +367,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1556,
-   ".tsx": 1507,
+   ".tsx": 1508,
    ".sql": 721,
    ".mjs": 153,
    ".py": 75,
@@ -64069,7 +64069,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1313,
+  "components_count": 1314,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66912,7 +66912,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167434,
+   "lines": 167524,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68692,8 +68692,8 @@
   },
   {
    "module": "tests",
-   "files": 794,
-   "lines": 104331,
+   "files": 795,
+   "lines": 104467,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -68818,6 +68818,7 @@
     "tests/components/BudgetFormDialog.immutable-period.test.tsx",
     "tests/components/BulkSelectionBar.test.tsx",
     "tests/components/CloudStatusBanner.test.tsx",
+    "tests/components/CredentialsChangedBanner.test.tsx",
     "tests/components/DevInfraGateErrorResilience.test.tsx",
     "tests/components/DevInfraGateHydration.test.tsx",
     "tests/components/DevInfraGateMatrix.test.tsx",
@@ -68856,8 +68857,7 @@
     "tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx",
     "tests/components/PriceFreshnessBadge.test.tsx",
     "tests/components/PriceFreshnessBadge.thresholdHosts.test.tsx",
-    "tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx",
-    "tests/components/ProtectedRoute.test.tsx"
+    "tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx"
    ]
   }
  ],
@@ -74428,9 +74428,6 @@
    ]
   },
   "realtime": {
-   "admin-conexoes-credentials-changes": [
-    "src/components/admin/connections/CredentialsChangedBanner.tsx"
-   ],
    "discount-approvals-badge": [
     "src/components/admin/DiscountApprovalHeaderBadge.tsx"
    ],
@@ -82996,6 +82993,14 @@
    {
     "file": "src/components/admin/connections/ConnectionTimelineDrawer.tsx",
     "text": "* Callback quando o estado aberto muda (apenas em modo controlado). */"
+   },
+   {
+    "file": "src/components/admin/connections/CredentialsChangedBanner.tsx",
+    "text": "permissão: não é exclusão), `null` quando nada mudou, e o resumo da mudança"
+   },
+   {
+    "file": "src/components/admin/connections/CredentialsChangedBanner.tsx",
+    "text": "devolve apenas `name`/`masked_suffix`/`length`/`updated_at` — nunca o valor."
    },
    {
     "file": "src/components/admin/connections/CredentialsSourceIndicator.tsx",
@@ -96862,6 +96867,11 @@
     "file": "src/components/admin/connections/CredentialCacheMetricsPanel.tsx",
     "name": "DESTRUCTIVE_TEXT",
     "value": "\"text-destructive\""
+   },
+   {
+    "file": "src/components/admin/connections/CredentialsChangedBanner.tsx",
+    "name": "REVALIDATE_MS",
+    "value": "60"
    },
    {
     "file": "src/components/admin/connections/FailedDeliveriesPanel.tsx",
@@ -111108,6 +111118,18 @@
     "body": "return defaultPreview && !expanded && (!empty || hasPending);"
    },
    {
+    "file": "src/components/admin/connections/CredentialsChangedBanner.tsx",
+    "name": "revalidarUmaVez",
+    "params": "list: Listar, baselineRef: { current: Snapshot | null }",
+    "body": "const secrets = await list(); if (!Array.isArray(secrets)) return null; const previous = baselineRef.current; if (previous && previous.size > 0 && secrets.length === 0) return 'sem-dados' as const; baselineRef.current = snapshotOf(secrets); if (!previous) return null; const resumo = diffSnapshots(previous, baselineRef.current); return resumo.changes === 0 ? null : resumo;"
+   },
+   {
+    "file": "src/components/admin/connections/CredentialsChangedBanner.tsx",
+    "name": "revalidate",
+    "params": "",
+    "body": "const resumo = await revalidarUmaVez(list, baselineRef); if (cancelled || resumo === null) return; if (resumo === 'sem-dados') return stop(); setPending((prev) => ({ count: (prev?.count ?? 0) + resumo.changes, lastEvent: resumo.lastEvent, lastName: resumo.lastName, lastAt: Date.now(), }));"
+   },
+   {
     "file": "src/components/admin/connections/FailedDeliveriesPanel.tsx",
     "name": "deliveryTotal",
     "params": "data: FailedDeliveriesData | undefined",
@@ -121542,6 +121564,34 @@
    {
     "file": "tests/components/CloudStatusBanner.test.tsx",
     "name": "respeita o gate de infra: mesmo dev NÃO vê "
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "CredentialsChangedBanner"
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "não assina a tabela de credenciais no tempo real"
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "fica invisível quando nada mudou desde a primeira listagem"
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "avisa "
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "avisa "
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "avisa "
+   },
+   {
+    "file": "tests/components/CredentialsChangedBanner.test.tsx",
+    "name": "listagem vazia depois de uma com itens é erro, não exclusão"
    },
    {
     "file": "tests/components/DevInfraGateErrorResilience.test.tsx",
@@ -194699,15 +194749,19 @@
   },
   "src/components/admin/connections/CredentialsChangedBanner.tsx": {
    "path": "src/components/admin/connections/CredentialsChangedBanner.tsx",
-   "lines": 155,
+   "lines": 245,
    "exports": [
+    "function diffSnapshots",
     "function CredentialsChangedBanner"
-   ],
-   "channels": [
-    "admin-conexoes-credentials-changes"
    ],
    "errors": [
     "Atualização parcial"
+   ],
+   "params": [
+    {
+     "name": "REVALIDATE_MS",
+     "value": "60"
+    }
    ],
    "status_values": [
     {
@@ -194724,6 +194778,22 @@
      "field": "status",
      "value": "fulfilled",
      "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "permissão: não é exclusão), `null` quando nada mudou, e o resumo da mudança",
+    "devolve apenas `name`/`masked_suffix`/`length`/`updated_at` — nunca o valor."
+   ],
+   "calc_fns": [
+    {
+     "name": "revalidarUmaVez",
+     "params": "list: Listar, baselineRef: { current: Snapshot | null }",
+     "body": "const secrets = await list(); if (!Array.isArray(secrets)) return null; const previous = baselineRef.current; if (previous && previous.size > 0 && secrets.length === 0) return 'sem-dados' as const; baselineRef.current = snapshotOf(secrets); if (!previous) return null; const resumo = diffSnapshots(previous, baselineRef.current); return resumo.changes === 0 ? null : resumo;"
+    },
+    {
+     "name": "revalidate",
+     "params": "",
+     "body": "const resumo = await revalidarUmaVez(list, baselineRef); if (cancelled || resumo === null) return; if (resumo === 'sem-dados') return stop(); setPending((prev) => ({ count: (prev?.count ?? 0) + resumo.changes, lastEvent: resumo.lastEvent, lastName: resumo.lastName, lastAt: Date.now(), }));"
     }
    ]
   },
@@ -254197,6 +254267,24 @@
     "respeita o gate de infra: mesmo dev NÃO vê "
    ]
   },
+  "tests/components/CredentialsChangedBanner.test.tsx": {
+   "path": "tests/components/CredentialsChangedBanner.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "rule_comments": [
+    "A palavra aparece no comentário que proíbe o uso; o que não pode existir"
+   ],
+   "doc": "CredentialsChangedBanner — detecção de mudança sem canal de tempo real. O aviso precisa continuar funcionando sem assinar `postgres_changes` em `public.integration_credentials`: a tabela viaja no canal com a linha completa, o que entregaria `secret_value` em texto puro ao navegador.",
+   "tests": [
+    "CredentialsChangedBanner",
+    "não assina a tabela de credenciais no tempo real",
+    "fica invisível quando nada mudou desde a primeira listagem",
+    "avisa ",
+    "avisa ",
+    "avisa ",
+    "listagem vazia depois de uma com itens é erro, não exclusão"
+   ]
+  },
   "tests/components/DevInfraGateErrorResilience.test.tsx": {
    "path": "tests/components/DevInfraGateErrorResilience.test.tsx",
    "lines": 45,
@@ -269003,10 +269091,20 @@
   }
  },
  "git": {
-  "sha": "4af6b4b2872fb3e9d8968c79f9c5747a3b9f355a",
+  "sha": "1431061a694f4d82c2e943a0b6b49ad1130bb815",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1431061",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)",
+    "files": [
+     "src/components/admin/connections/CredentialsChangedBanner.tsx",
+     "tests/components/CredentialsChangedBanner.test.tsx"
+    ]
+   },
    {
     "sha": "4af6b4b",
     "date": "2026-12-02",
@@ -269544,21 +269642,6 @@
      "tests/components/bi/ExecutiveSummaryButton.origem.test.tsx",
      "tests/components/bi/bi-origem-do-dado.test.tsx",
      "tests/hooks/bi/useChurnRisk.origem.test.tsx"
-    ]
-   },
-   {
-    "sha": "16abbf4",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat: historico de preco do produto na tela (FE-031) (#529)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-     "src/components/products/PriceHistoryChart.tsx",
-     "src/hooks/useProductPriceHistory.ts",
-     "src/pages/ProductDetail.tsx",
-     "src/test/setup.ts",
-     "tests/components/products/PriceHistoryChart.test.tsx",
-     "tests/hooks/useProductPriceHistory.test.tsx"
     ]
    }
   ],

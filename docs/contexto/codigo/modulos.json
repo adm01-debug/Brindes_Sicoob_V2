@@ -172,7 +172,7 @@
    "modulo": "components/admin",
    "arquivos": 291,
    "testes": 0,
-   "linhas": 50463,
+   "linhas": 50553,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -448,7 +448,6 @@
     "supplier-logos"
    ],
    "canais_realtime": [
-    "admin-conexoes-credentials-changes",
     "discount-approvals-badge"
    ],
    "env": [
@@ -13091,7 +13090,6 @@
     "supplier-logos"
    ],
    "canais_realtime": [
-    "admin-conexoes-credentials-changes",
     "security-notifications"
    ],
    "env": [
@@ -15597,7 +15595,6 @@
     "supplier-logos"
    ],
    "canais_realtime": [
-    "admin-conexoes-credentials-changes",
     "kit-comments-${kitId}",
     "security-notifications",
     "sicoob-orders-realtime:${crypto.randomUUID()}",

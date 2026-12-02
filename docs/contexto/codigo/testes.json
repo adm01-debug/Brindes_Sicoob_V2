@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1034,
+ "total": 1035,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 50,
-  "unit": 790
+  "unit": 791
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 770
+   "arquivos": 771
   },
   {
    "padrao": "e2e/",
@@ -2696,6 +2696,15 @@
     "src/hooks/useProductIntelligenceBadges.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/components/CredentialsChangedBanner.test.tsx",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "src/components/admin/connections/CredentialsChangedBanner.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "tests/components/data-trust-indicators.test.tsx",
@@ -9097,6 +9106,7 @@
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,
   "src/components/admin/SystemFeatureToggles.tsx": 1,
   "src/components/admin/connections/CardSourceDiagnostic.tsx": 1,
+  "src/components/admin/connections/CredentialsChangedBanner.tsx": 1,
   "src/components/admin/connections/CredentialsSourceFilterContext.tsx": 3,
   "src/components/admin/connections/ExplainModeContext.tsx": 1,
   "src/components/admin/connections/LastTestLine.tsx": 2,
