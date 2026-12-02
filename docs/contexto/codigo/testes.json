@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1029,
+ "total": 1030,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 787
+  "unit": 788
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 767
+   "arquivos": 768
   },
   {
    "padrao": "e2e/",
@@ -4309,6 +4309,15 @@
     "supabase/functions/_shared/expert-chat-contract.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "supabase/functions/_shared/prompt-safety.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/edge-functions/kit-quote-leitura-corpo.test.ts",
@@ -9602,7 +9611,7 @@
   "supabase/functions/_shared/pgrest-filter.ts": 1,
   "supabase/functions/_shared/pii-redaction.ts": 1,
   "supabase/functions/_shared/portal-access-policy.ts": 2,
-  "supabase/functions/_shared/prompt-safety.ts": 1,
+  "supabase/functions/_shared/prompt-safety.ts": 2,
   "supabase/functions/_shared/read-limited-body.ts": 1,
   "supabase/functions/_shared/retry-backoff.ts": 1,
   "supabase/functions/_shared/scheduled-report-data.ts": 2,

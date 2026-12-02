@@ -230,7 +230,7 @@
    "nome": "bi-copilot",
    "entrada": "supabase/functions/bi-copilot/index.ts",
    "arquivos": 1,
-   "linhas": 177,
+   "linhas": 197,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1513,7 +1513,7 @@
    "nome": "generate-mockup",
    "entrada": "supabase/functions/generate-mockup/index.ts",
    "arquivos": 1,
-   "linhas": 295,
+   "linhas": 301,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1569,7 +1569,7 @@
    "nome": "generate-product-seo",
    "entrada": "supabase/functions/generate-product-seo/index.ts",
    "arquivos": 1,
-   "linhas": 176,
+   "linhas": 182,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
+  "commit": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
   "branch": "main",
-  "data_commit": "2026-12-02T04:58:26Z",
+  "data_commit": "2026-12-02T05:26:08Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f25d47",
+    "data": "2026-12-02",
+    "assunto": "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)"
+   },
    {
     "sha": "bb4210c",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "6e1642c",
     "data": "2026-12-01",
     "assunto": "fix(adm34): nenhum painel do BI 360 apresenta número simulado como real (#574)"
-   },
-   {
-    "sha": "16abbf4",
-    "data": "2026-12-01",
-    "assunto": "feat: historico de preco do produto na tela (FE-031) (#529)"
    }
   ],
-  "arquivos_mudados_7d": 638,
+  "arquivos_mudados_7d": 639,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5453,
-  "arquivos_codigo": 3300,
-  "linhas_codigo": 522961,
+  "arquivos_total": 5454,
+  "arquivos_codigo": 3301,
+  "linhas_codigo": 523098,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1029,
+  "testes": 1030,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -852,7 +852,7 @@
   },
   "supabase/functions": {
    "arquivos": 235,
-   "linhas": 39220
+   "linhas": 39252
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,8 +915,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 22,
-   "linhas": 1730
+   "arquivos": 23,
+   "linhas": 1835
   },
   "tests/fixtures": {
    "arquivos": 1,

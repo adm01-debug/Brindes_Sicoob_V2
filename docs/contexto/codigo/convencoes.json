@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (767)",
+   "tests/ (768)",
    "e2e/ (151)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)",
    "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)",
    "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)",
    "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)",
-   "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)",
-   "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)"
+   "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

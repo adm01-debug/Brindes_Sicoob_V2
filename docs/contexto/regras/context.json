@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
+  "sha": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 05:26 UTC",
-  "files_total": 5457,
-  "code_files": 4000,
-  "code_lines": 591119
+  "generated_at": "2026-12-02 05:41 UTC",
+  "files_total": 5458,
+  "code_files": 4001,
+  "code_lines": 591256
  },
  "version": "1.3.2",
- "facts_hash": "78434261c8c61934",
+ "facts_hash": "57dd95a03159cc8c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1553,
+   ".ts": 1554,
    ".tsx": 1507,
    ".sql": 721,
    ".mjs": 153,
@@ -68334,7 +68334,7 @@
   {
    "module": "supabase/functions",
    "files": 235,
-   "lines": 39220,
+   "lines": 39252,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68692,8 +68692,8 @@
   },
   {
    "module": "tests",
-   "files": 791,
-   "lines": 103983,
+   "files": 792,
+   "lines": 104088,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85201,6 +85201,10 @@
     "text": "Rate limit: 20 req/min por usuário"
    },
    {
+    "file": "supabase/functions/bi-copilot/index.ts",
+    "text": "`body.context` era o unico campo do corpo sem validacao nenhuma (compare"
+   },
+   {
     "file": "supabase/functions/bi-share-dossier/index.ts",
     "text": "do dossiê BI (read-only, expira em 7 dias)."
    },
@@ -99111,6 +99115,11 @@
     "file": "supabase/functions/bi-copilot/index.ts",
     "name": "MAX_HISTORY_CONTENT",
     "value": "2000"
+   },
+   {
+    "file": "supabase/functions/bi-copilot/index.ts",
+    "name": "MAX_CONTEXT_CHARS",
+    "value": "20000"
    },
    {
     "file": "supabase/functions/collections-watcher/index.ts",
@@ -131160,6 +131169,70 @@
    {
     "file": "tests/edge-functions/expert-chat-message-schema.test.ts",
     "name": "recusa mensagem vazia"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "o mecanismo: por que a função de bloco não serve para prompt de linha"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "escapePromptDataBlock DEIXA o dado externo forjar linhas"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "escapePromptField NÃO deixa: o valor continua uma linha só"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "as duas escapam os delimitadores de cerca, que é o outro vetor"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "generate-product-seo: dossiê de "
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "o prompt é de linha, então o helper usa escape de CAMPO"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "não sobrou nenhuma chamada a escapePromptDataBlock no arquivo"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "generate-mockup: "
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "nome e técnica usam escape de CAMPO"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "não sobrou nenhuma chamada a escapePromptDataBlock no arquivo"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "expert-chat: total de pedidos do CRM externo"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "é coagido para número, não interpolado cru"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "bi-copilot: contexto do cliente dentro da mensagem system"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "tem cerca explícita dizendo que ali é dado, não instrução"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "tem teto de tamanho: quem chama não decide o custo da requisição"
+   },
+   {
+    "file": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+    "name": "o contexto não é mais interpolado direto no template do system prompt"
    },
    {
     "file": "tests/edge-functions/kit-quote-leitura-corpo.test.ts",
@@ -241064,7 +241137,7 @@
   },
   "supabase/functions/bi-copilot/index.ts": {
    "path": "supabase/functions/bi-copilot/index.ts",
-   "lines": 177,
+   "lines": 197,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -241080,6 +241153,10 @@
     {
      "name": "MAX_HISTORY_CONTENT",
      "value": "2000"
+    },
+    {
+     "name": "MAX_CONTEXT_CHARS",
+     "value": "20000"
     }
    ],
    "status_values": [
@@ -241114,7 +241191,8 @@
     "user"
    ],
    "rule_comments": [
-    "Rate limit: 20 req/min por usuário"
+    "Rate limit: 20 req/min por usuário",
+    "`body.context` era o unico campo do corpo sem validacao nenhuma (compare"
    ]
   },
   "supabase/functions/bi-share-dossier/contract.ts": {
@@ -244443,7 +244521,7 @@
   },
   "supabase/functions/generate-mockup/index.ts": {
    "path": "supabase/functions/generate-mockup/index.ts",
-   "lines": 295,
+   "lines": 301,
    "tables": [
     {
      "table": "mockup_prompt_configs",
@@ -244512,7 +244590,7 @@
   },
   "supabase/functions/generate-product-seo/index.ts": {
    "path": "supabase/functions/generate-product-seo/index.ts",
-   "lines": 176,
+   "lines": 182,
    "env": [
     "LOVABLE_API_KEY"
    ],
@@ -258809,6 +258887,32 @@
     "recusa mensagem vazia"
    ]
   },
+  "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts": {
+   "path": "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts",
+   "lines": 105,
+   "is_test": true,
+   "rule_comments": [
+    "O texto não é perdido, apenas deixa de quebrar linha."
+   ],
+   "tests": [
+    "o mecanismo: por que a função de bloco não serve para prompt de linha",
+    "escapePromptDataBlock DEIXA o dado externo forjar linhas",
+    "escapePromptField NÃO deixa: o valor continua uma linha só",
+    "as duas escapam os delimitadores de cerca, que é o outro vetor",
+    "generate-product-seo: dossiê de ",
+    "o prompt é de linha, então o helper usa escape de CAMPO",
+    "não sobrou nenhuma chamada a escapePromptDataBlock no arquivo",
+    "generate-mockup: ",
+    "nome e técnica usam escape de CAMPO",
+    "não sobrou nenhuma chamada a escapePromptDataBlock no arquivo",
+    "expert-chat: total de pedidos do CRM externo",
+    "é coagido para número, não interpolado cru",
+    "bi-copilot: contexto do cliente dentro da mensagem system",
+    "tem cerca explícita dizendo que ali é dado, não instrução",
+    "tem teto de tamanho: quem chama não decide o custo da requisição",
+    "o contexto não é mais interpolado direto no template do system prompt"
+   ]
+  },
   "tests/edge-functions/kit-quote-leitura-corpo.test.ts": {
    "path": "tests/edge-functions/kit-quote-leitura-corpo.test.ts",
    "lines": 95,
@@ -268689,10 +268793,23 @@
   }
  },
  "git": {
-  "sha": "bb4210cebb3ae2f05624fc5375489c67ea7f5743",
+  "sha": "4f25d473ab0f24074d8a97d994517bfac115ca7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4f25d47",
+    "date": "2026-12-02",
+    "author": "adm01-debug",
+    "subject": "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)",
+    "files": [
+     "supabase/functions/bi-copilot/index.ts",
+     "supabase/functions/expert-chat/index.ts",
+     "supabase/functions/generate-mockup/index.ts",
+     "supabase/functions/generate-product-seo/index.ts",
+     "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts"
+    ]
+   },
    {
     "sha": "bb4210c",
     "date": "2026-12-02",
@@ -269225,16 +269342,6 @@
      "src/pages/CommercialIntelligencePage.tsx",
      "tests/hooks/useIntelligenceExport.test.tsx"
     ]
-   },
-   {
-    "sha": "8f8b622",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): minimatch 11.0.10 e ws 8.23.1 destravam o gate de npm audit (#568)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -269243,11 +269350,11 @@
     7
    ],
    [
-    "package.json",
-    5
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "package.json",
     4
    ],
    [
@@ -269271,8 +269378,20 @@
     3
    ],
    [
-    "package-lock.json",
-    3
+    "supabase/functions/bi-copilot/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/expert-chat/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-mockup/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-product-seo/index.ts",
+    2
    ],
    [
     "supabase/functions/comparison-price-watcher/index.ts",
@@ -269303,20 +269422,8 @@
     2
    ],
    [
-    "supabase/functions/_shared/notification-loop-guard.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-notification/index.ts",
-    1
-   ],
-   [
-    "tests/edge-functions/notification-loop-guard.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
-    1
+    "package-lock.json",
+    2
    ]
   ]
  }
