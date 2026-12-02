@@ -6,6 +6,7 @@ import {
   compararModulo,
   lerEszip,
   literaisEntreAspas,
+  literaisNumericos,
   simbolosDeExecucao,
 } from "../../scripts/check-edge-published-source.mjs";
 
@@ -187,6 +188,38 @@ describe("literais entre aspas", () => {
     const s = literaisEntreAspas('import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";\nconst t = "mensagem de verdade";');
     expect(s.has("https://esm.sh/@supabase/supabase-js@2.49.4")).toBe(false);
     expect(s.has("mensagem de verdade")).toBe(true);
+  });
+});
+
+describe("literais numéricos", () => {
+  it("pega limite trocado, que não cria símbolo nem cadeia nova", () => {
+    expect([...literaisNumericos("const limite = 500;")]).toEqual(["500"]);
+  });
+
+  it("ignora número de 1 ou 2 dígitos, que aparece em toda parte", () => {
+    expect([...literaisNumericos("const a = 5, b = 42, c = -1;")]).toEqual([]);
+  });
+
+  it("ignora número dentro de texto e de comentário", () => {
+    expect([...literaisNumericos('const s = "versao 999";')]).toEqual([]);
+    expect([...literaisNumericos("// limite antigo era 999\nconst a = 1;")]).toEqual([]);
+  });
+
+  it("normaliza separador e aceita decimal", () => {
+    const s = literaisNumericos("const x = 1_000; const y = 12.5;");
+    expect(s.has("1000")).toBe(true);
+    expect(s.has("12.5")).toBe(true);
+  });
+
+  it("número vivo em produção e ausente do repo conta como vivo-sem-fonte", () => {
+    const d = compararModulo({
+      spec: "functions/a/index.ts",
+      publicado: "const limite = 500;",
+      repo: "const limite = 5;",
+      fonteInteiro: "const limite = 5;",
+    });
+    expect(d.numerosOrfaos).toEqual(["500"]);
+    expect(classificarDivergencia(d)).toBe("vivo-sem-fonte");
   });
 });
 

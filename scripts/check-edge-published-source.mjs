@@ -190,6 +190,29 @@ export function ehModuloDoProjeto(spec) {
   return /\.(ts|tsx|js|mjs|jsx)$/.test(spec);
 }
 
+/**
+ * Literais numéricos, que também atravessam a transpilação. Fecham metade da
+ * lacuna que os literais de texto deixam: um limite trocado a mão (`5` -> `500`)
+ * não cria símbolo novo nem cadeia nova e passaria invisível.
+ * Descarta número de 1 ou 2 dígitos: índice, `0`, `1`, `-1` e afins aparecem em
+ * toda parte e só gerariam ruído.
+ */
+export function literaisNumericos(fonte) {
+  const limpo = fonte
+    .replace(/`(?:\\.|[^`\\])*`/gs, '``')
+    .replace(/'(?:\\.|[^'\\\n])*'/g, "''")
+    .replace(/"(?:\\.|[^"\\\n])*"/g, '""')
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/(^|[^:])\/\/[^\n]*/g, '$1 ');
+  const s = new Set();
+  for (const m of limpo.matchAll(/\b(\d[\d_]*(?:\.\d+)?(?:e[+-]?\d+)?)\b/gi)) {
+    const bruto = m[1].replace(/_/g, '');
+    if (bruto.replace(/[^\d]/g, '').length < 3) continue;
+    s.add(String(Number(bruto)));
+  }
+  return s;
+}
+
 /** Junta todo o fonte de `supabase/functions`, para saber se um literal só mudou de arquivo. */
 export function lerFonteInteiro(dir = DIR_FUNCOES) {
   let txt = '';
@@ -212,11 +235,14 @@ export function compararModulo({ spec, publicado, repo, fonteInteiro = '' }) {
   const lp = literaisEntreAspas(publicado);
   const lr = literaisEntreAspas(repo);
   const orfaos = [...lp].filter((v) => !lr.has(v) && !fonteInteiro.includes(v));
+  const np = literaisNumericos(publicado);
+  const nr = literaisNumericos(repo);
   return {
     spec,
     simbolosSoNoPublicado: [...sp].filter((x) => !sr.has(x)),
     simbolosSoNoRepo: [...sr].filter((x) => !sp.has(x)),
     valoresOrfaos: orfaos,
+    numerosOrfaos: [...np].filter((n) => !nr.has(n)),
   };
 }
 
@@ -226,9 +252,8 @@ export function compararModulo({ spec, publicado, repo, fonteInteiro = '' }) {
  * de quem está fora da allowlist — publicar aplica o que já foi mesclado.
  */
 export function classificarDivergencia(d) {
-  if (d.valoresOrfaos.length > 0 || d.simbolosSoNoPublicado.length > 0) {
-    return d.valoresOrfaos.length > 0 ? 'vivo-sem-fonte' : 'simbolo-so-em-producao';
-  }
+  if (d.valoresOrfaos.length > 0 || (d.numerosOrfaos?.length ?? 0) > 0) return 'vivo-sem-fonte';
+  if (d.simbolosSoNoPublicado.length > 0) return 'simbolo-so-em-producao';
   if (d.simbolosSoNoRepo.length > 0) return 'repo-a-frente';
   return 'equivalente';
 }
