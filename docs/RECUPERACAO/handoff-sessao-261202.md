@@ -182,10 +182,11 @@ usuário existem; **faltam** `E2E_SUPABASE_URL`, `E2E_SUPABASE_PUBLISHABLE_KEY` 
 4. **`Supabase Preview`** segue vermelho na `main` e não é regressão nova: replay do histórico é
    estruturalmente impossível (71 tabelas criadas em mais de uma migration). Ou desliga a
    integração do Supabase no GitHub, ou autoriza exceção de imutabilidade. Ver `DB-01`/`PLC-24`.
-5. **Autorizar a extensão da allowlist de publicação de edges** (`.github/workflows/`, logo é
-   decisão do dono). Hoje 31 das 48 funções que o front chama estão fora dela, e a correção de CORS
-   da #596 ficou em 1 de 11 funções. Medição e lista exata em §7.3. A #590 já está aberta nesse
-   mesmo bloco: o caminho mais curto é mergear a #590 com as 10 funções da #596 somadas a ela.
+5. **Autorizar a #590, que estende a allowlist de publicação de edges** (`.github/workflows/`,
+   logo é decisão do dono; nenhuma das duas sessões mergeia). Sem ela, 30 das 48 funções que o
+   front chama não têm caminho de publicação, e a correção de CORS da #596 fica em 2 de 11
+   funções em produção. A #590 já leva as 9 que faltavam da #596 e mais `secrets-manager` da #595.
+   Medição e lista exata em §7.3.
 
 ## 7. Medições de 02/12/2026, 12:00–12:40 UTC — não refazer
 
@@ -218,27 +219,51 @@ Tudo abaixo foi medido contra `origin/main` em `4f386a86d` e contra o projeto of
 ### 7.3 Buraco real: a allowlist de publicação não cobre o que o front chama
 
 Medido com `scripts/check-edge-authorization.mjs` e com o loop `for function_name in` de
-`.github/workflows/deploy-sicoob-functions.yml`:
+`.github/workflows/deploy-sicoob-functions.yml` (extração correta mais abaixo — a primeira que eu
+fiz estava errada):
 
 - 108 edges no FS, **108 no manifesto de autorização** (gate OK), 4 marcadas source-only
   (`e2e-auth-test`, `error-monitor`, `qa-block-monitor`, `sicoob-seed-debug`).
-- **Só 33 entram no loop de deploy.** Das 48 funções invocadas por `functions.invoke` no front,
-  **31 estão fora da allowlist** — mudança no repo nessas pastas nunca sobe para produção.
-- Custo já concreto: a **#596** (CORS por requisição) mergeou tocando 11 edges e **10 delas estão
+- **O loop de deploy da `main` em `4f386a86d` tem 34 entradas**, e `requiredFunctions` de
+  `scripts/ci/verify-supabase-functions-published.mjs` tem as **mesmas 34**: `comm -3` entre os dois
+  sai **vazio nas duas direções**. Não há divergência entre verificador e loop.
+- Das 48 funções invocadas por `functions.invoke` no front, **30 estão fora da allowlist** —
+  mudança no repo nessas pastas nunca sobe para produção.
+- Custo já concreto: a **#596** (CORS por requisição) mergeou tocando 11 edges e **9 delas estão
   fora da allowlist** (`block-ip-temporarily`, `force-global-logout`, `mcp-keys-issue`,
-  `mcp-keys-revoke`, `mcp-keys-rotate`, `mcp-keys-update`, `ownership-audit`, `ownership-repair`,
-  `rls-matrix-export`, `step-up-verify`). O run de PUBLICAR das 12:13 (46878893573) publica as 33,
-  então a correção só chegou em `crm-db-bridge`: **fix mergeado que não deploya**.
-- **Divergência 34 ↔ 33:** `requiredFunctions` de
-  `scripts/ci/verify-supabase-functions-published.mjs` tem 34 slugs e o loop tem 33 — a diferença é
-  exatamente `ownership-audit`. Passa silencioso porque o verificador só exige
-  `status === 'ACTIVE'` e `currentVersion >= previousVersion`
-  (`verify-supabase-functions-published.mjs:104-113`), e ela já está ACTIVE de deploy antigo.
+  `mcp-keys-revoke`, `mcp-keys-rotate`, `mcp-keys-update`, `ownership-repair`, `rls-matrix-export`,
+  `step-up-verify`). O run de PUBLICAR das 12:13 (46878893573) cobriu `crm-db-bridge` e
+  `ownership-audit`, que estavam dentro: **fix mergeado que não deploya**, em 9 de 11 funções.
+- Somando as PRs de endurecimento de edge do dia (#580, #595, #596, com sobreposição nas
+  `mcp-keys-*`), a outra sessão contou **20 funções** com correção mergeada e sem caminho de
+  publicação, e levou todas para a #590 (allowlist 44 → 54 na branch dela, mais `secrets-manager`
+  da #595). Esse número é medição dela, não minha — não refiz.
 - Como essas funções **já estão publicadas**, entrar na allowlist é update de versão, não slot
-  novo: não deve bater no teto `function.max_count`.
-- **Por que não abri PR:** a **#590** está aberta exatamente nesse bloco do mesmo arquivo
-  (`+10/-0` em `deploy-sicoob-functions.yml`), e AGENTS.md manda parar e avisar o dono quando há PR
-  aberta nos mesmos arquivos. Repassei a medição à sessão que mantém a #590.
+  novo: não deve bater no teto `function.max_count`. A outra sessão pingou as 10 novas em produção
+  e todas responderam 200, o que confirma isso.
+- **Por que não abri PR:** a **#590** está aberta exatamente nesse bloco do mesmo arquivo, e
+  AGENTS.md manda parar e avisar o dono quando há PR aberta nos mesmos arquivos. Repassei a
+  medição à sessão que mantém a #590, que a incorporou.
+
+> **Correção do meu próprio erro, registrada de propósito.** Na primeira medição eu disse que o
+> loop tinha **33** entradas, que **31** funções do front estavam fora, que **10** das 11 da #596
+> estavam fora e que havia **divergência 34 ↔ 33** por causa de `ownership-audit`. Está tudo errado
+> pela mesma causa: eu extraí a allowlist com `grep -oE '^\s+[a-z0-9-]+ \\$'`, que **exige a barra
+> de continuação no fim da linha**. `ownership-audit` é a **última** entrada do loop
+> (`deploy-sicoob-functions.yml:76`) e por isso não tem barra — o regex a descartou em silêncio, e
+> o erro propagou para os quatro números. A outra sessão apontou, eu conferi a linha 76 e confirmei.
+> Extração que funciona, para quem precisar repetir:
+>
+> ```bash
+> git show origin/main:.github/workflows/deploy-sicoob-functions.yml \
+>   | awk '/for function_name in/,/^ *do *$/' \
+>   | sed -e 's/for function_name in//' -e 's/\\$//' -e '/^ *do *$/d' \
+>   | tr -s ' \n' '\n' | grep -v '^$' | sort -u
+> ```
+>
+> Lição que vale além deste caso: extração por regex de lista em YAML com continuação de linha
+> perde a última entrada, e a perda é **silenciosa**. Conferir a contagem contra o arquivo aberto
+> antes de publicar o número.
 
 ### 7.4 Armadilhas novas
 
@@ -249,3 +274,8 @@ Medido com `scripts/check-edge-authorization.mjs` e com o loop `for function_nam
 2. **Fila do Actions saturada com várias sessões ao mesmo tempo:** às 12:30 havia **33 runs
    `queued` e 22 `in_progress`**. CI de PR leva dezenas de minutos; não interprete `queued` longo
    como check travado nem re-rode por impaciência.
+3. **Lista em YAML com continuação de linha engana regex.** A allowlist de
+   `deploy-sicoob-functions.yml` tem a última entrada **sem** a barra `\`, então qualquer extração
+   que exija a barra perde exatamente um item, sem erro. Foi assim que eu publiquei 33 em vez de
+   34 e derivei três números errados a partir disso (§7.3 tem a correção e a extração que
+   funciona). Conferir contagem de lista contra o arquivo aberto antes de publicar o número.
