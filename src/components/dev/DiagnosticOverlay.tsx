@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect, forwardRef } from "react";
+import { useState, useEffect, forwardRef } from "react";
 import { diagnostics, type DiagnosticLog } from "@/lib/diagnostics";
 import { 
   Terminal, 

@@ -2,7 +2,7 @@
  * GlobalSearchIdleState — Idle state sections extracted from GlobalSearchPalette
  * (Recent, Popular, Contextual Suggestions, Quick Actions)
  */
-import React from 'react';
+import type React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { CommandItem } from '@/components/ui/command';
 import {

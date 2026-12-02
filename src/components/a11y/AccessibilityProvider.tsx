@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, type ReactNode, forwardRef } from "react";
+import { createContext, useContext, useState, useEffect, type ReactNode, forwardRef, type RefObject } from "react";
 
 interface A11yContextType {
   reducedMotion: boolean;
@@ -165,7 +165,7 @@ export function SkipToContent() {
 }
 
 // Focus Trap Hook
-export function useFocusTrap(ref: React.RefObject<HTMLElement>, isActive: boolean) {
+export function useFocusTrap(ref: RefObject<HTMLElement>, isActive: boolean) {
   useEffect(() => {
     if (!isActive || !ref.current) return;
 

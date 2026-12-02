@@ -1,5 +1,4 @@
 
-import React from 'react';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { CategoriesManager } from "@/components/admin/categories/CategoriesManager";
