@@ -11,10 +11,16 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
  */
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
+import {
+  CATEGORIA,
+  agregarQuedasPorUsuario,
+  incidentKeyDoDia,
+  jaNotificado,
+  montarNotificacao,
+} from "../_shared/comparison-price-watcher-contract.ts";
 
 const THRESHOLD_PCT = 5;
 const LOOKBACK_DAYS = 7;
-
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
@@ -31,7 +37,7 @@ Deno.serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
   );
 
-  const stats = { comparisons: 0, products: 0, snapshots: 0, drops: 0, notifications: 0, errors: 0 };
+  const stats = { comparisons: 0, products: 0, snapshots: 0, drops: 0, notifications: 0, deduplicadas: 0, errors: 0 };
 
   try {
     const { data: comparisons, error: cmpErr } = await supabase
@@ -125,29 +131,49 @@ Deno.serve(async (req) => {
       else byProduct.set(h.product_id, { oldest: price, newest: cur.newest });
     }
 
+    // Uma linha por usuário, agregando as quedas — e não uma por produto.
+    // Antes daqui saía um insert por (usuário × produto) sem nenhum dedupe:
+    // como a janela de avaliação é de LOOKBACK_DAYS, cada execução diária
+    // recalculava a MESMA queda e inseria notificação nova, com o trigger de
+    // push disparando em cada uma. Três produtos em queda viravam 21 linhas no
+    // sino para um único evento. `favorites-watcher` e `collections-watcher` já
+    // agregavam e já tinham `alreadyNotified`; esta ficou de fora.
+    const comQuedas: Array<{ pid: string; pct: number; usuarios: Iterable<string> }> = [];
     for (const [pid, { oldest, newest }] of byProduct) {
       if (!oldest || !newest) continue;
       const dropPct = ((oldest - newest) / oldest) * 100;
       if (dropPct < THRESHOLD_PCT) continue;
       stats.drops++;
+      comQuedas.push({ pid, pct: dropPct, usuarios: userByProduct.get(pid) ?? [] });
+    }
 
-      const users = userByProduct.get(pid);
-      if (!users) continue;
+    const agora = new Date();
+    const incidentKey = incidentKeyDoDia(agora);
+    for (const [userId, quedas] of agregarQuedasPorUsuario(comQuedas)) {
+      try {
+        if (await jaNotificado(supabase as never, userId, incidentKey, agora)) {
+          stats.deduplicadas++;
+          continue;
+        }
 
-      for (const userId of users) {
-        try {
-          const { error: nErr } = await supabase.from("workspace_notifications" as any).insert({
-            user_id: userId,
-            type: "price_drop",
-            title: "Preço caiu em produto comparado",
-            message: `Queda de ${dropPct.toFixed(1)}% nos últimos ${LOOKBACK_DAYS} dias.`,
-            metadata: { product_id: pid, drop_pct: dropPct, source: "comparison-price-watcher" },
-            is_read: false,
-          });
-          if (!nErr) stats.notifications++;
-          else stats.errors++;
-        } catch { stats.errors++; }
-      }
+        const notificacao = montarNotificacao(quedas, LOOKBACK_DAYS);
+        const { error: nErr } = await supabase.from("workspace_notifications" as any).insert({
+          user_id: userId,
+          type: "price_drop",
+          category: CATEGORIA,
+          title: notificacao.title,
+          message: notificacao.message,
+          metadata: {
+            incident_key: incidentKey,
+            source: "comparison-price-watcher",
+            drops: notificacao.maiores.map((d) => ({ product_id: d.pid, drop_pct: d.pct })),
+            total_drops: notificacao.totalDrops,
+          },
+          is_read: false,
+        });
+        if (!nErr) stats.notifications++;
+        else stats.errors++;
+      } catch { stats.errors++; }
     }
 
     return new Response(JSON.stringify({ ok: true, stats }), {

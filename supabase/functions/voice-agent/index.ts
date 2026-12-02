@@ -5,6 +5,7 @@ import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { SYSTEM_PROMPT, VOICE_COMMAND_TOOL, TOOL_CHOICE } from './systemPrompt.ts';
 import { parseAiResponse } from './parseAiResponse.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptDataBlock } from '../_shared/prompt-safety.ts';
 
 const TranscriptSchema = z.object({
   transcript: z.string().min(1, 'transcript cannot be empty').max(1000, 'transcript too long'),
@@ -68,7 +69,9 @@ Deno.serve(async (req) => {
       requestBody: {
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: transcript },
+          // transcript vem do corpo da requisicao (transcricao de voz digitada/falada
+          // pelo proprio usuario): dado externo, escapado antes de entrar no prompt.
+          { role: 'user', content: escapePromptDataBlock(transcript, 2000) },
         ],
         tools: [VOICE_COMMAND_TOOL],
         tool_choice: TOOL_CHOICE,

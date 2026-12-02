@@ -37,3 +37,8 @@ decidir uma página canônica. Ou `/orcamentos/:id` passa a montar `QuoteViewPag
 ## Estado final
 
 - PRONTO em main (rota canonica resolvida); residuo: remover QuoteDetailPage.tsx orfa (chore de limpeza, nao funcional)
+
+- FECHADO em 2026-12-02. O resíduo era remover a `QuoteDetailPage.tsx` órfã, e ela **não existe
+  mais**: `git grep QuoteDetailPage origin/main -- src/ tests/ e2e/` não devolve nada e
+  `git show origin/main:src/pages/QuoteDetailPage.tsx` não resolve. A rota canônica
+  `/orcamentos/:id` → `QuoteViewPage` segue registrada em `src/routes/config/quotes.ts`.

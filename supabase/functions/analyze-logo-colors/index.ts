@@ -42,14 +42,23 @@ Deno.serve(async (req) => {
     }
     const { imageBase64 } = parsed.data;
 
+    // Teto de bytes para imagem buscada em host externo: o max(10_000_000) do schema
+    // so limita a string recebida na requisicao, nao o conteudo que a URL devolve.
+    // 7,5 MB brutos viram ~10 MB em base64, o mesmo teto do campo imageBase64.
+    const MAX_REMOTE_IMAGE_BYTES = 7_500_000;
+
     // Handle HTTP URLs: fetch the image and convert to base64
     let imageContent = imageBase64;
     if (imageBase64.startsWith("http://") || imageBase64.startsWith("https://")) {
       try {
         const imgResponse = await fetch(imageBase64);
         if (!imgResponse.ok) throw new Error(`Failed to fetch image: ${imgResponse.status}`);
-        const contentType = imgResponse.headers.get("content-type") || "image/png";
-        
+        // content-type vem do host da URL recebida na requisicao (dado externo):
+        // normaliza sem caso antes de checar, porque "image/SVG+xml" passava
+        // pelo includes("svg") e virava bloco de texto/XML no payload do modelo.
+        const rawContentType = imgResponse.headers.get("content-type") || "image/png";
+        const contentType = rawContentType.split(";")[0].trim().toLowerCase();
+
         if (contentType.includes("svg")) {
           return new Response(JSON.stringify({ 
             error: "Formato SVG não é suportado para análise de cores. Por favor, envie a logo em PNG, JPG ou WEBP." 
@@ -59,14 +68,40 @@ Deno.serve(async (req) => {
           });
         }
         
-        const arrayBuffer = await imgResponse.arrayBuffer();
-        const uint8Array = new Uint8Array(arrayBuffer);
+        // Le o corpo em pedacos para rejeitar antes de materializar a imagem inteira:
+        // host externo pode omitir content-length e inflar o payload mandado ao modelo.
+        const reader = imgResponse.body?.getReader();
+        if (!reader) throw new Error("Empty image body");
+        const chunks: Uint8Array[] = [];
+        let totalBytes = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          totalBytes += value.byteLength;
+          if (totalBytes > MAX_REMOTE_IMAGE_BYTES) {
+            await reader.cancel();
+            return new Response(JSON.stringify({ error: "Image too large" }), {
+              status: 400,
+              headers: { ...corsHeaders, "Content-Type": "application/json" },
+            });
+          }
+          chunks.push(value);
+        }
+        const uint8Array = new Uint8Array(totalBytes);
+        let chunkOffset = 0;
+        for (const chunk of chunks) {
+          uint8Array.set(chunk, chunkOffset);
+          chunkOffset += chunk.byteLength;
+        }
         let binary = "";
         for (let i = 0; i < uint8Array.length; i++) {
           binary += String.fromCharCode(uint8Array[i]);
         }
         const base64 = btoa(binary);
-        imageContent = `data:${contentType};base64,${base64}`;
+        // So MIME de imagem entra no data URL: o host externo nao pode rotular
+        // o corpo que devolveu como text/plain para que o modelo o leia como texto.
+        const safeContentType = /^image\/[a-z0-9.+-]+$/.test(contentType) ? contentType : "image/png";
+        imageContent = `data:${safeContentType};base64,${base64}`;
       } catch (fetchErr) {
         console.error("Error fetching image URL:", fetchErr);
         return new Response(JSON.stringify({ error: "Failed to fetch image from URL" }), {
@@ -76,7 +111,12 @@ Deno.serve(async (req) => {
       }
     }
 
-    if (imageContent.startsWith("data:image/svg")) {
+    // MIME do data URL mandado pelo cliente (dado externo): exige imagem e
+    // compara sem caso, porque "data:Image/SVG+xml" escapava do startsWith.
+    const declaredMime = imageContent.toLowerCase().startsWith("data:")
+      ? imageContent.slice(5).split(/[;,]/)[0].trim().toLowerCase()
+      : "image/png";
+    if (declaredMime.includes("svg") || !declaredMime.startsWith("image/")) {
       return new Response(JSON.stringify({ 
         error: "Formato SVG não é suportado para análise de cores. Por favor, envie a logo em PNG, JPG ou WEBP." 
       }), {

@@ -50,19 +50,28 @@ function findPersonalizationTechnique(state: SimulatorWizardState, personalizati
     .find(technique => technique.printAreaId === personalization.technique.id);
 }
 
+/**
+ * Recalcula uma personalização para a tiragem nova.
+ *
+ * Devolve `false` quando o preço NÃO foi atualizado. Antes esta função era
+ * `void` e tanto a técnica ausente, quanto o `success: false` do RPC, quanto a
+ * exceção saíam por um `return` silencioso: o preço da tiragem anterior
+ * continuava na tela e o chamador anunciava "Preços recalculados" de qualquer
+ * jeito. O vendedor fechava orçamento com o preço de outra quantidade.
+ */
 async function recalculatePersonalization(
   personalization: Personalization,
   state: SimulatorWizardState,
   dispatch: Dispatch<WizardAction>,
-): Promise<void> {
+): Promise<boolean> {
   try {
     const technique = findPersonalizationTechnique(state, personalization);
-    if (!technique) return;
+    if (!technique) return false;
     const result = await invokeExternalRpc<CustomizationPriceResponse>(
       'fn_get_customization_price',
       wizardRpcParams(technique, personalization.specs, state.quantity),
     );
-    if (!result?.success) return;
+    if (!result?.success) return false;
     const price = adaptPriceResponse(result as unknown as Record<string, unknown>);
     dispatch({
       type: 'RECALC_PERSONALIZATION_PRICING',
@@ -79,8 +88,10 @@ async function recalculatePersonalization(
         },
       },
     });
+    return true;
   } catch (error) {
     logger.warn(`Erro ao recalcular preço para ${personalization.technique.name}:`, error);
+    return false;
   }
 }
 
@@ -89,8 +100,28 @@ async function recalculatePersonalizations(
   state: SimulatorWizardState,
   dispatch: Dispatch<WizardAction>,
 ): Promise<void> {
-  await Promise.all(personalizations.map(item => recalculatePersonalization(item, state, dispatch)));
-  toast.success('Preços recalculados para nova tiragem!');
+  const resultados = await Promise.all(
+    personalizations.map(async (item) => ({
+      nome: item.technique.name,
+      ok: await recalculatePersonalization(item, state, dispatch),
+    })),
+  );
+  const falhas = resultados.filter((resultado) => !resultado.ok);
+  if (falhas.length === 0) {
+    toast.success('Preços recalculados para nova tiragem!');
+    return;
+  }
+  // `_needsRecalc` segue marcado nas que falharam, então o aviso na tela
+  // continua até o recálculo dar certo.
+  toast.error(
+    falhas.length === resultados.length
+      ? 'Não foi possível recalcular os preços para a nova tiragem'
+      : `${falhas.length} de ${resultados.length} personalizações não recalcularam`,
+    {
+      description: `Os valores de ${falhas.map((falha) => falha.nome).join(', ')} são da tiragem anterior. Confira antes de fechar o orçamento.`,
+      duration: 10000,
+    },
+  );
 }
 
 function techniqueUnavailableReason(technique: WizardTechnique, requestedColors: number): string | null {

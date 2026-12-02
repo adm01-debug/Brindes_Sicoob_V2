@@ -1,4 +1,5 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { escapePromptDataBlock } from "../_shared/prompt-safety.ts";
 // supabase/functions/market-intelligence-insights/index.ts
 // Generates AI-powered insights for the Market Intelligence dashboard.
 // v2: server-side cache, structured logging, telemetry, quota check, smart empty state.
@@ -7,6 +8,15 @@ import { authenticateRequest, authErrorResponse } from "../_shared/auth.ts";
 
 const FUNCTION_NAME = "market-intelligence-insights";
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6h
+// Limites de dado externo que entra no prompt (nomes do corpo da requisicao e do banco).
+const MAX_FILTER_NAME_CHARS = 200;
+const MAX_PRODUCT_NAME_CHARS = 200;
+const MAX_PROMPT_JSON_CHARS = 30000;
+
+/** Nome de filtro vindo do corpo da requisicao (dado externo): corta por campo antes de ir ao prompt. */
+function limitFilterName(value: string | null | undefined): string | null {
+  return typeof value === "string" ? value.slice(0, MAX_FILTER_NAME_CHARS) : null;
+}
 
 interface RequestBody {
   days?: number;
@@ -177,23 +187,28 @@ async function aggregateData(
     (items ?? []).forEach((it: any) => {
       if (body.productId && it.product_id !== body.productId) return;
       const key = it.product_id || it.product_name || "unknown";
-      if (!acc[key]) acc[key] = { name: it.product_name || "Produto", quantity: 0, revenue: 0 };
+      if (!acc[key]) {
+        // product_name vem do banco (dado externo): corta por item, a quantidade ja esta limitada em slice(0, 5).
+        const rawName = typeof it.product_name === "string" ? it.product_name : "";
+        acc[key] = { name: (rawName || "Produto").slice(0, MAX_PRODUCT_NAME_CHARS), quantity: 0, revenue: 0 };
+      }
       acc[key].quantity += Number(it.quantity) || 0;
       acc[key].revenue += (Number(it.quantity) || 0) * (Number(it.unit_price) || 0);
     });
     top_products = Object.values(acc).sort((a, b) => b.revenue - a.revenue).slice(0, 5);
   }
 
-  const top_suppliers: AggregatedSummary["top_suppliers"] = body.supplierName
-    ? [{ name: body.supplierName, revenue: current.revenue, share_pct: 100 }]
+  const supplierName = limitFilterName(body.supplierName);
+  const top_suppliers: AggregatedSummary["top_suppliers"] = supplierName
+    ? [{ name: supplierName, revenue: current.revenue, share_pct: 100 }]
     : [];
 
   return {
     period_days: days,
     filters: {
-      category: body.categoryName ?? null,
-      supplier: body.supplierName ?? null,
-      product: body.productName ?? null,
+      category: limitFilterName(body.categoryName),
+      supplier: supplierName,
+      product: limitFilterName(body.productName),
     },
     current,
     previous,
@@ -289,7 +304,7 @@ Deno.serve(async (req) => {
         model: "google/gemini-2.5-flash",
         messages: [
           { role: "system", content: systemPrompt },
-          { role: "user", content: `Dados:\n${JSON.stringify(summary, null, 2)}` },
+          { role: "user", content: `Dados:\n${escapePromptDataBlock(JSON.stringify(summary, null, 2), MAX_PROMPT_JSON_CHARS)}` },
         ],
         tools: [
           {
