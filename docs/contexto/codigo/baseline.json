@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "584c79ba641b49bb24cdd1b1bdf9b36ca59e6c83",
+  "commit": "92b6b59f42f59173d10d4348fe703b5488e198c6",
   "branch": "main",
-  "data_commit": "2026-12-02T00:11:12Z",
+  "data_commit": "2026-12-01T21:22:09-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "92b6b59",
+    "data": "2026-12-01",
+    "assunto": "fix(lint): zera os 108 erros de ESLint que a main acumulou no bump do typescript-eslint (#578)"
+   },
    {
     "sha": "584c79b",
     "data": "2026-12-02",
@@ -126,34 +131,29 @@
     "sha": "ec47f4f",
     "data": "2026-11-30",
     "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#553)"
-   },
-   {
-    "sha": "9ecd06e",
-    "data": "2026-11-29",
-    "assunto": "fix(edges): fecha as 4 funções que aceitavam chamada anônima (#508)"
    }
   ],
-  "arquivos_mudados_7d": 480,
+  "arquivos_mudados_7d": 576,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 332
+    "mudancas": 344
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 121
    },
    {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 111
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 111
+    "pasta": "src/components/quotes",
+    "mudancas": 103
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 98
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 90
+    "mudancas": 101
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 60
+    "mudancas": 62
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -181,19 +181,19 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 40
+    "mudancas": 45
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 44
    },
    {
     "pasta": "src/components/common",
-    "mudancas": 38
-   },
-   {
-    "pasta": "src/components/intelligence",
-    "mudancas": 37
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5425,
   "arquivos_codigo": 3282,
-  "linhas_codigo": 520667,
+  "linhas_codigo": 520631,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -784,7 +784,7 @@
   },
   "src/components": {
    "arquivos": 1124,
-   "linhas": 167660
+   "linhas": 167629
   },
   "src/constants": {
    "arquivos": 3,
@@ -800,7 +800,7 @@
   },
   "src/hooks": {
    "arquivos": 316,
-   "linhas": 49050
+   "linhas": 49049
   },
   "src/integrations": {
    "arquivos": 3,
@@ -816,7 +816,7 @@
   },
   "src/pages": {
    "arquivos": 197,
-   "linhas": 52262
+   "linhas": 52258
   },
   "src/routes": {
    "arquivos": 9,

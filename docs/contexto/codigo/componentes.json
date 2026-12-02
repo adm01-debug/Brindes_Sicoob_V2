@@ -5449,7 +5449,7 @@
     "GlobalMotionOverlay"
    ],
    "export_default": null,
-   "linhas": 19,
+   "linhas": 18,
    "dominio": "components/common",
    "hooks_locais": [],
    "tabelas": [],
@@ -6920,7 +6920,7 @@
     "FilterPanelHeader"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 102,
    "dominio": "components/filters",
    "hooks_locais": [],
    "tabelas": [],
@@ -6951,7 +6951,7 @@
     "MaterialsFilter"
    ],
    "export_default": null,
-   "linhas": 148,
+   "linhas": 147,
    "dominio": "components/filters",
    "hooks_locais": [],
    "tabelas": [],
@@ -6965,7 +6965,7 @@
     "RamosFilter"
    ],
    "export_default": null,
-   "linhas": 136,
+   "linhas": 135,
    "dominio": "components/filters",
    "hooks_locais": [],
    "tabelas": [],
@@ -7012,7 +7012,7 @@
     "SuppliersFilter"
    ],
    "export_default": null,
-   "linhas": 74,
+   "linhas": 73,
    "dominio": "components/filters",
    "hooks_locais": [],
    "tabelas": [],
@@ -7075,7 +7075,7 @@
     "PresetPreviewHeader"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 77,
    "dominio": "components/filters",
    "hooks_locais": [],
    "tabelas": [],
@@ -10010,7 +10010,7 @@
     "MultiLevelTracker"
    ],
    "export_default": null,
-   "linhas": 63,
+   "linhas": 62,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -10114,7 +10114,7 @@
     "OrderEmptyState"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 37,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -10159,7 +10159,7 @@
     "OrderHistoryTimeline"
    ],
    "export_default": null,
-   "linhas": 57,
+   "linhas": 56,
    "dominio": "components/orders",
    "hooks_locais": [
     "useSicoobOrderHistory"
@@ -10239,7 +10239,7 @@
     "OrderSkeletonCard"
    ],
    "export_default": null,
-   "linhas": 28,
+   "linhas": 27,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -10299,7 +10299,7 @@
     "OrderTrackingTimeline"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 63,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -10387,7 +10387,7 @@
     "ProposalClientBar"
    ],
    "export_default": null,
-   "linhas": 42,
+   "linhas": 41,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10401,7 +10401,7 @@
     "ProposalClientSignature"
    ],
    "export_default": null,
-   "linhas": 38,
+   "linhas": 37,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10415,7 +10415,7 @@
     "ProposalFooter"
    ],
    "export_default": null,
-   "linhas": 61,
+   "linhas": 60,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10429,7 +10429,7 @@
     "ProposalHeader"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 97,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10443,7 +10443,7 @@
     "ProposalNotes"
    ],
    "export_default": null,
-   "linhas": 78,
+   "linhas": 77,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10471,7 +10471,7 @@
     "ProposalSellerSignature"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 48,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10485,7 +10485,7 @@
     "ProposalTotals"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 64,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -10522,7 +10522,7 @@
     "TotalsSection"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 225,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -12539,7 +12539,7 @@
     "QuoteClientSelector"
    ],
    "export_default": null,
-   "linhas": 39,
+   "linhas": 38,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -12649,7 +12649,7 @@
     "QuoteItemsList"
    ],
    "export_default": null,
-   "linhas": 65,
+   "linhas": 64,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -12755,7 +12755,7 @@
     "QuotePersonalizationSelector"
    ],
    "export_default": null,
-   "linhas": 56,
+   "linhas": 55,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -12799,7 +12799,7 @@
     "QuoteProductSelector"
    ],
    "export_default": null,
-   "linhas": 37,
+   "linhas": 36,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -12934,7 +12934,7 @@
     "QuoteSummary"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 114,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -12980,7 +12980,7 @@
     "QuoteTemplatePreview"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 110,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -13010,7 +13010,7 @@
     "QuoteTemplatesList"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 74,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useQuoteTemplates"
@@ -13101,7 +13101,7 @@
     "QuoteWhatsAppShare"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 66,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -13204,7 +13204,7 @@
     "SegmentoCheckbox"
    ],
    "export_default": null,
-   "linhas": 62,
+   "linhas": 61,
    "dominio": "components/ramo-atividade",
    "hooks_locais": [],
    "tabelas": [],
@@ -14045,7 +14045,7 @@
     "HierarchyPath"
    ],
    "export_default": null,
-   "linhas": 68,
+   "linhas": 67,
    "dominio": "components/sicoob",
    "hooks_locais": [],
    "tabelas": [
@@ -14157,7 +14157,7 @@
     "OrderBudgetIntelligence"
    ],
    "export_default": null,
-   "linhas": 234,
+   "linhas": 233,
    "dominio": "components/sicoob",
    "hooks_locais": [],
    "tabelas": [],
@@ -15490,7 +15490,7 @@
     "Sparkline"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 35,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -16021,7 +16021,7 @@
     "AdminCategoriesPage"
    ],
    "export_default": "AdminCategoriesPage",
-   "linhas": 28,
+   "linhas": 27,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -17926,7 +17926,7 @@
     "QuoteApprovalHistoryPage"
    ],
    "export_default": "QuoteApprovalHistoryPage",
-   "linhas": 173,
+   "linhas": 172,
    "dominio": "pages/quotes",
    "hooks_locais": [
     "useApprovalRequests"
@@ -18188,7 +18188,7 @@
     "GestorApprovalsPage"
    ],
    "export_default": "GestorApprovalsPage",
-   "linhas": 206,
+   "linhas": 205,
    "dominio": "pages/sicoob",
    "hooks_locais": [],
    "tabelas": [],
@@ -18574,7 +18574,7 @@
     "TestDashboard"
    ],
    "export_default": "TestDashboard",
-   "linhas": 188,
+   "linhas": 187,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

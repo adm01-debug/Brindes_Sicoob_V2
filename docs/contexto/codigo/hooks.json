@@ -8177,7 +8177,7 @@
    "hooks_exportados": [
     "useScheduledReports"
    ],
-   "linhas": 230,
+   "linhas": 229,
    "dominio": "hooks",
    "tabelas": [
     "profiles",
