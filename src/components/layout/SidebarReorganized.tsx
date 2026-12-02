@@ -54,6 +54,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import { useSystemFeatures } from '@/contexts/SystemFeaturesContext';
 import { SidebarBrandHeader } from './sidebar/SidebarBrandHeader';
 import { OrganizationSwitcher } from '@/components/navigation/OrganizationSwitcher';
 
@@ -633,11 +634,14 @@ function useVisibleSidebarGroups() {
     () => enrichNavigationGroups(approvals, pacRequests, auth),
     [approvals, pacRequests, auth],
   );
+  // ADM-19: item de menu some quando o modulo esta desligado nos flags.
+  const { isEnabled } = useSystemFeatures();
   const isVisible = useCallback(
     (item: NavGroup['items'][number]) =>
       hasDeclaredAccess(item, auth.isDev, auth.roles) &&
-      hasRouteAccess(item.href ?? '', auth.isDev, auth.roles),
-    [auth.isDev, auth.roles],
+      hasRouteAccess(item.href ?? '', auth.isDev, auth.roles) &&
+      (item.href !== '/admin/newsletter' || isEnabled('feature_marketing_newsletter')),
+    [auth.isDev, auth.roles, isEnabled],
   );
   return useMemo(
     () =>

@@ -313,12 +313,28 @@ const TARGETS = [
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
   {
+    file: "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
+    sha256: "b0101789d2d8ccd4c8280a67c97afb7b1a565ddd9eb72e1f78c911c1375ef911",
+  },
+  {
+    file: "supabase/migrations/20261201091000_seed_feature_flags.sql",
+    sha256: "57a1edf685ccd7746aab780a9df1070673fcd624fc3f522dacdd3198bd30b129",
+  },
+  {
     file: "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
     sha256: "23db7107e966a8e3143e336ee3e2ecff86bd3b078eebb614cb6852c75310922d",
   },
   {
     file: "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
     sha256: "5f7b73627f162fe132cee95b365b5d455620b74bed9267bdda183ced8174a4fd",
+  },
+  {
+    file: "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+    sha256: "92c25595ebd66fc8d4b73487be99040e4d14cecaa7e432385b3b46713ab56d56",
+  },
+  {
+    file: "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
+    sha256: "6d8187fe6545f2df07ba54f1d8a097e01fa72b8da1a1a9809e0ef5c85f02030b",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

@@ -108,6 +108,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "monthly-health-report": { category: "service", rationale: "Relatório mensal protegido por segredo interno dedicado", enforcedBy: "custom" },
   "process-batch-export": { category: "service", rationale: "Processamento de exportações protegido por segredo interno dedicado", enforcedBy: "custom" },
   "send-scheduled-reports": { category: "service", rationale: "pg_cron — envio batch" },
+  "dispatch-notification-queue": { category: "service", rationale: "pg_cron — despacha Não Perturbe e resumo diário", enforcedBy: "custom" },
   "send-digest": { category: "service", rationale: "pg_cron — digest semanal" },
   "quote-followup-reminders": { category: "service", rationale: "pg_cron — followup orçamentos" },
   "send-notification": { category: "service", rationale: "Disparo interno entre edges protegido por segredo dedicado", enforcedBy: "custom" },

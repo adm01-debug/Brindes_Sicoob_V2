@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, Phone, Layers } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useChurnRisk } from "@/hooks/bi/useChurnRisk";
+import { BIDataSourceBadge } from "./BIDataSourceBadge";
 import { useClientCategoryAffinity } from "@/hooks/bi/useClientCategoryAffinity";
 
 interface Props {
@@ -41,6 +42,38 @@ function getRiskTheme(isHigh: boolean) {
         icon: "bg-amber-500/20 text-amber-600 dark:text-amber-400",
         badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
       };
+}
+
+/**
+ * O disparo para o cliente real não sai de histórico simulado (ADM-34): a
+ * mensagem citaria uma categoria e uma recência que não são dele.
+ */
+function ContactCta({ clientPhone, clientName, favoriteLabel, isHigh, isMock }: {
+  clientPhone?: string | null;
+  clientName: string;
+  favoriteLabel?: string;
+  isHigh: boolean;
+  isMock: boolean;
+}) {
+  if (!clientPhone || isMock) return null;
+  const texto = encodeURIComponent(buildWhatsappMessage(clientName, favoriteLabel));
+  return (
+    <Button
+      size="sm"
+      variant={isHigh ? "default" : "outline"}
+      className={cn("gap-2 shrink-0", isHigh && "bg-red-600 hover:bg-red-700 text-white")}
+      asChild
+    >
+      <a
+        href={`https://wa.me/${clientPhone.replace(/\D/g, "")}?text=${texto}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Phone className="h-4 w-4" />
+        Ligar / WhatsApp
+      </a>
+    </Button>
+  );
 }
 
 export function ChurnRiskBanner({ clientId, clientName, clientPhone }: Props) {
@@ -83,6 +116,8 @@ export function ChurnRiskBanner({ clientId, clientName, clientPhone }: Props) {
             >
               {isHigh ? "ALTA" : "MÉDIA"}
             </Badge>
+            {/* ADM-34: o veredito do modo de demonstração não pode passar por real. */}
+            <BIDataSourceBadge isMock={risk.isMock} isUnavailable={risk.isUnavailable} hasData somenteQuandoRelevante />
           </div>
           {risk.reason && (
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{risk.reason}</p>
@@ -97,23 +132,7 @@ export function ChurnRiskBanner({ clientId, clientName, clientPhone }: Props) {
             ➜ {risk.suggestedAction}
           </p>
         </div>
-        {clientPhone && (
-          <Button
-            size="sm"
-            variant={isHigh ? "default" : "outline"}
-            className={cn("gap-2 shrink-0", isHigh && "bg-red-600 hover:bg-red-700 text-white")}
-            asChild
-          >
-            <a
-              href={`https://wa.me/${clientPhone.replace(/\D/g, "")}?text=${encodeURIComponent(buildWhatsappMessage(clientName, favorite?.label))}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Phone className="h-4 w-4" />
-              Ligar / WhatsApp
-            </a>
-          </Button>
-        )}
+        <ContactCta clientPhone={clientPhone} clientName={clientName} favoriteLabel={favorite?.label} isHigh={isHigh} isMock={risk.isMock} />
       </CardContent>
     </Card>
   );

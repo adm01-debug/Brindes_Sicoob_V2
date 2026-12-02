@@ -4,6 +4,7 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 // e gera workspace_notifications (categoria "collections") com dedupe 24h.
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { castSupabaseClient } from "../_shared/supabase-client-adapter.ts";
+import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
 
 
 const DEDUPE_WINDOW_HOURS = 24;
@@ -68,15 +69,31 @@ Deno.serve(async (req) => {
     const colUserMap = new Map<string, string>();
     (cols ?? []).forEach((c: { id: string; user_id: string }) => colUserMap.set(c.id, c.user_id));
 
+    // Preços vêm do catálogo externo: `products` não existe no banco do portal.
     const productIds = [...new Set(rows.map((r) => r.product_id))];
-    const { data: products } = await service
+    const priceMap = new Map<string, { name: string; price: number }>();
+    const catalog = await getReadOnlyCatalogClient();
+    if (!catalog) {
+      console.warn("[collections-watcher] catálogo não configurado — sem preço para comparar");
+      return new Response(JSON.stringify({ ok: true, scanned: rows.length, drops: 0, note: "catalogo_nao_configurado" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const { data: products, error: prodErr } = await catalog
       .from("products")
-      .select("id, name, price")
+      .select("id, name, sale_price, price")
       .in("id", productIds);
 
-    const priceMap = new Map<string, { name: string; price: number }>();
-    (products ?? []).forEach((p: { id: string; name: string; price: number | null }) => {
-      if (p.price && p.price > 0) priceMap.set(p.id, { name: p.name, price: p.price });
+    if (prodErr) {
+      console.warn("[collections-watcher] falha ao ler catálogo:", prodErr.message);
+      return new Response(JSON.stringify({ ok: true, scanned: rows.length, drops: 0, note: "catalogo_indisponivel" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    (products ?? []).forEach((p: { id: string; name: string | null; sale_price?: number | null; price?: number | null }) => {
+      const preco = precoDoCatalogo(p);
+      if (preco !== null) priceMap.set(p.id, { name: p.name ?? "Produto", price: preco });
     });
 
     const userDrops = new Map<string, Array<{ name: string; pct: number; productId: string; collectionId: string }>>();

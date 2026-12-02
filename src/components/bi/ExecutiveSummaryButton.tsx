@@ -16,6 +16,7 @@ import { AlertCircle, Copy, Loader2, RotateCcw, Sparkles, Presentation } from "l
 import { toast } from "sonner";
 import { useClientHealthScore } from "@/hooks/bi/useClientHealthScore";
 import { useClientBI } from "@/hooks/bi/useClientBI";
+import { BIDataSourceBadge } from "./BIDataSourceBadge";
 import { useClientAffinity } from "@/hooks/bi/useClientAffinity";
 import { useIndustryTrends } from "@/hooks/bi/useIndustryTrends";
 import { useClientSeasonality } from "@/hooks/bi/useClientSeasonality";
@@ -99,7 +100,13 @@ function buildSummary(data: ExecutiveData): string {
   const opportunity = health.tier === "unknown"
     ? "▸ Oportunidade: indisponível até haver dados suficientes para uma estimativa confiável."
     : `▸ Oportunidade: share-of-wallet estimado em ${health.shareOfWalletPct}% (potencial não capturado: ${fmtBRL(health.potentialUntappedBRL)}). ${health.windowLabel}. Próxima ação: ${health.nextActionLabel} — ${health.nextActionDetail}`;
+  // ADM-34: o texto é colado em WhatsApp, e-mail ou CRM. Número de demonstração
+  // não pode sair daqui sem aviso.
+  const aviso = bi.isMock
+    ? ["⚠️ DADOS DE DEMONSTRAÇÃO — não enviar ao cliente.", ""]
+    : [];
   return [
+    ...aviso,
     `📊 Resumo executivo — ${clientName}${ramoSuffix(ramoAtividade)}`, "",
     `▸ Saúde: cliente ${tier}${health.tier === "unknown" ? " (pontuação indisponível)" : ` (Health Score ${health.score}/100)`}. ${health.crossZoneInsight}`, "",
     `▸ Histórico: LTV ${fmtBRL(bi.ltv)} em ${bi.ordersCount} pedidos · ticket médio ${fmtBRL(bi.avgTicket)}${lastOrder}. Categoria forte: ${topCategory(affinity.data)}.`, "",
@@ -187,13 +194,14 @@ function SummaryAvailabilityNotice({ statusMessage, busy, onRetry, canRetry }: {
 }
 
 function SummaryMenu({
-  busy, onCopy, onPptx, onRetry, availability,
+  busy, onCopy, onPptx, onRetry, availability, origem,
 }: {
   busy: "copy" | "pptx" | "retry" | null;
   onCopy: () => void;
   onPptx: () => void;
   onRetry: () => void;
   availability: ReturnType<typeof getExecutiveAvailability>;
+  origem: { isMock: boolean; isUnavailable: boolean; hasData: boolean };
 }) {
   const loading = availability.loadingCopy;
   const statusMessage = getAvailabilityMessage(availability);
@@ -201,7 +209,10 @@ function SummaryMenu({
 
   return (
     <DropdownMenu><DropdownMenuTrigger asChild><Button size="sm" variant="outline" className="gap-1.5" disabled={busy !== null || loading}><SummaryTriggerContent busy={busy} loading={loading} statusMessage={statusMessage} /></Button></DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56"><DropdownMenuLabel className="text-xs">Resumo executivo</DropdownMenuLabel><DropdownMenuSeparator />
+      <DropdownMenuContent align="end" className="w-56"><DropdownMenuLabel className="text-xs">Resumo executivo</DropdownMenuLabel>
+        {/* ADM-34: o resumo e o PPTX saem do portal; a origem do número vai junto. */}
+        <div className="px-2 pb-1"><BIDataSourceBadge {...origem} somenteQuandoRelevante /></div>
+        <DropdownMenuSeparator />
         <SummaryAvailabilityNotice statusMessage={statusMessage} busy={busy} onRetry={onRetry} canRetry={canRetry} />
         <DropdownMenuItem onClick={onCopy} disabled={busy !== null || availability.loadingCopy || availability.failedCopy.length > 0 || availability.healthUnavailable} className="gap-2"><Copy className="h-4 w-4" /><div className="flex flex-col"><span className="text-sm">Copiar para WhatsApp</span><span className="text-[10px] text-muted-foreground">3 parágrafos prontos</span></div></DropdownMenuItem>
         <DropdownMenuItem onClick={onPptx} disabled={busy !== null || availability.loadingPptx || availability.failedPptx.length > 0 || availability.healthUnavailable} className="gap-2"><Presentation className="h-4 w-4" /><div className="flex flex-col"><span className="text-sm">Exportar PPTX (5 slides)</span><span className="text-[10px] text-muted-foreground">Para reunião comercial</span></div></DropdownMenuItem>
@@ -213,5 +224,5 @@ function SummaryMenu({
 export function ExecutiveSummaryButton({ clientId, clientName, ramoAtividade }: Props) {
   const data = useExecutiveData({ clientId, clientName, ramoAtividade });
   const { busy, handleCopy, handlePptx, handleRetry, availability } = useExecutiveActions(data);
-  return <SummaryMenu busy={busy} onCopy={handleCopy} onPptx={handlePptx} onRetry={handleRetry} availability={availability} />;
+  return <SummaryMenu busy={busy} onCopy={handleCopy} onPptx={handlePptx} onRetry={handleRetry} availability={availability} origem={{ isMock: data.bi.isMock, isUnavailable: data.bi.isUnavailable, hasData: data.bi.hasData }} />;
 }
