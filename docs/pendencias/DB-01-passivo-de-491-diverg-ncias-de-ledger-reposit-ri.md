@@ -34,4 +34,23 @@ classificar individualmente os ~460 arquivos; mover para `migrations_archive/` o
 
 ## Estado final
 
-- NAO INICIADO
+- **Medido em 01/12/2026, com número fechado.** O ledger remoto
+  (`supabase_migrations.schema_migrations`) tem **187 versões**; o repositório tem **590 arquivos**
+  em `supabase/migrations/`. A divergência não é só de contagem: **71 tabelas são criadas em mais
+  de uma migration**, com definições diferentes — por exemplo `saved_filters`
+  (`20241231000000_saved_filters.sql` cria com `entity_type`; `20260317213620` cria com `context`,
+  que é a forma real em produção e a única usada pelo front, 19 referências), `quotes` em três
+  migrations, `notifications` em quatro, `orders`, `profiles`, `user_roles`, `quote_items` em duas
+  cada.
+- **Consequência prática:** replay do histórico inteiro é estruturalmente impossível, não é questão
+  de ordem. É por isso que o fluxo oficial aplica por **allowlist** (`scripts/db/apply-sicoob-migrations.mjs`
+  + `apply-sicoob-migrations.yml`) em vez de replay, e é a causa do check **`Supabase Preview`**
+  ficar vermelho em todo push na `main`: a integração do Supabase tenta o replay e para no primeiro
+  conflito, hoje
+  `ERROR: column "entity_type" does not exist (SQLSTATE 42703)` no índice
+  `idx_saved_filters_entity_type`.
+- **Decisão pendente do dono** (não é correção de código): desligar a integração do Supabase no
+  GitHub, já que o publicador oficial do banco é o `apply-sicoob-migrations.yml` e o do front é o
+  Vercel; ou autorizar exceção à imutabilidade para neutralizar as migrations conflitantes. Enquanto
+  não decidir, `Supabase Preview` continua vermelho sem significar nada — e isso treina a equipe a
+  ignorar check vermelho, que é o risco real.
