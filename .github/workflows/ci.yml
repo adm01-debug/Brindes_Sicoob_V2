@@ -98,11 +98,29 @@ jobs:
         run: |
           # Isola as Edge Functions do package.json do frontend. Sem isso, o Deno
           # tenta resolver toda a árvore npm novamente e pode divergir do npm ci.
-          deno test --no-config supabase/functions/_shared/internal-service-auth.test.ts
-          deno test --no-config supabase/functions/_shared/read-limited-body.test.ts
-          deno test --no-config --allow-env supabase/functions/_shared/authorize_test.ts
-          deno test --no-config supabase/functions/send-scheduled-reports/report-types.test.ts
-          deno test --no-config supabase/functions/send-scheduled-reports/report-eligibility.test.ts
+          # Roda TODO arquivo de teste Deno das Edge Functions, não só cinco.
+          # Fora da lista ficam os 7 testes de integração, que exigem a função
+          # publicada e FN_URL/credenciais no ambiente — esses rodam no fluxo de QA.
+          # A rede é liberada só para localhost: nenhum destes 41 fala com a internet.
+          ARQUIVOS=$(find supabase/functions -name '*test*.ts' -type f \
+            ! -path 'supabase/functions/crm-db-bridge/breaker-status.test.ts' \
+            ! -path 'supabase/functions/crm-db-bridge/creds_health.test.ts' \
+            ! -path 'supabase/functions/crm-db-bridge/diag.test.ts' \
+            ! -path 'supabase/functions/crm-db-bridge/ping.test.ts' \
+            ! -path 'supabase/functions/external-db-bridge/lightweightSelect.e2e.test.ts' \
+            ! -path 'supabase/functions/external-db-bridge/performance.test.ts' \
+            ! -path 'supabase/functions/external-db-bridge/singleton.test.ts' \
+            | sort)
+          total=$(printf '%s\n' "$ARQUIVOS" | grep -c .)
+          if [ "$total" -lt 41 ]; then
+            echo "::error::esperava ao menos 41 arquivos de teste Deno, encontrei $total"
+            exit 1
+          fi
+          echo "Testes Deno das Edge Functions: $total arquivos"
+          for arquivo in $ARQUIVOS; do
+            deno test --no-config --allow-env --allow-read \
+              --allow-net=0.0.0.0,127.0.0.1,localhost "$arquivo"
+          done
           # Verificar shared utilities
           find supabase/functions/_shared -name '*.ts' -not -name '*.test.ts' -print0 | \
             xargs -0 deno check --no-config
