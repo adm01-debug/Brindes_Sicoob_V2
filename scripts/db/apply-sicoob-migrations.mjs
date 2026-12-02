@@ -344,6 +344,14 @@ const TARGETS = [
     file: "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
     sha256: "f66735664495fe6509fe6cae3c43ab5fd19d266d987272413ecd9bb4cafa3147",
   },
+  {
+    // Renomeada de 20261201230000 para 20261202013000: aquele numero de versao
+    // ja foi ocupado em producao por pin_search_path_helpers_notificacao, e o
+    // aplicador pula a versao que ja esta no ledger — os dois jobs de pg_cron
+    // nunca seriam criados, em silencio.
+    file: "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+    sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
