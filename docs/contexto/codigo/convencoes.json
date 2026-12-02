@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (769)",
+   "tests/ (770)",
    "e2e/ (151)",
    "outro (58)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)",
    "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)",
    "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)",
    "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)",
-   "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)",
-   "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)"
+   "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

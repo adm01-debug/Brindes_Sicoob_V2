@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ecc70ad63adc99ed21d777f22e2076f881014fd2",
+  "commit": "4f386a86d8dc4e32b254318b0069a702262f8c33",
   "branch": "main",
-  "data_commit": "2026-12-02T06:02:31Z",
+  "data_commit": "2026-12-02T12:12:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4f386a8",
+    "data": "2026-12-02",
+    "assunto": "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)"
+   },
    {
     "sha": "ecc70ad",
     "data": "2026-12-02",
@@ -126,14 +131,9 @@
     "sha": "fd94d79",
     "data": "2026-12-01",
     "assunto": "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)"
-   },
-   {
-    "sha": "f09d08a",
-    "data": "2026-12-01",
-    "assunto": "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)"
    }
   ],
-  "arquivos_mudados_7d": 646,
+  "arquivos_mudados_7d": 650,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5455,
-  "arquivos_codigo": 3302,
-  "linhas_codigo": 523296,
+  "arquivos_total": 5456,
+  "arquivos_codigo": 3303,
+  "linhas_codigo": 523667,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 295,
   "migrations": 656,
   "cron_jobs": 34,
-  "testes": 1031,
+  "testes": 1032,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -852,7 +852,7 @@
   },
   "supabase/functions": {
    "arquivos": 235,
-   "linhas": 39316
+   "linhas": 39553
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,8 +915,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 24,
-   "linhas": 1899
+   "arquivos": 25,
+   "linhas": 2033
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1090,7 +1090,7 @@
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/index.ts",
-   "linhas": 1284
+   "linhas": 1318
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",

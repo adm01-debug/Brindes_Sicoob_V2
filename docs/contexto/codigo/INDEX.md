@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ecc70ad63adc99ed21d777f22e2076f881014fd2` (2026-12-02T06:02:31Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4f386a86d8dc4e32b254318b0069a702262f8c33` (2026-12-02T12:12:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3067), Markdown (982), SQL (721), JSON (297), JavaScript (165), Python (73), YAML (25), CSS (7)
+- linguagens: TypeScript (3068), Markdown (982), SQL (721), JSON (297), JavaScript (165), Python (73), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5455 |
-| arquivos_codigo | 3302 |
-| linhas_codigo | 523296 |
+| arquivos_total | 5456 |
+| arquivos_codigo | 3303 |
+| linhas_codigo | 523667 |
 | rotas | 151 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 295 |
 | migrations | 656 |
 | cron_jobs | 34 |
-| testes | 1031 |
+| testes | 1032 |
 | workflows | 18 |
 | scripts | 124 |
 | docs_md | 982 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (994), src/pages (161), src/contexts (10)
 - hooks: src/hooks (288), src/components (64), src/pages (22)
 - servicos_logica: src/lib (170), src/utils (34), src/services (25)
-- testes: tests/ (769), e2e/ (151), outro (58)
+- testes: tests/ (770), e2e/ (151), outro (58)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -488,9 +488,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38274 nós · 63944 arestas · 2781 comunidades · grafo do commit `ecc70ad6`
-- comunidades maiores: ref_lib (628), ref_components (524), ref_integrations (391), lucide-react (267), framer-motion (215), react-router-dom (188), expert-chat/index.ts (186), ref_node_fs (182), ref_contexts (179), getCorsHeaders (176), sonner (173), date-fns (169)
-- símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), header() (scripts/regras_negocio/generate.py), jsonResponse() (supabase/functions/crm-db-bridge/index.ts), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
+- 38265 nós · 63936 arestas · 2834 comunidades · grafo do commit `4f386a86`
+- comunidades maiores: ref_components (404), ref_lib (363), ref_integrations (346), ref_hooks (333), lucide-react (322), sonner (272), react (260), react-router-dom (206), expert-chat/index.ts (185), ref_pages (168), ref_node_fs (164), postgres_ready.py (159)
+- símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -717,6 +717,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-02 `4f386a8` fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)
 - 2026-12-02 `ecc70ad` fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)
 - 2026-12-02 `3ee821a` fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)
 - 2026-12-02 `4f25d47` fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)
@@ -731,7 +732,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `7826ef8` docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)
 - 2026-12-01 `a6fe90b` fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)
 - 2026-12-02 `48d12d7` feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)
-- 2026-12-02 `38c962d` fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

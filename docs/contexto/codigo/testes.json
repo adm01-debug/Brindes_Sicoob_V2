@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1031,
+ "total": 1032,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 48,
-  "unit": 789
+  "unit": 790
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 769
+   "arquivos": 770
   },
   {
    "padrao": "e2e/",
@@ -4291,6 +4291,13 @@
     "supabase/functions/_shared/external-read-only.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/edge-functions/cors-por-requisicao.test.ts",
+   "tipo": "unit",
+   "linhas": 134,
+   "testa": [],
+   "casos": 9
   },
   {
    "arquivo": "tests/edge-functions/cors.test.ts",

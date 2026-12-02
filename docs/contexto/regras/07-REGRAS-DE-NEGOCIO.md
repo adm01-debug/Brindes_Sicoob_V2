@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ecc70ad63a` · branch `main` · 2026-12-02 06:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f386a86d8` · branch `main` · 2026-12-02 13:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5769,7 +5769,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7932 testes em 832 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7944 testes em 833 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5938,6 +5938,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/ApprovalPolicyTab.test.tsx` | 12 | ApprovalPolicyTab · mostra o padrão do sistema quando nenhuma versão foi publicada · mostra a versão vigente e as regras em vigor da Singular · publica nova versão com as regras escolhidas … |
 | `tests/components/sicoob/CooperativaCeilingCard.test.tsx` | 12 | teto da cooperativa · mostra teto, distribuído e disponível da competência · avisa quando as verbas dos PAs passam do teto · sem teto definido, deixa o gestor definir o valor … |
 | `tests/components/simulator/UpsellPlusPlus.test.ts` | 12 | UpsellPlusPlus generateSuggestions · suggests adding position when unused locations exist · does NOT suggest position when no engravings exist · suggests technique upgrade when premium option available … |
+| `tests/edge-functions/cors-por-requisicao.test.ts` | 12 | $nome: cabeçalho de CORS por requisição · não tem mais  · não reatribui a variável compartilhada · declara os cabeçalhos com  … |
 | `tests/edge-functions/sicoob-kit-quote-catalog.test.ts` | 12 | catálogo servidor da conversão de kit · exige contagem exata para impedir validação sobre resposta truncada · usa nome, SKU e preço vigentes da variante · agrega duas linhas da mesma variante antes de validar o saldo … |
 | `tests/hooks/quoteHelpers.priceConfirmed.test.ts` | 12 | quoteHelpers — persistência do price_confirmed_at (save) · inclui price_confirmed_at no payload quando o vendedor confirmou · envia null quando o vendedor ainda NÃO confirmou · normaliza undefined → null (defensivo contra serialização) … |
 | `tests/hooks/useAIRecommendations.test.ts` | 12 | useAIRecommendations · returns recommendations on success · uses cache on repeated identical requests · handles 429 rate limit without retry … |
@@ -6072,8 +6073,7 @@ _nenhum item encontrado_
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
-| `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
-| … +532 linhas — lista completa em `context.json` | | |
+| … +533 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

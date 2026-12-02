@@ -330,7 +330,7 @@
    "nome": "block-ip-temporarily",
    "entrada": "supabase/functions/block-ip-temporarily/index.ts",
    "arquivos": 1,
-   "linhas": 94,
+   "linhas": 115,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -824,7 +824,7 @@
    "nome": "crm-db-bridge",
    "entrada": "supabase/functions/crm-db-bridge/index.ts",
    "arquivos": 2,
-   "linhas": 1309,
+   "linhas": 1343,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -1381,7 +1381,7 @@
    "nome": "force-global-logout",
    "entrada": "supabase/functions/force-global-logout/index.ts",
    "arquivos": 1,
-   "linhas": 109,
+   "linhas": 130,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2054,7 +2054,7 @@
    "nome": "mcp-keys-issue",
    "entrada": "supabase/functions/mcp-keys-issue/index.ts",
    "arquivos": 1,
-   "linhas": 419,
+   "linhas": 439,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2097,7 +2097,7 @@
    "nome": "mcp-keys-revoke",
    "entrada": "supabase/functions/mcp-keys-revoke/index.ts",
    "arquivos": 1,
-   "linhas": 267,
+   "linhas": 288,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2141,7 +2141,7 @@
    "nome": "mcp-keys-rotate",
    "entrada": "supabase/functions/mcp-keys-rotate/index.ts",
    "arquivos": 1,
-   "linhas": 338,
+   "linhas": 358,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2183,7 +2183,7 @@
    "nome": "mcp-keys-update",
    "entrada": "supabase/functions/mcp-keys-update/index.ts",
    "arquivos": 1,
-   "linhas": 356,
+   "linhas": 376,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2344,7 +2344,7 @@
    "nome": "ownership-audit",
    "entrada": "supabase/functions/ownership-audit/index.ts",
    "arquivos": 1,
-   "linhas": 100,
+   "linhas": 120,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2380,7 +2380,7 @@
    "nome": "ownership-repair",
    "entrada": "supabase/functions/ownership-repair/index.ts",
    "arquivos": 1,
-   "linhas": 91,
+   "linhas": 111,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2828,7 +2828,7 @@
    "nome": "rls-matrix-export",
    "entrada": "supabase/functions/rls-matrix-export/index.ts",
    "arquivos": 1,
-   "linhas": 242,
+   "linhas": 262,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3455,7 +3455,7 @@
    "nome": "step-up-verify",
    "entrada": "supabase/functions/step-up-verify/index.ts",
    "arquivos": 1,
-   "linhas": 372,
+   "linhas": 392,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
