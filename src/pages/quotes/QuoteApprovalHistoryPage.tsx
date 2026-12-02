@@ -1,4 +1,3 @@
-import React from 'react';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from '@/components/seo/PageSEO';
 import { useApprovalRequests, type ApprovalRequest } from '@/hooks/useSicoobApprovals';

@@ -10,7 +10,7 @@ import { Building2, Phone, DollarSign, Settings2, MapPin, Globe, UserPlus, Landm
 import { maskCnpj, maskPhone, ESTADOS_BR } from '@/utils/masks';
 import { applyPixMask, pixPlaceholder, validatePixKey } from '@/utils/pixMask';
 import { type Supplier, type SupplierContact, type PixKey, CONTACT_ROLES } from "./types";
-import React from 'react';
+import type React from 'react';
 import { PrivateStorageImage } from '@/components/common/PrivateStorageImage';
 
 interface SupplierFormDialogProps {

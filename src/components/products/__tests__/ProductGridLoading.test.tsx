@@ -4,7 +4,7 @@ import { ProductGridSkeleton } from '@/components/products/ProductCardSkeleton';
 import { CatalogContent } from '@/components/catalog/CatalogContent';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import React from 'react';
+import type React from 'react';
 
 interface RuntimeConfigGlobal {
   __PORTAL_SICOOB_RUNTIME_CONFIG__?: {

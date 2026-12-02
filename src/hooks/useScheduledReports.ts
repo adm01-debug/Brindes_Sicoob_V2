@@ -222,8 +222,7 @@ export function calculateNextRun(frequency: ReportFrequency, now: Date = new Dat
         brasilia.getUTCSeconds(),
         brasilia.getUTCMilliseconds(),
       );
-      const next = new Date(local + BRASILIA_OFFSET_MS);
-      return next;
+      return new Date(local + BRASILIA_OFFSET_MS);
     }
   }
 }

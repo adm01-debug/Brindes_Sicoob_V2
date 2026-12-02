@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -198,7 +198,7 @@ function PAFormDialog({ open, onOpenChange, pa, onSave, singulares }: PaFormDial
     else setFormData({ nome: '', codigo: '', cooperativa_id: singulares[0]?.id || '', endereco: '', cidade: '', uf: '', is_active: true });
   }, [pa, open, singulares]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     if (!formData.nome || !formData.codigo || !formData.cooperativa_id) {
       toast.error("Nome, código e singular são obrigatórios");

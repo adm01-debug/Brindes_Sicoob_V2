@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef, type ComponentProps } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Package, CheckCircle2, Clock, FileText, RefreshCw } from 'lucide-react';
@@ -61,7 +61,7 @@ function CartoesDeEstatisticas({
   statCards,
   isError,
 }: {
-  statCards: React.ComponentProps<typeof StatCard>[];
+  statCards: ComponentProps<typeof StatCard>[];
   isError: boolean;
 }) {
   return <div className="space-y-2">

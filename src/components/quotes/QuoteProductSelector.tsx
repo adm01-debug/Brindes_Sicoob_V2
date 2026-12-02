@@ -1,4 +1,3 @@
-import React from "react";
 import { QuoteBuilderProductSearch } from "./QuoteBuilderProductSearch";
 import { type ExternalVariantStock } from "@/hooks/useExternalVariantStock";
 
