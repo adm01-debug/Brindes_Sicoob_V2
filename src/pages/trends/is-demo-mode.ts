@@ -1,5 +1,5 @@
 /**
- * Flag leve de modo demo do módulo Tendências.
+ * Flag leve de modo demo. Usada por Tendências e por /match.
  * Fica fora do trends-mock para que páginas possam checar o modo
  * sem puxar a massa de dados fictícios para o chunk principal.
  *

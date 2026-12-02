@@ -9,6 +9,7 @@ import { useClientTopProducts } from '@/hooks/useClientTopProducts';
 import { ClientDetailHeader } from '@/components/clients/ClientDetailHeader';
 import { ClientStatsCards } from '@/components/clients/ClientStatsCards';
 import { OrderCard } from '@/components/orders/OrderCard';
+import { Button } from '@/components/ui/button';
 import { Package, TrendingUp } from 'lucide-react';
 import { getCompanyDisplayName } from '@/types/crm';
 
@@ -26,6 +27,36 @@ const CLIENT_FALLBACK = (
   </div>
 );
 
+/**
+ * Falha de consulta nao e "nao existe" nem "esta vazio".
+ * Sem esta separacao, o CRM externo fora do ar fazia a ficha mostrar
+ * LTV R$ 0,00, ticket medio R$ 0,00 e "nenhum pedido" — e o vendedor
+ * decidia preco com base nisso. Mesmo padrao de src/pages/OrdersPage.tsx:132.
+ */
+function ConsultaFalhou({
+  titulo,
+  descricao,
+  onRetry,
+}: {
+  titulo: string;
+  descricao: string;
+  onRetry?: () => void;
+}) {
+  return (
+    <Card role="alert" className="border-destructive/30 bg-destructive/5">
+      <CardContent className="space-y-2 py-6 text-center">
+        <p className="text-sm font-medium text-foreground">{titulo}</p>
+        <p className="text-sm text-muted-foreground">{descricao}</p>
+        {onRetry ? (
+          <Button variant="outline" size="sm" onClick={onRetry}>
+            Tentar novamente
+          </Button>
+        ) : null}
+      </CardContent>
+    </Card>
+  );
+}
+
 function ClientNotFound() {
   return (
     <div className="mx-auto w-full max-w-[1920px] px-4 py-8">
@@ -38,31 +69,50 @@ function ClientNotFound() {
   );
 }
 
+/** Os `??` saem da funcao de render para nao somar complexidade nela. */
+function numerosDoCliente(history: ClientHistory | undefined) {
+  return {
+    ordersCount: history?.ordersCount ?? 0,
+    totalLtv: history?.totalLtv ?? 0,
+    avgTicket: history?.avgTicket ?? 0,
+    lastOrderAt: history?.lastOrderAt,
+  };
+}
+
 function ClientStats({
   history,
   loading,
+  erro,
+  onRetry,
 }: {
   history: ClientHistory | undefined;
   loading: boolean;
+  erro: boolean;
+  onRetry?: () => void;
 }) {
   if (loading) return <Skeleton className="h-24" />;
-  return (
-    <ClientStatsCards
-      ordersCount={history?.ordersCount ?? 0}
-      totalLtv={history?.totalLtv ?? 0}
-      avgTicket={history?.avgTicket ?? 0}
-      lastOrderAt={history?.lastOrderAt}
-    />
-  );
+  if (erro && !history)
+    return (
+      <ConsultaFalhou
+        titulo="Nao foi possivel carregar o historico deste cliente"
+        descricao="LTV, ticket medio e numero de pedidos ficam indisponiveis ate a consulta responder. Nao sao zero."
+        onRetry={onRetry}
+      />
+    );
+  return <ClientStatsCards {...numerosDoCliente(history)} />;
 }
 
 function ClientOrders({
   history,
   loading,
+  erro,
+  onRetry,
   onOpen,
 }: {
   history: ClientHistory | undefined;
   loading: boolean;
+  erro: boolean;
+  onRetry?: () => void;
   onOpen: (id: string) => void;
 }) {
   let content = (
@@ -70,6 +120,17 @@ function ClientOrders({
       Nenhum pedido registrado para este cliente.
     </p>
   );
+  if (erro && !history)
+    content = (
+      <p role="alert" className="py-6 text-center text-sm text-muted-foreground">
+        Nao foi possivel carregar os pedidos deste cliente.{' '}
+        {onRetry ? (
+          <Button variant="link" size="sm" className="h-auto p-0" onClick={onRetry}>
+            Tentar novamente
+          </Button>
+        ) : null}
+      </p>
+    );
   if (loading) {
     content = (
       <div className="space-y-3">
@@ -166,11 +227,33 @@ function ClientTopProducts({ products, loading }: { products: TopProducts; loadi
 export default function ClientDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { data: client, isLoading: loadingClient } = useCrmCompany(id);
-  const { data: history, isLoading: loadingHistory } = useClientOrdersHistory(id);
+  const {
+    data: client,
+    isLoading: loadingClient,
+    isError: erroClient,
+    refetch: recarregarClient,
+  } = useCrmCompany(id);
+  const {
+    data: history,
+    isLoading: loadingHistory,
+    isError: erroHistory,
+    refetch: recarregarHistory,
+  } = useClientOrdersHistory(id);
   const { data: topProducts = [], isLoading: loadingProducts } = useClientTopProducts(id);
 
   if (loadingClient) return CLIENT_FALLBACK;
+  // Falha na consulta ao CRM nao e "cliente nao encontrado": antes as duas
+  // viravam a mesma tela, e o vendedor concluia que o cliente nao existia.
+  if (erroClient && !client)
+    return (
+      <div className="mx-auto w-full max-w-[1920px] px-4 py-8">
+        <ConsultaFalhou
+          titulo="Nao foi possivel carregar este cliente"
+          descricao="A consulta ao CRM falhou. O cliente pode existir; o que falhou foi a leitura."
+          onRetry={() => void recarregarClient()}
+        />
+      </div>
+    );
   if (!client) return <ClientNotFound />;
 
   const name = getCompanyDisplayName(client);
@@ -184,11 +267,18 @@ export default function ClientDetailPage() {
 
       <div className="mx-auto w-full max-w-[1920px] space-y-5 px-3 py-3 pb-24 sm:px-4 sm:py-4 md:pb-6 lg:px-6 xl:px-8">
         <ClientDetailHeader client={client} />
-        <ClientStats history={history} loading={loadingHistory} />
+        <ClientStats
+          history={history}
+          loading={loadingHistory}
+          erro={erroHistory}
+          onRetry={() => void recarregarHistory()}
+        />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
           <ClientOrders
             history={history}
             loading={loadingHistory}
+            erro={erroHistory}
+            onRetry={() => void recarregarHistory()}
             onOpen={(orderId) => navigate(`/pedidos/${orderId}`)}
           />
           <ClientTopProducts products={topProducts} loading={loadingProducts} />
