@@ -66,6 +66,34 @@ Fechadas sem merge por mim, com evidência byte a byte no corpo de cada uma: **#
   provados sensíveis, mas **redundantes**: `scripts/qa/simular-autoridade-verbas-sicoob.py` já
   cobre o mesmo no CI obrigatório. **Não abri PR de propósito.** Mantida só como registro.
 
+### Branches sem PR e **sem registro** — auditadas em 02/12 às 15:10
+
+Seis branches remotas tinham commit fora da `main`, nenhuma PR e nenhuma menção neste documento.
+Auditei as seis pelo critério do dono (certeza antes de fechar). Método: `git log <alvo>..<branch>`
+para contenção por commit e, para o que sobrou, `git diff origin/main...<branch>` com leitura das
+linhas que a branch **somaria** à `main` — o SHA de cada uma fica registrado aqui, então nada se
+perde mesmo que a branch seja apagada.
+
+| branch | SHA | veredito |
+| --- | --- | --- |
+| `claude/feat-etapa9-manifesto-de-migrations-261202-1410` | `ec9face42f64` | **trabalho real de outra sessão, nada na `main`, sem PR.** Fecha a parte mecânica da Etapa 9: `supabase/migrations_manifest.json` com os 676 arquivos rotulados (7.020 linhas), `scripts/db/classify-migrations-manifest.mjs` (380 linhas) e teste de 313 linhas. **NÃO fechar — precisa de PR.** |
+| `claude/ci-codeql-4395-trio-261201-2115` | `3c78956e0a21` | redundante com a **#557**, que já está aberta: mesmo arquivo, mesmas 3 linhas, mesmo SHA alvo `915412ff`. Pode fechar. |
+| `claude/dazzling-pascal-8fpt79` | `38e6ce285398` | conteúdo **byte a byte igual** na `main` nos 4 arquivos que toca. Pode fechar. |
+| `claude/fix-adm19-allowlist-261201-2110` | `2324e6aca701` | ADM-19 está inteira na `main`, a migration `20261201091000_seed_feature_flags` está na allowlist **e no ledger**. O que a branch somaria é versão anterior: `import React` que a `main` já removeu, trecho de doc reescrito e `toast.error` antigo. Pode fechar. |
+| `claude/fix-adm27-allowlists-261201-2105` | `dada5b213748` | ADM-27 está na `main`, migration `20261130210000` na allowlist e no ledger, e `dispatch-notification-queue` **já está na allowlist de publicação**. Só somaria um `toHaveLength(29)` desatualizado. Pode fechar. |
+| `claude/fix-adm39-policy-allowlist-261201-2100` | `25e98403cee8` | **zero commits** que a branch da **#521** não tenha (`git log <521>..<esta>` vazio). O trabalho de ADM-39 está vivo na #521. Pode fechar. |
+
+Nota sobre a #557: ela sobe os **três** passos do CodeQL juntos (`init`, `autobuild`, `analyze`
+para `915412ff`), então não reintroduz a dessincronia que aquela branch tentava corrigir.
+
+### DDL mesclado que não tem caminho para ser aplicado: zero recente
+
+A checagem do bloco de 02/12 mede allowlist → ledger. Medi também o outro lado, que ela não cobre:
+**`main` → allowlist**. Das 649 migrations da `main`, 195 estão no ledger de produção e 460 não;
+dessas 460, **nenhuma é de novembro de 2026 em diante** — são o acervo histórico que a Etapa 9 está
+rotulando. E das 84 entradas da allowlist de aplicação, **0** estão fora do ledger. Ou seja: não há
+DDL recente mesclado e sem caminho para rodar.
+
 ### PRs de outras sessões que eu estava conduzindo
 **#521** (ADM-39, curadoria de recomendações), **#557** (CodeQL 4.39.5), **#566** (aviso de
 credencial alterada). Verdes, só esperando a vez na fila.
@@ -109,8 +137,10 @@ migrado** (`src/App.tsx:9,101,193`), o que derruba o bloqueio de arquitetura cit
 
 ### Edge functions — necessidade real por chamador
 110 pastas no repo; **58 com chamador** (50 do front via `functions.invoke`, 9 de `cron`/`pg_net`,
-4 de outra edge); **52 sem nenhum chamador**; 6 stubs que só devolvem 410; 33 na allowlist de
-publicação; 32 exigidas pelo verificador.
+4 de outra edge); **52 sem nenhum chamador**; 6 stubs que só devolvem 410.
+**Corrigido em 02/12 às 14:40 — a allowlist de publicação tem 34 entradas, não 33** (a última,
+`ownership-audit`, não tem a barra de continuação e caía fora da minha extração). Das 110 pastas,
+108 são função de verdade e 98 estão publicadas. Medição completa em §7.6.
 
 ### Bloqueio de E2E, com exatidão
 **0 variáveis** de Actions no repositório (então `E2E_SUPABASE_PROJECT_ID` e
