@@ -104,7 +104,11 @@ describe('verifyPublishedFunctions', () => {
     // função nunca publicada.
     // EDG-41 encadeada: +3 watchers de preço (20261201220000) e +2 rotinas
     // diárias que persistem resultado (20261201230000).
-    expect(requiredFunctions).toHaveLength(34);
+    // +10 edges de IA (PR #580): sem elas na allowlist, o endurecimento
+    // contra injecao de prompt nao chega a producao.
+    // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
+    // CORS por requisicao (#596) e rate limit antes da auditoria (#595).
+    expect(requiredFunctions).toHaveLength(95);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -130,6 +134,26 @@ describe('verifyPublishedFunctions', () => {
       'collections-watcher',
       'quote-followup-reminders',
       'ownership-audit',
+      'ai-recommendations',
+      'analyze-logo-colors',
+      'generate-ad-image',
+      'generate-ad-prompt',
+      'generate-mockup',
+      'generate-product-seo',
+      'magic-up-score',
+      'market-intelligence-insights',
+      'semantic-search',
+      'voice-agent',
+      'block-ip-temporarily',
+      'force-global-logout',
+      'mcp-keys-issue',
+      'mcp-keys-revoke',
+      'mcp-keys-rotate',
+      'mcp-keys-update',
+      'ownership-repair',
+      'rls-matrix-export',
+      'secrets-manager',
+      'step-up-verify',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }
