@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d85ef0481` · branch `main` · 2026-12-03 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bcb3ff00d` · branch `main` · 2026-12-03 15:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -114,6 +114,8 @@
 | `hardening_health_snapshots` | enabled | authenticated: public.is_dev(auth.uid()) | — | — | — |
 | `inbound_webhook_endpoints` | enabled | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `inbound_webhook_events` | enabled | public: public.has_role(auth.uid(), 'admin') | — | — | public: public.has_role(auth.uid(), 'admin') |
+| `industry_recommendation_products` | enabled | authenticated: true<br>authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) |
+| `industry_recommendations` | enabled | authenticated: is_active OR is_fallback<br>authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) | authenticated: public.is_supervisor_or_above(auth.uid()) |
 | `integration_credentials` | enabled | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'dev'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'dev'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'dev'::public.app_role) | authenticated: public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'dev'::public.app_role) |
 | `ip_access_control` | enabled | service_role: true<br>authenticated: public.is_dev(auth.uid()) | service_role: true<br>authenticated: public.is_dev(auth.uid()) | service_role: true<br>authenticated: public.is_dev(auth.uid()) | service_role: true<br>authenticated: public.is_dev(auth.uid()) |
 | `ip_whitelist` | enabled | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) |
@@ -910,7 +912,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated | execute | `validate_order_status`, `log_order_status_change`, `record_public_token_failure`, `search_products_semantic`, `check_rate_limit`, `increment_webhook_endpoint_metrics`, `tg_sync_pa_budget_planejada`, `tg_recalc_pa_budget_states`, `tg_pa_budget_entries_immutable`, `tg_pa_budget_entries_competencia_aberta`, `tg_set_order_cost_center`, `tg_validate_order_allocations`, `tg_sicoob_order_budget_after_insert` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `guard_profile_authority_fields`, `convert_quote_to_sicoob_order_core_20261013`, `create_quote_version_atomic_core_20261013`, `apply_local_quote_approval_response_core_20261013`, `bulk_update_quote_status_atomic_core_20261013`, `approve_quote_with_pdf_atomic_core_20261013`, `request_discount_approval_atomic_core_20261013`, `respond_discount_approval_atomic_core_20261013`, `handle_row_version`, `guard_quote_governance_write`, `assert_quote_content_editable`, `guard_quote_item_content_write`, `guard_quote_personalization_content_write`, `assert_quote_transition`, `webhook_retry_claims` … +6 |
 | revoke | PUBLIC,anon,authenticated | all | `enqueue_sicoob_approval_event`, `claim_sicoob_approval_delivery`, `validate_sicoob_order_document`, `preserve_sicoob_artwork_requirement`, `sicoob_approval_worker_dispatches`, `dispatch_sicoob_approval_worker`, `monitor_sicoob_approval_worker`, `register_sicoob_clean_document`, `validate_sicoob_order_document`, `register_sicoob_clean_document` |
-| revoke | anon | all | `get_webhook_delivery_summary`, `get_app_health_summary`, `lookup_request_id`, `sales_goals`, `notification_preferences`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_product_marketing`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `search_analytics`, `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert` … +6 |
+| revoke | anon | all | `get_webhook_delivery_summary`, `get_app_health_summary`, `lookup_request_id`, `sales_goals`, `notification_preferences`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_product_marketing`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `search_analytics`, `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert` … +8 |
 | revoke | anon | execute | `check_sicoob_access_matrix`, `public`, `sync_external_connections_from_credentials`, `sync_external_connections_from_credentials`, `seed_qa_scenario`, `send_notification`, `ensure_default_favorite_list`, `acquire_ai_quota`, `create_organization_with_owner`, `generate_sicoob_performance_report` |
 | revoke | anon | select, insert, update | `integration_credentials` |
 | revoke | anon, authenticated | all | `sicoob_approval_delegations` |
@@ -1019,6 +1021,7 @@ Middleware matcher (Next.js): nenhum
 | `sicoob_approval_delivery_archive` | `archived_at` |
 | `catalog_marketing_terms` | `is_active` |
 | `cost_centers` | `ativo` |
+| `industry_recommendations` | `is_active` |
 
 ## Auditoria (colunas de rastreio)
 
@@ -1266,6 +1269,8 @@ Middleware matcher (Next.js): nenhum
 | `cost_centers` | `created_at`, `updated_at` |
 | `pa_budget_entries` | `created_at` |
 | `pa_budget_allocations` | `created_at` |
+| `industry_recommendations` | `created_at`, `updated_at`, `updated_by` |
+| `industry_recommendation_products` | `created_at` |
 | `admin_audit_log_default` | `created_at` |
 | `admin_audit_log_y2024` | `created_at` |
 | `admin_audit_log_y2025` | `created_at` |
@@ -1425,3 +1430,5 @@ Middleware matcher (Next.js): nenhum
 | `sicoob_order_artwork_versions` | `feedback` | `text` |
 | `pa_budget_entries` | `valor` | `NUMERIC(14,2)` |
 | `pa_budget_allocations` | `valor` | `NUMERIC(14,2)` |
+| `industry_recommendation_products` | `price_from` | `numeric(12,2)` |
+| `industry_recommendation_products` | `price_to` | `numeric(12,2)` |

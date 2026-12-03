@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d85ef0481` · branch `main` · 2026-12-03 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bcb3ff00d` · branch `main` · 2026-12-03 15:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Authenticated users can read permissions | SELECT | authenticated | permissive | `true` |  |
 | `role_permissions` | Admins can manage role_permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
-| … +601 linhas — lista completa em `context.json` | | | | | | |
+| … +605 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `personalization_simulations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `personalization_simulations` | `product_name` | obrigatório |
 | `personalization_simulations` | `quantity` | default 1; CHECK quantity > 0 |
-| … +1911 linhas — lista completa em `context.json` | | |
+| … +1930 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -833,6 +833,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_cooperativa_budget_not_below_distributed | BEFORE INSERT OR UPDATE OF VERBA_TOTAL, ANO, MES | `cooperativa_budgets` | `tg_cooperativa_budget_not_below_distributed` |  |
 | trg_pa_transfer_respects_cooperativa_ceiling | AFTER UPDATE OF COOPERATIVA_ID | `postos_atendimento` | `tg_pa_transfer_respects_cooperativa_ceiling` |  |
 | trg_workspace_notification_push | AFTER INSERT | `workspace_notifications` | `trg_workspace_notification_push` |  |
+| trg_industry_recommendations_updated_at | BEFORE UPDATE | `industry_recommendations` | `set_updated_at_industry_recommendations` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1492,7 +1493,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EmailEventType | quote_sent \| quote_approved \| quote_rejected \| order_created \| sicoob_order_status_change \| sicoob_order_approval_request | `src/hooks/useTransactionalEmail.ts` |
 | AdminModule | users \| products \| categories \| newsletter \| cms \| telemetry \| security \| campaigns \| budgets | `src/hooks/admin/useAdminPermissions.ts` |
 | AuditAction | INSERT \| UPDATE \| DELETE | `src/hooks/admin/useAuditLog.ts` |
-| AuditEntityType | products \| product_variants \| product_images \| product_videos \| quotes \| quote_items \| orders \| order_items \| suppliers \| categories \| material_types \| color_variations \| companies \| company_contacts | `src/hooks/admin/useAuditLog.ts` |
+| AuditEntityType | products \| product_variants \| product_images \| product_videos \| quotes \| quote_items \| orders \| order_items \| suppliers \| categories \| material_types \| color_variations \| companies \| company_contacts \| industry_recommendations | `src/hooks/admin/useAuditLog.ts` |
 | HealthTier | healthy \| attention \| risk \| unknown | `src/hooks/bi/useClientHealthScore.ts` |
 | ComparisonClassification | above \| on_par \| below \| no_data | `src/hooks/bi/useClientVsIndustry.ts` |
 | SmartAlertSeverity | high \| medium \| low | `src/hooks/bi/useSmartAlerts.ts` |
@@ -3284,6 +3285,10 @@ _nenhum item encontrado_
   ```
   return sources.some((source) => source.isLoading);
   ```
+- **invalidate()** — `src/hooks/bi/useIndustryRecommendationMutations.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: ["industry-recommendations"] });
+  ```
 - **computeTrend(current: number, previous: number | null | undefined,)** — `src/hooks/bi/useIndustryTrends.ts`
   ```
   trend: "up" | "stable" | "down" | null; deltaPct: number | null
@@ -4910,6 +4915,8 @@ _nenhum item encontrado_
 | `THRESHOLD` | `15` | `src/hooks/bi/useClientVsIndustry.ts` |
 | `MIN_SAMPLE` | `3` | `src/hooks/bi/useClientVsIndustry.ts` |
 | `DAYS_WINDOW` | `180` | `src/hooks/bi/useClientVsIndustry.ts` |
+| `RECS` | `"industry_recommendations"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
+| `PRODS` | `"industry_recommendation_products"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
 | `MAX_TRENDS` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
@@ -4927,9 +4934,7 @@ _nenhum item encontrado_
 | `ARTWORK_BUCKET` | `'sicoob-order-documents'` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | `MAX_ARTWORK_BYTES` | `20` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | `QUOTE_LOAD_NOT_FOUND` | `"Orçamento não encontrado ou sem permissão de acesso."` | `src/hooks/quote/useQuoteInitialization.ts` |
-| `MAX_SUGGESTED_PRODUCTS` | `20` | `src/hooks/quote/useQuoteInitialization.ts` |
-| `MAX_HISTORY` | `30` | `src/hooks/simulator/useUndoRedo.ts` |
-| … +228 linhas — lista completa em `context.json` | | |
+| … +230 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5779,7 +5784,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7967 testes em 835 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7976 testes em 836 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6040,6 +6045,7 @@ _nenhum item encontrado_
 | `tests/hooks/useSmartNavigation.test.tsx` | 9 | useSmartNavigation.goBack · fecha overlay role=%s aberto em vez de navegar · fecha conteúdo popper (select/popover) aberto em vez de navegar · tooltip aberto NÃO bloqueia a navegação … |
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
+| `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
 | `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
@@ -6082,8 +6088,7 @@ _nenhum item encontrado_
 | `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
-| `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
-| … +535 linhas — lista completa em `context.json` | | |
+| … +536 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6564,11 +6569,11 @@ _nenhum item encontrado_
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
 | (industryError/CRM) nao pode esconder um numero que foi medido. O aviso e o | `src/hooks/bi/useClientsComparison.ts` |
+| mudar a sugestão que o comercial vê para um setor inteiro é decisão de negócio. | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
+| * Mesma regra de match do `resolveIndustryRecommendation`, sobre a lista vinda do banco. */ | `src/hooks/bi/useIndustryRecommendations.ts` |
 | * Amostra setorial insuficiente (`companiesInRamo` abaixo do mínimo) não vira tendência. */ | `src/hooks/bi/useIndustryTrends.ts` |
 | depois do `ORDER BY total_quantity DESC LIMIT` do banco: com um teto curto, produto elegível que cai | `src/hooks/bi/useIndustryTrends.ts` |
 | A falha do CRM nao pode virar "setor sem tendencia": sem propagar, o | `src/hooks/bi/useIndustryTrends.ts` |
 | (3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx) | `src/hooks/catalog/useCatalogDisplay.ts` |
 | Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
-| validação. O contato fica vazio até seleção real no formulário. | `src/hooks/quote/useQuoteInitialization.ts` |
-| colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
-| … +419 linhas — lista completa em `context.json` | |
+| … +421 linhas — lista completa em `context.json` | |

@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (129)"
+   "src/pages (130)"
   ],
   "componentes": [
    "src/components (994)",
-   "src/pages (161)",
+   "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (288)",
+   "src/hooks (290)",
    "src/components (64)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (772)",
+   "tests/ (773)",
    "e2e/ (151)",
    "outro (60)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 29,
  "extensao_componentes": [
-  ".tsx (1168)"
+  ".tsx (1169)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)",
    "feat(db): retenção para alerta técnico em workspace_notifications (#606)",
    "ci(gate): run cancelado deixa de virar vermelho permanente (#608)",
    "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)",
-   "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)",
-   "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)"
+   "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

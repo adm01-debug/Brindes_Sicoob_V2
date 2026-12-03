@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5d85ef0481f46e04991cadddd72b93b428d07194",
+  "sha": "1bcb3ff00d93202197827b3d916f16f421e2b4a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-03 14:59 UTC",
-  "files_total": 5465,
-  "code_files": 4008,
-  "code_lines": 592697
+  "generated_at": "2026-12-03 15:21 UTC",
+  "files_total": 5470,
+  "code_files": 4013,
+  "code_lines": 593456
  },
  "version": "1.3.2",
- "facts_hash": "4717ff65cbbb842c",
+ "facts_hash": "f3bcd334d13be4f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,9 +366,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1557,
-   ".tsx": 1508,
-   ".sql": 722,
+   ".ts": 1560,
+   ".tsx": 1509,
+   ".sql": 723,
    ".mjs": 153,
    ".py": 75,
    ".cjs": 7,
@@ -22907,6 +22907,157 @@
     "comment": "",
     "origin": "migration"
    },
+   "industry_recommendations": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "ramo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "aliases",
+      "type": "text[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "categories",
+      "type": "text[] NOT NULL DEFAULT '{}'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "rationale",
+      "type": "text NOT NULL DEFAULT ''",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "is_fallback",
+      "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "updated_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT industry_recommendations_ramo_unico UNIQUE (ramo)"
+    ],
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "industry_recommendation_products": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "recommendation_id",
+      "type": "uuid NOT NULL REFERENCES public.industry_recommendations(id) ON DELETE CASCADE",
+      "fk": "industry_recommendations.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "position",
+      "type": "int NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "category",
+      "type": "text NOT NULL DEFAULT ''",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "price_from",
+      "type": "numeric(12,2) NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "price_to",
+      "type": "numeric(12,2) NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "reason",
+      "type": "text NOT NULL DEFAULT ''",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "admin_audit_log_default": {
     "columns": [
      {
@@ -34666,6 +34817,46 @@
     "src": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql"
    },
    {
+    "name": "industry_recs_leitura_autenticada",
+    "table": "industry_recommendations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active OR is_fallback",
+    "check": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_rec_prods_leitura_autenticada",
+    "table": "industry_recommendation_products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_recs_escrita_admin",
+    "table": "industry_recommendations",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above(auth.uid())",
+    "check": "public.is_supervisor_or_above(auth.uid())",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_rec_prods_escrita_admin",
+    "table": "industry_recommendation_products",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above(auth.uid())",
+    "check": "public.is_supervisor_or_above(auth.uid())",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
     "name": "avatars_own_write",
     "table": "storage.objects",
     "cmd": "ALL",
@@ -36626,6 +36817,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql"
+   },
+   {
+    "name": "trg_industry_recommendations_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "industry_recommendations",
+    "function": "set_updated_at_industry_recommendations",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
    }
   ],
   "functions": {
@@ -42844,6 +43044,17 @@
      "quotes"
     ]
    },
+   "set_updated_at_industry_recommendations": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "dispatch_notification_queue": {
     "args": "",
     "returns": "bigint",
@@ -48341,6 +48552,22 @@
     "src": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql"
    },
    {
+    "name": "industry_recommendation_products_rec_idx",
+    "table": "industry_recommendation_products",
+    "columns": "recommendation_id, position",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_recommendations_um_fallback",
+    "table": "industry_recommendations",
+    "columns": "(is_fallback",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
     "name": "idx_scheduled_notifications_due",
     "table": "scheduled_notifications",
     "columns": "scheduled_for",
@@ -49126,6 +49353,7 @@
    "supabase/migrations/20261127223000_cleanup_old_notifications_drop_before_create.sql",
    "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
    "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
+   "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
    "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201091000_seed_feature_flags.sql",
@@ -49420,7 +49648,9 @@
    "_backup_custom_kits_pinned_20261118": "enabled",
    "cost_centers": "enabled",
    "pa_budget_entries": "enabled",
-   "pa_budget_allocations": "enabled"
+   "pa_budget_allocations": "enabled",
+   "industry_recommendations": "enabled",
+   "industry_recommendation_products": "enabled"
   },
   "grants": [
    {
@@ -56162,6 +56392,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "industry_recommendations",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "industry_recommendation_products",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dispatch_notification_queue",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -57269,6 +57515,7 @@
     "file": "src/pages/BusinessIntelligencePage.tsx",
     "component": "BusinessIntelligencePage",
     "tables_transitive": [
+     "industry_recommendations",
      "orders",
      "profiles",
      "seller_cart_items",
@@ -57292,7 +57539,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 122
+    "deps_count": 123
    },
    {
     "path": "",
@@ -59044,6 +59291,7 @@
     "file": "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
     "component": "BusinessIntelligencePage.seasonal-peak.demo.test",
     "tables_transitive": [
+     "industry_recommendations",
      "orders",
      "seller_cart_items",
      "seller_carts",
@@ -59065,7 +59313,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 113
+    "deps_count": 114
    },
    {
     "path": "",
@@ -62780,6 +63028,13 @@
     "file": "src/routes/config/dev.ts"
    },
    {
+    "path": "/admin/recomendacoes-ramo",
+    "component": "RouteSuspense",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "/admin/rls-denials",
     "component": "lazyWithRetry",
     "guard": "",
@@ -64487,6 +64742,14 @@
    {
     "name": "useIndustryCategoryTrends",
     "file": "src/hooks/bi/useIndustryCategoryTrends.ts"
+   },
+   {
+    "name": "useIndustryRecommendationMutations",
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts"
+   },
+   {
+    "name": "useIndustryRecommendations",
+    "file": "src/hooks/bi/useIndustryRecommendations.ts"
    },
    {
     "name": "useIndustryTrends",
@@ -66721,7 +66984,7 @@
   {
    "module": "scripts",
    "files": 180,
-   "lines": 43053,
+   "lines": 43057,
    "tables": [
     "a",
     "admin_audit_log",
@@ -66920,7 +67183,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 422,
+   "lines": 424,
    "tables": [],
    "exports": [
     "App.tsx: App",
@@ -66957,7 +67220,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167524,
+   "lines": 167529,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67295,8 +67558,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 316,
-   "lines": 49093,
+   "files": 318,
+   "lines": 49333,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67327,6 +67590,7 @@
     "favorite_items_trash",
     "favorite_lists",
     "generated_mockups",
+    "industry_recommendations",
     "ip_whitelist",
     "kit_collaborators",
     "kit_comments",
@@ -67549,7 +67813,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13770,
+   "lines": 13853,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -67574,7 +67838,7 @@
   {
    "module": "src/lib",
    "files": 170,
-   "lines": 23280,
+   "lines": 23281,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -67740,8 +68004,8 @@
   },
   {
    "module": "src/pages",
-   "files": 197,
-   "lines": 52283,
+   "files": 198,
+   "lines": 52549,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -67760,6 +68024,7 @@
     "custom_kits",
     "discount_approval_requests",
     "generated_mockups",
+    "industry_recommendations",
     "ip_access_control",
     "kit_share_tokens",
     "kit_templates",
@@ -68632,8 +68897,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 657,
-   "lines": 60322,
+   "files": 658,
+   "lines": 60408,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68737,8 +69002,8 @@
   },
   {
    "module": "tests",
-   "files": 796,
-   "lines": 104650,
+   "files": 797,
+   "lines": 104722,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69688,6 +69953,12 @@
     ],
     "insert": [
      "supabase/functions/webhook-inbound/index.ts"
+    ]
+   },
+   "industry_recommendations": {
+    "select": [
+     "src/hooks/bi/useIndustryRecommendations.ts",
+     "src/pages/admin/AdminRecomendacoesRamoPage.tsx"
     ]
    },
    "integration_credentials": {
@@ -71770,6 +72041,15 @@
     "received_at",
     "signature_valid",
     "source_ip"
+   ],
+   "industry_recommendations": [
+    "aliases",
+    "categories",
+    "id",
+    "is_active",
+    "is_fallback",
+    "ramo",
+    "rationale"
    ],
    "integration_credentials": [
     "length",
@@ -74558,6 +74838,10 @@
     "count": 5
    },
    {
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+    "count": 8
+   },
+   {
     "file": "src/hooks/common/useDuplicateEntity.ts",
     "count": 1
    },
@@ -74859,6 +75143,9 @@
    ],
    "pa_budgets": [
     "pa_budget_entries"
+   ],
+   "industry_recommendations": [
+    "industry_recommendation_products"
    ]
   },
   "tables_only_in_code": [
@@ -74934,6 +75221,7 @@
    "feature_flags",
    "future_stock_entries",
    "geo_allowed_countries",
+   "industry_recommendation_products",
    "logistics_tracking",
    "magic_up_comments",
    "magic_up_public_shares",
@@ -76590,7 +76878,7 @@
    {
     "file": "src/hooks/admin/useAuditLog.ts",
     "name": "AuditEntityType",
-    "values": "products | product_variants | product_images | product_videos | quotes | quote_items | orders | order_items | suppliers | categories | material_types | color_variations | companies | company_contacts"
+    "values": "products | product_variants | product_images | product_videos | quotes | quote_items | orders | order_items | suppliers | categories | material_types | color_variations | companies | company_contacts | industry_recommendations"
    },
    {
     "file": "src/hooks/bi/useClientHealthScore.ts",
@@ -84118,6 +84406,14 @@
    {
     "file": "src/hooks/bi/useClientsComparison.ts",
     "text": "(industryError/CRM) nao pode esconder um numero que foi medido. O aviso e o"
+   },
+   {
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+    "text": "mudar a sugestão que o comercial vê para um setor inteiro é decisão de negócio."
+   },
+   {
+    "file": "src/hooks/bi/useIndustryRecommendations.ts",
+    "text": "* Mesma regra de match do `resolveIndustryRecommendation`, sobre a lista vinda do banco. */"
    },
    {
     "file": "src/hooks/bi/useIndustryTrends.ts",
@@ -96426,6 +96722,101 @@
     "rule": "CONSTRAINT pa_budget_allocations_order_cc_uk UNIQUE (order_id, cost_center_id)"
    },
    {
+    "table": "industry_recommendations",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "ramo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "aliases",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "categories",
+    "rule": "default '{}'"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "rationale",
+    "rule": "default ''"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "is_fallback",
+    "rule": "default false"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "industry_recommendations",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT industry_recommendations_ramo_unico UNIQUE (ramo)"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "recommendation_id",
+    "rule": "obrigatório; FK → industry_recommendations.id ON DELETE CASCADE"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "position",
+    "rule": "default 0"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "category",
+    "rule": "default ''"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "price_from",
+    "rule": "default 0"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "price_to",
+    "rule": "default 0"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "reason",
+    "rule": "default ''"
+   },
+   {
+    "table": "industry_recommendation_products",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
     "table": "admin_audit_log_default",
     "column": "action",
     "rule": "obrigatório"
@@ -98286,6 +98677,16 @@
     "file": "src/hooks/bi/useClientVsIndustry.ts",
     "name": "DAYS_WINDOW",
     "value": "180"
+   },
+   {
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+    "name": "RECS",
+    "value": "\"industry_recommendations\""
+   },
+   {
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+    "name": "PRODS",
+    "value": "\"industry_recommendation_products\""
    },
    {
     "file": "src/hooks/bi/useIndustryTrends.ts",
@@ -106127,6 +106528,12 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
     "value": "dev",
     "kind": "escreve"
    },
@@ -112899,6 +113306,12 @@
     "name": "comparisonIsLoading",
     "params": "sources: Array<{ isLoading: boolean }>",
     "body": "return sources.some((source) => source.isLoading);"
+   },
+   {
+    "file": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: [\"industry-recommendations\"] });"
    },
    {
     "file": "src/hooks/bi/useIndustryTrends.ts",
@@ -136763,6 +137176,42 @@
     "name": "covers all phases"
    },
    {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "matchRecommendation"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "casa pelo nome do ramo, ignorando caixa e espaço"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "casa por apelido contido no texto do ramo"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "devolve null quando nenhum ramo casa"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "pickRecommendation"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "prefere a curadoria do ramo quando existe"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "cai no registro "
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "rowToRecommendation"
+   },
+   {
+    "file": "tests/hooks/bi/industry-recommendations.test.ts",
+    "name": "ordena os produtos por posição e normaliza nulos"
+   },
+   {
     "file": "tests/hooks/bi/smart-alerts.test.ts",
     "name": "buildSmartAlerts — regras reais"
    },
@@ -158397,6 +158846,46 @@
     "src": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql"
    },
    {
+    "name": "industry_recs_leitura_autenticada",
+    "table": "industry_recommendations",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "is_active OR is_fallback",
+    "check": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_rec_prods_leitura_autenticada",
+    "table": "industry_recommendation_products",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_recs_escrita_admin",
+    "table": "industry_recommendations",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above(auth.uid())",
+    "check": "public.is_supervisor_or_above(auth.uid())",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "name": "industry_rec_prods_escrita_admin",
+    "table": "industry_recommendation_products",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above(auth.uid())",
+    "check": "public.is_supervisor_or_above(auth.uid())",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
     "name": "avatars_own_write",
     "table": "storage.objects",
     "cmd": "ALL",
@@ -160357,6 +160846,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql"
+   },
+   {
+    "name": "trg_industry_recommendations_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "industry_recommendations",
+    "function": "set_updated_at_industry_recommendations",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
    }
   ],
   "db_functions": {
@@ -166575,6 +167073,17 @@
      "quotes"
     ]
    },
+   "set_updated_at_industry_recommendations": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "dispatch_notification_queue": {
     "args": "",
     "returns": "bigint",
@@ -172525,6 +173034,38 @@
     "UPDATE": [],
     "DELETE": [
      "public: public.has_role(auth.uid(), 'admin')"
+    ]
+   },
+   "industry_recommendation_products": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: true",
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "DELETE": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ]
+   },
+   "industry_recommendations": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: is_active OR is_fallback",
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "INSERT": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
+    ],
+    "DELETE": [
+     "authenticated: public.is_supervisor_or_above(auth.uid())"
     ]
    },
    "integration_credentials": {
@@ -182927,6 +183468,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "industry_recommendations",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "industry_recommendation_products",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dispatch_notification_queue",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -183580,6 +184137,10 @@
    [
     "cost_centers",
     "ativo"
+   ],
+   [
+    "industry_recommendations",
+    "is_active"
    ]
   ],
   "audit": {
@@ -184503,6 +185064,14 @@
    "pa_budget_allocations": [
     "created_at"
    ],
+   "industry_recommendations": [
+    "created_at",
+    "updated_at",
+    "updated_by"
+   ],
+   "industry_recommendation_products": [
+    "created_at"
+   ],
    "admin_audit_log_default": [
     "created_at"
    ],
@@ -185152,6 +185721,16 @@
     "pa_budget_allocations",
     "valor",
     "NUMERIC(14,2)"
+   ],
+   [
+    "industry_recommendation_products",
+    "price_from",
+    "numeric(12,2)"
+   ],
+   [
+    "industry_recommendation_products",
+    "price_to",
+    "numeric(12,2)"
    ]
   ]
  },
@@ -186349,6 +186928,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "8 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "src/hooks/bi/useIndustryRecommendationMutations.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "src/hooks/common/useDuplicateEntity.ts"
@@ -186799,7 +187385,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "278/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "280/297 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -191281,7 +191867,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1937,
+   "lines": 1941,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -193505,7 +194091,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 205,
+   "lines": 207,
    "exports": [
     "default App"
    ],
@@ -193593,6 +194179,12 @@
     },
     {
      "path": "/admin/saude-testes",
+     "component": "RouteSuspense",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/recomendacoes-ramo",
      "component": "RouteSuspense",
      "guard": "",
      "roles": []
@@ -201083,7 +201675,7 @@
   },
   "src/components/bi/EmpiricalRecommendations.tsx": {
    "path": "src/components/bi/EmpiricalRecommendations.tsx",
-   "lines": 62,
+   "lines": 66,
    "exports": [
     "function EmpiricalRecommendations"
    ],
@@ -205629,7 +206221,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 712,
+   "lines": 713,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -221855,7 +222447,7 @@
   },
   "src/hooks/admin/useAuditLog.ts": {
    "path": "src/hooks/admin/useAuditLog.ts",
-   "lines": 274,
+   "lines": 275,
    "exports": [
     "type AuditAction",
     "type AuditEntityType",
@@ -221900,7 +222492,7 @@
     },
     {
      "name": "AuditEntityType",
-     "values": "products | product_variants | product_images | product_videos | quotes | quote_items | orders | order_items | suppliers | categories | material_types | color_variations | companies | company_contacts"
+     "values": "products | product_variants | product_images | product_videos | quotes | quote_items | orders | order_items | suppliers | categories | material_types | color_variations | companies | company_contacts | industry_recommendations"
     }
    ],
    "hooks": [
@@ -222248,6 +222840,71 @@
    ],
    "temporal": [
     "staleTime: 10 * 60 * 1000,"
+   ]
+  },
+  "src/hooks/bi/useIndustryRecommendationMutations.ts": {
+   "path": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+   "lines": 126,
+   "exports": [
+    "interface RecommendationDraft",
+    "function useIndustryRecommendationMutations"
+   ],
+   "dyn_from": 8,
+   "params": [
+    {
+     "name": "RECS",
+     "value": "\"industry_recommendations\""
+    },
+    {
+     "name": "PRODS",
+     "value": "\"industry_recommendation_products\""
+    }
+   ],
+   "rule_comments": [
+    "mudar a sugestão que o comercial vê para um setor inteiro é decisão de negócio."
+   ],
+   "hooks": [
+    "useIndustryRecommendationMutations"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: [\"industry-recommendations\"] });"
+    }
+   ]
+  },
+  "src/hooks/bi/useIndustryRecommendations.ts": {
+   "path": "src/hooks/bi/useIndustryRecommendations.ts",
+   "lines": 113,
+   "exports": [
+    "const FALLBACK_RECOMMENDATION",
+    "function rowToRecommendation",
+    "function matchRecommendation",
+    "function pickRecommendation",
+    "function useIndustryRecommendations"
+   ],
+   "tables": [
+    {
+     "table": "industry_recommendations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "industry_recommendations": [
+     "aliases",
+     "categories",
+     "is_active",
+     "is_fallback",
+     "ramo",
+     "rationale"
+    ]
+   },
+   "rule_comments": [
+    "* Mesma regra de match do `resolveIndustryRecommendation`, sobre a lista vinda do banco. */"
+   ],
+   "hooks": [
+    "useIndustryRecommendations"
    ]
   },
   "src/hooks/bi/useIndustryTrends.ts": {
@@ -224766,7 +225423,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13659,
+   "lines": 13742,
    "exports": [
     "type Json",
     "type Database",
@@ -228610,7 +229267,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 171,
+   "lines": 172,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -228828,6 +229485,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -231996,6 +232658,28 @@
    "rule_comments": [
     "Apenas dev pode abrir links técnicos a partir daqui */}"
    ]
+  },
+  "src/pages/admin/AdminRecomendacoesRamoPage.tsx": {
+   "path": "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
+   "lines": 266,
+   "exports": [
+    "function AdminRecomendacoesRamoPage"
+   ],
+   "tables": [
+    {
+     "table": "industry_recommendations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "industry_recommendations": [
+     "aliases",
+     "categories",
+     "id",
+     "ramo",
+     "rationale"
+    ]
+   }
   },
   "src/pages/admin/AdminSegurancaAcessoPage.tsx": {
    "path": "src/pages/admin/AdminSegurancaAcessoPage.tsx",
@@ -253101,6 +253785,10 @@
    "path": "supabase/migrations/20261130120000_adm40_industry_trend_window.sql",
    "lines": 112
   },
+  "supabase/migrations/20261130130000_adm39_industry_recommendations.sql": {
+   "path": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+   "lines": 86
+  },
   "supabase/migrations/20261130140000_fe013_avatar_proprio.sql": {
    "path": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
    "lines": 20
@@ -262383,6 +263071,22 @@
    ],
    "doc": "Smoke test template — helpers para gerar testes mínimos que apenas garantem que o hook não crasha ao montar com providers padrão. Uso: import { smokeHook } from \"../_helpers/smoke-template\"; import { useAlgumaCoisa } from \"@/hooks/useAlgumaCoisa\"; smokeHook(\"useAlgumaCoisa\", () => useAlgumaCoisa());"
   },
+  "tests/hooks/bi/industry-recommendations.test.ts": {
+   "path": "tests/hooks/bi/industry-recommendations.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "matchRecommendation",
+    "casa pelo nome do ramo, ignorando caixa e espaço",
+    "casa por apelido contido no texto do ramo",
+    "devolve null quando nenhum ramo casa",
+    "pickRecommendation",
+    "prefere a curadoria do ramo quando existe",
+    "cai no registro ",
+    "rowToRecommendation",
+    "ordena os produtos por posição e normaliza nulos"
+   ]
+  },
   "tests/hooks/bi/smart-alerts.test.ts": {
    "path": "tests/hooks/bi/smart-alerts.test.ts",
    "lines": 87,
@@ -269290,10 +269994,31 @@
   }
  },
  "git": {
-  "sha": "5d85ef0481f46e04991cadddd72b93b428d07194",
+  "sha": "1bcb3ff00d93202197827b3d916f16f421e2b4a2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1bcb3ff",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)",
+    "files": [
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/App.tsx",
+     "src/components/bi/EmpiricalRecommendations.tsx",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/hooks/admin/useAuditLog.ts",
+     "src/hooks/bi/useIndustryRecommendationMutations.ts",
+     "src/hooks/bi/useIndustryRecommendations.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
+     "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+     "tests/hooks/bi/industry-recommendations.test.ts"
+    ]
+   },
    {
     "sha": "5d85ef0",
     "date": "2026-12-03",
@@ -269814,25 +270539,6 @@
      "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
      "tests/scenarios/industry-top-products-acl.scenario.mjs"
     ]
-   },
-   {
-    "sha": "054ad4c",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat: despacha DND e resumo das notificações que ficavam presos na fila (ADM-27) (#546)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts",
-     "supabase/functions/dispatch-notification-queue/notification-channels.ts",
-     "supabase/functions/dispatch-notification-queue/notification-email.ts",
-     "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
-     "supabase/functions/dispatch-notification-queue/queue-runner.ts",
-     "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -269841,23 +270547,23 @@
     8
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    4
-   ],
-   [
-    "scripts/ci/verify-supabase-functions-published.mjs",
-    4
-   ],
-   [
-    "tests/scripts/verify-supabase-functions-published.test.ts",
-    4
-   ],
-   [
     ".edge-allowlist-baseline.json",
     3
    ],
    [
+    ".github/workflows/deploy-sicoob-functions.yml",
+    3
+   ],
+   [
     "AGENTS.md",
+    3
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    3
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
     3
    ],
    [
@@ -269875,6 +270581,14 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     3
+   ],
+   [
+    "src/App.tsx",
+    2
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    2
    ],
    [
     "docs/execucao/manifesto-ambientes.json",
@@ -269906,14 +270620,6 @@
    ],
    [
     "supabase/functions/mcp-keys-update/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/bi-copilot/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/expert-chat/index.ts",
     2
    ]
   ]

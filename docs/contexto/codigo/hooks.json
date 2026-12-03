@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 394,
+ "total": 396,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -2069,7 +2069,7 @@
    "hooks_exportados": [
     "useAuditLog"
    ],
-   "linhas": 274,
+   "linhas": 275,
    "dominio": "hooks/admin",
    "tabelas": [
     "audit_log",
@@ -2081,9 +2081,10 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/components/audit/AuditHistory.tsx",
+    "src/hooks/bi/useIndustryRecommendationMutations.ts",
     "src/hooks/index.ts"
    ],
    "coberto_por_testes": 0
@@ -2437,6 +2438,49 @@
     "src/lib/bi/executive-summary.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/bi/useIndustryRecommendationMutations.ts",
+   "hooks_exportados": [
+    "useIndustryRecommendationMutations"
+   ],
+   "linhas": 126,
+   "dominio": "hooks/bi",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuditLog",
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin/AdminRecomendacoesRamoPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/bi/useIndustryRecommendations.ts",
+   "hooks_exportados": [
+    "useIndustryRecommendations"
+   ],
+   "linhas": 113,
+   "dominio": "hooks/bi",
+   "tabelas": [
+    "industry_recommendations"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/bi/EmpiricalRecommendations.tsx",
+    "src/pages/admin/AdminRecomendacoesRamoPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/bi/useIndustryTrends.ts",

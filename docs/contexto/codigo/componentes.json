@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1168,
+ "total": 1169,
  "orfaos": 73,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -171,7 +171,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 205,
+   "linhas": 207,
    "dominio": null,
    "hooks_locais": [
     "useGlobalErrorCatcher",
@@ -4421,9 +4421,11 @@
     "EmpiricalRecommendations"
    ],
    "export_default": null,
-   "linhas": 62,
+   "linhas": 66,
    "dominio": "components/bi",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useIndustryRecommendations"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8741,7 +8743,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 712,
+   "linhas": 713,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -13839,7 +13841,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "orfao": false
   },
   {
@@ -14782,7 +14784,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 511,
+   "usado_por": 512,
    "orfao": false
   },
   {
@@ -14817,7 +14819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 628,
+   "usado_por": 629,
    "orfao": false
   },
   {
@@ -14851,7 +14853,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 394,
+   "usado_por": 395,
    "orfao": false
   },
   {
@@ -15132,7 +15134,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 267,
+   "usado_por": 268,
    "orfao": false
   },
   {
@@ -15160,7 +15162,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -15572,7 +15574,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -16237,6 +16239,25 @@
     "useAuth"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
+   "exports": [
+    "AdminRecomendacoesRamoPage"
+   ],
+   "export_default": "AdminRecomendacoesRamoPage",
+   "linhas": 266,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useIndustryRecommendationMutations",
+    "useIndustryRecommendations"
+   ],
+   "tabelas": [
+    "industry_recommendations"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false

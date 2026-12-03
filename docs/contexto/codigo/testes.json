@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1036,
+ "total": 1037,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 50,
-  "unit": 792
+  "unit": 793
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 772
+   "arquivos": 773
   },
   {
    "padrao": "e2e/",
@@ -4600,6 +4600,16 @@
     "src/lib/bi/demoClient.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/hooks/bi/industry-recommendations.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/hooks/bi/useIndustryRecommendations.ts",
+    "src/lib/bi/industryRecommendations.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/hooks/bi/smart-alerts.test.ts",
@@ -9312,6 +9322,7 @@
   "src/hooks/bi/useClientVsIndustry.ts": 4,
   "src/hooks/bi/useClientsComparison.ts": 1,
   "src/hooks/bi/useIndustryCategoryTrends.ts": 2,
+  "src/hooks/bi/useIndustryRecommendations.ts": 1,
   "src/hooks/bi/useIndustryTrends.ts": 4,
   "src/hooks/bi/useSeasonalPeakNotifications.ts": 1,
   "src/hooks/bi/useSmartAlerts.ts": 1,
@@ -9463,6 +9474,7 @@
   "src/lib/auth/sso-errors.ts": 1,
   "src/lib/bi/demoClient.ts": 6,
   "src/lib/bi/executive-summary.ts": 1,
+  "src/lib/bi/industryRecommendations.ts": 1,
   "src/lib/bi/mockData.ts": 1,
   "src/lib/catalog-filter-state.ts": 1,
   "src/lib/cloud-status.ts": 2,
@@ -9760,6 +9772,7 @@
    "src/pages/admin/AdminPromptsIAPage.tsx",
    "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
    "src/pages/admin/AdminRbacRoutesPage.tsx",
+   "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
    "src/pages/admin/AdminSegurancaAcessoPage.tsx",
    "src/pages/admin/AdminSegurancaChavesPage.tsx",
    "src/pages/admin/AdminSegurancaPage.tsx",
@@ -9866,6 +9879,7 @@
    "src/hooks/auth/useAuthAAL.ts",
    "src/hooks/auth/useUserProfile.ts",
    "src/hooks/bi/useBIDossierExport.ts",
+   "src/hooks/bi/useIndustryRecommendationMutations.ts",
    "src/hooks/cart/useCart.ts",
    "src/hooks/cart/useCartTemplates.ts",
    "src/hooks/catalog/useCatalogDisplay.ts",

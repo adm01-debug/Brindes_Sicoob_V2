@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 151,
+  "urls": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 90,
-  "lazy": 74
+  "itens_menu": 91,
+  "lazy": 75
  },
  "urls": [
   {
@@ -2084,6 +2084,69 @@
     "public"
    ],
    "arquivos_puxados": 38
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "RouteSuspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/recomendacoes-ramo",
+   "componente": "AdminRecomendacoesRamoPage",
+   "arquivo": "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuditLog",
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useIndustryRecommendationMutations",
+    "useIndustryRecommendations",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuditLog",
+    "useAuth",
+    "useAuthAAL",
+    "useIndustryRecommendationMutations",
+    "useIndustryRecommendations",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "audit_log",
+    "industry_recommendations",
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -5056,6 +5119,7 @@
     "useExecutiveActions",
     "useExecutiveData",
     "useIndustryCategoryTrends",
+    "useIndustryRecommendations",
     "useIndustryTrends",
     "useLayoutEffect",
     "useLookalikeProducts",
@@ -5088,12 +5152,14 @@
     "useCrmCompanySelector",
     "useCrmCustomer",
     "useIndustryCategoryTrends",
+    "useIndustryRecommendations",
     "useIndustryTrends",
     "useSeasonalPeakNotifications",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "industry_recommendations",
     "orders",
     "profiles",
     "user_roles",
@@ -5127,7 +5193,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -12825,6 +12891,15 @@
    "resolve_para": "src/pages/admin/AdminQualidadeCatalogoPage.tsx"
   },
   {
+   "rotulo": "Recomendações por ramo",
+   "destino": "/admin/recomendacoes-ramo",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminRecomendacoesRamoPage.tsx"
+  },
+  {
    "rotulo": "Reconciliação SICOOB",
    "destino": "/admin/sicoob/notificacoes",
    "grupo": null,
@@ -12957,6 +13032,7 @@
  ],
  "lazy": {
   "AIMockupAssistant": "src/components/ai/index.ts",
+  "AdminRecomendacoesRamoPage": "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
   "AdminTemasPage": "src/pages/admin/AdminTemasPage.tsx",
   "AppHealthDashboard": "src/components/admin/telemetry/AppHealthDashboard.tsx",
   "AppLogsTable": "src/components/admin/telemetry/AppLogsTable.tsx",

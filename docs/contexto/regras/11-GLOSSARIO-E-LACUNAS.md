@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d85ef0481` · branch `main` · 2026-12-03 14:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bcb3ff00d` · branch `main` · 2026-12-03 15:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -105,6 +105,8 @@
 | `hardening_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `inbound_webhook_endpoints` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `industry_recommendation_products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `industry_recommendations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `integration_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `ip_access_control` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -305,9 +307,7 @@
 | `app_role` (enum) | Hierarquia ativa: dev > supervisor > vendedor (=agente no UI).  |  | banco |
 | `quote_status` (enum) | draft, pending, sent, approved, rejected, expired, pending_approval, pending_singular_approval, approved_singular, rejected_singular, revision, viewed, converted |  | banco |
 | `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
-| `fulfillment_status` (enum) | not_started, picking, packing, shipped, delivered |  | banco |
-| `org_role` (enum) | owner, admin, member |  | banco |
-| … +185 linhas — lista completa em `context.json` | | | |
+| … +187 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -489,6 +489,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admin/connections/WebhooksTab.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/mockup/ArtFileUpload.tsx` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useCommercialIntelligence.ts` |
+| dinâmico | 8 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/common/useDuplicateEntity.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/MeuPerfilPage.tsx` |
@@ -612,7 +613,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 278/295 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 280/297 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

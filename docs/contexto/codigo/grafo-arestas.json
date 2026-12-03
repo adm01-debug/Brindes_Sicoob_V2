@@ -189,6 +189,7 @@
    "src/pages/OrderDetailPage.tsx",
    "src/pages/OrdersPage.tsx",
    "src/pages/TestDashboard.tsx",
+   "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
    "src/pages/admin/AdminTemasPage.tsx",
    "src/pages/admin/ColorDocumentationPage.tsx",
    "src/routes/clientRoutes.ts",
@@ -2645,7 +2646,7 @@
    "src/components/bi/BIProductCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
-   "src/lib/bi/industryRecommendations.ts"
+   "src/hooks/bi/useIndustryRecommendations.ts"
   ],
   "src/components/bi/EnrichedOrdersTimeline.tsx": [
    "src/components/bi/BIDataSourceBadge.tsx",
@@ -8011,6 +8012,15 @@
    "src/lib/bi/mockData.ts",
    "src/lib/crm-db.ts"
   ],
+  "src/hooks/bi/useIndustryRecommendationMutations.ts": [
+   "src/hooks/admin/useAuditLog.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/bi/industryRecommendations.ts"
+  ],
+  "src/hooks/bi/useIndustryRecommendations.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/bi/industryRecommendations.ts"
+  ],
   "src/hooks/bi/useIndustryTrends.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/bi/demoClient.ts",
@@ -10992,6 +11002,19 @@
    "src/components/ui/table.tsx",
    "src/contexts/AuthContext.tsx",
    "src/lib/rbac/route-matrix.ts"
+  ],
+  "src/pages/admin/AdminRecomendacoesRamoPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/bi/useIndustryRecommendationMutations.ts",
+   "src/hooks/bi/useIndustryRecommendations.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/bi/industryRecommendations.ts"
   ],
   "src/pages/admin/AdminSegurancaAcessoPage.tsx": [
    "src/components/admin/security/ActiveIpsList.tsx",

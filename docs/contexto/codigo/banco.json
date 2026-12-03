@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 657,
+ "migrations": 658,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -449,6 +449,7 @@
   "set_postgrest_request_timeout",
   "set_quote_hierarchy",
   "set_sicoob_order_sla_deadline",
+  "set_updated_at_industry_recommendations",
   "sicoob_actor_can_approve",
   "sicoob_actor_can_manage_consolidation",
   "sicoob_actor_can_manage_finance",
@@ -835,6 +836,13 @@
    "evento": "update",
    "tabela": "inbound_webhook_endpoints",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_industry_recommendations_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "industry_recommendations",
+   "funcao": "set_updated_at_industry_recommendations"
   },
   {
    "nome": "sync_external_connections_on_credential_change",
@@ -13146,6 +13154,240 @@
     "webhook-inbound"
    ],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "industry_recommendation_products": {
+   "colunas": {
+    "category": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "position": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "price_from": {
+     "tipo": "numeric(12,2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "price_to": {
+     "tipo": "numeric(12,2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "reason": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    },
+    "recommendation_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "industry_recommendations"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "industry_rec_prods_escrita_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "industry_rec_prods_leitura_autenticada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "industry_recommendation_products_rec_idx",
+     "colunas": "recommendation_id, position",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "recommendation_id->industry_recommendations"
+   ],
+   "criada_em": "20261130130000_adm39_industry_recommendations.sql",
+   "colunas_types": {
+    "category": "string",
+    "created_at": "string",
+    "id": "string",
+    "name": "string",
+    "position": "number",
+    "price_from": "number",
+    "price_to": "number",
+    "reason": "string",
+    "recommendation_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "industry_recommendations": {
+   "colunas": {
+    "aliases": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "categories": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "is_active": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "is_fallback": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
+    "ramo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "rationale": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "industry_recs_escrita_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "industry_recs_leitura_autenticada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "industry_recommendations_um_fallback",
+     "colunas": "(is_fallback",
+     "unico": true
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261130130000_adm39_industry_recommendations.sql",
+   "colunas_types": {
+    "aliases": "string[]",
+    "categories": "string[]",
+    "created_at": "string",
+    "id": "string",
+    "is_active": "boolean",
+    "is_fallback": "boolean",
+    "ramo": "string",
+    "rationale": "string",
+    "updated_at": "string",
+    "updated_by": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 2,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_industry_recommendations_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
