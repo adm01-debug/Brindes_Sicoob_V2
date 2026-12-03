@@ -9,7 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import {
   Check, Plus, FileText, Copy, MapPin, MessageCircle,
-  Repeat, Undo2, Redo2, AlertCircle,
+  Repeat, Undo2, Redo2, AlertCircle, AlertTriangle,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -24,6 +24,34 @@ interface ConfirmedSummaryProps {
   onAddAnother: () => void;
   onGenerateQuote: () => void;
   onCopy: () => void;
+}
+
+/**
+ * O total mostrado é de outra tiragem.
+ *
+ * `precoDesatualizado` fica ligado quando a quantidade mudou e o recálculo
+ * oficial (`fn_get_customization_price`) não voltou. Antes disto a tela não
+ * dizia nada: o vendedor via o total da tiragem anterior, copiava e gerava
+ * orçamento em cima dele.
+ */
+function PrecoDesatualizadoAviso({ desatualizado }: { desatualizado: boolean }) {
+  if (!desatualizado) return null;
+  return (
+    <div
+      role="alert"
+      data-testid="aviso-preco-desatualizado"
+      className="flex items-start gap-2.5 rounded-xl border-[1.5px] border-amber-300 bg-amber-100 px-3 py-2.5 text-amber-900 dark:border-amber-500/60 dark:bg-amber-500/15 dark:text-amber-200"
+    >
+      <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+      <div className="flex flex-col gap-0.5 text-xs leading-snug">
+        <span className="font-semibold">Preço da tiragem anterior</span>
+        <span>
+          O cálculo oficial não respondeu para a quantidade nova. Ajuste a quantidade de novo para
+          recalcular antes de copiar ou gerar o orçamento.
+        </span>
+      </div>
+    </div>
+  );
 }
 
 export function ConfirmedSummary({ wizard, onAddAnother, onGenerateQuote, onCopy }: ConfirmedSummaryProps) {
@@ -101,6 +129,8 @@ export function ConfirmedSummary({ wizard, onAddAnother, onGenerateQuote, onCopy
         ))}
       </div>
 
+      <PrecoDesatualizadoAviso desatualizado={wizard.precoDesatualizado} />
+
       {/* Totals */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="rounded-2xl overflow-hidden shadow-xl">
         <div className="bg-gradient-to-br from-primary via-primary to-primary/90 p-5 text-primary-foreground">
@@ -135,13 +165,14 @@ export function ConfirmedSummary({ wizard, onAddAnother, onGenerateQuote, onCopy
       {/* CTAs */}
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="space-y-3 pt-2">
         <Button size="lg" className="w-full gap-3 h-14 text-base font-bold rounded-xl shadow-xl shadow-primary/30 bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70"
+          disabled={wizard.precoDesatualizado}
           onClick={onGenerateQuote}><FileText className="h-5 w-5" />Gerar Orçamento</Button>
         <div className="flex gap-2 justify-center">
           {wizard.hasAvailableLocations && (
             <Button size="sm" variant="outline" className="gap-1.5 text-xs h-9 rounded-lg" onClick={onAddAnother}><Plus className="h-3.5 w-3.5" /> Outro Local</Button>
           )}
-          <Button size="sm" variant="ghost" className="gap-1.5 text-xs text-muted-foreground h-9" onClick={onCopy}><Copy className="h-3.5 w-3.5" /> Copiar</Button>
-          <Button size="sm" variant="ghost" className="gap-1.5 text-xs text-muted-foreground h-9" onClick={handleShareWhatsApp}><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</Button>
+          <Button size="sm" variant="ghost" className="gap-1.5 text-xs text-muted-foreground h-9" disabled={wizard.precoDesatualizado} onClick={onCopy}><Copy className="h-3.5 w-3.5" /> Copiar</Button>
+          <Button size="sm" variant="ghost" className="gap-1.5 text-xs text-muted-foreground h-9" disabled={wizard.precoDesatualizado} onClick={handleShareWhatsApp}><MessageCircle className="h-3.5 w-3.5" /> WhatsApp</Button>
           <Button size="sm" variant="ghost" className="gap-1.5 text-xs text-muted-foreground h-9" onClick={() => setShowDuplicateQty(!showDuplicateQty)}><Repeat className="h-3.5 w-3.5" /> Outra Qtd.</Button>
         </div>
       </motion.div>

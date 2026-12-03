@@ -668,6 +668,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-qa-test-evidencia",
+      "kind": "legacy",
+      "files": ["scripts/qa/test_evidencia.py"],
+      "manual": ["python3", "scripts/qa/test_evidencia.py"],
+      "triggers": ["manual"],
+      "reason": "Teste do helper de procedência de evidência, no mesmo padrão de scripts/regras_negocio/test_generate.py. Execução manual: o dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-qa-evidencia",
+      "kind": "legacy",
+      "files": ["scripts/qa/evidencia.py"],
+      "manual": ["python3", "scripts/qa/test_evidencia.py"],
+      "triggers": ["manual"],
+      "reason": "Helper importado pelas simulacoes de scripts/qa/, no mesmo registro de scripts/qa/postgres_ready.py. Nao pode ser kind helper porque a regra de scripts/automation.mjs:521 exige o nome do arquivo COM extensao no corpo do caller, e import de Python nao tem extensao (`from evidencia import gravar`). O dispatcher nao executa esta operacao; a verificacao e scripts/qa/test_evidencia.py."
+    },
+    {
       "id": "legacy-56905d21e50677dd",
       "kind": "legacy",
       "files": ["scripts/qa/postgres_ready.py"],
@@ -1402,6 +1418,29 @@
       "manual": ["node", "scripts/validate-wcag-colors.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: scripts/enterprise-dossier-builder.mjs. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "cobertura-allowlist-edges",
+      "kind": "legacy",
+      "files": ["scripts/ci/check-edge-allowlist-coverage.mjs"],
+      "manual": ["node", "scripts/ci/check-edge-allowlist-coverage.mjs"],
+      "triggers": ["manual"],
+      "reason": "Não é código legado: é catraca de contrato com entrypoint próprio, encadeada em package.json pelos aliases check:edge-allowlist e check:edge-allowlist:listar. Registrada como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher e kind helper exige caller dentro de scripts/. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "release-manifesto-ambientes",
+      "kind": "legacy",
+      "files": ["scripts/release/gerar-manifesto-ambientes.mjs"],
+      "manual": ["node", "scripts/release/gerar-manifesto-ambientes.mjs", "--conferir"],
+      "triggers": ["manual"],
+      "reason": "Não é código legado: é script de execução manual com entrypoint próprio, encadeado em package.json pelos aliases release:manifesto e release:manifesto:conferir. Registrado como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher e kind helper exige caller dentro de scripts/. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "helper-release-build-version",
+      "kind": "helper",
+      "files": ["scripts/release/build-version.mjs"],
+      "callers": ["scripts/release/gerar-manifesto-ambientes.mjs"],
+      "triggers": []
     }
   ],
   "ci": [

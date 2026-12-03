@@ -10,6 +10,28 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
+const SEGUNDOS_DA_ASSINATURA = 60;
+
+/**
+ * Abre a evidência por URL assinada.
+ *
+ * O bucket `qa-evidences` é privado desde 20261202010000, então o caminho
+ * guardado em `file_url` não é navegável por si. A assinatura curta vale só
+ * para o clique.
+ */
+async function abrirEvidencia(caminho: string): Promise<void> {
+  const { data, error } = await supabase.storage
+    .from("qa-evidences")
+    .createSignedUrl(caminho, SEGUNDOS_DA_ASSINATURA);
+
+  if (error || !data?.signedUrl) {
+    toast.error("Não foi possível abrir a evidência: " + (error?.message ?? "URL assinada vazia"));
+    return;
+  }
+
+  window.open(data.signedUrl, "_blank", "noopener,noreferrer");
+}
+
 export default function ReleaseEvidencesPage() {
   const queryClient = useQueryClient();
   const [newReleaseTag, setNewReleaseTag] = useState("");
@@ -73,15 +95,14 @@ export default function ReleaseEvidencesPage() {
 
       if (uploadError) throw uploadError;
 
-      const { data: { publicUrl } } = supabase.storage
-        .from("qa-evidences")
-        .getPublicUrl(filePath);
-
+      // O bucket é privado: guarda o caminho e assina na hora de abrir. URL
+      // pública aqui deixaria a evidência (captura de tela com dado real de
+      // cliente, pedido e verba) legível por quem tivesse o link.
       const { error: dbError } = await supabase
         .from("qa_release_evidences")
         .insert({
           release_id: selectedReleaseId,
-          file_url: publicUrl,
+          file_url: filePath,
           file_name: file.name,
           file_type: file.type
         });
@@ -189,10 +210,14 @@ export default function ReleaseEvidencesPage() {
                               <p className="text-xs text-muted-foreground uppercase">{ev.file_type?.split('/')[1] || 'arquivo'}</p>
                             </div>
                             <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <Button variant="ghost" size="icon" className="h-8 w-8" asChild>
-                                <a href={ev.file_url} target="_blank" rel="noopener noreferrer">
-                                  <ExternalLink className="h-4 w-4 text-blue-500" />
-                                </a>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8"
+                                aria-label={`Abrir ${ev.file_name}`}
+                                onClick={() => void abrirEvidencia(ev.file_url)}
+                              >
+                                <ExternalLink className="h-4 w-4 text-blue-500" />
                               </Button>
                             </div>
                           </div>

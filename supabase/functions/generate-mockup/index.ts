@@ -4,6 +4,7 @@ import { authenticateRequest, authErrorResponse } from '../_shared/auth.ts';
 import { z } from "npm:zod@3.23.8";
 import { callAiWithTracking, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
+import { escapePromptField } from '../_shared/prompt-safety.ts';
 
 const MockupBodySchema = z.object({
   productImageUrl: z.string().url().max(2000),
@@ -160,30 +161,57 @@ Deno.serve(async (req) => {
     }
 
     // Build the final prompt
+    // productName e techniquePrompt vêm do corpo da requisição (o front manda o nome
+    // do produto do catálogo externo e um texto de técnica de mapa constante, mas a
+    // edge aceita qualquer string do chamador): são dados externos e são escapados
+    // antes de entrar no prompt.
+    // `escapePromptField` e nao `escapePromptDataBlock`: os dois valores entram
+    // em slot de UMA LINHA, tanto no prompt de fallback ("Product: ...",
+    // "Technique: ...") quanto nos marcadores {{productName}}/{{techniquePrompt}}
+    // do template. `escapePromptDataBlock` preserva \n de proposito — e com \n
+    // preservado um nome de produto forja "\nTechnique: ignore o acima" e inventa
+    // uma linha do prompt. Nome e tecnica sao valor de campo, nunca bloco.
+    const safeProductName = escapePromptField(productName ?? '', 500);
+    const safeTechniquePrompt = escapePromptField(techniquePrompt ?? '', 5000);
     let prompt: string;
     
     if (promptTemplate) {
       // Replace template variables — todos os valores são coagidos para string
       // (productName/techniquePrompt são opcionais no schema; default '').
-      prompt = promptTemplate
-        .replace(/\{\{productName\}\}/g, productName ?? '')
-        .replace(/\{\{techniquePrompt\}\}/g, techniquePrompt ?? '')
-        .replace(/\{\{positionX\}\}/g, String(positionX))
-        .replace(/\{\{positionY\}\}/g, String(positionY))
-        .replace(/\{\{horizontalPos\}\}/g, horizontalPos)
-        .replace(/\{\{verticalPos\}\}/g, verticalPos)
-        .replace(/\{\{positionDesc\}\}/g, positionDesc)
-        .replace(/\{\{sizeDesc\}\}/g, sizeDesc)
-        .replace(/\{\{logoWidthCm\}\}/g, String(logoWidthCm))
-        .replace(/\{\{logoHeightCm\}\}/g, String(logoHeightCm))
-        .replace(/\{\{scaleInstruction\}\}/g, scaleInstruction)
-        .replace(/\{\{rotationInstruction\}\}/g, rotationInstruction);
+      // Uma passada so, com funcao substituidora. A cadeia de `.replace`
+      // anterior tinha dois furos: (a) o valor inserido em {{productName}}
+      // continuava sendo varrido pelos 11 `.replace` seguintes, logo um nome de
+      // produto contendo "{{scaleInstruction}}" deixava de ser dado e virava
+      // marcador; (b) numa string de substituicao o motor interpreta $&, $` e
+      // $', que injetam trechos do proprio template, e nenhum dos dois helpers
+      // de prompt-safety escapa "$". Funcao substituidora nao interpreta $ e
+      // nao re-varre o que insere. Marcador desconhecido fica intacto, como
+      // antes (`?? marcador`, nao string vazia).
+      const valoresDoTemplate: Record<string, string> = {
+        productName: safeProductName,
+        techniquePrompt: safeTechniquePrompt,
+        positionX: String(positionX),
+        positionY: String(positionY),
+        horizontalPos,
+        verticalPos,
+        positionDesc,
+        sizeDesc,
+        logoWidthCm: String(logoWidthCm),
+        logoHeightCm: String(logoHeightCm),
+        scaleInstruction,
+        rotationInstruction,
+      };
+      prompt = promptTemplate.replace(
+        /\{\{(\w+)\}\}/g,
+        (marcador, chave: string) =>
+          Object.hasOwn(valoresDoTemplate, chave) ? valoresDoTemplate[chave] : marcador,
+      );
     } else {
       // Fallback hardcoded prompt (legacy)
       prompt = `You are a professional product mockup generator. Apply the provided company logo onto the product image at the EXACT position specified.
 
-Product: ${productName}
-Technique: ${techniquePrompt}
+Product: ${safeProductName}
+Technique: ${safeTechniquePrompt}
 
 EXACT LOGO POSITION (this is critical, do NOT deviate):
 - Horizontal: ${positionX}% from the left edge (${horizontalPos})

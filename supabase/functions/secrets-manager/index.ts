@@ -12,6 +12,19 @@ import { writeAuditEntry, extractRequestMeta } from "../_shared/audit-log.ts";
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.ts";
 import { deferBackgroundTask } from "../_shared/background-task.ts";
 
+import { RateLimiter, applyRateLimit } from "../_shared/rate-limiter.ts";
+
+// Teto por IP ANTES de qualquer auditoria. Medido em 02/12/2026: estas funcoes
+// gravavam em `admin_audit_log` com service_role ANTES de devolver 401 (para
+// registrar a tentativa, o que e boa pratica) e nao tinham referencia nenhuma a
+// rate limit — ou seja, quem nao tem credencial podia inserir linha de auditoria
+// a vontade e poluir a tabela usada para pericia. O precedente no repositorio e
+// a `ai-recommendations`, que limita antes da protecao (index.ts:6-7).
+// LIMITE CONHECIDO: o contador de `RateLimiter` e em memoria do isolate
+// (_shared/rate-limiter.ts), entao o teto e por isolate, nao global. Barra a
+// enxurrada do caso comum sem acrescentar escrita nenhuma; nao e cota dura.
+const secretsManagerLimiter = new RateLimiter({ maxRequests: 10, windowMs: 60_000, keyPrefix: "secrets-manager" });
+
 const SOURCE = "secrets-manager";
 
 const ALLOWED_SECRETS = new Set<string>([
@@ -76,6 +89,9 @@ Deno.serve(async (req) => {
   // X-Request-Id propagado em TODA resposta via spread de corsHeaders.
   const corsHeaders = { ...getCorsHeaders(req), [REQUEST_ID_HEADER]: requestId };
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+
+  const limitado = await applyRateLimit(req, secretsManagerLimiter);
+  if (limitado) return limitado;
 
   const startedAt = new Date().toISOString();
   const startedMs = Date.now();

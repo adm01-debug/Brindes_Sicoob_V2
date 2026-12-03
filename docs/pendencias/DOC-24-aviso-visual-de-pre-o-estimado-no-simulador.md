@@ -34,4 +34,31 @@ renderizar o badge em cada opção ou cartão de técnica do simulador e no item
 
 ## Estado final
 
-- NAO INICIADO
+- **O badge existe e está completo**, mas **órfão**: `src/components/simulation/SimulationPriceSourceBadge.tsx`
+  trata `rpc` (pílula esmeralda com hora do cálculo) e `legacy-fallback` (bloco âmbar com o motivo),
+  com tooltip e timestamp. `grep` por `SimulationPriceSourceBadge` em `src/` retorna **só o próprio
+  arquivo**: nenhum importador.
+- **Medido em 01/12/2026, a causa de ser órfão:** o subsistema a que ele pertence também não é
+  montado por rota nenhuma. `priceSource: 'rpc' | 'legacy-fallback' | 'unavailable'` existe em
+  `SimulationOption` (`src/types/domain/simulation.ts:106`), é preenchido por
+  `src/hooks/simulation/simulationPriceFetcher.ts:100,148` e consumido por `useSimulation.ts`. Quem
+  renderiza `SimulationOption` é apenas `src/components/simulator/{ScenarioComparison,MockupPreview}.tsx`,
+  e a **única** referência externa a esses arquivos é um `import type` em `useSimulation.ts:19` —
+  ciclo fechado, sem rota.
+- **O simulador vivo é outro.** `/simulador` (`src/routes/config/tools.ts:37`) monta
+  `src/pages/SimuladorWizard.tsx`, que importa só de `@/components/simulator/wizard/*` e trabalha com
+  `TechniqueComparisonResult` (`src/types/domain/simulator-wizard.ts:148-170`) — preços vindos
+  **direto do RPC oficial** `fn_get_customization_price`, com `isAvailable`/`unavailableReason` para
+  o caso de falha. **Não existe caminho de estimativa heurística no simulador vivo**, logo não há
+  preço heurístico para sinalizar lá. `/simulador-precos` monta `ProductPriceSimulator` +
+  `QuantityPriceCalculator`, que já têm `PrecoIndisponivelAlert`.
+- **Veredito:** a ficha, como escrita ("renderizar o badge em cada opção ou cartão de técnica do
+  simulador"), está **obsoleta** — cumpri-la hoje significaria ligar UI em componente que nenhuma
+  rota monta, o que o AGENTS.md proíbe ("não gere código que não será aplicado"). O risco de negócio
+  descrito (vendedor fechar orçamento com preço heurístico achando que é oficial) **não existe no
+  caminho vivo**, porque o caminho vivo não produz preço heurístico.
+- **O que sobra, e é decisão do dono:** remover o subsistema órfão (`useSimulation.ts`,
+  `simulationPriceFetcher.ts`, `SimulationOption`, `SimulationPriceSourceBadge` e os 6 componentes de
+  `src/components/simulator/` fora de `wizard/`) ou religá-lo a uma rota. Enquanto ficar como está,
+  ele continua aparecendo em auditoria como "pronto e não usado" e puxando agente novo para
+  trabalho que não chega ao usuário.
