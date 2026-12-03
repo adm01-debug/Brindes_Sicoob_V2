@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "abfb1af77f7e7f24a3ae66a267d6d59bdcfb26c9",
+  "commit": "5d85ef0481f46e04991cadddd72b93b428d07194",
   "branch": "main",
-  "data_commit": "2026-12-02T16:55:35Z",
+  "data_commit": "2026-12-03T14:58:52Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5d85ef0",
+    "data": "2026-12-03",
+    "assunto": "feat(db): retenção para alerta técnico em workspace_notifications (#606)"
+   },
+   {
+    "sha": "d9ce26c",
+    "data": "2026-12-03",
+    "assunto": "ci(gate): run cancelado deixa de virar vermelho permanente (#608)"
+   },
+   {
+    "sha": "4689dd2",
+    "data": "2026-12-03",
+    "assunto": "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)"
+   },
    {
     "sha": "abfb1af",
     "data": "2026-12-02",
@@ -116,24 +131,9 @@
     "sha": "32be0a1",
     "data": "2026-12-01",
     "assunto": "fix(db): fixa o search_path das 4 últimas SECURITY DEFINER de notificação (#577)"
-   },
-   {
-    "sha": "92b6b59",
-    "data": "2026-12-01",
-    "assunto": "fix(lint): zera os 108 erros de ESLint que a main acumulou no bump do typescript-eslint (#578)"
-   },
-   {
-    "sha": "584c79b",
-    "data": "2026-12-02",
-    "assunto": "feat(edg41): agenda os watchers de queda de preço e os publica (#572)"
-   },
-   {
-    "sha": "f33a182",
-    "data": "2026-12-01",
-    "assunto": "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)"
    }
   ],
-  "arquivos_mudados_7d": 651,
+  "arquivos_mudados_7d": 597,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -206,6 +206,10 @@
     "mudancas": 18
    },
    {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 12
    },
@@ -214,11 +218,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -234,16 +242,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 9
    },
    {
     "arquivo": "RELATORIO_CI.md",
@@ -256,10 +260,6 @@
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5460,
+  "arquivos_total": 5461,
   "arquivos_codigo": 3307,
-  "linhas_codigo": 524297,
+  "linhas_codigo": 524404,
   "rotas": 151,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,8 +326,8 @@
   "hooks": 394,
   "edge_functions": 108,
   "tabelas": 295,
-  "migrations": 656,
-  "cron_jobs": 34,
+  "migrations": 657,
+  "cron_jobs": 35,
   "testes": 1036,
   "workflows": 18,
   "scripts": 124,
@@ -584,7 +584,7 @@
   },
   "scripts/ci": {
    "arquivos": 5,
-   "linhas": 545
+   "linhas": 624
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -596,7 +596,7 @@
   },
   "scripts/db": {
    "arquivos": 9,
-   "linhas": 3621
+   "linhas": 3625
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -980,7 +980,7 @@
   },
   "tests/scripts": {
    "arquivos": 38,
-   "linhas": 3691
+   "linhas": 3715
   },
   "tests/search": {
    "arquivos": 1,
@@ -1078,7 +1078,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1933
+   "linhas": 1937
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

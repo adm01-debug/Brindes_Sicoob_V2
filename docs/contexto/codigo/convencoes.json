@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(db): retenção para alerta técnico em workspace_notifications (#606)",
+   "ci(gate): run cancelado deixa de virar vermelho permanente (#608)",
+   "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)",
    "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)",
-   "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)",
-   "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)",
-   "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)",
-   "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)"
+   "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

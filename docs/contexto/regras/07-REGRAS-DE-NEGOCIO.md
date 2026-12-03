@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `abfb1af77f` · branch `main` · 2026-12-02 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5d85ef0481` · branch `main` · 2026-12-03 14:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -998,6 +998,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia de PA ultrapassa o teto da cooperativa de destino. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
+| `cleanup_workspace_notification_alerts` | p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
+| `cleanup_workspace_notification_alerts` | p_dias tem de ser >= 1 | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -6569,4 +6571,4 @@ _nenhum item encontrado_
 | Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
 | validação. O contato fica vazio até seleção real no formulário. | `src/hooks/quote/useQuoteInitialization.ts` |
 | colunas). Rehidrata do catálogo (SSOT) para o badge/validação de | `src/hooks/quote/useQuoteInitialization.ts` |
-| … +418 linhas — lista completa em `context.json` | |
+| … +419 linhas — lista completa em `context.json` | |

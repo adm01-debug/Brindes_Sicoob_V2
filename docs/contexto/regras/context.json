@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "abfb1af77f7e7f24a3ae66a267d6d59bdcfb26c9",
+  "sha": "5d85ef0481f46e04991cadddd72b93b428d07194",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-02 17:59 UTC",
-  "files_total": 5464,
-  "code_files": 4007,
-  "code_lines": 592455
+  "generated_at": "2026-12-03 14:59 UTC",
+  "files_total": 5465,
+  "code_files": 4008,
+  "code_lines": 592697
  },
  "version": "1.3.2",
- "facts_hash": "ba7f2ab0b0b797e7",
+ "facts_hash": "4717ff65cbbb842c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,7 +368,7 @@
   "languages": {
    ".ts": 1557,
    ".tsx": 1508,
-   ".sql": 721,
+   ".sql": 722,
    ".mjs": 153,
    ".py": 75,
    ".cjs": 7,
@@ -42907,6 +42907,24 @@
      "vault"
     ]
    },
+   "cleanup_workspace_notification_alerts": {
+    "args": "p_manter_por_assunto integer DEFAULT 5, p_dias integer DEFAULT 90",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_apagadas integer; BEGIN IF p_manter_por_assunto < 1 THEN RAISE EXCEPTION 'p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada' USING ERRCODE = '22023'; END IF; IF p_dias < 1 THEN RAISE EXCEPTION 'p_dias tem de ser >= 1' USING ERRCODE = '22023'; END IF; WITH ranked AS ( SELECT w.id, w.created_at, row_number() OVER (PARTITION BY w.user_id, w.title ORDER BY w.created_at DESC) AS recencia FROM public.workspace_notifications w WHERE w.category IN ('integrations', 'access_denied', 'security') ), apagadas AS ( DELETE FROM public.workspace_notifications w USING ranked r WHERE w.id = r.id AND r.recencia > 1 AND ( r.recencia > p_manter_por_assunto OR r.create …",
+    "raises": [
+     "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
+     "p_dias tem de ser >= 1"
+    ],
+    "tables": [
+     "apagadas",
+     "v_apagadas",
+     "workspace_notifications"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -49119,6 +49137,7 @@
    "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
    "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+   "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -56299,6 +56318,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    }
   ],
   "raises": [
@@ -57101,6 +57136,16 @@
     "function": "salvar_verba_pa",
     "msg": "Verba nao encontrada para este posto e competencia.",
     "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
+   },
+   {
+    "function": "cleanup_workspace_notification_alerts",
+    "msg": "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "function": "cleanup_workspace_notification_alerts",
+    "msg": "p_dias tem de ser >= 1",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    }
   ],
   "seed": [
@@ -66676,7 +66721,7 @@
   {
    "module": "scripts",
    "files": 180,
-   "lines": 42970,
+   "lines": 43053,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68587,8 +68632,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 656,
-   "lines": 60187,
+   "files": 657,
+   "lines": 60322,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -68693,7 +68738,7 @@
   {
    "module": "tests",
    "files": 796,
-   "lines": 104626,
+   "lines": 104650,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85681,6 +85726,10 @@
    {
     "file": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
     "text": "a transferencia de um PA para outra Singular nao pode estourar o teto de"
+   },
+   {
+    "file": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+    "text": "*nunca** toca em notificação de negócio."
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -166589,6 +166638,24 @@
      "vault"
     ]
    },
+   "cleanup_workspace_notification_alerts": {
+    "args": "p_manter_por_assunto integer DEFAULT 5, p_dias integer DEFAULT 90",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_apagadas integer; BEGIN IF p_manter_por_assunto < 1 THEN RAISE EXCEPTION 'p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada' USING ERRCODE = '22023'; END IF; IF p_dias < 1 THEN RAISE EXCEPTION 'p_dias tem de ser >= 1' USING ERRCODE = '22023'; END IF; WITH ranked AS ( SELECT w.id, w.created_at, row_number() OVER (PARTITION BY w.user_id, w.title ORDER BY w.created_at DESC) AS recencia FROM public.workspace_notifications w WHERE w.category IN ('integrations', 'access_denied', 'security') ), apagadas AS ( DELETE FROM public.workspace_notifications w USING ranked r WHERE w.id = r.id AND r.recencia > 1 AND ( r.recencia > p_manter_por_assunto OR r.create …",
+    "raises": [
+     "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
+     "p_dias tem de ser >= 1"
+    ],
+    "tables": [
+     "apagadas",
+     "v_apagadas",
+     "workspace_notifications"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -167475,6 +167542,16 @@
     "function": "salvar_verba_pa",
     "msg": "Verba nao encontrada para este posto e competencia.",
     "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
+   },
+   {
+    "function": "cleanup_workspace_notification_alerts",
+    "msg": "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "function": "cleanup_workspace_notification_alerts",
+    "msg": "p_dias tem de ser >= 1",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    }
   ],
   "db_generated": [],
@@ -175667,6 +175744,7 @@
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+   "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -175784,6 +175862,7 @@
    "cleanup_security_logs",
    "cleanup_test_auth_orphans",
    "cleanup_webhook_logs",
+   "cleanup_workspace_notification_alerts",
    "complete_optimization",
    "confirm_sicoob_order",
    "consolidate_sicoob_quotes",
@@ -183004,6 +183083,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    }
   ],
   "guards": [
@@ -191167,7 +191262,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 139,
+   "lines": 218,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -191179,11 +191274,14 @@
     "Resposta ${label} não contém uma lista de funções.",
     "Uso: node verify-supabase-functions-published.mjs <antes.json> <depois.json>",
     "Versão anterior inválida para ${slug}; não é seguro comparar a publicação."
+   ],
+   "rule_comments": [
+    "allowlist: CORS por requisicao (PR #596, 9 destas 10) e rate limit antes da"
    ]
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1933,
+   "lines": 1937,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -253062,6 +253160,14 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql": {
+   "path": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+   "lines": 135,
+   "rule_comments": [
+    "*nunca** toca em notificação de negócio."
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -267441,8 +267547,11 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 149,
+   "lines": 173,
    "is_test": true,
+   "rule_comments": [
+    "CORS por requisicao (#596) e rate limit antes da auditoria (#595)."
+   ],
    "tests": [
     "verifyPublishedFunctions",
     "aceita função inalterada quando o deploy informa que não havia mudanças",
@@ -269181,10 +269290,43 @@
   }
  },
  "git": {
-  "sha": "abfb1af77f7e7f24a3ae66a267d6d59bdcfb26c9",
+  "sha": "5d85ef0481f46e04991cadddd72b93b428d07194",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5d85ef0",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(db): retenção para alerta técnico em workspace_notifications (#606)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+    ]
+   },
+   {
+    "sha": "d9ce26c",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "ci(gate): run cancelado deixa de virar vermelho permanente (#608)",
+    "files": [
+     ".github/workflows/sicoob-ci.yml"
+    ]
+   },
+   {
+    "sha": "4689dd2",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)",
+    "files": [
+     ".edge-allowlist-baseline.json",
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "AGENTS.md",
+     "docs/execucao/manifesto-ambientes.json",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
    {
     "sha": "abfb1af",
     "date": "2026-12-02",
@@ -269691,49 +269833,32 @@
      "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
      "tests/scripts/verify-supabase-functions-published.test.ts"
     ]
-   },
-   {
-    "sha": "fd94d79",
-    "date": "2026-12-01",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps-dev): Bump the development-all group across 1 directory with 5 updates (#562)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "f09d08a",
-    "date": "2026-12-01",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): Bump the production-minor-patch group across 1 directory with 8 updates (#551)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "d44f7a0",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: traduz 402/429 da IA e reporta areas que falharam no lote (ADM-51) (#545)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "src/hooks/mockup/mockupGenerationService.ts",
-     "src/hooks/useMagicUpGeneration.ts",
-     "src/lib/ai-error-copy.ts",
-     "tests/lib/ai-error-copy.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    8
    ],
    [
-    "package.json",
+    ".github/workflows/deploy-sicoob-functions.yml",
     4
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    4
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
+    4
+   ],
+   [
+    ".edge-allowlist-baseline.json",
+    3
+   ],
+   [
+    "AGENTS.md",
+    3
    ],
    [
     "supabase/functions/generate-mockup/index.ts",
@@ -269752,16 +269877,8 @@
     3
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    3
-   ],
-   [
-    "scripts/ci/verify-supabase-functions-published.mjs",
-    3
-   ],
-   [
-    "tests/scripts/verify-supabase-functions-published.test.ts",
-    3
+    "docs/execucao/manifesto-ambientes.json",
+    2
    ],
    [
     "supabase/functions/magic-up-score/index.ts",
@@ -269797,14 +269914,6 @@
    ],
    [
     "supabase/functions/expert-chat/index.ts",
-    2
-   ],
-   [
-    ".edge-allowlist-baseline.json",
-    2
-   ],
-   [
-    "src/components/auth/QuickTestLogin.tsx",
     2
    ]
   ]

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 656,
+ "migrations": 657,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -184,6 +184,7 @@
   "cleanup_security_logs",
   "cleanup_test_auth_orphans",
   "cleanup_webhook_logs",
+  "cleanup_workspace_notification_alerts",
   "close_sicoob_order_sla",
   "complete_optimization",
   "confirm_sicoob_order",
@@ -2108,6 +2109,11 @@
    "nome": "webhook-retry-failed",
    "agenda": "*/10 * * * *",
    "migration": "20260419132122_f0173d5d-9d5c-4974-bf22-bfb2f22f7000.sql"
+  },
+  {
+   "nome": "workspace-notification-alert-retention",
+   "agenda": "17 4 * * *",
+   "migration": "20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
   }
  ],
  "buckets": [
