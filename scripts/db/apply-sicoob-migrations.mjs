@@ -360,6 +360,10 @@ const TARGETS = [
     file: "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
     sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
   },
+  {
+    file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
