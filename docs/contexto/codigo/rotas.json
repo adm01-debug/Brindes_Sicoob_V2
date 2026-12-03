@@ -4646,6 +4646,7 @@
     "useClientBI",
     "useClientCategoryAffinity",
     "useClientHealthScore",
+    "useClientOrderItems",
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
@@ -4671,6 +4672,7 @@
     "useIndustryTrends"
    ],
    "tabelas": [
+    "order_items",
     "orders"
    ],
    "rpcs": [
@@ -5105,6 +5107,7 @@
     "useClientCategoryAffinity",
     "useClientHealthScore",
     "useClientMetadata",
+    "useClientOrderItems",
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
@@ -5160,6 +5163,7 @@
    ],
    "tabelas": [
     "industry_recommendations",
+    "order_items",
     "orders",
     "profiles",
     "user_roles",
@@ -5211,6 +5215,7 @@
     "useClientBI",
     "useClientCategoryAffinity",
     "useClientHealthScore",
+    "useClientOrderItems",
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
@@ -5247,6 +5252,7 @@
     "useSingleClientComparisonRow"
    ],
    "tabelas": [
+    "order_items",
     "orders"
    ],
    "rpcs": [
@@ -10495,6 +10501,7 @@
     "useClientBI",
     "useClientCategoryAffinity",
     "useClientHealthScore",
+    "useClientOrderItems",
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
@@ -10520,6 +10527,7 @@
     "useIndustryTrends"
    ],
    "tabelas": [
+    "order_items",
     "orders"
    ],
    "rpcs": [

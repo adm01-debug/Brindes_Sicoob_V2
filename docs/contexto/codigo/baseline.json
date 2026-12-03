@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4b610034f2aec1f301cafd31d6e81957815d7098",
+  "commit": "2af64bdbff806da667aef60c08a5063eafd4f852",
   "branch": "main",
-  "data_commit": "2026-12-03T18:40:27Z",
+  "data_commit": "2026-12-03T19:24:56-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2af64bd",
+    "data": "2026-12-03",
+    "assunto": "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)"
+   },
    {
     "sha": "4b61003",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "48d12d7",
     "data": "2026-12-02",
     "assunto": "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)"
-   },
-   {
-    "sha": "38c962d",
-    "data": "2026-12-02",
-    "assunto": "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)"
    }
   ],
-  "arquivos_mudados_7d": 593,
+  "arquivos_mudados_7d": 583,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -192,8 +192,8 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/common",
-    "mudancas": 40
+    "pasta": "src/hooks/bi",
+    "mudancas": 41
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5469,
   "arquivos_codigo": 3314,
-  "linhas_codigo": 525503,
+  "linhas_codigo": 525691,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -804,7 +804,7 @@
   },
   "src/hooks": {
    "arquivos": 318,
-   "linhas": 49333
+   "linhas": 49410
   },
   "src/integrations": {
    "arquivos": 3,
@@ -932,7 +932,7 @@
   },
   "tests/hooks": {
    "arquivos": 174,
-   "linhas": 19711
+   "linhas": 19822
   },
   "tests/integration": {
    "arquivos": 4,

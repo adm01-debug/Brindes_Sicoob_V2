@@ -7964,11 +7964,14 @@
   ],
   "src/hooks/bi/useClientAffinity.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/bi/categoryResolver.ts",
    "src/lib/bi/demoClient.ts",
    "src/lib/bi/mockData.ts"
   ],
   "src/hooks/bi/useClientBI.ts": [
    "src/hooks/useClientOrdersHistory.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/bi/categoryResolver.ts",
    "src/lib/bi/demoClient.ts",
    "src/lib/bi/mockData.ts"
   ],

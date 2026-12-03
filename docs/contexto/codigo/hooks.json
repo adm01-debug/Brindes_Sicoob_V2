@@ -2208,7 +2208,7 @@
    "hooks_exportados": [
     "useClientAffinity"
    ],
-   "linhas": 163,
+   "linhas": 158,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [
@@ -2238,12 +2238,16 @@
    "hooks_exportados": [
     "useClientBI"
    ],
-   "linhas": 225,
+   "linhas": 307,
    "dominio": "hooks/bi",
-   "tabelas": [],
+   "tabelas": [
+    "order_items",
+    "orders"
+   ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useClientOrderItems",
     "useClientOrdersHistory",
     "useMemo"
    ],

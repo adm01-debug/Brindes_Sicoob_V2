@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4b610034f2aec1f301cafd31d6e81957815d7098",
+  "sha": "2af64bdbff806da667aef60c08a5063eafd4f852",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-03 18:53 UTC",
+  "generated_at": "2026-12-03 22:25 UTC",
   "files_total": 5473,
   "code_files": 4016,
-  "code_lines": 593882
+  "code_lines": 594070
  },
  "version": "1.3.2",
- "facts_hash": "7b681d5aa81b447a",
+ "facts_hash": "5e2251c55cbb1a0a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1561,
-   ".tsx": 1511,
+   ".ts": 1560,
+   ".tsx": 1512,
    ".sql": 723,
    ".mjs": 153,
    ".py": 75,
@@ -57516,6 +57516,7 @@
     "component": "BusinessIntelligencePage",
     "tables_transitive": [
      "industry_recommendations",
+     "order_items",
      "orders",
      "profiles",
      "seller_cart_items",
@@ -57546,6 +57547,7 @@
     "file": "src/pages/ClientComparatorPage.tsx",
     "component": "ClientComparatorPage",
     "tables_transitive": [
+     "order_items",
      "orders",
      "seller_cart_items",
      "seller_carts",
@@ -58626,6 +58628,7 @@
     "file": "src/pages/PublicDossierPage.tsx",
     "component": "PublicDossierPage",
     "tables_transitive": [
+     "order_items",
      "orders"
     ],
     "invokes_transitive": [
@@ -59225,6 +59228,7 @@
     "component": "BusinessIntelligencePage.seasonal-peak.demo.test",
     "tables_transitive": [
      "industry_recommendations",
+     "order_items",
      "orders",
      "seller_cart_items",
      "seller_carts",
@@ -67621,7 +67625,7 @@
   {
    "module": "src/hooks",
    "files": 318,
-   "lines": 49333,
+   "lines": 49410,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -69065,7 +69069,7 @@
   {
    "module": "tests",
    "files": 800,
-   "lines": 104945,
+   "lines": 105056,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70380,6 +70384,7 @@
    },
    "order_items": {
     "select": [
+     "src/hooks/bi/useClientBI.ts",
      "src/hooks/useClientTopProducts.ts",
      "src/hooks/useCommercialIntelligence.ts",
      "src/hooks/useProductInsights.ts",
@@ -70428,6 +70433,7 @@
      "src/components/dashboard/MyPendingOrdersWidget.tsx",
      "src/components/intelligence/ConversionFunnel.tsx",
      "src/components/quotes/QuoteOrderBadge.tsx",
+     "src/hooks/bi/useClientBI.ts",
      "src/hooks/useClientOrdersHistory.ts",
      "src/hooks/useClientTopProducts.ts",
      "src/hooks/useClientsPortfolioKpis.ts",
@@ -98728,6 +98734,11 @@
     "value": "86400000"
    },
    {
+    "file": "src/hooks/bi/useClientBI.ts",
+    "name": "CLIENT_ORDER_ITEMS_LIMIT",
+    "value": "2000"
+   },
+   {
     "file": "src/hooks/bi/useClientSeasonality.ts",
     "name": "WINDOW_MONTHS",
     "value": "24"
@@ -113334,6 +113345,12 @@
     "body": "return isStarting || status === \"connecting\";"
    },
    {
+    "file": "src/hooks/bi/useClientBI.ts",
+    "name": "calculateTopCategories",
+    "params": "items: ClientOrderItemRow[],",
+    "body": "category: string; count: number; revenue: number"
+   },
+   {
     "file": "src/hooks/bi/useClientHealthScore.ts",
     "name": "recencyScore",
     "params": "days: number | null",
@@ -116043,6 +116060,10 @@
    },
    {
     "file": "src/hooks/bi/useClientAffinity.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/bi/useClientBI.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -137350,23 +137371,47 @@
     "name": "falha de consulta não deixa resíduo de intervalo médio na tela"
    },
    {
-    "file": "tests/hooks/bi/useClientBI.test.ts",
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "calculateTopCategories"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "soma quantidade e receita por categoria real do catálogo BI"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "usa o mesmo rótulo de resolveBICategory, sem lista paralela"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "item sem nome não vira categoria"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "quantidade ou preço ausente conta como zero, não como NaN"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "useClientBI"
    },
    {
-    "file": "tests/hooks/bi/useClientBI.test.ts",
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "não devolve categoria fictícia quando há pedido real"
    },
    {
-    "file": "tests/hooks/bi/useClientBI.test.ts",
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
+    "name": "preenche a categoria principal com os itens dos pedidos do cliente"
+   },
+   {
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "cliente real sem pedido nao recebe o conjunto simulado, nem com flag"
    },
    {
-    "file": "tests/hooks/bi/useClientBI.test.ts",
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "cliente de demonstracao continua recebendo o conjunto simulado"
    },
    {
-    "file": "tests/hooks/bi/useClientBI.test.ts",
+    "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "falha de consulta e estado proprio, nao cliente sem compras"
    },
    {
@@ -222694,7 +222739,7 @@
   },
   "src/hooks/bi/useClientAffinity.ts": {
    "path": "src/hooks/bi/useClientAffinity.ts",
-   "lines": 163,
+   "lines": 158,
    "exports": [
     "interface ClientTopProduct",
     "interface AffinityCategory",
@@ -222717,18 +222762,46 @@
   },
   "src/hooks/bi/useClientBI.ts": {
    "path": "src/hooks/bi/useClientBI.ts",
-   "lines": 225,
+   "lines": 307,
    "exports": [
     "interface PeriodDelta",
     "interface ClientBI",
     "interface AvailableClientHistory",
     "function getAvailableClientHistory",
+    "interface ClientOrderItemRow",
+    "function calculateTopCategories",
     "function useClientBI"
    ],
+   "tables": [
+    {
+     "table": "orders",
+     "op": "select"
+    },
+    {
+     "table": "order_items",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "orders": [
+     "client_id",
+     "id"
+    ],
+    "order_items": [
+     "order_id",
+     "product_name",
+     "quantity",
+     "unit_price"
+    ]
+   },
    "params": [
     {
      "name": "DAY_MS",
      "value": "86400000"
+    },
+    {
+     "name": "CLIENT_ORDER_ITEMS_LIMIT",
+     "value": "2000"
     }
    ],
    "status_values": [
@@ -222744,6 +222817,16 @@
    "doc": "useClientBI — orquestra estatísticas 360° do cliente. Usa exclusivamente pedidos persistidos. Ausência de histórico e falha de consulta são estados explícitos; dados fictícios nunca entram nos KPIs. Sprint 3: também calcula deltas vs período anterior (90d atual vs 90d anteriores).",
    "hooks": [
     "useClientBI"
+   ],
+   "calc_fns": [
+    {
+     "name": "calculateTopCategories",
+     "params": "items: ClientOrderItemRow[],",
+     "body": "category: string; count: number; revenue: number"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ],
    "percents": [
     "avgTicket: MOCK_CLIENT_STATS.avgTicket * 0.92,",
@@ -261048,7 +261131,7 @@
   },
   "tests/hooks/useClientBI.real-data.test.tsx": {
    "path": "tests/hooks/useClientBI.real-data.test.tsx",
-   "lines": 107,
+   "lines": 127,
    "is_test": true,
    "tests": [
     "useClientBI com dados confiáveis",
@@ -263264,17 +263347,24 @@
     "falha de consulta não deixa resíduo de intervalo médio na tela"
    ]
   },
-  "tests/hooks/bi/useClientBI.test.ts": {
-   "path": "tests/hooks/bi/useClientBI.test.ts",
-   "lines": 113,
+  "tests/hooks/bi/useClientBI.test.tsx": {
+   "path": "tests/hooks/bi/useClientBI.test.tsx",
+   "lines": 204,
    "is_test": true,
    "rule_comments": [
-    "* O caminho de dado real do BI de cliente não pode devolver categoria fictícia."
+    "* O caminho de dado real do BI de cliente não pode devolver categoria fictícia —",
+    "e, desde o ADM-34, também não pode deixar a categoria principal em branco"
    ],
-   "doc": "O caminho de dado real do BI de cliente não pode devolver categoria fictícia. A UI que consome isso afirma \"100% baseado em pedidos reais\" (ClientCategoryRadar) e `useClientsComparison.resolveTopCategory` usa `bi.topCategories[0].category` como categoria principal do cliente — com o mock no caminho …",
+   "doc": "O caminho de dado real do BI de cliente não pode devolver categoria fictícia — e, desde o ADM-34, também não pode deixar a categoria principal em branco quando o cliente tem item de pedido. A UI que consome isso afirma \"100% baseado em pedidos reais\" (ClientCategoryRadar) e `useClientsComparison.res …",
    "tests": [
+    "calculateTopCategories",
+    "soma quantidade e receita por categoria real do catálogo BI",
+    "usa o mesmo rótulo de resolveBICategory, sem lista paralela",
+    "item sem nome não vira categoria",
+    "quantidade ou preço ausente conta como zero, não como NaN",
     "useClientBI",
     "não devolve categoria fictícia quando há pedido real",
+    "preenche a categoria principal com os itens dos pedidos do cliente",
     "cliente real sem pedido nao recebe o conjunto simulado, nem com flag",
     "cliente de demonstracao continua recebendo o conjunto simulado",
     "falha de consulta e estado proprio, nao cliente sem compras"
@@ -270193,10 +270283,23 @@
   }
  },
  "git": {
-  "sha": "4b610034f2aec1f301cafd31d6e81957815d7098",
+  "sha": "2af64bdbff806da667aef60c08a5063eafd4f852",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2af64bd",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)",
+    "files": [
+     "src/hooks/bi/useClientAffinity.ts",
+     "src/hooks/bi/useClientBI.ts",
+     "tests/hooks/bi/useClientBI.test.ts",
+     "tests/hooks/bi/useClientBI.test.tsx",
+     "tests/hooks/useClientBI.real-data.test.tsx"
+    ]
+   },
    {
     "sha": "4b61003",
     "date": "2026-12-03",
@@ -270712,46 +270815,19 @@
      "src/pages/sicoob/reports/SicoobKpiPage.tsx",
      "src/pages/sicoob/reports/SicoobReportsPage.tsx"
     ]
-   },
-   {
-    "sha": "584c79b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(edg41): agenda os watchers de queda de preço e os publica (#572)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
-     "tests/scenarios/watchers-preco-cron.mjs",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
+    5
    ],
    [
     ".edge-allowlist-baseline.json",
     3
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    3
-   ],
-   [
     "AGENTS.md",
-    3
-   ],
-   [
-    "scripts/ci/verify-supabase-functions-published.mjs",
-    3
-   ],
-   [
-    "tests/scripts/verify-supabase-functions-published.test.ts",
     3
    ],
    [
@@ -270779,7 +270855,19 @@
     2
    ],
    [
+    ".github/workflows/deploy-sicoob-functions.yml",
+    2
+   ],
+   [
     "docs/execucao/manifesto-ambientes.json",
+    2
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    2
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
     2
    ],
    [

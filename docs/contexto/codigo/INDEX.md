@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4b610034f2aec1f301cafd31d6e81957815d7098` (2026-12-03T18:40:27Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2af64bdbff806da667aef60c08a5063eafd4f852` (2026-12-03T19:24:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5469 |
 | arquivos_codigo | 3314 |
-| linhas_codigo | 525503 |
+| linhas_codigo | 525691 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/a11y | 0 | 0 | 5 | 4 | 0 | 0 |
 | components/admin | 0 | 0 | 291 | 123 | 22 | 54 |
-| components/bi | 0 | 0 | 23 | 24 | 4 | 4 |
+| components/bi | 0 | 0 | 23 | 24 | 4 | 5 |
 | components/cart | 0 | 0 | 18 | 11 | 3 | 11 |
 | components/catalog | 0 | 0 | 9 | 144 | 9 | 17 |
 | components/collections | 0 | 0 | 15 | 19 | 4 | 5 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 59 | 6 | 0 | 0 |
 | contexts | 0 | 0 | 11 | 26 | 4 | 11 |
 | hooks | 0 | 0 | 211 | 379 | 21 | 99 |
-| hooks/bi | 0 | 0 | 15 | 28 | 3 | 8 |
+| hooks/bi | 0 | 0 | 15 | 28 | 3 | 9 |
 | hooks/catalog | 0 | 0 | 6 | 89 | 2 | 4 |
 | hooks/gravacao | 0 | 0 | 6 | 12 | 2 | 0 |
 | hooks/orders | 0 | 0 | 12 | 17 | 5 | 15 |
@@ -118,7 +118,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks/voice | 0 | 0 | 10 | 1 | 1 | 1 |
 | lib | 0 | 0 | 60 | 321 | 22 | 78 |
 | lib/auth | 0 | 0 | 10 | 6 | 3 | 2 |
-| lib/bi | 0 | 0 | 7 | 9 | 0 | 1 |
+| lib/bi | 0 | 0 | 7 | 9 | 0 | 2 |
 | lib/external-db | 0 | 0 | 19 | 3 | 2 | 0 |
 | lib/kit-builder | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/personalization | 0 | 0 | 20 | 3 | 2 | 0 |
@@ -490,8 +490,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38366 nós · 64124 arestas · 2844 comunidades · grafo do commit `4b610034`
-- comunidades maiores: ref_lib (681), ref_components (540), ref_integrations (505), lucide-react (288), framer-motion (203), react-router-dom (198), ref_contexts (192), ref_node_fs (190), getCorsHeaders (174), external-db-bridge/index.ts (169), ref_pages (160), ai-usage.ts (160)
+- 38373 nós · 64139 arestas · 2825 comunidades · grafo do commit `2af64bdb`
+- comunidades maiores: ref_integrations (536), ref_lib (444), ref_components (425), ref_hooks (360), lucide-react (341), react (267), framer-motion (226), react-router-dom (207), ref_stores (180), ref_node_fs (171), getCorsHeaders (165), ai-usage.ts (159)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `2af64bd` feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)
 - 2026-12-03 `4b61003` fix(telas): a tela para de afirmar o que não aconteceu (#604)
 - 2026-12-03 `d7a4006` docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)
 - 2026-12-03 `1bcb3ff` feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `3ee821a` fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)
 - 2026-12-02 `4f25d47` fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)
 - 2026-12-02 `bb4210c` fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)
-- 2026-12-02 `33355a9` fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

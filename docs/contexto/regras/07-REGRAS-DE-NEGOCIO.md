@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b610034f2` · branch `main` · 2026-12-03 18:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2af64bdbff` · branch `main` · 2026-12-03 22:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3253,6 +3253,10 @@ _nenhum item encontrado_
   ```
   return isStarting || status === "connecting";
   ```
+- **calculateTopCategories(items: ClientOrderItemRow[],)** — `src/hooks/bi/useClientBI.ts`
+  ```
+  category: string; count: number; revenue: number
+  ```
 - **recencyScore(days: number | null)** — `src/hooks/bi/useClientHealthScore.ts`
   ```
   if (days === null || days === undefined) return 0; if (days <= 30) return 100; if (days <= 60) return 80; if (days <= 90) return 60; if (days <= 180) return 30; return 0;
@@ -4910,6 +4914,7 @@ _nenhum item encontrado_
 | `CACHE_TTL_MS` | `60` | `src/hooks/useWorkspaceNotifications.tsx` |
 | `PREFETCH_MIN_INTERVAL_MS` | `5` | `src/hooks/useWorkspaceNotifications.tsx` |
 | `DAY_MS` | `86400000` | `src/hooks/bi/useClientBI.ts` |
+| `CLIENT_ORDER_ITEMS_LIMIT` | `2000` | `src/hooks/bi/useClientBI.ts` |
 | `WINDOW_MONTHS` | `24` | `src/hooks/bi/useClientSeasonality.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useClientSeasonality.ts` |
 | `THRESHOLD` | `15` | `src/hooks/bi/useClientVsIndustry.ts` |
@@ -4933,8 +4938,7 @@ _nenhum item encontrado_
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
 | `ARTWORK_BUCKET` | `'sicoob-order-documents'` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | `MAX_ARTWORK_BYTES` | `20` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
-| `QUOTE_LOAD_NOT_FOUND` | `"Orçamento não encontrado ou sem permissão de acesso."` | `src/hooks/quote/useQuoteInitialization.ts` |
-| … +230 linhas — lista completa em `context.json` | | |
+| … +231 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5160,6 +5164,7 @@ _nenhum item encontrado_
 | `const bRecency = 1 / (1 + (now - b.lastUsed.getTime()) / (1000 * 60 * 60 * 24));` | `src/hooks/useVoiceCommandHistory.ts` |
 | `await new Promise(r => setTimeout(r, 2000));` | `src/hooks/useWorkspaceNotifications.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/bi/useClientAffinity.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/bi/useClientBI.ts` |
 | `const ninetyDays = 90 * 24 * 60 * 60 * 1000;` | `src/hooks/bi/useClientCategoryAffinity.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/bi/useClientCategoryAffinity.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/bi/useClientSeasonality.ts` |
@@ -5239,8 +5244,7 @@ _nenhum item encontrado_
 | `const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/quote-followup-reminders/index.ts` |
 | `const timeoutId = setTimeout(() => controller.abort(), 10000);` | `supabase/functions/secure-upload/index.ts` |
 | `const searchCache = new TTLCache<SearchIntent>(5 * 60 * 1000, 1000);` | `supabase/functions/semantic-search/index.ts` |
-| `constructor(ttlMs: number = 5 * 60 * 1000, maxEntries: number = 1000) {` | `supabase/functions/semantic-search/index.ts` |
-| … +104 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5784,7 +5788,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7991 testes em 839 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7997 testes em 839 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5979,6 +5983,7 @@ _nenhum item encontrado_
 | `tests/hooks/useFocusContext.test.ts` | 11 | useFocusContext · estado inicial vazio quando localStorage está limpo · setZone atualiza lastZone e savedAt e persiste em localStorage · setIncident atualiza lastIncidentId sem afetar lastZone … |
 | `tests/hooks/useGravacaoPriceV2.test.ts` | 11 | mapPriceResponseToFlat (nested format) · maps nested response correctly · extracts tabela_codigo_curto from hyphenated code · handles redirect info … |
 | `tests/hooks/useUndoRedo.test.ts` | 11 | useUndoableReducer · starts with initial state · dispatches tracked actions and enables undo · undo restores previous state … |
+| `tests/hooks/bi/useClientBI.test.tsx` | 11 | calculateTopCategories · soma quantidade e receita por categoria real do catálogo BI · usa o mesmo rótulo de resolveBICategory, sem lista paralela · item sem nome não vira categoria … |
 | `tests/lib/bridge.test.ts` | 11 | invokeBridge · retorna o data da resposta em sucesso · permite operação batch sem table · invokeExternalDb … |
 | `tests/lib/image-converter-extended.test.ts` | 11 | needsConversion — extended · false for PNG · false for JPEG · false for JPG type … |
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
@@ -6087,7 +6092,6 @@ _nenhum item encontrado_
 | `tests/hooks/bi/useClientSeasonality.test.tsx` | 8 | useClientSeasonality · não classifica setor sem atividade e sem três compradores como amostra real · não transforma a média de duas empresas em sazonalidade do setor · cadastro no ramo não é histórico: três cadastros com um comprador não viram setor … |
 | `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
-| `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | … +539 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

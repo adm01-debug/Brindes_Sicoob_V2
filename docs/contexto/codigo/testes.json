@@ -4630,15 +4630,16 @@
    "casos": 5
   },
   {
-   "arquivo": "tests/hooks/bi/useClientBI.test.ts",
+   "arquivo": "tests/hooks/bi/useClientBI.test.tsx",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 204,
    "testa": [
     "src/hooks/bi/useClientBI.ts",
+    "src/lib/bi/categoryResolver.ts",
     "src/lib/bi/demoClient.ts",
     "src/lib/bi/mockData.ts"
    ],
-   "casos": 4
+   "casos": 9
   },
   {
    "arquivo": "tests/hooks/bi/useClientHealthScore.diagnostico.test.ts",
@@ -5065,7 +5066,7 @@
   {
    "arquivo": "tests/hooks/useClientBI.real-data.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 127,
    "testa": [
     "src/hooks/bi/useClientBI.ts"
    ],
@@ -9503,6 +9504,7 @@
   "src/lib/auth/safe-internal-path.ts": 1,
   "src/lib/auth/sensitive-browser-data.ts": 1,
   "src/lib/auth/sso-errors.ts": 1,
+  "src/lib/bi/categoryResolver.ts": 1,
   "src/lib/bi/demoClient.ts": 6,
   "src/lib/bi/executive-summary.ts": 1,
   "src/lib/bi/industryRecommendations.ts": 1,

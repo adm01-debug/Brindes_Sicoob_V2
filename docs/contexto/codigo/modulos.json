@@ -846,6 +846,7 @@
    ],
    "tabelas": [
     "industry_recommendations",
+    "order_items",
     "orders",
     "profiles",
     "user_roles"
@@ -8551,7 +8552,7 @@
    "modulo": "hooks/bi",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 3125,
+   "linhas": 3202,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8612,6 +8613,7 @@
     "admin_settings",
     "audit_log",
     "industry_recommendations",
+    "order_items",
     "orders",
     "profiles",
     "sicoob_orders",
@@ -8647,6 +8649,8 @@
     "tabelas": [
      "admin_settings",
      "industry_recommendations",
+     "order_items",
+     "orders",
      "sicoob_orders",
      "workspace_notifications"
     ],
@@ -11048,6 +11052,7 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
+    "order_items",
     "orders"
    ],
    "rpcs": [
