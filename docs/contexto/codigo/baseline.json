@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1bcb3ff00d93202197827b3d916f16f421e2b4a2",
+  "commit": "4b610034f2aec1f301cafd31d6e81957815d7098",
   "branch": "main",
-  "data_commit": "2026-12-03T15:21:14Z",
+  "data_commit": "2026-12-03T18:40:27Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b61003",
+    "data": "2026-12-03",
+    "assunto": "fix(telas): a tela para de afirmar o que não aconteceu (#604)"
+   },
+   {
+    "sha": "d7a4006",
+    "data": "2026-12-03",
+    "assunto": "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)"
+   },
    {
     "sha": "1bcb3ff",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "38c962d",
     "data": "2026-12-02",
     "assunto": "fix(e2e): storageState global passa a nascer com a mesma identidade de loginAs(user) (#581)"
-   },
-   {
-    "sha": "1c50e59",
-    "data": "2026-12-02",
-    "assunto": "fix(ia): fecha injeção de prompt em 16 edges de IA (dado externo entrava no prompt sem escape) (#580)"
-   },
-   {
-    "sha": "116ca4b",
-    "data": "2026-12-01",
-    "assunto": "fix(storage): fecha os dois buckets publicos sem necessidade (secundario de personalizacao e qa-evidences) (#582)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 593,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 103
+    "mudancas": 102
    },
    {
     "pasta": "src/components/products",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/orders",
@@ -210,7 +210,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 12
    },
    {
@@ -230,19 +230,19 @@
     "mudancas": 11
    },
    {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 12
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5466,
-  "arquivos_codigo": 3311,
-  "linhas_codigo": 525077,
+  "arquivos_total": 5469,
+  "arquivos_codigo": 3314,
+  "linhas_codigo": 525503,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1037,
+  "testes": 1040,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -820,7 +820,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52549
+   "linhas": 52752
   },
   "src/routes": {
    "arquivos": 9,
@@ -955,8 +955,8 @@
    "linhas": 872
   },
   "tests/pages": {
-   "arquivos": 37,
-   "linhas": 4028
+   "arquivos": 40,
+   "linhas": 4251
   },
   "tests/product-form-improvements.test.ts": {
    "arquivos": 1,

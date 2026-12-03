@@ -11800,7 +11800,7 @@
    "modulo": "pages",
    "arquivos": 67,
    "testes": 0,
-   "linhas": 19901,
+   "linhas": 20095,
    "itens_menu": [
     "Análise de Tendências",
     "Busca por Preço",
@@ -14494,7 +14494,7 @@
    "modulo": "pages/sicoob",
    "arquivos": 22,
    "testes": 0,
-   "linhas": 7234,
+   "linhas": 7243,
    "itens_menu": [
     "Acompanhamento",
     "Agregados e recebimentos",

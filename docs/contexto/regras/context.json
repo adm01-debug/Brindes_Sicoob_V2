@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1bcb3ff00d93202197827b3d916f16f421e2b4a2",
+  "sha": "4b610034f2aec1f301cafd31d6e81957815d7098",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-03 15:21 UTC",
-  "files_total": 5470,
-  "code_files": 4013,
-  "code_lines": 593456
+  "generated_at": "2026-12-03 18:53 UTC",
+  "files_total": 5473,
+  "code_files": 4016,
+  "code_lines": 593882
  },
  "version": "1.3.2",
- "facts_hash": "f3bcd334d13be4f0",
+ "facts_hash": "7b681d5aa81b447a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1560,
-   ".tsx": 1509,
+   ".ts": 1561,
+   ".tsx": 1511,
    ".sql": 723,
    ".mjs": 153,
    ".py": 75,
@@ -57568,73 +57568,6 @@
    },
    {
     "path": "",
-    "file": "src/pages/ClientDetailPage.tsx",
-    "component": "ClientDetailPage",
-    "tables_transitive": [
-     "access_blocked_log",
-     "access_security_settings",
-     "admin_settings",
-     "audit_log",
-     "cart_items",
-     "cart_templates",
-     "city_whitelist",
-     "export_jobs",
-     "ip_whitelist",
-     "notification_preferences",
-     "notifications",
-     "order_approval_history",
-     "order_audit_events",
-     "order_comments",
-     "order_invoices",
-     "order_items",
-     "order_logistics",
-     "order_pilot_approvals",
-     "order_templates",
-     "orders",
-     "organization_members",
-     "organizations",
-     "pa_budgets",
-     "pa_category_thresholds",
-     "profiles",
-     "quote_item_personalizations",
-     "quote_items",
-     "quotes",
-     "role_permissions",
-     "scheduled_exports",
-     "seller_cart_items",
-     "seller_carts",
-     "sicoob_order_invoices",
-     "sicoob_orders",
-     "system_settings",
-     "user_onboarding"
-    ],
-    "invokes_transitive": [
-     "crm-db-bridge",
-     "log-login-attempt",
-     "send-transactional-email",
-     "sicoob-document-ingest",
-     "sicoob-reorder"
-    ],
-    "rpc_transitive": [
-     "add_sicoob_order_invoice",
-     "append_quote_history_note",
-     "bulk_update_quote_status_atomic",
-     "consolidate_sicoob_quotes",
-     "convert_quote_to_sicoob_order",
-     "create_organization_with_owner",
-     "duplicate_order_atomic",
-     "get_quote_save_idempotent_replay",
-     "get_sicoob_access_state",
-     "log_order_audit_event",
-     "log_rls_denial",
-     "retry_own_sicoob_export_job",
-     "save_quote_atomic_attested",
-     "save_quote_atomic_idempotent_attested"
-    ],
-    "deps_count": 101
-   },
-   {
-    "path": "",
     "file": "src/pages/ClientsPage.tsx",
     "component": "ClientsPage",
     "tables_transitive": [
@@ -58660,7 +58593,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 85
+    "deps_count": 88
    },
    {
     "path": "",
@@ -59317,6 +59250,47 @@
    },
    {
     "path": "",
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "component": "ClientDetailPage.falha-de-consulta.test",
+    "tables_transitive": [
+     "access_blocked_log",
+     "access_security_settings",
+     "admin_settings",
+     "audit_log",
+     "cart_items",
+     "cart_templates",
+     "city_whitelist",
+     "export_jobs",
+     "ip_whitelist",
+     "notification_preferences",
+     "notifications",
+     "order_audit_events",
+     "order_items",
+     "orders",
+     "pa_budgets",
+     "pa_category_thresholds",
+     "profiles",
+     "quotes",
+     "scheduled_exports",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_invoices",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge"
+    ],
+    "rpc_transitive": [
+     "add_sicoob_order_invoice",
+     "bulk_update_quote_status_atomic",
+     "retry_own_sicoob_export_job"
+    ],
+    "deps_count": 77
+   },
+   {
+    "path": "",
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
     "component": "GestorCompras.metrics.test",
     "tables_transitive": [
@@ -59656,6 +59630,20 @@
    },
    {
     "path": "",
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "component": "ProductMatchPage.catalogo-indisponivel.test",
+    "tables_transitive": [
+     "seller_cart_items",
+     "seller_carts",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 73
+   },
+   {
+    "path": "",
     "file": "tests/pages/PublicFavoriteListPage.test.tsx",
     "component": "PublicFavoriteListPage.test",
     "tables_transitive": [
@@ -59763,6 +59751,73 @@
      "save_quote_atomic_idempotent_attested"
     ],
     "deps_count": 84
+   },
+   {
+    "path": "/clientes/:id",
+    "file": "src/pages/ClientDetailPage.tsx",
+    "component": "ClientDetailPage",
+    "tables_transitive": [
+     "access_blocked_log",
+     "access_security_settings",
+     "admin_settings",
+     "audit_log",
+     "cart_items",
+     "cart_templates",
+     "city_whitelist",
+     "export_jobs",
+     "ip_whitelist",
+     "notification_preferences",
+     "notifications",
+     "order_approval_history",
+     "order_audit_events",
+     "order_comments",
+     "order_invoices",
+     "order_items",
+     "order_logistics",
+     "order_pilot_approvals",
+     "order_templates",
+     "orders",
+     "organization_members",
+     "organizations",
+     "pa_budgets",
+     "pa_category_thresholds",
+     "profiles",
+     "quote_item_personalizations",
+     "quote_items",
+     "quotes",
+     "role_permissions",
+     "scheduled_exports",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_invoices",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt",
+     "send-transactional-email",
+     "sicoob-document-ingest",
+     "sicoob-reorder"
+    ],
+    "rpc_transitive": [
+     "add_sicoob_order_invoice",
+     "append_quote_history_note",
+     "bulk_update_quote_status_atomic",
+     "consolidate_sicoob_quotes",
+     "convert_quote_to_sicoob_order",
+     "create_organization_with_owner",
+     "duplicate_order_atomic",
+     "get_quote_save_idempotent_replay",
+     "get_sicoob_access_state",
+     "log_order_audit_event",
+     "log_rls_denial",
+     "retry_own_sicoob_export_job",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested"
+    ],
+    "deps_count": 101
    },
    {
     "path": "/entrar, /login",
@@ -63313,6 +63368,13 @@
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
+   },
+   {
+    "path": "/clientes/:id",
+    "component": "ClientDetailPage",
+    "guard": "",
+    "roles": [],
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx"
    },
    {
     "path": "/colecao-publica/:token",
@@ -68005,7 +68067,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52549,
+   "lines": 52752,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69002,8 +69064,8 @@
   },
   {
    "module": "tests",
-   "files": 797,
-   "lines": 104722,
+   "files": 800,
+   "lines": 104945,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -81108,6 +81170,10 @@
     "msg": " className="
    },
    {
+    "file": "src/pages/ClientDetailPage.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/pages/CollectionDetailPage.tsx",
     "msg": "Não foi possível restaurar"
    },
@@ -81198,6 +81264,10 @@
    {
     "file": "src/pages/OrdersPage.tsx",
     "msg": "\n      className="
+   },
+   {
+    "file": "src/pages/ProductMatchPage.tsx",
+    "msg": " data-testid="
    },
    {
     "file": "src/pages/PublicCollectionPage.tsx",
@@ -85174,6 +85244,10 @@
    {
     "file": "src/pages/sicoob/StorefrontDemoPage.tsx",
     "text": "007A70]\" /><span><strong className=\"block text-[#003641]\">Verba protegida</strong><span className=\"text-xs text-[#4D6869]\">Débito somente após confirmação</span></span></div>"
+   },
+   {
+    "file": "src/pages/sicoob/orders/OrdersPage.tsx",
+    "text": "Cobranca manual fora desse evento seria regra nova (quem recebe, se repete) e"
    },
    {
     "file": "src/pages/trends/trends-queries.ts",
@@ -143084,6 +143158,26 @@
     "name": "sazonalidade real passa isMock: false"
    },
    {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "ClientDetailPage: falha de consulta não vira dado verdadeiro"
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "erro no histórico não mostra LTV zerado nem "
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "erro na consulta do cliente não vira "
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "cliente que de fato não existe continua dando "
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "histórico vazio de verdade segue dizendo que não há pedido"
+   },
+   {
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
     "name": "Indicadores na tela de Gestão de Compras"
    },
@@ -143226,6 +143320,22 @@
    {
     "file": "tests/pages/OrdersPage.retry-names.test.tsx",
     "name": "dá nome próprio ao botão das estatísticas e ao da lista"
+   },
+   {
+    "file": "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+    "name": "OrdersPage do Sicoob: nenhuma ação em lote confirma envio que não acontece"
+   },
+   {
+    "file": "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+    "name": "não existe mais botão que só dispara toast de alerta enviado"
+   },
+   {
+    "file": "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+    "name": "todo onClick do card de ações em lote aponta para código real"
+   },
+   {
+    "file": "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+    "name": "o caminho automático que torna o botão desnecessário continua no repositório"
    },
    {
     "file": "tests/pages/PWAInstallPage.test.tsx",
@@ -143394,6 +143504,30 @@
    {
     "file": "tests/pages/ProductDetailHero.priceFreshness.test.tsx",
     "name": "uses the per-product threshold coming from the external DB"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "ProductMatchPage: catálogo indisponível não vira catálogo fictício"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "com erro na consulta mostra estado de erro e NENHUM produto fictício"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "distingue catálogo não configurado de falha de rede"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "com catálogo vazio mostra estado de vazio, não produto inventado"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "enquanto carrega mostra skeleton, não produto inventado"
+   },
+   {
+    "file": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    "name": "o catálogo fictício só aparece com ?demo=1, e aí é escolha explícita"
    },
    {
     "file": "tests/pages/PublicFavoriteListPage.test.tsx",
@@ -230527,12 +230661,15 @@
   },
   "src/pages/ClientDetailPage.tsx": {
    "path": "src/pages/ClientDetailPage.tsx",
-   "lines": 200,
+   "lines": 290,
    "exports": [
     "function ClientDetailPage"
    ],
    "navigates": [
     "/pedidos/"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/pages/ClientsPage.tsx": {
@@ -231347,12 +231484,15 @@
   },
   "src/pages/ProductMatchPage.tsx": {
    "path": "src/pages/ProductMatchPage.tsx",
-   "lines": 213,
+   "lines": 317,
    "exports": [
     "function ProductMatchPage"
    ],
    "navigates": [
     "/produto/"
+   ],
+   "errors": [
+    " data-testid="
    ],
    "doc": "ProductMatchPage — \"Match\" tool for sellers. Side-by-side layout: selected product on the left, matches on the right. v3: Sub-components extracted to product-match/ folder."
   },
@@ -235978,7 +236118,7 @@
   },
   "src/pages/sicoob/orders/OrdersPage.tsx": {
    "path": "src/pages/sicoob/orders/OrdersPage.tsx",
-   "lines": 318,
+   "lines": 327,
    "exports": [
     "function OrdersPage"
    ],
@@ -236037,6 +236177,9 @@
      "value": "completed",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Cobranca manual fora desse evento seria regra nova (quem recebe, se repete) e"
    ],
    "calc_fns": [
     {
@@ -236192,7 +236335,7 @@
    "exports": [
     "function isDemoMode"
    ],
-   "doc": "Flag leve de modo demo do módulo Tendências. Fica fora do trends-mock para que páginas possam checar o modo sem puxar a massa de dados fictícios para o chunk principal. Dados reais são o padrão. Para avaliação visual com dados fictícios, acesse /tendencias?demo=1 (ou `?demo=true`)."
+   "doc": "Flag leve de modo demo. Usada por Tendências e por /match. Fica fora do trends-mock para que páginas possam checar o modo sem puxar a massa de dados fictícios para o chunk principal. Dados reais são o padrão. Para avaliação visual com dados fictícios, acesse /tendencias?demo=1 (ou `?demo=true`)."
   },
   "src/pages/trends/trends-mock.ts": {
    "path": "src/pages/trends/trends-mock.ts",
@@ -265873,6 +266016,27 @@
     "sazonalidade real passa isMock: false"
    ]
   },
+  "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx": {
+   "path": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/clientes/:id",
+     "component": "ClientDetailPage",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "doc": "Falha de consulta ao CRM não é \"cliente sem pedidos\" nem \"cliente não encontrado\". A ficha lia só `data` e `isLoading` dos três hooks. Com a consulta falhando, `history` ficava `undefined` e o render caía nos defaults: LTV R$ 0,00, ticket médio R$ 0,00 e \"Nenhum pedido registrado para este cliente\" …",
+   "tests": [
+    "ClientDetailPage: falha de consulta não vira dado verdadeiro",
+    "erro no histórico não mostra LTV zerado nem ",
+    "erro na consulta do cliente não vira ",
+    "cliente que de fato não existe continua dando ",
+    "histórico vazio de verdade segue dizendo que não há pedido"
+   ]
+  },
   "tests/pages/GestorCompras.metrics.test.tsx": {
    "path": "tests/pages/GestorCompras.metrics.test.tsx",
    "lines": 189,
@@ -265985,6 +266149,21 @@
     "dá nome próprio ao botão das estatísticas e ao da lista"
    ]
   },
+  "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts": {
+   "path": "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "rule_comments": [
+    "regra de negócio nova (quem recebe, se repete) e exige RPC com policy."
+   ],
+   "doc": "O botão \"Notificar SLA\" das ações em lote só fazia `toast.success(\"Alertas enviados para N pedidos\")` — sem mutation, sem `functions.invoke` e sem `.rpc(`. O gestor selecionava os pedidos atrasados, lia a confirmação e saía acreditando que os responsáveis foram cobrados. Não foi substituído por cham …",
+   "tests": [
+    "OrdersPage do Sicoob: nenhuma ação em lote confirma envio que não acontece",
+    "não existe mais botão que só dispara toast de alerta enviado",
+    "todo onClick do card de ações em lote aponta para código real",
+    "o caminho automático que torna o botão desnecessário continua no repositório"
+   ]
+  },
   "tests/pages/PWAInstallPage.test.tsx": {
    "path": "tests/pages/PWAInstallPage.test.tsx",
    "lines": 68,
@@ -266062,6 +266241,26 @@
     "renders stale state with ",
     "renders unknown state when priceUpdatedAt is null",
     "uses the per-product threshold coming from the external DB"
+   ]
+  },
+  "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx": {
+   "path": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+   "lines": 79,
+   "is_test": true,
+   "params": [
+    {
+     "name": "UM_PRODUTO_FICTICIO",
+     "value": "'Tábua de Churrasco Personalizada'"
+    }
+   ],
+   "doc": "Falha do catálogo externo não é catálogo fictício. `ProductMatchPage` caía em `MOCK_MATCH_PRODUCTS` sempre que `dbProducts` voltava vazio — inclusive quando a consulta ao catálogo externo FALHAVA. O vendedor via 96 produtos inventados, com preço e SKU plausíveis, sem nenhum aviso: indistinguível de …",
+   "tests": [
+    "ProductMatchPage: catálogo indisponível não vira catálogo fictício",
+    "com erro na consulta mostra estado de erro e NENHUM produto fictício",
+    "distingue catálogo não configurado de falha de rede",
+    "com catálogo vazio mostra estado de vazio, não produto inventado",
+    "enquanto carrega mostra skeleton, não produto inventado",
+    "o catálogo fictício só aparece com ?demo=1, e aí é escolha explícita"
    ]
   },
   "tests/pages/PublicFavoriteListPage.test.tsx": {
@@ -269994,10 +270193,35 @@
   }
  },
  "git": {
-  "sha": "1bcb3ff00d93202197827b3d916f16f421e2b4a2",
+  "sha": "4b610034f2aec1f301cafd31d6e81957815d7098",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4b61003",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix(telas): a tela para de afirmar o que não aconteceu (#604)",
+    "files": [
+     "src/pages/ClientDetailPage.tsx",
+     "src/pages/ProductMatchPage.tsx",
+     "src/pages/sicoob/orders/OrdersPage.tsx",
+     "src/pages/trends/is-demo-mode.ts",
+     "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+     "tests/pages/OrdersPage.sicoob-sem-notificar-sla-falso.test.ts",
+     "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx"
+    ]
+   },
+   {
+    "sha": "d7a4006",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)",
+    "files": [
+     "PENDENCIAS.md",
+     "docs/RECUPERACAO/handoff-sessao-261202.md"
+    ]
+   },
    {
     "sha": "1bcb3ff",
     "date": "2026-12-03",
@@ -270503,48 +270727,12 @@
      "tests/scenarios/watchers-preco-cron.mjs",
      "tests/scripts/verify-supabase-functions-published.test.ts"
     ]
-   },
-   {
-    "sha": "f33a182",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat: feature flags com efeito real no carrinho e na newsletter (ADM-19) (#548)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/App.tsx",
-     "src/components/admin/SystemFeatureToggles.tsx",
-     "src/components/cart/CartHeaderButton.tsx",
-     "src/components/common/FeatureDisabledPage.tsx",
-     "src/components/layout/MainLayout.tsx",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/contexts/SellerCartContext.tsx",
-     "src/contexts/SystemFeaturesContext.tsx",
-     "src/lib/system-features.ts",
-     "src/pages/admin/AdminNewsletterPage.tsx",
-     "supabase/migrations/20261201091000_seed_feature_flags.sql",
-     "tests/components/cart/cart-header-scroll.test.tsx",
-     "tests/components/systemFeatureTogglesPersistencia.test.tsx",
-     "tests/lib/system-features.test.ts",
-     "tests/pages/adminNewsletterPageFeatureFlag.test.tsx"
-    ]
-   },
-   {
-    "sha": "10304ec",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(bi): revoga PUBLIC/anon do get_industry_top_products (#571)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
-     "tests/scenarios/industry-top-products-acl.scenario.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    8
+    6
    ],
    [
     ".edge-allowlist-baseline.json",
@@ -270583,11 +270771,11 @@
     3
    ],
    [
-    "src/App.tsx",
+    "PENDENCIAS.md",
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "docs/RECUPERACAO/handoff-sessao-261202.md",
     2
    ],
    [

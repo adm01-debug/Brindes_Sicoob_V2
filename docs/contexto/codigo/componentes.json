@@ -14819,7 +14819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 629,
+   "usado_por": 630,
    "orfao": false
   },
   {
@@ -15032,7 +15032,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -15433,7 +15433,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -16966,7 +16966,7 @@
     "ClientDetailPage"
    ],
    "export_default": "ClientDetailPage",
-   "linhas": 200,
+   "linhas": 290,
    "dominio": "pages",
    "hooks_locais": [
     "useClientOrdersHistory",
@@ -17751,7 +17751,7 @@
     "ProductMatchPage"
    ],
    "export_default": "ProductMatchPage",
-   "linhas": 213,
+   "linhas": 317,
    "dominio": "pages",
    "hooks_locais": [
     "useProductMatch",
@@ -18344,7 +18344,7 @@
     "OrdersPage"
    ],
    "export_default": "OrdersPage",
-   "linhas": 318,
+   "linhas": 327,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

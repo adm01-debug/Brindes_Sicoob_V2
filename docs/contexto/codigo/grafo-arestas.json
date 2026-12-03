@@ -9844,6 +9844,7 @@
    "src/components/clients/ClientStatsCards.tsx",
    "src/components/orders/OrderCard.tsx",
    "src/components/seo/PageSEO.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useClientOrdersHistory.ts",
@@ -10413,16 +10414,19 @@
   ],
   "src/pages/ProductMatchPage.tsx": [
    "src/components/seo/PageSEO.tsx",
+   "src/components/ui/EmptyState.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/data/mock-match-products.ts",
    "src/hooks/useProductMatch.ts",
    "src/hooks/useProducts.ts",
    "src/lib/utils.ts",
    "src/pages/product-match/MatchCards.tsx",
    "src/pages/product-match/MatchFiltersPanel.tsx",
-   "src/pages/product-match/ProductSearchPanel.tsx"
+   "src/pages/product-match/ProductSearchPanel.tsx",
+   "src/pages/trends/is-demo-mode.ts"
   ],
   "src/pages/PublicCollectionPage.tsx": [
    "src/components/ui/button.tsx",

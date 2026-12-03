@@ -4500,7 +4500,7 @@
     "src/hooks/bi/useClientBI.ts",
     "src/pages/ClientDetailPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useClientsPortfolioKpis.ts",
@@ -4547,7 +4547,7 @@
     "src/hooks/useProductRecommendations.ts",
     "src/pages/ClientDetailPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCloudStatus.ts",
@@ -5108,7 +5108,7 @@
     "src/pages/ClientDetailPage.tsx",
     "src/pages/ClientsPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCurrentOrgId.ts",
@@ -7287,7 +7287,7 @@
     "src/components/products/ProductGrid.tsx",
     "src/components/products/ProductHoverPreview.tsx"
    ],
-   "coberto_por_testes": 7
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/useProductsByCategory.ts",

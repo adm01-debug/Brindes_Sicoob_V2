@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1bcb3ff00d` · branch `main` · 2026-12-03 15:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4b610034f2` · branch `main` · 2026-12-03 18:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5676,7 +5676,7 @@ _nenhum item encontrado_
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1040 linhas — lista completa em `context.json` | |
+| … +1042 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5784,7 +5784,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7976 testes em 836 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7991 testes em 839 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6088,7 +6088,7 @@ _nenhum item encontrado_
 | `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
-| … +536 linhas — lista completa em `context.json` | | |
+| … +539 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6576,4 +6576,4 @@ _nenhum item encontrado_
 | A falha do CRM nao pode virar "setor sem tendencia": sem propagar, o | `src/hooks/bi/useIndustryTrends.ts` |
 | (3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx) | `src/hooks/catalog/useCatalogDisplay.ts` |
 | Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
-| … +421 linhas — lista completa em `context.json` | |
+| … +422 linhas — lista completa em `context.json` | |

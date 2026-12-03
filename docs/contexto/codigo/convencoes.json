@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (773)",
+   "tests/ (776)",
    "e2e/ (151)",
    "outro (60)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telas): a tela para de afirmar o que não aconteceu (#604)",
+   "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)",
    "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)",
    "feat(db): retenção para alerta técnico em workspace_notifications (#606)",
-   "ci(gate): run cancelado deixa de virar vermelho permanente (#608)",
-   "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)",
-   "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)"
+   "ci(gate): run cancelado deixa de virar vermelho permanente (#608)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
