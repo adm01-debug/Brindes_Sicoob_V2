@@ -306,15 +306,36 @@ export function classificarDivergencia(d) {
  * `HTTPS_PROXY` a menos que `NODE_USE_ENV_PROXY=1` esteja ligado, e em ambiente
  * com proxy isso falha com um `fetch failed` que não diz a causa. `curl` já honra
  * proxy e CA do ambiente.
+ *
+ * A Management API recusa sem bearer token: as duas chamadas abaixo devolvem 401 e o
+ * `--fail` do curl transforma isso em exceção. Sem o header, TODA função cai em
+ * `nao-colhida` e o resumo ainda anunciava "nenhuma função foi editada", ou seja,
+ * afirmava sobre um corpo que nunca foi lido. Por isso a credencial é exigida antes
+ * de qualquer chamada, e falha fechado com mensagem que diz o que fazer.
  */
+function tokenDeAcesso() {
+  const token = process.env.SUPABASE_ACCESS_TOKEN?.trim();
+  if (!token) {
+    throw new Error(
+      'SUPABASE_ACCESS_TOKEN nao definido: sem ele a Management API devolve 401 e nenhuma funcao e lida. '
+        + 'Crie um token de acesso em https://supabase.com/dashboard/account/tokens e exporte antes de rodar.',
+    );
+  }
+  return token;
+}
+
+function curl(argumentos, opcoes) {
+  return execFileSync('curl', ['-sS', '--fail', '-H', `Authorization: Bearer ${tokenDeAcesso()}`, ...argumentos], opcoes);
+}
+
 function baixarCorpo(slug, destino, projeto) {
-  execFileSync('curl', ['-sS', '--fail', '-o', destino,
+  curl(['-o', destino,
     `https://api.supabase.com/v1/projects/${projeto}/functions/${slug}/body`], { timeout: 120000 });
   return readFileSync(destino);
 }
 
 function listarPublicadas(projeto) {
-  const txt = execFileSync('curl', ['-sS', '--fail',
+  const txt = curl([
     `https://api.supabase.com/v1/projects/${projeto}/functions`], { encoding: 'utf8', timeout: 120000 });
   return JSON.parse(txt).filter((f) => f.status === 'ACTIVE').map((f) => f.slug).sort();
 }
@@ -396,9 +417,11 @@ function principal() {
     // O script é diagnóstico, não catraca: `ausente-no-repo` e `vivo-sem-fonte` pedem
     // decisão humana (o dono), e sair diferente de zero transformaria isso em bloqueio
     // de CI sem que ninguém tenha decidido que deve bloquear.
-    console.log(`\nleitura: ${semFonte.length === 0 && semArquivo.length === 0
-      ? 'nenhuma função foi editada fora do fluxo versionado — publicar aplica o que já foi mesclado'
-      : 'há caso a abrir e classificar antes de ampliar a allowlist'}`);
+    console.log(`\nleitura: ${naoColhidas.length > 0
+      ? `INCOMPLETA — ${naoColhidas.length} funcao(oes) nao foram lidas; nada se conclui sobre elas`
+      : semFonte.length === 0 && semArquivo.length === 0
+        ? 'nenhuma função foi editada fora do fluxo versionado — publicar aplica o que já foi mesclado'
+        : 'há caso a abrir e classificar antes de ampliar a allowlist'}`);
   }).catch((e) => {
     console.error(`::error title=Auditoria de fonte publicado falhou::${e.message}`);
     process.exitCode = 1;
