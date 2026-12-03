@@ -372,6 +372,10 @@ const TARGETS = [
     file: "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
     sha256: "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
   },
+  {
+    file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
