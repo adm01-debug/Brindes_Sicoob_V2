@@ -757,6 +757,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml, .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-simular-alcada-superior-sicoob",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-alcada-superior-sicoob.py"],
+      "manual": ["python3", "scripts/qa/simular-alcada-superior-sicoob.py"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referencias literais: .github/workflows/ci.yml. O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-742fe63e5ddebfdb",
       "kind": "legacy",
       "files": ["scripts/qa/simular-cadastro-centrais.py"],
