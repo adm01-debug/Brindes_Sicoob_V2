@@ -1,4 +1,4 @@
-import { gotoAndSettle } from '../../helpers/nav';
+import { expectOnRoute, gotoAndSettle } from '../../helpers/nav';
 /**
  * P0 — Auth recovery: sessão expirada, auth offline, logout global.
  * Política: SSOT em e2e/fixtures/selectors.ts — somente data-testid.
@@ -13,7 +13,7 @@ const TEST_PASSWORD = 'Senha123!';
 test.describe('P0 — Auth recovery', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test.skip('login: auth retornando 503 mostra erro amigável e mantém form interativo', async ({
+  test('login: auth retornando 503 mostra erro amigável e mantém form interativo', async ({
     page,
   }) => {
     await page.route(/\/auth\/v1\/token/, (route) =>
@@ -27,18 +27,21 @@ test.describe('P0 — Auth recovery', () => {
     await expect(page.locator(Sel.login.submit).first()).toBeEnabled();
   });
 
-  test.skip('sessão expirada durante navegação redireciona para /login com returnTo', async ({
+  test('sessão expirada durante navegação redireciona para /login', async ({
     page,
   }) => {
-    await gotoAndSettle(page, '/catalogo');
+    await gotoAndSettle(page, '/produtos');
     await mockSessionExpired(page);
-    await page.reload();
-    await expect(page).toHaveURL(/\/login\?.*returnTo=.*catalogo/);
+    // Navegação SPA: a guarda reavalia a sessão sem recarregar o documento.
+    await page.evaluate(() => window.history.pushState({}, '', '/favoritos'));
+    await page.evaluate(() => window.dispatchEvent(new PopStateEvent('popstate')));
+    // A origem vai em `location.state` (ProtectedRoute), não em query string.
+    await expectOnRoute(page, '/login');
   });
 
-  test.skip('force-global-logout encerra todas as abas em < 5s', async ({ context }) => {
+  test('force-global-logout encerra todas as abas em < 5s', async ({ context }) => {
     const second = await context.newPage();
-    await gotoAndSettle(second, '/catalogo');
+    await gotoAndSettle(second, '/produtos');
     await expect(second).toHaveURL(/\/login/, { timeout: 5000 });
   });
 });
