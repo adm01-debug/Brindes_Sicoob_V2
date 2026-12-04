@@ -252,7 +252,7 @@
     "braces": "$braces",
     "postcss-selector-parser": "7.1.6",
     "source-map-js": "1.2.2",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "minimatch": "^11.0.10",
     "ws": "^8.23.1"
   }
