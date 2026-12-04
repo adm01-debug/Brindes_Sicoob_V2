@@ -28,7 +28,7 @@ const WEIGHT_LABELS: Record<keyof ComparisonScoreWeights, string> = {
   minQuantity: "Qtd. mínima",
   colorVariety: "Variedade de cores",
   verifiedSupplier: "Fornecedor verificado",
-  leadTime: "Lead time",
+  leadTime: "Prazo de entrega",
 };
 
 export function ComparisonScoreCard({ products, className }: ComparisonScoreCardProps) {
