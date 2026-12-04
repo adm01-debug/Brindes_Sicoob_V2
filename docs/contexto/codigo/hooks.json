@@ -7623,7 +7623,7 @@
    "hooks_exportados": [
     "useQuoteBuilderState"
    ],
-   "linhas": 1126,
+   "linhas": 1128,
    "dominio": "hooks",
    "tabelas": [
     "pa_budgets"

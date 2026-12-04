@@ -12412,7 +12412,7 @@
     "QuoteAutoSave"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 446,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAutoSave"

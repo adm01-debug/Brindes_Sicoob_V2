@@ -5055,10 +5055,11 @@
    "exports": [
     "isPWA",
     "registerServiceWorker",
+    "requestNotificationPermission",
     "unregisterServiceWorker"
    ],
    "export_default": null,
-   "linhas": 75,
+   "linhas": 94,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

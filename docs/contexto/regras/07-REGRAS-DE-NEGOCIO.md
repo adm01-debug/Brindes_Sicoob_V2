@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5f06ccb835` · branch `main` · 2026-12-04 04:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2df6740c7d` · branch `main` · 2026-12-04 08:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1321,6 +1321,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `completed` | compara, escreve, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/data/mockData.ts`<br>`src/hooks/sicoob/useAIOrderPredictor.ts`<br>… +10 |
 | `status` | `concluido` | compara | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderStatsBar.tsx` |
 | `status` | `confirmed` | escreve, filtra | `src/hooks/stock/stockFetcher.ts`<br>`src/pages/sicoob/GestorConsolidatedOrdersPage.tsx`<br>`src/pages/sicoob/orders/OrderDetailPage.tsx` |
+| `status` | `conflict` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `connecting` | compara | `src/hooks/useVoiceAgent.ts` |
 | `status` | `converted` | compara, filtra | `src/components/quote/MarginInsightBadge.tsx`<br>`src/components/quotes/QuoteCard.tsx`<br>`src/components/quotes/QuoteRowQuickActions.tsx`<br>`src/hooks/useQuoteFunnel.ts`<br>`supabase/functions/expert-chat/index.ts` |
 | `status` | `crit` | compara | `src/components/admin/telemetry/PlatformFailureCards.tsx` |
@@ -1348,7 +1349,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `fulfilled` | compara | `src/components/admin/connections/CredentialsChangedBanner.tsx`<br>`src/components/admin/connections/GlobalRefreshFromDbButton.tsx`<br>`src/hooks/useCommercialIntelligence.ts`<br>`src/services/sicoob/orderService.ts` |
 | `status` | `gap` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/admin/telemetry/AppHealthDashboard.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/cloud-status.ts`<br>`src/lib/diagnostics.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
-| `status` | `idle` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx` |
+| `status` | `idle` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `in-stock` | compara | `src/components/compare/CompareTableView.tsx`<br>`src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductTableView.tsx`<br>`src/pages/ProductDetail.tsx`<br>… +1 |
 | `status` | `in_progress` | escreve | `supabase/functions/bitrix-sync/index.ts` |
 | `status` | `in_stock` | compara, escreve | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/types/stock.ts` |
@@ -1414,8 +1415,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `unknown` | compara, escreve | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/utils/price-freshness.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
-| `status` | `unverified` | compara | `src/components/security/MfaEnrollmentDialog.tsx` |
-| … +109 linhas — lista completa em `context.json` | | | |
+| … +110 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4786,6 +4786,7 @@ _nenhum item encontrado_
 | `BUBBLE_OUT` | `"hsl(153, 18%, 18%)"` | `src/components/products/share/WhatsAppPreview.tsx` |
 | `BRAZIL_COUNTRY_CODE` | `"55"` | `src/components/products/share/whatsapp.ts` |
 | `MAX_MARKUP` | `50` | `src/components/quote/NegotiationMarkupCard.tsx` |
+| `CONFLICT_MESSAGE_FRAGMENT` | `'alterado em outra aba'` | `src/components/quotes/QuoteAutoSave.tsx` |
 | `COMPANY_PAGE_SIZE` | `100` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `COMPANY_MAX_PAGES` | `5` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `MAX_ENTRIES` | `50` | `src/components/search/searchCache.ts` |
@@ -4937,8 +4938,7 @@ _nenhum item encontrado_
 | `MAX_SIZE` | `10` | `src/hooks/orders/extensions/useOrderInvoices.ts` |
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
 | `ARTWORK_BUCKET` | `'sicoob-order-documents'` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
-| `MAX_ARTWORK_BYTES` | `20` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
-| … +231 linhas — lista completa em `context.json` | | |
+| … +232 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5716,6 +5716,8 @@ _nenhum item encontrado_
 | `supervisor` | `src/hooks/useRBAC.tsx` |
 | `user` | `src/lib/assistant-message-window.ts` |
 | `denied` | `src/lib/push-subscription.ts` |
+| `denied` | `src/lib/sw-register.ts` |
+| `granted` | `src/lib/sw-register.ts` |
 | `admin` | `src/lib/access/role-policy.ts` |
 | `manager` | `src/lib/access/role-policy.ts` |
 | `supervisor` | `src/lib/auth/visibility-scope.ts` |
@@ -5788,7 +5790,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7997 testes em 839 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8008 testes em 840 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5820,6 +5822,7 @@ _nenhum item encontrado_
 | `tests/e2e/auth-flow.test.tsx` | 42 | E2E Auth — Login Validation · rejects empty email · rejects invalid email format · rejects email without domain … |
 | `tests/utils/image-utils.test.ts` | 40 | image-utils · getCdnUrl · retorna placeholder para URL vazia · troca variante em URLs do Cloudflare … |
 | `tests/e2e/phase3-detail-experience.test.ts` | 39 | Phase 3.1 — ProductSizeSelector · builds size options from variations · aggregates stock across same size_code · excludes null/undefined size_codes … |
+| `tests/scripts/audit-scripts.test.ts` | 39 | inventário de evidências de auditoria · todo item  · reprova arquivo inexistente e trecho ausente, e não confere item a implementar · leitura da RPC check_tables_rls … |
 | `tests/e2e/phase2-filters-catalog.test.ts` | 38 | Phase 2.1 — Gender Filter Integration · no filter returns all products · filter masculino · filter feminino … |
 | `tests/e2e/navigation-layout.test.tsx` | 37 | E2E Navigation — Route Registry · has public routes · has protected routes · has admin routes … |
 | `tests/e2e/phase1-foundation-types.test.ts` | 37 | Phase 1.1 — ProductColor Type Contract · accepts valid color with all fields · accepts color without optional fields · handles zero stock … |
@@ -5827,7 +5830,6 @@ _nenhum item encontrado_
 | `tests/hooks/useKitAutoSave.test.tsx` | 36 | useKitAutoSave · nao rebaixa para rascunho o kit que o montador considera valido · grava a identidade escolhida no primeiro autosave de um kit novo · não confirma salvamento quando o Supabase retorna erro e permite nova tentativa … |
 | `tests/e2e/phase5-propagation.test.ts` | 35 | Phase 5.1 — Quote Items with size_code · quote item with color and size · quote item without size (non-apparel) · quote item subtotal calculation … |
 | `tests/lib/date-utils.test.ts` | 35 | date-utils · formatDate · formats ISO string with default pattern · formats Date object … |
-| `tests/scripts/audit-scripts.test.ts` | 34 | inventário de evidências de auditoria · todo item  · reprova arquivo inexistente e trecho ausente, e não confere item a implementar · leitura da RPC check_tables_rls … |
 | `tests/ai-usage.test.ts` | 31 | AI Usage - Cost Estimation · calculates Gemini 2.5 Flash cost correctly · calculates Gemini 3 Flash Preview cost correctly · calculates GPT-5 cost correctly … |
 | `tests/e2e/performance.test.ts` | 31 | E2E Performance — Lazy Loading · MainLayout lazy loads 12+ components · E2E Performance — Query Limits · app page size < supabase limit … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
@@ -6092,7 +6094,7 @@ _nenhum item encontrado_
 | `tests/hooks/bi/useClientSeasonality.test.tsx` | 8 | useClientSeasonality · não classifica setor sem atividade e sem três compradores como amostra real · não transforma a média de duas empresas em sazonalidade do setor · cadastro no ramo não é histórico: três cadastros com um comprador não viram setor … |
 | `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
-| … +539 linhas — lista completa em `context.json` | | |
+| … +540 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6580,4 +6582,4 @@ _nenhum item encontrado_
 | A falha do CRM nao pode virar "setor sem tendencia": sem propagar, o | `src/hooks/bi/useIndustryTrends.ts` |
 | (3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx) | `src/hooks/catalog/useCatalogDisplay.ts` |
 | Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
-| … +422 linhas — lista completa em `context.json` | |
+| … +423 linhas — lista completa em `context.json` | |

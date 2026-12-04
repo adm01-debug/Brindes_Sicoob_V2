@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (776)",
+   "tests/ (777)",
    "e2e/ (151)",
    "outro (60)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)",
-   "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)",
-   "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)",
-   "fix(telas): a tela para de afirmar o que não aconteceu (#604)",
-   "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)"
+   "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)",
+   "chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)",
+   "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)",
+   "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)",
+   "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

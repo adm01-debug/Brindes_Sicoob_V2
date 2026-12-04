@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
+  "commit": "2df6740c7dca6d5f2e0ca84acbbe68ee7a5b7860",
   "branch": "main",
-  "data_commit": "2026-12-04T00:05:05-03:00",
+  "data_commit": "2026-12-04T04:39:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2df6740",
+    "data": "2026-12-04",
+    "assunto": "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)"
+   },
+   {
+    "sha": "e27e8b3",
+    "data": "2026-12-04",
+    "assunto": "chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)"
+   },
+   {
+    "sha": "88b8cfc",
+    "data": "2026-12-04",
+    "assunto": "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)"
+   },
+   {
+    "sha": "a7b2b11",
+    "data": "2026-12-04",
+    "assunto": "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)"
+   },
    {
     "sha": "5f06ccb",
     "data": "2026-12-04",
@@ -111,37 +131,17 @@
     "sha": "f533198",
     "data": "2026-12-02",
     "assunto": "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)"
-   },
-   {
-    "sha": "6d277d2",
-    "data": "2026-12-02",
-    "assunto": "feat(ci): catraca de cobertura de publicação das edge functions (38 funções do front não sobem) (#587)"
-   },
-   {
-    "sha": "5f01c09",
-    "data": "2026-12-02",
-    "assunto": "feat(release): identidade do build no artefato e manifesto de ambientes (#583)"
-   },
-   {
-    "sha": "72d3c36",
-    "data": "2026-12-02",
-    "assunto": "docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)"
-   },
-   {
-    "sha": "7826ef8",
-    "data": "2026-12-02",
-    "assunto": "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)"
    }
   ],
-  "arquivos_mudados_7d": 581,
+  "arquivos_mudados_7d": 547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 343
+    "mudancas": 342
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "pasta": "src/components/products",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 63
+    "mudancas": 66
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 19
+    "mudancas": 22
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -258,6 +258,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
    },
@@ -274,10 +278,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
+    "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 7
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5469,
-  "arquivos_codigo": 3314,
-  "linhas_codigo": 525691,
+  "arquivos_total": 5470,
+  "arquivos_codigo": 3315,
+  "linhas_codigo": 526000,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1040,
+  "testes": 1041,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -628,7 +628,7 @@
   },
   "scripts/enterprise-dossier-builder.mjs": {
    "arquivos": 1,
-   "linhas": 375
+   "linhas": 386
   },
   "scripts/eslint-baseline-generate.mjs": {
    "arquivos": 1,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167529
+   "linhas": 167669
   },
   "src/constants": {
    "arquivos": 3,
@@ -804,7 +804,7 @@
   },
   "src/hooks": {
    "arquivos": 318,
-   "linhas": 49410
+   "linhas": 49412
   },
   "src/integrations": {
    "arquivos": 3,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 170,
-   "linhas": 23281
+   "linhas": 23300
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -891,8 +891,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 190,
-   "linhas": 32276
+   "arquivos": 191,
+   "linhas": 32392
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -980,7 +980,7 @@
   },
   "tests/scripts": {
    "arquivos": 38,
-   "linhas": 3715
+   "linhas": 3736
   },
   "tests/search": {
    "arquivos": 1,
@@ -1094,7 +1094,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1126
+   "linhas": 1128
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1167,7 +1167,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 494,
+  "console_log": 495,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 17,
