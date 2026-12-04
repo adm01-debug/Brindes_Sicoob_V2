@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "242c875338d38ca3f3799024714ade5e4af5aff0",
+  "commit": "e1ff5c60d4dfcd1b52a5df6c964e453f757564c1",
   "branch": "main",
-  "data_commit": "2026-12-04T10:01:14-03:00",
+  "data_commit": "2026-12-04T14:56:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1ff5c6",
+    "data": "2026-12-04",
+    "assunto": "feat(verba): fecha e reabre competencia pela tela de verbas (#636)"
+   },
+   {
+    "sha": "4336dc1",
+    "data": "2026-12-04",
+    "assunto": "docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)"
+   },
    {
     "sha": "242c875",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "4af6b4b",
     "data": "2026-12-02",
     "assunto": "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)"
-   },
-   {
-    "sha": "4f386a8",
-    "data": "2026-12-02",
-    "assunto": "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)"
-   },
-   {
-    "sha": "ecc70ad",
-    "data": "2026-12-02",
-    "assunto": "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)"
    }
   ],
-  "arquivos_mudados_7d": 542,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 121
+    "mudancas": 122
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -211,10 +211,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -226,15 +222,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 10
    },
    {
@@ -246,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
@@ -280,6 +276,10 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/App.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5472,
   "arquivos_codigo": 3317,
-  "linhas_codigo": 526359,
+  "linhas_codigo": 526457,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -808,7 +808,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13853
+   "linhas": 13874
   },
   "src/lib": {
    "arquivos": 170,
@@ -820,7 +820,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52752
+   "linhas": 52829
   },
   "src/routes": {
    "arquivos": 9,
@@ -1066,7 +1066,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13742
+   "linhas": 13763
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

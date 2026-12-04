@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "242c875338d38ca3f3799024714ade5e4af5aff0",
+  "sha": "e1ff5c60d4dfcd1b52a5df6c964e453f757564c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 14:06 UTC",
+  "generated_at": "2026-12-04 15:04 UTC",
   "files_total": 5476,
   "code_files": 4019,
-  "code_lines": 594738
+  "code_lines": 594836
  },
  "version": "1.3.2",
- "facts_hash": "afa12b219badbe4a",
+ "facts_hash": "f40b36ee64a80a87",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -67882,7 +67882,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 13853,
+   "lines": 13874,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -68074,7 +68074,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52752,
+   "lines": 52829,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74416,6 +74416,9 @@
    "nome": [
     "scripts/db/check-runtime-refs.mjs",
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "pa_budget_close_competence": [
+    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx"
    ],
    "pa_budget_reconcile": [
     "src/components/sicoob/BudgetEntriesDialog.tsx"
@@ -225873,7 +225876,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13742,
+   "lines": 13763,
    "exports": [
     "type Json",
     "type Database",
@@ -234294,7 +234297,7 @@
   },
   "src/pages/admin/sicoob/tabs/BudgetsTab.tsx": {
    "path": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
-   "lines": 390,
+   "lines": 467,
    "exports": [
     "function calcularTotais",
     "const BudgetsTab"
@@ -234310,6 +234313,7 @@
     }
    ],
    "rpc": [
+    "pa_budget_close_competence",
     "salvar_verba_pa"
    ],
    "errors": [
@@ -270586,10 +270590,29 @@
   }
  },
  "git": {
-  "sha": "242c875338d38ca3f3799024714ade5e4af5aff0",
+  "sha": "e1ff5c60d4dfcd1b52a5df6c964e453f757564c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e1ff5c6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(verba): fecha e reabre competencia pela tela de verbas (#636)",
+    "files": [
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx"
+    ]
+   },
+   {
+    "sha": "4336dc1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "242c875",
     "date": "2026-12-04",
@@ -270921,48 +270944,19 @@
      "supabase/functions/send-notification/index.ts",
      "tests/edge-functions/notification-loop-guard.test.ts"
     ]
-   },
-   {
-    "sha": "33355a9",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)",
-    "files": [
-     "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
-     "supabase/functions/_shared/comparison-price-watcher-contract.ts",
-     "supabase/functions/comparison-price-watcher/index.ts"
-    ]
-   },
-   {
-    "sha": "615d97d",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)",
-    "files": [
-     ".edge-allowlist-baseline.json",
-     "docs/agentes/servicos.md",
-     "scripts/enterprise-dossier-builder.mjs",
-     "src/components/auth/QuickTestLogin.tsx",
-     "src/services/encryption.ts",
-     "src/vite-env.d.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    9
    ],
    [
-    "scripts/enterprise-dossier-builder.mjs",
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    2
-   ],
-   [
-    ".edge-allowlist-baseline.json",
     2
    ],
    [
@@ -270984,6 +270978,10 @@
    [
     "supabase/functions/mcp-keys-update/index.ts",
     2
+   ],
+   [
+    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+    1
    ],
    [
     "src/components/compare/CompareTableView.tsx",

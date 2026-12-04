@@ -41924,6 +41924,11 @@
    "usada_em": 1
   },
   {
+   "nome": "pa_budget_close_competence",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "pa_budget_reconcile",
    "definida": true,
    "usada_em": 1

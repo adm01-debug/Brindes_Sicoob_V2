@@ -2642,6 +2642,7 @@
     "create_sicoob_approval_delegation",
     "get_sicoob_access_state",
     "list_sicoob_approval_delegate_candidates",
+    "pa_budget_close_competence",
     "revoke_sicoob_approval_delegation",
     "salvar_verba_pa",
     "sicoob_pa_notification_settings_set",
@@ -6532,6 +6533,7 @@
    "rpcs": [
     "cooperativa_verba_distribuida",
     "get_sicoob_access_state",
+    "pa_budget_close_competence",
     "salvar_verba_pa"
    ],
    "edges": [
