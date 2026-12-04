@@ -8752,7 +8752,8 @@
   ],
   "src/hooks/useKitShare.ts": [
    "src/contexts/AuthContext.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/kit-builder/status.ts"
   ],
   "src/hooks/useKitStockForecast.ts": [
    "src/lib/external-db/index.ts",

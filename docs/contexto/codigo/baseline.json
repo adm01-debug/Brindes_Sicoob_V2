@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "623fad299e78857209dfd0141e4d53013c923062",
+  "commit": "e613a11a0c9663770c9f83cbefd0e3a396ec0d7d",
   "branch": "main",
-  "data_commit": "2026-12-04T21:33:47Z",
+  "data_commit": "2026-12-04T22:12:05Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e613a11",
+    "data": "2026-12-04",
+    "assunto": "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)"
+   },
    {
     "sha": "623fad2",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "56de129",
     "data": "2026-12-03",
     "assunto": "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)"
-   },
-   {
-    "sha": "2af64bd",
-    "data": "2026-12-03",
-    "assunto": "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)"
    }
   ],
-  "arquivos_mudados_7d": 595,
+  "arquivos_mudados_7d": 597,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -274,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
    },
@@ -288,6 +284,10 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/servicos.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5458,
-  "arquivos_codigo": 3303,
-  "linhas_codigo": 522665,
+  "arquivos_total": 5459,
+  "arquivos_codigo": 3304,
+  "linhas_codigo": 522765,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1027,
+  "testes": 1028,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -804,7 +804,7 @@
   },
   "src/hooks": {
    "arquivos": 318,
-   "linhas": 49455
+   "linhas": 49468
   },
   "src/integrations": {
    "arquivos": 3,
@@ -931,8 +931,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 174,
-   "linhas": 19847
+   "arquivos": 175,
+   "linhas": 19934
   },
   "tests/integration": {
    "arquivos": 4,

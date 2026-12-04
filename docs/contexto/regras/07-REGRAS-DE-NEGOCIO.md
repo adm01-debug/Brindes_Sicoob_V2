@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `623fad299e` · branch `main` · 2026-12-04 22:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e613a11a0c` · branch `main` · 2026-12-04 23:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5798,7 +5798,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7307 testes em 826 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7310 testes em 827 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6102,7 +6102,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +526 linhas — lista completa em `context.json` | | |
+| … +527 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6523,6 +6523,7 @@ _nenhum item encontrado_
 | Em caso de erro na validação, permitir acesso (fail-open) | `src/hooks/useIPValidation.ts` |
 | lados usarem exatamente a mesma regra de string. | `src/hooks/useKitAutoSave.ts` |
 | Sair da tela não pode descartar a gravação agendada. | `src/hooks/useKitAutoSave.ts` |
+| Falha aqui nao pode derrubar o link ja gerado. | `src/hooks/useKitShare.ts` |
 | * Exportada para que a regra de disponibilidade seja testada sem rede. */ | `src/hooks/useKitStockForecast.ts` |
 | * Hook para validação de estoque dos itens do Kit Builder | `src/hooks/useKitStockValidation.ts` |
 | Edge devolve já é title \|\| nome_fantasia \|\| razao_social, a mesma regra | `src/hooks/useMagicUpState.ts` |
@@ -6589,5 +6590,4 @@ _nenhum item encontrado_
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| (industryError/CRM) nao pode esconder um numero que foi medido. O aviso e o | `src/hooks/bi/useClientsComparison.ts` |
-| … +432 linhas — lista completa em `context.json` | |
+| … +433 linhas — lista completa em `context.json` | |

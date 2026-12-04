@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1027,
+ "total": 1028,
  "por_tipo": {
   "contrato": 14,
   "e2e": 162,
   "pytest": 2,
   "qa": 50,
-  "unit": 799
+  "unit": 800
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 761
+   "arquivos": 762
   },
   {
    "padrao": "e2e/",
@@ -5363,6 +5363,15 @@
    "casos": 13
   },
   {
+   "arquivo": "tests/hooks/useKitShare.test.tsx",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/hooks/useKitShare.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/hooks/useKitStockForecast.test.ts",
    "tipo": "unit",
    "linhas": 69,
@@ -9346,6 +9355,7 @@
   "src/hooks/useIntelligenceExport.ts": 1,
   "src/hooks/useKitAutoSave.ts": 2,
   "src/hooks/useKitBuilder.ts": 1,
+  "src/hooks/useKitShare.ts": 1,
   "src/hooks/useKitStockForecast.ts": 1,
   "src/hooks/useKitStockValidation.ts": 2,
   "src/hooks/useKitUndoRedo.ts": 1,
@@ -9916,7 +9926,6 @@
    "src/hooks/useKitBuilderTransformers.ts",
    "src/hooks/useKitCollaboration.ts",
    "src/hooks/useKitIdentitySuggestion.ts",
-   "src/hooks/useKitShare.ts",
    "src/hooks/useKitTemplates.ts",
    "src/hooks/useKitVariants.ts",
    "src/hooks/useLogoColorAnalysis.ts",

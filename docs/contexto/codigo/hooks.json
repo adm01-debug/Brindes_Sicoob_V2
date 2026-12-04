@@ -6235,9 +6235,10 @@
     "useKitShareSummary",
     "useKitShareTokens"
    ],
-   "linhas": 160,
+   "linhas": 173,
    "dominio": "hooks",
    "tabelas": [
+    "custom_kits",
     "kit_share_tokens"
    ],
    "rpcs": [],
@@ -6256,7 +6257,7 @@
     "src/components/kit-builder/KitShareLinkDialog.tsx",
     "src/pages/KitLibraryPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useKitStockForecast.ts",
