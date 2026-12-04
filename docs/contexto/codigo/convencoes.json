@@ -16,13 +16,13 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (171)",
+   "src/lib (172)",
    "src/utils (34)",
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (762)",
-   "e2e/ (153)",
+   "tests/ (763)",
+   "e2e/ (154)",
    "outro (60)"
   ],
   "edge_functions": "supabase/functions",
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (50%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)",
+   "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)",
    "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)",
    "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)",
-   "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)",
-   "fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)",
-   "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)"
+   "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

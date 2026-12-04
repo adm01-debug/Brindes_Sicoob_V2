@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e613a11a0c` · branch `main` · 2026-12-04 23:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `adad2c886f` · branch `main` · 2026-12-04 23:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1336,7 +1336,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `disconnected` | compara | `src/hooks/useVoiceAgent.ts` |
 | `status` | `done` | compara | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
-| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>… +18 |
+| `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>`src/lib/auth/invoke-full-scope.ts`<br>… +17 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
@@ -3861,6 +3861,10 @@ _nenhum item encontrado_
   ```
   const { quantity, colors } = params; const firstTier = table.faixas[0]; if (!firstTier) { throw new Error(`Tabela de preço "${table.codigoTabelaOpcao}" não possui faixas de quantidade configuradas`); } // Encontrar faixa adequada let tierUsed = firstTier; for (const faixa of table.faixas) { if (quantity >= faixa.quantidadeMinima) { tierUsed = faixa; } else { break; } } const unitPrice = priceAdjustedForColors(tierUsed.precoUnitario, table, colors); const subtotal = unitPrice * quantity; const gr …
   ```
+- **gerar()** — `src/lib/quotes/expert-quote-draft-key.ts`
+  ```
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  ```
 - **gerar()** — `src/lib/quotes/quote-create-key.ts`
   ```
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -5282,6 +5286,7 @@ _nenhum item encontrado_
 | 1 | `src/components/compare/HistoricalPriceOverlay.tsx` |
 | 60 | `src/components/compare/PriceSparkline.tsx` |
 | 5 | `src/components/dashboard/RecentKitsWidget.tsx` |
+| 1 | `src/components/expert/chat/useExpertChat.ts` |
 | 200 | `src/components/kit-builder/KitHealthCard.tsx` |
 | 100 | `src/components/kit-builder/KitSmartSuggestions.tsx` |
 | 1 | `src/components/layout/sidebar/SidebarFooterHealth.tsx` |
@@ -5798,7 +5803,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7310 testes em 827 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7322 testes em 829 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6102,7 +6107,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +527 linhas — lista completa em `context.json` | | |
+| … +529 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

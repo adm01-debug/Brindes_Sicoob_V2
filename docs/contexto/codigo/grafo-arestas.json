@@ -3549,7 +3549,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/assistant-message-window.ts",
    "src/lib/assistant-stream.ts",
-   "src/lib/external-db/index.ts"
+   "src/lib/external-db/index.ts",
+   "src/lib/quotes/expert-quote-draft-key.ts",
+   "src/services/QuoteService.ts"
   ],
   "src/components/expert/chat/useExpertChatTts.ts": [
    "src/hooks/voice/playTtsAudio.ts",

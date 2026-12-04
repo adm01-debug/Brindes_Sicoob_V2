@@ -1056,11 +1056,11 @@
    "hooks_exportados": [
     "useExpertChat"
    ],
-   "linhas": 554,
+   "linhas": 584,
    "dominio": "components/expert",
    "tabelas": [
-    "profiles",
-    "quotes"
+    "organization_members",
+    "profiles"
    ],
    "rpcs": [],
    "edges": [],

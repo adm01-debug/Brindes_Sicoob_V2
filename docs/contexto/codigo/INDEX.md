@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e613a11a0c9663770c9f83cbefd0e3a396ec0d7d` (2026-12-04T22:12:05Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `adad2c886ffd9bc013777e9e42fd16107a1f66f0` (2026-12-04T23:23:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3067), Markdown (982), SQL (723), JSON (297), JavaScript (165), Python (75), YAML (25), CSS (7)
+- linguagens: TypeScript (3070), Markdown (982), SQL (723), JSON (297), JavaScript (165), Python (75), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5459 |
-| arquivos_codigo | 3304 |
-| linhas_codigo | 522765 |
+| arquivos_total | 5462 |
+| arquivos_codigo | 3307 |
+| linhas_codigo | 523037 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 297 |
 | migrations | 658 |
 | cron_jobs | 35 |
-| testes | 1028 |
+| testes | 1030 |
 | workflows | 18 |
 | scripts | 124 |
 | docs_md | 982 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (130)
 - componentes: src/components (994), src/pages (162), src/contexts (10)
 - hooks: src/hooks (290), src/components (64), src/pages (22)
-- servicos_logica: src/lib (171), src/utils (34), src/services (25)
-- testes: tests/ (762), e2e/ (153), outro (60)
+- servicos_logica: src/lib (172), src/utils (34), src/services (25)
+- testes: tests/ (763), e2e/ (154), outro (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
 - docs: docs (66), (raiz) (11), .github (2)
-- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (49%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
+- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (50%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -80,7 +80,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/dashboard | 0 | 0 | 10 | 20 | 6 | 13 |
 | components/dev | 0 | 0 | 7 | 6 | 3 | 2 |
 | components/effects | 0 | 0 | 5 | 2 | 0 | 0 |
-| components/expert | 0 | 0 | 13 | 11 | 5 | 5 |
+| components/expert | 0 | 0 | 13 | 12 | 6 | 8 |
 | components/favorites | 0 | 0 | 14 | 16 | 4 | 5 |
 | components/filters | 0 | 0 | 23 | 81 | 4 | 7 |
 | components/intelligence | 0 | 0 | 26 | 55 | 6 | 11 |
@@ -490,13 +490,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38315 nós · 64177 arestas · 2850 comunidades · grafo do commit `e613a11a`
-- comunidades maiores: ref_lib (469), ref_components (460), ref_integrations (452), ref_hooks (295), lucide-react (285), react (272), react-router-dom (223), framer-motion (208), ref_node_fs (189), expert-chat/index.ts (182), date-fns (182), getCorsHeaders (178)
+- 38326 nós · 64198 arestas · 2855 comunidades · grafo do commit `adad2c88`
+- comunidades maiores: ref_lib (576), ref_components (540), ref_integrations (438), lucide-react (289), framer-motion (212), getCorsHeaders (199), sonner (197), react-router-dom (190), date-fns (186), expert-chat/index.ts (185), ref_node_fs (183), ref_pages (167)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/db/apply-sicoob-migrations.mjs (31)
+- scripts/db/apply-sicoob-migrations.mjs (30)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (29)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - package.json (12)
@@ -719,6 +719,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `adad2c8` fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)
+- 2026-12-04 `8952cff` test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)
 - 2026-12-04 `e613a11` fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)
 - 2026-12-04 `623fad2` docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)
 - 2026-12-04 `94be595` test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)
@@ -732,8 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e1ff5c6` feat(verba): fecha e reabre competencia pela tela de verbas (#636)
 - 2026-12-04 `4336dc1` docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)
 - 2026-12-04 `242c875` docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)
-- 2026-12-04 `1ab34ec` fix(comparador): prazo de entrega vem do catalogo, nao do status de estoque (PLB-04) (#633)
-- 2026-12-04 `f4a8914` test(rls): matriz de pedido de PA e sessao revogada (PLA-T024) (#631)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

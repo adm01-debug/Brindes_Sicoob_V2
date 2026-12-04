@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e613a11a0c9663770c9f83cbefd0e3a396ec0d7d",
+  "commit": "adad2c886ffd9bc013777e9e42fd16107a1f66f0",
   "branch": "main",
-  "data_commit": "2026-12-04T22:12:05Z",
+  "data_commit": "2026-12-04T23:23:46Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "adad2c8",
+    "data": "2026-12-04",
+    "assunto": "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)"
+   },
+   {
+    "sha": "8952cff",
+    "data": "2026-12-04",
+    "assunto": "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)"
+   },
    {
     "sha": "e613a11",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "a7b2b11",
     "data": "2026-12-04",
     "assunto": "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)"
-   },
-   {
-    "sha": "5f06ccb",
-    "data": "2026-12-04",
-    "assunto": "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)"
-   },
-   {
-    "sha": "56de129",
-    "data": "2026-12-03",
-    "assunto": "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)"
    }
   ],
-  "arquivos_mudados_7d": 597,
+  "arquivos_mudados_7d": 601,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5459,
-  "arquivos_codigo": 3304,
-  "linhas_codigo": 522765,
+  "arquivos_total": 5462,
+  "arquivos_codigo": 3307,
+  "linhas_codigo": 523037,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1028,
+  "testes": 1030,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -383,8 +383,8 @@
    "linhas": 776
   },
   "e2e/flows": {
-   "arquivos": 40,
-   "linhas": 5288
+   "arquivos": 41,
+   "linhas": 5407
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167810
+   "linhas": 167840
   },
   "src/constants": {
    "arquivos": 3,
@@ -811,8 +811,8 @@
    "linhas": 13874
   },
   "src/lib": {
-   "arquivos": 171,
-   "linhas": 23362
+   "arquivos": 172,
+   "linhas": 23408
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -939,8 +939,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 90,
-   "linhas": 10341
+   "arquivos": 91,
+   "linhas": 10418
   },
   "tests/load": {
    "arquivos": 1,
@@ -1166,7 +1166,7 @@
   }
  ],
  "qualidade": {
-  "any": 515,
+  "any": 516,
   "console_log": 497,
   "ts_ignore": 6,
   "eslint_disable": 4,

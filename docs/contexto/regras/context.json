@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e613a11a0c9663770c9f83cbefd0e3a396ec0d7d",
+  "sha": "adad2c886ffd9bc013777e9e42fd16107a1f66f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 23:06 UTC",
-  "files_total": 5463,
-  "code_files": 4006,
-  "code_lines": 591144
+  "generated_at": "2026-12-04 23:25 UTC",
+  "files_total": 5466,
+  "code_files": 4009,
+  "code_lines": 591416
  },
  "version": "1.3.2",
- "facts_hash": "fd3399ae25c7e3a4",
+ "facts_hash": "8d2b8aea948c78a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1550,
+   ".ts": 1553,
    ".tsx": 1512,
    ".sql": 723,
    ".mjs": 153,
@@ -66905,8 +66905,8 @@
   },
   {
    "module": "e2e",
-   "files": 153,
-   "lines": 12094,
+   "files": 154,
+   "lines": 12213,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -67012,6 +67012,7 @@
     "e2e/flows/24-rbac-navigation.spec.ts",
     "e2e/flows/25-global-search.spec.ts",
     "e2e/flows/26-complete-flow.spec.ts",
+    "e2e/flows/27-aprovacao-orcamento.spec.ts",
     "e2e/flows/cart-lifecycle.spec.ts",
     "e2e/flows/pwa-performance.spec.ts",
     "e2e/flows/p0/01-auth-recovery.spec.ts",
@@ -67029,8 +67030,7 @@
     "e2e/helpers/evidence.ts",
     "e2e/helpers/favorites.ts",
     "e2e/helpers/forms.ts",
-    "e2e/helpers/nav.ts",
-    "e2e/helpers/user-credentials.ts"
+    "e2e/helpers/nav.ts"
    ]
   },
   {
@@ -67290,7 +67290,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167810,
+   "lines": 167840,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67321,6 +67321,7 @@
     "mockup_prompt_history",
     "notifications",
     "orders",
+    "organization_members",
     "outbound_webhooks",
     "pa_budget_entries",
     "permissions",
@@ -67908,8 +67909,8 @@
   },
   {
    "module": "src/lib",
-   "files": 171,
-   "lines": 23362,
+   "files": 172,
+   "lines": 23408,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -69073,8 +69074,8 @@
   },
   {
    "module": "tests",
-   "files": 786,
-   "lines": 101132,
+   "files": 787,
+   "lines": 101209,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70468,6 +70469,7 @@
    },
    "organization_members": {
     "select": [
+     "src/components/expert/chat/useExpertChat.ts",
      "src/contexts/OrganizationContext.tsx",
      "supabase/functions/kit-public-view/index.ts"
     ]
@@ -71008,7 +71010,6 @@
      "scripts/test-rls.mjs",
      "src/components/dashboard/MyClientsWidget.tsx",
      "src/components/dashboard/MyRecentQuotesWidget.tsx",
-     "src/components/expert/chat/useExpertChat.ts",
      "src/components/intelligence/ConversionFunnel.tsx",
      "src/components/layout/SidebarReorganized.tsx",
      "src/components/quote/MarginInsightBadge.tsx",
@@ -71054,7 +71055,6 @@
     "insert": [
      "scripts/test-rls-compliance.mjs",
      "scripts/test-rls.mjs",
-     "src/components/expert/chat/useExpertChat.ts",
      "supabase/functions/rls-audit/index.ts",
      "tests/integration/discountApprovalFlow.test.ts"
     ],
@@ -102054,12 +102054,6 @@
    },
    {
     "file": "src/components/expert/chat/useExpertChat.ts",
-    "field": "status",
-    "value": "draft",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/expert/chat/useExpertChat.ts",
     "field": "role",
     "value": "user",
     "kind": "escreve"
@@ -114331,6 +114325,12 @@
     "body": "const { quantity, colors } = params; const firstTier = table.faixas[0]; if (!firstTier) { throw new Error(`Tabela de preço \"${table.codigoTabelaOpcao}\" não possui faixas de quantidade configuradas`); } // Encontrar faixa adequada let tierUsed = firstTier; for (const faixa of table.faixas) { if (quantity >= faixa.quantidadeMinima) { tierUsed = faixa; } else { break; } } const unitPrice = priceAdjustedForColors(tierUsed.precoUnitario, table, colors); const subtotal = unitPrice * quantity; const gr …"
    },
    {
+    "file": "src/lib/quotes/expert-quote-draft-key.ts",
+    "name": "gerar",
+    "params": "",
+    "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
+   },
+   {
     "file": "src/lib/quotes/quote-create-key.ts",
     "name": "gerar",
     "params": "",
@@ -118391,6 +118391,30 @@
    {
     "file": "e2e/flows/26-complete-flow.spec.ts",
     "name": "usuário autenticado valida o catálogo e abre os controles reais do orçamento"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "Aprovação de orçamento por link"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "token válido renderiza orçamento, valor e as duas ações"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "consulta o servidor com action=get_data e o token da URL"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "orçamento já respondido não oferece aprovar nem recusar"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "abrir a assinatura mostra nome, documento e o quadro; confirmar exige os três"
+   },
+   {
+    "file": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    "name": "token inexistente mostra link inválido e não oferece ações"
    },
    {
     "file": "e2e/flows/cart-lifecycle.spec.ts",
@@ -139879,6 +139903,30 @@
    {
     "file": "tests/lib/personalization/adapters/raw-row.adapter.test.ts",
     "name": "omite id quando partial não tinha id"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "chave de idempotência do rascunho do assistente"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "devolve a mesma chave ao salvar a mesma mensagem novamente"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "sobrevive à remontagem do painel (estado recriado, sessão igual)"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "separa mensagens diferentes"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "gera chave nova depois que o servidor confirmou a criação"
+   },
+   {
+    "file": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    "name": "continua funcionando sem sessionStorage disponível"
    },
    {
     "file": "tests/lib/quotes/quote-create-key.test.ts",
@@ -165709,6 +165757,10 @@
     "limit": "5"
    },
    {
+    "file": "src/components/expert/chat/useExpertChat.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/components/kit-builder/KitHealthCard.tsx",
     "limit": "200"
    },
@@ -168357,7 +168409,6 @@
       "compara:src/lib/quote-status-config.ts",
       "compara:src/pages/quote-view/useQuoteViewData.ts",
       "compara:src/types/sicoob/orders.ts",
-      "escreve:src/components/expert/chat/useExpertChat.ts",
       "escreve:src/components/magic-up/MagicUpCampaignPanel.tsx",
       "escreve:src/components/quotes/QuoteBuilderSummaryColumn.tsx",
       "escreve:src/components/ui/StatusBadge.tsx",
@@ -186743,6 +186794,19 @@
     "usuário autenticado valida o catálogo e abre os controles reais do orçamento"
    ]
   },
+  "e2e/flows/27-aprovacao-orcamento.spec.ts": {
+   "path": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+   "lines": 119,
+   "is_test": true,
+   "tests": [
+    "Aprovação de orçamento por link",
+    "token válido renderiza orçamento, valor e as duas ações",
+    "consulta o servidor com action=get_data e o token da URL",
+    "orçamento já respondido não oferece aprovar nem recusar",
+    "abrir a assinatura mostra nome, documento e o quadro; confirmar exige os três",
+    "token inexistente mostra link inválido e não oferece ações"
+   ]
+  },
   "e2e/flows/cart-lifecycle.spec.ts": {
    "path": "e2e/flows/cart-lifecycle.spec.ts",
    "lines": 137,
@@ -201735,19 +201799,19 @@
   },
   "src/components/expert/chat/useExpertChat.ts": {
    "path": "src/components/expert/chat/useExpertChat.ts",
-   "lines": 554,
+   "lines": 584,
    "exports": [
     "interface Message",
     "function useExpertChat"
    ],
    "tables": [
     {
-     "table": "profiles",
+     "table": "organization_members",
      "op": "select"
     },
     {
-     "table": "quotes",
-     "op": "insert,select"
+     "table": "profiles",
+     "op": "select"
     },
     {
      "table": "profiles",
@@ -201759,14 +201823,14 @@
     }
    ],
    "table_cols": {
+    "organization_members": [
+     "organization_id",
+     "user_id"
+    ],
     "profiles": [
      "full_name",
      "preferences",
      "user_id"
-    ],
-    "quotes": [
-     "id",
-     "quote_number"
     ]
    },
    "navigates": [
@@ -201800,11 +201864,6 @@
     {
      "field": "role",
      "value": "assistant",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "draft",
      "kind": "escreve"
     },
     {
@@ -201843,6 +201902,9 @@
    ],
    "temporal": [
     "setTimeout(() => setCopiedId(null), 2000);"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/components/expert/chat/useExpertChatTts.ts": {
@@ -226937,6 +226999,22 @@
      "name": "calculatePriceFromTable",
      "params": "table: TabelaPrecoTecnica, params: PriceCalculationParams",
      "body": "const { quantity, colors } = params; const firstTier = table.faixas[0]; if (!firstTier) { throw new Error(`Tabela de preço \"${table.codigoTabelaOpcao}\" não possui faixas de quantidade configuradas`); } // Encontrar faixa adequada let tierUsed = firstTier; for (const faixa of table.faixas) { if (quantity >= faixa.quantidadeMinima) { tierUsed = faixa; } else { break; } } const unitPrice = priceAdjustedForColors(tierUsed.precoUnitario, table, colors); const subtotal = unitPrice * quantity; const gr …"
+    }
+   ]
+  },
+  "src/lib/quotes/expert-quote-draft-key.ts": {
+   "path": "src/lib/quotes/expert-quote-draft-key.ts",
+   "lines": 46,
+   "exports": [
+    "function lerOuCriarChaveDeRascunho",
+    "function esquecerChaveDeRascunho"
+   ],
+   "doc": "Chave de idempotência do rascunho de orçamento criado a partir de uma mensagem do assistente (Flow). A conversa é remontada a cada abertura do painel, então um `useRef` não serviria: clicar de novo em \"Salvar como orçamento\" ou reenviar depois de uma queda de rede criaria um segundo rascunho. A chav …",
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
     }
    ]
   },
@@ -262164,6 +262242,22 @@
     "omite id quando partial não tinha id"
    ]
   },
+  "tests/lib/quotes/expert-quote-draft-key.test.ts": {
+   "path": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+   "lines": 77,
+   "is_test": true,
+   "errors": [
+    "bloqueado"
+   ],
+   "tests": [
+    "chave de idempotência do rascunho do assistente",
+    "devolve a mesma chave ao salvar a mesma mensagem novamente",
+    "sobrevive à remontagem do painel (estado recriado, sessão igual)",
+    "separa mensagens diferentes",
+    "gera chave nova depois que o servidor confirmou a criação",
+    "continua funcionando sem sessionStorage disponível"
+   ]
+  },
   "tests/lib/quotes/quote-create-key.test.ts": {
    "path": "tests/lib/quotes/quote-create-key.test.ts",
    "lines": 49,
@@ -266800,10 +266894,31 @@
   }
  },
  "git": {
-  "sha": "e613a11a0c9663770c9f83cbefd0e3a396ec0d7d",
+  "sha": "adad2c886ffd9bc013777e9e42fd16107a1f66f0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "adad2c8",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)",
+    "files": [
+     "src/components/expert/chat/useExpertChat.ts",
+     "src/lib/quotes/expert-quote-draft-key.ts",
+     "tests/lib/quotes/expert-quote-draft-key.test.ts"
+    ]
+   },
+   {
+    "sha": "8952cff",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)",
+    "files": [
+     ".gitleaks.toml",
+     "e2e/flows/27-aprovacao-orcamento.spec.ts"
+    ]
+   },
    {
     "sha": "e613a11",
     "date": "2026-12-04",
@@ -267160,37 +267275,6 @@
      "PENDENCIAS.md",
      "docs/RECUPERACAO/handoff-sessao-261202.md"
     ]
-   },
-   {
-    "sha": "1bcb3ff",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)",
-    "files": [
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/App.tsx",
-     "src/components/bi/EmpiricalRecommendations.tsx",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/hooks/admin/useAuditLog.ts",
-     "src/hooks/bi/useIndustryRecommendationMutations.ts",
-     "src/hooks/bi/useIndustryRecommendations.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminRecomendacoesRamoPage.tsx",
-     "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
-     "tests/hooks/bi/industry-recommendations.test.ts"
-    ]
-   },
-   {
-    "sha": "5d85ef0",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(db): retenção para alerta técnico em workspace_notifications (#606)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -267215,12 +267299,24 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "src/components/expert/chat/useExpertChat.ts",
+    1
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    2
+    "src/lib/quotes/expert-quote-draft-key.ts",
+    1
+   ],
+   [
+    "tests/lib/quotes/expert-quote-draft-key.test.ts",
+    1
+   ],
+   [
+    ".gitleaks.toml",
+    1
+   ],
+   [
+    "e2e/flows/27-aprovacao-orcamento.spec.ts",
+    1
    ],
    [
     "src/hooks/useKitShare.ts",
@@ -267260,18 +267356,6 @@
    ],
    [
     "docs/execucao/evidencias/eventos-status-sicoob.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/favoritos-reacoes-rls.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/financeiro-arte-sicoob.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/identidade-itens-orcamento.json",
     1
    ]
   ]

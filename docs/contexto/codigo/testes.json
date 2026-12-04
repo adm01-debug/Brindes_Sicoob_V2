@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1028,
+ "total": 1030,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 162,
+  "e2e": 163,
   "pytest": 2,
   "qa": 50,
-  "unit": 800
+  "unit": 801
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 762
+   "arquivos": 763
   },
   {
    "padrao": "e2e/",
-   "arquivos": 153
+   "arquivos": 154
   },
   {
    "padrao": "outro",
@@ -350,6 +350,13 @@
    "linhas": 30,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "e2e/flows/27-aprovacao-orcamento.spec.ts",
+   "tipo": "e2e",
+   "linhas": 119,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "e2e/flows/cart-lifecycle.spec.ts",
@@ -6760,6 +6767,15 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/lib/quotes/expert-quote-draft-key.test.ts",
+   "tipo": "unit",
+   "linhas": 77,
+   "testa": [
+    "src/lib/quotes/expert-quote-draft-key.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/lib/quotes/quote-create-key.test.ts",
    "tipo": "unit",
    "linhas": 49,
@@ -9485,6 +9501,7 @@
   "src/lib/qa-seed.ts": 1,
   "src/lib/query-config.ts": 3,
   "src/lib/quote-status-config.ts": 1,
+  "src/lib/quotes/expert-quote-draft-key.ts": 1,
   "src/lib/quotes/quote-create-key.ts": 1,
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/rbac/route-matrix.ts": 3,

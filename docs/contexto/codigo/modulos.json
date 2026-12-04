@@ -2201,7 +2201,7 @@
    "modulo": "components/expert",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 1913,
+   "linhas": 1943,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2216,6 +2216,7 @@
     "useExpertConversations",
     "useOracleVoiceBridge",
     "useProductPrintAreasV2",
+    "useSalesScope",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -2228,17 +2229,26 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "sicoob-reorder",
     "system-healthcheck"
    ],
    "tabelas": [
     "expert_conversations",
     "expert_messages",
+    "organization_members",
     "profiles",
+    "quote_item_personalizations",
+    "quote_items",
     "quotes",
     "user_roles"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "append_quote_history_note",
+    "consolidate_sicoob_quotes",
+    "get_quote_save_idempotent_replay",
+    "get_sicoob_access_state",
+    "save_quote_atomic_attested",
+    "save_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2258,13 +2268,14 @@
     "assistant",
     "dialog",
     "manager",
+    "supervisor",
     "user"
    ],
    "diretos": {
     "edges": [],
     "tabelas": [
-     "profiles",
-     "quotes"
+     "organization_members",
+     "profiles"
     ],
     "rpcs": []
    },
@@ -2278,6 +2289,8 @@
     "integrations/supabase",
     "lib",
     "lib/external-db",
+    "lib/quotes",
+    "services",
     "stores",
     "utils"
    ],
@@ -5550,6 +5563,7 @@
     "useExpertConversations",
     "useOracleVoiceBridge",
     "useProductPrintAreasV2",
+    "useSalesScope",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -5559,17 +5573,26 @@
     "external-db-bridge",
     "image-proxy",
     "log-login-attempt",
+    "sicoob-reorder",
     "system-healthcheck"
    ],
    "tabelas": [
     "expert_conversations",
     "expert_messages",
+    "organization_members",
     "profiles",
+    "quote_item_personalizations",
+    "quote_items",
     "quotes",
     "user_roles"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "append_quote_history_note",
+    "consolidate_sicoob_quotes",
+    "get_quote_save_idempotent_replay",
+    "get_sicoob_access_state",
+    "save_quote_atomic_attested",
+    "save_quote_atomic_idempotent_attested"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -5589,6 +5612,7 @@
     "assistant",
     "dialog",
     "manager",
+    "supervisor",
     "user"
    ],
    "diretos": {
@@ -11512,9 +11536,9 @@
   },
   {
    "modulo": "lib/quotes",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 71,
+   "linhas": 117,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11535,6 +11559,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/expert",
     "hooks"
    ],
    "depende_de_modulos": [],
@@ -15823,6 +15848,7 @@
    },
    "importado_por_outros_modulos": [
     "components/admin",
+    "components/expert",
     "components/filters",
     "components/orders",
     "components/quotes",
