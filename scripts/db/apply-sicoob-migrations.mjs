@@ -309,6 +309,10 @@ const TARGETS = [
     sha256: "87ade78ea96ccad685acb45e3271b5924c70e2818b5d4df0f6b5ac48180edc1d",
   },
   {
+    file: "supabase/migrations/20261130130500_adm39_policies_em_subconsulta_c44.sql",
+    sha256: "6b5fcefa08753c0176d96d65ee5a8c4a9da435037a95b5c57f4ea28cf54ffa9c",
+  },
+  {
     file: "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
