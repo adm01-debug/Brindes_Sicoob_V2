@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2af64bdbff806da667aef60c08a5063eafd4f852` (2026-12-03T19:24:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56de12954a6eaea3813a5899944d83f51a063932` (2026-12-03T20:15:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -490,14 +490,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38373 nós · 64139 arestas · 2825 comunidades · grafo do commit `2af64bdb`
+- 38373 nós · 64139 arestas · 2825 comunidades · grafo do commit `56de1295`
 - comunidades maiores: ref_integrations (536), ref_lib (444), ref_components (425), ref_hooks (360), lucide-react (341), react (267), framer-motion (226), react-router-dom (207), ref_stores (180), ref_node_fs (171), getCorsHeaders (165), ai-usage.ts (159)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (35)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (18)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (19)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - PENDENCIAS.md (12)
 - scripts/automation.config.json (12)
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-03 `56de129` chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)
 - 2026-12-03 `2af64bd` feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)
 - 2026-12-03 `4b61003` fix(telas): a tela para de afirmar o que não aconteceu (#604)
 - 2026-12-03 `d7a4006` docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-02 `ecc70ad` fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)
 - 2026-12-02 `3ee821a` fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)
 - 2026-12-02 `4f25d47` fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)
-- 2026-12-02 `bb4210c` fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

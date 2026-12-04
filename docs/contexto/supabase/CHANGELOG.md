@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-04 03:44 UTC
+
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.is_supervisor_or_above(_user_id uuid)`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
+- **realtime** removido (7): `supabase_realtime_messages_publication:realtime.messages_2026_11_26`, `supabase_realtime_messages_publication:realtime.messages_2026_11_27`, `supabase_realtime_messages_publication:realtime.messages_2026_11_28`, `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
+
 ## 2026-12-02 15:51 UTC
 
 - **colunas** adicionado (11): `private._backup_workspace_notifications_20261202.action_url`, `private._backup_workspace_notifications_20261202.category`, `private._backup_workspace_notifications_20261202.created_at`, `private._backup_workspace_notifications_20261202.id`, `private._backup_workspace_notifications_20261202.is_read`, `private._backup_workspace_notifications_20261202.message`, `private._backup_workspace_notifications_20261202.metadata`, `private._backup_workspace_notifications_20261202.recencia`, `private._backup_workspace_notifications_20261202.title`, `private._backup_workspace_notifications_20261202.type`, `private._backup_workspace_notifications_20261202.user_id`

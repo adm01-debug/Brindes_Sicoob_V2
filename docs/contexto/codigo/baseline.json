@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2af64bdbff806da667aef60c08a5063eafd4f852",
+  "commit": "56de12954a6eaea3813a5899944d83f51a063932",
   "branch": "main",
-  "data_commit": "2026-12-03T19:24:56-03:00",
+  "data_commit": "2026-12-03T20:15:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "56de129",
+    "data": "2026-12-03",
+    "assunto": "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)"
+   },
    {
     "sha": "2af64bd",
     "data": "2026-12-03",
@@ -126,22 +131,17 @@
     "sha": "a6fe90b",
     "data": "2026-12-01",
     "assunto": "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)"
-   },
-   {
-    "sha": "48d12d7",
-    "data": "2026-12-02",
-    "assunto": "feat(edg41): agenda follow-up e auditoria de dono, e fecha o veredito das 13 (#576)"
    }
   ],
-  "arquivos_mudados_7d": 583,
+  "arquivos_mudados_7d": 581,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 345
+    "mudancas": 343
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",

@@ -5,7 +5,7 @@
 | publication | all tables | insert | update | delete | truncate |
 |---|---|---|---|---|---|
 | supabase_realtime | não | sim | sim | sim | sim |
-| supabase_realtime_messages_publication | não | sim | sim | sim | sim |
+| supabase_realtime_messages_publication | não | sim | não | não | não |
 
 ## Tabelas publicadas (Postgres Changes)
 
@@ -22,13 +22,7 @@
 | supabase_realtime | public.quotes | full |
 | supabase_realtime | public.search_analytics | default |
 | supabase_realtime | public.sicoob_orders | full |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_26 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_27 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_28 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_29 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_11_30 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_12_01 |  |
-| supabase_realtime_messages_publication | realtime.messages_2026_12_02 |  |
+| supabase_realtime_messages_publication | realtime.messages |  |
 
 ## Broadcast / Presence (policies em realtime.messages)
 

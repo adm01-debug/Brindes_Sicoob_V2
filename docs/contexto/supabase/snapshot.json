@@ -58929,7 +58929,7 @@
               "hits": 4
             }
           ],
-          "code_total_files": 172,
+          "code_total_files": 173,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -60122,6 +60122,10 @@
               "hits": 3
             },
             {
+              "file": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+              "hits": 5
+            },
+            {
               "file": "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
               "hits": 1
             },
@@ -60130,7 +60134,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 27,
+          "code_total_files": 28,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -91079,11 +91083,11 @@
         },
         {
           "all_tables": false,
-          "delete": true,
+          "delete": false,
           "insert": true,
           "publication": "supabase_realtime_messages_publication",
-          "truncate": true,
-          "update": true
+          "truncate": false,
+          "update": false
         }
       ],
       "tables": [
@@ -91145,37 +91149,7 @@
         {
           "publication": "supabase_realtime_messages_publication",
           "schema": "realtime",
-          "table": "messages_2026_11_26"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_27"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_28"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_29"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_11_30"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_01"
-        },
-        {
-          "publication": "supabase_realtime_messages_publication",
-          "schema": "realtime",
-          "table": "messages_2026_12_02"
+          "table": "messages"
         }
       ]
     },

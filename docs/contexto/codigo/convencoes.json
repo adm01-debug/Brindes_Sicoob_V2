@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)",
    "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)",
    "fix(telas): a tela para de afirmar o que não aconteceu (#604)",
    "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)",
-   "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)",
-   "feat(db): retenção para alerta técnico em workspace_notifications (#606)"
+   "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
