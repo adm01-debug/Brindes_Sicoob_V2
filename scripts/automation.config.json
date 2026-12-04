@@ -181,6 +181,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-check-edge-published-source",
+      "kind": "legacy",
+      "files": ["scripts/check-edge-published-source.mjs"],
+      "manual": ["node", "scripts/check-edge-published-source.mjs"],
+      "triggers": ["manual"],
+      "reason": "Compara o fonte publicado de cada edge com o do repo antes de ampliar a allowlist de publicacao, porque publicar por cima apagaria funcao editada fora do fluxo versionado. Mesmo padrao `legacy` dos vizinhos check-edge-*; referencias literais: package.json:scripts (check:edge-publicado). O dispatcher nao executa esta operacao porque ela le a Management API de producao."
+    },
+    {
       "id": "legacy-cd0cad3d411c424b",
       "kind": "legacy",
       "files": ["scripts/check-edge-functions-health.mjs"],
