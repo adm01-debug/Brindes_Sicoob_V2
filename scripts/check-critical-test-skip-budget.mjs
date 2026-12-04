@@ -35,6 +35,11 @@ export const BASELINE_BY_FILE = {
   "tests/rls/no-empty-rls-policies.test.ts": 1,
   "tests/rls/personas.test.ts": 1,
   "tests/security/edge-authz-bypass.test.ts": 1,
+  // `critical-tables-rls.test.ts` mede o estado real contra `pg_policies` (antes
+  // era espelho em memória com `expect(true).toBe(true)`) e, sem
+  // `SUPABASE_ACCESS_TOKEN`/`SUPABASE_DB_URL`, não tem como medir: `ctx.skip()`
+  // com motivo é o resultado honesto. Com credencial, os 8 executam de verdade.
+  "tests/rls/critical-tables-rls.test.ts": 8,
   // Cenários P0 de E2E (`e2e/flows/p0`). Esta raiz ficou FORA do gate até
   // 18/11/2026: eram 23 cenários críticos que podiam ser trocados ou
   // multiplicados sem ninguém ver. Os números abaixo CONGELAM a dívida que já
