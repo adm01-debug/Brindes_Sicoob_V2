@@ -7,6 +7,7 @@ import subprocess
 import time
 import uuid
 
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 
@@ -286,7 +287,7 @@ try:
         "resultado": "aprovado",
     })
     EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
-    EVIDENCE.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    EVIDENCE = gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
