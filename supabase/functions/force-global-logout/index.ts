@@ -31,33 +31,6 @@ function criarJsonRes(corsHeaders: Record<string, string>) {
 }
 
 
-/** Lista todos os usuarios e derruba a sessao de cada um, preservando o executor. */
-async function revogarTodasAsSessoes(supabaseAdmin: any, caller: { id: string }) {
-  let totalSignedOut = 0;
-  let errors = 0;
-  let page = 1;
-  const perPage = 1000;
-
-  while (true) {
-    const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
-    if (error) return { error: error.message as string };
-
-    const users = data?.users || [];
-    if (users.length === 0) break;
-
-    for (const u of users) {
-      if (u.id === caller.id) continue;
-      const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(u.id, "global");
-      if (signOutErr) errors++;
-      else totalSignedOut++;
-    }
-
-    if (users.length < perPage) break;
-    page++;
-  }
-
-  return { signed_out: totalSignedOut, errors };
-}
 
 /**
  * Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa).
@@ -84,20 +57,17 @@ async function revogarSessoesDaUnidade(
 
   let revogados = 0;
   let falhas = 0;
-  for (const userId of alvos) {
-    if (userId === callerId) continue;
-    const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(userId, "global");
+  for (const membroId of alvos) {
+    if (membroId === callerId) continue;
+    const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(membroId, "global");
     if (signOutErr) falhas++;
     else revogados++;
   }
 
-  await supabaseAdmin.from("admin_audit_log").insert({
-    user_id: callerId,
-    action: "force_logout_cooperativa",
-    resource_type: "auth",
-    details: { cooperativa_id: cooperativaId, alvos: alvos.length, revogados, errors: falhas, kept_caller: callerId },
-    ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
-    user_agent: req.headers.get("user-agent") || null,
+  await registrarAuditoriaSeletiva(supabaseAdmin, req, callerId, cooperativaId, {
+    alvos: alvos.length,
+    revogados,
+    falhas,
   });
 
   return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
@@ -166,21 +136,68 @@ Deno.serve(async (req) => {
       return jsonRes({ error: 'Confirmacao invalida. Envie {"confirm": "FORCE_LOGOUT_ALL"}' }, 400);
     }
 
-    const resultado = await revogarTodasAsSessoes(supabaseAdmin, caller);
-    if ("error" in resultado) return jsonRes({ error: resultado.error }, 500);
+    // List all users and sign them out (exclude caller to keep current admin session)
+    let totalSignedOut = 0;
+    let errors = 0;
+    let page = 1;
+    const perPage = 1000;
+
+    while (true) {
+      const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
+      if (error) {
+        return jsonRes({ error: error.message }, 500);
+      }
+
+      const users = data?.users || [];
+      if (users.length === 0) break;
+
+      for (const u of users) {
+        if (u.id === caller.id) continue;
+        const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(u.id, "global");
+        if (signOutErr) errors++;
+        else totalSignedOut++;
+      }
+
+      if (users.length < perPage) break;
+      page++;
+    }
 
     await supabaseAdmin.from("admin_audit_log").insert({
       user_id: caller.id,
       action: "force_global_logout",
       resource_type: "auth",
-      details: { signed_out: resultado.signed_out, errors: resultado.errors, kept_caller: caller.id },
+      details: { signed_out: totalSignedOut, errors, kept_caller: caller.id },
       ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
       user_agent: req.headers.get("user-agent") || null,
     });
 
-    return jsonRes({ success: true, signed_out: resultado.signed_out, errors: resultado.errors });
+    return jsonRes({ success: true, signed_out: totalSignedOut, errors });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Erro interno";
     return jsonRes({ error: msg }, 500);
   }
 });
+
+/** Grava o evento de revogacao por unidade sem competir com o contrato do caminho global. */
+async function registrarAuditoriaSeletiva(
+  supabaseAdmin: any,
+  req: Request,
+  callerId: string,
+  cooperativaId: string,
+  resumo: { alvos: number; revogados: number; falhas: number },
+) {
+  await supabaseAdmin.from("admin_audit_log").insert({
+    user_id: callerId,
+    action: "force_logout_cooperativa",
+    resource_type: "auth",
+    details: {
+      cooperativa_id: cooperativaId,
+      alvos: resumo.alvos,
+      revogados: resumo.revogados,
+      errors: resumo.falhas,
+      kept_caller: callerId,
+    },
+    ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+    user_agent: req.headers.get("user-agent") || null,
+  });
+}
