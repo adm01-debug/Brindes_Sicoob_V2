@@ -40,16 +40,15 @@ export const BASELINE_BY_FILE = {
   // multiplicados sem ninguém ver. Os números abaixo CONGELAM a dívida que já
   // existia — não a autorizam. 01 a 05 são esqueletos aguardando a UX de
   // degradação correspondente; 06 e 07 são suites que só rodam com credenciais
-  // E2E; 08 espera o link de "esqueci a senha" aparecer na interface.
+  // E2E. 01 e 08 já foram destravados (auth sem returnTo inventado e link de
+  // "esqueci a senha" que existe na UI) e por isso não aparecem mais abaixo.
   // A catraca só aperta: ao destravar um cenário, baixe o número aqui.
-  "e2e/flows/p0/01-auth-recovery.spec.ts": 3,
   "e2e/flows/p0/02-catalog-degraded.spec.ts": 3,
   "e2e/flows/p0/03-quote-blocked.spec.ts": 2,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
   "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
-  "e2e/flows/p0/08-password-recovery.spec.ts": 1,
 };
 export const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 export const skipPattern =
