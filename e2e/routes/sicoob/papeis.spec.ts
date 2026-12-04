@@ -23,14 +23,14 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const FORBIDDEN = /forbidden|acesso negado|sem permiss/i;
 
 test.describe("Portal Sicoob — papéis", () => {
-  test("sem sessão, portal e admin caem em /login", async ({ page }) => {
+  test("auth guard: sem sessão, portal e admin caem em /login", async ({ page }) => {
     await gotoAndSettle(page, "/sicoob/pedidos");
     await expectOnRoute(page, /\/login/);
     await gotoAndSettle(page, "/admin/usuarios");
     await expectOnRoute(page, /\/login/);
   });
 
-  test("agente PA entra no portal e não no admin", async ({ page }) => {
+  test("auth guard: agente PA entra no portal e não no admin", async ({ page }) => {
     await loginAs(page, "user");
 
     await gotoAndSettle(page, "/sicoob/pedidos");
@@ -47,7 +47,7 @@ test.describe("Portal Sicoob — papéis", () => {
     expect(blocked, `admin aberto para agente em ${page.url()}`).toBe(true);
   });
 
-  test("supervisor/admin entra nos pedidos e na gestão de usuários", async ({ page }) => {
+  test("auth guard: supervisor/admin entra nos pedidos e na gestão de usuários", async ({ page }) => {
     await loginAs(page, "admin");
 
     await gotoAndSettle(page, "/sicoob/pedidos");
