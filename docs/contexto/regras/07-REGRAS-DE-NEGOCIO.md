@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `766944a538` · branch `main` · 2026-12-04 10:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ab34ec1ef` · branch `main` · 2026-12-04 12:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1350,7 +1350,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `gap` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/admin/telemetry/AppHealthDashboard.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/cloud-status.ts`<br>`src/lib/diagnostics.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
 | `status` | `idle` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx` |
-| `status` | `in-stock` | compara | `src/components/compare/CompareTableView.tsx`<br>`src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductTableView.tsx`<br>`src/pages/ProductDetail.tsx`<br>… +1 |
+| `status` | `in-stock` | compara | `src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductTableView.tsx`<br>`src/pages/ProductDetail.tsx`<br>`src/pages/product-detail/ProductDetailHero.tsx` |
 | `status` | `in_progress` | escreve | `supabase/functions/bitrix-sync/index.ts` |
 | `status` | `in_stock` | compara, escreve | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/types/stock.ts` |
 | `status` | `in_transit` | compara | `src/pages/sicoob/LogisticsReportPage.tsx`<br>`src/services/sicoob/logisticsReportService.ts` |
@@ -1360,7 +1360,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `loading` | compara, escreve | `src/components/ui/StatusBadge.tsx`<br>`src/pages/PublicDossierPage.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `local_sem_ledger` | escreve | `tests/scenarios/migration-ledger.mjs` |
 | `status` | `logistic` | compara | `src/components/sicoob/orders/LogisticsCommandCenter.tsx`<br>`src/services/sicoob/logisticsReportService.ts` |
-| `status` | `low-stock` | compara | `src/components/compare/CompareTableView.tsx`<br>`src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductListItem.tsx`<br>… +3 |
+| `status` | `low-stock` | compara | `src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductListItem.tsx`<br>`src/components/products/ProductQuickView.tsx`<br>`src/components/products/ProductTableView.tsx`<br>… +1 |
 | `status` | `low_stock` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/hooks/useVariantStock.ts`<br>`src/types/stock.ts` |
 | `status` | `missing` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
 | `status` | `nome_divergente` | escreve | `tests/scenarios/migration-ledger.mjs` |
@@ -1371,7 +1371,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `offline` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `ok` | compara, escreve | `src/components/admin/connections/ConnectionsOverviewFilters.tsx`<br>`src/components/admin/connections/KeysValidationTab.tsx`<br>`src/components/admin/connections/LastSyncRunPanel.tsx`<br>`src/components/admin/telemetry/PlatformFailureCards.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>… +8 |
 | `status` | `order` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
-| `status` | `out-of-stock` | compara | `src/components/compare/ComparisonRadarChart.tsx`<br>`src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductListItem.tsx`<br>`src/components/products/ProductQuickView.tsx`<br>… +2 |
+| `status` | `out-of-stock` | compara | `src/components/compare/StockRiskBadge.tsx`<br>`src/components/compare/SupplierComparisonModal.tsx`<br>`src/components/products/ProductListItem.tsx`<br>`src/components/products/ProductQuickView.tsx`<br>`src/pages/ProductDetail.tsx`<br>… +1 |
 | `status` | `out_of_stock` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/hooks/stock/stockAlerts.ts`<br>`src/types/stock.ts` |
 | `status` | `overdue` | compara | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `status` | `paid` | compara, escreve | `src/components/sicoob/orders/OrderPaymentsTab.tsx`<br>`src/hooks/orders/extensions/useOrderPayments.ts` |
@@ -2352,6 +2352,10 @@ _nenhum item encontrado_
 - **appendShippingBadge(badges: React.ReactNode[], productFlags?: ProductBadgeFlags)** — `src/components/common/SocialProof.tsx`
   ```
   const qualifiesForFreeShipping = productFlags?.freeShipping === true || (productFlags?.minQuantity ?? 0) >= 500; if (qualifiesForFreeShipping) { badges.push(<TrustBadge key="freeShipping" type="freeShipping" tooltip="Frete grátis para pedidos acima da quantidade mínima" />); }
+  ```
+- **prazoScore(dias: number | null | undefined)** — `src/components/compare/ComparisonRadarChart.tsx`
+  ```
+  const valor = Number(dias ?? 0); if (!Number.isFinite(valor) || valor <= 0) return 0; if (valor <= 3) return 100; if (valor <= 7) return 80; if (valor <= 15) return 60; if (valor <= 30) return 40; return 20;
   ```
 - **fetchPricePoints(productId: string)** — `src/components/compare/PriceSparkline.tsx`
   ```
@@ -4704,7 +4708,7 @@ _nenhum item encontrado_
 | `SUCCESS_TEXT` | `"text-success"` | `src/components/common/SocialProof.tsx` |
 | `INFO_BACKGROUND` | `"bg-info/10"` | `src/components/common/StatusTimeline.tsx` |
 | `CACHE_TTL_MS` | `30` | `src/components/compare/AIComparisonAdvisor.tsx` |
-| `OUT_OF_STOCK` | `"out-of-stock"` | `src/components/compare/CompareTableView.tsx` |
+| `SEM_PRAZO_DIAS` | `999` | `src/components/compare/CompareTableView.tsx` |
 | `LOWER_IS_BETTER` | `"lower-is-better"` | `src/components/compare/ComparisonHighlights.tsx` |
 | `VISUALIZATION_GROUP` | `"Visualização"` | `src/components/compare/ComparisonShortcutsCheatsheet.tsx` |
 | `SUCCESS_TEXT` | `"text-success"` | `src/components/compare/SupplierComparisonModal.tsx` |
@@ -4859,6 +4863,7 @@ _nenhum item encontrado_
 | `CATEGORY_MAX_EXTERNAL_ROWS` | `100000` | `src/hooks/useCommercialIntelligence.ts` |
 | `CATALOG_PAGE_SIZE` | `500` | `src/hooks/useCommercialIntelligence.ts` |
 | `MAX_COMPARE_ITEMS` | `4` | `src/hooks/useComparison.ts` |
+| `SEM_PRAZO_DIAS` | `999` | `src/hooks/useComparisonScore.ts` |
 | `GO_TO_QUOTES_SUGGESTION` | `'ir para orçamentos'` | `src/hooks/useContextualSuggestions.ts` |
 | `GO_TO_CATALOG_SUGGESTION` | `'ir para catálogo'` | `src/hooks/useContextualSuggestions.ts` |
 | `DIRECTORY_PAGE` | `100` | `src/hooks/useCrmCompanies.ts` |
@@ -4937,8 +4942,7 @@ _nenhum item encontrado_
 | `MOCKUP_ART_BUCKET` | `'mockup-art-files'` | `src/hooks/mockup/mockupGenerationService.ts` |
 | `MAX_SIZE` | `10` | `src/hooks/orders/extensions/useOrderInvoices.ts` |
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
-| `ARTWORK_BUCKET` | `'sicoob-order-documents'` | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
-| … +232 linhas — lista completa em `context.json` | | |
+| … +233 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5427,10 +5431,12 @@ _nenhum item encontrado_
 | check_tables_rls falhou: ${tableError.message} | `scripts/scan-rls-security.mjs` |
 | timeout >${ms}ms (${label}) | `scripts/smoke-tests.mjs` |
 | A persona proprietária não conseguiu criar o orçamento: ${inserted.error?.message ??  | `scripts/test-rls-compliance.mjs` |
+| Consulta RLS de pedido inconclusiva: ${error.message} | `scripts/test-rls-compliance.mjs` |
 | Consulta RLS inconclusiva: ${error.message} | `scripts/test-rls-compliance.mjs` |
 | Falha ao criar a persona efêmera ${label}: ${error?.message ??  | `scripts/test-rls-compliance.mjs` |
 | Falha ao remover dados efêmeros de QA: ${cleanupErrors.join( | `scripts/test-rls-compliance.mjs` |
 | Falha no login da persona ${label}: ${error?.message ??  | `scripts/test-rls-compliance.mjs` |
+| Não foi possível semear o pedido de QA: ${inserted.error?.message ??  | `scripts/test-rls-compliance.mjs` |
 | ${auditResult.summary.failed} cenário(s) de RLS falharam. | `scripts/test-rls.mjs` |
 | A auditoria rls-audit não executou nenhum cenário (total 0); nada foi provado. | `scripts/test-rls.mjs` |
 | Erro ao chamar rls-audit: ${auditErr.message} | `scripts/test-rls.mjs` |
@@ -5678,9 +5684,7 @@ _nenhum item encontrado_
 | Erro ao atualizar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar localização | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao atualizar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao remover componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1042 linhas — lista completa em `context.json` | |
+| … +1044 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5790,7 +5794,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8022 testes em 841 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8024 testes em 841 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6084,6 +6088,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx` | 8 | LimitIncreaseApprovalsCard · lista o pedido pendente com PA, solicitante e motivo · mostra o estado vazio quando não há pedidos pendentes · desabilita as duas decisões quando o banco nega autoridade … |
 | `tests/hooks/useClientHealthScore.reliable-data.test.ts` | 8 | score de saúde com fonte comprovada · não trata o score sentinela desconhecido como um zero real · não fabrica score, potencial ou recomendação quando a amostra é insuficiente · não publica score global com amostra setorial insuficiente, mesmo havendo recência do cliente … |
 | `tests/hooks/useClientsComparison.availability.test.tsx` | 8 | useSingleClientComparisonRow — disponibilidade por fonte · descarta afinidade em cache após falha e usa histórico confiável como fallback · isola falhas de categoria e usa a afinidade confiável como fallback do topo · propaga CRM indisponível para métricas dependentes do ramo e permite retry … |
+| `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
 | `tests/hooks/useFavoriteQuickAdd.test.tsx` | 8 | useFavoriteQuickAdd · reflete a inclusão local antes de a gravação remota terminar · serializa duas alterações rápidas e preserva a intenção mais recente · mantém removido quando inclusão e remoção rápidas falham no banco … |
@@ -6093,7 +6098,6 @@ _nenhum item encontrado_
 | `tests/hooks/useWorkspaceNotifications-cache-invalidation.test.tsx` | 8 | useWorkspaceNotifications — cache invalidation after mutations · markAllAsRead removes the sessionStorage cache entry and triggers a silent re-fetch · clearAll removes the sessionStorage cache entry and triggers a silent re-fetch · re-fetch after markAllAsRead bypasses the 5s prefetch TTL window … |
 | `tests/hooks/useWorkspaceNotifications-prefetch.test.tsx` | 8 | useWorkspaceNotifications — prefetch TTL idempotency · does not refetch when prefetch is called within 5s of last fetch · refetches when prefetch is called after the 5s TTL window · never toggles isLoading=true during a silent prefetch … |
 | `tests/hooks/bi/useClientSeasonality.test.tsx` | 8 | useClientSeasonality · não classifica setor sem atividade e sem três compradores como amostra real · não transforma a média de duas empresas em sazonalidade do setor · cadastro no ramo não é histórico: três cadastros com um comprador não viram setor … |
-| `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
 | … +541 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -6364,6 +6368,11 @@ _nenhum item encontrado_
 | permissão. Ações puramente locais (toggle de tema, abrir help) podem | `src/components/common/spotlight/SpotlightItems.ts` |
 | Admin (visível apenas a admin/dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
 | Dev / Técnico (visível apenas a dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
+| PLB-04: prazo vem de `product.leadTimeDays` (a mesma coluna que a ficha do | `src/components/compare/CompareTableView.tsx` |
+| estoque -- prazo que ninguem prometeu. Produto sem prazo cadastrado cai no | `src/components/compare/CompareTableView.tsx` |
+| Eixos: Preço (invertido), Estoque, Variedade de cores, Qtd mínima (invertido), Prazo de entrega. | `src/components/compare/ComparisonRadarChart.tsx` |
+| PLB-04: eixo de prazo real do catalogo (leadTimeDays), em dias uteis. | `src/components/compare/ComparisonRadarChart.tsx` |
+| Sem prazo cadastrado o produto pontua zero, nao uma media inventada. | `src/components/compare/ComparisonRadarChart.tsx` |
 | * MyDiscountRequestsWidget — solicitações de desconto do usuário com busca, | `src/components/dashboard/MyDiscountRequestsWidget.tsx` |
 | * Alertas inteligentes do painel (ADM-41). Cada linha vem de uma regra real | `src/components/dashboard/SmartAlertsWidget.tsx` |
 | (Minhas Propostas, Meus Pedidos, Solicitações de Desconto). | `src/components/dashboard/widget-filters/WidgetFiltersBar.tsx` |
@@ -6487,6 +6496,8 @@ _nenhum item encontrado_
 | Armazena apenas IDs no localStorage; resolução para objetos Product é | `src/hooks/useComparison.ts` |
 | Analytics (sem lookup – apenas ID) | `src/hooks/useComparison.ts` |
 | Deve ser chamado pelo contexto/provider que tem acesso a `getProductsByIds`. | `src/hooks/useComparison.ts` |
+| PLB-04: prazo real do catalogo (`leadTimeDays`), nao o status de estoque. | `src/hooks/useComparisonScore.ts` |
+| Produto sem prazo cadastrado cai no valor alto para perder a comparacao. | `src/hooks/useComparisonScore.ts` |
 | libera apenas para dev, supervisor, admin e manager. | `src/hooks/useCrmCompanies.ts` |
 | Retorna apenas campos essenciais para performance | `src/hooks/useCrmCompanies.ts` |
 | * Fixa/desfixa kit em destaque (apenas 1 por usuário). */ | `src/hooks/useCustomKitPersistence.ts` |
@@ -6575,11 +6586,4 @@ _nenhum item encontrado_
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
 | (industryError/CRM) nao pode esconder um numero que foi medido. O aviso e o | `src/hooks/bi/useClientsComparison.ts` |
-| mudar a sugestão que o comercial vê para um setor inteiro é decisão de negócio. | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
-| * Mesma regra de match do `resolveIndustryRecommendation`, sobre a lista vinda do banco. */ | `src/hooks/bi/useIndustryRecommendations.ts` |
-| * Amostra setorial insuficiente (`companiesInRamo` abaixo do mínimo) não vira tendência. */ | `src/hooks/bi/useIndustryTrends.ts` |
-| depois do `ORDER BY total_quantity DESC LIMIT` do banco: com um teto curto, produto elegível que cai | `src/hooks/bi/useIndustryTrends.ts` |
-| A falha do CRM nao pode virar "setor sem tendencia": sem propagar, o | `src/hooks/bi/useIndustryTrends.ts` |
-| (3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx) | `src/hooks/catalog/useCatalogDisplay.ts` |
-| Erro de quota/limite explica TODAS as falhas — reporta a causa, não o genérico. | `src/hooks/mockup/mockupGenerationService.ts` |
-| … +423 linhas — lista completa em `context.json` | |
+| … +430 linhas — lista completa em `context.json` | |

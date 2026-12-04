@@ -5735,7 +5735,7 @@
     "CompareTableView"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 343,
    "dominio": "components/compare",
    "hooks_locais": [
     "useComparisonHighlight"
@@ -5815,7 +5815,7 @@
     "ComparisonRadarChart"
    ],
    "export_default": null,
-   "linhas": 121,
+   "linhas": 123,
    "dominio": "components/compare",
    "hooks_locais": [],
    "tabelas": [],

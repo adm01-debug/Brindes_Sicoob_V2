@@ -5201,11 +5201,11 @@
   {
    "arquivo": "tests/hooks/useComparisonScore.test.ts",
    "tipo": "unit",
-   "linhas": 58,
+   "linhas": 83,
    "testa": [
     "src/hooks/useComparisonScore.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "tests/hooks/useComparisonWeights.test.ts",

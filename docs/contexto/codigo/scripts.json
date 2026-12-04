@@ -1341,7 +1341,7 @@
   {
    "arquivo": "scripts/test-rls-compliance.mjs",
    "descricao": null,
-   "linhas": 195,
+   "linhas": 272,
    "env": [
     "E2E_ALLOWED_PROJECT_ID",
     "E2E_SUPABASE_PROJECT_ID",

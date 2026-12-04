@@ -4814,7 +4814,7 @@
    "hooks_exportados": [
     "useComparisonScore"
    ],
-   "linhas": 129,
+   "linhas": 128,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

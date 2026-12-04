@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `766944a538` · branch `main` · 2026-12-04 10:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ab34ec1ef` · branch `main` · 2026-12-04 12:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -395,6 +395,8 @@
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `not_populated` para `materialized_view_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/external-db-bridge/index.ts` |
+| coluna | coluna `client_name` usada no código não existe no schema de `sicoob_orders` |  |
+| coluna | coluna `seller_id` usada no código não existe no schema de `sicoob_orders` |  |
 | coluna | coluna `count` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `category_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `product_id` usada no código não existe no schema de `product_categories` |  |
