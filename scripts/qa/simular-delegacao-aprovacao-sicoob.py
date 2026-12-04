@@ -6,6 +6,7 @@ import subprocess
 import time
 import uuid
 
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 
@@ -87,7 +88,6 @@ def create_order(order_id, creator=CREATOR, pa=PA_A, coop=COOP_A):
 result = {
     "ambiente": "PostgreSQL 17 descartável, sem rede e apenas com dados sintéticos",
     "migracoes": [str(item.relative_to(ROOT)) for item in MIGRATIONS],
-    "producao_verificada": False,
 }
 
 try:
@@ -327,7 +327,7 @@ try:
                 "aplicacao_remota", "deploy_aplicacao",
             ):
                 result[field] = previous[field]
-    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
