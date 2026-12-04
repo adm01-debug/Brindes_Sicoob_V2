@@ -59,7 +59,6 @@ SELLER_QUOTE = "cccccccc-cccc-4ccc-8ccc-cccccccccccc"
 
 result = {
     "ambiente": "PostgreSQL 17 descartável, sem rede e com dados sintéticos",
-    "producao_verificada": False,
 }
 
 try:
