@@ -342,12 +342,18 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
 
   // #9 — CTA para criar orçamento
   const handleCreateQuote = useCallback(() => {
+    if (!selectedProduct) return;
     navigate('/orcamentos', {
       state: {
         fromSimulator: true,
-        product: selectedProduct,
-        engravings,
-        quantity,
+        simulationData: {
+          product: selectedProduct,
+          quantity,
+          personalizations: engravings.map(({ technique, colors }) => ({
+            technique: { id: technique.id, name: technique.techniqueName },
+            specs: { colors },
+          })),
+        },
       },
     });
   }, [navigate, selectedProduct, engravings, quantity]);

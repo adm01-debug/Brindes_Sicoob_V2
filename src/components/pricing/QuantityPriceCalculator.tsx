@@ -69,7 +69,20 @@ export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorPr
   }, [customQuantities.length]);
 
   const handleCreateQuote = useCallback(() => {
-    navigate('/orcamentos', { state: { fromSimulator: true, product: selectedProduct, techniques: selectedConfigs, quantities: customQuantities } });
+    if (!selectedProduct) return;
+    navigate('/orcamentos', {
+      state: {
+        fromSimulator: true,
+        simulationData: {
+          product: selectedProduct,
+          quantity: customQuantities[0],
+          personalizations: selectedConfigs.map(({ technique, colors }) => ({
+            technique: { id: technique.id, name: technique.techniqueName },
+            specs: { colors },
+          })),
+        },
+      },
+    });
   }, [navigate, selectedProduct, selectedConfigs, customQuantities]);
 
   if (pricingLoading) return (
@@ -123,7 +136,7 @@ export function QuantityPriceCalculator({ className }: QuantityPriceCalculatorPr
               </div>
             </div>
             <QuantityComparisonTable product={selectedProduct} selectedConfigs={selectedConfigs} quantities={customQuantities} />
-            <Button size="lg" className="w-full gap-2 font-display font-semibold" onClick={handleCreateQuote}><FileText className="w-5 h-5" />Criar Orçamento a partir desta Simulação</Button>
+            <Button size="lg" className="w-full gap-2 font-display font-semibold" onClick={handleCreateQuote} disabled={!selectedProduct}><FileText className="w-5 h-5" />Criar Orçamento a partir desta Simulação</Button>
           </CardContent>
         </Card>
       )}

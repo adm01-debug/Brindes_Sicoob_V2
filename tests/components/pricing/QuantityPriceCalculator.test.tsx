@@ -2,8 +2,11 @@
  * Render tests for QuantityPriceCalculator (863 lines)
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { fireEvent, screen } from "@testing-library/react";
-import { renderWithProviders } from "../render-helpers";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { HelmetProvider } from "react-helmet-async";
+import { createTestQueryClient, renderWithProviders } from "../render-helpers";
 import React from "react";
 
 vi.mock("@/lib/external-rpc", () => ({
@@ -22,6 +25,32 @@ vi.mock("@/hooks/useExternalSimulator", () => ({
 vi.mock("@/hooks/useTecnicasUnificadas", () => ({
   useCustomizationPricing: mocks.useCustomizationPricing,
 }));
+
+vi.mock("@/components/pricing/calculator/QuantityComparisonTable", () => ({
+  QuantityComparisonTable: () => null,
+}));
+
+vi.mock("@/components/pricing/calculator/TechniqueMultiSelector", () => ({
+  TechniqueMultiSelector: ({ onToggleTechnique }: { onToggleTechnique: (t: unknown, add: boolean) => void }) => (
+    <button
+      type="button"
+      onClick={() =>
+        onToggleTechnique(
+          { id: "tec-1", techniqueId: "1", techniqueName: "Laser", techniqueCode: "LASER", componentName: "", locationName: "", locationCode: "", composedCode: "", maxWidth: null, maxHeight: null, maxArea: null, maxColors: null, isDefault: true },
+          true,
+        )
+      }
+    >
+      Selecionar Laser
+    </button>
+  ),
+}));
+
+function DestinoCaptura({ onMontar }: { onMontar: (loc: { pathname: string; state: unknown }) => void }) {
+  const location = useLocation();
+  onMontar({ pathname: location.pathname, state: location.state });
+  return null;
+}
 
 function produto(salePrice: number) {
   return {
@@ -82,6 +111,39 @@ describe("QuantityPriceCalculator", () => {
     expect(screen.getByText("Produto sem preço de venda no catálogo")).toBeTruthy();
     expect(screen.queryByText(/Selecione as Técnicas de Gravação/)).toBeNull();
     expect(screen.queryByRole("button", { name: /Criar Orçamento/ })).toBeNull();
+  });
+
+  it("envia a simula\u00e7\u00e3o no contrato simulationData consumido pelo construtor de or\u00e7amentos", async () => {
+    mocks.useExternalProductSearch.mockReturnValue({ data: [produto(12.5)], isLoading: false });
+    const { QuantityPriceCalculator } = await import("@/components/pricing/QuantityPriceCalculator");
+    let destino: { pathname: string; state: unknown } | null = null;
+    const queryClient = createTestQueryClient();
+    const { container } = render(
+      <HelmetProvider>
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter initialEntries={["/"]}>
+            <Routes>
+              <Route path="/" element={<QuantityPriceCalculator />} />
+              <Route path="/orcamentos" element={<DestinoCaptura onMontar={(loc) => { destino = loc; }} />} />
+            </Routes>
+          </MemoryRouter>
+        </QueryClientProvider>
+      </HelmetProvider>,
+    );
+    await screen.findByRole("button", { name: /Caneca Personalizada/ });
+
+    fireEvent.click(screen.getByRole("button", { name: /Caneca Personalizada/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Selecionar Laser/ }));
+    const cta = Array.from(container.querySelectorAll("button")).find((b) => /Criar Or/.test(b.textContent ?? ""));
+    expect(cta).toBeTruthy();
+    fireEvent.click(cta!);
+
+    await waitFor(() => expect(destino).not.toBeNull());
+    expect(destino!.pathname).toBe("/orcamentos");
+    expect(destino!.state).toMatchObject({
+      fromSimulator: true,
+      simulationData: { product: expect.objectContaining({ id: "produto-teste" }) },
+    });
   });
 
   it("mantém a simulação quando o produto tem preço de venda válido", async () => {
