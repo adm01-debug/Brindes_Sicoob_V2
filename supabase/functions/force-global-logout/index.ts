@@ -30,6 +30,79 @@ function criarJsonRes(corsHeaders: Record<string, string>) {
   };
 }
 
+
+/** Lista todos os usuarios e derruba a sessao de cada um, preservando o executor. */
+async function revogarTodasAsSessoes(supabaseAdmin: any, caller: { id: string }) {
+  let totalSignedOut = 0;
+  let errors = 0;
+  let page = 1;
+  const perPage = 1000;
+
+  while (true) {
+    const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
+    if (error) return { error: error.message as string };
+
+    const users = data?.users || [];
+    if (users.length === 0) break;
+
+    for (const u of users) {
+      if (u.id === caller.id) continue;
+      const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(u.id, "global");
+      if (signOutErr) errors++;
+      else totalSignedOut++;
+    }
+
+    if (users.length < perPage) break;
+    page++;
+  }
+
+  return { signed_out: totalSignedOut, errors };
+}
+
+/**
+ * Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa).
+ * O caminho global continua sendo o padrao; este ramo so roda com
+ * `scope: "cooperativa"` e passa pela mesma checagem de perfil privilegiado.
+ */
+async function revogarSessoesDaUnidade(
+  supabaseAdmin: any,
+  callerId: string,
+  cooperativaId: string,
+  req: Request,
+  jsonRes: (body: unknown, status?: number) => Response,
+) {
+  const { data: membros, error: membrosError } = await supabaseAdmin
+    .from("profiles")
+    .select("user_id")
+    .eq("cooperativa_id", cooperativaId);
+  if (membrosError) return jsonRes({ error: membrosError.message }, 500);
+
+  const alvos = ((membros ?? []) as Array<{ user_id: string }>).map((m) => m.user_id);
+  if (alvos.length === 0) {
+    return jsonRes({ error: "Nenhum usuario vinculado a esta cooperativa" }, 400);
+  }
+
+  let revogados = 0;
+  let falhas = 0;
+  for (const userId of alvos) {
+    if (userId === callerId) continue;
+    const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(userId, "global");
+    if (signOutErr) falhas++;
+    else revogados++;
+  }
+
+  await supabaseAdmin.from("admin_audit_log").insert({
+    user_id: callerId,
+    action: "force_logout_cooperativa",
+    resource_type: "auth",
+    details: { cooperativa_id: cooperativaId, alvos: alvos.length, revogados, errors: falhas, kept_caller: callerId },
+    ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+    user_agent: req.headers.get("user-agent") || null,
+  });
+
+  return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
@@ -78,9 +151,6 @@ Deno.serve(async (req) => {
       return jsonRes({ error: "Body inválido" }, 400);
     }
 
-
-    // Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa).
-    // Mantem o mesmo teto de privilegio do logout global e registra o alcance na auditoria.
     if (body.scope === "cooperativa") {
       if (body.confirm !== "FORCE_LOGOUT_COOPERATIVA") {
         return jsonRes({ error: "Confirmacao invalida. Envie {\"confirm\": \"FORCE_LOGOUT_COOPERATIVA\"}" }, 400);
@@ -89,83 +159,26 @@ Deno.serve(async (req) => {
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cooperativaId)) {
         return jsonRes({ error: "Informe uma cooperativa valida" }, 400);
       }
-
-      const { data: membros, error: membrosError } = await supabaseAdmin
-        .from("profiles")
-        .select("user_id")
-        .eq("cooperativa_id", cooperativaId);
-      if (membrosError) return jsonRes({ error: membrosError.message }, 500);
-
-      const alvos = (membros ?? []).map((m: { user_id: string }) => m.user_id);
-      if (alvos.length === 0) {
-        return jsonRes({ error: "Nenhum usuario vinculado a esta cooperativa" }, 400);
-      }
-
-      let revogados = 0;
-      let falhas = 0;
-      for (const userId of alvos) {
-        if (userId === caller.id) continue;
-        const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(userId, "global");
-        if (signOutErr) falhas++;
-        else revogados++;
-      }
-
-      await supabaseAdmin.from("admin_audit_log").insert({
-        user_id: caller.id,
-        action: "force_logout_cooperativa",
-        resource_type: "auth",
-        details: { cooperativa_id: cooperativaId, alvos: alvos.length, revogados, errors: falhas, kept_caller: caller.id },
-        ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
-        user_agent: req.headers.get("user-agent") || null,
-      });
-
-      return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
+      return revogarSessoesDaUnidade(supabaseAdmin, caller.id, cooperativaId, req, jsonRes);
     }
 
     if (body.confirm !== "FORCE_LOGOUT_ALL") {
-      return jsonRes({ error: 'Confirmação inválida. Envie {"confirm": "FORCE_LOGOUT_ALL"}' }, 400);
+      return jsonRes({ error: 'Confirmacao invalida. Envie {"confirm": "FORCE_LOGOUT_ALL"}' }, 400);
     }
 
-    // List all users and sign them out (exclude caller to keep current admin session)
-    let totalSignedOut = 0;
-    let errors = 0;
-    let page = 1;
-    const perPage = 1000;
+    const resultado = await revogarTodasAsSessoes(supabaseAdmin, caller);
+    if ("error" in resultado) return jsonRes({ error: resultado.error }, 500);
 
-    while (true) {
-      const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage });
-      if (error) {
-        return jsonRes({ error: error.message }, 500);
-      }
-
-      const users = data?.users || [];
-      if (users.length === 0) break;
-
-      for (const u of users) {
-        if (u.id === caller.id) continue;
-        const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(u.id, "global");
-        if (signOutErr) {
-          errors++;
-        } else {
-          totalSignedOut++;
-        }
-      }
-
-      if (users.length < perPage) break;
-      page++;
-    }
-
-    // Log to audit
     await supabaseAdmin.from("admin_audit_log").insert({
       user_id: caller.id,
       action: "force_global_logout",
       resource_type: "auth",
-      details: { signed_out: totalSignedOut, errors, kept_caller: caller.id },
+      details: { signed_out: resultado.signed_out, errors: resultado.errors, kept_caller: caller.id },
       ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
       user_agent: req.headers.get("user-agent") || null,
     });
 
-    return jsonRes({ success: true, signed_out: totalSignedOut, errors });
+    return jsonRes({ success: true, signed_out: resultado.signed_out, errors: resultado.errors });
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Erro interno";
     return jsonRes({ error: msg }, 500);
