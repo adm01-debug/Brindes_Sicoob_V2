@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2df6740c7d` · branch `main` · 2026-12-04 08:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `766944a538` · branch `main` · 2026-12-04 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5790,7 +5790,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8008 testes em 840 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8022 testes em 841 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5928,6 +5928,7 @@ _nenhum item encontrado_
 | `tests/utils/price-freshness.default-threshold.test.ts` | 15 | getPriceFreshness — default 60d quando threshold não existe · garante que a constante default vale 60 dias (contrato público) · usa default 60d quando threshold é null (cenário real do BD externo) · usa default 60d quando threshold é undefined (campo ausente do payload) … |
 | `tests/components/BulkSelectionBar.test.tsx` | 14 | BulkSelectionBar · renders when isActive is true · does not render when isActive is false · shows selected count badge … |
 | `tests/components/kit-builder/DashboardAndManagement.test.tsx` | 14 | RecentKitsWidget · renders empty state when no kits · renders component without errors · MeusKitsPage Filters Logic … |
+| `tests/edge-functions/credencial-placeholder.test.ts` | 14 | palavra de template em pt-BR não passa por credencial · anula %s · continua anulando os de inglês que já cobria · não confunde valor real que apenas começa com essas letras … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
 | `tests/lib/theme-radius-smoke.test.ts` | 14 | Smoke E2E — boot fresh com defaults pós-bump · boot fresh sem localStorage usa defaults novos (corporate, radius=14) · botões (rounded-md = --radius - 2px) ficam com 12px no estado padrão · cards (rounded-lg = --radius) ficam com 14px no estado padrão … |
@@ -6093,8 +6094,7 @@ _nenhum item encontrado_
 | `tests/hooks/useWorkspaceNotifications-prefetch.test.tsx` | 8 | useWorkspaceNotifications — prefetch TTL idempotency · does not refetch when prefetch is called within 5s of last fetch · refetches when prefetch is called after the 5s TTL window · never toggles isLoading=true during a silent prefetch … |
 | `tests/hooks/bi/useClientSeasonality.test.tsx` | 8 | useClientSeasonality · não classifica setor sem atividade e sem três compradores como amostra real · não transforma a média de duas empresas em sazonalidade do setor · cadastro no ramo não é histórico: três cadastros com um comprador não viram setor … |
 | `tests/hooks/scheduled-reports/calculate-next-run.test.ts` | 8 | calculateNextRun mensal · estreia no dia de Brasília quando a criação já é outro dia no navegador · não cai no dia 27 quando criado às 22h30 em Brasília · criado às 21h de Brasília não fica na véspera … |
-| `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
-| … +540 linhas — lista completa em `context.json` | | |
+| … +541 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (777)",
+   "tests/ (778)",
    "e2e/ (151)",
    "outro (60)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)",
-   "chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)",
-   "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)",
-   "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)",
-   "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)"
+   "fix: entrega #605 e #600 ja em cima da main (#627)",
+   "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)",
+   "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)",
+   "docs(lacunas): fecha FE-100 com a medicao da tela de Clientes (#624)",
+   "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

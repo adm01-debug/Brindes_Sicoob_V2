@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2df6740c7dca6d5f2e0ca84acbbe68ee7a5b7860",
+  "sha": "766944a538b8e2eaa1830746c7a8aad8c2747ec4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 08:42 UTC",
-  "files_total": 5474,
-  "code_files": 4017,
-  "code_lines": 594379
+  "generated_at": "2026-12-04 10:26 UTC",
+  "files_total": 5476,
+  "code_files": 4019,
+  "code_lines": 594640
  },
  "version": "1.3.2",
- "facts_hash": "a40174fbb352373a",
+ "facts_hash": "1936f3b398292eb4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1560,
+   ".ts": 1562,
    ".tsx": 1513,
    ".sql": 723,
    ".mjs": 153,
@@ -67050,7 +67050,7 @@
   {
    "module": "scripts",
    "files": 180,
-   "lines": 43068,
+   "lines": 43147,
    "tables": [
     "a",
     "admin_audit_log",
@@ -67073,7 +67073,7 @@
    ],
    "exports": [
     "audit-export.mjs: buildExport",
-    "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
+    "automation.mjs: parseArgs, chamaHelper, validateConfig, execute, appendExclude, removeExclude",
     "check-codeql-sarif.mjs: inspectSarif, summaryMarkdown",
     "check-critical-test-skip-budget.mjs: roots, BASELINE_BY_FILE, testFile, skipPattern, findSkips, files",
     "check-seller-scope.mjs: TABLES, stripComments, maskStrings, statementBounds, analyzeSource, walk",
@@ -67151,6 +67151,8 @@
    "imports_modules": [
     "(raiz)",
     "_shared",
+    "lib/pid-lock",
+    "lib/pid-lock.mjs",
     "src/b",
     "src/components",
     "src/config",
@@ -68709,8 +68711,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 235,
-   "lines": 39593,
+   "files": 236,
+   "lines": 39649,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68833,6 +68835,7 @@
     "connection-test-runner.ts: TriggeredBy, ErrorKind, RunOptions, TRANSIENT_ERROR_KINDS, isTransientFailure, RunResult",
     "connection-timeouts.ts: ConnectionType, DEFAULT_TIMEOUTS_MS, MIN_TIMEOUT_MS, MAX_TIMEOUT_MS, resolveTimeout",
     "cors.ts: getCorsHeaders, handleCorsPreflightIfNeeded, restrictiveCorsHeaders, publicCorsHeaders",
+    "credential-placeholder.ts: EXTERNAL_SUPABASE_KEY_NAMES, isValidExternalSupabaseKey, hostEhPlaceholderDeTemplate, sanitizeResolvedCredential",
     "credentials.ts: CredentialSource, CredentialResolution, CacheMetricsSnapshot, getCredentialCacheMetrics, CredentialHealthEntry, CredentialsHealthSummary",
     "edge-authz-manifest.ts: AuthzCategory, AuthzEntry, EDGE_AUTHZ_MANIFEST",
     "expert-chat-contract.ts: EXPERT_CHAT_CLIENT_MESSAGE_ROLES, EXPERT_CHAT_MESSAGE_MAX_CHARS",
@@ -68856,8 +68859,7 @@
     "rate-limiter.ts: RateLimiter, rateLimiters, applyRateLimit",
     "read-limited-body.ts: LimitedBody, readLimitedBody, decodeLimitedBody",
     "request-id.ts: REQUEST_ID_HEADER, TRACEPARENT_HEADER, getOrCreateRequestId, makeRequestLogger, withRequestIdBody, withRequestIdHeader",
-    "retry-backoff.ts: RetryOptions, RetryResult, isTransientError, nextDelayMs, retryWithBackoff, retrySupabaseCall",
-    "scheduled-report-data.ts: ScheduledReportRow, generateScheduledReportHtml"
+    "retry-backoff.ts: RetryOptions, RetryResult, isTransientError, nextDelayMs, retryWithBackoff, retrySupabaseCall"
    ],
    "docs": [
     "ai-usage.ts: AI Usage Tracking Helper Tracks AI consumption per user with quota checking and cost estimation.",
@@ -68899,6 +68901,7 @@
     "supabase/functions/_shared/connection-test-runner.ts",
     "supabase/functions/_shared/connection-timeouts.ts",
     "supabase/functions/_shared/cors.ts",
+    "supabase/functions/_shared/credential-placeholder.ts",
     "supabase/functions/_shared/credentials.test.ts",
     "supabase/functions/_shared/credentials.ts",
     "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -68957,8 +68960,7 @@
     "supabase/functions/cleanup-notifications/index.ts",
     "supabase/functions/cleanup-novelties/index.ts",
     "supabase/functions/cnpj-lookup/index.ts",
-    "supabase/functions/collections-public-react/index.ts",
-    "supabase/functions/collections-watcher/index.ts"
+    "supabase/functions/collections-public-react/index.ts"
    ]
   },
   {
@@ -69068,8 +69070,8 @@
   },
   {
    "module": "tests",
-   "files": 801,
-   "lines": 105193,
+   "files": 802,
+   "lines": 105319,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -85480,11 +85482,11 @@
     "text": "Use sparingly — only for endpoints that MUST be accessible from any origin."
    },
    {
-    "file": "supabase/functions/_shared/credentials.ts",
+    "file": "supabase/functions/_shared/credential-placeholder.ts",
     "text": "Chaves legadas anon/service_role são JWTs. Validamos apenas a estrutura,"
    },
    {
-    "file": "supabase/functions/_shared/credentials.ts",
+    "file": "supabase/functions/_shared/credential-placeholder.ts",
     "text": "Se for apenas o protocolo ou algo muito curto, falhamos"
    },
    {
@@ -131896,6 +131898,62 @@
     "name": "não abre a allowlist para origens externas: %s"
    },
    {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "palavra de template em pt-BR não passa por credencial"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "anula %s"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "continua anulando os de inglês que já cobria"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "não confunde valor real que apenas começa com essas letras"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "host de template dentro de *.supabase.co"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "recusa o placeholder que passou três meses em produção"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "recusa %s"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "aceita os refs que existem de verdade"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "aceita host sintético sem palavra de template — é o que os fixtures usam"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "não opina fora de supabase.co — pode ser host interno de verdade"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "o que o sanitizador já fazia certo e precisa continuar fazendo"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "anula valor com ... (era o caso das chaves do CRM, length 10)"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "exige formato de chave externa do Supabase"
+   },
+   {
+    "file": "tests/edge-functions/credencial-placeholder.test.ts",
+    "name": "URL sem https ou curta demais continua anulada"
+   },
+   {
     "file": "tests/edge-functions/expert-chat-message-schema.test.ts",
     "name": "contrato das mensagens do cliente no expert-chat"
    },
@@ -176328,6 +176386,7 @@
    "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/connection-test-runner.ts",
+   "supabase/functions/_shared/credential-placeholder.ts",
    "supabase/functions/_shared/credentials.test.ts",
    "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -176546,6 +176605,7 @@
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
+   "tests/edge-functions/credencial-placeholder.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/rls/critical-tables-rls.test.ts",
@@ -190572,9 +190632,10 @@
   },
   "scripts/automation.mjs": {
    "path": "scripts/automation.mjs",
-   "lines": 992,
+   "lines": 1019,
    "exports": [
     "function parseArgs",
+    "function chamaHelper",
     "function validateConfig",
     "function execute",
     "function appendExclude",
@@ -190603,12 +190664,15 @@
   },
   "scripts/automation.unit.mjs": {
    "path": "scripts/automation.unit.mjs",
-   "lines": 603,
+   "lines": 655,
    "env": [
     "FIXTURE_GRAPH_EXIT"
    ],
    "errors": [
     "falha fixture"
+   ],
+   "rule_comments": [
+    "Python `from evidencia import gravar` nunca escreve `evidencia.py`, e a regra"
    ],
    "temporal": [
     "timeout: 15000,",
@@ -241189,6 +241253,22 @@
    ],
    "doc": "supabase/functions/_shared/cors.ts Centralized CORS configuration — restrict to known origins"
   },
+  "supabase/functions/_shared/credential-placeholder.ts": {
+   "path": "supabase/functions/_shared/credential-placeholder.ts",
+   "lines": 108,
+   "exports": [
+    "const EXTERNAL_SUPABASE_KEY_NAMES",
+    "function isValidExternalSupabaseKey",
+    "function hostEhPlaceholderDeTemplate",
+    "function sanitizeResolvedCredential"
+   ],
+   "rule_comments": [
+    "Chaves legadas anon/service_role são JWTs. Validamos apenas a estrutura,",
+    "Se for apenas o protocolo ou algo muito curto, falhamos"
+   ],
+   "doc": "Decide se um valor de credencial e real ou placeholder de template. Pura, sem import: mora fora de `credentials.ts` porque aquele arquivo importa `npm:@supabase/supabase-js`, que o Vitest nao empacota — mesmo motivo de `health-core.ts` existir ao lado de `connections-health-check`.",
+   "uses_service_role": true
+  },
   "supabase/functions/_shared/credentials.test.ts": {
    "path": "supabase/functions/_shared/credentials.test.ts",
    "lines": 590,
@@ -241226,7 +241306,7 @@
   },
   "supabase/functions/_shared/credentials.ts": {
    "path": "supabase/functions/_shared/credentials.ts",
-   "lines": 606,
+   "lines": 554,
    "exports": [
     "type CredentialSource",
     "interface CredentialResolution",
@@ -241274,10 +241354,6 @@
      "name": "MAX_DURATIONS",
      "value": "500"
     }
-   ],
-   "rule_comments": [
-    "Chaves legadas anon/service_role são JWTs. Validamos apenas a estrutura,",
-    "Se for apenas o protocolo ou algo muito curto, falhamos"
    ],
    "doc": "supabase/functions/_shared/credentials.ts SSOT (Single Source of Truth) for credential resolution across all edge functions. Resolution order: 1) integration_credentials table (DB-first) — values entered via /admin/conexoes 2) Deno.env.get(name) fallback — legacy/bootstrap values 3) optional name al …",
    "calc_fns": [
@@ -260348,6 +260424,31 @@
     "não abre a allowlist para origens externas: %s"
    ]
   },
+  "tests/edge-functions/credencial-placeholder.test.ts": {
+   "path": "tests/edge-functions/credencial-placeholder.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "rule_comments": [
+    "Travado de propósito: a primeira versão desta regra exigia que o ref"
+   ],
+   "tests": [
+    "palavra de template em pt-BR não passa por credencial",
+    "anula %s",
+    "continua anulando os de inglês que já cobria",
+    "não confunde valor real que apenas começa com essas letras",
+    "host de template dentro de *.supabase.co",
+    "recusa o placeholder que passou três meses em produção",
+    "recusa %s",
+    "aceita os refs que existem de verdade",
+    "aceita host sintético sem palavra de template — é o que os fixtures usam",
+    "não opina fora de supabase.co — pode ser host interno de verdade",
+    "o que o sanitizador já fazia certo e precisa continuar fazendo",
+    "anula valor com ... (era o caso das chaves do CRM, length 10)",
+    "exige formato de chave externa do Supabase",
+    "URL sem https ou curta demais continua anulada"
+   ],
+   "uses_service_role": true
+  },
   "tests/edge-functions/expert-chat-message-schema.test.ts": {
    "path": "tests/edge-functions/expert-chat-message-schema.test.ts",
    "lines": 38,
@@ -270410,10 +270511,50 @@
   }
  },
  "git": {
-  "sha": "2df6740c7dca6d5f2e0ca84acbbe68ee7a5b7860",
+  "sha": "766944a538b8e2eaa1830746c7a8aad8c2747ec4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "766944a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: entrega #605 e #600 ja em cima da main (#627)",
+    "files": [
+     "scripts/automation.mjs",
+     "scripts/automation.unit.mjs",
+     "supabase/functions/_shared/credential-placeholder.ts",
+     "supabase/functions/_shared/credentials.ts",
+     "tests/edge-functions/credencial-placeholder.test.ts"
+    ]
+   },
+   {
+    "sha": "06b8ce6",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "6ba754c",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "8cec7f5",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha FE-100 com a medicao da tela de Clientes (#624)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "2df6740",
     "date": "2026-12-04",
@@ -270738,99 +270879,15 @@
      "scripts/ci/check-edge-allowlist-coverage.mjs",
      "tests/scripts/check-edge-allowlist-coverage.test.ts"
     ]
-   },
-   {
-    "sha": "5f01c09",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "feat(release): identidade do build no artefato e manifesto de ambientes (#583)",
-    "files": [
-     "AGENTS.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/01-plano-encerramento.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "docs/execucao/manifesto-ambientes.json",
-     "docs/pendencias/PLA-T001-manifesto-de-refer-ncia-e-ambientes.md",
-     "docs/pendencias/PLA-T039-publicar-o-lote-de-or-amentos-corrigido-frontend.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/release/README.md",
-     "scripts/release/build-version.d.mts",
-     "scripts/release/build-version.mjs",
-     "scripts/release/gerar-manifesto-ambientes.d.mts",
-     "scripts/release/gerar-manifesto-ambientes.mjs",
-     "tests/scripts/manifesto-ambientes.test.ts",
-     "vite.config.ts"
-    ]
-   },
-   {
-    "sha": "72d3c36",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs: resgata a auditoria de lacunas de 29/11 que estava presa em branch sem PR (#591)",
-    "files": [
-     "docs/README.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/itens-implementados.csv"
-    ]
-   },
-   {
-    "sha": "7826ef8",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)",
-    "files": [
-     "PENDENCIAS.md",
-     "docs/RECUPERACAO/README.md",
-     "docs/RECUPERACAO/capacidades.md",
-     "docs/RECUPERACAO/handoff-sessao-261202.md",
-     "docs/pendencias/DB-01-passivo-de-491-diverg-ncias-de-ledger-reposit-ri.md",
-     "docs/pendencias/DB-43-ids-do-pg-net-reciclados-colidem-com-a-constrain.md",
-     "docs/pendencias/DOC-02-copiar-link-e-whatsapp-na-lista-enviam-url-inter.md",
-     "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
-     "docs/pendencias/FE-001-detalhe-do-or-amento-reduzido-p-gina-completa-se.md",
-     "docs/pendencias/FE-005-admin-cadastros-aponta-para-a-p-gina-errada-subm.md",
-     "docs/pendencias/PLA-T087-ciclo-financeiro-da-verba.md",
-     "docs/pendencias/PLC-24-paridade-github-banco-491-diverg-ncias-hist-rica.md",
-     "docs/pendencias/QA-16-personas-e-fixtures-por-papel-sicoob-n-o-provisi.md",
-     "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
-     "docs/pendencias/SIC-021-rls-de-pa-budgets-permite-autoaltera-o-e-acesso-.md",
-     "docs/pendencias/SIC-026-al-adas-configur-veis-que-o-servidor-ignora.md"
-    ]
-   },
-   {
-    "sha": "a6fe90b",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
-     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/functions/webhook-inbound/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
-   ],
-   [
-    "package.json",
-    3
+    8
    ],
    [
     ".edge-allowlist-baseline.json",
-    3
-   ],
-   [
-    "AGENTS.md",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
     3
    ],
    [
@@ -270838,11 +270895,7 @@
     2
    ],
    [
-    "PENDENCIAS.md",
-    2
-   ],
-   [
-    "docs/RECUPERACAO/handoff-sessao-261202.md",
+    "package.json",
     2
    ],
    [
@@ -270850,7 +270903,7 @@
     2
    ],
    [
-    "docs/execucao/manifesto-ambientes.json",
+    "AGENTS.md",
     2
    ],
    [
@@ -270859,6 +270912,10 @@
    ],
    [
     "supabase/functions/generate-product-seo/index.ts",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
     2
    ],
    [
@@ -270874,6 +270931,26 @@
     2
    ],
    [
+    "scripts/automation.mjs",
+    1
+   ],
+   [
+    "scripts/automation.unit.mjs",
+    1
+   ],
+   [
+    "supabase/functions/_shared/credential-placeholder.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/credentials.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/credencial-placeholder.test.ts",
+    1
+   ],
+   [
     "src/components/quotes/QuoteAutoSave.tsx",
     1
    ],
@@ -270883,14 +270960,6 @@
    ],
    [
     "src/lib/sw-register.ts",
-    1
-   ],
-   [
-    "src/pages/QuoteBuilderPage.tsx",
-    1
-   ],
-   [
-    "tests/components/quotes/QuoteAutoSave.origem.test.tsx",
     1
    ]
   ]

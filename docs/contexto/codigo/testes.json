@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1041,
+ "total": 1042,
  "por_tipo": {
   "contrato": 14,
   "e2e": 178,
   "pytest": 2,
   "qa": 50,
-  "unit": 797
+  "unit": 798
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 777
+   "arquivos": 778
   },
   {
    "padrao": "e2e/",
@@ -1108,11 +1108,11 @@
   {
    "arquivo": "scripts/automation.unit.mjs",
    "tipo": "unit",
-   "linhas": 603,
+   "linhas": 655,
    "testa": [
     "scripts/automation.mjs"
    ],
-   "casos": 32
+   "casos": 35
   },
   {
    "arquivo": "scripts/graphify-local.unit.mjs",
@@ -4340,6 +4340,15 @@
     "supabase/functions/_shared/cors.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/credencial-placeholder.test.ts",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "supabase/functions/_shared/credential-placeholder.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/edge-functions/expert-chat-message-schema.test.ts",
@@ -9703,6 +9712,7 @@
   "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
   "supabase/functions/_shared/connection-test-runner.ts": 2,
   "supabase/functions/_shared/cors.ts": 1,
+  "supabase/functions/_shared/credential-placeholder.ts": 1,
   "supabase/functions/_shared/credentials.ts": 1,
   "supabase/functions/_shared/edge-authz-manifest.ts": 1,
   "supabase/functions/_shared/expert-chat-contract.ts": 1,

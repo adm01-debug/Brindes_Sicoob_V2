@@ -12366,6 +12366,9 @@
    "supabase/functions/_shared/connection-timeouts.ts",
    "supabase/functions/_shared/credentials.ts"
   ],
+  "supabase/functions/_shared/credentials.ts": [
+   "supabase/functions/_shared/credential-placeholder.ts"
+  ],
   "supabase/functions/_shared/external-fetch.ts": [
    "supabase/functions/_shared/circuit-breaker.ts"
   ],

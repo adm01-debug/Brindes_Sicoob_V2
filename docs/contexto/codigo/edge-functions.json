@@ -53,6 +53,7 @@
   "supabase/functions/_shared/connection-test-runner.ts",
   "supabase/functions/_shared/connection-timeouts.ts",
   "supabase/functions/_shared/cors.ts",
+  "supabase/functions/_shared/credential-placeholder.ts",
   "supabase/functions/_shared/credentials.test.ts",
   "supabase/functions/_shared/credentials.ts",
   "supabase/functions/_shared/edge-authz-manifest.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2df6740c7dca6d5f2e0ca84acbbe68ee7a5b7860` (2026-12-04T04:39:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `766944a538b8e2eaa1830746c7a8aad8c2747ec4` (2026-12-04T07:25:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3078), Markdown (982), SQL (723), JSON (297), JavaScript (165), Python (75), YAML (25), CSS (7)
+- linguagens: TypeScript (3080), Markdown (982), SQL (723), JSON (297), JavaScript (165), Python (75), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5470 |
-| arquivos_codigo | 3315 |
-| linhas_codigo | 526000 |
+| arquivos_total | 5472 |
+| arquivos_codigo | 3317 |
+| linhas_codigo | 526261 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 297 |
 | migrations | 658 |
 | cron_jobs | 35 |
-| testes | 1041 |
+| testes | 1042 |
 | workflows | 18 |
 | scripts | 124 |
 | docs_md | 982 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (994), src/pages (162), src/contexts (10)
 - hooks: src/hooks (290), src/components (64), src/pages (22)
 - servicos_logica: src/lib (170), src/utils (34), src/services (25)
-- testes: tests/ (777), e2e/ (151), outro (60)
+- testes: tests/ (778), e2e/ (151), outro (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -490,14 +490,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38389 nós · 64168 arestas · 2866 comunidades · grafo do commit `2df6740c`
-- comunidades maiores: ref_components (553), ref_integrations (521), ref_lib (406), ref_hooks (314), lucide-react (286), getCorsHeaders (210), ref_node_fs (196), react-router-dom (196), ref_contexts (194), expert-chat/index.ts (187), framer-motion (172), ref_pages (168)
+- 38394 nós · 64180 arestas · 2860 comunidades · grafo do commit `766944a5`
+- comunidades maiores: ref_lib (396), ref_components (395), ref_integrations (385), react (351), ref_hooks (345), lucide-react (326), sonner (265), framer-motion (218), ref_node_fs (193), getCorsHeaders (191), expert-chat/index.ts (188), date-fns (163)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- scripts/db/apply-sicoob-migrations.mjs (35)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (22)
+- scripts/db/apply-sicoob-migrations.mjs (33)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (24)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - package.json (12)
 - scripts/automation.config.json (12)
@@ -719,6 +719,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `766944a` fix: entrega #605 e #600 ja em cima da main (#627)
+- 2026-12-04 `06b8ce6` docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)
+- 2026-12-04 `6ba754c` docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)
+- 2026-12-04 `8cec7f5` docs(lacunas): fecha FE-100 com a medicao da tela de Clientes (#624)
 - 2026-12-04 `2df6740` feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)
 - 2026-12-04 `e27e8b3` chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)
 - 2026-12-04 `88b8cfc` docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)
@@ -730,10 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `d7a4006` docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)
 - 2026-12-03 `1bcb3ff` feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)
 - 2026-12-03 `5d85ef0` feat(db): retenção para alerta técnico em workspace_notifications (#606)
-- 2026-12-03 `d9ce26c` ci(gate): run cancelado deixa de virar vermelho permanente (#608)
-- 2026-12-03 `4689dd2` feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)
-- 2026-12-02 `abfb1af` fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)
-- 2026-12-02 `1431061` fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

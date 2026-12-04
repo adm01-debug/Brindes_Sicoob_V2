@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2df6740c7dca6d5f2e0ca84acbbe68ee7a5b7860",
+  "commit": "766944a538b8e2eaa1830746c7a8aad8c2747ec4",
   "branch": "main",
-  "data_commit": "2026-12-04T04:39:11-03:00",
+  "data_commit": "2026-12-04T07:25:25-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "766944a",
+    "data": "2026-12-04",
+    "assunto": "fix: entrega #605 e #600 ja em cima da main (#627)"
+   },
+   {
+    "sha": "06b8ce6",
+    "data": "2026-12-04",
+    "assunto": "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)"
+   },
+   {
+    "sha": "6ba754c",
+    "data": "2026-12-04",
+    "assunto": "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)"
+   },
+   {
+    "sha": "8cec7f5",
+    "data": "2026-12-04",
+    "assunto": "docs(lacunas): fecha FE-100 com a medicao da tela de Clientes (#624)"
+   },
    {
     "sha": "2df6740",
     "data": "2026-12-04",
@@ -111,29 +131,9 @@
     "sha": "bb4210c",
     "data": "2026-12-02",
     "assunto": "fix(notificacao): quebra o laco trigger -> push -> INSERT que roda em producao (#593)"
-   },
-   {
-    "sha": "33355a9",
-    "data": "2026-12-02",
-    "assunto": "fix(watcher): comparison-price-watcher agrega por usuario e deixa de repetir o alerta (#588)"
-   },
-   {
-    "sha": "615d97d",
-    "data": "2026-12-02",
-    "assunto": "chore(auth): apaga QuickTestLogin e encryption.ts, que tinham segredo no código do front (#589)"
-   },
-   {
-    "sha": "0116605",
-    "data": "2026-12-02",
-    "assunto": "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)"
-   },
-   {
-    "sha": "f533198",
-    "data": "2026-12-02",
-    "assunto": "fix(simulador): falha ao recalcular a tiragem para de passar por sucesso (#575)"
    }
   ],
-  "arquivos_mudados_7d": 547,
+  "arquivos_mudados_7d": 541,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,16 +156,16 @@
     "mudancas": 101
    },
    {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 87
+   },
+   {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 85
-   },
-   {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/components/ui",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 33
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 22
+    "mudancas": 24
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
+    "commits": 287
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 10
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5470,
-  "arquivos_codigo": 3315,
-  "linhas_codigo": 526000,
+  "arquivos_total": 5472,
+  "arquivos_codigo": 3317,
+  "linhas_codigo": 526261,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1041,
+  "testes": 1042,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -496,11 +496,11 @@
   },
   "scripts/automation.mjs": {
    "arquivos": 1,
-   "linhas": 992
+   "linhas": 1019
   },
   "scripts/automation.unit.mjs": {
    "arquivos": 1,
-   "linhas": 603
+   "linhas": 655
   },
   "scripts/check-aschild-nesting.mjs": {
    "arquivos": 1,
@@ -851,8 +851,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 235,
-   "linhas": 39593
+   "arquivos": 236,
+   "linhas": 39649
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -915,8 +915,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 26,
-   "linhas": 2192
+   "arquivos": 27,
+   "linhas": 2318
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1106,7 +1106,7 @@
   },
   {
    "arquivo": "scripts/automation.mjs",
-   "linhas": 992
+   "linhas": 1019
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
@@ -1170,7 +1170,7 @@
   "console_log": 495,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 17,
+  "todos": 18,
   "arquivos_acima_500_linhas": 76
  },
  "todos": [
@@ -1205,10 +1205,10 @@
    "texto": "ou PARTE do bloqueio. */"
   },
   {
-   "arquivo": "supabase/functions/_shared/credentials.ts",
-   "linha": 72,
+   "arquivo": "supabase/functions/_shared/credential-placeholder.ts",
+   "linha": 81,
    "tipo": "TODO",
-   "texto": "|PREENCHER|REPLACE_ME|YOUR[_ -].*)$/i.test(trimmed) ||"
+   "texto": "|PREENCHER|REPLACE_ME|(?:YOUR|SUA|SEU|MINHA|MEU)[_ -].*)$/i"
   },
   {
    "arquivo": "supabase/functions/webhook-inbound/index.ts",
@@ -1239,6 +1239,12 @@
    "linha": 88,
    "tipo": "XXX",
    "texto": "\"');"
+  },
+  {
+   "arquivo": "tests/edge-functions/credencial-placeholder.test.ts",
+   "linha": 35,
+   "tipo": "TODO",
+   "texto": "\", \"PREENCHER\", \"REPLACE_ME\"]) {"
   },
   {
    "arquivo": "tests/lib/personalization/adapters/price-response.adapter.test.ts",
