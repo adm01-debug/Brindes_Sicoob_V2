@@ -61611,9 +61611,13 @@
             {
               "file": "scripts/qa/simular-verba-lifecycle.py",
               "hits": 2
+            },
+            {
+              "file": "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

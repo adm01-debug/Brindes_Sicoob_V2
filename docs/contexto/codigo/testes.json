@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 1026,
+ "total": 1027,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 161,
+  "e2e": 162,
   "pytest": 2,
   "qa": 50,
   "unit": 799
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 152
+   "arquivos": 153
   },
   {
    "padrao": "outro",
@@ -1045,6 +1045,13 @@
    "linhas": 41,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+   "tipo": "e2e",
+   "linhas": 102,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "e2e/routes/sicoob/logistica-onda-a.spec.ts",

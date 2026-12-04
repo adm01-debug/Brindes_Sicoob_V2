@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
+  "commit": "623fad299e78857209dfd0141e4d53013c923062",
   "branch": "main",
-  "data_commit": "2026-12-04T20:37:28Z",
+  "data_commit": "2026-12-04T21:33:47Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "623fad2",
+    "data": "2026-12-04",
+    "assunto": "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)"
+   },
+   {
+    "sha": "94be595",
+    "data": "2026-12-04",
+    "assunto": "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)"
+   },
    {
     "sha": "4a849c1",
     "data": "2026-12-04",
@@ -121,19 +131,9 @@
     "sha": "2af64bd",
     "data": "2026-12-03",
     "assunto": "feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)"
-   },
-   {
-    "sha": "4b61003",
-    "data": "2026-12-03",
-    "assunto": "fix(telas): a tela para de afirmar o que não aconteceu (#604)"
-   },
-   {
-    "sha": "d7a4006",
-    "data": "2026-12-03",
-    "assunto": "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)"
    }
   ],
-  "arquivos_mudados_7d": 596,
+  "arquivos_mudados_7d": 595,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "src/components/ui",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5457,
-  "arquivos_codigo": 3302,
-  "linhas_codigo": 522563,
+  "arquivos_total": 5458,
+  "arquivos_codigo": 3303,
+  "linhas_codigo": 522665,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1026,
+  "testes": 1027,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -443,8 +443,8 @@
    "linhas": 97
   },
   "e2e/routes": {
-   "arquivos": 71,
-   "linhas": 2033
+   "arquivos": 72,
+   "linhas": 2135
   },
   "e2e/search-stability.spec.ts": {
    "arquivos": 1,

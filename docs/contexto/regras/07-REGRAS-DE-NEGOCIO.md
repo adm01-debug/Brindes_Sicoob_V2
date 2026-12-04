@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4a849c1aa7` · branch `main` · 2026-12-04 20:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `623fad299e` · branch `main` · 2026-12-04 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5798,7 +5798,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7296 testes em 825 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7307 testes em 826 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5961,6 +5961,7 @@ _nenhum item encontrado_
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
+| `e2e/routes/sicoob/fluxos-por-papel.spec.ts` | 11 | Portal Sicoob — verba por PA · agente PA ve a Gestao de Verba · agente PA nao entra na tela de gravacao de verba do gestor · admin ve a tela de gravacao de verba do gestor … |
 | `supabase/functions/crm-db-bridge/inspectInsertResult.test.ts` | 11 | inspectInsertResult: normal rows array → shape=rows · inspectInsertResult: empty array → shape=empty-array · inspectInsertResult: null → shape=null · inspectInsertResult: GenericStringError as bare object … |
 | `supabase/functions/external-db-bridge/resolveProductsSelect.test.ts` | 11 | non-products table: never forces lightweight · products + id present: keeps caller select even at large limit · products + limit === threshold (50): NOT forced (boundary) · products + limit = 51 + select= … |
 | `tests/StockStatCard.test.tsx` | 11 | StockStatCard · renders title and value · applies success variant styles · applies warning variant styles … |
@@ -6101,8 +6102,7 @@ _nenhum item encontrado_
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
 | `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
 | `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| `tests/security/manage-users-authz.test.ts` | 8 | autorização de manage-users · resolve o papel de quem chama, porque is_supervisor_or_above não separa supervisor de dev · normaliza admin e manager como supervisor e trata ausência de papel como vendedor · create recusa conceder o papel dev quando quem chama não é dev … |
-| … +525 linhas — lista completa em `context.json` | | |
+| … +526 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
+  "sha": "623fad299e78857209dfd0141e4d53013c923062",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 20:43 UTC",
-  "files_total": 5461,
-  "code_files": 4004,
-  "code_lines": 590942
+  "generated_at": "2026-12-04 22:31 UTC",
+  "files_total": 5462,
+  "code_files": 4005,
+  "code_lines": 591044
  },
  "version": "1.3.2",
- "facts_hash": "1de2d0b593ac12a9",
+ "facts_hash": "959f7b0f9133e892",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,7 +366,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1549,
+   ".ts": 1550,
    ".tsx": 1511,
    ".sql": 723,
    ".mjs": 153,
@@ -66905,8 +66905,8 @@
   },
   {
    "module": "e2e",
-   "files": 152,
-   "lines": 11992,
+   "files": 153,
+   "lines": 12094,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -118632,6 +118632,50 @@
     "name": "@mobile layout sem overflow"
    },
    {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "Portal Sicoob — verba por PA"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "agente PA ve a Gestao de Verba"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "agente PA nao entra na tela de gravacao de verba do gestor"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "admin ve a tela de gravacao de verba do gestor"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "Portal Sicoob — aprovacao em lote"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "admin abre a Fila de Aprovacoes e ve as acoes por solicitacao"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "Portal Sicoob — consolidacao da Singular"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "admin ve os Agregados da Singular"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "Portal Sicoob — convite de usuario"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "admin abre Convites e o formulario de Novo convite"
+   },
+   {
+    "file": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    "name": "agente PA nao entra em Convites"
+   },
+   {
     "file": "e2e/routes/sicoob/logistica-onda-a.spec.ts",
     "name": "Sicoob • Logística Onda A — acesso anônimo"
    },
@@ -118717,15 +118761,15 @@
    },
    {
     "file": "e2e/routes/sicoob/papeis.spec.ts",
-    "name": "sem sessão, portal e admin caem em /login"
+    "name": "auth guard: sem sessão, portal e admin caem em /login"
    },
    {
     "file": "e2e/routes/sicoob/papeis.spec.ts",
-    "name": "agente PA entra no portal e não no admin"
+    "name": "auth guard: agente PA entra no portal e não no admin"
    },
    {
     "file": "e2e/routes/sicoob/papeis.spec.ts",
-    "name": "supervisor/admin entra nos pedidos e na gestão de usuários"
+    "name": "auth guard: supervisor/admin entra nos pedidos e na gestão de usuários"
    },
    {
     "file": "e2e/routes/sicoob/vendas-access.spec.ts",
@@ -187663,6 +187707,24 @@
    "lines": 41,
    "is_test": true
   },
+  "e2e/routes/sicoob/fluxos-por-papel.spec.ts": {
+   "path": "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "Portal Sicoob — verba por PA",
+    "agente PA ve a Gestao de Verba",
+    "agente PA nao entra na tela de gravacao de verba do gestor",
+    "admin ve a tela de gravacao de verba do gestor",
+    "Portal Sicoob — aprovacao em lote",
+    "admin abre a Fila de Aprovacoes e ve as acoes por solicitacao",
+    "Portal Sicoob — consolidacao da Singular",
+    "admin ve os Agregados da Singular",
+    "Portal Sicoob — convite de usuario",
+    "admin abre Convites e o formulario de Novo convite",
+    "agente PA nao entra em Convites"
+   ]
+  },
   "e2e/routes/sicoob/logistica-onda-a.spec.ts": {
    "path": "e2e/routes/sicoob/logistica-onda-a.spec.ts",
    "lines": 115,
@@ -187714,9 +187776,9 @@
    "is_test": true,
    "tests": [
     "Portal Sicoob — papéis",
-    "sem sessão, portal e admin caem em /login",
-    "agente PA entra no portal e não no admin",
-    "supervisor/admin entra nos pedidos e na gestão de usuários"
+    "auth guard: sem sessão, portal e admin caem em /login",
+    "auth guard: agente PA entra no portal e não no admin",
+    "auth guard: supervisor/admin entra nos pedidos e na gestão de usuários"
    ]
   },
   "e2e/routes/sicoob/vendas-access.spec.ts": {
@@ -266698,10 +266760,30 @@
   }
  },
  "git": {
-  "sha": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
+  "sha": "623fad299e78857209dfd0141e4d53013c923062",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "623fad2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "94be595",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)",
+    "files": [
+     "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+     "e2e/routes/sicoob/papeis.spec.ts",
+     "playwright.config.ts"
+    ]
+   },
    {
     "sha": "4a849c1",
     "date": "2026-12-04",
@@ -267068,41 +267150,20 @@
     "files": [
      ".github/workflows/sicoob-ci.yml"
     ]
-   },
-   {
-    "sha": "4689dd2",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)",
-    "files": [
-     ".edge-allowlist-baseline.json",
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "AGENTS.md",
-     "docs/execucao/manifesto-ambientes.json",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
-   },
-   {
-    "sha": "abfb1af",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)",
-    "files": [
-     "supabase/functions/generate-mockup/index.ts",
-     "supabase/functions/generate-product-seo/index.ts",
-     "supabase/functions/magic-up-score/index.ts",
-     "supabase/functions/market-intelligence-insights/index.ts",
-     "supabase/functions/semantic-search/index.ts",
-     "supabase/functions/trends-insights/index.ts",
-     "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    11
+    12
+   ],
+   [
+    "e2e/routes/sicoob/papeis.spec.ts",
+    2
+   ],
+   [
+    "playwright.config.ts",
+    2
    ],
    [
     "scripts/check-critical-test-skip-budget.mjs",
@@ -267119,6 +267180,10 @@
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     2
+   ],
+   [
+    "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
+    1
    ],
    [
     "docs/execucao/evidencias/autoridade-verbas-sicoob.json",
@@ -267166,18 +267231,6 @@
    ],
    [
     "docs/execucao/evidencias/logistica-canonica-20260922.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/notificacoes-duraveis-20260922/simulacao.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/politica-aprovacao-sicoob.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/recompra-sicoob.json",
     1
    ]
   ]
