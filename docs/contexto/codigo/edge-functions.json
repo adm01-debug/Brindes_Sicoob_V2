@@ -1382,13 +1382,14 @@
    "nome": "force-global-logout",
    "entrada": "supabase/functions/force-global-logout/index.ts",
    "arquivos": 1,
-   "linhas": 130,
+   "linhas": 204,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "admin_audit_log",
+    "profiles",
     "user_roles"
    ],
    "rpcs": [],

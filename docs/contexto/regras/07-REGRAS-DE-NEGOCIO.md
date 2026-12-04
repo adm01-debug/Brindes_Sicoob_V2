@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1ff5c60d4` · branch `main` · 2026-12-04 15:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e58030d728` · branch `main` · 2026-12-04 15:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6586,4 +6586,4 @@ _nenhum item encontrado_
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
 | (industryError/CRM) nao pode esconder um numero que foi medido. O aviso e o | `src/hooks/bi/useClientsComparison.ts` |
-| … +430 linhas — lista completa em `context.json` | |
+| … +431 linhas — lista completa em `context.json` | |

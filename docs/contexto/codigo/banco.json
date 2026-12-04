@@ -9229,7 +9229,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "sicoob-seed",
     "sicoob-seed-qa"
@@ -26571,6 +26571,7 @@
     "crm-db-bridge",
     "e2e-auth-test",
     "expert-chat",
+    "force-global-logout",
     "kit-public-view",
     "manage-users",
     "process-scheduled-reports",

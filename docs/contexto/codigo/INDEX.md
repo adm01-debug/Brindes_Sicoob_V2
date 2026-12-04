@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e1ff5c60d4dfcd1b52a5df6c964e453f757564c1` (2026-12-04T14:56:19Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e58030d72818bc9a636263beda0d4fed5ecf6e7e` (2026-12-04T15:39:19Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5472 |
 | arquivos_codigo | 3317 |
-| linhas_codigo | 526457 |
+| linhas_codigo | 526682 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/a11y | 0 | 0 | 5 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 291 | 123 | 22 | 54 |
+| components/admin | 0 | 0 | 291 | 123 | 22 | 55 |
 | components/bi | 0 | 0 | 23 | 24 | 4 | 5 |
 | components/cart | 0 | 0 | 18 | 11 | 3 | 11 |
 | components/catalog | 0 | 0 | 9 | 144 | 9 | 17 |
@@ -351,7 +351,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `external-db-inspect` — tabelas: -; chamada por 2 arquivo(s) do front
 - `favorites-public-react` — tabelas: bot_detection_log, favorite_item_reactions, favorite_items, favorite_lists; chamada por 1 arquivo(s) do front
 - `favorites-watcher` (verify_jwt=false) — tabelas: favorite_items, products, workspace_notifications; chamada por 0 arquivo(s) do front
-- `force-global-logout` — tabelas: admin_audit_log, user_roles; chamada por 1 arquivo(s) do front
+- `force-global-logout` — tabelas: admin_audit_log, profiles, user_roles; chamada por 1 arquivo(s) do front
 - `full-op-diagnostics` — tabelas: step_up_tokens; chamada por 1 arquivo(s) do front
 - `generate-ad-image` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `generate-ad-prompt` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -490,8 +490,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38398 nós · 64190 arestas · 2808 comunidades · grafo do commit `e1ff5c60`
-- comunidades maiores: ref_lib (655), ref_components (553), ref_integrations (459), lucide-react (304), ref_node_fs (272), sonner (232), react-router-dom (205), framer-motion (200), ref_contexts (175), date-fns (174), ref_pages (168), getCorsHeaders (168)
+- 38408 nós · 64207 arestas · 2851 comunidades · grafo do commit `e58030d7`
+- comunidades maiores: ref_lib (691), ref_components (554), ref_integrations (455), react (259), react-router-dom (216), framer-motion (211), expert-chat/index.ts (204), ref_pages (200), external-db-bridge/index.ts (175), ref_stores (173), ref_node_fs (169), getCorsHeaders (160)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -507,10 +507,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
 - src/integrations/supabase/types.ts (10)
-- .github/workflows/ci.yml (9)
 - AGENTS.md (9)
 - src/components/layout/SidebarReorganized.tsx (9)
 - src/hooks/useQuoteBuilderState.ts (9)
+- tests/admin/admin-route-contract.test.ts (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `e58030d` feat(auth): revoga sessões por unidade além do logout global (#635)
 - 2026-12-04 `e1ff5c6` feat(verba): fecha e reabre competencia pela tela de verbas (#636)
 - 2026-12-04 `4336dc1` docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)
 - 2026-12-04 `242c875` docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `88b8cfc` docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)
 - 2026-12-04 `a7b2b11` fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)
 - 2026-12-04 `5f06ccb` fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)
-- 2026-12-03 `56de129` chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2429,6 +2429,7 @@
     "useAutoDefenseRows",
     "useBlockIp",
     "useCallback",
+    "useCooperativasAtivas",
     "useEffect",
     "useForceGlobalLogout",
     "useHardeningHealth",
@@ -2443,6 +2444,7 @@
    "tabelas": [
     "admin_audit_log",
     "bot_detection_log",
+    "cooperativas",
     "hardening_health_snapshots",
     "ip_access_control",
     "kit_share_tokens",

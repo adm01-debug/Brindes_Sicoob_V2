@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1ff5c60d4dfcd1b52a5df6c964e453f757564c1",
+  "commit": "e58030d72818bc9a636263beda0d4fed5ecf6e7e",
   "branch": "main",
-  "data_commit": "2026-12-04T14:56:19Z",
+  "data_commit": "2026-12-04T15:39:19Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e58030d",
+    "data": "2026-12-04",
+    "assunto": "feat(auth): revoga sessões por unidade além do logout global (#635)"
+   },
    {
     "sha": "e1ff5c6",
     "data": "2026-12-04",
@@ -126,18 +131,13 @@
     "sha": "1431061",
     "data": "2026-12-02",
     "assunto": "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)"
-   },
-   {
-    "sha": "4af6b4b",
-    "data": "2026-12-02",
-    "assunto": "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 539,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 342
+    "mudancas": 343
    },
    {
     "pasta": "src/pages/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -242,10 +242,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
@@ -260,6 +256,10 @@
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -278,10 +278,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "PENDENCIAS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5472,
   "arquivos_codigo": 3317,
-  "linhas_codigo": 526457,
+  "linhas_codigo": 526682,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167666
+   "linhas": 167810
   },
   "src/constants": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "supabase/functions": {
    "arquivos": 236,
-   "linhas": 39649
+   "linhas": 39723
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -952,7 +952,7 @@
   },
   "tests/p0": {
    "arquivos": 8,
-   "linhas": 872
+   "linhas": 879
   },
   "tests/pages": {
    "arquivos": 40,
@@ -1166,7 +1166,7 @@
   }
  ],
  "qualidade": {
-  "any": 520,
+  "any": 522,
   "console_log": 497,
   "ts_ignore": 6,
   "eslint_disable": 4,

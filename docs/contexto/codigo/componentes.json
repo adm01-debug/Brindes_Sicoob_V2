@@ -3014,12 +3014,14 @@
     "ForceGlobalLogoutDialog"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 236,
    "dominio": "components/admin",
    "hooks_locais": [
     "useToast"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cooperativas"
+   ],
    "edges": [
     "force-global-logout"
    ],
@@ -15343,7 +15345,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "orfao": false
   },
   {

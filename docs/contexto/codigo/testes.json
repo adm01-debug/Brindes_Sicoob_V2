@@ -7124,7 +7124,7 @@
   {
    "arquivo": "tests/p0/auth-recovery.test.ts",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 120,
    "testa": [
     "src/pages/sicoob/SicoobInvitationAcceptPage.tsx"
    ],
