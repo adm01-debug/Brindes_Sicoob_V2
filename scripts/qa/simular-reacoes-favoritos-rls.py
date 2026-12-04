@@ -5,6 +5,7 @@ import json
 import subprocess
 import uuid
 
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 
@@ -181,10 +182,10 @@ try:
     evidence["resultado"] = "aprovado"
 except Exception:
     evidence["resultado"] = "falhou"
-    EVIDENCE.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n")
+    EVIDENCE = gravar_evidencia(EVIDENCE, evidence, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
     raise
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
 
-EVIDENCE.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n")
+EVIDENCE = gravar_evidencia(EVIDENCE, evidence, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
 print(json.dumps(evidence, ensure_ascii=False))
