@@ -9015,6 +9015,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/navigation/dirty-registry.ts",
    "src/lib/quote-status-config.ts",
+   "src/lib/quotes/quote-create-key.ts",
    "src/lib/quotes/quote-draft-scope.ts",
    "src/lib/validations/index.ts",
    "src/types/quote-builder.ts",

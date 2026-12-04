@@ -16,13 +16,13 @@
    "src/pages (22)"
   ],
   "servicos_logica": [
-   "src/lib (170)",
+   "src/lib (171)",
    "src/utils (34)",
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (778)",
-   "e2e/ (151)",
+   "tests/ (761)",
+   "e2e/ (152)",
    "outro (60)"
   ],
   "edge_functions": "supabase/functions",
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(auth): revoga sessões por unidade além do logout global (#635)",
-   "feat(verba): fecha e reabre competencia pela tela de verbas (#636)",
-   "docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)",
-   "docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)",
-   "fix(comparador): prazo de entrega vem do catalogo, nao do status de estoque (PLB-04) (#633)"
+   "fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)",
+   "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)",
+   "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)",
+   "docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)",
+   "test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3080)",
+   "TypeScript (3065)",
    "Markdown (982)",
    "SQL (723)",
    "JSON (297)",
@@ -1210,7 +1210,7 @@
   {
    "arquivo": "docs/TESTING.md",
    "titulo": "Guia de testes",
-   "linhas": 59
+   "linhas": 65
   },
   {
    "arquivo": "docs/auditoria-validacao-2026-09-22.md",
@@ -1998,7 +1998,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 47
+    "ocorrencias": 46
    },
    {
     "papel": "supervisor",
@@ -2010,11 +2010,11 @@
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 27
+    "ocorrencias": 25
    },
    {
     "papel": "admin",
-    "ocorrencias": 25
+    "ocorrencias": 22
    },
    {
     "papel": "agente",
@@ -2049,10 +2049,6 @@
     "ocorrencias": 7
    },
    {
-    "papel": "manager",
-    "ocorrencias": 7
-   },
-   {
     "papel": "region",
     "ocorrencias": 7
    },
@@ -2078,6 +2074,10 @@
    },
    {
     "papel": "authenticated",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "manager",
     "ocorrencias": 5
    },
    {

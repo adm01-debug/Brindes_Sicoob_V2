@@ -5,22 +5,22 @@
   "vitest",
   "playwright"
  ],
- "total": 1042,
+ "total": 1026,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 178,
+  "e2e": 161,
   "pytest": 2,
   "qa": 50,
-  "unit": 798
+  "unit": 799
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 778
+   "arquivos": 761
   },
   {
    "padrao": "e2e/",
-   "arquivos": 151
+   "arquivos": 152
   },
   {
    "padrao": "outro",
@@ -368,7 +368,7 @@
   {
    "arquivo": "e2e/flows/p0/01-auth-recovery.spec.ts",
    "tipo": "e2e",
-   "linhas": 45,
+   "linhas": 48,
    "testa": [],
    "casos": 3
   },
@@ -417,9 +417,9 @@
   {
    "arquivo": "e2e/flows/p0/08-password-recovery.spec.ts",
    "tipo": "e2e",
-   "linhas": 175,
+   "linhas": 174,
    "testa": [],
-   "casos": 8
+   "casos": 7
   },
   {
    "arquivo": "e2e/flows/pwa-performance.spec.ts",
@@ -1068,6 +1068,13 @@
    "casos": 6
   },
   {
+   "arquivo": "e2e/routes/sicoob/papeis.spec.ts",
+   "tipo": "e2e",
+   "linhas": 62,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "e2e/routes/sicoob/vendas-access.spec.ts",
    "tipo": "e2e",
    "linhas": 57,
@@ -1217,7 +1224,7 @@
   {
    "arquivo": "scripts/qa/simular-autoridade-verbas-sicoob.py",
    "tipo": "qa",
-   "linhas": 293,
+   "linhas": 294,
    "testa": [],
    "casos": 0
   },
@@ -1287,7 +1294,7 @@
   {
    "arquivo": "scripts/qa/simular-duplicacao-pedido-atomica.py",
    "tipo": "qa",
-   "linhas": 216,
+   "linhas": 220,
    "testa": [],
    "casos": 0
   },
@@ -1301,7 +1308,7 @@
   {
    "arquivo": "scripts/qa/simular-escopo-orcamento-ativo.py",
    "tipo": "qa",
-   "linhas": 206,
+   "linhas": 205,
    "testa": [],
    "casos": 0
   },
@@ -1343,7 +1350,7 @@
   {
    "arquivo": "scripts/qa/simular-logistica-canonica.py",
    "tipo": "qa",
-   "linhas": 106,
+   "linhas": 107,
    "testa": [],
    "casos": 0
   },
@@ -1364,7 +1371,7 @@
   {
    "arquivo": "scripts/qa/simular-outbox-aprovacao.py",
    "tipo": "qa",
-   "linhas": 170,
+   "linhas": 171,
    "testa": [],
    "casos": 0
   },
@@ -1378,14 +1385,14 @@
   {
    "arquivo": "scripts/qa/simular-reacoes-favoritos-rls.py",
    "tipo": "qa",
-   "linhas": 191,
+   "linhas": 192,
    "testa": [],
    "casos": 0
   },
   {
    "arquivo": "scripts/qa/simular-recompra-sicoob.py",
    "tipo": "qa",
-   "linhas": 301,
+   "linhas": 302,
    "testa": [],
    "casos": 0
   },
@@ -1413,7 +1420,7 @@
   {
    "arquivo": "scripts/qa/simular-sla-pedido-sicoob.py",
    "tipo": "qa",
-   "linhas": 262,
+   "linhas": 261,
    "testa": [],
    "casos": 0
   },
@@ -1441,7 +1448,7 @@
   {
    "arquivo": "scripts/qa/simular-verba-legada.py",
    "tipo": "qa",
-   "linhas": 33,
+   "linhas": 34,
    "testa": [],
    "casos": 0
   },
@@ -4093,27 +4100,6 @@
    "casos": 4
   },
   {
-   "arquivo": "tests/e2e/admin-module.test.ts",
-   "tipo": "e2e",
-   "linhas": 155,
-   "testa": [],
-   "casos": 39
-  },
-  {
-   "arquivo": "tests/e2e/analytics-bi.test.ts",
-   "tipo": "e2e",
-   "linhas": 122,
-   "testa": [],
-   "casos": 24
-  },
-  {
-   "arquivo": "tests/e2e/auth-flow.test.tsx",
-   "tipo": "e2e",
-   "linhas": 188,
-   "testa": [],
-   "casos": 36
-  },
-  {
    "arquivo": "tests/e2e/catalog-price-freshness-badge.test.tsx",
    "tipo": "e2e",
    "linhas": 299,
@@ -4137,13 +4123,6 @@
    "casos": 5
   },
   {
-   "arquivo": "tests/e2e/cross-cutting-regression.test.ts",
-   "tipo": "e2e",
-   "linhas": 325,
-   "testa": [],
-   "casos": 48
-  },
-  {
    "arquivo": "tests/e2e/infra-banners-prod.test.tsx",
    "tipo": "e2e",
    "linhas": 143,
@@ -4155,22 +4134,6 @@
    "casos": 6
   },
   {
-   "arquivo": "tests/e2e/kit-builder-flow.test.ts",
-   "tipo": "e2e",
-   "linhas": 375,
-   "testa": [],
-   "casos": 38
-  },
-  {
-   "arquivo": "tests/e2e/navigation-layout.test.tsx",
-   "tipo": "e2e",
-   "linhas": 163,
-   "testa": [
-    "src/pages/NotFound.tsx"
-   ],
-   "casos": 30
-  },
-  {
    "arquivo": "tests/e2e/orders-module.test.ts",
    "tipo": "e2e",
    "linhas": 136,
@@ -4178,76 +4141,6 @@
     "src/types/sicoob/orders.ts"
    ],
    "casos": 22
-  },
-  {
-   "arquivo": "tests/e2e/performance.test.ts",
-   "tipo": "e2e",
-   "linhas": 99,
-   "testa": [],
-   "casos": 25
-  },
-  {
-   "arquivo": "tests/e2e/phase1-foundation-types.test.ts",
-   "tipo": "e2e",
-   "linhas": 285,
-   "testa": [],
-   "casos": 30
-  },
-  {
-   "arquivo": "tests/e2e/phase2-filters-catalog.test.ts",
-   "tipo": "e2e",
-   "linhas": 288,
-   "testa": [],
-   "casos": 35
-  },
-  {
-   "arquivo": "tests/e2e/phase3-detail-experience.test.ts",
-   "tipo": "e2e",
-   "linhas": 410,
-   "testa": [],
-   "casos": 35
-  },
-  {
-   "arquivo": "tests/e2e/phase4-admin-grid.test.ts",
-   "tipo": "e2e",
-   "linhas": 294,
-   "testa": [],
-   "casos": 33
-  },
-  {
-   "arquivo": "tests/e2e/phase5-propagation.test.ts",
-   "tipo": "e2e",
-   "linhas": 410,
-   "testa": [],
-   "casos": 31
-  },
-  {
-   "arquivo": "tests/e2e/products-catalog.test.ts",
-   "tipo": "e2e",
-   "linhas": 210,
-   "testa": [],
-   "casos": 50
-  },
-  {
-   "arquivo": "tests/e2e/profile-user.test.ts",
-   "tipo": "e2e",
-   "linhas": 102,
-   "testa": [],
-   "casos": 22
-  },
-  {
-   "arquivo": "tests/e2e/quotes-flow.test.ts",
-   "tipo": "e2e",
-   "linhas": 243,
-   "testa": [],
-   "casos": 53
-  },
-  {
-   "arquivo": "tests/e2e/rbac-dev-technical-routes.test.ts",
-   "tipo": "e2e",
-   "linhas": 44,
-   "testa": [],
-   "casos": 2
   },
   {
    "arquivo": "tests/e2e/search-experience.test.tsx",
@@ -4258,20 +4151,6 @@
     "src/hooks/search/useVoiceSearchAction.ts"
    ],
    "casos": 4
-  },
-  {
-   "arquivo": "tests/e2e/seller-carts.test.ts",
-   "tipo": "e2e",
-   "linhas": 160,
-   "testa": [],
-   "casos": 19
-  },
-  {
-   "arquivo": "tests/e2e/tools-simulator.test.ts",
-   "tipo": "e2e",
-   "linhas": 205,
-   "testa": [],
-   "casos": 43
   },
   {
    "arquivo": "tests/e2e/ui-components.test.tsx",
@@ -6865,6 +6744,15 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/lib/quotes/quote-create-key.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/lib/quotes/quote-create-key.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/lib/quotes/quote-draft-scope.test.ts",
    "tipo": "unit",
    "linhas": 27,
@@ -7151,7 +7039,7 @@
   {
    "arquivo": "tests/p0/rls-data-integrity.test.ts",
    "tipo": "unit",
-   "linhas": 196,
+   "linhas": 199,
    "testa": [],
    "casos": 17
   },
@@ -7556,9 +7444,11 @@
   {
    "arquivo": "tests/rls/critical-tables-rls.test.ts",
    "tipo": "unit",
-   "linhas": 484,
-   "testa": [],
-   "casos": 46
+   "linhas": 204,
+   "testa": [
+    "scripts/db/supabase-sql-client.mjs"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "tests/rls/dev-routes-guarded.test.ts",
@@ -9142,7 +9032,7 @@
   "scripts/db/check-runtime-refs.mjs": 1,
   "scripts/db/classify-migration-backlog.mjs": 2,
   "scripts/db/import-api-inventory.mjs": 2,
-  "scripts/db/supabase-sql-client.mjs": 2,
+  "scripts/db/supabase-sql-client.mjs": 3,
   "scripts/e2e-target.mjs": 4,
   "scripts/enterprise-dossier-builder.mjs": 1,
   "scripts/generate-audit-dossier.mjs": 1,
@@ -9578,6 +9468,7 @@
   "src/lib/qa-seed.ts": 1,
   "src/lib/query-config.ts": 3,
   "src/lib/quote-status-config.ts": 1,
+  "src/lib/quotes/quote-create-key.ts": 1,
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/rbac/route-matrix.ts": 3,
   "src/lib/sentry.ts": 1,
@@ -9615,7 +9506,7 @@
   "src/pages/MagicUp.tsx": 1,
   "src/pages/MeuPerfilPage.tsx": 1,
   "src/pages/MockupHistoryPage.tsx": 1,
-  "src/pages/NotFound.tsx": 2,
+  "src/pages/NotFound.tsx": 1,
   "src/pages/OrdersPage.tsx": 4,
   "src/pages/PWAInstallPage.tsx": 1,
   "src/pages/ProductDetail.tsx": 1,

@@ -2,11 +2,41 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e58030d72818bc9a636263beda0d4fed5ecf6e7e",
+  "commit": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
   "branch": "main",
-  "data_commit": "2026-12-04T15:39:19Z",
+  "data_commit": "2026-12-04T20:37:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4a849c1",
+    "data": "2026-12-04",
+    "assunto": "fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)"
+   },
+   {
+    "sha": "e644c3a",
+    "data": "2026-12-04",
+    "assunto": "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)"
+   },
+   {
+    "sha": "16ff1b2",
+    "data": "2026-12-04",
+    "assunto": "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)"
+   },
+   {
+    "sha": "316603f",
+    "data": "2026-12-04",
+    "assunto": "docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)"
+   },
+   {
+    "sha": "1b445d9",
+    "data": "2026-12-04",
+    "assunto": "test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)"
+   },
+   {
+    "sha": "8ea045b",
+    "data": "2026-12-04",
+    "assunto": "docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)"
+   },
    {
     "sha": "e58030d",
     "data": "2026-12-04",
@@ -101,51 +131,21 @@
     "sha": "d7a4006",
     "data": "2026-12-03",
     "assunto": "docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)"
-   },
-   {
-    "sha": "1bcb3ff",
-    "data": "2026-12-03",
-    "assunto": "feat: curadoria de recomendacoes por ramo editavel no admin (ADM-39) (#521)"
-   },
-   {
-    "sha": "5d85ef0",
-    "data": "2026-12-03",
-    "assunto": "feat(db): retenção para alerta técnico em workspace_notifications (#606)"
-   },
-   {
-    "sha": "d9ce26c",
-    "data": "2026-12-03",
-    "assunto": "ci(gate): run cancelado deixa de virar vermelho permanente (#608)"
-   },
-   {
-    "sha": "4689dd2",
-    "data": "2026-12-03",
-    "assunto": "feat(deploy): allowlist de publicação passa a 95 funções — o furo de cobertura fecha em zero (#590)"
-   },
-   {
-    "sha": "abfb1af",
-    "data": "2026-12-02",
-    "assunto": "fix(edge): cerca nomeada e template de uma passada em 6 edges de IA (#603)"
-   },
-   {
-    "sha": "1431061",
-    "data": "2026-12-02",
-    "assunto": "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)"
    }
   ],
-  "arquivos_mudados_7d": 539,
+  "arquivos_mudados_7d": 596,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
     "mudancas": 343
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 122
+    "pasta": "docs/execucao/evidencias",
+    "mudancas": 131
    },
    {
-    "pasta": "docs/execucao/evidencias",
-    "mudancas": 112
+    "pasta": "src/pages/admin",
+    "mudancas": 122
    },
    {
     "pasta": "src/components/quotes",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 68
+    "mudancas": 70
    },
    {
     "pasta": "src/components/ui",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 26
+    "mudancas": 28
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -226,10 +226,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 10
    },
@@ -238,7 +234,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 10
    },
    {
@@ -246,20 +242,20 @@
     "mudancas": 9
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -278,7 +274,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
    {
@@ -294,7 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "docs/agentes/servicos.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5472,
-  "arquivos_codigo": 3317,
-  "linhas_codigo": 526682,
+  "arquivos_total": 5457,
+  "arquivos_codigo": 3302,
+  "linhas_codigo": 522563,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1042,
+  "testes": 1026,
   "workflows": 18,
   "scripts": 124,
   "docs_md": 982
@@ -384,7 +384,7 @@
   },
   "e2e/flows": {
    "arquivos": 40,
-   "linhas": 5286
+   "linhas": 5288
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -443,8 +443,8 @@
    "linhas": 97
   },
   "e2e/routes": {
-   "arquivos": 70,
-   "linhas": 1971
+   "arquivos": 71,
+   "linhas": 2033
   },
   "e2e/search-stability.spec.ts": {
    "arquivos": 1,
@@ -464,7 +464,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 321
+   "linhas": 327
   },
   "playwright.pwa.config.ts": {
    "arquivos": 1,
@@ -512,7 +512,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 143
+   "linhas": 147
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
@@ -692,7 +692,7 @@
   },
   "scripts/qa": {
    "arquivos": 46,
-   "linhas": 11411
+   "linhas": 11419
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -804,15 +804,15 @@
   },
   "src/hooks": {
    "arquivos": 318,
-   "linhas": 49411
+   "linhas": 49455
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 13874
   },
   "src/lib": {
-   "arquivos": 170,
-   "linhas": 23300
+   "arquivos": 171,
+   "linhas": 23362
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -907,8 +907,8 @@
    "linhas": 31
   },
   "tests/e2e": {
-   "arquivos": 26,
-   "linhas": 5142
+   "arquivos": 8,
+   "linhas": 1064
   },
   "tests/e2e-nav-helper.test.ts": {
    "arquivos": 1,
@@ -939,8 +939,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 89,
-   "linhas": 10292
+   "arquivos": 90,
+   "linhas": 10341
   },
   "tests/load": {
    "arquivos": 1,
@@ -952,7 +952,7 @@
   },
   "tests/p0": {
    "arquivos": 8,
-   "linhas": 879
+   "linhas": 882
   },
   "tests/pages": {
    "arquivos": 40,
@@ -968,7 +968,7 @@
   },
   "tests/rls": {
    "arquivos": 6,
-   "linhas": 1044
+   "linhas": 764
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1060,7 +1060,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 79
+   "linhas": 78
   }
  },
  "maiores_arquivos": [
@@ -1094,7 +1094,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1128
+   "linhas": 1172
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1166,7 +1166,7 @@
   }
  ],
  "qualidade": {
-  "any": 522,
+  "any": 515,
   "console_log": 497,
   "ts_ignore": 6,
   "eslint_disable": 4,

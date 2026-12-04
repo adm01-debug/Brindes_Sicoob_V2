@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 254,
+ "total": 255,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 170,
+  "lib": 171,
   "python": 12,
   "services": 25,
   "stores": 6,
@@ -4351,6 +4351,30 @@
     "lib",
     "pages",
     "pages/quotes-dashboard"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/quotes/quote-create-key.ts",
+   "camada": "lib",
+   "exports": [
+    "esquecerChaveDeCriacao",
+    "lerOuCriarChaveDeCriacao"
+   ],
+   "export_default": null,
+   "linhas": 62,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
    ],
    "coberto_por_testes": 1,
    "orfao": false

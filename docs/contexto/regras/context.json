@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e58030d72818bc9a636263beda0d4fed5ecf6e7e",
+  "sha": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 15:44 UTC",
-  "files_total": 5476,
-  "code_files": 4019,
-  "code_lines": 595061
+  "generated_at": "2026-12-04 20:43 UTC",
+  "files_total": 5461,
+  "code_files": 4004,
+  "code_lines": 590942
  },
  "version": "1.3.2",
- "facts_hash": "123bc425f9ba86c8",
+ "facts_hash": "1de2d0b593ac12a9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -366,8 +366,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1562,
-   ".tsx": 1513,
+   ".ts": 1549,
+   ".tsx": 1511,
    ".sql": 723,
    ".mjs": 153,
    ".py": 75,
@@ -58743,7 +58743,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 173
+    "deps_count": 174
    },
    {
     "path": "",
@@ -66759,7 +66759,7 @@
   {
    "module": "(raiz)",
    "files": 9,
-   "lines": 1289,
+   "lines": 1294,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -66905,8 +66905,8 @@
   },
   {
    "module": "e2e",
-   "files": 151,
-   "lines": 11928,
+   "files": 152,
+   "lines": 11992,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -67051,7 +67051,7 @@
   {
    "module": "scripts",
    "files": 180,
-   "lines": 43224,
+   "lines": 43236,
    "tables": [
     "a",
     "admin_audit_log",
@@ -67630,7 +67630,7 @@
   {
    "module": "src/hooks",
    "files": 318,
-   "lines": 49411,
+   "lines": 49455,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -67908,8 +67908,8 @@
   },
   {
    "module": "src/lib",
-   "files": 170,
-   "lines": 23300,
+   "files": 171,
+   "lines": 23362,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -69073,8 +69073,8 @@
   },
   {
    "module": "tests",
-   "files": 802,
-   "lines": 105351,
+   "files": 785,
+   "lines": 101045,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73675,6 +73675,7 @@
     "scripts/db/supabase-sql-client.mjs",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/supabase_snapshot/snapshot.py",
+    "tests/rls/critical-tables-rls.test.ts",
     "tests/scripts/db-scripts-hardening.test.ts"
    ],
    "SUPABASE_ANON_KEY": [
@@ -73719,6 +73720,7 @@
     "scripts/db/audit-core-rls.mjs",
     "scripts/db/supabase-sql-client.mjs",
     "scripts/supabase_snapshot/snapshot.py",
+    "tests/rls/critical-tables-rls.test.ts",
     "tests/scripts/db-scripts-hardening.test.ts",
     "tests/scripts/gates-hardening.test.ts"
    ],
@@ -84981,6 +84983,10 @@
    {
     "file": "src/lib/personalization/services/pricing.service.ts",
     "text": "* Orquestra lógica de negócio para cálculo de preços."
+   },
+   {
+    "file": "src/lib/quotes/quote-create-key.ts",
+    "text": "Mesma razão do `catch` acima: nada a fazer, a chave expira com a sessão."
    },
    {
     "file": "src/lib/rbac/route-matrix.ts",
@@ -113327,7 +113333,7 @@
     "file": "src/hooks/useQuoteBuilderState.ts",
     "name": "applyQuoteTransition",
     "params": "params: TransitionQuoteParams,",
-    "body": "const quoteId = params.quote.id; if (!quoteId) return { aplicada: false, saltosDeVersao: 0, statusVigente: null }; let saltosDeVersao = 0; let statusVigente: string | null = null; let effectiveStatus = params.persistedStatus; if (quoteStatusRequiresDraftReset(effectiveStatus)) { const reopened = await params.updateQuoteStatus(quoteId, \"draft\"); if (!reopened) return { aplicada: false, saltosDeVersao, statusVigente }; effectiveStatus = \"draft\"; saltosDeVersao = 1; statusVigente = \"draft\"; } const …"
+    "body": "const quoteId = params.quote.id; if (!quoteId) return { aplicada: false, saltosDeVersao: 0, statusVigente: null }; let saltosDeVersao = 0; let statusVigente: string | null = null; let effectiveStatus = params.persistedStatus; if (quoteStatusRequiresDraftReset(effectiveStatus)) { const reopened = await params.updateQuoteStatus(quoteId, 'draft'); if (!reopened) return { aplicada: false, saltosDeVersao, statusVigente }; effectiveStatus = 'draft'; saltosDeVersao = 1; statusVigente = 'draft'; } const …"
    },
    {
     "file": "src/hooks/useQuoteBuilderState.ts",
@@ -114318,6 +114324,12 @@
     "name": "calculatePriceFromTable",
     "params": "table: TabelaPrecoTecnica, params: PriceCalculationParams",
     "body": "const { quantity, colors } = params; const firstTier = table.faixas[0]; if (!firstTier) { throw new Error(`Tabela de preço \"${table.codigoTabelaOpcao}\" não possui faixas de quantidade configuradas`); } // Encontrar faixa adequada let tierUsed = firstTier; for (const faixa of table.faixas) { if (quantity >= faixa.quantidadeMinima) { tierUsed = faixa; } else { break; } } const unitPrice = priceAdjustedForColors(tierUsed.precoUnitario, table, colors); const subtotal = unitPrice * quantity; const gr …"
+   },
+   {
+    "file": "src/lib/quotes/quote-create-key.ts",
+    "name": "gerar",
+    "params": "",
+    "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
    },
    {
     "file": "src/lib/security/file-validation.ts",
@@ -118405,7 +118417,7 @@
    },
    {
     "file": "e2e/flows/p0/01-auth-recovery.spec.ts",
-    "name": "sessão expirada durante navegação redireciona para /login com returnTo"
+    "name": "sessão expirada durante navegação redireciona para /login"
    },
    {
     "file": "e2e/flows/p0/01-auth-recovery.spec.ts",
@@ -118525,11 +118537,11 @@
    },
    {
     "file": "e2e/flows/p0/08-password-recovery.spec.ts",
-    "name": "positivo: /reset-password com token válido aceita senha forte e habilita submit"
+    "name": "positivo: /redefinir-senha com token válido aceita senha forte e habilita submit"
    },
    {
     "file": "e2e/flows/p0/08-password-recovery.spec.ts",
-    "name": "negativo: acesso a /reset-password SEM token → mensagem ou redirect, nunca habilita reset"
+    "name": "negativo: acesso a /redefinir-senha SEM token → mensagem ou redirect, nunca habilita reset"
    },
    {
     "file": "e2e/flows/p0/08-password-recovery.spec.ts",
@@ -118698,6 +118710,22 @@
    {
     "file": "e2e/routes/sicoob/orders-list.spec.ts",
     "name": "timeline: pagination and chronology"
+   },
+   {
+    "file": "e2e/routes/sicoob/papeis.spec.ts",
+    "name": "Portal Sicoob — papéis"
+   },
+   {
+    "file": "e2e/routes/sicoob/papeis.spec.ts",
+    "name": "sem sessão, portal e admin caem em /login"
+   },
+   {
+    "file": "e2e/routes/sicoob/papeis.spec.ts",
+    "name": "agente PA entra no portal e não no admin"
+   },
+   {
+    "file": "e2e/routes/sicoob/papeis.spec.ts",
+    "name": "supervisor/admin entra nos pedidos e na gestão de usuários"
    },
    {
     "file": "e2e/routes/sicoob/vendas-access.spec.ts",
@@ -128608,466 +128636,6 @@
     "name": "rejeita modos simultâneos: %s"
    },
    {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "E2E Admin — User Management"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "lists all users"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "filters active users"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "filters inactive users"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "filters by role"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "filters by department"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "search by name"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "search by email"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "users with no login"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "activate user"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "deactivate user"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "change role"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "E2E Admin — RBAC"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "admin has most permissions"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "manager has more than vendedor"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "vendedor can read products"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "vendedor cannot write products"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "admin can delete users"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "vendedor cannot delete users"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "admin has users.write"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "vendedor lacks users.write"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "manager can write products"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "E2E Admin — Product Registration"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has required fields"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has colors array"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has images array"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has dimensions"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "SKU format is valid"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "active by default"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "E2E Admin — Security"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has max login attempts"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "lockout duration > 0"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "password min length >= 8"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "requires all char types"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "session timeout is 8 hours"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "IP whitelist has entries"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "CIDR notation valid"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "E2E Admin — Telemetry"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "tracks operation type"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has duration"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "has severity"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "tracks record count"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "no error by default"
-   },
-   {
-    "file": "tests/e2e/admin-module.test.ts",
-    "name": "slow query detection"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "E2E Analytics — BI Metrics"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "total = approved + rejected + pending"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "conversion rate is correct"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "avg ticket = revenue / approved"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has top products"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has top clients"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "month-over-month growth"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "E2E Analytics — Chart Data"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has 6 months of data"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "data has month label"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "data has quotes count"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "data has revenue"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "total revenue across months"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "best month by revenue"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "best month by quotes"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "E2E Analytics — Date Filters"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has 6 range options"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "includes today"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "includes custom"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "7d range is 7 days back"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "30d range is 30 days"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "E2E Analytics — Export"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "supports CSV"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "supports XLSX"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "supports PDF"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has 3 formats"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "E2E Analytics — Trends"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "has trend categories"
-   },
-   {
-    "file": "tests/e2e/analytics-bi.test.ts",
-    "name": "category "
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — Login Validation"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects empty email"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects invalid email format"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects email without domain"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects password < 6 chars"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts valid login"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts email with subdomain"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts long password"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects email with spaces"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — Signup Validation"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts valid signup"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects name < 2 chars"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects empty name"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects no uppercase"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects no lowercase"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects no number"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects no special char"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects password < 8 chars"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects mismatched passwords"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts name with accents"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "accepts complex password"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "rejects invalid email in signup"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — Protected Route Redirect"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "unauthenticated users should be redirected"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — Role Mapping"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "app has exactly 3 roles"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "admin is a valid role"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "manager is a valid role"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "vendedor is a valid role"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "canManage is true for admin"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "canManage is true for manager"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "canManage is false for vendedor"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — IP Validation"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "valid IPv4"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "192.168.1.1"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "localhost"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "127.0.0.1"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "invalid IP"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "abc"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "E2E Auth — Flow Simulation (Full User Path)"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "simulates full path: Login -> Products -> Cart -> Checkout"
-   },
-   {
-    "file": "tests/e2e/auth-flow.test.tsx",
-    "name": "handles session expiration and re-login"
-   },
-   {
     "file": "tests/e2e/catalog-price-freshness-badge.test.tsx",
     "name": "E2E Catálogo — visibilidade do PriceFreshnessBadge por host"
    },
@@ -129228,226 +128796,6 @@
     "name": "falha visivelmente quando a Edge Function reporta limpeza incompleta"
    },
    {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Currency Formatting"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formats BRL correctly"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formats zero"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formats large number"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formats negative"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formatNumber with thousands"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "formatNumber small"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Wizard Step Regression"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "wizard still has 3 base steps"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product step first"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "results step last"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Price Tier Regression"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "1 unit = R$12"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "50 units = R$10.50"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "100 units = R$8.90"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "250 units = R$7.50"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "500 units = R$6.00"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "1000 units = R$5.00"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "boundary: 49 = R$12"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "boundary: 99 = R$10.50"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "boundary: 999 = R$6.00"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "10000 units = R$5.00"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Size Ordering Edge Cases"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "empty array stays empty"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "single element"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "all standard sizes"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "duplicate sizes"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "unknown sizes sorted alphabetically"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "mix of known and unknown"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "handles case mismatch"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Color Hex Edge Cases"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "valid 6-char hex"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "valid 3-char hex"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "lowercase hex"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "mixed case hex"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "invalid: no hash"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "invalid: 4 chars"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "invalid: special chars"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "invalid: empty"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Full Product Variant Pipeline"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product with no variations shows no grid"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product with colors only shows flat list"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product with colors + sizes shows grid matrix"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product with gender shows badge"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "product without gender shows no badge"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Data Consistency"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "size_code exists in quote_items schema"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "KitItem has selectedSize field"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "VariantSelectionData has size field"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "ProductVariant has size_code and sale_price"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "Cross-Cutting — Performance with large datasets"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "handles 1000 variants efficiently"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "handles 5000 variants for size extraction"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "handles 200 products for gender filter"
-   },
-   {
-    "file": "tests/e2e/cross-cutting-regression.test.ts",
-    "name": "cartesian product 20 colors × 10 sizes = 200 cells"
-   },
-   {
     "file": "tests/e2e/infra-banners-prod.test.tsx",
     "name": "E2E Infra Banners — Modo PROD (Usuário Não-Dev)"
    },
@@ -129482,354 +128830,6 @@
    {
     "file": "tests/e2e/infra-banners-prod.test.tsx",
     "name": "PERMITE fechar o aviso mesmo em modo crítico"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Box Selection"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "validates box selection is required before adding items"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "allows item addition after box selection"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "prevents proceeding to items step without box"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Items Management"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "allows adding multiple items"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "prevents duplicate items (increases quantity instead)"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "removes item when quantity reaches 0"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "reorders items correctly"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Volume Validation"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "blocks items that exceed box volume"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "allows items within capacity"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "calculates usage percent correctly"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "detects near-capacity state (>80%)"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "detects over-capacity state (>100%)"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Pricing"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "calculates total with box + items + personalization"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "calculates markup correctly"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "handles zero markup"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "handles 100% markup"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Weight Validation"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "calculates total weight including box"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "validates max weight limit"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Wizard Navigation"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "navigates forward through steps"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "navigates backward through steps"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "cannot go before first step"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "cannot go past last step"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "tracks completed steps"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Personalization"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "enables box personalization"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "sets item personalization"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "removes personalization when item is removed"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Kit Persistence"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "validates kit before saving"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "valid kit passes validation"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Freight Estimation"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "selects correct price tier for weight"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "handles very light packages"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "handles heavy packages"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "calculates per-kit freight cost"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Comparison"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "compares unit costs across kits"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "identifies differences between kits"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Share Token"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "generates token structure"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "validates token expiry"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "marks token as viewed"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "Kit Builder E2E Flow - Reset"
-   },
-   {
-    "file": "tests/e2e/kit-builder-flow.test.ts",
-    "name": "resets all state correctly"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Route Registry"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has public routes"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has protected routes"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has admin routes"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has redirect routes"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "public route "
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "protected route "
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "admin route "
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "redirect: ${r.from} → ${r.to}"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Sidebar Structure"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has 5 sections"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "section "
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "section "
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "total menu items >= 18"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Responsive Breakpoints"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "breakpoint ${name} = ${width}px"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "mobile is < 768px"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "tablet is >= 768px && < 1024px"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "desktop is >= 1024px"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — 404 Page"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "NotFound is importable"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Breadcrumbs"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "root has only Início"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "/produtos has 2 crumbs"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "/orcamentos/novo has 3 crumbs"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "/admin/usuarios has 3 crumbs"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "first crumb is always Início"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "uses Portuguese labels"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Command Bar"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "has commands defined"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "each command has id"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "each command has label"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "each command has shortcut"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "groups are valid"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "E2E Navigation — Scroll"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "scroll to top threshold"
-   },
-   {
-    "file": "tests/e2e/navigation-layout.test.tsx",
-    "name": "scroll progress ranges 0-100"
    },
    {
     "file": "tests/e2e/orders-module.test.ts",
@@ -129944,1450 +128944,6 @@
     "name": "simulates 500 server error on export"
    },
    {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Lazy Loading"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "MainLayout lazy loads 12+ components"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Query Limits"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "app page size < supabase limit"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "page size is reasonable"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "page size is <= 50"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Debounce"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "search debounce 300ms"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "filter debounce 200ms"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "autosave debounce 2s"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "search < autosave"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Image Optimization"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "supports 3 formats"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "max size is 5MB"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "validates file size"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — React Query Cache"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "stale time is 5 min"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "gc time > stale time"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "retry count is 3"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "retry delay is 1s"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Bundle Targets"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "main chunk < 250KB"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "vendor chunk < 500KB"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "total < 1.5MB"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "TTI budget 3s"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "LCP budget 2.5s"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "E2E Performance — Error Handling"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "has 5 error strategies"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "includes retry"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "includes fallback"
-   },
-   {
-    "file": "tests/e2e/performance.test.ts",
-    "name": "includes reporting"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.1 — ProductColor Type Contract"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "accepts valid color with all fields"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "accepts color without optional fields"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "handles zero stock"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "handles large stock numbers"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "handles hex with different formats"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.2 — ProductVariant with size_code"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant without size_code (legacy compat)"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant with null size_code"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant with valid size_code"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant with numeric size_code"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant with sale_price override"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant with null sale_price (uses product base)"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "variant grouping by color_name for grid"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.3 — Gender Field"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "accepts all valid gender values"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "normalizes to lowercase"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "rejects invalid gender"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "handles null/undefined gender gracefully"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "trims whitespace in gender"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.4 — SimulationProduct Domain"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "minimal product for simulation"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "product with colors array"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "product with empty colors array"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.5 — KitItem selectedSize field"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "kit item without size (non-apparel)"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "kit item with color and size"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "kit item size can be changed"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.6 — VariantGridItem contract"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "grid item with all fields"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "grid item without size (color-only product)"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "grid item with zero stock"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "Phase 1.7 — BulkAction type"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "toggle_active action"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "update_stock action"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "action with empty variantIds"
-   },
-   {
-    "file": "tests/e2e/phase1-foundation-types.test.ts",
-    "name": "action with single variant"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "Phase 2.1 — Gender Filter Integration"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "no filter returns all products"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter masculino"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter feminino"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter multiple genders"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter infantil"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter unissex"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filter all genders returns all with gender"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "products without gender excluded from gender filter"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "handles case-insensitive gender normalization"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "Phase 2.2 — Size Filter"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "standard clothing sizes order correctly"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "numeric sizes order correctly"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "volume sizes parsed numerically by parseFloat"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "mixed clothing and numeric sizes"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "unknown sizes go to end"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "case insensitive ordering"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "extracts unique sizes from products"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "filters products by selected sizes"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "empty size selection returns all products"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "handles product with no variations gracefully"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "search filter within size options"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "search with no results"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "Phase 2.3 — GenderBadge rendering rules"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns "
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns "
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns "
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns "
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns null for null gender"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns null for undefined gender"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns null for empty string"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "returns null for unknown gender"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "handles uppercase input"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "handles mixed case input"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "handles whitespace"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "each gender has unique color scheme"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "all configs have label and className"
-   },
-   {
-    "file": "tests/e2e/phase2-filters-catalog.test.ts",
-    "name": "badge sizes sm and md have different text classes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "Phase 3.1 — ProductSizeSelector"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "builds size options from variations"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "aggregates stock across same size_code"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "excludes null/undefined size_codes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles empty variations array"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles all null size_codes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "sorts by SIZE_ORDER priority"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles zero stock (should show as disabled)"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles negative stock (treats as 0)"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "toggle selection: select then deselect"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "switch between sizes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "Phase 3.2 — VariantGridMatrix grid building"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "detects hasSizes correctly"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "detects no sizes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "extracts all unique colors"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "extracts and sorts unique sizes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "builds correct matrix lookups"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles sparse matrix (missing combinations)"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles single color, multiple sizes"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles many colors, single size"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "handles empty variants array"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "Phase 3.3 — Stock Resolution per Combination"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "formats stock < 1000"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "formats stock >= 1000 with k suffix"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "stock color: destructive for 0"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "stock color: warning for < 100"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "stock color: success for >= 100"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: black is dark"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: white is light"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: yellow is light"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: dark blue is dark"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: null defaults to true"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "isLightColor: short hex defaults to true"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "resolves stock for specific color+size combination"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "Phase 3.4 — Selection state in grid"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "single selection mode"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "admin multi-selection mode"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "select all / deselect all"
-   },
-   {
-    "file": "tests/e2e/phase3-detail-experience.test.ts",
-    "name": "toggle selection"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "Phase 4.1 — Variation Axes Config"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "detects color-only axes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "detects color + size axes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "detects all three axes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "detects no axes from empty array"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "handles mixed null/defined fields"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "axis config with standard clothing sizes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "axis config with shoe sizes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "axis config with volumes"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "disabled axis is ignored"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "calculates total combinations (cartesian product)"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "calculates combinations with single axis"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "handles very large combination space"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "Phase 4.2 — Bulk Actions"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "valid toggle_active action"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "valid update_stock action"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "rejects empty variantIds"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "rejects negative stock"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "rejects decimal stock"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "accepts zero stock"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "accepts large stock value"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "rejects missing value for update_stock"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "rejects missing value for toggle_active"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "deactivate all variants"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "activate subset of variants"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "Phase 4.3 — Admin grid multi-selection"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "select individual cells"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "select all in a row (color)"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "select all in a column (size)"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "select all button"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "deselect all after selection"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "badge shows count correctly"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "stock input validation: empty string"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "stock input validation: valid number"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "stock input validation: negative rejected"
-   },
-   {
-    "file": "tests/e2e/phase4-admin-grid.test.ts",
-    "name": "stock input validation: letters rejected"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "Phase 5.1 — Quote Items with size_code"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "quote item with color and size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "quote item without size (non-apparel)"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "quote item subtotal calculation"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "multiple items with different sizes"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "size code persists in quote item display"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "handles quote item without color or size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "Phase 5.2 — Kit Builder size propagation"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "variant selection includes size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "variant selection without size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "kit item updated with size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "kit total unchanged by size selection"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "size ordering in kit builder"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "grouping variants by color with size sub-options"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "badge displays size when selected"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "no badge when no size selected"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "Phase 5.3 — Simulator size differentiation"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "builds variants from DB records"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "filters out records without color_name"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "detects hasSizes from variants"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "step label changes based on hasSizes"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "variant-specific pricing overrides product base price"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "null sale_price falls back to base price"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "variant selection is required when variants exist"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "no variant selection needed when no variants"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "grouped view: color groups with size chips"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "flat view: no sizes, simple color list"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "selection summary shows color + size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "selection summary shows only color when no size"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "Phase 5.4 — Export/PDF data enrichment"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "quote line includes size in export"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "quote line without size uses dash"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "gender included in product specs"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "no gender in specs when null"
-   },
-   {
-    "file": "tests/e2e/phase5-propagation.test.ts",
-    "name": "CSV export includes size column"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Product Filtering"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "active only by default"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "includes inactive when specified"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "search by name"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "search by SKU"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "search case insensitive"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "search no match"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by category"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by supplier"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by color"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by material"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by price range"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by min price only"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "filter by max price only"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "combined filters"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "combined filters with no match"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Sorting"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by name asc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by name desc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by price asc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by price desc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by stock asc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort by stock desc"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort preserves length"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "sort does not mutate original"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Favorites"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "starts empty"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "add favorite"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "remove favorite"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "toggle on"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "toggle off"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "multiple favorites"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "no duplicates"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Comparison"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "starts empty"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "add to compare"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "remove from compare"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "max 4 items"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "rejects 5th item"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "is in compare check"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Product Detail"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has name"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has SKU"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has price > 0"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has category"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has supplier"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has stock count"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "image can be null"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "image can be URL"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — View Modes"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "has 3 view modes"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "E2E Catalog — Pagination"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "calculates total pages"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "page 1 offset is 0"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "page 3 offset is 40"
-   },
-   {
-    "file": "tests/e2e/products-catalog.test.ts",
-    "name": "last page items"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "E2E Profile — Form Validation"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "accepts valid profile"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects empty name"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects short name"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects invalid email"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "phone is optional"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "department is optional"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "E2E Profile — Avatar"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "accepts JPEG"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "accepts PNG"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects SVG"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "max size is 2MB"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "validates file size"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects oversized file"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "E2E Profile — Password Change"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "accepts valid change"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects empty current"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects weak new password"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "rejects mismatch"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "E2E Profile — Preferences"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "default theme is dark"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "language is pt-BR"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "notifications enabled"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "sound effects disabled"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "grid columns is 4"
-   },
-   {
-    "file": "tests/e2e/profile-user.test.ts",
-    "name": "toggle preference"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Status Machine"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has 6 statuses"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "draft → sent is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "draft → pending is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "draft → approved is invalid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "sent → approved is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "sent → rejected is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "sent → expired is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "approved → draft is invalid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "approved is terminal"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "rejected → draft is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "expired → draft is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "status "
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Calculations"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "calculates subtotal correctly"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "subtotal with empty items is 0"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "subtotal with single item"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "10% discount on 1000"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "discount amount + percentage combined"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "discount cannot exceed subtotal"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "total = subtotal - discount + shipping"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "total cannot be negative"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "total with zero discount and zero shipping"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "total with only shipping"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Number Generation"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "starts with ORC prefix"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "custom prefix works"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has correct format length"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "includes year"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "generates unique numbers"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Filtering"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "no filter returns all"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "filter by status=draft"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "filter by status=approved"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "filter by status=expired"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "search by client name"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "search case insensitive"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "search with no match"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "search excludes null client_name"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "filter by minTotal"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "combined filters"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Approval Token"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "token is active"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "token has not expired"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "token has not been viewed"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "token has no response"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "client email is valid"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "expired token detected"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "approved response updates token"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "rejected response with notes"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — Templates"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has a name"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has items data"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "is default"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has payment terms"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "validity is 30 days"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "delivery time specified"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "E2E Quotes — History"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "has all action types"
-   },
-   {
-    "file": "tests/e2e/quotes-flow.test.ts",
-    "name": "action "
-   },
-   {
-    "file": "tests/e2e/rbac-dev-technical-routes.test.ts",
-    "name": "RBAC: Dev vs Admin Access Control"
-   },
-   {
-    "file": "tests/e2e/rbac-dev-technical-routes.test.ts",
-    "name": "Admin user is redirected to 403 when accessing technical routes"
-   },
-   {
-    "file": "tests/e2e/rbac-dev-technical-routes.test.ts",
-    "name": "Dev user can access technical routes"
-   },
-   {
     "file": "tests/e2e/search-experience.test.tsx",
     "name": "E2E Search Experience (Integration)"
    },
@@ -131406,310 +128962,6 @@
    {
     "file": "tests/e2e/search-experience.test.tsx",
     "name": "should handle voice search errors gracefully"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Cart Total Calculation"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "calculates correctly"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "empty cart is 0"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "single item"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Item Count"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "total quantity"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "empty is 0"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Cart CRUD"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "create cart"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "delete cart"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "add item to cart"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "remove item from cart"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "update item quantity"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "update cart notes"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "archive cart"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Cart Status"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "has 3 statuses"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Conversion to Quote"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "maps cart items to quote items"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "preserves total on conversion"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Reordering"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "reorders items"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "E2E Carts — Cart Templates"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "creates template from cart items"
-   },
-   {
-    "file": "tests/e2e/seller-carts.test.ts",
-    "name": "applies template to empty cart"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Simulator Wizard"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "has 4 steps"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "starts at product"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "ends at summary"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "step navigation forward"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "step navigation backward"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "cannot go below step 0"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "cannot exceed max step"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Price Tiers"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "1 unit = R$12.00"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "50 units = R$10.50"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "100 units = R$8.90"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "250 units = R$7.50"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "500 units = R$6.00"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "1000 units = R$5.00"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "5000 units = R$5.00 (max tier)"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "boundary: 49 units = R$12.00"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "boundary: 99 units = R$10.50"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "boundary: 999 units = R$6.00"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Simulator Total"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "100 units no setup"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "100 units with setup"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "1 unit"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "1000 units"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Personalization Techniques"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "has >= 5 techniques"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "technique "
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "technique "
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "laser has 1 max color"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "sublimação has infinite colors"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "setup cost for serigrafia 3 colors"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Mockup Generator"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "supports common formats"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "max logo size is reasonable"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "canvas has dimensions"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "has export formats"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "has print positions"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Kit Builder"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "calculates kit total"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "add item to kit"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "remove item from kit"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "kit total with quantities"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Price Search"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "search returns results"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "results sorted by price asc"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "filter by price range"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "supplier comparison"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "E2E Tools — Stock Dashboard"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "calculates net stock"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "detects low stock"
-   },
-   {
-    "file": "tests/e2e/tools-simulator.test.ts",
-    "name": "detects out of stock"
    },
    {
     "file": "tests/e2e/ui-components.test.tsx",
@@ -142568,6 +139820,30 @@
     "name": "omite id quando partial não tinha id"
    },
    {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "lerOuCriarChaveDeCriacao"
+   },
+   {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "devolve a mesma chave em chamadas seguidas do mesmo escopo"
+   },
+   {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "mantem a chave quando o modulo e recarregado (remontagem da tela)"
+   },
+   {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "separa chaves de escopos diferentes"
+   },
+   {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "esquece a chave depois da criacao confirmada"
+   },
+   {
+    "file": "tests/lib/quotes/quote-create-key.test.ts",
+    "name": "sem escopo nao persiste: cada chamada gera uma chave nova"
+   },
+   {
     "file": "tests/lib/quotes/quote-draft-scope.test.ts",
     "name": "buildQuoteDraftScope"
    },
@@ -144201,215 +141477,39 @@
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: quotes"
+    "name": "RLS: invariantes lidos do banco real"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled (policies exist)"
+    "name": "as tabelas criticas existem e estao com RLS habilitado"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only allows authenticated users"
+    "name": "nenhuma policy abre a tabela para anon"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "sellers can only manage their own quotes"
+    "name": "toda policy com role public exige identidade autenticada no check/usando"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "admin bypass is scoped via has_role() security definer"
+    "name": "nenhuma policy tem USING nulo em comando que filtra linhas (SELECT/UPDATE/DELETE/ALL)"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "managers can read but not write all quotes"
+    "name": "todo comando de escrita (INSERT/UPDATE/ALL) define WITH CHECK"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no wildcard USING clause (no open access)"
+    "name": "quotes e orders so entregam a propria linha ou escopo explicito"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "all policies use auth.uid() or security definer functions"
+    "name": "user_roles so e escrita por admin, e ninguem altera o proprio papel"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: orders"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only allows authenticated users"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "sellers can only manage their own orders"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "admin bypass uses has_role() security definer"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "managers have read-only access to all orders"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no wildcard access"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: profiles"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only allows authenticated users"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "users can only view their own profile"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "admins can view all profiles via has_role()"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "users can only update their own profile"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "users can only insert their own profile"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "DELETE is not allowed (no delete policy)"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no wildcard access"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: user_roles"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled with default-deny (no permissive policies = locked down)"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "role changes are protected by prevent_role_self_update trigger"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "profile.role sync is protected by prevent_profile_role_change trigger"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: organizations"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only allows authenticated users"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "members can only view their own organizations"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only authenticated users can create organizations"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only owners can update their organization"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "DELETE is not allowed (no delete policy)"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "uses security definer functions to avoid recursion"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no wildcard access"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: organization_members"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "has RLS enabled"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only allows authenticated users"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "members can only view members of their own orgs"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only org owners can add members"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "only org owners can update members"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "members can leave (self-delete) or owners can remove"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "all policies use security definer functions"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no wildcard access"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "RLS: Cross-table security invariants"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no policy grants public/anon access to critical tables"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "all policies require authenticated role"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "no policy has a bare "
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "all write policies (INSERT/UPDATE) have withCheck defined"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "admin access always uses has_role() security definer (no direct table query)"
-   },
-   {
-    "file": "tests/rls/critical-tables-rls.test.ts",
-    "name": "privilege escalation is blocked — user_roles has no user-facing write policies"
+    "name": "toda policy exige sessao autenticada (role authenticated ou pg_has_role)"
    },
    {
     "file": "tests/rls/dev-routes-guarded.test.ts",
@@ -176649,7 +173749,6 @@
    "tests/edge-functions/credencial-placeholder.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
-   "tests/rls/critical-tables-rls.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
@@ -187776,7 +184875,7 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 321,
+   "lines": 327,
    "exports": [
     "default defineConfig"
    ],
@@ -187866,7 +184965,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 79,
+   "lines": 78,
    "exports": [
     "default defineConfig"
    ]
@@ -189611,7 +186710,7 @@
   },
   "e2e/flows/p0/01-auth-recovery.spec.ts": {
    "path": "e2e/flows/p0/01-auth-recovery.spec.ts",
-   "lines": 45,
+   "lines": 48,
    "is_test": true,
    "params": [
     {
@@ -189628,7 +186727,7 @@
    "tests": [
     "P0 — Auth recovery",
     "login: auth retornando 503 mostra erro amigável e mantém form interativo",
-    "sessão expirada durante navegação redireciona para /login com returnTo",
+    "sessão expirada durante navegação redireciona para /login",
     "force-global-logout encerra todas as abas em < 5s"
    ]
   },
@@ -189751,7 +186850,7 @@
   },
   "e2e/flows/p0/08-password-recovery.spec.ts": {
    "path": "e2e/flows/p0/08-password-recovery.spec.ts",
-   "lines": 175,
+   "lines": 174,
    "is_test": true,
    "errors": [
     ").first();\n      const submit = page.getByRole("
@@ -189777,8 +186876,8 @@
    ],
    "tests": [
     "P0 — Password recovery",
-    "positivo: /reset-password com token válido aceita senha forte e habilita submit",
-    "negativo: acesso a /reset-password SEM token → mensagem ou redirect, nunca habilita reset",
+    "positivo: /redefinir-senha com token válido aceita senha forte e habilita submit",
+    "negativo: acesso a /redefinir-senha SEM token → mensagem ou redirect, nunca habilita reset",
     "negativo: senha fraca dispara validação inline (não chama auth)",
     "negativo: senhas divergentes mostram erro de confirmação",
     "negativo: backend 5xx no updateUser mostra alerta amigável (sem freeze)",
@@ -190609,6 +187708,17 @@
     "timeline: pagination and chronology"
    ]
   },
+  "e2e/routes/sicoob/papeis.spec.ts": {
+   "path": "e2e/routes/sicoob/papeis.spec.ts",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "Portal Sicoob — papéis",
+    "sem sessão, portal e admin caem em /login",
+    "agente PA entra no portal e não no admin",
+    "supervisor/admin entra nos pedidos e na gestão de usuários"
+   ]
+  },
   "e2e/routes/sicoob/vendas-access.spec.ts": {
    "path": "e2e/routes/sicoob/vendas-access.spec.ts",
    "lines": 57,
@@ -190753,7 +187863,7 @@
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "path": "scripts/check-critical-test-skip-budget.mjs",
-   "lines": 143,
+   "lines": 147,
    "exports": [
     "const roots",
     "const BASELINE_BY_FILE",
@@ -193140,7 +190250,7 @@
   },
   "scripts/qa/simular-autoridade-verbas-sicoob.py": {
    "path": "scripts/qa/simular-autoridade-verbas-sicoob.py",
-   "lines": 293,
+   "lines": 294,
    "exports": [
     "def command",
     "def sql",
@@ -193304,7 +190414,7 @@
   },
   "scripts/qa/simular-duplicacao-pedido-atomica.py": {
    "path": "scripts/qa/simular-duplicacao-pedido-atomica.py",
-   "lines": 216,
+   "lines": 220,
    "exports": [
     "def command",
     "def sql",
@@ -193347,7 +190457,7 @@
   },
   "scripts/qa/simular-escopo-orcamento-ativo.py": {
    "path": "scripts/qa/simular-escopo-orcamento-ativo.py",
-   "lines": 206,
+   "lines": 205,
    "exports": [
     "def command",
     "def sql",
@@ -193460,7 +190570,7 @@
   },
   "scripts/qa/simular-logistica-canonica.py": {
    "path": "scripts/qa/simular-logistica-canonica.py",
-   "lines": 106,
+   "lines": 107,
    "exports": [
     "def command",
     "def sql",
@@ -193496,7 +190606,7 @@
   },
   "scripts/qa/simular-outbox-aprovacao.py": {
    "path": "scripts/qa/simular-outbox-aprovacao.py",
-   "lines": 170,
+   "lines": 171,
    "exports": [
     "def command",
     "def sql",
@@ -193537,7 +190647,7 @@
   },
   "scripts/qa/simular-reacoes-favoritos-rls.py": {
    "path": "scripts/qa/simular-reacoes-favoritos-rls.py",
-   "lines": 191,
+   "lines": 192,
    "exports": [
     "def command",
     "def sql",
@@ -193555,7 +190665,7 @@
   },
   "scripts/qa/simular-recompra-sicoob.py": {
    "path": "scripts/qa/simular-recompra-sicoob.py",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "def command",
     "def sql",
@@ -193652,7 +190762,7 @@
   },
   "scripts/qa/simular-sla-pedido-sicoob.py": {
    "path": "scripts/qa/simular-sla-pedido-sicoob.py",
-   "lines": 262,
+   "lines": 261,
    "exports": [
     "def command",
     "def sql",
@@ -193746,7 +190856,7 @@
   },
   "scripts/qa/simular-verba-legada.py": {
    "path": "scripts/qa/simular-verba-legada.py",
-   "lines": 33,
+   "lines": 34,
    "exports": [
     "def run",
     "def sql"
@@ -220360,7 +217470,7 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1128,
+   "lines": 1172,
    "exports": [
     "function validateBudgetForSubmission",
     "function applyQuoteTransition",
@@ -220513,7 +217623,7 @@
     {
      "name": "applyQuoteTransition",
      "params": "params: TransitionQuoteParams,",
-     "body": "const quoteId = params.quote.id; if (!quoteId) return { aplicada: false, saltosDeVersao: 0, statusVigente: null }; let saltosDeVersao = 0; let statusVigente: string | null = null; let effectiveStatus = params.persistedStatus; if (quoteStatusRequiresDraftReset(effectiveStatus)) { const reopened = await params.updateQuoteStatus(quoteId, \"draft\"); if (!reopened) return { aplicada: false, saltosDeVersao, statusVigente }; effectiveStatus = \"draft\"; saltosDeVersao = 1; statusVigente = \"draft\"; } const …"
+     "body": "const quoteId = params.quote.id; if (!quoteId) return { aplicada: false, saltosDeVersao: 0, statusVigente: null }; let saltosDeVersao = 0; let statusVigente: string | null = null; let effectiveStatus = params.persistedStatus; if (quoteStatusRequiresDraftReset(effectiveStatus)) { const reopened = await params.updateQuoteStatus(quoteId, 'draft'); if (!reopened) return { aplicada: false, saltosDeVersao, statusVigente }; effectiveStatus = 'draft'; saltosDeVersao = 1; statusVigente = 'draft'; } const …"
     },
     {
      "name": "canPersistQuoteVersion",
@@ -229736,6 +226846,24 @@
      "name": "calculatePriceFromTable",
      "params": "table: TabelaPrecoTecnica, params: PriceCalculationParams",
      "body": "const { quantity, colors } = params; const firstTier = table.faixas[0]; if (!firstTier) { throw new Error(`Tabela de preço \"${table.codigoTabelaOpcao}\" não possui faixas de quantidade configuradas`); } // Encontrar faixa adequada let tierUsed = firstTier; for (const faixa of table.faixas) { if (quantity >= faixa.quantidadeMinima) { tierUsed = faixa; } else { break; } } const unitPrice = priceAdjustedForColors(tierUsed.precoUnitario, table, colors); const subtotal = unitPrice * quantity; const gr …"
+    }
+   ]
+  },
+  "src/lib/quotes/quote-create-key.ts": {
+   "path": "src/lib/quotes/quote-create-key.ts",
+   "lines": 62,
+   "exports": [
+    "function lerOuCriarChaveDeCriacao",
+    "function esquecerChaveDeCriacao"
+   ],
+   "rule_comments": [
+    "Mesma razão do `catch` acima: nada a fazer, a chave expira com a sessão."
+   ],
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') { return crypto.randomUUID(); } return `${Date.now()}-${Math.random().toString(36).slice(2)}`;"
     }
    ]
   },
@@ -259226,176 +256354,6 @@
     "rejeita modos simultâneos: %s"
    ]
   },
-  "tests/e2e/admin-module.test.ts": {
-   "path": "tests/e2e/admin-module.test.ts",
-   "lines": 155,
-   "is_test": true,
-   "params": [
-    {
-     "name": "SLOW_THRESHOLD",
-     "value": "1000"
-    }
-   ],
-   "role_checks": [
-    "admin",
-    "manager",
-    "vendedor"
-   ],
-   "doc": "E2E Tests — Admin Module Covers: Users, Roles, Permissions, Security, Product Registration, Telemetry",
-   "tests": [
-    "E2E Admin — User Management",
-    "lists all users",
-    "filters active users",
-    "filters inactive users",
-    "filters by role",
-    "filters by department",
-    "search by name",
-    "search by email",
-    "users with no login",
-    "activate user",
-    "deactivate user",
-    "change role",
-    "E2E Admin — RBAC",
-    "admin has most permissions",
-    "manager has more than vendedor",
-    "vendedor can read products",
-    "vendedor cannot write products",
-    "admin can delete users",
-    "vendedor cannot delete users",
-    "admin has users.write",
-    "vendedor lacks users.write",
-    "manager can write products",
-    "E2E Admin — Product Registration",
-    "has required fields",
-    "has colors array",
-    "has images array",
-    "has dimensions",
-    "SKU format is valid",
-    "active by default",
-    "E2E Admin — Security",
-    "has max login attempts",
-    "lockout duration > 0",
-    "password min length >= 8",
-    "requires all char types",
-    "session timeout is 8 hours",
-    "IP whitelist has entries",
-    "CIDR notation valid",
-    "E2E Admin — Telemetry",
-    "tracks operation type",
-    "has duration",
-    "has severity",
-    "tracks record count",
-    "no error by default",
-    "slow query detection"
-   ]
-  },
-  "tests/e2e/analytics-bi.test.ts": {
-   "path": "tests/e2e/analytics-bi.test.ts",
-   "lines": 122,
-   "is_test": true,
-   "doc": "E2E Tests — Analytics & BI Module Covers: Metrics, Charts, Filters, Export",
-   "temporal": [
-    "const diff = Math.round((end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));"
-   ],
-   "tests": [
-    "E2E Analytics — BI Metrics",
-    "total = approved + rejected + pending",
-    "conversion rate is correct",
-    "avg ticket = revenue / approved",
-    "has top products",
-    "has top clients",
-    "month-over-month growth",
-    "E2E Analytics — Chart Data",
-    "has 6 months of data",
-    "data has month label",
-    "data has quotes count",
-    "data has revenue",
-    "total revenue across months",
-    "best month by revenue",
-    "best month by quotes",
-    "E2E Analytics — Date Filters",
-    "has 6 range options",
-    "includes today",
-    "includes custom",
-    "7d range is 7 days back",
-    "30d range is 30 days",
-    "E2E Analytics — Export",
-    "supports CSV",
-    "supports XLSX",
-    "supports PDF",
-    "has 3 formats",
-    "E2E Analytics — Trends",
-    "has trend categories",
-    "category "
-   ]
-  },
-  "tests/e2e/auth-flow.test.tsx": {
-   "path": "tests/e2e/auth-flow.test.tsx",
-   "lines": 188,
-   "is_test": true,
-   "zod": [
-    {
-     "name": "loginSchema",
-     "kind": "object",
-     "body": "{ email: z.string().min(1, \"Email é obrigatório\").email(\"Email inválido\"), password: z.string().min(6, \"Senha deve ter pelo menos 6 caracteres\"), }",
-     "refines": [],
-     "chain": []
-    }
-   ],
-   "role_checks": [
-    "admin",
-    "manager"
-   ],
-   "rule_comments": [
-    "============ Validation Schema Tests ============",
-    "$%^&*(),.?\":{}|<>]/, \"Senha deve conter caractere especial\"),"
-   ],
-   "doc": "E2E Tests — Auth Module Covers: Login, Signup, Logout, Protected Routes, Password Reset, IP Blocking",
-   "tests": [
-    "E2E Auth — Login Validation",
-    "rejects empty email",
-    "rejects invalid email format",
-    "rejects email without domain",
-    "rejects password < 6 chars",
-    "accepts valid login",
-    "accepts email with subdomain",
-    "accepts long password",
-    "rejects email with spaces",
-    "E2E Auth — Signup Validation",
-    "accepts valid signup",
-    "rejects name < 2 chars",
-    "rejects empty name",
-    "rejects no uppercase",
-    "rejects no lowercase",
-    "rejects no number",
-    "rejects no special char",
-    "rejects password < 8 chars",
-    "rejects mismatched passwords",
-    "accepts name with accents",
-    "accepts complex password",
-    "rejects invalid email in signup",
-    "E2E Auth — Protected Route Redirect",
-    "unauthenticated users should be redirected",
-    "E2E Auth — Role Mapping",
-    "app has exactly 3 roles",
-    "admin is a valid role",
-    "manager is a valid role",
-    "vendedor is a valid role",
-    "canManage is true for admin",
-    "canManage is true for manager",
-    "canManage is false for vendedor",
-    "E2E Auth — IP Validation",
-    "valid IPv4",
-    "192.168.1.1",
-    "localhost",
-    "127.0.0.1",
-    "invalid IP",
-    "abc",
-    "E2E Auth — Flow Simulation (Full User Path)",
-    "simulates full path: Login -> Products -> Cart -> Checkout",
-    "handles session expiration and re-login"
-   ]
-  },
   "tests/e2e/catalog-price-freshness-badge.test.tsx": {
    "path": "tests/e2e/catalog-price-freshness-badge.test.tsx",
    "lines": 299,
@@ -259466,84 +256424,6 @@
    ],
    "uses_service_role": true
   },
-  "tests/e2e/cross-cutting-regression.test.ts": {
-   "path": "tests/e2e/cross-cutting-regression.test.ts",
-   "lines": 325,
-   "is_test": true,
-   "rule_comments": [
-    "============ Edge Cases: Color Hex Validation ============"
-   ],
-   "doc": "Cross-Cutting Concerns — Regression, Performance, Edge Cases, Integration Validates that changes don't break existing functionality and handles edge cases.",
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number",
-     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);"
-    },
-    {
-     "name": "getPrice",
-     "params": "qty: number",
-     "body": "const tier = tiers.find(t => qty >= t.minQty && qty <= t.maxQty); return tier?.unitPrice ?? tiers[0].unitPrice;"
-    }
-   ],
-   "tests": [
-    "Cross-Cutting — Currency Formatting",
-    "formats BRL correctly",
-    "formats zero",
-    "formats large number",
-    "formats negative",
-    "formatNumber with thousands",
-    "formatNumber small",
-    "Cross-Cutting — Wizard Step Regression",
-    "wizard still has 3 base steps",
-    "product step first",
-    "results step last",
-    "Cross-Cutting — Price Tier Regression",
-    "1 unit = R$12",
-    "50 units = R$10.50",
-    "100 units = R$8.90",
-    "250 units = R$7.50",
-    "500 units = R$6.00",
-    "1000 units = R$5.00",
-    "boundary: 49 = R$12",
-    "boundary: 99 = R$10.50",
-    "boundary: 999 = R$6.00",
-    "10000 units = R$5.00",
-    "Cross-Cutting — Size Ordering Edge Cases",
-    "empty array stays empty",
-    "single element",
-    "all standard sizes",
-    "duplicate sizes",
-    "unknown sizes sorted alphabetically",
-    "mix of known and unknown",
-    "handles case mismatch",
-    "Cross-Cutting — Color Hex Edge Cases",
-    "valid 6-char hex",
-    "valid 3-char hex",
-    "lowercase hex",
-    "mixed case hex",
-    "invalid: no hash",
-    "invalid: 4 chars",
-    "invalid: special chars",
-    "invalid: empty",
-    "Cross-Cutting — Full Product Variant Pipeline",
-    "product with no variations shows no grid",
-    "product with colors only shows flat list",
-    "product with colors + sizes shows grid matrix",
-    "product with gender shows badge",
-    "product without gender shows no badge",
-    "Cross-Cutting — Data Consistency",
-    "size_code exists in quote_items schema",
-    "KitItem has selectedSize field",
-    "VariantSelectionData has size field",
-    "ProductVariant has size_code and sale_price",
-    "Cross-Cutting — Performance with large datasets",
-    "handles 1000 variants efficiently",
-    "handles 5000 variants for size extraction",
-    "handles 200 products for gender filter",
-    "cartesian product 20 colors × 10 sizes = 200 cells"
-   ]
-  },
   "tests/e2e/infra-banners-prod.test.tsx": {
    "path": "tests/e2e/infra-banners-prod.test.tsx",
    "lines": 143,
@@ -259561,118 +256441,6 @@
     "OCULTA toast técnico de ",
     "EXIBE banner crítico ",
     "PERMITE fechar o aviso mesmo em modo crítico"
-   ]
-  },
-  "tests/e2e/kit-builder-flow.test.ts": {
-   "path": "tests/e2e/kit-builder-flow.test.ts",
-   "lines": 375,
-   "is_test": true,
-   "doc": "Comprehensive E2E tests for Kit Builder flows Covers full user journeys through the kit assembly wizard",
-   "temporal": [
-    "const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);"
-   ],
-   "tests": [
-    "Kit Builder E2E Flow - Box Selection",
-    "validates box selection is required before adding items",
-    "allows item addition after box selection",
-    "prevents proceeding to items step without box",
-    "Kit Builder E2E Flow - Items Management",
-    "allows adding multiple items",
-    "prevents duplicate items (increases quantity instead)",
-    "removes item when quantity reaches 0",
-    "reorders items correctly",
-    "Kit Builder E2E Flow - Volume Validation",
-    "blocks items that exceed box volume",
-    "allows items within capacity",
-    "calculates usage percent correctly",
-    "detects near-capacity state (>80%)",
-    "detects over-capacity state (>100%)",
-    "Kit Builder E2E Flow - Pricing",
-    "calculates total with box + items + personalization",
-    "calculates markup correctly",
-    "handles zero markup",
-    "handles 100% markup",
-    "Kit Builder E2E Flow - Weight Validation",
-    "calculates total weight including box",
-    "validates max weight limit",
-    "Kit Builder E2E Flow - Wizard Navigation",
-    "navigates forward through steps",
-    "navigates backward through steps",
-    "cannot go before first step",
-    "cannot go past last step",
-    "tracks completed steps",
-    "Kit Builder E2E Flow - Personalization",
-    "enables box personalization",
-    "sets item personalization",
-    "removes personalization when item is removed",
-    "Kit Builder E2E Flow - Kit Persistence",
-    "validates kit before saving",
-    "valid kit passes validation",
-    "Kit Builder E2E Flow - Freight Estimation",
-    "selects correct price tier for weight",
-    "handles very light packages",
-    "handles heavy packages",
-    "calculates per-kit freight cost",
-    "Kit Builder E2E Flow - Comparison",
-    "compares unit costs across kits",
-    "identifies differences between kits",
-    "Kit Builder E2E Flow - Share Token",
-    "generates token structure",
-    "validates token expiry",
-    "marks token as viewed",
-    "Kit Builder E2E Flow - Reset",
-    "resets all state correctly"
-   ]
-  },
-  "tests/e2e/navigation-layout.test.tsx": {
-   "path": "tests/e2e/navigation-layout.test.tsx",
-   "lines": 163,
-   "is_test": true,
-   "params": [
-    {
-     "name": "THRESHOLD",
-     "value": "150"
-    }
-   ],
-   "doc": "E2E Tests — Navigation & Layout Module Covers: Routing, Sidebar, Header, Breadcrumbs, Mobile Nav, Responsive, 404",
-   "tests": [
-    "E2E Navigation — Route Registry",
-    "has public routes",
-    "has protected routes",
-    "has admin routes",
-    "has redirect routes",
-    "public route ",
-    "protected route ",
-    "admin route ",
-    "redirect: ${r.from} → ${r.to}",
-    "E2E Navigation — Sidebar Structure",
-    "has 5 sections",
-    "section ",
-    "section ",
-    "total menu items >= 18",
-    "E2E Navigation — Responsive Breakpoints",
-    "breakpoint ${name} = ${width}px",
-    "mobile is < 768px",
-    "tablet is >= 768px && < 1024px",
-    "desktop is >= 1024px",
-    "E2E Navigation — 404 Page",
-    "NotFound is importable",
-    "E2E Navigation — Breadcrumbs",
-    "root has only Início",
-    "/produtos has 2 crumbs",
-    "/orcamentos/novo has 3 crumbs",
-    "/admin/usuarios has 3 crumbs",
-    "first crumb is always Início",
-    "uses Portuguese labels",
-    "E2E Navigation — Command Bar",
-    "has commands defined",
-    "each command has id",
-    "each command has label",
-    "each command has shortcut",
-    "groups are valid",
-    "E2E Navigation — Scroll",
-    "scroll to top threshold",
-    "scroll progress ranges 0-100"
    ]
   },
   "tests/e2e/orders-module.test.ts": {
@@ -259711,566 +256479,6 @@
     "simulates 500 server error on export"
    ]
   },
-  "tests/e2e/performance.test.ts": {
-   "path": "tests/e2e/performance.test.ts",
-   "lines": 99,
-   "is_test": true,
-   "params": [
-    {
-     "name": "SUPABASE_DEFAULT_LIMIT",
-     "value": "1000"
-    },
-    {
-     "name": "APP_PAGE_SIZE",
-     "value": "20"
-    },
-    {
-     "name": "SEARCH_DEBOUNCE",
-     "value": "300"
-    },
-    {
-     "name": "FILTER_DEBOUNCE",
-     "value": "200"
-    },
-    {
-     "name": "AUTOSAVE_DEBOUNCE",
-     "value": "2000"
-    },
-    {
-     "name": "MAX_IMAGE_SIZE_MB",
-     "value": "5"
-    }
-   ],
-   "doc": "E2E Tests — Performance & Code Quality Covers: Bundle analysis, lazy loading, pagination limits, debounce, caching",
-   "temporal": [
-    "gcTime: 10 * 60 * 1000, // 10 minutes",
-    "staleTime: 5 * 60 * 1000, // 5 minutes"
-   ],
-   "tests": [
-    "E2E Performance — Lazy Loading",
-    "MainLayout lazy loads 12+ components",
-    "E2E Performance — Query Limits",
-    "app page size < supabase limit",
-    "page size is reasonable",
-    "page size is <= 50",
-    "E2E Performance — Debounce",
-    "search debounce 300ms",
-    "filter debounce 200ms",
-    "autosave debounce 2s",
-    "search < autosave",
-    "E2E Performance — Image Optimization",
-    "supports 3 formats",
-    "max size is 5MB",
-    "validates file size",
-    "E2E Performance — React Query Cache",
-    "stale time is 5 min",
-    "gc time > stale time",
-    "retry count is 3",
-    "retry delay is 1s",
-    "E2E Performance — Bundle Targets",
-    "main chunk < 250KB",
-    "vendor chunk < 500KB",
-    "total < 1.5MB",
-    "TTI budget 3s",
-    "LCP budget 2.5s",
-    "E2E Performance — Error Handling",
-    "has 5 error strategies",
-    "includes retry",
-    "includes fallback",
-    "includes reporting"
-   ]
-  },
-  "tests/e2e/phase1-foundation-types.test.ts": {
-   "path": "tests/e2e/phase1-foundation-types.test.ts",
-   "lines": 285,
-   "is_test": true,
-   "rule_comments": [
-    "* Phase 1: Foundation — Types & Data Model Validation"
-   ],
-   "doc": "Phase 1: Foundation — Types & Data Model Validation Validates the product variation type system, domain types, and infrastructure alignment for Color, Size, and Gender axes.",
-   "tests": [
-    "Phase 1.1 — ProductColor Type Contract",
-    "accepts valid color with all fields",
-    "accepts color without optional fields",
-    "handles zero stock",
-    "handles large stock numbers",
-    "handles hex with different formats",
-    "Phase 1.2 — ProductVariant with size_code",
-    "variant without size_code (legacy compat)",
-    "variant with null size_code",
-    "variant with valid size_code",
-    "variant with numeric size_code",
-    "variant with sale_price override",
-    "variant with null sale_price (uses product base)",
-    "variant grouping by color_name for grid",
-    "Phase 1.3 — Gender Field",
-    "accepts all valid gender values",
-    "normalizes to lowercase",
-    "rejects invalid gender",
-    "handles null/undefined gender gracefully",
-    "trims whitespace in gender",
-    "Phase 1.4 — SimulationProduct Domain",
-    "minimal product for simulation",
-    "product with colors array",
-    "product with empty colors array",
-    "Phase 1.5 — KitItem selectedSize field",
-    "kit item without size (non-apparel)",
-    "kit item with color and size",
-    "kit item size can be changed",
-    "Phase 1.6 — VariantGridItem contract",
-    "grid item with all fields",
-    "grid item without size (color-only product)",
-    "grid item with zero stock",
-    "Phase 1.7 — BulkAction type",
-    "toggle_active action",
-    "update_stock action",
-    "action with empty variantIds",
-    "action with single variant"
-   ]
-  },
-  "tests/e2e/phase2-filters-catalog.test.ts": {
-   "path": "tests/e2e/phase2-filters-catalog.test.ts",
-   "lines": 288,
-   "is_test": true,
-   "doc": "Phase 2: Filters & Catalog — Gender Filter, Size Filter, Gender Badge Validates filter logic, size ordering, gender normalization, and badge rendering rules.",
-   "tests": [
-    "Phase 2.1 — Gender Filter Integration",
-    "no filter returns all products",
-    "filter masculino",
-    "filter feminino",
-    "filter multiple genders",
-    "filter infantil",
-    "filter unissex",
-    "filter all genders returns all with gender",
-    "products without gender excluded from gender filter",
-    "handles case-insensitive gender normalization",
-    "Phase 2.2 — Size Filter",
-    "standard clothing sizes order correctly",
-    "numeric sizes order correctly",
-    "volume sizes parsed numerically by parseFloat",
-    "mixed clothing and numeric sizes",
-    "unknown sizes go to end",
-    "case insensitive ordering",
-    "extracts unique sizes from products",
-    "filters products by selected sizes",
-    "empty size selection returns all products",
-    "handles product with no variations gracefully",
-    "search filter within size options",
-    "search with no results",
-    "Phase 2.3 — GenderBadge rendering rules",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns ",
-    "returns null for null gender",
-    "returns null for undefined gender",
-    "returns null for empty string",
-    "returns null for unknown gender",
-    "handles uppercase input",
-    "handles mixed case input",
-    "handles whitespace",
-    "each gender has unique color scheme",
-    "all configs have label and className",
-    "badge sizes sm and md have different text classes"
-   ]
-  },
-  "tests/e2e/phase3-detail-experience.test.ts": {
-   "path": "tests/e2e/phase3-detail-experience.test.ts",
-   "lines": 410,
-   "is_test": true,
-   "doc": "Phase 3: Detail Experience — Size Selector, Variant Grid Matrix, Stock by Combination Validates size selection logic, grid building, stock resolution, and color×size matrix.",
-   "tests": [
-    "Phase 3.1 — ProductSizeSelector",
-    "builds size options from variations",
-    "aggregates stock across same size_code",
-    "excludes null/undefined size_codes",
-    "handles empty variations array",
-    "handles all null size_codes",
-    "sorts by SIZE_ORDER priority",
-    "handles zero stock (should show as disabled)",
-    "handles negative stock (treats as 0)",
-    "toggle selection: select then deselect",
-    "switch between sizes",
-    "Phase 3.2 — VariantGridMatrix grid building",
-    "detects hasSizes correctly",
-    "detects no sizes",
-    "extracts all unique colors",
-    "extracts and sorts unique sizes",
-    "builds correct matrix lookups",
-    "handles sparse matrix (missing combinations)",
-    "handles single color, multiple sizes",
-    "handles many colors, single size",
-    "handles empty variants array",
-    "Phase 3.3 — Stock Resolution per Combination",
-    "formats stock < 1000",
-    "formats stock >= 1000 with k suffix",
-    "stock color: destructive for 0",
-    "stock color: warning for < 100",
-    "stock color: success for >= 100",
-    "isLightColor: black is dark",
-    "isLightColor: white is light",
-    "isLightColor: yellow is light",
-    "isLightColor: dark blue is dark",
-    "isLightColor: null defaults to true",
-    "isLightColor: short hex defaults to true",
-    "resolves stock for specific color+size combination",
-    "Phase 3.4 — Selection state in grid",
-    "single selection mode",
-    "admin multi-selection mode",
-    "select all / deselect all",
-    "toggle selection"
-   ],
-   "side_effects": [
-    ".add('v1'",
-    ".add('v2'"
-   ]
-  },
-  "tests/e2e/phase4-admin-grid.test.ts": {
-   "path": "tests/e2e/phase4-admin-grid.test.ts",
-   "lines": 294,
-   "is_test": true,
-   "doc": "Phase 4: Admin — Variant Grid Matrix, Bulk Actions, Variation Axes Validates bulk operations, axis configuration, and admin-mode grid behavior.",
-   "calc_fns": [
-    {
-     "name": "validateBulkAction",
-     "params": "action: BulkAction",
-     "body": "valid: boolean; error?: string"
-    }
-   ],
-   "tests": [
-    "Phase 4.1 — Variation Axes Config",
-    "detects color-only axes",
-    "detects color + size axes",
-    "detects all three axes",
-    "detects no axes from empty array",
-    "handles mixed null/defined fields",
-    "axis config with standard clothing sizes",
-    "axis config with shoe sizes",
-    "axis config with volumes",
-    "disabled axis is ignored",
-    "calculates total combinations (cartesian product)",
-    "calculates combinations with single axis",
-    "handles very large combination space",
-    "Phase 4.2 — Bulk Actions",
-    "valid toggle_active action",
-    "valid update_stock action",
-    "rejects empty variantIds",
-    "rejects negative stock",
-    "rejects decimal stock",
-    "accepts zero stock",
-    "accepts large stock value",
-    "rejects missing value for update_stock",
-    "rejects missing value for toggle_active",
-    "deactivate all variants",
-    "activate subset of variants",
-    "Phase 4.3 — Admin grid multi-selection",
-    "select individual cells",
-    "select all in a row (color)",
-    "select all in a column (size)",
-    "select all button",
-    "deselect all after selection",
-    "badge shows count correctly",
-    "stock input validation: empty string",
-    "stock input validation: valid number",
-    "stock input validation: negative rejected",
-    "stock input validation: letters rejected"
-   ],
-   "side_effects": [
-    ".add('v1'",
-    ".add('v3'",
-    ".add('v5'"
-   ]
-  },
-  "tests/e2e/phase5-propagation.test.ts": {
-   "path": "tests/e2e/phase5-propagation.test.ts",
-   "lines": 410,
-   "is_test": true,
-   "doc": "Phase 5: Propagation — Quotes, Kit Builder, Simulator, Export Validates size_code propagation to all dependent modules.",
-   "tests": [
-    "Phase 5.1 — Quote Items with size_code",
-    "quote item with color and size",
-    "quote item without size (non-apparel)",
-    "quote item subtotal calculation",
-    "multiple items with different sizes",
-    "size code persists in quote item display",
-    "handles quote item without color or size",
-    "Phase 5.2 — Kit Builder size propagation",
-    "variant selection includes size",
-    "variant selection without size",
-    "kit item updated with size",
-    "kit total unchanged by size selection",
-    "size ordering in kit builder",
-    "grouping variants by color with size sub-options",
-    "badge displays size when selected",
-    "no badge when no size selected",
-    "Phase 5.3 — Simulator size differentiation",
-    "builds variants from DB records",
-    "filters out records without color_name",
-    "detects hasSizes from variants",
-    "step label changes based on hasSizes",
-    "variant-specific pricing overrides product base price",
-    "null sale_price falls back to base price",
-    "variant selection is required when variants exist",
-    "no variant selection needed when no variants",
-    "grouped view: color groups with size chips",
-    "flat view: no sizes, simple color list",
-    "selection summary shows color + size",
-    "selection summary shows only color when no size",
-    "Phase 5.4 — Export/PDF data enrichment",
-    "quote line includes size in export",
-    "quote line without size uses dash",
-    "gender included in product specs",
-    "no gender in specs when null",
-    "CSV export includes size column"
-   ]
-  },
-  "tests/e2e/products-catalog.test.ts": {
-   "path": "tests/e2e/products-catalog.test.ts",
-   "lines": 210,
-   "is_test": true,
-   "params": [
-    {
-     "name": "MAX_COMPARE",
-     "value": "4"
-    },
-    {
-     "name": "PAGE_SIZE",
-     "value": "20"
-    }
-   ],
-   "doc": "E2E Tests — Products & Catalog Module Covers: Listing, Filtering, Sorting, Detail, Favorites, Comparison, Search",
-   "tests": [
-    "E2E Catalog — Product Filtering",
-    "active only by default",
-    "includes inactive when specified",
-    "search by name",
-    "search by SKU",
-    "search case insensitive",
-    "search no match",
-    "filter by category",
-    "filter by supplier",
-    "filter by color",
-    "filter by material",
-    "filter by price range",
-    "filter by min price only",
-    "filter by max price only",
-    "combined filters",
-    "combined filters with no match",
-    "E2E Catalog — Sorting",
-    "sort by name asc",
-    "sort by name desc",
-    "sort by price asc",
-    "sort by price desc",
-    "sort by stock asc",
-    "sort by stock desc",
-    "sort preserves length",
-    "sort does not mutate original",
-    "E2E Catalog — Favorites",
-    "starts empty",
-    "add favorite",
-    "remove favorite",
-    "toggle on",
-    "toggle off",
-    "multiple favorites",
-    "no duplicates",
-    "E2E Catalog — Comparison",
-    "starts empty",
-    "add to compare",
-    "remove from compare",
-    "max 4 items",
-    "rejects 5th item",
-    "is in compare check",
-    "E2E Catalog — Product Detail",
-    "has name",
-    "has SKU",
-    "has price > 0",
-    "has category",
-    "has supplier",
-    "has stock count",
-    "image can be null",
-    "image can be URL",
-    "E2E Catalog — View Modes",
-    "has 3 view modes",
-    "E2E Catalog — Pagination",
-    "calculates total pages",
-    "page 1 offset is 0",
-    "page 3 offset is 40",
-    "last page items"
-   ],
-   "side_effects": [
-    ".add('1'",
-    ".add('3'",
-    ".add('5'"
-   ]
-  },
-  "tests/e2e/profile-user.test.ts": {
-   "path": "tests/e2e/profile-user.test.ts",
-   "lines": 102,
-   "is_test": true,
-   "zod": [
-    {
-     "name": "profileSchema",
-     "kind": "object",
-     "body": "{ full_name: z.string().min(2, 'Nome deve ter pelo menos 2 caracteres'), email: z.string().email('Email inválido'), phone: z.string().optional(), department: z.string().optional(), }",
-     "refines": [],
-     "chain": []
-    },
-    {
-     "name": "changePasswordSchema",
-     "kind": "object",
-     "body": "{ currentPassword: z.string().min(1, 'Senha atual obrigatória'), newPassword: z.string() .min(8, 'Mínimo 8 caracteres') .regex(/[A-Z]/, 'Precisa de maiúscula') .regex(/[0-9]/, 'Precisa de número') .regex(/[!@#$%^&*]/, 'Precisa de especial'), confirmPassword: z.string(), }",
-     "refines": [
-      "Senhas não conferem"
-     ],
-     "chain": [
-      "refine"
-     ]
-    }
-   ],
-   "doc": "E2E Tests — Profile & User Settings Module Covers: Profile form, avatar, password change, 2FA, preferences",
-   "tests": [
-    "E2E Profile — Form Validation",
-    "accepts valid profile",
-    "rejects empty name",
-    "rejects short name",
-    "rejects invalid email",
-    "phone is optional",
-    "department is optional",
-    "E2E Profile — Avatar",
-    "accepts JPEG",
-    "accepts PNG",
-    "rejects SVG",
-    "max size is 2MB",
-    "validates file size",
-    "rejects oversized file",
-    "E2E Profile — Password Change",
-    "accepts valid change",
-    "rejects empty current",
-    "rejects weak new password",
-    "rejects mismatch",
-    "E2E Profile — Preferences",
-    "default theme is dark",
-    "language is pt-BR",
-    "notifications enabled",
-    "sound effects disabled",
-    "grid columns is 4",
-    "toggle preference"
-   ]
-  },
-  "tests/e2e/quotes-flow.test.ts": {
-   "path": "tests/e2e/quotes-flow.test.ts",
-   "lines": 243,
-   "is_test": true,
-   "transition_maps": [
-    {
-     "name": "VALID_TRANSITIONS",
-     "body": "draft: ['pending', 'sent'], pending: ['sent', 'draft'], sent: ['approved', 'rejected', 'expired'], approved: [], rejected: ['draft'], expired: ['draft'],"
-    }
-   ],
-   "doc": "E2E Tests — Quotes Module Covers: CRUD, status flow, filtering, templates, approval, comments, history",
-   "calc_fns": [
-    {
-     "name": "canTransition",
-     "params": "from: QuoteStatus, to: QuoteStatus",
-     "body": "return VALID_TRANSITIONS[from]?.includes(to) ?? false;"
-    },
-    {
-     "name": "calcSubtotal",
-     "params": "items: QuoteItem[]",
-     "body": "return items.reduce((sum, i) => sum + i.quantity * i.unit_price, 0);"
-    },
-    {
-     "name": "calcDiscount",
-     "params": "subtotal: number, percent: number, amount: number",
-     "body": "const percentDiscount = subtotal * (percent / 100); return Math.min(percentDiscount + amount, subtotal);"
-    },
-    {
-     "name": "calcTotal",
-     "params": "subtotal: number, discountPercent: number, discountAmount: number, shipping: number",
-     "body": "const discount = calcDiscount(subtotal, discountPercent, discountAmount); return Math.max(subtotal - discount + shipping, 0);"
-    },
-    {
-     "name": "generateQuoteNumber",
-     "params": "prefix = 'ORC'",
-     "body": "const now = new Date(); const year = now.getFullYear(); const month = String(now.getMonth() + 1).padStart(2, '0'); const seq = String(Math.floor(Math.random() * 9999) + 1).padStart(4, '0'); return `${prefix}-${year}${month}-${seq}`;"
-    }
-   ],
-   "temporal": [
-    "expires_at: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),"
-   ],
-   "tests": [
-    "E2E Quotes — Status Machine",
-    "has 6 statuses",
-    "draft → sent is valid",
-    "draft → pending is valid",
-    "draft → approved is invalid",
-    "sent → approved is valid",
-    "sent → rejected is valid",
-    "sent → expired is valid",
-    "approved → draft is invalid",
-    "approved is terminal",
-    "rejected → draft is valid",
-    "expired → draft is valid",
-    "status ",
-    "E2E Quotes — Calculations",
-    "calculates subtotal correctly",
-    "subtotal with empty items is 0",
-    "subtotal with single item",
-    "10% discount on 1000",
-    "discount amount + percentage combined",
-    "discount cannot exceed subtotal",
-    "total = subtotal - discount + shipping",
-    "total cannot be negative",
-    "total with zero discount and zero shipping",
-    "total with only shipping",
-    "E2E Quotes — Number Generation",
-    "starts with ORC prefix",
-    "custom prefix works",
-    "has correct format length",
-    "includes year",
-    "generates unique numbers",
-    "E2E Quotes — Filtering",
-    "no filter returns all",
-    "filter by status=draft",
-    "filter by status=approved",
-    "filter by status=expired",
-    "search by client name",
-    "search case insensitive",
-    "search with no match",
-    "search excludes null client_name",
-    "filter by minTotal",
-    "combined filters",
-    "E2E Quotes — Approval Token",
-    "token is active",
-    "token has not expired",
-    "token has not been viewed",
-    "token has no response",
-    "client email is valid",
-    "expired token detected",
-    "approved response updates token",
-    "rejected response with notes",
-    "E2E Quotes — Templates",
-    "has a name",
-    "has items data",
-    "is default",
-    "has payment terms",
-    "validity is 30 days",
-    "delivery time specified",
-    "E2E Quotes — History",
-    "has all action types",
-    "action "
-   ]
-  },
-  "tests/e2e/rbac-dev-technical-routes.test.ts": {
-   "path": "tests/e2e/rbac-dev-technical-routes.test.ts",
-   "lines": 44,
-   "is_test": true,
-   "tests": [
-    "RBAC: Dev vs Admin Access Control",
-    "Admin user is redirected to 403 when accessing technical routes",
-    "Dev user can access technical routes"
-   ]
-  },
   "tests/e2e/search-experience.test.tsx": {
    "path": "tests/e2e/search-experience.test.tsx",
    "lines": 117,
@@ -260281,122 +256489,6 @@
     "should trigger voice search action",
     "should not show errors in console during normal search flow",
     "should handle voice search errors gracefully"
-   ]
-  },
-  "tests/e2e/seller-carts.test.ts": {
-   "path": "tests/e2e/seller-carts.test.ts",
-   "lines": 160,
-   "is_test": true,
-   "doc": "E2E Tests — Seller Carts Module Covers: Cart CRUD, items management, conversion to quote, templates",
-   "calc_fns": [
-    {
-     "name": "calcCartTotal",
-     "params": "items: CartItem[]",
-     "body": "return items.reduce((sum, i) => sum + i.product_price * i.quantity, 0);"
-    },
-    {
-     "name": "calcCartItemCount",
-     "params": "items: CartItem[]",
-     "body": "return items.reduce((sum, i) => sum + i.quantity, 0);"
-    }
-   ],
-   "tests": [
-    "E2E Carts — Cart Total Calculation",
-    "calculates correctly",
-    "empty cart is 0",
-    "single item",
-    "E2E Carts — Item Count",
-    "total quantity",
-    "empty is 0",
-    "E2E Carts — Cart CRUD",
-    "create cart",
-    "delete cart",
-    "add item to cart",
-    "remove item from cart",
-    "update item quantity",
-    "update cart notes",
-    "archive cart",
-    "E2E Carts — Cart Status",
-    "has 3 statuses",
-    "E2E Carts — Conversion to Quote",
-    "maps cart items to quote items",
-    "preserves total on conversion",
-    "E2E Carts — Reordering",
-    "reorders items",
-    "E2E Carts — Cart Templates",
-    "creates template from cart items",
-    "applies template to empty cart"
-   ]
-  },
-  "tests/e2e/tools-simulator.test.ts": {
-   "path": "tests/e2e/tools-simulator.test.ts",
-   "lines": 205,
-   "is_test": true,
-   "doc": "E2E Tests — Tools Module (Simulator, Mockup, Kit Builder, Price Search) Covers: Wizard steps, price calculation, mockup generation, kit assembly",
-   "calc_fns": [
-    {
-     "name": "getPriceForQuantity",
-     "params": "qty: number, tiers: PriceTier[]",
-     "body": "const tier = tiers.find(t => qty >= t.minQty && qty <= t.maxQty); return tier?.unitPrice ?? tiers[0].unitPrice;"
-    },
-    {
-     "name": "calcSimulatorTotal",
-     "params": "qty: number, tiers: PriceTier[], setupCost = 0",
-     "body": "return qty * getPriceForQuantity(qty, tiers) + setupCost;"
-    }
-   ],
-   "tests": [
-    "E2E Tools — Simulator Wizard",
-    "has 4 steps",
-    "starts at product",
-    "ends at summary",
-    "step navigation forward",
-    "step navigation backward",
-    "cannot go below step 0",
-    "cannot exceed max step",
-    "E2E Tools — Price Tiers",
-    "1 unit = R$12.00",
-    "50 units = R$10.50",
-    "100 units = R$8.90",
-    "250 units = R$7.50",
-    "500 units = R$6.00",
-    "1000 units = R$5.00",
-    "5000 units = R$5.00 (max tier)",
-    "boundary: 49 units = R$12.00",
-    "boundary: 99 units = R$10.50",
-    "boundary: 999 units = R$6.00",
-    "E2E Tools — Simulator Total",
-    "100 units no setup",
-    "100 units with setup",
-    "1 unit",
-    "1000 units",
-    "E2E Tools — Personalization Techniques",
-    "has >= 5 techniques",
-    "technique ",
-    "technique ",
-    "laser has 1 max color",
-    "sublimação has infinite colors",
-    "setup cost for serigrafia 3 colors",
-    "E2E Tools — Mockup Generator",
-    "supports common formats",
-    "max logo size is reasonable",
-    "canvas has dimensions",
-    "has export formats",
-    "has print positions",
-    "E2E Tools — Kit Builder",
-    "calculates kit total",
-    "add item to kit",
-    "remove item from kit",
-    "kit total with quantities",
-    "E2E Tools — Price Search",
-    "search returns results",
-    "results sorted by price asc",
-    "filter by price range",
-    "supplier comparison",
-    "E2E Tools — Stock Dashboard",
-    "calculates net stock",
-    "detects low stock",
-    "detects out of stock"
    ]
   },
   "tests/e2e/ui-components.test.tsx": {
@@ -265970,6 +262062,19 @@
     "omite id quando partial não tinha id"
    ]
   },
+  "tests/lib/quotes/quote-create-key.test.ts": {
+   "path": "tests/lib/quotes/quote-create-key.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "lerOuCriarChaveDeCriacao",
+    "devolve a mesma chave em chamadas seguidas do mesmo escopo",
+    "mantem a chave quando o modulo e recarregado (remontagem da tela)",
+    "separa chaves de escopos diferentes",
+    "esquece a chave depois da criacao confirmada",
+    "sem escopo nao persiste: cada chamada gera uma chave nova"
+   ]
+  },
   "tests/lib/quotes/quote-draft-scope.test.ts": {
    "path": "tests/lib/quotes/quote-draft-scope.test.ts",
    "lines": 27,
@@ -266250,7 +262355,7 @@
   },
   "tests/p0/rls-data-integrity.test.ts": {
    "path": "tests/p0/rls-data-integrity.test.ts",
-   "lines": 196,
+   "lines": 199,
    "is_test": true,
    "doc": "P0 — RLS e integridade de dados. Cobre cenários classificados como P0 (\"dados corrompidos / vazamento\") no RUNBOOK. Os contratos que já têm simulação PostgreSQL ou gate estático verificam que a evidência executável continua ligada ao CI. Casos dependentes de ambientes externos permanecem explicitame …",
    "tests": [
@@ -267016,72 +263121,38 @@
   },
   "tests/rls/critical-tables-rls.test.ts": {
    "path": "tests/rls/critical-tables-rls.test.ts",
-   "lines": 484,
+   "lines": 204,
    "is_test": true,
+   "env": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_DB_URL"
+   ],
+   "params": [
+    {
+     "name": "PROJECT_REF",
+     "value": "'cfmzkthhgliqelozlmwu'"
+    }
+   ],
    "role_checks": [
     "anon",
+    "authenticated",
     "public"
    ],
    "rule_comments": [
-    "Must use has_role() or is_manager_or_admin() — NOT a direct subquery on user_roles"
+    "propria policy; o que nao pode e alcancar anon/public sem sessao.",
+    "Auto-escalada: uma clausula que apenas compara user_id = auth.uid()"
    ],
-   "doc": "RLS Policy Tests for Critical Tables Validates that Row Level Security policies are correctly configured for the 5 most critical tables: quotes, orders, profiles, user_roles, organizations These tests verify policy logic by analyzing the RLS rules structure, not by making live DB calls (which would …",
    "tests": [
-    "RLS: quotes",
-    "has RLS enabled (policies exist)",
-    "only allows authenticated users",
-    "sellers can only manage their own quotes",
-    "admin bypass is scoped via has_role() security definer",
-    "managers can read but not write all quotes",
-    "no wildcard USING clause (no open access)",
-    "all policies use auth.uid() or security definer functions",
-    "RLS: orders",
-    "has RLS enabled",
-    "only allows authenticated users",
-    "sellers can only manage their own orders",
-    "admin bypass uses has_role() security definer",
-    "managers have read-only access to all orders",
-    "no wildcard access",
-    "RLS: profiles",
-    "has RLS enabled",
-    "only allows authenticated users",
-    "users can only view their own profile",
-    "admins can view all profiles via has_role()",
-    "users can only update their own profile",
-    "users can only insert their own profile",
-    "DELETE is not allowed (no delete policy)",
-    "no wildcard access",
-    "RLS: user_roles",
-    "has RLS enabled with default-deny (no permissive policies = locked down)",
-    "role changes are protected by prevent_role_self_update trigger",
-    "profile.role sync is protected by prevent_profile_role_change trigger",
-    "RLS: organizations",
-    "has RLS enabled",
-    "only allows authenticated users",
-    "members can only view their own organizations",
-    "only authenticated users can create organizations",
-    "only owners can update their organization",
-    "DELETE is not allowed (no delete policy)",
-    "uses security definer functions to avoid recursion",
-    "no wildcard access",
-    "RLS: organization_members",
-    "has RLS enabled",
-    "only allows authenticated users",
-    "members can only view members of their own orgs",
-    "only org owners can add members",
-    "only org owners can update members",
-    "members can leave (self-delete) or owners can remove",
-    "all policies use security definer functions",
-    "no wildcard access",
-    "RLS: Cross-table security invariants",
-    "no policy grants public/anon access to critical tables",
-    "all policies require authenticated role",
-    "no policy has a bare ",
-    "all write policies (INSERT/UPDATE) have withCheck defined",
-    "admin access always uses has_role() security definer (no direct table query)",
-    "privilege escalation is blocked — user_roles has no user-facing write policies"
-   ],
-   "uses_service_role": true
+    "RLS: invariantes lidos do banco real",
+    "as tabelas criticas existem e estao com RLS habilitado",
+    "nenhuma policy abre a tabela para anon",
+    "toda policy com role public exige identidade autenticada no check/usando",
+    "nenhuma policy tem USING nulo em comando que filtra linhas (SELECT/UPDATE/DELETE/ALL)",
+    "todo comando de escrita (INSERT/UPDATE/ALL) define WITH CHECK",
+    "quotes e orders so entregam a propria linha ou escopo explicito",
+    "user_roles so e escrita por admin, e ninguem altera o proprio papel",
+    "toda policy exige sessao autenticada (role authenticated ou pg_has_role)"
+   ]
   },
   "tests/rls/dev-routes-guarded.test.ts": {
    "path": "tests/rls/dev-routes-guarded.test.ts",
@@ -270627,10 +266698,134 @@
   }
  },
  "git": {
-  "sha": "e58030d72818bc9a636263beda0d4fed5ecf6e7e",
+  "sha": "4a849c1aa7f9367cef255bbdfb6b061392b129dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4a849c1",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)",
+    "files": [
+     "docs/execucao/evidencias/autoridade-verbas-sicoob.json",
+     "docs/execucao/evidencias/cadastro-centrais.json",
+     "docs/execucao/evidencias/consolidacao-sicoob.json",
+     "docs/execucao/evidencias/convites-sicoob.json",
+     "docs/execucao/evidencias/delegacao-aprovacao-sicoob.json",
+     "docs/execucao/evidencias/duplicacao-pedido-atomica.json",
+     "docs/execucao/evidencias/eventos-status-sicoob.json",
+     "docs/execucao/evidencias/favoritos-reacoes-rls.json",
+     "docs/execucao/evidencias/financeiro-arte-sicoob.json",
+     "docs/execucao/evidencias/identidade-itens-orcamento.json",
+     "docs/execucao/evidencias/kit-orcamento-sicoob.json",
+     "docs/execucao/evidencias/logistica-canonica-20260922.json",
+     "docs/execucao/evidencias/notificacoes-duraveis-20260922/simulacao.json",
+     "docs/execucao/evidencias/politica-aprovacao-sicoob.json",
+     "docs/execucao/evidencias/recompra-sicoob.json",
+     "docs/execucao/evidencias/salvamento-orcamento-atomico.json",
+     "docs/execucao/evidencias/verba-atomica.json",
+     "docs/execucao/evidencias/verba-legada.json",
+     "docs/execucao/evidencias/verba-lifecycle.json",
+     "docs/execucao/evidencias/versionamento-orcamento-atomico.json",
+     "scripts/check-critical-test-skip-budget.mjs",
+     "scripts/qa/simular-autoridade-verbas-sicoob.py",
+     "scripts/qa/simular-cadastro-centrais.py",
+     "scripts/qa/simular-consolidacao-sicoob.py",
+     "scripts/qa/simular-convites-sicoob.py",
+     "scripts/qa/simular-delegacao-aprovacao-sicoob.py",
+     "scripts/qa/simular-duplicacao-pedido-atomica.py",
+     "scripts/qa/simular-escopo-orcamento-ativo.py",
+     "scripts/qa/simular-eventos-status-sicoob.py",
+     "scripts/qa/simular-financeiro-arte-sicoob.py",
+     "scripts/qa/simular-identidade-itens-orcamento.py",
+     "scripts/qa/simular-kit-orcamento-sicoob.py",
+     "scripts/qa/simular-logistica-canonica.py",
+     "scripts/qa/simular-outbox-aprovacao.py",
+     "scripts/qa/simular-politica-aprovacao-sicoob.py",
+     "scripts/qa/simular-reacoes-favoritos-rls.py",
+     "scripts/qa/simular-recompra-sicoob.py",
+     "scripts/qa/simular-salvamento-orcamento-atomico.py",
+     "scripts/qa/simular-sla-pedido-sicoob.py",
+     "scripts/qa/simular-verba-atomica.py",
+     "scripts/qa/simular-verba-legada.py",
+     "scripts/qa/simular-verba-lifecycle.py",
+     "scripts/qa/simular-versionamento-orcamento-atomico.py",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/lib/quotes/quote-create-key.ts",
+     "tests/lib/quotes/quote-create-key.test.ts",
+     "tests/p0/rls-data-integrity.test.ts",
+     "tests/rls/critical-tables-rls.test.ts"
+    ]
+   },
+   {
+    "sha": "e644c3a",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)",
+    "files": [
+     "docs/TESTING.md",
+     "tests/e2e/admin-module.test.ts",
+     "tests/e2e/analytics-bi.test.ts",
+     "tests/e2e/auth-flow.test.tsx",
+     "tests/e2e/cross-cutting-regression.test.ts",
+     "tests/e2e/kit-builder-flow.test.ts",
+     "tests/e2e/navigation-layout.test.tsx",
+     "tests/e2e/performance.test.ts",
+     "tests/e2e/phase1-foundation-types.test.ts",
+     "tests/e2e/phase2-filters-catalog.test.ts",
+     "tests/e2e/phase3-detail-experience.test.ts",
+     "tests/e2e/phase4-admin-grid.test.ts",
+     "tests/e2e/phase5-propagation.test.ts",
+     "tests/e2e/products-catalog.test.ts",
+     "tests/e2e/profile-user.test.ts",
+     "tests/e2e/quotes-flow.test.ts",
+     "tests/e2e/rbac-dev-technical-routes.test.ts",
+     "tests/e2e/seller-carts.test.ts",
+     "tests/e2e/tools-simulator.test.ts",
+     "vitest.config.ts"
+    ]
+   },
+   {
+    "sha": "16ff1b2",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)",
+    "files": [
+     "e2e/routes/sicoob/papeis.spec.ts",
+     "playwright.config.ts"
+    ]
+   },
+   {
+    "sha": "316603f",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "1b445d9",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)",
+    "files": [
+     "e2e/flows/p0/01-auth-recovery.spec.ts",
+     "e2e/flows/p0/08-password-recovery.spec.ts",
+     "e2e/flows/p0/README.md",
+     "scripts/check-critical-test-skip-budget.mjs"
+    ]
+   },
+   {
+    "sha": "8ea045b",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "e58030d",
     "date": "2026-12-04",
@@ -270902,94 +267097,19 @@
      "supabase/functions/trends-insights/index.ts",
      "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts"
     ]
-   },
-   {
-    "sha": "1431061",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(conexoes): aviso de credencial alterada sem o canal que entrega o segredo (#566)",
-    "files": [
-     "src/components/admin/connections/CredentialsChangedBanner.tsx",
-     "tests/components/CredentialsChangedBanner.test.tsx"
-    ]
-   },
-   {
-    "sha": "4af6b4b",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(qa): evidência para de herdar \"producao_verificada\" que a execução não fez (#598)",
-    "files": [
-     "docs/execucao/evidencias/rls-cruzada-sicoob.json",
-     "scripts/automation.config.json",
-     "scripts/qa/evidencia.py",
-     "scripts/qa/simular-rls-cruzada-sicoob.py",
-     "scripts/qa/test_evidencia.py"
-    ]
-   },
-   {
-    "sha": "4f386a8",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(edge): cabeçalho de CORS por requisição em 10 edges, no lugar de variável de módulo (#596)",
-    "files": [
-     "supabase/functions/block-ip-temporarily/index.ts",
-     "supabase/functions/crm-db-bridge/index.ts",
-     "supabase/functions/force-global-logout/index.ts",
-     "supabase/functions/mcp-keys-issue/index.ts",
-     "supabase/functions/mcp-keys-revoke/index.ts",
-     "supabase/functions/mcp-keys-rotate/index.ts",
-     "supabase/functions/mcp-keys-update/index.ts",
-     "supabase/functions/ownership-audit/index.ts",
-     "supabase/functions/ownership-repair/index.ts",
-     "supabase/functions/rls-matrix-export/index.ts",
-     "supabase/functions/step-up-verify/index.ts",
-     "tests/edge-functions/cors-por-requisicao.test.ts"
-    ]
-   },
-   {
-    "sha": "ecc70ad",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)",
-    "files": [
-     "src/lib/auth/sensitive-browser-data.ts",
-     "tests/lib/auth/sensitive-browser-data.test.ts"
-    ]
-   },
-   {
-    "sha": "3ee821a",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)",
-    "files": [
-     "supabase/functions/mcp-keys-issue/index.ts",
-     "supabase/functions/mcp-keys-revoke/index.ts",
-     "supabase/functions/mcp-keys-update/index.ts",
-     "supabase/functions/secrets-manager/index.ts",
-     "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts"
-    ]
-   },
-   {
-    "sha": "4f25d47",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "fix(ia): escape de LINHA onde o prompt e estruturado por linha, em 4 edges (#594)",
-    "files": [
-     "supabase/functions/bi-copilot/index.ts",
-     "supabase/functions/expert-chat/index.ts",
-     "supabase/functions/generate-mockup/index.ts",
-     "supabase/functions/generate-product-seo/index.ts",
-     "tests/edge-functions/injecao-prompt-escape-de-linha.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    11
    ],
    [
-    "supabase/functions/force-global-logout/index.ts",
+    "scripts/check-critical-test-skip-budget.mjs",
+    2
+   ],
+   [
+    "src/hooks/useQuoteBuilderState.ts",
     2
    ],
    [
@@ -271001,67 +267121,63 @@
     2
    ],
    [
-    "supabase/functions/generate-mockup/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/generate-product-seo/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-keys-issue/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-keys-revoke/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-keys-update/index.ts",
-    2
-   ],
-   [
-    "src/components/admin/security/ForceGlobalLogoutDialog.tsx",
+    "docs/execucao/evidencias/autoridade-verbas-sicoob.json",
     1
    ],
    [
-    "tests/p0/auth-recovery.test.ts",
+    "docs/execucao/evidencias/cadastro-centrais.json",
     1
    ],
    [
-    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx",
+    "docs/execucao/evidencias/consolidacao-sicoob.json",
     1
    ],
    [
-    "src/components/compare/CompareTableView.tsx",
+    "docs/execucao/evidencias/convites-sicoob.json",
     1
    ],
    [
-    "src/components/compare/ComparisonDuelView.tsx",
+    "docs/execucao/evidencias/delegacao-aprovacao-sicoob.json",
     1
    ],
    [
-    "src/components/compare/ComparisonRadarChart.tsx",
+    "docs/execucao/evidencias/duplicacao-pedido-atomica.json",
     1
    ],
    [
-    "src/components/compare/ComparisonScoreCard.tsx",
+    "docs/execucao/evidencias/eventos-status-sicoob.json",
     1
    ],
    [
-    "src/components/compare/ComparisonWeightsPopover.tsx",
+    "docs/execucao/evidencias/favoritos-reacoes-rls.json",
     1
    ],
    [
-    "src/hooks/useComparisonScore.ts",
+    "docs/execucao/evidencias/financeiro-arte-sicoob.json",
     1
    ],
    [
-    "tests/hooks/useComparisonScore.test.ts",
+    "docs/execucao/evidencias/identidade-itens-orcamento.json",
     1
    ],
    [
-    "tests/unit/database-integrity-card.test.ts",
+    "docs/execucao/evidencias/kit-orcamento-sicoob.json",
+    1
+   ],
+   [
+    "docs/execucao/evidencias/logistica-canonica-20260922.json",
+    1
+   ],
+   [
+    "docs/execucao/evidencias/notificacoes-duraveis-20260922/simulacao.json",
+    1
+   ],
+   [
+    "docs/execucao/evidencias/politica-aprovacao-sicoob.json",
+    1
+   ],
+   [
+    "docs/execucao/evidencias/recompra-sicoob.json",
     1
    ]
   ]
