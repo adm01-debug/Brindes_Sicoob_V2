@@ -71,11 +71,55 @@ Deno.serve(async (req) => {
     }
 
     // Parse confirmation
-    let body: { confirm?: string } = {};
+    let body: { confirm?: string; scope?: string; cooperativa_id?: string } = {};
     try {
       body = await req.json();
     } catch {
       return jsonRes({ error: "Body inválido" }, 400);
+    }
+
+
+    // Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa).
+    // Mantem o mesmo teto de privilegio do logout global e registra o alcance na auditoria.
+    if (body.scope === "cooperativa") {
+      if (body.confirm !== "FORCE_LOGOUT_COOPERATIVA") {
+        return jsonRes({ error: "Confirmacao invalida. Envie {\"confirm\": \"FORCE_LOGOUT_COOPERATIVA\"}" }, 400);
+      }
+      const cooperativaId = (body.cooperativa_id ?? "").trim();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cooperativaId)) {
+        return jsonRes({ error: "Informe uma cooperativa valida" }, 400);
+      }
+
+      const { data: membros, error: membrosError } = await supabaseAdmin
+        .from("profiles")
+        .select("user_id")
+        .eq("cooperativa_id", cooperativaId);
+      if (membrosError) return jsonRes({ error: membrosError.message }, 500);
+
+      const alvos = (membros ?? []).map((m: { user_id: string }) => m.user_id);
+      if (alvos.length === 0) {
+        return jsonRes({ error: "Nenhum usuario vinculado a esta cooperativa" }, 400);
+      }
+
+      let revogados = 0;
+      let falhas = 0;
+      for (const userId of alvos) {
+        if (userId === caller.id) continue;
+        const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(userId, "global");
+        if (signOutErr) falhas++;
+        else revogados++;
+      }
+
+      await supabaseAdmin.from("admin_audit_log").insert({
+        user_id: caller.id,
+        action: "force_logout_cooperativa",
+        resource_type: "auth",
+        details: { cooperativa_id: cooperativaId, alvos: alvos.length, revogados, errors: falhas, kept_caller: caller.id },
+        ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
+        user_agent: req.headers.get("user-agent") || null,
+      });
+
+      return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
     }
 
     if (body.confirm !== "FORCE_LOGOUT_ALL") {
