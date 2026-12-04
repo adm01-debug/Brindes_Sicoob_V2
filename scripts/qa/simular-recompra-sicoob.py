@@ -6,6 +6,7 @@ import subprocess
 import time
 import uuid
 import hashlib
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 CONTAINER = "sicoob-recompra-" + uuid.uuid4().hex[:10]
@@ -294,7 +295,7 @@ try:
     simulation["rollback"] = "falha forçada no item não deixou cabeçalho nem registro idempotente órfão"
 
     simulation["resultado"] = "aprovado"
-    EVIDENCE.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    EVIDENCE = gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
