@@ -7,6 +7,7 @@ import json
 import subprocess
 import uuid
 
+from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 
@@ -275,6 +276,5 @@ REVOKE INSERT, UPDATE, DELETE ON public.sicoob_centrais FROM authenticated;
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)
 
-EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
-EVIDENCE.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
+gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
 print(json.dumps(result, indent=2, ensure_ascii=False))
