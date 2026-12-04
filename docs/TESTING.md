@@ -34,8 +34,14 @@ comandos `*:baseline` comparam os resultados com os baselines versionados.
 ## Playwright (navegador)
 
 Os testes Playwright estão em `e2e/` (`playwright.config.ts`, `testDir: ./e2e`).
-O diretório `tests/e2e/`, quando existente, contém testes Vitest; não é a suíte
-Playwright.
+
+`tests/e2e/` **não** é uma suíte end-to-end. Ele guarda apenas testes Vitest que
+importam código real e travam um contrato: credenciais de persona
+(`user-credentials`), o cliente de limpeza de dados E2E (`cleanup-*`) e as
+catracas de banners, badges e componentes de navegação. Os antigos arquivos
+`admin-module`, `quotes-flow`, `products-catalog` e afins descreviam máquinas de
+estado e rotas que não existem no código e foram removidos em 04/12/2026
+(QA-02) — o que é comportamento de navegador de verdade se prova em `e2e/`.
 
 ```bash
 npm run test:e2e          # exclui tags @smoke e @header-sticky
