@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "56de12954a6eaea3813a5899944d83f51a063932",
+  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 03:37 UTC",
+  "generated_at": "2026-12-04 04:38 UTC",
   "files_total": 5473,
   "code_files": 4016,
   "code_lines": 594070
@@ -270283,10 +270283,20 @@
   }
  },
  "git": {
-  "sha": "56de12954a6eaea3813a5899944d83f51a063932",
+  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "5f06ccb",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "56de129",
     "date": "2026-12-03",
@@ -270697,26 +270707,20 @@
      "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
      "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
     ]
-   },
-   {
-    "sha": "32be0a1",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(db): fixa o search_path das 4 últimas SECURITY DEFINER de notificação (#577)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    5
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     4
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     ".edge-allowlist-baseline.json",
@@ -270784,10 +270788,6 @@
    ],
    [
     "supabase/functions/mcp-keys-revoke/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/mcp-keys-update/index.ts",
     2
    ]
   ]

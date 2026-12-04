@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56de12954a6eaea3813a5899944d83f51a063932",
+  "commit": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
   "branch": "main",
-  "data_commit": "2026-12-03T20:15:15-03:00",
+  "data_commit": "2026-12-04T00:05:05-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5f06ccb",
+    "data": "2026-12-04",
+    "assunto": "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)"
+   },
    {
     "sha": "56de129",
     "data": "2026-12-03",
@@ -126,11 +131,6 @@
     "sha": "7826ef8",
     "data": "2026-12-02",
     "assunto": "docs: passagem de bastao da sessao e estado medido de 13 fichas (#586)"
-   },
-   {
-    "sha": "a6fe90b",
-    "data": "2026-12-01",
-    "assunto": "fix(webhook): entrega deixa de sair sem assinatura e o segredo vem do banco (EDG-16) (#584)"
    }
   ],
   "arquivos_mudados_7d": 581,
@@ -156,11 +156,11 @@
     "mudancas": 101
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
+    "mudancas": 85
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 85
    },
    {
@@ -210,7 +210,7 @@
     "mudancas": 12
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -230,19 +230,19 @@
     "mudancas": 11
    },
    {
+    "arquivo": "PENDENCIAS.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "package-lock.json",
     "mudancas": 11
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -254,16 +254,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": "RELATORIO_CI.md",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
