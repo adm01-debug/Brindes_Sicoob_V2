@@ -1036,6 +1036,8 @@ export function useQuoteBuilderState() {
 
   return {
     navigate, quoteId, isEditMode, loadingQuote, quoteLoadError, hasUnsavedData, user, draftScopeId,
+    /** O formulário bate com o que o servidor confirmou no último salvamento. */
+    salvoNoServidor: baselineSalvo !== null && !hasUnsavedData,
     clientId, setClientId, contactId, setContactId,
     companyInfo, setCompanyInfo, contactInfo, setContactInfo,
     validityDays, setValidityDays, validUntil, setValidUntil,
