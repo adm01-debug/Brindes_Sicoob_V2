@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ab34ec1ef2501470ebece2d5baf361f458a6dbf` (2026-12-04T09:23:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `242c875338d38ca3f3799024714ade5e4af5aff0` (2026-12-04T10:01:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -490,26 +490,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38397 nós · 64188 arestas · 2818 comunidades · grafo do commit `1ab34ec1`
+- 38397 nós · 64188 arestas · 2818 comunidades · grafo do commit `242c8753`
 - comunidades maiores: ref_components (772), ref_integrations (459), ref_hooks (282), lucide-react (240), getCorsHeaders (218), react (211), ref_pages (199), react-router-dom (195), sonner (193), framer-motion (192), date-fns (171), ref_contexts (168)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs), formatCurrency() (src/components/pricing/simulator/utils.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - scripts/db/apply-sicoob-migrations.mjs (33)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (24)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (25)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - package.json (12)
 - scripts/automation.config.json (12)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
 - tests/scripts/verify-supabase-functions-published.test.ts (12)
-- .github/workflows/ci.yml (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (11)
 - package-lock.json (11)
-- PENDENCIAS.md (10)
+- .github/workflows/ci.yml (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
 - src/integrations/supabase/types.ts (10)
 - AGENTS.md (9)
+- PENDENCIAS.md (9)
 - src/components/layout/SidebarReorganized.tsx (9)
 
 ## Workflows
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-04 `242c875` docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)
 - 2026-12-04 `1ab34ec` fix(comparador): prazo de entrega vem do catalogo, nao do status de estoque (PLB-04) (#633)
 - 2026-12-04 `f4a8914` test(rls): matriz de pedido de PA e sessao revogada (PLA-T024) (#631)
 - 2026-12-04 `766944a` fix: entrega #605 e #600 ja em cima da main (#627)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `56de129` chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)
 - 2026-12-03 `2af64bd` feat(bi): a categoria principal do cliente passa a sair dos itens dos pedidos (ADM-34) (#612)
 - 2026-12-03 `4b61003` fix(telas): a tela para de afirmar o que não aconteceu (#604)
-- 2026-12-03 `d7a4006` docs(pendencias): registra as medições de 02/12 e o buraco da allowlist de publicação (#601)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

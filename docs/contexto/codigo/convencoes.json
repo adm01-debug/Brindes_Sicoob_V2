@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)",
    "fix(comparador): prazo de entrega vem do catalogo, nao do status de estoque (PLB-04) (#633)",
    "test(rls): matriz de pedido de PA e sessao revogada (PLA-T024) (#631)",
    "fix: entrega #605 e #600 ja em cima da main (#627)",
-   "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)",
-   "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)"
+   "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

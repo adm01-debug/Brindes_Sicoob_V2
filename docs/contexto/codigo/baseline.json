@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ab34ec1ef2501470ebece2d5baf361f458a6dbf",
+  "commit": "242c875338d38ca3f3799024714ade5e4af5aff0",
   "branch": "main",
-  "data_commit": "2026-12-04T09:23:07-03:00",
+  "data_commit": "2026-12-04T10:01:14-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "242c875",
+    "data": "2026-12-04",
+    "assunto": "docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)"
+   },
    {
     "sha": "1ab34ec",
     "data": "2026-12-04",
@@ -126,11 +131,6 @@
     "sha": "ecc70ad",
     "data": "2026-12-02",
     "assunto": "fix(logout): apaga o rascunho de orcamento do autosave, que a lista estatica nao alcancava (#597)"
-   },
-   {
-    "sha": "3ee821a",
-    "data": "2026-12-02",
-    "assunto": "fix(seguranca): teto por IP antes da auditoria em 4 edges de credencial (#595)"
    }
   ],
   "arquivos_mudados_7d": 542,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -226,10 +226,6 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
@@ -238,7 +234,7 @@
     "mudancas": 11
    },
    {
-    "arquivo": "PENDENCIAS.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
@@ -251,6 +247,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "PENDENCIAS.md",
     "mudancas": 9
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "RELATORIO_CI.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
     "mudancas": 7
    }
   ],

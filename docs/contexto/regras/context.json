@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "1ab34ec1ef2501470ebece2d5baf361f458a6dbf",
+  "sha": "242c875338d38ca3f3799024714ade5e4af5aff0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-04 12:48 UTC",
+  "generated_at": "2026-12-04 14:06 UTC",
   "files_total": 5476,
   "code_files": 4019,
   "code_lines": 594738
@@ -270586,10 +270586,19 @@
   }
  },
  "git": {
-  "sha": "1ab34ec1ef2501470ebece2d5baf361f458a6dbf",
+  "sha": "242c875338d38ca3f3799024714ade5e4af5aff0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "242c875",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "1ab34ec",
     "date": "2026-12-04",
@@ -270937,21 +270946,12 @@
      "src/services/encryption.ts",
      "src/vite-env.d.ts"
     ]
-   },
-   {
-    "sha": "0116605",
-    "date": "2026-12-02",
-    "author": "adm01-debug",
-    "subject": "test(sic021): resgata o cenario de autoridade de verba e prova que ele pega o que o CI nao pega (#592)",
-    "files": [
-     "tests/scenarios/pa-budget-autoridade.scenario.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    7
+    8
    ],
    [
     "scripts/enterprise-dossier-builder.mjs",
