@@ -294,7 +294,7 @@ export default defineConfig({
       // não casavam com nenhum project e nunca rodavam. `papeis.spec.ts` é a
       // camada sem sessão (as demais exigem credenciais por persona).
       testMatch: /routes\/(app|quotes|admin|sicoob)\/.*\.spec\.ts/,
-      testIgnore: /routes\/sicoob\/(?!papeis\.spec\.ts)/,
+      testIgnore: /routes\/sicoob\/(?!papeis\.spec\.ts|fluxos-por-papel\.spec\.ts)/,
       grep: /auth guard:/,
       grepInvert: /@smoke/,
     },
