@@ -398,6 +398,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-atualizar-inventario-api",
+      "kind": "legacy",
+      "files": ["scripts/db/atualizar-inventario-api.mjs"],
+      "manual": ["node", "scripts/db/atualizar-inventario-api.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/inventario-runtime-semanal.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-627d4d6a8e9b1fc4",
       "kind": "legacy",
       "files": ["scripts/db/check-live-api-inventory.mjs"],
