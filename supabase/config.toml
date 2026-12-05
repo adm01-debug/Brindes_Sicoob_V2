@@ -154,3 +154,21 @@ verify_jwt = false
 
 [functions.kit-identity-suggest]
 verify_jwt = false
+
+# QA-62/PLC-35: chamada por pg_cron a cada 5 min via net.http_post, que manda
+# x-sicoob-internal-secret e nao Authorization. Sem este bloco o gateway
+# aplica verify_jwt = true e devolve 401 antes do handler.
+[functions.error-monitor]
+verify_jwt = false
+
+# Chamada por pg_cron com x-sicoob-internal-secret, nao Authorization.
+# Em producao ja roda com verify_jwt desligado; declarar evita que um
+# redeploy volte o gateway para verify_jwt = true.
+[functions.connections-auto-test]
+verify_jwt = false
+
+# Chamada por pg_cron a cada 5 min com x-sicoob-internal-secret. Medido em
+# producao em 05/12: sem este bloco o gateway devolvia 401
+# UNAUTHORIZED_NO_AUTH_HEADER a cada 5 minutos e a fila nao saia.
+[functions.dispatch-notification-queue]
+verify_jwt = false
