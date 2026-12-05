@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NotificationOmnichannelPanel } from "./NotificationOmnichannelPanel";
+import { useAuth } from "@/contexts/AuthContext";
 
 type PreferencesState = ReturnType<typeof useNotificationPreferences>["preferences"];
 type UpdatePreferences = ReturnType<typeof useNotificationPreferences>["updatePreferences"];
@@ -95,6 +96,10 @@ function PreferencesCard({ preferences, update }: { preferences: PreferencesStat
 export function NotificationPreferences() {
   const { preferences, isLoading, updatePreferences } = useNotificationPreferences();
   const [activeView, setActiveView] = useState("preferences");
+  // ADM-28: o painel mostra logs, digests e filas de toda a base. Sem a guarda
+  // a aba aparecia para qualquer usuario e dependia so do RLS para esconder.
+  const { isAdmin, roles } = useAuth();
+  const canSeeOmnichannel = isAdmin || roles.includes("dev");
 
   if (isLoading) {
     return (
@@ -116,16 +121,18 @@ export function NotificationPreferences() {
       <Tabs value={activeView} onValueChange={setActiveView} className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="preferences" className="gap-2"><Settings2 className="h-4 w-4" /> Preferências</TabsTrigger>
-          <TabsTrigger value="omnichannel" className="gap-2"><Inbox className="h-4 w-4" /> Painel Omnichannel</TabsTrigger>
+          {canSeeOmnichannel && <TabsTrigger value="omnichannel" className="gap-2"><Inbox className="h-4 w-4" /> Painel Omnichannel</TabsTrigger>}
         </TabsList>
 
         <TabsContent value="preferences" className="space-y-6">
           <PreferencesCard preferences={preferences} update={updatePreferences} />
       </TabsContent>
 
-      <TabsContent value="omnichannel">
-        <NotificationOmnichannelPanel />
-      </TabsContent>
+      {canSeeOmnichannel && (
+        <TabsContent value="omnichannel">
+          <NotificationOmnichannelPanel />
+        </TabsContent>
+      )}
     </Tabs>
   </div>
 );
