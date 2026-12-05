@@ -207,7 +207,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "block-ip-temporarily": { category: "supervisor", rationale: "Bloqueio de IP — has_role inline", enforcedBy: "custom" },
   "ownership-repair": { category: "supervisor", rationale: "Reparo de órfãos com autorização central e validação adicional na RPC", enforcedBy: "shared-authorize" },
   "sicoob-approval-reconciliation": { category: "supervisor", rationale: "Reconciliação auditada de notificações incertas ou falhas", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
-  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; fonte preservada para futura republicação", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; rotina sem chamador desde a consolidacao em system-healthcheck, publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
   "external-connections-sync": { category: "supervisor", rationale: "Sincroniza credenciais externas por uma fronteira administrativa autenticada", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
 
   // ---------------- Dev-only ----------------
@@ -225,12 +225,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "mcp-keys-revoke": { category: "dev", rationale: "MCP keys — has_role(dev) inline", enforcedBy: "custom" },
   "mcp-keys-rotate": { category: "dev", rationale: "MCP keys — has_role(dev) + step-up token", enforcedBy: "custom" },
   "mcp-keys-update": { category: "dev", rationale: "MCP keys — has_role(dev) inline", enforcedBy: "custom" },
-  "e2e-auth-test": { category: "dev", rationale: "Teste de fluxo auth preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "e2e-auth-test": { category: "dev", rationale: "Auxiliar de teste de fluxo auth sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
   "get-app-logs": { category: "dev", rationale: "Acesso a logs estruturados via console dev", enforcedBy: "shared-authorize" },
-  "qa-block-monitor": { category: "dev", rationale: "Monitor de bloqueios preservado como fonte local; retirado do runtime por capacidade", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "qa-block-monitor": { category: "dev", rationale: "Monitor de bloqueios sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
   "sicoob-seed": { category: "dev", rationale: "Seed do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-qa": { category: "dev", rationale: "Seed QA do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
-  "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
 
   // ---------------- Scoped (auth custom) ----------------
   "mcp-server": { category: "scoped", rationale: "Token MCP com escopos read/write/admin", enforcedBy: "custom" },

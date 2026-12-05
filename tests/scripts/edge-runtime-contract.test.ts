@@ -55,14 +55,13 @@ describe('contrato de runtime — manifesto real', () => {
     expect(allowlist.filter((nome) => !entradas.has(nome))).toEqual([]);
   });
 
-  it('as funções preservadas como fonte continuam declaradas e contadas', () => {
-    const somenteFonte = [...entradasDoManifesto(fonte)]
-      .filter(([, runtime]) => runtime === 'source-only')
-      .map(([nome]) => nome)
-      .sort();
-    // Travar a lista: tirar uma daqui é publicar a função, e isso tem de ser
-    // decisão escrita, não efeito colateral de edição no manifesto.
-    expect(somenteFonte).toEqual(['e2e-auth-test', 'error-monitor', 'qa-block-monitor', 'sicoob-seed-debug']);
+  it('nenhuma função do repo fica fora do caminho de publicação por omissão', () => {
+    // QA-40: as 4 funções que viviam como `source-only` eram declaração sem
+    // efeito — o deploy nunca as tocava e o endpoint seguia servindo a versão
+    // antiga. Todas elas agora são 410 de verdade e estão na allowlist.
+    expect(
+      [...entradasDoManifesto(fonte)].filter(([, runtime]) => runtime === 'source-only'),
+    ).toEqual([]);
   });
 });
 
