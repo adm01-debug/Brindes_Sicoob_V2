@@ -7,9 +7,11 @@
   "cleanup-notifications",
   "collections-watcher",
   "comparison-price-watcher",
+  "connections-auto-test",
   "connections-health-check",
   "crm-db-bridge",
   "detect-new-device",
+  "dispatch-notification-queue",
   "expert-chat",
   "external-db-bridge",
   "favorites-watcher",
@@ -731,7 +733,7 @@
    "entrada": "supabase/functions/connections-auto-test/index.ts",
    "arquivos": 1,
    "linhas": 288,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"
@@ -919,7 +921,7 @@
    "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
    "arquivos": 4,
    "linhas": 392,
-   "verify_jwt": true,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS",
     "POST"

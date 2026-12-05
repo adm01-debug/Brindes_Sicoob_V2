@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d` (2026-12-05T16:09:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0ba36690523ea7a2e5dbf43f174caabfa2de2bac` (2026-12-05T18:23:32Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3076), Markdown (966), SQL (731), JSON (299), JavaScript (172), Python (76), YAML (26), CSS (7)
+- linguagens: TypeScript (3076), Markdown (966), SQL (731), JSON (299), JavaScript (173), Python (76), YAML (26), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5472 |
-| arquivos_codigo | 3321 |
-| linhas_codigo | 526071 |
+| arquivos_total | 5473 |
+| arquivos_codigo | 3322 |
+| linhas_codigo | 526183 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 36 |
 | testes | 1036 |
 | workflows | 19 |
-| scripts | 130 |
+| scripts | 131 |
 | docs_md | 966 |
 
 ## Onde ficam as coisas
@@ -333,12 +333,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `comparison-price-watcher` (verify_jwt=false) — tabelas: price_history, products, user_comparisons, workspace_notifications; chamada por 0 arquivo(s) do front
 - `comparisons-public-react` — tabelas: bot_detection_log, comparison_reactions, user_comparisons; chamada por 1 arquivo(s) do front
 - `connection-tester` — tabelas: connection_test_history, external_connections, user_roles; chamada por 4 arquivo(s) do front
-- `connections-auto-test` — tabelas: external_connections; chamada por 0 arquivo(s) do front, por SQL/cron
+- `connections-auto-test` (verify_jwt=false) — tabelas: external_connections; chamada por 0 arquivo(s) do front, por SQL/cron
 - `connections-health-check` (verify_jwt=false) — tabelas: connection_test_history, external_connections, outbound_webhooks, secret_rotation_log, user_roles, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
 - `connections-hub-audit` — tabelas: -; chamada por 1 arquivo(s) do front
 - `crm-db-bridge` (verify_jwt=false) — tabelas: companies, contact_emails, contact_phones, contacts, profiles, quotes, user_roles; chamada por 1 arquivo(s) do front
 - `detect-new-device` (verify_jwt=false) — tabelas: device_login_notifications, user_known_devices, workspace_notifications; chamada por 1 arquivo(s) do front
-- `dispatch-notification-queue` — tabelas: notification_digests, notification_logs, notification_preferences, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
+- `dispatch-notification-queue` (verify_jwt=false) — tabelas: notification_digests, notification_logs, notification_preferences, scheduled_notifications, workspace_notifications; chamada por 0 arquivo(s) do front, por SQL/cron
 - `dropbox-list` — tabelas: -; chamada por 1 arquivo(s) do front
 - `e2e-auth-test` — tabelas: pa_budgets, postos_atendimento, profiles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `e2e-cleanup` — tabelas: e2e_cleanup_audit, quotes, seller_cart_items, seller_carts; chamada por 0 arquivo(s) do front — **ÓRFÃ**
@@ -464,8 +464,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, brindes-sicoob-v2.vercel.app, hooks.slack.com, imagedelivery.net, youtube.com, api.elevenlabs.io
-- webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-health-check, crm-db-bridge, detect-new-device, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, seasonal-peak-reminders, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, webhook-dispatcher, webhook-inbound
+- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, hooks.slack.com, imagedelivery.net, youtube.com, api.elevenlabs.io
+- webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-auto-test, connections-health-check, crm-db-bridge, detect-new-device, dispatch-notification-queue, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, seasonal-peak-reminders, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BITRIX24_WEBHOOK_URL, BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
 
 ## Permissões / papéis
@@ -492,17 +492,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38472 nós · 64540 arestas · 2820 comunidades · grafo do commit `e24bb2eb`
-- comunidades maiores: ref_components (828), lucide-react (319), @tanstack/react-query (278), ref_integrations (271), react (264), react-router-dom (221), ref_contexts (221), ref_lib (205), expert-chat/index.ts (203), ref_stores (191), getCorsHeaders (185), ref_node_fs (185)
+- 38479 nós · 64547 arestas · 2804 comunidades · grafo do commit `0ba36690`
+- comunidades maiores: @testing-library/react (386), ref_lib (368), lucide-react (324), ref_hooks (315), react (260), react-router-dom (230), getCorsHeaders (221), ref_node_fs (217), ref_components (215), ref_pages (181), ai-usage.ts (165), external-db-bridge/index.ts (148)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (42)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (45)
 - scripts/db/apply-sicoob-migrations.mjs (27)
-- package.json (15)
+- package.json (16)
+- scripts/automation.config.json (14)
 - .github/workflows/deploy-sicoob-functions.yml (13)
-- scripts/automation.config.json (13)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
 - tests/scripts/verify-supabase-functions-published.test.ts (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
@@ -605,6 +605,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `check:npm-audit`: `node scripts/check-npm-audit.mjs`
 - `check:edge-allowlist`: `node scripts/ci/check-edge-allowlist-coverage.mjs`
 - `check:edge-publicado`: `node scripts/check-edge-published-source.mjs`
+- `verify:csp-producao`: `node scripts/verify-csp-producao.mjs`
 - `check:edge-allowlist:listar`: `node scripts/ci/check-edge-allowlist-coverage.mjs --listar`
 - `release:manifesto`: `node scripts/release/gerar-manifesto-ambientes.mjs`
 - `release:manifesto:conferir`: `node scripts/release/gerar-manifesto-ambientes.mjs --conferir`
@@ -729,6 +730,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `0ba3669` fix(cron): libera a fila de notificacoes no gateway (401 a cada 5 min) (#697)
+- 2026-12-05 `3eb08ab` fix(indice): marca como resolvidas 10 lacunas ja medidas (#698)
+- 2026-12-05 `233f02b` docs(indice): EDG-15 resolvido em producao e provado ponta a ponta (#693)
+- 2026-12-05 `ecda9d0` docs(indice): PLA-T005, PLA-T012 e QA-44 resolvidos (#661)
 - 2026-12-05 `e24bb2e` feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)
 - 2026-12-05 `d28c978` ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)
 - 2026-12-05 `b6fc9e1` fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)
@@ -740,10 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `76fc715` docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)
 - 2026-12-05 `177a769` ci(sicoob): liga os simuladores que existiam prontos e nunca rodavam (QA-51) (#643)
 - 2026-12-05 `b3639a6` feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)
-- 2026-12-05 `800201d` feat(edge): teto de requisicoes em todas as funcoes publicas (PLC-38) (#671)
-- 2026-12-05 `8f5c2e4` ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)
-- 2026-12-05 `e381f08` fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)
-- 2026-12-05 `8e55b58` test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

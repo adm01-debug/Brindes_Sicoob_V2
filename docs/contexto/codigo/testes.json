@@ -7799,9 +7799,9 @@
   {
    "arquivo": "tests/scenarios/operacoes-internas-seguras.mjs",
    "tipo": "unit",
-   "linhas": 158,
+   "linhas": 201,
    "testa": [],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
@@ -7815,7 +7815,7 @@
   {
    "arquivo": "tests/scenarios/producao-publicada.mjs",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 60,
    "testa": [],
    "casos": 3
   },

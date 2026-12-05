@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d",
+  "commit": "0ba36690523ea7a2e5dbf43f174caabfa2de2bac",
   "branch": "main",
-  "data_commit": "2026-12-05T16:09:09Z",
+  "data_commit": "2026-12-05T18:23:32Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0ba3669",
+    "data": "2026-12-05",
+    "assunto": "fix(cron): libera a fila de notificacoes no gateway (401 a cada 5 min) (#697)"
+   },
+   {
+    "sha": "3eb08ab",
+    "data": "2026-12-05",
+    "assunto": "fix(indice): marca como resolvidas 10 lacunas ja medidas (#698)"
+   },
+   {
+    "sha": "233f02b",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): EDG-15 resolvido em producao e provado ponta a ponta (#693)"
+   },
+   {
+    "sha": "ecda9d0",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): PLA-T005, PLA-T012 e QA-44 resolvidos (#661)"
+   },
    {
     "sha": "e24bb2e",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "ff21152",
     "data": "2026-12-05",
     "assunto": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)"
-   },
-   {
-    "sha": "1e38426",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)"
-   },
-   {
-    "sha": "8fd7127",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)"
-   },
-   {
-    "sha": "7d958c3",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)"
-   },
-   {
-    "sha": "a364103",
-    "data": "2026-12-05",
-    "assunto": "docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)"
    }
   ],
-  "arquivos_mudados_7d": 670,
+  "arquivos_mudados_7d": 668,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -156,11 +156,11 @@
     "mudancas": 98
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
-    "mudancas": 85
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 88
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
@@ -172,12 +172,8 @@
     "mudancas": 62
    },
    {
-    "pasta": "src/components/bi",
-    "mudancas": 47
-   },
-   {
     "pasta": "src/components/kit-builder",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/mockup",
@@ -192,14 +188,18 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/hooks/bi",
-    "mudancas": 36
+    "pasta": "src/components/bi",
+    "mudancas": 35
+   },
+   {
+    "pasta": "src/components/common",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 42
+    "mudancas": 45
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,14 +207,14 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 13
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 13
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
+    "arquivo": "src/pages/QuoteBuilderPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5472,
-  "arquivos_codigo": 3321,
-  "linhas_codigo": 526071,
+  "arquivos_total": 5473,
+  "arquivos_codigo": 3322,
+  "linhas_codigo": 526183,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 36,
   "testes": 1036,
   "workflows": 19,
-  "scripts": 130,
+  "scripts": 131,
   "docs_md": 966
  },
  "por_pasta": {
@@ -794,6 +794,10 @@
    "arquivos": 1,
    "linhas": 170
   },
+  "scripts/verify-csp-producao.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
   "src/App.tsx": {
    "arquivos": 1,
    "linhas": 207
@@ -992,7 +996,7 @@
   },
   "tests/scenarios": {
    "arquivos": 43,
-   "linhas": 4173
+   "linhas": 4222
   },
   "tests/scripts": {
    "arquivos": 40,
@@ -1183,7 +1187,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 519,
+  "console_log": 520,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,

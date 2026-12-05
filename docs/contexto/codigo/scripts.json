@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 130,
+ "total": 131,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1543,6 +1543,17 @@
    "linhas": 170,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/verify-csp-producao.mjs",
+   "descricao": "* PLC-34: prova que a CSP de `vercel.json` chegou a producao publicada.",
+   "linhas": 63,
+   "env": [],
+   "npm_scripts": [
+    "verify:csp-producao"
+   ],
    "workflows": [],
    "orfao": false
   }

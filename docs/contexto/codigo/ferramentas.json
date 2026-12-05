@@ -7,7 +7,7 @@
    "Markdown (966)",
    "SQL (731)",
    "JSON (299)",
-   "JavaScript (172)",
+   "JavaScript (173)",
    "Python (76)",
    "YAML (26)",
    "CSS (7)"
@@ -154,7 +154,8 @@
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json",
    "typecheck:baseline": "node scripts/check-typecheck-baseline.mjs",
    "typecheck:baseline:update": "node scripts/check-typecheck-baseline.mjs --update",
-   "typecheck:files": "node scripts/tscheck-files.mjs"
+   "typecheck:files": "node scripts/tscheck-files.mjs",
+   "verify:csp-producao": "node scripts/verify-csp-producao.mjs"
   },
   "dependencias": 104,
   "dev_dependencias": 22,
@@ -1565,6 +1566,10 @@
     "arquivos": 5
    },
    {
+    "host": "brindes-sicoob-v2.vercel.app",
+    "arquivos": 4
+   },
+   {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 4
    },
@@ -1579,10 +1584,6 @@
    {
     "host": "test.supabase.co",
     "arquivos": 4
-   },
-   {
-    "host": "brindes-sicoob-v2.vercel.app",
-    "arquivos": 3
    },
    {
     "host": "hooks.slack.com",
@@ -2006,9 +2007,11 @@
    "cleanup-notifications",
    "collections-watcher",
    "comparison-price-watcher",
+   "connections-auto-test",
    "connections-health-check",
    "crm-db-bridge",
    "detect-new-device",
+   "dispatch-notification-queue",
    "expert-chat",
    "external-db-bridge",
    "favorites-watcher",
