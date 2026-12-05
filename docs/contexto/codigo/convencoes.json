@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)",
    "fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)",
    "docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)",
    "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)",
-   "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)",
-   "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)"
+   "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

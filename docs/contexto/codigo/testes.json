@@ -6211,12 +6211,12 @@
   {
    "arquivo": "tests/lib/auth/sensitive-browser-data.test.ts",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 145,
    "testa": [
     "src/lib/auth/sensitive-browser-data.ts",
     "src/stores/useNavigationStore.ts"
    ],
-   "casos": 7
+   "casos": 10
   },
   {
    "arquivo": "tests/lib/bi/categoria-sem-comparativo.test.ts",

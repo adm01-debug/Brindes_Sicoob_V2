@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "384fe03cbc72fa5455f23b2e74e4eb9711881831",
+  "commit": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
   "branch": "main",
-  "data_commit": "2026-12-05T02:41:53Z",
+  "data_commit": "2026-12-05T00:16:54-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7d18149",
+    "data": "2026-12-05",
+    "assunto": "fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)"
+   },
    {
     "sha": "384fe03",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "06b8ce6",
     "data": "2026-12-04",
     "assunto": "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)"
-   },
-   {
-    "sha": "6ba754c",
-    "data": "2026-12-04",
-    "assunto": "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)"
    }
   ],
   "arquivos_mudados_7d": 607,
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5462,
   "arquivos_codigo": 3307,
-  "linhas_codigo": 523258,
+  "linhas_codigo": 523315,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -812,7 +812,7 @@
   },
   "src/lib": {
    "arquivos": 172,
-   "linhas": 23408
+   "linhas": 23431
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -940,7 +940,7 @@
   },
   "tests/lib": {
    "arquivos": 91,
-   "linhas": 10418
+   "linhas": 10452
   },
   "tests/load": {
    "arquivos": 1,

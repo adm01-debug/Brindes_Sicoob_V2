@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `384fe03cbc` · branch `main` · 2026-12-05 02:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d18149042` · branch `main` · 2026-12-05 03:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1520,7 +1520,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SystemFeatureKey | feature_cart_system \| feature_marketing_newsletter | `src/lib/system-features.ts` |
 | DevRouteUxEvent | view \| back \| retry \| fallback \| request_access \| copy_link \| mail \| abandon | `src/lib/access/dev-route-telemetry.ts` |
 | RequiredRole | dev \| supervisor \| agente \| gestor_compras \| gerente_pa \| vendedor | `src/lib/access/role-policy.ts` |
-| SENSITIVE_LOCAL_STORAGE_PREFIXES | 'autosave_' | `src/lib/auth/sensitive-browser-data.ts` |
+| SENSITIVE_LOCAL_STORAGE_PREFIXES | 'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences', | `src/lib/auth/sensitive-browser-data.ts` |
 | SENSITIVE_LOCAL_STORAGE_KEYS | 'product-favorites', 'product-comparison', 'recently-viewed-products', 'duplicate_product', // Histórico de navegação: guarda até 20 entradas com o TÍTULO da página // visitada (useNavigationStore), ou seja, nomes de orçamentos, de kits e de // clientes. Ficava para trás no logout e aparecia para o … | `src/lib/auth/sensitive-browser-data.ts` |
 | SsoFailureReason | provider \| exchange \| timeout \| unexpected | `src/lib/auth/sso-errors.ts` |
 | StepUpErrorKind | step_up_required \| step_up_invalid \| dev_role_required | `src/lib/auth/step-up-error.ts` |
@@ -5807,7 +5807,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7326 testes em 829 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7329 testes em 829 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5990,6 +5990,7 @@ _nenhum item encontrado_
 | `tests/lib/bridge.test.ts` | 11 | invokeBridge · retorna o data da resposta em sucesso · permite operação batch sem table · invokeExternalDb … |
 | `tests/lib/image-converter-extended.test.ts` | 11 | needsConversion — extended · false for PNG · false for JPEG · false for JPG type … |
 | `tests/lib/textUtils-extended.test.ts` | 11 | toTitleCase — comprehensive · capitalizes single word · capitalizes all-caps input · keeps prepositions lowercase … |
+| `tests/lib/auth/sensitive-browser-data.test.ts` | 11 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/lib/sicoob/orderCostCenterAllocation.test.ts` | 11 | buildAllocationPayload · fecha 100,00 em rateio de tres centros iguais · fecha 100,00 em rateio de seis centros iguais · fecha 100,00 em rateio de sete centros iguais … |
 | `tests/p0/webhooks-resilience.test.ts` | 11 | P0 — webhooks resilientes · bitrix-sync: valida a operação antes de consultar serviços · bitrix-sync: protege o upstream com circuit breaker · backoff compartilhado: limita tentativas, usa jitter e respeita orçamento … |
 | `tests/scenarios/email-transacional-resolve.test.mjs` | 11 | quote_sent recusa rascunho: nada foi anunciado ao cliente · quote_sent recusa orçamento vencido (portal rejeitaria o link) · quote_sent emite link público para orçamento válido · quote_rejected não emite link: recusa do Kanban não cria resposta … |
@@ -6101,7 +6102,6 @@ _nenhum item encontrado_
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
 | `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
-| `tests/lib/auth/sensitive-browser-data.test.ts` | 8 | clearSensitiveBrowserData · apaga o histórico de navegação do armazenamento e do store · apaga todas as chaves por usuário e limpa a sessão · não propaga erro quando o armazenamento está bloqueado … |
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |

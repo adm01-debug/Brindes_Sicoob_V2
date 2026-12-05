@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `384fe03cbc72fa5455f23b2e74e4eb9711881831` (2026-12-05T02:41:53Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d181490423f5760d8f2ac7c94d3b8909ac7c034` (2026-12-05T00:16:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5462 |
 | arquivos_codigo | 3307 |
-| linhas_codigo | 523258 |
+| linhas_codigo | 523315 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -490,13 +490,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38328 nós · 64205 arestas · 2838 comunidades · grafo do commit `384fe03c`
+- 38328 nós · 64205 arestas · 2838 comunidades · grafo do commit `7d181490`
 - comunidades maiores: ref_hooks (671), ref_integrations (540), ref_components (279), lucide-react (264), react (229), react-router-dom (212), getCorsHeaders (204), framer-motion (195), date-fns (193), ref_lib (188), ref_node_fs (164), external-db-bridge/index.ts (147)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (31)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (32)
 - scripts/db/apply-sicoob-migrations.mjs (30)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - package.json (12)
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `7d18149` fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)
 - 2026-12-05 `384fe03` fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)
 - 2026-12-05 `aff7437` docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)
 - 2026-12-05 `54a2194` fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e644c3a` test(qa-02): tira da suite os testes que testavam a si mesmos (#648)
 - 2026-12-04 `16ff1b2` fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)
 - 2026-12-04 `316603f` docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)
-- 2026-12-04 `1b445d9` test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

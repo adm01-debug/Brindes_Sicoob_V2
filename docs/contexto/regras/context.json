@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "384fe03cbc72fa5455f23b2e74e4eb9711881831",
+  "sha": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 02:44 UTC",
+  "generated_at": "2026-12-05 03:17 UTC",
   "files_total": 5466,
   "code_files": 4009,
-  "code_lines": 591637
+  "code_lines": 591694
  },
  "version": "1.3.2",
- "facts_hash": "1a9a85e2a71c981e",
+ "facts_hash": "5c32a477bae44f22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -67911,7 +67911,7 @@
   {
    "module": "src/lib",
    "files": 172,
-   "lines": 23408,
+   "lines": 23431,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -69076,7 +69076,7 @@
   {
    "module": "tests",
    "files": 787,
-   "lines": 101327,
+   "lines": 101361,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77124,7 +77124,7 @@
    {
     "file": "src/lib/auth/sensitive-browser-data.ts",
     "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
-    "values": "'autosave_'"
+    "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences',"
    },
    {
     "file": "src/lib/auth/sensitive-browser-data.ts",
@@ -139678,6 +139678,18 @@
    {
     "file": "tests/lib/auth/sensitive-browser-data.test.ts",
     "name": "o prefixo do autosave está declarado na lista de prefixos"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "apaga o rascunho de mockup do ator anterior"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "apaga histórico de busca, sessão do simulador e ditados de voz"
+   },
+   {
+    "file": "tests/lib/auth/sensitive-browser-data.test.ts",
+    "name": "não apaga preferência de interface do navegador"
    },
    {
     "file": "tests/lib/bi/categoria-sem-comparativo.test.ts",
@@ -225176,7 +225188,7 @@
   },
   "src/lib/auth/sensitive-browser-data.ts": {
    "path": "src/lib/auth/sensitive-browser-data.ts",
-   "lines": 61,
+   "lines": 84,
    "exports": [
     "const SENSITIVE_LOCAL_STORAGE_PREFIXES",
     "const SENSITIVE_LOCAL_STORAGE_KEYS",
@@ -225185,7 +225197,7 @@
    "enums": [
     {
      "name": "SENSITIVE_LOCAL_STORAGE_PREFIXES",
-     "values": "'autosave_'"
+     "values": "'autosave_', 'mockup_draft_v1_', 'search-history', 'simulator_wizard_session', 'voice-command-history', 'voice_command_history', 'simulator_preferences',"
     },
     {
      "name": "SENSITIVE_LOCAL_STORAGE_KEYS",
@@ -262169,7 +262181,7 @@
   },
   "tests/lib/auth/sensitive-browser-data.test.ts": {
    "path": "tests/lib/auth/sensitive-browser-data.test.ts",
-   "lines": 111,
+   "lines": 145,
    "is_test": true,
    "errors": [
     "storage bloqueado"
@@ -262183,7 +262195,10 @@
     "apaga o rascunho de orçamento do autosave, que tem chave dinâmica",
     "apaga TODAS as chaves do prefixo, sem pular por reindexação",
     "não apaga chave que só contém o prefixo no meio do nome",
-    "o prefixo do autosave está declarado na lista de prefixos"
+    "o prefixo do autosave está declarado na lista de prefixos",
+    "apaga o rascunho de mockup do ator anterior",
+    "apaga histórico de busca, sessão do simulador e ditados de voz",
+    "não apaga preferência de interface do navegador"
    ]
   },
   "tests/lib/bi/categoria-sem-comparativo.test.ts": {
@@ -266965,10 +266980,21 @@
   }
  },
  "git": {
-  "sha": "384fe03cbc72fa5455f23b2e74e4eb9711881831",
+  "sha": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7d18149",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/lib/auth/sensitive-browser-data.ts",
+     "tests/lib/auth/sensitive-browser-data.test.ts"
+    ]
+   },
    {
     "sha": "384fe03",
     "date": "2026-12-04",
@@ -267330,22 +267356,12 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "a7b2b11",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)",
-    "files": [
-     "scripts/enterprise-dossier-builder.mjs",
-     "tests/scripts/audit-scripts.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    13
+    14
    ],
    [
     "e2e/routes/sicoob/papeis.spec.ts",
@@ -267362,6 +267378,14 @@
    [
     "src/hooks/useQuoteBuilderState.ts",
     2
+   ],
+   [
+    "src/lib/auth/sensitive-browser-data.ts",
+    1
+   ],
+   [
+    "tests/lib/auth/sensitive-browser-data.test.ts",
+    1
    ],
    [
     "src/components/bi/ClientSeasonalityHeatmap.tsx",
@@ -267413,14 +267437,6 @@
    ],
    [
     ".gitleaks.toml",
-    1
-   ],
-   [
-    "e2e/flows/27-aprovacao-orcamento.spec.ts",
-    1
-   ],
-   [
-    "src/hooks/useKitShare.ts",
     1
    ]
   ]
