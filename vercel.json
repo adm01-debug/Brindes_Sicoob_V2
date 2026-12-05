@@ -1,5 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "claude*/**": false,
+      "copilot/**": false,
+      "codex/**": false,
+      "devin/**": false,
+      "dependabot/**": false
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
