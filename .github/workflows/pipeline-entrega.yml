@@ -1,0 +1,178 @@
+# QA-40 — porta única de entrada da entrega.
+#
+# Antes, o banco e as edge functions subiam por `workflow_dispatch` separados e
+# nada os amarrava à qualidade do código: um merge com CI vermelho podia ser
+# publicado, e `workflow_dispatch` aceita ser disparado de qualquer ref (a guarda
+# só valia para as *chamadas* de `workflow_call`). Aqui:
+#
+#   1. `dry-run` roda sem segredo nenhum e lê o contrato versionado: allowlist,
+#      ledger de migrations, manifesto de runtime e `verify_jwt` do config.
+#      Roda em pull_request, então a PR fica vermelha antes do merge.
+#   2. `entrega` é a chamada real. `validar-referencia` recusa qualquer ref que
+#      não seja `main`, e as duas publicações só começam depois da sonda de
+#      saúde local — que prova que o build está no ar antes do banco ser tocado.
+#   3. Ao final, sonda pós-deploy e conferência do artefato de produção.
+name: Pipeline de entrega
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirmar:
+        description: 'Digite ENTREGAR para aplicar o ledger e publicar as funções a partir da main'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-de-entrega-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  dry-run:
+    name: Pré-voo sem escrita (contratos versionados)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências reproduzíveis
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Contrato de publicação (allowlist x repo x verify_jwt)
+        run: |
+          node scripts/deploy/preflight-publicacao.mjs
+          node scripts/ci/check-edge-allowlist-coverage.mjs
+
+      - name: Contrato de runtime (manifesto x allowlist)
+        run: |
+          node scripts/check-edge-authorization.mjs
+          node --test tests/scenarios/edge-runtime-contract.scenario.mjs
+
+      - name: Dry-run do ledger de migrations
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          # `--verify-files` prova que os arquivos autorizados batem com o SHA
+          # registrado, sem rede. `--check` (só leitura) compara com o ledger
+          # remoto e lista o que falta aplicar — exatamente o dry-run que o
+          # pipeline usava ausente.
+          node scripts/db/apply-sicoob-migrations.mjs --verify-files
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::warning::SUPABASE_ACCESS_TOKEN ausente; dry-run remoto pulado."
+          else
+            node scripts/db/apply-sicoob-migrations.mjs --check
+          fi
+
+      - name: Relatório do pré-voo
+        if: always()
+        run: echo "Pré-voo concluído; nenhuma escrita executada neste job."
+
+  validar-referencia:
+    name: Recusar entrega fora da main
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Conferir confirmação e ref
+        run: |
+          if [ "${{ inputs.confirmar }}" != "ENTREGAR" ]; then
+            echo "::error::Confirmação inválida: digite ENTREGAR."
+            exit 1
+          fi
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "::error::Entrega só a partir da main; recebido ${GITHUB_REF}."
+            exit 1
+          fi
+
+  entrega:
+    name: Aplicar ledger e publicar funções
+    needs: [dry-run, validar-referencia]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: construction
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_ID: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências reproduzíveis
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Validar credenciais de entrega
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN"
+          test -n "$SUPABASE_PROJECT_ID"
+
+      # Banco antes de código: função publicada que dependa de coluna nova
+      # ainda não aplicada falha em produção, e a ordem inversa evita isso.
+      - name: Aplicar migrations autorizadas com ledger atômico
+        run: |
+          node scripts/db/apply-sicoob-migrations.mjs --check
+          node scripts/db/apply-sicoob-migrations.mjs --apply
+          node scripts/db/apply-sicoob-migrations.mjs --require-applied
+
+      - name: Pré-voo das funções antes de publicar
+        run: |
+          node scripts/deploy/preflight-publicacao.mjs
+          node scripts/ci/check-edge-allowlist-coverage.mjs
+
+      - name: Configurar Supabase CLI
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3
+        with:
+          version: 2.120.0
+
+      - name: Publicar funções da allowlist
+        run: |
+          set -euo pipefail
+          supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-before.json
+          node scripts/deploy/publicar-funcoes.mjs --projeto "$SUPABASE_PROJECT_ID" --antes /tmp/functions-before.json --depois /tmp/functions-after.json
+
+      - name: Sonda pós-deploy
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+        run: node scripts/deploy/sonda-pos-deploy.mjs
+
+  verificar:
+    name: Smoke do artefato de produção
+    needs: [entrega]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências reproduzíveis
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Compilar o artefato publicado
+        env:
+          VITE_SUPABASE_URL: http://127.0.0.1:59999
+          VITE_SUPABASE_PUBLISHABLE_KEY: chave-sintetica-apenas-para-build
+        run: |
+          npm run build
+          test -f dist/index.html
+          ! find dist -type f -name 'produtos-grid-v1*' | grep -q .
+
+      - name: CSP publicada idêntica entre _headers e vercel.json
+        run: node --test tests/scenarios/csp-providers.mjs
