@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0ba36690523ea7a2e5dbf43f174caabfa2de2bac",
+  "sha": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 19:04 UTC",
-  "files_total": 5477,
-  "code_files": 4032,
-  "code_lines": 595539
+  "generated_at": "2026-12-05 21:05 UTC",
+  "files_total": 5478,
+  "code_files": 4033,
+  "code_lines": 595585
  },
  "version": "1.3.2",
- "facts_hash": "8f33fb855c9aef9b",
+ "facts_hash": "244fcf0db228a885",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,7 +382,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1559,
+   ".ts": 1560,
    ".tsx": 1512,
    ".sql": 731,
    ".mjs": 161,
@@ -61937,7 +61937,8 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "ownership_audit_reports"
+     "ownership_audit_reports",
+     "user_roles"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -69173,7 +69174,7 @@
   {
    "module": "supabase/functions",
    "files": 240,
-   "lines": 40275,
+   "lines": 40286,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -69529,8 +69530,8 @@
   },
   {
    "module": "tests",
-   "files": 790,
-   "lines": 102204,
+   "files": 791,
+   "lines": 102239,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75209,7 +75210,8 @@
     "scripts/ai-context/cenarios.mjs"
    ],
    "ownership-audit": [
-    "src/pages/admin/OwnershipAuditAdminPage.tsx"
+    "src/pages/admin/OwnershipAuditAdminPage.tsx",
+    "tests/security/ownership-audit-manual.test.ts"
    ],
    "ownership-repair": [
     "src/components/admin/OwnershipRepairDialog.tsx"
@@ -144583,6 +144585,22 @@
    {
     "file": "tests/security/mfa-enrollment-sem-redirect.test.tsx",
     "name": "a guarda libera a tela no endereço de origem quando o fator fica ativo"
+   },
+   {
+    "file": "tests/security/ownership-audit-manual.test.ts",
+    "name": "ownership-audit (DOC-30)"
+   },
+   {
+    "file": "tests/security/ownership-audit-manual.test.ts",
+    "name": "aceita JWT de dev quando o segredo interno nao veio"
+   },
+   {
+    "file": "tests/security/ownership-audit-manual.test.ts",
+    "name": "nega quando nem segredo interno nem JWT valido foram apresentados"
+   },
+   {
+    "file": "tests/security/ownership-audit-manual.test.ts",
+    "name": "a tela envia o JWT do usuario logado"
    },
    {
     "file": "tests/security/portal-access-policy.test.ts",
@@ -240328,7 +240346,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 239,
+   "lines": 243,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -246709,7 +246727,7 @@
   },
   "supabase/functions/ownership-audit/index.ts": {
    "path": "supabase/functions/ownership-audit/index.ts",
-   "lines": 125,
+   "lines": 132,
    "tables": [
     {
      "table": "ownership_audit_reports",
@@ -267208,6 +267226,24 @@
     "a guarda libera a tela no endereço de origem quando o fator fica ativo"
    ]
   },
+  "tests/security/ownership-audit-manual.test.ts": {
+   "path": "tests/security/ownership-audit-manual.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "invokes": [
+    "ownership-audit"
+   ],
+   "doc": "DOC-30 -- auditoria manual pela UI. -------------------------------------------------------------- A tela OwnershipAuditAdminPage chama a edge `ownership-audit` com o JWT do admin. Se a edge voltar a aceitar SO o segredo interno, o botao \"Executar auditoria agora\" falha em 401 e a tela fica vazia pa …",
+   "tests": [
+    "ownership-audit (DOC-30)",
+    "aceita JWT de dev quando o segredo interno nao veio",
+    "nega quando nem segredo interno nem JWT valido foram apresentados",
+    "a tela envia o JWT do usuario logado"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "tests/security/portal-access-policy.test.ts": {
    "path": "tests/security/portal-access-policy.test.ts",
    "lines": 155,
@@ -268769,10 +268805,49 @@
   }
  },
  "git": {
-  "sha": "0ba36690523ea7a2e5dbf43f174caabfa2de2bac",
+  "sha": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "eb8ea3b",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)",
+    "files": [
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/ownership-audit/index.ts",
+     "tests/security/ownership-audit-manual.test.ts"
+    ]
+   },
+   {
+    "sha": "8aceb21",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "363b086",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "ebde18e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)",
+    "files": [
+     "public/_headers",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "0ba3669",
     "date": "2026-12-05",
@@ -269100,54 +269175,12 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "8fd7127",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "7d958c3",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "a364103",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)",
-    "files": [
-     "README.md",
-     "docs/DEPLOYMENT.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "tests/scenarios/producao-publicada.mjs"
-    ]
-   },
-   {
-    "sha": "73c6017",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)",
-    "files": [
-     ".env.production.example",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "public/_headers",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    12
+    10
    ],
    [
     "scripts/automation.config.json",
@@ -269162,15 +269195,19 @@
     3
    ],
    [
-    "supabase/config.toml",
+    "supabase/functions/_shared/edge-authz-manifest.ts",
     2
    ],
    [
-    "tests/scenarios/producao-publicada.mjs",
+    "supabase/functions/ownership-audit/index.ts",
     2
    ],
    [
     "vercel.json",
+    2
+   ],
+   [
+    "supabase/config.toml",
     2
    ],
    [
@@ -269186,11 +269223,23 @@
     2
    ],
    [
+    "tests/security/ownership-audit-manual.test.ts",
+    1
+   ],
+   [
+    "public/_headers",
+    1
+   ],
+   [
     "scripts/verify-csp-producao.mjs",
     1
    ],
    [
     "tests/scenarios/operacoes-internas-seguras.mjs",
+    1
+   ],
+   [
+    "tests/scenarios/producao-publicada.mjs",
     1
    ],
    [
@@ -269207,22 +269256,6 @@
    ],
    [
     "src/hooks/useIPValidation.ts",
-    1
-   ],
-   [
-    "supabase/functions/validate-access/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
-    1
-   ],
-   [
-    "tests/hooks/useIPValidation.test.ts",
-    1
-   ],
-   [
-    ".gitignore",
     1
    ]
   ]

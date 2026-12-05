@@ -12785,6 +12785,7 @@
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/ownership-audit/index.ts": [
+   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1036,
+ "total": 1037,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 806
+  "unit": 807
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 766
+   "arquivos": 767
   },
   {
    "padrao": "e2e/",
@@ -8302,6 +8302,13 @@
     "src/components/security/MfaEnrollmentDialog.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/security/ownership-audit-manual.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/security/portal-access-policy.test.ts",

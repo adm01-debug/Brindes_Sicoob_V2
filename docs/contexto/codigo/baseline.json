@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0ba36690523ea7a2e5dbf43f174caabfa2de2bac",
+  "commit": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
   "branch": "main",
-  "data_commit": "2026-12-05T18:23:32Z",
+  "data_commit": "2026-12-05T17:59:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb8ea3b",
+    "data": "2026-12-05",
+    "assunto": "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)"
+   },
+   {
+    "sha": "8aceb21",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)"
+   },
+   {
+    "sha": "363b086",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)"
+   },
+   {
+    "sha": "ebde18e",
+    "data": "2026-12-05",
+    "assunto": "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)"
+   },
    {
     "sha": "0ba3669",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "65c412b",
     "data": "2026-12-05",
     "assunto": "fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)"
-   },
-   {
-    "sha": "573469b",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): registra o estado medido de SIC-020, SIC-054 e SIC-072 (#659)"
-   },
-   {
-    "sha": "c87fd5d",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): PLC-01 resolvido, QA-12 corrigido e QA-15 em andamento (#653)"
-   },
-   {
-    "sha": "e49f836",
-    "data": "2026-12-05",
-    "assunto": "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)"
-   },
-   {
-    "sha": "ff21152",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)"
    }
   ],
-  "arquivos_mudados_7d": 668,
+  "arquivos_mudados_7d": 662,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 88
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 45
+    "mudancas": 47
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5473,
-  "arquivos_codigo": 3322,
-  "linhas_codigo": 526183,
+  "arquivos_total": 5474,
+  "arquivos_codigo": 3323,
+  "linhas_codigo": 526229,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1036,
+  "testes": 1037,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 966
@@ -872,7 +872,7 @@
   },
   "supabase/functions": {
    "arquivos": 240,
-   "linhas": 40275
+   "linhas": 40286
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1007,8 +1007,8 @@
    "linhas": 54
   },
   "tests/security": {
-   "arquivos": 10,
-   "linhas": 1556
+   "arquivos": 11,
+   "linhas": 1591
   },
   "tests/services": {
    "arquivos": 18,

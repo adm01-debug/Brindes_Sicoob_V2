@@ -2364,7 +2364,7 @@
    "nome": "ownership-audit",
    "entrada": "supabase/functions/ownership-audit/index.ts",
    "arquivos": 1,
-   "linhas": 125,
+   "linhas": 132,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2384,6 +2384,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authorize.ts",
     "cors.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
