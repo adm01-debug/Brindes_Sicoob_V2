@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d928d0eeda71c7cde047878303c3ba149b5c8a7",
+  "commit": "175949b9b76b8741850c755ccc81ad46fea439ab",
   "branch": "main",
-  "data_commit": "2026-12-05T19:17:23-03:00",
+  "data_commit": "2026-12-05T19:42:15-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "175949b",
+    "data": "2026-12-05",
+    "assunto": "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)"
+   },
    {
     "sha": "4d928d0",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "8f5c2e4",
     "data": "2026-12-05",
     "assunto": "ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)"
-   },
-   {
-    "sha": "e381f08",
-    "data": "2026-12-05",
-    "assunto": "fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)"
    }
   ],
-  "arquivos_mudados_7d": 664,
+  "arquivos_mudados_7d": 662,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -160,11 +160,11 @@
     "mudancas": 91
    },
    {
-    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
-    "mudancas": 85
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 86
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5477,
   "arquivos_codigo": 3326,
-  "linhas_codigo": 526423,
+  "linhas_codigo": 526427,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -872,7 +872,7 @@
   },
   "supabase/functions": {
    "arquivos": 240,
-   "linhas": 40286
+   "linhas": 40290
   },
   "tailwind.config.ts": {
    "arquivos": 1,

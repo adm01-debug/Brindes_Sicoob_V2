@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)",
    "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)",
    "feat(plb09): tabela de frete configuravel em system_settings (#703)",
    "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)",
-   "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)",
-   "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)"
+   "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
