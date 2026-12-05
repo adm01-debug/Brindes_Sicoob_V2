@@ -25,6 +25,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-provision-webhook-dispatcher-secret",
+      "kind": "legacy",
+      "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
+      "manual": ["node", "scripts/provision-webhook-dispatcher-secret.mjs"],
+      "triggers": ["manual"],
+      "reason": "Operacao de provisionamento pontual (EDG-15), executada a mao com SUPABASE_ACCESS_TOKEN; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
