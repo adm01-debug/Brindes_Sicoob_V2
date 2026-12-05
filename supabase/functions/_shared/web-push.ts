@@ -164,7 +164,11 @@ export async function cifrarCarga(
   );
   const chaveEcdh = await crypto.subtle.importKey('raw', segredoEcdh, 'HKDF', false, ['deriveBits']);
   const ikm = new Uint8Array(
-    await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: authSecret, info }, chaveEcdh, 256),
+    await crypto.subtle.deriveBits(
+      { name: 'HKDF', hash: 'SHA-256', salt: copiarBuffer(authSecret), info },
+      chaveEcdh,
+      256,
+    ),
   );
 
   // RFC 8188 §2.3: o `\0` de separacao vai no info; o salt fica sem ele. O
@@ -173,13 +177,13 @@ export async function cifrarCarga(
   const chavePrk = await crypto.subtle.importKey('raw', ikm, 'HKDF', false, ['deriveBits']);
   const aesInfo = encoder.encode('Content-Encoding: aes128gcm');
   const chaveAes = await crypto.subtle.deriveBits(
-    { name: 'HKDF', hash: 'SHA-256', salt, info: aesInfo },
+    { name: 'HKDF', hash: 'SHA-256', salt: copiarBuffer(salt), info: aesInfo },
     chavePrk,
     128,
   );
   const nonceInfo = encoder.encode('Content-Encoding: nonce');
   const nonce = await crypto.subtle.deriveBits(
-    { name: 'HKDF', hash: 'SHA-256', salt, info: nonceInfo },
+    { name: 'HKDF', hash: 'SHA-256', salt: copiarBuffer(salt), info: nonceInfo },
     chavePrk,
     96,
   );
