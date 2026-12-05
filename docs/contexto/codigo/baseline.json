@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b6fc9e1938fe87a385c73ef529f6b3c34c0da017",
+  "commit": "d28c978efdecb725b3c2ffb659a0d3b324a66097",
   "branch": "main",
-  "data_commit": "2026-12-05T15:16:24Z",
+  "data_commit": "2026-12-05T15:45:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d28c978",
+    "data": "2026-12-05",
+    "assunto": "ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)"
+   },
    {
     "sha": "b6fc9e1",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "73c6017",
     "data": "2026-12-05",
     "assunto": "fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)"
-   },
-   {
-    "sha": "a0bce5d",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): DB-43 fechado com evidencia de producao (#679)"
    }
   ],
-  "arquivos_mudados_7d": 674,
+  "arquivos_mudados_7d": 669,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -238,16 +238,16 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
     "arquivo": "tests/admin/admin-route-contract.test.ts",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5469,
-  "arquivos_codigo": 3320,
-  "linhas_codigo": 525982,
+  "arquivos_total": 5471,
+  "arquivos_codigo": 3321,
+  "linhas_codigo": 526071,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 36,
   "testes": 1036,
   "workflows": 19,
-  "scripts": 129,
+  "scripts": 130,
   "docs_md": 966
  },
  "por_pasta": {
@@ -597,6 +597,10 @@
   "scripts/consolidate-console-snapshot.mjs": {
    "arquivos": 1,
    "linhas": 82
+  },
+  "scripts/coverage-ratchet.mjs": {
+   "arquivos": 1,
+   "linhas": 89
   },
   "scripts/db": {
    "arquivos": 11,
@@ -1179,7 +1183,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 517,
+  "console_log": 519,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,

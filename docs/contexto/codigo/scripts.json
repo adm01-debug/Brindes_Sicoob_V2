@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 129,
+ "total": 130,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -438,6 +438,20 @@
     "test:strict-ref"
    ],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/coverage-ratchet.mjs",
+   "descricao": "* Ratchet de cobertura (QA-01).",
+   "linhas": 89,
+   "env": [],
+   "npm_scripts": [
+    "test:coverage:check",
+    "test:coverage:update"
+   ],
+   "workflows": [
+    "ci.yml"
+   ],
    "orfao": false
   },
   {
