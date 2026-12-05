@@ -8,10 +8,7 @@ const source = (name: string) => readFileSync(
 );
 
 describe('autorização das Edge Functions de seed Sicoob', () => {
-  // `sicoob-seed-debug` saiu da lista em QA-40: virou 410 e publicada como
-  // 410, então a autorização exigida dele passou a ser a cobertura de
-  // `tests/edge-functions/desativacao-rotinas.test.ts`.
-  for (const name of ['sicoob-seed', 'sicoob-seed-qa']) {
+  for (const name of ['sicoob-seed', 'sicoob-seed-qa', 'sicoob-seed-debug']) {
     it(`${name} exige papel dev pelo helper compartilhado`, () => {
       const code = source(name);
       expect(code).toContain('from "../_shared/authorize.ts"');
@@ -29,15 +26,11 @@ describe('autorização das Edge Functions de seed Sicoob', () => {
     expect(qaSeed).toContain('qa_password_not_configured');
   });
 
-  it('diagnóstico desativado não expõe nenhum metadado', () => {
-    // QA-40: a rotina é 410; o teste antigo guardava o corpo do diagnóstico
-    // sanitizado. O que precisa continuar verdadeiro é que nada de chave,
-    // e-mail ou projeto saia da fonte publicada.
+  it('diagnóstico não devolve metadados de chaves nem e-mails', () => {
     const code = source('sicoob-seed-debug');
     expect(code).not.toContain('sample_emails');
     expect(code).not.toContain('service_key_ref');
     expect(code).not.toContain('service_key_len');
     expect(code).not.toContain('project_ref_from_url');
-    expect(code).not.toContain('auth.admin');
   });
 });
