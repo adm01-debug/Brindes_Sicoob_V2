@@ -3679,7 +3679,7 @@
    "nome": "validate-access",
    "entrada": "supabase/functions/validate-access/index.ts",
    "arquivos": 1,
-   "linhas": 229,
+   "linhas": 191,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3687,11 +3687,11 @@
    "tabelas": [
     "access_blocked_log",
     "access_security_settings",
-    "city_whitelist",
-    "ip_whitelist",
     "login_attempts"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "verificar_acesso_por_ip"
+   ],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",

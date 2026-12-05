@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8022cebee` · branch `main` · 2026-12-05 13:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b6fc9e1938` · branch `main` · 2026-12-05 15:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6531,7 +6531,7 @@ _nenhum item encontrado_
 | Atualiza qualquer registro (deve haver apenas um) | `src/hooks/useGeoBlocking.ts` |
 | Este arquivo mantém apenas os hooks React. | `src/hooks/useGravacaoV2.ts` |
 | Validação completa acontece após login via edge function | `src/hooks/useIPValidation.ts` |
-| Em caso de erro na validação, permitir acesso (fail-open) | `src/hooks/useIPValidation.ts` |
+| A regra mora no servidor: quando a validação não responde, o acesso | `src/hooks/useIPValidation.ts` |
 | lados usarem exatamente a mesma regra de string. | `src/hooks/useKitAutoSave.ts` |
 | Sair da tela não pode descartar a gravação agendada. | `src/hooks/useKitAutoSave.ts` |
 | Falha aqui nao pode derrubar o link ja gerado. | `src/hooks/useKitShare.ts` |
@@ -6601,4 +6601,4 @@ _nenhum item encontrado_
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +440 linhas — lista completa em `context.json` | |
+| … +442 linhas — lista completa em `context.json` | |

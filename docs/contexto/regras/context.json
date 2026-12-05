@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8022cebee9bb9efc121c155b3f86e9bd71d691d",
+  "sha": "b6fc9e1938fe87a385c73ef529f6b3c34c0da017",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 13:26 UTC",
-  "files_total": 5489,
-  "code_files": 4028,
-  "code_lines": 595170
+  "generated_at": "2026-12-05 15:27 UTC",
+  "files_total": 5473,
+  "code_files": 4029,
+  "code_lines": 595258
  },
  "version": "1.3.2",
- "facts_hash": "1c2fa75566b1e590",
+ "facts_hash": "652f923d23f3969a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -381,7 +381,7 @@
   "languages": {
    ".ts": 1559,
    ".tsx": 1512,
-   ".sql": 729,
+   ".sql": 730,
    ".mjs": 159,
    ".py": 76,
    ".cjs": 7,
@@ -43311,6 +43311,34 @@
      "user_roles"
     ]
    },
+   "normalizar_ip": {
+    "args": "_ip text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN _ip IS NULL OR btrim(_ip) = '' THEN NULL WHEN _ip LIKE '::ffff:%' THEN NULLIF(split_part(btrim(_ip), ':', 4), '') ELSE btrim(_ip) END",
+    "raises": [],
+    "tables": []
+   },
+   "verificar_acesso_por_ip": {
+    "args": "_ip text, _cidade text DEFAULT NULL, _uf text DEFAULT NULL, _pais text DEFAULT NULL, _geo_indisponivel boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cfg public.access_security_settings; ip_limpo text := public.normalizar_ip(_ip); permitido boolean := true; motivo text := 'ok'; aceita boolean; BEGIN SELECT * INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1; IF cfg IS NULL OR NOT (cfg.ip_whitelist_enabled OR cfg.city_whitelist_enabled) THEN RETURN jsonb_build_object('allowed', true, 'reason', 'sem_restricao', 'fail_closed', false); END IF; IF ip_limpo IS NULL THEN RETURN jsonb_build_object( 'allowed', NOT cfg.block_unknown_locations, 'reason', 'ip_desconhecido', 'fail_closed', cfg.block_unknown_locations ); END IF; IF cfg.ip_whitelist_enabled THEN SELECT EXISTS ( SELECT 1 FROM public.ip_whitelist w WHE …",
+    "raises": [],
+    "tables": [
+     "access_security_settings",
+     "aceita",
+     "cfg",
+     "city_whitelist",
+     "ip_whitelist"
+    ]
+   },
    "get_client_seasonality_para_lembrete": {
     "args": "_client_id uuid, _months integer DEFAULT 24",
     "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
@@ -49591,6 +49619,7 @@
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
    "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+   "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -56884,6 +56913,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "get_client_seasonality_para_lembrete",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -62838,8 +62891,6 @@
     "tables": [
      "access_blocked_log",
      "access_security_settings",
-     "city_whitelist",
-     "ip_whitelist",
      "login_attempts"
     ],
     "env": [
@@ -68031,7 +68082,7 @@
   {
    "module": "src/hooks",
    "files": 318,
-   "lines": 49490,
+   "lines": 49491,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -69116,7 +69167,7 @@
   {
    "module": "supabase/functions",
    "files": 240,
-   "lines": 40313,
+   "lines": 40275,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -69130,7 +69181,6 @@
     "bot_detection_log",
     "categories",
     "categories_tree_visual",
-    "city_whitelist",
     "collection_item_reactions",
     "collection_items",
     "collections",
@@ -69157,7 +69207,6 @@
     "inbound_webhook_events",
     "integration_credentials",
     "ip_access_control",
-    "ip_whitelist",
     "kit_share_tokens",
     "login_attempts",
     "material_groups",
@@ -69369,8 +69418,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 664,
-   "lines": 61181,
+   "files": 665,
+   "lines": 61305,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69475,7 +69524,7 @@
   {
    "module": "tests",
    "files": 790,
-   "lines": 102154,
+   "lines": 102155,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69895,8 +69944,7 @@
    "city_whitelist": {
     "select": [
      "src/hooks/admin/useAccessSecurity.ts",
-     "src/hooks/useGeoBlocking.ts",
-     "supabase/functions/validate-access/index.ts"
+     "src/hooks/useGeoBlocking.ts"
     ],
     "insert": [
      "src/hooks/admin/useAccessSecurity.ts",
@@ -70469,8 +70517,7 @@
    "ip_whitelist": {
     "select": [
      "src/hooks/admin/useAccessSecurity.ts",
-     "src/hooks/useAllowedIPs.ts",
-     "supabase/functions/validate-access/index.ts"
+     "src/hooks/useAllowedIPs.ts"
     ],
     "insert": [
      "src/hooks/admin/useAccessSecurity.ts",
@@ -75003,6 +75050,9 @@
    "validate_mcp_key": [
     "supabase/functions/full-op-diagnostics/index.ts",
     "supabase/functions/mcp-server/index.ts"
+   ],
+   "verificar_acesso_por_ip": [
+    "supabase/functions/validate-access/index.ts"
    ],
    "verify_step_up_otp": [
     "supabase/functions/step-up-verify/index.ts"
@@ -84752,7 +84802,7 @@
    },
    {
     "file": "src/hooks/useIPValidation.ts",
-    "text": "Em caso de erro na validação, permitir acesso (fail-open)"
+    "text": "A regra mora no servidor: quando a validação não responde, o acesso"
    },
    {
     "file": "src/hooks/useKitAutoSave.ts",
@@ -86624,7 +86674,11 @@
    },
    {
     "file": "supabase/functions/validate-access/index.ts",
-    "text": "CIDR check simplificado (apenas /24 e /16)"
+    "text": "============ VERIFICACAO DE IP E CIDADE (regra no servidor) ============"
+   },
+   {
+    "file": "supabase/functions/validate-access/index.ts",
+    "text": "dados e registra o bloqueio. Quando a regra esta ativa, a falha de"
    },
    {
     "file": "supabase/functions/visual-search/index.ts",
@@ -86689,6 +86743,10 @@
    {
     "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
     "text": "pedido ate o teto segue exatamente a regra anterior."
+   },
+   {
+    "file": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    "text": "INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1;"
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -132862,7 +132920,7 @@
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
-    "name": "fail-open quando edge function dá erro"
+    "name": "fail-closed quando edge function dá erro"
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
@@ -165756,6 +165814,34 @@
      "user_roles"
     ]
    },
+   "normalizar_ip": {
+    "args": "_ip text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN _ip IS NULL OR btrim(_ip) = '' THEN NULL WHEN _ip LIKE '::ffff:%' THEN NULLIF(split_part(btrim(_ip), ':', 4), '') ELSE btrim(_ip) END",
+    "raises": [],
+    "tables": []
+   },
+   "verificar_acesso_por_ip": {
+    "args": "_ip text, _cidade text DEFAULT NULL, _uf text DEFAULT NULL, _pais text DEFAULT NULL, _geo_indisponivel boolean DEFAULT false",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE cfg public.access_security_settings; ip_limpo text := public.normalizar_ip(_ip); permitido boolean := true; motivo text := 'ok'; aceita boolean; BEGIN SELECT * INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1; IF cfg IS NULL OR NOT (cfg.ip_whitelist_enabled OR cfg.city_whitelist_enabled) THEN RETURN jsonb_build_object('allowed', true, 'reason', 'sem_restricao', 'fail_closed', false); END IF; IF ip_limpo IS NULL THEN RETURN jsonb_build_object( 'allowed', NOT cfg.block_unknown_locations, 'reason', 'ip_desconhecido', 'fail_closed', cfg.block_unknown_locations ); END IF; IF cfg.ip_whitelist_enabled THEN SELECT EXISTS ( SELECT 1 FROM public.ip_whitelist w WHE …",
+    "raises": [],
+    "tables": [
+     "access_security_settings",
+     "aceita",
+     "cfg",
+     "city_whitelist",
+     "ip_whitelist"
+    ]
+   },
    "get_client_seasonality_para_lembrete": {
     "args": "_client_id uuid, _months integer DEFAULT 24",
     "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
@@ -174944,6 +175030,7 @@
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
    "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+   "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -175355,6 +175442,7 @@
    "validate_sicoob_order_budget",
    "validate_sicoob_order_document",
    "validate_status_fields",
+   "verificar_acesso_por_ip",
    "verify_quote_approval_signature",
    "verify_step_up_otp"
   ],
@@ -182390,6 +182478,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verificar_acesso_por_ip",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql"
    },
    {
     "kind": "revoke",
@@ -216777,7 +216889,7 @@
   },
   "src/hooks/useIPValidation.ts": {
    "path": "src/hooks/useIPValidation.ts",
-   "lines": 174,
+   "lines": 175,
    "exports": [
     "function useIPValidation"
    ],
@@ -216790,7 +216902,7 @@
    ],
    "rule_comments": [
     "Validação completa acontece após login via edge function",
-    "Em caso de erro na validação, permitir acesso (fail-open)"
+    "A regra mora no servidor: quando a validação não responde, o acesso"
    ],
    "hooks": [
     "useIPValidation"
@@ -249719,22 +249831,10 @@
   },
   "supabase/functions/validate-access/index.ts": {
    "path": "supabase/functions/validate-access/index.ts",
-   "lines": 229,
+   "lines": 191,
    "tables": [
     {
      "table": "access_security_settings",
-     "op": "select"
-    },
-    {
-     "table": "ip_whitelist",
-     "op": "select"
-    },
-    {
-     "table": "access_blocked_log",
-     "op": "insert"
-    },
-    {
-     "table": "city_whitelist",
      "op": "select"
     },
     {
@@ -249747,23 +249847,15 @@
     }
    ],
    "table_cols": {
-    "ip_whitelist": [
-     "ip_address",
-     "is_active",
-     "label"
-    ],
-    "city_whitelist": [
-     "city_name",
-     "country_code",
-     "is_active",
-     "state"
-    ],
     "login_attempts": [
      "created_at",
      "ip_address",
      "success"
     ]
    },
+   "rpc": [
+    "verificar_acesso_por_ip"
+   ],
    "external_urls": [
     "http://ip-api.com/json/…"
    ],
@@ -249789,7 +249881,8 @@
     }
    ],
    "rule_comments": [
-    "CIDR check simplificado (apenas /24 e /16)"
+    "============ VERIFICACAO DE IP E CIDADE (regra no servidor) ============",
+    "dados e registra o bloqueio. Quando a regra esta ativa, a falha de"
    ],
    "pagination": [
     "1"
@@ -253278,6 +253371,14 @@
    "lines": 128,
    "rule_comments": [
     "pedido ate o teto segue exatamente a regra anterior."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql": {
+   "path": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+   "lines": 124,
+   "rule_comments": [
+    "INTO cfg FROM public.access_security_settings ORDER BY updated_at DESC LIMIT 1;"
    ],
    "uses_service_role": true
   },
@@ -260031,7 +260132,7 @@
   },
   "tests/hooks/useIPValidation.test.ts": {
    "path": "tests/hooks/useIPValidation.test.ts",
-   "lines": 82,
+   "lines": 83,
    "is_test": true,
    "rule_comments": [
     "Não deve crashar; já validamos via mockFunctionsInvoke implicitamente."
@@ -260042,7 +260143,7 @@
     "fetchCurrentIP retorna o IP do ipify",
     "validateIPForUser retorna allowed=true (validação real é pós-login)",
     "validateIPForAuthenticatedUser bloqueia quando edge function diz no",
-    "fail-open quando edge function dá erro",
+    "fail-closed quando edge function dá erro",
     "retorna mensagem específica para city_not_whitelisted",
     "logLoginAttempt invoca a edge function correta"
    ]
@@ -268634,10 +268735,65 @@
   }
  },
  "git": {
-  "sha": "c8022cebee9bb9efc121c155b3f86e9bd71d691d",
+  "sha": "b6fc9e1938fe87a385c73ef529f6b3c34c0da017",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b6fc9e1",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)",
+    "files": [
+     "src/hooks/useIPValidation.ts",
+     "supabase/functions/validate-access/index.ts",
+     "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+     "tests/hooks/useIPValidation.test.ts"
+    ]
+   },
+   {
+    "sha": "d0be260",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)",
+    "files": [
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "818bea7",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)",
+    "files": [
+     ".gitignore",
+     "public/AUDIT_ENTERPRISE_FINAL.md",
+     "public/reports/AUDIT_REPORT_20a6b98b1.md",
+     "public/reports/AUDIT_REPORT_37d88d6bf.md",
+     "public/reports/AUDIT_REPORT_3b0427aef.md",
+     "public/reports/AUDIT_REPORT_4acb0a2.md",
+     "public/reports/AUDIT_REPORT_6a6993b3a.md",
+     "public/reports/AUDIT_REPORT_890ebdb88.md",
+     "public/reports/AUDIT_REPORT_892fa9f31.md",
+     "public/reports/AUDIT_REPORT_afc944619.md",
+     "public/reports/AUDIT_REPORT_b342d62cb.md",
+     "public/reports/AUDIT_REPORT_d9912d316.md",
+     "public/reports/AUDIT_REPORT_e3392dc9c.md",
+     "public/reports/AUDIT_REPORT_e6b40b200.md",
+     "public/reports/AUDIT_REPORT_ea7691634.md",
+     "public/reports/AUDIT_REPORT_f9c1c233d.md",
+     "reports/AUDIT_REPORT_631165be8.md",
+     "reports/AUDIT_REPORT_733ce6c62.md",
+     "scripts/md-to-pdf-stub.mjs"
+    ]
+   },
+   {
+    "sha": "a99e4d2",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)",
+    "files": []
+   },
    {
     "sha": "c8022ce",
     "date": "2026-12-05",
@@ -268950,47 +269106,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "03611c4",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)",
-    "files": [
-     "src/components/simulator/TechniqueCard.tsx",
-     "tests/components/simulator/TechniqueCard.test.tsx"
-    ]
-   },
-   {
-    "sha": "adad2c8",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)",
-    "files": [
-     "src/components/expert/chat/useExpertChat.ts",
-     "src/lib/quotes/expert-quote-draft-key.ts",
-     "tests/lib/quotes/expert-quote-draft-key.test.ts"
-    ]
-   },
-   {
-    "sha": "8952cff",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)",
-    "files": [
-     ".gitleaks.toml",
-     "e2e/flows/27-aprovacao-orcamento.spec.ts"
-    ]
-   },
-   {
-    "sha": "e613a11",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)",
-    "files": [
-     "src/hooks/useKitShare.ts",
-     "tests/hooks/useKitShare.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -269005,6 +269120,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "vercel.json",
+    2
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -269023,55 +269142,51 @@
     2
    ],
    [
-    ".github/workflows/inventario-runtime-semanal.yml",
+    "src/hooks/useIPValidation.ts",
     1
    ],
    [
-    "scripts/db/atualizar-inventario-api.mjs",
+    "supabase/functions/validate-access/index.ts",
     1
    ],
    [
-    "scripts/db/check-live-api-inventory.mjs",
+    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
     1
    ],
    [
-    "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
+    "tests/hooks/useIPValidation.test.ts",
     1
    ],
    [
-    "docs/execucao/auditoria-pendencias-2026-12-05/itens.csv",
+    ".gitignore",
     1
    ],
    [
-    ".github/workflows/sicoob-ci.yml",
+    "public/AUDIT_ENTERPRISE_FINAL.md",
     1
    ],
    [
-    ".github/workflows/despublicar-funcoes-inertes.yml",
+    "public/reports/AUDIT_REPORT_20a6b98b1.md",
     1
    ],
    [
-    "docs/agentes/servicos.md",
+    "public/reports/AUDIT_REPORT_37d88d6bf.md",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "public/reports/AUDIT_REPORT_3b0427aef.md",
     1
    ],
    [
-    "docs/pendencias/EDG-32-verify-email-confirma-e-mail-de-qualquer-conta-p.md",
+    "public/reports/AUDIT_REPORT_4acb0a2.md",
     1
    ],
    [
-    "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
+    "public/reports/AUDIT_REPORT_6a6993b3a.md",
     1
    ],
    [
-    "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-    1
-   ],
-   [
-    "scripts/check-edge-published-source.mjs",
+    "public/reports/AUDIT_REPORT_890ebdb88.md",
     1
    ]
   ]

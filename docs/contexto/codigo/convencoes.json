@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)",
-   "feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)",
-   "docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)",
-   "ci(sicoob): liga os simuladores que existiam prontos e nunca rodavam (QA-51) (#643)",
-   "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)"
+   "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)",
+   "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)",
+   "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)",
+   "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)",
+   "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

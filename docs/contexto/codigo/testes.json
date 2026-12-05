@@ -5369,7 +5369,7 @@
   {
    "arquivo": "tests/hooks/useIPValidation.test.ts",
    "tipo": "unit",
-   "linhas": 82,
+   "linhas": 83,
    "testa": [
     "src/hooks/useIPValidation.ts"
    ],

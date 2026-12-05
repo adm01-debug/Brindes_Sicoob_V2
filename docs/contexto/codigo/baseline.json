@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8022cebee9bb9efc121c155b3f86e9bd71d691d",
+  "commit": "b6fc9e1938fe87a385c73ef529f6b3c34c0da017",
   "branch": "main",
-  "data_commit": "2026-12-05T12:40:49Z",
+  "data_commit": "2026-12-05T15:16:24Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b6fc9e1",
+    "data": "2026-12-05",
+    "assunto": "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)"
+   },
+   {
+    "sha": "d0be260",
+    "data": "2026-12-05",
+    "assunto": "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)"
+   },
+   {
+    "sha": "818bea7",
+    "data": "2026-12-05",
+    "assunto": "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)"
+   },
+   {
+    "sha": "a99e4d2",
+    "data": "2026-12-05",
+    "assunto": "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)"
+   },
    {
     "sha": "c8022ce",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "a0bce5d",
     "data": "2026-12-05",
     "assunto": "docs(indice): DB-43 fechado com evidencia de producao (#679)"
-   },
-   {
-    "sha": "7d18149",
-    "data": "2026-12-05",
-    "assunto": "fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)"
-   },
-   {
-    "sha": "384fe03",
-    "data": "2026-12-05",
-    "assunto": "fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)"
-   },
-   {
-    "sha": "aff7437",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)"
-   },
-   {
-    "sha": "54a2194",
-    "data": "2026-12-05",
-    "assunto": "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)"
    }
   ],
-  "arquivos_mudados_7d": 651,
+  "arquivos_mudados_7d": 674,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,18 +141,18 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 132
+    "mudancas": 131
    },
    {
     "pasta": "src/pages/admin",
     "mudancas": 111
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 99
+    "pasta": "src/components/products",
+    "mudancas": 98
    },
    {
-    "pasta": "src/components/products",
+    "pasta": "src/components/quotes",
     "mudancas": 98
    },
    {
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -192,7 +192,7 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/sicoob",
+    "pasta": "src/hooks/bi",
     "mudancas": 36
    }
   ],
@@ -203,26 +203,26 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 14
+    "mudancas": 28
    },
    {
     "arquivo": "package.json",
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 12
    },
    {
@@ -239,10 +239,6 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 9
    },
    {
@@ -266,7 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 8
    },
    {
@@ -286,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     "mudancas": 6
    },
@@ -294,18 +294,18 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
+    "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 9
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5485,
+  "arquivos_total": 5469,
   "arquivos_codigo": 3320,
-  "linhas_codigo": 526018,
+  "linhas_codigo": 525982,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 396,
   "edge_functions": 109,
   "tabelas": 298,
-  "migrations": 664,
+  "migrations": 665,
   "cron_jobs": 36,
   "testes": 1036,
   "workflows": 19,
   "scripts": 129,
-  "docs_md": 983
+  "docs_md": 966
  },
  "por_pasta": {
   "docs/execucao": {
@@ -816,7 +816,7 @@
   },
   "src/hooks": {
    "arquivos": 318,
-   "linhas": 49490
+   "linhas": 49491
   },
   "src/integrations": {
    "arquivos": 3,
@@ -864,7 +864,7 @@
   },
   "supabase/functions": {
    "arquivos": 240,
-   "linhas": 40313
+   "linhas": 40275
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -944,7 +944,7 @@
   },
   "tests/hooks": {
    "arquivos": 175,
-   "linhas": 19934
+   "linhas": 19935
   },
   "tests/integration": {
    "arquivos": 4,
