@@ -340,14 +340,30 @@ export function ProductPriceSimulator({ className }: ProductPriceSimulatorProps)
     { number: 5, label: 'Resultado', icon: Calculator },
   ];
 
-  // #9 — CTA para criar orçamento
+  // #9 — CTA para criar orçamento. Usa o mesmo contrato que o resto do
+  // simulador já envia (`simulationData`), consumido por
+  // useQuoteInitialization — antes ia para a lista com um formato que
+  // ninguém lia e o cálculo se perdia (FE-087).
   const handleCreateQuote = useCallback(() => {
-    navigate('/orcamentos', {
+    if (!selectedProduct) return;
+    const personalizations = engravings.map((engraving) => ({
+      technique: { id: engraving.technique.id, name: engraving.technique.techniqueName },
+      specs: { colors: engraving.colors },
+    }));
+    navigate('/orcamentos/novo', {
       state: {
         fromSimulator: true,
-        product: selectedProduct,
-        engravings,
-        quantity,
+        simulationData: {
+          product: {
+            id: selectedProduct.id,
+            name: selectedProduct.name,
+            sku: selectedProduct.sku,
+            imageUrl: selectedProduct.images?.[0],
+            price: selectedProduct.price,
+          },
+          quantity,
+          personalizations,
+        },
       },
     });
   }, [navigate, selectedProduct, engravings, quantity]);
