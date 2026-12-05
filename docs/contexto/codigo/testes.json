@@ -3481,11 +3481,11 @@
   {
    "arquivo": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
    "tipo": "unit",
-   "linhas": 97,
+   "linhas": 169,
    "testa": [
     "src/components/pricing/QuantityPriceCalculator.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "tests/components/pricing/simulator/ProductSearch.test.tsx",

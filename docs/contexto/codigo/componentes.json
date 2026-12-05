@@ -10652,7 +10652,7 @@
     "ProductPriceSimulator"
    ],
    "export_default": "ProductPriceSimulator",
-   "linhas": 382,
+   "linhas": 398,
    "dominio": "components/pricing",
    "hooks_locais": [],
    "tabelas": [],
@@ -10666,7 +10666,7 @@
     "QuantityPriceCalculator"
    ],
    "export_default": "QuantityPriceCalculator",
-   "linhas": 135,
+   "linhas": 158,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useCustomizationPricing"

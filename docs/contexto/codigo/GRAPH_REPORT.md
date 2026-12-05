@@ -1,17 +1,17 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-05)
 
 ## Corpus Check
-- 4905 files · ~3,551,359 words
+- 4905 files · ~3,551,729 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 13, .csv 9, .toml 6)
 
 ## Summary
-- 38327 nodes · 64202 edges · 2812 communities (2093 shown, 719 thin omitted)
+- 38327 nodes · 64203 edges · 2812 communities (2093 shown, 719 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 2068 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `03611c41`
+- Built from commit: `54a21941`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,8 +19,8 @@
 - ref_components
 - ref_lib
 - ref_integrations
-- lucide-react
 - react
+- lucide-react
 - @tanstack/react-query
 - ref_hooks
 - framer-motion
@@ -2426,7 +2426,7 @@
 4. `@testing-library/react` - 359 edges
 5. `@tanstack/react-query` - 340 edges
 6. `sonner` - 337 edges
-7. `react-router-dom` - 254 edges
+7. `react-router-dom` - 255 edges
 8. `Validação do plano — sessão 2026-09-14` - 243 edges
 9. `framer-motion` - 138 edges
 10. `date-fns` - 134 edges
@@ -2458,15 +2458,15 @@ Nodes (127): vitest, { from, listOrders }, CacheHitCard(), HitRateTone, Optimiza
 
 ### Community 2 - "ref_integrations"
 Cohesion: 0.01
-Nodes (206): `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), Onda P4 — Polimento & DX ✅, AdminRecomendacoesRamoPage, ApprovalBadge(), DiscountApprovalHeaderBadge(), QUERY_KEY, useDiscountApprovalRealtime(), fetchGoalStats() (+198 more)
+Nodes (207): `src/components/orders/OrderStatsBar.tsx` (etapa 17, 7 → 0 erros — **achado real de bug de crash em produção**), Onda P4 — Polimento & DX ✅, AdminRecomendacoesRamoPage, ApprovalBadge(), DiscountApprovalHeaderBadge(), QUERY_KEY, useDiscountApprovalRealtime(), fetchGoalStats() (+199 more)
 
-### Community 3 - "lucide-react"
+### Community 3 - "react"
 Cohesion: 0.01
-Nodes (162): Etapa 26 — Corrigir as 37 referências de runtime a objetos inexistentes ⏳ (parcial — 4 corrigidas, 5 achados reais confirmados ao vivo pendentes em 16/09/2026), lucide-react, @radix-ui/react-checkbox, ZoneCommandTriggerProps, NEEDS_IMPROVEMENT, ratingColor(), VitalCard(), VitalMetric (+154 more)
+Nodes (137): react, react-helmet-async, AccessRequestButton(), DevAccessDeniedPage(), DevAccessDeniedPageProps, DevAccessUserRole, getRoleCopy(), isAgentRole() (+129 more)
 
-### Community 4 - "react"
+### Community 4 - "lucide-react"
 Cohesion: 0.01
-Nodes (140): @radix-ui/react-radio-group, react, react-helmet-async, AccessRequestButton(), DevAccessDeniedPage(), DevAccessDeniedPageProps, DevAccessUserRole, getRoleCopy() (+132 more)
+Nodes (164): Etapa 26 — Corrigir as 37 referências de runtime a objetos inexistentes ⏳ (parcial — 4 corrigidas, 5 achados reais confirmados ao vivo pendentes em 16/09/2026), lucide-react, @radix-ui/react-checkbox, @radix-ui/react-radio-group, ZoneCommandTriggerProps, NEEDS_IMPROVEMENT, ratingColor(), VitalCard() (+156 more)
 
 ### Community 5 - "@tanstack/react-query"
 Cohesion: 0.01
@@ -2474,7 +2474,7 @@ Nodes (116): D1. PR #3 — ref `pr/3` (branch `analise/sicoob-20260911115127`), 
 
 ### Community 6 - "ref_hooks"
 Cohesion: 0.01
-Nodes (109): Supplier, SupplierOptions(), SupplierPopoverContent(), SupplierSelectProps, getVerificationStep(), Props, StepUpAuthDialog(), CartHealthChecklistProps (+101 more)
+Nodes (110): Supplier, SupplierOptions(), SupplierPopoverContent(), SupplierSelectProps, getVerificationStep(), Props, StepUpAuthDialog(), CartHealthChecklistProps (+102 more)
 
 ### Community 7 - "framer-motion"
 Cohesion: 0.01
@@ -2482,7 +2482,7 @@ Nodes (155): PersonalizationSummary.tsx (etapa 17), ReplenishmentProductGrid.tsx
 
 ### Community 8 - "react-router-dom"
 Cohesion: 0.01
-Nodes (123): react-router-dom, ClientDetailHeaderProps, PriceDifference(), SupplierComparisonModal(), SupplierComparisonModalProps, SupplierHighlights(), ALERT_STYLE, AlertRow() (+115 more)
+Nodes (125): react-router-dom, ClientDetailHeaderProps, PriceDifference(), SupplierComparisonModal(), SupplierComparisonModalProps, SupplierHighlights(), ALERT_STYLE, AlertRow() (+117 more)
 
 ### Community 9 - "sonner"
 Cohesion: 0.01
@@ -2490,7 +2490,7 @@ Nodes (140): sonner, AutoTestIntervalCard(), formatLabel(), INTERVAL_OPTIONS, In
 
 ### Community 10 - "date-fns"
 Cohesion: 0.02
-Nodes (127): E137 · Temperatura no Kanban de orçamentos, date-fns, react-day-picker, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics, qualityPercentage() (+119 more)
+Nodes (124): E137 · Temperatura no Kanban de orçamentos, date-fns, react-day-picker, CatalogQualityDashboard(), formatLastRun(), healthBarClass(), QualityMetrics, qualityPercentage() (+116 more)
 
 ### Community 11 - "ref_node_fs"
 Cohesion: 0.01
@@ -10841,4 +10841,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `ref_lib` be split into smaller, more focused modules?**
   _Cohesion score 0.007001940888877969 - nodes in this community are weakly interconnected._
 - **Should `ref_integrations` be split into smaller, more focused modules?**
-  _Cohesion score 0.006695069993913573 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.006687999077517368 - nodes in this community are weakly interconnected._

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03611c41b3f4b875c0c05eb2785047da0a216d8a",
+  "commit": "54a21941123d75ae66c34681eccbe39f5ab13b37",
   "branch": "main",
-  "data_commit": "2026-12-05T00:00:50Z",
+  "data_commit": "2026-12-05T00:57:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "54a2194",
+    "data": "2026-12-05",
+    "assunto": "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)"
+   },
+   {
+    "sha": "63c81c3",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)"
+   },
    {
     "sha": "03611c4",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "2df6740",
     "data": "2026-12-04",
     "assunto": "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)"
-   },
-   {
-    "sha": "e27e8b3",
-    "data": "2026-12-04",
-    "assunto": "chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)"
-   },
-   {
-    "sha": "88b8cfc",
-    "data": "2026-12-04",
-    "assunto": "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)"
    }
   ],
-  "arquivos_mudados_7d": 600,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/ui",
@@ -198,12 +198,12 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     "mudancas": 30
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 29
+    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+    "mudancas": 30
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -246,10 +246,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
@@ -263,6 +259,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5462,
   "arquivos_codigo": 3307,
-  "linhas_codigo": 523095,
+  "linhas_codigo": 523206,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167852
+   "linhas": 167891
   },
   "src/constants": {
    "arquivos": 3,
@@ -892,7 +892,7 @@
   },
   "tests/components": {
    "arquivos": 191,
-   "linhas": 32438
+   "linhas": 32510
   },
   "tests/contexts": {
    "arquivos": 3,

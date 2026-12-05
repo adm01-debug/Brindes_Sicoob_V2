@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)",
+   "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)",
    "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)",
    "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)",
-   "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)",
-   "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)",
-   "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)"
+   "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

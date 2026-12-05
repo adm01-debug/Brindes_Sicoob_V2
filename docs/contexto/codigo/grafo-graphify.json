@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "03611c41b3f4b875c0c05eb2785047da0a216d8a",
+ "commit_do_grafo": "54a21941123d75ae66c34681eccbe39f5ab13b37",
  "grafo_atual": true,
  "nos": 38327,
- "arestas": 64202,
+ "arestas": 64203,
  "comunidades_total": 2812,
  "relacoes": {
   "calls": 10832,
@@ -18,7 +18,7 @@
   "extends": 3,
   "implements": 3,
   "imports": 3646,
-  "imports_from": 12189,
+  "imports_from": 12190,
   "indexes": 608,
   "indirect_call": 381,
   "inherits": 56,
@@ -30,7 +30,7 @@
   "triggers": 281
  },
  "origem": {
-  "EXTRACTED": 62134,
+  "EXTRACTED": 62135,
   "INFERRED": 2068
  },
  "comunidades": [
@@ -71,8 +71,8 @@
   {
    "id": 2,
    "nome": "ref_integrations",
-   "nos": 372,
-   "callables": 236,
+   "nos": 373,
+   "callables": 238,
    "arquivos": 106,
    "exemplos_arquivos": [
     ".lovable/memory/features/collections-roadmap.md",
@@ -87,27 +87,10 @@
   },
   {
    "id": 3,
-   "nome": "lucide-react",
-   "nos": 285,
-   "callables": 180,
-   "arquivos": 86,
-   "exemplos_arquivos": [
-    "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-    "html2canvas",
-    "jspdf",
-    "package.json",
-    "src/components/admin/connections/ZoneCommandTrigger.tsx",
-    "src/components/admin/telemetry/InstrumentationToggleButton.tsx",
-    "src/components/admin/telemetry/WebVitalsPanel.tsx",
-    "src/components/admin/users/CreateUserDialog.tsx"
-   ]
-  },
-  {
-   "id": 4,
    "nome": "react",
    "nos": 284,
-   "callables": 99,
-   "arquivos": 110,
+   "callables": 101,
+   "arquivos": 111,
    "exemplos_arquivos": [
     "@/components/dashboard/RecentKitsWidget",
     "@/components/filters/FilterPanel",
@@ -117,6 +100,23 @@
     "@/components/kit-builder/KitSmartSuggestions",
     "@/components/kit-builder/KitVisualPreview",
     "@/components/novelties/NoveltyCards"
+   ]
+  },
+  {
+   "id": 4,
+   "nome": "lucide-react",
+   "nos": 284,
+   "callables": 178,
+   "arquivos": 85,
+   "exemplos_arquivos": [
+    "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
+    "html2canvas",
+    "jspdf",
+    "package.json",
+    "src/components/admin/connections/ZoneCommandTrigger.tsx",
+    "src/components/admin/telemetry/WebVitalsPanel.tsx",
+    "src/components/admin/users/CreateUserDialog.tsx",
+    "src/components/admin/users/UserStatsCards.tsx"
    ]
   },
   {
@@ -139,7 +139,7 @@
   {
    "id": 6,
    "nome": "ref_hooks",
-   "nos": 254,
+   "nos": 255,
    "callables": 106,
    "arquivos": 101,
    "exemplos_arquivos": [
@@ -173,7 +173,7 @@
   {
    "id": 8,
    "nome": "react-router-dom",
-   "nos": 207,
+   "nos": 208,
    "callables": 114,
    "arquivos": 56,
    "exemplos_arquivos": [
@@ -207,8 +207,8 @@
   {
    "id": 10,
    "nome": "date-fns",
-   "nos": 175,
-   "callables": 122,
+   "nos": 173,
+   "callables": 120,
    "arquivos": 40,
    "exemplos_arquivos": [
     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/plano.md",
@@ -1368,7 +1368,7 @@
    "id": "ref_react_router_dom",
    "rotulo": "react-router-dom",
    "arquivo": "package.json",
-   "grau": 254,
+   "grau": 255,
    "comunidade": "react-router-dom"
   },
   {
@@ -3885,7 +3885,7 @@
   "src/components/admin/telemetry/ColdVsWarmCrmCard.tsx": "ref_integrations",
   "src/components/admin/telemetry/EdgeFunctionLogsPanel.tsx": "EdgeFunctionLogsPanel.tsx",
   "src/components/admin/telemetry/HighLimitTelemetryCard.tsx": "recharts",
-  "src/components/admin/telemetry/InstrumentationToggleButton.tsx": "lucide-react",
+  "src/components/admin/telemetry/InstrumentationToggleButton.tsx": "react",
   "src/components/admin/telemetry/OptimizationMetricsCards.tsx": "ref_lib",
   "src/components/admin/telemetry/OptimizationQueuePanel.tsx": "date-fns",
   "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx": "ref_lib",
@@ -4136,7 +4136,7 @@
   "src/components/intelligence/IntelligenceKPICards.tsx": "lucide-react",
   "src/components/intelligence/MarketIntelligenceChart.tsx": "MarketIntelligenceChart.tsx",
   "src/components/intelligence/MarketIntelligenceInsightsCard.tsx": "MarketIntelligenceInsightsCard.tsx",
-  "src/components/intelligence/OpportunitiesCard.tsx": "ref_hooks",
+  "src/components/intelligence/OpportunitiesCard.tsx": "lucide-react",
   "src/components/intelligence/ProductRankingSearch.tsx": "ProductRankingSearch.tsx",
   "src/components/intelligence/RankingFilterToolbar.tsx": "ProductRankingSearch.tsx",
   "src/components/intelligence/RankingResultRow.tsx": "ProductRankingSearch.tsx",
@@ -4323,7 +4323,7 @@
   "src/components/onboarding/RestartTourButton.tsx": "ref_integrations",
   "src/components/onboarding/index.ts": "OnboardingTour.tsx",
   "src/components/orders/ApprovalKanbanBoard.tsx": "Verificação esperada de cada item do backlog",
-  "src/components/orders/BatchExportDialog.tsx": "date-fns",
+  "src/components/orders/BatchExportDialog.tsx": "ref_integrations",
   "src/components/orders/FinancialPanel.tsx": "OrderDetailSheet.tsx",
   "src/components/orders/LogisticsPanel.tsx": "OrderDetailSheet.tsx",
   "src/components/orders/MultiLevelTracker.tsx": "lucide-react",
@@ -4710,7 +4710,7 @@
   "src/components/ui/pagination.tsx": "Verificação esperada de cada item do backlog",
   "src/components/ui/popover.tsx": "package.json",
   "src/components/ui/progress.tsx": "package.json",
-  "src/components/ui/radio-group.tsx": "react",
+  "src/components/ui/radio-group.tsx": "lucide-react",
   "src/components/ui/scroll-area.tsx": "package.json",
   "src/components/ui/select.tsx": "select.tsx",
   "src/components/ui/separator.tsx": "package.json",
@@ -4724,7 +4724,7 @@
   "src/components/ui/tabs.tsx": "ui/index.ts",
   "src/components/ui/textarea.tsx": "ui/index.ts",
   "src/components/ui/toast.tsx": "toast.tsx",
-  "src/components/ui/toaster.tsx": "lucide-react",
+  "src/components/ui/toaster.tsx": "ref_hooks",
   "src/components/ui/toggle-group.tsx": "class-variance-authority",
   "src/components/ui/toggle.tsx": "class-variance-authority",
   "src/components/ui/tooltip.tsx": "ui/index.ts",
@@ -4905,7 +4905,7 @@
   "src/hooks/useDevGate.ts": "ref_integrations",
   "src/hooks/useDeviceDetection.ts": "useDeviceDetection.ts",
   "src/hooks/useDiscountApproval.ts": "useDiscountApproval.ts",
-  "src/hooks/useDropboxFiles.ts": "sonner",
+  "src/hooks/useDropboxFiles.ts": "ref_integrations",
   "src/hooks/useDuplicateKitDetector.ts": "IdentitySuggestionButton.tsx",
   "src/hooks/useEnrichedFavoriteItems.ts": "ref_integrations",
   "src/hooks/useErrorHandler.ts": "useErrorHandler.ts",
@@ -5053,7 +5053,7 @@
   "src/hooks/useUrlState.ts": "react-router-dom",
   "src/hooks/useVariantStock.ts": "stockFetcher.ts",
   "src/hooks/useVariantSupplierSources.ts": "useVariantSupplierSources.ts",
-  "src/hooks/useVideoVariantLinks.ts": "ref_integrations",
+  "src/hooks/useVideoVariantLinks.ts": "sonner",
   "src/hooks/useVoiceAgent.ts": "useVoiceAgent.ts",
   "src/hooks/useVoiceCommandHistory.ts": "useVoiceCommandHistory.ts",
   "src/hooks/useWebAuthn.ts": "useWebAuthn.ts",
@@ -5255,7 +5255,7 @@
   "src/pages/CommercialIntelligencePage.tsx": "ref_hooks",
   "src/pages/ComparePage.tsx": "ComparePage.tsx",
   "src/pages/CustomizableDashboard.tsx": "CollectionDetailPage.tsx",
-  "src/pages/DropboxBrowserPage.tsx": "lucide-react",
+  "src/pages/DropboxBrowserPage.tsx": "react",
   "src/pages/EngravingRegistrationPage.tsx": "lucide-react",
   "src/pages/ExternalDatabaseTest.tsx": "ExternalDatabaseTest.tsx",
   "src/pages/FavoritesPage.tsx": "FavoritesPage",
@@ -5274,7 +5274,7 @@
   "src/pages/MockupGenerator.tsx": "MockupGenerator.tsx",
   "src/pages/MockupHistoryPage.tsx": "ref_integrations",
   "src/pages/NotFound.tsx": "react-router-dom",
-  "src/pages/NotificationsPage.tsx": "react-router-dom",
+  "src/pages/NotificationsPage.tsx": "date-fns",
   "src/pages/NoveltiesPage.tsx": "lucide-react",
   "src/pages/OrderAuditPage.tsx": "react-router-dom",
   "src/pages/OrderDetailPage.tsx": "pages/OrderDetailPage.tsx",
@@ -5327,7 +5327,7 @@
   "src/pages/admin/AdminNewsletterPage.tsx": "AdminVerbasPage.tsx",
   "src/pages/admin/AdminPAsPage.tsx": "ref_stores",
   "src/pages/admin/AdminPerformancePage.tsx": "AdminPerformancePage.tsx",
-  "src/pages/admin/AdminPromoverUsuarioPage.tsx": "ref_integrations",
+  "src/pages/admin/AdminPromoverUsuarioPage.tsx": "react-router-dom",
   "src/pages/admin/AdminPromptsIAPage.tsx": "lucide-react",
   "src/pages/admin/AdminQualidadeCatalogoPage.tsx": "ref_components",
   "src/pages/admin/AdminRbacRoutesPage.tsx": "react",

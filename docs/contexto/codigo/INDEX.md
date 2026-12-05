@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03611c41b3f4b875c0c05eb2785047da0a216d8a` (2026-12-05T00:00:50Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `54a21941123d75ae66c34681eccbe39f5ab13b37` (2026-12-05T00:57:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5462 |
 | arquivos_codigo | 3307 |
-| linhas_codigo | 523095 |
+| linhas_codigo | 523206 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -490,14 +490,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38327 nós · 64202 arestas · 2812 comunidades · grafo do commit `03611c41`
-- comunidades maiores: ref_components (411), ref_lib (404), ref_integrations (372), lucide-react (285), react (284), @tanstack/react-query (267), ref_hooks (254), framer-motion (224), react-router-dom (207), sonner (205), date-fns (175), ref_node_fs (172)
+- 38327 nós · 64203 arestas · 2812 comunidades · grafo do commit `54a21941`
+- comunidades maiores: ref_components (411), ref_lib (404), ref_integrations (373), react (284), lucide-react (284), @tanstack/react-query (267), ref_hooks (255), framer-motion (224), react-router-dom (208), sonner (205), date-fns (173), ref_node_fs (172)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (30)
 - scripts/db/apply-sicoob-migrations.mjs (30)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (29)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - package.json (12)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
@@ -508,9 +508,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/hooks/useQuoteBuilderState.ts (10)
 - AGENTS.md (9)
 - scripts/automation.config.json (9)
-- src/components/layout/SidebarReorganized.tsx (9)
 - src/integrations/supabase/types.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
+- docs/RECUPERACAO/anexo-testes-orfaos.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -719,6 +719,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `54a2194` fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)
+- 2026-12-05 `63c81c3` docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)
 - 2026-12-05 `03611c4` fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)
 - 2026-12-04 `adad2c8` fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)
 - 2026-12-04 `8952cff` test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)
@@ -732,8 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `1b445d9` test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)
 - 2026-12-04 `8ea045b` docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)
 - 2026-12-04 `e58030d` feat(auth): revoga sessões por unidade além do logout global (#635)
-- 2026-12-04 `e1ff5c6` feat(verba): fecha e reabre competencia pela tela de verbas (#636)
-- 2026-12-04 `4336dc1` docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
