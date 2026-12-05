@@ -3072,7 +3072,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 1,
-   "linhas": 317,
+   "linhas": 318,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

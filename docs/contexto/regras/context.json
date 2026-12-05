@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "800201d495c85a46614b5047250e9f307c5b9861",
+  "sha": "b3639a643b71b27839160dff7f8d1d68a92eff44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 10:31 UTC",
-  "files_total": 5475,
-  "code_files": 4018,
-  "code_lines": 592812
+  "generated_at": "2026-12-05 10:43 UTC",
+  "files_total": 5485,
+  "code_files": 4027,
+  "code_lines": 595074
  },
  "version": "1.3.2",
- "facts_hash": "9348c92c7de9f081",
+ "facts_hash": "e40708946433a6c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -169,6 +169,7 @@
    "check:critical-test-skips": "node scripts/check-critical-test-skip-budget.mjs",
    "check:npm-audit": "node scripts/check-npm-audit.mjs",
    "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
+   "check:edge-publicado": "node scripts/check-edge-published-source.mjs",
    "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
    "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
    "release:manifesto:conferir": "node scripts/release/gerar-manifesto-ambientes.mjs --conferir",
@@ -187,6 +188,7 @@
    "inventario:mudou": "node scripts/inventario/mudou-conteudo.mjs",
    "inventario:test": "node --test scripts/inventario/gerar-banco.unit.mjs scripts/inventario/mudou-conteudo.unit.mjs",
    "check:live-api-inventory": "node scripts/db/check-live-api-inventory.mjs",
+   "check:migrations-manifest": "node scripts/db/classify-migrations-manifest.mjs",
    "seed:qa": "node scripts/seed-qa.mjs",
    "test:rls": "node scripts/test-rls.mjs",
    "healthcheck": "node scripts/healthcheck.mjs",
@@ -368,11 +370,11 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1557,
+   ".ts": 1559,
    ".tsx": 1512,
-   ".sql": 725,
-   ".mjs": 156,
-   ".py": 75,
+   ".sql": 729,
+   ".mjs": 158,
+   ".py": 76,
    ".cjs": 7,
    ".js": 6
   },
@@ -22627,6 +22629,41 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql"
+     },
+     {
+      "name": "attested_total",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+     },
+     {
+      "name": "attested_subtotal",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+     },
+     {
+      "name": "attested_discount_amount",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+     },
+     {
+      "name": "attested_total_cost",
+      "type": "numeric(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+     },
+     {
+      "name": "attested_item_count",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
      }
     ],
     "constraints": [
@@ -23058,6 +23095,94 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "pa_budget_adjustments": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "pa_budget_id",
+      "type": "UUID NOT NULL REFERENCES public.pa_budgets(id) ON DELETE CASCADE",
+      "fk": "pa_budgets.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "pa_id",
+      "type": "UUID NOT NULL REFERENCES public.postos_atendimento(id) ON DELETE CASCADE",
+      "fk": "postos_atendimento.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "ano",
+      "type": "INT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "mes",
+      "type": "INT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "campo",
+      "type": "TEXT NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "valor_anterior",
+      "type": "NUMERIC(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "valor_novo",
+      "type": "NUMERIC(14,2)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "actor_id",
+      "type": "UUID REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "observacoes",
+      "type": "TEXT",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ( campo IN ('verba_total', 'limite_alcada', 'observacoes', 'criacao') )",
+     "CONSTRAINT pa_budget_adjustments_mudou CHECK ( campo <> 'criacao' OR valor_novo IS NOT NULL OR valor_anterior IS NULL )"
+    ],
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -34928,6 +35053,26 @@
     "using": "bucket_id = 'qa-evidences' AND public.is_supervisor_or_above(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_select",
+    "table": "pa_budget_adjustments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
+    "check": "",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_anon_deny",
+    "table": "pa_budget_adjustments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    }
   ],
   "triggers": [
@@ -39984,23 +40129,6 @@
     "raises": [],
     "tables": []
    },
-   "sicoob_actor_can_approve": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT p_board_only AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('gestor_compras', ' …",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "p_actor_id",
-     "profiles",
-     "sicoob_orders",
-     "user_roles"
-    ]
-   },
    "confirm_sicoob_order": {
     "args": "p_order_id uuid, p_expected_status text",
     "returns": "void",
@@ -42247,7 +42375,7 @@
     "args": "p_actor_id uuid, p_quote_id uuid, p_expected_row_version integer, p_quote jsonb, p_items jsonb, p_history jsonb",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN IF COALESCE(auth.role(), '') IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Somente o serviço de preços pode emitir atestados.'; END IF; IF p_actor_id IS NULL OR jsonb_typeof(p_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR jsonb_typeof(COALESCE(p_history, '[]'::jsonb)) IS DISTINCT FROM 'array' OR (p_quote_id IS NULL AND p_expected_row_version IS NOT NULL) OR (p_quote_id IS NOT NULL AND COALESCE(p_expected_row_version, 0) <= 0) THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'O contexto do atestado de preço é inválido.'; END IF; DELETE FROM private.quote_pr …",
@@ -42988,16 +43116,22 @@
     "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_verba_total numeric, p_limite_alcada numeric DEFAULT NULL, p_observacoes text DEFAULT NULL, p_budget_id uuid DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_budget_id uuid; BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); ELSE PERFORM public._trava_pa_da_verba(p_pa_id); UPDATE public.pa_budgets SET verba_total = p_verba_total, limite_alcada = p_limite_alcada, observacoes = p_observacoes WHERE id = p_budget_id AND pa_id = p_pa_id AND ano = p_ano AND mes = p_mes; IF NOT FOUND THEN …",
+    "body": "DECLARE v_budget_id uuid; v_antes public.pa_budgets%ROWTYPE; v_ator uuid := auth.uid(); BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, 'criacao', NULL, p_verba …",
     "raises": [
      "Informe o posto de atendimento da verba.",
+     "Verba nao encontrada para este posto e competencia.",
      "Verba nao encontrada para este posto e competencia."
     ],
     "tables": [
-     "pa_budgets"
+     "p_limite_alcada",
+     "p_observacoes",
+     "p_verba_total",
+     "pa_budget_adjustments",
+     "pa_budgets",
+     "v_antes"
     ]
    },
    "enqueue_notification_push": {
@@ -43020,10 +43154,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+    "src": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin perform public.enqueue_notification_push( NEW.user_id, NEW.title, NEW.message, NEW.type, NEW.category, NEW.action_url, NEW.metadata ); return null; end;",
+    "body": "begin if coalesce(NEW.metadata ? 'push_echo', false) then return null; end if; perform public.enqueue_notification_push( NEW.user_id, NEW.title, NEW.message, NEW.type, NEW.category, NEW.action_url, NEW.metadata ); return null; end;",
     "raises": [],
     "tables": []
    },
@@ -43121,6 +43255,17 @@
      "vault"
     ]
    },
+   "quote_money_or_null": {
+    "args": "p_value text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN p_value ~ '^\\s*-?[0-9]+(\\.[0-9]+)?\\s*$' THEN round(trim(p_value)::numeric, 2) END",
+    "raises": [],
+    "tables": []
+   },
    "cleanup_workspace_notification_alerts": {
     "args": "p_manter_por_assunto integer DEFAULT 5, p_dias integer DEFAULT 90",
     "returns": "integer",
@@ -43137,6 +43282,24 @@
      "apagadas",
      "v_apagadas",
      "workspace_notifications"
+    ]
+   },
+   "sicoob_actor_can_approve": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cooperativas",
+     "p_actor_id",
+     "profiles",
+     "sicoob_orders",
+     "user_roles"
     ]
    },
    "get_client_seasonality_para_lembrete": {
@@ -48615,6 +48778,22 @@
     "unique": false,
     "where": "WHERE status = 'pending'",
     "src": "supabase/migrations/20261130210000_dispatch_notification_queue.sql"
+   },
+   {
+    "name": "idx_pba_budget",
+    "table": "pa_budget_adjustments",
+    "columns": "pa_budget_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "name": "idx_pba_pa_competencia",
+    "table": "pa_budget_adjustments",
+    "columns": "pa_id, ano, mes",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    }
   ],
   "cron_jobs": [
@@ -49398,7 +49577,11 @@
    "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
    "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+   "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+   "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+   "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+   "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -49685,7 +49868,8 @@
    "pa_budget_entries": "enabled",
    "pa_budget_allocations": "enabled",
    "industry_recommendations": "enabled",
-   "industry_recommendation_products": "enabled"
+   "industry_recommendation_products": "enabled",
+   "pa_budget_adjustments": "enabled"
   },
   "grants": [
    {
@@ -56603,6 +56787,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.quote_money_or_null",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "cleanup_workspace_notification_alerts",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -56615,6 +56807,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
    },
    {
     "kind": "revoke",
@@ -57473,16 +57729,6 @@
     "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
    },
    {
-    "function": "salvar_verba_pa",
-    "msg": "Informe o posto de atendimento da verba.",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
-   },
-   {
     "function": "cleanup_workspace_notification_alerts",
     "msg": "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
@@ -57491,6 +57737,21 @@
     "function": "cleanup_workspace_notification_alerts",
     "msg": "p_dias tem de ser >= 1",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Informe o posto de atendimento da verba.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    }
   ],
   "seed": [
@@ -57582,7 +57843,8 @@
    "table:webhook_retry_claims": "Reserva durável de tentativas antes do enqueue assíncrono; não representa uma entrega nem participa das métricas de sucesso/falha.",
    "table:private.quote_price_attestations": "Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo.",
    "table:_backup_custom_kits_pinned_20261118": "Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem.",
-   "table:sicoob_approval_worker_dispatches": "Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega."
+   "table:sicoob_approval_worker_dispatches": "Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega.",
+   "column:private.quote_price_attestations.attested_total": "SIC-053: total do orçamento no momento do atestado. Lastro de auditoria; a autoridade continua sendo payload_hash."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -67174,8 +67436,8 @@
   },
   {
    "module": "scripts",
-   "files": 182,
-   "lines": 43505,
+   "files": 185,
+   "lines": 44488,
    "tables": [
     "a",
     "admin_audit_log",
@@ -67202,6 +67464,7 @@
     "automation.mjs: parseArgs, chamaHelper, validateConfig, execute, appendExclude, removeExclude",
     "check-codeql-sarif.mjs: inspectSarif, summaryMarkdown",
     "check-critical-test-skip-budget.mjs: roots, BASELINE_BY_FILE, testFile, skipPattern, findSkips, files",
+    "check-edge-published-source.mjs: PROJETO_OFICIAL, lerEszip, simbolosDeExecucao, literaisEntreAspas, ehPseudoModulo, resolverNoRepo",
     "check-seller-scope.mjs: TABLES, stripComments, maskStrings, statementBounds, analyzeSource, walk",
     "check-smoke-tags.mjs: analyzeSmokeSpec",
     "deno-test.mjs: classificar",
@@ -67222,6 +67485,7 @@
     "check-migration-ledger-drift.mjs: normalizedSql, collectLocalMigrations, compareLedger, formatLedgerError, comparePendingBaseline",
     "check-runtime-refs.mjs: assertInventoryFresh, analyzeSource",
     "classify-migration-backlog.mjs: stripSqlComments, analyzeMigrationSql, classifyBacklog, renderMarkdownSummary",
+    "classify-migrations-manifest.mjs: SUPERADAS_CURADAS, APLICADAS_POR_FORA_CURADAS, semCorpoNemLiteral, objetosDeclarados, conflitosComProducao, rotular",
     "import-api-inventory.mjs: buildApiInventory",
     "supabase-sql-client.mjs: createManagementSqlClient, assertConnectionTargetsProject, createSupabaseSqlClient",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, STATUS_FALHA, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo",
@@ -67235,9 +67499,7 @@
     "pid-lock.mjs: acquireLock",
     "playwright-report.mjs: effectiveStatus, runErrors, normalizeSpecPath",
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "evidencia.py: sha_do_commit, arquivar_verificacao_anterior, gravar",
-    "postgres_ready.py: _flag, docker_is_mandatory, _docker_unavailable, _require_docker, _exit_on_sigterm, _images_from_env"
+    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -67302,6 +67564,7 @@
     "scripts/check-critical-test-skip-budget.mjs",
     "scripts/check-edge-authorization.mjs",
     "scripts/check-edge-functions-health.mjs",
+    "scripts/check-edge-published-source.mjs",
     "scripts/check-edge-request-id-propagation.mjs",
     "scripts/check-edge-structured-logging.mjs",
     "scripts/check-eslint-baseline.mjs",
@@ -67370,8 +67633,7 @@
     "scripts/db/check-live-api-inventory.mjs",
     "scripts/db/check-migration-ledger-drift.mjs",
     "scripts/db/check-runtime-refs.mjs",
-    "scripts/db/classify-migration-backlog.mjs",
-    "scripts/db/compare-types-api.mjs"
+    "scripts/db/classify-migration-backlog.mjs"
    ]
   },
   {
@@ -68840,7 +69102,7 @@
   {
    "module": "supabase/functions",
    "files": 240,
-   "lines": 40288,
+   "lines": 40313,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68979,7 +69241,7 @@
     "jwt-structure.ts: hasJwtStructure",
     "mcp-scopes.ts: KNOWN_SCOPES, McpScope, FULL_SCOPE, isFullAccess, areScopesValid, FULL_SCOPE_MAX_TTL_MS",
     "mcp-violations.ts: McpViolationReason, RecordMcpViolationInput, recordMcpViolation, mapViolationReason",
-    "notification-loop-guard.ts: JANELA_LINHA_RECENTE_SEGUNDOS, TITULO_MAX, MENSAGEM_MAX, PayloadNotificacao, LinhaCandidata, encontrarLinhaJaGravada",
+    "notification-loop-guard.ts: JANELA_LINHA_RECENTE_SEGUNDOS, CHAVE_ECO_DO_PUSH, metadataComEcoDoPush, TITULO_MAX, MENSAGEM_MAX, PayloadNotificacao",
     "pgrest-filter.ts: sanitizeIlikeValue",
     "pii-redaction.ts: redactPotentialPii",
     "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest",
@@ -69093,8 +69355,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 660,
-   "lines": 60627,
+   "files": 664,
+   "lines": 61181,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69198,8 +69460,8 @@
   },
   {
    "module": "tests",
-   "files": 788,
-   "lines": 101454,
+   "files": 790,
+   "lines": 102154,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69250,6 +69512,7 @@
     "braces",
     "cors",
     "framer-motion",
+    "https:",
     "jest-axe",
     "jszip",
     "k6",
@@ -69263,8 +69526,7 @@
     "node:module",
     "node:net",
     "node:os",
-    "node:path",
-    "node:test"
+    "node:path"
    ],
    "imports_modules": [
     "e2e",
@@ -73804,6 +74066,7 @@
     "tests/setup-ref-warning-capture.ts"
    ],
    "SUPABASE_ACCESS_TOKEN": [
+    "scripts/check-edge-published-source.mjs",
     "scripts/db/apply-sicoob-migrations.mjs",
     "scripts/db/audit-core-rls.mjs",
     "scripts/db/supabase-sql-client.mjs",
@@ -75350,7 +75613,8 @@
     "pa_budget_allocations",
     "pa_category_thresholds",
     "pa_notification_settings",
-    "pa_budget_entries"
+    "pa_budget_entries",
+    "pa_budget_adjustments"
    ],
    "sicoob_orders": [
     "sicoob_order_items",
@@ -75384,7 +75648,8 @@
     "catalog_product_marketing"
    ],
    "pa_budgets": [
-    "pa_budget_entries"
+    "pa_budget_entries",
+    "pa_budget_adjustments"
    ],
    "industry_recommendations": [
     "industry_recommendation_products"
@@ -75482,6 +75747,7 @@
    "order_logistics_tracking",
    "order_payments",
    "order_template_items",
+   "pa_budget_adjustments",
    "pa_singularidades",
    "password_reset_requests",
    "personalization_locations",
@@ -77836,6 +78102,22 @@
    {
     "file": "scripts/check-codeql-sarif.mjs",
     "msg": "SARIF ${file} tem uma execução sem a lista \\"
+   },
+   {
+    "file": "scripts/check-edge-published-source.mjs",
+    "msg": "SUPABASE_ACCESS_TOKEN nao definido: sem ele a Management API devolve 401 e nenhuma funcao e lida. "
+   },
+   {
+    "file": "scripts/check-edge-published-source.mjs",
+    "msg": "kind ${kind} desconhecido na entrada ${spec}"
+   },
+   {
+    "file": "scripts/check-edge-published-source.mjs",
+    "msg": "não é um pacote eszip: ${JSON.stringify(buf.subarray(0, 16).toString("
+   },
+   {
+    "file": "scripts/check-edge-published-source.mjs",
+    "msg": "seção de fontes truncada: ${sources.length} de ${sourcesLen} bytes"
    },
    {
     "file": "scripts/check-npm-audit.mjs",
@@ -85791,6 +86073,10 @@
    },
    {
     "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "text": "negócio. O trigger `trg_workspace_notification_push` ignora linha marcada,"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
     "text": "edge; aqui fica a regra de correspondência, que é a parte sujeita a erro."
    },
    {
@@ -86374,8 +86660,16 @@
     "text": "a transferencia de um PA para outra Singular nao pode estourar o teto de"
    },
    {
+    "file": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+    "text": "*5** são notificação de negócio. Na hora das 05:00 de"
+   },
+   {
     "file": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
     "text": "*nunca** toca em notificação de negócio."
+   },
+   {
+    "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    "text": "pedido ate o teto segue exatamente a regra anterior."
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -97175,6 +97469,56 @@
     "rule": "default now()"
    },
    {
+    "table": "pa_budget_adjustments",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "pa_budget_id",
+    "rule": "obrigatório; FK → pa_budgets.id ON DELETE CASCADE"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "pa_id",
+    "rule": "obrigatório; FK → postos_atendimento.id ON DELETE CASCADE"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "ano",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "mes",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "campo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "actor_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ( campo IN ('verba_total', 'limite_alcada', 'observacoes', 'criacao') )"
+   },
+   {
+    "table": "pa_budget_adjustments",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pa_budget_adjustments_mudou CHECK ( campo <> 'criacao' OR valor_novo IS NOT NULL OR valor_anterior IS NULL )"
+   },
+   {
     "table": "admin_audit_log_default",
     "column": "action",
     "rule": "obrigatório"
@@ -99925,6 +100269,11 @@
     "file": "supabase/functions/_shared/notification-loop-guard.ts",
     "name": "JANELA_LINHA_RECENTE_SEGUNDOS",
     "value": "120"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-loop-guard.ts",
+    "name": "CHAVE_ECO_DO_PUSH",
+    "value": "\"push_echo\""
    },
    {
     "file": "supabase/functions/_shared/notification-loop-guard.ts",
@@ -117089,6 +117438,14 @@
     "line": "AND created_at > now() - interval '20 hours'"
    },
    {
+    "file": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+    "line": "WHERE expires_at < clock_timestamp() - interval '1 day';"
+   },
+   {
+    "file": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+    "line": "clock_timestamp() + interval '5 minutes',"
+   },
+   {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
     "line": "assert.match(migration, /DELETE FROM public\\.webhook_retry_claims[\\s\\S]*claimed_at < now\\(\\) - interval '90 days'/);"
    },
@@ -129893,6 +130250,30 @@
     "name": "devolve na resposta se reaproveitou, para dar como conferir em produção"
    },
    {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "marca de eco: a garantia que não depende de tempo"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "acrescenta a marca preservando o metadata do emissor"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "não muta o metadata recebido"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "aceita metadata ausente, nulo ou de tipo errado sem quebrar"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "a edge grava a marca no insert"
+   },
+   {
+    "file": "tests/edge-functions/notification-loop-guard.test.ts",
+    "name": "o trigger em migration sai antes de enfileirar quando a marca está presente"
+   },
+   {
     "file": "tests/edge-functions/parseAiResponse.test.ts",
     "name": "parseAiResponse"
    },
@@ -142565,6 +142946,170 @@
     "name": "o baseline registra por que a dívida importa"
    },
    {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "leitura do pacote publicado"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "extrai cada módulo com o fonte certo"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "atravessa entrada npm sem desalinhar as seguintes"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "recusa buffer que não é eszip em vez de devolver lixo"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "acusa seção de fontes truncada em vez de cortar o fonte em silêncio"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "quais entradas do pacote são módulo do projeto"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "aceita os DOIS prefixos, porque dizem só como a função foi publicada"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "descarta dependência remota"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "descarta qualquer esquema, inclusive os que eu não previ"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "descarta nome solto de pedaço de empacotador"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "exige extensão de fonte, para entrada sem esquema nem nome de arquivo não passar"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "descarta entrada de controle do eszip, que não é arquivo"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "símbolos de execução"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "acha declaração colada no fim de comentário, que é como a transpilação entrega"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "ignora import de tipo, que não existe em runtime"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "ignora membro marcado como tipo dentro de import misto"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "usa o nome do alias, que é o que o corpo chama"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "literais entre aspas"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "não lê conteúdo de template literal, que a transpilação reflui"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "não confunde texto de comentário com valor"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "não transforma literal de regex com aspas em valor"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "descarta caminho de dependência, porque esm.sh -> npm: é migração conhecida"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "lista separada por vírgula é conjunto, não cadeia"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "colunas de produção contidas nas do repo somem do relatório"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "cabeçalhos de CORS de produção contidos nos do repo somem do relatório"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "item que o repo não tem continua sendo achado"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "superconjunto em OUTRO arquivo também derruba o achado"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "valor sem vírgula não entra nessa regra"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "literais numéricos"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "pega limite trocado, que não cria símbolo nem cadeia nova"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "ignora número de 1 ou 2 dígitos, que aparece em toda parte"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "ignora número dentro de texto e de comentário"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "normaliza separador e aceita decimal"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "número é comparado só no mesmo módulo, de propósito"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "número vivo em produção e ausente do repo entra como caso a classificar"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "comparação de módulo"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "literal que mudou de arquivo no refactor não é órfão"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "literal que não existe em nenhum arquivo do repo é órfão"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "repo à frente é o estado normal de quem está fora da allowlist"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "fonte equivalente não gera achado"
+   },
+   {
+    "file": "tests/scripts/check-edge-published-source.test.ts",
+    "name": "renomeação deliberada aparece como símbolo só em produção, não como caso a classificar"
+   },
+   {
     "file": "tests/scripts/check-migration-immutability.test.ts",
     "name": "check-migration-immutability"
    },
@@ -142739,6 +143284,134 @@
    {
     "file": "tests/scripts/classify-migration-backlog.test.ts",
     "name": "exige revisão manual antes de migrations que alteram dados"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "extração de objetos: parser, não texto"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "ignora o que está em comentário"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "não confunde a palavra "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "enxerga objeto qualificado por schema e as sete classes"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "preserva corpo de função com dollar-quote sem quebrar a extração"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "conflito com produção: é o que trava o replay"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "42P07 quando CREATE TABLE sem IF NOT EXISTS mira tabela existente"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "IF NOT EXISTS na mesma tabela não é conflito"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "42703 quando índice cita coluna que a tabela não tem"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "não acusa 42703 por palavra que não é coluna"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "tabela que não existe em produção não gera conflito — gera ausência"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "os quatro rótulos do plano, e só eles"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "versão no ledger é "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "fora do ledger com todo objeto presente é "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "objeto ausente sem evidência de substituição é "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "conflito vence ausência: um arquivo que não aplica não é pendência legítima"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "a lista de aplicadas-por-fora também cita evidência"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "veredito curado vence o conflito mecânico"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "curada como aplicada-por-fora não volta a ser conflitante"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "nenhuma versão está nas duas listas curadas ao mesmo tempo"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "a lista curada aponta para a evidência, não só afirma"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "arquivo sem objeto nomeado é "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "o manifesto versionado"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "cobre todo arquivo de migration, ativo e arquivado, sem nenhum sem rótulo"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "o sha256 de cada entrada confere com o arquivo em disco"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "todo "
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "as duas definições incompatíveis de saved_filters seguem incompatíveis, com rótulos diferentes"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "o cluster que o agente de 16/09 arquivou segue marcado superada e arquivado"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "declara os quatro rótulos com a definição de cada um"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "montarManifesto"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "não deixa conflito ser imputado a arquivo já arquivado"
+   },
+   {
+    "file": "tests/scripts/classify-migrations-manifest.test.ts",
+    "name": "descarta arquivo com nome inválido em vez de rotulá-lo errado"
    },
    {
     "file": "tests/scripts/db-scripts-hardening.test.ts",
@@ -156815,6 +157488,26 @@
     "using": "bucket_id = 'qa-evidences' AND public.is_supervisor_or_above(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_select",
+    "table": "pa_budget_adjustments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
+    "check": "",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_anon_deny",
+    "table": "pa_budget_adjustments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    }
   ],
   "db_triggers": [
@@ -161871,23 +162564,6 @@
     "raises": [],
     "tables": []
    },
-   "sicoob_actor_can_approve": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT p_board_only AND EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('gestor_compras', ' …",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "p_actor_id",
-     "profiles",
-     "sicoob_orders",
-     "user_roles"
-    ]
-   },
    "confirm_sicoob_order": {
     "args": "p_order_id uuid, p_expected_status text",
     "returns": "void",
@@ -164134,7 +164810,7 @@
     "args": "p_actor_id uuid, p_quote_id uuid, p_expected_row_version integer, p_quote jsonb, p_items jsonb, p_history jsonb",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN IF COALESCE(auth.role(), '') IS DISTINCT FROM 'service_role' THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Somente o serviço de preços pode emitir atestados.'; END IF; IF p_actor_id IS NULL OR jsonb_typeof(p_quote) IS DISTINCT FROM 'object' OR jsonb_typeof(COALESCE(p_items, '[]'::jsonb)) IS DISTINCT FROM 'array' OR jsonb_typeof(COALESCE(p_history, '[]'::jsonb)) IS DISTINCT FROM 'array' OR (p_quote_id IS NULL AND p_expected_row_version IS NOT NULL) OR (p_quote_id IS NOT NULL AND COALESCE(p_expected_row_version, 0) <= 0) THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'O contexto do atestado de preço é inválido.'; END IF; DELETE FROM private.quote_pr …",
@@ -164875,16 +165551,22 @@
     "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_verba_total numeric, p_limite_alcada numeric DEFAULT NULL, p_observacoes text DEFAULT NULL, p_budget_id uuid DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_budget_id uuid; BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); ELSE PERFORM public._trava_pa_da_verba(p_pa_id); UPDATE public.pa_budgets SET verba_total = p_verba_total, limite_alcada = p_limite_alcada, observacoes = p_observacoes WHERE id = p_budget_id AND pa_id = p_pa_id AND ano = p_ano AND mes = p_mes; IF NOT FOUND THEN …",
+    "body": "DECLARE v_budget_id uuid; v_antes public.pa_budgets%ROWTYPE; v_ator uuid := auth.uid(); BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, 'criacao', NULL, p_verba …",
     "raises": [
      "Informe o posto de atendimento da verba.",
+     "Verba nao encontrada para este posto e competencia.",
      "Verba nao encontrada para este posto e competencia."
     ],
     "tables": [
-     "pa_budgets"
+     "p_limite_alcada",
+     "p_observacoes",
+     "p_verba_total",
+     "pa_budget_adjustments",
+     "pa_budgets",
+     "v_antes"
     ]
    },
    "enqueue_notification_push": {
@@ -164907,10 +165589,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
+    "src": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin perform public.enqueue_notification_push( NEW.user_id, NEW.title, NEW.message, NEW.type, NEW.category, NEW.action_url, NEW.metadata ); return null; end;",
+    "body": "begin if coalesce(NEW.metadata ? 'push_echo', false) then return null; end if; perform public.enqueue_notification_push( NEW.user_id, NEW.title, NEW.message, NEW.type, NEW.category, NEW.action_url, NEW.metadata ); return null; end;",
     "raises": [],
     "tables": []
    },
@@ -165008,6 +165690,17 @@
      "vault"
     ]
    },
+   "quote_money_or_null": {
+    "args": "p_value text",
+    "returns": "numeric",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT CASE WHEN p_value ~ '^\\s*-?[0-9]+(\\.[0-9]+)?\\s*$' THEN round(trim(p_value)::numeric, 2) END",
+    "raises": [],
+    "tables": []
+   },
    "cleanup_workspace_notification_alerts": {
     "args": "p_manter_por_assunto integer DEFAULT 5, p_dias integer DEFAULT 90",
     "returns": "integer",
@@ -165024,6 +165717,24 @@
      "apagadas",
      "v_apagadas",
      "workspace_notifications"
+    ]
+   },
+   "sicoob_actor_can_approve": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cooperativas",
+     "p_actor_id",
+     "profiles",
+     "sicoob_orders",
+     "user_roles"
     ]
    },
    "get_client_seasonality_para_lembrete": {
@@ -165934,16 +166645,6 @@
     "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
    },
    {
-    "function": "salvar_verba_pa",
-    "msg": "Informe o posto de atendimento da verba.",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql"
-   },
-   {
     "function": "cleanup_workspace_notification_alerts",
     "msg": "p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
@@ -165952,6 +166653,21 @@
     "function": "cleanup_workspace_notification_alerts",
     "msg": "p_dias tem de ser >= 1",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Informe o posto de atendimento da verba.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    }
   ],
   "db_generated": [],
@@ -171839,6 +172555,22 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "pa_budget_adjustments": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
+     "anon: false"
+    ],
+    "INSERT": [
+     "anon: false"
+    ],
+    "UPDATE": [
+     "anon: false"
+    ],
+    "DELETE": [
+     "anon: false"
+    ]
+   },
    "pa_budget_allocations": {
     "rls": "enabled",
     "SELECT": [
@@ -174189,7 +174921,10 @@
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
+   "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+   "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+   "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
@@ -181552,6 +182287,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "private.quote_money_or_null",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "cleanup_workspace_notification_alerts",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -181564,6 +182307,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
    },
    {
     "kind": "revoke",
@@ -183044,6 +183851,9 @@
    "industry_recommendation_products": [
     "created_at"
    ],
+   "pa_budget_adjustments": [
+    "created_at"
+   ],
    "admin_audit_log_default": [
     "created_at"
    ],
@@ -183703,6 +184513,16 @@
     "industry_recommendation_products",
     "price_to",
     "numeric(12,2)"
+   ],
+   [
+    "pa_budget_adjustments",
+    "valor_anterior",
+    "NUMERIC(14,2)"
+   ],
+   [
+    "pa_budget_adjustments",
+    "valor_novo",
+    "NUMERIC(14,2)"
    ]
   ]
  },
@@ -185377,7 +186197,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "280/297 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "281/298 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -188466,6 +189286,74 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/check-edge-published-source.mjs": {
+   "path": "scripts/check-edge-published-source.mjs",
+   "lines": 442,
+   "exports": [
+    "const PROJETO_OFICIAL",
+    "function lerEszip",
+    "function simbolosDeExecucao",
+    "function literaisEntreAspas",
+    "function ehPseudoModulo",
+    "function resolverNoRepo",
+    "function ehModuloDoProjeto",
+    "function literaisNumericos",
+    "function lerFonteInteiro",
+    "function ehSubconjuntoDeListaDoRepo",
+    "function compararModulo",
+    "function classificarDivergencia",
+    "function auditar"
+   ],
+   "env": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "errors": [
+    "SUPABASE_ACCESS_TOKEN nao definido: sem ele a Management API devolve 401 e nenhuma funcao e lida. ",
+    "kind ${kind} desconhecido na entrada ${spec}",
+    "não é um pacote eszip: ${JSON.stringify(buf.subarray(0, 16).toString(",
+    "seção de fontes truncada: ${sources.length} de ${sourcesLen} bytes"
+   ],
+   "params": [
+    {
+     "name": "PROJETO_OFICIAL",
+     "value": "'cfmzkthhgliqelozlmwu'"
+    }
+   ],
+   "rule_comments": [
+    "* LIMITE DO MÉTODO, que importa para não ler demais no resultado: o artefato",
+    "* A âncora NÃO pode ser início de linha: a transpilação cola o fim do bloco de",
+    "* A regra afirma a FORMA do que é nosso em vez de listar esquemas a excluir:",
+    "lacuna que os literais de texto deixam: um limite trocado a mão (`5` -> `500`)",
+    "para constante nomeada em outro módulo, como o `.limit(100)` que virou",
+    "a regra consulta os literais do repo inteiro, não só os do mesmo módulo.",
+    "As falhas chegam em rajada (limite de taxa da Management API), não por função:",
+    "de CI sem que ninguém tenha decidido que deve bloquear."
+   ],
+   "doc": "!/usr/bin/env node",
+   "calc_fns": [
+    {
+     "name": "literaisEntreAspas",
+     "params": "fonte",
+     "body": "const limpo = fonte .replace(/`(?:\\\\.|[^`\\\\])*`/gs, '``') .replace(/\\/\\*[\\s\\S]*?\\*\\//g, ' ') .replace(/(^|[^:])\\/\\/[^\\n]*/g, '$1 ') // Literal de expressão regular que contenha aspas desalinha o pareamento e // vira \"valor\" falso — foi o caso de `.replace(/'/g, ...)`. Só os pontos de // chamada conhecidos são limpos, para não confundir divisão com regex. .replace(/\\.(replace|replaceAll|match|matchAll|split|test|search)\\(\\s*\\/(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\n\\\\])+\\/[gimsuyd]*/g, '.$1(/re/'); cons …"
+    },
+    {
+     "name": "literaisNumericos",
+     "params": "fonte",
+     "body": "const limpo = fonte .replace(/`(?:\\\\.|[^`\\\\])*`/gs, '``') .replace(/'(?:\\\\.|[^'\\\\\\n])*'/g, \"''\") .replace(/\"(?:\\\\.|[^\"\\\\\\n])*\"/g, '\"\"') .replace(/\\/\\*[\\s\\S]*?\\*\\//g, ' ') .replace(/(^|[^:])\\/\\/[^\\n]*/g, '$1 '); const s = new Set(); for (const m of limpo.matchAll(/\\b(\\d[\\d_]*(?:\\.\\d+)?(?:e[+-]?\\d+)?)\\b/gi)) { const bruto = m[1].replace(/_/g, ''); if (bruto.replace(/[^\\d]/g, '').length < 3) continue; s.add(Str"
+    }
+   ],
+   "temporal": [
+    "`https://api.supabase.com/v1/projects/${projeto}/functions/${slug}/body`], { timeout: 120000 });",
+    "`https://api.supabase.com/v1/projects/${projeto}/functions`], { encoding: 'utf8', timeout: 120000 });"
+   ],
+   "percents": [
+    "* final removida. Comparar bytes com o `.ts` do repo acusaria 100% de divergência.",
+    "* indentação do código interpolado dentro dele, e comparar isso dá ~90% de falso"
+   ],
+   "pagination": [
+    "100"
+   ]
+  },
   "scripts/check-edge-request-id-propagation.mjs": {
    "path": "scripts/check-edge-request-id-propagation.mjs",
    "lines": 193,
@@ -189979,7 +190867,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 1941,
+   "lines": 1957,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -190214,6 +191102,33 @@
     "Flag desconhecida: ${unknown.join("
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/db/classify-migrations-manifest.mjs": {
+   "path": "scripts/db/classify-migrations-manifest.mjs",
+   "lines": 407,
+   "exports": [
+    "const SUPERADAS_CURADAS",
+    "const APLICADAS_POR_FORA_CURADAS",
+    "function semCorpoNemLiteral",
+    "function objetosDeclarados",
+    "function conflitosComProducao",
+    "function rotular",
+    "function contarDeclarados",
+    "function objetosAusentes",
+    "function normalizarInventario",
+    "function montarManifesto"
+   ],
+   "params": [
+    {
+     "name": "PROJECT_REF",
+     "value": "'cfmzkthhgliqelozlmwu'"
+    }
+   ],
+   "rule_comments": [
+    "sejam superados, apenas não foram auditados\". Este script fecha a parte",
+    "antes de tudo, porque um arquivo que não aplica não pode ser chamado de"
+   ],
+   "doc": "!/usr/bin/env node Etapa 9 do `docs/plano-implementacao/plano-reconciliacao-50-etapas.md`: rotula cada migration do repositório com exatamente um dos quatro rótulos do plano e grava `supabase/migrations_manifest.json` com SHA-256 por arquivo. Continua, não substitui, o que o agente de 16/09/2026 com …"
   },
   "scripts/db/compare-types-api.mjs": {
    "path": "scripts/db/compare-types-api.mjs",
@@ -190785,6 +191700,17 @@
    ],
    "doc": "!/usr/bin/env python3",
    "uses_service_role": true
+  },
+  "scripts/qa/simular-alcada-superior-sicoob.py": {
+   "path": "scripts/qa/simular-alcada-superior-sicoob.py",
+   "lines": 118,
+   "exports": [
+    "def command",
+    "def sql",
+    "def scalar",
+    "def main"
+   ],
+   "doc": "!/usr/bin/env python3 -*- coding: utf-8 -*-"
   },
   "scripts/qa/simular-aprovacao-desconto-atomica.py": {
    "path": "scripts/qa/simular-aprovacao-desconto-atomica.py",
@@ -239665,9 +240591,11 @@
   },
   "supabase/functions/_shared/notification-loop-guard.ts": {
    "path": "supabase/functions/_shared/notification-loop-guard.ts",
-   "lines": 79,
+   "lines": 103,
    "exports": [
     "const JANELA_LINHA_RECENTE_SEGUNDOS",
+    "const CHAVE_ECO_DO_PUSH",
+    "function metadataComEcoDoPush",
     "const TITULO_MAX",
     "const MENSAGEM_MAX",
     "interface PayloadNotificacao",
@@ -239681,6 +240609,10 @@
      "value": "120"
     },
     {
+     "name": "CHAVE_ECO_DO_PUSH",
+     "value": "\"push_echo\""
+    },
+    {
      "name": "TITULO_MAX",
      "value": "500"
     },
@@ -239690,6 +240622,7 @@
     }
    ],
    "rule_comments": [
+    "negócio. O trigger `trg_workspace_notification_push` ignora linha marcada,",
     "edge; aqui fica a regra de correspondência, que é a parte sujeita a erro."
    ]
   },
@@ -246986,7 +247919,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 317,
+   "lines": 318,
    "tables": [
     {
      "table": "notification_preferences",
@@ -252268,11 +253201,40 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql": {
+   "path": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+   "lines": 142,
+   "temporal": [
+    "WHERE expires_at < clock_timestamp() - interval '1 day';",
+    "clock_timestamp() + interval '5 minutes',"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql": {
+   "path": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+   "lines": 114,
+   "rule_comments": [
+    "*5** são notificação de negócio. Na hora das 05:00 de"
+   ]
+  },
   "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql": {
    "path": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "lines": 135,
    "rule_comments": [
     "*nunca** toca em notificação de negócio."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql": {
+   "path": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+   "lines": 170,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql": {
+   "path": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+   "lines": 128,
+   "rule_comments": [
+    "pedido ate o teto segue exatamente a regra anterior."
    ],
    "uses_service_role": true
   },
@@ -257574,8 +258536,11 @@
   },
   "tests/edge-functions/notification-loop-guard.test.ts": {
    "path": "tests/edge-functions/notification-loop-guard.test.ts",
-   "lines": 114,
+   "lines": 162,
    "is_test": true,
+   "rule_comments": [
+    "o push de negócio não pode ter sido removido junto"
+   ],
    "tests": [
     "encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar",
     "acha a linha idêntica e devolve o id",
@@ -257593,7 +258558,13 @@
     "a edge consulta antes de gravar",
     "procura a linha existente antes do insert",
     "só grava quando não achou nada",
-    "devolve na resposta se reaproveitou, para dar como conferir em produção"
+    "devolve na resposta se reaproveitou, para dar como conferir em produção",
+    "marca de eco: a garantia que não depende de tempo",
+    "acrescenta a marca preservando o metadata do emissor",
+    "não muta o metadata recebido",
+    "aceita metadata ausente, nulo ou de tipo errado sem quebrar",
+    "a edge grava a marca no insert",
+    "o trigger em migration sai antes de enfileirar quando a marca está presente"
    ]
   },
   "tests/edge-functions/parseAiResponse.test.ts": {
@@ -265052,6 +266023,57 @@
     "invoke("
    ]
   },
+  "tests/scripts/check-edge-published-source.test.ts": {
+   "path": "tests/scripts/check-edge-published-source.test.ts",
+   "lines": 338,
+   "is_test": true,
+   "rule_comments": [
+    "limite antigo era 999\\nconst a = 1;\")]).toEqual([]);"
+   ],
+   "tests": [
+    "leitura do pacote publicado",
+    "extrai cada módulo com o fonte certo",
+    "atravessa entrada npm sem desalinhar as seguintes",
+    "recusa buffer que não é eszip em vez de devolver lixo",
+    "acusa seção de fontes truncada em vez de cortar o fonte em silêncio",
+    "quais entradas do pacote são módulo do projeto",
+    "aceita os DOIS prefixos, porque dizem só como a função foi publicada",
+    "descarta dependência remota",
+    "descarta qualquer esquema, inclusive os que eu não previ",
+    "descarta nome solto de pedaço de empacotador",
+    "exige extensão de fonte, para entrada sem esquema nem nome de arquivo não passar",
+    "descarta entrada de controle do eszip, que não é arquivo",
+    "símbolos de execução",
+    "acha declaração colada no fim de comentário, que é como a transpilação entrega",
+    "ignora import de tipo, que não existe em runtime",
+    "ignora membro marcado como tipo dentro de import misto",
+    "usa o nome do alias, que é o que o corpo chama",
+    "literais entre aspas",
+    "não lê conteúdo de template literal, que a transpilação reflui",
+    "não confunde texto de comentário com valor",
+    "não transforma literal de regex com aspas em valor",
+    "descarta caminho de dependência, porque esm.sh -> npm: é migração conhecida",
+    "lista separada por vírgula é conjunto, não cadeia",
+    "colunas de produção contidas nas do repo somem do relatório",
+    "cabeçalhos de CORS de produção contidos nos do repo somem do relatório",
+    "item que o repo não tem continua sendo achado",
+    "superconjunto em OUTRO arquivo também derruba o achado",
+    "valor sem vírgula não entra nessa regra",
+    "literais numéricos",
+    "pega limite trocado, que não cria símbolo nem cadeia nova",
+    "ignora número de 1 ou 2 dígitos, que aparece em toda parte",
+    "ignora número dentro de texto e de comentário",
+    "normaliza separador e aceita decimal",
+    "número é comparado só no mesmo módulo, de propósito",
+    "número vivo em produção e ausente do repo entra como caso a classificar",
+    "comparação de módulo",
+    "literal que mudou de arquivo no refactor não é órfão",
+    "literal que não existe em nenhum arquivo do repo é órfão",
+    "repo à frente é o estado normal de quem está fora da allowlist",
+    "fonte equivalente não gera achado",
+    "renomeação deliberada aparece como símbolo só em produção, não como caso a classificar"
+   ]
+  },
   "tests/scripts/check-migration-immutability.test.ts": {
    "path": "tests/scripts/check-migration-immutability.test.ts",
    "lines": 116,
@@ -265249,6 +266271,45 @@
     "separa objeto possivelmente aplicado fora do ledger",
     "flagra SECURITY DEFINER sem search_path mesmo com outra função protegida no mesmo arquivo",
     "exige revisão manual antes de migrations que alteram dados"
+   ]
+  },
+  "tests/scripts/classify-migrations-manifest.test.ts": {
+   "path": "tests/scripts/classify-migrations-manifest.test.ts",
+   "lines": 314,
+   "is_test": true,
+   "tests": [
+    "extração de objetos: parser, não texto",
+    "ignora o que está em comentário",
+    "não confunde a palavra ",
+    "enxerga objeto qualificado por schema e as sete classes",
+    "preserva corpo de função com dollar-quote sem quebrar a extração",
+    "conflito com produção: é o que trava o replay",
+    "42P07 quando CREATE TABLE sem IF NOT EXISTS mira tabela existente",
+    "IF NOT EXISTS na mesma tabela não é conflito",
+    "42703 quando índice cita coluna que a tabela não tem",
+    "não acusa 42703 por palavra que não é coluna",
+    "tabela que não existe em produção não gera conflito — gera ausência",
+    "os quatro rótulos do plano, e só eles",
+    "versão no ledger é ",
+    "fora do ledger com todo objeto presente é ",
+    "objeto ausente sem evidência de substituição é ",
+    "conflito vence ausência: um arquivo que não aplica não é pendência legítima",
+    "a lista de aplicadas-por-fora também cita evidência",
+    "veredito curado vence o conflito mecânico",
+    "curada como aplicada-por-fora não volta a ser conflitante",
+    "nenhuma versão está nas duas listas curadas ao mesmo tempo",
+    "a lista curada aponta para a evidência, não só afirma",
+    "arquivo sem objeto nomeado é ",
+    "o manifesto versionado",
+    "cobre todo arquivo de migration, ativo e arquivado, sem nenhum sem rótulo",
+    "o sha256 de cada entrada confere com o arquivo em disco",
+    "todo ",
+    "as duas definições incompatíveis de saved_filters seguem incompatíveis, com rótulos diferentes",
+    "o cluster que o agente de 16/09 arquivou segue marcado superada e arquivado",
+    "declara os quatro rótulos com a definição de cada um",
+    "montarManifesto",
+    "não deixa conflito ser imputado a arquivo já arquivado",
+    "descarta arquivo com nome inválido em vez de rotulá-lo errado"
    ]
   },
   "tests/scripts/db-scripts-hardening.test.ts": {
@@ -267530,10 +268591,41 @@
   }
  },
  "git": {
-  "sha": "800201d495c85a46614b5047250e9f307c5b9861",
+  "sha": "b3639a643b71b27839160dff7f8d1d68a92eff44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "b3639a6",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)",
+    "files": [
+     ".github/workflows/despublicar-funcoes-inertes.yml",
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/agentes/servicos.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/pendencias/EDG-32-verify-email-confirma-e-mail-de-qualquer-conta-p.md",
+     "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
+     "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/check-edge-published-source.mjs",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/db/classify-migrations-manifest.mjs",
+     "scripts/qa/simular-alcada-superior-sicoob.py",
+     "supabase/functions/_shared/notification-loop-guard.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+     "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+     "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+     "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+     "supabase/migrations_manifest.json",
+     "tests/edge-functions/notification-loop-guard.test.ts",
+     "tests/scripts/check-edge-published-source.test.ts",
+     "tests/scripts/classify-migrations-manifest.test.ts"
+    ]
+   },
    {
     "sha": "800201d",
     "date": "2026-12-05",
@@ -267919,22 +269011,24 @@
      "tests/e2e/tools-simulator.test.ts",
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "16ff1b2",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)",
-    "files": [
-     "e2e/routes/sicoob/papeis.spec.ts",
-     "playwright.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     13
+   ],
+   [
+    "scripts/automation.config.json",
+    3
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "supabase/functions/send-notification/index.ts",
+    2
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -267945,71 +269039,59 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
-   ],
-   [
     "docs/TESTING.md",
     2
    ],
    [
-    "e2e/routes/sicoob/papeis.spec.ts",
-    2
-   ],
-   [
-    "playwright.config.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/public-endpoint-guard.test.ts",
+    ".github/workflows/despublicar-funcoes-inertes.yml",
     1
    ],
    [
-    "supabase/functions/_shared/public-endpoint-guard.ts",
+    "docs/AUTOMACAO_LOCAL.md",
     1
    ],
    [
-    "supabase/functions/cleanup-notifications/index.ts",
+    "docs/agentes/servicos.md",
     1
    ],
    [
-    "supabase/functions/collections-watcher/index.ts",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     1
    ],
    [
-    "supabase/functions/comparison-price-watcher/index.ts",
+    "docs/pendencias/EDG-32-verify-email-confirma-e-mail-de-qualquer-conta-p.md",
     1
    ],
    [
-    "supabase/functions/connections-health-check/index.ts",
+    "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
     1
    ],
    [
-    "supabase/functions/detect-new-device/index.ts",
+    "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
     1
    ],
    [
-    "supabase/functions/external-db-bridge/index.ts",
+    "scripts/check-edge-published-source.mjs",
     1
    ],
    [
-    "supabase/functions/favorites-watcher/index.ts",
+    "scripts/db/apply-sicoob-migrations.mjs",
     1
    ],
    [
-    "supabase/functions/health-check/index.ts",
+    "scripts/db/classify-migrations-manifest.mjs",
     1
    ],
    [
-    "supabase/functions/kit-ai-builder/index.ts",
+    "scripts/qa/simular-alcada-superior-sicoob.py",
     1
    ],
    [
-    "supabase/functions/monthly-health-report/index.ts",
+    "supabase/functions/_shared/notification-loop-guard.ts",
     1
    ],
    [
-    "supabase/functions/ownership-audit/index.ts",
+    "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
     1
    ]
   ]

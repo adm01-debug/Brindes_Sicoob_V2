@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3074)",
+   "TypeScript (3076)",
    "Markdown (982)",
-   "SQL (725)",
-   "JSON (297)",
-   "JavaScript (168)",
-   "Python (75)",
+   "SQL (729)",
+   "JSON (298)",
+   "JavaScript (170)",
+   "Python (76)",
    "YAML (25)",
    "CSS (7)"
   ],
@@ -66,7 +66,9 @@
    "check:critical-test-skips": "node scripts/check-critical-test-skip-budget.mjs",
    "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
    "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
+   "check:edge-publicado": "node scripts/check-edge-published-source.mjs",
    "check:live-api-inventory": "node scripts/db/check-live-api-inventory.mjs",
+   "check:migrations-manifest": "node scripts/db/classify-migrations-manifest.mjs",
    "check:npm-audit": "node scripts/check-npm-audit.mjs",
    "check:route-error-element": "node scripts/check-route-error-element.mjs",
    "check:route-ref-usage": "node scripts/check-route-ref-usage.mjs",
@@ -990,7 +992,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Brindes_Sicoob_V2",
-   "linhas": 230
+   "linhas": 231
   },
   {
    "arquivo": "docs/BRANCH_PROTECTION.md",
@@ -1512,12 +1514,12 @@
     "arquivos": 6
    },
    {
-    "host": "qa-sicoob-123.supabase.co",
+    "host": "api.supabase.com",
     "arquivos": 5
    },
    {
-    "host": "api.supabase.com",
-    "arquivos": 4
+    "host": "qa-sicoob-123.supabase.co",
+    "arquivos": 5
    },
    {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
@@ -1897,6 +1899,10 @@
    },
    {
     "host": "sua-url-crm.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "supabase.com",
     "arquivos": 1
    },
    {

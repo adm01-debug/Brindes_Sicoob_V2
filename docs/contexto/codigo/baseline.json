@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "800201d495c85a46614b5047250e9f307c5b9861",
+  "commit": "b3639a643b71b27839160dff7f8d1d68a92eff44",
   "branch": "main",
-  "data_commit": "2026-12-05T10:13:45Z",
+  "data_commit": "2026-12-05T10:36:47Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b3639a6",
+    "data": "2026-12-05",
+    "assunto": "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)"
+   },
    {
     "sha": "800201d",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "8952cff",
     "data": "2026-12-04",
     "assunto": "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)"
-   },
-   {
-    "sha": "e613a11",
-    "data": "2026-12-04",
-    "assunto": "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)"
    }
   ],
-  "arquivos_mudados_7d": 632,
+  "arquivos_mudados_7d": 646,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -222,7 +222,7 @@
     "mudancas": 13
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -234,7 +234,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -278,19 +278,19 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/agentes/servicos.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5471,
-  "arquivos_codigo": 3314,
-  "linhas_codigo": 524214,
+  "arquivos_total": 5481,
+  "arquivos_codigo": 3319,
+  "linhas_codigo": 525922,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -325,12 +325,12 @@
   "componentes": 1169,
   "hooks": 396,
   "edge_functions": 109,
-  "tabelas": 297,
-  "migrations": 660,
+  "tabelas": 298,
+  "migrations": 664,
   "cron_jobs": 36,
-  "testes": 1033,
+  "testes": 1036,
   "workflows": 18,
-  "scripts": 126,
+  "scripts": 128,
   "docs_md": 982
  },
  "por_pasta": {
@@ -522,6 +522,10 @@
    "arquivos": 1,
    "linhas": 150
   },
+  "scripts/check-edge-published-source.mjs": {
+   "arquivos": 1,
+   "linhas": 442
+  },
   "scripts/check-edge-request-id-propagation.mjs": {
    "arquivos": 1,
    "linhas": 193
@@ -595,8 +599,8 @@
    "linhas": 82
   },
   "scripts/db": {
-   "arquivos": 9,
-   "linhas": 3629
+   "arquivos": 10,
+   "linhas": 4052
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -699,8 +703,8 @@
    "linhas": 103
   },
   "scripts/qa": {
-   "arquivos": 46,
-   "linhas": 11500
+   "arquivos": 47,
+   "linhas": 11618
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -860,7 +864,7 @@
   },
   "supabase/functions": {
    "arquivos": 240,
-   "linhas": 40288
+   "linhas": 40313
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -924,7 +928,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 27,
-   "linhas": 2318
+   "linhas": 2366
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -987,8 +991,8 @@
    "linhas": 4173
   },
   "tests/scripts": {
-   "arquivos": 38,
-   "linhas": 3736
+   "arquivos": 40,
+   "linhas": 4388
   },
   "tests/search": {
    "arquivos": 1,
@@ -1086,7 +1090,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1941
+   "linhas": 1957
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -1175,10 +1179,10 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 502,
+  "console_log": 513,
   "ts_ignore": 6,
   "eslint_disable": 4,
-  "todos": 18,
+  "todos": 19,
   "arquivos_acima_500_linhas": 76
  },
  "todos": [
@@ -1199,6 +1203,12 @@
    "linha": 225,
    "tipo": "TODO",
    "texto": "|FIXME|HACK|XXX)\\b[:\\s-]*([^\\n]{0,100})/.exec(l); return m ? { linha: i + 1, tipo: m[1], texto: m[2]"
+  },
+  {
+   "arquivo": "scripts/check-edge-published-source.mjs",
+   "linha": 14,
+   "tipo": "TODO",
+   "texto": ", que importa para não ler demais no resultado: o artefato"
   },
   {
    "arquivo": "scripts/check-seller-scope.mjs",

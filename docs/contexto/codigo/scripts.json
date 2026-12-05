@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 126,
+ "total": 128,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -183,6 +183,19 @@
     "VITE_SUPABASE_URL"
    ],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/check-edge-published-source.mjs",
+   "descricao": "* Compara o fonte REALMENTE PUBLICADO de cada edge function com o fonte do repo.",
+   "linhas": 442,
+   "env": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "npm_scripts": [
+    "check:edge-publicado"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -445,7 +458,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 1941,
+   "linhas": 1957,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -519,6 +532,17 @@
    "linhas": 278,
    "env": [],
    "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/db/classify-migrations-manifest.mjs",
+   "descricao": "Etapa 9 do `docs/plano-implementacao/plano-reconciliacao-50-etapas.md`: rotula cada migration do repositório com exatamente um dos quatro rótulos do",
+   "linhas": 407,
+   "env": [],
+   "npm_scripts": [
+    "check:migrations-manifest"
+   ],
    "workflows": [],
    "orfao": false
   },

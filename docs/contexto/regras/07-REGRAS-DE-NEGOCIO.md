@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `800201d495` · branch `main` · 2026-12-05 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3639a643b` · branch `main` · 2026-12-05 10:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | Authenticated users can read permissions | SELECT | authenticated | permissive | `true` |  |
 | `role_permissions` | Admins can manage role_permissions | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
-| … +605 linhas — lista completa em `context.json` | | | | | | |
+| … +607 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `personalization_simulations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `personalization_simulations` | `product_name` | obrigatório |
 | `personalization_simulations` | `quantity` | default 1; CHECK quantity > 0 |
-| … +1930 linhas — lista completa em `context.json` | | |
+| … +1940 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -997,10 +997,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tg_cooperativa_budget_not_below_distributed` | O teto informado fica abaixo do ja distribuido nesta competencia. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia levaria as verbas da cooperativa de destino a R$ % em %/%, acima do teto de R$ %. Ajuste o teto do destino ou reduza a verba do PA. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia de PA ultrapassa o teto da cooperativa de destino. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
-| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
-| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `cleanup_workspace_notification_alerts` | p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
 | `cleanup_workspace_notification_alerts` | p_dias tem de ser >= 1 | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
+| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
+| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
+| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -4954,7 +4955,7 @@ _nenhum item encontrado_
 | `MOCKUP_ART_BUCKET` | `'mockup-art-files'` | `src/hooks/mockup/mockupGenerationService.ts` |
 | `MAX_SIZE` | `10` | `src/hooks/orders/extensions/useOrderInvoices.ts` |
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
-| … +239 linhas — lista completa em `context.json` | | |
+| … +240 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5260,7 +5261,7 @@ _nenhum item encontrado_
 | `const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/quote-followup-reminders/index.ts` |
 | `const timeoutId = setTimeout(() => controller.abort(), 10000);` | `supabase/functions/secure-upload/index.ts` |
 | `const searchCache = new TTLCache<SearchIntent>(5 * 60 * 1000, 1000);` | `supabase/functions/semantic-search/index.ts` |
-| … +105 linhas — lista completa em `context.json` | |
+| … +107 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5426,6 +5427,10 @@ _nenhum item encontrado_
 | CodeQL não gerou arquivo SARIF. | `scripts/check-codeql-sarif.mjs` |
 | Diretório  | `scripts/check-codeql-sarif.mjs` |
 | SARIF ${file} tem uma execução sem a lista \ | `scripts/check-codeql-sarif.mjs` |
+| SUPABASE_ACCESS_TOKEN nao definido: sem ele a Management API devolve 401 e nenhuma funcao e lida.  | `scripts/check-edge-published-source.mjs` |
+| kind ${kind} desconhecido na entrada ${spec} | `scripts/check-edge-published-source.mjs` |
+| não é um pacote eszip: ${JSON.stringify(buf.subarray(0, 16).toString( | `scripts/check-edge-published-source.mjs` |
+| seção de fontes truncada: ${sources.length} de ${sourcesLen} bytes | `scripts/check-edge-published-source.mjs` |
 | A proteção de profundidade de braces não bloqueou a entrada adversarial. | `scripts/check-npm-audit.mjs` |
 | Versão corrigida de braces não instalada: ${version} | `scripts/check-npm-audit.mjs` |
 | SMOKE_COVERAGE não encontrado em 20-all-features-smoke.spec.ts | `scripts/e2e-smoke-coverage-doc.mjs` |
@@ -5694,11 +5699,7 @@ _nenhum item encontrado_
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao adicionar localização | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao associar técnica | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao atualizar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao atualizar localização | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1047 linhas — lista completa em `context.json` | |
+| … +1051 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5808,7 +5809,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7338 testes em 831 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7417 testes em 833 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5830,10 +5831,12 @@ _nenhum item encontrado_
 | `tests/utils/color-variant-carousel.test.ts` | 44 | resolveAllMatchingColors — cenários sem match · retorna [] quando activeColorFilter é null · retorna [] quando activeColorFilter é undefined · retorna [] quando groups e variations estão vazios … |
 | `tests/utils/product-sorting.test.ts` | 44 | sortProducts · name sort · sorts alphabetically A-Z · handles accented characters correctly … |
 | `tests/color-navigation.test.ts` | 43 | buildColorNavParams · builds params with name only · builds params with all fields · skips null/undefined fields … |
+| `tests/scripts/check-edge-published-source.test.ts` | 41 | leitura do pacote publicado · extrai cada módulo com o fonte certo · atravessa entrada npm sem desalinhar as seguintes · recusa buffer que não é eszip em vez de devolver lixo … |
 | `tests/utils/image-utils.test.ts` | 40 | image-utils · getCdnUrl · retorna placeholder para URL vazia · troca variante em URLs do Cloudflare … |
 | `tests/scripts/audit-scripts.test.ts` | 39 | inventário de evidências de auditoria · todo item  · reprova arquivo inexistente e trecho ausente, e não confere item a implementar · leitura da RPC check_tables_rls … |
 | `tests/hooks/useKitAutoSave.test.tsx` | 36 | useKitAutoSave · nao rebaixa para rascunho o kit que o montador considera valido · grava a identidade escolhida no primeiro autosave de um kit novo · não confirma salvamento quando o Supabase retorna erro e permite nova tentativa … |
 | `tests/lib/date-utils.test.ts` | 35 | date-utils · formatDate · formats ISO string with default pattern · formats Date object … |
+| `tests/scripts/classify-migrations-manifest.test.ts` | 32 | extração de objetos: parser, não texto · ignora o que está em comentário · não confunde a palavra  · enxerga objeto qualificado por schema e as sete classes … |
 | `tests/ai-usage.test.ts` | 31 | AI Usage - Cost Estimation · calculates Gemini 2.5 Flash cost correctly · calculates Gemini 3 Flash Preview cost correctly · calculates GPT-5 cost correctly … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
 | `tests/lib/kit-builder-volume.test.ts` | 30 | kit-builder volume-calculator · calculateVolume · returns w*h*d · calculateUsableVolume … |
@@ -5852,6 +5855,7 @@ _nenhum item encontrado_
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |
 | `supabase/functions/external-db-bridge/callerSelectIsHeavy.test.ts` | 23 | extractBaseColumn: nome simples · extractBaseColumn: alias PostgREST  · extractBaseColumn: operadores JSON  · extractBaseColumn: alias + JSON op combinados … |
 | `tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx` | 23 | PriceFreshnessBadge — visibilidade nos componentes do catálogo · ProductCard / EnhancedProductCard / ProductTableView (variant= · NÃO renderiza quando fresh (preço atualizado dentro de 50% do threshold) · NÃO renderiza quando o status é unknown (data ausente) … |
+| `tests/edge-functions/notification-loop-guard.test.ts` | 23 | encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar · acha a linha idêntica e devolve o id · devolve null quando não há candidata — a edge então grava, como antes · não confunde notificação de outro assunto … |
 | `tests/scripts/e2e-summaries.test.ts` | 23 | lib/playwright-report · status efetivo respeita test.fail() e flaky · runErrors lê a primeira linha de cada erro do run · normaliza o caminho relativo ao testDir com o prefixo e2e/ … |
 | `tests/scripts/rules-rls-estatico.test.ts` | 23 | rules/rls-estatico · tabela criada sem RLS aparece como rls=false · ENABLE em migration posterior liga; DISABLE desliga (último vence) · conta policies e ignora SQL comentado … |
 | `tests/services/sicoobOrderService.test.ts` | 23 | sicoobOrderService.reorderOrder · delega a revalidação de catálogo à Edge Function autenticada · reutiliza a chave gerenciada quando a primeira resposta é perdida · preserva a chave em memória quando o sessionStorage recusa escrita … |
@@ -5901,7 +5905,6 @@ _nenhum item encontrado_
 | `tests/components/GlobalExitGuard.test.tsx` | 17 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
 | `tests/components/PriceFreshnessBadge.invalid-dates.test.tsx` | 17 | PriceFreshnessBadge — datas ausentes/inválidas · variant inline (PDP, sempre renderiza) · mostra  · mostra  … |
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
-| `tests/edge-functions/notification-loop-guard.test.ts` | 17 | encontrarLinhaJaGravada: reconhece a linha que o trigger acabou de criar · acha a linha idêntica e devolve o id · devolve null quando não há candidata — a edge então grava, como antes · não confunde notificação de outro assunto … |
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
@@ -6110,9 +6113,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
 | `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| `tests/scripts/edge-runtime-contract.test.ts` | 8 | contrato de runtime — manifesto real · o campo runtime só aceita os dois valores do contrato · nenhuma função  · toda função da allowlist de publicação existe no manifesto … |
-| `tests/scripts/tscheck-files.test.ts` | 8 | tscheck-files · caminho absoluto também casa com a saída relativa do tsc · não confunde prefixo: pedir src/bad não acusa src/bad.ts · arquivo sem erro passa (exit 0) … |
-| … +531 linhas — lista completa em `context.json` | | |
+| … +533 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6600,4 +6601,4 @@ _nenhum item encontrado_
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +437 linhas — lista completa em `context.json` | |
+| … +440 linhas — lista completa em `context.json` | |

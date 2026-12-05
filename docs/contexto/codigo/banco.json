@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 660,
+ "migrations": 664,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -21995,6 +21995,125 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "pa_budget_adjustments": {
+   "colunas": {
+    "actor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "ano": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "campo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "mes": {
+     "tipo": "int",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "observacoes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pa_budget_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "pa_budgets"
+    },
+    "pa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "postos_atendimento"
+    },
+    "valor_anterior": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_novo": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pa_budget_adjustments_anon_deny",
+     "comando": "all",
+     "para": "anon",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "pa_budget_adjustments_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_pba_budget",
+     "colunas": "pa_budget_id, created_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "idx_pba_pa_competencia",
+     "colunas": "pa_id, ano, mes",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "actor_id->auth",
+    "pa_budget_id->pa_budgets",
+    "pa_id->postos_atendimento"
+   ],
+   "criada_em": "20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "pa_budget_allocations": {
    "colunas": {
     "cost_center_id": {
@@ -24041,6 +24160,41 @@
     "actor_id": {
      "tipo": "uuid",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "attested_discount_amount": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "attested_item_count": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "attested_subtotal": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "attested_total": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "attested_total_cost": {
+     "tipo": "numeric(14,2)",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null

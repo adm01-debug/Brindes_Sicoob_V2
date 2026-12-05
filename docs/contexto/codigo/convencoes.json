@@ -21,16 +21,16 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (764)",
+   "tests/ (766)",
    "e2e/ (154)",
-   "outro (60)"
+   "outro (61)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
    "scripts/revisao (14)",
-   "scripts/rules (10)",
-   "scripts/db (9)"
+   "scripts/db (10)",
+   "scripts/rules (10)"
   ],
   "docs": [
    "docs (66)",
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)",
    "feat(edge): teto de requisicoes em todas as funcoes publicas (PLC-38) (#671)",
    "ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)",
    "fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)",
-   "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)",
-   "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)"
+   "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

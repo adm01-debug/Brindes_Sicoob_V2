@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1033,
+ "total": 1036,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
-  "qa": 50,
-  "unit": 804
+  "qa": 51,
+  "unit": 806
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 764
+   "arquivos": 766
   },
   {
    "padrao": "e2e/",
@@ -24,7 +24,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 60
+   "arquivos": 61
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1218,6 +1218,13 @@
    "arquivo": "scripts/qa/simular-agendamento-outbox.py",
    "tipo": "qa",
    "linhas": 67,
+   "testa": [],
+   "casos": 0
+  },
+  {
+   "arquivo": "scripts/qa/simular-alcada-superior-sicoob.py",
+   "tipo": "qa",
+   "linhas": 118,
    "testa": [],
    "casos": 0
   },
@@ -4318,11 +4325,11 @@
   {
    "arquivo": "tests/edge-functions/notification-loop-guard.test.ts",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 162,
    "testa": [
     "supabase/functions/_shared/notification-loop-guard.ts"
    ],
-   "casos": 13
+   "casos": 18
   },
   {
    "arquivo": "tests/edge-functions/parseAiResponse.test.ts",
@@ -7968,6 +7975,15 @@
    "casos": 14
   },
   {
+   "arquivo": "tests/scripts/check-edge-published-source.test.ts",
+   "tipo": "unit",
+   "linhas": 338,
+   "testa": [
+    "scripts/check-edge-published-source.mjs"
+   ],
+   "casos": 34
+  },
+  {
    "arquivo": "tests/scripts/check-migration-immutability.test.ts",
    "tipo": "unit",
    "linhas": 116,
@@ -8000,6 +8016,15 @@
     "scripts/db/classify-migration-backlog.mjs"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/scripts/classify-migrations-manifest.test.ts",
+   "tipo": "unit",
+   "linhas": 314,
+   "testa": [
+    "scripts/db/classify-migrations-manifest.mjs"
+   ],
+   "casos": 30
   },
   {
    "arquivo": "tests/scripts/db-scripts-hardening.test.ts",
@@ -9078,6 +9103,7 @@
   "scripts/automation.mjs": 1,
   "scripts/check-codeql-sarif.mjs": 1,
   "scripts/check-critical-test-skip-budget.mjs": 1,
+  "scripts/check-edge-published-source.mjs": 1,
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
   "scripts/ci/check-edge-allowlist-coverage.mjs": 1,
@@ -9088,6 +9114,7 @@
   "scripts/db/check-migration-ledger-drift.mjs": 2,
   "scripts/db/check-runtime-refs.mjs": 1,
   "scripts/db/classify-migration-backlog.mjs": 2,
+  "scripts/db/classify-migrations-manifest.mjs": 1,
   "scripts/db/import-api-inventory.mjs": 2,
   "scripts/db/supabase-sql-client.mjs": 3,
   "scripts/e2e-target.mjs": 4,

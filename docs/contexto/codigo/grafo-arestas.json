@@ -51,6 +51,10 @@
    "scripts/db/check-migration-ledger-drift.mjs",
    "scripts/lib/cli.mjs"
   ],
+  "scripts/db/classify-migrations-manifest.mjs": [
+   "scripts/db/check-migration-ledger-drift.mjs",
+   "scripts/db/supabase-sql-client.mjs"
+  ],
   "scripts/e2e-cleanup.mjs": [
    "scripts/e2e-target.mjs",
    "scripts/lib/cli.mjs"

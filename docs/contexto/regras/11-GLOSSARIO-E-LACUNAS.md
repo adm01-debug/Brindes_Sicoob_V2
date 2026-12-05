@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `800201d495` · branch `main` · 2026-12-05 10:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3639a643b` · branch `main` · 2026-12-05 10:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -164,6 +164,7 @@
 | `outbound_webhooks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `ownership_audit_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `ownership_repair_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `pa_budget_adjustments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `pa_budget_allocations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `pa_budget_entries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `pa_budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
@@ -180,7 +181,7 @@
 | `portfolio_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `postos_atendimento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `price_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `private.quote_price_attestations` | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. | 9 colunas | migration |
+| `private.quote_price_attestations` | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. | 14 colunas | migration |
 | `product_categories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `product_component_location_techniques` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `product_component_locations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -306,8 +307,7 @@
 | `workspace_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `app_role` (enum) | Hierarquia ativa: dev > supervisor > vendedor (=agente no UI).  |  | banco |
 | `quote_status` (enum) | draft, pending, sent, approved, rejected, expired, pending_approval, pending_singular_approval, approved_singular, rejected_singular, revision, viewed, converted |  | banco |
-| `order_status` (enum) | pending, confirmed, in_production, ready_for_pickup, shipped, delivered, cancelled |  | banco |
-| … +187 linhas — lista completa em `context.json` | | | |
+| … +188 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -617,7 +617,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 280/297 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 281/298 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
