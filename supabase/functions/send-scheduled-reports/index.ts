@@ -11,6 +11,7 @@ import {
   decideScheduledReportEligibility,
   runScheduledReportBatch,
 } from "./report-eligibility.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -22,6 +23,10 @@ const BATCH_LIMIT = 20;
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
+
+  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "send-scheduled-reports", publicEndpointBudgets.generic);
+  if (limitado) return limitado;
     return new Response("ok", { headers: corsHeaders });
   }
   if (req.method !== "POST") {
