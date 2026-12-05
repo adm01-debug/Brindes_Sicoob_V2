@@ -50760,9 +50760,13 @@
             {
               "file": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.consume_quote_price_attestation",
@@ -50956,9 +50960,13 @@
             {
               "file": "supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.salvar_verba_pa"
@@ -53280,6 +53288,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/_shared/public-endpoint-guard.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/quote-approval/index.ts",
               "hits": 1
             },
@@ -53288,7 +53300,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55089,15 +55101,23 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-alcada-superior-sicoob.py",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260504153856_e43d2900-2f34-4243-ad29-ccdd26393a8a.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20261007214000_harden_remaining_function_search_paths.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55834,9 +55854,13 @@
             {
               "file": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trg_workspace_notification_push"
@@ -57541,9 +57565,13 @@
             {
               "file": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -58829,6 +58857,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-rls-cruzada-sicoob.py",
+              "hits": 2
+            },
+            {
               "file": "scripts/qa/simular-taxonomia-marketing.py",
               "hits": 1
             },
@@ -58923,13 +58955,9 @@
             {
               "file": "supabase/migrations/20251231024259_526ec13a-dacb-4a65-a724-61688978e5fb.sql",
               "hits": 2
-            },
-            {
-              "file": "supabase/migrations/20251231024837_c924e1c3-b77f-4076-9cdc-195effdf6ea2.sql",
-              "hits": 4
             }
           ],
-          "code_total_files": 173,
+          "code_total_files": 174,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -59180,6 +59208,10 @@
               "hits": 1
             },
             {
+              "file": "scripts/qa/simular-rls-cruzada-sicoob.py",
+              "hits": 1
+            },
+            {
               "file": "scripts/qa/simular-verba-e-sla-sicoob.py",
               "hits": 1
             },
@@ -59272,7 +59304,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 25,
+          "code_total_files": 26,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -59613,9 +59645,13 @@
             {
               "file": "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59688,9 +59724,13 @@
             {
               "file": "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok",
@@ -63971,9 +64011,13 @@
             {
               "file": "supabase/migrations/20260419132122_f0173d5d-9d5c-4974-bf22-bfb2f22f7000.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64908,6 +64952,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/qa/simular-alcada-superior-sicoob.py",
+              "hits": 3
+            },
+            {
               "file": "scripts/qa/simular-rls-cruzada-sicoob.py",
               "hits": 1
             },
@@ -64930,9 +64978,13 @@
             {
               "file": "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -66862,9 +66914,13 @@
             {
               "file": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [

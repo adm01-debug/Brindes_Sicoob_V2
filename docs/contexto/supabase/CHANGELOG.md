@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-05 14:19 UTC
+
+- **functions** alterado (13): `private.quote_price_payload_hash(p_quote jsonb, p_items jsonb, p_history jsonb)`, `public._trava_pa_da_verba(p_pa_id uuid)`, `public.check_rate_limit(_identifier text, _endpoint text, _max_requests integer, _window_seconds integer, _block_duration_seconds integer)`, `public.determine_sicoob_order_flow_status()`, `public.enqueue_notification_push(_user_id uuid, _title text, _message text, _type text, _category text, _action_url text, _metadata jsonb)`, `public.get_sicoob_order_approval_policy(p_order_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.is_admin(_user_id uuid)`, `public.is_gerente_pa(_user_id uuid)`, `public.is_gestor_compras(_user_id uuid)`, `public.retry_failed_webhook_deliveries()`, `public.sicoob_actor_can_approve(p_actor_id uuid, p_order_id uuid, p_board_only boolean)`, `public.trg_workspace_notification_push()`
+
 ## 2026-12-04 22:39 UTC
 
 - **functions** alterado (1): `public.pa_budget_close_competence(p_pa_id uuid, p_ano integer, p_mes integer, p_fechar boolean)`
