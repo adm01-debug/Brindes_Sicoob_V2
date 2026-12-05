@@ -6599,7 +6599,9 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [],
+   "importado_por_outros_modulos": [
+    "components/simulator"
+   ],
    "depende_de_modulos": [
     "components/ui",
     "lib",
@@ -6613,7 +6615,7 @@
    "modulo": "components/simulator",
    "arquivos": 23,
    "testes": 0,
-   "linhas": 3898,
+   "linhas": 3910,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6678,7 +6680,8 @@
     "alert",
     "button",
     "dialog",
-    "manager"
+    "manager",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -6690,6 +6693,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/simulation",
     "components/ui",
     "hooks",
     "hooks/simulator",

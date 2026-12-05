@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "adad2c886ffd9bc013777e9e42fd16107a1f66f0",
+  "commit": "03611c41b3f4b875c0c05eb2785047da0a216d8a",
   "branch": "main",
-  "data_commit": "2026-12-04T23:23:46Z",
+  "data_commit": "2026-12-05T00:00:50Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "03611c4",
+    "data": "2026-12-05",
+    "assunto": "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)"
+   },
    {
     "sha": "adad2c8",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "88b8cfc",
     "data": "2026-12-04",
     "assunto": "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)"
-   },
-   {
-    "sha": "a7b2b11",
-    "data": "2026-12-04",
-    "assunto": "fix(auditoria): dossiê enterprise reprova quando não está conforme (#618)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 600,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5462,
   "arquivos_codigo": 3307,
-  "linhas_codigo": 523037,
+  "linhas_codigo": 523095,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -788,7 +788,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167840
+   "linhas": 167852
   },
   "src/constants": {
    "arquivos": 3,
@@ -892,7 +892,7 @@
   },
   "tests/components": {
    "arquivos": 191,
-   "linhas": 32392
+   "linhas": 32438
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -1166,7 +1166,7 @@
   }
  ],
  "qualidade": {
-  "any": 516,
+  "any": 520,
   "console_log": 497,
   "ts_ignore": 6,
   "eslint_disable": 4,
@@ -1501,7 +1501,6 @@
    "src/components/sicoob/BudgetExceededBanner.tsx",
    "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderAuditTimeline.tsx",
-   "src/components/simulation/SimulationPriceSourceBadge.tsx",
    "src/components/simulator/MockupPreview.tsx",
    "src/components/simulator/NicheRecommendationBadge.tsx",
    "src/components/simulator/StockAlert.tsx",

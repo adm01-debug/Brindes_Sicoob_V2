@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `adad2c886ffd9bc013777e9e42fd16107a1f66f0` (2026-12-04T23:23:46Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03611c41b3f4b875c0c05eb2785047da0a216d8a` (2026-12-05T00:00:50Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5462 |
 | arquivos_codigo | 3307 |
-| linhas_codigo | 523037 |
+| linhas_codigo | 523095 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -482,7 +482,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
 - tabelas_com_drift_migration_vs_types: 39 — ex.: admin_settings, art_file_attachments, audit_log
 - rpcs_sem_definicao: 10 — ex.: fn_get_customization_price, fn_get_product_customization_options, get_active_commemorative_dates
-- componentes_orfaos: 73 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategoryCascadeSelector.tsx
+- componentes_orfaos: 72 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategoryCascadeSelector.tsx
 - componentes_com_nome_duplicado: 39 — ex.: BreadcrumbItem, BulkAction, CardSkeleton
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 11 — ex.: DEV, MODE, PROD
@@ -490,8 +490,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38326 nós · 64198 arestas · 2855 comunidades · grafo do commit `adad2c88`
-- comunidades maiores: ref_lib (576), ref_components (540), ref_integrations (438), lucide-react (289), framer-motion (212), getCorsHeaders (199), sonner (197), react-router-dom (190), date-fns (186), expert-chat/index.ts (185), ref_node_fs (183), ref_pages (167)
+- 38327 nós · 64202 arestas · 2812 comunidades · grafo do commit `03611c41`
+- comunidades maiores: ref_components (411), ref_lib (404), ref_integrations (372), lucide-react (285), react (284), @tanstack/react-query (267), ref_hooks (254), framer-motion (224), react-router-dom (207), sonner (205), date-fns (175), ref_node_fs (172)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -719,6 +719,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `03611c4` fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)
 - 2026-12-04 `adad2c8` fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)
 - 2026-12-04 `8952cff` test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)
 - 2026-12-04 `e613a11` fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)
@@ -733,7 +734,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e58030d` feat(auth): revoga sessões por unidade além do logout global (#635)
 - 2026-12-04 `e1ff5c6` feat(verba): fecha e reabre competencia pela tela de verbas (#636)
 - 2026-12-04 `4336dc1` docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)
-- 2026-12-04 `242c875` docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `adad2c886f` · branch `main` · 2026-12-04 23:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `03611c41b3` · branch `main` · 2026-12-05 00:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3001,6 +3001,10 @@ _nenhum item encontrado_
   ```
   const totalA = optionTotal(scenarioA); const totalB = optionTotal(scenarioB); return { priceDiff: totalB - totalA, priceDiffPercent: totalA ? ((totalB - totalA) / totalA) * 100 : 0, daysDiff: optionDays(scenarioB) - optionDays(scenarioA), winner: totalA <= totalB ? "A" as const : "B" as const };
   ```
+- **PriceSourceBadge({ priceSource, fallbackReason, priceCalculatedAt, className }: { readonly priceSource?: TechniqueCardProps['priceSource')** — `src/components/simulator/TechniqueCard.tsx`
+  ```
+  if (!priceSource) return null; return <SimulationPriceSourceBadge priceSource={priceSource} fallbackReason={fallbackReason} calculatedAt={priceCalculatedAt} className={className} />;
+  ```
 - **TotalPrice({ result }: { result: TechniqueComparisonResult })** — `src/components/simulator/wizard/ComparisonCard.tsx`
   ```
   return <div className="text-right shrink-0"><div className="p-4 rounded-2xl bg-muted/50 group-hover:bg-primary/5 transition-colors min-w-[140px]"><p className="text-[11px] text-muted-foreground uppercase tracking-wider mb-1">Total</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.totalPrice)}</p><p className="text-xs text-muted-foreground mt-1">{formatCurrency(result.costPerUnit)}/un</p></div></div>;
@@ -5803,7 +5807,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7322 testes em 829 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7324 testes em 829 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

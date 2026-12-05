@@ -7412,6 +7412,7 @@
    "src/types/simulation.ts"
   ],
   "src/components/simulator/TechniqueCard.tsx": [
+   "src/components/simulation/SimulationPriceSourceBadge.tsx",
    "src/components/simulator/TechniqueCardHelpers.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/hover-card.tsx",

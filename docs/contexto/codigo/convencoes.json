@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)",
    "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)",
    "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)",
    "fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)",
-   "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)",
-   "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)"
+   "docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

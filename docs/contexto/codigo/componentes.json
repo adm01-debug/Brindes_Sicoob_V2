@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1169,
- "orfaos": 73,
+ "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -14346,8 +14346,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/simulator/MockupPreview.tsx",
@@ -14415,7 +14415,7 @@
     "TechniqueCard"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 232,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
