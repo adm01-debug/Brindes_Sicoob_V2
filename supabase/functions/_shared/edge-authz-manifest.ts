@@ -116,7 +116,11 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "connections-health-check": { category: "service", rationale: "pg_cron — health connections" },
   "connections-auto-test": { category: "service", rationale: "pg_cron — auto-test connections" },
   "connections-hub-audit": { category: "dev", rationale: "Auditoria administrativa autenticada por papel dev" },
-  "ownership-audit": { category: "service", rationale: "pg_cron diário — auditoria órfãos" },
+  "ownership-audit": {
+    category: "service",
+    rationale: "pg_cron diário -- auditoria órfãos; o botão manual da UI (DOC-30) entra como dev",
+    enforcedBy: "custom",
+  },
   "sicoob-approval-notifications": {
     category: "service",
     rationale: "Worker periódico da outbox de aprovações; autentica com segredo dedicado e usa a service role somente no banco",
