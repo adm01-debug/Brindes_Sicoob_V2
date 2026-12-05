@@ -5082,7 +5082,7 @@
    "modulo": "components/pdf",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 1282,
+   "linhas": 1284,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5652,7 +5652,7 @@
    "modulo": "components/quotes",
    "arquivos": 69,
    "testes": 0,
-   "linhas": 9269,
+   "linhas": 9270,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11973,7 +11973,7 @@
     "/status",
     "/tendencias",
     "/verificacao",
-    "/verificacao"
+    "/verificacao/:id"
    ],
    "rotas_http": [],
    "componentes": 67,

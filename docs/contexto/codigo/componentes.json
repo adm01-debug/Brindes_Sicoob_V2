@@ -10488,7 +10488,7 @@
     "ProposalTemplateData"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 143,
    "dominio": "components/pdf",
    "hooks_locais": [],
    "tabelas": [],
@@ -12352,7 +12352,7 @@
     "PdfGenerationDialog"
    ],
    "export_default": null,
-   "linhas": 285,
+   "linhas": 286,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAuth",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
+  "sha": "4d928d0eeda71c7cde047878303c3ba149b5c8a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 22:01 UTC",
-  "files_total": 5480,
-  "code_files": 4035,
-  "code_lines": 595738
+  "generated_at": "2026-12-05 22:21 UTC",
+  "files_total": 5481,
+  "code_files": 4036,
+  "code_lines": 595779
  },
  "version": "1.3.2",
- "facts_hash": "b67622cc0cc0d2d4",
+ "facts_hash": "dac824032ea265b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,7 +382,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1562,
+   ".ts": 1563,
    ".tsx": 1512,
    ".sql": 731,
    ".mjs": 161,
@@ -64738,7 +64738,7 @@
     "file": "src/AuthEntry.tsx"
    },
    {
-    "path": "/verificacao",
+    "path": "/verificacao/:id",
     "component": "lazyWithRetry",
     "guard": "",
     "roles": [],
@@ -67752,7 +67752,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167874,
+   "lines": 167877,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -69535,8 +69535,8 @@
   },
   {
    "module": "tests",
-   "files": 792,
-   "lines": 102289,
+   "files": 793,
+   "lines": 102327,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -142392,6 +142392,26 @@
     "name": "não chama a Edge Function sem sessão"
    },
    {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "PLB-31 - rastreabilidade da proposta em PDF"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "a rota de verificacao aceita o id do documento"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "o rodape aponta o QR para a rota que existe"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "o rodape imprime o numero da versao, nao o status"
+   },
+   {
+    "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
+    "name": "o dialogo entrega a versao ao template"
+   },
+   {
     "file": "tests/pwa/offline-fallback.test.ts",
     "name": "pagina offline do service worker"
    },
@@ -207238,7 +207258,7 @@
   },
   "src/components/pdf/ProposalHtmlTemplate.tsx": {
    "path": "src/components/pdf/ProposalHtmlTemplate.tsx",
-   "lines": 141,
+   "lines": 143,
    "exports": [
     "interface ProposalItemPersonalization",
     "interface ProposalItem",
@@ -209432,7 +209452,7 @@
   },
   "src/components/quotes/PdfGenerationDialog.tsx": {
    "path": "src/components/quotes/PdfGenerationDialog.tsx",
-   "lines": 285,
+   "lines": 286,
    "exports": [
     "function PdfGenerationDialog"
    ],
@@ -236264,7 +236284,7 @@
      "roles": []
     },
     {
-     "path": "/verificacao",
+     "path": "/verificacao/:id",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -265209,6 +265229,19 @@
     "não chama a Edge Function sem sessão"
    ]
   },
+  "tests/pdf/plb31-rodape-verificacao.test.ts": {
+   "path": "tests/pdf/plb31-rodape-verificacao.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "doc": "PLB-31 - o rodape do PDF dizia \"Versao {status}\" e apontava o QR para `/verificar/<id>`, rota que nao existe (a pagina esta em `/verificacao`). Documento comercial saia com selo \"Documento Autentico\" sem verificacao possivel.",
+   "tests": [
+    "PLB-31 - rastreabilidade da proposta em PDF",
+    "a rota de verificacao aceita o id do documento",
+    "o rodape aponta o QR para a rota que existe",
+    "o rodape imprime o numero da versao, nao o status",
+    "o dialogo entrega a versao ao template"
+   ]
+  },
   "tests/pwa/offline-fallback.test.ts": {
    "path": "tests/pwa/offline-fallback.test.ts",
    "lines": 20,
@@ -268924,10 +268957,24 @@
   }
  },
  "git": {
-  "sha": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
+  "sha": "4d928d0eeda71c7cde047878303c3ba149b5c8a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4d928d0",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)",
+    "files": [
+     "src/components/pdf/ProposalHtmlTemplate.tsx",
+     "src/components/pdf/proposal/ProposalFooter.tsx",
+     "src/components/quotes/PdfGenerationDialog.tsx",
+     "src/routes/config/public.ts",
+     "tests/pdf/plb31-rodape-verificacao.test.ts",
+     "tests/routes/app-router-parity.test.tsx"
+    ]
+   },
    {
     "sha": "3f2fa83",
     "date": "2026-12-05",
@@ -269283,19 +269330,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "e49f836",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/TESTING.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/deno-test.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -269305,15 +269339,11 @@
    ],
    [
     "scripts/automation.config.json",
-    6
-   ],
-   [
-    "package.json",
     5
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "package.json",
+    4
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -269332,6 +269362,10 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "docs/AUTOMACAO_LOCAL.md",
     2
    ],
@@ -269344,6 +269378,30 @@
     2
    ],
    [
+    "src/components/pdf/ProposalHtmlTemplate.tsx",
+    1
+   ],
+   [
+    "src/components/pdf/proposal/ProposalFooter.tsx",
+    1
+   ],
+   [
+    "src/components/quotes/PdfGenerationDialog.tsx",
+    1
+   ],
+   [
+    "src/routes/config/public.ts",
+    1
+   ],
+   [
+    "tests/pdf/plb31-rodape-verificacao.test.ts",
+    1
+   ],
+   [
+    "tests/routes/app-router-parity.test.tsx",
+    1
+   ],
+   [
     "src/components/kit-builder/FreightEstimator.tsx",
     1
    ],
@@ -269353,30 +269411,6 @@
    ],
    [
     "tests/hooks/useFreightTable.test.ts",
-    1
-   ],
-   [
-    "tests/security/ownership-audit-manual.test.ts",
-    1
-   ],
-   [
-    "public/_headers",
-    1
-   ],
-   [
-    "scripts/verify-csp-producao.mjs",
-    1
-   ],
-   [
-    "tests/scenarios/operacoes-internas-seguras.mjs",
-    1
-   ],
-   [
-    "tests/scenarios/producao-publicada.mjs",
-    1
-   ],
-   [
-    "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
     1
    ]
   ]

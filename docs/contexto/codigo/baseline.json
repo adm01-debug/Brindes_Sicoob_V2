@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
+  "commit": "4d928d0eeda71c7cde047878303c3ba149b5c8a7",
   "branch": "main",
-  "data_commit": "2026-12-05T18:56:27-03:00",
+  "data_commit": "2026-12-05T19:17:23-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d928d0",
+    "data": "2026-12-05",
+    "assunto": "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)"
+   },
    {
     "sha": "3f2fa83",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "e381f08",
     "data": "2026-12-05",
     "assunto": "fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)"
-   },
-   {
-    "sha": "8e55b58",
-    "data": "2026-12-05",
-    "assunto": "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)"
    }
   ],
-  "arquivos_mudados_7d": 662,
+  "arquivos_mudados_7d": 664,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -148,11 +148,11 @@
     "mudancas": 111
    },
    {
-    "pasta": "src/components/products",
-    "mudancas": 98
+    "pasta": "src/components/quotes",
+    "mudancas": 99
    },
    {
-    "pasta": "src/components/quotes",
+    "pasta": "src/components/products",
     "mudancas": 98
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5476,
-  "arquivos_codigo": 3325,
-  "linhas_codigo": 526382,
+  "arquivos_total": 5477,
+  "arquivos_codigo": 3326,
+  "linhas_codigo": 526423,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1038,
+  "testes": 1039,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 966
@@ -808,7 +808,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167874
+   "linhas": 167877
   },
   "src/constants": {
    "arquivos": 3,
@@ -977,6 +977,10 @@
   "tests/pages": {
    "arquivos": 40,
    "linhas": 4251
+  },
+  "tests/pdf": {
+   "arquivos": 1,
+   "linhas": 38
   },
   "tests/product-form-improvements.test.ts": {
    "arquivos": 1,

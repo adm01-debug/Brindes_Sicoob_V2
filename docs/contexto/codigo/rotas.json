@@ -11851,7 +11851,7 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
-   "caminho": "/verificacao",
+   "caminho": "/verificacao/:id",
    "componente": null,
    "arquivo": "src/pages/VerificationPage.tsx",
    "definida_em": "src/routes/config/public.ts",

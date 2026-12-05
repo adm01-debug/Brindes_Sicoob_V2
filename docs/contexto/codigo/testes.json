@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1038,
+ "total": 1039,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 808
+  "unit": 809
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 768
+   "arquivos": 769
   },
   {
    "padrao": "e2e/",
@@ -7492,6 +7492,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/pdf/plb31-rodape-verificacao.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/routes/config/public.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/product-form-improvements.test.ts",
    "tipo": "unit",
    "linhas": 1054,
@@ -9650,7 +9659,7 @@
   "src/routes/config/admin.ts": 3,
   "src/routes/config/dev.ts": 2,
   "src/routes/config/products.ts": 2,
-  "src/routes/config/public.ts": 1,
+  "src/routes/config/public.ts": 2,
   "src/routes/config/quotes.ts": 2,
   "src/routes/config/sicoob.ts": 3,
   "src/routes/config/tools.ts": 2,

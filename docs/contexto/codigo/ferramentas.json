@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3079)",
+   "TypeScript (3080)",
    "Markdown (966)",
    "SQL (731)",
    "JSON (299)",
@@ -2400,7 +2400,7 @@
    "/sso/callback",
    "/sso/callback",
    "/verificacao",
-   "/verificacao"
+   "/verificacao/:id"
   ],
   "menu_com_papeis": [
    {
