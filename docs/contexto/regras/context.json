@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "65c412b5a26bf7f738dd3852493d4d759af842e4",
+  "sha": "6ae679cae759132770d0117f142064156e53d16c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 07:53 UTC",
-  "files_total": 5470,
-  "code_files": 4013,
-  "code_lines": 591996
+  "generated_at": "2026-12-05 08:06 UTC",
+  "files_total": 5473,
+  "code_files": 4016,
+  "code_lines": 592455
  },
  "version": "1.3.2",
- "facts_hash": "8b9601b31ddde2fc",
+ "facts_hash": "2e5471e66d61a056",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -368,9 +368,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1553,
+   ".ts": 1555,
    ".tsx": 1512,
-   ".sql": 724,
+   ".sql": 725,
    ".mjs": 156,
    ".py": 75,
    ".cjs": 7,
@@ -394,6 +394,7 @@
     "process-scheduled-reports",
     "send-scheduled-reports",
     "quote-followup-reminders",
+    "seasonal-peak-reminders",
     "connections-health-check",
     "collections-watcher",
     "favorites-watcher",
@@ -43138,6 +43139,36 @@
      "workspace_notifications"
     ]
    },
+   "get_client_seasonality_para_lembrete": {
+    "args": "_client_id uuid, _months integer DEFAULT 24",
+    "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
+    "raises": [],
+    "tables": [
+     "q",
+     "quotes"
+    ]
+   },
+   "dispatch_seasonal_peak_reminders": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -49368,6 +49399,7 @@
    "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+   "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "src/integrations/supabase/types.ts"
@@ -56583,6 +56615,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
    }
   ],
   "raises": [
@@ -61878,6 +61974,31 @@
     "idempotency": false
    },
    {
+    "name": "seasonal-peak-reminders",
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "companies",
+     "quotes",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
+   },
+   {
     "name": "secrets-manager",
     "file": "supabase/functions/secrets-manager/index.ts",
     "methods": [
@@ -67055,7 +67176,7 @@
   {
    "module": "scripts",
    "files": 182,
-   "lines": 43423,
+   "lines": 43424,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68719,8 +68840,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 236,
-   "lines": 39751,
+   "files": 238,
+   "lines": 40051,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68973,8 +69094,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 659,
-   "lines": 60469,
+   "files": 660,
+   "lines": 60627,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69592,6 +69713,7 @@
     "select": [
      "supabase/functions/crm-db-bridge/index.ts",
      "supabase/functions/expert-chat/index.ts",
+     "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/sync-quote-bitrix/index.ts"
     ]
    },
@@ -71043,6 +71165,7 @@
      "supabase/functions/quote-price-attestation/handler.ts",
      "supabase/functions/quote-sync/index.ts",
      "supabase/functions/rls-audit/index.ts",
+     "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/sicoob-reorder/index.ts",
      "supabase/functions/sync-quote-bitrix/index.ts",
      "tests/integration/discountApprovalFlow.test.ts",
@@ -71588,6 +71711,7 @@
      "supabase/functions/ownership-repair/index.ts",
      "supabase/functions/process-scheduled-reports/index.ts",
      "supabase/functions/rls-integration-tests/index.ts",
+     "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/secrets-manager/index.ts",
      "supabase/functions/send-scheduled-reports/index.ts",
      "tests/rls/personas.test.ts",
@@ -71665,6 +71789,7 @@
      "supabase/functions/connections-health-check/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
      "supabase/functions/process-queue/index.ts",
+     "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/send-digest/index.ts",
      "supabase/functions/send-notification/index.ts",
      "tests/integration/discountApprovalFlow.test.ts"
@@ -71693,6 +71818,9 @@
     ],
     "delete": [
      "src/hooks/useWorkspaceNotifications.tsx"
+    ],
+    "upsert": [
+     "supabase/functions/seasonal-peak-reminders/index.ts"
     ]
    }
   },
@@ -71886,7 +72014,9 @@
     "estado",
     "id",
     "is_customer",
+    "is_demo",
     "logo_url",
+    "name",
     "nome_fantasia",
     "ramo_atividade",
     "razao_social",
@@ -73802,6 +73932,7 @@
     "supabase/functions/rls-audit/index.ts",
     "supabase/functions/rls-integration-tests/index.ts",
     "supabase/functions/rls-matrix-export/index.ts",
+    "supabase/functions/seasonal-peak-reminders/index.ts",
     "supabase/functions/secrets-manager/index.ts",
     "supabase/functions/semantic-search/index.ts",
     "supabase/functions/send-digest/index.ts",
@@ -73887,6 +74018,7 @@
     "supabase/functions/rls-audit/index.ts",
     "supabase/functions/rls-integration-tests/index.ts",
     "supabase/functions/rls-matrix-export/index.ts",
+    "supabase/functions/seasonal-peak-reminders/index.ts",
     "supabase/functions/secrets-manager/index.ts",
     "supabase/functions/secrets-manager/list-contract.test.ts",
     "supabase/functions/semantic-search/index.ts",
@@ -74268,7 +74400,8 @@
     "src/hooks/bi/useClientSeasonality.ts"
    ],
    "get_client_seasonality_para_lembrete": [
-    "supabase/functions/bi-share-dossier/index.ts"
+    "supabase/functions/bi-share-dossier/index.ts",
+    "supabase/functions/seasonal-peak-reminders/index.ts"
    ],
    "get_client_top_products": [
     "src/hooks/bi/useClientAffinity.ts",
@@ -75462,6 +75595,14 @@
    {
     "table": "companies",
     "column": "is_customer"
+   },
+   {
+    "table": "companies",
+    "column": "is_demo"
+   },
+   {
+    "table": "companies",
+    "column": "name"
    },
    {
     "table": "companies",
@@ -86078,6 +86219,14 @@
    {
     "file": "supabase/functions/rls-integration-tests/index.ts",
     "text": "admin (invocador) deve conseguir SELECT em ambos (assumindo policy admin-bypass via has_role)"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "text": "alguém abria o BI daquele cliente — a regra vivia no hook"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "text": "avisado. Aqui a regra roda por cron, para toda a carteira de cada vendedor."
    },
    {
     "file": "supabase/functions/secrets-manager/index.ts",
@@ -99998,6 +100147,31 @@
     "value": "50"
    },
    {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "name": "WINDOW_MONTHS",
+    "value": "24"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "name": "MIN_MONTHS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "name": "PEAK_WINDOW_DAYS",
+    "value": "7"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "name": "TOP_PEAKS",
+    "value": "3"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "name": "CATEGORIA",
+    "value": "\"bi_seasonal_peak\""
+   },
+   {
     "file": "supabase/functions/secrets-manager/index.ts",
     "name": "SOURCE",
     "value": "\"secrets-manager\""
@@ -110800,6 +110974,18 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/secrets-manager/index.ts",
     "field": "status",
     "value": "denied",
@@ -119900,6 +120086,30 @@
    {
     "file": "supabase/functions/generate-ad-image/index.test.ts",
     "name": "accepts minimal valid body"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "amostra curta não vira pico"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "pico do mês corrente tem distância zero"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "escolhe o pico mais próximo no futuro entre os três maiores"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "mês com contagem zero não entra na amostra"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "chave de deduplicação muda com o mês de pico"
+   },
+   {
+    "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    "name": "título usa singular para um dia"
    },
    {
     "file": "supabase/functions/secrets-manager/list-contract.test.ts",
@@ -164799,6 +165009,36 @@
      "workspace_notifications"
     ]
    },
+   "get_client_seasonality_para_lembrete": {
+    "args": "_client_id uuid, _months integer DEFAULT 24",
+    "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
+    "raises": [],
+    "tables": [
+     "q",
+     "quotes"
+    ]
+   },
+   "dispatch_seasonal_peak_reminders": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "check_migration_status": {
     "args": "",
     "returns": "?",
@@ -166194,6 +166434,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/seasonal-peak-reminders/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/secrets-manager/index.ts",
     "limit": "100"
    },
@@ -167342,7 +167586,8 @@
       "escreve:src/lib/auth/auth-debug.ts",
       "escreve:src/lib/diagnostics.ts",
       "escreve:src/services/OrderService.ts",
-      "escreve:supabase/functions/dispatch-notification-queue/index.ts"
+      "escreve:supabase/functions/dispatch-notification-queue/index.ts",
+      "escreve:supabase/functions/seasonal-peak-reminders/index.ts"
      ],
      "request": [
       "compara:src/components/dev/DiagnosticOverlay.tsx",
@@ -167915,7 +168160,8 @@
       "filtra:src/hooks/useDiscountApproval.ts",
       "filtra:supabase/functions/connections-health-check/index.ts",
       "filtra:supabase/functions/error-monitor/index.ts",
-      "filtra:supabase/functions/ownership-repair/index.ts"
+      "filtra:supabase/functions/ownership-repair/index.ts",
+      "filtra:supabase/functions/seasonal-peak-reminders/index.ts"
      ],
      "dev": [
       "compara:src/hooks/useRBAC.tsx",
@@ -173767,6 +174013,7 @@
    "supabase/functions/rls-audit/index.ts",
    "supabase/functions/rls-integration-tests/index.ts",
    "supabase/functions/rls-matrix-export/index.ts",
+   "supabase/functions/seasonal-peak-reminders/index.ts",
    "supabase/functions/secrets-manager/index.ts",
    "supabase/functions/secrets-manager/list-contract.test.ts",
    "supabase/functions/semantic-search/index.ts",
@@ -173925,6 +174172,7 @@
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+   "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -174064,6 +174312,7 @@
    "dispatch_notification_queue",
    "dispatch_quote_webhook_event",
    "dispatch_scheduled_reports",
+   "dispatch_seasonal_peak_reminders",
    "dispatch_sicoob_approval_worker",
    "dispatch_sicoob_connections_auto_test",
    "dispatch_sicoob_connections_health_check",
@@ -174100,6 +174349,7 @@
    "get_auto_test_job_status",
    "get_bundle_suggestions",
    "get_client_seasonality",
+   "get_client_seasonality_para_lembrete",
    "get_client_top_products",
    "get_collections_weekly_count",
    "get_color_filters",
@@ -174352,6 +174602,7 @@
    "process-scheduled-reports",
    "send-scheduled-reports",
    "quote-followup-reminders",
+   "seasonal-peak-reminders",
    "connections-health-check",
    "collections-watcher",
    "favorites-watcher",
@@ -181295,6 +181546,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
    }
   ],
   "guards": [
@@ -184006,6 +184321,16 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `is_demo` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `name` usada no código não existe no schema de `companies`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `ramo_atividade` usada no código não existe no schema de `companies`",
     "where": []
    },
@@ -184453,13 +184778,6 @@
     "msg": "RPC `get_category_descendants` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/external-db-bridge/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `get_client_seasonality_para_lembrete` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/bi-share-dossier/index.ts"
     ]
    },
    {
@@ -189624,7 +189942,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 218,
+   "lines": 219,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -238876,7 +239194,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 238,
+   "lines": 239,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -246145,6 +246463,121 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/seasonal-peak-reminders/index.test.ts": {
+   "path": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+   "lines": 46,
+   "is_test": true,
+   "doc": "ADM-35: o cálculo do pico sazonal no job precisa ser o MESMO da tela (`pickTop` + `findNextPeak` em useClientSeasonality). Se divergir, o cron avisa de um pico que a tela do vendedor não mostra — e o aviso perde sentido.",
+   "tests": [
+    "amostra curta não vira pico",
+    "pico do mês corrente tem distância zero",
+    "escolhe o pico mais próximo no futuro entre os três maiores",
+    "mês com contagem zero não entra na amostra",
+    "chave de deduplicação muda com o mês de pico",
+    "título usa singular para um dia"
+   ]
+  },
+  "supabase/functions/seasonal-peak-reminders/index.ts": {
+   "path": "supabase/functions/seasonal-peak-reminders/index.ts",
+   "lines": 253,
+   "exports": [
+    "interface LinhaSazonalidade",
+    "function proximoPico",
+    "function tituloDoAviso",
+    "function categoriaDoAviso"
+   ],
+   "tables": [
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "quotes",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "companies",
+     "op": "select"
+    },
+    {
+     "table": "workspace_notifications",
+     "op": "select,upsert"
+    }
+   ],
+   "table_cols": {
+    "quotes": [
+     "client_id",
+     "created_at",
+     "seller_id",
+     "status"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "companies": [
+     "id",
+     "is_demo",
+     "name"
+    ],
+    "workspace_notifications": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "get_client_seasonality_para_lembrete"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "WINDOW_MONTHS",
+     "value": "24"
+    },
+    {
+     "name": "MIN_MONTHS",
+     "value": "3"
+    },
+    {
+     "name": "PEAK_WINDOW_DAYS",
+     "value": "7"
+    },
+    {
+     "name": "TOP_PEAKS",
+     "value": "3"
+    },
+    {
+     "name": "CATEGORIA",
+     "value": "\"bi_seasonal_peak\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "alguém abria o BI daquele cliente — a regra vivia no hook",
+    "avisado. Aqui a regra roda por cron, para toda a carteira de cada vendedor."
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/secrets-manager/index.ts": {
    "path": "supabase/functions/secrets-manager/index.ts",
    "lines": 450,
@@ -251791,6 +252224,11 @@
    "rule_comments": [
     "*nunca** toca em notificação de negócio."
    ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql": {
+   "path": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+   "lines": 158,
    "uses_service_role": true
   },
   "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql": {
@@ -267041,10 +267479,26 @@
   }
  },
  "git": {
-  "sha": "65c412b5a26bf7f738dd3852493d4d759af842e4",
+  "sha": "6ae679cae759132770d0117f142064156e53d16c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6ae679c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "supabase/config.toml",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/seasonal-peak-reminders/index.test.ts",
+     "supabase/functions/seasonal-peak-reminders/index.ts",
+     "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
    {
     "sha": "65c412b",
     "date": "2026-12-05",
@@ -267403,16 +267857,6 @@
      "supabase/functions/force-global-logout/index.ts",
      "tests/p0/auth-recovery.test.ts"
     ]
-   },
-   {
-    "sha": "e1ff5c6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(verba): fecha e reabre competencia pela tela de verbas (#636)",
-    "files": [
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/sicoob/tabs/BudgetsTab.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -267441,6 +267885,38 @@
     2
    ],
    [
+    ".github/workflows/deploy-sicoob-functions.yml",
+    1
+   ],
+   [
+    "scripts/ci/verify-supabase-functions-published.mjs",
+    1
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    1
+   ],
+   [
+    "supabase/functions/seasonal-peak-reminders/index.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/seasonal-peak-reminders/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    1
+   ],
+   [
+    "tests/scripts/verify-supabase-functions-published.test.ts",
+    1
+   ],
+   [
     "scripts/provision-webhook-dispatcher-secret.mjs",
     1
    ],
@@ -267462,38 +267938,6 @@
    ],
    [
     "README.md",
-    1
-   ],
-   [
-    "docs/DEPLOYMENT.md",
-    1
-   ],
-   [
-    "tests/scenarios/producao-publicada.mjs",
-    1
-   ],
-   [
-    ".env.production.example",
-    1
-   ],
-   [
-    "public/_headers",
-    1
-   ],
-   [
-    "vercel.json",
-    1
-   ],
-   [
-    "src/lib/auth/sensitive-browser-data.ts",
-    1
-   ],
-   [
-    "tests/lib/auth/sensitive-browser-data.test.ts",
-    1
-   ],
-   [
-    "src/components/bi/ClientSeasonalityHeatmap.tsx",
     1
    ]
   ]

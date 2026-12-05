@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1031,
+ "total": 1032,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 50,
-  "unit": 802
+  "unit": 803
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 51
+   "arquivos": 52
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1971,6 +1971,15 @@
    "tipo": "unit",
    "linhas": 234,
    "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/seasonal-peak-reminders/index.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "supabase/functions/seasonal-peak-reminders/index.ts"
+   ],
    "casos": 6
   },
   {
@@ -9683,6 +9692,7 @@
   "supabase/functions/process-scheduled-reports/report-scope.ts": 1,
   "supabase/functions/product-webhook/index.ts": 1,
   "supabase/functions/quote-price-attestation/contract.ts": 2,
+  "supabase/functions/seasonal-peak-reminders/index.ts": 1,
   "supabase/functions/send-scheduled-reports/report-delivery.ts": 1,
   "supabase/functions/send-scheduled-reports/report-eligibility.ts": 1,
   "supabase/functions/send-scheduled-reports/report-types.ts": 1,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "65c412b5a26bf7f738dd3852493d4d759af842e4",
+  "commit": "6ae679cae759132770d0117f142064156e53d16c",
   "branch": "main",
-  "data_commit": "2026-12-05T07:42:56Z",
+  "data_commit": "2026-12-05T08:04:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6ae679c",
+    "data": "2026-12-05",
+    "assunto": "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)"
+   },
    {
     "sha": "65c412b",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "e644c3a",
     "data": "2026-12-04",
     "assunto": "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)"
-   },
-   {
-    "sha": "16ff1b2",
-    "data": "2026-12-04",
-    "assunto": "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)"
    }
   ],
-  "arquivos_mudados_7d": 614,
+  "arquivos_mudados_7d": 617,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/ui",
@@ -206,20 +206,20 @@
     "mudancas": 29
    },
    {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 13
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package-lock.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5466,
-  "arquivos_codigo": 3310,
-  "linhas_codigo": 523556,
+  "arquivos_total": 5469,
+  "arquivos_codigo": 3312,
+  "linhas_codigo": 523857,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 146,
   "componentes": 1169,
   "hooks": 396,
-  "edge_functions": 108,
+  "edge_functions": 109,
   "tabelas": 297,
-  "migrations": 659,
-  "cron_jobs": 35,
-  "testes": 1031,
+  "migrations": 660,
+  "cron_jobs": 36,
+  "testes": 1032,
   "workflows": 18,
   "scripts": 126,
   "docs_md": 982
@@ -584,7 +584,7 @@
   },
   "scripts/ci": {
    "arquivos": 5,
-   "linhas": 624
+   "linhas": 625
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -859,8 +859,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 236,
-   "linhas": 39751
+   "arquivos": 238,
+   "linhas": 40051
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1435,7 +1435,6 @@
    "get_all_material_groups_safe",
    "get_all_material_types_safe",
    "get_category_descendants",
-   "get_client_seasonality_para_lembrete",
    "get_material_types_by_group_slug",
    "get_materials_complete_safe",
    "get_upcoming_commemorative_dates",

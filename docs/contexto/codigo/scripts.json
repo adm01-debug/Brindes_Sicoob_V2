@@ -397,7 +397,7 @@
   {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 218,
+   "linhas": 219,
    "env": [],
    "npm_scripts": [],
    "workflows": [

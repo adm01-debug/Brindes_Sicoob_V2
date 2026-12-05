@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 108,
+ "total": 109,
  "verify_jwt_false": [
   "cleanup-notifications",
   "collections-watcher",
@@ -25,6 +25,7 @@
   "quote-approval",
   "quote-followup-reminders",
   "quote-sync",
+  "seasonal-peak-reminders",
   "send-digest",
   "send-notification",
   "send-scheduled-reports",
@@ -2861,6 +2862,44 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
    "testes": 0
+  },
+  {
+   "nome": "seasonal-peak-reminders",
+   "entrada": "supabase/functions/seasonal-peak-reminders/index.ts",
+   "arquivos": 1,
+   "linhas": 253,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "companies",
+    "quotes",
+    "user_roles",
+    "workspace_notifications"
+   ],
+   "rpcs": [
+    "get_client_seasonality_para_lembrete"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "internal-service-auth.ts",
+    "request-id.ts",
+    "structured-logger.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "secrets-manager",

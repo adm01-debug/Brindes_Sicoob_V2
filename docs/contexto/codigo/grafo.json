@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2279,
- "arestas": 9265,
+ "nos": 2280,
+ "arestas": 9269,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/structured-logger.ts",
-   "importado_por": 32
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/admin/utils/nullish.ts",
@@ -157,11 +157,11 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/lib/crm-db.ts",
-   "importado_por": 27
+   "arquivo": "supabase/functions/_shared/request-id.ts",
+   "importado_por": 28
   },
   {
-   "arquivo": "supabase/functions/_shared/request-id.ts",
+   "arquivo": "src/lib/crm-db.ts",
    "importado_por": 27
   }
  ],

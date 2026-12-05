@@ -12838,6 +12838,12 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
+  "supabase/functions/seasonal-peak-reminders/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/structured-logger.ts"
+  ],
   "supabase/functions/secrets-manager/index.ts": [
    "supabase/functions/_shared/audit-log.ts",
    "supabase/functions/_shared/background-task.ts",

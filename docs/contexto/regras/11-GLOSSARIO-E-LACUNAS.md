@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `65c412b5a2` · branch `main` · 2026-12-05 07:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6ae679cae7` · branch `main` · 2026-12-05 08:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -410,6 +410,8 @@
 | coluna | coluna `bitrix_company_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_customer` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `is_demo` usada no código não existe no schema de `companies` |  |
+| coluna | coluna `name` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `ramo_atividade` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `title` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_primary` usada no código não existe no schema de `contact_emails` |  |
@@ -474,7 +476,6 @@
 | rpc | RPC `get_all_material_groups_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_all_material_types_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_category_descendants` chamada mas não definida nas migrations/types | `supabase/functions/external-db-bridge/index.ts` |
-| rpc | RPC `get_client_seasonality_para_lembrete` chamada mas não definida nas migrations/types | `supabase/functions/bi-share-dossier/index.ts` |
 | rpc | RPC `get_material_types_by_group_slug` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_materials_complete_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_upcoming_commemorative_dates` chamada mas não definida nas migrations/types | `supabase/functions/commemorative-dates/index.ts` |

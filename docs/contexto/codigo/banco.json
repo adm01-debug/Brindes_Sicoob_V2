@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 659,
+ "migrations": 660,
  "seeds": [],
  "avisos": [
   "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -210,6 +210,7 @@
   "dispatch_notification_queue",
   "dispatch_quote_webhook_event",
   "dispatch_scheduled_reports",
+  "dispatch_seasonal_peak_reminders",
   "dispatch_sicoob_approval_worker",
   "dispatch_sicoob_connections_auto_test",
   "dispatch_sicoob_connections_health_check",
@@ -247,6 +248,7 @@
   "get_auto_test_job_status",
   "get_bundle_suggestions",
   "get_client_seasonality",
+  "get_client_seasonality_para_lembrete",
   "get_client_top_products",
   "get_collections_weekly_count",
   "get_color_filters",
@@ -2097,6 +2099,11 @@
    "nome": "sicoob-refresh-order-sla",
    "agenda": "*/15 * * * *",
    "migration": "20261126120000_sicoob_order_sla_lifecycle.sql"
+  },
+  {
+   "nome": "sicoob-seasonal-peak-reminders",
+   "agenda": "10 11 * * *",
+   "migration": "20261204231000_lembrete_sazonal_por_cron.sql"
   },
   {
    "nome": "snapshot-hardening-daily",
@@ -7921,6 +7928,7 @@
    "usada_em_edges": [
     "crm-db-bridge",
     "expert-chat",
+    "seasonal-peak-reminders",
     "sync-quote-bitrix"
    ],
    "triggers": [
@@ -30324,6 +30332,7 @@
     "quote-price-attestation",
     "quote-sync",
     "rls-audit",
+    "seasonal-peak-reminders",
     "sicoob-reorder",
     "sync-quote-bitrix"
    ],
@@ -40217,6 +40226,7 @@
     "ownership-repair",
     "process-scheduled-reports",
     "rls-integration-tests",
+    "seasonal-peak-reminders",
     "secrets-manager",
     "send-scheduled-reports",
     "sicoob-seed",
@@ -41380,6 +41390,7 @@
     "favorites-watcher",
     "process-batch-export",
     "process-queue",
+    "seasonal-peak-reminders",
     "send-digest",
     "send-notification"
    ],
@@ -41701,8 +41712,8 @@
   },
   {
    "nome": "get_client_seasonality_para_lembrete",
-   "definida": false,
-   "usada_em": 1
+   "definida": true,
+   "usada_em": 2
   },
   {
    "nome": "get_client_top_products",
