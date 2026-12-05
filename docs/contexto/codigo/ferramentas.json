@@ -7,7 +7,7 @@
    "Markdown (982)",
    "SQL (723)",
    "JSON (297)",
-   "JavaScript (165)",
+   "JavaScript (167)",
    "Python (75)",
    "YAML (25)",
    "CSS (7)"
@@ -135,6 +135,8 @@
    "test:e2e:smoke:report": "npm run test:e2e:smoke; node scripts/e2e-smoke-summary.mjs; node scripts/e2e-feature-summary.mjs",
    "test:e2e:smoke:ui": "npx playwright test --project=chromium-smoke --workers=1 --ui",
    "test:e2e:ui": "npx playwright test --grep-invert '@smoke|@header-sticky' --ui",
+   "test:edge": "node scripts/deno-test.mjs",
+   "test:edge:integration": "node scripts/deno-test.mjs --integracao",
    "test:fuzzing": "vitest run tests/unit/fuzzing.test.ts",
    "test:load": "node scripts/load-test.mjs",
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
@@ -364,6 +366,7 @@
     "check:seller-scope",
     "lint:baseline",
     "test:coverage:ci",
+    "test:edge",
     "test:scenarios",
     "typecheck:baseline"
    ],
@@ -900,7 +903,7 @@
   {
    "arquivo": "README.md",
    "titulo": "🎁 Brindes Sicoob V2 — Portal corporativo de brindes",
-   "linhas": 367
+   "linhas": 379
   },
   {
    "arquivo": "RELATORIO_AUDITORIA_EXAUSTIVA.md",
@@ -1025,7 +1028,7 @@
   {
    "arquivo": "docs/DEPLOYMENT.md",
    "titulo": "Publicação e migrations",
-   "linhas": 66
+   "linhas": 77
   },
   {
    "arquivo": "docs/DR.md",
@@ -1210,7 +1213,7 @@
   {
    "arquivo": "docs/TESTING.md",
    "titulo": "Guia de testes",
-   "linhas": 65
+   "linhas": 77
   },
   {
    "arquivo": "docs/auditoria-validacao-2026-09-22.md",
@@ -1531,6 +1534,10 @@
     "arquivos": 3
    },
    {
+    "host": "brindes-sicoob-v2.vercel.app",
+    "arquivos": 3
+   },
+   {
     "host": "hooks.slack.com",
     "arquivos": 3
    },
@@ -1552,10 +1559,6 @@
    },
    {
     "host": "api.ipify.org",
-    "arquivos": 2
-   },
-   {
-    "host": "brindes-sicoob-v2.vercel.app",
     "arquivos": 2
    },
    {

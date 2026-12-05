@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7d181490423f5760d8f2ac7c94d3b8909ac7c034` (2026-12-05T00:16:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e49f83655c4944454d77601c4cd75695a6778e44` (2026-12-05T06:50:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3070), Markdown (982), SQL (723), JSON (297), JavaScript (165), Python (75), YAML (25), CSS (7)
+- linguagens: TypeScript (3070), Markdown (982), SQL (723), JSON (297), JavaScript (167), Python (75), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5462 |
-| arquivos_codigo | 3307 |
-| linhas_codigo | 523315 |
+| arquivos_total | 5464 |
+| arquivos_codigo | 3309 |
+| linhas_codigo | 523453 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 297 |
 | migrations | 658 |
 | cron_jobs | 35 |
-| testes | 1030 |
+| testes | 1031 |
 | workflows | 18 |
-| scripts | 124 |
+| scripts | 125 |
 | docs_md | 982 |
 
 ## Onde ficam as coisas
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (994), src/pages (162), src/contexts (10)
 - hooks: src/hooks (290), src/components (64), src/pages (22)
 - servicos_logica: src/lib (172), src/utils (34), src/services (25)
-- testes: tests/ (763), e2e/ (154), outro (60)
+- testes: tests/ (764), e2e/ (154), outro (60)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/rules (10), scripts/db (9)
@@ -462,7 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, api.supabase.com, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev, api.elevenlabs.io
+- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, api.supabase.com, brindes-sicoob-v2.vercel.app, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev
 - webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-health-check, crm-db-bridge, detect-new-device, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BITRIX24_WEBHOOK_URL, BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
 
@@ -490,27 +490,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38328 nós · 64205 arestas · 2838 comunidades · grafo do commit `7d181490`
-- comunidades maiores: ref_hooks (671), ref_integrations (540), ref_components (279), lucide-react (264), react (229), react-router-dom (212), getCorsHeaders (204), framer-motion (195), date-fns (193), ref_lib (188), ref_node_fs (164), external-db-bridge/index.ts (147)
+- 38342 nós · 64224 arestas · 2829 comunidades · grafo do commit `e49f8365`
+- comunidades maiores: ref_components (705), ref_integrations (599), lucide-react (297), ref_hooks (255), getCorsHeaders (228), framer-motion (220), react (217), ref_node_fs (209), sonner (204), react-router-dom (201), ref_types (171), ref_stores (159)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (32)
-- scripts/db/apply-sicoob-migrations.mjs (30)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (39)
+- scripts/db/apply-sicoob-migrations.mjs (29)
+- package.json (13)
 - .github/workflows/deploy-sicoob-functions.yml (12)
-- package.json (12)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
 - tests/scripts/verify-supabase-functions-published.test.ts (12)
 - package-lock.json (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
-- src/hooks/useQuoteBuilderState.ts (10)
 - AGENTS.md (9)
 - scripts/automation.config.json (9)
-- src/integrations/supabase/types.ts (9)
+- src/hooks/useQuoteBuilderState.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -542,6 +542,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `build:dev`: `npm run typecheck:baseline && vite build --mode development`
 - `preview`: `vite preview`
 - `test`: `vitest run`
+- `test:edge`: `node scripts/deno-test.mjs`
+- `test:edge:integration`: `node scripts/deno-test.mjs --integracao`
 - `test:coverage:ci`: `vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80`
 - `test:run`: `vitest run`
 - `test:coverage`: `vitest run --coverage`
@@ -644,7 +646,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `CLAUDE.md` (2 linhas)
 - `CONTRIBUTING.md` — Guia de Contribuição (115 linhas)
 - `PENDENCIAS.md` — Pendências de CI — adm01-debug/Brindes_Sicoob_V2 (781 linhas)
-- `README.md` — 🎁 Brindes Sicoob V2 — Portal corporativo de brindes (367 linhas)
+- `README.md` — 🎁 Brindes Sicoob V2 — Portal corporativo de brindes (379 linhas)
 - `RELATORIO_AUDITORIA_EXAUSTIVA.md` — Relatório de Auditoria Exaustiva — Brindes Sicoob V2 (382 linhas)
 - `RELATORIO_CI.md` — Relatório CI — adm01-debug/Brindes_Sicoob_V2 (962 linhas)
 - `SECURITY.md` — Política de Segurança (50 linhas)
@@ -669,7 +671,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/CONNECTORS_INVENTORY.md` — Inventário de Conectores e Integrações — Connections Hub (40 linhas)
 - `docs/DARK_MODE.md` — 🌙 Guia de Dark Mode - Gifts Store (80 linhas)
 - `docs/DATA_DICTIONARY.md` — Data Dictionary — Promo Gifts (Local Supabase) (99 linhas)
-- `docs/DEPLOYMENT.md` — Publicação e migrations (66 linhas)
+- `docs/DEPLOYMENT.md` — Publicação e migrations (77 linhas)
 - `docs/DR.md` — 🆘 Plano de Recuperação de Desastres (DR) (37 linhas)
 - `docs/E2E_SMOKE_COVERAGE.md` — Auditoria de cobertura — Smoke E2E (71 linhas)
 - `docs/EDGE_FUNCTIONS.md` — Edge Functions — Referência histórica (96 linhas)
@@ -706,7 +708,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/SKINS_INVENTORY.md` — Inventário Visual de Skins — Skins Factory (45 linhas)
 - `docs/SLA_REVIEW.md` — 📑 Revisão de SLAs e Acordos de Serviço (22 linhas)
 - `docs/SLO.md` — 📉 Metas de Nível de Serviço (SLO) (29 linhas)
-- `docs/TESTING.md` — Guia de testes (65 linhas)
+- `docs/TESTING.md` — Guia de testes (77 linhas)
 - `docs/auditoria-validacao-2026-09-22.md` — Auditoria de validação — 22/09/2026 (227 linhas)
 - `docs/branch-protection-pendente.md` — Proteção de branch em `main` — pendente de aprovação (68 linhas)
 - `docs/correcoes-validacao-2026-09-13.md` — Validação do plano de 50 etapas — correções encontradas (2026-09-13) (56 linhas)
@@ -719,6 +721,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `e49f836` ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)
+- 2026-12-05 `ff21152` docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)
+- 2026-12-05 `1e38426` docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)
+- 2026-12-05 `8fd7127` docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)
+- 2026-12-05 `7d958c3` docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)
+- 2026-12-05 `a364103` docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)
+- 2026-12-05 `73c6017` fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)
+- 2026-12-05 `a0bce5d` docs(indice): DB-43 fechado com evidencia de producao (#679)
 - 2026-12-05 `7d18149` fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)
 - 2026-12-05 `384fe03` fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)
 - 2026-12-05 `aff7437` docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)
@@ -726,14 +736,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `63c81c3` docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)
 - 2026-12-05 `03611c4` fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)
 - 2026-12-04 `adad2c8` fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)
-- 2026-12-04 `8952cff` test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)
-- 2026-12-04 `e613a11` fix(kit-builder): marca o kit como compartilhado ao gerar link (FE-110) (#658)
-- 2026-12-04 `623fad2` docs(indice): fecha as 9 lacunas P1 de rotas do Frontend nucleo (#657)
-- 2026-12-04 `94be595` test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)
-- 2026-12-04 `4a849c1` fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)
-- 2026-12-04 `e644c3a` test(qa-02): tira da suite os testes que testavam a si mesmos (#648)
-- 2026-12-04 `16ff1b2` fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)
-- 2026-12-04 `316603f` docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

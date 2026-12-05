@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7d18149042` · branch `main` · 2026-12-05 03:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e49f83655c` · branch `main` · 2026-12-05 06:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4954,7 +4954,7 @@ _nenhum item encontrado_
 | `MOCKUP_ART_BUCKET` | `'mockup-art-files'` | `src/hooks/mockup/mockupGenerationService.ts` |
 | `MAX_SIZE` | `10` | `src/hooks/orders/extensions/useOrderInvoices.ts` |
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
-| … +233 linhas — lista completa em `context.json` | | |
+| … +234 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6599,4 +6599,4 @@ _nenhum item encontrado_
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +433 linhas — lista completa em `context.json` | |
+| … +435 linhas — lista completa em `context.json` | |

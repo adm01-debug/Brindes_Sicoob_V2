@@ -2,11 +2,51 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
+  "commit": "e49f83655c4944454d77601c4cd75695a6778e44",
   "branch": "main",
-  "data_commit": "2026-12-05T00:16:54-03:00",
+  "data_commit": "2026-12-05T06:50:33Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e49f836",
+    "data": "2026-12-05",
+    "assunto": "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)"
+   },
+   {
+    "sha": "ff21152",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)"
+   },
+   {
+    "sha": "1e38426",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)"
+   },
+   {
+    "sha": "8fd7127",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)"
+   },
+   {
+    "sha": "7d958c3",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)"
+   },
+   {
+    "sha": "a364103",
+    "data": "2026-12-05",
+    "assunto": "docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)"
+   },
+   {
+    "sha": "73c6017",
+    "data": "2026-12-05",
+    "assunto": "fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)"
+   },
+   {
+    "sha": "a0bce5d",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): DB-43 fechado com evidencia de producao (#679)"
+   },
    {
     "sha": "7d18149",
     "data": "2026-12-05",
@@ -91,53 +131,13 @@
     "sha": "8ea045b",
     "data": "2026-12-04",
     "assunto": "docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)"
-   },
-   {
-    "sha": "e58030d",
-    "data": "2026-12-04",
-    "assunto": "feat(auth): revoga sessões por unidade além do logout global (#635)"
-   },
-   {
-    "sha": "e1ff5c6",
-    "data": "2026-12-04",
-    "assunto": "feat(verba): fecha e reabre competencia pela tela de verbas (#636)"
-   },
-   {
-    "sha": "4336dc1",
-    "data": "2026-12-04",
-    "assunto": "docs(índice): fecha PLA-T007, PLA-T056 e PLA-T095 apos medição (#634)"
-   },
-   {
-    "sha": "242c875",
-    "data": "2026-12-04",
-    "assunto": "docs(indice): fecha os itens medidos e marca PLA-T024 como parcial (#632)"
-   },
-   {
-    "sha": "1ab34ec",
-    "data": "2026-12-04",
-    "assunto": "fix(comparador): prazo de entrega vem do catalogo, nao do status de estoque (PLB-04) (#633)"
-   },
-   {
-    "sha": "f4a8914",
-    "data": "2026-12-04",
-    "assunto": "test(rls): matriz de pedido de PA e sessao revogada (PLA-T024) (#631)"
-   },
-   {
-    "sha": "766944a",
-    "data": "2026-12-04",
-    "assunto": "fix: entrega #605 e #600 ja em cima da main (#627)"
-   },
-   {
-    "sha": "06b8ce6",
-    "data": "2026-12-04",
-    "assunto": "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)"
    }
   ],
-  "arquivos_mudados_7d": 607,
+  "arquivos_mudados_7d": 612,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 343
+    "mudancas": 332
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 122
-   },
-   {
-    "pasta": "src/components/products",
-    "mudancas": 101
+    "mudancas": 121
    },
    {
     "pasta": "src/components/quotes",
     "mudancas": 101
+   },
+   {
+    "pasta": "src/components/products",
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 74
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -180,16 +180,16 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 46
+    "pasta": "src/pages/sicoob",
+    "mudancas": 45
    },
    {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 46
+    "pasta": "src/components/mockup",
+    "mudancas": 44
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/hooks/bi",
@@ -199,18 +199,18 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 32
+    "mudancas": 39
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 30
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 12
+    "mudancas": 29
    },
    {
     "arquivo": "package.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 12
    },
    {
@@ -234,10 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
@@ -246,7 +242,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 9
    },
    {
@@ -266,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
@@ -274,20 +274,12 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/KitBuilderPage.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/QuoteBuilderPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/sicoob/orders/OrderDetailPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/servicos.md",
@@ -295,6 +287,14 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5462,
-  "arquivos_codigo": 3307,
-  "linhas_codigo": 523315,
+  "arquivos_total": 5464,
+  "arquivos_codigo": 3309,
+  "linhas_codigo": 523453,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 297,
   "migrations": 658,
   "cron_jobs": 35,
-  "testes": 1030,
+  "testes": 1031,
   "workflows": 18,
-  "scripts": 124,
+  "scripts": 125,
   "docs_md": 982
  },
  "por_pasta": {
@@ -601,6 +601,10 @@
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
    "linhas": 72
+  },
+  "scripts/deno-test.mjs": {
+   "arquivos": 1,
+   "linhas": 84
   },
   "scripts/e2e-cleanup.mjs": {
    "arquivos": 1,
@@ -975,8 +979,8 @@
    "linhas": 267
   },
   "tests/scenarios": {
-   "arquivos": 42,
-   "linhas": 4080
+   "arquivos": 43,
+   "linhas": 4134
   },
   "tests/scripts": {
    "arquivos": 38,
@@ -1167,7 +1171,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 497,
+  "console_log": 499,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

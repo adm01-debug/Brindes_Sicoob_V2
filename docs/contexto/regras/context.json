@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
+  "sha": "e49f83655c4944454d77601c4cd75695a6778e44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 03:17 UTC",
-  "files_total": 5466,
-  "code_files": 4009,
-  "code_lines": 591694
+  "generated_at": "2026-12-05 06:51 UTC",
+  "files_total": 5468,
+  "code_files": 4011,
+  "code_lines": 591832
  },
  "version": "1.3.2",
- "facts_hash": "5c32a477bae44f22",
+ "facts_hash": "6b504288c104c850",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -112,6 +112,8 @@
    "build:dev": "npm run typecheck:baseline && vite build --mode development",
    "preview": "vite preview",
    "test": "vitest run",
+   "test:edge": "node scripts/deno-test.mjs",
+   "test:edge:integration": "node scripts/deno-test.mjs --integracao",
    "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80",
    "test:run": "vitest run",
    "test:coverage": "vitest run --coverage",
@@ -369,7 +371,7 @@
    ".ts": 1553,
    ".tsx": 1512,
    ".sql": 723,
-   ".mjs": 153,
+   ".mjs": 155,
    ".py": 75,
    ".cjs": 7,
    ".js": 6
@@ -67051,8 +67053,8 @@
   },
   {
    "module": "scripts",
-   "files": 180,
-   "lines": 43236,
+   "files": 181,
+   "lines": 43320,
    "tables": [
     "a",
     "admin_audit_log",
@@ -67081,6 +67083,7 @@
     "check-critical-test-skip-budget.mjs: roots, BASELINE_BY_FILE, testFile, skipPattern, findSkips, files",
     "check-seller-scope.mjs: TABLES, stripComments, maskStrings, statementBounds, analyzeSource, walk",
     "check-smoke-tags.mjs: analyzeSmokeSpec",
+    "deno-test.mjs: classificar",
     "e2e-target.mjs: validateE2ETarget",
     "enterprise-dossier-builder.mjs: validateLink, dossierIsCompliant, getCoverageMetrics",
     "generate-audit-dossier.mjs: OUT_NAME, buildDossier",
@@ -67113,8 +67116,7 @@
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "evidencia.py: sha_do_commit, arquivar_verificacao_anterior, gravar",
-    "postgres_ready.py: _flag, docker_is_mandatory, _docker_unavailable, _require_docker, _exit_on_sigterm, _images_from_env",
-    "simular-acl-efetiva.py: command, sql, count"
+    "postgres_ready.py: _flag, docker_is_mandatory, _docker_unavailable, _require_docker, _exit_on_sigterm, _images_from_env"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -67197,6 +67199,7 @@
     "scripts/compare-edge-functions.mjs",
     "scripts/consolidate-console-snapshot.mjs",
     "scripts/db-performance-audit.mjs",
+    "scripts/deno-test.mjs",
     "scripts/e2e-cleanup.mjs",
     "scripts/e2e-feature-summary.mjs",
     "scripts/e2e-smoke-coverage-doc.mjs",
@@ -67247,8 +67250,7 @@
     "scripts/db/check-runtime-refs.mjs",
     "scripts/db/classify-migration-backlog.mjs",
     "scripts/db/compare-types-api.mjs",
-    "scripts/db/import-api-inventory.mjs",
-    "scripts/db/supabase-sql-client.mjs"
+    "scripts/db/import-api-inventory.mjs"
    ]
   },
   {
@@ -69075,8 +69077,8 @@
   },
   {
    "module": "tests",
-   "files": 787,
-   "lines": 101361,
+   "files": 788,
+   "lines": 101415,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -86299,6 +86301,14 @@
     "text": "Esquema mínimo: só o que a migration 20261013115605 referencia. As colunas são as"
    },
    {
+    "file": "tests/scenarios/producao-publicada.mjs",
+    "text": "verde apenas por arquivo descrevendo um estado que o publicador nunca aplicou."
+   },
+   {
+    "file": "tests/scenarios/producao-publicada.mjs",
+    "text": "'), 'vercel.json deve ter regra para /:path*');"
+   },
+   {
     "file": "tests/scenarios/relatorios-agendados-cron.mjs",
     "text": "formulário sob o limite do gate de lint; as regras continuam as mesmas."
    },
@@ -100113,6 +100123,11 @@
     "file": "tests/scenarios/pa-budget-autoridade.scenario.mjs",
     "name": "GESTOR_COOP_B",
     "value": "\"77777777-7777-4777-8777-777777777777\""
+   },
+   {
+    "file": "tests/scenarios/producao-publicada.mjs",
+    "name": "PRODUCAO",
+    "value": "'https://brindes-sicoob-v2.vercel.app'"
    },
    {
     "file": "tests/scenarios/sicoob-order-read-delegation.scenario.mjs",
@@ -173632,6 +173647,7 @@
    "scripts/db/apply-sicoob-migrations.mjs",
    "scripts/db/check-live-api-inventory.mjs",
    "scripts/db/check-runtime-refs.mjs",
+   "scripts/deno-test.mjs",
    "scripts/e2e-cleanup.mjs",
    "scripts/e2e-target.mjs",
    "scripts/enterprise-dossier-builder.mjs",
@@ -188379,6 +188395,21 @@
     "FROM ${table} LIMIT 100`"
    ],
    "doc": "!/usr/bin/env node",
+   "uses_service_role": true
+  },
+  "scripts/deno-test.mjs": {
+   "path": "scripts/deno-test.mjs",
+   "lines": 84,
+   "exports": [
+    "function classificar"
+   ],
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "\"supabase/functions\""
+    }
+   ],
+   "doc": "scripts/deno-test.mjs QA-09: roda a suite Deno inteira das Edge Functions com glob, em vez da lista à mão que existia no ci.yml (6 arquivos de 51). Três categorias, por convenção de nome: * integração -> `*.e2e.test.ts`, `*.integration.test.ts` * ambiente -> arquivos que leem variável de ambiente ob …",
    "uses_service_role": true
   },
   "scripts/e2e-cleanup.mjs": {
@@ -264092,6 +264123,20 @@
    "doc": "Executado pelo node:test. Precisa de um PostgreSQL descartável em SICOOB_TEST_DATABASE_URL; sem a variável os casos são pulados, para não exigir servidor de banco no runner padrão. Fecha a lacuna registrada em docs/pendencias/SIC-021: a migration 20261013115605_harden_sicoob_budget_authority.sql est …",
    "uses_service_role": true
   },
+  "tests/scenarios/producao-publicada.mjs": {
+   "path": "tests/scenarios/producao-publicada.mjs",
+   "lines": 54,
+   "params": [
+    {
+     "name": "PRODUCAO",
+     "value": "'https://brindes-sicoob-v2.vercel.app'"
+    }
+   ],
+   "rule_comments": [
+    "verde apenas por arquivo descrevendo um estado que o publicador nunca aplicou.",
+    "'), 'vercel.json deve ter regra para /:path*');"
+   ]
+  },
   "tests/scenarios/push-subscriptions-initplan.scenario.mjs": {
    "path": "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
    "lines": 113,
@@ -266980,10 +267025,92 @@
   }
  },
  "git": {
-  "sha": "7d181490423f5760d8f2ac7c94d3b8909ac7c034",
+  "sha": "e49f83655c4944454d77601c4cd75695a6778e44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e49f836",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/TESTING.md",
+     "package.json",
+     "scripts/automation.config.json",
+     "scripts/deno-test.mjs"
+    ]
+   },
+   {
+    "sha": "ff21152",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "1e38426",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "8fd7127",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "7d958c3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "a364103",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)",
+    "files": [
+     "README.md",
+     "docs/DEPLOYMENT.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "tests/scenarios/producao-publicada.mjs"
+    ]
+   },
+   {
+    "sha": "73c6017",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)",
+    "files": [
+     ".env.production.example",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "public/_headers",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "a0bce5d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): DB-43 fechado com evidencia de producao (#679)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "7d18149",
     "date": "2026-12-05",
@@ -267275,93 +267402,16 @@
      "tests/hooks/useComparisonScore.test.ts",
      "tests/unit/database-integrity-card.test.ts"
     ]
-   },
-   {
-    "sha": "f4a8914",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "test(rls): matriz de pedido de PA e sessao revogada (PLA-T024) (#631)",
-    "files": [
-     "scripts/test-rls-compliance.mjs"
-    ]
-   },
-   {
-    "sha": "766944a",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix: entrega #605 e #600 ja em cima da main (#627)",
-    "files": [
-     "scripts/automation.mjs",
-     "scripts/automation.unit.mjs",
-     "supabase/functions/_shared/credential-placeholder.ts",
-     "supabase/functions/_shared/credentials.ts",
-     "tests/edge-functions/credencial-placeholder.test.ts"
-    ]
-   },
-   {
-    "sha": "06b8ce6",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha FE-130 (assistente do mockup usa expert-chat real) (#625)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "6ba754c",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha QA-03, PLA-T009, PLA-T035 e PLA-T044 no indice (#626)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "8cec7f5",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha FE-100 com a medicao da tela de Clientes (#624)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "2df6740",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: entrega QA-03, PLA-T009, PLA-T035 e PLA-T044 já em cima da main (#623)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/quotes/QuoteAutoSave.tsx",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/lib/sw-register.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/components/quotes/QuoteAutoSave.origem.test.tsx"
-    ]
-   },
-   {
-    "sha": "e27e8b3",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "chore(execucao): fecha QA-38 com o diagnostico do startup_failure (#615)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "88b8cfc",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha o QA-32 no índice (dossiê enterprise reprova não conformidade) (#619)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    14
+    15
+   ],
+   [
+    "docs/TESTING.md",
+    2
    ],
    [
     "e2e/routes/sicoob/papeis.spec.ts",
@@ -267376,8 +267426,44 @@
     2
    ],
    [
-    "src/hooks/useQuoteBuilderState.ts",
-    2
+    ".github/workflows/ci.yml",
+    1
+   ],
+   [
+    "package.json",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/deno-test.mjs",
+    1
+   ],
+   [
+    "README.md",
+    1
+   ],
+   [
+    "docs/DEPLOYMENT.md",
+    1
+   ],
+   [
+    "tests/scenarios/producao-publicada.mjs",
+    1
+   ],
+   [
+    ".env.production.example",
+    1
+   ],
+   [
+    "public/_headers",
+    1
+   ],
+   [
+    "vercel.json",
+    1
    ],
    [
     "src/lib/auth/sensitive-browser-data.ts",
@@ -267397,46 +267483,6 @@
    ],
    [
     "src/pages/PublicDossierPage.tsx",
-    1
-   ],
-   [
-    "supabase/functions/bi-share-dossier/index.ts",
-    1
-   ],
-   [
-    "src/components/pricing/ProductPriceSimulator.tsx",
-    1
-   ],
-   [
-    "src/components/pricing/QuantityPriceCalculator.tsx",
-    1
-   ],
-   [
-    "tests/components/pricing/QuantityPriceCalculator.test.tsx",
-    1
-   ],
-   [
-    "src/components/simulator/TechniqueCard.tsx",
-    1
-   ],
-   [
-    "tests/components/simulator/TechniqueCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/expert/chat/useExpertChat.ts",
-    1
-   ],
-   [
-    "src/lib/quotes/expert-quote-draft-key.ts",
-    1
-   ],
-   [
-    "tests/lib/quotes/expert-quote-draft-key.test.ts",
-    1
-   ],
-   [
-    ".gitleaks.toml",
     1
    ]
   ]

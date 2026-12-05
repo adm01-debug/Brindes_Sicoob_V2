@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (763)",
+   "tests/ (764)",
    "e2e/ (154)",
    "outro (60)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)",
-   "fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)",
-   "docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)",
-   "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)",
-   "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)"
+   "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)",
+   "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)",
+   "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)",
+   "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)",
+   "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

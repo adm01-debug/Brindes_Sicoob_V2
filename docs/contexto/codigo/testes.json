@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1030,
+ "total": 1031,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 50,
-  "unit": 801
+  "unit": 802
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 763
+   "arquivos": 764
   },
   {
    "padrao": "e2e/",
@@ -7786,6 +7786,13 @@
     "scripts/db/apply-sicoob-migrations.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/scenarios/producao-publicada.mjs",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/scenarios/push-subscriptions-initplan.scenario.mjs",
