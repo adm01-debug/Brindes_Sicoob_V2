@@ -9,6 +9,7 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import {
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
   buildTestFreshnessIncident,
   DEFAULT_TEST_STALE_MINUTES,
   type IncidentKey,
@@ -72,6 +73,10 @@ async function notifyAdmins(
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
+
+  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "connections-health-check", publicEndpointBudgets.generic);
+  if (limitado) return limitado;
     return new Response(null, { headers: getCorsHeaders(req) });
   }
   if (req.method !== "POST") {
