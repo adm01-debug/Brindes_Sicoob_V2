@@ -30,7 +30,9 @@
       "files": ["scripts/coverage-ratchet.mjs"],
       "manual": ["node", "scripts/coverage-ratchet.mjs"],
       "triggers": ["manual"],
-      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao.",
+      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-provision-webhook-dispatcher-secret",
       "kind": "legacy",
       "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
