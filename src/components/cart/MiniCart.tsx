@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import { useCart, type CartItem } from "@/hooks/cart/useCart";
 import { Button } from "@/components/ui/button";
 import { 
@@ -52,6 +53,8 @@ function CartApprovalThreshold({ threshold, subtotal, progress, remaining, overT
 
 export function MiniCart() {
   const { items, subtotal, totalItemsCount, removeItem, updateQuantity, isUpdatingQuantity, clearCart, getOptimisticQuantity } = useCart();
+  const [couponDiscount, setCouponDiscount] = useState(0);
+  const totalComDesconto = Math.max(0, subtotal - couponDiscount);
   const approvalItems = items.map((item) => {
     const metadata = item.metadata !== null && typeof item.metadata === "object" && !Array.isArray(item.metadata)
       ? item.metadata
@@ -64,9 +67,9 @@ export function MiniCart() {
   });
   const { threshold, needsApproval, isCarryOver, competenceLabel } = useApprovalThreshold(approvalItems);
   
-  const isOverThreshold = needsApproval(subtotal);
-  const thresholdProgress = threshold > 0 ? Math.min((subtotal / threshold) * 100, 100) : 0;
-  const remaining = Math.max(0, threshold - subtotal);
+  const isOverThreshold = needsApproval(totalComDesconto);
+  const thresholdProgress = threshold > 0 ? Math.min((totalComDesconto / threshold) * 100, 100) : 0;
+  const remaining = Math.max(0, threshold - totalComDesconto);
 
   const handleReset = async () => {
     if (await askConfirm({ title: 'Redefinir carrinho?', description: 'O carrinho voltará ao padrão (vazio).', variant: 'destructive', confirmLabel: 'Redefinir' })) {
@@ -124,18 +127,24 @@ export function MiniCart() {
         {items.length > 0 && (
           <div className="mt-auto pt-4 space-y-4">
             <CartPaBudgetBalance />
-            <CartApprovalThreshold threshold={threshold} subtotal={subtotal} progress={thresholdProgress} remaining={remaining} overThreshold={isOverThreshold} carryOverCompetence={isCarryOver ? competenceLabel : null} />
+            <CartApprovalThreshold threshold={threshold} subtotal={totalComDesconto} progress={thresholdProgress} remaining={remaining} overThreshold={isOverThreshold} carryOverCompetence={isCarryOver ? competenceLabel : null} />
 
             <Separator />
-            <CouponInput />
+            <CouponInput onDiscountChange={setCouponDiscount} />
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
                 <span>{formatCurrency(subtotal)}</span>
               </div>
+              {couponDiscount > 0 && (
+                <div className="flex items-center justify-between text-sm text-emerald-600">
+                  <span>Desconto do cupom</span>
+                  <span>-{formatCurrency(couponDiscount)}</span>
+                </div>
+              )}
               <div className="flex items-center justify-between font-bold text-lg">
                 <span>Total</span>
-                <span>{formatCurrency(subtotal)}</span>
+                <span data-testid="mini-cart-total">{formatCurrency(totalComDesconto)}</span>
               </div>
             </div>
             <SheetFooter>

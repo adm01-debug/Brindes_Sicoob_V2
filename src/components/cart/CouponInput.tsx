@@ -1,36 +1,44 @@
+function AppliedCoupon({ code, discountAmount, onRemove }: { code: string; discountAmount: number; onRemove: () => void }) {
+  return (
+    <div className="flex items-center justify-between p-2 border rounded-md bg-primary/5 border-primary/20">
+      <div className="flex items-center gap-2"><Ticket className="h-4 w-4 text-primary" /><span className="text-sm font-medium">{code}</span><span className="text-xs text-emerald-600">-{formatCurrency(discountAmount)}</span></div>
+      <Button variant="ghost" size="icon" className="h-6 w-6" onClick={onRemove}><X className="h-3 w-3" /></Button>
+    </div>
+  );
+}
 
-import { useState } from "react";
+/** Retorno da RPC `redeem_coupon` (migration 20261205140000). */
+interface ResgateCupom {
+  code: string;
+  discount_amount: number;
+}
+
+/** Codigos de erro que a RPC `redeem_coupon` devolve. */
+const MENSAGENS_RESGATE: Record<string, string> = {
+  coupon_not_found: "Cupom invalido ou inexistente",
+  coupon_inactive: "Este cupom esta inativo",
+  coupon_not_started: "Este cupom ainda nao esta ativo",
+  coupon_expired: "Este cupom expirou",
+  coupon_min_purchase_not_met: "O valor do carrinho nao atinge o minimo deste cupom",
+  coupon_usage_limit_reached: "Este cupom atingiu o limite de uso",
+  coupon_not_authenticated: "Entre na sua conta para usar cupons",
+  coupon_invalid_subtotal: "Adicione itens ao carrinho antes de aplicar o cupom",
+};
+
+function mensagemResgate(error: { message?: string; details?: string } | null): string {
+  const bruto = `${error?.message ?? ""} ${error?.details ?? ""}`;
+  const achado = Object.keys(MENSAGENS_RESGATE).find((chave) => bruto.includes(chave));
+  return (achado ? MENSAGENS_RESGATE[achado] : null) ?? "Nao foi possivel aplicar este cupom";
+}
+
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Ticket, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import type { Database } from "@/integrations/supabase/types";
-
-type Coupon = Database["public"]["Tables"]["coupons"]["Row"];
-
-function couponValidationError(coupon: Coupon, now = new Date()): string | null {
-  if (coupon.starts_at && new Date(coupon.starts_at) > now) return "Este cupom ainda não está ativo";
-  if (coupon.expires_at && new Date(coupon.expires_at) < now) return "Este cupom expirou";
-  if (coupon.usage_limit && (coupon.usage_count ?? 0) >= coupon.usage_limit) return "Este cupom atingiu o limite de uso";
-  return null;
-}
-
-async function fetchCoupon(code: string): Promise<Coupon | null> {
-  const { data, error } = await supabase.from("coupons").select("*").eq("code", code.toUpperCase()).eq("is_active", true).maybeSingle();
-  if (error) throw error;
-  return data;
-}
-
-function AppliedCoupon({ coupon, onRemove }: { coupon: Coupon; onRemove: () => void }) {
-  const discount = coupon.discount_type === "percentage" ? `${coupon.discount_value}% off` : `R$ ${coupon.discount_value} off`;
-  return (
-    <div className="flex items-center justify-between p-2 border rounded-md bg-primary/5 border-primary/20">
-      <div className="flex items-center gap-2"><Ticket className="h-4 w-4 text-primary" /><span className="text-sm font-medium">{coupon.code}</span><span className="text-xs text-muted-foreground">({discount})</span></div>
-      <Button variant="ghost" size="icon" className="h-6 w-6" onClick={onRemove}><X className="h-3 w-3" /></Button>
-    </div>
-  );
-}
+import { formatCurrency } from "@/lib/utils";
+import { useCart } from "@/hooks/cart/useCart";
 
 function CouponForm({ code, loading, onCodeChange, onApply }: { code: string; loading: boolean; onCodeChange: (code: string) => void; onApply: () => void }) {
   return (
@@ -41,29 +49,51 @@ function CouponForm({ code, loading, onCodeChange, onApply }: { code: string; lo
   );
 }
 
-export function CouponInput() {
+interface CouponInputProps {
+  /** Avisa o carrinho quanto de desconto o servidor concedeu (0 = nenhum). */
+  onDiscountChange: (discount: number) => void;
+}
+
+export function CouponInput({ onDiscountChange }: CouponInputProps) {
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discountAmount: number } | null>(null);
+  const { subtotal } = useCart();
+
+  // O desconto so vale para o valor que o servidor calculou; se o carrinho mudar,
+  // o cupom e revalidado no proximo clique em vez de descontar um valor obsoleto.
+  useEffect(() => {
+    onDiscountChange(appliedCoupon?.discountAmount ?? 0);
+  }, [appliedCoupon, onDiscountChange]);
+
+  useEffect(() => () => onDiscountChange(0), [onDiscountChange]);
 
   const handleApply = async () => {
     if (!code) return;
     setIsLoading(true);
 
     try {
-      const data = await fetchCoupon(code);
-      if (!data) {
-        toast.error("Cupom inválido ou expirado");
-        return;
-      }
-      const validationError = couponValidationError(data);
-      if (validationError) {
-        toast.error(validationError);
+      // O resgate e server-side: ele valida janela, minimo e limite, grava o uso
+      // em coupon_redemptions e incrementa usage_count na mesma transacao.
+      const { data, error } = await supabase.rpc("redeem_coupon" as never, {
+        p_code: code,
+        p_subtotal: subtotal,
+        p_order_id: null,
+        p_reference: "carrinho",
+      } as never);
+
+      if (error) {
+        toast.error(mensagemResgate(error));
         return;
       }
 
-      setAppliedCoupon(data);
-      toast.success(`Cupom ${data.code} aplicado!`);
+      const retorno = data as ResgateCupom[] | ResgateCupom | null;
+      const linha = Array.isArray(retorno) ? retorno[0] : retorno;
+      const desconto = Number(linha?.discount_amount ?? 0);
+      const codigoServidor = String(linha?.code ?? code);
+
+      setAppliedCoupon({ code: codigoServidor, discountAmount: desconto });
+      toast.success(`Cupom ${codigoServidor} aplicado! -${formatCurrency(desconto)}`);
     } catch (err: unknown) {
       toast.error("Erro ao validar cupom");
       console.error(err);
@@ -78,7 +108,7 @@ export function CouponInput() {
   };
 
   if (appliedCoupon) {
-    return <AppliedCoupon coupon={appliedCoupon} onRemove={removeCoupon} />;
+    return <AppliedCoupon code={appliedCoupon.code} discountAmount={appliedCoupon.discountAmount} onRemove={removeCoupon} />;
   }
 
   return <CouponForm code={code} loading={isLoading} onCodeChange={setCode} onApply={handleApply} />;
