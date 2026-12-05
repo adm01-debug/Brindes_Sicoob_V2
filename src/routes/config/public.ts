@@ -30,7 +30,7 @@ export const publicRoutes = [
     component: lazyWithRetry(() => import("@/pages/sicoob/SicoobInvitationAcceptPage")),
   }),
   defineRoute({ 
-    path: "/verificacao", 
+    path: "/verificacao/:id", 
     component: lazyWithRetry(() => import("@/pages/VerificationPage")) 
   }),
   defineRoute({ 
