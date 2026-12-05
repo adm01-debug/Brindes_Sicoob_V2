@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caf3dc55e0` · branch `main` · 2026-12-05 21:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2fa83e6f` · branch `main` · 2026-12-05 22:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1479,6 +1479,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OverviewWindowFilter | any \| 5m \| 1h \| 24h \| 7d \| never | `src/hooks/useConnectionsOverviewFilters.ts` |
 | DEV_EXPECTED_TABLES | "admin_audit_log", "ai_usage_logs", "ai_usage_quotas", "bot_detection_log", "external_connections_sync_log", "integration_credentials", "inbound_webhook_endpoints", "inbound_webhook_events", "ip_access_control", | `src/hooks/useDevAccessAudit.ts` |
 | EXTERNAL_CATEGORIES_QUERY_KEY | 'external-categories' | `src/hooks/useExternalCategoriesQuery.ts` |
+| FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
 | ALLOWED_FRESHNESS_THRESHOLDS | 30, 60, 90 | `src/hooks/useProductFreshnessOverride.ts` |
 | EstadoInscricao | desconhecida \| ativa \| inativa \| falhou | `src/hooks/usePushNotifications.tsx` |
 | RoleName | dev \| supervisor \| agente | `src/hooks/useRBAC.tsx` |
@@ -3065,6 +3066,10 @@ _nenhum item encontrado_
 - **generateDeviceFingerprint()** — `src/hooks/useDeviceDetection.ts`
   ```
   const components = [ navigator.userAgent, navigator.language, navigator.platform, screen.width, screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 'unknown', (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 'unknown', ]; const fingerprint = components.join('|'); // Simple hash function let hash = 0; for (let i = 0; i < fingerprint.length; i++) { const char = fingerprint.charCodeAt(i); hash = ((hash << 5) - hash) + char; hash = h …
+  ```
+- **priceForWeight(bands: FreightBand[], weightKg: number)** — `src/hooks/useFreightTable.ts`
+  ```
+  return bands.find((band) => weightKg <= band.maxKg)?.price ?? bands[bands.length - 1]?.price ?? 0;
   ```
 - **mapPriceResponseToFlat(resp: Record<string, unknown>)** — `src/hooks/useGravacaoPriceV2.ts`
   ```
@@ -5112,6 +5117,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useExternalCollections.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutos` | `src/hooks/useExternalCollections.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useExternalVariantStock.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/useFreightTable.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useGravacaoPriceV2.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useGravacaoV2.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useKitBuilderQueries.ts` |
@@ -5260,8 +5266,7 @@ _nenhum item encontrado_
 | `if (!lastTelemetry \|\| (Date.now() - new Date(lastTelemetry.created_at).getTime() > 10 * 60 * 1000)) {` | `supabase/functions/qa-block-monitor/index.ts` |
 | `const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/quote-followup-reminders/index.ts` |
 | `const timeoutId = setTimeout(() => controller.abort(), 10000);` | `supabase/functions/secure-upload/index.ts` |
-| `const searchCache = new TTLCache<SearchIntent>(5 * 60 * 1000, 1000);` | `supabase/functions/semantic-search/index.ts` |
-| … +107 linhas — lista completa em `context.json` | |
+| … +108 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5809,7 +5814,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7421 testes em 834 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7430 testes em 835 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6055,6 +6060,7 @@ _nenhum item encontrado_
 | `tests/hooks/useApprovalThreshold.test.tsx` | 9 | useApprovalThreshold · usa a alçada da competência do pedido, não a do mês corrente · não aplica alçada futura e rotula a competência de onde o limite veio · a alçada do PA vence o limite pessoal do perfil … |
 | `tests/hooks/useClientVsIndustry.reliable-data.test.tsx` | 9 | useClientVsIndustry — dados confiáveis · cliente real sem histórico não vira simulado nem desempenho zero contra o setor · distingue indisponibilidade técnica do histórico de ausência legítima de pedidos · calcula métricas somente quando cliente e amostra do ramo têm dado medido … |
 | `tests/hooks/useFavorites.test.ts` | 9 | useFavorites · initializes with empty favorites · adds a favorite · does not duplicate favorites … |
+| `tests/hooks/useFreightTable.test.ts` | 9 | useFreightTable · priceForWeight · cobra a faixa do limite inclusivo · acima do teto usa a última faixa … |
 | `tests/hooks/useSmartNavigation.test.tsx` | 9 | useSmartNavigation.goBack · fecha overlay role=%s aberto em vez de navegar · fecha conteúdo popper (select/popover) aberto em vez de navegar · tooltip aberto NÃO bloqueia a navegação … |
 | `tests/hooks/useUrlState.test.tsx` | 9 | useUrlState · retorna defaultValue quando param ausente · lê valor do param da URL · setValue atualiza para valor não-default … |
 | `tests/hooks/useVoiceAgent.test.ts` | 9 | useVoiceAgent · starts in idle state · waits for session_started before moving to listening · updates partial transcript while listening … |
@@ -6112,8 +6118,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| `tests/scripts/classify-migration-backlog.test.ts` | 8 | classificador do backlog de migrations · ignora operações perigosas mencionadas apenas em comentários · bloqueia DDL destrutivo e DML de remoção · prioriza revisão de policy aberta e SECURITY DEFINER sem search_path … |
-| … +534 linhas — lista completa em `context.json` | | |
+| … +535 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

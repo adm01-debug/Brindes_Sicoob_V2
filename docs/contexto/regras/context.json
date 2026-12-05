@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "caf3dc55e05751f027b8fac49f5474d9cced732a",
+  "sha": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 21:54 UTC",
-  "files_total": 5478,
-  "code_files": 4033,
-  "code_lines": 595585
+  "generated_at": "2026-12-05 22:01 UTC",
+  "files_total": 5480,
+  "code_files": 4035,
+  "code_lines": 595738
  },
  "version": "1.3.2",
- "facts_hash": "244fcf0db228a885",
+ "facts_hash": "b67622cc0cc0d2d4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,7 +382,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1560,
+   ".ts": 1562,
    ".tsx": 1512,
    ".sql": 731,
    ".mjs": 161,
@@ -58516,7 +58516,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 181
+    "deps_count": 182
    },
    {
     "path": "",
@@ -66149,6 +66149,10 @@
     "file": "src/hooks/useFavoritesGlobalShortcuts.ts"
    },
    {
+    "name": "useFreightTable",
+    "file": "src/hooks/useFreightTable.ts"
+   },
+   {
     "name": "useGenericFuzzySearch",
     "file": "src/hooks/useGenericFuzzySearch.ts"
    },
@@ -67748,7 +67752,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167893,
+   "lines": 167874,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68088,8 +68092,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 318,
-   "lines": 49491,
+   "files": 319,
+   "lines": 49613,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68172,6 +68176,7 @@
     "sicoob_order_payments",
     "sicoob_orders",
     "simulator_wizard_drafts",
+    "system_settings",
     "telemetry_events",
     "user_comparisons",
     "user_known_devices",
@@ -68332,12 +68337,12 @@
     "src/hooks/useFavoriteReactions.ts",
     "src/hooks/useFavorites.ts",
     "src/hooks/useFavoritesGlobalShortcuts.ts",
+    "src/hooks/useFreightTable.ts",
     "src/hooks/useGenericFuzzySearch.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGlobalShortcuts.ts",
     "src/hooks/useGravacaoPriceV2.ts",
-    "src/hooks/useGravacaoV2.ts",
-    "src/hooks/useIPValidation.ts"
+    "src/hooks/useGravacaoV2.ts"
    ]
   },
   {
@@ -69530,8 +69535,8 @@
   },
   {
    "module": "tests",
-   "files": 791,
-   "lines": 102239,
+   "files": 792,
+   "lines": 102289,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -71902,7 +71907,8 @@
    "system_settings": {
     "select": [
      "src/components/admin/SystemFeatureToggles.tsx",
-     "src/contexts/SystemFeaturesContext.tsx"
+     "src/contexts/SystemFeaturesContext.tsx",
+     "src/hooks/useFreightTable.ts"
     ],
     "update": [
      "src/components/admin/SystemFeatureToggles.tsx"
@@ -77396,6 +77402,11 @@
     "file": "src/hooks/useExternalCategoriesQuery.ts",
     "name": "EXTERNAL_CATEGORIES_QUERY_KEY",
     "values": "'external-categories'"
+   },
+   {
+    "file": "src/hooks/useFreightTable.ts",
+    "name": "FreightMethod",
+    "values": "sedex | pac | transportadora"
    },
    {
     "file": "src/hooks/useProductFreshnessOverride.ts",
@@ -113791,6 +113802,12 @@
     "body": "const components = [ navigator.userAgent, navigator.language, navigator.platform, screen.width, screen.height, screen.colorDepth, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || 'unknown', (navigator as Navigator & { deviceMemory?: number }).deviceMemory || 'unknown', ]; const fingerprint = components.join('|'); // Simple hash function let hash = 0; for (let i = 0; i < fingerprint.length; i++) { const char = fingerprint.charCodeAt(i); hash = ((hash << 5) - hash) + char; hash = h …"
    },
    {
+    "file": "src/hooks/useFreightTable.ts",
+    "name": "priceForWeight",
+    "params": "bands: FreightBand[], weightKg: number",
+    "body": "return bands.find((band) => weightKg <= band.maxKg)?.price ?? bands[bands.length - 1]?.price ?? 0;"
+   },
+   {
     "file": "src/hooks/useGravacaoPriceV2.ts",
     "name": "mapPriceResponseToFlat",
     "params": "resp: Record<string, unknown>",
@@ -116536,6 +116553,10 @@
    },
    {
     "file": "src/hooks/useExternalVariantStock.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useFreightTable.ts",
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
@@ -132781,6 +132802,42 @@
    {
     "file": "tests/hooks/useFocusContext.test.ts",
     "name": "setZone(null) limpa apenas a zona"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "useFreightTable"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "priceForWeight"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "cobra a faixa do limite inclusivo"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "acima do teto usa a última faixa"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "parseFreightTable"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "sem configuração devolve a tabela interna (comportamento anterior ao PLB-09)"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "aplica valores configurados e converte null em teto aberto"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "descarta modalidade inválida sem derrubar as outras"
+   },
+   {
+    "file": "tests/hooks/useFreightTable.test.ts",
+    "name": "abre a última faixa quando nenhuma veio aberta (evita preço 0 acima do teto)"
    },
    {
     "file": "tests/hooks/useGlobalSearch-voice.test.ts",
@@ -204774,11 +204831,11 @@
   },
   "src/components/kit-builder/FreightEstimator.tsx": {
    "path": "src/components/kit-builder/FreightEstimator.tsx",
-   "lines": 128,
+   "lines": 109,
    "exports": [
     "function FreightEstimator"
    ],
-   "doc": "Freight Estimator Estimates shipping cost based on total weight Tabela interna estimada — sem integração CEP real"
+   "doc": "Freight Estimator Estimates shipping cost based on total weight Tabela configurável em system_settings (chave `freight_table`); sem configuração usa a interna"
   },
   "src/components/kit-builder/IdentitySuggestionButton.tsx": {
    "path": "src/components/kit-builder/IdentitySuggestionButton.tsx",
@@ -216774,6 +216831,52 @@
    "doc": "useFavoritesGlobalShortcuts — Atalhos globais para o módulo Favoritos. - `G L` (sequência <800ms): navega para /favoritos - `Shift+F`: navega para /favoritos Ignora quando o foco está em input/textarea/contentEditable.",
    "hooks": [
     "useFavoritesGlobalShortcuts"
+   ]
+  },
+  "src/hooks/useFreightTable.ts": {
+   "path": "src/hooks/useFreightTable.ts",
+   "lines": 122,
+   "exports": [
+    "type FreightMethod",
+    "interface FreightBand",
+    "type FreightTable",
+    "const FREIGHT_SETTINGS_KEY",
+    "const DEFAULT_FREIGHT_TABLE",
+    "function parseFreightTable",
+    "function priceForWeight",
+    "function useFreightTable"
+   ],
+   "tables": [
+    {
+     "table": "system_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "system_settings": [
+     "key",
+     "value"
+    ]
+   },
+   "enums": [
+    {
+     "name": "FreightMethod",
+     "values": "sedex | pac | transportadora"
+    }
+   ],
+   "doc": "Tabela de frete configurável (PLB-09). Lê a chave `freight_table` de `system_settings`. Sem configuração salva, devolve a tabela interna de referência (SP Capital) — mesmo comportamento anterior ao PLB-09, agora ajustável pela administração sem deploy.",
+   "hooks": [
+    "useFreightTable"
+   ],
+   "calc_fns": [
+    {
+     "name": "priceForWeight",
+     "params": "bands: FreightBand[], weightKg: number",
+     "body": "return bands.find((band) => weightKg <= band.maxKg)?.price ?? bands[bands.length - 1]?.price ?? 0;"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useGenericFuzzySearch.ts": {
@@ -260127,6 +260230,22 @@
     "setZone(null) limpa apenas a zona"
    ]
   },
+  "tests/hooks/useFreightTable.test.ts": {
+   "path": "tests/hooks/useFreightTable.test.ts",
+   "lines": 50,
+   "is_test": true,
+   "tests": [
+    "useFreightTable",
+    "priceForWeight",
+    "cobra a faixa do limite inclusivo",
+    "acima do teto usa a última faixa",
+    "parseFreightTable",
+    "sem configuração devolve a tabela interna (comportamento anterior ao PLB-09)",
+    "aplica valores configurados e converte null em teto aberto",
+    "descarta modalidade inválida sem derrubar as outras",
+    "abre a última faixa quando nenhuma veio aberta (evita preço 0 acima do teto)"
+   ]
+  },
   "tests/hooks/useGlobalSearch-voice.test.ts": {
    "path": "tests/hooks/useGlobalSearch-voice.test.ts",
    "lines": 157,
@@ -268805,10 +268924,21 @@
   }
  },
  "git": {
-  "sha": "caf3dc55e05751f027b8fac49f5474d9cced732a",
+  "sha": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3f2fa83",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(plb09): tabela de frete configuravel em system_settings (#703)",
+    "files": [
+     "src/components/kit-builder/FreightEstimator.tsx",
+     "src/hooks/useFreightTable.ts",
+     "tests/hooks/useFreightTable.test.ts"
+    ]
+   },
    {
     "sha": "caf3dc5",
     "date": "2026-12-05",
@@ -269166,21 +269296,12 @@
      "scripts/automation.config.json",
      "scripts/deno-test.mjs"
     ]
-   },
-   {
-    "sha": "ff21152",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
+    9
    ],
    [
     "scripts/automation.config.json",
@@ -269223,6 +269344,18 @@
     2
    ],
    [
+    "src/components/kit-builder/FreightEstimator.tsx",
+    1
+   ],
+   [
+    "src/hooks/useFreightTable.ts",
+    1
+   ],
+   [
+    "tests/hooks/useFreightTable.test.ts",
+    1
+   ],
+   [
     "tests/security/ownership-audit-manual.test.ts",
     1
    ],
@@ -269244,18 +269377,6 @@
    ],
    [
     "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
-    1
-   ],
-   [
-    "scripts/coverage-baseline.json",
-    1
-   ],
-   [
-    "scripts/coverage-ratchet.mjs",
-    1
-   ],
-   [
-    "src/hooks/useIPValidation.ts",
     1
    ]
   ]

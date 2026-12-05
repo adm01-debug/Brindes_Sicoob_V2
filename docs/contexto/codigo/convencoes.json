@@ -11,7 +11,7 @@
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (290)",
+   "src/hooks (291)",
    "src/components (64)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (767)",
+   "tests/ (768)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(plb09): tabela de frete configuravel em system_settings (#703)",
    "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)",
    "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)",
    "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)",
-   "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)",
-   "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)"
+   "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

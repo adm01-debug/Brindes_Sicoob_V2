@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1037,
+ "total": 1038,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 807
+  "unit": 808
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 767
+   "arquivos": 768
   },
   {
    "padrao": "e2e/",
@@ -5331,6 +5331,15 @@
    "casos": 10
   },
   {
+   "arquivo": "tests/hooks/useFreightTable.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/hooks/useFreightTable.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/hooks/useGlobalSearch-voice.test.ts",
    "tipo": "unit",
    "linhas": 157,
@@ -9423,6 +9432,7 @@
   "src/hooks/useFavoriteLists.ts": 1,
   "src/hooks/useFavoriteQuickAdd.ts": 1,
   "src/hooks/useFavorites.ts": 2,
+  "src/hooks/useFreightTable.ts": 1,
   "src/hooks/useGeoBlocking.ts": 1,
   "src/hooks/useGlobalShortcuts.ts": 1,
   "src/hooks/useGravacaoPriceV2.ts": 3,

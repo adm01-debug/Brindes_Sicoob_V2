@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "caf3dc55e05751f027b8fac49f5474d9cced732a",
+  "commit": "3f2fa83e6f0f3f11eef795098475659bc1d8a837",
   "branch": "main",
-  "data_commit": "2026-12-05T21:20:43Z",
+  "data_commit": "2026-12-05T18:56:27-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3f2fa83",
+    "data": "2026-12-05",
+    "assunto": "feat(plb09): tabela de frete configuravel em system_settings (#703)"
+   },
    {
     "sha": "caf3dc5",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "8e55b58",
     "data": "2026-12-05",
     "assunto": "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)"
-   },
-   {
-    "sha": "6ae679c",
-    "data": "2026-12-05",
-    "assunto": "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)"
    }
   ],
-  "arquivos_mudados_7d": 659,
+  "arquivos_mudados_7d": 662,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/mockup",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5474,
-  "arquivos_codigo": 3323,
-  "linhas_codigo": 526229,
+  "arquivos_total": 5476,
+  "arquivos_codigo": 3325,
+  "linhas_codigo": 526382,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
   "componentes": 1169,
-  "hooks": 396,
+  "hooks": 397,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1037,
+  "testes": 1038,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 966
@@ -808,7 +808,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167893
+   "linhas": 167874
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 318,
-   "linhas": 49491
+   "arquivos": 319,
+   "linhas": 49613
   },
   "src/integrations": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 175,
-   "linhas": 19935
+   "arquivos": 176,
+   "linhas": 19985
   },
   "tests/integration": {
    "arquivos": 4,

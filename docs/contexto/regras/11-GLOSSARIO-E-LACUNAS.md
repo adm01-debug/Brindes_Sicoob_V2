@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `caf3dc55e0` · branch `main` · 2026-12-05 21:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3f2fa83e6f` · branch `main` · 2026-12-05 22:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `workspace_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `app_role` (enum) | Hierarquia ativa: dev > supervisor > vendedor (=agente no UI).  |  | banco |
 | `quote_status` (enum) | draft, pending, sent, approved, rejected, expired, pending_approval, pending_singular_approval, approved_singular, rejected_singular, revision, viewed, converted |  | banco |
-| … +188 linhas — lista completa em `context.json` | | | |
+| … +189 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

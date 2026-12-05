@@ -7609,6 +7609,7 @@
     "useCustomizationPriceV2",
     "useDuplicateKitDetector",
     "useEffect",
+    "useFreightTable",
     "useKitAutoSave",
     "useKitBuilder",
     "useKitBuilderQueries",
@@ -7660,6 +7661,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDuplicateKitDetector",
+    "useFreightTable",
     "useKitAutoSave",
     "useKitBuilder",
     "useKitBuilderQueries",
@@ -7696,6 +7698,7 @@
     "kit_variants",
     "profiles",
     "role_permissions",
+    "system_settings",
     "user_roles"
    ],
    "rpcs": [
@@ -7729,7 +7732,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
