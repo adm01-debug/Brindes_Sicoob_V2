@@ -8,10 +8,10 @@ import {
 import { generateScheduledReportHtml } from "../_shared/scheduled-report-data.ts";
 import { calculateNextRun, getAnchorDay } from "./report-types.ts";
 import {
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
   decideScheduledReportEligibility,
   runScheduledReportBatch,
 } from "./report-eligibility.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

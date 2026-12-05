@@ -1,5 +1,5 @@
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { createLivenessResponse } from "./contract.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 // Esta rota é uma sonda de liveness: não acessa banco, secrets ou serviços externos.
 Deno.serve(async (req: Request): Promise<Response> => {

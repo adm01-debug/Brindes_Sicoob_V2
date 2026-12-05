@@ -9,12 +9,12 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
 import {
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
   buildTestFreshnessIncident,
   DEFAULT_TEST_STALE_MINUTES,
   type IncidentKey,
   type MonitoredConnection,
 } from "./health-core.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 // Tolera ate 3 ciclos perdidos antes de abrir incidente de teste vencido.
 const TEST_STALE_INTERVAL_FACTOR = 3;
