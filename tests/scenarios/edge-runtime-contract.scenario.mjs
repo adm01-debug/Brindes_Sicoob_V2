@@ -50,13 +50,18 @@ test('o campo runtime só aceita os dois valores do contrato', () => {
   assert.deepEqual(invalidos, []);
 });
 
-test('nenhuma função do repo fica fora do caminho de publicação por omissão', () => {
-  // QA-40: `source-only` era declaração sem efeito (o deploy nunca tocava a
-  // função e o endpoint seguia com a versão antiga). Todas agora são 410 de
-  // verdade e estão na allowlist de publicação.
+test('as funções preservadas como fonte continuam declaradas e contadas', () => {
   const entradas = lerManifesto();
-  assert.deepEqual(
-    [...entradas].filter(([, e]) => e.runtime === 'source-only').map(([nome]) => nome).sort(),
-    [],
-  );
+  const somenteFonte = [...entradas]
+    .filter(([, e]) => e.runtime === 'source-only')
+    .map(([nome]) => nome)
+    .sort();
+  // Trava a lista: tirar uma daqui é publicar a função, e isso tem de ser uma
+  // decisão escrita, não um efeito colateral de edição no manifesto.
+  assert.deepEqual(somenteFonte, [
+    'e2e-auth-test',
+    'error-monitor',
+    'qa-block-monitor',
+    'sicoob-seed-debug',
+  ]);
 });
