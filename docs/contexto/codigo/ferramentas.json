@@ -354,6 +354,7 @@
     "scripts/qa/simular-outbox-aprovacao.py",
     "scripts/qa/simular-reacoes-favoritos-rls.py",
     "scripts/qa/simular-relatorios-agendados-cron.py",
+    "scripts/qa/simular-rls-cruzada-sicoob.py",
     "scripts/qa/simular-sla-pedido-sicoob.py",
     "scripts/qa/simular-verba-atomica.py",
     "scripts/qa/simular-webhook-internal-auth.py"
@@ -1550,10 +1551,6 @@
     "arquivos": 3
    },
    {
-    "host": "ai.gateway.lovable.dev",
-    "arquivos": 2
-   },
-   {
     "host": "api.elevenlabs.io",
     "arquivos": 2
    },
@@ -1631,6 +1628,10 @@
    },
    {
     "host": "abc.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "ai.gateway.lovable.dev",
     "arquivos": 1
    },
    {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6ae679cae759132770d0117f142064156e53d16c",
+  "sha": "e381f08b21c19f8069693965185ce11a6a7c0956",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 08:06 UTC",
+  "generated_at": "2026-12-05 09:31 UTC",
   "files_total": 5473,
   "code_files": 4016,
-  "code_lines": 592455
+  "code_lines": 592545
  },
  "version": "1.3.2",
- "facts_hash": "2e5471e66d61a056",
+ "facts_hash": "93c09af473a3d821",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -61372,10 +61372,11 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "ai_insights_cache",
      "ai_usage_events",
+     "ai_usage_logs",
      "order_items",
      "orders",
      "quotes",
@@ -61384,9 +61385,7 @@
     "env": [
      "LOVABLE_API_KEY"
     ],
-    "external": [
-     "https://ai.gateway.lovable.dev/v1/chat/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
@@ -67176,7 +67175,7 @@
   {
    "module": "scripts",
    "files": 182,
-   "lines": 43424,
+   "lines": 43505,
    "tables": [
     "a",
     "admin_audit_log",
@@ -68841,7 +68840,7 @@
   {
    "module": "supabase/functions",
    "files": 238,
-   "lines": 40051,
+   "lines": 40060,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -75022,8 +75021,7 @@
     "src/hooks/bi/useClientSeasonality.ts"
    ],
    "https://ai.gateway.lovable.dev": [
-    "supabase/functions/_shared/ai-usage.ts",
-    "supabase/functions/market-intelligence-insights/index.ts"
+    "supabase/functions/_shared/ai-usage.ts"
    ],
    "https://api.github.com": [
     "supabase/functions/github-credentials-test/index.ts",
@@ -191278,7 +191276,7 @@
   },
   "scripts/qa/simular-rls-cruzada-sicoob.py": {
    "path": "scripts/qa/simular-rls-cruzada-sicoob.py",
-   "lines": 150,
+   "lines": 231,
    "exports": [
     "def command",
     "def sql",
@@ -191287,6 +191285,12 @@
    ],
    "errors": [
     "A consulta não retornou valor"
+   ],
+   "role_checks": [
+    "admin"
+   ],
+   "rule_comments": [
+    "Saldo e limite não são colunas graváveis por cliente: o grant exposto ao"
    ],
    "doc": "!/usr/bin/env python3"
   },
@@ -244638,7 +244642,7 @@
   },
   "supabase/functions/market-intelligence-insights/index.ts": {
    "path": "supabase/functions/market-intelligence-insights/index.ts",
-   "lines": 431,
+   "lines": 440,
    "tables": [
     {
      "table": "quotes",
@@ -244699,9 +244703,6 @@
    },
    "rpc": [
     "check_ai_quota"
-   ],
-   "external_urls": [
-    "https://ai.gateway.lovable.dev/v1/chat/…"
    ],
    "env": [
     "LOVABLE_API_KEY"
@@ -267479,10 +267480,30 @@
   }
  },
  "git": {
-  "sha": "6ae679cae759132770d0117f142064156e53d16c",
+  "sha": "e381f08b21c19f8069693965185ce11a6a7c0956",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e381f08",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)",
+    "files": [
+     "supabase/functions/market-intelligence-insights/index.ts"
+    ]
+   },
+   {
+    "sha": "8e55b58",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)",
+    "files": [
+     ".github/workflows/ci.yml",
+     "docs/execucao/evidencias/rls-cruzada-sicoob.json",
+     "scripts/qa/simular-rls-cruzada-sicoob.py"
+    ]
+   },
    {
     "sha": "6ae679c",
     "date": "2026-12-05",
@@ -267837,32 +267858,16 @@
      "e2e/flows/p0/README.md",
      "scripts/check-critical-test-skip-budget.mjs"
     ]
-   },
-   {
-    "sha": "8ea045b",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "e58030d",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat(auth): revoga sessões por unidade além do logout global (#635)",
-    "files": [
-     "src/components/admin/security/ForceGlobalLogoutDialog.tsx",
-     "supabase/functions/force-global-logout/index.ts",
-     "tests/p0/auth-recovery.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    15
+    14
+   ],
+   [
+    ".github/workflows/ci.yml",
+    2
    ],
    [
     "scripts/automation.config.json",
@@ -267883,6 +267888,18 @@
    [
     "scripts/check-critical-test-skip-budget.mjs",
     2
+   ],
+   [
+    "supabase/functions/market-intelligence-insights/index.ts",
+    1
+   ],
+   [
+    "docs/execucao/evidencias/rls-cruzada-sicoob.json",
+    1
+   ],
+   [
+    "scripts/qa/simular-rls-cruzada-sicoob.py",
+    1
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -267922,22 +267939,6 @@
    ],
    [
     "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
-    1
-   ],
-   [
-    ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "scripts/deno-test.mjs",
-    1
-   ],
-   [
-    "README.md",
     1
    ]
   ]

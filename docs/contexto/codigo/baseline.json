@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6ae679cae759132770d0117f142064156e53d16c",
+  "commit": "e381f08b21c19f8069693965185ce11a6a7c0956",
   "branch": "main",
-  "data_commit": "2026-12-05T08:04:03Z",
+  "data_commit": "2026-12-05T09:17:21Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e381f08",
+    "data": "2026-12-05",
+    "assunto": "fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)"
+   },
+   {
+    "sha": "8e55b58",
+    "data": "2026-12-05",
+    "assunto": "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)"
+   },
    {
     "sha": "6ae679c",
     "data": "2026-12-05",
@@ -121,16 +131,6 @@
     "sha": "94be595",
     "data": "2026-12-04",
     "assunto": "test(qa-15): cobre verba por PA, aprovacao, agregados e convites por papel (#652)"
-   },
-   {
-    "sha": "4a849c1",
-    "data": "2026-12-04",
-    "assunto": "fix: recupera o trabalho das PRs #621, #620 e #617 fechadas sem merge (#654)"
-   },
-   {
-    "sha": "e644c3a",
-    "data": "2026-12-04",
-    "assunto": "test(qa-02): tira da suite os testes que testavam a si mesmos (#648)"
    }
   ],
   "arquivos_mudados_7d": 617,
@@ -141,19 +141,19 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/pages/admin",
     "mudancas": 111
    },
    {
-    "pasta": "src/components/products",
+    "pasta": "src/components/quotes",
     "mudancas": 99
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 99
+    "pasta": "src/components/products",
+    "mudancas": 98
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/components/orders",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
     "mudancas": 8
    },
@@ -272,10 +276,6 @@
    {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "src/pages/KitBuilderPage.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5469,
   "arquivos_codigo": 3312,
-  "linhas_codigo": 523857,
+  "linhas_codigo": 523947,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -700,7 +700,7 @@
   },
   "scripts/qa": {
    "arquivos": 46,
-   "linhas": 11419
+   "linhas": 11500
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -860,7 +860,7 @@
   },
   "supabase/functions": {
    "arquivos": 238,
-   "linhas": 40051
+   "linhas": 40060
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1987,7 +1987,7 @@
    "nome": "market-intelligence-insights",
    "entrada": "supabase/functions/market-intelligence-insights/index.ts",
    "arquivos": 1,
-   "linhas": 431,
+   "linhas": 440,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2007,10 +2007,9 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [
-    "ai.gateway.lovable.dev"
-   ],
+   "hosts_externos": [],
    "usa_shared": [
+    "ai-usage.ts",
     "auth.ts",
     "cors.ts",
     "prompt-safety.ts",

@@ -1420,7 +1420,7 @@
   {
    "arquivo": "scripts/qa/simular-rls-cruzada-sicoob.py",
    "tipo": "qa",
-   "linhas": 150,
+   "linhas": 231,
    "testa": [],
    "casos": 0
   },

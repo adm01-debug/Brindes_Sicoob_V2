@@ -1,17 +1,17 @@
 # Graph Report - Brindes_Sicoob_V2  (2026-12-05)
 
 ## Corpus Check
-- 4912 files · ~3,555,868 words
+- 4912 files · ~3,556,386 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 13, .csv 9, .toml 6)
 
 ## Summary
-- 38367 nodes · 64265 edges · 2832 communities (2108 shown, 724 thin omitted)
+- 38367 nodes · 64268 edges · 2832 communities (2108 shown, 724 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 2070 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6ae679ca`
+- Built from commit: `e381f08b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
