@@ -198,6 +198,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-check-edge-published-source",
+      "kind": "legacy",
+      "files": ["scripts/check-edge-published-source.mjs"],
+      "manual": ["node", "scripts/check-edge-published-source.mjs"],
+      "triggers": ["manual"],
+      "reason": "Compara o fonte publicado de cada edge com o do repo antes de ampliar a allowlist de publicacao, porque publicar por cima apagaria funcao editada fora do fluxo versionado. Mesmo padrao `legacy` dos vizinhos check-edge-*; referencias literais: package.json:scripts (check:edge-publicado). O dispatcher nao executa esta operacao porque ela le a Management API de producao."
+    },
+    {
       "id": "legacy-cd0cad3d411c424b",
       "kind": "legacy",
       "files": ["scripts/check-edge-functions-health.mjs"],
@@ -404,6 +412,14 @@
       "manual": ["node", "scripts/db/check-migration-ledger-drift.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/migration-ledger-drift.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-db-classify-migrations-manifest",
+      "kind": "legacy",
+      "files": ["scripts/db/classify-migrations-manifest.mjs"],
+      "manual": ["node", "scripts/db/classify-migrations-manifest.mjs"],
+      "triggers": ["manual"],
+      "reason": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md: rotula cada migration e grava supabase/migrations_manifest.json. Mesmo padrão `legacy` dos vizinhos de scripts/db; referências literais: package.json:scripts (check:migrations-manifest). O dispatcher não executa esta operação porque ela lê o banco de produção."
     },
     {
       "id": "legacy-762cd820be3e7504",
@@ -947,6 +963,14 @@
       "manual": ["python3", "scripts/qa/simular-politica-aprovacao-sicoob.py"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/sicoob-ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-alcada-superior-sicoob",
+      "kind": "legacy",
+      "files": ["scripts/qa/simular-alcada-superior-sicoob.py"],
+      "manual": ["python3", "scripts/qa/simular-alcada-superior-sicoob.py"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; exercita o teto de alcada superior em PostgreSQL descartavel. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-e7acc1dcde845476",
