@@ -12381,6 +12381,9 @@
   "supabase/functions/_shared/internal-service-auth.ts": [
    "supabase/functions/_shared/cors.ts"
   ],
+  "supabase/functions/_shared/public-endpoint-guard.ts": [
+   "supabase/functions/_shared/cors.ts"
+  ],
   "supabase/functions/_shared/scheduled-report-data.ts": [
    "supabase/functions/send-scheduled-reports/report-types.ts"
   ],
@@ -12441,7 +12444,8 @@
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/cleanup-notifications/index.ts": [
-   "supabase/functions/_shared/internal-service-auth.ts"
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/cnpj-lookup/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -12452,6 +12456,7 @@
    "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/commemorative-dates/index.ts": [
@@ -12469,7 +12474,8 @@
    "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/comparison-price-watcher-contract.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/internal-service-auth.ts"
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/connection-tester/index.ts": [
    "supabase/functions/_shared/connection-test-runner.ts",
@@ -12485,6 +12491,7 @@
   "supabase/functions/connections-health-check/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts",
    "supabase/functions/connections-health-check/health-core.ts"
   ],
@@ -12506,7 +12513,8 @@
   ],
   "supabase/functions/detect-new-device/index.ts": [
    "supabase/functions/_shared/authorize.ts",
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/dispatch-notification-queue/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
@@ -12580,6 +12588,7 @@
    "supabase/functions/_shared/external-product-contract.ts",
    "supabase/functions/_shared/external-read-only.ts",
    "supabase/functions/_shared/pgrest-filter.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/retry-backoff.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
@@ -12594,6 +12603,7 @@
    "supabase/functions/_shared/catalog-client.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/force-global-logout/index.ts": [
@@ -12654,6 +12664,7 @@
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/health-check/index.ts": [
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/health-check/contract.ts"
   ],
   "supabase/functions/image-proxy/index.ts": [
@@ -12665,7 +12676,8 @@
    "supabase/functions/_shared/ai-usage.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/prompt-safety.ts"
+   "supabase/functions/_shared/prompt-safety.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/kit-identity-suggest/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",
@@ -12761,12 +12773,14 @@
   ],
   "supabase/functions/monthly-health-report/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/ownership-audit/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/ownership-repair/index.ts": [
@@ -12776,14 +12790,17 @@
   ],
   "supabase/functions/process-batch-export/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/process-queue/index.ts": [
-   "supabase/functions/_shared/internal-service-auth.ts"
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/process-scheduled-reports/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/scheduled-report-data.ts",
    "supabase/functions/_shared/scheduled-report-email.ts",
    "supabase/functions/send-scheduled-reports/report-types.ts"
@@ -12799,7 +12816,8 @@
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/quote-followup-reminders/index.ts": [
-   "supabase/functions/_shared/internal-service-auth.ts"
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/quote-price-attestation/handler.ts": [
    "supabase/functions/_shared/catalog-client.ts",
@@ -12821,6 +12839,7 @@
   "supabase/functions/quote-sync/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/_shared/zod-validate.ts"
@@ -12870,16 +12889,19 @@
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/send-digest/index.ts": [
-   "supabase/functions/_shared/internal-service-auth.ts"
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/send-notification/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/notification-loop-guard.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/web-push.ts"
   ],
   "supabase/functions/send-scheduled-reports/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/scheduled-report-data.ts",
    "supabase/functions/_shared/scheduled-report-email.ts",
    "supabase/functions/send-scheduled-reports/report-delivery.ts",
@@ -12896,6 +12918,7 @@
   ],
   "supabase/functions/sicoob-approval-notifications/index.ts": [
    "supabase/functions/_shared/approval-delivery.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/sicoob-approval-reconciliation/index.ts": [
@@ -13018,11 +13041,13 @@
    "supabase/functions/_shared/credentials.ts",
    "supabase/functions/_shared/external-fetch.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/read-limited-body.ts",
    "supabase/functions/_shared/webhook-dispatcher-contract.ts"
   ],
   "supabase/functions/webhook-inbound/index.ts": [
    "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/read-limited-body.ts"
   ],
   "vite.config.ts": [

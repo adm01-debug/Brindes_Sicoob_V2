@@ -82,6 +82,8 @@
   "supabase/functions/_shared/portal-access-policy.ts",
   "supabase/functions/_shared/prompt-safety.test.ts",
   "supabase/functions/_shared/prompt-safety.ts",
+  "supabase/functions/_shared/public-endpoint-guard.test.ts",
+  "supabase/functions/_shared/public-endpoint-guard.ts",
   "supabase/functions/_shared/rate-limiter.ts",
   "supabase/functions/_shared/read-limited-body.test.ts",
   "supabase/functions/_shared/read-limited-body.ts",
@@ -405,7 +407,7 @@
    "nome": "cleanup-notifications",
    "entrada": "supabase/functions/cleanup-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 57,
+   "linhas": 62,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -423,7 +425,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "internal-service-auth.ts"
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -522,7 +525,7 @@
    "nome": "collections-watcher",
    "entrada": "supabase/functions/collections-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 160,
+   "linhas": 165,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -546,6 +549,7 @@
     "catalog-client.ts",
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [],
@@ -619,7 +623,7 @@
    "nome": "comparison-price-watcher",
    "entrada": "supabase/functions/comparison-price-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 190,
+   "linhas": 195,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -643,7 +647,8 @@
     "catalog-client.ts",
     "comparison-price-watcher-contract.ts",
     "cors.ts",
-    "internal-service-auth.ts"
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -759,7 +764,7 @@
    "nome": "connections-health-check",
    "entrada": "supabase/functions/connections-health-check/index.ts",
    "arquivos": 2,
-   "linhas": 328,
+   "linhas": 333,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -787,6 +792,7 @@
    "usa_shared": [
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [],
@@ -877,7 +883,7 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 153,
+   "linhas": 158,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -897,7 +903,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
-    "cors.ts"
+    "cors.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useDeviceDetection.ts"
@@ -1227,7 +1234,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 1954,
+   "linhas": 1961,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [
@@ -1256,6 +1263,7 @@
     "external-product-contract.ts",
     "external-read-only.ts",
     "pgrest-filter.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "retry-backoff.ts",
     "supabase-client-adapter.ts"
@@ -1352,7 +1360,7 @@
    "nome": "favorites-watcher",
    "entrada": "supabase/functions/favorites-watcher/index.ts",
    "arquivos": 1,
-   "linhas": 157,
+   "linhas": 162,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1375,6 +1383,7 @@
     "catalog-client.ts",
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [],
@@ -1729,7 +1738,7 @@
    "nome": "health-check",
    "entrada": "supabase/functions/health-check/index.ts",
    "arquivos": 2,
-   "linhas": 31,
+   "linhas": 39,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -1742,7 +1751,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "cors.ts"
+    "cors.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1782,7 +1792,7 @@
    "nome": "kit-ai-builder",
    "entrada": "supabase/functions/kit-ai-builder/index.ts",
    "arquivos": 1,
-   "linhas": 166,
+   "linhas": 171,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1799,7 +1809,8 @@
     "ai-usage.ts",
     "auth.ts",
     "cors.ts",
-    "prompt-safety.ts"
+    "prompt-safety.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [
     "src/components/kit-builder/KitAIPromptDialog.tsx"
@@ -2317,7 +2328,7 @@
    "nome": "monthly-health-report",
    "entrada": "supabase/functions/monthly-health-report/index.ts",
    "arquivos": 1,
-   "linhas": 86,
+   "linhas": 91,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2337,6 +2348,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -2350,7 +2362,7 @@
    "nome": "ownership-audit",
    "entrada": "supabase/functions/ownership-audit/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 125,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2372,6 +2384,7 @@
    "usa_shared": [
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [
@@ -2419,7 +2432,7 @@
    "nome": "process-batch-export",
    "entrada": "supabase/functions/process-batch-export/index.ts",
    "arquivos": 1,
-   "linhas": 130,
+   "linhas": 135,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2448,6 +2461,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -2461,7 +2475,7 @@
    "nome": "process-queue",
    "entrada": "supabase/functions/process-queue/index.ts",
    "arquivos": 1,
-   "linhas": 82,
+   "linhas": 87,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2481,7 +2495,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "internal-service-auth.ts"
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2493,7 +2508,7 @@
    "nome": "process-scheduled-reports",
    "entrada": "supabase/functions/process-scheduled-reports/index.ts",
    "arquivos": 2,
-   "linhas": 167,
+   "linhas": 172,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2515,6 +2530,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "scheduled-report-data.ts",
     "scheduled-report-email.ts"
    ],
@@ -2613,7 +2629,7 @@
    "nome": "quote-followup-reminders",
    "entrada": "supabase/functions/quote-followup-reminders/index.ts",
    "arquivos": 1,
-   "linhas": 103,
+   "linhas": 108,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2633,7 +2649,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "internal-service-auth.ts"
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -2712,7 +2729,7 @@
    "nome": "quote-sync",
    "entrada": "supabase/functions/quote-sync/index.ts",
    "arquivos": 1,
-   "linhas": 365,
+   "linhas": 370,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2736,6 +2753,7 @@
    "usa_shared": [
     "cors.ts",
     "credentials.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts",
     "zod-validate.ts"
@@ -3023,7 +3041,7 @@
    "nome": "send-digest",
    "entrada": "supabase/functions/send-digest/index.ts",
    "arquivos": 1,
-   "linhas": 73,
+   "linhas": 78,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3041,7 +3059,8 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "internal-service-auth.ts"
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -3053,7 +3072,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 1,
-   "linhas": 312,
+   "linhas": 317,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3082,6 +3101,7 @@
     "cors.ts",
     "internal-service-auth.ts",
     "notification-loop-guard.ts",
+    "public-endpoint-guard.ts",
     "web-push.ts"
    ],
    "chamada_pelo_front": [],
@@ -3094,7 +3114,7 @@
    "nome": "send-scheduled-reports",
    "entrada": "supabase/functions/send-scheduled-reports/index.ts",
    "arquivos": 4,
-   "linhas": 429,
+   "linhas": 434,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3116,6 +3136,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "scheduled-report-data.ts",
     "scheduled-report-email.ts"
    ],
@@ -3169,7 +3190,7 @@
    "nome": "sicoob-approval-notifications",
    "entrada": "supabase/functions/sicoob-approval-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 98,
+   "linhas": 103,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3194,6 +3215,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "approval-delivery.ts",
+    "public-endpoint-guard.ts",
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [],
@@ -3788,7 +3810,7 @@
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
    "arquivos": 1,
-   "linhas": 337,
+   "linhas": 342,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -3811,6 +3833,7 @@
     "credentials.ts",
     "external-fetch.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "read-limited-body.ts",
     "webhook-dispatcher-contract.ts"
    ],
@@ -3827,7 +3850,7 @@
    "nome": "webhook-inbound",
    "entrada": "supabase/functions/webhook-inbound/index.ts",
    "arquivos": 1,
-   "linhas": 160,
+   "linhas": 165,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3848,6 +3871,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "credentials.ts",
+    "public-endpoint-guard.ts",
     "read-limited-body.ts"
    ],
    "chamada_pelo_front": [],

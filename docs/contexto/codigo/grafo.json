@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2280,
- "arestas": 9270,
+ "nos": 2281,
+ "arestas": 9293,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -61,11 +61,11 @@
    "importado_por": 91
   },
   {
-   "arquivo": "src/hooks/useProducts.ts",
-   "importado_por": 85
+   "arquivo": "supabase/functions/_shared/cors.ts",
+   "importado_por": 86
   },
   {
-   "arquivo": "supabase/functions/_shared/cors.ts",
+   "arquivo": "src/hooks/useProducts.ts",
    "importado_por": 85
   },
   {

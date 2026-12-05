@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e381f08b21` · branch `main` · 2026-12-05 09:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `800201d495` · branch `main` · 2026-12-05 10:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -316,7 +316,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 337 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 338 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -398,6 +398,7 @@
 - `supabase/functions/_shared/edge-authz-manifest.ts`
 - `supabase/functions/_shared/external-db-telemetry.ts`
 - `supabase/functions/_shared/internal-service-auth.ts`
+- `supabase/functions/_shared/public-endpoint-guard.ts`
 - `supabase/functions/_shared/scheduled-report-data.ts`
 - `supabase/functions/admin-audit-hook/index.ts`
 - `supabase/functions/auth-integrity-check/index.ts`
@@ -467,8 +468,7 @@
 - `supabase/functions/sicoob-seed-qa/index.ts`
 - `supabase/functions/sicoob-seed/index.ts`
 - `supabase/functions/step-up-verify/index.ts`
-- `supabase/functions/sync-quote-bitrix/index.ts`
-- … +187 (lista completa em `context.json`)
+- … +188 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -1335,7 +1335,9 @@
    "npm_scripts": [
     "smoke"
    ],
-   "workflows": [],
+   "workflows": [
+    "deploy-sicoob-functions.yml"
+   ],
    "orfao": false
   },
   {

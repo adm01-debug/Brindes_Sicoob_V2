@@ -5,13 +5,13 @@
   "vitest",
   "playwright"
  ],
- "total": 1032,
+ "total": 1033,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 50,
-  "unit": 803
+  "unit": 804
  },
  "onde_ficam": [
   {
@@ -28,7 +28,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 52
+   "arquivos": 53
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1722,6 +1722,15 @@
     "supabase/functions/_shared/prompt-safety.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/public-endpoint-guard.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "supabase/functions/_shared/public-endpoint-guard.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/read-limited-body.test.ts",
@@ -7758,7 +7767,7 @@
   {
    "arquivo": "tests/scenarios/notificacoes-aprovacao.mjs",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 284,
    "testa": [],
    "casos": 23
   },
@@ -9671,6 +9680,7 @@
   "supabase/functions/_shared/pii-redaction.ts": 1,
   "supabase/functions/_shared/portal-access-policy.ts": 2,
   "supabase/functions/_shared/prompt-safety.ts": 3,
+  "supabase/functions/_shared/public-endpoint-guard.ts": 1,
   "supabase/functions/_shared/rate-limiter.ts": 1,
   "supabase/functions/_shared/read-limited-body.ts": 1,
   "supabase/functions/_shared/retry-backoff.ts": 1,

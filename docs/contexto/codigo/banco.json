@@ -41503,7 +41503,7 @@
   {
    "nome": "check_rate_limit",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "check_rls_enabled",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e381f08b21c19f8069693965185ce11a6a7c0956` (2026-12-05T09:17:21Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `800201d495c85a46614b5047250e9f307c5b9861` (2026-12-05T10:13:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3072), Markdown (982), SQL (725), JSON (297), JavaScript (168), Python (75), YAML (25), CSS (7)
+- linguagens: TypeScript (3074), Markdown (982), SQL (725), JSON (297), JavaScript (168), Python (75), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5469 |
-| arquivos_codigo | 3312 |
-| linhas_codigo | 523947 |
+| arquivos_total | 5471 |
+| arquivos_codigo | 3314 |
+| linhas_codigo | 524214 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 297 |
 | migrations | 660 |
 | cron_jobs | 36 |
-| testes | 1032 |
+| testes | 1033 |
 | workflows | 18 |
 | scripts | 126 |
 | docs_md | 982 |
@@ -492,15 +492,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38367 nós · 64268 arestas · 2832 comunidades · grafo do commit `e381f08b`
-- comunidades maiores: ref_components (689), ref_integrations (513), ref_lib (297), ref_node_fs (282), ref_hooks (258), lucide-react (250), react (230), sonner (229), framer-motion (217), react-router-dom (216), expert-chat/index.ts (172), date-fns (171)
-- símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
+- 38376 nós · 64351 arestas · 2807 comunidades · grafo do commit `800201d4`
+- comunidades maiores: ref_hooks (651), ref_components (471), ref_lib (333), getCorsHeaders (272), ref_node_fs (263), ref_integrations (256), sonner (221), framer-motion (216), react-router-dom (214), ref_contexts (208), date-fns (181), ref_stores (176)
+- símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (41)
 - scripts/db/apply-sicoob-migrations.mjs (28)
-- .github/workflows/deploy-sicoob-functions.yml (13)
+- .github/workflows/deploy-sicoob-functions.yml (14)
 - package.json (13)
 - scripts/ci/verify-supabase-functions-published.mjs (13)
 - tests/scripts/verify-supabase-functions-published.test.ts (13)
@@ -723,6 +723,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `800201d` feat(edge): teto de requisicoes em todas as funcoes publicas (PLC-38) (#671)
+- 2026-12-05 `8f5c2e4` ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)
 - 2026-12-05 `e381f08` fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)
 - 2026-12-05 `8e55b58` test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)
 - 2026-12-05 `6ae679c` feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)
@@ -736,8 +738,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `7d958c3` docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)
 - 2026-12-05 `a364103` docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)
 - 2026-12-05 `73c6017` fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)
-- 2026-12-05 `a0bce5d` docs(indice): DB-43 fechado com evidencia de producao (#679)
-- 2026-12-05 `7d18149` fix(auth): logout apaga rascunhos locais de cliente e preco por ator (#676)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
