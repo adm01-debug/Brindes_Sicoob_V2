@@ -17,6 +17,19 @@ function as(hora: number, minuto = 0): Date {
   return new Date(Date.UTC(2026, 10, 30, hora + 3, minuto, 0, 0));
 }
 
+/** Le a hora/dia no fuso de Brasilia: `getHours()` devolve a hora do runtime
+ * (UTC no CI), o que fazia estes testes dependerem do fuso da maquina. */
+function horaBrasilia(d: Date): { hora: number; dia: number } {
+  const p = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(d);
+  const v = (t: string) => Number(p.find((x) => x.type === t)?.value ?? 0);
+  return { hora: v("hour"), dia: v("day") };
+}
+
 Deno.test("canal padrao entrega app e e-mail quando nao ha preferencias", () => {
   assertEquals(canaisHabilitados(null), ["app", "email"]);
 });
@@ -45,14 +58,14 @@ Deno.test("DND desabilitado nunca bloqueia", () => {
 
 Deno.test("fim do DND cai no horario de termino", () => {
   const fim = fimDoDnd({ dnd_enabled: true, dnd_end: "08:00" }, as(23));
-  assertEquals(fim.getHours(), 8);
-  assertEquals(fim.getDate(), 1); // 30/11 23h → 01/12 08h
+  assertEquals(horaBrasilia(fim).hora, 8);
+  assertEquals(horaBrasilia(fim).dia, 1); // 30/11 23h -> 01/12 08h
 });
 
 Deno.test("resumo diario agendado para as 8h do dia seguinte", () => {
   const quando = proximoResumo("daily", as(14));
-  assertEquals(quando.getHours(), 8);
-  assertEquals(quando.getDate(), 1);
+  assertEquals(horaBrasilia(quando).hora, 8);
+  assertEquals(horaBrasilia(quando).dia, 1);
 });
 
 Deno.test("roteamento prioriza DND, depois resumo, depois imediato", () => {
