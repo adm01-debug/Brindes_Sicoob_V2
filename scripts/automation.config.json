@@ -25,6 +25,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-provision-webhook-dispatcher-secret",
+      "kind": "legacy",
+      "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
+      "manual": ["node", "scripts/provision-webhook-dispatcher-secret.mjs"],
+      "triggers": ["manual"],
+      "reason": "Operacao de provisionamento pontual (EDG-15), executada a mao com SUPABASE_ACCESS_TOKEN; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
@@ -42,6 +50,7 @@
       "manual": ["node", "scripts/automation.mjs", "test"],
       "triggers": ["manual", "precommit", "prepush", "PR", "pushmain"]
     },
+
     {
       "id": "motor-isolado",
       "kind": "motor",
@@ -108,6 +117,14 @@
       "manual": ["node", "scripts/api_map.cjs"],
       "triggers": ["manual"],
       "reason": "Legado sem chamador literal no inventário; execução manual controlada após revisar parâmetros e ambiente. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-deno-suite",
+      "kind": "legacy",
+      "files": ["scripts/deno-test.mjs"],
+      "manual": ["npm", "run", "test:edge"],
+      "triggers": ["manual"],
+      "reason": "QA-09: runner da suite Deno das Edge Functions por categoria; o CI o chama pelo passo `npm run test:edge` da Qualidade continua. O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-88e65e57475988a0",

@@ -94,40 +94,17 @@ jobs:
         with:
           deno-version: v2.x
 
+      # QA-09: a suíte Deno inteira roda, não só 6 arquivos escolhidos à mão.
+      # O que precisa de infraestrutura real fica atrás da label `deno-integration`
+      # (ver scripts/deno-test.mjs), e os arquivos que exigem variável de ambiente
+      # (que abririam conexão com projeto de verdade) nunca rodam no CI.
+      - name: Testes unitários das Edge Functions (Deno)
+        run: npm run test:edge
+
       - name: Verificar tipos das Edge Functions (cobertura total)
         run: |
           # Isola as Edge Functions do package.json do frontend. Sem isso, o Deno
           # tenta resolver toda a árvore npm novamente e pode divergir do npm ci.
-          deno test --no-config supabase/functions/_shared/internal-service-auth.test.ts
-          deno test --no-config supabase/functions/_shared/read-limited-body.test.ts
-          deno test --no-config supabase/functions/_shared/webhook-dispatcher-contract.test.ts
-          deno test --no-config --allow-env supabase/functions/_shared/authorize_test.ts
-          deno test --no-config supabase/functions/send-scheduled-reports/report-types.test.ts
-          deno test --no-config supabase/functions/send-scheduled-reports/report-eligibility.test.ts
-          # Suite completa das Edge Functions. --allow-net e obrigatorio: varios
-          # modulos abrem Deno.serve no topo (o teste importa o index.ts).
-          # Testes que precisam de ambiente vivo (URL/chave/JWT) sao filtrados
-          # aqui; eles continuam executaveis a mao contra o ambiente real.
-          find supabase/functions -name '*.test.ts' -o -name '*_test.ts' | sort | \
-            grep -v -E 'crm-db-bridge/(ping|diag|breaker-status|creds_health|singleton-client)\.test\.ts$' | \
-            grep -v -E 'external-db-bridge/(singleton|lightweightSelect\.e2e|performance)\.test\.ts$' | \
-            grep -v -E 'mcp-keys-issue/rls-isolation\.test\.ts$' | \
-            xargs deno test --no-config --no-check --allow-env --allow-net --allow-read
-          # --no-check porque o duplo de fetch dos testes colide com tipos do npm
-          # (RequestInit) quando a suite roda junto; a tipagem dos arquivos de
-          # producao continua coberta pelos `deno check` abaixo.
-          # Suite completa das Edge Functions. --allow-net e obrigatorio: varios
-          # modulos abrem Deno.serve no topo (o teste importa o index.ts).
-          # Testes que precisam de ambiente vivo (URL/chave/JWT) sao filtrados
-          # aqui; eles continuam executaveis a mao contra o ambiente real.
-          find supabase/functions -name '*.test.ts' -o -name '*_test.ts' | sort | \
-            grep -v -E 'crm-db-bridge/(ping|diag|breaker-status|creds_health|singleton-client)\.test\.ts$' | \
-            grep -v -E 'external-db-bridge/(singleton|lightweightSelect\.e2e|performance)\.test\.ts$' | \
-            grep -v -E 'mcp-keys-issue/rls-isolation\.test\.ts$' | \
-            xargs deno test --no-config --no-check --allow-env --allow-net --allow-read
-          # --no-check porque o duplo de fetch dos testes colide com tipos do npm
-          # (RequestInit) quando a suite roda junto; a tipagem dos arquivos de
-          # producao continua coberta pelos `deno check` abaixo.
           # Verificar shared utilities
           find supabase/functions/_shared -name '*.ts' -not -name '*.test.ts' -print0 | \
             xargs -0 deno check --no-config
