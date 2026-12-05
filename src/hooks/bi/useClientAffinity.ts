@@ -7,6 +7,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { isDemoClient } from "@/lib/bi/demoClient";
+import { resolveBICategory } from "@/lib/bi/categoryResolver";
 import { MOCK_CLIENT_STATS } from "@/lib/bi/mockData";
 
 export interface ClientTopProduct {
@@ -82,19 +83,13 @@ function demoAffinity(): ClientAffinityResult {
 
 /**
  * Agrupa top produtos reais em "categorias" derivadas do nome do produto.
- * Heurística simples: primeira palavra significativa.
+ *
+ * Delega ao `resolveBICategory`, fonte única do BI: antes havia aqui uma cópia
+ * da lista de regex, e o mesmo produto caía em rótulo diferente conforme o
+ * hook que o lia (Kits/Agendas etc. mudavam de painel para painel).
  */
 function deriveCategoryFromName(name: string): string {
-  const lower = name.toLowerCase();
-  if (/garrafa|squeeze|t[eé]rmic/.test(lower)) return "Garrafas e Squeezes";
-  if (/caneta|lapiseira|roller/.test(lower)) return "Canetas Premium";
-  if (/mochila|bolsa|sling/.test(lower)) return "Mochilas e Bolsas";
-  if (/agenda|planner|caderno/.test(lower)) return "Agendas";
-  if (/power\s*bank|carregador|wireless|bluetooth|fone/.test(lower)) return "Brindes Tecnológicos";
-  if (/bloco|notas/.test(lower)) return "Blocos e Notas";
-  if (/camis|polo|jaqueta|moletom/.test(lower)) return "Vestuário";
-  if (/kit/.test(lower)) return "Kits";
-  return "Outros";
+  return resolveBICategory(name).label;
 }
 
 export function useClientAffinity(clientId?: string) {

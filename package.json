@@ -13,6 +13,8 @@
     "build:dev": "npm run typecheck:baseline && vite build --mode development",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:edge": "node scripts/deno-test.mjs",
+    "test:edge:integration": "node scripts/deno-test.mjs --integracao",
     "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",
@@ -252,7 +254,7 @@
     "braces": "$braces",
     "postcss-selector-parser": "7.1.6",
     "source-map-js": "1.2.2",
-    "dompurify": "3.4.17",
+    "dompurify": "3.5.1",
     "minimatch": "^11.0.10",
     "ws": "^8.23.1"
   }
