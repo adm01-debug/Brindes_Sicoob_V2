@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 125,
+ "total": 126,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -969,6 +969,18 @@
    "descricao": "* migrate-edge-cors-allowlist",
    "linhas": 161,
    "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/provision-webhook-dispatcher-secret.mjs",
+   "descricao": "* EDG-15 — põe o mesmo segredo do Vault (`webhook_dispatcher_secret`) no secret",
+   "linhas": 103,
+   "env": [
+    "SUPABASE_ACCESS_TOKEN",
+    "SUPABASE_PROJECT_REF"
+   ],
    "npm_scripts": [],
    "workflows": [],
    "orfao": false

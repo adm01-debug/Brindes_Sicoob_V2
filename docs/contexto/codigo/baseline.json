@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e49f83655c4944454d77601c4cd75695a6778e44",
+  "commit": "65c412b5a26bf7f738dd3852493d4d759af842e4",
   "branch": "main",
-  "data_commit": "2026-12-05T06:50:33Z",
+  "data_commit": "2026-12-05T07:42:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "65c412b",
+    "data": "2026-12-05",
+    "assunto": "fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)"
+   },
+   {
+    "sha": "573469b",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): registra o estado medido de SIC-020, SIC-054 e SIC-072 (#659)"
+   },
+   {
+    "sha": "c87fd5d",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): PLC-01 resolvido, QA-12 corrigido e QA-15 em andamento (#653)"
+   },
    {
     "sha": "e49f836",
     "data": "2026-12-05",
@@ -116,28 +131,13 @@
     "sha": "16ff1b2",
     "data": "2026-12-04",
     "assunto": "fix(e2e): specs do portal Sicoob passam a rodar (QA-12) (#647)"
-   },
-   {
-    "sha": "316603f",
-    "data": "2026-12-04",
-    "assunto": "docs(indice): FE-140 e ADM-43 ja resolvidos (demo so por opt-in) (#645)"
-   },
-   {
-    "sha": "1b445d9",
-    "data": "2026-12-04",
-    "assunto": "test(p0): destrava cenarios P0 de auth e recuperacao de senha (#646)"
-   },
-   {
-    "sha": "8ea045b",
-    "data": "2026-12-04",
-    "assunto": "docs(indice): registra o estado medido de PLA-T018, T037, T043, T088 e DOC-05 (#640)"
    }
   ],
-  "arquivos_mudados_7d": 612,
+  "arquivos_mudados_7d": 614,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 332
+    "mudancas": 325
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,19 +145,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 121
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 101
+    "mudancas": 111
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 100
+    "mudancas": 99
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "pasta": "src/components/quotes",
+    "mudancas": 99
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -165,6 +161,10 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 83
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 81
    },
    {
@@ -173,15 +173,11 @@
    },
    {
     "pasta": "src/components/bi",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/components/kit-builder",
     "mudancas": 46
-   },
-   {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 45
    },
    {
     "pasta": "src/components/mockup",
@@ -192,14 +188,18 @@
     "mudancas": 43
    },
    {
+    "pasta": "src/pages/sicoob",
+    "mudancas": 43
+   },
+   {
     "pasta": "src/hooks/bi",
-    "mudancas": 42
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 39
+    "mudancas": 41
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5464,
-  "arquivos_codigo": 3309,
-  "linhas_codigo": 523453,
+  "arquivos_total": 5466,
+  "arquivos_codigo": 3310,
+  "linhas_codigo": 523556,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 396,
   "edge_functions": 108,
   "tabelas": 297,
-  "migrations": 658,
+  "migrations": 659,
   "cron_jobs": 35,
   "testes": 1031,
   "workflows": 18,
-  "scripts": 125,
+  "scripts": 126,
   "docs_md": 982
  },
  "por_pasta": {
@@ -693,6 +693,10 @@
   "scripts/migrate-edge-cors-allowlist.mjs": {
    "arquivos": 1,
    "linhas": 161
+  },
+  "scripts/provision-webhook-dispatcher-secret.mjs": {
+   "arquivos": 1,
+   "linhas": 103
   },
   "scripts/qa": {
    "arquivos": 46,
@@ -1171,7 +1175,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 499,
+  "console_log": 502,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

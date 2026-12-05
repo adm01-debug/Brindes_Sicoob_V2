@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)",
+   "docs(indice): registra o estado medido de SIC-020, SIC-054 e SIC-072 (#659)",
+   "docs(indice): PLC-01 resolvido, QA-12 corrigido e QA-15 em andamento (#653)",
    "ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)",
-   "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)",
-   "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)",
-   "docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)",
-   "docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)"
+   "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

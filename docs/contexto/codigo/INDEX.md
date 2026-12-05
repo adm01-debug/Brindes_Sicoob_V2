@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e49f83655c4944454d77601c4cd75695a6778e44` (2026-12-05T06:50:33Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `65c412b5a26bf7f738dd3852493d4d759af842e4` (2026-12-05T07:42:56Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3070), Markdown (982), SQL (723), JSON (297), JavaScript (167), Python (75), YAML (25), CSS (7)
+- linguagens: TypeScript (3070), Markdown (982), SQL (724), JSON (297), JavaScript (168), Python (75), YAML (25), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5464 |
-| arquivos_codigo | 3309 |
-| linhas_codigo | 523453 |
+| arquivos_total | 5466 |
+| arquivos_codigo | 3310 |
+| linhas_codigo | 523556 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,11 +46,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 396 |
 | edge_functions | 108 |
 | tabelas | 297 |
-| migrations | 658 |
+| migrations | 659 |
 | cron_jobs | 35 |
 | testes | 1031 |
 | workflows | 18 |
-| scripts | 125 |
+| scripts | 126 |
 | docs_md | 982 |
 
 ## Onde ficam as coisas
@@ -462,7 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, qa-sicoob-123.supabase.co, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, api.supabase.com, brindes-sicoob-v2.vercel.app, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev
+- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, simulacao.invalid, qa-sicoob-123.supabase.co, api.supabase.com, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, brindes-sicoob-v2.vercel.app, hooks.slack.com, imagedelivery.net, youtube.com, ai.gateway.lovable.dev
 - webhooks recebidos: cleanup-notifications, collections-watcher, comparison-price-watcher, connections-health-check, crm-db-bridge, detect-new-device, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BITRIX24_WEBHOOK_URL, BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
 
@@ -490,13 +490,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38342 nós · 64224 arestas · 2829 comunidades · grafo do commit `e49f8365`
-- comunidades maiores: ref_components (705), ref_integrations (599), lucide-react (297), ref_hooks (255), getCorsHeaders (228), framer-motion (220), react (217), ref_node_fs (209), sonner (204), react-router-dom (201), ref_types (171), ref_stores (159)
+- 38349 nós · 64234 arestas · 2821 comunidades · grafo do commit `65c412b5`
+- comunidades maiores: ref_components (540), ref_integrations (539), ref_lib (400), ref_hooks (276), lucide-react (239), framer-motion (213), sonner (202), react-router-dom (190), date-fns (176), ref_stores (175), ref_node_fs (173), ref_pages (168)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py), uniq() (scripts/ai-context/gerar.mjs)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (39)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (41)
 - scripts/db/apply-sicoob-migrations.mjs (29)
 - package.json (13)
 - .github/workflows/deploy-sicoob-functions.yml (12)
@@ -505,8 +505,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
+- scripts/automation.config.json (10)
 - AGENTS.md (9)
-- scripts/automation.config.json (9)
 - src/hooks/useQuoteBuilderState.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
@@ -721,6 +721,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `65c412b` fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)
+- 2026-12-05 `573469b` docs(indice): registra o estado medido de SIC-020, SIC-054 e SIC-072 (#659)
+- 2026-12-05 `c87fd5d` docs(indice): PLC-01 resolvido, QA-12 corrigido e QA-15 em andamento (#653)
 - 2026-12-05 `e49f836` ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)
 - 2026-12-05 `ff21152` docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)
 - 2026-12-05 `1e38426` docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)
@@ -733,9 +736,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `384fe03` fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)
 - 2026-12-05 `aff7437` docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)
 - 2026-12-05 `54a2194` fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)
-- 2026-12-05 `63c81c3` docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)
-- 2026-12-05 `03611c4` fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)
-- 2026-12-04 `adad2c8` fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

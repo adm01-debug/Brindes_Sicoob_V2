@@ -5,9 +5,9 @@
   "linguagens": [
    "TypeScript (3070)",
    "Markdown (982)",
-   "SQL (723)",
+   "SQL (724)",
    "JSON (297)",
-   "JavaScript (167)",
+   "JavaScript (168)",
    "Python (75)",
    "YAML (25)",
    "CSS (7)"
@@ -1514,6 +1514,10 @@
     "arquivos": 5
    },
    {
+    "host": "api.supabase.com",
+    "arquivos": 4
+   },
+   {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 4
    },
@@ -1528,10 +1532,6 @@
    {
     "host": "test.supabase.co",
     "arquivos": 4
-   },
-   {
-    "host": "api.supabase.com",
-    "arquivos": 3
    },
    {
     "host": "brindes-sicoob-v2.vercel.app",
