@@ -25,6 +25,14 @@
   },
   "registrations": [
     {
+      "id": "legacy-coverage-ratchet",
+      "kind": "legacy",
+      "files": ["scripts/coverage-ratchet.mjs"],
+      "manual": ["node", "scripts/coverage-ratchet.mjs"],
+      "triggers": ["manual"],
+      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao."
+    },
+    {
       "id": "core",
       "kind": "tool",
       "files": ["scripts/automation.mjs"],
