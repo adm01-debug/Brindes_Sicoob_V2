@@ -1,4 +1,5 @@
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { runBotProtection } from '../_shared/bot-protection.ts';
 import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from '../_shared/external-fetch.ts';
 
@@ -12,6 +13,17 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+
+  // PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta
+  // vira proxy para esgotar a cota da conta.
+  const protection = await runBotProtection(req, {
+    endpoint: 'dropbox-list',
+    maxRequests: 20,
+    windowSeconds: 60,
+    blockSeconds: 600,
+    allowSearchBots: false,
+  }, corsHeaders);
+  if (!protection.allowed) return protection.blockResponse!;
 
   try {
     // Parse & validate body (graceful fallback for empty body)
