@@ -1,5 +1,6 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { authorize } from "../_shared/authorize.ts";
 /**
  * ownership-audit — executa a varredura de propriedade de registros.
  *
@@ -22,8 +23,14 @@ Deno.serve(async (req) => {
   const limitado = await guardPublicEndpoint(req, "ownership-audit", publicEndpointBudgets.probe);
   if (limitado) return limitado;
   if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
+  // DOC-30: autorizacao mista. O cron (pg_net) chega com o segredo interno;
+  // o botao "Executar auditoria agora" chega com o JWT de um admin/dev.
+  // Antes so o segredo era aceito, entao a UI nunca conseguia disparar.
   const denied = await requireInternalService(req);
-  if (denied) return denied;
+  if (denied) {
+    const autorizado = await authorize(req, { requireRole: "dev", enforceServerSide: true });
+    if (!autorizado.ok) return autorizado.response;
+  }
 
   try {
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
