@@ -83,6 +83,7 @@ jobs:
             favorites-watcher \
             collections-watcher \
             quote-followup-reminders \
+            seasonal-peak-reminders \
             ownership-audit \
             block-ip-temporarily \
             force-global-logout \
