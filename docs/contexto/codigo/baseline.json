@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d28c978efdecb725b3c2ffb659a0d3b324a66097",
+  "commit": "e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d",
   "branch": "main",
-  "data_commit": "2026-12-05T15:45:03Z",
+  "data_commit": "2026-12-05T16:09:09Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e24bb2e",
+    "data": "2026-12-05",
+    "assunto": "feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)"
+   },
    {
     "sha": "d28c978",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "a364103",
     "data": "2026-12-05",
     "assunto": "docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)"
-   },
-   {
-    "sha": "73c6017",
-    "data": "2026-12-05",
-    "assunto": "fix(csp): libera ingest do Sentry no Cloudflare e na Vercel (PLC-34) (#677)"
    }
   ],
-  "arquivos_mudados_7d": 669,
+  "arquivos_mudados_7d": 670,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5471,
+  "arquivos_total": 5472,
   "arquivos_codigo": 3321,
   "linhas_codigo": 526071,
   "rotas": 152,
@@ -326,7 +326,7 @@
   "hooks": 396,
   "edge_functions": 109,
   "tabelas": 298,
-  "migrations": 665,
+  "migrations": 666,
   "cron_jobs": 36,
   "testes": 1036,
   "workflows": 19,

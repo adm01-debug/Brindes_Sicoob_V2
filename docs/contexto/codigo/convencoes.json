@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)",
    "ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)",
    "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)",
    "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)",
-   "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)",
-   "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)"
+   "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

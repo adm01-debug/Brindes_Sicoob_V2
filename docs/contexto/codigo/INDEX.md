@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d28c978efdecb725b3c2ffb659a0d3b324a66097` (2026-12-05T15:45:03Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d` (2026-12-05T16:09:09Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3076), Markdown (966), SQL (730), JSON (299), JavaScript (172), Python (76), YAML (26), CSS (7)
+- linguagens: TypeScript (3076), Markdown (966), SQL (731), JSON (299), JavaScript (172), Python (76), YAML (26), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5471 |
+| arquivos_total | 5472 |
 | arquivos_codigo | 3321 |
 | linhas_codigo | 526071 |
 | rotas | 152 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 396 |
 | edge_functions | 109 |
 | tabelas | 298 |
-| migrations | 665 |
+| migrations | 666 |
 | cron_jobs | 36 |
 | testes | 1036 |
 | workflows | 19 |
@@ -492,7 +492,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38471 nós · 64540 arestas · 2819 comunidades · grafo do commit `d28c978e`
+- 38472 nós · 64540 arestas · 2820 comunidades · grafo do commit `e24bb2eb`
 - comunidades maiores: ref_components (828), lucide-react (319), @tanstack/react-query (278), ref_integrations (271), react (264), react-router-dom (221), ref_contexts (221), ref_lib (205), expert-chat/index.ts (203), ref_stores (191), getCorsHeaders (185), ref_node_fs (185)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -729,6 +729,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `e24bb2e` feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)
 - 2026-12-05 `d28c978` ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)
 - 2026-12-05 `b6fc9e1` fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)
 - 2026-12-05 `d0be260` chore(deploy): nao gera previa da Vercel para branches de agentes (#685)
@@ -743,7 +744,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `8f5c2e4` ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)
 - 2026-12-05 `e381f08` fix(edge): market-intelligence-insights passa pela cota de IA (EDG-03) (#665)
 - 2026-12-05 `8e55b58` test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)
-- 2026-12-05 `6ae679c` feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d28c978efdecb725b3c2ffb659a0d3b324a66097",
+  "sha": "e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 16:02 UTC",
-  "files_total": 5475,
-  "code_files": 4030,
-  "code_lines": 595347
+  "generated_at": "2026-12-05 16:19 UTC",
+  "files_total": 5476,
+  "code_files": 4031,
+  "code_lines": 595427
  },
  "version": "1.3.2",
- "facts_hash": "422ab68d1d563424",
+ "facts_hash": "0e81807222aa008e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -383,7 +383,7 @@
   "languages": {
    ".ts": 1559,
    ".tsx": 1512,
-   ".sql": 730,
+   ".sql": 731,
    ".mjs": 160,
    ".py": 76,
    ".cjs": 7,
@@ -49611,6 +49611,7 @@
    "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+   "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
@@ -69420,8 +69421,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 665,
-   "lines": 61305,
+   "files": 666,
+   "lines": 61385,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -175025,6 +175026,7 @@
    "supabase/migrations/20261130210000_dispatch_notification_queue.sql",
    "supabase/migrations/20261201126000_revogar_leitura_do_valor_do_segredo.sql",
    "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
+   "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
    "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
    "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
@@ -253328,6 +253330,11 @@
    "lines": 80,
    "uses_service_role": true
   },
+  "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql": {
+   "path": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
+   "lines": 80,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql": {
    "path": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
    "lines": 146,
@@ -268752,10 +268759,19 @@
   }
  },
  "git": {
-  "sha": "d28c978efdecb725b3c2ffb659a0d3b324a66097",
+  "sha": "e24bb2eb2e9d1dce36a9e34139a6d5ae1a44253d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e24bb2e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)",
+    "files": [
+     "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql"
+    ]
+   },
    {
     "sha": "d28c978",
     "date": "2026-12-05",
@@ -269116,17 +269132,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "54a2194",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)",
-    "files": [
-     "src/components/pricing/ProductPriceSimulator.tsx",
-     "src/components/pricing/QuantityPriceCalculator.tsx",
-     "tests/components/pricing/QuantityPriceCalculator.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -269161,6 +269166,10 @@
    [
     ".github/workflows/deploy-sicoob-functions.yml",
     2
+   ],
+   [
+    "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
+    1
    ],
    [
     "scripts/coverage-baseline.json",
@@ -269204,10 +269213,6 @@
    ],
    [
     "public/reports/AUDIT_REPORT_3b0427aef.md",
-    1
-   ],
-   [
-    "public/reports/AUDIT_REPORT_4acb0a2.md",
     1
    ]
   ]
