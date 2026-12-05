@@ -370,6 +370,14 @@
       "reason": "Compara o fonte publicado de cada edge com o do repo antes de ampliar a allowlist de publicacao, porque publicar por cima apagaria funcao editada fora do fluxo versionado. Mesmo padrao `legacy` dos vizinhos check-edge-*; referencias literais: package.json:scripts (check:edge-publicado). O dispatcher nao executa esta operacao porque ela le a Management API de producao."
     },
     {
+      "id": "legacy-verify-csp-producao",
+      "kind": "legacy",
+      "files": ["scripts/verify-csp-producao.mjs"],
+      "manual": ["node", "scripts/verify-csp-producao.mjs"],
+      "triggers": ["manual"],
+      "reason": "Confere a CSP realmente publicada pelo Vercel contra a do vercel.json depois do deploy, porque no CI do pull request a producao ainda serve a versao anterior e a comparacao reprovaria a propria correcao. Referencia literal: package.json:scripts (verify:csp-producao). O dispatcher nao executa esta operacao porque ela depende da URL publicada de producao."
+    },
+    {
       "id": "legacy-cd0cad3d411c424b",
       "kind": "legacy",
       "files": [
