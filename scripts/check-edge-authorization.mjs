@@ -106,6 +106,13 @@ for (const [fn, entry] of entries) {
   }
 }
 
+const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
+// Stub inerte: a função só responde 410 e não lê segredo, cliente ou rede.
+// Nesse caso não existe papel a exigir — a autorização é "ninguém", e publicar
+// a função é justamente o que apaga a versão antiga do endpoint.
+const ehStubInerte = (code) => /status:\s*410/.test(code)
+  && !/createClient|Deno\.env\.get|\bfetch\s*\(|from ['"]npm:/.test(code);
+
 // 4) Enforcement check para supervisor/dev
 const ROLE_REQUIRED = {
   supervisor: ['supervisor', 'dev'], // accept either at the call site
@@ -126,6 +133,7 @@ for (const fn of fns) {
   }
 
   const evidence = inspectAuthorization(src);
+  if (ehStubInerte(stripComments(src)) && !/from ['"]\.\.\/_shared\/authorize\.ts['"]/.test(src)) continue;
   if (entry.enforcedBy === 'custom') {
     const { validatesIdentity, validatesRole } = evidence;
     if (!validatesIdentity || !validatesRole) {
@@ -158,7 +166,6 @@ for (const fn of fns) {
 // ou auth.getUser(). Também passam o stub inerte que só responde 410 e a
 // autenticação própria declarada (`enforcedBy: "custom"`) atrás de gateway
 // fechado (`gatewayVerifyJwt: true`, conferido contra o config.toml no passo 3).
-const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
 for (const fn of fns) {
   const entry = entries.get(fn);
   if (entry?.category !== 'authenticated') continue;
@@ -172,7 +179,7 @@ for (const fn of fns) {
     return evidence.sharedAuth || evidence.validatesIdentity;
   });
   const code = sources.map(stripComments).join('\n');
-  const inertStub = /status:\s*410/.test(code) && !/createClient|Deno\.env\.get|\bfetch\s*\(/.test(code);
+  const inertStub = ehStubInerte(code);
   if (!authenticates && !inertStub) {
     errors.push(
       `[enforcement] ${fn} (categoria=authenticated): nenhuma chamada efetiva a authorize(), ` +
