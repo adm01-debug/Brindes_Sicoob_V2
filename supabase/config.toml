@@ -154,3 +154,6 @@ verify_jwt = false
 
 [functions.kit-identity-suggest]
 verify_jwt = false
+
+[functions.error-monitor]
+verify_jwt = false
