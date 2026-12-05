@@ -2358,14 +2358,16 @@
    "hooks_exportados": [
     "useClientSeasonality"
    ],
-   "linhas": 465,
+   "linhas": 487,
    "dominio": "hooks/bi",
    "tabelas": [],
    "rpcs": [
     "get_client_seasonality",
     "get_industry_seasonality"
    ],
-   "edges": [],
+   "edges": [
+    "bi-share-dossier"
+   ],
    "hooks_internos": [
     "useQuery"
    ],

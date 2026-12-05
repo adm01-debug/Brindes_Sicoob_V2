@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54a21941123d75ae66c34681eccbe39f5ab13b37",
+  "sha": "384fe03cbc72fa5455f23b2e74e4eb9711881831",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 01:26 UTC",
+  "generated_at": "2026-12-05 02:44 UTC",
   "files_total": 5466,
   "code_files": 4009,
-  "code_lines": 591585
+  "code_lines": 591637
  },
  "version": "1.3.2",
- "facts_hash": "c8b9c8b48f4083e2",
+ "facts_hash": "1a9a85e2a71c981e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -60012,6 +60012,7 @@
     "env": [
      "BI_SHARE_SECRET",
      "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -67290,7 +67291,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167891,
+   "lines": 167893,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67631,7 +67632,7 @@
   {
    "module": "src/hooks",
    "files": 318,
-   "lines": 49468,
+   "lines": 49490,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68716,7 +68717,7 @@
   {
    "module": "supabase/functions",
    "files": 236,
-   "lines": 39723,
+   "lines": 39751,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73751,6 +73752,7 @@
     "supabase/functions/_shared/external-db-telemetry.ts",
     "supabase/functions/admin-audit-hook/index.ts",
     "supabase/functions/auth-integrity-check/index.ts",
+    "supabase/functions/bi-share-dossier/index.ts",
     "supabase/functions/bitrix-sync/index.ts",
     "supabase/functions/block-ip-temporarily/index.ts",
     "supabase/functions/cleanup-notifications/index.ts",
@@ -73977,6 +73979,7 @@
    ],
    "VITE_SUPABASE_PROJECT_ID": [
     "scripts/maintenance/maintenance.unit.mjs",
+    "src/hooks/bi/useClientSeasonality.ts",
     "src/pages/PublicCollectionPage.tsx",
     "src/pages/PublicComparisonPage.tsx",
     "src/pages/PublicDossierPage.tsx",
@@ -74258,6 +74261,9 @@
    ],
    "get_client_seasonality": [
     "src/hooks/bi/useClientSeasonality.ts"
+   ],
+   "get_client_seasonality_para_lembrete": [
+    "supabase/functions/bi-share-dossier/index.ts"
    ],
    "get_client_top_products": [
     "src/hooks/bi/useClientAffinity.ts",
@@ -74873,6 +74879,9 @@
    "http://ip-api.com": [
     "supabase/functions/get-visitor-info/index.ts",
     "supabase/functions/validate-access/index.ts"
+   ],
+   "https://${projectId}.supabase.co": [
+    "src/hooks/bi/useClientSeasonality.ts"
    ],
    "https://ai.gateway.lovable.dev": [
     "supabase/functions/_shared/ai-usage.ts",
@@ -80824,6 +80833,14 @@
    {
     "file": "src/hooks/bi/useClientSeasonality.ts",
     "msg": "Cliente não identificado"
+   },
+   {
+    "file": "src/hooks/bi/useClientSeasonality.ts",
+    "msg": "Dossiê público indisponível (${response.status})"
+   },
+   {
+    "file": "src/hooks/bi/useClientSeasonality.ts",
+    "msg": "Link do dossiê inválido ou expirado"
    },
    {
     "file": "src/hooks/cart/useCart.ts",
@@ -173671,6 +173688,7 @@
    "supabase/functions/admin-audit-hook/index.ts",
    "supabase/functions/auth-integrity-check/index.ts",
    "supabase/functions/bi-share-dossier/contract.ts",
+   "supabase/functions/bi-share-dossier/index.ts",
    "supabase/functions/bitrix-sync/index.ts",
    "supabase/functions/block-ip-temporarily/index.ts",
    "supabase/functions/cleanup-notifications/index.ts",
@@ -184404,6 +184422,13 @@
     "msg": "RPC `get_category_descendants` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/external-db-bridge/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `get_client_seasonality_para_lembrete` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/bi-share-dossier/index.ts"
     ]
    },
    {
@@ -199337,7 +199362,7 @@
   },
   "src/components/bi/ClientSeasonalityHeatmap.tsx": {
    "path": "src/components/bi/ClientSeasonalityHeatmap.tsx",
-   "lines": 162,
+   "lines": 164,
    "exports": [
     "function ClientSeasonalityHeatmap"
    ],
@@ -220477,7 +220502,7 @@
   },
   "src/hooks/bi/useClientSeasonality.ts": {
    "path": "src/hooks/bi/useClientSeasonality.ts",
-   "lines": 465,
+   "lines": 487,
    "exports": [
     "interface ClientMonthCell",
     "interface IndustryMonthCell",
@@ -220491,8 +220516,16 @@
     "get_client_seasonality",
     "get_industry_seasonality"
    ],
+   "external_urls": [
+    "https://${projectId}.supabase.co/functions/v1/…"
+   ],
+   "env": [
+    "VITE_SUPABASE_PROJECT_ID"
+   ],
    "errors": [
-    "Cliente não identificado"
+    "Cliente não identificado",
+    "Dossiê público indisponível (${response.status})",
+    "Link do dossiê inválido ou expirado"
    ],
    "params": [
     {
@@ -240107,10 +240140,14 @@
   },
   "supabase/functions/bi-share-dossier/index.ts": {
    "path": "supabase/functions/bi-share-dossier/index.ts",
-   "lines": 192,
+   "lines": 220,
+   "rpc": [
+    "get_client_seasonality_para_lembrete"
+   ],
    "env": [
     "BI_SHARE_SECRET",
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
@@ -240121,7 +240158,8 @@
     "do dossiê BI (read-only, expira em 7 dias).",
     "POST: criar token (auth required)",
     "Log server-side com traceback completo; o client recebe apenas \"Internal server error\""
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/bitrix-sync/index.ts": {
    "path": "supabase/functions/bitrix-sync/index.ts",
@@ -266927,10 +266965,31 @@
   }
  },
  "git": {
-  "sha": "54a21941123d75ae66c34681eccbe39f5ab13b37",
+  "sha": "384fe03cbc72fa5455f23b2e74e4eb9711881831",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "384fe03",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "fix(dossie): sazonalidade do link publico usa a serie do cliente (#674)",
+    "files": [
+     "src/components/bi/ClientSeasonalityHeatmap.tsx",
+     "src/hooks/bi/useClientSeasonality.ts",
+     "src/pages/PublicDossierPage.tsx",
+     "supabase/functions/bi-share-dossier/index.ts"
+    ]
+   },
+   {
+    "sha": "aff7437",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "docs(indice): atualiza FE-087, QA-01 e EDG-15 com evidencia medida (#670)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "54a2194",
     "date": "2026-12-04",
@@ -267281,25 +267340,6 @@
      "scripts/enterprise-dossier-builder.mjs",
      "tests/scripts/audit-scripts.test.ts"
     ]
-   },
-   {
-    "sha": "5f06ccb",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "fix(deps): sobe o override do dompurify para 3.5.1 (CVE high) (#616)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "56de129",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(execucao): fecha QA-11 e ADM-34 no indice de lacunas com a medicao atual (#613)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -267322,6 +267362,22 @@
    [
     "src/hooks/useQuoteBuilderState.ts",
     2
+   ],
+   [
+    "src/components/bi/ClientSeasonalityHeatmap.tsx",
+    1
+   ],
+   [
+    "src/hooks/bi/useClientSeasonality.ts",
+    1
+   ],
+   [
+    "src/pages/PublicDossierPage.tsx",
+    1
+   ],
+   [
+    "supabase/functions/bi-share-dossier/index.ts",
+    1
    ],
    [
     "src/components/pricing/ProductPriceSimulator.tsx",
@@ -267365,22 +267421,6 @@
    ],
    [
     "src/hooks/useKitShare.ts",
-    1
-   ],
-   [
-    "tests/hooks/useKitShare.test.tsx",
-    1
-   ],
-   [
-    "e2e/routes/sicoob/fluxos-por-papel.spec.ts",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/autoridade-verbas-sicoob.json",
-    1
-   ],
-   [
-    "docs/execucao/evidencias/cadastro-centrais.json",
     1
    ]
   ]

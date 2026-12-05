@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54a2194112` · branch `main` · 2026-12-05 01:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `384fe03cbc` · branch `main` · 2026-12-05 02:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -474,6 +474,7 @@
 | rpc | RPC `get_all_material_groups_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_all_material_types_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_category_descendants` chamada mas não definida nas migrations/types | `supabase/functions/external-db-bridge/index.ts` |
+| rpc | RPC `get_client_seasonality_para_lembrete` chamada mas não definida nas migrations/types | `supabase/functions/bi-share-dossier/index.ts` |
 | rpc | RPC `get_material_types_by_group_slug` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_materials_complete_safe` chamada mas não definida nas migrations/types | `supabase/functions/materials-api/index.ts` |
 | rpc | RPC `get_upcoming_commemorative_dates` chamada mas não definida nas migrations/types | `supabase/functions/commemorative-dates/index.ts` |

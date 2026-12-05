@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54a2194112` · branch `main` · 2026-12-05 01:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `384fe03cbc` · branch `main` · 2026-12-05 02:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5697,7 +5697,7 @@ _nenhum item encontrado_
 | Erro ao atualizar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar localização | `src/components/admin/personalization/usePersonalizationData.ts` |
 | Erro ao atualizar modo | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1044 linhas — lista completa em `context.json` | |
+| … +1046 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

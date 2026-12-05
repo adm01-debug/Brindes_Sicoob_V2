@@ -5183,6 +5183,7 @@
    ],
    "edges": [
     "bi-copilot",
+    "bi-share-dossier",
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt"
@@ -5265,7 +5266,9 @@
     "get_industry_seasonality",
     "get_industry_top_products"
    ],
-   "edges": [],
+   "edges": [
+    "bi-share-dossier"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [

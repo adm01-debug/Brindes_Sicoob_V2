@@ -4360,7 +4360,7 @@
     "ClientSeasonalityHeatmap"
    ],
    "export_default": null,
-   "linhas": 162,
+   "linhas": 164,
    "dominio": "components/bi",
    "hooks_locais": [
     "useClientSeasonality"

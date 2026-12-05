@@ -41700,6 +41700,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_client_seasonality_para_lembrete",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "get_client_top_products",
    "definida": true,
    "usada_em": 2

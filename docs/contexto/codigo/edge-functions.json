@@ -263,7 +263,7 @@
    "nome": "bi-share-dossier",
    "entrada": "supabase/functions/bi-share-dossier/index.ts",
    "arquivos": 2,
-   "linhas": 208,
+   "linhas": 236,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -271,10 +271,13 @@
     "POST"
    ],
    "tabelas": [],
-   "rpcs": [],
+   "rpcs": [
+    "get_client_seasonality_para_lembrete"
+   ],
    "env": [
     "BI_SHARE_SECRET",
     "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -284,6 +287,7 @@
     "cors.ts"
    ],
    "chamada_pelo_front": [
+    "src/hooks/bi/useClientSeasonality.ts",
     "src/pages/PublicDossierPage.tsx"
    ],
    "chamada_por_edges": [],

@@ -808,7 +808,7 @@
    "modulo": "components/bi",
    "arquivos": 23,
    "testes": 0,
-   "linhas": 4772,
+   "linhas": 4774,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -842,6 +842,7 @@
    "hooks_definidos": [],
    "edges": [
     "bi-copilot",
+    "bi-share-dossier",
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt"
@@ -870,6 +871,7 @@
     "PROD",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -8582,7 +8584,7 @@
    "modulo": "hooks/bi",
    "arquivos": 15,
    "testes": 0,
-   "linhas": 3202,
+   "linhas": 3224,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8635,6 +8637,7 @@
     "useSmartAlerts"
    ],
    "edges": [
+    "bi-share-dossier",
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt"
@@ -8666,6 +8669,7 @@
     "PROD",
     "VITE_LOVABLE_PREVIEW",
     "VITE_SENTRY_DSN",
+    "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -8675,7 +8679,9 @@
     "manager"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "bi-share-dossier"
+    ],
     "tabelas": [
      "admin_settings",
      "industry_recommendations",
@@ -11080,7 +11086,9 @@
     "useIndustryTrends"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "bi-share-dossier"
+   ],
    "tabelas": [
     "order_items",
     "orders"
@@ -11096,6 +11104,7 @@
    "canais_realtime": [],
    "env": [
     "DEV",
+    "VITE_SUPABASE_PROJECT_ID",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
