@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 128,
+ "total": 129,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -473,6 +473,21 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/db/atualizar-inventario-api.mjs",
+   "descricao": "* atualizar-inventario-api.mjs",
+   "linhas": 96,
+   "env": [
+    "RUNTIME_INVENTORY_MAX_AGE_DAYS"
+   ],
+   "npm_scripts": [
+    "inventario:renovar"
+   ],
+   "workflows": [
+    "inventario-runtime-semanal.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/db/audit-core-rls.mjs",
    "descricao": null,
    "linhas": 129,
@@ -522,7 +537,8 @@
    ],
    "npm_scripts": [],
    "workflows": [
-    "ci.yml"
+    "ci.yml",
+    "inventario-runtime-semanal.yml"
    ],
    "orfao": false
   },

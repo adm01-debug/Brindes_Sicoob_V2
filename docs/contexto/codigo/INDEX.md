@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b3639a643b71b27839160dff7f8d1d68a92eff44` (2026-12-05T10:36:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c8022cebee9bb9efc121c155b3f86e9bd71d691d` (2026-12-05T12:40:49Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3076), Markdown (982), SQL (729), JSON (298), JavaScript (170), Python (76), YAML (25), CSS (7)
+- linguagens: TypeScript (3076), Markdown (983), SQL (729), JSON (298), JavaScript (171), Python (76), YAML (26), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5481 |
-| arquivos_codigo | 3319 |
-| linhas_codigo | 525922 |
+| arquivos_total | 5485 |
+| arquivos_codigo | 3320 |
+| linhas_codigo | 526018 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -49,9 +49,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 664 |
 | cron_jobs | 36 |
 | testes | 1036 |
-| workflows | 18 |
-| scripts | 128 |
-| docs_md | 982 |
+| workflows | 19 |
+| scripts | 129 |
+| docs_md | 983 |
 
 ## Onde ficam as coisas
 - telas: src/pages (130)
@@ -61,7 +61,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - testes: tests/ (766), e2e/ (154), outro (61)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/revisao (14), scripts/db (10), scripts/rules (10)
+- scripts: scripts/revisao (14), scripts/db (11), scripts/rules (10)
 - docs: docs (66), (raiz) (11), .github (2)
 - nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (50%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -492,19 +492,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38449 nós · 64510 arestas · 2844 comunidades · grafo do commit `b3639a64`
-- comunidades maiores: ref_integrations (440), ref_lib (389), ref_components (373), ref_hooks (287), lucide-react (272), framer-motion (236), react (235), sonner (205), expert-chat/index.ts (194), getCorsHeaders (194), react-router-dom (178), structured-logger.ts (177)
+- 38457 nós · 64526 arestas · 2814 comunidades · grafo do commit `c8022ceb`
+- comunidades maiores: ref_lib (706), ref_node_fs (290), @tanstack/react-query (276), ref_components (270), lucide-react (257), ref_integrations (227), getCorsHeaders (224), react (220), sonner (213), react-router-dom (198), framer-motion (197), ref_contexts (184)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (41)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (42)
 - scripts/db/apply-sicoob-migrations.mjs (29)
 - .github/workflows/deploy-sicoob-functions.yml (14)
-- package.json (13)
+- package.json (14)
 - scripts/ci/verify-supabase-functions-published.mjs (13)
 - tests/scripts/verify-supabase-functions-published.test.ts (13)
-- scripts/automation.config.json (11)
+- scripts/automation.config.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
 - package-lock.json (10)
@@ -528,6 +528,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `despublicar-funcoes-inertes.yml` — Despublicar funções inertes (workflow_dispatch)
 - `e2e.yml` — E2E (Playwright) (pull_request, workflow_dispatch)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 41 10 * * 1)
+- `inventario-runtime-semanal.yml` — Inventário de runtime (semanal) (schedule, workflow_dispatch; cron 23 9 * * 3)
 - `lighthouse.yml` — Lighthouse Performance Audit (pull_request)
 - `migration-ledger-drift.yml` — Migration ledger drift (schedule, workflow_dispatch; cron 0 6 * * *)
 - `security-compliance.yml` — Enterprise Compliance & Audit Reporting (push, schedule, workflow_dispatch; cron 0 0 * * 0)
@@ -620,6 +621,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `inventario:mudou`: `node scripts/inventario/mudou-conteudo.mjs`
 - `inventario:test`: `node --test scripts/inventario/gerar-banco.unit.mjs scripts/inventario/mudou-conteudo.unit.mjs`
 - `check:live-api-inventory`: `node scripts/db/check-live-api-inventory.mjs`
+- `inventario:renovar`: `node scripts/db/atualizar-inventario-api.mjs`
 - `check:migrations-manifest`: `node scripts/db/classify-migrations-manifest.mjs`
 - `seed:qa`: `node scripts/seed-qa.mjs`
 - `test:rls`: `node scripts/test-rls.mjs`
@@ -721,10 +723,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/order-workflow.md` — Workflow de Pedidos - Documentação Técnica (35 linhas)
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (102 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (136 linhas)
-- subpastas de docs/: docs/pendencias (685), docs/execucao (93), docs/plano-implementacao (24), docs/RECUPERACAO (12), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
+- subpastas de docs/: docs/pendencias (685), docs/execucao (94), docs/plano-implementacao (24), docs/RECUPERACAO (12), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `c8022ce` ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)
+- 2026-12-05 `a260fd2` feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)
+- 2026-12-05 `76fc715` docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)
+- 2026-12-05 `177a769` ci(sicoob): liga os simuladores que existiam prontos e nunca rodavam (QA-51) (#643)
 - 2026-12-05 `b3639a6` feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)
 - 2026-12-05 `800201d` feat(edge): teto de requisicoes em todas as funcoes publicas (PLC-38) (#671)
 - 2026-12-05 `8f5c2e4` ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)
@@ -736,10 +742,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `c87fd5d` docs(indice): PLC-01 resolvido, QA-12 corrigido e QA-15 em andamento (#653)
 - 2026-12-05 `e49f836` ci(edges): a suite Deno inteira roda no CI, separada por tipo (QA-09) (#672)
 - 2026-12-05 `ff21152` docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)
-- 2026-12-05 `1e38426` docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)
-- 2026-12-05 `8fd7127` docs(indice): ADM-19 fechado - flags lidas nos pontos de decisao (#680)
-- 2026-12-05 `7d958c3` docs(indice): DB-19 provado no servidor, EDG-12 medido e QA-40 fechado (#683)
-- 2026-12-05 `a364103` docs(deploy): fixa quem e producao e prova a resposta publicada (PLC-03) (#682)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

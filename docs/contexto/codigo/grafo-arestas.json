@@ -38,6 +38,9 @@
    "scripts/db/check-migration-ledger-drift.mjs",
    "scripts/db/supabase-sql-client.mjs"
   ],
+  "scripts/db/atualizar-inventario-api.mjs": [
+   "scripts/db/check-live-api-inventory.mjs"
+  ],
   "scripts/db/audit-core-rls.mjs": [
    "scripts/db/supabase-sql-client.mjs"
   ],

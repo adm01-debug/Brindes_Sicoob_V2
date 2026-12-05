@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (3076)",
-   "Markdown (982)",
+   "Markdown (983)",
    "SQL (729)",
    "JSON (298)",
-   "JavaScript (170)",
+   "JavaScript (171)",
    "Python (76)",
-   "YAML (25)",
+   "YAML (26)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -94,6 +94,7 @@
    "healthcheck": "node scripts/healthcheck.mjs",
    "inventario:banco": "node scripts/inventario/gerar-banco.mjs",
    "inventario:mudou": "node scripts/inventario/mudou-conteudo.mjs",
+   "inventario:renovar": "node scripts/db/atualizar-inventario-api.mjs",
    "inventario:repo": "node scripts/inventario/gerar-repo.mjs",
    "inventario:rotas": "node scripts/inventario/gerar-rotas.mjs",
    "inventario:rotas:check": "node scripts/inventario/gerar-rotas.mjs --check",
@@ -657,6 +658,39 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/inventario-runtime-semanal.yml",
+   "nome": "Inventário de runtime (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "23 9 * * 3"
+   ],
+   "branches": [],
+   "jobs": [
+    "renovar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/db/atualizar-inventario-api.mjs",
+    "scripts/db/check-runtime-refs.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/github-script",
+    "actions/setup-node",
+    "peter-evans/create-pull-request"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/lighthouse.yml",
    "nome": "Lighthouse Performance Audit",
    "gatilhos": [
@@ -816,19 +850,25 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/qa/simular-aprovacao-desconto-atomica.py",
     "scripts/qa/simular-autoridade-verbas-sicoob.py",
     "scripts/qa/simular-consolidacao-sicoob.py",
+    "scripts/qa/simular-convites-sicoob.py",
     "scripts/qa/simular-delegacao-aprovacao-sicoob.py",
+    "scripts/qa/simular-destinatarios-aprovacao-singular.py",
     "scripts/qa/simular-duplicacao-pedido-atomica.py",
     "scripts/qa/simular-escopo-gerencial-sicoob.py",
     "scripts/qa/simular-eventos-status-sicoob.py",
     "scripts/qa/simular-financeiro-arte-sicoob.py",
+    "scripts/qa/simular-identidade-itens-orcamento.py",
     "scripts/qa/simular-kit-orcamento-sicoob.py",
     "scripts/qa/simular-logistica-canonica.py",
+    "scripts/qa/simular-notificacao-decisao-singular.py",
     "scripts/qa/simular-notification-preferences-auth.py",
     "scripts/qa/simular-politica-aprovacao-sicoob.py",
     "scripts/qa/simular-recompra-sicoob.py",
     "scripts/qa/simular-rls-cruzada-sicoob.py",
+    "scripts/qa/simular-salvamento-orcamento-atomico.py",
     "scripts/qa/simular-sla-pedido-sicoob.py",
     "scripts/qa/simular-verba-atomica.py",
     "scripts/qa/simular-verba-lifecycle.py",
@@ -1267,7 +1307,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 93
+   "arquivos_md": 94
   },
   {
    "pasta": "docs/plano-implementacao",

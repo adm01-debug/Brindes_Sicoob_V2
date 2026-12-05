@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3639a643b71b27839160dff7f8d1d68a92eff44",
+  "commit": "c8022cebee9bb9efc121c155b3f86e9bd71d691d",
   "branch": "main",
-  "data_commit": "2026-12-05T10:36:47Z",
+  "data_commit": "2026-12-05T12:40:49Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c8022ce",
+    "data": "2026-12-05",
+    "assunto": "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)"
+   },
+   {
+    "sha": "a260fd2",
+    "data": "2026-12-05",
+    "assunto": "feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)"
+   },
+   {
+    "sha": "76fc715",
+    "data": "2026-12-05",
+    "assunto": "docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)"
+   },
+   {
+    "sha": "177a769",
+    "data": "2026-12-05",
+    "assunto": "ci(sicoob): liga os simuladores que existiam prontos e nunca rodavam (QA-51) (#643)"
+   },
    {
     "sha": "b3639a6",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "54a2194",
     "data": "2026-12-05",
     "assunto": "fix(simulador): pre-carga do orcamento a partir dos simuladores de preco (FE-087) (#667)"
-   },
-   {
-    "sha": "63c81c3",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): ADM-15 e ADM-38 verificados como resolvidos (#664)"
-   },
-   {
-    "sha": "03611c4",
-    "data": "2026-12-05",
-    "assunto": "fix(simulador): exibe aviso de estimativa quando o preço oficial falha (DOC-24) (#663)"
-   },
-   {
-    "sha": "adad2c8",
-    "data": "2026-12-04",
-    "assunto": "fix(orcamento): rascunho do assistente passa pela criacao idempotente (SIC-051) (#662)"
-   },
-   {
-    "sha": "8952cff",
-    "data": "2026-12-04",
-    "assunto": "test(qa-14): cobre a aprovacao do orcamento pelo link publico (#649)"
    }
   ],
-  "arquivos_mudados_7d": 646,
+  "arquivos_mudados_7d": 651,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -160,12 +160,12 @@
     "mudancas": 85
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 85
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 84
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -189,17 +189,17 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
-    "pasta": "src/components/common",
+    "pasta": "src/components/sicoob",
     "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/KitBuilderPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     "mudancas": 6
    },
    {
     "arquivo": "src/App.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/quote/useQuoteInitialization.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5481,
-  "arquivos_codigo": 3319,
-  "linhas_codigo": 525922,
+  "arquivos_total": 5485,
+  "arquivos_codigo": 3320,
+  "linhas_codigo": 526018,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -329,9 +329,9 @@
   "migrations": 664,
   "cron_jobs": 36,
   "testes": 1036,
-  "workflows": 18,
-  "scripts": 128,
-  "docs_md": 982
+  "workflows": 19,
+  "scripts": 129,
+  "docs_md": 983
  },
  "por_pasta": {
   "docs/execucao": {
@@ -599,8 +599,8 @@
    "linhas": 82
   },
   "scripts/db": {
-   "arquivos": 10,
-   "linhas": 4052
+   "arquivos": 11,
+   "linhas": 4148
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1179,7 +1179,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 513,
+  "console_log": 517,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,

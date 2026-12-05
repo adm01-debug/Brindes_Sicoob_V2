@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b3639a643b` · branch `main` · 2026-12-05 10:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8022cebee` · branch `main` · 2026-12-05 13:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5492,6 +5492,7 @@ _nenhum item encontrado_
 | SUPABASE_DB_URL não definida. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Statements ausentes no ledger para ${target.version}. | `scripts/db/apply-sicoob-migrations.mjs` |
 | Uso: apply-sicoob-migrations.mjs --verify-files\|--check\|--apply\|--require-applied | `scripts/db/apply-sicoob-migrations.mjs` |
+| Projeto inesperado no snapshot: ${vivo.project_ref}. | `scripts/db/atualizar-inventario-api.mjs` |
 | A conexão deve apontar ao banco postgres do projeto ${PROJECT_REF}. | `scripts/db/audit-core-rls.mjs` |
 | O contrato RLS das tabelas centrais possui achados críticos. | `scripts/db/audit-core-rls.mjs` |
 | SUPABASE_DB_URL não definida. | `scripts/db/audit-core-rls.mjs` |
@@ -5698,8 +5699,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| Erro ao adicionar localização | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1051 linhas — lista completa em `context.json` | |
+| … +1052 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
