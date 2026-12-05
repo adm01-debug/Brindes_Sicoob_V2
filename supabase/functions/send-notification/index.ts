@@ -4,10 +4,10 @@ import { z } from "npm:zod@3.23.8";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { enviarPush, type InscricaoPush } from "../_shared/web-push.ts";
 import {
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
   encontrarLinhaJaGravada,
   inicioDaJanela,
 } from "../_shared/notification-loop-guard.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
