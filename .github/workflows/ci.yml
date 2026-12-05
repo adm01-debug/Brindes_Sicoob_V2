@@ -90,6 +90,12 @@ jobs:
       - name: Executar a suíte completa com gate de cobertura
         run: npm run test:coverage:ci
 
+      - name: Conferir o piso de cobertura global (QA-01)
+        # O gate de 80% acima cobre 9 arquivos críticos. Este passo impede que
+        # a cobertura do resto do `src/` regrida em silêncio: o piso atual vive
+        # em scripts/coverage-baseline.json e só pode subir.
+        run: node scripts/coverage-ratchet.mjs
+
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v2.x
