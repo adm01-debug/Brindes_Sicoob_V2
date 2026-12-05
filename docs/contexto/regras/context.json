@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
+  "sha": "caf3dc55e05751f027b8fac49f5474d9cced732a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 21:05 UTC",
+  "generated_at": "2026-12-05 21:54 UTC",
   "files_total": 5478,
   "code_files": 4033,
   "code_lines": 595585
@@ -268805,10 +268805,19 @@
   }
  },
  "git": {
-  "sha": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
+  "sha": "caf3dc55e05751f027b8fac49f5474d9cced732a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "caf3dc5",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "eb8ea3b",
     "date": "2026-12-05",
@@ -269163,15 +269172,6 @@
     "date": "2026-12-05",
     "author": "adm01-debug",
     "subject": "docs(indice): FE-110, EDG-03 e DOC-24 verificados como resolvidos (#666)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "1e38426",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): ADM-35 resolvido — lembrete sazonal agora roda por cron (#675)",
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]

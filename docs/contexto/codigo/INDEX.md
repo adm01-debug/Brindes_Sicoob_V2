@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e` (2026-12-05T17:59:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `caf3dc55e05751f027b8fac49f5474d9cced732a` (2026-12-05T21:20:43Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -492,13 +492,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38481 nós · 64553 arestas · 2811 comunidades · grafo do commit `eb8ea3bd`
+- 38481 nós · 64553 arestas · 2811 comunidades · grafo do commit `caf3dc55`
 - comunidades maiores: ref_components (674), ref_integrations (485), react (371), ref_lib (275), ref_hooks (236), framer-motion (223), react-router-dom (210), ref_node_fs (205), lucide-react (205), date-fns (190), ref_npm_supabase (182), sonner (178)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (47)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (48)
 - scripts/db/apply-sicoob-migrations.mjs (27)
 - package.json (16)
 - scripts/automation.config.json (14)
@@ -730,6 +730,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-05 `caf3dc5` docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)
 - 2026-12-05 `eb8ea3b` fix(doc30): botao Executar auditoria agora passa a funcionar (#702)
 - 2026-12-05 `8aceb21` docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)
 - 2026-12-05 `363b086` docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)
@@ -744,7 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `d0be260` chore(deploy): nao gera previa da Vercel para branches de agentes (#685)
 - 2026-12-05 `818bea7` fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)
 - 2026-12-05 `a99e4d2` ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)
-- 2026-12-05 `c8022ce` ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

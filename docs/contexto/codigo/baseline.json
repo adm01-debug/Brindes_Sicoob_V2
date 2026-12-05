@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eb8ea3bd0736e1c2876bae43f8a7dbfdfdd7140e",
+  "commit": "caf3dc55e05751f027b8fac49f5474d9cced732a",
   "branch": "main",
-  "data_commit": "2026-12-05T17:59:15-03:00",
+  "data_commit": "2026-12-05T21:20:43Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "caf3dc5",
+    "data": "2026-12-05",
+    "assunto": "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)"
+   },
    {
     "sha": "eb8ea3b",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "6ae679c",
     "data": "2026-12-05",
     "assunto": "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)"
-   },
-   {
-    "sha": "65c412b",
-    "data": "2026-12-05",
-    "assunto": "fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)"
    }
   ],
-  "arquivos_mudados_7d": 662,
+  "arquivos_mudados_7d": 659,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",

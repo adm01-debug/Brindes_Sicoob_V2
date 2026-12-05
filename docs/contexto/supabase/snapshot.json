@@ -50698,6 +50698,15 @@
           "jobname": "sicoob-ownership-audit",
           "schedule": "50 6 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "SELECT public.retry_failed_webhook_deliveries();",
+          "database": "postgres",
+          "jobid": 47,
+          "jobname": "webhook-retry-failed",
+          "schedule": "*/10 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -52005,9 +52014,13 @@
             {
               "file": "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56974,9 +56987,13 @@
             {
               "file": "supabase/migrations/20261201210000_revogar_public_do_get_industry_top_products.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64018,7 +64035,9 @@
             }
           ],
           "code_total_files": 3,
-          "cron": [],
+          "cron": [
+            "47:webhook-retry-failed"
+          ],
           "db": [],
           "triggers": [],
           "views": []
@@ -97865,6 +97884,11 @@
         "created_at": "2026-09-23T18:58:01.075871+00:00",
         "description": "URL do projeto Sicoob",
         "name": "sicoob_project_url"
+      },
+      {
+        "created_at": "2026-12-05T16:36:03.297782+00:00",
+        "description": "EDG-15: segredo interno do webhook-dispatcher. Deve ser identico ao secret de Edge WEBHOOK_DISPATCHER_SECRET.",
+        "name": "webhook_dispatcher_secret"
       }
     ],
     "views": [
