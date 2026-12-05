@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.42.7"
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,7 +18,11 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: "error-monitor", requestId, req });
   log.info("monitor_start");
 
-  const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
+  // QA-62: o cron entra por credencial interna; humanos seguem exigindo supervisor.
+  const recusa = await requireInternalService(req);
+  const auth = recusa === null
+    ? { ok: true as const, user: { id: "cron" }, role: null }
+    : await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
   if (!auth.ok) return log.respond(auth.response);
 
   try {
