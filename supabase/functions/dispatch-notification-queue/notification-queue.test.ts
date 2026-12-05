@@ -11,8 +11,10 @@ import {
 } from "./notification-channels.ts";
 import { processarFila, type RunnerDeps } from "./queue-runner.ts";
 
+/** Instante UTC de uma hora de BRASILIA (UTC-3). O runtime roda em UTC, entao
+ * montar com `new Date(..., hora, ...)` so acertava por coincidencia em CI. */
 function as(hora: number, minuto = 0): Date {
-  return new Date(2026, 10, 30, hora, minuto, 0, 0);
+  return new Date(Date.UTC(2026, 10, 30, hora + 3, minuto, 0, 0));
 }
 
 Deno.test("canal padrao entrega app e e-mail quando nao ha preferencias", () => {
@@ -113,4 +115,32 @@ Deno.test("falha do provedor marca como failed e conta falha", async () => {
   const resultado = await processarFila(deps);
   assertEquals(resultado.falhas, 1);
   assertEquals(marcas.includes("agendada:s1:failed"), true);
+});
+
+Deno.test("DND usa a hora de Brasilia, nao a do servidor (UTC)", () => {
+  const prefs = { dnd_enabled: true, dnd_start: "22:00", dnd_end: "08:00" };
+  // 21:00 de Brasilia = 00:00 UTC do dia seguinte.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 0, 0, 0))), false);
+  // 22:00 de Brasilia = 01:00 UTC: ja silenciado.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 1, 0, 0))), true);
+  // 07:59 de Brasilia = 10:59 UTC: ainda dentro da janela.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 10, 59, 0))), true);
+  // 08:01 de Brasilia = 11:01 UTC: liberado (o limite 08:00 e inclusivo).
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 11, 1, 0))), false);
+});
+
+Deno.test("fim do DND devolve 08:00 de Brasilia (11:00 UTC)", () => {
+  const fim = fimDoDnd(
+    { dnd_enabled: true, dnd_end: "08:00" },
+    new Date(Date.UTC(2026, 11, 1, 1, 0, 0)),
+  );
+  assertEquals(fim.toISOString(), "2026-12-01T11:00:00.000Z");
+});
+
+Deno.test("resumo diario vence as 08:00 de Brasilia", () => {
+  const quando = proximoResumo(
+    "daily",
+    new Date(Date.UTC(2026, 11, 1, 1, 0, 0)),
+  );
+  assertEquals(quando.toISOString(), "2026-12-01T11:00:00.000Z");
 });
