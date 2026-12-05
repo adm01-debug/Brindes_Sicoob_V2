@@ -30,7 +30,13 @@
       "files": ["scripts/coverage-ratchet.mjs"],
       "manual": ["node", "scripts/coverage-ratchet.mjs"],
       "triggers": ["manual"],
-      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao."
+      "reason": "Chamado direto pelo job de cobertura de .github/workflows/ci.yml; o dispatcher nao executa esta operacao.",
+      "id": "legacy-provision-webhook-dispatcher-secret",
+      "kind": "legacy",
+      "files": ["scripts/provision-webhook-dispatcher-secret.mjs"],
+      "manual": ["node", "scripts/provision-webhook-dispatcher-secret.mjs"],
+      "triggers": ["manual"],
+      "reason": "Operacao de provisionamento pontual (EDG-15), executada a mao com SUPABASE_ACCESS_TOKEN; o dispatcher nao executa esta operacao."
     },
     {
       "id": "core",
