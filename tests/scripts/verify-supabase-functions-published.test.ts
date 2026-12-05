@@ -112,7 +112,7 @@ describe('verifyPublishedFunctions', () => {
     // QA-40: +5 rotinas sem chamador que o repo mantém como 410 (o manifesto
     // as declarava `source-only` sem efeito nenhum) e +health-check (sonda de
     // liveness externa), todas sem caminho de publicação até aqui.
-    expect(requiredFunctions).toHaveLength(101);
+    expect(requiredFunctions).toHaveLength(102);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
