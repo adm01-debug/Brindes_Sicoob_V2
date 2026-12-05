@@ -99,12 +99,11 @@ async function createPdf(data: ProposalTemplateData, options: PdfOptions,
   return blob;
 }
 
-function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, quoteId: string | undefined, logger: PdfLogger) {
+function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, quoteId: string | undefined, logger: PdfLogger, version: number) {
   const [stage, setStage] = useState<Stage>("preview");
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
   const [blob, setBlob] = useState<Blob | null>(null);
-  const [version, setVersion] = useState(1);
   const blobUrlRef = useRef<string | null>(null);
   const generate = useCallback(async () => {
     if (!data) return;
@@ -129,7 +128,7 @@ function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, 
     const target = window.open(blobUrlRef.current, "_blank");
     target?.addEventListener("load", () => target.print());
   };
-  return { stage, progress, progressLabel, blob, version, setVersion, generate, reset, print };
+  return { stage, progress, progressLabel, blob, generate, reset, print };
 }
 
 function usePdfFinalization({ blob, quoteId, quoteNumber, version, onStatusUpdate, close }: {
@@ -217,24 +216,26 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   const { logPdfGenerated } = useQuoteHistory();
   const [open, setOpen] = useState(false);
   const preferences = usePdfPreferences(profile);
+  const [version, setVersion] = useState(1);
   const idHash = useMemo(() => quoteId?.slice(0, 8).toUpperCase(), [quoteId]);
   const effectiveData = useMemo<ProposalTemplateData | null>(() => proposalData ? {
     ...proposalData,
     ...(quoteId ? { quoteId } : {}),
     ...(idHash ? { idHash } : {}),
     ...(quoteStatus ? { status: quoteStatus } : {}),
-  } : null, [proposalData, quoteId, idHash, quoteStatus]);
-  const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated);
+    version,
+  } : null, [proposalData, quoteId, idHash, quoteStatus, version]);
+  const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated, version);
   const finalization = usePdfFinalization({ blob: document.blob, quoteId, quoteNumber,
-    version: document.version, onStatusUpdate, close: () => setOpen(false) });
+    version, onStatusUpdate, close: () => setOpen(false) });
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (!nextOpen) document.reset();
   };
   const download = () => {
     if (!document.blob) return;
-    downloadPDF(document.blob, `proposta-${quoteNumber || "sem-numero"}-v${document.version}.pdf`);
-    document.setVersion((version) => version + 1);
+    downloadPDF(document.blob, `proposta-${quoteNumber || "sem-numero"}-v${version}.pdf`);
+    setVersion((current) => current + 1);
   };
   if (!proposalData || !effectiveData) return null;
   const stage = document.stage === "preview"
@@ -246,7 +247,7 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
   return <Dialog open={open} onOpenChange={handleOpenChange}>
     <DialogTrigger asChild>{trigger || <Button className="gap-2"><FileText className="h-4 w-4" />Gerar Proposta</Button>}</DialogTrigger>
     <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col p-0 gap-0">
-      <PdfHeader quoteNumber={quoteNumber} draft={quoteStatus === "draft"} version={document.version} />
+      <PdfHeader quoteNumber={quoteNumber} draft={quoteStatus === "draft"} version={version} />
       <div className="flex-1 overflow-hidden">{stage}</div>
     </DialogContent>
   </Dialog>;
