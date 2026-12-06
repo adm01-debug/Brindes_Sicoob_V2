@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "175949b9b76b8741850c755ccc81ad46fea439ab",
+  "sha": "c0266be4ce0a13fd0c9c97a5a3e7a81f9d4d42ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-05 22:46 UTC",
-  "files_total": 5481,
+  "generated_at": "2026-12-06 02:31 UTC",
+  "files_total": 5482,
   "code_files": 4036,
   "code_lines": 595783
  },
@@ -268957,10 +268957,46 @@
   }
  },
  "git": {
-  "sha": "175949b9b76b8741850c755ccc81ad46fea439ab",
+  "sha": "c0266be4ce0a13fd0c9c97a5a3e7a81f9d4d42ae",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "c0266be",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)",
+    "files": [
+     "src/components/quotes/PdfGenerationDialog.tsx"
+    ]
+   },
+   {
+    "sha": "eae775d",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)",
+    "files": [
+     "docs/execucao/auditoria-branches-orfas-2026-12-05.md"
+    ]
+   },
+   {
+    "sha": "974ffbd",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "582b6ac",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha 5 lacunas que ja estavam implementadas na main (#705)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "175949b",
     "date": "2026-12-05",
@@ -269283,70 +269319,23 @@
     "files": [
      "supabase/functions/market-intelligence-insights/index.ts"
     ]
-   },
-   {
-    "sha": "8e55b58",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "test(rls): prova isolamento entre cooperativas em verbas e recusa ao visitante (PLA-T024) (#641)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/execucao/evidencias/rls-cruzada-sicoob.json",
-     "scripts/qa/simular-rls-cruzada-sicoob.py"
-    ]
-   },
-   {
-    "sha": "6ae679c",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(adm35): lembrete de pico sazonal passa a rodar por cron (#673)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "supabase/config.toml",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/seasonal-peak-reminders/index.test.ts",
-     "supabase/functions/seasonal-peak-reminders/index.ts",
-     "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
-   },
-   {
-    "sha": "65c412b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(webhooks): provisiona o segredo do despachante e reagenda o retry (EDG-15) (#669)",
-    "files": [
-     "scripts/automation.config.json",
-     "scripts/provision-webhook-dispatcher-secret.mjs",
-     "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql"
-    ]
-   },
-   {
-    "sha": "573469b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): registra o estado medido de SIC-020, SIC-054 e SIC-072 (#659)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
-   ],
-   [
-    "scripts/automation.config.json",
-    5
+    9
    ],
    [
     "package.json",
     4
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
+    "scripts/automation.config.json",
+    4
+   ],
+   [
+    "src/components/quotes/PdfGenerationDialog.tsx",
     2
    ],
    [
@@ -269358,14 +269347,6 @@
     2
    ],
    [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
     "docs/AUTOMACAO_LOCAL.md",
     2
    ],
@@ -269374,8 +269355,8 @@
     2
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    2
+    "docs/execucao/auditoria-branches-orfas-2026-12-05.md",
+    1
    ],
    [
     "supabase/functions/_shared/web-push.ts",
@@ -269387,10 +269368,6 @@
    ],
    [
     "src/components/pdf/proposal/ProposalFooter.tsx",
-    1
-   ],
-   [
-    "src/components/quotes/PdfGenerationDialog.tsx",
     1
    ],
    [
@@ -269411,6 +269388,18 @@
    ],
    [
     "src/hooks/useFreightTable.ts",
+    1
+   ],
+   [
+    "tests/hooks/useFreightTable.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    1
+   ],
+   [
+    "tests/security/ownership-audit-manual.test.ts",
     1
    ]
   ]

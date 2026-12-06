@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "175949b9b76b8741850c755ccc81ad46fea439ab",
+  "commit": "c0266be4ce0a13fd0c9c97a5a3e7a81f9d4d42ae",
   "branch": "main",
-  "data_commit": "2026-12-05T19:42:15-03:00",
+  "data_commit": "2026-12-05T23:23:39-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c0266be",
+    "data": "2026-12-05",
+    "assunto": "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)"
+   },
+   {
+    "sha": "eae775d",
+    "data": "2026-12-06",
+    "assunto": "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)"
+   },
+   {
+    "sha": "974ffbd",
+    "data": "2026-12-06",
+    "assunto": "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)"
+   },
+   {
+    "sha": "582b6ac",
+    "data": "2026-12-05",
+    "assunto": "docs(lacunas): fecha 5 lacunas que ja estavam implementadas na main (#705)"
+   },
    {
     "sha": "175949b",
     "data": "2026-12-05",
@@ -111,29 +131,9 @@
     "sha": "76fc715",
     "data": "2026-12-05",
     "assunto": "docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)"
-   },
-   {
-    "sha": "177a769",
-    "data": "2026-12-05",
-    "assunto": "ci(sicoob): liga os simuladores que existiam prontos e nunca rodavam (QA-51) (#643)"
-   },
-   {
-    "sha": "b3639a6",
-    "data": "2026-12-05",
-    "assunto": "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)"
-   },
-   {
-    "sha": "800201d",
-    "data": "2026-12-05",
-    "assunto": "feat(edge): teto de requisicoes em todas as funcoes publicas (PLC-38) (#671)"
-   },
-   {
-    "sha": "8f5c2e4",
-    "data": "2026-12-05",
-    "assunto": "ci(edges): roda o smoke depois de publicar as funcoes (QA-40) (#660)"
    }
   ],
-  "arquivos_mudados_7d": 662,
+  "arquivos_mudados_7d": 629,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "src/components/products",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 91
+    "mudancas": 93
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 48
+    "mudancas": 50
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5477,
+  "arquivos_total": 5478,
   "arquivos_codigo": 3326,
   "linhas_codigo": 526427,
   "rotas": 152,
@@ -331,7 +331,7 @@
   "testes": 1039,
   "workflows": 19,
   "scripts": 131,
-  "docs_md": 966
+  "docs_md": 967
  },
  "por_pasta": {
   "docs/execucao": {

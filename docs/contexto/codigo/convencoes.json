@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)",
-   "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)",
-   "feat(plb09): tabela de frete configuravel em system_settings (#703)",
-   "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)",
-   "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)"
+   "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)",
+   "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)",
+   "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)",
+   "docs(lacunas): fecha 5 lacunas que ja estavam implementadas na main (#705)",
+   "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
