@@ -1,7 +1,7 @@
 # ADR 0008: Política Unificada de Soft-Delete
 
 ## Status
-Proposta
+Aceita (parcial) — ver "Estado de aplicação" ao fim
 
 ## Contexto
 Atualmente, diferentes módulos do sistema utilizam abordagens distintas para exclusão de dados. Alguns utilizam `DELETE` físico (Hard Delete), enquanto outros utilizam flags como `is_active` ou colunas `deleted_at` (Soft Delete). Esta inconsistência dificulta a auditoria, a conformidade com a LGPD e a integridade referencial.
@@ -23,3 +23,22 @@ Adotaremos uma política unificada de **Soft-Delete** para todas as entidades pr
 - **Auditoria**: Histórico completo de quando um registro foi removido.
 - **Performance**: Necessidade de índices parciais `WHERE deleted_at IS NULL` para manter a performance de busca.
 - **Complexidade**: Necessidade de garantir que o Soft-Delete se propague para filhos (cascade lógico).
+
+
+## Estado de aplicação (2026-12-06)
+
+Verificado no banco de produção (`information_schema`/`pg_trigger`/`pg_policy`), não só no repo:
+
+- **Colunas nas entidades principais**: `quotes` (`deleted_at` + `is_active`), `product_groups` e
+  `profiles` seguem o padrão. `product_categories`, `product_components`,
+  `product_component_locations` e `collection_items_trash`/`favorite_items_trash` têm `deleted_at`.
+- **Trigger `deleted_at` → `is_active`**: aplicado em `quotes` (`sync_quotes_is_active`) e
+  `product_groups` (`sync_groups_is_active`) via `sync_is_active_with_deleted_at()`. Em `profiles`
+  **não há** esse trigger.
+- **RLS escondendo excluído**: sim em `quotes` (`sicoob_merged_..._select` exige `deleted_at IS NULL`).
+  `product_groups` e `profiles` filtram por `is_active`, dependendo do trigger acima para ficar coerente.
+- **Clientes** (`crm_companies`) não têm `deleted_at` na base — a exclusão lógica de cliente acontece
+  no espelho Bitrix (`bitrix_clients`), fora do escopo desta ADR.
+
+Pendências reais desta ADR (não bloqueiam o uso atual): trigger de coerência em `profiles` e coluna
+`deleted_at` nas tabelas de produto de catálogo quando a exclusão lógica passar a ser necessária lá.
