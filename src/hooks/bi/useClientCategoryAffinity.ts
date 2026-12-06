@@ -158,8 +158,10 @@ function categoryDelta(category: CategoryAggregate) {
   return category.revenueRecent > 0 ? 100 : null;
 }
 
-function categoryTrend(delta: number | null): CategoryAggregate["trend"] {
-  if (delta === null) return "stable";
+export function categoryTrend(delta: number | null, previous: number, recent: number): CategoryAggregate["trend"] {
+  // Sem base de comparacao nao se afirma tendencia: a categoria nao tem historico
+  // anterior suficiente (ex.: cliente novo). "stable" mentiria nesse caso.
+  if (delta === null || previous === 0) return recent > 0 ? "up" : "stable";
   if (delta > 15) return "up";
   if (delta < -15) return "down";
   return "stable";
@@ -175,7 +177,7 @@ function finalizeCategories(byCategory: Map<string, CategoryAggregate>) {
         ...category,
         revenueSharePct: (category.totalRevenue / totalRevenue) * 100,
         deltaPct,
-        trend: categoryTrend(deltaPct),
+        trend: categoryTrend(deltaPct, category.revenuePrevious, category.revenueRecent),
         topProducts: category.topProducts.sort((a, b) => b.revenue - a.revenue).slice(0, 5),
       };
     })

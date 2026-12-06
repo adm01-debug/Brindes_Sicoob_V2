@@ -295,11 +295,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P3
 
 ### EDG-09  Diagnóstico `creds_health` não expandido
-- Status: PARCIAL
-- Origem: `_shared/credentials.ts:254-255` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
-- Evidência no código: `buildCredentialsHealth` só é usado em `crm-db-bridge/index.ts:198,847`.
-- O que falta: expor `?op=creds_health` em `expert-chat` e `external-db-bridge` (as outras duas citadas viraram órfã/410).
-- Impacto no negócio: diagnóstico de credencial do chat e do catálogo continua manual.
+- Status: COMPLETA — as três funções ativas expõem o snapshot.
+- Origem: `_shared/credentials.ts:226` ("currently crm-db-bridge; expand to ...").
+- O que foi feito: `?op=creds_health` em `expert-chat/index.ts` (CRM do chat + `LOVABLE_API_KEY`, exige sessão porque revela quais integrações existem) e em `external-db-bridge/index.ts` (`EXTERNAL_PROMOBRIND_URL`/`_SERVICE_ROLE_KEY`, antes do rate limit por IP porque é justamente o que se chama quando a consulta falha por credencial). `crm-db-bridge` já tinha.
+- O que ficou de fora e por quê: `quote-sync` e `quote-public-view` citados no comentário original estão órfãs/410 (EDG-08); não faz sentido instrumentar função inerte.
+- Segurança: o snapshot devolve presença, origem (`env`/`db`), alias e os 4 últimos caracteres — nunca o valor.
+- Regressão coberta: `tests/edge-functions/creds-health-expandido.test.ts` (2 testes).
+- Impacto no negócio: quando o chat ou o catélogo param por credencial, dá para apontar qual falta em um comando.
 - Esforço: P
 - Prioridade: P3
 
@@ -568,11 +570,11 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P3
 
 ### EDG-38  Dossiê BI compartilhável sem criação de link e sem conteúdo
-- Status: PARCIAL
+- Status: PARCIAL ? botão e página pública entregues; segredo dedicado segue dependendo de configuração no Supabase.
 - Origem: rota pública `/dossie/:token` (`src/routes/config/public.ts:61,85`; `src/lib/rbac/route-matrix.ts:54`).
-- Evidência no código: POST que cria o token (`bi-share-dossier/index.ts:127-170`) sem chamador; a página só exibe o payload do token (`src/pages/PublicDossierPage.tsx:42-60`); sem `BI_SHARE_SECRET` a assinatura usa a service role (`index.ts:14`).
-- O que falta: botão "compartilhar dossiê" no BI, conteúdo do dossiê na página pública e segredo dedicado obrigatório.
-- Impacto no negócio: vendedor não consegue enviar o dossiê do cliente por link.
+- O que foi feito: o POST que cria o token (`bi-share-dossier/index.ts:127-170`) ganhou chamador real ? `src/components/bi/ShareDossierButton.tsx` (gerar/copiar link, mostra a data de expiração, mensagem própria quando o servidor responde 503 por falta de segredo), montado em `src/pages/BusinessIntelligencePage.tsx:271`. A página pública já renderizava Health, Radar de categorias, 360, sazonalidade e comparativo setorial.
+- O que ainda falta: definir `BI_SHARE_SECRET` no projeto Supabase. Sem ele `resolveBiShareSecret` devolve `null` e a função falha fechado (503), o que é o comportamento correto ? nenhum link sai assinado com a service role.
+- Impacto no negócio: o vendedor consegue enviar o dossiê do cliente por link de 7 dias, sem depender de PDF.
 - Esforço: P
 - Prioridade: P2
 
@@ -662,11 +664,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-48  Teste de conexão "MCP" fingido
-- Status: STUB/MOCK
+- Status: COMPLETA ? o teste agora fala com o `mcp-server`.
 - Origem: aba MCP de `/admin/conexoes`.
-- Evidência no código: `_shared/connection-test-runner.ts:210-215` só conta chaves não revogadas e devolve `ok: true` sem chamar o `mcp-server`.
-- O que falta: chamada `ping` real ao `mcp-server` com chave de teste.
-- Impacto no negócio: conexão MCP aparece "ok" mesmo se o servidor estiver fora.
+- O que era: `_shared/connection-test-runner.ts` contava chaves não revogadas em `mcp_api_keys` e devolvia `ok: true`, sem chamar nada.
+- O que foi feito: `pingMcp()` faz `POST /functions/v1/mcp-server` com `tools/call` do `ping` e só devolve `ok: true` quando o pong chega (JSON-RPC ou SSE). Sem pong, sem resposta HTTP 2xx, ou sem `SUPABASE_SERVICE_ROLE_KEY` no ambiente, o resultado é falha com `error_kind` próprio (`http`, `protocol` ou `config`). A contagem de chaves continua na mensagem, agora **junto** do pong, não no lugar dele.
+- Por que com service role: `mcp-server` não tem entrada em `supabase/config.toml`, então o gateway exige JWT Supabase. O probe assina uma sessão de serviço de 60 s para atravessar o gateway; o `x-mcp-key` continua sendo validado dentro do servidor.
+- Regressão coberta: `tests/edge-functions/connection-test-mcp-real.test.ts` (2 testes) falha se alguém voltar a devolver `ok: true` sem chamar o servidor.
+- Impacto no negócio: painel de conexões deixa de mostrar MCP verde com servidor fora.
 - Esforço: P
 - Prioridade: P3
 
