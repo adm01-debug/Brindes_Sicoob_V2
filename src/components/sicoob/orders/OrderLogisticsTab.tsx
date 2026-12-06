@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useSicoobShipment, useUpdateSicoobShipment } from '@/hooks/sicoob/useSicoobFulfillment';
 import type { OrderStatus } from '@/types/sicoob/orders';
 import { sicoobDocumentIngestService } from '@/services/sicoob/documentIngestService';
+import { OrderDeliveryDetailsCard } from '@/components/sicoob/orders/OrderDeliveryDetailsCard';
 
 interface OrderLogisticsTabProps {
   orderId: string;
@@ -114,6 +115,7 @@ export function OrderLogisticsTab({ orderId, orderStatus, canManage }: OrderLogi
       <ShipmentSummary shipment={shipment} />
       <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
       <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
+      <OrderDeliveryDetailsCard orderId={orderId} canManage={canManage} />
     </div>
   );
 }
