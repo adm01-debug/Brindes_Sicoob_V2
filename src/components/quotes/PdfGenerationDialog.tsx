@@ -99,7 +99,7 @@ async function createPdf(data: ProposalTemplateData, options: PdfOptions,
   return blob;
 }
 
-function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, quoteId: string | undefined, logger: PdfLogger, version: number) {
+function usePdfDocument(data: ProposalTemplateData | null, options: PdfOptions, quoteId: string | undefined, logger: PdfLogger) {
   const [stage, setStage] = useState<Stage>("preview");
   const [progress, setProgress] = useState(0);
   const [progressLabel, setProgressLabel] = useState("");
@@ -225,7 +225,7 @@ export function PdfGenerationDialog({ proposalData, quoteId, quoteNumber, quoteS
     ...(quoteStatus ? { status: quoteStatus } : {}),
     version,
   } : null, [proposalData, quoteId, idHash, quoteStatus, version]);
-  const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated, version);
+  const document = usePdfDocument(effectiveData, preferences.options, quoteId, logPdfGenerated);
   const finalization = usePdfFinalization({ blob: document.blob, quoteId, quoteNumber,
     version, onStatusUpdate, close: () => setOpen(false) });
   const handleOpenChange = (nextOpen: boolean) => {

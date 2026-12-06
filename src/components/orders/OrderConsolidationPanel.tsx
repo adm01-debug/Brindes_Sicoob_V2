@@ -9,6 +9,8 @@ import { QuoteService } from "@/services/QuoteService";
 import { toast } from "sonner";
 import { formatCurrency } from "@/utils/quote-calculations";
 import { cn } from "@/lib/utils";
+import { ConsolidationHistoryColumn } from "@/components/orders/ConsolidationHistoryColumn";
+import { QUOTE_CONSOLIDATIONS_KEY } from "@/hooks/quotes/useQuoteConsolidations";
 
 interface Props {
   singularId: string | null;
@@ -105,6 +107,7 @@ export function OrderConsolidationPanel({ singularId }: Props) {
       toast.success("Orçamentos consolidados com sucesso!");
       setSelectedQuoteIds([]);
       qc.invalidateQueries({ queryKey: ["quotes"] });
+      qc.invalidateQueries({ queryKey: [QUOTE_CONSOLIDATIONS_KEY] });
     } catch {
       toast.error("Erro ao consolidar orçamentos");
     } finally {
@@ -113,5 +116,5 @@ export function OrderConsolidationPanel({ singularId }: Props) {
   };
 
 
-  return <div className="grid grid-cols-1 lg:grid-cols-2 gap-6"><AvailableQuotesColumn quotes={pendingQuotes} loading={isLoading} selectedIds={selectedQuoteIds} onToggle={toggleQuoteSelection} /><SelectedQuotesColumn quotes={pendingQuotes} selectedIds={selectedQuoteIds} consolidating={isConsolidating} onToggle={toggleQuoteSelection} onConsolidate={handleConsolidate} /></div>;
+  return <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6"><AvailableQuotesColumn quotes={pendingQuotes} loading={isLoading} selectedIds={selectedQuoteIds} onToggle={toggleQuoteSelection} /><SelectedQuotesColumn quotes={pendingQuotes} selectedIds={selectedQuoteIds} consolidating={isConsolidating} onToggle={toggleQuoteSelection} onConsolidate={handleConsolidate} /><ConsolidationHistoryColumn singularId={singularId} /></div>;
 }
