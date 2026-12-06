@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0266be4ce0a13fd0c9c97a5a3e7a81f9d4d42ae",
+  "commit": "889139157c80997a5c0df02f7fad92671cfd611a",
   "branch": "main",
-  "data_commit": "2026-12-05T23:23:39-03:00",
+  "data_commit": "2026-12-06T01:56:05-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8891391",
+    "data": "2026-12-06",
+    "assunto": "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)"
+   },
+   {
+    "sha": "c4e5601",
+    "data": "2026-12-06",
+    "assunto": "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)"
+   },
    {
     "sha": "c0266be",
     "data": "2026-12-05",
@@ -121,19 +131,9 @@
     "sha": "c8022ce",
     "data": "2026-12-05",
     "assunto": "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)"
-   },
-   {
-    "sha": "a260fd2",
-    "data": "2026-12-05",
-    "assunto": "feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)"
-   },
-   {
-    "sha": "76fc715",
-    "data": "2026-12-05",
-    "assunto": "docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)"
    }
   ],
-  "arquivos_mudados_7d": 629,
+  "arquivos_mudados_7d": 571,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,14 +157,14 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 93
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 86
+    "mudancas": 94
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
+    "mudancas": 85
+   },
+   {
+    "pasta": "supabase/functions/_shared",
     "mudancas": 85
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5478,
   "arquivos_codigo": 3326,
-  "linhas_codigo": 526427,
+  "linhas_codigo": 526470,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -824,7 +824,7 @@
   },
   "src/hooks": {
    "arquivos": 319,
-   "linhas": 49613
+   "linhas": 49656
   },
   "src/integrations": {
    "arquivos": 3,

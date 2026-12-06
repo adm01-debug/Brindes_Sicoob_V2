@@ -7686,7 +7686,7 @@
    "hooks_exportados": [
     "useQuoteComments"
    ],
-   "linhas": 177,
+   "linhas": 220,
    "dominio": "hooks",
    "tabelas": [
     "profiles",

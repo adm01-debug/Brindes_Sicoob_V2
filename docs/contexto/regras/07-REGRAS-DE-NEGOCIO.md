@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c0266be4ce` · branch `main` · 2026-12-06 02:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `889139157c` · branch `main` · 2026-12-06 06:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1230,6 +1230,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `quarterly` | compara | `src/hooks/useSalesGoals.ts` |
 | `type` | `quote` | escreve | `src/hooks/useProductInsights.ts` |
 | `type` | `quote_comment` | escreve | `src/hooks/useQuoteComments.ts` |
+| `type` | `quote_mention` | escreve | `src/hooks/useQuoteComments.ts` |
 | `type` | `react_error_boundary` | escreve | `src/components/common/ErrorBoundary.tsx`<br>`src/components/errors/EnhancedErrorBoundary.tsx` |
 | `type` | `recent` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `recommended` | escreve | `src/components/search/SmartSuggestions.tsx` |
@@ -1415,8 +1416,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| `status` | `unknown` | compara, escreve | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/utils/price-freshness.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
-| … +110 linhas — lista completa em `context.json` | | | |
+| … +111 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5319,6 +5319,7 @@ _nenhum item encontrado_
 | 3 | `src/hooks/useProductInsights.ts` |
 | 20 | `src/hooks/useProductRecommendations.ts` |
 | 1 | `src/hooks/useQuoteApproval.ts` |
+| 500 | `src/hooks/useQuoteComments.ts` |
 | 200 | `src/hooks/useQuoteHistory.ts` |
 | 50 | `src/hooks/useRoleMigration.ts` |
 | 5000 | `src/hooks/useSalesHistory.ts` |

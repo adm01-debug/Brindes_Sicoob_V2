@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0266be4ce0a13fd0c9c97a5a3e7a81f9d4d42ae` (2026-12-05T23:23:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `889139157c80997a5c0df02f7fad92671cfd611a` (2026-12-06T01:56:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5478 |
 | arquivos_codigo | 3326 |
-| linhas_codigo | 526427 |
+| linhas_codigo | 526470 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -492,13 +492,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38496 nós · 64577 arestas · 2860 comunidades · grafo do commit `c0266be4`
-- comunidades maiores: ref_lib (655), ref_components (530), @tanstack/react-query (317), lucide-react (310), ref_integrations (289), ref_node_fs (272), ref_contexts (213), react-router-dom (201), cors.ts (197), ref_pages (184), ref_stores (170), getCorsHeaders (150)
+- 38497 nós · 64579 arestas · 2805 comunidades · grafo do commit `88913915`
+- comunidades maiores: ref_components (551), ref_integrations (530), ref_lib (465), lucide-react (316), ref_hooks (258), getCorsHeaders (226), ref_node_fs (221), react-router-dom (209), framer-motion (205), sonner (196), date-fns (182), Validação do plano — sessão 2026-09-14 (152)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (50)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
 - scripts/db/apply-sicoob-migrations.mjs (27)
 - package.json (16)
 - scripts/automation.config.json (14)
@@ -730,6 +730,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `8891391` feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)
+- 2026-12-06 `c4e5601` docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)
 - 2026-12-05 `c0266be` fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)
 - 2026-12-06 `eae775d` docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)
 - 2026-12-06 `974ffbd` fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)
@@ -743,8 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `363b086` docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)
 - 2026-12-05 `ebde18e` fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)
 - 2026-12-05 `0ba3669` fix(cron): libera a fila de notificacoes no gateway (401 a cada 5 min) (#697)
-- 2026-12-05 `3eb08ab` fix(indice): marca como resolvidas 10 lacunas ja medidas (#698)
-- 2026-12-05 `233f02b` docs(indice): EDG-15 resolvido em producao e provado ponta a ponta (#693)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
