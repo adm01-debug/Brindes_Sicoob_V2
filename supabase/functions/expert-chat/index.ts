@@ -6,7 +6,7 @@ import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { callAiWithTracking, checkAiQuota, QuotaExceededError } from '../_shared/ai-usage.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { runBotProtection } from '../_shared/bot-protection.ts';
-import { resolveCredential } from '../_shared/credentials.ts';
+import { buildCredentialsHealth, resolveCredential } from '../_shared/credentials.ts';
 import { normalizeAssistantContext } from '../_shared/assistant-context.ts';
 import {
   EXPERT_CHAT_CLIENT_MESSAGE_ROLES,
@@ -592,10 +592,38 @@ async function streamAssistantResponse({
 // MAIN HANDLER
 // ============================================
 
+/** Credenciais que o chat usa para montar o contexto do cliente (EDG-09). */
+function buildCredsHealth() {
+  return buildCredentialsHealth([
+    "EXTERNAL_CRM_URL",
+    "EXTERNAL_CRM_SERVICE_ROLE_KEY",
+    "EXTERNAL_CRM_ANON_KEY",
+    "LOVABLE_API_KEY",
+  ]);
+}
+
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
+  }
+
+  // Diagnóstico de credencial sem vazar valor. Exige sessão: sem isso
+  // qualquer anônimo mapearia quais integrações estão configuradas.
+  if (new URL(req.url).searchParams.get("op") === "creds_health") {
+    try {
+      const diagAuth = await authenticateRequest(req);
+      const snapshot = await buildCredsHealth();
+      return new Response(JSON.stringify({ ...snapshot, solicitado_por: diagAuth.userId }), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    } catch (err) {
+      // Falha de credencial não é falha de sessão: o snapshot devolve o que
+      // falta em vez de esconder o diagnóstico atrás de um erro de auth.
+      console.error("[expert-chat] creds_health sem sessão", (err as { status?: number })?.status ?? "?");
+      return authErrorResponse(err, corsHeaders);
+    }
   }
 
   try {
