@@ -6394,6 +6394,13 @@
    "src/services/quoteStatusTransition.ts",
    "src/utils/proposalPdfReactGenerator.ts"
   ],
+  "src/components/quotes/QuoteAccessLogCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useQuoteAccessLog.ts"
+  ],
   "src/components/quotes/QuoteApprovalCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -9007,6 +9014,10 @@
    "src/lib/logger.ts",
    "src/lib/push-subscription.ts"
   ],
+  "src/hooks/useQuoteAccessLog.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/useQuoteApproval.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
@@ -10552,6 +10563,7 @@
    "src/components/pdf/ProposalHtmlTemplate.tsx",
    "src/components/presentation/PresentationMode.tsx",
    "src/components/quotes/PdfGenerationDialog.tsx",
+   "src/components/quotes/QuoteAccessLogCard.tsx",
    "src/components/quotes/QuoteApprovalLinkCard.tsx",
    "src/components/quotes/QuoteApprovalNotes.tsx",
    "src/components/quotes/QuoteClientInfo.tsx",
@@ -10580,6 +10592,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/quotes/useQuotes.ts",
    "src/hooks/useDiscountApproval.ts",
+   "src/hooks/useQuoteAccessLog.ts",
    "src/lib/quote-status-config.ts",
    "src/pages/quote-view/useQuoteViewData.ts",
    "src/services/quoteStatusTransition.ts"
@@ -11654,6 +11667,7 @@
    "src/components/pdf/ProposalHtmlTemplate.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/quotes/useQuotes.ts",
+   "src/hooks/useQuoteAccessLog.ts",
    "src/hooks/useQuoteApproval.ts",
    "src/lib/crm-db.ts",
    "src/pages/quote-view/QuoteActionHandlers.ts",

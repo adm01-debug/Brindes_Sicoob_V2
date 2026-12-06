@@ -8121,6 +8121,7 @@
     "useProposalData",
     "useQuery",
     "useQueryClient",
+    "useQuoteAccessLog",
     "useQuoteApproval",
     "useQuoteComments",
     "useQuoteHistory",
@@ -8150,6 +8151,7 @@
     "useOrdersList",
     "useOrganization",
     "useProductPrintAreasV2",
+    "useQuoteAccessLog",
     "useQuoteApproval",
     "useQuoteComments",
     "useQuoteHistory",
@@ -8181,6 +8183,7 @@
     "profiles",
     "proposals",
     "quote_approval_tokens",
+    "quote_audit_logs",
     "quote_comments",
     "quote_history",
     "quote_item_personalizations",
@@ -8205,6 +8208,7 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_order_audit_event",
+    "log_quote_action",
     "log_rls_denial",
     "prepare_sicoob_order_confirmation",
     "request_discount_approval_atomic",
@@ -8234,7 +8238,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 158
   },
   {
    "protegida": true,
@@ -8458,6 +8462,7 @@
     "useProposalData",
     "useQuery",
     "useQueryClient",
+    "useQuoteAccessLog",
     "useQuoteApproval",
     "useQuoteComments",
     "useQuoteHistory",
@@ -8487,6 +8492,7 @@
     "useOrdersList",
     "useOrganization",
     "useProductPrintAreasV2",
+    "useQuoteAccessLog",
     "useQuoteApproval",
     "useQuoteComments",
     "useQuoteHistory",
@@ -8518,6 +8524,7 @@
     "profiles",
     "proposals",
     "quote_approval_tokens",
+    "quote_audit_logs",
     "quote_comments",
     "quote_history",
     "quote_item_personalizations",
@@ -8542,6 +8549,7 @@
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_order_audit_event",
+    "log_quote_action",
     "log_rls_denial",
     "prepare_sicoob_order_confirmation",
     "request_discount_approval_atomic",
@@ -8571,7 +8579,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 158
   },
   {
    "protegida": true,

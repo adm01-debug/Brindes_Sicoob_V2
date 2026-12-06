@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 397,
+ "total": 398,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -7595,6 +7595,35 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useQuoteAccessLog.ts",
+   "hooks_exportados": [
+    "useQuoteAccessLog"
+   ],
+   "linhas": 99,
+   "dominio": "hooks",
+   "tabelas": [
+    "profiles",
+    "quote_audit_logs"
+   ],
+   "rpcs": [
+    "log_quote_action"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/quotes/QuoteAccessLogCard.tsx",
+    "src/pages/QuoteViewPage.tsx",
+    "src/pages/quote-view/useQuoteViewData.ts"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useQuoteApproval.ts",
    "hooks_exportados": [
     "useQuoteApproval"
@@ -9814,7 +9843,7 @@
    "hooks_exportados": [
     "useQuoteViewData"
    ],
-   "linhas": 312,
+   "linhas": 318,
    "dominio": "pages/quote-view",
    "tabelas": [],
    "rpcs": [],

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1042,
+ "total": 1044,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 812
+  "unit": 814
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 772
+   "arquivos": 774
   },
   {
    "padrao": "e2e/",
@@ -4712,6 +4712,24 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/hooks/quote/QuoteAccessLogCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/components/quotes/QuoteAccessLogCard.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/hooks/quote/useQuoteAccessLog.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/hooks/useQuoteAccessLog.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/hooks/quote/useQuoteInitialization.load-error.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -9330,6 +9348,7 @@
   "src/components/products/StatsPopover.tsx": 1,
   "src/components/products/useStockChartData.ts": 1,
   "src/components/quotes/CompanyContactSelector.tsx": 1,
+  "src/components/quotes/QuoteAccessLogCard.tsx": 1,
   "src/components/quotes/QuoteApprovalCard.tsx": 1,
   "src/components/quotes/QuoteAutoSave.tsx": 4,
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 4,
@@ -9504,6 +9523,7 @@
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
   "src/hooks/useProductsLightweight.ts": 1,
+  "src/hooks/useQuoteAccessLog.ts": 1,
   "src/hooks/useQuoteApproval.ts": 1,
   "src/hooks/useQuoteApprovalToken.ts": 1,
   "src/hooks/useQuoteBuilderState.ts": 3,

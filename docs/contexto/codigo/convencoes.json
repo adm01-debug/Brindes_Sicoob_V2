@@ -6,12 +6,12 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (994)",
+   "src/components (995)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (291)",
+   "src/hooks (292)",
    "src/components (64)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (772)",
+   "tests/ (774)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1169)"
+  ".tsx (1170)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)",
    "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)",
    "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)",
    "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)",
-   "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)",
-   "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)"
+   "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

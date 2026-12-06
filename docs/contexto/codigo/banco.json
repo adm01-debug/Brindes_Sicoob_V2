@@ -26726,7 +26726,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 35,
+   "usada_no_front": 36,
    "usada_em_edges": [
     "crm-db-bridge",
     "e2e-auth-test",
@@ -28366,11 +28366,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "quote_comments": {
    "colunas": {
@@ -42064,6 +42064,11 @@
   },
   {
    "nome": "log_order_audit_event",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "log_quote_action",
    "definida": true,
    "usada_em": 1
   },

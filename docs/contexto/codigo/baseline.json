@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ae3b9de89d70733606f7da52ef347f9a0720d9f1",
+  "commit": "19599789c86bc9244d6337d2f21502f965c38f89",
   "branch": "main",
-  "data_commit": "2026-12-06T12:11:38Z",
+  "data_commit": "2026-12-06T12:26:46Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1959978",
+    "data": "2026-12-06",
+    "assunto": "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)"
+   },
    {
     "sha": "ae3b9de",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "d0be260",
     "data": "2026-12-05",
     "assunto": "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)"
-   },
-   {
-    "sha": "818bea7",
-    "data": "2026-12-05",
-    "assunto": "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)"
    }
   ],
-  "arquivos_mudados_7d": 553,
+  "arquivos_mudados_7d": 558,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 100
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5482,
-  "arquivos_codigo": 3330,
-  "linhas_codigo": 526841,
+  "arquivos_total": 5486,
+  "arquivos_codigo": 3334,
+  "linhas_codigo": 527244,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1169,
-  "hooks": 397,
+  "componentes": 1170,
+  "hooks": 398,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1042,
+  "testes": 1044,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1123,
-   "linhas": 167922
+   "arquivos": 1124,
+   "linhas": 168036
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 319,
-   "linhas": 49656
+   "arquivos": 320,
+   "linhas": 49755
   },
   "src/integrations": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52866
+   "linhas": 52879
   },
   "src/routes": {
    "arquivos": 9,
@@ -951,8 +951,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 176,
-   "linhas": 19985
+   "arquivos": 178,
+   "linhas": 20162
   },
   "tests/integration": {
    "arquivos": 4,

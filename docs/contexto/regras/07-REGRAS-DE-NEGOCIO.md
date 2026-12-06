@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ae3b9de89d` · branch `main` · 2026-12-06 12:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19599789c8` · branch `main` · 2026-12-06 12:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1482,6 +1482,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
 | ALLOWED_FRESHNESS_THRESHOLDS | 30, 60, 90 | `src/hooks/useProductFreshnessOverride.ts` |
 | EstadoInscricao | desconhecida \| ativa \| inativa \| falhou | `src/hooks/usePushNotifications.tsx` |
+| QuoteAccessAction | viewed \| pdf_downloaded \| approval_link_shared | `src/hooks/useQuoteAccessLog.ts` |
 | RoleName | dev \| supervisor \| agente | `src/hooks/useRBAC.tsx` |
 | ReplenishmentStatus | active \| expiring_soon \| expired | `src/hooks/useReplenishments.ts` |
 | StockStatus | in-stock \| low-stock \| out-of-stock | `src/hooks/useReplenishments.ts` |
@@ -5318,6 +5319,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/useNotificationOmnichannel.ts` |
 | 3 | `src/hooks/useProductInsights.ts` |
 | 20 | `src/hooks/useProductRecommendations.ts` |
+| 200 | `src/hooks/useQuoteAccessLog.ts` |
 | 1 | `src/hooks/useQuoteApproval.ts` |
 | 500 | `src/hooks/useQuoteComments.ts` |
 | 200 | `src/hooks/useQuoteHistory.ts` |
@@ -5815,7 +5817,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7447 testes em 839 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7456 testes em 841 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6119,7 +6121,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +539 linhas — lista completa em `context.json` | | |
+| … +541 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6566,6 +6568,7 @@ _nenhum item encontrado_
 | Falha de consulta nao pode virar "sem historico": o grafico tem estado de | `src/hooks/useProductPriceHistory.ts` |
 | Permissão só libera notificação local. A inscrição torna o dispositivo | `src/hooks/usePushNotifications.tsx` |
 | falhar a permissão continua concedida, mas não há entrega — quem chama | `src/hooks/usePushNotifications.tsx` |
+| usuário (abrir, baixar PDF, compartilhar link) não pode ser interrompida. | `src/hooks/useQuoteAccessLog.ts` |
 | campos depois do snapshot inicial e isso não pode contar como "alteração | `src/hooks/useQuoteBuilderState.ts` |
 | * Status que a tela deve passar a considerar vigente, ou `null` quando nada | `src/hooks/useQuoteBuilderState.ts` |
 | trabalho não salvo e não pode ser levada embora na saída para o detalhe. | `src/hooks/useQuoteBuilderState.ts` |
@@ -6606,5 +6609,4 @@ _nenhum item encontrado_
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
-| apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +445 linhas — lista completa em `context.json` | |
+| … +446 linhas — lista completa em `context.json` | |
