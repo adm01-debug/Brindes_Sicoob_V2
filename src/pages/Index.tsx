@@ -12,6 +12,7 @@ import { CatalogContent } from '@/components/catalog/CatalogContent';
 import { CatalogStorefrontHero } from '@/components/catalog/CatalogStorefrontHero';
 import { useCatalogState } from '@/hooks/useCatalogState';
 import { BannerCarousel } from '@/components/cms/BannerCarousel';
+import { PortfolioShowcase } from '@/components/cms/PortfolioShowcase';
 import type { ExternalVariantStock } from '@/hooks/useExternalVariantStock';
 
 type CatalogState = ReturnType<typeof useCatalogState>;
@@ -278,6 +279,7 @@ export default function Index() {
             <StorefrontHero catalog={catalog} />
             <BannerCarousel />
             <CatalogSection catalog={catalog} />
+            <PortfolioShowcase />
             <HowToBuy />
           </div>
         </div>
