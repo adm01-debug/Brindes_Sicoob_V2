@@ -84,6 +84,7 @@ jobs:
             collections-watcher \
             quote-followup-reminders \
             seasonal-peak-reminders \
+            error-monitor \
             ownership-audit \
             block-ip-temporarily \
             force-global-logout \
