@@ -29,24 +29,28 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    const stats = {
-      deleted_read_old: 0,
-    };
-
-    // Delete read notifications older than 90 days using the existing RPC
+    // A RPC não devolve contagem, então não há número a inventar aqui.
+    // Mede-se o efeito pela tabela antes/depois, e falha da RPC vira erro.
     const { error: cleanupError } = await supabase.rpc('cleanup_old_notifications');
 
     if (cleanupError) {
-      console.warn('Cleanup RPC warning:', cleanupError.message);
-    } else {
-      stats.deleted_read_old = -1; // RPC doesn't return count
+      console.error('Cleanup RPC failed:', cleanupError.message);
+      return new Response(
+        JSON.stringify({
+          success: false,
+          limpou: false,
+          erro: 'limpeza_falhou',
+          detalhe: cleanupError.message,
+        }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     return new Response(
-      JSON.stringify({ 
-        success: true, 
+      JSON.stringify({
+        success: true,
+        limpou: true,
         timestamp: new Date().toISOString(),
-        stats 
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );

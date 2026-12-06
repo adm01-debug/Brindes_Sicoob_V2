@@ -113,7 +113,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
-  "process-queue": { category: "service", rationale: "pg_cron — fila de jobs" },
+  "process-queue": { category: "service", rationale: "despachante interno de notificacoes in-app: agrupa nao lidas por usuario e dispara cleanup_old_notifications; nao ha fila de jobs" },
   "process-scheduled-reports": { category: "service", rationale: "pg_cron — relatórios" },
   "monthly-health-report": { category: "service", rationale: "Relatório mensal protegido por segredo interno dedicado", enforcedBy: "custom" },
   "process-batch-export": { category: "service", rationale: "Processamento de exportações protegido por segredo interno dedicado", enforcedBy: "custom" },
