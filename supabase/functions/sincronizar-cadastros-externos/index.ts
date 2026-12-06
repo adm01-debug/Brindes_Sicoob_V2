@@ -73,20 +73,19 @@ async function lerTudo(
   return linhas;
 }
 
-/** Marca como inativo o que nao veio nesta rodada. */
+/** Marca como inativo o que nao veio nesta rodada.
+ *  Roda dentro do banco (RPC): com centenas de ids a lista nao cabe na URL do PostgREST. */
 async function desativarAusentes(
   service: ReturnType<typeof castSupabaseClient>,
-  tabela: string,
+  tabela: "espelho_fornecedores" | "espelho_transportadoras" | "espelho_colaboradores",
   idsPresentes: string[],
-  coluna = "source_id",
 ): Promise<number> {
-  let query = service.from(tabela).update({ ativo: false, updated_at: new Date().toISOString() }).eq("ativo", true);
-  if (idsPresentes.length > 0) {
-    query = query.not(coluna, "in", `(${idsPresentes.map((id) => `"${id}"`).join(",")})`);
-  }
-  const { data, error } = await query.select(coluna);
+  const { data, error } = await service.rpc("desativar_ausentes_espelho", {
+    p_tabela: tabela,
+    p_ids: idsPresentes,
+  });
   if (error) throw new Error(`${tabela}: desativacao falhou: ${error.message}`);
-  return (data ?? []).length;
+  return Number(data ?? 0);
 }
 
 async function sincronizarFornecedores(
