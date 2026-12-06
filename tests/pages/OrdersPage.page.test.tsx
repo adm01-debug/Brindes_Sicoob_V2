@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   useOrdersList: vi.fn(),
   refetch: vi.fn(),
+  duplicateOrder: vi.fn(),
 }));
 
 vi.mock('react-router-dom', async (importOriginal) => {
@@ -21,6 +22,7 @@ vi.mock('react-router-dom', async (importOriginal) => {
 });
 vi.mock('@/hooks/orders/useOrders', () => ({
   useOrdersList: mocks.useOrdersList,
+  useOrderActions: () => ({ duplicateOrder: mocks.duplicateOrder }),
   ORDER_STATUS_LABELS: {},
 }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ user: { id: 'vendedor-1' } }) }));
