@@ -136,6 +136,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     enforcedBy: "custom",
   },
   "ai-recommendations": { category: "authenticated", rationale: "Recomendações IA do user logado" },
+  "ai-workflow-step": { category: "authenticated", rationale: "Executa uma etapa do canvas Workflows IA (ADM-31) do user logado" },
   "elevenlabs-scribe-token": { category: "authenticated", rationale: "Token TTS do user" },
   "elevenlabs-tts": { category: "authenticated", rationale: "TTS do user" },
   "expert-chat": {

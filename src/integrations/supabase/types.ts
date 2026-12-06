@@ -1465,6 +1465,48 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_workflows: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          last_run_at: string | null
+          last_run_status: string | null
+          last_run_summary: Json | null
+          name: string
+          owner_id: string
+          status: string
+          steps: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_run_at?: string | null
+          last_run_status?: string | null
+          last_run_summary?: Json | null
+          name: string
+          owner_id: string
+          status?: string
+          steps?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_run_at?: string | null
+          last_run_status?: string | null
+          last_run_summary?: Json | null
+          name?: string
+          owner_id?: string
+          status?: string
+          steps?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_usage_events: {
         Row: {
           created_at: string
@@ -13145,6 +13187,10 @@ export type Database = {
           requested_discount_percent: number
           seller_id: string
         }[]
+      }
+      record_ai_workflow_run: {
+        Args: { p_run_status: string; p_summary?: Json; p_workflow_id: string }
+        Returns: undefined
       }
       retry_failed_webhook_deliveries: { Args: never; Returns: Json }
       retry_own_sicoob_export_job: {
