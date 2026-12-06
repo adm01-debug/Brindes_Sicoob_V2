@@ -836,18 +836,18 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### SIC-140  Isolamento entre cooperativas sem prova integrada
 - Status: RESOLVIDO
 - Origem: `docs/execucao/preflight-reconciliacao-sicoob.md:16-18` ("validar ... em duas cooperativas"); `dossie.md:219`
-- Evid\u00eancia do defeito: `sicoob_rls_validation.sql` desligava triggers, rodava como superusu\u00e1rio (onde RLS n\u00e3o se aplica) e s\u00f3 imprimia `NOTICE` — passava mesmo se a cooperativa B enxergasse os pedidos da A. Al\u00e9m disso ningu\u00e9m rodava o arquivo: nenhuma refer\u00eancia em CI, script ou workflow.
+- Evidência do defeito: `sicoob_rls_validation.sql` desligava triggers, rodava como superusuário (onde RLS não se aplica) e só imprimia `NOTICE` — passava mesmo se a cooperativa B enxergasse os pedidos da A. Além disso ninguém rodava o arquivo: nenhuma referência em CI, script ou workflow.
 - Entrega: `supabase/tests/sicoob_isolamento_cooperativas.sql`
-  - Semeia **duas cooperativas** (A e B), dois PAs, cinco personas com pap\u00e9is reais em `user_roles` e um pedido de cada cooperativa.
-  - Cada persona entra com `SET LOCAL role = authenticated` e `request.jwt.claims` no mesmo formato que o PostgREST injeta — ent\u00e3o `auth.uid()`, as fun\u00e7\u00f5es `is_*` e as policies valem de verdade.
-  - **Falha com exce\u00e7\u00e3o** quando h\u00e1 vazamento (n\u00e3o s\u00f3 avisa). Termina em `ROLLBACK`: nada fica no banco.
-  - 6 asser\u00e7\u00f5es: vendedor A, vendedor B, gestor A, gestor B, gerente de PA A1, e alcance por id direto de pedido da B.
-- Verificado em Postgres 16 descart\u00e1vel (nunca em produ\u00e7\u00e3o), com o schema e as policies copiados das migrations:
-  - policies corretas \u2192 sa\u00edda **0**, `SIC-140: OK, isolamento provado`;
-  - policy do gestor sabotada (sem `cooperative_id = current_user_cooperativa_id()`) \u2192 sa\u00edda **3**, `SIC-140 FALHOU: gestor A ve 1 pedido - obtido 2, esperado 1`. Prova que o teste pega o vazamento.
+  - Semeia **duas cooperativas** (A e B), dois PAs, cinco personas com papéis reais em `user_roles` e um pedido de cada cooperativa.
+  - Cada persona entra com `SET LOCAL role = authenticated` e `request.jwt.claims` no mesmo formato que o PostgREST injeta — então `auth.uid()`, as funções `is_*` e as policies valem de verdade.
+  - **Falha com exceção** quando há vazamento (não só avisa). Termina em `ROLLBACK`: nada fica no banco.
+  - 6 asserções: vendedor A, vendedor B, gestor A, gestor B, gerente de PA A1, e alcance por id direto de pedido da B.
+- Verificado em Postgres 16 descartável (nunca em produção), com o schema e as policies copiados das migrations:
+  - policies corretas → saída **0**, `SIC-140: OK, isolamento provado`;
+  - policy do gestor sabotada (sem `cooperative_id = current_user_cooperativa_id()`) → saída **3**, `SIC-140 FALHOU: gestor A ve 1 pedido - obtido 2, esperado 1`. Prova que o teste pega o vazamento.
 - Como rodar: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/sicoob_isolamento_cooperativas.sql`
-- O que falta: ligar essa su\u00edte ao CI e o E2E com persona de PA na interface. Hoje a prova \u00e9 no n\u00edvel do banco, que \u00e9 onde a regra mora.
-- Esfor\u00e7o: M
+- O que falta: ligar essa suíte ao CI e o E2E com persona de PA na interface. Hoje a prova é no nível do banco, que é onde a regra mora.
+- Esforço: M
 - Prioridade: P1
 
 ### SIC-141  Parâmetros operacionais por cooperativa
