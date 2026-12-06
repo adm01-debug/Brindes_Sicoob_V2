@@ -20,9 +20,8 @@ vi.mock('@/hooks/quotes/useQuoteConsolidations', async (importOriginal) => {
   return { ...actual, useQuoteConsolidations: () => estado };
 });
 
-const { ConsolidationHistoryColumn } = await import(
-  '@/components/orders/ConsolidationHistoryColumn'
-);
+const { ConsolidationHistoryColumn } =
+  await import('@/components/orders/ConsolidationHistoryColumn');
 
 const consolidacao: QuoteConsolidationRow = {
   id: 'c-1',
