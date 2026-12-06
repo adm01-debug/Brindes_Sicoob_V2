@@ -107,7 +107,7 @@ export default function ProductMatchPage() {
     isError,
     error,
     refetch,
-  } = useProducts({ limit: 500 });
+  } = useProducts();
   // O catalogo ficticio agora exige ?demo=1, como em src/pages/trends/is-demo-mode.ts.
   // Antes o fallback era incondicional: catalogo externo fora do ar ou vazio e a tela
   // mostrava 96 produtos inventados, com preco e SKU plausiveis, como se fossem o
