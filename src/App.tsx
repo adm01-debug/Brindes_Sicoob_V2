@@ -58,6 +58,7 @@ const RouteSuspense = ({ children }: { children: ReactNode }) => {
 const Index = lazyWithRetry(() => import("./pages/Index"));
 const CustomizableDashboard = lazyWithRetry(() => import("./pages/CustomizableDashboard"));
 const MeuPerfilPage = lazyWithRetry(() => import("./pages/MeuPerfilPage"));
+const MinhaSegurancaPage = lazyWithRetry(() => import("./pages/MinhaSegurancaPage"));
 const OrdersPage = lazyWithRetry(() => import("./pages/OrdersPage").then((module) => ({ default: module.OrdersPage })));
 const OrderDetailPage = lazyWithRetry(() => import("./pages/OrderDetailPage"));
 const ClientsPage = lazyWithRetry(() => import("./pages/ClientsPage"));
@@ -121,6 +122,7 @@ const router = createBrowserRouter([
                             <Route path="/dashboard" element={<RouteSuspense><CustomizableDashboard /></RouteSuspense>} />
                             <Route path="/perfil" element={<RouteSuspense><MeuPerfilPage /></RouteSuspense>} />
                             <Route path="/configuracoes" element={<RouteSuspense><MeuPerfilPage /></RouteSuspense>} />
+                            <Route path="/seguranca" element={<RouteSuspense><MinhaSegurancaPage /></RouteSuspense>} />
 
                             {/* Feature Modules */}
                             {productRoutes.map(r => (
