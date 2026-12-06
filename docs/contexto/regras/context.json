@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "db803b24c93fb920827727f4d8b22cee9d242fa0",
+  "sha": "e146216eed7807e4227bdda245f1cb62d7deb383",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 14:51 UTC",
-  "files_total": 5515,
-  "code_files": 4069,
-  "code_lines": 600182
+  "generated_at": "2026-12-06 15:13 UTC",
+  "files_total": 5518,
+  "code_files": 4072,
+  "code_lines": 600797
  },
  "version": "1.3.2",
- "facts_hash": "caf54059fce36447",
+ "facts_hash": "23880d61b5292fed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1575,
-   ".tsx": 1533,
+   ".ts": 1576,
+   ".tsx": 1535,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -58548,7 +58548,9 @@
     "tables_transitive": [
      "magic_up_brand_kits",
      "magic_up_campaigns",
+     "magic_up_comments",
      "magic_up_generations",
+     "magic_up_reactions",
      "profiles",
      "seller_cart_items",
      "seller_carts",
@@ -58565,7 +58567,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 132
+    "deps_count": 134
    },
    {
     "path": "",
@@ -64955,7 +64957,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1335,
+  "components_count": 1337,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66372,6 +66374,10 @@
    {
     "name": "useLogoColorAnalysis",
     "file": "src/hooks/useLogoColorAnalysis.ts"
+   },
+   {
+    "name": "useMagicUpFeedback",
+    "file": "src/hooks/useMagicUpFeedback.ts"
    },
    {
     "name": "useMagicUpGeneration",
@@ -67844,8 +67850,8 @@
   },
   {
    "module": "src/components",
-   "files": 1134,
-   "lines": 169871,
+   "files": 1135,
+   "lines": 170157,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68186,8 +68192,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 326,
-   "lines": 50395,
+   "files": 327,
+   "lines": 50560,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68229,7 +68235,9 @@
     "login_attempts",
     "magic_up_brand_kits",
     "magic_up_campaigns",
+    "magic_up_comments",
     "magic_up_generations",
+    "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
     "notification_digests",
@@ -68641,7 +68649,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52932,
+   "lines": 52938,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69640,8 +69648,8 @@
   },
   {
    "module": "tests",
-   "files": 806,
-   "lines": 103722,
+   "files": 807,
+   "lines": 103880,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70776,6 +70784,17 @@
      "src/hooks/useMagicUpState.ts"
     ]
    },
+   "magic_up_comments": {
+    "select": [
+     "src/hooks/useMagicUpFeedback.ts"
+    ],
+    "insert": [
+     "src/hooks/useMagicUpFeedback.ts"
+    ],
+    "delete": [
+     "src/hooks/useMagicUpFeedback.ts"
+    ]
+   },
    "magic_up_generations": {
     "insert": [
      "src/hooks/useMagicUpGeneration.ts"
@@ -70792,6 +70811,17 @@
     ],
     "delete": [
      "src/hooks/useMagicUpGeneration.ts"
+    ]
+   },
+   "magic_up_reactions": {
+    "select": [
+     "src/hooks/useMagicUpFeedback.ts"
+    ],
+    "delete": [
+     "src/hooks/useMagicUpFeedback.ts"
+    ],
+    "insert": [
+     "src/hooks/useMagicUpFeedback.ts"
     ]
    },
    "material_groups": {
@@ -72886,6 +72916,13 @@
     "updated_at",
     "user_id"
    ],
+   "magic_up_comments": [
+    "author_name",
+    "comment",
+    "created_at",
+    "generation_id",
+    "id"
+   ],
    "magic_up_generations": [
     "aspect_ratio",
     "channel",
@@ -72902,6 +72939,11 @@
     "scene_title",
     "status",
     "user_id"
+   ],
+   "magic_up_reactions": [
+    "generation_id",
+    "id",
+    "reaction_type"
    ],
    "material_groups": [
     "id",
@@ -76029,9 +76071,7 @@
    "geo_allowed_countries",
    "industry_recommendation_products",
    "logistics_tracking",
-   "magic_up_comments",
    "magic_up_public_shares",
-   "magic_up_reactions",
    "manager_notification_config",
    "mcp_full_grantors",
    "notification_channels",
@@ -77519,6 +77559,11 @@
     "file": "src/components/kit-library/KitLibraryFilters.tsx",
     "name": "SortOption",
     "values": "recent | price-desc | name-asc | usage-desc | last-used"
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "name": "REACOES_DISPONIVEIS",
+    "values": "{ tipo: 'aprovado', rotulo: 'Aprovado', icone: ThumbsUp }, { tipo: 'amei', rotulo: 'Amei', icone: Heart }, { tipo: 'ajustar', rotulo: 'Pedir ajuste', icone: Wrench },"
    },
    {
     "file": "src/components/mockup/techniqueColorUtils.ts",
@@ -80404,6 +80449,10 @@
    {
     "file": "src/components/layout/PermissionsError.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "msg": "\n      className="
    },
    {
     "file": "src/components/magic-up/PromptGenerator.tsx",
@@ -98789,6 +98838,16 @@
     "value": "5000"
    },
    {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "name": "SEM_GERACAO",
+    "value": "'Gere uma imagem para registrar o retorno do cliente.'"
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "name": "SEM_COMENTARIO",
+    "value": "'Nenhum comentário registrado nesta imagem.'"
+   },
+   {
     "file": "src/components/mockup/ArtFileUpload.tsx",
     "name": "MAX_SIZE_MB",
     "value": "25"
@@ -103329,6 +103388,24 @@
     "file": "src/components/magic-up/MagicUpCampaignPanel.tsx",
     "field": "status",
     "value": "draft",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "field": "tipo",
+    "value": "aprovado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "field": "tipo",
+    "value": "amei",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    "field": "tipo",
+    "value": "ajustar",
     "kind": "escreve"
    },
    {
@@ -114228,6 +114305,18 @@
     "name": "calculateKitStockForecast",
     "params": "items: KitItem[], kitQuantity: number, { products, variants, sources }: ForecastData,",
     "body": "const itemsAtRisk: KitStockForecast['itemsAtRisk'] = []; let latestCoverageDate: string | null = null; const indexes = createIndexes({ products, variants, sources }); for (const requirement of buildRequirements(items, kitQuantity)) { const risk = calculateRisk(requirement, indexes); if (!risk) continue; itemsAtRisk.push(risk.item); if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) { latestCoverageDate = risk.coverageDate; } } const hasCompleteReplenishment …"
+   },
+   {
+    "file": "src/hooks/useMagicUpFeedback.ts",
+    "name": "buscarFeedback",
+    "params": "generationId: string",
+    "body": "const [comentarios, reacoes] = await Promise.all([ supabase .from('magic_up_comments') .select('id, author_name, comment, created_at') .eq('generation_id', generationId) .order('created_at', { ascending: false }), supabase .from('magic_up_reactions') .select('id, reaction_type') .eq('generation_id', generationId), ]); if (comentarios.error) throw comentarios.error; if (reacoes.error) throw reacoes.error; return { comments: (comentarios.data ?? []).map((linha) => ({ id: linha.id, authorName: linh …"
+   },
+   {
+    "file": "src/hooks/useMagicUpFeedback.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": ""
    },
    {
     "file": "src/hooks/useMagicUpGeneration.ts",
@@ -127924,6 +128013,42 @@
    {
     "file": "tests/components/layout/SidebarReorganized.behavior.test.ts",
     "name": "aplica contadores também a itens filhos"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "MagicUpFeedbackPanel"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "pede uma geração antes de aceitar comentário"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "mostra a falha de leitura como alerta, não como "
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "diz que não há comentário quando a consulta volta vazia"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "registra o comentário com autor e texto limpos"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "alterna a reação pelo id que já está em tela, sem upsert"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "lista o comentário com autor e oferece exclusão nomeada"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "mensagemDeFalhaNoFeedback"
+   },
+   {
+    "file": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    "name": "traduz 42501 e 23503 em frase, sem vazar SQL"
    },
    {
     "file": "tests/components/mockup/MockupHistoryPanel.test.tsx",
@@ -171007,6 +171132,58 @@
       "escreve:src/hooks/useStepUpAuth.ts"
      ]
     },
+    "tipo": {
+     "aprovado": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "amei": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "ajustar": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "date": [
+      "escreve:src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx"
+     ],
+     "aprovar": [
+      "compara:src/hooks/useQuoteBuilderState.ts",
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "status": [
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "nada": [
+      "compara:src/hooks/useQuoteBuilderState.ts",
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "metalico": [
+      "escreve:src/types/infrastructure/promobrind.ts"
+     ],
+     "CPF": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "CNPJ": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Telefone": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Email": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Aleatória": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "imediato": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "agendado": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "resumo": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ]
+    },
     "old_status": {
      "string": [
       "compara:src/components/orders/OrderAuditTimeline.tsx"
@@ -171067,49 +171244,6 @@
      ],
      "met": [
       "compara:supabase/functions/monthly-health-report/index.ts"
-     ]
-    },
-    "tipo": {
-     "date": [
-      "escreve:src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx"
-     ],
-     "aprovar": [
-      "compara:src/hooks/useQuoteBuilderState.ts",
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "status": [
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "nada": [
-      "compara:src/hooks/useQuoteBuilderState.ts",
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "metalico": [
-      "escreve:src/types/infrastructure/promobrind.ts"
-     ],
-     "CPF": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "CNPJ": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Telefone": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Email": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Aleatória": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "imediato": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
-     ],
-     "agendado": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
-     ],
-     "resumo": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
      ]
     },
     "stock_status": {
@@ -206604,6 +206738,50 @@
     "function MagicUpCurationStatus"
    ]
   },
+  "src/components/magic-up/MagicUpFeedbackPanel.tsx": {
+   "path": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+   "lines": 286,
+   "exports": [
+    "const REACOES_DISPONIVEIS",
+    "function MagicUpFeedbackPanel"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "enums": [
+    {
+     "name": "REACOES_DISPONIVEIS",
+     "values": "{ tipo: 'aprovado', rotulo: 'Aprovado', icone: ThumbsUp }, { tipo: 'amei', rotulo: 'Amei', icone: Heart }, { tipo: 'ajustar', rotulo: 'Pedir ajuste', icone: Wrench },"
+    }
+   ],
+   "params": [
+    {
+     "name": "SEM_GERACAO",
+     "value": "'Gere uma imagem para registrar o retorno do cliente.'"
+    },
+    {
+     "name": "SEM_COMENTARIO",
+     "value": "'Nenhum comentário registrado nesta imagem.'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "aprovado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "amei",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "ajustar",
+     "kind": "escreve"
+    }
+   ]
+  },
   "src/components/magic-up/MagicUpLogoLibrary.tsx": {
    "path": "src/components/magic-up/MagicUpLogoLibrary.tsx",
    "lines": 56,
@@ -218645,6 +218823,75 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/hooks/useMagicUpFeedback.ts": {
+   "path": "src/hooks/useMagicUpFeedback.ts",
+   "lines": 165,
+   "exports": [
+    "const MAGIC_UP_FEEDBACK_KEY",
+    "interface MagicUpComment",
+    "interface MagicUpReaction",
+    "interface MagicUpFeedback",
+    "interface AddCommentInput",
+    "interface ToggleReactionInput",
+    "function mensagemDeFalhaNoFeedback",
+    "function useMagicUpFeedback"
+   ],
+   "tables": [
+    {
+     "table": "magic_up_comments",
+     "op": "select"
+    },
+    {
+     "table": "magic_up_reactions",
+     "op": "select"
+    },
+    {
+     "table": "magic_up_comments",
+     "op": "insert"
+    },
+    {
+     "table": "magic_up_comments",
+     "op": "delete"
+    },
+    {
+     "table": "magic_up_reactions",
+     "op": "delete"
+    },
+    {
+     "table": "magic_up_reactions",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "magic_up_comments": [
+     "author_name",
+     "comment",
+     "created_at",
+     "generation_id",
+     "id"
+    ],
+    "magic_up_reactions": [
+     "generation_id",
+     "id",
+     "reaction_type"
+    ]
+   },
+   "hooks": [
+    "useMagicUpFeedback"
+   ],
+   "calc_fns": [
+    {
+     "name": "buscarFeedback",
+     "params": "generationId: string",
+     "body": "const [comentarios, reacoes] = await Promise.all([ supabase .from('magic_up_comments') .select('id, author_name, comment, created_at') .eq('generation_id', generationId) .order('created_at', { ascending: false }), supabase .from('magic_up_reactions') .select('id, reaction_type') .eq('generation_id', generationId), ]); if (comentarios.error) throw comentarios.error; if (reacoes.error) throw reacoes.error; return { comments: (comentarios.data ?? []).map((linha) => ({ id: linha.id, authorName: linh …"
+    },
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": ""
+    }
    ]
   },
   "src/hooks/useMagicUpGeneration.ts": {
@@ -235635,7 +235882,7 @@
   },
   "src/pages/magic-up/MagicUpResultPanel.tsx": {
    "path": "src/pages/magic-up/MagicUpResultPanel.tsx",
-   "lines": 243,
+   "lines": 249,
    "exports": [
     "function MagicUpResultPanel"
    ],
@@ -257444,7 +257691,7 @@
   },
   "tests/components/magic-up-result-panel-keyboard.test.tsx": {
    "path": "tests/components/magic-up-result-panel-keyboard.test.tsx",
-   "lines": 4013,
+   "lines": 4017,
    "is_test": true,
    "errors": [
     "], [role="
@@ -258711,6 +258958,28 @@
     "navegação lateral por papel",
     "expõe os painéis de gestão aos papéis Sicoob autorizados",
     "aplica contadores também a itens filhos"
+   ]
+  },
+  "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx": {
+   "path": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+   "lines": 154,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    expect(screen.getByText(/Nenhum comentário registrado/)).toBeTruthy();\n  });\n\n  it(",
+    ")).toBeNull();\n  });\n\n  it(",
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "O painel de retorno do cliente no Magic Up precisa separar três situações que se parecem em tela: ainda não há geração, a geração não tem comentário, e a leitura do banco falhou.",
+   "tests": [
+    "MagicUpFeedbackPanel",
+    "pede uma geração antes de aceitar comentário",
+    "mostra a falha de leitura como alerta, não como ",
+    "diz que não há comentário quando a consulta volta vazia",
+    "registra o comentário com autor e texto limpos",
+    "alterna a reação pelo id que já está em tela, sem upsert",
+    "lista o comentário com autor e oferece exclusão nomeada",
+    "mensagemDeFalhaNoFeedback",
+    "traduz 42501 e 23503 em frase, sem vazar SQL"
    ]
   },
   "tests/components/mockup/MockupHistoryPanel.test.tsx": {
@@ -270481,10 +270750,23 @@
   }
  },
  "git": {
-  "sha": "db803b24c93fb920827727f4d8b22cee9d242fa0",
+  "sha": "e146216eed7807e4227bdda245f1cb62d7deb383",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e146216",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)",
+    "files": [
+     "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+     "src/hooks/useMagicUpFeedback.ts",
+     "src/pages/magic-up/MagicUpResultPanel.tsx",
+     "tests/components/magic-up-result-panel-keyboard.test.tsx",
+     "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx"
+    ]
+   },
    {
     "sha": "db803b2",
     "date": "2026-12-06",
@@ -270801,15 +271083,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "e24bb2e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)",
-    "files": [
-     "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -270820,6 +271093,26 @@
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/useMagicUpFeedback.ts",
+    1
+   ],
+   [
+    "src/pages/magic-up/MagicUpResultPanel.tsx",
+    1
+   ],
+   [
+    "tests/components/magic-up-result-panel-keyboard.test.tsx",
+    1
+   ],
+   [
+    "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
+    1
    ],
    [
     "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
@@ -270871,26 +271164,6 @@
    ],
    [
     "tests/components/admin/BlogPostsTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderOperationalTabs.test.tsx",
     1
    ]
   ]

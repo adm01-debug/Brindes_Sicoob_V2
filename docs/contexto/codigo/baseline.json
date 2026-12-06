@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "db803b24c93fb920827727f4d8b22cee9d242fa0",
+  "commit": "e146216eed7807e4227bdda245f1cb62d7deb383",
   "branch": "main",
-  "data_commit": "2026-12-06T14:50:42Z",
+  "data_commit": "2026-12-06T15:11:44Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e146216",
+    "data": "2026-12-06",
+    "assunto": "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)"
+   },
    {
     "sha": "db803b2",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "363b086",
     "data": "2026-12-05",
     "assunto": "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)"
-   },
-   {
-    "sha": "ebde18e",
-    "data": "2026-12-05",
-    "assunto": "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)"
    }
   ],
-  "arquivos_mudados_7d": 592,
+  "arquivos_mudados_7d": 597,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 98
+    "mudancas": 96
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5511,
-  "arquivos_codigo": 3359,
-  "linhas_codigo": 530826,
+  "arquivos_total": 5514,
+  "arquivos_codigo": 3362,
+  "linhas_codigo": 531441,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1179,
-  "hooks": 405,
+  "componentes": 1180,
+  "hooks": 406,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1052,
+  "testes": 1053,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1134,
-   "linhas": 169871
+   "arquivos": 1135,
+   "linhas": 170157
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 326,
-   "linhas": 50395
+   "arquivos": 327,
+   "linhas": 50560
   },
   "src/integrations": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52932
+   "linhas": 52938
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 200,
-   "linhas": 33550
+   "arquivos": 201,
+   "linhas": 33708
   },
   "tests/contexts": {
    "arquivos": 3,

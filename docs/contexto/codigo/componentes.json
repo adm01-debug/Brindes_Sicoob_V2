@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1179,
+ "total": 1180,
  "orfaos": 70,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9001,6 +9001,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/magic-up/MagicUpFeedbackPanel.tsx",
+   "exports": [
+    "MagicUpFeedbackPanel",
+    "REACOES_DISPONIVEIS"
+   ],
+   "export_default": null,
+   "linhas": 286,
+   "dominio": "components/magic-up",
+   "hooks_locais": [
+    "useMagicUpFeedback"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/magic-up/MagicUpLogoLibrary.tsx",
    "exports": [
     "MagicUpLogoLibrary"
@@ -14946,7 +14963,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 516,
+   "usado_por": 517,
    "orfao": false
   },
   {
@@ -14981,7 +14998,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 639,
+   "usado_por": 640,
    "orfao": false
   },
   {
@@ -15015,7 +15032,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 401,
+   "usado_por": 402,
    "orfao": false
   },
   {
@@ -15296,7 +15313,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 272,
+   "usado_por": 273,
    "orfao": false
   },
   {
@@ -15324,7 +15341,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -15736,7 +15753,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -15901,7 +15918,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 166,
+   "usado_por": 167,
    "orfao": false
   },
   {
@@ -17517,7 +17534,7 @@
     "MagicUpResultPanel"
    ],
    "export_default": null,
-   "linhas": 243,
+   "linhas": 249,
    "dominio": "pages/magic-up",
    "hooks_locais": [],
    "tabelas": [],

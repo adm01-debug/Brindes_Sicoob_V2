@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db803b24c9` · branch `main` · 2026-12-06 14:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e146216eed` · branch `main` · 2026-12-06 15:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1416,7 +1416,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
 | `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| … +112 linhas — lista completa em `context.json` | | | |
+| … +115 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1460,6 +1460,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RiskSeverity | critical \| warning \| ok | `src/components/inventory/risk/types.ts` |
 | Occasion | welcome \| year-end \| event \| birthday \| vip \| reactivation | `src/components/kit-builder/KitOccasionSelector.tsx` |
 | SortOption | recent \| price-desc \| name-asc \| usage-desc \| last-used | `src/components/kit-library/KitLibraryFilters.tsx` |
+| REACOES_DISPONIVEIS | { tipo: 'aprovado', rotulo: 'Aprovado', icone: ThumbsUp }, { tipo: 'amei', rotulo: 'Amei', icone: Heart }, { tipo: 'ajustar', rotulo: 'Pedir ajuste', icone: Wrench }, | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
 | TechniqueCategory | laser \| serigrafia \| digital \| other | `src/components/mockup/techniqueColorUtils.ts` |
 | LaserTone | claro \| escuro | `src/components/mockup/techniqueColorUtils.ts` |
 | UpsellType | technique_upgrade \| add_position \| quantity_tier \| complementary | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
@@ -3125,6 +3126,14 @@ _nenhum item encontrado_
   ```
   const itemsAtRisk: KitStockForecast['itemsAtRisk'] = []; let latestCoverageDate: string | null = null; const indexes = createIndexes({ products, variants, sources }); for (const requirement of buildRequirements(items, kitQuantity)) { const risk = calculateRisk(requirement, indexes); if (!risk) continue; itemsAtRisk.push(risk.item); if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) { latestCoverageDate = risk.coverageDate; } } const hasCompleteReplenishment …
   ```
+- **buscarFeedback(generationId: string)** — `src/hooks/useMagicUpFeedback.ts`
+  ```
+  const [comentarios, reacoes] = await Promise.all([ supabase .from('magic_up_comments') .select('id, author_name, comment, created_at') .eq('generation_id', generationId) .order('created_at', { ascending: false }), supabase .from('magic_up_reactions') .select('id, reaction_type') .eq('generation_id', generationId), ]); if (comentarios.error) throw comentarios.error; if (reacoes.error) throw reacoes.error; return { comments: (comentarios.data ?? []).map((linha) => ({ id: linha.id, authorName: linh …
+  ```
+- **invalidar()** — `src/hooks/useMagicUpFeedback.ts`
+  ```
+  
+  ```
 - **scoreRequestBody(deps: GenerationDeps, imageUrl: string, brief: MagicUpBrief, controls: MagicUpCreativeControls,)** — `src/hooks/useMagicUpGeneration.ts`
   ```
   return { imageUrl, productName: deps.selectedProduct?.name, clientName: valueOr(deps.selectedClient?.name, deps.activeCampaign?.clientName), campaignBrief: brief, brandKit: deps.brandKit, creativeControls: controls, promptText: valueOr(deps.fullPromptPreview, deps.effectivePrompt), channel: brief.channel, aspectRatio: controls.aspectRatio, };
@@ -4777,6 +4786,8 @@ _nenhum item encontrado_
 | `DESTRUCTIVE_TEXT` | `'text-destructive'` | `src/components/inventory/StockUI.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/inventory/rows/VariantRow.tsx` |
 | `ECONOMY_FREIGHT_LIMIT_G` | `5000` | `src/components/kit-builder/KitConflictAlerts.tsx` |
+| `SEM_GERACAO` | `'Gere uma imagem para registrar o retorno do cliente.'` | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
+| `SEM_COMENTARIO` | `'Nenhum comentário registrado nesta imagem.'` | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
 | `MAX_SIZE_MB` | `25` | `src/components/mockup/ArtFileUpload.tsx` |
 | `ART_FILES_BUCKET` | `"mockup-art-files"` | `src/components/mockup/ArtFileUpload.tsx` |
 | `ITEMS_PER_PAGE` | `12` | `src/components/mockup/MockupHistoryPanel.tsx` |
@@ -4988,9 +4999,7 @@ _nenhum item encontrado_
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
 | `MAX_TRENDS` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
 | `TREND_DEADBAND_PCT` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
-| `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
-| `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
-| … +250 linhas — lista completa em `context.json` | | |
+| … +252 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5740,7 +5749,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| … +1061 linhas — lista completa em `context.json` | |
+| … +1062 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5850,7 +5859,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7513 testes em 849 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7522 testes em 850 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6088,6 +6097,7 @@ _nenhum item encontrado_
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
+| `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` | 9 | MagicUpFeedbackPanel · pede uma geração antes de aceitar comentário · mostra a falha de leitura como alerta, não como  · diz que não há comentário quando a consulta volta vazia … |
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
@@ -6153,8 +6163,7 @@ _nenhum item encontrado_
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
-| `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
-| … +549 linhas — lista completa em `context.json` | | |
+| … +550 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
