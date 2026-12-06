@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1174,
+ "total": 1175,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -14249,6 +14249,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+   "exports": [
+    "OrderDeliveryDetailsCard"
+   ],
+   "export_default": null,
+   "linhas": 296,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useOrderLogisticsTracking"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
    "exports": [
     "OrderHistoryDiff"
@@ -14298,7 +14314,7 @@
     "OrderLogisticsTab"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 122,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useSicoobShipment",
@@ -14903,7 +14919,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 634,
+   "usado_por": 635,
    "orfao": false
   },
   {
@@ -14937,7 +14953,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 399,
+   "usado_por": 400,
    "orfao": false
   },
   {
@@ -15218,7 +15234,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 270,
+   "usado_por": 271,
    "orfao": false
   },
   {
@@ -15246,7 +15262,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {

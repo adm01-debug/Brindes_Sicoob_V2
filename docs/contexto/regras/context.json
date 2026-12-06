@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b9068cff1251b16ba4ebf77ea59296dab359712a",
+  "sha": "bdaa42624162329bc29e4832ba8777f1cb14ac64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 13:37 UTC",
-  "files_total": 5502,
-  "code_files": 4056,
-  "code_lines": 598045
+  "generated_at": "2026-12-06 13:53 UTC",
+  "files_total": 5505,
+  "code_files": 4059,
+  "code_lines": 598606
  },
  "version": "1.3.2",
- "facts_hash": "38989d103a03350e",
+ "facts_hash": "93d4fef9008d5c6f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1571,
-   ".tsx": 1524,
+   ".ts": 1572,
+   ".tsx": 1526,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64954,7 +64954,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1326,
+  "components_count": 1328,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65443,6 +65443,10 @@
    {
     "name": "useOrderLogistics",
     "file": "src/hooks/orders/extensions/useOrderLogistics.ts"
+   },
+   {
+    "name": "useOrderLogisticsTracking",
+    "file": "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
    },
    {
     "name": "useOrderPaymentReceipts",
@@ -67831,8 +67835,8 @@
   },
   {
    "module": "src/components",
-   "files": 1129,
-   "lines": 168783,
+   "files": 1130,
+   "lines": 169081,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68173,8 +68177,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 323,
-   "lines": 49998,
+   "files": 324,
+   "lines": 50121,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68223,6 +68227,7 @@
     "notifications",
     "order_audit_events",
     "order_items",
+    "order_logistics_tracking",
     "order_payments",
     "orders",
     "pa_budgets",
@@ -69620,8 +69625,8 @@
   },
   {
    "module": "tests",
-   "files": 802,
-   "lines": 103141,
+   "files": 803,
+   "lines": 103281,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70957,6 +70962,17 @@
     ],
     "insert": [
      "src/services/OrderService.ts"
+    ]
+   },
+   "order_logistics_tracking": {
+    "select": [
+     "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
+    ],
+    "update": [
+     "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
+    ],
+    "insert": [
+     "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
     ]
    },
    "order_payments": {
@@ -72942,6 +72958,10 @@
     "unit_price"
    ],
    "order_logistics": [
+    "id",
+    "order_id"
+   ],
+   "order_logistics_tracking": [
     "id",
     "order_id"
    ],
@@ -75965,7 +75985,6 @@
    "order_consolidation_orders",
    "order_duplicate_requests",
    "order_history",
-   "order_logistics_tracking",
    "order_template_items",
    "pa_budget_adjustments",
    "pa_singularidades",
@@ -80648,6 +80667,10 @@
    {
     "file": "src/components/sicoob/orders/OrderCostCenterAllocation.tsx",
     "msg": "O rateio soma R$ ${totalAlocado.toLocaleString("
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    "msg": "\n      className="
    },
    {
     "file": "src/components/sicoob/orders/OrderInvoicesTab.tsx",
@@ -99041,6 +99064,16 @@
     "value": "0.005"
    },
    {
+    "file": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    "name": "SEM_INFORMACAO",
+    "value": "'não informado'"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    "name": "VAZIO",
+    "value": "'Nenhum detalhe de entrega informado.'"
+   },
+   {
     "file": "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
     "name": "BUCKET_DOCUMENTOS",
     "value": "'sicoob-order-documents'"
@@ -113898,6 +113931,12 @@
     "name": "totalOf",
     "params": "rows: Row[]",
     "body": "rows.reduce((sum, row) => sum + (Number(row.valor) || 0), 0);"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    "name": "valoresIniciais",
+    "params": "tracking: OrderLogisticsTracking | null",
+    "body": "return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };"
    },
    {
     "file": "src/components/simulator/ScenarioComparison.tsx",
@@ -129432,6 +129471,34 @@
    {
     "file": "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
     "name": "exige motivo para recusar e envia a recusa com o texto informado"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "OrderDeliveryDetailsCard"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "mostra a falha de leitura como alerta e não como ausência de dado"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "não oferece informar detalhes a quem não gerencia o pedido"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "exibe peso, volumes, recebedor e o link da transportadora"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "converte vírgula em ponto e manda campo vazio como nulo"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "abre o formulário já preenchido com o que está salvo"
+   },
+   {
+    "file": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    "name": "traduz a negação da RLS em frase para o usuário"
    },
    {
     "file": "tests/components/sicoob/OrderInvoicesTab.amount.test.ts",
@@ -167541,6 +167608,10 @@
    {
     "file": "src/hooks/orders/useOrderNotifications.ts",
     "limit": "10"
+   },
+   {
+    "file": "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
+    "limit": "1"
    },
    {
     "file": "src/hooks/quotes/useQuoteConsolidations.ts",
@@ -212763,6 +212834,33 @@
     }
    ]
   },
+  "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx": {
+   "path": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+   "lines": 296,
+   "exports": [
+    "function OrderDeliveryDetailsCard"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "params": [
+    {
+     "name": "SEM_INFORMACAO",
+     "value": "'não informado'"
+    },
+    {
+     "name": "VAZIO",
+     "value": "'Nenhum detalhe de entrega informado.'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valoresIniciais",
+     "params": "tracking: OrderLogisticsTracking | null",
+     "body": "return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };"
+    }
+   ]
+  },
   "src/components/sicoob/orders/OrderHistoryDiff.tsx": {
    "path": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
    "lines": 35,
@@ -212806,7 +212904,7 @@
   },
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": {
    "path": "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-   "lines": 120,
+   "lines": 122,
    "exports": [
     "function OrderLogisticsTab"
    ],
@@ -223892,6 +223990,43 @@
    ],
    "hooks": [
     "useOrderLogistics"
+   ]
+  },
+  "src/hooks/orders/extensions/useOrderLogisticsTracking.ts": {
+   "path": "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
+   "lines": 123,
+   "exports": [
+    "const ORDER_LOGISTICS_TRACKING_KEY",
+    "interface OrderLogisticsTracking",
+    "interface SaveOrderLogisticsTrackingInput",
+    "function mensagemDeFalhaNaEntrega",
+    "function useOrderLogisticsTracking"
+   ],
+   "tables": [
+    {
+     "table": "order_logistics_tracking",
+     "op": "select"
+    },
+    {
+     "table": "order_logistics_tracking",
+     "op": "select,update"
+    },
+    {
+     "table": "order_logistics_tracking",
+     "op": "insert,select"
+    }
+   ],
+   "table_cols": {
+    "order_logistics_tracking": [
+     "id",
+     "order_id"
+    ]
+   },
+   "hooks": [
+    "useOrderLogisticsTracking"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/orders/extensions/useOrderPaymentReceipts.ts": {
@@ -258995,6 +259130,24 @@
     "exige motivo para recusar e envia a recusa com o texto informado"
    ]
   },
+  "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx": {
+   "path": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+   "lines": 130,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "order_logistics_tracking guarda peso, volumes, quem recebeu e o link da transportadora. A tela precisa provar que falha de leitura não passa por \"sem dado\", que só quem gerencia edita, e que o formulário converte vírgula.",
+   "tests": [
+    "OrderDeliveryDetailsCard",
+    "mostra a falha de leitura como alerta e não como ausência de dado",
+    "não oferece informar detalhes a quem não gerencia o pedido",
+    "exibe peso, volumes, recebedor e o link da transportadora",
+    "converte vírgula em ponto e manda campo vazio como nulo",
+    "abre o formulário já preenchido com o que está salvo",
+    "traduz a negação da RLS em frase para o usuário"
+   ]
+  },
   "tests/components/sicoob/OrderInvoicesTab.amount.test.ts": {
    "path": "tests/components/sicoob/OrderInvoicesTab.amount.test.ts",
    "lines": 77,
@@ -259020,7 +259173,7 @@
   },
   "tests/components/sicoob/OrderOperationalTabs.test.tsx": {
    "path": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-   "lines": 67,
+   "lines": 77,
    "is_test": true,
    "tests": [
     "controles operacionais de pedidos",
@@ -269800,10 +269953,23 @@
   }
  },
  "git": {
-  "sha": "b9068cff1251b16ba4ebf77ea59296dab359712a",
+  "sha": "bdaa42624162329bc29e4832ba8777f1cb14ac64",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "bdaa426",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)",
+    "files": [
+     "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+     "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
+     "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+     "tests/components/sicoob/OrderOperationalTabs.test.tsx"
+    ]
+   },
    {
     "sha": "b9068cf",
     "date": "2026-12-06",
@@ -270113,33 +270279,6 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "818bea7",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)",
-    "files": [
-     ".gitignore",
-     "public/AUDIT_ENTERPRISE_FINAL.md",
-     "public/reports/AUDIT_REPORT_20a6b98b1.md",
-     "public/reports/AUDIT_REPORT_37d88d6bf.md",
-     "public/reports/AUDIT_REPORT_3b0427aef.md",
-     "public/reports/AUDIT_REPORT_4acb0a2.md",
-     "public/reports/AUDIT_REPORT_6a6993b3a.md",
-     "public/reports/AUDIT_REPORT_890ebdb88.md",
-     "public/reports/AUDIT_REPORT_892fa9f31.md",
-     "public/reports/AUDIT_REPORT_afc944619.md",
-     "public/reports/AUDIT_REPORT_b342d62cb.md",
-     "public/reports/AUDIT_REPORT_d9912d316.md",
-     "public/reports/AUDIT_REPORT_e3392dc9c.md",
-     "public/reports/AUDIT_REPORT_e6b40b200.md",
-     "public/reports/AUDIT_REPORT_ea7691634.md",
-     "public/reports/AUDIT_REPORT_f9c1c233d.md",
-     "reports/AUDIT_REPORT_631165be8.md",
-     "reports/AUDIT_REPORT_733ce6c62.md",
-     "scripts/md-to-pdf-stub.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -270162,6 +270301,26 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    1
+   ],
+   [
+    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
+    1
+   ],
+   [
+    "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+    1
+   ],
+   [
+    "tests/components/sicoob/OrderOperationalTabs.test.tsx",
+    1
    ],
    [
     "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
@@ -270201,26 +270360,6 @@
    ],
    [
     "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
-    1
-   ],
-   [
-    "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
-    1
-   ],
-   [
-    "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
-    1
-   ],
-   [
-    "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
     1
    ]
   ]

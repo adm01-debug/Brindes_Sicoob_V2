@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1048,
+ "total": 1049,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 818
+  "unit": 819
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 778
+   "arquivos": 779
   },
   {
    "padrao": "e2e/",
@@ -3944,6 +3944,16 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 130,
+   "testa": [
+    "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
+    "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/components/sicoob/OrderInvoicesTab.amount.test.ts",
    "tipo": "unit",
    "linhas": 77,
@@ -3955,7 +3965,7 @@
   {
    "arquivo": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
    "tipo": "unit",
-   "linhas": 67,
+   "linhas": 77,
    "testa": [
     "src/components/sicoob/orders/OrderInvoicesTab.tsx",
     "src/components/sicoob/orders/OrderLogisticsTab.tsx"
@@ -9421,6 +9431,7 @@
   "src/components/sicoob/LimitIncreaseApprovalsCard.tsx": 1,
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": 1,
   "src/components/sicoob/orders/OrderCommentsTab.tsx": 1,
+  "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx": 1,
   "src/components/sicoob/orders/OrderInvoicesTab.tsx": 1,
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": 1,
   "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx": 1,
@@ -9474,6 +9485,7 @@
   "src/hooks/index.ts": 2,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
+  "src/hooks/orders/extensions/useOrderLogisticsTracking.ts": 1,
   "src/hooks/orders/extensions/useOrderPaymentReceipts.ts": 1,
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,

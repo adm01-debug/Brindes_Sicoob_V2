@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3100)",
+   "TypeScript (3103)",
    "Markdown (967)",
    "SQL (731)",
    "JSON (299)",
@@ -1722,6 +1722,10 @@
     "arquivos": 1
    },
    {
+    "host": "braspress.com",
+    "arquivos": 1
+   },
+   {
     "host": "brindes-sicoob-v2-nwmn9rhoe-juca1.vercel.app",
     "arquivos": 1
    },
@@ -2052,7 +2056,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 78
+    "ocorrencias": 79
    },
    {
     "papel": "status",

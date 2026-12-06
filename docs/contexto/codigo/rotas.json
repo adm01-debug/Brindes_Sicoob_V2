@@ -11112,6 +11112,7 @@
     "useDeliveryPhoto",
     "useDetailDialogs",
     "useDetailResources",
+    "useEdicaoEntrega",
     "useEffect",
     "useEnderecoDoComprovante",
     "useFormularioBaixa",
@@ -11123,6 +11124,7 @@
     "useOrderDetailController",
     "useOrderInvoices",
     "useOrderLogistics",
+    "useOrderLogisticsTracking",
     "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
@@ -11160,6 +11162,7 @@
     "useOrderComments",
     "useOrderInvoices",
     "useOrderLogistics",
+    "useOrderLogisticsTracking",
     "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
@@ -11190,6 +11193,7 @@
     "order_invoices",
     "order_items",
     "order_logistics",
+    "order_logistics_tracking",
     "order_payments",
     "order_pilot_approvals",
     "order_templates",
@@ -11251,7 +11255,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 143
   },
   {
    "protegida": true,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b9068cff12` · branch `main` · 2026-12-06 13:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdaa426241` · branch `main` · 2026-12-06 13:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2996,6 +2996,10 @@ _nenhum item encontrado_
   ```
   rows.reduce((sum, row) => sum + (Number(row.valor) || 0), 0);
   ```
+- **valoresIniciais(tracking: OrderLogisticsTracking | null)** — `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx`
+  ```
+  return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };
+  ```
 - **optionTotal(scenario: SimulationScenario)** — `src/components/simulator/ScenarioComparison.tsx`
   ```
   return scenario.bestOption?.grandTotal ?? 0;
@@ -4820,6 +4824,8 @@ _nenhum item encontrado_
 | `TEST_NOTIFICATION_TITLE` | `'Teste de notificação'` | `src/components/security/PushNotificationSettings.tsx` |
 | `TEST_NOTIFICATION_BODY` | `'Esta é uma notificação de teste do sistema de segurança.'` | `src/components/security/PushNotificationSettings.tsx` |
 | `CENTAVO` | `0.005` | `src/components/sicoob/BudgetAuditCard.tsx` |
+| `SEM_INFORMACAO` | `'não informado'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
+| `VAZIO` | `'Nenhum detalhe de entrega informado.'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `SEM_INFORMACAO` | `'—'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `LISTA_VAZIA` | `'Nenhuma baixa registrada.'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
@@ -4959,9 +4965,7 @@ _nenhum item encontrado_
 | `VOLUME_WINDOW_DAYS` | `7` | `src/hooks/bi/useSmartAlerts.ts` |
 | `MS_PER_DAY` | `86` | `src/hooks/bi/useSmartAlerts.ts` |
 | `ITEMS_PER_PAGE` | `24` | `src/hooks/catalog/useCatalogPagination.ts` |
-| `MOBILE_BREAKPOINT` | `768` | `src/hooks/common/use-mobile.tsx` |
-| `MAX_VISIBLE` | `60` | `src/hooks/dev/useBridgeMetrics.ts` |
-| … +244 linhas — lista completa em `context.json` | | |
+| … +246 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5335,6 +5339,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/admin/useAccessSecurity.ts` |
 | 1000 | `src/hooks/bi/useSmartAlerts.ts` |
 | 10 | `src/hooks/orders/useOrderNotifications.ts` |
+| 1 | `src/hooks/orders/extensions/useOrderLogisticsTracking.ts` |
 | 100 | `src/hooks/quotes/useQuoteConsolidations.ts` |
 | 100 | `src/hooks/search/usePopularSearchItems.ts` |
 | 20 | `src/hooks/simulator/useWizardDrafts.ts` |
@@ -5709,7 +5714,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1055 linhas — lista completa em `context.json` | |
+| … +1056 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5819,7 +5824,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7480 testes em 845 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7487 testes em 846 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6123,7 +6128,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +545 linhas — lista completa em `context.json` | | |
+| … +546 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

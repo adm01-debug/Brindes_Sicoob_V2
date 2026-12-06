@@ -6,12 +6,12 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (999)",
+   "src/components (1000)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (295)",
+   "src/hooks (296)",
    "src/components (65)",
    "src/pages (22)"
   ],
@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (778)",
+   "tests/ (779)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1174)"
+  ".tsx (1175)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)",
    "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)",
    "feat(orçamentos): coluna com as consolidações feitas na Singular (#751)",
    "feat(sicoob): historico de recebimento por item do lote consolidado (#750)",
-   "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)",
-   "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)"
+   "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
