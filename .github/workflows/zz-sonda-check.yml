@@ -1,0 +1,9 @@
+name: Sonda check rapido
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo sonda
