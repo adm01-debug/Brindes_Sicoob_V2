@@ -9,7 +9,7 @@
  * em `src/pages/OrdersPage.tsx:132`.
  */
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 
 const mocks = vi.hoisted(() => ({
@@ -31,6 +31,24 @@ vi.mock('@/hooks/useClientTopProducts', async (importOriginal) => {
   return { ...actual, useClientTopProducts: mocks.useClientTopProducts };
 });
 vi.mock('@/components/seo/PageSEO', () => ({ PageSEO: () => null }));
+// O dialogo real puxa o Flow inteiro (hooks, streaming, voz). Aqui so
+// interessa que ele receba os dados do cliente e que o botao o abra.
+vi.mock('@/components/expert/ExpertChatDialog', () => ({
+  ExpertChatDialog: ({
+    isOpen,
+    clientId,
+    clientName,
+  }: {
+    isOpen: boolean;
+    clientId?: string;
+    clientName?: string;
+  }) =>
+    isOpen ? (
+      <div data-testid="flow-dialog">
+        flow:{clientId}:{clientName}
+      </div>
+    ) : null,
+}));
 
 import ClientDetailPage from '@/pages/ClientDetailPage';
 
@@ -93,5 +111,19 @@ describe('ClientDetailPage: falha de consulta não vira dado verdadeiro', () => 
     cenario({ history: { ordersCount: 0, totalLtv: 0, avgTicket: 0, orders: [] } });
     expect(screen.getByText('Nenhum pedido registrado para este cliente.')).toBeTruthy();
     expect(screen.queryByText('Nao foi possivel carregar os pedidos deste cliente.')).toBeNull();
+  });
+});
+
+describe('ClientDetailPage: Flow abre no modo CRM com o cliente da ficha (DOC-03)', () => {
+  beforeEach(() => {
+    cleanup();
+    for (const m of Object.values(mocks)) m.mockReset();
+  });
+
+  it('o botao abre o Flow passando o id e o nome do cliente da ficha', () => {
+    cenario({ history: { ordersCount: 0, totalLtv: 0, avgTicket: 0, orders: [] } });
+    expect(screen.queryByTestId('flow-dialog')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Perguntar ao Flow sobre este cliente/ }));
+    expect(screen.getByTestId('flow-dialog').textContent).toBe('flow:c-1:Coop Teste');
   });
 });
