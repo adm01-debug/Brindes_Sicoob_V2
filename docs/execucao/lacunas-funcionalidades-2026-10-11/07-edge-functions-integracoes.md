@@ -301,11 +301,15 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### CRM / Bitrix
 
 ### EDG-10  `bitrix-sync` sem chamador e com ações de deal não implementadas
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `docs/CONNECTORS_INVENTORY.md:13-14` ("Sincronização de orçamentos e pedidos", "Importação de perfis de clientes e organizações"); `Bitrix24Tab.tsx:58` ("Sincronização automática de orçamentos e contatos com o Bitrix24").
-- Evidência no código: nenhum `invoke('bitrix-sync')` (só rótulo em `src/components/navigation/Breadcrumbs.tsx:54`); `bitrix-sync/index.ts:9-17` aceita `create_deal`/`update_deal`, mas o `switch` não os trata e cai em `Unknown action` (`index.ts:573-577`); credencial lida só do ambiente (`index.ts:44-50`), ignorando a salva pela UI; tabelas `bitrix_clients`/`bitrix_deals` sem leitor no front (`src/hooks/useCrmCompanies.ts:3` "Substitui useClients (que usava bitrix_clients)").
-- O que falta: decidir se a importação Bitrix→portal continua; se sim, agendar `sync_full`, implementar `create_deal`/`update_deal`, usar `resolveCredential`; se não, despublicar.
-- Impacto no negócio: a "sincronização automática" prometida na tela de conexões não acontece.
+- Evidência do defeito: `create_deal`/`update_deal` estavam no enum (`index.ts:10-15`) mas o `switch` não os tratava e caía em `Unknown action`; a credencial vinha só de `Deno.env.get('BITRIX24_WEBHOOK_URL')` (`index.ts:44`), ignorando a que a tela de conexões salva; e nenhum arquivo de `src/` chamava `invoke('bitrix-sync')` — só o rótulo de breadcrumb.
+- Entrega:
+  - `create_deal` e `update_deal` implementados (`index.ts:601-663`): validam com `DealInputSchema`, traduzem para os campos do portal via `toBitrixDealFields` (`TITLE`, `COMPANY_ID`, `OPPORTUNITY`, `CURRENCY_ID`, `STAGE_ID`, `CLOSEDATE`, `COMMENTS`), chamam `crm.deal.add` / `crm.deal.update` e refletem o resultado em `bitrix_deals` na hora, sem esperar o próximo `sync_full`. `update_deal` sem `bitrix_id` devolve 400.
+  - Credencial: `getCredential('BITRIX24_WEBHOOK_URL', ...)` (`index.ts:71`), então o que a tela salva vale de verdade e o env fica como fallback.
+  - UI: `src/components/admin/connections/BitrixSyncButton.tsx` — botão "Sincronizar agora" no card do Bitrix24, dispara `sync_full`, mostra a contagem de empresas e negócios ou o erro, e fica desabilitado enquanto o webhook não estiver preenchido. Montado em `Bitrix24Tab.tsx:19,59`.
+- Verificado: `deno check bitrix-sync/index.ts` sem erro; `npx tsc --noEmit` sem erro; `eslint` nos dois arquivos sem aviso; `tests/edge-functions/bitrix-sync-deal.test.ts` — 6 testes passando.
+- O que ficou de fora de propósito: agendar `sync_full` em cron. A UI agora dispara sob demanda; agendar em `pg_cron` é DDL e precisa de decisão à parte.
 - Esforço: M
 - Prioridade: P2
 
