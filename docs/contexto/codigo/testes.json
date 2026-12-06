@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 1055,
+ "total": 1056,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
@@ -9277,7 +9277,9 @@
    "casos": 7
   }
  ],
- "sql": [],
+ "sql": [
+  "supabase/tests/sicoob_isolamento_cooperativas.sql"
+ ],
  "cobertura_por_arquivo": {
   "scripts/audit-export.mjs": 1,
   "scripts/autofix/colors-map.mjs": 1,

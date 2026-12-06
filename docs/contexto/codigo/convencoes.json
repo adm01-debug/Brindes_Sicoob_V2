@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)",
+   "docs(admin): ADM-44 deixa de constar como mock pendente (#766)",
    "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)",
    "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)",
-   "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)",
-   "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
-   "feat(mockup): templates de posicionamento no gerador de mockup (#756)"
+   "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

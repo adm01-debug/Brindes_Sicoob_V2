@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52cb668d78` · branch `main` · 2026-12-06 18:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91b4aa0f85` · branch `main` · 2026-12-06 20:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -287,6 +287,7 @@
 | `suppliers` | enabled | public: true | public: true | public: true | public: true |
 | `sync_jobs` | enabled | public: auth.uid() = created_by | — | — | — |
 | `system_settings` | enabled | authenticated: true<br>public: auth.role() = 'authenticated'<br>public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) |
+| `t_ids` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `telemetry_events` | enabled | public: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('dev', 'supervisor', 'gestor_compras') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: true<br>authenticated: true | — | — |
 | `telemetry_logs` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)<br>authenticated: auth.uid() = user_id | public: true<br>authenticated: auth.uid() = user_id | — | — |
 | `telemetry_query_performance` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -317,7 +318,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 343 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 342 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -371,7 +372,6 @@
 - `scripts/test-rls-compliance.mjs`
 - `scripts/test-rls.mjs`
 - `scripts/validate-e2e-target.mjs`
-- `sicoob_rls_validation.sql`
 - `src/components/admin/connections/ConnectionRowSourceBadge.tsx`
 - `src/components/admin/connections/DataSourceDebugTab.tsx`
 - `src/components/admin/connections/ExpectedKeysMatchPanel.tsx`
@@ -469,7 +469,8 @@
 - `supabase/functions/sicoob-seed-qa/index.ts`
 - `supabase/functions/sicoob-seed/index.ts`
 - `supabase/functions/step-up-verify/index.ts`
-- … +193 (lista completa em `context.json`)
+- `supabase/functions/sync-quote-bitrix/index.ts`
+- … +192 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

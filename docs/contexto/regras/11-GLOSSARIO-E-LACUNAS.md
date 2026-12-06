@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52cb668d78` · branch `main` · 2026-12-06 18:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `91b4aa0f85` · branch `main` · 2026-12-06 20:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -278,6 +278,7 @@
 | `suppliers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sync_jobs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `system_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `t_ids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `telemetry_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `telemetry_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `telemetry_query_performance` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -306,8 +307,7 @@
 | `websocket_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `workspace_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `app_role` (enum) | Hierarquia ativa: dev > supervisor > vendedor (=agente no UI).  |  | banco |
-| `quote_status` (enum) | draft, pending, sent, approved, rejected, expired, pending_approval, pending_singular_approval, approved_singular, rejected_singular, revision, viewed, converted |  | banco |
-| … +193 linhas — lista completa em `context.json` | | | |
+| … +194 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -619,7 +619,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 281/298 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 282/299 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

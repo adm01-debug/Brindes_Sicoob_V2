@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52cb668d784c9cca61c1655b4a41d753890c0586",
+  "commit": "91b4aa0f8557b221a22e93d0b2e843d49e1590e2",
   "branch": "main",
-  "data_commit": "2026-12-06T15:46:57-03:00",
+  "data_commit": "2026-12-06T16:16:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "91b4aa0",
+    "data": "2026-12-06",
+    "assunto": "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)"
+   },
+   {
+    "sha": "01aae22",
+    "data": "2026-12-06",
+    "assunto": "docs(admin): ADM-44 deixa de constar como mock pendente (#766)"
+   },
    {
     "sha": "52cb668",
     "data": "2026-12-06",
@@ -121,19 +131,9 @@
     "sha": "3f2fa83",
     "data": "2026-12-05",
     "assunto": "feat(plb09): tabela de frete configuravel em system_settings (#703)"
-   },
-   {
-    "sha": "caf3dc5",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): DOC-28, FE-086 e EDG-20 resolvidos -- email transacional medido (#700)"
-   },
-   {
-    "sha": "eb8ea3b",
-    "data": "2026-12-05",
-    "assunto": "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)"
    }
   ],
-  "arquivos_mudados_7d": 598,
+  "arquivos_mudados_7d": 601,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -152,12 +152,12 @@
     "mudancas": 101
    },
    {
-    "pasta": "src/components/products",
-    "mudancas": 96
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 98
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 94
+    "pasta": "src/components/products",
+    "mudancas": 96
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 51
+    "mudancas": 53
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -226,11 +226,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 10
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 10
    },
    {
@@ -239,6 +239,10 @@
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 9
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 8
    },
    {
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1055,
+  "testes": 1056,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967

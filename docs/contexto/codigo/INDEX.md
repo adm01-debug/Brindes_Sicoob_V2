@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52cb668d784c9cca61c1655b4a41d753890c0586` (2026-12-06T15:46:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91b4aa0f8557b221a22e93d0b2e843d49e1590e2` (2026-12-06T16:16:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 298 |
 | migrations | 666 |
 | cron_jobs | 36 |
-| testes | 1055 |
+| testes | 1056 |
 | workflows | 19 |
 | scripts | 131 |
 | docs_md | 967 |
@@ -492,27 +492,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38804 nós · 65123 arestas · 2898 comunidades · grafo do commit `52cb668d`
-- comunidades maiores: ref_components (399), ref_lib (366), ref_hooks (346), ref_integrations (285), react (231), getCorsHeaders (216), expert-chat/index.ts (186), ref_node_fs (167), ref_pages (156), lucide-react (152), sonner (152), ref_node_assert (147)
+- 38806 nós · 65127 arestas · 2873 comunidades · grafo do commit `91b4aa0f`
+- comunidades maiores: ref_integrations (513), ref_lib (482), ref_components (442), ref_hooks (334), lucide-react (327), react (259), react-router-dom (219), framer-motion (217), ref_node_fs (212), expert-chat/index.ts (196), date-fns (189), ref_stores (182)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
 - scripts/db/apply-sicoob-migrations.mjs (27)
 - package.json (15)
 - scripts/automation.config.json (14)
 - .github/workflows/deploy-sicoob-functions.yml (13)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
 - tests/scripts/verify-supabase-functions-published.test.ts (12)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
 - .github/workflows/ci.yml (9)
 - AGENTS.md (9)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (9)
 - package-lock.json (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -730,6 +730,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `91b4aa0` feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)
+- 2026-12-06 `01aae22` docs(admin): ADM-44 deixa de constar como mock pendente (#766)
 - 2026-12-06 `52cb668` feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)
 - 2026-12-06 `3074f54` feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)
 - 2026-12-06 `e146216` feat(magic-up): painel de retorno do cliente na imagem gerada (#757)
@@ -743,8 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `58059c5` feat(seguranca): aba "Concessões FULL" na tela de chaves MCP lendo v_full_scope_grants (#749)
 - 2026-12-06 `1959978` feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)
 - 2026-12-06 `ae3b9de` feat(pedidos): botão "Duplicar pedido" na lista, ligado ao duplicate_order_atomic (#747)
-- 2026-12-06 `082a557` fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)
-- 2026-12-06 `8891391` feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
