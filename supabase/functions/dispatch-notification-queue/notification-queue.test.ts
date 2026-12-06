@@ -11,8 +11,23 @@ import {
 } from "./notification-channels.ts";
 import { processarFila, type RunnerDeps } from "./queue-runner.ts";
 
+/** Instante UTC de uma hora de BRASILIA (UTC-3). O runtime roda em UTC, entao
+ * montar com `new Date(..., hora, ...)` so acertava por coincidencia em CI. */
 function as(hora: number, minuto = 0): Date {
-  return new Date(2026, 10, 30, hora, minuto, 0, 0);
+  return new Date(Date.UTC(2026, 10, 30, hora + 3, minuto, 0, 0));
+}
+
+/** Le a hora/dia no fuso de Brasilia: `getHours()` devolve a hora do runtime
+ * (UTC no CI), o que fazia estes testes dependerem do fuso da maquina. */
+function horaBrasilia(d: Date): { hora: number; dia: number } {
+  const p = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Sao_Paulo",
+    day: "2-digit",
+    hour: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(d);
+  const v = (t: string) => Number(p.find((x) => x.type === t)?.value ?? 0);
+  return { hora: v("hour"), dia: v("day") };
 }
 
 Deno.test("canal padrao entrega app e e-mail quando nao ha preferencias", () => {
@@ -43,14 +58,14 @@ Deno.test("DND desabilitado nunca bloqueia", () => {
 
 Deno.test("fim do DND cai no horario de termino", () => {
   const fim = fimDoDnd({ dnd_enabled: true, dnd_end: "08:00" }, as(23));
-  assertEquals(fim.getHours(), 8);
-  assertEquals(fim.getDate(), 1); // 30/11 23h → 01/12 08h
+  assertEquals(horaBrasilia(fim).hora, 8);
+  assertEquals(horaBrasilia(fim).dia, 1); // 30/11 23h -> 01/12 08h
 });
 
 Deno.test("resumo diario agendado para as 8h do dia seguinte", () => {
   const quando = proximoResumo("daily", as(14));
-  assertEquals(quando.getHours(), 8);
-  assertEquals(quando.getDate(), 1);
+  assertEquals(horaBrasilia(quando).hora, 8);
+  assertEquals(horaBrasilia(quando).dia, 1);
 });
 
 Deno.test("roteamento prioriza DND, depois resumo, depois imediato", () => {
@@ -113,4 +128,32 @@ Deno.test("falha do provedor marca como failed e conta falha", async () => {
   const resultado = await processarFila(deps);
   assertEquals(resultado.falhas, 1);
   assertEquals(marcas.includes("agendada:s1:failed"), true);
+});
+
+Deno.test("DND usa a hora de Brasilia, nao a do servidor (UTC)", () => {
+  const prefs = { dnd_enabled: true, dnd_start: "22:00", dnd_end: "08:00" };
+  // 21:00 de Brasilia = 00:00 UTC do dia seguinte.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 0, 0, 0))), false);
+  // 22:00 de Brasilia = 01:00 UTC: ja silenciado.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 1, 0, 0))), true);
+  // 07:59 de Brasilia = 10:59 UTC: ainda dentro da janela.
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 10, 59, 0))), true);
+  // 08:01 de Brasilia = 11:01 UTC: liberado (o limite 08:00 e inclusivo).
+  assertEquals(dentroDoDnd(prefs, new Date(Date.UTC(2026, 11, 1, 11, 1, 0))), false);
+});
+
+Deno.test("fim do DND devolve 08:00 de Brasilia (11:00 UTC)", () => {
+  const fim = fimDoDnd(
+    { dnd_enabled: true, dnd_end: "08:00" },
+    new Date(Date.UTC(2026, 11, 1, 1, 0, 0)),
+  );
+  assertEquals(fim.toISOString(), "2026-12-01T11:00:00.000Z");
+});
+
+Deno.test("resumo diario vence as 08:00 de Brasilia", () => {
+  const quando = proximoResumo(
+    "daily",
+    new Date(Date.UTC(2026, 11, 1, 1, 0, 0)),
+  );
+  assertEquals(quando.toISOString(), "2026-12-01T11:00:00.000Z");
 });
