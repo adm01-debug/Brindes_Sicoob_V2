@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e04f3190e8` · branch `main` · 2026-12-06 12:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `15ff9a43ab` · branch `main` · 2026-12-06 13:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5335,6 +5335,7 @@ _nenhum item encontrado_
 | 50 | `src/hooks/admin/useAccessSecurity.ts` |
 | 1000 | `src/hooks/bi/useSmartAlerts.ts` |
 | 10 | `src/hooks/orders/useOrderNotifications.ts` |
+| 100 | `src/hooks/quotes/useQuoteConsolidations.ts` |
 | 100 | `src/hooks/search/usePopularSearchItems.ts` |
 | 20 | `src/hooks/simulator/useWizardDrafts.ts` |
 | 100 | `src/pages/RateLimitDashboardPage.tsx` |
@@ -5708,7 +5709,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1053 linhas — lista completa em `context.json` | |
+| … +1054 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5818,7 +5819,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7468 testes em 843 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7473 testes em 844 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6122,7 +6123,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +543 linhas — lista completa em `context.json` | | |
+| … +544 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

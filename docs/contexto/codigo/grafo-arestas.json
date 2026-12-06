@@ -5246,6 +5246,12 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/components/orders/ConsolidationHistoryColumn.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/quotes/useQuoteConsolidations.ts"
+  ],
   "src/components/orders/FinancialPanel.tsx": [
    "src/components/ui/card.tsx",
    "src/hooks/orders/useOrders.ts",
@@ -5289,10 +5295,12 @@
    "src/hooks/orders/extensions/index.ts"
   ],
   "src/components/orders/OrderConsolidationPanel.tsx": [
+   "src/components/orders/ConsolidationHistoryColumn.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/hooks/quotes/useQuoteConsolidations.ts",
    "src/lib/utils.ts",
    "src/services/QuoteService.ts",
    "src/utils/quote-calculations.ts"
@@ -8264,6 +8272,9 @@
    "src/hooks/useExternalVariantStock.ts"
   ],
   "src/hooks/quotes/usePendingQuotesCount.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/quotes/useQuoteConsolidations.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/quotes/useQuotes.ts": [

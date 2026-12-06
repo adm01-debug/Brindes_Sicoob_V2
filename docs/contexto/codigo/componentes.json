@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1172,
+ "total": 1173,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9923,6 +9923,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/orders/ConsolidationHistoryColumn.tsx",
+   "exports": [
+    "ConsolidationHistoryColumn"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/orders",
+   "hooks_locais": [
+    "useQuoteConsolidations"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/orders/detail/OrderClientInfo.tsx",
    "exports": [
     "OrderClientInfo"
@@ -10086,7 +10102,7 @@
     "OrderConsolidationPanel"
    ],
    "export_default": null,
-   "linhas": 118,
+   "linhas": 121,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -14836,7 +14852,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 514,
+   "usado_por": 515,
    "orfao": false
   },
   {
@@ -14905,7 +14921,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 397,
+   "usado_por": 398,
    "orfao": false
   },
   {
@@ -15372,7 +15388,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "orfao": false
   },
   {

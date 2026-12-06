@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e04f3190e832522a7cb5431cc42bbec6a6a136aa",
+  "sha": "15ff9a43abd38d3585708b889c61532dbfea3803",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 12:57 UTC",
-  "files_total": 5496,
-  "code_files": 4050,
-  "code_lines": 597235
+  "generated_at": "2026-12-06 13:14 UTC",
+  "files_total": 5499,
+  "code_files": 4053,
+  "code_lines": 597494
  },
  "version": "1.3.2",
- "facts_hash": "c5c6f37bef6c0dbd",
+ "facts_hash": "a0fa338f65699918",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1569,
-   ".tsx": 1520,
+   ".ts": 1570,
+   ".tsx": 1522,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -58346,6 +58346,7 @@
      "pa_category_thresholds",
      "postos_atendimento",
      "profiles",
+     "quote_consolidations",
      "quote_item_personalizations",
      "quote_items",
      "quotes",
@@ -58390,7 +58391,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 149
+    "deps_count": 151
    },
    {
     "path": "",
@@ -58402,6 +58403,7 @@
      "organizations",
      "profiles",
      "quote_approval_tokens",
+     "quote_consolidations",
      "quote_history",
      "quote_item_personalizations",
      "quote_items",
@@ -58431,7 +58433,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 139
+    "deps_count": 141
    },
    {
     "path": "",
@@ -59769,6 +59771,7 @@
      "pa_category_thresholds",
      "postos_atendimento",
      "profiles",
+     "quote_consolidations",
      "quote_item_personalizations",
      "quote_items",
      "quotes",
@@ -59809,7 +59812,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 133
+    "deps_count": 135
    },
    {
     "path": "",
@@ -64949,7 +64952,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1322,
+  "components_count": 1324,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65506,6 +65509,10 @@
    {
     "name": "usePendingQuotesCount",
     "file": "src/hooks/quotes/usePendingQuotesCount.ts"
+   },
+   {
+    "name": "useQuoteConsolidations",
+    "file": "src/hooks/quotes/useQuoteConsolidations.ts"
    },
    {
     "name": "useQuotes",
@@ -67818,8 +67825,8 @@
   },
   {
    "module": "src/components",
-   "files": 1127,
-   "lines": 168372,
+   "files": 1128,
+   "lines": 168477,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68160,8 +68167,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 321,
-   "lines": 49821,
+   "files": 322,
+   "lines": 49891,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68223,6 +68230,7 @@
     "quote_approval_tokens",
     "quote_audit_logs",
     "quote_comments",
+    "quote_consolidations",
     "quote_history",
     "quote_items",
     "quote_templates",
@@ -69605,8 +69613,8 @@
   },
   {
    "module": "tests",
-   "files": 800,
-   "lines": 102919,
+   "files": 801,
+   "lines": 103003,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -71323,6 +71331,7 @@
      "src/components/quotes/QuoteConsolidationPanel.tsx",
      "src/components/security/SecurityDashboard.tsx",
      "src/hooks/admin/useAuditLog.ts",
+     "src/hooks/quotes/useQuoteConsolidations.ts",
      "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
      "src/hooks/useDiscountApproval.ts",
      "src/hooks/useKitCollaboration.ts",
@@ -71493,6 +71502,11 @@
     ],
     "delete": [
      "src/hooks/useQuoteComments.ts"
+    ]
+   },
+   "quote_consolidations": {
+    "select": [
+     "src/hooks/quotes/useQuoteConsolidations.ts"
     ]
    },
    "quote_history": {
@@ -73210,6 +73224,9 @@
     "id",
     "quote_id",
     "user_id"
+   ],
+   "quote_consolidations": [
+    "singular_id"
    ],
    "quote_history": [
     "action",
@@ -75943,7 +75960,6 @@
    "product_group_locations",
    "product_novelties",
    "quote_approval_evidence_keys",
-   "quote_consolidations",
    "quote_number_counters",
    "quote_price_attestations",
    "quote_save_idempotency",
@@ -80375,6 +80391,10 @@
    {
     "file": "src/components/orders/ApprovalKanbanBoard.tsx",
     "msg": "Transição inválida de ${ORDER_STATUS_LABELS[order.status]} para ${ORDER_STATUS_LABELS[targetStatus]}"
+   },
+   {
+    "file": "src/components/orders/ConsolidationHistoryColumn.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/orders/OneClickReorder.tsx",
@@ -127752,6 +127772,26 @@
     "name": "distingue falha de fila vazia e oferece retentativa"
    },
    {
+    "file": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    "name": "ConsolidationHistoryColumn"
+   },
+   {
+    "file": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    "name": "estado vazio diz que não há consolidação na Singular"
+   },
+   {
+    "file": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    "name": "falha de leitura não vira lista vazia"
+   },
+   {
+    "file": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    "name": "mostra data, status, autor, quantidade e observação"
+   },
+   {
+    "file": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    "name": "consolidação sem data e sem status não quebra a coluna"
+   },
+   {
     "file": "tests/components/orders/OrderAuditTimeline.test.tsx",
     "name": "OrderAuditTimeline"
    },
@@ -167427,6 +167467,10 @@
    {
     "file": "src/hooks/orders/useOrderNotifications.ts",
     "limit": "10"
+   },
+   {
+    "file": "src/hooks/quotes/useQuoteConsolidations.ts",
+    "limit": "100"
    },
    {
     "file": "src/hooks/search/usePopularSearchItems.ts",
@@ -207138,6 +207182,17 @@
     }
    ]
   },
+  "src/components/orders/ConsolidationHistoryColumn.tsx": {
+   "path": "src/components/orders/ConsolidationHistoryColumn.tsx",
+   "lines": 102,
+   "exports": [
+    "function ConsolidationHistoryColumn"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Coluna com as consolidações já feitas na Singular. Antes disto o orçamento consolidado simplesmente desaparecia da lista de pendentes, sem registro visível de quando, por quem e com qual observação."
+  },
   "src/components/orders/FinancialPanel.tsx": {
    "path": "src/components/orders/FinancialPanel.tsx",
    "lines": 46,
@@ -207262,7 +207317,7 @@
   },
   "src/components/orders/OrderConsolidationPanel.tsx": {
    "path": "src/components/orders/OrderConsolidationPanel.tsx",
-   "lines": 118,
+   "lines": 121,
    "exports": [
     "function OrderConsolidationPanel"
    ],
@@ -224155,6 +224210,42 @@
    ],
    "hooks": [
     "usePendingQuotesCount"
+   ]
+  },
+  "src/hooks/quotes/useQuoteConsolidations.ts": {
+   "path": "src/hooks/quotes/useQuoteConsolidations.ts",
+   "lines": 70,
+   "exports": [
+    "interface QuoteConsolidationRow",
+    "const QUOTE_CONSOLIDATIONS_KEY",
+    "function buscarConsolidacoesDaSingular",
+    "function useQuoteConsolidations"
+   ],
+   "tables": [
+    {
+     "table": "quote_consolidations",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "quote_consolidations": [
+     "singular_id"
+    ],
+    "profiles": [
+     "full_name",
+     "user_id"
+    ]
+   },
+   "doc": "Consolidações de orçamento já feitas (`quote_consolidations`). A RPC `consolidate_sicoob_quotes` insere nesta tabela e a única consequência visível era o orçamento sair da lista de pendentes (`QuoteService.listToConsolidate` filtra `consolidation_id IS NULL`). Sem leitor, o comprador não tinha como …",
+   "hooks": [
+    "useQuoteConsolidations"
+   ],
+   "pagination": [
+    "100"
    ]
   },
   "src/hooks/quotes/useQuotes.ts": {
@@ -257936,6 +258027,22 @@
     "distingue falha de fila vazia e oferece retentativa"
    ]
   },
+  "tests/components/orders/ConsolidationHistoryColumn.test.tsx": {
+   "path": "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "`quote_consolidations` era gravada pela RPC `consolidate_sicoob_quotes` e nenhuma tela lia: o orçamento consolidado só desaparecia da lista de pendentes. Os testes fixam os quatro estados da coluna nova — em especial que falha de leitura não vira \"nenhuma consolidação registrada\".",
+   "tests": [
+    "ConsolidationHistoryColumn",
+    "estado vazio diz que não há consolidação na Singular",
+    "falha de leitura não vira lista vazia",
+    "mostra data, status, autor, quantidade e observação",
+    "consolidação sem data e sem status não quebra a coluna"
+   ]
+  },
   "tests/components/orders/OrderAuditTimeline.test.tsx": {
    "path": "tests/components/orders/OrderAuditTimeline.test.tsx",
    "lines": 37,
@@ -269529,10 +269636,22 @@
   }
  },
  "git": {
-  "sha": "e04f3190e832522a7cb5431cc42bbec6a6a136aa",
+  "sha": "15ff9a43abd38d3585708b889c61532dbfea3803",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "15ff9a4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(orçamentos): coluna com as consolidações feitas na Singular (#751)",
+    "files": [
+     "src/components/orders/ConsolidationHistoryColumn.tsx",
+     "src/components/orders/OrderConsolidationPanel.tsx",
+     "src/hooks/quotes/useQuoteConsolidations.ts",
+     "tests/components/orders/ConsolidationHistoryColumn.test.tsx"
+    ]
+   },
    {
     "sha": "e04f319",
     "date": "2026-12-06",
@@ -269851,34 +269970,12 @@
     "author": "adm01-debug",
     "subject": "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)",
     "files": []
-   },
-   {
-    "sha": "c8022ce",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)",
-    "files": [
-     ".github/workflows/inventario-runtime-semanal.yml",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/db/atualizar-inventario-api.mjs",
-     "scripts/db/check-live-api-inventory.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
-   ],
-   [
-    "package.json",
-    3
-   ],
-   [
-    "scripts/automation.config.json",
-    3
+    9
    ],
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
@@ -269887,6 +269984,30 @@
    [
     "vercel.json",
     2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
+    "src/components/orders/ConsolidationHistoryColumn.tsx",
+    1
+   ],
+   [
+    "src/components/orders/OrderConsolidationPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/quotes/useQuoteConsolidations.ts",
+    1
+   ],
+   [
+    "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
+    1
    ],
    [
     "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
@@ -269930,22 +270051,6 @@
    ],
    [
     "src/hooks/useQuoteAccessLog.ts",
-    1
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
-    1
-   ],
-   [
-    "src/pages/quote-view/useQuoteViewData.ts",
-    1
-   ],
-   [
-    "tests/hooks/quote/QuoteAccessLogCard.test.tsx",
-    1
-   ],
-   [
-    "tests/hooks/quote/useQuoteAccessLog.test.ts",
     1
    ]
   ]

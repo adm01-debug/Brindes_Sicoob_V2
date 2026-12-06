@@ -4889,13 +4889,13 @@
   },
   {
    "modulo": "components/orders",
-   "arquivos": 32,
+   "arquivos": 33,
    "testes": 0,
-   "linhas": 3109,
+   "linhas": 3214,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 32,
+   "componentes": 33,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -4931,6 +4931,7 @@
     "usePendingQuotesCount",
     "usePilotApprovals",
     "useProductPrintAreasV2",
+    "useQuoteConsolidations",
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
@@ -4982,6 +4983,7 @@
     "pa_category_thresholds",
     "postos_atendimento",
     "profiles",
+    "quote_consolidations",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
@@ -5064,6 +5066,7 @@
     "hooks",
     "hooks/infrastructure",
     "hooks/orders",
+    "hooks/quotes",
     "integrations/supabase",
     "lib",
     "lib/auth",
@@ -9526,9 +9529,9 @@
   },
   {
    "modulo": "hooks/quotes",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 847,
+   "linhas": 917,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9542,6 +9545,7 @@
     "useOrganization",
     "usePendingQuotesCount",
     "useProductPrintAreasV2",
+    "useQuoteConsolidations",
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
@@ -9551,6 +9555,7 @@
    ],
    "hooks_definidos": [
     "usePendingQuotesCount",
+    "useQuoteConsolidations",
     "useQuotes"
    ],
    "edges": [
@@ -9565,6 +9570,7 @@
     "organization_members",
     "organizations",
     "profiles",
+    "quote_consolidations",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
@@ -9603,6 +9609,8 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "profiles",
+     "quote_consolidations",
      "quotes"
     ],
     "rpcs": [
@@ -9611,6 +9619,7 @@
    },
    "importado_por_outros_modulos": [
     "components/dashboard",
+    "components/orders",
     "components/quotes",
     "hooks",
     "hooks/quote",
@@ -12283,6 +12292,7 @@
     "useQuoteApprovalToken",
     "useQuoteBuilderState",
     "useQuoteComments",
+    "useQuoteConsolidations",
     "useQuoteFunnel",
     "useQuoteHistory",
     "useQuoteInitialization",
@@ -12497,6 +12507,7 @@
     "quote_approval_tokens",
     "quote_audit_logs",
     "quote_comments",
+    "quote_consolidations",
     "quote_history",
     "quote_item_personalizations",
     "quote_items",
@@ -15272,6 +15283,7 @@
     "useQuoteApprovalToken",
     "useQuoteBuilderState",
     "useQuoteComments",
+    "useQuoteConsolidations",
     "useQuoteFunnel",
     "useQuoteHistory",
     "useQuoteInitialization",
@@ -15572,6 +15584,7 @@
     "quote_approval_tokens",
     "quote_audit_logs",
     "quote_comments",
+    "quote_consolidations",
     "quote_history",
     "quote_item_personalizations",
     "quote_items",

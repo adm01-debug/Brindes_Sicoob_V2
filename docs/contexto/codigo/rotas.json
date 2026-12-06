@@ -6104,6 +6104,7 @@
     "usePurchasingMetrics",
     "useQuery",
     "useQueryClient",
+    "useQuoteConsolidations",
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
@@ -6157,6 +6158,7 @@
     "usePendingQuotesCount",
     "useProductPrintAreasV2",
     "usePurchasingMetrics",
+    "useQuoteConsolidations",
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
@@ -6197,6 +6199,7 @@
     "pa_category_thresholds",
     "postos_atendimento",
     "profiles",
+    "quote_consolidations",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
@@ -6264,7 +6267,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 162
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -6406,6 +6409,7 @@
     "useQueryClient",
     "useQuoteApproval",
     "useQuoteColumns",
+    "useQuoteConsolidations",
     "useQuoteFunnel",
     "useQuotePagination",
     "useQuoteViewedMap",
@@ -6438,6 +6442,7 @@
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuoteApproval",
+    "useQuoteConsolidations",
     "useQuoteFunnel",
     "useQuoteViewedMap",
     "useQuotes",
@@ -6455,6 +6460,7 @@
     "organizations",
     "profiles",
     "quote_approval_tokens",
+    "quote_consolidations",
     "quote_history",
     "quote_item_personalizations",
     "quote_items",
@@ -6492,7 +6498,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
