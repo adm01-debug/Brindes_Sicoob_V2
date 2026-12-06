@@ -46,6 +46,44 @@ function makePersistenceClient(
   } as unknown as SupabaseClient;
 }
 
+Deno.test("EDG-48: MCP sem mcp-server configurado falha em vez de mentir ok", async () => {
+  const { runConnectionTest } = await import("./connection-test-runner.ts");
+  const service = {
+    from: (table: string) => {
+      if (table === "mcp_api_keys") {
+        return {
+          select: () => ({
+            is: () => Promise.resolve({ count: 2, error: null }),
+          }),
+        };
+      }
+      return {
+        select: () => ({
+          eq: () => ({ maybeSingle: () => Promise.resolve({ data: null, error: null }) }),
+        }),
+      };
+    },
+  } as unknown as SupabaseClient;
+  const originalUrl = Deno.env.get("SUPABASE_URL");
+  const originalFetch = globalThis.fetch;
+  Deno.env.delete("SUPABASE_URL");
+  globalThis.fetch = (() => Promise.reject(new TypeError("connect failed"))) as typeof fetch;
+  try {
+    const res = await runConnectionTest({
+      type: "mcp",
+      config: {},
+      service,
+      triggered_by: "manual",
+      timeoutMs: 1000,
+    });
+    // Antes: count>0 devolvia ok:true sem tocar no servidor.
+    assertEquals(res.ok, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalUrl) Deno.env.set("SUPABASE_URL", originalUrl);
+  }
+});
+
 Deno.test("persistência propaga erro ao atualizar a conexão", async () => {
   const error = await assertRejects(
     () =>
