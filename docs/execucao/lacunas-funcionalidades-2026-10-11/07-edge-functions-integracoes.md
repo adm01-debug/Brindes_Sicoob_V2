@@ -290,11 +290,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Esforço: P
 - Prioridade: P3
 ### EDG-09  Diagnóstico `creds_health` não expandido
-- Status: PARCIAL
-- Origem: `_shared/credentials.ts:254-255` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
-- Evidência no código: `buildCredentialsHealth` só é usado em `crm-db-bridge/index.ts:198,847`.
-- O que falta: expor `?op=creds_health` em `expert-chat` e `external-db-bridge` (as outras duas citadas viraram órfã/410).
-- Impacto no negócio: diagnóstico de credencial do chat e do catálogo continua manual.
+- Status: COMPLETA — as três funções ativas expõem o snapshot.
+- Origem: `_shared/credentials.ts:226` ("currently crm-db-bridge; expand to ...").
+- O que foi feito: `?op=creds_health` em `expert-chat/index.ts` (CRM do chat + `LOVABLE_API_KEY`, exige sessão porque revela quais integrações existem) e em `external-db-bridge/index.ts` (`EXTERNAL_PROMOBRIND_URL`/`_SERVICE_ROLE_KEY`, antes do rate limit por IP porque é justamente o que se chama quando a consulta falha por credencial). `crm-db-bridge` já tinha.
+- O que ficou de fora e por quê: `quote-sync` e `quote-public-view` citados no comentário original estão órfãs/410 (EDG-08); não faz sentido instrumentar função inerte.
+- Segurança: o snapshot devolve presença, origem (`env`/`db`), alias e os 4 últimos caracteres — nunca o valor.
+- Regressão coberta: `tests/edge-functions/creds-health-expandido.test.ts` (2 testes).
+- Impacto no negócio: quando o chat ou o catélogo param por credencial, dá para apontar qual falta em um comando.
 - Esforço: P
 - Prioridade: P3
 
