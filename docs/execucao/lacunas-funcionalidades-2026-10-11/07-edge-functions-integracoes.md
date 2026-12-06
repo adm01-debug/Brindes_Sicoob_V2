@@ -735,11 +735,12 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Prioridade: P2
 
 ### EDG-55  Capacidade esgotada: 106 fontes para 100 vagas
-- Status: PARCIAL
+- Status: PARCIAL — o excedente caiu de 6 para 3, mas ainda não há vaga livre.
 - Origem: `docs/execucao/reconciliacao-online-2026-09-28.md:24-26` (HTTP 402 no limite de 100 funções).
-- Evidência no código: 100 publicadas, 6 fora; ao menos 14 publicadas são inertes ou órfãs (`cleanup-novelties`, `product-webhook`, `quote-public-view`, `cleanup-notifications`, `process-queue`, `send-digest`, `quote-sync`, `verify-email`, `get-visitor-info`, `rate-limit-check`, `github-fix-config`, `github-credentials-test`, `migration-health-check`, um dos dois de relatórios).
-- O que falta: plano de despublicação/consolidação para abrir espaço a `webauthn-challenge`, monitores e handlers de webhook.
-- Impacto no negócio: qualquer funcionalidade nova de backend fica bloqueada por falta de vaga.
+- Medição em 06/12: o repo tem **110** pastas em `supabase/functions/` (sem `_shared` e `tests`) contra 100 vagas. Três das que ocupavam vaga respondem **404** hoje (`cleanup-novelties`, `product-webhook`, `quote-public-view` — EDG-08), confirmadas removidas em 01/12 pelo comentário de `.github/workflows/despublicar-funcoes-inertes.yml:60-62`. Excedente real: 3.
+- Candidata medida que continua no ar e inerte: **`verify-email`** — `OPTIONS` devolve 200 e o corpo responde 410 (`config.toml:5-6`, e a própria entrada dela na lista `INERTES` do workflow, linha 69). É a próxima a sair, e o botão já existe.
+- O que falta: rodar `Despublicar funções inertes` com `confirmar=DESPUBLICAR` e `simular=n` na `main` — é workflow, então passo pela regra 8. Isso libera 1 vaga; as outras 2 exigem escolher entre as ~7 restantes da lista de órfãs.
+- Impacto no negócio: funcionalidade nova de backend continua bloqueada até abrir vaga.
 - Esforço: P
 - Prioridade: P2
 
