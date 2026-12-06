@@ -665,11 +665,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-48  Teste de conexão "MCP" fingido
-- Status: STUB/MOCK
+- Status: COMPLETA ? o teste agora fala com o `mcp-server`.
 - Origem: aba MCP de `/admin/conexoes`.
-- Evidência no código: `_shared/connection-test-runner.ts:210-215` só conta chaves não revogadas e devolve `ok: true` sem chamar o `mcp-server`.
-- O que falta: chamada `ping` real ao `mcp-server` com chave de teste.
-- Impacto no negócio: conexão MCP aparece "ok" mesmo se o servidor estiver fora.
+- O que era: `_shared/connection-test-runner.ts` contava chaves não revogadas em `mcp_api_keys` e devolvia `ok: true`, sem chamar nada.
+- O que foi feito: `pingMcp()` faz `POST /functions/v1/mcp-server` com `tools/call` do `ping` e só devolve `ok: true` quando o pong chega (JSON-RPC ou SSE). Sem pong, sem resposta HTTP 2xx, ou sem `SUPABASE_SERVICE_ROLE_KEY` no ambiente, o resultado é falha com `error_kind` próprio (`http`, `protocol` ou `config`). A contagem de chaves continua na mensagem, agora **junto** do pong, não no lugar dele.
+- Por que com service role: `mcp-server` não tem entrada em `supabase/config.toml`, então o gateway exige JWT Supabase. O probe assina uma sessão de serviço de 60 s para atravessar o gateway; o `x-mcp-key` continua sendo validado dentro do servidor.
+- Regressão coberta: `tests/edge-functions/connection-test-mcp-real.test.ts` (2 testes) falha se alguém voltar a devolver `ok: true` sem chamar o servidor.
+- Impacto no negócio: painel de conexões deixa de mostrar MCP verde com servidor fora.
 - Esforço: P
 - Prioridade: P3
 
