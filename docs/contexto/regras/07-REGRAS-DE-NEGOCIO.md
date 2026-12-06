@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84c2dcdf21` · branch `main` · 2026-12-06 14:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74202e66ae` · branch `main` · 2026-12-06 14:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2589,7 +2589,15 @@ _nenhum item encontrado_
   ```
   if (!bounds.detected) return null; const containerWidth = containerSize.width || 400; const containerHeight = containerSize.height || containerWidth; const rendered = renderedImageSize(containerWidth, containerHeight, bounds.imageAspectRatio || 1); const physical = physicalDimensions(props); const cmToPx = Math.min((rendered.width * bounds.fractionX) / physical.width, (rendered.height * bounds.fractionY) / physical.height); const widthPx = props.logoWidth * cmToPx; const heightPx = props.logoHei …
   ```
-- **applyLogoToAllAreas()** — `src/components/mockup/MultiAreaManager.tsx`
+- **aplicarTemplateNasAreas(areas: PersonalizationArea[], moldes: readonly MockupTemplateArea[],)** — `src/components/mockup/MockupTemplatesMenu.tsx`
+  ```
+  return areas.map((area, indice) => { const molde = moldes[indice]; if (!molde) return area; return { ...area, positionX: molde.positionX, positionY: molde.positionY, logoWidth: molde.logoWidth, logoHeight: molde.logoHeight, logoRotation: molde.logoRotation ?? area.logoRotation, logoScale: molde.logoScale ?? area.logoScale, }; });
+  ```
+- **aplicar(template: ProductTemplate)** — `src/components/mockup/MockupTemplatesMenu.tsx`
+  ```
+  if (areas.length === 0) { toast.error('Selecione um produto com áreas de personalização primeiro.'); return; } onAreasChange(aplicarTemplateNasAreas(areas, template.areas)); toast.success(`Template "${template.name}" aplicado`); const salvo = (menu.templates ?? []).find((item) => item.id === template.id); if (salvo) menu.registerUse.mutate({ id: salvo.id, usageCount: salvo.usageCount });
+  ```
+- **aplicarLogoEmTodasAsAreas(areas: PersonalizationArea[], activeAreaId: string | null, onAreasChange: MultiAreaManagerProps["onAreasChange"])** — `src/components/mockup/MultiAreaManager.tsx`
   ```
   const activeArea = areas.find((a) => a.id === activeAreaId); if (!activeArea?.logoPreview) { toast.error("Selecione uma área com logo primeiro"); return; } onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview }))); toast.success(`Logo aplicado em ${areas.length} áreas`);
   ```
@@ -3136,6 +3144,10 @@ _nenhum item encontrado_
 - **groupPriceTiers(rows: Array<FaixaPreco & { tabela_preco_gravacao_id: string }>)** — `src/hooks/useMockupTechniques.ts`
   ```
   const grouped = new Map<string, FaixaPreco[]>(); for (const row of rows) { const tiers = grouped.get(row.tabela_preco_gravacao_id) || []; tiers.push(row); grouped.set(row.tabela_preco_gravacao_id, tiers); } return grouped;
+  ```
+- **invalidar()** — `src/hooks/useMockupTemplates.ts`
+  ```
+  
   ```
 - **calcDaysRemaining(createdAt: string)** — `src/hooks/useNovelties.ts`
   ```
@@ -4926,6 +4938,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `5000` | `src/hooks/useMarketIntelligenceMacro.ts` |
 | `MAX_ROWS` | `60000` | `src/hooks/useMarketIntelligenceMacro.ts` |
 | `AUTO_SAVE_DELAY` | `2000` | `src/hooks/useMockupDraft.ts` |
+| `COLUNAS` | `'id, name, description, personalization_areas, usage_count'` | `src/hooks/useMockupTemplates.ts` |
 | `DEFAULT_MONTHLY_GOAL` | `100` | `src/hooks/useMonthlySalesGoal.ts` |
 | `NOVELTY_WINDOW_DAYS` | `30` | `src/hooks/useNovelties.ts` |
 | `UNKNOWN_ERROR_MESSAGE` | `'Erro desconhecido'` | `src/hooks/usePasswordResetRequests.ts` |
@@ -4977,8 +4990,7 @@ _nenhum item encontrado_
 | `TREND_DEADBAND_PCT` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
 | `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
 | `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
-| `VOLUME_WINDOW_DAYS` | `7` | `src/hooks/bi/useSmartAlerts.ts` |
-| … +248 linhas — lista completa em `context.json` | | |
+| … +249 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5727,7 +5739,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| … +1057 linhas — lista completa em `context.json` | |
+| … +1060 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5837,7 +5849,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7496 testes em 847 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7507 testes em 848 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6010,6 +6022,7 @@ _nenhum item encontrado_
 | `tests/admin/route-ref-checker.test.ts` | 11 | route-ref checker — estado atual do projeto · passa no projeto real (zero violações) · route-ref checker — detecta padrões problemáticos · regra 1: detecta forwardRef em route guard … |
 | `tests/components/PriceFreshnessBadge.nullDate.test.tsx` | 11 | PriceFreshnessBadge — priceUpdatedAt null/undefined · hosts compactos sem alwaysShow → SEMPRE ocultos · ${host.name} (${host.variant}) · priceUpdatedAt=null não renderiza · ${host.name} (${host.variant}) · priceUpdatedAt=undefined não renderiza … |
 | `tests/components/PriceFreshnessBadge.test.tsx` | 11 | PriceFreshnessBadge · renders inline variant with full label for fresh status · does NOT render compact variant when status is fresh · renders compact variant when status is aging … |
+| `tests/components/mockup/MockupTemplatesMenu.test.tsx` | 11 | aplicarTemplateNasAreas · troca só a geometria e preserva nome, logo e limites oficiais da área · mantém rotação e escala da área quando o template não traz esses valores · não cria nem apaga área quando o template tem quantidade diferente … |
 | `tests/edge-functions/kit-quote-rota-atestado.test.ts` | 11 | rota do atesto de preço dentro de sicoob-kit-quote · o front chama a função que realmente hospeda o atesto · o handler do atesto é exportado, para poder ser servido dos dois lugares · o módulo importado pela hospedeira NÃO sobe servidor … |
 | `tests/hooks/intelligence-badges.test.ts` | 11 | buildBadgeResult · does not invent market badges or metrics when intelligence is absent · preserves catalog-controlled badges while omitting unavailable market intelligence · derives market badges and metrics from real intelligence and velocity … |
 | `tests/hooks/product-intelligence-real-data.test.tsx` | 11 | inteligência de produto baseada em dados reais · fonte vazia vira  · estado vazio oferece atualizar e refaz as três fontes · fonte caída sem cache vira erro com retry das três fontes, não zero nem vazio … |
@@ -6140,8 +6153,7 @@ _nenhum item encontrado_
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
-| `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
-| … +547 linhas — lista completa em `context.json` | | |
+| … +548 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

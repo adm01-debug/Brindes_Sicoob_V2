@@ -3274,6 +3274,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
@@ -3504,6 +3505,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -4063,6 +4065,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
@@ -4272,6 +4275,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -4426,14 +4430,16 @@
   },
   {
    "modulo": "components/mockup",
-   "arquivos": 41,
+   "arquivos": 42,
    "testes": 0,
-   "linhas": 6238,
+   "linhas": 6427,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 33,
+   "componentes": 34,
    "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
     "useClientFuzzySearch",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
@@ -4450,6 +4456,7 @@
     "useLogoColorAnalysis",
     "useLogoDrag",
     "useLogoProcessing",
+    "useMockupTemplates",
     "useProduct",
     "useProductBounds",
     "useProductPrintAreasV2",
@@ -4457,7 +4464,9 @@
     "useProductsCatalog",
     "useProductsLightweight",
     "useRelatedProducts",
-    "useSearchAsYouType"
+    "useSearchAsYouType",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "hooks_definidos": [
     "useKeyboardShortcuts",
@@ -4467,27 +4476,37 @@
    ],
    "edges": [
     "analyze-logo-colors",
+    "crm-db-bridge",
     "external-db-bridge",
     "generate-mockup",
+    "log-login-attempt",
     "secure-upload",
     "system-healthcheck"
    ],
    "tabelas": [
     "art_file_attachments",
-    "generated_mockups"
+    "generated_mockups",
+    "mockup_templates",
+    "profiles",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
     "PROD",
     "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "alertdialog",
     "button",
@@ -4495,6 +4514,7 @@
     "dialog",
     "img",
     "listbox",
+    "manager",
     "menu",
     "tooltip"
    ],
@@ -7264,9 +7284,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 214,
+   "arquivos": 215,
    "testes": 0,
-   "linhas": 36240,
+   "linhas": 36396,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7469,6 +7489,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useMultipleTechniquePricing",
     "useMyListReactions",
@@ -7849,6 +7870,7 @@
     "useMockupGenerator",
     "useFilteredTechniques",
     "useProductCustomizationOptionsForMockup",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useNotificationOmnichannel",
     "useNotifications",
@@ -8080,6 +8102,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
@@ -8203,6 +8226,7 @@
     "combobox",
     "dev",
     "dialog",
+    "img",
     "list",
     "listbox",
     "manager",
@@ -8271,6 +8295,7 @@
      "magic_up_campaigns",
      "magic_up_generations",
      "mockup_drafts",
+     "mockup_templates",
      "notification_digests",
      "notification_logs",
      "order_items",
@@ -9244,23 +9269,48 @@
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useMockupTemplates",
+    "useUserProfile",
+    "useUserRoles"
+   ],
    "hooks_definidos": [],
    "edges": [
-    "generate-mockup"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "generate-mockup",
+    "log-login-attempt"
    ],
    "tabelas": [
-    "generated_mockups"
+    "generated_mockups",
+    "mockup_templates",
+    "profiles",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "dialog",
+    "img",
+    "manager"
+   ],
    "diretos": {
     "edges": [
      "generate-mockup"
@@ -10515,6 +10565,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useNavigationStore",
     "useNomesTecnicasPreco",
@@ -10725,6 +10776,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_preferences",
     "notifications",
     "order_approval_history",
@@ -12223,6 +12275,7 @@
     "useMaterialsComplete",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useMyListReactions",
     "useNavigationStore",
@@ -12497,6 +12550,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
@@ -14039,26 +14093,50 @@
    "rotas_http": [],
    "componentes": 3,
    "hooks_locais": [
-    "useTechniqueHandlers"
+    "useAuth",
+    "useAuthAAL",
+    "useMockupTemplates",
+    "useTechniqueHandlers",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "hooks_definidos": [
     "useTechniqueHandlers"
    ],
    "edges": [
-    "generate-mockup"
+    "crm-db-bridge",
+    "external-db-bridge",
+    "generate-mockup",
+    "log-login-attempt"
    ],
    "tabelas": [
-    "generated_mockups"
+    "generated_mockups",
+    "mockup_templates",
+    "profiles",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_LOVABLE_PREVIEW",
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "dialog",
+    "img",
+    "manager"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -15216,6 +15294,7 @@
     "useMcpKeys",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "useMonthlySalesGoal",
     "useMyListReactions",
     "useNavigationStore",
@@ -15574,6 +15653,7 @@
     "mockup_drafts",
     "mockup_prompt_configs",
     "mockup_prompt_history",
+    "mockup_templates",
     "newsletter_subscribers",
     "notification_preferences",
     "notifications",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
+  "commit": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
   "branch": "main",
-  "data_commit": "2026-12-06T14:10:28Z",
+  "data_commit": "2026-12-06T14:30:17Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "74202e6",
+    "data": "2026-12-06",
+    "assunto": "feat(mockup): templates de posicionamento no gerador de mockup (#756)"
+   },
    {
     "sha": "84c2dcd",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "0ba3669",
     "data": "2026-12-05",
     "assunto": "fix(cron): libera a fila de notificacoes no gateway (401 a cada 5 min) (#697)"
-   },
-   {
-    "sha": "3eb08ab",
-    "data": "2026-12-05",
-    "assunto": "fix(indice): marca como resolvidas 10 lacunas ja medidas (#698)"
    }
   ],
-  "arquivos_mudados_7d": 584,
+  "arquivos_mudados_7d": 588,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 43
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/sicoob",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5505,
-  "arquivos_codigo": 3353,
-  "linhas_codigo": 530026,
+  "arquivos_total": 5508,
+  "arquivos_codigo": 3356,
+  "linhas_codigo": 530557,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1177,
-  "hooks": 404,
+  "componentes": 1178,
+  "hooks": 405,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1050,
+  "testes": 1051,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1132,
-   "linhas": 169572
+   "arquivos": 1133,
+   "linhas": 169761
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 325,
-   "linhas": 50239
+   "arquivos": 326,
+   "linhas": 50395
   },
   "src/integrations": {
    "arquivos": 3,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 198,
-   "linhas": 33270
+   "arquivos": 199,
+   "linhas": 33456
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -1502,8 +1502,6 @@
    "src/components/layout/PageHeader.tsx",
    "src/components/mockup/ArtFileUpload.tsx",
    "src/components/mockup/GenerateButton.tsx",
-   "src/components/mockup/SaveTemplateDialog.tsx",
-   "src/components/mockup/TemplateSelector.tsx",
    "src/components/navigation/DynamicBreadcrumbs.tsx",
    "src/components/navigation/FlowProgressBar.tsx",
    "src/components/novelties/NoveltiesSection.tsx",

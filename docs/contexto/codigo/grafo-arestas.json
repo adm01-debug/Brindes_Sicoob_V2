@@ -5018,11 +5018,19 @@
   "src/components/mockup/MockupSuccessToast.tsx": [
    "src/components/ui/button.tsx"
   ],
+  "src/components/mockup/MockupTemplatesMenu.tsx": [
+   "src/components/mockup/MultiAreaManager.tsx",
+   "src/components/mockup/SaveTemplateDialog.tsx",
+   "src/components/mockup/TemplateSelector.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useMockupTemplates.ts"
+  ],
   "src/components/mockup/MockupWizard.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/mockup/MultiAreaManager.tsx": [
    "src/components/mockup/AreaCard.tsx",
+   "src/components/mockup/MockupTemplatesMenu.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8958,6 +8966,11 @@
    "src/lib/external-rpc.ts",
    "src/lib/logger.ts",
    "src/lib/personalization/adapters/index.ts"
+  ],
+  "src/hooks/useMockupTemplates.ts": [
+   "src/contexts/AuthContext.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/hooks/useMonthlySalesGoal.ts": [
    "src/integrations/supabase/client.ts"

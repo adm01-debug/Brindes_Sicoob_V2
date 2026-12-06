@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1050,
+ "total": 1051,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 820
+  "unit": 821
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 780
+   "arquivos": 781
   },
   {
    "padrao": "e2e/",
@@ -3167,6 +3167,17 @@
     "src/components/mockup/MockupHistoryPanel.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "src/components/mockup/MockupTemplatesMenu.tsx",
+    "src/components/mockup/MultiAreaManager.tsx",
+    "src/hooks/useMockupTemplates.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "tests/components/NavigationHistoryMenu.test.tsx",
@@ -9382,6 +9393,8 @@
   "src/components/mockup/ArtFileUpload.tsx": 1,
   "src/components/mockup/KeyboardShortcuts.tsx": 1,
   "src/components/mockup/MockupHistoryPanel.tsx": 1,
+  "src/components/mockup/MockupTemplatesMenu.tsx": 1,
+  "src/components/mockup/MultiAreaManager.tsx": 1,
   "src/components/notifications/NotificationDrawer.tsx": 6,
   "src/components/novelties/NoveltyCards.tsx": 1,
   "src/components/onboarding/OnboardingTour.tsx": 3,
@@ -9580,6 +9593,7 @@
   "src/hooks/useMagicUpState.ts": 2,
   "src/hooks/useMarketIntelligenceMacro.ts": 1,
   "src/hooks/useMockupGenerator.ts": 1,
+  "src/hooks/useMockupTemplates.ts": 1,
   "src/hooks/useMonthlySalesGoal.ts": 1,
   "src/hooks/useOnboarding.ts": 1,
   "src/hooks/usePWAInstall.ts": 2,

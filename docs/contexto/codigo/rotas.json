@@ -7428,6 +7428,7 @@
    "definida_em": "src/routes/config/tools.ts",
    "hooks": [
     "useAIRecommendations",
+    "useAcoesDeTemplate",
     "useAllTechniqueDimensions",
     "useApprovalPreview",
     "useAuth",
@@ -7461,6 +7462,8 @@
     "useMemo",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
+    "useMutation",
     "useOffscreenCapture",
     "usePositionHistory",
     "useProduct",
@@ -7474,6 +7477,7 @@
     "useProductsContextSafe",
     "useProductsLightweight",
     "useQuery",
+    "useQueryClient",
     "useRef",
     "useRelatedProducts",
     "useScreenDirtyState",
@@ -7510,6 +7514,7 @@
     "useLogoProcessing",
     "useMockupDraft",
     "useMockupGenerator",
+    "useMockupTemplates",
     "usePositionHistory",
     "useProduct",
     "useProductBounds",
@@ -7530,6 +7535,7 @@
    "tabelas": [
     "generated_mockups",
     "mockup_drafts",
+    "mockup_templates",
     "profiles",
     "user_roles"
    ],
@@ -7553,6 +7559,7 @@
     "assistant",
     "button",
     "dialog",
+    "img",
     "listbox",
     "log",
     "manager",
@@ -7561,7 +7568,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 168
+   "arquivos_puxados": 173
   },
   {
    "protegida": true,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
+  "sha": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 14:11 UTC",
-  "files_total": 5509,
-  "code_files": 4063,
-  "code_lines": 599382
+  "generated_at": "2026-12-06 14:31 UTC",
+  "files_total": 5512,
+  "code_files": 4066,
+  "code_lines": 599913
  },
  "version": "1.3.2",
- "facts_hash": "8c4a1c55a8a70f98",
+ "facts_hash": "915e2821431662d9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1573,
-   ".tsx": 1529,
+   ".ts": 1574,
+   ".tsx": 1531,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -58640,6 +58640,7 @@
     "tables_transitive": [
      "generated_mockups",
      "mockup_drafts",
+     "mockup_templates",
      "profiles",
      "seller_cart_items",
      "seller_carts",
@@ -58658,7 +58659,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 153
+    "deps_count": 157
    },
    {
     "path": "",
@@ -64954,7 +64955,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1331,
+  "components_count": 1333,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -66425,6 +66426,10 @@
     "file": "src/hooks/useMockupTechniques.ts"
    },
    {
+    "name": "useMockupTemplates",
+    "file": "src/hooks/useMockupTemplates.ts"
+   },
+   {
     "name": "useMonthlySalesGoal",
     "file": "src/hooks/useMonthlySalesGoal.ts"
    },
@@ -67839,8 +67844,8 @@
   },
   {
    "module": "src/components",
-   "files": 1132,
-   "lines": 169572,
+   "files": 1133,
+   "lines": 169761,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68181,8 +68186,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 325,
-   "lines": 50239,
+   "files": 326,
+   "lines": 50395,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68226,6 +68231,7 @@
     "magic_up_campaigns",
     "magic_up_generations",
     "mockup_drafts",
+    "mockup_templates",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
@@ -69630,8 +69636,8 @@
   },
   {
    "module": "tests",
-   "files": 804,
-   "lines": 103442,
+   "files": 805,
+   "lines": 103628,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70860,6 +70866,20 @@
     ],
     "select": [
      "src/components/admin/MockupPromptManager.tsx"
+    ]
+   },
+   "mockup_templates": {
+    "select": [
+     "src/hooks/useMockupTemplates.ts"
+    ],
+    "insert": [
+     "src/hooks/useMockupTemplates.ts"
+    ],
+    "delete": [
+     "src/hooks/useMockupTemplates.ts"
+    ],
+    "update": [
+     "src/hooks/useMockupTemplates.ts"
     ]
    },
    "mv_material_group_stats": {
@@ -72927,6 +72947,10 @@
    "mockup_prompt_history": [
     "config_id",
     "version"
+   ],
+   "mockup_templates": [
+    "id",
+    "user_id"
    ],
    "newsletter_subscribers": [
     "id"
@@ -75997,7 +76021,6 @@
    "magic_up_reactions",
    "manager_notification_config",
    "mcp_full_grantors",
-   "mockup_templates",
    "notification_channels",
    "notification_templates",
    "optimization_logs",
@@ -80409,6 +80432,18 @@
    {
     "file": "src/components/mockup/KeyboardShortcuts.tsx",
     "msg": "Complete todos os campos antes de gerar"
+   },
+   {
+    "file": "src/components/mockup/MockupTemplatesMenu.tsx",
+    "msg": "\n      className="
+   },
+   {
+    "file": "src/components/mockup/MockupTemplatesMenu.tsx",
+    "msg": "Dê um nome ao template."
+   },
+   {
+    "file": "src/components/mockup/MockupTemplatesMenu.tsx",
+    "msg": "Selecione um produto com áreas de personalização primeiro."
    },
    {
     "file": "src/components/mockup/MultiAreaManager.tsx",
@@ -99539,6 +99574,11 @@
     "value": "2000"
    },
    {
+    "file": "src/hooks/useMockupTemplates.ts",
+    "name": "COLUNAS",
+    "value": "'id, name, description, personalization_areas, usage_count'"
+   },
+   {
     "file": "src/hooks/useMonthlySalesGoal.ts",
     "name": "DEFAULT_MONTHLY_GOAL",
     "value": "100"
@@ -113361,9 +113401,21 @@
     "body": "if (!bounds.detected) return null; const containerWidth = containerSize.width || 400; const containerHeight = containerSize.height || containerWidth; const rendered = renderedImageSize(containerWidth, containerHeight, bounds.imageAspectRatio || 1); const physical = physicalDimensions(props); const cmToPx = Math.min((rendered.width * bounds.fractionX) / physical.width, (rendered.height * bounds.fractionY) / physical.height); const widthPx = props.logoWidth * cmToPx; const heightPx = props.logoHei …"
    },
    {
+    "file": "src/components/mockup/MockupTemplatesMenu.tsx",
+    "name": "aplicarTemplateNasAreas",
+    "params": "areas: PersonalizationArea[], moldes: readonly MockupTemplateArea[],",
+    "body": "return areas.map((area, indice) => { const molde = moldes[indice]; if (!molde) return area; return { ...area, positionX: molde.positionX, positionY: molde.positionY, logoWidth: molde.logoWidth, logoHeight: molde.logoHeight, logoRotation: molde.logoRotation ?? area.logoRotation, logoScale: molde.logoScale ?? area.logoScale, }; });"
+   },
+   {
+    "file": "src/components/mockup/MockupTemplatesMenu.tsx",
+    "name": "aplicar",
+    "params": "template: ProductTemplate",
+    "body": "if (areas.length === 0) { toast.error('Selecione um produto com áreas de personalização primeiro.'); return; } onAreasChange(aplicarTemplateNasAreas(areas, template.areas)); toast.success(`Template \"${template.name}\" aplicado`); const salvo = (menu.templates ?? []).find((item) => item.id === template.id); if (salvo) menu.registerUse.mutate({ id: salvo.id, usageCount: salvo.usageCount });"
+   },
+   {
     "file": "src/components/mockup/MultiAreaManager.tsx",
-    "name": "applyLogoToAllAreas",
-    "params": "",
+    "name": "aplicarLogoEmTodasAsAreas",
+    "params": "areas: PersonalizationArea[], activeAreaId: string | null, onAreasChange: MultiAreaManagerProps[\"onAreasChange\"]",
     "body": "const activeArea = areas.find((a) => a.id === activeAreaId); if (!activeArea?.logoPreview) { toast.error(\"Selecione uma área com logo primeiro\"); return; } onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview }))); toast.success(`Logo aplicado em ${areas.length} áreas`);"
    },
    {
@@ -114181,6 +114233,12 @@
     "name": "groupPriceTiers",
     "params": "rows: Array<FaixaPreco & { tabela_preco_gravacao_id: string }>",
     "body": "const grouped = new Map<string, FaixaPreco[]>(); for (const row of rows) { const tiers = grouped.get(row.tabela_preco_gravacao_id) || []; tiers.push(row); grouped.set(row.tabela_preco_gravacao_id, tiers); } return grouped;"
+   },
+   {
+    "file": "src/hooks/useMockupTemplates.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": ""
    },
    {
     "file": "src/hooks/useNovelties.ts",
@@ -127857,6 +127915,50 @@
    {
     "file": "tests/components/mockup/MockupHistoryPanel.test.tsx",
     "name": "renders with mockup data"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "aplicarTemplateNasAreas"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "troca só a geometria e preserva nome, logo e limites oficiais da área"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "mantém rotação e escala da área quando o template não traz esses valores"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "não cria nem apaga área quando o template tem quantidade diferente"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "MockupTemplatesMenu"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "mostra a falha de leitura como alerta, não como "
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "abre o menu de templates quando a leitura funciona"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "aplica um template salvo e registra o uso"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "templates internos"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "traz pelo menos um molde pronto para quem nunca salvou nada"
+   },
+   {
+    "file": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    "name": "traduz 42501 em frase, sem vazar SQL"
    },
    {
     "file": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
@@ -206887,6 +206989,32 @@
     "function showMockupSuccessToast"
    ]
   },
+  "src/components/mockup/MockupTemplatesMenu.tsx": {
+   "path": "src/components/mockup/MockupTemplatesMenu.tsx",
+   "lines": 184,
+   "exports": [
+    "const TEMPLATES_INTERNOS",
+    "function aplicarTemplateNasAreas",
+    "function MockupTemplatesMenu"
+   ],
+   "errors": [
+    "\n      className=",
+    "Dê um nome ao template.",
+    "Selecione um produto com áreas de personalização primeiro."
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarTemplateNasAreas",
+     "params": "areas: PersonalizationArea[], moldes: readonly MockupTemplateArea[],",
+     "body": "return areas.map((area, indice) => { const molde = moldes[indice]; if (!molde) return area; return { ...area, positionX: molde.positionX, positionY: molde.positionY, logoWidth: molde.logoWidth, logoHeight: molde.logoHeight, logoRotation: molde.logoRotation ?? area.logoRotation, logoScale: molde.logoScale ?? area.logoScale, }; });"
+    },
+    {
+     "name": "aplicar",
+     "params": "template: ProductTemplate",
+     "body": "if (areas.length === 0) { toast.error('Selecione um produto com áreas de personalização primeiro.'); return; } onAreasChange(aplicarTemplateNasAreas(areas, template.areas)); toast.success(`Template \"${template.name}\" aplicado`); const salvo = (menu.templates ?? []).find((item) => item.id === template.id); if (salvo) menu.registerUse.mutate({ id: salvo.id, usageCount: salvo.usageCount });"
+    }
+   ]
+  },
   "src/components/mockup/MockupWizard.tsx": {
    "path": "src/components/mockup/MockupWizard.tsx",
    "lines": 195,
@@ -206896,7 +207024,7 @@
   },
   "src/components/mockup/MultiAreaManager.tsx": {
    "path": "src/components/mockup/MultiAreaManager.tsx",
-   "lines": 130,
+   "lines": 135,
    "exports": [
     "interface PersonalizationArea",
     "function MultiAreaManager"
@@ -206909,8 +207037,8 @@
    ],
    "calc_fns": [
     {
-     "name": "applyLogoToAllAreas",
-     "params": "",
+     "name": "aplicarLogoEmTodasAsAreas",
+     "params": "areas: PersonalizationArea[], activeAreaId: string | null, onAreasChange: MultiAreaManagerProps[\"onAreasChange\"]",
      "body": "const activeArea = areas.find((a) => a.id === activeAreaId); if (!activeArea?.logoPreview) { toast.error(\"Selecione uma área com logo primeiro\"); return; } onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview }))); toast.success(`Logo aplicado em ${areas.length} áreas`);"
     }
    ]
@@ -218857,6 +218985,58 @@
    "temporal": [
     "staleTime: 10 * 60 * 1000,",
     "staleTime: 5 * 60 * 1000,"
+   ]
+  },
+  "src/hooks/useMockupTemplates.ts": {
+   "path": "src/hooks/useMockupTemplates.ts",
+   "lines": 156,
+   "exports": [
+    "const MOCKUP_TEMPLATES_KEY",
+    "interface MockupTemplateArea",
+    "interface MockupTemplate",
+    "interface SaveMockupTemplateInput",
+    "function mensagemDeFalhaNoTemplate",
+    "function useMockupTemplates"
+   ],
+   "tables": [
+    {
+     "table": "mockup_templates",
+     "op": "select"
+    },
+    {
+     "table": "mockup_templates",
+     "op": "insert"
+    },
+    {
+     "table": "mockup_templates",
+     "op": "delete"
+    },
+    {
+     "table": "mockup_templates",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "mockup_templates": [
+     "id",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "COLUNAS",
+     "value": "'id, name, description, personalization_areas, usage_count'"
+    }
+   ],
+   "hooks": [
+    "useMockupTemplates"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": ""
+    }
    ]
   },
   "src/hooks/useMonthlySalesGoal.ts": {
@@ -258440,6 +258620,30 @@
     "renders with mockup data"
    ]
   },
+  "tests/components/mockup/MockupTemplatesMenu.test.tsx": {
+   "path": "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+   "lines": 186,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    expect(screen.getByRole(",
+    ");\n    expect(alerta.textContent).toContain(",
+    "esperava uma área no índice ${indice}"
+   ],
+   "doc": "O menu de templates de mockup precisa aplicar a geometria salva sem mexer nas áreas oficiais do produto (nome, logo e limites), e precisa distinguir \"não tenho templates\" de \"a leitura dos templates falhou\".",
+   "tests": [
+    "aplicarTemplateNasAreas",
+    "troca só a geometria e preserva nome, logo e limites oficiais da área",
+    "mantém rotação e escala da área quando o template não traz esses valores",
+    "não cria nem apaga área quando o template tem quantidade diferente",
+    "MockupTemplatesMenu",
+    "mostra a falha de leitura como alerta, não como ",
+    "abre o menu de templates quando a leitura funciona",
+    "aplica um template salvo e registra o uso",
+    "templates internos",
+    "traz pelo menos um molde pronto para quem nunca salvou nada",
+    "traduz 42501 em frase, sem vazar SQL"
+   ]
+  },
   "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx": {
    "path": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
    "lines": 99,
@@ -270158,10 +270362,22 @@
   }
  },
  "git": {
-  "sha": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
+  "sha": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "74202e6",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(mockup): templates de posicionamento no gerador de mockup (#756)",
+    "files": [
+     "src/components/mockup/MockupTemplatesMenu.tsx",
+     "src/components/mockup/MultiAreaManager.tsx",
+     "src/hooks/useMockupTemplates.ts",
+     "tests/components/mockup/MockupTemplatesMenu.test.tsx"
+    ]
+   },
    {
     "sha": "84c2dcd",
     "date": "2026-12-06",
@@ -270476,18 +270692,6 @@
      "scripts/coverage-baseline.json",
      "scripts/coverage-ratchet.mjs"
     ]
-   },
-   {
-    "sha": "b6fc9e1",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)",
-    "files": [
-     "src/hooks/useIPValidation.ts",
-     "supabase/functions/validate-access/index.ts",
-     "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
-     "tests/hooks/useIPValidation.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -270506,6 +270710,22 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "src/components/mockup/MockupTemplatesMenu.tsx",
+    1
+   ],
+   [
+    "src/components/mockup/MultiAreaManager.tsx",
+    1
+   ],
+   [
+    "src/hooks/useMockupTemplates.ts",
+    1
+   ],
+   [
+    "tests/components/mockup/MockupTemplatesMenu.test.tsx",
+    1
    ],
    [
     "src/components/admin/cms/BlogPostFormDialog.tsx",
@@ -270553,22 +270773,6 @@
    ],
    [
     "src/components/sicoob/orders/OrderPaymentsTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/orders/extensions/index.ts",
-    1
-   ],
-   [
-    "src/hooks/orders/extensions/useOrderPaymentReceipts.ts",
-    1
-   ],
-   [
-    "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/orders/ConsolidationHistoryColumn.tsx",
     1
    ]
   ]

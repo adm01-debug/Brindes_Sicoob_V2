@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1177,
- "orfaos": 72,
+ "total": 1178,
+ "orfaos": 70,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -9538,6 +9538,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/mockup/MockupTemplatesMenu.tsx",
+   "exports": [
+    "MockupTemplatesMenu",
+    "TEMPLATES_INTERNOS"
+   ],
+   "export_default": null,
+   "linhas": 184,
+   "dominio": "components/mockup",
+   "hooks_locais": [
+    "useMockupTemplates"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/mockup/MockupWizard.tsx",
    "exports": [
     "MockupWizard"
@@ -9558,12 +9575,12 @@
     "PersonalizationArea"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 135,
    "dominio": "components/mockup",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -9593,8 +9610,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/mockup/ShareMenu.tsx",
@@ -9665,8 +9682,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/navigation/Breadcrumbs.tsx",
@@ -14950,7 +14967,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 637,
+   "usado_por": 638,
    "orfao": false
   },
   {
@@ -15870,7 +15887,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {

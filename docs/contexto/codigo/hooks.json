@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 404,
+ "total": 405,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1680,7 +1680,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -6862,6 +6862,31 @@
     "src/pages/MockupGenerator.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useMockupTemplates.ts",
+   "hooks_exportados": [
+    "useMockupTemplates"
+   ],
+   "linhas": 156,
+   "dominio": "hooks",
+   "tabelas": [
+    "mockup_templates"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/mockup/MockupTemplatesMenu.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useMonthlySalesGoal.ts",
