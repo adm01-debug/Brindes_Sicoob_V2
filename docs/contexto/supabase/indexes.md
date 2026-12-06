@@ -303,6 +303,15 @@ Uso e tamanho em `stats.md`.
 | public.e2e_cleanup_audit | idx_e2e_cleanup_audit_seller_id | btree | seller_id, created_at | não | sim | `(seller_id IS NOT NULL)` |
 | public.e2e_cleanup_audit | idx_e2e_cleanup_audit_status | btree | status, created_at | não | sim |  |
 | public.e2e_cleanup_rate_limit | e2e_cleanup_rate_limit_pkey | btree | key | sim | sim |  |
+| public.espelho_colaboradores | espelho_colaboradores_pkey | btree | source_id | sim | sim |  |
+| public.espelho_colaboradores | idx_espelho_colaboradores_cargo | btree | cargo_nome, departamento_nome | não | sim |  |
+| public.espelho_colaboradores | idx_espelho_colaboradores_email | btree |  | não | sim |  |
+| public.espelho_fornecedores | espelho_fornecedores_pkey | btree | source_id | sim | sim |  |
+| public.espelho_fornecedores | idx_espelho_fornecedores_ativo | btree | ativo, razao_social | não | sim |  |
+| public.espelho_fornecedores | idx_espelho_fornecedores_cnpj | btree | cnpj | não | sim |  |
+| public.espelho_transportadoras | espelho_transportadoras_pkey | btree | source_id | sim | sim |  |
+| public.espelho_transportadoras | idx_espelho_transportadoras_ativo | btree | ativo, razao_social | não | sim |  |
+| public.espelho_transportadoras | idx_espelho_transportadoras_uf | gin | estados_atendidos | não | sim |  |
 | public.expert_conversations | expert_conversations_pkey | btree | id | sim | sim |  |
 | public.expert_conversations | idx_expert_conversations_seller_id | btree | seller_id | não | sim |  |
 | public.expert_messages | expert_messages_pkey | btree | id | sim | sim |  |
@@ -867,6 +876,8 @@ Uso e tamanho em `stats.md`.
 | public.sicoob_rls_audit_logs | sicoob_rls_audit_logs_pkey | btree | id | sim | sim |  |
 | public.sicoob_temas | sicoob_temas_pkey | btree | id | sim | sim |  |
 | public.simulator_wizard_drafts | simulator_wizard_drafts_pkey | btree | id | sim | sim |  |
+| public.sincronizacoes_execucoes | idx_sincronizacoes_execucoes_recente | btree | fonte, alvo, iniciado_em | não | sim |  |
+| public.sincronizacoes_execucoes | sincronizacoes_execucoes_pkey | btree | id | sim | sim |  |
 | public.singulares | singulares_code_key | btree | code | sim | sim |  |
 | public.singulares | singulares_pkey | btree | id | sim | sim |  |
 | public.step_up_audit_log | idx_step_up_audit_action | btree | action, created_at | não | sim |  |

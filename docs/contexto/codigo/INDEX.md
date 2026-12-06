@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `91b4aa0f8557b221a22e93d0b2e843d49e1590e2` (2026-12-06T16:16:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f82822856082aa6af0d15b461ac6c8d39afb6274` (2026-12-06T17:11:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -492,13 +492,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38806 nós · 65127 arestas · 2873 comunidades · grafo do commit `91b4aa0f`
+- 38806 nós · 65127 arestas · 2873 comunidades · grafo do commit `f8282285`
 - comunidades maiores: ref_integrations (513), ref_lib (482), ref_components (442), ref_hooks (334), lucide-react (327), react (259), react-router-dom (219), framer-motion (217), ref_node_fs (212), expert-chat/index.ts (196), date-fns (189), ref_stores (182)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (53)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (54)
 - scripts/db/apply-sicoob-migrations.mjs (27)
 - package.json (15)
 - scripts/automation.config.json (14)
@@ -667,7 +667,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/05_ROADMAP_PROXIMOS_PASSOS.md` — 🚀 Roadmap - Próximos Passos (728 linhas)
 - `docs/ACCESSIBILITY.md` — ♿ Guia de Acessibilidade (a11y) (145 linhas)
 - `docs/ANALISE_109_TABELAS_BANCO_EXTERNO.md` — 📊 Análise Exaustiva das 109 Tabelas do Banco de Dados Externo (432 linhas)
-- `docs/API.md` — 📡 Documentação de APIs - Gifts Store (237 linhas)
+- `docs/API.md` — 📡 Documentação de APIs - Gifts Store (232 linhas)
 - `docs/API_DEPENDENCY_MAP.md` — 🗺️ Mapa de Endpoints e Dependências Sicoob (81 linhas)
 - `docs/AUDIT_FRONTEND_DATABASE.md` — Auditoria Técnica: Front-end ↔ Banco de Dados (519 linhas)
 - `docs/AUDIT_FRONTEND_DATABASE_summary.md` — Sumário Executivo — Auditoria Front-end ↔ DB (Promo_Gifts) (28 linhas)
@@ -688,7 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/EXCEL_INTEGRATION_GUIDE.md` — 📊 Guia de Integração - Botão Export Excel (140 linhas)
 - `docs/FIXTURES_E2E_POR_PAPEL.md` — Fixtures E2E por Papel (19 linhas)
 - `docs/FORM_VALIDATION.md` (5 linhas)
-- `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (1298 linhas)
+- `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` — 📋 Inventário Completo de Funcionalidades e Ferramentas (1296 linhas)
 - `docs/GO_LIVE_CHECKLIST.md` — Checklist de Go-Live — Sicoob Platform (v2026) (33 linhas)
 - `docs/HOOKS_USAGE_GUIDE.md` — 📚 Guia de Uso dos Hooks (122 linhas)
 - `docs/HOTFIX_PROCEDURE.md` — Procedimento de correção urgente (36 linhas)
@@ -730,6 +730,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `f828228` docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)
 - 2026-12-06 `91b4aa0` feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)
 - 2026-12-06 `01aae22` docs(admin): ADM-44 deixa de constar como mock pendente (#766)
 - 2026-12-06 `52cb668` feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)
@@ -744,7 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `e04f319` feat(sicoob): historico de recebimento por item do lote consolidado (#750)
 - 2026-12-06 `58059c5` feat(seguranca): aba "Concessões FULL" na tela de chaves MCP lendo v_full_scope_grants (#749)
 - 2026-12-06 `1959978` feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)
-- 2026-12-06 `ae3b9de` feat(pedidos): botão "Duplicar pedido" na lista, ligado ao duplicate_order_atomic (#747)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

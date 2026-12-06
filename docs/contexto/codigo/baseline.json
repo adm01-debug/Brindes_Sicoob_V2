@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "91b4aa0f8557b221a22e93d0b2e843d49e1590e2",
+  "commit": "f82822856082aa6af0d15b461ac6c8d39afb6274",
   "branch": "main",
-  "data_commit": "2026-12-06T16:16:46-03:00",
+  "data_commit": "2026-12-06T17:11:54-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f828228",
+    "data": "2026-12-06",
+    "assunto": "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)"
+   },
    {
     "sha": "91b4aa0",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "4d928d0",
     "data": "2026-12-05",
     "assunto": "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)"
-   },
-   {
-    "sha": "3f2fa83",
-    "data": "2026-12-05",
-    "assunto": "feat(plb09): tabela de frete configuravel em system_settings (#703)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "src/components/products",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",

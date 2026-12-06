@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "91b4aa0f8557b221a22e93d0b2e843d49e1590e2",
+  "sha": "f82822856082aa6af0d15b461ac6c8d39afb6274",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 20:05 UTC",
+  "generated_at": "2026-12-06 22:30 UTC",
   "files_total": 5523,
   "code_files": 4077,
   "code_lines": 601426
@@ -271178,10 +271178,21 @@
   }
  },
  "git": {
-  "sha": "91b4aa0f8557b221a22e93d0b2e843d49e1590e2",
+  "sha": "f82822856082aa6af0d15b461ac6c8d39afb6274",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f828228",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)",
+    "files": [
+     "docs/API.md",
+     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "91b4aa0",
     "date": "2026-12-06",
@@ -271505,22 +271516,12 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "ebde18e",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)",
-    "files": [
-     "public/_headers",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    9
    ],
    [
     "src/components/kit-builder/FreightEstimator.tsx",
@@ -271529,6 +271530,14 @@
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "docs/API.md",
+    1
+   ],
+   [
+    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
+    1
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
@@ -271588,14 +271597,6 @@
    ],
    [
     "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
-    1
-   ],
-   [
-    "src/pages/sicoob/SicoobInvitationsPage.tsx",
     1
    ]
   ]

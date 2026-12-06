@@ -1011,7 +1011,7 @@
   {
    "arquivo": "docs/API.md",
    "titulo": "📡 Documentação de APIs - Gifts Store",
-   "linhas": 237
+   "linhas": 232
   },
   {
    "arquivo": "docs/API_DEPENDENCY_MAP.md",
@@ -1116,7 +1116,7 @@
   {
    "arquivo": "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
    "titulo": "📋 Inventário Completo de Funcionalidades e Ferramentas",
-   "linhas": 1298
+   "linhas": 1296
   },
   {
    "arquivo": "docs/GO_LIVE_CHECKLIST.md",

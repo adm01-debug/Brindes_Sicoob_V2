@@ -30,3 +30,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 44 | sicoob-quote-followup | `20 6 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_quote_followup();` |
 | 45 | sicoob-ownership-audit | `50 6 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_ownership_audit();` |
 | 47 | webhook-retry-failed | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.retry_failed_webhook_deliveries();` |
+| 48 | sicoob-sincroniza-cadastros | `20 4 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sincronizacao_cadastros()` |

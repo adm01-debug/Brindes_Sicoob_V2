@@ -162,6 +162,9 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.e2e_cleanup_rate_limit | deny_all_select_authenticated | SELECT | PERMISSIVE | authenticated | `false` |  |
 | public.e2e_cleanup_rate_limit | deny_all_update_anon | UPDATE | PERMISSIVE | anon | `false` | `false` |
 | public.e2e_cleanup_rate_limit | deny_all_update_authenticated | UPDATE | PERMISSIVE | authenticated | `false` | `false` |
+| public.espelho_colaboradores | leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.espelho_fornecedores | leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.espelho_transportadoras | leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.expert_conversations | Users can manage own conversations | ALL | PERMISSIVE | authenticated | `(seller_id = ( SELECT auth.uid() AS uid))` | `(seller_id = ( SELECT auth.uid() AS uid))` |
 | public.expert_messages | Users can manage own messages | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM expert_conversations   WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_conversations.seller_id = ( SELECT auth.uid() AS uid)))))` | `(EXISTS ( SELECT 1    FROM expert_conversations   WHERE ((expert_conversations.id = expert_messages.conversation_id) AND (expert_conversations.seller_id = ( SELECT auth.uid() AS uid)))))` |
 | public.export_audit_log | sicoob_merged_f811a0c09bae1c64_select | SELECT | PERMISSIVE | authenticated, service_role | `((true AND is_admin(( SELECT auth.uid() AS uid))) OR (true AND (( SELECT auth.uid() AS uid) = user_id)))` |  |
@@ -583,6 +586,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.simulator_wizard_drafts | Users can insert own drafts | INSERT | PERMISSIVE | authenticated |  | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.simulator_wizard_drafts | Users can update own drafts | UPDATE | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` | `(user_id = ( SELECT auth.uid() AS uid))` |
 | public.simulator_wizard_drafts | Users can view own drafts | SELECT | PERMISSIVE | authenticated | `(user_id = ( SELECT auth.uid() AS uid))` |  |
+| public.sincronizacoes_execucoes | leitura_autenticada | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.singulares | Admins can manage singulares | ALL | PERMISSIVE | authenticated | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'dev'::app_role))` |
 | public.step_up_audit_log | sicoob_merged_b696474cc38b7aca_select | SELECT | PERMISSIVE | authenticated, service_role | `((true AND is_dev(( SELECT auth.uid() AS uid))) OR (true AND (( SELECT auth.uid() AS uid) = user_id)))` |  |
 | public.step_up_challenges | Users can view own challenges | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |

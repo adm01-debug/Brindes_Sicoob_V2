@@ -68,6 +68,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.discount_approval_requests](tables/public/discount_approval_requests.md) | table | sim | 1 | 15 | sim |  |
 | [public.e2e_cleanup_audit](tables/public/e2e_cleanup_audit.md) | table | sim | 1 | 16 | não |  |
 | [public.e2e_cleanup_rate_limit](tables/public/e2e_cleanup_rate_limit.md) | table | sim | 8 | 4 | não |  |
+| [public.espelho_colaboradores](tables/public/espelho_colaboradores.md) | table | sim | 1 | 13 | não | DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD). |
+| [public.espelho_fornecedores](tables/public/espelho_fornecedores.md) | table | sim | 1 | 28 | não | DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu. |
+| [public.espelho_transportadoras](tables/public/espelho_transportadoras.md) | table | sim | 1 | 24 | não | DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete. |
 | [public.expert_conversations](tables/public/expert_conversations.md) | table | sim | 1 | 6 | não |  |
 | [public.expert_messages](tables/public/expert_messages.md) | table | sim | 1 | 5 | não |  |
 | [public.export_audit_log](tables/public/export_audit_log.md) | table | sim | 1 | 9 | não |  |
@@ -229,6 +232,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_rls_audit_logs](tables/public/sicoob_rls_audit_logs.md) | table | sim | 1 | 6 | não |  |
 | [public.sicoob_temas](tables/public/sicoob_temas.md) | table | sim | 1 | 5 | não |  |
 | [public.simulator_wizard_drafts](tables/public/simulator_wizard_drafts.md) | table | sim | 4 | 9 | não |  |
+| [public.sincronizacoes_execucoes](tables/public/sincronizacoes_execucoes.md) | table | sim | 1 | 10 | não | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. |
 | [public.singulares](tables/public/singulares.md) | table | sim | 1 | 9 | não |  |
 | [public.step_up_audit_log](tables/public/step_up_audit_log.md) | table | sim | 1 | 11 | não |  |
 | [public.step_up_challenges](tables/public/step_up_challenges.md) | table | sim | 1 | 14 | não |  |
