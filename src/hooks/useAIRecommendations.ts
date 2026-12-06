@@ -43,6 +43,13 @@ export interface Recommendation {
 export interface AIRecommendationsResult {
   recommendations: Recommendation[];
   insights: string;
+  /**
+   * EDG-02: true quando a IA estava indisponivel e o backend devolveu a
+   * selecao deterministica. A UI precisa avisar, senao o usuario le um
+   * ranking fixo como se fosse sugestao do modelo.
+   */
+  fallback?: boolean;
+  source?: string;
 }
 
 // ============================================
@@ -210,6 +217,7 @@ export function useAIRecommendations() {
     data,
     recommendations: data?.recommendations ?? [],
     insights: data?.insights ?? "",
+    isFallback: data?.fallback === true,
     isLoading,
     error,
     fetchRecommendations,
