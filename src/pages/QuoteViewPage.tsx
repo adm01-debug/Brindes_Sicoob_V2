@@ -23,6 +23,7 @@ import { QuoteConvertToOrder } from "@/components/quotes/QuoteConvertToOrder";
 import { QuoteSingularApprovalActions } from "@/components/quotes/QuoteSingularApprovalActions";
 import { QuoteMobileActionBar } from "@/components/quotes/QuoteMobileActionBar";
 import { QuoteCommentsSection } from "@/components/quotes/QuoteCommentsSection";
+import { QuoteAccessLogCard } from "@/components/quotes/QuoteAccessLogCard";
 import { QuoteApprovalLinkCard } from "@/components/quotes/QuoteApprovalLinkCard";
 import { QuoteVersionHistory } from "@/components/quotes/QuoteVersionHistory";
 import { QuoteApprovalNotes } from "@/components/quotes/QuoteApprovalNotes";
@@ -37,6 +38,7 @@ import { PdfGenerationDialog } from "@/components/quotes/PdfGenerationDialog";
 import { isQuoteCommerciallyEditable, QUOTE_STATUS_CONFIG } from "@/lib/quote-status-config";
 import { useQuoteViewData } from "./quote-view/useQuoteViewData";
 import { useDiscountApproval, type DiscountApprovalRequest } from "@/hooks/useDiscountApproval";
+import { registrarAcessoOrcamento } from "@/hooks/useQuoteAccessLog";
 import { updateQuoteStatusAtomically } from "@/services/quoteStatusTransition";
 import type { Quote, QuoteItem } from "@/hooks/quotes/useQuotes";
 
@@ -133,7 +135,7 @@ function QuoteContent({ state, quote }: { state: QuoteViewState; quote: Quote })
 }
 
 function QuoteRelatedContent({ state, quote, quoteId }: { state: QuoteViewState; quote: Quote; quoteId: string }) {
-  return <><QuoteVersionHistory quoteId={quoteId} currentQuoteId={quoteId} /><QuoteApprovalLinkCard quoteId={quoteId} clientName={quote.client_name} clientEmail={quote.client_email} /><QuoteCommentsSection quoteId={quoteId} />{state.proposalData && <div className="hidden print:block print:p-0"><ProposalHtmlTemplate data={state.proposalData} /></div>}</>;
+  return <><QuoteVersionHistory quoteId={quoteId} currentQuoteId={quoteId} /><QuoteApprovalLinkCard quoteId={quoteId} clientName={quote.client_name} clientEmail={quote.client_email} /><QuoteCommentsSection quoteId={quoteId} /><QuoteAccessLogCard quoteId={quoteId} />{state.proposalData && <div className="hidden print:block print:p-0"><ProposalHtmlTemplate data={state.proposalData} /></div>}</>;
 }
 
 function presentationDetails(item: QuoteItem) {
@@ -166,6 +168,11 @@ export default function QuoteViewPage() {
   useEffect(() => {
     if (id && state.quote?.status === "pending_approval") getApprovalStatus(id).then(setApprovalRequest);
   }, [id, state.quote?.status, getApprovalStatus]);
+  const quoteNumber = state.quote?.quote_number;
+  useEffect(() => {
+    if (!id || !quoteNumber) return;
+    void registrarAcessoOrcamento(id, "viewed", { quote_number: quoteNumber });
+  }, [id, quoteNumber]);
   if (state.isLoadingQuote) return <LoadingQuote />;
   if (!state.quote) return <MissingQuote navigate={navigate} />;
   const quoteId = id || state.quote.id;
