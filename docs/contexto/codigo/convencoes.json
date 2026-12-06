@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (769)",
+   "tests/ (770)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)",
    "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)",
    "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)",
    "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)",
-   "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)",
-   "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)"
+   "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

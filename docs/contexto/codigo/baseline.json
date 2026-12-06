@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "889139157c80997a5c0df02f7fad92671cfd611a",
+  "commit": "082a5579a7b1c3042959bae46867b386d327bf73",
   "branch": "main",
-  "data_commit": "2026-12-06T01:56:05-03:00",
+  "data_commit": "2026-12-06T11:44:40Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "082a557",
+    "data": "2026-12-06",
+    "assunto": "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)"
+   },
    {
     "sha": "8891391",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "a99e4d2",
     "data": "2026-12-05",
     "assunto": "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)"
-   },
-   {
-    "sha": "c8022ce",
-    "data": "2026-12-05",
-    "assunto": "ci(inventario): renova o contrato de runtime por workflow semanal (QA-44) (#678)"
    }
   ],
-  "arquivos_mudados_7d": 571,
+  "arquivos_mudados_7d": 547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5478,
-  "arquivos_codigo": 3326,
-  "linhas_codigo": 526470,
+  "arquivos_total": 5480,
+  "arquivos_codigo": 3328,
+  "linhas_codigo": 526615,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1039,
+  "testes": 1040,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -871,8 +871,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 240,
-   "linhas": 40290
+   "arquivos": 241,
+   "linhas": 40352
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -935,8 +935,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 27,
-   "linhas": 2366
+   "arquivos": 28,
+   "linhas": 2449
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1191,7 +1191,7 @@
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 520,
+  "console_log": 519,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,

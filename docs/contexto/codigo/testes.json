@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1039,
+ "total": 1040,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 809
+  "unit": 810
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 769
+   "arquivos": 770
   },
   {
    "padrao": "e2e/",
@@ -4437,6 +4437,15 @@
     "supabase/functions/verify-email/index.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/edge-functions/visual-search-rerank.test.ts",
+   "tipo": "unit",
+   "linhas": 83,
+   "testa": [
+    "supabase/functions/visual-search/rerank.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/voice-agent.test.ts",
@@ -9770,7 +9779,8 @@
   "supabase/functions/sicoob-reorder/catalog.ts": 1,
   "supabase/functions/sicoob-reorder/idempotency.ts": 1,
   "supabase/functions/trends-insights/pagination.ts": 1,
-  "supabase/functions/verify-email/index.ts": 1
+  "supabase/functions/verify-email/index.ts": 1,
+  "supabase/functions/visual-search/rerank.ts": 1
  },
  "sem_teste": {
   "telas": [

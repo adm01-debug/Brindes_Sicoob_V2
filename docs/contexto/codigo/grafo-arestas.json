@@ -13036,7 +13036,8 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/pgrest-filter.ts",
    "supabase/functions/_shared/rate-limiter.ts",
-   "supabase/functions/_shared/zod-validate.ts"
+   "supabase/functions/_shared/zod-validate.ts",
+   "supabase/functions/visual-search/rerank.ts"
   ],
   "supabase/functions/voice-agent/index.ts": [
    "supabase/functions/_shared/ai-usage.ts",

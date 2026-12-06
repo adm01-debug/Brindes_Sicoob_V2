@@ -3743,8 +3743,8 @@
   {
    "nome": "visual-search",
    "entrada": "supabase/functions/visual-search/index.ts",
-   "arquivos": 1,
-   "linhas": 232,
+   "arquivos": 2,
+   "linhas": 294,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

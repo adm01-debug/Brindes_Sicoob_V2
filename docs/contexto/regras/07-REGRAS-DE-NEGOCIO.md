@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `889139157c` · branch `main` · 2026-12-06 06:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `082a5579a7` · branch `main` · 2026-12-06 11:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5399,7 +5399,7 @@ _nenhum item encontrado_
 | 50 | `supabase/functions/sicoob-approval-reconciliation/index.ts` |
 | 1 | `supabase/functions/system-healthcheck/index.ts` |
 | 1 | `supabase/functions/validate-access/index.ts` |
-| 20 | `supabase/functions/visual-search/index.ts` |
+| 200 | `supabase/functions/visual-search/index.ts` |
 
 ## I. Regras implícitas em mensagens de erro/validação
 
@@ -5705,7 +5705,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1052 linhas — lista completa em `context.json` | |
+| … +1051 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5815,7 +5815,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7435 testes em 836 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7440 testes em 837 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6119,7 +6119,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +536 linhas — lista completa em `context.json` | | |
+| … +537 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6607,4 +6607,4 @@ _nenhum item encontrado_
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
 | * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
 | apenas contra a carteira — o contrato não aplica `is_customer` aqui. | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +442 linhas — lista completa em `context.json` | |
+| … +445 linhas — lista completa em `context.json` | |
