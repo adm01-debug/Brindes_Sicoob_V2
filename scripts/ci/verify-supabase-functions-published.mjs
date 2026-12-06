@@ -136,6 +136,18 @@ export const requiredFunctions = [
   'system-healthcheck',
   'validate-access',
   'visual-search',
+  // QA-40: rotinas que o repo mantém como 410 e que nenhum caminho publicava —
+  // a rota respondia 404 (ou versão antiga) em vez do desligamento explícito.
+  // As 5 abaixo não têm chamador em src/, e2e/, pg_cron ou outro endpoint; o
+  // manifesto as declarava `source-only`, o que era só declaração sem efeito.
+  'e2e-auth-test',
+  'error-monitor',
+  'qa-block-monitor',
+  'sicoob-seed-debug',
+  'quote-price-attestation',
+  // Sonda de liveness que monitores de disponibilidade chamam de fora do
+  // Supabase e que também não tinha caminho de publicação.
+  'health-check',
 ];
 
 function getFunctions(payload, label) {
