@@ -7243,6 +7243,11 @@
    "src/lib/format.ts",
    "src/services/sicoob/cooperativaBudgetService.ts"
   ],
+  "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx": [
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/sicoob/useDeliveryReceiptEvents.ts"
+  ],
   "src/components/sicoob/GestorComprasMetrics.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
@@ -8293,6 +8298,9 @@
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/lib/sicoob/operationalMetrics.ts"
+  ],
+  "src/hooks/sicoob/useDeliveryReceiptEvents.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/sicoob/useManagerDashboardStats.ts": [
    "src/services/sicoob/managerStatsService.ts"
@@ -11770,6 +11778,7 @@
    "src/pages/admin/sicoob/tabs/BudgetsTab.tsx"
   ],
   "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx": [
+   "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11780,6 +11789,7 @@
    "src/components/ui/progress.tsx",
    "src/components/ui/select.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/access/role-policy.ts",
    "src/lib/format.ts",

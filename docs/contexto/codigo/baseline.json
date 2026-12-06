@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
+  "commit": "e04f3190e832522a7cb5431cc42bbec6a6a136aa",
   "branch": "main",
-  "data_commit": "2026-12-06T12:42:26Z",
+  "data_commit": "2026-12-06T12:56:07Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e04f319",
+    "data": "2026-12-06",
+    "assunto": "feat(sicoob): historico de recebimento por item do lote consolidado (#750)"
+   },
    {
     "sha": "58059c5",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "d28c978",
     "data": "2026-12-05",
     "assunto": "ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)"
-   },
-   {
-    "sha": "b6fc9e1",
-    "data": "2026-12-05",
-    "assunto": "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)"
    }
   ],
-  "arquivos_mudados_7d": 562,
+  "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -185,14 +185,14 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 42
+    "mudancas": 43
+   },
+   {
+    "pasta": "src/components/sicoob",
+    "mudancas": 36
    },
    {
     "pasta": "src/components/bi",
-    "mudancas": 35
-   },
-   {
-    "pasta": "src/components/common",
     "mudancas": 35
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5489,
-  "arquivos_codigo": 3337,
-  "linhas_codigo": 527587,
+  "arquivos_total": 5492,
+  "arquivos_codigo": 3340,
+  "linhas_codigo": 527879,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1171,
-  "hooks": 399,
+  "componentes": 1172,
+  "hooks": 400,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1045,
+  "testes": 1046,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1126,
-   "linhas": 168270
+   "arquivos": 1127,
+   "linhas": 168372
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 320,
-   "linhas": 49755
+   "arquivos": 321,
+   "linhas": 49821
   },
   "src/integrations": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52884
+   "linhas": 52924
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 193,
-   "linhas": 32663
+   "arquivos": 194,
+   "linhas": 32747
   },
   "tests/contexts": {
    "arquivos": 3,

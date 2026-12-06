@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2292,
- "arestas": 9321,
+ "nos": 2294,
+ "arestas": 9327,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 425
+   "importado_por": 426
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -50,7 +50,7 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 141
+   "importado_por": 142
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",

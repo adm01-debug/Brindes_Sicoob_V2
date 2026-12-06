@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1171,
+ "total": 1172,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -14041,6 +14041,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+   "exports": [
+    "DeliveryReceiptHistoryDialog"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useDeliveryReceiptEvents"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/GestorComprasMetrics.tsx",
    "exports": [
     "GestorComprasMetrics"
@@ -15002,7 +15018,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 139,
+   "usado_por": 140,
    "orfao": false
   },
   {
@@ -15356,7 +15372,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "orfao": false
   },
   {
@@ -18271,7 +18287,7 @@
     "GestorConsolidatedOrdersPage"
    ],
    "export_default": "GestorConsolidatedOrdersPage",
-   "linhas": 653,
+   "linhas": 693,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

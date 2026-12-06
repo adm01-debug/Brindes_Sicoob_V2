@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58059c5662` · branch `main` · 2026-12-06 12:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e04f3190e8` · branch `main` · 2026-12-06 12:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4142,7 +4142,7 @@ _nenhum item encontrado_
   ```
 - **invalidate()** — `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx`
   ```
-  await Promise.all([ queryClient.invalidateQueries({ queryKey: ["sicoob-consolidations"] }), queryClient.invalidateQueries({ queryKey: ["sicoob-orders"] }), ]);
+  await Promise.all([ queryClient.invalidateQueries({ queryKey: ["sicoob-consolidations"] }), queryClient.invalidateQueries({ queryKey: ["sicoob-orders"] }), queryClient.invalidateQueries({ queryKey: [DELIVERY_RECEIPT_EVENTS_KEY] }), ]);
   ```
 - **EligibleOrderList({ isLoading, orders, selectedOrders, onToggle, }: { isLoading: boolean; orders: EligibleOrder[]; selectedOrders: Set<str)** — `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx`
   ```
@@ -4961,7 +4961,7 @@ _nenhum item encontrado_
 | `MOCKUP_ART_BUCKET` | `'mockup-art-files'` | `src/hooks/mockup/mockupGenerationService.ts` |
 | `MAX_SIZE` | `10` | `src/hooks/orders/extensions/useOrderInvoices.ts` |
 | `SICOOB_FINANCIAL_TIME_ZONE` | `'America/Sao_Paulo'` | `src/hooks/orders/extensions/useOrderPayments.ts` |
-| … +240 linhas — lista completa em `context.json` | | |
+| … +241 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5708,7 +5708,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1052 linhas — lista completa em `context.json` | |
+| … +1053 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5818,7 +5818,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7462 testes em 842 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7468 testes em 843 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6122,7 +6122,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +542 linhas — lista completa em `context.json` | | |
+| … +543 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 399,
+ "total": 400,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -3528,6 +3528,30 @@
     "src/components/sicoob/orders/AIOrderPredictor.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
+   "hooks_exportados": [
+    "useDeliveryReceiptEvents"
+   ],
+   "linhas": 66,
+   "dominio": "hooks/sicoob",
+   "tabelas": [
+    "profiles",
+    "sicoob_delivery_receipt_events"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+    "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/sicoob/useManagerDashboardStats.ts",

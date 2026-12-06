@@ -5745,6 +5745,7 @@
     "useAuthAAL",
     "useCallback",
     "useContext",
+    "useDeliveryReceiptEvents",
     "useEffect",
     "useMemo",
     "useMutation",
@@ -5758,12 +5759,14 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useDeliveryReceiptEvents",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
     "order_consolidations",
     "profiles",
+    "sicoob_delivery_receipt_events",
     "sicoob_orders",
     "user_roles"
    ],
@@ -5788,7 +5791,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,

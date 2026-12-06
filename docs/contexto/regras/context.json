@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
+  "sha": "e04f3190e832522a7cb5431cc42bbec6a6a136aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 12:43 UTC",
-  "files_total": 5493,
-  "code_files": 4047,
-  "code_lines": 596943
+  "generated_at": "2026-12-06 12:57 UTC",
+  "files_total": 5496,
+  "code_files": 4050,
+  "code_lines": 597235
  },
  "version": "1.3.2",
- "facts_hash": "a980f63c8e3599e9",
+ "facts_hash": "c5c6f37bef6c0dbd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1568,
-   ".tsx": 1518,
+   ".ts": 1569,
+   ".tsx": 1520,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64949,7 +64949,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1320,
+  "components_count": 1322,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65522,6 +65522,10 @@
    {
     "name": "useAIOrderPredictor",
     "file": "src/hooks/sicoob/useAIOrderPredictor.ts"
+   },
+   {
+    "name": "useDeliveryReceiptEvents",
+    "file": "src/hooks/sicoob/useDeliveryReceiptEvents.ts"
    },
    {
     "name": "useManagerDashboardStats",
@@ -67814,8 +67818,8 @@
   },
   {
    "module": "src/components",
-   "files": 1126,
-   "lines": 168270,
+   "files": 1127,
+   "lines": 168372,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68156,8 +68160,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 320,
-   "lines": 49755,
+   "files": 321,
+   "lines": 49821,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68234,6 +68238,7 @@
     "seller_carts",
     "seller_discount_limits",
     "sicoob_approval_requests",
+    "sicoob_delivery_receipt_events",
     "sicoob_order_artwork_versions",
     "sicoob_order_history",
     "sicoob_order_invoices",
@@ -68605,7 +68610,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52884,
+   "lines": 52924,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69600,8 +69605,8 @@
   },
   {
    "module": "tests",
-   "files": 799,
-   "lines": 102835,
+   "files": 800,
+   "lines": 102919,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -71318,6 +71323,7 @@
      "src/components/quotes/QuoteConsolidationPanel.tsx",
      "src/components/security/SecurityDashboard.tsx",
      "src/hooks/admin/useAuditLog.ts",
+     "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
      "src/hooks/useDiscountApproval.ts",
      "src/hooks/useKitCollaboration.ts",
      "src/hooks/useQuoteAccessLog.ts",
@@ -71841,6 +71847,11 @@
     ],
     "upsert": [
      "supabase/functions/sicoob-seed/index.ts"
+    ]
+   },
+   "sicoob_delivery_receipt_events": {
+    "select": [
+     "src/hooks/sicoob/useDeliveryReceiptEvents.ts"
     ]
    },
    "sicoob_document_registry": {
@@ -73411,6 +73422,9 @@
    "sicoob_centrais": [
     "id",
     "name"
+   ],
+   "sicoob_delivery_receipt_events": [
+    "allocation_id"
    ],
    "sicoob_document_registry": [
     "byte_size",
@@ -75943,7 +75957,6 @@
    "sicoob_approval_delivery_archive",
    "sicoob_delivery_allocations",
    "sicoob_delivery_destinations",
-   "sicoob_delivery_receipt_events",
    "sicoob_invitation_events",
    "sicoob_invitations",
    "sicoob_kit_quote_requests",
@@ -80558,6 +80571,10 @@
    {
     "file": "src/components/sicoob/CooperativaCeilingCard.tsx",
     "msg": "Não foi possível salvar o teto"
+   },
+   {
+    "file": "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/sicoob/GestorComprasMetrics.tsx",
@@ -100304,6 +100321,11 @@
     "value": "500"
    },
    {
+    "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
+    "name": "ITEM_SEM_NOME",
+    "value": "\"Item do pedido\""
+   },
+   {
     "file": "src/pages/sicoob/orders/OrdersPage.tsx",
     "name": "ALL_FILTER",
     "value": "\"all\""
@@ -115531,7 +115553,7 @@
     "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
     "name": "invalidate",
     "params": "",
-    "body": "await Promise.all([ queryClient.invalidateQueries({ queryKey: [\"sicoob-consolidations\"] }), queryClient.invalidateQueries({ queryKey: [\"sicoob-orders\"] }), ]);"
+    "body": "await Promise.all([ queryClient.invalidateQueries({ queryKey: [\"sicoob-consolidations\"] }), queryClient.invalidateQueries({ queryKey: [\"sicoob-orders\"] }), queryClient.invalidateQueries({ queryKey: [DELIVERY_RECEIPT_EVENTS_KEY] }), ]);"
    },
    {
     "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
@@ -129268,6 +129290,30 @@
    {
     "file": "tests/components/sicoob/CooperativaCeilingCard.test.tsx",
     "name": "rotula a competência em pt-BR"
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "DeliveryReceiptHistoryDialog"
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "mostra o item no cabeçalho do histórico"
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "avisa que está carregando"
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "falha de leitura não vira "
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "estado vazio diz que não há recebimento registrado"
+   },
+   {
+    "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    "name": "mostra quem recebeu, as quantidades e a observação da divergência"
    },
    {
     "file": "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
@@ -212369,6 +212415,17 @@
     "Mesma regra das policies de escrita de cooperativa_budgets: papel estrito"
    ]
   },
+  "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx": {
+   "path": "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+   "lines": 102,
+   "exports": [
+    "function DeliveryReceiptHistoryDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Prova do recebimento de um item do lote: a lista de eventos imutáveis gravados pela RPC `record_sicoob_delivery_receipt`."
+  },
   "src/components/sicoob/GestorComprasMetrics.tsx": {
    "path": "src/components/sicoob/GestorComprasMetrics.tsx",
    "lines": 170,
@@ -224267,6 +224324,39 @@
     "const windowStart = subMonths(new Date(), 12);"
    ]
   },
+  "src/hooks/sicoob/useDeliveryReceiptEvents.ts": {
+   "path": "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
+   "lines": 66,
+   "exports": [
+    "interface DeliveryReceiptEvent",
+    "const DELIVERY_RECEIPT_EVENTS_KEY",
+    "function buscarRecebimentosDaAlocacao",
+    "function useDeliveryReceiptEvents"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_delivery_receipt_events",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_delivery_receipt_events": [
+     "allocation_id"
+    ],
+    "profiles": [
+     "full_name",
+     "user_id"
+    ]
+   },
+   "doc": "Histórico de recebimentos de uma alocação (`sicoob_delivery_receipt_events`). A RPC `record_sicoob_delivery_receipt` grava um evento imutável por lançamento, mas a tela de agregados só exibia os acumulados da alocação (recebidas/avariadas/faltantes). Em disputa com o fornecedor a prova é o evento: q …",
+   "hooks": [
+    "useDeliveryReceiptEvents"
+   ]
+  },
   "src/hooks/sicoob/useManagerDashboardStats.ts": {
    "path": "src/hooks/sicoob/useManagerDashboardStats.ts",
    "lines": 21,
@@ -235310,7 +235400,7 @@
   },
   "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx": {
    "path": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
-   "lines": 653,
+   "lines": 693,
    "exports": [
     "function GestorConsolidatedOrdersPage"
    ],
@@ -235362,6 +235452,12 @@
      "rules": "type=number, min=0, max=receiptFormState.remaining, step=1"
     }
    ],
+   "params": [
+    {
+     "name": "ITEM_SEM_NOME",
+     "value": "\"Item do pedido\""
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -235403,7 +235499,7 @@
     {
      "name": "invalidate",
      "params": "",
-     "body": "await Promise.all([ queryClient.invalidateQueries({ queryKey: [\"sicoob-consolidations\"] }), queryClient.invalidateQueries({ queryKey: [\"sicoob-orders\"] }), ]);"
+     "body": "await Promise.all([ queryClient.invalidateQueries({ queryKey: [\"sicoob-consolidations\"] }), queryClient.invalidateQueries({ queryKey: [\"sicoob-orders\"] }), queryClient.invalidateQueries({ queryKey: [DELIVERY_RECEIPT_EVENTS_KEY] }), ]);"
     },
     {
      "name": "EligibleOrderList",
@@ -258608,6 +258704,26 @@
     "rotula a competência em pt-BR"
    ]
   },
+  "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx": {
+   "path": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "rule_comments": [
+    "falha (que não pode virar \"nenhum recebimento\"), vazio e com evento."
+   ],
+   "doc": "`sicoob_delivery_receipt_events` recebia um evento imutável por lançamento e nenhuma tela lia. Os testes fixam os quatro estados do histórico: carregando, falha (que não pode virar \"nenhum recebimento\"), vazio e com evento.",
+   "tests": [
+    "DeliveryReceiptHistoryDialog",
+    "mostra o item no cabeçalho do histórico",
+    "avisa que está carregando",
+    "falha de leitura não vira ",
+    "estado vazio diz que não há recebimento registrado",
+    "mostra quem recebeu, as quantidades e a observação da divergência"
+   ]
+  },
   "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx": {
    "path": "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
    "lines": 130,
@@ -269413,10 +269529,22 @@
   }
  },
  "git": {
-  "sha": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
+  "sha": "e04f3190e832522a7cb5431cc42bbec6a6a136aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e04f319",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): historico de recebimento por item do lote consolidado (#750)",
+    "files": [
+     "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+     "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
+     "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
+     "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx"
+    ]
+   },
    {
     "sha": "58059c5",
     "date": "2026-12-06",
@@ -269737,13 +269865,6 @@
      "scripts/db/atualizar-inventario-api.mjs",
      "scripts/db/check-live-api-inventory.mjs"
     ]
-   },
-   {
-    "sha": "a260fd2",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -269766,6 +269887,22 @@
    [
     "vercel.json",
     2
+   ],
+   [
+    "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
+    1
+   ],
+   [
+    "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
+    1
+   ],
+   [
+    "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
+    1
+   ],
+   [
+    "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
+    1
    ],
    [
     "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
@@ -269809,22 +269946,6 @@
    ],
    [
     "tests/hooks/quote/useQuoteAccessLog.test.ts",
-    1
-   ],
-   [
-    "src/components/orders/OrderCard.tsx",
-    1
-   ],
-   [
-    "src/pages/OrdersPage.tsx",
-    1
-   ],
-   [
-    "tests/components/orders/OrderCard.duplicar.test.tsx",
-    1
-   ],
-   [
-    "tests/pages/OrdersPage.duplicar.test.tsx",
     1
    ]
   ]
