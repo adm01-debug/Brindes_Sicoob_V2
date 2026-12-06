@@ -21,8 +21,14 @@ function hasCommandModifier(event: KeyboardEvent) {
   return event.ctrlKey || event.metaKey;
 }
 
+// FE-171: comparar `event.key` cru quebra com CapsLock ligado ou Shift pressionado
+// ("D" !== "d"), e o atalho anunciado simplesmente nao dispara. Normalizamos.
+function keyIs(event: KeyboardEvent, expected: string) {
+  return event.key.toLowerCase() === expected;
+}
+
 function runGenerateShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps) {
-  if (!hasCommandModifier(event) || event.key !== "Enter") return false;
+  if (!hasCommandModifier(event) || !keyIs(event, "enter")) return false;
   event.preventDefault();
   if (props.canGenerate && !props.isLoading) {
     props.onGenerate();
@@ -34,7 +40,7 @@ function runGenerateShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps
 }
 
 function runDownloadShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps) {
-  if (!hasCommandModifier(event) || event.key !== "d") return false;
+  if (!hasCommandModifier(event) || !keyIs(event, "d") || event.shiftKey) return false;
   event.preventDefault();
   if (props.canDownload) {
     props.onDownload();
@@ -44,7 +50,9 @@ function runDownloadShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps
 }
 
 function runResetShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps) {
-  const commandReset = hasCommandModifier(event) && event.key === "r" && !event.shiftKey;
+  // FE-171: Ctrl+Shift+R e o reload forcado do navegador; interceptar isso
+  // destruia o formulario em vez de recarregar. Tambem exigimos ausencia de Alt.
+  const commandReset = hasCommandModifier(event) && keyIs(event, "r") && !event.shiftKey && !event.altKey;
   // Escape que veio de fechar um overlay (Voltar) não pode limpar o formulário
   // nem apagar o rascunho salvo — só Escape digitado pelo usuário faz isso.
   const escapeReset = event.key === "Escape" && !props.isLoading && !isOverlayDismissEvent(event);
