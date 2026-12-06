@@ -493,11 +493,21 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 (origem: `plano-correcoes-auditoria-50-etapas-20260917.md` Fases D e E, `decisoes_pendentes.md`, `correcoes-validacao-2026-09-14.md`, `correcoes-reconciliacao-20260922.md`, `retomada-mcp-20260922.md`)
 
 ### PLC-47  Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)
-- Status: STUB/MOCK (a UI existe e o salvamento falha sempre)
-- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo": "há interfaces legadas que ainda oferecem edição de produtos, imagens, variantes, fornecedores e técnicas… falharão com `CATALOG_READ_ONLY`. Migrar… ou retirar os controles"); autorizacao-observabilidade-20260922.md ("controles legados de edição exigem adaptação local").
-- Evidência no código: `/admin/cadastros` → `src/pages/ProductRegistrationPage.tsx` → `useProductRegistration.ts:171` → `useExternalDatabase.ts:174` `invoke('insert')`. O bridge responde 403 (`external-db-bridge/index.ts:479–481`). Outros 23 arquivos chamam `operation: 'insert'|'update'|'delete'` no bridge, entre eles `src/hooks/tecnicas/useTecnicaMutations.ts:22`, `src/components/admin/products/useProductsManager.ts`, `useProductVariants.ts`, `image-gallery/useProductImageGallery.ts`, `suppliers-manager/useSuppliersManager.ts` e `hooks/gravacao/*`.
-- O que falta: decidir o fluxo de cadastro (entidades locais ou edição no sistema de origem) e retirar ou desabilitar os controles que não podem funcionar.
-- Impacto no negócio: o administrador preenche formulários de produto e técnica que nunca são salvos.
+- Status: PARCIAL (decisão de negócio pendente; os controles que quebravam já estão desligados)
+- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo"); autorizacao-observabilidade-20260922.md.
+- Defeito original: 23 arquivos chamavam `operation: 'insert'|'update'|'delete'` no `external-db-bridge`; o bridge responde **403** `CATALOG_READ_ONLY` para toda escrita. O administrador preenchia formulário que nunca era salvo.
+- **O contrato é deliberado, não um bug.** `supabase/functions/_shared/external-read-only.ts` aceita apenas `select`, `ping`, `rpc` e `batch` de leituras; e `ALLOWED_RPCS` (`_shared/external-db-config.ts:8-16`) tem 7 RPCs, **todas de leitura** (`fn_get_*`, `fn_find_*`, `get_category_descendants`). Não existe caminho de escrita no catálogo mestre, por desenho de segurança.
+- Estado real verificado em `main` (3074f5435):
+  - `/admin/cadastros` monta `ProductsManager` **apenas para consulta** (`ProductsManager.tsx:2,161` "Consulta de Produtos... modo somente leitura"; só a ação "Classificar", que grava taxonomia editorial local).
+  - Fornecedores já recebem `<SuppliersManager readOnly />` (`AdminCadastrosPage.tsx:78`) e a tabela esconde os botões de ação (`SupplierTable.tsx:35,46`).
+  - `TechniquesManager` já nasce com `readOnly = true` por padrão (`TechniquesManager.tsx:12`);
+  - As tabs de gravação que ainda escrevem (`ProductGroupsManager`, `GroupPersonalizationManager`, `ProductPersonalizationManager`) usam Supabase **local**, onde `product_groups` e as tabelas de personalização existem com RLS (4 policies cada). Essas gravações funcionam.
+- **Não há mais formulário de escrita do catálogo montado na UI.** Os 20 arquivos que ainda chamam escrita no bridge são código órfão (nenhum import): `products/sections/ProductMediaSection.tsx`, `ProductClassificationSection.tsx`, `ProductEngravingSection.tsx`, `ProductVideoGallery.tsx`, `kit-components/api.ts`, `new-supplier/*`, `hooks/gravacao/*`, `lib/personalization/repositories/technique.repository.ts`.
+- **O que falta (decisão do dono, não código):** cadastro de técnica e de preço de gravação hoje só existe no sistema de origem. Escolher entre:
+  1. **Edição no sistema de origem** (recomendado: preserva um único dono do catálogo) — o portal só consulta, como já está hoje;
+  2. **Tabelas locais de técnica/preço** com RLS, sincronizadas do catálogo e editáveis no portal — resolve o caso de negócio (comercial ajustar preço de gravação sem pedir ao fornecedor), mas cria segunda fonte de verdade para preço.
+- Impacto no negócio: hoje **não há perda de dado** (nada é preenchido em vão na UI ativa), mas técnica e preço de gravação não podem ser mantidos dentro do portal.
+- O que falta para fechar o item: decidir entre (1) e (2); apagar o código órfão que ainda chama escrita, ou ligá-lo à opção (2).
 - Esforço: M
 - Prioridade: P1
 
