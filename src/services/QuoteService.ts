@@ -10,6 +10,11 @@ import {
   buildAtomicQuoteItems,
 } from '@/hooks/quotes/quoteHelpers';
 import { logger } from '@/lib/logger';
+import {
+  registrarEventoDeUso,
+  EVENTO_ORCAMENTO_CRIADO,
+  EVENTO_RECOMPRA,
+} from '@/lib/usage-telemetry';
 import { beginReorderIntent, completeReorderIntent } from '@/services/sicoob/reorderIdempotency';
 
 /**
@@ -291,6 +296,10 @@ async function requestQuotePriceAttestation(params: {
   return attestationId;
 }
 
+function registrarOrcamentoCriado(quote: Quote, itens: number) {
+  void registrarEventoDeUso(EVENTO_ORCAMENTO_CRIADO, { quote_id: quote.id, itens });
+}
+
 export class QuoteService {
   static async list(params: {
     userId: string;
@@ -401,7 +410,9 @@ export class QuoteService {
         },
       );
       throwQuoteSaveError(insErr, 'Error creating quote:');
-      return assertAtomicQuoteResult(inserted, 'O banco não retornou o orçamento criado.');
+      const criado = assertAtomicQuoteResult(inserted, 'O banco não retornou o orçamento criado.');
+      registrarOrcamentoCriado(criado, params.items.length);
+      return criado;
     } catch (err) {
       logger.error('Unexpected error in QuoteService.create:', err);
       throw err;
@@ -483,6 +494,10 @@ export class QuoteService {
     const reordered = await this.getById(data.quoteId);
     if (!reordered) throw new Error('O orçamento de recompra não ficou acessível após a criação.');
     completeReorderIntent(intent, idempotencyKey, managed);
+    void registrarEventoDeUso(EVENTO_RECOMPRA, {
+      origem_quote_id: quoteId,
+      novo_quote_id: reordered.id,
+    });
     return reordered;
   }
 
