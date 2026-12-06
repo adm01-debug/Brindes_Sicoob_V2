@@ -283,14 +283,10 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-08  Endpoints inertes (410) ainda publicados e página morta chamando um deles
-- Status: PARCIAL — a página morta já saiu (`src/pages/public-approval/` não existe mais; `sed` confirma `ls: cannot access`). Falta a remoção em produção.
-- Em 30/11: as 3 funções continuam publicadas (medido com `curl -X OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>`): `cleanup-novelties` → 410, `product-webhook` → 410, `quote-public-view` → 200 (OPTIONS/preflight). Fonte criado: `.github/workflows/despublicar-funcoes-inertes.yml` (`workflow_dispatch`, `simular` por padrão, confere que `health-check`/`webhook-inbound`/`external-db-bridge` seguem no ar).
-- Falta: rodar o workflow com `DESPUBLICAR` + `simular=n` (rule 8, workflows).
-- ~~Status original: ORFA~~
-- Origem: `docs/EDGE_FUNCTIONS.md:21,47,48` descrevem `cleanup-novelties`, `product-webhook` e `quote-public-view` como ativos.
-- Evidência no código: `cleanup-novelties/index.ts:1-8`, `product-webhook/index.ts:1-6`, `quote-public-view/index.ts:12-27` (todos 410); publicadas (não constam de `nao_publicadas` em `paridade-online-20260928.json`); `src/pages/public-approval/usePublicQuoteApproval.ts:80` ainda invoca `quote-public-view`, mas `PublicQuoteApprovalPage` não está roteada.
-- O que falta: despublicar as 3 rotas (libera 3 das 100 vagas, EDG-55) e apagar `PublicQuoteApprovalPage`/`usePublicQuoteApproval`.
-- Impacto no negócio: vagas de função ocupadas por endpoints que só dizem "desativado".
+- Status: RESOLVIDO — medido em 06/12: as três funções já não existem em produção.
+- Medição: `OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>` devolve **404** para `cleanup-novelties`, `product-webhook` e `quote-public-view` (antes: 410/410/200). Controle positivo: `health-check`, `webhook-inbound` e `external-db-bridge` respondem **200** — ou seja, o 404 é ausência da função, não bloqueio do gateway.
+- Código no repo: `cleanup-novelties`, `product-webhook` e `quote-public-view` continuam na pasta `supabase/functions/` respondendo 410, o que é o estado seguro caso alguém as publique de novo; a página morta (`src/pages/public-approval/`) e o hook `usePublicQuoteApproval` já não existem (`ls: cannot access 'src/pages/public-approval'`).
+- Efeito: 3 das 100 vagas de função liberadas (EDG-55).
 - Esforço: P
 - Prioridade: P3
 
