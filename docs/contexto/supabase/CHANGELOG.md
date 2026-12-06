@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-06 13:19 UTC
+
+- **functions** alterado (2): `public.log_quote_action(_quote_id uuid, _action text, _metadata jsonb)`, `public.search_products_semantic(_query text, _products jsonb, _limit integer)`
+
 ## 2026-12-05 21:53 UTC
 
 - **cron jobs** adicionado (1): `47:webhook-retry-failed`

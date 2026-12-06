@@ -60630,8 +60630,13 @@
       {
         "args": "_quote_id uuid, _action text, _metadata jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/hooks/useQuoteAccessLog.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64503,7 +64508,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/visual-search/index.ts",
+              "file": "supabase/functions/visual-search/rerank.ts",
               "hits": 1
             },
             {
