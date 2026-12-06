@@ -49,6 +49,7 @@ import {
   Wallet,
   ShieldAlert,
   LayoutDashboard,
+  Database,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -212,6 +213,7 @@ export const navGroups: NavGroup[] = [
       { icon: Calculator, label: 'Simulador', href: '/simulador', shortcut: 'Alt+S' },
       { icon: BarChart3, label: 'Preços por Tiragem', href: '/simulador-precos' },
       { icon: DollarSign, label: 'Busca por Preço', href: '/busca-preco' },
+      { icon: Palette, label: 'Simulador de Personaliza??o', href: '/simulador-personalizacao' },
     ],
   },
   {
@@ -320,6 +322,40 @@ export const navGroups: NavGroup[] = [
         devOnly: true,
       },
       { icon: ShieldCheck, label: 'Auditoria RLS', href: '/admin/seguranca/rls', devOnly: true },
+      {
+        icon: BarChart3,
+        label: 'Auditoria de dados',
+        href: '',
+        children: [
+          { icon: ShieldCheck, label: 'Trilha de auditoria', href: '/admin/auditoria' },
+          { icon: Database, label: 'Evid?ncias', href: '/admin/auditoria/evidencias' },
+          { icon: Database, label: 'Cobertura de RLS', href: '/admin/auditoria/enterprise' },
+          { icon: ShieldAlert, label: 'Propriedade de registros', href: '/admin/auditoria-propriedade', devOnly: true },
+        ],
+      },
+      {
+        icon: FileText,
+        label: 'Regras de neg?cio',
+        href: '',
+        children: [
+          { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
+          { icon: Boxes, label: 'Templates de kit', href: '/admin/kit-templates' },
+          { icon: BarChart3, label: 'M?tricas de templates', href: '/admin/kit-templates/metricas' },
+          { icon: Activity, label: 'Dashboard executivo', href: '/admin/business' },
+        ],
+      },
+      {
+        icon: Users,
+        label: 'Governan?a de acesso',
+        href: '',
+        children: [
+          { icon: Filter, label: 'Permiss?es', href: '/admin/permissoes' },
+          { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
+          { icon: ShieldCheck, label: 'Permiss?es por papel', href: '/admin/role-permissoes' },
+          { icon: ShieldCheck, label: 'Migra??o de pap?is', href: '/admin/seguranca/migracao-papeis', devOnly: true },
+          { icon: ShieldCheck, label: 'Chaves de MCP', href: '/admin/seguranca/chaves', devOnly: true },
+        ],
+      },
     ],
   },
 ];

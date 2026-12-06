@@ -45,4 +45,8 @@ export const toolRoutes = [
     path: "/busca-preco", 
     component: lazyWithRetry(() => import("@/pages/AdvancedPriceSearchPage")) 
   }),
+  defineRoute({
+    path: '/simulador-personalizacao',
+    component: lazyWithRetry(() => import('@/pages/PersonalizationSimulator')),
+  }),
 ] as const;
