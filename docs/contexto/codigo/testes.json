@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1054,
+ "total": 1055,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 824
+  "unit": 825
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 784
+   "arquivos": 785
   },
   {
    "padrao": "e2e/",
@@ -6688,6 +6688,15 @@
    "casos": 6
   },
   {
+   "arquivo": "tests/lib/freight-estimate.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/lib/freight-estimate.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "tests/lib/gestor-self-service-routes.test.ts",
    "tipo": "unit",
    "linhas": 59,
@@ -9723,6 +9732,7 @@
   "src/lib/external-db/tables.ts": 1,
   "src/lib/external-rpc.ts": 6,
   "src/lib/format.ts": 3,
+  "src/lib/freight-estimate.ts": 1,
   "src/lib/image-converter.ts": 2,
   "src/lib/kit-builder/custom-kit-payload.ts": 2,
   "src/lib/kit-builder/index.ts": 4,

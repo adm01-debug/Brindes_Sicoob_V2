@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 257,
+ "total": 258,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 172,
+  "lib": 173,
   "python": 12,
   "services": 26,
   "stores": 6,
@@ -2700,6 +2700,37 @@
     "pages/sicoob"
    ],
    "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/freight-estimate.ts",
+   "camada": "lib",
+   "exports": [
+    "FREIGHT_METHODS",
+    "FREIGHT_METHOD_LABELS",
+    "FREIGHT_REFERENCE_UF",
+    "FreightMethod",
+    "FreightQuote",
+    "UF_OPTIONS",
+    "baseFreightPrice",
+    "estimateFreight",
+    "regionFactor"
+   ],
+   "export_default": null,
+   "linhas": 109,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/kit-builder"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

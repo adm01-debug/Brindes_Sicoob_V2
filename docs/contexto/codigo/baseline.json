@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3074f5435aa4861cd5e1fcdee9d286984e712610",
+  "commit": "52cb668d784c9cca61c1655b4a41d753890c0586",
   "branch": "main",
-  "data_commit": "2026-12-06T15:35:15Z",
+  "data_commit": "2026-12-06T15:46:57-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "52cb668",
+    "data": "2026-12-06",
+    "assunto": "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)"
+   },
    {
     "sha": "3074f54",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "eb8ea3b",
     "data": "2026-12-05",
     "assunto": "fix(doc30): botao Executar auditoria agora passa a funcionar (#702)"
-   },
-   {
-    "sha": "8aceb21",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 598,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/components/orders",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5517,
-  "arquivos_codigo": 3365,
-  "linhas_codigo": 531782,
+  "arquivos_total": 5519,
+  "arquivos_codigo": 3367,
+  "linhas_codigo": 532006,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1054,
+  "testes": 1055,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -808,7 +808,7 @@
   },
   "src/components": {
    "arquivos": 1136,
-   "linhas": 170319
+   "linhas": 170356
   },
   "src/constants": {
    "arquivos": 3,
@@ -831,8 +831,8 @@
    "linhas": 13874
   },
   "src/lib": {
-   "arquivos": 172,
-   "linhas": 23431
+   "arquivos": 173,
+   "linhas": 23540
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -959,8 +959,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 91,
-   "linhas": 10452
+   "arquivos": 92,
+   "linhas": 10530
   },
   "tests/load": {
    "arquivos": 1,

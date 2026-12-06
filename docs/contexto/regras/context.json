@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3074f5435aa4861cd5e1fcdee9d286984e712610",
+  "sha": "52cb668d784c9cca61c1655b4a41d753890c0586",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 15:37 UTC",
-  "files_total": 5521,
-  "code_files": 4075,
-  "code_lines": 601138
+  "generated_at": "2026-12-06 18:47 UTC",
+  "files_total": 5523,
+  "code_files": 4077,
+  "code_lines": 601362
  },
  "version": "1.3.2",
- "facts_hash": "affba65d056c7de5",
+ "facts_hash": "074f49503a67e462",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,7 +382,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1577,
+   ".ts": 1579,
    ".tsx": 1537,
    ".sql": 731,
    ".mjs": 161,
@@ -67855,7 +67855,7 @@
   {
    "module": "src/components",
    "files": 1136,
-   "lines": 170319,
+   "lines": 170356,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68485,8 +68485,8 @@
   },
   {
    "module": "src/lib",
-   "files": 172,
-   "lines": 23431,
+   "files": 173,
+   "lines": 23540,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -68516,6 +68516,7 @@
     "fetch-print-areas.ts: PrintAreaFromProduct, fetchPrintAreasFromProduct",
     "forecast.ts: ForecastPoint, linearRegression, projectForecast, detectAnomalies",
     "format.ts: formatCurrency, formatCurrencyCompact, formatUnitPrice, formatCNPJ, formatPhone",
+    "freight-estimate.ts: FreightMethod, FREIGHT_METHOD_LABELS, FREIGHT_METHODS, UF_OPTIONS, FREIGHT_REFERENCE_UF, regionFactor",
     "image-converter.ts: needsConversion, convertToPng, ensureSupportedFormat",
     "kit-og-image.ts: generateKitOgImage",
     "lazyWithRetry.ts: lazyWithRetry",
@@ -68532,8 +68533,7 @@
     "qa-seed.ts: runQaSeed",
     "query-config.ts: CACHE_TIMES, GC_TIMES, QUERY_KEY_PREFIXES, createQueryClient, getStaleTimeForKey, getGcTimeForKey",
     "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel",
-    "request-id-injection.ts: injectRequestId",
-    "roles.ts: AppRole, ROLE_ALIASES, RoleVisual, ROLE_VISUAL, getRoleLabel, getRoleVisual"
+    "request-id-injection.ts: injectRequestId"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -68590,6 +68590,7 @@
     "src/lib/fetch-print-areas.ts",
     "src/lib/forecast.ts",
     "src/lib/format.ts",
+    "src/lib/freight-estimate.ts",
     "src/lib/image-converter.ts",
     "src/lib/index.ts",
     "src/lib/kit-og-image.ts",
@@ -68646,8 +68647,7 @@
     "src/lib/bi/demoClient.ts",
     "src/lib/bi/dossierPdfGenerator.ts",
     "src/lib/bi/executive-summary.ts",
-    "src/lib/bi/industryRecommendations.ts",
-    "src/lib/bi/mockData.ts"
+    "src/lib/bi/industryRecommendations.ts"
    ]
   },
   {
@@ -69652,8 +69652,8 @@
   },
   {
    "module": "tests",
-   "files": 808,
-   "lines": 103979,
+   "files": 809,
+   "lines": 104057,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77828,6 +77828,11 @@
     "file": "src/lib/feature-flags.ts",
     "name": "FeatureFlag",
     "values": "mfa | ai_recommendations | presentation_mode | voice_commands | magic_up | e2e_tests | advanced_analytics | custom_kits_v2 | canary_release"
+   },
+   {
+    "file": "src/lib/freight-estimate.ts",
+    "name": "FreightMethod",
+    "values": "sedex | pac | transportadora"
    },
    {
     "file": "src/lib/masked-suffix.ts",
@@ -98850,6 +98855,11 @@
     "value": "\"text-destructive\""
    },
    {
+    "file": "src/components/kit-builder/FreightEstimator.tsx",
+    "name": "NO_DESTINATION",
+    "value": "'__referencia__'"
+   },
+   {
     "file": "src/components/kit-builder/KitConflictAlerts.tsx",
     "name": "ECONOMY_FREIGHT_LIMIT_G",
     "value": "5000"
@@ -100103,6 +100113,11 @@
     "file": "src/lib/external-rpc.ts",
     "name": "INITIAL_BACKOFF_MS",
     "value": "800"
+   },
+   {
+    "file": "src/lib/freight-estimate.ts",
+    "name": "FREIGHT_REFERENCE_UF",
+    "value": "'SP'"
    },
    {
     "file": "src/lib/notifications-metrics.ts",
@@ -114933,6 +114948,12 @@
     "name": "formatCurrencyCompact",
     "params": "value: number",
     "body": "return BRL_COMPACT_FORMATTER.format(value);"
+   },
+   {
+    "file": "src/lib/freight-estimate.ts",
+    "name": "roundCurrency",
+    "params": "value: number",
+    "body": "return Math.round(value * 100) / 100;"
    },
    {
     "file": "src/lib/image-converter.ts",
@@ -138825,6 +138846,62 @@
    {
     "file": "tests/lib/format.test.ts",
     "name": "should append /un suffix"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "regionFactor"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "usa fator 1 para SP"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "trata UF vazia como referencia (fator 1)"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "cobra mais caro quanto mais distante o destino"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "UF desconhecida cai no maior fator, nunca no mais barato"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "baseFreightPrice"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "escolhe a faixa de peso correta"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "usa a ultima faixa acima do teto"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "estimateFreight"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "sem destino, aplica referencia SP e sinaliza a suposicao"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "com destino, aplica o fator da UF"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "normaliza UF em minusculas e com espacos"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "divide por kit sem perder centavos"
+   },
+   {
+    "file": "tests/lib/freight-estimate.test.ts",
+    "name": "quantidade zero nao gera divisao infinita"
    },
    {
     "file": "tests/lib/gestor-self-service-routes.test.ts",
@@ -205920,11 +205997,17 @@
   },
   "src/components/kit-builder/FreightEstimator.tsx": {
    "path": "src/components/kit-builder/FreightEstimator.tsx",
-   "lines": 109,
+   "lines": 146,
    "exports": [
     "function FreightEstimator"
    ],
-   "doc": "Freight Estimator Estimates shipping cost based on total weight Tabela configurável em system_settings (chave `freight_table`); sem configuração usa a interna"
+   "params": [
+    {
+     "name": "NO_DESTINATION",
+     "value": "'__referencia__'"
+    }
+   ],
+   "doc": "Freight Estimator Estimativa de frete por peso e por destino (UF). A tabela base usa SP Capital como referencia; cada UF aplica fator de distancia."
   },
   "src/components/kit-builder/IdentitySuggestionButton.tsx": {
    "path": "src/components/kit-builder/IdentitySuggestionButton.tsx",
@@ -227147,6 +227230,41 @@
      "name": "formatCurrencyCompact",
      "params": "value: number",
      "body": "return BRL_COMPACT_FORMATTER.format(value);"
+    }
+   ]
+  },
+  "src/lib/freight-estimate.ts": {
+   "path": "src/lib/freight-estimate.ts",
+   "lines": 109,
+   "exports": [
+    "type FreightMethod",
+    "const FREIGHT_METHOD_LABELS",
+    "const FREIGHT_METHODS",
+    "const UF_OPTIONS",
+    "const FREIGHT_REFERENCE_UF",
+    "function regionFactor",
+    "function baseFreightPrice",
+    "interface FreightQuote",
+    "function estimateFreight"
+   ],
+   "enums": [
+    {
+     "name": "FreightMethod",
+     "values": "sedex | pac | transportadora"
+    }
+   ],
+   "params": [
+    {
+     "name": "FREIGHT_REFERENCE_UF",
+     "value": "'SP'"
+    }
+   ],
+   "doc": "Estimativa de frete por destino. A tabela base usa SP Capital como referencia; cada regiao tem um fator de distancia aplicado sobre ela. Sem estado informado, o calculo assume SP Capital e sinaliza a suposicao na interface.",
+   "calc_fns": [
+    {
+     "name": "roundCurrency",
+     "params": "value: number",
+     "body": "return Math.round(value * 100) / 100;"
     }
    ]
   },
@@ -264943,6 +265061,27 @@
     "should append /un suffix"
    ]
   },
+  "tests/lib/freight-estimate.test.ts": {
+   "path": "tests/lib/freight-estimate.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "regionFactor",
+    "usa fator 1 para SP",
+    "trata UF vazia como referencia (fator 1)",
+    "cobra mais caro quanto mais distante o destino",
+    "UF desconhecida cai no maior fator, nunca no mais barato",
+    "baseFreightPrice",
+    "escolhe a faixa de peso correta",
+    "usa a ultima faixa acima do teto",
+    "estimateFreight",
+    "sem destino, aplica referencia SP e sinaliza a suposicao",
+    "com destino, aplica o fator da UF",
+    "normaliza UF em minusculas e com espacos",
+    "divide por kit sem perder centavos",
+    "quantidade zero nao gera divisao infinita"
+   ]
+  },
   "tests/lib/gestor-self-service-routes.test.ts": {
    "path": "tests/lib/gestor-self-service-routes.test.ts",
    "lines": 59,
@@ -270900,10 +271039,21 @@
   }
  },
  "git": {
-  "sha": "3074f5435aa4861cd5e1fcdee9d286984e712610",
+  "sha": "52cb668d784c9cca61c1655b4a41d753890c0586",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "52cb668",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)",
+    "files": [
+     "src/components/kit-builder/FreightEstimator.tsx",
+     "src/lib/freight-estimate.ts",
+     "tests/lib/freight-estimate.test.ts"
+    ]
+   },
    {
     "sha": "3074f54",
     "date": "2026-12-06",
@@ -271227,25 +271377,28 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "233f02b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): EDG-15 resolvido em producao e provado ponta a ponta (#693)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    7
+   ],
+   [
+    "src/components/kit-builder/FreightEstimator.tsx",
+    2
    ],
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "src/lib/freight-estimate.ts",
+    1
+   ],
+   [
+    "tests/lib/freight-estimate.test.ts",
+    1
    ],
    [
     "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
@@ -271305,18 +271458,6 @@
    ],
    [
     "src/components/mockup/MultiAreaManager.tsx",
-    1
-   ],
-   [
-    "src/hooks/useMockupTemplates.ts",
-    1
-   ],
-   [
-    "tests/components/mockup/MockupTemplatesMenu.test.tsx",
-    1
-   ],
-   [
-    "src/components/admin/cms/BlogPostFormDialog.tsx",
     1
    ]
   ]

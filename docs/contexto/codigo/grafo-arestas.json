@@ -4234,7 +4234,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/hooks/useFreightTable.ts",
+   "src/lib/freight-estimate.ts",
    "src/lib/kit-builder/index.ts"
   ],
   "src/components/kit-builder/IdentitySuggestionButton.tsx": [

@@ -16,12 +16,12 @@
    "src/pages (23)"
   ],
   "servicos_logica": [
-   "src/lib (172)",
+   "src/lib (173)",
    "src/utils (34)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (784)",
+   "tests/ (785)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (50%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)",
    "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)",
    "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)",
    "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
-   "feat(mockup): templates de posicionamento no gerador de mockup (#756)",
-   "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)"
+   "feat(mockup): templates de posicionamento no gerador de mockup (#756)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

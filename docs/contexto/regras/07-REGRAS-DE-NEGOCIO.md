@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3074f5435a` · branch `main` · 2026-12-06 15:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52cb668d78` · branch `main` · 2026-12-06 18:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1513,6 +1513,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CloudStatus | healthy \| warming \| degraded \| down \| unknown | `src/lib/cloud-status.ts` |
 | ErrorTone | timeout \| network \| dns \| auth \| http \| config \| unknown | `src/lib/connection-error-copy.ts` |
 | FeatureFlag | mfa \| ai_recommendations \| presentation_mode \| voice_commands \| magic_up \| e2e_tests \| advanced_analytics \| custom_kits_v2 \| canary_release | `src/lib/feature-flags.ts` |
+| FreightMethod | sedex \| pac \| transportadora | `src/lib/freight-estimate.ts` |
 | MaskedSuffixStatus | valid \| missing \| short | `src/lib/masked-suffix.ts` |
 | TriggerSource | hover \| focus \| drawer-open | `src/lib/notifications-metrics.ts` |
 | FetchSource | initial \| polling \| prefetch \| mutation | `src/lib/notifications-metrics.ts` |
@@ -3518,6 +3519,10 @@ _nenhum item encontrado_
   ```
   return BRL_COMPACT_FORMATTER.format(value);
   ```
+- **roundCurrency(value: number)** — `src/lib/freight-estimate.ts`
+  ```
+  return Math.round(value * 100) / 100;
+  ```
 - **convertToPng(file: File)** — `src/lib/image-converter.ts`
   ```
   return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => { const img = new Image(); img.onload = () => { const canvas = document.createElement("canvas"); // Use a reasonable max size to avoid memory issues const maxDim = 2048; let width = img.naturalWidth || img.width; let height = img.naturalHeight || img.height; // For SVGs with no intrinsic size, default to 512 if (width === 0 || height === 0) { width = 512; height = 512; } // Scale down if too large if …
@@ -4786,6 +4791,7 @@ _nenhum item encontrado_
 | `UNMET_DEMAND_PAGE_SIZE` | `500` | `src/components/intelligence/unmet-demand-query.ts` |
 | `DESTRUCTIVE_TEXT` | `'text-destructive'` | `src/components/inventory/StockUI.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/inventory/rows/VariantRow.tsx` |
+| `NO_DESTINATION` | `'__referencia__'` | `src/components/kit-builder/FreightEstimator.tsx` |
 | `ECONOMY_FREIGHT_LIMIT_G` | `5000` | `src/components/kit-builder/KitConflictAlerts.tsx` |
 | `SEM_GERACAO` | `'Gere uma imagem para registrar o retorno do cliente.'` | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
 | `SEM_COMENTARIO` | `'Nenhum comentário registrado nesta imagem.'` | `src/components/magic-up/MagicUpFeedbackPanel.tsx` |
@@ -4998,8 +5004,7 @@ _nenhum item encontrado_
 | `PRODS` | `"industry_recommendation_products"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
-| `MAX_TRENDS` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
-| … +254 linhas — lista completa em `context.json` | | |
+| … +256 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5859,7 +5864,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7530 testes em 851 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7544 testes em 852 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5984,6 +5989,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/credencial-placeholder.test.ts` | 14 | palavra de template em pt-BR não passa por credencial · anula %s · continua anulando os de inglês que já cobria · não confunde valor real que apenas começa com essas letras … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
+| `tests/lib/freight-estimate.test.ts` | 14 | regionFactor · usa fator 1 para SP · trata UF vazia como referencia (fator 1) · cobra mais caro quanto mais distante o destino … |
 | `tests/lib/theme-radius-smoke.test.ts` | 14 | Smoke E2E — boot fresh com defaults pós-bump · boot fresh sem localStorage usa defaults novos (corporate, radius=14) · botões (rounded-md = --radius - 2px) ficam com 12px no estado padrão · cards (rounded-lg = --radius) ficam com 14px no estado padrão … |
 | `tests/pages/trends-queries.test.ts` | 14 | consultas de tendências · alinha as janelas aos dias civis, incluindo o dia atual · alinha o papel %s às capacidades comprovadas pela RLS · filtra cada evento pela coluna de autoria observada no banco … |
 | `tests/scripts/autofix-colors.test.ts` | 14 | autofix colors-map · texto: qualquer tom vira o token · fundo claro vira /10 (ou /5 quando já tinha opacidade) · fundo forte vira sólido … |
@@ -6162,8 +6168,7 @@ _nenhum item encontrado_
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
 | `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
 | `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
-| `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
-| … +551 linhas — lista completa em `context.json` | | |
+| … +552 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

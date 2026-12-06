@@ -7858,11 +7858,9 @@
     "FreightEstimator"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 146,
    "dominio": "components/kit-builder",
-   "hooks_locais": [
-    "useFreightTable"
-   ],
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,

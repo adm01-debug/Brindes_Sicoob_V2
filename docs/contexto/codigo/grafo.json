@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2311,
+ "nos": 2312,
  "arestas": 9406,
  "hubs": [
   {
@@ -401,6 +401,7 @@
   "src/hooks/useColors.ts",
   "src/hooks/useComparison.ts",
   "src/hooks/useFavorites.ts",
+  "src/hooks/useFreightTable.ts",
   "src/hooks/useInfiniteScroll.ts",
   "src/hooks/useProductSeoAI.ts",
   "src/hooks/useProdutoPersonalizacao.ts",
