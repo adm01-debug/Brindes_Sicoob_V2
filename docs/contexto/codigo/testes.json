@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1040,
+ "total": 1042,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 810
+  "unit": 812
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 770
+   "arquivos": 772
   },
   {
    "padrao": "e2e/",
@@ -3284,6 +3284,16 @@
     "src/components/orders/OrderAuditTimeline.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/components/orders/OrderCard.duplicar.test.tsx",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/components/orders/OrderCard.tsx",
+    "src/hooks/index.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
@@ -7315,9 +7325,18 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/pages/OrdersPage.duplicar.test.tsx",
+   "tipo": "unit",
+   "linhas": 89,
+   "testa": [
+    "src/pages/OrdersPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/pages/OrdersPage.page.test.tsx",
    "tipo": "unit",
-   "linhas": 86,
+   "linhas": 88,
    "testa": [
     "src/pages/OrdersPage.tsx"
    ],
@@ -7326,7 +7345,7 @@
   {
    "arquivo": "tests/pages/OrdersPage.retry-names.test.tsx",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 47,
    "testa": [
     "src/pages/OrdersPage.tsx"
    ],
@@ -9288,6 +9307,7 @@
   "src/components/orders/ApprovalKanbanBoard.tsx": 1,
   "src/components/orders/FinancialPanel.tsx": 1,
   "src/components/orders/OrderAuditTimeline.tsx": 1,
+  "src/components/orders/OrderCard.tsx": 1,
   "src/components/orders/OrderFilters.tsx": 1,
   "src/components/orders/OrderStatsBar.tsx": 1,
   "src/components/pricing/ProductPriceSimulator.tsx": 1,
@@ -9387,7 +9407,7 @@
   "src/hooks/bi/useSmartAlerts.ts": 1,
   "src/hooks/catalog/useCatalogFilters.ts": 1,
   "src/hooks/dev/useBridgeMetrics.ts": 5,
-  "src/hooks/index.ts": 1,
+  "src/hooks/index.ts": 2,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
@@ -9628,7 +9648,7 @@
   "src/pages/MeuPerfilPage.tsx": 1,
   "src/pages/MockupHistoryPage.tsx": 1,
   "src/pages/NotFound.tsx": 1,
-  "src/pages/OrdersPage.tsx": 4,
+  "src/pages/OrdersPage.tsx": 5,
   "src/pages/PWAInstallPage.tsx": 1,
   "src/pages/ProductDetail.tsx": 1,
   "src/pages/ProductMatchPage.tsx": 1,

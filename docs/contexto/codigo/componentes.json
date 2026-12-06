@@ -10040,7 +10040,7 @@
     "OrderCard"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 160,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -14823,7 +14823,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 630,
+   "usado_por": 631,
    "orfao": false
   },
   {
@@ -17581,10 +17581,11 @@
     "OrdersPage"
    ],
    "export_default": null,
-   "linhas": 403,
+   "linhas": 440,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useOrderActions",
     "useOrdersList",
     "useRealtimeSync",
     "useSalesScope"

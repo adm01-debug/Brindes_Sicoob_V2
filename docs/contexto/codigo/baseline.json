@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "082a5579a7b1c3042959bae46867b386d327bf73",
+  "commit": "ae3b9de89d70733606f7da52ef347f9a0720d9f1",
   "branch": "main",
-  "data_commit": "2026-12-06T11:44:40Z",
+  "data_commit": "2026-12-06T12:11:38Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ae3b9de",
+    "data": "2026-12-06",
+    "assunto": "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)"
+   },
    {
     "sha": "082a557",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "818bea7",
     "data": "2026-12-05",
     "assunto": "fix(seguranca): tira os relatorios de auditoria do site publicado (QA-33) (#642)"
-   },
-   {
-    "sha": "a99e4d2",
-    "data": "2026-12-05",
-    "assunto": "ci(edges): executa a suite Deno das Edge Functions inteira (QA-09) (#644)"
    }
   ],
-  "arquivos_mudados_7d": 547,
+  "arquivos_mudados_7d": 553,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -176,11 +176,11 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 43
+    "pasta": "src/components/orders",
+    "mudancas": 44
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/components/mockup",
     "mudancas": 43
    },
    {
@@ -262,10 +262,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5480,
-  "arquivos_codigo": 3328,
-  "linhas_codigo": 526615,
+  "arquivos_total": 5482,
+  "arquivos_codigo": 3330,
+  "linhas_codigo": 526841,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1040,
+  "testes": 1042,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -808,7 +808,7 @@
   },
   "src/components": {
    "arquivos": 1123,
-   "linhas": 167877
+   "linhas": 167922
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52829
+   "linhas": 52866
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 191,
-   "linhas": 32510
+   "arquivos": 192,
+   "linhas": 32559
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -975,8 +975,8 @@
    "linhas": 882
   },
   "tests/pages": {
-   "arquivos": 40,
-   "linhas": 4251
+   "arquivos": 41,
+   "linhas": 4346
   },
   "tests/pdf": {
    "arquivos": 1,

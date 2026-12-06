@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "082a5579a7b1c3042959bae46867b386d327bf73",
+  "sha": "ae3b9de89d70733606f7da52ef347f9a0720d9f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 11:45 UTC",
-  "files_total": 5484,
-  "code_files": 4038,
-  "code_lines": 595971
+  "generated_at": "2026-12-06 12:12 UTC",
+  "files_total": 5486,
+  "code_files": 4040,
+  "code_lines": 596197
  },
  "version": "1.3.2",
- "facts_hash": "8905f1d0981339ed",
+ "facts_hash": "face715b76ea6c78",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -383,7 +383,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1565,
-   ".tsx": 1512,
+   ".tsx": 1514,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -59901,6 +59901,60 @@
    },
    {
     "path": "",
+    "file": "tests/pages/OrdersPage.duplicar.test.tsx",
+    "component": "OrdersPage.duplicar.test",
+    "tables_transitive": [
+     "access_blocked_log",
+     "access_security_settings",
+     "admin_settings",
+     "audit_log",
+     "cart_items",
+     "cart_templates",
+     "city_whitelist",
+     "export_jobs",
+     "ip_whitelist",
+     "notification_preferences",
+     "notifications",
+     "order_approval_history",
+     "order_audit_events",
+     "order_comments",
+     "order_invoices",
+     "order_items",
+     "order_logistics",
+     "order_pilot_approvals",
+     "order_templates",
+     "orders",
+     "pa_budgets",
+     "pa_category_thresholds",
+     "profiles",
+     "quotes",
+     "scheduled_exports",
+     "seller_cart_items",
+     "seller_carts",
+     "sicoob_order_invoices",
+     "sicoob_orders",
+     "system_settings",
+     "user_onboarding",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "add_sicoob_order_invoice",
+     "bulk_update_quote_status_atomic",
+     "convert_quote_to_sicoob_order",
+     "duplicate_order_atomic",
+     "get_sicoob_access_state",
+     "log_order_audit_event",
+     "log_rls_denial",
+     "retry_own_sicoob_export_job"
+    ],
+    "deps_count": 104
+   },
+   {
+    "path": "",
     "file": "tests/pages/OrdersPage.page.test.tsx",
     "component": "OrdersPage.page.test",
     "tables_transitive": [
@@ -64893,7 +64947,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1315,
+  "components_count": 1316,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -67751,7 +67805,7 @@
   {
    "module": "src/components",
    "files": 1123,
-   "lines": 167877,
+   "lines": 167922,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68539,7 +68593,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52829,
+   "lines": 52866,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69534,8 +69588,8 @@
   },
   {
    "module": "tests",
-   "files": 794,
-   "lines": 102410,
+   "files": 796,
+   "lines": 102554,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -127613,6 +127667,22 @@
     "name": "não apresenta violações automáticas de acessibilidade no estado vazio"
    },
    {
+    "file": "tests/components/orders/OrderCard.duplicar.test.tsx",
+    "name": "OrderCard — duplicar pedido"
+   },
+   {
+    "file": "tests/components/orders/OrderCard.duplicar.test.tsx",
+    "name": "sem onDuplicate não mostra o botão"
+   },
+   {
+    "file": "tests/components/orders/OrderCard.duplicar.test.tsx",
+    "name": "duplicar não abre o pedido de origem"
+   },
+   {
+    "file": "tests/components/orders/OrderCard.duplicar.test.tsx",
+    "name": "enquanto duplica o botão fica desabilitado"
+   },
+   {
     "file": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
     "name": "OrderStatsBar"
    },
@@ -141739,6 +141809,18 @@
    {
     "file": "tests/pages/OrdersPage.content.test.tsx",
     "name": "consulta bem-sucedida não mostra aviso nenhum"
+   },
+   {
+    "file": "tests/pages/OrdersPage.duplicar.test.tsx",
+    "name": "OrdersPage — duplicar pedido"
+   },
+   {
+    "file": "tests/pages/OrdersPage.duplicar.test.tsx",
+    "name": "duplica pelo card e abre o pedido novo"
+   },
+   {
+    "file": "tests/pages/OrdersPage.duplicar.test.tsx",
+    "name": "falha na duplicação não navega e libera o botão"
    },
    {
     "file": "tests/pages/OrdersPage.page.test.tsx",
@@ -206938,7 +207020,7 @@
   },
   "src/components/orders/OrderCard.tsx": {
    "path": "src/components/orders/OrderCard.tsx",
-   "lines": 115,
+   "lines": 160,
    "exports": [
     "function OrderCard"
    ],
@@ -230750,7 +230832,7 @@
   },
   "src/pages/OrdersPage.tsx": {
    "path": "src/pages/OrdersPage.tsx",
-   "lines": 403,
+   "lines": 440,
    "exports": [
     "function OrdersContent",
     "function filtersFromSearchParams",
@@ -257520,6 +257602,21 @@
     "não apresenta violações automáticas de acessibilidade no estado vazio"
    ]
   },
+  "tests/components/orders/OrderCard.duplicar.test.tsx": {
+   "path": "tests/components/orders/OrderCard.duplicar.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "rule_comments": [
+    "não pode abrir o pedido de origem, e o botão não pode disparar duas vezes."
+   ],
+   "doc": "O card de pedido navega ao ser clicado. A ação de duplicar vive dentro dele, então o teste cobre exatamente o que quebraria em produção: o clique no botão não pode abrir o pedido de origem, e o botão não pode disparar duas vezes.",
+   "tests": [
+    "OrderCard — duplicar pedido",
+    "sem onDuplicate não mostra o botão",
+    "duplicar não abre o pedido de origem",
+    "enquanto duplica o botão fica desabilitado"
+   ]
+  },
   "tests/components/orders/OrderStatsBar.error-state.test.tsx": {
    "path": "tests/components/orders/OrderStatsBar.error-state.test.tsx",
    "lines": 99,
@@ -264858,9 +264955,20 @@
     "consulta bem-sucedida não mostra aviso nenhum"
    ]
   },
+  "tests/pages/OrdersPage.duplicar.test.tsx": {
+   "path": "tests/pages/OrdersPage.duplicar.test.tsx",
+   "lines": 89,
+   "is_test": true,
+   "doc": "`duplicate_order_atomic` já existia no banco e o hook já existia no front, mas nenhuma tela chamava. Este teste fixa a fiação: o card dispara a RPC e, com o pedido novo na mão, a tela vai para ele.",
+   "tests": [
+    "OrdersPage — duplicar pedido",
+    "duplica pelo card e abre o pedido novo",
+    "falha na duplicação não navega e libera o botão"
+   ]
+  },
   "tests/pages/OrdersPage.page.test.tsx": {
    "path": "tests/pages/OrdersPage.page.test.tsx",
-   "lines": 86,
+   "lines": 88,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n    expect(screen.getByText(",
@@ -264875,7 +264983,7 @@
   },
   "tests/pages/OrdersPage.retry-names.test.tsx": {
    "path": "tests/pages/OrdersPage.retry-names.test.tsx",
-   "lines": 43,
+   "lines": 47,
    "is_test": true,
    "doc": "Quando a lista e as estatísticas falham juntas existem dois \"Tentar novamente\" em tela: os nomes acessíveis precisam dizer qual consulta cada botão refaz.",
    "tests": [
@@ -269034,10 +269142,24 @@
   }
  },
  "git": {
-  "sha": "082a5579a7b1c3042959bae46867b386d327bf73",
+  "sha": "ae3b9de89d70733606f7da52ef347f9a0720d9f1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ae3b9de",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)",
+    "files": [
+     "src/components/orders/OrderCard.tsx",
+     "src/pages/OrdersPage.tsx",
+     "tests/components/orders/OrderCard.duplicar.test.tsx",
+     "tests/pages/OrdersPage.duplicar.test.tsx",
+     "tests/pages/OrdersPage.page.test.tsx",
+     "tests/pages/OrdersPage.retry-names.test.tsx"
+    ]
+   },
    {
     "sha": "082a557",
     "date": "2026-12-06",
@@ -269344,37 +269466,6 @@
      ".github/workflows/sicoob-ci.yml",
      "docs/AUTOMACAO_LOCAL.md"
     ]
-   },
-   {
-    "sha": "b3639a6",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat: entrega #599, #602, #607, #609, #610, #611 e #585 ja em cima da main (#628)",
-    "files": [
-     ".github/workflows/despublicar-funcoes-inertes.yml",
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/agentes/servicos.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/pendencias/EDG-32-verify-email-confirma-e-mail-de-qualquer-conta-p.md",
-     "docs/pendencias/SIC-053-pre-os-do-or-amento-sem-autoridade-no-servidor.md",
-     "docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/check-edge-published-source.mjs",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/db/classify-migrations-manifest.mjs",
-     "scripts/qa/simular-alcada-superior-sicoob.py",
-     "supabase/functions/_shared/notification-loop-guard.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
-     "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
-     "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-     "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-     "supabase/migrations_manifest.json",
-     "tests/edge-functions/notification-loop-guard.test.ts",
-     "tests/scripts/check-edge-published-source.test.ts",
-     "tests/scripts/classify-migrations-manifest.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -269384,11 +269475,11 @@
    ],
    [
     "package.json",
-    4
+    3
    ],
    [
     "scripts/automation.config.json",
-    4
+    3
    ],
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
@@ -269399,8 +269490,28 @@
     2
    ],
    [
-    "docs/AUTOMACAO_LOCAL.md",
-    2
+    "src/components/orders/OrderCard.tsx",
+    1
+   ],
+   [
+    "src/pages/OrdersPage.tsx",
+    1
+   ],
+   [
+    "tests/components/orders/OrderCard.duplicar.test.tsx",
+    1
+   ],
+   [
+    "tests/pages/OrdersPage.duplicar.test.tsx",
+    1
+   ],
+   [
+    "tests/pages/OrdersPage.page.test.tsx",
+    1
+   ],
+   [
+    "tests/pages/OrdersPage.retry-names.test.tsx",
+    1
    ],
    [
     "docs/pendencias/DB-06-busca-visual-por-imagem-chama-rpc-com-assinatura.md",
@@ -269436,26 +269547,6 @@
    ],
    [
     "src/components/pdf/proposal/ProposalFooter.tsx",
-    1
-   ],
-   [
-    "src/routes/config/public.ts",
-    1
-   ],
-   [
-    "tests/pdf/plb31-rodape-verificacao.test.ts",
-    1
-   ],
-   [
-    "tests/routes/app-router-parity.test.tsx",
-    1
-   ],
-   [
-    "src/components/kit-builder/FreightEstimator.tsx",
-    1
-   ],
-   [
-    "src/hooks/useFreightTable.ts",
     1
    ]
   ]
