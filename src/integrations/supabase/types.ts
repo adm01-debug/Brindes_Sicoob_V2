@@ -2800,6 +2800,45 @@ export type Database = {
         }
         Relationships: []
       }
+      coupon_redemptions: {
+        Row: {
+          coupon_code: string
+          coupon_id: string
+          discount_amount: number
+          id: string
+          order_id: string | null
+          purchase_amount: number
+          quote_id: string | null
+          redeemed_at: string
+          source: string
+          user_id: string | null
+        }
+        Insert: {
+          coupon_code: string
+          coupon_id: string
+          discount_amount?: number
+          id?: string
+          order_id?: string | null
+          purchase_amount?: number
+          quote_id?: string | null
+          redeemed_at?: string
+          source?: string
+          user_id?: string | null
+        }
+        Update: {
+          coupon_code?: string
+          coupon_id?: string
+          discount_amount?: number
+          id?: string
+          order_id?: string | null
+          purchase_amount?: number
+          quote_id?: string | null
+          redeemed_at?: string
+          source?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       custom_kits: {
         Row: {
           box_data: Json | null
@@ -12945,6 +12984,16 @@ export type Database = {
       qa_preflight_check: { Args: never; Returns: Json }
       quote_approval_content_snapshot: {
         Args: { p_quote_id: string }
+        Returns: Json
+      }
+      redeem_coupon: {
+        Args: {
+          p_code: string
+          p_order_id?: string
+          p_purchase_amount?: number
+          p_quote_id?: string
+          p_source?: string
+        }
         Returns: Json
       }
       reconcile_sicoob_approval_delivery: {

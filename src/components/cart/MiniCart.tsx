@@ -127,7 +127,7 @@ export function MiniCart() {
             <CartApprovalThreshold threshold={threshold} subtotal={subtotal} progress={thresholdProgress} remaining={remaining} overThreshold={isOverThreshold} carryOverCompetence={isCarryOver ? competenceLabel : null} />
 
             <Separator />
-            <CouponInput />
+            <CouponInput purchaseAmount={subtotal} />
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
