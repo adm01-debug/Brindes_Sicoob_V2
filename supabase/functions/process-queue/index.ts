@@ -7,6 +7,12 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+// Despachante de notificações. O nome antigo ("process-queue") sugeria que havia uma fila:
+// não há. O que esta função faz é agrupar em lembretes por usuário as notificações in-app
+// ainda não lidas de `workspace_notifications`, e disparar a limpeza de registros antigos.
+// Responder `processed` com o número de usuários e `sem_fila: true` evita que a operação
+// leia isso como "N itens processados de uma fila".
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
 
@@ -50,8 +56,10 @@ Deno.serve(async (req) => {
       return new Response(
         JSON.stringify({ 
           success: true, 
-          processed: 0,
-          message: 'No unread notifications to process'
+          sem_fila: true,
+          usuarios_com_nao_lidas: 0,
+          total_nao_lidas: 0,
+          limpeza_ok: !cleanupError,
         }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
@@ -68,10 +76,10 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({ 
         success: true, 
-        processed: byUser.size,
-        users_with_unread: byUser.size,
-        total_unread: unreadNotifs.length,
-        cleanup_ran: !cleanupError,
+        sem_fila: true,
+        usuarios_com_nao_lidas: byUser.size,
+        total_nao_lidas: unreadNotifs.length,
+        limpeza_ok: !cleanupError,
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
