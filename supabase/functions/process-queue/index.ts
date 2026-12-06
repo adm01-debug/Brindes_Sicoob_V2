@@ -29,11 +29,18 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // 1. Cleanup old read notifications
+    // EDG-26: a limpeza de notificacoes lidas ja roda pelo pg_cron
+    // `cleanup-old-notifications` (03:30) e a entrega da fila agendada pelo
+    // `notification-queue-dispatch` (a cada 5 min, -> dispatch-notification-queue).
+    // Duplicar a limpeza aqui so criava uma segunda fonte de verdade. Fora isso,
+    // erro de limpeza virava console.warn e a funcao respondia success:true.
     const { error: cleanupError } = await supabase.rpc('cleanup_old_notifications');
-    
     if (cleanupError) {
-      console.warn('Cleanup warning:', cleanupError.message);
+      console.error('cleanup_old_notifications falhou:', cleanupError.message);
+      return new Response(
+        JSON.stringify({ success: false, error: 'limpeza_falhou', detail: cleanupError.message }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
     // 2. Count unprocessed notifications per user for digest
@@ -67,11 +74,10 @@ Deno.serve(async (req) => {
 
     return new Response(
       JSON.stringify({ 
-        success: true, 
-        processed: byUser.size,
+        success: true,
         users_with_unread: byUser.size,
         total_unread: unreadNotifs.length,
-        cleanup_ran: !cleanupError,
+        cleanup_ran: true,
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
