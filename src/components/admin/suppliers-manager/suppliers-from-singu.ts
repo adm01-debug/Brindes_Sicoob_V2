@@ -1,14 +1,15 @@
-import { invokeCrmBatch } from '@/lib/crm-db';
+import { untypedFrom } from '@/lib/supabase-untyped';
 import type { Supplier } from './types';
 
 /**
- * O Singu V2 e o dono do cadastro de fornecedor (empresa + extensao `suppliers`)
- * e de transportadora (empresa + `carriers`). O portal so le.
+ * Fornecedor e transportadora pertencem ao Singu V2. O portal nao le a origem
+ * a cada tela: le a copia local `espelho_fornecedores` / `espelho_transportadoras`,
+ * alimentada pela edge `sincronizar-cadastros-externos` (cron 04:20).
  * Ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md.
  */
 
-interface SinguCompany {
-  id: string;
+interface LinhaEspelhoFornecedor {
+  source_id: string;
   razao_social: string | null;
   nome_fantasia: string | null;
   nome_crm: string | null;
@@ -17,13 +18,6 @@ interface SinguCompany {
   website: string | null;
   status: string | null;
   logo_url: string | null;
-  notes: string | null;
-  deleted_at: string | null;
-}
-
-interface SinguSupplier {
-  id: string;
-  company_id: string;
   produtos: string[] | null;
   servicos: string[] | null;
   prazo_entrega_medio: number | null;
@@ -31,12 +25,8 @@ interface SinguSupplier {
   forma_pagamento: string | null;
   prazo_pagamento: string | null;
   api_url: string | null;
+  ativo: boolean;
 }
-
-const COMPANY_SELECT =
-  'id,razao_social,nome_fantasia,nome_crm,cnpj,inscricao_estadual,website,status,logo_url,notes,deleted_at';
-const SUPPLIER_SELECT =
-  'id,company_id,produtos,servicos,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento,api_url';
 
 const STATUS_INATIVO = new Set(['inativo', 'inactive', 'cancelado', 'bloqueado']);
 
@@ -45,45 +35,31 @@ function texto(valor: string | null | undefined): string | null {
   return limpo ? limpo : null;
 }
 
-function nomeDaEmpresa(company: SinguCompany): string {
+function preenchido(lista: string[] | null): boolean {
+  return lista !== null && lista.length > 0;
+}
+
+function nomeDaLinha(linha: LinhaEspelhoFornecedor): string {
   return (
-    texto(company.razao_social) ??
-    texto(company.nome_fantasia) ??
-    texto(company.nome_crm) ??
+    texto(linha.razao_social) ??
+    texto(linha.nome_fantasia) ??
+    texto(linha.nome_crm) ??
     'Sem nome'
   );
 }
 
-function termosDePagamento(extra: SinguSupplier | undefined): string | null {
-  return texto(extra?.prazo_pagamento) ?? texto(extra?.forma_pagamento);
+function termosDePagamento(linha: LinhaEspelhoFornecedor): string | null {
+  return texto(linha.prazo_pagamento) ?? texto(linha.forma_pagamento);
 }
 
-function preenchido(lista: string[] | null | undefined): boolean {
-  return lista !== null && lista !== undefined && lista.length > 0;
-}
-
-function ehFornecedorDeProduto(extra: SinguSupplier | undefined): boolean {
-  const doCatalogo = preenchido(extra?.produtos);
-  return doCatalogo || Boolean(extra?.api_url);
-}
-
-function ehAtiva(status: string | null): boolean {
-  const bruto = status === null ? '' : status.toLowerCase();
-  return !STATUS_INATIVO.has(bruto);
-}
-
-function idDoFornecedor(company: SinguCompany, extra: SinguSupplier | undefined): string {
-  return extra === undefined ? company.id : extra.id;
-}
-
-export function supplierFromSingu(company: SinguCompany, extra: SinguSupplier | undefined): Supplier {
+export function supplierFromEspelho(linha: LinhaEspelhoFornecedor): Supplier {
   return {
-    id: idDoFornecedor(company, extra),
-    name: nomeDaEmpresa(company),
+    id: linha.source_id,
+    name: nomeDaLinha(linha),
     code: '',
-    trading_name: texto(company.nome_fantasia),
-    cnpj: texto(company.cnpj),
-    active: ehAtiva(company.status),
+    trading_name: texto(linha.nome_fantasia),
+    cnpj: texto(linha.cnpj),
+    active: linha.ativo && !STATUS_INATIVO.has((linha.status ?? '').toLowerCase()),
     organization_id: null,
     contact_name: null,
     contact_person: null,
@@ -91,20 +67,20 @@ export function supplierFromSingu(company: SinguCompany, extra: SinguSupplier | 
     phone: null,
     phone2: null,
     address: null,
-    website: texto(company.website),
+    website: texto(linha.website),
     default_markup_percent: null,
-    min_order_value: extra?.pedido_minimo ?? null,
-    minimum_order_value: extra?.pedido_minimo ?? null,
-    delivery_time_days: extra?.prazo_entrega_medio ?? null,
-    payment_terms: termosDePagamento(extra),
+    min_order_value: linha.pedido_minimo,
+    minimum_order_value: linha.pedido_minimo,
+    delivery_time_days: linha.prazo_entrega_medio,
+    payment_terms: termosDePagamento(linha),
     shipping_terms: null,
     priority: null,
-    notes: texto(company.notes),
-    is_product_supplier: ehFornecedorDeProduto(extra),
-    is_engraving_supplier: preenchido(extra?.servicos),
-    logo_url: texto(company.logo_url),
+    notes: null,
+    is_product_supplier: preenchido(linha.produtos) || Boolean(linha.api_url),
+    is_engraving_supplier: preenchido(linha.servicos),
+    logo_url: texto(linha.logo_url),
     contacts: null,
-    inscricao_estadual: texto(company.inscricao_estadual),
+    inscricao_estadual: texto(linha.inscricao_estadual),
     tax_regime: null,
     state_uf: null,
     instagram: null,
@@ -115,59 +91,74 @@ export function supplierFromSingu(company: SinguCompany, extra: SinguSupplier | 
 
 export interface SinguSuppliersLoad {
   suppliers: Supplier[];
-  /** true quando o Singu respondeu; false quando a ponte falhou (nao confundir com "lista vazia"). */
+  /** true quando o espelho respondeu; false quando a leitura falhou (nao confundir com "lista vazia"). */
   ok: boolean;
   error?: string;
+  /** true quando o espelho esta vazio por nunca ter sido sincronizado. */
+  nuncaSincronizado?: boolean;
 }
 
-function indexarExtras(extras: SinguSupplier[] | undefined): Map<string, SinguSupplier> {
-  const porEmpresa = new Map<string, SinguSupplier>();
-  for (const item of extras ?? []) {
-    if (item?.company_id) porEmpresa.set(item.company_id, item);
-  }
-  return porEmpresa;
-}
+const COLUNAS_FORNECEDOR =
+  'source_id,razao_social,nome_fantasia,nome_crm,cnpj,inscricao_estadual,website,status,logo_url,produtos,servicos,prazo_entrega_medio,pedido_minimo,forma_pagamento,prazo_pagamento,api_url,ativo';
 
-function erroDoExtra(okExtra: boolean | undefined): string | undefined {
-  return okExtra === false ? 'Complemento de fornecedor indisponivel no Singu' : undefined;
-}
+/** Le fornecedores do espelho local (copia do Singu V2). */
+export async function fetchSuppliersFromEspelho(limit = 500): Promise<SinguSuppliersLoad> {
+  const { data, error } = await untypedFrom<LinhaEspelhoFornecedor>('espelho_fornecedores')
+    .select(COLUNAS_FORNECEDOR)
+    .order('razao_social', { ascending: true })
+    .limit(limit);
 
-type BatchItem = Awaited<ReturnType<typeof invokeCrmBatch>>[number] | undefined;
-
-function registrosDoExtra(item: BatchItem): SinguSupplier[] | undefined {
-  if (item?.success !== true) return undefined;
-  return item.data?.records as SinguSupplier[] | undefined;
-}
-
-function empresasDoResultado(item: BatchItem): SinguCompany[] {
-  if (item?.success !== true) return [];
-  const registros = (item.data?.records ?? []) as SinguCompany[];
-  return registros.filter((c) => c.deleted_at === null);
-}
-
-/** Le fornecedores ativos do Singu V2 (empresa + extensao suppliers). */
-export async function fetchSuppliersFromSingu(limit = 200): Promise<SinguSuppliersLoad> {
-  const [empresas, extras] = await invokeCrmBatch([
-    {
-      table: 'companies',
-      select: COMPANY_SELECT,
-      filters: { is_supplier: true, deleted_at: null },
-      orderBy: { column: 'razao_social', ascending: true },
-      limit,
-    },
-    { table: 'suppliers', select: SUPPLIER_SELECT, limit: 5000 },
-  ]);
-
-  if (empresas?.success !== true) {
-    return { suppliers: [], ok: false, error: empresas?.error ?? 'Singu indisponivel' };
+  if (error) {
+    return { suppliers: [], ok: false, error: error.message };
   }
 
-  const porEmpresa = indexarExtras(registrosDoExtra(extras));
-  const validas = empresasDoResultado(empresas);
-
+  const linhas = data ?? [];
   return {
-    suppliers: validas.map((c) => supplierFromSingu(c, porEmpresa.get(c.id))),
+    suppliers: linhas.map(supplierFromEspelho),
     ok: true,
-    error: erroDoExtra(extras?.success),
+    nuncaSincronizado: linhas.length === 0,
   };
+}
+
+export interface TransportadoraEspelho {
+  source_id: string;
+  razao_social: string | null;
+  nome_fantasia: string | null;
+  cnpj: string | null;
+  status: string | null;
+  tipo_transporte: string | null;
+  estados_atendidos: string[] | null;
+  tipo_frete: string | null;
+  homologado: boolean | null;
+  score_geral: number | null;
+  ativo: boolean;
+}
+
+const COLUNAS_TRANSPORTADORA =
+  'source_id,razao_social,nome_fantasia,cnpj,status,tipo_transporte,estados_atendidos,tipo_frete,homologado,score_geral,ativo';
+
+/** Le transportadoras do espelho local (copia do Singu V2). */
+export async function fetchTransportadorasFromEspelho(limit = 500): Promise<{
+  transportadoras: TransportadoraEspelho[];
+  ok: boolean;
+  error?: string;
+}> {
+  const { data, error } = await untypedFrom<TransportadoraEspelho>('espelho_transportadoras')
+    .select(COLUNAS_TRANSPORTADORA)
+    .eq('ativo', true)
+    .order('razao_social', { ascending: true })
+    .limit(limit);
+
+  if (error) {
+    return { transportadoras: [], ok: false, error: error.message };
+  }
+  return { transportadoras: data ?? [], ok: true };
+}
+
+/** true quando a transportadora atende a UF informada (sem lista = atende todas). */
+export function atendeUf(transportadora: Pick<TransportadoraEspelho, 'estados_atendidos'>, uf: string): boolean {
+  const ufs = transportadora.estados_atendidos;
+  if (ufs === null || ufs.length === 0) return true;
+  const alvo = uf.trim().toUpperCase();
+  return ufs.some((u) => u.trim().toUpperCase() === alvo);
 }

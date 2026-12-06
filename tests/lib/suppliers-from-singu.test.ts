@@ -1,97 +1,153 @@
-import { describe, expect, it, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const invokeCrmBatch = vi.fn();
+const orderMock = vi.fn();
+const limitMock = vi.fn();
+const eqMock = vi.fn();
+const selectMock = vi.fn();
 
-vi.mock('@/lib/crm-db', () => ({ invokeCrmBatch: (...args: unknown[]) => invokeCrmBatch(...args) }));
+vi.mock('@/lib/supabase-untyped', () => ({
+  untypedFrom: () => ({
+    select: (...args: unknown[]) => {
+      selectMock(...args);
+      return {
+        order: (...o: unknown[]) => {
+          orderMock(...o);
+          return { limit: (...l: unknown[]) => limitMock(...l) };
+        },
+        eq: (...e: unknown[]) => {
+          eqMock(...e);
+          return { order: () => ({ limit: () => limitMock() }) };
+        },
+      };
+    },
+  }),
+}));
 
-const { fetchSuppliersFromSingu, supplierFromSingu } = await import(
-  '@/components/admin/suppliers-manager/suppliers-from-singu'
-);
+import {
+  supplierFromEspelho,
+  fetchSuppliersFromEspelho,
+  fetchTransportadorasFromEspelho,
+  atendeUf,
+} from '@/components/admin/suppliers-manager/suppliers-from-singu';
 
-const empresa = {
-  id: 'c1',
-  razao_social: 'Acme Brindes LTDA',
+const linhaBase = {
+  source_id: 'empresa-1',
+  razao_social: 'ACME BRINDES LTDA',
   nome_fantasia: 'Acme',
-  nome_crm: 'Acme CRM',
-  cnpj: '12.345.678/0001-90',
-  inscricao_estadual: '110',
-  website: 'https://acme.com',
-  ramo_atividade: 'Brindes',
+  nome_crm: null,
+  cnpj: '12345678000199',
+  inscricao_estadual: '110042490114',
+  website: 'https://acme.com.br',
   status: 'ativo',
   logo_url: null,
-  notes: null,
-  deleted_at: null,
-};
-
-const complemento = {
-  id: 's1',
-  company_id: 'c1',
-  produtos: ['caneca', 'camiseta'],
+  produtos: ['canecas'],
   servicos: [],
   prazo_entrega_medio: 12,
-  pedido_minimo: 50,
+  pedido_minimo: 500,
+  forma_pagamento: 'boleto',
   prazo_pagamento: '30 dias',
-  forma_pagamento: null,
   api_url: null,
-  categoria: null,
-  tipo_fornecedor: null,
-  perfil_preco: null,
-  tem_integracao: false,
-  homologado: true,
+  ativo: true,
 };
 
-function resposta(records: unknown[]) {
-  return { success: true, data: { records, count: records.length } };
-}
-
-beforeEach(() => invokeCrmBatch.mockReset());
-
-describe('supplierFromSingu', () => {
-  it('usa a razao social como nome e preserva o complemento do Singu', () => {
-    const s = supplierFromSingu(empresa as never, complemento as never);
-    expect(s.name).toBe('Acme Brindes LTDA');
-    expect(s.trading_name).toBe('Acme');
-    expect(s.cnpj).toBe('12.345.678/0001-90');
-    expect(s.delivery_time_days).toBe(12);
-    expect(s.min_order_value).toBe(50);
-    expect(s.payment_terms).toBe('30 dias');
-    expect(s.is_product_supplier).toBe(true);
-    expect(s.is_engraving_supplier).toBe(false);
+describe('supplierFromEspelho', () => {
+  beforeEach(() => {
+    orderMock.mockReset();
+    limitMock.mockReset();
   });
 
-  it('cai para o nome fantasia quando nao ha razao social', () => {
-    const s = supplierFromSingu({ ...empresa, razao_social: '  ' } as never, undefined);
-    expect(s.name).toBe('Acme');
-    expect(s.id).toBe('c1');
+  it('mapeia os campos do espelho para o fornecedor da tela', () => {
+    const fornecedor = supplierFromEspelho(linhaBase);
+    expect(fornecedor.id).toBe('empresa-1');
+    expect(fornecedor.name).toBe('ACME BRINDES LTDA');
+    expect(fornecedor.trading_name).toBe('Acme');
+    expect(fornecedor.cnpj).toBe('12345678000199');
+    expect(fornecedor.active).toBe(true);
+    expect(fornecedor.delivery_time_days).toBe(12);
+    expect(fornecedor.minimum_order_value).toBe(500);
+    expect(fornecedor.payment_terms).toBe('30 dias');
+    expect(fornecedor.is_product_supplier).toBe(true);
+    expect(fornecedor.is_engraving_supplier).toBe(false);
   });
 
-  it('marca inativo quando o status do Singu indica inatividade', () => {
-    const s = supplierFromSingu({ ...empresa, status: 'INATIVO' } as never, undefined);
-    expect(s.active).toBe(false);
+  it('cai no nome fantasia quando nao ha razao social', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, razao_social: '  ', nome_crm: 'Acme CRM' });
+    expect(fornecedor.name).toBe('Acme');
+  });
+
+  it('usa nome_crm quando razao social e fantasia estao vazios', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, razao_social: null, nome_fantasia: null, nome_crm: 'Acme CRM' });
+    expect(fornecedor.name).toBe('Acme CRM');
+  });
+
+  it('marca inativo pelo status da origem mesmo com ativo=true no espelho', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, status: 'INATIVO' });
+    expect(fornecedor.active).toBe(false);
+  });
+
+  it('marca inativo quando a linha foi desativada na sincronizacao', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, ativo: false });
+    expect(fornecedor.active).toBe(false);
+  });
+
+  it('considera fornecedor de produto quando a origem tem api_url', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, produtos: null, api_url: 'https://api.acme.com' });
+    expect(fornecedor.is_product_supplier).toBe(true);
+  });
+
+  it('fallback de pagamento usa forma_pagamento quando nao ha prazo', () => {
+    const fornecedor = supplierFromEspelho({ ...linhaBase, prazo_pagamento: null });
+    expect(fornecedor.payment_terms).toBe('boleto');
   });
 });
 
-describe('fetchSuppliersFromSingu', () => {
-  it('junta empresa e fornecedor pelo company_id', async () => {
-    invokeCrmBatch.mockResolvedValue([resposta([empresa]), resposta([complemento])]);
-    const r = await fetchSuppliersFromSingu();
-    expect(r.ok).toBe(true);
-    expect(r.suppliers).toHaveLength(1);
-    expect(r.suppliers[0].delivery_time_days).toBe(12);
+describe('fetchSuppliersFromEspelho', () => {
+  beforeEach(() => {
+    orderMock.mockReset();
+    limitMock.mockReset();
   });
 
-  it('sinaliza falha da ponte em vez de devolver lista vazia silenciosa', async () => {
-    invokeCrmBatch.mockResolvedValue([{ success: false, error: 'bridge off' }, resposta([])]);
-    const r = await fetchSuppliersFromSingu();
-    expect(r.ok).toBe(false);
-    expect(r.error).toBe('bridge off');
-    expect(r.suppliers).toEqual([]);
+  it('devolve ok=true e as linhas do espelho', async () => {
+    limitMock.mockResolvedValue({ data: [linhaBase], error: null });
+    const resultado = await fetchSuppliersFromEspelho();
+    expect(resultado.ok).toBe(true);
+    expect(resultado.suppliers).toHaveLength(1);
+    expect(resultado.suppliers[0].name).toBe('ACME BRINDES LTDA');
+    expect(resultado.nuncaSincronizado).toBe(false);
   });
 
-  it('descarta empresa excluida no Singu', async () => {
-    const excluida = { ...empresa, id: 'c2', deleted_at: '2026-01-01' };
-    invokeCrmBatch.mockResolvedValue([resposta([empresa, excluida]), resposta([])]);
-    const r = await fetchSuppliersFromSingu();
-    expect(r.suppliers.map((s) => s.id)).toEqual(['c1']);
+  it('sinaliza espelho nunca sincronizado quando volta vazio', async () => {
+    limitMock.mockResolvedValue({ data: [], error: null });
+    const resultado = await fetchSuppliersFromEspelho();
+    expect(resultado.ok).toBe(true);
+    expect(resultado.nuncaSincronizado).toBe(true);
+  });
+
+  it('devolve ok=false com a mensagem quando a leitura falha', async () => {
+    limitMock.mockResolvedValue({ data: null, error: { message: 'relation does not exist' } });
+    const resultado = await fetchSuppliersFromEspelho();
+    expect(resultado.ok).toBe(false);
+    expect(resultado.error).toContain('does not exist');
+  });
+});
+
+describe('fetchTransportadorasFromEspelho', () => {
+  it('devolve erro explicito quando o espelho de transportadoras falha', async () => {
+    eqMock.mockImplementation(() => ({ order: () => ({ limit: () => Promise.resolve({ data: null, error: { message: 'sem permissao' } }) }) }));
+    const resultado = await fetchTransportadorasFromEspelho();
+    expect(resultado.ok).toBe(false);
+    expect(resultado.transportadoras).toEqual([]);
+  });
+});
+
+describe('atendeUf', () => {
+  it('aceita qualquer UF quando a origem nao informa lista', () => {
+    expect(atendeUf({ estados_atendidos: null }, 'SP')).toBe(true);
+    expect(atendeUf({ estados_atendidos: [] }, 'RJ')).toBe(true);
+  });
+
+  it('compara UF sem diferenciar maiuscula', () => {
+    expect(atendeUf({ estados_atendidos: ['sp', 'MG'] }, 'sp')).toBe(true);
+    expect(atendeUf({ estados_atendidos: ['BA'] }, 'SP')).toBe(false);
   });
 });

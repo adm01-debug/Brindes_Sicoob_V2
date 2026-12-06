@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef, type ChangeEvent } f
 import { applyPixMask, validatePixKey } from '@/utils/pixMask';
 import { invokeExternalDb, invokeExternalDbSingle, invokeExternalDbDelete } from '@/lib/external-db';
 import { searchCrm } from '@/lib/crm-db';
-import { fetchSuppliersFromSingu } from './suppliers-from-singu';
+import { fetchSuppliersFromEspelho } from './suppliers-from-singu';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { validateCnpj, maskCep } from '@/utils/masks';
@@ -426,15 +426,18 @@ export function useSuppliersManager() {
   const fetchSuppliers = useCallback(async () => {
     setLoading(true);
     try {
-      // O Singu V2 e o dono do cadastro de fornecedor; o catalogo (Promo Gifts V4)
-      // so responde como referencia de preco de produto.
-      const singu = await fetchSuppliersFromSingu();
-      if (singu.ok) {
-        setSuppliers(singu.suppliers);
-        if (singu.error) logger.warn(`[SuppliersManager] ${singu.error}`);
+      // O Singu V2 e o dono do cadastro de fornecedor. A tela le a copia local
+      // (`espelho_fornecedores`), alimentada por sincronizar-cadastros-externos.
+      // Ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md.
+      const espelho = await fetchSuppliersFromEspelho();
+      if (espelho.ok) {
+        if (espelho.nuncaSincronizado) {
+          logger.warn('[SuppliersManager] Espelho de fornecedores vazio: sincronizacao ainda nao rodou');
+        }
+        setSuppliers(espelho.suppliers);
         return;
       }
-      logger.warn('[SuppliersManager] Singu indisponivel, usando catalogo como referencia:', singu.error);
+      logger.warn('[SuppliersManager] Espelho de fornecedores indisponivel, usando catalogo como referencia:', espelho.error);
       const result = await invokeExternalDb<Supplier>({
         table: 'suppliers', operation: 'select', select: '*',
         orderBy: { column: 'name', ascending: true }, limit: 200,
