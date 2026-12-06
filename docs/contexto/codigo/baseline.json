@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bdaa42624162329bc29e4832ba8777f1cb14ac64",
+  "commit": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
   "branch": "main",
-  "data_commit": "2026-12-06T13:53:05Z",
+  "data_commit": "2026-12-06T14:10:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "84c2dcd",
+    "data": "2026-12-06",
+    "assunto": "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)"
+   },
    {
     "sha": "bdaa426",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "3eb08ab",
     "data": "2026-12-05",
     "assunto": "fix(indice): marca como resolvidas 10 lacunas ja medidas (#698)"
-   },
-   {
-    "sha": "233f02b",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): EDG-15 resolvido em producao e provado ponta a ponta (#693)"
    }
   ],
-  "arquivos_mudados_7d": 580,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 327
+    "mudancas": 329
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 112
+    "mudancas": 113
    },
    {
     "pasta": "src/components/quotes",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5501,
-  "arquivos_codigo": 3349,
-  "linhas_codigo": 529250,
+  "arquivos_total": 5505,
+  "arquivos_codigo": 3353,
+  "linhas_codigo": 530026,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1175,
-  "hooks": 403,
+  "componentes": 1177,
+  "hooks": 404,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1049,
+  "testes": 1050,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1130,
-   "linhas": 169081
+   "arquivos": 1132,
+   "linhas": 169572
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 324,
-   "linhas": 50121
+   "arquivos": 325,
+   "linhas": 50239
   },
   "src/integrations": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52924
+   "linhas": 52930
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 197,
-   "linhas": 33109
+   "arquivos": 198,
+   "linhas": 33270
   },
   "tests/contexts": {
    "arquivos": 3,

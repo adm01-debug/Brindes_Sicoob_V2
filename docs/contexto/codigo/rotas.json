@@ -979,12 +979,21 @@
    "arquivo": "src/pages/admin/AdminCMSPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useBlogPosts",
     "useEffect",
+    "useFormularioDePost",
+    "useGestaoDePosts",
     "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
     "useState"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useBlogPosts"
+   ],
    "tabelas": [
+    "blog_posts",
     "cms_banners",
     "cms_config",
     "cms_sections"
@@ -995,8 +1004,11 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 17
+   "papeis": [
+    "alert",
+    "dialog"
+   ],
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,

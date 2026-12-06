@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bdaa42624162329bc29e4832ba8777f1cb14ac64",
+  "sha": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 13:53 UTC",
-  "files_total": 5505,
-  "code_files": 4059,
-  "code_lines": 598606
+  "generated_at": "2026-12-06 14:11 UTC",
+  "files_total": 5509,
+  "code_files": 4063,
+  "code_lines": 599382
  },
  "version": "1.3.2",
- "facts_hash": "93d4fef9008d5c6f",
+ "facts_hash": "8c4a1c55a8a70f98",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1572,
-   ".tsx": 1526,
+   ".ts": 1573,
+   ".tsx": 1529,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64954,7 +64954,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1328,
+  "components_count": 1331,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65703,6 +65703,10 @@
    {
     "name": "useAutoSave",
     "file": "src/hooks/useAutoSave.ts"
+   },
+   {
+    "name": "useBlogPosts",
+    "file": "src/hooks/useBlogPosts.ts"
    },
    {
     "name": "useBridgeStatusBanner",
@@ -67835,8 +67839,8 @@
   },
   {
    "module": "src/components",
-   "files": 1130,
-   "lines": 169081,
+   "files": 1132,
+   "lines": 169572,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67934,14 +67938,14 @@
     "SecuritySettingsCard.tsx: SecuritySettingsCard",
     "CategoriesManager.tsx: CategoriesManager",
     "CategoryTreeDiagram.tsx: CategoryTreeDiagram",
+    "BlogPostFormDialog.tsx: CATEGORIAS_DO_BLOG, BlogPostFormDialog",
+    "BlogPostsTab.tsx: BlogPostsTab",
     "AdminDataTable.tsx: Column, AdminDataTable",
     "ImportExportManager.tsx: ImportExportManager",
     "AutoTestIntervalCard.tsx: AutoTestIntervalCard",
     "AutoTestJobStatusCard.tsx: AutoTestJobStatusCard",
     "Bitrix24Tab.tsx: Bitrix24Tab",
-    "BridgeProductsPreviewPanel.tsx: BridgeProductsPreviewPanel",
-    "CardSourceDiagnostic.tsx: CardSourceDiagnostic",
-    "ConnectionDetailsDialog.tsx: ConnectionDetailsDialog"
+    "BridgeProductsPreviewPanel.tsx: BridgeProductsPreviewPanel"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
@@ -68028,6 +68032,8 @@
     "src/components/admin/access-security/SecuritySettingsCard.tsx",
     "src/components/admin/categories/CategoriesManager.tsx",
     "src/components/admin/categories/CategoryTreeDiagram.tsx",
+    "src/components/admin/cms/BlogPostFormDialog.tsx",
+    "src/components/admin/cms/BlogPostsTab.tsx",
     "src/components/admin/common/AdminDataTable.tsx",
     "src/components/admin/common/ImportExportManager.tsx",
     "src/components/admin/connections/AutoTestIntervalCard.tsx",
@@ -68070,9 +68076,7 @@
     "src/components/admin/connections/IncidentDetailsDrawer.tsx",
     "src/components/admin/connections/IncidentTimeline72h.tsx",
     "src/components/admin/connections/IntegrationsHealthCard.tsx",
-    "src/components/admin/connections/IssueMcpKeyForm.tsx",
-    "src/components/admin/connections/JustSavedFlash.tsx",
-    "src/components/admin/connections/KeysValidationTab.tsx"
+    "src/components/admin/connections/IssueMcpKeyForm.tsx"
    ]
   },
   {
@@ -68177,8 +68181,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 324,
-   "lines": 50121,
+   "files": 325,
+   "lines": 50239,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -68187,6 +68191,7 @@
     "ai_usage_logs",
     "ai_usage_quotas",
     "audit_log",
+    "blog_posts",
     "cart_items",
     "cart_templates",
     "catalog_marketing_term_usage",
@@ -68286,6 +68291,7 @@
     "useAiUsage.ts: AiUsageLog, AiUsageQuota, QuotaStatus, useAiQuotaStatus, useAiUsageLogs, useAiQuotas",
     "useAllowedIPs.ts: useAllowedIPs",
     "useAutoSave.ts: descartarRascunho, useAutoSave",
+    "useBlogPosts.ts: BlogPost, BLOG_POSTS_KEY, SaveBlogPostInput, gerarSlug, mensagemDeFalhaNoPost, useBlogPosts",
     "useBridgeStatusBanner.ts: useBridgeStatusBanner",
     "useBulkSelection.ts: useBulkSelection",
     "useCMS.ts: CMSBanner, CMSSection, useCMS",
@@ -68316,8 +68322,7 @@
     "useConnectionTestDetails.ts: TestDetails, useConnectionTestDetails",
     "useConnectionTestHistory.ts: TestHistoryItem, useConnectionTestHistory",
     "useConnectionTester.ts: ConnectionType, ErrorKind, TestResult, useConnectionTester",
-    "useConnectionsOverview.ts: OverviewRow, useConnectionsOverview",
-    "useConnectionsOverviewFilters.ts: OverviewStatusFilter, OverviewWindowFilter, OverviewFilters, applyFilters, useConnectionsOverviewFilters"
+    "useConnectionsOverview.ts: OverviewRow, useConnectionsOverview"
    ],
    "docs": [
     "useAIRecommendations.ts: useAIRecommendations — Hook para consumir a edge function ai-recommendations. Recebe perfil de cliente + lista de produtos e retorna recomendações rankeadas por IA. Features: - AbortController para cancelamento de requisições em andamento - Retry com backoff exponencial (até 2 tentativas em erros 5x …",
@@ -68363,6 +68368,7 @@
     "src/hooks/useAiUsage.ts",
     "src/hooks/useAllowedIPs.ts",
     "src/hooks/useAutoSave.ts",
+    "src/hooks/useBlogPosts.ts",
     "src/hooks/useBridgeStatusBanner.ts",
     "src/hooks/useBulkSelection.ts",
     "src/hooks/useCMS.ts",
@@ -68431,8 +68437,7 @@
     "src/hooks/useGenericFuzzySearch.ts",
     "src/hooks/useGeoBlocking.ts",
     "src/hooks/useGlobalShortcuts.ts",
-    "src/hooks/useGravacaoPriceV2.ts",
-    "src/hooks/useGravacaoV2.ts"
+    "src/hooks/useGravacaoPriceV2.ts"
    ]
   },
   {
@@ -68630,7 +68635,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52924,
+   "lines": 52930,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69625,8 +69630,8 @@
   },
   {
    "module": "tests",
-   "files": 803,
-   "lines": 103281,
+   "files": 804,
+   "lines": 103442,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -69946,6 +69951,20 @@
     ],
     "update": [
      "supabase/functions/bitrix-sync/index.ts"
+    ]
+   },
+   "blog_posts": {
+    "select": [
+     "src/hooks/useBlogPosts.ts"
+    ],
+    "update": [
+     "src/hooks/useBlogPosts.ts"
+    ],
+    "insert": [
+     "src/hooks/useBlogPosts.ts"
+    ],
+    "delete": [
+     "src/hooks/useBlogPosts.ts"
     ]
    },
    "bot_detection_log": {
@@ -72374,6 +72393,9 @@
     "entity_type"
    ],
    "bitrix_sync_logs": [
+    "id"
+   ],
+   "blog_posts": [
     "id"
    ],
    "bot_detection_log": [
@@ -75955,7 +75977,6 @@
    "admin_audit_log_y2027_m03",
    "analytics_events",
    "audit_trail",
-   "blog_posts",
    "cache_entries",
    "clients",
    "collection_items_trash",
@@ -77318,6 +77339,11 @@
     "file": "src/components/access/DevAccessDeniedPage.tsx",
     "name": "DevAccessUserRole",
     "values": "supervisor | agente | agent | vendedor"
+   },
+   {
+    "file": "src/components/admin/cms/BlogPostFormDialog.tsx",
+    "name": "CATEGORIAS_DO_BLOG",
+    "values": "'Notícias', 'Cooperativismo', 'Brindes', 'Campanhas', 'Institucional',"
    },
    {
     "file": "src/components/admin/connections/CredentialsSourceFilterContext.tsx",
@@ -79171,6 +79197,10 @@
    {
     "file": "src/components/admin/categories/CategoriesManager.tsx",
     "msg": "O slug deve conter apenas letras minúsculas, números e hifens (ex: categoria-exemplo)"
+   },
+   {
+    "file": "src/components/admin/cms/BlogPostsTab.tsx",
+    "msg": "\n      className="
    },
    {
     "file": "src/components/admin/common/ImportExportManager.tsx",
@@ -98284,6 +98314,16 @@
     "value": "\"border-border/50\""
    },
    {
+    "file": "src/components/admin/cms/BlogPostsTab.tsx",
+    "name": "SEM_CATEGORIA",
+    "value": "'—'"
+   },
+   {
+    "file": "src/components/admin/cms/BlogPostsTab.tsx",
+    "name": "ENTIDADE",
+    "value": "'blog_posts'"
+   },
+   {
     "file": "src/components/admin/connections/ConnectionTestDetailsDialog.tsx",
     "name": "PREVIEW_LIMIT",
     "value": "8"
@@ -112607,6 +112647,12 @@
     "body": "return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);"
    },
    {
+    "file": "src/components/admin/cms/BlogPostFormDialog.tsx",
+    "name": "valoresDoPost",
+    "params": "post: BlogPost | null",
+    "body": "if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };"
+   },
+   {
     "file": "src/components/admin/common/ImportExportManager.tsx",
     "name": "validateCell",
     "params": "rowNumber: number, column: ColumnDefinition, value: unknown, errors: ImportError[]",
@@ -114015,6 +114061,18 @@
     "name": "validateRecommendationInput",
     "params": "client: ClientProfile, products: ProductForRecommendation[],",
     "body": "if (!client.name) throw new Error(\"Nome do cliente é obrigatório\"); if (!products.length) throw new Error(\"É necessário fornecer pelo menos um produto\");"
+   },
+   {
+    "file": "src/hooks/useBlogPosts.ts",
+    "name": "gerarSlug",
+    "params": "titulo: string",
+    "body": "return titulo .normalize('NFD') .replace(/[̀-ͯ]/g, '') .toLowerCase() .replace(/[^a-z0-9]+/g, '-') .replace(/^-+|-+$/g, '');"
+   },
+   {
+    "file": "src/hooks/useBlogPosts.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: [BLOG_POSTS_KEY] });"
    },
    {
     "file": "src/hooks/useCatalogFiltering.ts",
@@ -126075,6 +126133,42 @@
    {
     "file": "tests/components/admin/AiQuotaManager.test.tsx",
     "name": "associa um nome acessível ao campo de limite de cada papel"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "BlogPostsTab"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "mostra a falha de leitura como alerta, não como lista vazia"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "diz que nada foi cadastrado quando a consulta volta vazia"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "lista título, categoria e situação do post"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "salva um post novo com slug derivado do título e campos vazios como null"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "abre o formulário já preenchido ao editar"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "não exclui nada quando a confirmação é recusada"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "mensagemDeFalhaNoPost"
+   },
+   {
+    "file": "tests/components/admin/BlogPostsTab.test.tsx",
+    "name": "traduz 42501 e 23505 em frases, sem vazar SQL"
    },
    {
     "file": "tests/components/admin/MaskedSuffixBadge.test.tsx",
@@ -194939,6 +195033,47 @@
     "function CategoryTreeDiagram"
    ]
   },
+  "src/components/admin/cms/BlogPostFormDialog.tsx": {
+   "path": "src/components/admin/cms/BlogPostFormDialog.tsx",
+   "lines": 282,
+   "exports": [
+    "const CATEGORIAS_DO_BLOG",
+    "function BlogPostFormDialog"
+   ],
+   "enums": [
+    {
+     "name": "CATEGORIAS_DO_BLOG",
+     "values": "'Notícias', 'Cooperativismo', 'Brindes', 'Campanhas', 'Institucional',"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valoresDoPost",
+     "params": "post: BlogPost | null",
+     "body": "if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };"
+    }
+   ]
+  },
+  "src/components/admin/cms/BlogPostsTab.tsx": {
+   "path": "src/components/admin/cms/BlogPostsTab.tsx",
+   "lines": 209,
+   "exports": [
+    "function BlogPostsTab"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "params": [
+    {
+     "name": "SEM_CATEGORIA",
+     "value": "'—'"
+    },
+    {
+     "name": "ENTIDADE",
+     "value": "'blog_posts'"
+    }
+   ]
+  },
   "src/components/admin/common/AdminDataTable.tsx": {
    "path": "src/components/admin/common/AdminDataTable.tsx",
    "lines": 359,
@@ -214910,6 +215045,56 @@
     "const AUTO_SAVE_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;"
    ]
   },
+  "src/hooks/useBlogPosts.ts": {
+   "path": "src/hooks/useBlogPosts.ts",
+   "lines": 118,
+   "exports": [
+    "type BlogPost",
+    "const BLOG_POSTS_KEY",
+    "interface SaveBlogPostInput",
+    "function gerarSlug",
+    "function mensagemDeFalhaNoPost",
+    "function useBlogPosts"
+   ],
+   "tables": [
+    {
+     "table": "blog_posts",
+     "op": "select"
+    },
+    {
+     "table": "blog_posts",
+     "op": "update"
+    },
+    {
+     "table": "blog_posts",
+     "op": "insert"
+    },
+    {
+     "table": "blog_posts",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "blog_posts": [
+     "id"
+    ]
+   },
+   "hooks": [
+    "useBlogPosts"
+   ],
+   "calc_fns": [
+    {
+     "name": "gerarSlug",
+     "params": "titulo: string",
+     "body": "return titulo .normalize('NFD') .replace(/[̀-ͯ]/g, '') .toLowerCase() .replace(/[^a-z0-9]+/g, '-') .replace(/^-+|-+$/g, '');"
+    },
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: [BLOG_POSTS_KEY] });"
+    }
+   ]
+  },
   "src/hooks/useBridgeStatusBanner.ts": {
    "path": "src/hooks/useBridgeStatusBanner.ts",
    "lines": 89,
@@ -232529,7 +232714,7 @@
   },
   "src/pages/admin/AdminCMSPage.tsx": {
    "path": "src/pages/admin/AdminCMSPage.tsx",
-   "lines": 475,
+   "lines": 481,
    "exports": [
     "function AdminCMSPage"
    ],
@@ -257192,6 +257377,26 @@
     "associa um nome acessível ao campo de limite de cada papel"
    ]
   },
+  "tests/components/admin/BlogPostsTab.test.tsx": {
+   "path": "tests/components/admin/BlogPostsTab.test.tsx",
+   "lines": 161,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "A aba Blog do CMS precisa distinguir \"nenhum post cadastrado\" de \"a leitura falhou\", e o formulário precisa montar o payload exato que o banco espera (slug derivado do título, campos vazios como null).",
+   "tests": [
+    "BlogPostsTab",
+    "mostra a falha de leitura como alerta, não como lista vazia",
+    "diz que nada foi cadastrado quando a consulta volta vazia",
+    "lista título, categoria e situação do post",
+    "salva um post novo com slug derivado do título e campos vazios como null",
+    "abre o formulário já preenchido ao editar",
+    "não exclui nada quando a confirmação é recusada",
+    "mensagemDeFalhaNoPost",
+    "traduz 42501 e 23505 em frases, sem vazar SQL"
+   ]
+  },
   "tests/components/admin/MaskedSuffixBadge.test.tsx": {
    "path": "tests/components/admin/MaskedSuffixBadge.test.tsx",
    "lines": 91,
@@ -269953,10 +270158,23 @@
   }
  },
  "git": {
-  "sha": "bdaa42624162329bc29e4832ba8777f1cb14ac64",
+  "sha": "84c2dcdf212c96c35e38dd2bd14e37ea67e86c37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "84c2dcd",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)",
+    "files": [
+     "src/components/admin/cms/BlogPostFormDialog.tsx",
+     "src/components/admin/cms/BlogPostsTab.tsx",
+     "src/hooks/useBlogPosts.ts",
+     "src/pages/admin/AdminCMSPage.tsx",
+     "tests/components/admin/BlogPostsTab.test.tsx"
+    ]
+   },
    {
     "sha": "bdaa426",
     "date": "2026-12-06",
@@ -270270,15 +270488,6 @@
      "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
      "tests/hooks/useIPValidation.test.ts"
     ]
-   },
-   {
-    "sha": "d0be260",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)",
-    "files": [
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
@@ -270291,16 +270500,32 @@
     2
    ],
    [
-    "vercel.json",
-    2
-   ],
-   [
     "package.json",
     2
    ],
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "src/components/admin/cms/BlogPostFormDialog.tsx",
+    1
+   ],
+   [
+    "src/components/admin/cms/BlogPostsTab.tsx",
+    1
+   ],
+   [
+    "src/hooks/useBlogPosts.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminCMSPage.tsx",
+    1
+   ],
+   [
+    "tests/components/admin/BlogPostsTab.test.tsx",
+    1
    ],
    [
     "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
@@ -270344,22 +270569,6 @@
    ],
    [
     "src/components/orders/ConsolidationHistoryColumn.tsx",
-    1
-   ],
-   [
-    "src/components/orders/OrderConsolidationPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/quotes/useQuoteConsolidations.ts",
-    1
-   ],
-   [
-    "tests/components/orders/ConsolidationHistoryColumn.test.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
     1
    ]
   ]

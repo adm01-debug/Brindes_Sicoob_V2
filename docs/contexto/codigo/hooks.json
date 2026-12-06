@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 403,
+ "total": 404,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -4312,6 +4312,31 @@
    "usado_por_arquivos": [
     "scripts/revisao/rascunhos-20260924.cenarios.tsx",
     "src/components/quotes/QuoteAutoSave.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useBlogPosts.ts",
+   "hooks_exportados": [
+    "useBlogPosts"
+   ],
+   "linhas": 118,
+   "dominio": "hooks",
+   "tabelas": [
+    "blog_posts"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/cms/BlogPostFormDialog.tsx",
+    "src/components/admin/cms/BlogPostsTab.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -10179,11 +10204,12 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/admin/CouponManager.tsx",
     "src/components/admin/OwnershipRepairDialog.tsx",
     "src/components/admin/categories/CategoriesManager.tsx",
+    "src/components/admin/cms/BlogPostsTab.tsx",
     "src/components/admin/products/sections/engraving/useEngravingWizard.ts",
     "src/components/admin/suppliers-manager/useSuppliersManager.ts",
     "src/components/cart/MiniCart.tsx",

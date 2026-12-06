@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1175,
+ "total": 1177,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -387,6 +387,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/cms/BlogPostFormDialog.tsx",
+   "exports": [
+    "BlogPostFormDialog",
+    "CATEGORIAS_DO_BLOG"
+   ],
+   "export_default": null,
+   "linhas": 282,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/cms/BlogPostsTab.tsx",
+   "exports": [
+    "BlogPostsTab"
+   ],
+   "export_default": null,
+   "linhas": 209,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useBlogPosts"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/common/AdminDataTable.tsx",
    "exports": [
     "AdminDataTable",
@@ -398,7 +429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -14884,7 +14915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 515,
+   "usado_por": 516,
    "orfao": false
   },
   {
@@ -14919,7 +14950,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 635,
+   "usado_por": 637,
    "orfao": false
   },
   {
@@ -14953,7 +14984,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 400,
+   "usado_por": 401,
    "orfao": false
   },
   {
@@ -15066,7 +15097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 140,
+   "usado_por": 141,
    "orfao": false
   },
   {
@@ -15234,7 +15265,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 271,
+   "usado_por": 272,
    "orfao": false
   },
   {
@@ -15262,7 +15293,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -15443,7 +15474,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "orfao": false
   },
   {
@@ -15621,7 +15652,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -15674,7 +15705,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 62,
    "orfao": false
   },
   {
@@ -16133,7 +16164,7 @@
     "AdminCMSPage"
    ],
    "export_default": "AdminCMSPage",
-   "linhas": 475,
+   "linhas": 481,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bdaa426241` · branch `main` · 2026-12-06 13:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `84c2dcdf21` · branch `main` · 2026-12-06 14:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1431,6 +1431,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | role_migration_item_status | `pending`, `success`, `failed`, `skipped`, `dry_run` | banco |
 | role_migration_status | `pending`, `running`, `completed`, `failed`, `partial`, `dry_run` | banco |
 | DevAccessUserRole | supervisor \| agente \| agent \| vendedor | `src/components/access/DevAccessDeniedPage.tsx` |
+| CATEGORIAS_DO_BLOG | 'Notícias', 'Cooperativismo', 'Brindes', 'Campanhas', 'Institucional', | `src/components/admin/cms/BlogPostFormDialog.tsx` |
 | CredentialSource | all \| db \| env \| none | `src/components/admin/connections/CredentialsSourceFilterContext.tsx` |
 | FieldSourceKind | integration_credentials \| external_connections \| ambos (sync trigger) | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
 | SeverityFilter | all \| P0 \| P1 \| P2 | `src/components/admin/connections/SeverityFilterContext.tsx` |
@@ -2111,6 +2112,10 @@ _nenhum item encontrado_
 - **validateSlug(slug: string)** — `src/components/admin/categories/CategoriesManager.tsx`
   ```
   return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
+  ```
+- **valoresDoPost(post: BlogPost | null)** — `src/components/admin/cms/BlogPostFormDialog.tsx`
+  ```
+  if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };
   ```
 - **validateCell(rowNumber: number, column: ColumnDefinition, value: unknown, errors: ImportError[])** — `src/components/admin/common/ImportExportManager.tsx`
   ```
@@ -3051,6 +3056,14 @@ _nenhum item encontrado_
 - **validateRecommendationInput(client: ClientProfile, products: ProductForRecommendation[],)** — `src/hooks/useAIRecommendations.ts`
   ```
   if (!client.name) throw new Error("Nome do cliente é obrigatório"); if (!products.length) throw new Error("É necessário fornecer pelo menos um produto");
+  ```
+- **gerarSlug(titulo: string)** — `src/hooks/useBlogPosts.ts`
+  ```
+  return titulo .normalize('NFD') .replace(/[̀-ͯ]/g, '') .toLowerCase() .replace(/[^a-z0-9]+/g, '-') .replace(/^-+|-+$/g, '');
+  ```
+- **invalidar()** — `src/hooks/useBlogPosts.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: [BLOG_POSTS_KEY] });
   ```
 - **priceFilter(products: Product[], range: FilterState['priceRange'])** — `src/hooks/useCatalogFiltering.ts`
   ```
@@ -4668,6 +4681,8 @@ _nenhum item encontrado_
 | `RUNTIME_CACHE` | `'portal-sicoob-runtime-v3'` | `public/sw.js` |
 | `IMAGE_CACHE` | `'portal-sicoob-images-v3'` | `public/sw.js` |
 | `MUTED_CARD_BORDER` | `"border-border/50"` | `src/components/admin/DiscountManagementPanel.tsx` |
+| `SEM_CATEGORIA` | `'—'` | `src/components/admin/cms/BlogPostsTab.tsx` |
+| `ENTIDADE` | `'blog_posts'` | `src/components/admin/cms/BlogPostsTab.tsx` |
 | `PREVIEW_LIMIT` | `8` | `src/components/admin/connections/ConnectionTestDetailsDialog.tsx` |
 | `DEFAULT_PREVIEW_SIZE` | `5` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
@@ -4963,9 +4978,7 @@ _nenhum item encontrado_
 | `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
 | `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
 | `VOLUME_WINDOW_DAYS` | `7` | `src/hooks/bi/useSmartAlerts.ts` |
-| `MS_PER_DAY` | `86` | `src/hooks/bi/useSmartAlerts.ts` |
-| `ITEMS_PER_PAGE` | `24` | `src/hooks/catalog/useCatalogPagination.ts` |
-| … +246 linhas — lista completa em `context.json` | | |
+| … +248 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5648,6 +5661,7 @@ _nenhum item encontrado_
 | Este slug já está sendo usado por outra categoria | `src/components/admin/categories/CategoriesManager.tsx` |
 | O nome da categoria é obrigatório | `src/components/admin/categories/CategoriesManager.tsx` |
 | O slug deve conter apenas letras minúsculas, números e hifens (ex: categoria-exemplo) | `src/components/admin/categories/CategoriesManager.tsx` |
+|        className= | `src/components/admin/cms/BlogPostsTab.tsx` |
 | Corrija os erros antes de importar. | `src/components/admin/common/ImportExportManager.tsx` |
 | Erro ao processar CSV: ${error.message} | `src/components/admin/common/ImportExportManager.tsx` |
 | Erro ao processar arquivo Excel | `src/components/admin/common/ImportExportManager.tsx` |
@@ -5713,8 +5727,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1056 linhas — lista completa em `context.json` | |
+| … +1057 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5824,7 +5837,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7487 testes em 846 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7496 testes em 847 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6056,6 +6069,7 @@ _nenhum item encontrado_
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
+| `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
@@ -6127,8 +6141,7 @@ _nenhum item encontrado_
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
-| `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +546 linhas — lista completa em `context.json` | | |
+| … +547 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

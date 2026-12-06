@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1049,
+ "total": 1050,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 819
+  "unit": 820
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 779
+   "arquivos": 780
   },
   {
    "padrao": "e2e/",
@@ -2280,6 +2280,16 @@
     "src/pages/admin/ai-usage/AiQuotaManager.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/components/admin/BlogPostsTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 161,
+   "testa": [
+    "src/components/admin/cms/BlogPostsTab.tsx",
+    "src/hooks/useBlogPosts.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "tests/components/admin/connections/connectionStatus.test.ts",
@@ -9270,6 +9280,7 @@
   "src/components/admin/ProductsManager.tsx": 1,
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,
   "src/components/admin/SystemFeatureToggles.tsx": 1,
+  "src/components/admin/cms/BlogPostsTab.tsx": 1,
   "src/components/admin/connections/CardSourceDiagnostic.tsx": 1,
   "src/components/admin/connections/CredentialsChangedBanner.tsx": 1,
   "src/components/admin/connections/CredentialsSourceFilterContext.tsx": 3,
@@ -9514,6 +9525,7 @@
   "src/hooks/useAccessSecurity.ts": 1,
   "src/hooks/useAllowedIPs.ts": 2,
   "src/hooks/useAutoSave.ts": 1,
+  "src/hooks/useBlogPosts.ts": 1,
   "src/hooks/useBridgeStatusBanner.ts": 2,
   "src/hooks/useBulkSelection.ts": 2,
   "src/hooks/useCatalogFiltering.ts": 2,
