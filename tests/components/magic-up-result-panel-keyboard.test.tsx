@@ -23,6 +23,10 @@ vi.mock("@/components/magic-up/MagicUpVariationComparator", () => ({
   MagicUpVariationComparator: () => <div data-testid="comparator-stub" />,
 }));
 
+vi.mock("@/components/magic-up/MagicUpFeedbackPanel", () => ({
+  MagicUpFeedbackPanel: () => <div data-testid="feedback-panel-stub" />,
+}));
+
 type StubState = Parameters<typeof MagicUpResultPanel>[0]["m"];
 
 function buildStubState({
