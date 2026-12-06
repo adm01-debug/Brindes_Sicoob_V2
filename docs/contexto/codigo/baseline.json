@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "15ff9a43abd38d3585708b889c61532dbfea3803",
+  "commit": "b9068cff1251b16ba4ebf77ea59296dab359712a",
   "branch": "main",
-  "data_commit": "2026-12-06T13:13:35Z",
+  "data_commit": "2026-12-06T13:37:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "b9068cf",
+    "data": "2026-12-06",
+    "assunto": "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)"
+   },
    {
     "sha": "15ff9a4",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ecda9d0",
     "data": "2026-12-05",
     "assunto": "docs(indice): PLA-T005, PLA-T012 e QA-44 resolvidos (#661)"
-   },
-   {
-    "sha": "e24bb2e",
-    "data": "2026-12-05",
-    "assunto": "feat: recupera 9 branches de trabalho nunca incorporadas (ADM-19/27/39, SIC-021, ACL, comparador de edges) (#655)"
    }
   ],
-  "arquivos_mudados_7d": 570,
+  "arquivos_mudados_7d": 575,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "pasta": "src/components/bi",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5495,
-  "arquivos_codigo": 3343,
-  "linhas_codigo": 528138,
+  "arquivos_total": 5498,
+  "arquivos_codigo": 3346,
+  "linhas_codigo": 528689,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1173,
-  "hooks": 401,
+  "componentes": 1174,
+  "hooks": 402,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1047,
+  "testes": 1048,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1128,
-   "linhas": 168477
+   "arquivos": 1129,
+   "linhas": 168783
   },
   "src/constants": {
    "arquivos": 3,
@@ -823,8 +823,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 322,
-   "linhas": 49891
+   "arquivos": 323,
+   "linhas": 49998
   },
   "src/integrations": {
    "arquivos": 3,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 195,
-   "linhas": 32831
+   "arquivos": 196,
+   "linhas": 32969
   },
   "tests/contexts": {
    "arquivos": 3,

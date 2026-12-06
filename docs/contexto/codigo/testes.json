@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1047,
+ "total": 1048,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 817
+  "unit": 818
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 777
+   "arquivos": 778
   },
   {
    "padrao": "e2e/",
@@ -3961,6 +3961,16 @@
     "src/components/sicoob/orders/OrderLogisticsTab.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 138,
+   "testa": [
+    "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
+    "src/hooks/orders/extensions/useOrderPaymentReceipts.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/components/sicoob/OrderPilotApprovalsTab.test.tsx",
@@ -9413,6 +9423,7 @@
   "src/components/sicoob/orders/OrderCommentsTab.tsx": 1,
   "src/components/sicoob/orders/OrderInvoicesTab.tsx": 1,
   "src/components/sicoob/orders/OrderLogisticsTab.tsx": 1,
+  "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx": 1,
   "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx": 1,
   "src/components/sicoob/orders/OrderProductionReadiness.tsx": 1,
   "src/components/sicoob/orders/utils/amount.ts": 1,
@@ -9463,6 +9474,7 @@
   "src/hooks/index.ts": 2,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
+  "src/hooks/orders/extensions/useOrderPaymentReceipts.ts": 1,
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
   "src/hooks/quote/quote-url-prefill.ts": 2,

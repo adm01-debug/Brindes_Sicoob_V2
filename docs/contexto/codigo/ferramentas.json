@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3097)",
+   "TypeScript (3100)",
    "Markdown (967)",
    "SQL (731)",
    "JSON (299)",
@@ -1758,6 +1758,10 @@
     "arquivos": 1
    },
    {
+    "host": "comprovantes.sicoob.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "content.dropboxapi.com",
     "arquivos": 1
    },
@@ -2048,7 +2052,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 77
+    "ocorrencias": 78
    },
    {
     "papel": "status",

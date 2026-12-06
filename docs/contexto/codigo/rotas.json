@@ -6091,6 +6091,7 @@
     "useOrderHistory",
     "useOrderLogistics",
     "useOrderNotifications",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -6148,6 +6149,7 @@
     "useOrderHistory",
     "useOrderLogistics",
     "useOrderNotifications",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -6190,6 +6192,7 @@
     "order_invoices",
     "order_items",
     "order_logistics",
+    "order_payments",
     "order_pilot_approvals",
     "order_templates",
     "orders",
@@ -6267,7 +6270,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 165
   },
   {
    "protegida": true,
@@ -9534,6 +9537,7 @@
     "useOrderInvoices",
     "useOrderLogistics",
     "useOrderNotifications",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -9582,6 +9586,7 @@
     "useOrderInvoices",
     "useOrderLogistics",
     "useOrderNotifications",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -9619,6 +9624,7 @@
     "order_invoices",
     "order_items",
     "order_logistics",
+    "order_payments",
     "order_pilot_approvals",
     "order_templates",
     "orders",
@@ -9676,7 +9682,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 140
   },
   {
    "protegida": true,
@@ -9706,6 +9712,7 @@
     "useOrderAudit",
     "useOrderDetail",
     "useOrderLogistics",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -9727,6 +9734,7 @@
     "useOrderAudit",
     "useOrderDetail",
     "useOrderLogistics",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -9744,6 +9752,7 @@
     "order_invoices",
     "order_items",
     "order_logistics",
+    "order_payments",
     "order_pilot_approvals",
     "order_templates",
     "orders",
@@ -9778,7 +9787,7 @@
     "all",
     "manager"
    ],
-   "arquivos_puxados": 55
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,
@@ -11104,6 +11113,8 @@
     "useDetailDialogs",
     "useDetailResources",
     "useEffect",
+    "useEnderecoDoComprovante",
+    "useFormularioBaixa",
     "useLogisticsActions",
     "useMemo",
     "useMutation",
@@ -11112,6 +11123,7 @@
     "useOrderDetailController",
     "useOrderInvoices",
     "useOrderLogistics",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -11148,6 +11160,7 @@
     "useOrderComments",
     "useOrderInvoices",
     "useOrderLogistics",
+    "useOrderPaymentReceipts",
     "useOrderPayments",
     "useOrderPilotApprovals",
     "useOrderProductionReadiness",
@@ -11177,6 +11190,7 @@
     "order_invoices",
     "order_items",
     "order_logistics",
+    "order_payments",
     "order_pilot_approvals",
     "order_templates",
     "orders",
@@ -11237,7 +11251,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 139
+   "arquivos_puxados": 141
   },
   {
    "protegida": true,

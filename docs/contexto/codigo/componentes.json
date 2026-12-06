@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1173,
+ "total": 1174,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -14310,12 +14310,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
+   "exports": [
+    "OrderPaymentReceiptsCard"
+   ],
+   "export_default": null,
+   "linhas": 303,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useOrderPaymentReceipts"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/orders/OrderPaymentsTab.tsx",
    "exports": [
     "OrderPaymentsTab"
    ],
    "export_default": null,
-   "linhas": 270,
+   "linhas": 273,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useAuth",
@@ -14887,7 +14903,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 633,
+   "usado_por": 634,
    "orfao": false
   },
   {
@@ -14921,7 +14937,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 398,
+   "usado_por": 399,
    "orfao": false
   },
   {
@@ -15202,7 +15218,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 269,
+   "usado_por": 270,
    "orfao": false
   },
   {
@@ -15230,7 +15246,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 155,
    "orfao": false
   },
   {
