@@ -99,6 +99,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
 
   // ---------------- Cron / service-to-service ----------------
   "cleanup-notifications": { category: "service", rationale: "pg_cron diário" },
+  "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
   "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },

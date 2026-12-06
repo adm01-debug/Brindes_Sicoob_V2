@@ -4,8 +4,9 @@
  * A tabela base usa SP Capital como referencia; cada UF aplica fator de distancia.
  */
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Truck, AlertCircle, Info } from 'lucide-react';
+import { fetchCarriersForUf, type CarrierOption } from '@/lib/carriers-for-destination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -95,6 +96,48 @@ function FreightResult({ quote, method }: { quote: FreightQuote; method: Freight
   );
 }
 
+/** Lista as transportadoras do espelho local que atendem a UF de destino. */
+function DestinationCarriers({ uf }: { uf: string }) {
+  const [carriers, setCarriers] = useState<CarrierOption[]>([]);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!uf) {
+      setCarriers([]);
+      return;
+    }
+    let cancelado = false;
+    setLoading(true);
+    fetchCarriersForUf(uf)
+      .then(({ carriers: opcoes }) => {
+        if (!cancelado) setCarriers(opcoes);
+      })
+      .finally(() => {
+        if (!cancelado) setLoading(false);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [uf]);
+
+  if (!uf || loading || carriers.length === 0) return null;
+
+  return (
+    <div className="rounded-lg border border-border/60 p-2.5 space-y-1.5">
+      <p className="text-[11px] text-muted-foreground">
+        Transportadoras que atendem {uf}
+      </p>
+      <div className="flex flex-wrap gap-1">
+        {carriers.map((carrier) => (
+          <Badge key={carrier.id} variant={carrier.homologada ? 'default' : 'outline'} className="text-[10px] font-normal">
+            {carrier.nome}
+          </Badge>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange }: FreightEstimatorProps) {
   const [method, setMethod] = useState<FreightMethod>('transportadora');
   const [internalUf, setInternalUf] = useState<string>('');
@@ -139,6 +182,7 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
         )}
         <FreightSelectors uf={destinationUf} method={method} onUf={handleUfChange} onMethod={setMethod} />
         <FreightResult quote={quote} method={method} />
+        <DestinationCarriers uf={destinationUf} />
       </CardContent>
     </Card>
   );
