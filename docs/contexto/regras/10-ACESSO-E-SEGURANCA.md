@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19599789c8` · branch `main` · 2026-12-06 12:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58059c5662` · branch `main` · 2026-12-06 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -948,6 +948,7 @@ Middleware matcher (Next.js): nenhum
 | `catalog_marketing_term_usage` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
 | `scheduled_notifications` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | `sicoob_budget_audit` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
+| `v_full_scope_grants` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | `v_sicoob_hierarchy` | acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |
 
 ## Multi-tenancy

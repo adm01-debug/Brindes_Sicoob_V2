@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "19599789c86bc9244d6337d2f21502f965c38f89",
+  "sha": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 12:28 UTC",
-  "files_total": 5490,
-  "code_files": 4044,
-  "code_lines": 596600
+  "generated_at": "2026-12-06 12:43 UTC",
+  "files_total": 5493,
+  "code_files": 4047,
+  "code_lines": 596943
  },
  "version": "1.3.2",
- "facts_hash": "171b9e51098f756f",
+ "facts_hash": "a980f63c8e3599e9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1567,
-   ".tsx": 1516,
+   ".ts": 1568,
+   ".tsx": 1518,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64949,7 +64949,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1317,
+  "components_count": 1320,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -65078,6 +65078,10 @@
    {
     "name": "useAutoRevocations",
     "file": "src/components/admin/security/keys/audit/useAutoRevocations.ts"
+   },
+   {
+    "name": "useFullScopeGrants",
+    "file": "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
    },
    {
     "name": "useMcpAuditFeed",
@@ -67810,8 +67814,8 @@
   },
   {
    "module": "src/components",
-   "files": 1124,
-   "lines": 168036,
+   "files": 1126,
+   "lines": 168270,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -67870,6 +67874,7 @@
     "user_comparisons",
     "user_known_devices",
     "user_roles",
+    "v_full_scope_grants",
     "v_sicoob_hierarchy",
     "video_variant_links",
     "webhook_deliveries",
@@ -68600,7 +68605,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52879,
+   "lines": 52884,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69595,8 +69600,8 @@
   },
   {
    "module": "tests",
-   "files": 798,
-   "lines": 102731,
+   "files": 799,
+   "lines": 102835,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -72142,6 +72147,11 @@
    "v_commemorative_dates_with_colors": {
     "select": [
      "supabase/functions/commemorative-dates/index.ts"
+    ]
+   },
+   "v_full_scope_grants": {
+    "select": [
+     "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
     ]
    },
    "v_sicoob_hierarchy": {
@@ -75952,7 +75962,6 @@
    "user_filter_presets",
    "user_passkeys",
    "user_rewards",
-   "v_full_scope_grants",
    "webhook_configs",
    "webhook_delivery_metrics",
    "webhook_logs",
@@ -79769,6 +79778,10 @@
    {
     "file": "src/components/admin/security/keys/audit/AutoRevocationsPanel.tsx",
     "msg": ";\nimport { ShieldOff, Zap, Clock, Wrench, AlertTriangle } from "
+   },
+   {
+    "file": "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel.tsx",
@@ -84209,6 +84222,10 @@
    {
     "file": "src/components/admin/security/keys/McpKeysFilters.tsx",
     "text": "- Somente FULL (chaves com escopo *)"
+   },
+   {
+    "file": "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+    "text": "* `error` é exposto de propósito: falha de consulta aqui não pode virar"
    },
    {
     "file": "src/components/admin/security/role-migration/RoleMigrationPanel.tsx",
@@ -126289,6 +126306,30 @@
     "name": "simulação real: payload do secrets-manager para Promobrind"
    },
    {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "FullScopeGrantsPanel"
+   },
+   {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "estado vazio diz que não há concessão registrada"
+   },
+   {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "falha de consulta não vira lista vazia"
+   },
+   {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "mostra quem recebeu, a operação, a justificativa e a origem"
+   },
+   {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "o botão de atualizar refaz a consulta"
+   },
+   {
+    "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    "name": "filtra por pessoa, e-mail, prefixo da chave e operação"
+   },
+   {
     "file": "tests/components/ai/aichat-stream.test.tsx",
     "name": "AIChat consome o stream real do expert-chat"
    },
@@ -167170,6 +167211,10 @@
     "limit": "200"
    },
    {
+    "file": "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+    "limit": "200"
+   },
+   {
     "file": "src/components/admin/security/keys/audit/useStepUpAttempts.ts",
     "limit": "200"
    },
@@ -175021,6 +175066,13 @@
     "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "files": [
      "src/services/sicoob/budgetService.ts"
+    ]
+   },
+   {
+    "table": "v_full_scope_grants",
+    "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "files": [
+     "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
     ]
    },
    {
@@ -185889,6 +185941,13 @@
     "msg": "`sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
     "where": [
      "src/services/sicoob/budgetService.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`v_full_scope_grants`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
+    "where": [
+     "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
     ]
    },
    {
@@ -199627,6 +199686,17 @@
    ],
    "doc": "AutoRevocationsPanel Observabilidade do mecanismo de defesa que revoga automaticamente chaves MCP de escopo total ('*') quando o emissor original perde o papel dev. Backend: - Trigger: trg_user_roles_auto_revoke_mcp (latência zero ao remover role) - Cron: a cada 15min via auto_revoke_orphan_full_key …"
   },
+  "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": {
+   "path": "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+   "lines": 156,
+   "exports": [
+    "function FullScopeGrantsPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "doc": "Painel das concessões de escopo FULL aprovadas. Mostra quem recebeu, por qual operação, com qual justificativa, de qual IP e até quando a chave vale — o registro existia no banco e não tinha tela."
+  },
   "src/components/admin/security/keys/audit/McpAuditFeed.tsx": {
    "path": "src/components/admin/security/keys/audit/McpAuditFeed.tsx",
    "lines": 81,
@@ -199705,6 +199775,31 @@
    "doc": "useAutoRevocations Lê `mcp_key_auto_revocations` enriquecido com nome/prefixo da chave e email do emissor para exibir no painel de observabilidade do mecanismo de defesa (revogação automática de chaves FULL quando o emissor perde o papel dev).",
    "hooks": [
     "useAutoRevocations"
+   ],
+   "pagination": [
+    "200"
+   ]
+  },
+  "src/components/admin/security/keys/audit/useFullScopeGrants.ts": {
+   "path": "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+   "lines": 78,
+   "exports": [
+    "interface FullScopeGrantRow",
+    "function filtrarConcessoes",
+    "function useFullScopeGrants"
+   ],
+   "tables": [
+    {
+     "table": "v_full_scope_grants",
+     "op": "select"
+    }
+   ],
+   "rule_comments": [
+    "* `error` é exposto de propósito: falha de consulta aqui não pode virar"
+   ],
+   "doc": "Concessões de escopo FULL já aprovadas (`public.v_full_scope_grants`). O painel de tentativas bloqueadas lê `admin_audit_log`; esta view é o outro lado do mesmo controle — o que foi *concedido*. A escrita vem de `log_full_scope_grant`, chamada pelas edges `mcp-keys-issue`, `mcp-keys-rotate` e `mcp-k …",
+   "hooks": [
+    "useFullScopeGrants"
    ],
    "pagination": [
     "200"
@@ -232511,7 +232606,7 @@
   },
   "src/pages/admin/AdminSegurancaChavesPage.tsx": {
    "path": "src/pages/admin/AdminSegurancaChavesPage.tsx",
-   "lines": 76,
+   "lines": 81,
    "exports": [
     "function AdminSegurancaChavesPage"
    ],
@@ -256829,6 +256924,23 @@
    ],
    "uses_service_role": true
   },
+  "tests/components/admin/security/FullScopeGrantsPanel.test.tsx": {
+   "path": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "`v_full_scope_grants` existia em produção com GRANT para `authenticated` e nenhuma tela lia. O risco ao ligar é o de sempre numa auditoria: falha de consulta aparecer como \"nenhuma concessão\", que é o oposto. Os testes fixam os quatro estados e o filtro.",
+   "tests": [
+    "FullScopeGrantsPanel",
+    "estado vazio diz que não há concessão registrada",
+    "falha de consulta não vira lista vazia",
+    "mostra quem recebeu, a operação, a justificativa e a origem",
+    "o botão de atualizar refaz a consulta",
+    "filtra por pessoa, e-mail, prefixo da chave e operação"
+   ]
+  },
   "tests/components/ai/aichat-stream.test.tsx": {
    "path": "tests/components/ai/aichat-stream.test.tsx",
    "lines": 220,
@@ -269301,10 +269413,22 @@
   }
  },
  "git": {
-  "sha": "19599789c86bc9244d6337d2f21502f965c38f89",
+  "sha": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "58059c5",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)",
+    "files": [
+     "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+     "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+     "src/pages/admin/AdminSegurancaChavesPage.tsx",
+     "tests/components/admin/security/FullScopeGrantsPanel.test.tsx"
+    ]
+   },
    {
     "sha": "1959978",
     "date": "2026-12-06",
@@ -269620,16 +269744,6 @@
     "author": "adm01-debug",
     "subject": "feat(db): o atestado de preco passa a guardar contra qual preco atestou (SIC-053) (#599)",
     "files": []
-   },
-   {
-    "sha": "76fc715",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): auditoria das pendências catalogadas contra código e banco em 05/12/2026 (#684)",
-    "files": [
-     "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
-     "docs/execucao/auditoria-pendencias-2026-12-05/itens.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -269652,6 +269766,22 @@
    [
     "vercel.json",
     2
+   ],
+   [
+    "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminSegurancaChavesPage.tsx",
+    1
+   ],
+   [
+    "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+    1
    ],
    [
     "docs/pendencias/DB-09-trilha-de-auditoria-de-a-es-do-or-amento-n-o-lig.md",
@@ -269695,22 +269825,6 @@
    ],
    [
     "tests/pages/OrdersPage.duplicar.test.tsx",
-    1
-   ],
-   [
-    "tests/pages/OrdersPage.page.test.tsx",
-    1
-   ],
-   [
-    "tests/pages/OrdersPage.retry-names.test.tsx",
-    1
-   ],
-   [
-    "docs/pendencias/DB-06-busca-visual-por-imagem-chama-rpc-com-assinatura.md",
-    1
-   ],
-   [
-    "supabase/functions/visual-search/index.ts",
     1
    ]
   ]

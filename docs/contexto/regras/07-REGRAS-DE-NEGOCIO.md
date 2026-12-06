@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `19599789c8` · branch `main` · 2026-12-06 12:28 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `58059c5662` · branch `main` · 2026-12-06 12:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5292,6 +5292,7 @@ _nenhum item encontrado_
 | 2000 | `src/components/admin/security/TopOffenderIpsCard.tsx` |
 | 50 | `src/components/admin/security/keys/McpKeyDetailsDrawer.tsx` |
 | 200 | `src/components/admin/security/keys/audit/useAutoRevocations.ts` |
+| 200 | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | 200 | `src/components/admin/security/keys/audit/useStepUpAttempts.ts` |
 | 200 | `src/components/admin/users/RoleAuditLogPanel.tsx` |
 | 1 | `src/components/compare/HistoricalPriceOverlay.tsx` |
@@ -5707,7 +5708,7 @@ _nenhum item encontrado_
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
 | Erro ao adicionar componente | `src/components/admin/personalization/usePersonalizationData.ts` |
-| … +1051 linhas — lista completa em `context.json` | |
+| … +1052 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5817,7 +5818,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7456 testes em 841 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7462 testes em 842 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6121,7 +6122,7 @@ _nenhum item encontrado_
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
 | `tests/scripts/check-codeql-sarif.test.ts` | 8 | gate SARIF do CodeQL · aceita uma análise válida sem achados · expõe regra, severidade e localização de cada achado · rejeita diretório sem SARIF e SARIF sem execução … |
 | `tests/scripts/check-seller-scope.test.ts` | 8 | analyzeSource — consulta SEM escopo precisa ser acusada · em Promise.all cada query é avaliada sozinha (a escopada não  · analyzeSource — consulta COM escopo ou justificada passa · informa a linha e a tabela da violação … |
-| … +541 linhas — lista completa em `context.json` | | |
+| … +542 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6367,6 +6368,7 @@ _nenhum item encontrado_
 | * useEngravingWizard — Business logic for the engraving wizard | `src/components/admin/products/sections/engraving/useEngravingWizard.ts` |
 | * Leitura parcial nao pode virar selo verde: se qualquer RPC falhou, o estado | `src/components/admin/security/DatabaseIntegrityCard.tsx` |
 | - Somente FULL (chaves com escopo *) | `src/components/admin/security/keys/McpKeysFilters.tsx` |
+| * `error` é exposto de propósito: falha de consulta aqui não pode virar | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | * Improvement: Strictly typed operational logic and improved validation feedback. | `src/components/admin/security/role-migration/RoleMigrationPanel.tsx` |
 | 1024 * 1024) return 'Imagem deve ter no máximo 2MB'; | `src/components/admin/suppliers-manager/useSuppliersManager.ts` |
 | * O catálogo de origem é somente leitura: nenhuma gravação sai do app. */ | `src/components/admin/techniques-manager/TechniqueTable.tsx` |
@@ -6608,5 +6610,4 @@ _nenhum item encontrado_
 | * Falha de consulta nunca deve ser serializada como um cliente sem compras. */ | `src/hooks/bi/useClientBI.ts` |
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
-| * Empresas do ramo com histórico mínimo para o setor virar comparação de mercado. | `src/hooks/bi/useClientSeasonality.ts` |
-| … +446 linhas — lista completa em `context.json` | |
+| … +447 linhas — lista completa em `context.json` | |

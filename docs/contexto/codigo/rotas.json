@@ -2489,6 +2489,7 @@
     "useContext",
     "useDevChallenge",
     "useEffect",
+    "useFullScopeGrants",
     "useMcpAuditFeed",
     "useMcpKeys",
     "useMemo",
@@ -2502,6 +2503,7 @@
     "useAutoRevocations",
     "useCanGrantMcpFull",
     "useDevChallenge",
+    "useFullScopeGrants",
     "useMcpAuditFeed",
     "useMcpKeys",
     "useStepUpAttempts",
@@ -2511,7 +2513,8 @@
     "admin_audit_log",
     "mcp_api_keys",
     "mcp_key_auto_revocations",
-    "profiles"
+    "profiles",
+    "v_full_scope_grants"
    ],
    "rpcs": [
     "can_grant_mcp_full"
@@ -2527,7 +2530,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 56
   },
   {
    "protegida": true,

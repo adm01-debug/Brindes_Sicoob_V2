@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "19599789c86bc9244d6337d2f21502f965c38f89",
+  "commit": "58059c5662d00f7fce05bc6169c8bf054ff272ca",
   "branch": "main",
-  "data_commit": "2026-12-06T12:26:46Z",
+  "data_commit": "2026-12-06T12:42:26Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "58059c5",
+    "data": "2026-12-06",
+    "assunto": "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)"
+   },
    {
     "sha": "1959978",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "b6fc9e1",
     "data": "2026-12-05",
     "assunto": "fix(seguranca): valida restricao de IP/cidade no servidor e falha fechado (DOC-05) (#638)"
-   },
-   {
-    "sha": "d0be260",
-    "data": "2026-12-05",
-    "assunto": "chore(deploy): nao gera previa da Vercel para branches de agentes (#685)"
    }
   ],
-  "arquivos_mudados_7d": 558,
+  "arquivos_mudados_7d": 562,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 325
+    "mudancas": 327
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "src/components/quotes",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5486,
-  "arquivos_codigo": 3334,
-  "linhas_codigo": 527244,
+  "arquivos_total": 5489,
+  "arquivos_codigo": 3337,
+  "linhas_codigo": 527587,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1170,
-  "hooks": 398,
+  "componentes": 1171,
+  "hooks": 399,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1044,
+  "testes": 1045,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1124,
-   "linhas": 168036
+   "arquivos": 1126,
+   "linhas": 168270
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52879
+   "linhas": 52884
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 192,
-   "linhas": 32559
+   "arquivos": 193,
+   "linhas": 32663
   },
   "tests/contexts": {
    "arquivos": 3,

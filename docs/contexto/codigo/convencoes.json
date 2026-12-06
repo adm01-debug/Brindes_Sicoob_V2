@@ -6,13 +6,13 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (995)",
+   "src/components (996)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (292)",
-   "src/components (64)",
+   "src/components (65)",
    "src/pages (22)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/services (25)"
   ],
   "testes": [
-   "tests/ (774)",
+   "tests/ (775)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1170)"
+  ".tsx (1171)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)",
    "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)",
    "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)",
    "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)",
-   "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)",
-   "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)"
+   "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

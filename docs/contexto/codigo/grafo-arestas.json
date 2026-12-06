@@ -2010,6 +2010,15 @@
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/skeleton.tsx"
   ],
+  "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": [
+   "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx"
+  ],
   "src/components/admin/security/keys/audit/McpAuditFeed.tsx": [
    "src/components/admin/security/keys/audit/McpAuditFilters.tsx",
    "src/components/admin/security/keys/audit/McpAuditRow.tsx",
@@ -2042,6 +2051,10 @@
   ],
   "src/components/admin/security/keys/audit/useAutoRevocations.ts": [
    "src/integrations/supabase/client.ts"
+  ],
+  "src/components/admin/security/keys/audit/useFullScopeGrants.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/components/admin/security/keys/audit/useMcpAuditFeed.ts": [
    "src/integrations/supabase/client.ts"
@@ -11082,6 +11095,7 @@
    "src/components/admin/security/RlsAuditPanel.tsx",
    "src/components/admin/security/keys/McpKeysList.tsx",
    "src/components/admin/security/keys/audit/AutoRevocationsPanel.tsx",
+   "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
    "src/components/admin/security/keys/audit/McpAuditFeed.tsx",
    "src/components/admin/security/keys/audit/StepUpAttemptsPanel.tsx",
    "src/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel.tsx",

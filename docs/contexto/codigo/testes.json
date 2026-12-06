@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1044,
+ "total": 1045,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 814
+  "unit": 815
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 774
+   "arquivos": 775
   },
   {
    "padrao": "e2e/",
@@ -2374,6 +2374,16 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 104,
+   "testa": [
+    "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+    "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/components/AdminConexoesAccess.test.tsx",
@@ -9237,6 +9247,8 @@
   "src/components/admin/connections/useZoneCollapse.ts": 1,
   "src/components/admin/products/ProductFormSchema.ts": 1,
   "src/components/admin/security/DatabaseIntegrityCard.tsx": 1,
+  "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": 1,
+  "src/components/admin/security/keys/audit/useFullScopeGrants.ts": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/ai/AIChat.tsx": 1,
   "src/components/ai/AIMockupAssistant.tsx": 2,

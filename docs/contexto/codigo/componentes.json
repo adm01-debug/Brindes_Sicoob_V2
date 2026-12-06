@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1170,
+ "total": 1171,
  "orfaos": 72,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -3070,6 +3070,22 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useAutoRevocations"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
+   "exports": [
+    "FullScopeGrantsPanel"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useFullScopeGrants"
    ],
    "tabelas": [],
    "edges": [],
@@ -14804,7 +14820,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 513,
+   "usado_por": 514,
    "orfao": false
   },
   {
@@ -14839,7 +14855,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 632,
+   "usado_por": 633,
    "orfao": false
   },
   {
@@ -14873,7 +14889,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 396,
+   "usado_por": 397,
    "orfao": false
   },
   {
@@ -15154,7 +15170,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 268,
+   "usado_por": 269,
    "orfao": false
   },
   {
@@ -15340,7 +15356,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 90,
+   "usado_por": 91,
    "orfao": false
   },
   {
@@ -15453,7 +15469,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 156,
+   "usado_por": 157,
    "orfao": false
   },
   {
@@ -16308,7 +16324,7 @@
     "AdminSegurancaChavesPage"
    ],
    "export_default": "AdminSegurancaChavesPage",
-   "linhas": 76,
+   "linhas": 81,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],

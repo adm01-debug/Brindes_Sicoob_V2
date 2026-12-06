@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 398,
+ "total": 399,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -772,6 +772,31 @@
     "src/components/admin/security/keys/audit/AutoRevocationsPanel.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
+   "hooks_exportados": [
+    "useFullScopeGrants"
+   ],
+   "linhas": 78,
+   "dominio": "components/admin",
+   "tabelas": [
+    "v_full_scope_grants"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEffect",
+    "useMemo",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/admin/security/keys/audit/useMcpAuditFeed.ts",
