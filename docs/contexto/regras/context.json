@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e146216eed7807e4227bdda245f1cb62d7deb383",
+  "sha": "3074f5435aa4861cd5e1fcdee9d286984e712610",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 15:13 UTC",
-  "files_total": 5518,
-  "code_files": 4072,
-  "code_lines": 600797
+  "generated_at": "2026-12-06 15:37 UTC",
+  "files_total": 5521,
+  "code_files": 4075,
+  "code_lines": 601138
  },
  "version": "1.3.2",
- "facts_hash": "23880d61b5292fed",
+ "facts_hash": "affba65d056c7de5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1576,
-   ".tsx": 1535,
+   ".ts": 1577,
+   ".tsx": 1537,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64957,7 +64957,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1337,
+  "components_count": 1339,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -67056,6 +67056,10 @@
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts"
    },
    {
+    "name": "useOptimizationRuns",
+    "file": "src/pages/admin/telemetry/useOptimizationRuns.ts"
+   },
+   {
     "name": "usePlatformFailureAlert",
     "file": "src/pages/admin/telemetry/usePlatformFailureAlert.ts"
    },
@@ -67850,8 +67854,8 @@
   },
   {
    "module": "src/components",
-   "files": 1135,
-   "lines": 170157,
+   "files": 1136,
+   "lines": 170319,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68648,8 +68652,8 @@
   },
   {
    "module": "src/pages",
-   "files": 198,
-   "lines": 52938,
+   "files": 199,
+   "lines": 53018,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69648,8 +69652,8 @@
   },
   {
    "module": "tests",
-   "files": 807,
-   "lines": 103880,
+   "files": 808,
+   "lines": 103979,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80035,6 +80039,10 @@
     "msg": "Falha ao copiar"
    },
    {
+    "file": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    "msg": "\n      className="
+   },
+   {
     "file": "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx",
     "msg": ";\nimport { Badge } from "
    },
@@ -86101,6 +86109,10 @@
    {
     "file": "src/pages/admin/telemetry/useOptimizationMetrics.ts",
     "text": "* SSOT: lê apenas `query_telemetry`. Cache hits e retry savings são"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationRuns.ts",
+    "text": "histórico ficava apenas no banco."
    },
    {
     "file": "src/pages/admin/telemetry/usePlatformFailureAlert.ts",
@@ -98683,6 +98695,11 @@
     "value": "30"
    },
    {
+    "file": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    "name": "SEM_VALOR",
+    "value": "'—'"
+   },
+   {
     "file": "src/components/admin/telemetry/WebVitalsPanel.tsx",
     "name": "NEEDS_IMPROVEMENT",
     "value": "'needs-improvement'"
@@ -100538,6 +100555,11 @@
     "value": "60"
    },
    {
+    "file": "src/pages/admin/telemetry/useOptimizationRuns.ts",
+    "name": "LIMITE",
+    "value": "50"
+   },
+   {
     "file": "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts",
     "name": "SLA_MEDIAN_MS",
     "value": "3500"
@@ -102320,6 +102342,24 @@
     "file": "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
     "field": "status",
     "value": "running",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    "field": "status",
+    "value": "done",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    "field": "status",
+    "value": "blocked",
     "kind": "compara"
    },
    {
@@ -126721,6 +126761,38 @@
    {
     "file": "tests/components/admin/security/FullScopeGrantsPanel.test.tsx",
     "name": "filtra por pessoa, e-mail, prefixo da chave e operação"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "OptimizationRunsPanel"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "mostra o aviso de histórico vazio quando nenhuma rodada foi registrada"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "falha de leitura aparece como alerta com a mensagem do banco"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "o botão de tentar de novo refaz a consulta"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "traduz status, guardrail e duração da rodada"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "rodada bloqueada por regressão aparece com os dois rótulos"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "item já removido da fila não deixa a linha sem nome"
+   },
+   {
+    "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    "name": "o botão Atualizar refaz a consulta"
    },
    {
     "file": "tests/components/ai/aichat-stream.test.tsx",
@@ -170064,6 +170136,7 @@
      "failed": [
       "compara:src/components/admin/CatalogQualityDashboard.tsx",
       "compara:src/components/admin/connections/SmokeTestChecklist.tsx",
+      "compara:src/components/admin/telemetry/OptimizationRunsPanel.tsx",
       "compara:src/components/layout/sidebar/SidebarFooterHealth.tsx",
       "compara:src/components/orders/BatchExportDialog.tsx",
       "compara:src/components/orders/MultiLevelTracker.tsx",
@@ -170437,6 +170510,19 @@
       "compara:src/components/admin/telemetry/AppHealthDashboard.tsx",
       "compara:src/lib/external-db/invoke.ts"
      ],
+     "done": [
+      "compara:src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+      "compara:src/pages/admin/telemetry/useOptimizationQueue.ts"
+     ],
+     "blocked": [
+      "compara:src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+      "compara:src/pages/admin/qa/QARunDetailPage.tsx",
+      "compara:src/pages/admin/telemetry/useOptimizationQueue.ts",
+      "compara:supabase/functions/process-scheduled-reports/index.ts",
+      "compara:supabase/functions/send-scheduled-reports/index.ts",
+      "escreve:supabase/functions/process-scheduled-reports/index.ts",
+      "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts"
+     ],
      "crit": [
       "compara:src/components/admin/telemetry/PlatformFailureCards.tsx"
      ],
@@ -170803,17 +170889,6 @@
      ],
      "failure": [
       "filtra:src/pages/admin/RLSAuditPage.tsx"
-     ],
-     "blocked": [
-      "compara:src/pages/admin/qa/QARunDetailPage.tsx",
-      "compara:src/pages/admin/telemetry/useOptimizationQueue.ts",
-      "compara:supabase/functions/process-scheduled-reports/index.ts",
-      "compara:supabase/functions/send-scheduled-reports/index.ts",
-      "escreve:supabase/functions/process-scheduled-reports/index.ts",
-      "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts"
-     ],
-     "done": [
-      "compara:src/pages/admin/telemetry/useOptimizationQueue.ts"
      ],
      "insufficient_data": [
       "escreve:src/pages/admin/telemetry/useRegressionGuardrail.ts"
@@ -200980,7 +201055,7 @@
   },
   "src/components/admin/telemetry/OptimizationQueuePanel.tsx": {
    "path": "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
-   "lines": 241,
+   "lines": 245,
    "exports": [
     "function OptimizationQueuePanel"
    ],
@@ -201000,6 +201075,40 @@
    "side_effects": [
     "enqueue("
    ]
+  },
+  "src/components/admin/telemetry/OptimizationRunsPanel.tsx": {
+   "path": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+   "lines": 158,
+   "exports": [
+    "function OptimizationRunsPanel"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "params": [
+    {
+     "name": "SEM_VALOR",
+     "value": "'—'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "done",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "compara"
+    }
+   ],
+   "doc": "OptimizationRunsPanel -------------------------------------------------------------- Histórico das execuções da fila de otimizações (`optimization_queue_runs`). Mostra o que cada rodada fez, o veredito do guardrail e quanto tempo levou."
   },
   "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx": {
    "path": "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx",
@@ -235384,6 +235493,28 @@
     "enqueue("
    ]
   },
+  "src/pages/admin/telemetry/useOptimizationRuns.ts": {
+   "path": "src/pages/admin/telemetry/useOptimizationRuns.ts",
+   "lines": 80,
+   "exports": [
+    "const OPTIMIZATION_RUNS_KEY",
+    "interface OptimizationRun",
+    "function useOptimizationRuns"
+   ],
+   "params": [
+    {
+     "name": "LIMITE",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "histórico ficava apenas no banco."
+   ],
+   "doc": "useOptimizationRuns -------------------------------------------------------------- Histórico de execuções da fila de otimizações. Cada chamada de `complete_optimization` grava uma linha em `optimization_queue_runs` (status final, guardrail, duração e notas) — sem esta leitura o histórico ficava apen …",
+   "hooks": [
+    "useOptimizationRuns"
+   ]
+  },
   "src/pages/admin/telemetry/usePlatformFailureAlert.ts": {
    "path": "src/pages/admin/telemetry/usePlatformFailureAlert.ts",
    "lines": 156,
@@ -258145,6 +258276,25 @@
     "filtra por pessoa, e-mail, prefixo da chave e operação"
    ]
   },
+  "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx": {
+   "path": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+   "lines": 99,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent(\n      "
+   ],
+   "doc": "O histórico de execuções da fila precisa distinguir \"nenhuma rodada registrada\" de \"a leitura falhou\", e traduzir status e guardrail crus do banco para quem não é dev.",
+   "tests": [
+    "OptimizationRunsPanel",
+    "mostra o aviso de histórico vazio quando nenhuma rodada foi registrada",
+    "falha de leitura aparece como alerta com a mensagem do banco",
+    "o botão de tentar de novo refaz a consulta",
+    "traduz status, guardrail e duração da rodada",
+    "rodada bloqueada por regressão aparece com os dois rótulos",
+    "item já removido da fila não deixa a linha sem nome",
+    "o botão Atualizar refaz a consulta"
+   ]
+  },
   "tests/components/ai/aichat-stream.test.tsx": {
    "path": "tests/components/ai/aichat-stream.test.tsx",
    "lines": 220,
@@ -270750,10 +270900,22 @@
   }
  },
  "git": {
-  "sha": "e146216eed7807e4227bdda245f1cb62d7deb383",
+  "sha": "3074f5435aa4861cd5e1fcdee9d286984e712610",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3074f54",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)",
+    "files": [
+     "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
+     "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+     "src/pages/admin/telemetry/useOptimizationRuns.ts",
+     "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx"
+    ]
+   },
    {
     "sha": "e146216",
     "date": "2026-12-06",
@@ -271074,25 +271236,32 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "ecda9d0",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): PLA-T005, PLA-T012 e QA-44 resolvidos (#661)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    8
    ],
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
+    1
+   ],
+   [
+    "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/telemetry/useOptimizationRuns.ts",
+    1
+   ],
+   [
+    "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
+    1
    ],
    [
     "src/components/magic-up/MagicUpFeedbackPanel.tsx",
@@ -271148,22 +271317,6 @@
    ],
    [
     "src/components/admin/cms/BlogPostFormDialog.tsx",
-    1
-   ],
-   [
-    "src/components/admin/cms/BlogPostsTab.tsx",
-    1
-   ],
-   [
-    "src/hooks/useBlogPosts.ts",
-    1
-   ],
-   [
-    "src/pages/admin/AdminCMSPage.tsx",
-    1
-   ],
-   [
-    "tests/components/admin/BlogPostsTab.test.tsx",
     1
    ]
   ]

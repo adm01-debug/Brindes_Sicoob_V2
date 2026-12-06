@@ -2292,6 +2292,7 @@
    "src/pages/admin/telemetry/useOptimizationMetrics.ts"
   ],
   "src/components/admin/telemetry/OptimizationQueuePanel.tsx": [
+   "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -2300,6 +2301,13 @@
    "src/components/ui/textarea.tsx",
    "src/lib/utils.ts",
    "src/pages/admin/telemetry/useOptimizationQueue.ts"
+  ],
+  "src/components/admin/telemetry/OptimizationRunsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/pages/admin/telemetry/useOptimizationRuns.ts"
   ],
   "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx": [
    "src/components/ui/alert.tsx",
@@ -11594,6 +11602,9 @@
   "src/pages/admin/telemetry/useOptimizationQueue.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/external-db/health-check.ts"
+  ],
+  "src/pages/admin/telemetry/useOptimizationRuns.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/telemetry/usePlatformFailureAlert.ts": [
    "src/lib/logger.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1180,
+ "total": 1181,
  "orfaos": 70,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -3731,10 +3731,26 @@
     "OptimizationQueuePanel"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 245,
    "dominio": "components/admin",
    "hooks_locais": [
     "useOptimizationQueue"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
+   "exports": [
+    "OptimizationRunsPanel"
+   ],
+   "export_default": null,
+   "linhas": 158,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useOptimizationRuns"
    ],
    "tabelas": [],
    "edges": [],
@@ -14963,7 +14979,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 517,
+   "usado_por": 518,
    "orfao": false
   },
   {
@@ -14998,7 +15014,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 640,
+   "usado_por": 641,
    "orfao": false
   },
   {
@@ -15032,7 +15048,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 402,
+   "usado_por": 403,
    "orfao": false
   },
   {
@@ -15612,7 +15628,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 158,
+   "usado_por": 159,
    "orfao": false
   },
   {

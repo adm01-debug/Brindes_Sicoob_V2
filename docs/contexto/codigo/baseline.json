@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e146216eed7807e4227bdda245f1cb62d7deb383",
+  "commit": "3074f5435aa4861cd5e1fcdee9d286984e712610",
   "branch": "main",
-  "data_commit": "2026-12-06T15:11:44Z",
+  "data_commit": "2026-12-06T15:35:15Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3074f54",
+    "data": "2026-12-06",
+    "assunto": "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)"
+   },
    {
     "sha": "e146216",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "8aceb21",
     "data": "2026-12-05",
     "assunto": "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)"
-   },
-   {
-    "sha": "363b086",
-    "data": "2026-12-05",
-    "assunto": "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)"
    }
   ],
-  "arquivos_mudados_7d": 597,
+  "arquivos_mudados_7d": 601,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 329
+    "mudancas": 331
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 113
+    "mudancas": 114
    },
    {
     "pasta": "src/components/quotes",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5514,
-  "arquivos_codigo": 3362,
-  "linhas_codigo": 531441,
+  "arquivos_total": 5517,
+  "arquivos_codigo": 3365,
+  "linhas_codigo": 531782,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1180,
-  "hooks": 406,
+  "componentes": 1181,
+  "hooks": 407,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1053,
+  "testes": 1054,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1135,
-   "linhas": 170157
+   "arquivos": 1136,
+   "linhas": 170319
   },
   "src/constants": {
    "arquivos": 3,
@@ -839,8 +839,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 198,
-   "linhas": 52938
+   "arquivos": 199,
+   "linhas": 53018
   },
   "src/routes": {
    "arquivos": 9,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 201,
-   "linhas": 33708
+   "arquivos": 202,
+   "linhas": 33807
   },
   "tests/contexts": {
    "arquivos": 3,

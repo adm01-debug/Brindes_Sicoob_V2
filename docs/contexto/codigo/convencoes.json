@@ -6,14 +6,14 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (1005)",
+   "src/components (1006)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (299)",
    "src/components (65)",
-   "src/pages (22)"
+   "src/pages (23)"
   ],
   "servicos_logica": [
    "src/lib (172)",
@@ -21,7 +21,7 @@
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (783)",
+   "tests/ (784)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1180)"
+  ".tsx (1181)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)",
    "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)",
    "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
    "feat(mockup): templates de posicionamento no gerador de mockup (#756)",
-   "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)",
-   "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)"
+   "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

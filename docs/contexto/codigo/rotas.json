@@ -2765,6 +2765,7 @@
     "useMemo",
     "useOptimizationMetrics",
     "useOptimizationQueue",
+    "useOptimizationRuns",
     "usePlatformFailureAlert",
     "usePlatformFailureMetrics",
     "useProductsListingLatencyAlert",
@@ -2783,6 +2784,7 @@
     "useHighLimitTelemetry",
     "useOptimizationMetrics",
     "useOptimizationQueue",
+    "useOptimizationRuns",
     "usePlatformFailureAlert",
     "usePlatformFailureMetrics",
     "useProductsListingLatencyAlert",
@@ -2792,6 +2794,7 @@
    ],
    "tabelas": [
     "optimization_queue",
+    "optimization_queue_runs",
     "query_telemetry"
    ],
    "rpcs": [
@@ -2815,7 +2818,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 76
   },
   {
    "protegida": true,
