@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { Loader2, Upload, Trash2, KeyRound, User } from "lucide-react";
 import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
+import { ActiveSessionsCard } from "@/components/security/ActiveSessionsCard";
 
 const AVATAR_BUCKET = "avatars";
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
@@ -375,6 +376,8 @@ export default function MeuPerfilPage() {
         />
 
         <PasswordCard />
+
+        <ActiveSessionsCard />
       </div>
     </>
   );
