@@ -50,6 +50,7 @@ import {
   ShieldAlert,
   LayoutDashboard,
   Database,
+  Search,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -213,7 +214,8 @@ export const navGroups: NavGroup[] = [
       { icon: Calculator, label: 'Simulador', href: '/simulador', shortcut: 'Alt+S' },
       { icon: BarChart3, label: 'Preços por Tiragem', href: '/simulador-precos' },
       { icon: DollarSign, label: 'Busca por Preço', href: '/busca-preco' },
-      { icon: Palette, label: 'Simulador de Personaliza??o', href: '/simulador-personalizacao' },
+      { icon: Palette, label: 'Simulador de Personalização', href: '/simulador-personalizacao' },
+      { icon: Search, label: 'Busca Avançada', href: '/busca-avancada' },
     ],
   },
   {
@@ -349,10 +351,10 @@ export const navGroups: NavGroup[] = [
         label: 'Governan?a de acesso',
         href: '',
         children: [
-          { icon: Filter, label: 'Permiss?es', href: '/admin/permissoes' },
+          { icon: Filter, label: 'Permissões', href: '/admin/permissoes' },
           { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
-          { icon: ShieldCheck, label: 'Permiss?es por papel', href: '/admin/role-permissoes' },
-          { icon: ShieldCheck, label: 'Migra??o de pap?is', href: '/admin/seguranca/migracao-papeis', devOnly: true },
+          { icon: ShieldCheck, label: 'Permissões por papel', href: '/admin/role-permissoes' },
+          { icon: ShieldCheck, label: 'Migração de papéis', href: '/admin/seguranca/migracao-papeis', devOnly: true },
           { icon: ShieldCheck, label: 'Chaves de MCP', href: '/admin/seguranca/chaves', devOnly: true },
         ],
       },

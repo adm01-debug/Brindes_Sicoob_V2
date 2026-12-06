@@ -95,6 +95,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/auditoria/evidencias", label: "Evidencias de auditoria", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "Le rls_denial_log com polling de 30s." },
   { path: "/admin/kit-templates/metricas", label: "Metricas de templates de kit", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/simulador-personalizacao", label: "Simulador de personalizacao", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Calculo de personalizacao sem gerar mockup." },
+  { path: "/busca-avancada", label: "Busca avancada", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Busca com sugestoes, historico, voz e foto." },
   { path: "/dev/challenge-examples", label: "Exemplos de challenge", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Documentacao interativa do useDevChallenge." },
   { path: "/admin/qa/run/:id", label: "Detalhe de execucao de QA", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Le qa_runs e qa_run_steps." },
   { path: "/admin/video-variantes", label: "Vídeos por variante", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
