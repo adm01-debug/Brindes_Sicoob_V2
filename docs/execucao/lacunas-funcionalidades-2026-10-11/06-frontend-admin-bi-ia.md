@@ -506,12 +506,20 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Esforço: P
 - Prioridade: P1
 
-### ADM-44 — Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico
-- Status: STUB/MOCK
+### ADM-44  Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico
+- Status: RESOLVIDO
 - Origem: `src/components/intelligence/MarketIntelligenceChart.tsx:5` ("Inclui mock data quando não há dados reais").
-- Evidência no código: `:70-110` (`generateMockMarketData`) usa `Math.random()` e fornecedores fictícios ("Brasil Brindes", "Master Promo"). `:136-139` usa o mock sempre que `stock_daily_summary` vem vazio. O badge "dados ilustrativos" aparece (`:176`).
-- O que falta: estado vazio em vez de série aleatória, que muda a cada render de período.
-- Impacto no negócio: KPIs de demanda ("Mercado Aquecido 🚀") podem ser pura aleatoriedade.
+- Defeito original: `generateMockMarketData` usava `Math.random()` e fornecedores fictícios ("Brasil Brindes", "Master Promo"); o mock era usado sempre que `stock_daily_summary` vinha vazio, então os KPIs de demanda mudavam a cada render de período.
+- Evidência da correção:
+  - `grep -rn "generateMockMarketData\|Math.random\|Brasil Brindes\|Master Promo" src/components/intelligence/` → **zero ocorrências**.
+  - `src/components/intelligence/MarketIntelligenceChart.tsx:231-232` passou a renderizar `ErrorCard` (falha na consulta) e `EmptyCard` (sem histórico) em vez de série inventada. Nenhum valor fabricado chega à tela.
+- Impacto no negócio: os KPIs de demanda mostram dado real ou explicitam que não há dado — nunca aleatoriedade disfarçada de métrica.
+- Esforço: P
+- Prioridade: P2
+
+u00eancias**.
+  - `src/components/intelligence/MarketIntelligenceChart.tsx:231-232` passou a renderizar `ErrorCard` (falha na consulta) e `EmptyCard` (sem histórico) em vez de série inventada. Nenhum valor fabricado chega à tela.
+- Impacto no negócio: os KPIs de demanda mostram dado real ou explicitam que não há dado — nunca aleatoriedade disfarçada de métrica.
 - Esforço: P
 - Prioridade: P2
 
