@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2305,
- "arestas": 9380,
+ "nos": 2307,
+ "arestas": 9388,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 642
+   "importado_por": 643
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 432
+   "importado_por": 433
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 157
+   "importado_por": 158
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 71
+   "importado_por": 72
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
@@ -113,12 +113,12 @@
    "importado_por": 43
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 40
   },
   {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 39
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 40
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
@@ -161,7 +161,7 @@
    "importado_por": 28
   },
   {
-   "arquivo": "src/lib/crm-db.ts",
+   "arquivo": "src/components/ui/collapsible.tsx",
    "importado_por": 27
   }
  ],

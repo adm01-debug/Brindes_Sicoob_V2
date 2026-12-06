@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1051,
+ "total": 1052,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 821
+  "unit": 822
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 781
+   "arquivos": 782
   },
   {
    "padrao": "e2e/",
@@ -3952,6 +3952,16 @@
    "testa": [
     "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
     "src/hooks/sicoob/useDeliveryReceiptEvents.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+    "src/services/sicoob/invitationEventsService.ts"
    ],
    "casos": 5
   },
@@ -9453,6 +9463,7 @@
   "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx": 1,
   "src/components/sicoob/GestorComprasMetrics.tsx": 1,
   "src/components/sicoob/LimitIncreaseApprovalsCard.tsx": 1,
+  "src/components/sicoob/invitations/InvitationEventsTimeline.tsx": 1,
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": 1,
   "src/components/sicoob/orders/OrderCommentsTab.tsx": 1,
   "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx": 1,
@@ -9811,6 +9822,7 @@
   "src/services/sicoob/cooperativaBudgetService.ts": 1,
   "src/services/sicoob/documentIngestService.ts": 1,
   "src/services/sicoob/fulfillmentService.ts": 1,
+  "src/services/sicoob/invitationEventsService.ts": 1,
   "src/services/sicoob/logisticsReportService.ts": 1,
   "src/services/sicoob/orderService.ts": 1,
   "src/services/sicoob/statsService.ts": 1,

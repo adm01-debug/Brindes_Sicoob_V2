@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
+  "sha": "db803b24c93fb920827727f4d8b22cee9d242fa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 14:31 UTC",
-  "files_total": 5512,
-  "code_files": 4066,
-  "code_lines": 599913
+  "generated_at": "2026-12-06 14:51 UTC",
+  "files_total": 5515,
+  "code_files": 4069,
+  "code_lines": 600182
  },
  "version": "1.3.2",
- "facts_hash": "915e2821431662d9",
+ "facts_hash": "caf54059fce36447",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1574,
-   ".tsx": 1531,
+   ".ts": 1575,
+   ".tsx": 1533,
    ".sql": 731,
    ".mjs": 161,
    ".py": 76,
@@ -64955,7 +64955,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1333,
+  "components_count": 1335,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -67844,8 +67844,8 @@
   },
   {
    "module": "src/components",
-   "files": 1133,
-   "lines": 169761,
+   "files": 1134,
+   "lines": 169871,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68641,7 +68641,7 @@
   {
    "module": "src/pages",
    "files": 198,
-   "lines": 52930,
+   "lines": 52932,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -68908,8 +68908,8 @@
   },
   {
    "module": "src/services",
-   "files": 25,
-   "lines": 3994,
+   "files": 26,
+   "lines": 4057,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -68936,6 +68936,7 @@
     "sicoob_approval_policies",
     "sicoob_approval_requests",
     "sicoob_budget_audit",
+    "sicoob_invitation_events",
     "sicoob_order_history",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -68962,6 +68963,7 @@
     "costCenterService.ts: CostCenter, OrderAllocation, costCenterService",
     "documentIngestService.ts: SicoobDocumentPurpose, sicoobDocumentIngestService",
     "fulfillmentService.ts: UpdateSicoobShipmentInput, sicoobFulfillmentService",
+    "invitationEventsService.ts: InvitationEventRow, INVITATION_EVENTS_KEY, listInvitationEvents",
     "logisticsReportService.ts: SicoobLogisticsStatus, SicoobLogisticsTracking, listSicoobLogisticsTracking",
     "managerStatsService.ts: GestorOrderSummary, GestorStats, getCooperativeDashboardStats, loadPurchasingOrders, loadManagerApprovalHistory",
     "orderService.ts: sicoobOrderService",
@@ -68970,6 +68972,7 @@
     "userService.ts: APP_ROLE_BY_UI_ROLE, PRESERVED_APP_ROLES, SICOOB_UI_ROLE_CHOICES, ROLE_GRANT_APP_ROLES, PROFILE_AUTHORITY_APP_ROLES, PROFILE_SELF_AUTHORITY_APP_ROLES"
    ],
    "docs": [
+    "invitationEventsService.ts: Trilha de auditoria de um convite institucional (`sicoob_invitation_events`). As RPCs que a tela já chama — `issue_sicoob_invitation`, `accept_sicoob_invitation`, `revoke_sicoob_invitation` e `revoke_sicoob_user_access` — gravam um evento por ação, e a policy `sicoob_invitation_events_authorized_rea …",
     "managerStatsService.ts: Indicadores da Singular (gestor): PAs vinculados, aprovações pendentes, verba da competência corrente e os últimos pedidos. Nasceu inline em `src/pages/sicoob/GestorDashboardPage.tsx`, onde só o painel de indicadores conseguia usá-lo. A tela de compras precisa dos mesmos números e não tinha como lê- …"
    ],
    "deps": [],
@@ -69000,6 +69003,7 @@
     "src/services/sicoob/costCenterService.ts",
     "src/services/sicoob/documentIngestService.ts",
     "src/services/sicoob/fulfillmentService.ts",
+    "src/services/sicoob/invitationEventsService.ts",
     "src/services/sicoob/logisticsReportService.ts",
     "src/services/sicoob/managerStatsService.ts",
     "src/services/sicoob/orderService.ts",
@@ -69636,8 +69640,8 @@
   },
   {
    "module": "tests",
-   "files": 805,
-   "lines": 103628,
+   "files": 806,
+   "lines": 103722,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -71421,6 +71425,7 @@
      "src/services/authService.ts",
      "src/services/sicoob/approvalDelegationService.ts",
      "src/services/sicoob/approvalService.ts",
+     "src/services/sicoob/invitationEventsService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/userService.ts",
      "supabase/functions/crm-db-bridge/index.ts",
@@ -71941,6 +71946,11 @@
    "sicoob_document_registry": {
     "select": [
      "supabase/functions/sicoob-document-ingest/index.ts"
+    ]
+   },
+   "sicoob_invitation_events": {
+    "select": [
+     "src/services/sicoob/invitationEventsService.ts"
     ]
    },
    "sicoob_manager_audit": {
@@ -73538,6 +73548,9 @@
     "sha256",
     "status",
     "uploaded_by"
+   ],
+   "sicoob_invitation_events": [
+    "invitation_id"
    ],
    "sicoob_order_artwork_versions": [
     "feedback",
@@ -76057,7 +76070,6 @@
    "sicoob_approval_delivery_archive",
    "sicoob_delivery_allocations",
    "sicoob_delivery_destinations",
-   "sicoob_invitation_events",
    "sicoob_invitations",
    "sicoob_kit_quote_requests",
    "sicoob_performance_reports",
@@ -80724,6 +80736,10 @@
    {
     "file": "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
     "msg": "Informe o motivo da recusa."
+   },
+   {
+    "file": "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+    "msg": ";\nimport { Button } from "
    },
    {
     "file": "src/components/sicoob/orders/AIOrderPredictor.tsx",
@@ -86176,6 +86192,10 @@
    {
     "file": "src/services/sicoob/costCenterService.ts",
     "text": "A validacao, o delete e o insert rodam na mesma transacao na RPC"
+   },
+   {
+    "file": "src/services/sicoob/invitationEventsService.ts",
+    "text": "alvo e gestor emissor. Faltava apenas quem lesse."
    },
    {
     "file": "src/services/sicoob/orderService.ts",
@@ -100557,6 +100577,11 @@
     "file": "src/services/sicoob/cooperativaBudgetService.ts",
     "name": "UNIQUE_VIOLATION",
     "value": "\"23505\""
+   },
+   {
+    "file": "src/services/sicoob/invitationEventsService.ts",
+    "name": "COLUNAS",
+    "value": "'id, action, actor_id, target_user_id, details, created_at'"
    },
    {
     "file": "src/services/sicoob/logisticsReportService.ts",
@@ -129635,6 +129660,30 @@
    {
     "file": "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx",
     "name": "mostra quem recebeu, as quantidades e a observação da divergência"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "InvitationEventsTimeline"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "começa fechado e não consulta o banco antes de abrir"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "abrir o bloco habilita a consulta e mostra o estado vazio"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "falha de leitura mostra o motivo e permite tentar de novo"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "traduz a ação e mostra ator, data e alvo"
+   },
+   {
+    "file": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    "name": "ação desconhecida aparece crua em vez de sumir da trilha"
    },
    {
     "file": "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
@@ -167912,6 +167961,10 @@
    {
     "file": "src/services/sicoob/budgetService.ts",
     "limit": "1"
+   },
+   {
+    "file": "src/services/sicoob/invitationEventsService.ts",
+    "limit": "50"
    },
    {
     "file": "src/services/sicoob/managerStatsService.ts",
@@ -212950,6 +213003,17 @@
     "function SicoobStatusBadge"
    ]
   },
+  "src/components/sicoob/invitations/InvitationEventsTimeline.tsx": {
+   "path": "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+   "lines": 110,
+   "exports": [
+    "function InvitationEventsTimeline"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ],
+   "doc": "Trilha de auditoria do convite: quem emitiu, quem aceitou, quem revogou. A consulta só sai quando o bloco é aberto — são dezenas de convites por tela."
+  },
   "src/components/sicoob/orders/AIOrderPredictor.tsx": {
    "path": "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "lines": 95,
@@ -236403,7 +236467,7 @@
   },
   "src/pages/sicoob/SicoobInvitationsPage.tsx": {
    "path": "src/pages/sicoob/SicoobInvitationsPage.tsx",
-   "lines": 756,
+   "lines": 758,
    "exports": [
     "function SicoobInvitationsPage"
    ],
@@ -238774,6 +238838,47 @@
    ],
    "errors": [
     "A logística não retornou um registro válido."
+   ]
+  },
+  "src/services/sicoob/invitationEventsService.ts": {
+   "path": "src/services/sicoob/invitationEventsService.ts",
+   "lines": 63,
+   "exports": [
+    "interface InvitationEventRow",
+    "const INVITATION_EVENTS_KEY",
+    "function listInvitationEvents"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_invitation_events",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
+    "sicoob_invitation_events": [
+     "invitation_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "COLUNAS",
+     "value": "'id, action, actor_id, target_user_id, details, created_at'"
+    }
+   ],
+   "rule_comments": [
+    "alvo e gestor emissor. Faltava apenas quem lesse."
+   ],
+   "doc": "Trilha de auditoria de um convite institucional (`sicoob_invitation_events`). As RPCs que a tela já chama — `issue_sicoob_invitation`, `accept_sicoob_invitation`, `revoke_sicoob_invitation` e `revoke_sicoob_user_access` — gravam um evento por ação, e a policy `sicoob_invitation_events_authorized_rea …",
+   "pagination": [
+    "50"
    ]
   },
   "src/services/sicoob/logisticsReportService.ts": {
@@ -259520,6 +259625,20 @@
     "mostra quem recebeu, as quantidades e a observação da divergência"
    ]
   },
+  "tests/components/sicoob/InvitationEventsTimeline.test.tsx": {
+   "path": "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "doc": "`sicoob_invitation_events` é gravada pelas 4 RPCs de convite e tinha policy de leitura para `authenticated`, mas nenhuma tela lia. Os testes cobrem o bloco fechado (sem consulta), carregando, falha com botão de nova tentativa, vazio e a trilha com os rótulos em PT-BR.",
+   "tests": [
+    "InvitationEventsTimeline",
+    "começa fechado e não consulta o banco antes de abrir",
+    "abrir o bloco habilita a consulta e mostra o estado vazio",
+    "falha de leitura mostra o motivo e permite tentar de novo",
+    "traduz a ação e mostra ator, data e alvo",
+    "ação desconhecida aparece crua em vez de sumir da trilha"
+   ]
+  },
   "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx": {
    "path": "tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx",
    "lines": 130,
@@ -270362,10 +270481,22 @@
   }
  },
  "git": {
-  "sha": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
+  "sha": "db803b24c93fb920827727f4d8b22cee9d242fa0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "db803b2",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
+    "files": [
+     "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+     "src/pages/sicoob/SicoobInvitationsPage.tsx",
+     "src/services/sicoob/invitationEventsService.ts",
+     "tests/components/sicoob/InvitationEventsTimeline.test.tsx"
+    ]
+   },
    {
     "sha": "74202e6",
     "date": "2026-12-06",
@@ -270679,19 +270810,6 @@
     "files": [
      "supabase/migrations/20261201210000_revogar_public_get_industry_top_products.sql"
     ]
-   },
-   {
-    "sha": "d28c978",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "ci(cobertura): piso global que impede regressão silenciosa (QA-01) (#668)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/coverage-baseline.json",
-     "scripts/coverage-ratchet.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -270704,12 +270822,20 @@
     2
    ],
    [
-    "package.json",
-    2
+    "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+    1
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "src/pages/sicoob/SicoobInvitationsPage.tsx",
+    1
+   ],
+   [
+    "src/services/sicoob/invitationEventsService.ts",
+    1
+   ],
+   [
+    "tests/components/sicoob/InvitationEventsTimeline.test.tsx",
+    1
    ],
    [
     "src/components/mockup/MockupTemplatesMenu.tsx",
@@ -270765,14 +270891,6 @@
    ],
    [
     "tests/components/sicoob/OrderOperationalTabs.test.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
-    1
-   ],
-   [
-    "src/components/sicoob/orders/OrderPaymentsTab.tsx",
     1
    ]
   ]

@@ -26726,7 +26726,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 38,
+   "usada_no_front": 39,
    "usada_em_edges": [
     "crm-db-bridge",
     "e2e-auth-test",
@@ -34820,13 +34820,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "tr_sicoob_invitation_events_immutable"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sicoob_invitations": {
    "colunas": {

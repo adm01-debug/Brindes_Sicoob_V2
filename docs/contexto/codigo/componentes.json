@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1178,
+ "total": 1179,
  "orfaos": 70,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -14154,6 +14154,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
+   "exports": [
+    "InvitationEventsTimeline"
+   ],
+   "export_default": null,
+   "linhas": 110,
+   "dominio": "components/sicoob",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
    "exports": [
     "LIMIT_INCREASE_APPROVALS_QUERY_KEY",
@@ -14901,7 +14915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -14967,7 +14981,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 638,
+   "usado_por": 639,
    "orfao": false
   },
   {
@@ -15581,7 +15595,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -18614,7 +18628,7 @@
     "SicoobInvitationsPage"
    ],
    "export_default": "SicoobInvitationsPage",
-   "linhas": 756,
+   "linhas": 758,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

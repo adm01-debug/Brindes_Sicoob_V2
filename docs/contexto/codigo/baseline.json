@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "74202e66ae0b07c263556eaae327a0c3e1a4124a",
+  "commit": "db803b24c93fb920827727f4d8b22cee9d242fa0",
   "branch": "main",
-  "data_commit": "2026-12-06T14:30:17Z",
+  "data_commit": "2026-12-06T14:50:42Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "db803b2",
+    "data": "2026-12-06",
+    "assunto": "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)"
+   },
    {
     "sha": "74202e6",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ebde18e",
     "data": "2026-12-05",
     "assunto": "fix(csp): libera ingest do Sentry e documenta VITE_SENTRY_DSN (PLC-34) (#687)"
-   },
-   {
-    "sha": "0ba3669",
-    "data": "2026-12-05",
-    "assunto": "fix(cron): libera a fila de notificacoes no gateway (401 a cada 5 min) (#697)"
    }
   ],
-  "arquivos_mudados_7d": 588,
+  "arquivos_mudados_7d": 592,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/components/bi",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
     "arquivo": "AGENTS.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5508,
-  "arquivos_codigo": 3356,
-  "linhas_codigo": 530557,
+  "arquivos_total": 5511,
+  "arquivos_codigo": 3359,
+  "linhas_codigo": 530826,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 91,
   "modulos": 146,
-  "componentes": 1178,
+  "componentes": 1179,
   "hooks": 405,
   "edge_functions": 109,
   "tabelas": 298,
   "migrations": 666,
   "cron_jobs": 36,
-  "testes": 1051,
+  "testes": 1052,
   "workflows": 19,
   "scripts": 131,
   "docs_md": 967
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1133,
-   "linhas": 169761
+   "arquivos": 1134,
+   "linhas": 169871
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,15 +840,15 @@
   },
   "src/pages": {
    "arquivos": 198,
-   "linhas": 52930
+   "linhas": 52932
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 563
   },
   "src/services": {
-   "arquivos": 25,
-   "linhas": 3994
+   "arquivos": 26,
+   "linhas": 4057
   },
   "src/stores": {
    "arquivos": 6,
@@ -911,8 +911,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 199,
-   "linhas": 33456
+   "arquivos": 200,
+   "linhas": 33550
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -1158,7 +1158,7 @@
   },
   {
    "arquivo": "src/pages/sicoob/SicoobInvitationsPage.tsx",
-   "linhas": 756
+   "linhas": 758
   },
   {
    "arquivo": "src/pages/KitBuilderPage.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `74202e66ae0b07c263556eaae327a0c3e1a4124a` (2026-12-06T14:30:17Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `db803b24c93fb920827727f4d8b22cee9d242fa0` (2026-12-06T14:50:42Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3110), Markdown (967), SQL (731), JSON (299), JavaScript (173), Python (76), YAML (26), CSS (7)
+- linguagens: TypeScript (3113), Markdown (967), SQL (731), JSON (299), JavaScript (173), Python (76), YAML (26), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5508 |
-| arquivos_codigo | 3356 |
-| linhas_codigo | 530557 |
+| arquivos_total | 5511 |
+| arquivos_codigo | 3359 |
+| linhas_codigo | 530826 |
 | rotas | 152 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 91 |
 | modulos | 146 |
-| componentes | 1178 |
+| componentes | 1179 |
 | hooks | 405 |
 | edge_functions | 109 |
 | tabelas | 298 |
 | migrations | 666 |
 | cron_jobs | 36 |
-| testes | 1051 |
+| testes | 1052 |
 | workflows | 19 |
 | scripts | 131 |
 | docs_md | 967 |
 
 ## Onde ficam as coisas
 - telas: src/pages (130)
-- componentes: src/components (1003), src/pages (162), src/contexts (10)
+- componentes: src/components (1004), src/pages (162), src/contexts (10)
 - hooks: src/hooks (298), src/components (65), src/pages (22)
-- servicos_logica: src/lib (172), src/utils (34), src/services (25)
-- testes: tests/ (781), e2e/ (154), outro (61)
+- servicos_logica: src/lib (172), src/utils (34), src/services (26)
+- testes: tests/ (782), e2e/ (154), outro (61)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/db (11), scripts/rules (10)
 - docs: docs (66), (raiz) (11), .github (2)
-- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (50%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
+- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (49%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (92%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -101,7 +101,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/search | 0 | 0 | 26 | 55 | 7 | 4 |
 | components/security | 0 | 0 | 11 | 13 | 4 | 11 |
 | components/settings | 0 | 0 | 6 | 2 | 0 | 4 |
-| components/sicoob | 0 | 0 | 29 | 29 | 6 | 31 |
+| components/sicoob | 0 | 0 | 30 | 29 | 6 | 32 |
 | components/simulator | 0 | 0 | 23 | 23 | 4 | 4 |
 | components/ui | 0 | 0 | 59 | 6 | 0 | 0 |
 | contexts | 0 | 0 | 11 | 26 | 4 | 11 |
@@ -128,11 +128,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages | 34 | 80 | 67 | 391 | 32 | 105 |
 | pages/admin | 28 | 47 | 70 | 148 | 27 | 95 |
 | pages/quotes | 0 | 1 | 1 | 5 | 5 | 7 |
-| pages/sicoob | 15 | 22 | 22 | 35 | 8 | 39 |
+| pages/sicoob | 15 | 22 | 22 | 35 | 8 | 40 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 462 | 52 | 163 |
+| routes/config | 0 | 0 | 8 | 462 | 52 | 164 |
 | services | 0 | 0 | 6 | 5 | 4 | 15 |
-| services/sicoob | 0 | 0 | 15 | 0 | 2 | 18 |
+| services/sicoob | 0 | 0 | 16 | 0 | 2 | 19 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
 | types | 0 | 0 | 19 | 12 | 6 | 8 |
 | utils | 0 | 0 | 32 | 17 | 9 | 11 |
@@ -492,24 +492,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 38720 nós · 64990 arestas · 2822 comunidades · grafo do commit `74202e66`
-- comunidades maiores: ref_components (731), react (382), ref_hooks (271), lucide-react (270), sonner (261), @tanstack/react-query (259), getCorsHeaders (228), react-router-dom (214), framer-motion (208), ref_integrations (199), date-fns (196), expert-chat/index.ts (194)
+- 38737 nós · 65017 arestas · 2822 comunidades · grafo do commit `db803b24`
+- comunidades maiores: ref_components (415), ref_lib (352), react (304), ref_hooks (296), ref_integrations (277), ref_node_fs (225), react-router-dom (206), framer-motion (199), ref_pages (199), expert-chat/index.ts (196), ref_npm_supabase (166), external-db-bridge/index.ts (160)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), getCorsHeaders() (supabase/functions/_shared/cors.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (51)
 - scripts/db/apply-sicoob-migrations.mjs (27)
-- package.json (16)
+- package.json (15)
 - scripts/automation.config.json (14)
 - .github/workflows/deploy-sicoob-functions.yml (13)
 - scripts/ci/verify-supabase-functions-published.mjs (12)
 - tests/scripts/verify-supabase-functions-published.test.ts (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (10)
-- package-lock.json (10)
 - .github/workflows/ci.yml (9)
 - AGENTS.md (9)
+- package-lock.json (9)
 - tests/admin/admin-route-contract.test.ts (9)
 - docs/RECUPERACAO/anexo-testes-orfaos.md (8)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (8)
@@ -730,6 +730,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-06 `db803b2` feat(sicoob): trilha de auditoria do convite institucional na tela (#752)
 - 2026-12-06 `74202e6` feat(mockup): templates de posicionamento no gerador de mockup (#756)
 - 2026-12-06 `84c2dcd` feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)
 - 2026-12-06 `bdaa426` feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)
@@ -744,7 +745,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `c4e5601` docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)
 - 2026-12-05 `c0266be` fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)
 - 2026-12-06 `eae775d` docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)
-- 2026-12-06 `974ffbd` fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

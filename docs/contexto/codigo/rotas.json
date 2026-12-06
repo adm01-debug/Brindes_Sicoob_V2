@@ -6324,6 +6324,7 @@
    ],
    "tabelas": [
     "profiles",
+    "sicoob_invitation_events",
     "user_roles"
    ],
    "rpcs": [
@@ -6345,7 +6346,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,

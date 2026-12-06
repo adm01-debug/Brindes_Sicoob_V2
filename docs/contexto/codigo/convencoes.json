@@ -6,7 +6,7 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (1003)",
+   "src/components (1004)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
@@ -18,10 +18,10 @@
   "servicos_logica": [
    "src/lib (172)",
    "src/utils (34)",
-   "src/services (25)"
+   "src/services (26)"
   ],
   "testes": [
-   "tests/ (781)",
+   "tests/ (782)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (50%)",
+  "servicos": "kebab-case (49%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (92%)"
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1178)"
+  ".tsx (1179)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
    "feat(mockup): templates de posicionamento no gerador de mockup (#756)",
    "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)",
    "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)",
-   "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)",
-   "feat(orçamentos): coluna com as consolidações feitas na Singular (#751)"
+   "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

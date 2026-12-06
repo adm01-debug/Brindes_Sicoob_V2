@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `74202e66ae` · branch `main` · 2026-12-06 14:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `db803b24c9` · branch `main` · 2026-12-06 14:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4990,7 +4990,7 @@ _nenhum item encontrado_
 | `TREND_DEADBAND_PCT` | `10` | `src/hooks/bi/useIndustryTrends.ts` |
 | `PRODUCTION_STALL_DAYS` | `5` | `src/hooks/bi/useSmartAlerts.ts` |
 | `GOAL_PROGRESS_ALERT_PCT` | `85` | `src/hooks/bi/useSmartAlerts.ts` |
-| … +249 linhas — lista completa em `context.json` | | |
+| … +250 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5391,6 +5391,7 @@ _nenhum item encontrado_
 | 100 | `src/pages/sicoob/GestorAuditPage.tsx` |
 | 100 | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
 | 1 | `src/services/sicoob/budgetService.ts` |
+| 50 | `src/services/sicoob/invitationEventsService.ts` |
 | 0 | `src/services/sicoob/managerStatsService.ts` |
 | 10 | `src/services/sicoob/managerStatsService.ts` |
 | 5 | `src/services/sicoob/managerStatsService.ts` |
@@ -5739,7 +5740,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| … +1060 linhas — lista completa em `context.json` | |
+| … +1061 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5849,7 +5850,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7507 testes em 848 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7513 testes em 849 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6153,7 +6154,7 @@ _nenhum item encontrado_
 | `tests/pages/AdminLoginAttemptsPage.test.tsx` | 8 | AdminLoginAttemptsPage · renders the page title · renders stats cards · renders stat values … |
 | `tests/pages/kit-builder-guarda-saida.test.tsx` | 8 | guarda de saída do montador de kit · segura a saída quando o autosave falhou · nao atrapalha quando tudo esta salvo · para de segurar assim que o estado deixa de ter pendencia … |
 | `tests/pages/orders-filtros-na-url.test.ts` | 8 | filtros de pedidos na URL · lê busca, status, empresa e página · sem query, devolve o padrão e a primeira página · data é lida como dia local — fuso negativo não pode andar um dia … |
-| … +548 linhas — lista completa em `context.json` | | |
+| … +549 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6641,4 +6642,4 @@ _nenhum item encontrado_
 | * Falha de consulta nunca deve ser serializada como um cliente sem compras. */ | `src/hooks/bi/useClientBI.ts` |
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
-| … +447 linhas — lista completa em `context.json` | |
+| … +448 linhas — lista completa em `context.json` | |

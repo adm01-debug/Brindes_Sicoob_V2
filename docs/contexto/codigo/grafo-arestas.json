@@ -7315,6 +7315,13 @@
    "src/lib/sicoob-status-config.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/sicoob/invitations/InvitationEventsTimeline.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/collapsible.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/services/sicoob/invitationEventsService.ts"
+  ],
   "src/components/sicoob/orders/AIOrderPredictor.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -11932,6 +11939,7 @@
   ],
   "src/pages/sicoob/SicoobInvitationsPage.tsx": [
    "src/components/seo/PageSEO.tsx",
+   "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -12337,6 +12345,10 @@
   "src/services/sicoob/fulfillmentService.ts": [
    "src/integrations/supabase/client.ts",
    "src/types/sicoob/orders.ts"
+  ],
+  "src/services/sicoob/invitationEventsService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/sicoob/logisticsReportService.ts": [
    "src/integrations/supabase/client.ts",
