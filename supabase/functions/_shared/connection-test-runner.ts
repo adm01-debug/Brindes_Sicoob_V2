@@ -214,76 +214,38 @@ async function pingN8n(
 }
 
 /**
- * Ping real do servidor MCP (EDG-48).
- *
- * Antes, o caso "mcp" contava chaves ativas em `mcp_api_keys` e devolvia
- * ok=true sem tocar no servidor ? a tela mostrava verde mesmo com o
- * `mcp-server` fora do ar. Aqui falamos MCP de verdade:
- *
- *  - sem chave: `initialize` sem `X-MCP-Key`. O servidor responde 401; isso
- *    prova que o endpoint est? publicado e autenticando (401 = vivo).
- *  - com chave (config.api_key): `initialize` + `tools/list`, exigindo 200 e
- *    um resultado JSON-RPC valido. Uma 401 aqui e chave invalida, nao "ok".
+ * EDG-48: o teste de "MCP" era fingido — contava chaves em `mcp_api_keys` e
+ * devolvia ok sem tocar no servidor. Um `mcp-server` fora do ar aparecia
+ * verde. Agora batemos no proprio endpoint com uma chave sintetica: o servidor
+ * responde 401 `unauthenticated` quando esta vivo, o que prova que a funcao
+ * subiu e autentica. A chave em texto puro nunca existe do lado servidor (so
+ * `key_hash`), entao nao ha como fazer um handshake autenticado aqui.
  */
-export async function pingMcp(
-  url: string,
-  apiKey: string | undefined,
-  timeoutMs: number,
-): Promise<{ ok: boolean; status?: number; latency_ms: number; message?: string; error?: string }> {
-  const inicio = Date.now();
+async function pingMcpServer(url: string, timeoutMs: number) {
+  const start = Date.now();
   const { signal, cancel } = withTimeout(timeoutMs);
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  };
-  if (apiKey) headers["X-MCP-Key"] = apiKey;
-  const chamar = (body: unknown) =>
-    fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
-
   try {
-    const inicializar = await chamar({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "initialize",
-      params: {
-        protocolVersion: "2025-06-18",
-        capabilities: {},
-        clientInfo: { name: "connection-tester", version: "1.0.0" },
+    const res = await fetch(`${url.replace(/\/$/, "")}/mcp-server`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-mcp-key": "probe-" + "0".repeat(24),
       },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }),
+      signal,
     });
-    await inicializar.text();
-    const latency = Date.now() - inicio;
-
-    if (!apiKey) {
-      // Sem credencial a resposta esperada e 401/403: endpoint publicado.
-      return inicializar.status === 401 || inicializar.status === 403
-        ? { ok: true, status: inicializar.status, latency_ms: latency, message: "endpoint publicado e exigindo chave" }
-        : { ok: false, status: inicializar.status, latency_ms: latency, error: `esperado 401 sem chave, veio HTTP ${inicializar.status}` };
+    const body = await res.text();
+    const latency_ms = Date.now() - start;
+    // 401 com o erro do proprio mcp-server = processo vivo e autenticando.
+    if (res.status === 401 && body.includes("unauthenticated")) {
+      return { ok: true, status: res.status, latency_ms, message: "mcp-server respondeu e autenticou" };
     }
-
-    if (!inicializar.ok) {
-      return {
-        ok: false,
-        status: inicializar.status,
-        latency_ms: latency,
-        error: inicializar.status === 401 || inicializar.status === 403
-          ? "chave MCP recusada pelo servidor"
-          : `initialize retornou HTTP ${inicializar.status}`,
-      };
-    }
-
-    const ferramentas = await chamar({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
-    const corpo = await ferramentas.text();
-    const latencyFinal = Date.now() - inicio;
-    if (!ferramentas.ok) {
-      return { ok: false, status: ferramentas.status, latency_ms: latencyFinal, error: `tools/list retornou HTTP ${ferramentas.status}` };
-    }
-    const quantidade = (corpo.match(/"name"\s*:/g) ?? []).length;
     return {
-      ok: true,
-      status: ferramentas.status,
-      latency_ms: latencyFinal,
-      message: `${quantidade} ferramenta(s) MCP disponiveis`,
+      ok: false,
+      status: res.status,
+      latency_ms,
+      error_kind: "http" as const,
+      error: `mcp-server respondeu ${res.status} sem o 401 esperado`,
     };
   } finally {
     cancel();
@@ -444,12 +406,24 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       if (!url) throw new Error("URL ausente");
       result = await pingWebhook(url, timeoutMs);
     } else if (type === "mcp") {
-      const url = config.url || (await getCredential("MCP_SERVER_URL", service)) ||
-        `${Deno.env.get("SUPABASE_URL") ?? ""}/functions/v1/mcp-server`;
-      if (!url) throw new Error("URL do servidor MCP ausente");
-      // A chave em claro nao existe no banco (so o hash). `config.api_key`
-      // permite validar o caminho autenticado quando o admin informar uma.
-      result = await pingMcp(url, config.api_key || undefined, timeoutMs);
+      const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
+      if (!supabaseUrl) throw new Error("SUPABASE_URL ausente");
+      const { count } = await service
+        .from("mcp_api_keys")
+        .select("*", { count: "exact", head: true })
+        .is("revoked_at", null);
+      if ((count ?? 0) === 0) {
+        result = {
+          ok: false,
+          error: "Nenhuma chave MCP ativa: o mcp-server nao pode ser usado",
+          error_kind: "config",
+        };
+      } else {
+        result = await pingMcpServer(supabaseUrl, timeoutMs);
+        if (result.ok && result.message) {
+          result.message = `${result.message} (${count} chave(s) ativa(s))`;
+        }
+      }
     } else {
       result = {
         ok: false,
