@@ -6,6 +6,7 @@ import { IntelligenceKPICards } from "@/components/intelligence/IntelligenceKPIC
 import { MarketIntelligenceInsightsCard } from "@/components/intelligence/MarketIntelligenceInsightsCard";
 import { MarketIntelligenceChart } from "@/components/intelligence/MarketIntelligenceChart";
 import { SalesOverviewChart } from "@/components/intelligence/SalesOverviewChart";
+import { RevenueTrendChart } from "@/components/intelligence/RevenueTrendChart";
 import { TrendingProducts } from "@/components/intelligence/TrendingProducts";
 import { ProductRankingSearch } from "@/components/intelligence/ProductRankingSearch";
 import { CategoryRanking } from "@/components/intelligence/CategoryRanking";
@@ -163,9 +164,18 @@ export default function CommercialIntelligencePage() {
           <SupplierSales days={filters.days} categoryId={filters.categoryId} supplierId={filters.supplierId} productId={filters.productId} categoryName={filters.categoryName} />
         </div>
 
-        {/* 5. Vendas Internas */}
+        {/* 5. Vendas Internas + Tendência de Receita */}
         <div className="animate-fade-in" style={{ animationDelay: "350ms" }}>
           <SalesOverviewChart days={filters.days} productId={filters.productId} />
+        </div>
+
+        <div className="animate-fade-in" style={{ animationDelay: "375ms" }}>
+          <RevenueTrendChart
+            days={filters.days}
+            categoryId={filters.categoryId}
+            supplierId={filters.supplierId}
+            productId={filters.productId}
+          />
         </div>
 
         {/* 6+7. Segmentação de clientes + Top clientes */}
