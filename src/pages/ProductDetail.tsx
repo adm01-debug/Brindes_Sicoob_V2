@@ -28,6 +28,8 @@ import { useProductIntelligenceBadges } from "@/hooks/useProductIntelligenceBadg
 import { useProductPriceHistory } from "@/hooks/useProductPriceHistory";
 import { ProductSectionNav } from "@/components/products/ProductSectionNav";
 import { TechniqueSLACard } from "@/components/personalization/TechniqueSLACard";
+import { FrequentlyBoughtTogetherCard } from "@/components/products/FrequentlyBoughtTogetherCard";
+
 import { PriceHistoryChart } from "@/components/products/PriceHistoryChart";
 import { FloatingCompareBar } from "@/components/compare/FloatingCompareBar";
 import { MobileProductActions } from "@/components/mobile/MobileProductActions";
@@ -372,6 +374,9 @@ function LoadedProductDetail({
         />
 
         <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique} />
+
+        <FrequentlyBoughtTogetherCard productId={product.id} productSku={product.sku}
+          className="mt-6 xl:mt-8" />
 
         <div id="sec-similares" className="pt-6 xl:pt-8 border-t border-border/60">
           <SimilarProducts currentProduct={product} />
