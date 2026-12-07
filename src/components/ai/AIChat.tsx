@@ -58,6 +58,8 @@ export interface AIChatProps {
   maxHeight?: string;
   /** Callback acionado quando o assistente menciona um produto via [[PRODUTO:...]] */
   onProductMention?: (product: ProductMention) => void;
+  /** Texto final da resposta do assistente, para o host extrair sugestões próprias. */
+  onAssistantReply?: (content: string) => void;
   /** Classe extra para o container raiz. */
   className?: string;
   /** Ref do textarea, para o host controlar o foco (abrir/fechar por teclado). */
@@ -205,6 +207,7 @@ interface SendTurnOptions {
   assistantMode?: "sales" | "layout";
   assistantContext?: string;
   onProductMention?: (product: ProductMention) => void;
+  onAssistantReply?: (content: string) => void;
 }
 
 interface RunTurnArgs {
@@ -232,6 +235,7 @@ async function runTurn({ messages, options, signal, isCurrentTurn, setMessages, 
     { id: makeId(), role: "assistant", content: assistantContent, createdAt: Date.now() },
   ]);
   if (options.onProductMention) extractProductMentions(assistantContent).forEach(options.onProductMention);
+  options.onAssistantReply?.(assistantContent);
 }
 
 /** Dispara o turno (streaming + erros) fora do componente para manter a complexidade baixa. */
@@ -404,6 +408,7 @@ export function AIChat({
   greeting,
   maxHeight = "500px",
   onProductMention,
+  onAssistantReply,
   className,
   inputRef,
 }: AIChatProps) {
@@ -461,6 +466,7 @@ export function AIChat({
     assistantMode,
     assistantContext,
     onProductMention,
+    onAssistantReply,
   });
 
   const sendMessage = useCallback(() => {
