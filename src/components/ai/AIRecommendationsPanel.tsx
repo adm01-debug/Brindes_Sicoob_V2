@@ -12,7 +12,7 @@
  * Tokens: Outfit, var(--primary), border-[1.5px], rounded-xl, animate-fade-in.
  */
 import { useState, useCallback, useMemo, type ChangeEvent } from "react";
-import { Sparkles, AlertCircle, RefreshCcw, TrendingUp, Package } from "lucide-react";
+import { Sparkles, AlertCircle, RefreshCcw, TrendingUp, Package, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -187,12 +187,28 @@ interface RecommendationResultsProps {
   readonly productMap: ReadonlyMap<string, ProductForRecommendation>;
   readonly insights: string;
   readonly onProductClick?: (productId: string) => void;
+  /** EDG-02: resposta veio do fallback determinístico, não do modelo. */
+  readonly isFallback?: boolean;
 }
 
-function RecommendationResults({ visible, recommendations, productMap, insights, onProductClick }: RecommendationResultsProps) {
+function FallbackBanner({ visible }: { readonly visible: boolean }) {
+  if (!visible) return null;
+  return (
+    <div role="status" className="flex items-start gap-2 rounded-xl border-[1.5px] border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm">
+      <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+      <span>
+        <b>Sem análise de IA nesta resposta.</b> A lista abaixo é a ordem do catálogo — os
+        motivos descrevem a categoria do produto, não o perfil deste cliente.
+      </span>
+    </div>
+  );
+}
+
+function RecommendationResults({ visible, recommendations, productMap, insights, onProductClick, isFallback }: RecommendationResultsProps) {
   if (!visible) return null;
   return (
     <div className="space-y-4 animate-fade-in">
+      <FallbackBanner visible={Boolean(isFallback)} />
       <div className="grid gap-3 sm:grid-cols-2">
         {recommendations.map((recommendation, index) => {
           const product = productMap.get(recommendation.productId);
@@ -201,7 +217,7 @@ function RecommendationResults({ visible, recommendations, productMap, insights,
           return <RecommendationCard key={recommendation.productId} product={product} score={recommendation.score} reason={recommendation.reason} rank={index + 1} onClick={handleClick} />;
         })}
       </div>
-      {insights && <Card className="border-[1.5px] border-primary/30 bg-primary/5 rounded-2xl"><CardHeader className="p-5 pb-2"><CardTitle className="text-base font-display flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />Insights da IA</CardTitle></CardHeader><CardContent className="p-5 pt-2"><p className="text-sm leading-relaxed text-foreground/90">{insights}</p></CardContent></Card>}
+      {insights && <Card className="border-[1.5px] border-primary/30 bg-primary/5 rounded-2xl"><CardHeader className="p-5 pb-2"><CardTitle className="text-base font-display flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />{isFallback ? "Notas da seleção" : "Insights da IA"}</CardTitle></CardHeader><CardContent className="p-5 pt-2"><p className="text-sm leading-relaxed text-foreground/90">{insights}</p></CardContent></Card>}
     </div>
   );
 }
@@ -259,7 +275,7 @@ export function AIRecommendationsPanel({
 }: AIRecommendationsPanelProps) {
   const [client, setClient] = useState<ClientProfile>(() => initialClientProfile(initialClient));
 
-  const { data, recommendations, insights, isLoading, error, fetchRecommendations, reset } =
+  const { data, recommendations, insights, isLoading, error, isFallback, fetchRecommendations, reset } =
     useAIRecommendations();
 
   const productMap = useMemo(() => {
@@ -293,7 +309,7 @@ export function AIRecommendationsPanel({
       <RecommendationActions productCount={products.length} hasData={Boolean(data)} isLoading={isLoading} canGenerate={canGenerate} onReset={reset} onGenerate={handleGenerate} />
       <RecommendationError message={error} visible={!isLoading} />
       <RecommendationLoading visible={isLoading} />
-      <RecommendationResults visible={visibility.showResults} recommendations={recommendations} productMap={productMap} insights={insights} onProductClick={onProductClick} />
+      <RecommendationResults visible={visibility.showResults} recommendations={recommendations} productMap={productMap} insights={insights} onProductClick={onProductClick} isFallback={isFallback} />
       <RecommendationEmpty visible={visibility.showEmpty} />
     </div>
   );

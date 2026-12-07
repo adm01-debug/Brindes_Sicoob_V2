@@ -121,7 +121,7 @@ A plataforma utiliza gates rigorosos para manter a qualidade da observabilidade:
 - **Edge Request-Id Propagation Gate:** Garante que o `X-Request-Id` seja propagado para serviços externos.
 - **Client Logging Gate:** Força o uso de `createClientLogger` em rotas críticas (Checkout, Auth, Admin).
 - **ESLint Baseline Gate:** `.eslint-baseline.json` bloqueia a introdução de novos warnings de lint que prejudiquem a observabilidade (ex: console.logs puros).
-- **Webhook Alerts → Sentry:** Monitoramento contínuo de webhooks inbound/outbound via cron job.
+- **Webhook Alerts:** check_webhook_delivery_health() roda a cada 15 min (pg_cron job sicoob-webhook-health), lê get_webhook_delivery_summary(15) e abre um incidente em workspace_notifications (incident_key = webhook_delivery_failing:<source>) para os administradores quando alguma fonte passa de 20% de falha com pelo menos 10 entregas na janela.
 
 ## 9. Onboarding Prático: Do Frontend ao Sentry
 
@@ -164,7 +164,16 @@ Para capturar e rastrear uma falha em tempo real, siga este fluxo:
 ---
 
 ## 10. Gates de CI (Prevenção de Regressão)
-... keep existing code
+
+| Gate | Como rodar | O que bloqueia |
+| --- | --- | --- |
+| Edge Structured-Logging | `npm run` → `node scripts/check-edge-structured-logging.mjs` | Edge Function nova sem o logger estruturado |
+| Edge Request-Id | `npm run check:edge-request-id` | Edge crítica que não propaga `X-Request-Id` |
+| Client Logging | `npm run check:client-logging` | Tela de `/admin`, `/orcamentos` ou `/sicoob` sem log estruturado |
+| ESLint Baseline | `npm run lint:baseline` | Warning novo de lint contra a branch-base |
+| Webhooks | `pg_cron` a cada 15 min | Entrega de webhook acima de 20% de falha |
+
+Os três primeiros são estáticos e baratos, servem para rodar antes de cada push. O alerta de webhooks vive no banco e não depende do CI.
 
 
 
