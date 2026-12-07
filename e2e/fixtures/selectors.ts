@@ -295,6 +295,13 @@ export const Sel = {
     /** Toast da aplicação, exposto pelo componente de UI para testes estáveis. */
     toast: "[data-testid=\"app-toast\"], [data-sonner-toast]",
     errorBanner: TID("app-error-banner"),
+    /**
+     * Qualquer superfície de erro do app: banner do bridge, toast do nosso
+     * toaster, toast do sonner e `role="alert"` (formulários, avisos inline).
+     * O `errorBanner` sozinho só existe quando o bridge marca `unavailable`.
+     */
+    errorSurface:
+      "[data-testid=\"app-error-banner\"], [data-testid=\"app-toast\"], [data-sonner-toast], [role=\"alert\"]",
     /** Tela 404 (NotFound page). */
     notFound: TID("app-not-found"),
     /** Tela de acesso negado (DevAccessDeniedPage). */

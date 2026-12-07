@@ -43,6 +43,7 @@ const routeLabels: Record<string, string> = {
   "/gestor/aprovacoes": "Aprovações",
   "/gestor/delegacoes": "Delegações de aprovação",
   "/gestor/verbas": "Verbas dos PAs",
+  "/gestor/metas": "Metas de Vendas",
   "/gestor/alertas": "Alertas e avisos",
   "/gestor/convites": "Convites institucionais",
 };

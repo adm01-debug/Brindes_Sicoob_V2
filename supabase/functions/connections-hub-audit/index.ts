@@ -52,9 +52,12 @@ const REQUIRED_FUNCTIONS = [
   "mcp-server",
 ];
 
+// Nome do job em cron.job de producao. O nome antigo "webhook-logs-cleanup-daily"
+// nunca existiu no banco e fazia a auditoria reprovar um job que roda normalmente
+// (verificado via get_connections_hub_operational_evidence() em 2026-12-07).
 const REQUIRED_CRONS: Record<string, number> = {
   "webhook-retry-failed": 20,
-  "webhook-logs-cleanup-daily": 36 * 60,
+  "cleanup-webhook-logs": 36 * 60,
 };
 
 const REQUIRED_TRIGGERS: Record<string, string> = {

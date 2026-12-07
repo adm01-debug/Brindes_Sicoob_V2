@@ -1,6 +1,7 @@
 import { Truck } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MultiLevelTracker } from './MultiLevelTracker';
+import { ORDER_STATUS_FLOW, ORDER_STATUS_LABELS } from '@/constants/orders';
 
 interface OrderTrackingTimelineProps {
   orderId: string;
@@ -13,39 +14,20 @@ interface TrackingStep {
   status: 'pending' | 'current' | 'completed' | 'failed';
 }
 
+/** Fluxo operacional real do pedido (`ORDER_STATUS_FLOW` sem o estado terminal de cancelamento). */
+const TRACKING_STATUSES = ORDER_STATUS_FLOW.filter((flowStatus) => flowStatus !== 'cancelado');
+
 export function OrderTrackingTimeline({ status }: OrderTrackingTimelineProps) {
-  // Mapping order status to tracking steps
-  const getSteps = () => {
-    const steps: TrackingStep[] = [
-      { id: 'confirmed', label: 'Pedido Confirmado', status: 'pending' },
-      { id: 'in_production', label: 'Em Produção', status: 'pending' },
-      { id: 'in_separation', label: 'Em Separação', status: 'pending' },
-      { id: 'shipped', label: 'Enviado / Em Transporte', status: 'pending' },
-      { id: 'delivered', label: 'Entregue', status: 'pending' },
-    ];
+  const currentStepIndex =
+    status === 'cancelado'
+      ? -1
+      : TRACKING_STATUSES.indexOf(status as (typeof TRACKING_STATUSES)[number]);
 
-    const statusMap: Record<string, number> = {
-      'rascunho': -1,
-      'enviado_gestor': -1,
-      'aprovado_gestor': 0,
-      'enviado_vendedor': 0,
-      'em_producao': 1,
-      'em_separacao': 2,
-      'em_transporte': 3,
-      'entregue': 4,
-      'concluido': 4,
-    };
-
-    const currentStepIndex = statusMap[status] ?? -1;
-
-    return steps.map((step, index) => {
-      let stepStatus: 'pending' | 'current' | 'completed' | 'failed' = 'pending';
-      if (index < currentStepIndex) stepStatus = 'completed';
-      else if (index === currentStepIndex) stepStatus = 'current';
-      
-      return { ...step, status: stepStatus };
-    });
-  };
+  const steps: TrackingStep[] = TRACKING_STATUSES.map((flowStatus, index) => ({
+    id: flowStatus,
+    label: ORDER_STATUS_LABELS[flowStatus],
+    status: index < currentStepIndex ? 'completed' : index === currentStepIndex ? 'current' : 'pending',
+  }));
 
   return (
     <Card>
@@ -55,7 +37,7 @@ export function OrderTrackingTimeline({ status }: OrderTrackingTimelineProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <MultiLevelTracker steps={getSteps()} />
+        <MultiLevelTracker steps={steps} />
       </CardContent>
     </Card>
   );

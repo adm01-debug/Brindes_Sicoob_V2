@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/contexts/AuthContext";
 import type { QuoteItem } from "@/hooks/quotes/useQuotes";
 import { NegotiationMarkupCard } from "@/components/quote/NegotiationMarkupCard";
+import { MarginInsightBadge } from "@/components/quote/MarginInsightBadge";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
 import { getPriceFreshness } from "@/utils/price-freshness";
 import { PriceFreshnessBadge } from "@/components/products/PriceFreshnessBadge";
@@ -214,8 +215,15 @@ function apparentDiscount(props: Props) {
 }
 
 function DiscountHints({ props }: { props: Props }) {
+  // FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca
+  // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria
+  // mediana em qualquer faixa, sem duplicar o aviso de margem baixa.
+  const mostraInsight = props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0
+    && !(props.marginPercent < 20);
   return <>{props.maxDiscountPercent !== null && props.maxDiscountPercent !== undefined && <p className="text-xs text-muted-foreground">
     Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>}
+    {mostraInsight && <MarginInsightBadge currentMarginPercent={Number(props.marginPercent)}
+      realMarginPercent={props.realDiscountPercent ?? undefined} markupPercent={props.negotiationMarkup || 0} />}
     {props.isDiscountExceeded && <p className="text-xs text-amber-600"><AlertTriangle className="inline h-3 w-3 mr-1" />Desconto acima do autorizado</p>}
     {props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0 && props.marginPercent < 20 && <p className="text-[11px] text-primary">
       <Sparkles className="inline h-3 w-3 mr-1" />Margem atual: {props.marginPercent.toFixed(1)}%</p>}</>;

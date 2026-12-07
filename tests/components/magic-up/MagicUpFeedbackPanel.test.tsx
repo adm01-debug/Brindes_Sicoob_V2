@@ -12,6 +12,7 @@ const mocks = vi.hoisted(() => ({
   comentar: vi.fn(),
   excluir: vi.fn(),
   reagir: vi.fn(),
+  publicar: vi.fn(),
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
@@ -31,6 +32,7 @@ const COMENTARIO = {
   authorName: 'Cooperativa Centro',
   comment: 'Aumentar o logo no canto direito',
   createdAt: '2026-12-01T12:00:00.000Z',
+  isPublic: false,
 };
 
 function estado(parcial: Record<string, unknown>) {
@@ -41,6 +43,7 @@ function estado(parcial: Record<string, unknown>) {
     refetch: mocks.refetch,
     addComment: { mutateAsync: mocks.comentar, isPending: false },
     deleteComment: { mutate: mocks.excluir },
+    setCommentVisibility: { mutate: mocks.publicar },
     toggleReaction: { mutate: mocks.reagir, isPending: false },
     ...parcial,
   });
@@ -137,6 +140,36 @@ describe('MagicUpFeedbackPanel', () => {
       screen.getByRole('button', { name: 'Excluir comentário de Cooperativa Centro' }),
     );
     expect(mocks.excluir).toHaveBeenCalledWith('c-1');
+  });
+
+  it('publica o comentário interno no link e mostra o selo', () => {
+    estado({ feedback: { comments: [COMENTARIO], reactions: [] } });
+
+    render(<MagicUpFeedbackPanel generationId="g-1" />);
+
+    expect(screen.queryByText('No link público')).toBeNull();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Publicar comentário de Cooperativa Centro no link público',
+      }),
+    );
+    expect(mocks.publicar).toHaveBeenCalledWith({ id: 'c-1', isPublic: true });
+  });
+
+  it('volta a esconder o comentário que já estava no link', () => {
+    estado({
+      feedback: { comments: [{ ...COMENTARIO, isPublic: true }], reactions: [] },
+    });
+
+    render(<MagicUpFeedbackPanel generationId="g-1" />);
+
+    expect(screen.getByText('No link público')).toBeTruthy();
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Ocultar comentário de Cooperativa Centro do link público',
+      }),
+    );
+    expect(mocks.publicar).toHaveBeenCalledWith({ id: 'c-1', isPublic: false });
   });
 });
 
