@@ -48,9 +48,9 @@ export default function AdvancedSearchPage() {
           Atalhos dispon?veis
         </p>
         <ul className="mt-2 list-disc pl-5 space-y-1">
-          <li><kbd className="rounded border px-1">Ctrl</kbd> + <kbd className="rounded border px-1">K</kbd> abre a busca r?pida em qualquer tela.</li>
+          <li><kbd className="rounded border px-1">Ctrl</kbd> + <kbd className="rounded border px-1">K</kbd> abre a busca rápida em qualquer tela.</li>
           <li>O microfone busca por voz (quando o navegador suporta).</li>
-          <li>O ?cone de c?mera compara uma foto sua com o cat?logo.</li>
+          <li>O ícone de câmera compara uma foto sua com o cat?logo.</li>
         </ul>
       </div>
 

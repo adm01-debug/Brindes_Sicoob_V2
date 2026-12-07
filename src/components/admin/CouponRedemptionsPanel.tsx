@@ -27,7 +27,7 @@ interface CouponRedemption {
 
 const SOURCE_LABEL: Record<string, string> = {
   cart: 'Carrinho',
-  quote: 'Or?amento',
+  quote: 'Orçamento',
   order: 'Pedido',
   manual: 'Manual',
 };
@@ -68,7 +68,7 @@ export function CouponRedemptionsPanel() {
   if (error) {
     return (
       <div className="rounded-md border border-destructive/40 bg-destructive/5 p-6 text-center space-y-3">
-        <p className="text-sm text-destructive">N?o foi poss?vel carregar o hist?rico: {error}</p>
+        <p className="text-sm text-destructive">Não foi possível carregar o histórico: {error}</p>
         <Button variant="outline" size="sm" onClick={load} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Tentar novamente
         </Button>

@@ -342,7 +342,7 @@ export const navGroups: NavGroup[] = [
         children: [
           { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
           { icon: Boxes, label: 'Templates de kit', href: '/admin/kit-templates' },
-          { icon: BarChart3, label: 'M?tricas de templates', href: '/admin/kit-templates/metricas' },
+          { icon: BarChart3, label: 'Métricas de templates', href: '/admin/kit-templates/metricas' },
           { icon: Activity, label: 'Dashboard executivo', href: '/admin/business' },
         ],
       },
