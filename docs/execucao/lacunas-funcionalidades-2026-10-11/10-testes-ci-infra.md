@@ -593,11 +593,13 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P3
 
 ### QA-54  Runner self-hosted abandonado, mas ainda registrado no repositório
-- Status: ORFA
-- Origem: `infrastructure/github-runner/docker-compose.yml:1-63`
-- Evidência: nenhum workflow usa `self-hosted` desde `dc08200`. A API mostra 3 runners `vps-runner-*` registrados (1 `online`, 2 `offline`). O compose monta `/var/run/docker.sock` (`:57`) e desliga o auto-update (`:55`).
-- O que falta: remover os runners, derrubar a stack no Portainer e apagar (ou documentar) o diretório.
-- Impacto no negócio: um servidor com acesso total ao Docker continua ligado ao repositório privado sem uso.
+- Status: RESOLVIDA no repositório · desregistro pendente do dono
+- Resolvido em: 2026-12-07
+- Origem: `infrastructure/github-runner/docker-compose.yml`
+- Evidência: nenhum workflow usa `self-hosted` (`grep -rn "self-hosted" .github/workflows/` vazio; 27 jobs em `ubuntu-latest`, 1 em `ubuntu-24.04`). O compose monta `/var/run/docker.sock` e desliga o auto-update; num repositório **público com forks habilitados**, uma PR de fork pode apontar `runs-on: self-hosted` e ganhar root no VPS — é o achado F-093 de `docs/qa/02-CENARIOS.md`.
+- O que foi feito: `infrastructure/github-runner/README.md` documenta o diretório como desativado, explica o risco (socket do Docker + repo público + `DISABLE_AUTO_UPDATE`), registra que nada aponta para ele e lista o procedimento seguro caso um runner volte a ser necessário (repo privado, efêmero, sem bind do socket, aprovação de todos os contribuidores externos). O compose é **preservado** — apagar arquivo de outra sessão não é decisão deste fluxo.
+- O que falta: remover os runners `vps-runner-*` em Settings → Actions → Runners e derrubar a stack `github-runner` no Portainer. É infraestrutura de produção — fica com o dono.
+- Impacto no negócio: a superfície de root remoto continua aberta até o desregistro; o risco agora está escrito no lugar onde alguém iria copiar o compose.
 - Esforço: P
 - Prioridade: P2
 
