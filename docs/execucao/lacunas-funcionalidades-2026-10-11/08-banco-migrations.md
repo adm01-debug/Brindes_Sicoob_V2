@@ -272,14 +272,14 @@
 - Prioridade: P2
 
 ### DB-24  RPCs de notificação duplicadas e não usadas
-- Status: ORFA
-- Origem: `supabase/migrations/004_notification_functions.sql:6,41,54,67`; redefinidas em `20260312110229_71c6cfbf-…sql:56,91,104,117`; `20260503151554_c98e739b-…sql:35` (`send_notification` SQL)
-- Evidência: `is_dnd_active`, `mark_notification_read`, `mark_all_notifications_read`, `get_unread_count` e `send_notification` estão vivas e não têm `.rpc()`, chamada por outra função, policy nem cron. A lógica de DND foi reescrita em TypeScript (`send-notification/index.ts:62-76`).
-- O que falta: usar as RPCs (contagem de não lidas, marcar como lidas) ou removê-las.
-- Impacto no negócio: baixo; manutenção dupla da regra de "Não perturbe".
+- Status: RESOLVIDA (07/12/2026) para as RPCs de leitura. As quatro RPCs de leitura/contagem passaram a **ter consumidor real**: `src/hooks/orders/useOrderNotifications.ts` ganhou `useUnreadNotificationsCount` (`rpc("get_unread_count")`), `useMarkNotificationRead` (`rpc("mark_notification_read", { p_notification_id })`) e `useMarkAllNotificationsRead` (`rpc("mark_all_notifications_read")`), e o componente novo `src/components/notifications/SystemAlertsSection.tsx` monta isso na Central de Notificações (`src/pages/NotificationsPage.tsx`).
+- Por que era bug e não só duplicidade: a tela lia `workspace_notifications` (com `update` direto), mas `useOrderNotifications` lia a tabela `notifications` **sem nunca marcar `is_read`** — então todo alerta de status de pedido ficava eternamente não lido e `get_unread_count()` só crescia. O hook também estava órfão (só exportado em `src/hooks/index.ts`); agora é exibido na tela.
+- Teste: `tests/components/notifications/SystemAlertsSection.test.tsx`, 4 casos (contagem, marcar uma com o id correto, marcar todas, botão desativado sem não lidas) — 4/4.
+- Continua pendente de decisão (DDL, não feita aqui): `is_dnd_active` e a `send_notification` em SQL seguem sem consumidor, porque a regra de "Não perturbe" foi reescrita em TypeScript (`send-notification/index.ts:62-76`). Usar ou remover é migration — fica com o dono.
+- Origem: `supabase/migrations/004_notification_functions.sql:6,41,54,67`; redefinidas em `20260312110229_71c6cfbf-…sql:56,91,104,117`; `20260503151554_c98e739b-…sql:35`.
+- Impacto no negócio: o usuário finalmente consegue ver e limpar os alertas de pedido e de segurança.
 - Esforço: P
 - Prioridade: P3
-
 ### DB-25  Assinaturas Realtime sem publicação correspondente
 - Status: PARCIAL
 - Origem: `src/components/admin/DiscountApprovalHeaderBadge.tsx:20`; `src/hooks/useKitCollaboration.ts:107`; `src/services/sicoob/commonService.ts:17-24`; `src/hooks/useCustomKitsRealtime.ts:21`; `src/components/intelligence/RealtimeBadge.tsx:19,22`; `src/hooks/usePushNotifications.tsx:126,147`
