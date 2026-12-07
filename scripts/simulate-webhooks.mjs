@@ -8,8 +8,12 @@ if (!process.env.VITE_SUPABASE_URL) {
   console.error('❌ VITE_SUPABASE_URL não configurada. Configure no .env antes de rodar o simulador de webhooks.');
   process.exit(2);
 }
+if (!process.env.WEBHOOK_HMAC_SECRET) {
+  console.error('❌ WEBHOOK_HMAC_SECRET não configurada. Sem ela as requisições são assinadas com um segredo falso e sempre voltam 401 — configure no .env antes de rodar.');
+  process.exit(2);
+}
 const ENDPOINT_URL = process.env.VITE_SUPABASE_URL + '/functions/v1/webhook-inbound';
-const HMAC_SECRET = process.env.WEBHOOK_HMAC_SECRET || 'test-secret';
+const HMAC_SECRET = process.env.WEBHOOK_HMAC_SECRET;
 
 async function hmacSign(payload, secret) {
   return 'sha256=' + crypto.createHmac('sha256', secret).update(payload).digest('hex');

@@ -3,7 +3,10 @@ import { WorkflowCanvas } from "@/components/workflows/WorkflowCanvas";
 import { Workflow } from "lucide-react";
 import { PageSEO } from "@/components/seo/PageSEO";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function AdminWorkflowsPage() {
+  const log = createClientLogger('admin.adminworkflowspage');
+  log.debug('admin.adminworkflowspage.view');
   return (
     <>
       <PageSEO title="Workflows" description="Configure automações e fluxos de trabalho." path="/admin/workflows" noIndex />

@@ -8,12 +8,15 @@ import { useQuery } from "@tanstack/react-query";
 import { Input } from "@/components/ui/input";
 import { listSicoobLogisticsTracking } from "@/services/sicoob/logisticsReportService";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 function formatDate(value: string | null): string {
   if (!value) return "A confirmar";
   return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
 }
 
 export default function LogisticsReportPage() {
+  const log = createClientLogger('sicoob.logisticsreportpage');
+  log.debug('sicoob.logisticsreportpage.view');
   const [search, setSearch] = useState("");
   const { data: tracking = [], isLoading, isError } = useQuery({
     queryKey: ["sicoob-logistics"],

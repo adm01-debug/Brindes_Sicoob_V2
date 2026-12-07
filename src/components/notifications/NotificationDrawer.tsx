@@ -435,6 +435,19 @@ export const NotificationBell = React.forwardRef<HTMLDivElement, NotificationBel
           )}
         </ScrollArea>
         <NotificationsBadgeStatsPanel />
+        <div className="border-t border-border p-2">
+          <Button
+            variant="ghost"
+            className="w-full justify-center gap-1.5 text-sm"
+            onClick={() => {
+              setIsOpen(false);
+              navigate("/notificacoes");
+            }}
+          >
+            Ver todas as notificações
+            <ExternalLink className="h-3.5 w-3.5" />
+          </Button>
+        </div>
       </SheetContent>
     </Sheet>
   );
