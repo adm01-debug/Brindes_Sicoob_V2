@@ -353,7 +353,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### n8n / webhooks
 
 ### EDG-15  Disparo de webhooks de saída sempre rejeitado
-- Status: PARCIAL
+- Status: COMPLETA — trigger e cron leem `webhook_dispatcher_secret` do Vault (`20261029213000_secure_webhook_dispatcher_callers.sql:162-189`); `20261205100000_provision_webhook_dispatcher_secret.sql` cria o item no Vault e reagenda `webhook-retry-failed`. **Falta só aplicar a migration** (PR #771).
 - Origem: `docs/CONNECTORS_INVENTORY.md:26,32-33` (eventos `quote.created`/`order.created` assinados, retry com backoff); `supabase/config.toml:173-176`.
 - Evidência no código: `webhook-dispatcher/index.ts:64-72` exige `WEBHOOK_DISPATCHER_SECRET` no cabeçalho `x-sicoob-internal-secret` para disparo operacional; o trigger `dispatch_quote_webhook_event` envia só `Content-Type` (`20260927200500_atomic_order_webhook_guard.sql:99-104`) e engole a exceção (`107-109`); o cron `webhook-retry-failed` envia `Authorization: Bearer` de `app.supabase_service_role_key` (`20260419132122_*.sql:30-40,64-71`), também sem o cabeçalho; como nada é registrado em `webhook_deliveries` no 401, nem o retry nem o replay da UI (`FailedDeliveriesPanel.tsx:109`) têm o que reprocessar. `WEBHOOK_DISPATCHER_SECRET` não está em `docs/secrets.md`. Só o modo teste (`WebhookPlaygroundPanel.tsx:52`) funciona.
 - O que falta: despachante SQL que leia o segredo do Vault (padrão de `20260923140000`), atualizar o cron de retry, documentar o segredo, teste ponta a ponta.
@@ -362,7 +362,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-16  Segredos HMAC criados pela UI não chegam às funções
-- Status: PARCIAL
+- Status: COMPLETA — `resolverSegredoDeAssinatura` (`webhook-dispatcher/index.ts:33-39`) e `webhook-inbound/index.ts:99-110` resolvem por `resolveCredential` (banco primeiro, ambiente depois) e falham fechado via `decidirAssinatura`.
 - Origem: `docs/CONNECTORS_INVENTORY.md:33` ("Assinatura HMAC-SHA256 mandatória em todos os eventos").
 - Evidência no código: a UI gera os nomes `OUTBOUND_WEBHOOK_SECRET_<ts>` e `INBOUND_WEBHOOK_HMAC_<slug>` (`WebhooksTab.tsx:107,125`) e o `secrets-manager` aceita esses prefixos gravando em `integration_credentials` (`secrets-manager/index.ts:35-38`), mas `webhook-dispatcher/index.ts:109,198` e `webhook-inbound/index.ts:88` usam apenas `Deno.env.get(secret_ref)`; sem segredo o dispatcher envia **sem** `X-Signature-256` e o inbound marca toda chamada como inválida (401).
 - O que falta: resolver via `resolveCredential` (DB-first) e falhar fechado quando faltar segredo.
