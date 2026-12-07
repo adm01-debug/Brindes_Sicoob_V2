@@ -2,6 +2,9 @@ import { Button } from "@/components/ui/button";
 import { useUpdateOrder, type OrderRow } from "@/hooks";
 import { Play, Package, Truck, CheckCircle, Flag } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/contexts/AuthContext";
+import { OrderService } from "@/services/OrderService";
+import { RevisionRequest } from "./RevisionRequest";
 
 interface OrderSellerActionsProps {
   order: OrderRow;
@@ -17,6 +20,7 @@ const ACTIONS: Partial<Record<OrderRow["status"], { next: OrderRow["status"]; la
 
 export function OrderSellerActions({ order }: OrderSellerActionsProps) {
   const update = useUpdateOrder(order.id, order.status);
+  const { user } = useAuth();
 
   const handleStatusChange = (nextStatus: OrderRow["status"], label: string) => {
     update.mutate({ status: nextStatus }, {
@@ -49,6 +53,16 @@ export function OrderSellerActions({ order }: OrderSellerActionsProps) {
         <span className="text-sm italic text-muted-foreground">
           Aguardando aprovação ou envio ao vendedor.
         </span>
+      )}
+
+      {user && (
+        <RevisionRequest
+          orderId={order.id}
+          onSend={async (notes) => {
+            await OrderService.addComment(order.id, user.id, notes, true);
+            toast.success("Solicitação de revisão registrada");
+          }}
+        />
       )}
     </div>
   );

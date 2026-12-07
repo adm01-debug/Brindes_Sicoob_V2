@@ -431,11 +431,13 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-047  Componentes e serviços Sicoob órfãos
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-07)
 - Origem: componentes criados para o fluxo (previsão de recompra, banner de verba estourada, revisão)
-- Evidência no código: sem importadores — `src/components/sicoob/orders/AIOrderPredictor.tsx` com `src/hooks/sicoob/useAIOrderPredictor.ts`; `src/components/sicoob/BudgetExceededBanner.tsx` com `src/hooks/sicoob/useSicoobBudget.ts`; `src/services/sicoob/userService.ts`; `src/pages/GestorApprovalsPage.tsx` (legado sobre `orders`/`enviado_gestor`, `:49-58`); `src/components/orders/PilotApprovalPanel.tsx`, `RevisionRequest.tsx`, `OrderTrackingTimeline.tsx`
-- O que falta: ligar (o banner de verba e a previsão de recompra fazem sentido no PA) ou remover.
-- Impacto no negócio: funcionalidades prontas que o usuário nunca vê.
+- Evidência no código (antes): `src/components/sicoob/BudgetExceededBanner.tsx` sem importador; `src/components/orders/PilotApprovalPanel.tsx`, `RevisionRequest.tsx` e `OrderTrackingTimeline.tsx` sem importador. `AIOrderPredictor.tsx`, `useAIOrderPredictor.ts`, `useSicoobBudget.ts`, `userService.ts` e `GestorApprovalsPage.tsx` já estavam ligados — o diagnóstico antigo citava esses arquivos por engano.
+- O que foi feito: `PilotApprovalPanel` passou a ser o painel de piloto da aba Itens da página legada `/pedidos/:id` (`src/pages/OrderDetailPage.tsx:113`), no lugar do `OrderPilotWorkflow`; a entrada por URL (capacidade exclusiva do removido) foi portada como campo opcional "ou use a URL de uma arte já hospedada" (`PilotApprovalPanel.tsx:117-137`). `BudgetExceededBanner` monta acima do grid com `currentTotal={order.total}` (`OrderDetailPage.tsx:265`). `RevisionRequest` virou a ação "Solicitar Revisão" da barra do vendedor, gravando comentário interno via `OrderService.addComment(..., true)` (`OrderSellerActions.tsx:52-62`). `OrderTrackingTimeline` + `MultiLevelTracker`, antes com mapa de status legado (`in_production`, `shipped`), passaram a derivar de `ORDER_STATUS_FLOW`/`ORDER_STATUS_LABELS` e montam na aba Logística (`OrderTrackingTimeline.tsx:25-35`, `OrderDetailPage.tsx:116`).
+- Teste de regressão: `tests/components/orders/OrderTrackingTimeline.test.tsx` (3 casos: etapas canônicas, ausência dos rótulos legados, cancelamento fora da trilha).
+- `OrderPilotWorkflow.tsx` foi removido depois de portar item por item (criar piloto por URL, aprovar/revisar/rejeitar, exibir último piloto com badge/data/notas) — as três funções existem no `PilotApprovalPanel`, que ainda envia arquivo de verdade pelo `OrderService.uploadPilotPhoto`.
+- Impacto no negócio: o vendedor vê o estouro de verba antes de faturar, escolhe entre enviar o arquivo do piloto ou reaproveitar uma arte já hospedada, registra pedido de revisão no histórico e acompanha as etapas reais do pedido na aba Logística.
 - Esforço: P
 - Prioridade: P3
 
