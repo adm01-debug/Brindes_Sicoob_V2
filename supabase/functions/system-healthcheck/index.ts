@@ -60,17 +60,27 @@ Deno.serve(async (req) => {
       log.error('database_check_failed', { err: dbError.message, latency: health.services.database.latency });
     }
 
-    // 2. Check Auth — antes era `status = 'healthy'` fixo, então uma queda do
-    // Auth nunca aparecia no healthcheck. Agora faz uma leitura real mínima.
+    // 2. Check Auth
+    // Chamada real ao GoTrue: um 'healthy' fixo escondia o Auth fora do ar e o
+    // status geral continuava verde, porque auth esta na lista de criticos.
     const startAuth = Date.now();
-    const { error: authError } = await supabaseClient.auth.admin.listUsers({ page: 1, perPage: 1 });
-
-    health.services.auth.status = authError ? 'unhealthy' : 'healthy'
-    health.services.auth.latency = Date.now() - startAuth;
-
-    if (authError) {
-      health.services.auth.error = authError.message;
-      log.error('auth_check_failed', { err: authError.message, latency: health.services.auth.latency });
+    try {
+      const authRes = await fetch(`${Deno.env.get('SUPABASE_URL') ?? ''}/auth/v1/health`, {
+        headers: { apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '' },
+        signal: AbortSignal.timeout(3000),
+      });
+      health.services.auth.status = authRes.ok ? 'healthy' : 'unhealthy';
+      health.services.auth.latency = Date.now() - startAuth;
+      if (!authRes.ok) {
+        health.services.auth.error = `http_${authRes.status}`;
+        log.warn('auth_check_failed', { status: authRes.status, latency: health.services.auth.latency });
+      }
+    } catch (e) {
+      const message = errorMessage(e);
+      health.services.auth.status = 'unhealthy';
+      health.services.auth.latency = Date.now() - startAuth;
+      health.services.auth.error = message;
+      log.warn('auth_check_failed', { err: message });
     }
 
     // 3. Check External DB Bridge
