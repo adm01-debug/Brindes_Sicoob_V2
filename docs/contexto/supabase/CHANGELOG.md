@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 15:16 UTC
+
+- **functions** adicionado (1): `public.check_webhook_delivery_health()`
+- **functions** alterado (1): `public.get_webhook_delivery_summary(_minutes integer)`
+- **lints** adicionado (1): `rpc_anon_executable:public.check_webhook_delivery_health()`
+
 ## 2026-12-07 03:34 UTC
 
 - **functions** alterado (2): `public.desativar_ausentes_espelho(p_tabela text, p_ids uuid[])`, `public.dispatch_sincronizacao_cadastros()`

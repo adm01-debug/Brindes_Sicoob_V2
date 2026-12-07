@@ -2105,7 +2105,7 @@
    "arquivos_puxados": 38
   },
   {
-   "protegida": false,
+   "protegida": true,
    "wrappers": [
     "RouteSuspense"
    ],

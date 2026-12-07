@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(inventario): estado real do banco e do codigo [auto] (#774)",
    "feat(telemetria): eventos de uso do produto gravados e exibidos em /admin/performance (#760)",
    "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)",
    "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)",
-   "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)",
-   "docs(admin): ADM-44 deixa de constar como mock pendente (#766)"
+   "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

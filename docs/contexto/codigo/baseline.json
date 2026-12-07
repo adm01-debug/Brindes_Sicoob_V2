@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4f5296daa1e4969a00c3a50fb210b8107fbb9af6",
+  "commit": "25b9ec14b4ba56d1afa3afc15439d9b2a1eae95f",
   "branch": "main",
-  "data_commit": "2026-12-06T23:58:07Z",
+  "data_commit": "2026-12-07T11:18:08Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "25b9ec1",
+    "data": "2026-12-07",
+    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#774)"
+   },
    {
     "sha": "4f5296d",
     "data": "2026-12-06",
@@ -126,11 +131,6 @@
     "sha": "974ffbd",
     "data": "2026-12-06",
     "assunto": "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)"
-   },
-   {
-    "sha": "582b6ac",
-    "data": "2026-12-05",
-    "assunto": "docs(lacunas): fecha 5 lacunas que ja estavam implementadas na main (#705)"
    }
   ],
   "arquivos_mudados_7d": 620,
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

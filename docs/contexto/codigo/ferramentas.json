@@ -2393,12 +2393,11 @@
    "src/components/layout/ProtectedRoute.tsx",
    "src/components/routing/GlobalExitGuard.tsx"
   ],
-  "rotas_protegidas": 124,
+  "rotas_protegidas": 125,
   "rotas_publicas": [
    "/*",
    "/*",
    "/403",
-   "/admin/recomendacoes-ramo",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

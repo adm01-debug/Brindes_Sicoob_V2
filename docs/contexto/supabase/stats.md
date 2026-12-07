@@ -7,7 +7,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | métrica | valor |
 |---|---|
 | tamanho | 287.6 MB |
-| schema public | 216.1 MB |
+| schema public | 216.2 MB |
 | schema private | 33.6 MB |
 
 
@@ -21,39 +21,39 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | private._backup_workspace_notifications_20261202 | ~89.1k | 33.5 MB | 33.5 MB | 0 B | 0 | 4 |  | 2026-12-02 |
 | public.notification_logs | ~78.5k | 19.2 MB | 15.2 MB | 4.0 MB | 0 | ~20 | ~50 | 2026-12-02 |
 | public.admin_audit_log_y2026_m10 | ~20.3k | 17.9 MB | 9.1 MB | 8.8 MB | ~20 | 5 | ~21.5k | 2026-10-28 |
-| public.sicoob_approval_worker_dispatches | ~43.2k | 16.2 MB | 10.2 MB | 5.9 MB | ~5.6k | ~79k | ~258.6k | 2026-12-05 |
-| public.e2e_cleanup_audit | ~10.5k | 6.6 MB | 3.6 MB | 3.0 MB | 7 | ~20 | ~10 | 2026-10-30 |
+| public.sicoob_approval_worker_dispatches | ~43.2k | 16.2 MB | 10.2 MB | 6.0 MB | ~7.1k | ~79.7k | ~260.9k | 2026-12-05 |
+| public.e2e_cleanup_audit | ~10.5k | 6.6 MB | 3.6 MB | 3.0 MB | 7 | ~20 | ~20 | 2026-10-30 |
 | public.login_attempts | ~7.7k | 3.1 MB | 2.1 MB | 984.0 KB | 0 | ~910 | ~6.5k | 2026-10-18 |
 | public.mcp_access_violations | ~2k | 1016.0 KB | 496.0 KB | 480.0 KB | ~180 | ~20 | ~4.2k | 2026-10-27 |
-| public.espelho_fornecedores | ~750 | 784.0 KB | 544.0 KB | 200.0 KB | 0 | 5 | ~1.5k | 2026-12-06 |
+| public.espelho_fornecedores | ~750 | 784.0 KB | 544.0 KB | 200.0 KB | 0 | 6 | ~2.3k | 2026-12-07 |
 | public.admin_audit_log_y2026_m09 | ~180 | 504.0 KB | 256.0 KB | 208.0 KB | 0 | ~670 | ~9.5k |  |
 | public.quotes | 0 | 320.0 KB | 8.0 KB | 288.0 KB | ~10 | ~1.4k | ~45.6k | 2026-11-07 |
-| public.connection_test_history | ~400 | 264.0 KB | 72.0 KB | 152.0 KB | ~30 | ~7.7k | ~17.1k | 2026-12-06 |
-| public.espelho_transportadoras | ~110 | 200.0 KB | 80.0 KB | 80.0 KB | 0 | ~10 | ~230 | 2026-12-06 |
+| public.connection_test_history | ~400 | 264.0 KB | 72.0 KB | 152.0 KB | ~130 | ~7.8k | ~17.2k | 2026-12-06 |
+| public.espelho_transportadoras | ~110 | 200.0 KB | 80.0 KB | 80.0 KB | 0 | ~10 | ~340 | 2026-12-07 |
 | public.sicoob_invitations | 0 | 184.0 KB | 8.0 KB | 168.0 KB | 0 | ~30 | ~130 |  |
-| public.sicoob_orders | 0 | 184.0 KB | 8.0 KB | 152.0 KB | 7 | ~2.8k | ~5.8k | 2026-10-16 |
+| public.sicoob_orders | 0 | 184.0 KB | 8.0 KB | 152.0 KB | 7 | ~2.9k | ~5.8k | 2026-10-16 |
 | public.orders | 0 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~30 | ~12.2k |  |
-| public.request_rate_limits | ~10 | 160.0 KB | 16.0 KB | 104.0 KB | ~50 | ~1.4k | ~11.8k | 2026-12-07 |
+| public.request_rate_limits | ~10 | 160.0 KB | 16.0 KB | 104.0 KB | ~20 | ~1.5k | ~13.4k | 2026-12-07 |
 | public.admin_audit_log_default | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~360 | ~10.9k |  |
-| public.admin_audit_log_y2026_m05 | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~670 | ~160 |  |
+| public.admin_audit_log_y2026_m05 | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~680 | ~160 |  |
 | public.admin_audit_log_y2026_m08 | 0 | 152.0 KB | 8.0 KB | 136.0 KB | 0 | ~670 | ~160 |  |
 | public.profiles | ~10 | 144.0 KB | 24.0 KB | 80.0 KB | ~10 | ~41.7M | ~632.9k | 2026-10-28 |
 | public.admin_audit_log_y2026_m11 | 0 | 136.0 KB | 8.0 KB | 120.0 KB | 3 | ~360 | ~10.9k |  |
 | public.admin_audit_log_y2026_m12 | 0 | 136.0 KB | 8.0 KB | 120.0 KB | 5 | ~360 | ~10.9k |  |
-| public.bot_detection_log | ~20 | 128.0 KB | 24.0 KB | 64.0 KB | ~20 | ~580 | ~2.1k | 2026-11-13 |
+| public.bot_detection_log | ~20 | 128.0 KB | 24.0 KB | 64.0 KB | ~20 | ~600 | ~2.1k | 2026-11-13 |
 | public.pa_budgets | 6 | 128.0 KB | 8.0 KB | 80.0 KB | 9 | ~120 | ~290 | 2026-12-03 |
 | public.search_analytics | 0 | 128.0 KB | 8.0 KB | 112.0 KB | 3 | ~30 | ~810 |  |
 | public.e2e_cleanup_rate_limit | ~390 | 112.0 KB | 32.0 KB | 40.0 KB | ~30 | ~220 | ~12.8k | 2026-10-29 |
-| public.product_views | ~60 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~810 | ~1.5k |  |
-| public.sicoob_approval_requests | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 5 | ~40 | ~75.8k |  |
+| public.product_views | ~60 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~820 | ~1.5k |  |
+| public.sicoob_approval_requests | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 5 | ~50 | ~76.5k |  |
 | public.admin_config_audit | ~70 | 104.0 KB | 40.0 KB | 32.0 KB | ~40 | ~20 | ~30 |  |
-| public.external_connections | 2 | 104.0 KB | 8.0 KB | 88.0 KB | 4 | ~23.7k | ~120 |  |
-| public.cooperativas | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | ~220 | ~650 |  |
-| public.espelho_colaboradores | 0 | 96.0 KB | 16.0 KB | 48.0 KB | ~20 | 5 | ~30 |  |
+| public.external_connections | 2 | 104.0 KB | 8.0 KB | 88.0 KB | ~20 | ~24k | ~120 |  |
+| public.cooperativas | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 2 | ~230 | ~650 |  |
+| public.espelho_colaboradores | 0 | 96.0 KB | 16.0 KB | 48.0 KB | 2 | 7 | ~50 |  |
 | public.favorite_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 6 | ~4.1k | ~10.1k |  |
 | public.favorite_lists | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 9 | ~20 | ~38.4k |  |
 | public.order_consolidations | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~20 | ~70 |  |
-| public.pa_budget_entries | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~30 | ~50 |  |
+| public.pa_budget_entries | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~40 | ~50 |  |
 | public.password_reset_requests | 1 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~3.3k | 0 |  |
 | public.sicoob_invitation_events | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 0 | ~10 | ~70 |  |
 | public.inbound_webhook_endpoints | 0 | 88.0 KB | 24.0 KB | 32.0 KB | ~20 | ~20 | ~130 |  |
@@ -70,45 +70,45 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.admin_audit_log_y2027_m02 | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~360 | ~10.9k |  |
 | public.admin_audit_log_y2027_m03 | 0 | 80.0 KB | 0 B | 72.0 KB | 0 | ~360 | ~10.9k |  |
 | public.catalog_marketing_terms | ~30 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~50 | ~8k |  |
-| public.order_audit_events | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 7 | ~30 |  |
+| public.order_audit_events | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 8 | ~30 |  |
 | public.ownership_audit_reports | 0 | 80.0 KB | 16.0 KB | 32.0 KB | 0 | ~10 | ~10 |  |
 | public.postos_atendimento | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~380 | ~1.6k |  |
-| public.sicoob_delivery_destinations | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 7 | 0 |  |
+| public.sicoob_delivery_destinations | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | 8 | 0 |  |
 | public.sicoob_delivery_receipt_events | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~10 | ~30 |  |
-| public.sicoob_order_history | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~10 | ~100 |  |
+| public.sicoob_order_history | 0 | 80.0 KB | 8.0 KB | 64.0 KB | ~20 | ~20 | ~110 |  |
 | public.sicoob_order_items | 0 | 80.0 KB | 16.0 KB | 32.0 KB | ~30 | ~10 | ~30 |  |
-| public.product_component_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | 6 | 0 |  |
-| public.product_group_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | 6 | 0 |  |
-| public.sicoob_delivery_allocations | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 0 | 8 | 0 |  |
+| public.product_component_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | 7 | 0 |  |
+| public.product_group_location_techniques | 0 | 72.0 KB | 8.0 KB | 56.0 KB | 0 | 7 | 0 |  |
+| public.sicoob_delivery_allocations | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 0 | 9 | 0 |  |
 | public.sicoob_order_payments | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~1.5k | ~100 |  |
 | public.sicoob_order_shipments | 0 | 72.0 KB | 0 B | 64.0 KB | 0 | ~20 | ~80 |  |
 | public.bitrix_deals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 1 |  |
 | public.cooperativa_budgets | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~20 | ~20 |  |
 | public.discount_approval_requests | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~710 | ~32.4k |  |
-| public.external_connections_sync_log | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 6 | ~180 |  |
+| public.external_connections_sync_log | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 7 | ~180 |  |
 | public.integration_credentials | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~20 | ~1.2M |  |
 | public.notification_preferences | ~10 | 64.0 KB | 8.0 KB | 16.0 KB | 6 | ~79.6k | ~80 | 2026-10-16 |
 | public.order_items | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~3.3k | ~100 |  |
-| public.product_component_locations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 6 | 0 |  |
-| public.product_group_components | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 6 | 0 |  |
-| public.product_group_locations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 6 | 0 |  |
-| public.quote_approval_evidence_keys | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | 2 |  |
+| public.product_component_locations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 7 | 0 |  |
+| public.product_group_components | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 7 | 0 |  |
+| public.product_group_locations | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 7 | 0 |  |
+| public.quote_approval_evidence_keys | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~20 | 2 |  |
 | public.quote_approval_tokens | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~840 | ~840 |  |
-| public.quote_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~620 | ~70 |  |
-| public.sicoob_approval_deliveries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~119.4k | ~344.9k |  |
-| public.sicoob_approval_policies | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | 9 | ~170 |  |
-| public.sicoob_order_artwork_versions | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~10 | ~80 |  |
+| public.quote_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~630 | ~70 |  |
+| public.sicoob_approval_deliveries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~120.4k | ~348k |  |
+| public.sicoob_approval_policies | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | ~170 |  |
+| public.sicoob_order_artwork_versions | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~20 | ~80 |  |
 | public.step_up_audit_log | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 0 | ~20 | 0 |  |
 | public.webhook_deliveries | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 7 | ~1.9k | ~1.9k |  |
-| public.webhook_retry_claims | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~220 | ~20 |  |
+| public.webhook_retry_claims | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~290 | ~20 |  |
 | public.bitrix_sync_logs | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 0 | ~10 | ~30 |  |
-| public.magic_up_generations | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~10 | ~870 |  |
+| public.magic_up_generations | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~870 |  |
 | public.mcp_api_keys | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 5 | ~2.2k | 6 |  |
-| public.notifications | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~30 | ~860 |  |
-| public.order_consolidation_orders | 0 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | 8 | 0 |  |
+| public.notifications | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~30 | ~870 |  |
+| public.order_consolidation_orders | 0 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | 9 | 0 |  |
 | public.order_duplicate_requests | 0 | 56.0 KB | 8.0 KB | 48.0 KB | 0 | ~10 | ~30 |  |
-| public.order_invoices | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~10 | ~40 |  |
-| public.outbound_webhooks | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 6 | ~13.4k | ~20 |  |
+| public.order_invoices | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~40 |  |
+| public.outbound_webhooks | 0 | 56.0 KB | 8.0 KB | 40.0 KB | 6 | ~13.5k | ~20 |  |
 | public.sicoob_approval_delegations | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~50 | ~60 |  |
 | public.sicoob_order_invoices | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~40 |  |
 | private.quote_price_attestations | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | 8 | 0 |  |
@@ -116,29 +116,29 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.bitrix_clients | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 0 |  |
 | public.collections | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~75.3k |  |
 | public.custom_kits | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~1.9k | ~6.8k |  |
-| public.favorite_item_reactions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 6 | 0 |  |
+| public.favorite_item_reactions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 7 | 0 |  |
 | public.magic_up_public_shares | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | 0 |  |
 | public.mockup_drafts | 5 | 48.0 KB | 8.0 KB | 32.0 KB | ~10 | ~610 | ~400 |  |
-| public.newsletter_subscribers | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | 6 | 0 |  |
-| public.order_comments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 8 | ~30 |  |
+| public.newsletter_subscribers | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | 7 | 0 |  |
+| public.order_comments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | 9 | ~30 |  |
 | public.order_payments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~40 |  |
-| public.order_pilot_approvals | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~10 | ~40 |  |
-| public.personalization_simulations | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | ~30 |  |
-| public.product_group_members | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | 0 |  |
+| public.order_pilot_approvals | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~40 |  |
+| public.personalization_simulations | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | ~30 |  |
+| public.product_group_members | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 7 | 0 |  |
 | public.qa_runs | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~40 | 0 |  |
 | public.quote_comments | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~160 |  |
 | public.quote_items | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 4 | ~10.5k | ~210 |  |
 | public.quote_save_idempotency | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 3 | ~20 | ~50 |  |
-| public.sales_goals | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | 0 |  |
+| public.sales_goals | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 0 |  |
 | public.seller_cart_items | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~40 | ~16k | ~270 |  |
 | public.seller_carts | 2 | 48.0 KB | 8.0 KB | 32.0 KB | ~40 | ~39.1k | ~39.6k |  |
 | public.sicoob_centrais | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~20 | 2 |  |
-| public.sicoob_document_registry | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~10 | ~30 |  |
-| public.sicoob_manager_audit | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | ~30 |  |
-| public.sincronizacoes_execucoes | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 5 | 0 |  |
+| public.sicoob_document_registry | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~20 | ~30 |  |
+| public.sicoob_manager_audit | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 7 | ~30 |  |
+| public.sincronizacoes_execucoes | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | 6 | 0 |  |
 | public.step_up_tokens | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~5.8k | 0 |  |
 | public.user_comparisons | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~840 | ~860 |  |
-| public.user_onboarding | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~10 | ~69.4k |  |
+| public.user_onboarding | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~20 | ~69.4k |  |
 | public.webhook_delivery_metrics | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~10 | ~10.5k |  |
 | public.access_blocked_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.access_security_settings | 1 | 40.0 KB | 8.0 KB | 32.0 KB | 0 | ~3.3k | 0 |  |
@@ -146,24 +146,24 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.art_file_attachments | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.audit_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.city_whitelist | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~610 | ~40 |  |
-| public.collection_item_reactions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 6 | 0 |  |
+| public.collection_item_reactions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | 0 |  |
 | public.collection_items | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~1.2k | 0 |  |
-| public.collection_items_trash | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~60 |  |
+| public.collection_items_trash | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~60 |  |
 | public.follow_up_reminders | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | ~30 |  |
-| public.ip_access_control | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~70 | ~7.2k |  |
+| public.ip_access_control | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~80 | ~7.2k |  |
 | public.ip_whitelist | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~620 | ~730 |  |
-| public.kit_collaborators | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 0 |  |
+| public.kit_collaborators | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
 | public.limit_increase_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~70 |  |
-| public.mockup_prompt_configs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | ~310 |  |
+| public.mockup_prompt_configs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 8 | ~310 |  |
 | public.order_logistics_tracking | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.order_templates | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~30 |  |
-| public.product_categories | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 7 | 1 |  |
+| public.product_categories | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | 8 | 1 |  |
 | public.product_price_freshness_overrides | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~320 | ~110 |  |
-| public.push_subscriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 5 |  |
-| public.rls_denial_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~310 |  |
-| public.role_migration_items | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 0 |  |
-| public.scheduled_notifications | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | ~400 |  |
-| public.sicoob_order_item_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~40 |  |
+| public.push_subscriptions | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | 6 |  |
+| public.rls_denial_log | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~310 |  |
+| public.role_migration_items | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | 0 |  |
+| public.scheduled_notifications | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~30 | ~540 |  |
+| public.sicoob_order_item_logs | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~40 |  |
 | public.sicoob_quote_reorder_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | ~20 |  |
 | public.sicoob_reorder_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~10 | 8 |  |
 | public.ai_insights_cache | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~1.1k |  |
@@ -171,98 +171,98 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.blog_posts | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~30 |  |
 | public.catalog_product_marketing | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | ~79.9k |  |
 | public.cms_banners | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~3.5k | 0 |  |
-| public.comparison_reactions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
+| public.comparison_reactions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | 0 |  |
 | public.cost_centers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 1 |  |
 | public.export_audit_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~40 |  |
-| public.export_jobs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~80.9k |  |
-| public.favorite_items_trash | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~4.2k |  |
-| public.file_scan_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 5 |  |
-| public.kit_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
+| public.export_jobs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~81.6k |  |
+| public.favorite_items_trash | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~4.2k |  |
+| public.file_scan_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 6 |  |
+| public.kit_comments | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | 0 |  |
 | public.kit_share_tokens | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~810 | 0 |  |
 | public.kit_templates | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~790 |  |
-| public.magic_up_brand_kits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
+| public.magic_up_brand_kits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.magic_up_reactions | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
-| public.mcp_key_auto_revocations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 2 |  |
+| public.mcp_key_auto_revocations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 2 |  |
 | public.mockup_templates | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
-| public.notification_digests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | ~400 |  |
-| public.order_approval_history | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | ~30 |  |
+| public.notification_digests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | ~540 |  |
+| public.order_approval_history | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 8 | ~30 |  |
 | public.organization_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | ~69k |  |
-| public.ownership_repair_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
-| public.pa_budget_allocations | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~10 | 1 |  |
-| public.pa_singularidades | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | 0 |  |
+| public.ownership_repair_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | 0 |  |
+| public.pa_budget_allocations | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~20 | 1 |  |
+| public.pa_singularidades | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 8 | 0 |  |
 | public.pontos_atendimento | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
-| public.product_components | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 6 | 0 |  |
-| public.product_groups | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 6 | 0 |  |
-| public.product_sync_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | ~7.9k |  |
-| public.public_token_failures | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | 0 |  |
-| public.qa_release_evidences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | ~30 |  |
-| public.qa_releases | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 9 | ~30 |  |
+| public.product_components | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 7 | 0 |  |
+| public.product_groups | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 7 | 0 |  |
+| public.product_sync_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | ~7.9k |  |
+| public.public_token_failures | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~70 | 0 |  |
+| public.qa_release_evidences | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~30 |  |
+| public.qa_releases | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~30 |  |
 | public.qa_rls_audits | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~10 | 0 |  |
-| public.quote_audit_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~50 |  |
+| public.quote_audit_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~30 | ~50 |  |
 | public.quote_consolidations | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~30 |  |
 | public.quote_templates | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.3k | ~40 |  |
-| public.role_migration_batches | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 6 | 0 |  |
-| public.secret_rotation_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.6k | ~4.5k |  |
-| public.seller_discount_limits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | ~1.4k |  |
+| public.role_migration_batches | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | 7 | 0 |  |
+| public.secret_rotation_log | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~3.7k | ~4.5k |  |
+| public.seller_discount_limits | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~1.4k |  |
 | public.sicoob_kit_quote_requests | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 8 |  |
 | public.sicoob_temas | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~20 | 0 |  |
 | public.step_up_challenges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~5.8k | 0 |  |
-| public.system_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~20 | ~2.7k |  |
+| public.system_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 2 | ~20 | ~2.8k |  |
 | public.telemetry_logs | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | ~40 |  |
-| public.admin_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | ~3.6k |  |
+| public.admin_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | ~3.6k |  |
 | public.cart_items | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~30 |  |
 | public.cart_templates | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~7k |  |
-| public.cooperativas_parceiras | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
-| public.coupons | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
-| public.device_login_notifications | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
-| public.expert_conversations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~57.8k |  |
-| public.expert_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 0 |  |
-| public.hardening_health_snapshots | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 1 |  |
+| public.cooperativas_parceiras | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
+| public.coupons | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
+| public.device_login_notifications | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
+| public.expert_conversations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~57.8k |  |
+| public.expert_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
+| public.hardening_health_snapshots | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 1 |  |
 | public.inbound_webhook_events | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~60 |  |
-| public.kit_variants | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 0 |  |
-| public.magic_up_campaigns | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~840 |  |
+| public.kit_variants | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
+| public.magic_up_campaigns | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~840 |  |
 | public.magic_up_comments | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.manager_notification_config | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
-| public.mockup_prompt_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 0 |  |
+| public.mockup_prompt_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
 | public.notification_channels | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
-| public.notification_templates | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
+| public.notification_templates | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.optimization_queue | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~3k | 0 |  |
 | public.optimization_queue_runs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
-| public.order_logistics | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
-| public.order_template_items | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
+| public.order_logistics | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
+| public.order_template_items | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
 | public.organizations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
-| public.pa_category_thresholds | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | 9 | 0 |  |
-| public.pa_notification_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 0 |  |
+| public.pa_category_thresholds | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
+| public.pa_notification_settings | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
 | public.permissions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~320 | 0 |  |
 | public.price_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 3 |  |
-| public.qa_run_steps | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
-| public.quote_item_personalizations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 8 |  |
+| public.qa_run_steps | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
+| public.quote_item_personalizations | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 8 |  |
 | public.role_permissions | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~61.6k | ~1.9k |  |
-| public.saved_filters | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~250 | ~4.6k |  |
-| public.saved_trends_views | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~830 |  |
-| public.scheduled_exports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~80.4k | ~550 |  |
-| public.scheduled_reports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~1.3k | ~1.4k |  |
+| public.saved_filters | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~260 | ~4.6k |  |
+| public.saved_trends_views | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~830 |  |
+| public.scheduled_exports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~81.1k | ~550 |  |
+| public.scheduled_reports | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~1.4k | ~1.5k |  |
 | public.sensitive_access_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
-| public.sicoob_approval_delivery_archive | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 8 | 0 |  |
-| public.singulares | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 6 | 0 |  |
-| public.user_known_devices | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | ~1.7k |  |
-| public.user_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
+| public.sicoob_approval_delivery_archive | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 9 | 0 |  |
+| public.singulares | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | 7 | 0 |  |
+| public.user_known_devices | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~1.7k |  |
+| public.user_preferences | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.video_variant_links | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~250 | 0 |  |
 | public.voice_command_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | 0 |  |
 | public.webhook_configs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~20 | ~40 |  |
 | public.webhook_logs | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~10 | 0 |  |
-| public.campaigns | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 9 | 0 |  |
+| public.campaigns | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public.category_icons | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~7.3k | 0 |  |
-| public.cms_config | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 6 | 0 |  |
+| public.cms_config | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 7 | 0 |  |
 | public.cms_sections | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3.6k | 0 |  |
-| public.component_media | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 9 | 0 |  |
+| public.component_media | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public.generated_mockups | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~8.6k | 0 |  |
-| public.mcp_full_grantors | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 7 | 7 |  |
+| public.mcp_full_grantors | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 8 | 8 |  |
 | public.portfolio_items | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public.sicoob_performance_reports | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
-| public.sicoob_rls_audit_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 6 | 0 |  |
+| public.sicoob_rls_audit_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 7 | 0 |  |
 | public.simulator_wizard_drafts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~910 | 0 |  |
-| public.test_suites_runs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 9 | 0 |  |
+| public.test_suites_runs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~10 | 0 |  |
 | public._backup_custom_kits_pinned_20261118 | 0 | 8.0 KB | 0 B | 8.0 KB | 0 | ~20 | 0 |  |
 | public.admin_audit_log | 0 | 0 B | 0 B | 0 B | 0 | 0 | 0 |  |
 
@@ -300,27 +300,27 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~43.2k | ~31.7M | 733.46 | `SELECT public.monitor_sicoob_approval_worker()` |
-| postgres | ~81.8k | ~6.9M | 84.78 | `SELECT public.dispatch_sicoob_approval_worker()` |
-| postgres | ~86.5k | ~5.8M | 67.40 | `SELECT public.dispatch_sicoob_export_worker()` |
+| postgres | ~43.5k | ~31.9M | 733.69 | `SELECT public.monitor_sicoob_approval_worker()` |
+| postgres | ~82.5k | ~7M | 84.51 | `SELECT public.dispatch_sicoob_approval_worker()` |
+| postgres | ~87.2k | ~5.9M | 67.21 | `SELECT public.dispatch_sicoob_export_worker()` |
 | authenticated | ~105.4k | ~4.3M | 40.78 | `WITH pgrst_source AS (UPDATE "public"."profiles" SET "last_login_at" = "pgrst_body"."last_login_at" FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "last_login_at" FROM json_to_record(pgrst_payload.json_data` |
 | authenticated | ~2.6k | ~3.8M | 1444.75 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."id" FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."created_at" >= $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count AS (SELECT $5 FROM "public"."que` |
-| postgres | ~840 | ~2.8M | 3398.82 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| service_role | ~75.6k | ~2.6M | 34.72 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_request_id" FROM json_to_record(pgrst_payload.json_data) AS _("p_request_id" uuid) LIMIT $4) pgrst_body , LATERA` |
+| postgres | ~840 | ~2.8M | 3395.68 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| service_role | ~76.3k | ~2.6M | 34.57 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_request_id" FROM json_to_record(pgrst_payload.json_data) AS _("p_request_id" uuid) LIMIT $4) pgrst_body , LATERA` |
 | authenticated | ~2.7k | ~2.6M | 972.64 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."id" FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."cache_hit" = $1 AND "public"."query_telemetry"."created_at" >= $2 LIMIT $3 OFFSET $4 ) , pgr` |
 | authenticated | ~6.6k | ~2.1M | 323.78 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry".* FROM "public"."query_telemetry" WHERE "public"."query_telemetry"."severity" = $1 AND "public"."query_telemetry"."created_at" >= $2 LIMIT $3 OFFSET $4 ) , pgrst_s` |
 | authenticated | ~62.5k | ~1.7M | 27.94 | `WITH pgrst_source AS ( SELECT "public"."workspace_notifications".* FROM "public"."workspace_notifications" WHERE "public"."workspace_notifications"."user_id" = $1 ORDER BY "public"."workspace_notifications"."created_at" ` |
 | service_role | ~2k | ~1.7M | 819.47 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_user_id", "_reason", "_source", "_operation", "_target_key_id", "_ip", "_user_agent", "_request_id", "_d` |
 | authenticated | ~2.5k | ~1.5M | 607.74 | `WITH pgrst_source AS ( SELECT "public"."query_telemetry"."duration_ms", "public"."query_telemetry"."severity", "public"."query_telemetry"."record_count", "public"."query_telemetry"."created_at", "public"."query_telemetry` |
-| authenticator | ~1.3k | ~1.5M | 1119.13 | `SELECT name FROM pg_timezone_names` |
+| authenticator | ~1.4k | ~1.5M | 1116.37 | `SELECT name FROM pg_timezone_names` |
 | authenticated | ~116.4k | ~1.4M | 12.20 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM "public"."get_sicoob_access_state"() pgrst_call) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t) AS page_total, coalesce(json_agg(_postgrest_t), $4) ` |
-| authenticated | ~73.4k | ~1.3M | 18.36 | `WITH pgrst_source AS (INSERT INTO "public"."telemetry_events"("event_type", "metadata", "severity", "url", "user_agent") SELECT "pgrst_body"."event_type", "pgrst_body"."metadata", "pgrst_body"."severity", "pgrst_body"."u` |
+| postgres | ~21.8k | ~1.3M | 61.84 | `SELECT public.dispatch_sicoob_external_db_keepalive()` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 7 |
+| authenticator | idle | 6 |
 | pgbouncer | idle | 1 |
 | postgres | active | 1 |
 | postgres | idle | 1 |
