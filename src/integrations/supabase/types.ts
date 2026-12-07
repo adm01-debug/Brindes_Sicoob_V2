@@ -8572,6 +8572,9 @@ export type Database = {
           synced_at: string | null
           synced_to_bitrix: boolean | null
           tags: string[] | null
+          tax_note: string | null
+          taxes_included: string[]
+          taxes_pending: string[]
           total: number
           total_cost: number | null
           updated_at: string
@@ -8624,6 +8627,9 @@ export type Database = {
           sent_at?: string | null
           shipping_cost?: number | null
           shipping_type?: string | null
+          tax_note?: string | null
+          taxes_included?: string[]
+          taxes_pending?: string[]
           singular_id?: string | null
           status?: string
           subtotal?: number
@@ -8683,6 +8689,9 @@ export type Database = {
           sent_at?: string | null
           shipping_cost?: number | null
           shipping_type?: string | null
+          tax_note?: string | null
+          taxes_included?: string[]
+          taxes_pending?: string[]
           singular_id?: string | null
           status?: string
           subtotal?: number

@@ -9,6 +9,7 @@ import { useQuoteUrlPrefill } from "./useQuoteUrlPrefill";
 import { logger } from "@/lib/logger";
 import type { Product } from "@/types/quote-builder";
 import { loadQuoteProductsByIds } from "@/hooks/quote/useQuoteProductSearch";
+import { formatTaxList } from "@/lib/taxSituation";
 
 export const QUOTE_LOAD_FAILED =
   "Não foi possível carregar este orçamento. Verifique a conexão e tente novamente.";
@@ -40,6 +41,8 @@ interface InitParams {
     setPaymentTerms: (v: string) => void;
     setShippingType: (v: string) => void;
     setShippingCost: (v: number) => void;
+    setTaxesIncluded: (v: string) => void;
+    setTaxesPending: (v: string) => void;
     setDeliveryMode: (v: "prazo" | "data") => void;
     setDeliveryDate: (v: Date | undefined) => void;
     setDeliveryTime: (v: string) => void;
@@ -220,6 +223,8 @@ function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
   if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms);
   if (quote.shipping_type) setters.setShippingType(quote.shipping_type);
   if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost);
+  setters.setTaxesIncluded(formatTaxList(quote.taxes_included));
+  setters.setTaxesPending(formatTaxList(quote.taxes_pending));
   if (quote.items) setters.setItems(quote.items);
   if (quote.tags) setters.setTags(quote.tags);
 }
