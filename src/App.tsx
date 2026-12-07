@@ -46,6 +46,7 @@ const queryClient = createQueryClient();
 
 import { ThemeInitializer } from '@/components/system/ThemeInitializer';
 
+import { CmsConfigApplier } from '@/components/seo/CmsConfigApplier';
 const RouteSuspense = ({ children }: { children: ReactNode }) => {
   const { pathname } = useLocation();
   return (
@@ -191,6 +192,7 @@ const App = () => {
       <SystemFeaturesProvider>
       <ThemeProvider>
         <ThemeInitializer />
+        <CmsConfigApplier />
         <AccessibilityProvider>
           <AriaLiveProvider>
             <TooltipProvider>
