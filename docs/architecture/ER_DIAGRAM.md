@@ -18,8 +18,8 @@ erDiagram
     ORDERS ||--|{ ORDER_ITEMS : contains
     QUOTES ||--o| ORDERS : converts_to
     
-    PA_BUDGETS ||--|| PONTOS_ATENDIMENTO : assigned_to
-    SINGULARES ||--o{ PONTOS_ATENDIMENTO : manages
+    COOPERATIVAS ||--o{ POSTOS_ATENDIMENTO : manages
+    PA_BUDGETS ||--|| POSTOS_ATENDIMENTO : assigned_to
 ```
 
 ## Tabelas Principais
@@ -31,9 +31,11 @@ erDiagram
 - **orders**: Pedidos aprovados e prontos para faturamento.
 
 ### Organização Sicoob
-- **singulares**: Unidades centrais/cooperativas.
-- **pontos_atendimento (PA)**: Unidades de ponta que realizam pedidos.
-- **pa_budgets**: Limites de verba e alçada por PA/Mês.
+- **cooperativas**: Unidades centrais/cooperativas — **tabela viva** usada pelas telas (`from("cooperativas")` em `src/`).
+- **postos_atendimento**: Unidades de ponta (PA) que realizam pedidos — **tabela viva**, a mais referenciada do módulo.
+- **pa_budgets**: Limites de verba e alçada por PA/Mês (com `pa_budget_entries` como livro-razão).
+
+> **Legado vazio (DB-21/SIC-006):** `singulares`, `pontos_atendimento` e `pa_singularidades` existem no banco com **0 linhas** (medido em 07/12/2026) e **nenhum** `.from()` em `src/` — o fluxo usa `cooperativas`/`postos_atendimento`. As três foram substituídas e são candidatas a remoção numa migration de limpeza, que depende do dono. Enquanto existirem, ninguém deve cadastrar PA nelas.
 
 ### Segurança e Governança
 - **profiles**: Dados estendidos do usuário Supabase Auth.

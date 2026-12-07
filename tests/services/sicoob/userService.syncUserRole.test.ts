@@ -3,18 +3,33 @@ import { resolve } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Op =
-  | { kind: "delete"; table: string; userId: string; notColumn?: string; notOperator?: string; notValue?: string }
-  | { kind: "insert"; table: string; row: Record<string, unknown> }
+  | {
+      kind: "delete";
+      table: string;
+      userId: string;
+      notColumn?: string;
+      notOperator?: string;
+      notValue?: string;
+      neqColumn?: string;
+      neqValue?: string;
+    }
+  | {
+      kind: "upsert";
+      table: string;
+      row: Record<string, unknown>;
+      onConflict?: string;
+      ignoreDuplicates?: boolean;
+    }
   | { kind: "update"; table: string; values: Record<string, unknown>; column: string; userId: string }
   | { kind: "select"; table: string; columns: string; column: string; userId: string };
 
 const harness = vi.hoisted(() => ({
   ops: [] as Op[],
   deleteError: null as unknown,
-  insertError: null as unknown,
+  upsertError: null as unknown,
   updateError: null as unknown,
   selectError: null as unknown,
-  // profiles.id -> auth.users.id; ausente = ficha órfã (sem conta)
+  // profiles.id -> auth.users.id; ausente = ficha orfa (sem conta)
   authUserByProfile: {} as Record<string, string | null>,
   currentActor: { id: "actor-1" } as { id: string } | null,
 }));
@@ -43,16 +58,43 @@ vi.mock("@/integrations/supabase/client", () => ({
         },
       }),
       delete: () => ({
-        eq: (column: string, value: string) => ({
-          not: (notColumn: string, notOperator: string, notValue: string) => {
-            harness.ops.push({ kind: "delete", table, userId: value, notColumn, notOperator, notValue });
-            return Promise.resolve({ error: harness.deleteError });
-          },
-        }),
+        eq: (column: string, value: string) => {
+          const finishedWithNeq = (neqColumn: string, neqValue: string) => ({
+            not: (notColumn: string, notOperator: string, notValue: string) => {
+              harness.ops.push({
+                kind: "delete",
+                table,
+                userId: value,
+                notColumn,
+                notOperator,
+                notValue,
+                neqColumn,
+                neqValue,
+              });
+              return Promise.resolve({ error: harness.deleteError });
+            },
+          });
+          return {
+            not: (notColumn: string, notOperator: string, notValue: string) => {
+              harness.ops.push({ kind: "delete", table, userId: value, notColumn, notOperator, notValue });
+              return Promise.resolve({ error: harness.deleteError });
+            },
+            neq: finishedWithNeq,
+          };
+        },
       }),
-      insert: (row: Record<string, unknown>) => {
-        harness.ops.push({ kind: "insert", table, row });
-        return Promise.resolve({ error: harness.insertError });
+      upsert: (
+        row: Record<string, unknown>,
+        options?: { onConflict?: string; ignoreDuplicates?: boolean },
+      ) => {
+        harness.ops.push({
+          kind: "upsert",
+          table,
+          row,
+          onConflict: options?.onConflict,
+          ignoreDuplicates: options?.ignoreDuplicates,
+        });
+        return Promise.resolve({ error: harness.upsertError });
       },
     }),
   },
@@ -67,13 +109,13 @@ import {
 } from "@/services/sicoob/userService";
 
 const deletes = () => harness.ops.filter((op) => op.kind === "delete") as Extract<Op, { kind: "delete" }>[];
-const inserts = () => harness.ops.filter((op) => op.kind === "insert") as Extract<Op, { kind: "insert" }>[];
+const upserts = () => harness.ops.filter((op) => op.kind === "upsert") as Extract<Op, { kind: "upsert" }>[];
 const updates = () => harness.ops.filter((op) => op.kind === "update") as Extract<Op, { kind: "update" }>[];
 
 const resetHarness = () => {
   harness.ops = [];
   harness.deleteError = null;
-  harness.insertError = null;
+  harness.upsertError = null;
   harness.updateError = null;
   harness.selectError = null;
   harness.authUserByProfile = {};
@@ -83,28 +125,52 @@ const resetHarness = () => {
 describe("syncUserRole — o papel da tela chega em user_roles", () => {
   beforeEach(resetHarness);
 
-  it("traduz 'gestor_pa' (vocabulário legado) para gerente_pa e grava em user_roles", async () => {
+  it("traduz 'gestor_pa' (vocabulário legado) para gerente_pa e concede antes de limpar", async () => {
     await expect(syncUserRole("u1", "gestor_pa")).resolves.toBe("gerente_pa");
 
-    expect(deletes()).toEqual([
-      { kind: "delete", table: "user_roles", userId: "u1", notColumn: "role", notOperator: "in", notValue: "(dev)" },
+    // Ordem importa: falhar na concessão não pode deixar a conta sem papel.
+    expect(harness.ops.map((op) => op.kind)).toEqual(["upsert", "delete"]);
+    expect(upserts()).toEqual([
+      {
+        kind: "upsert",
+        table: "user_roles",
+        row: { user_id: "u1", role: "gerente_pa" },
+        onConflict: "user_id,role",
+        ignoreDuplicates: true,
+      },
     ]);
-    expect(inserts()).toEqual([
-      { kind: "insert", table: "user_roles", row: { user_id: "u1", role: "gerente_pa" } },
+    // A limpeza não pode apagar o papel recém-concedido nem o `dev`.
+    expect(deletes()).toEqual([
+      {
+        kind: "delete",
+        table: "user_roles",
+        userId: "u1",
+        neqColumn: "role",
+        neqValue: "gerente_pa",
+        notColumn: "role",
+        notOperator: "in",
+        notValue: "(dev)",
+      },
     ]);
   });
 
   it("traduz 'gestor_singular' para gestor_compras", async () => {
     await expect(syncUserRole("u2", "gestor_singular")).resolves.toBe("gestor_compras");
-    expect(inserts()).toEqual([
-      { kind: "insert", table: "user_roles", row: { user_id: "u2", role: "gestor_compras" } },
+    expect(upserts()).toEqual([
+      {
+        kind: "upsert",
+        table: "user_roles",
+        row: { user_id: "u2", role: "gestor_compras" },
+        onConflict: "user_id,role",
+        ignoreDuplicates: true,
+      },
     ]);
   });
 
   it("não regrava o papel técnico dev, que é preservado na limpeza", async () => {
     await expect(syncUserRole("u3", "dev")).resolves.toBe("dev");
     expect(deletes()).toHaveLength(1);
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
   });
 
   it("recusa papel sem equivalente em app_role sem tocar no banco", async () => {
@@ -112,19 +178,20 @@ describe("syncUserRole — o papel da tela chega em user_roles", () => {
     expect(harness.ops).toHaveLength(0);
   });
 
-  it("propaga falha da limpeza dos papéis antigos", async () => {
-    harness.deleteError = { message: "permission denied for table user_roles" };
-    await expect(syncUserRole("u5", "supervisor")).rejects.toMatchObject({
-      message: "permission denied for table user_roles",
-    });
-    expect(inserts()).toHaveLength(0);
-  });
-
-  it("propaga falha da concessão do novo papel", async () => {
-    harness.insertError = { message: "new row violates row-level security policy" };
-    await expect(syncUserRole("u6", "vendedor")).rejects.toMatchObject({
+  it("falha na concessão preserva os papéis antigos da conta", async () => {
+    harness.upsertError = { message: "new row violates row-level security policy" };
+    await expect(syncUserRole("u5", "vendedor")).rejects.toMatchObject({
       message: "new row violates row-level security policy",
     });
+    expect(deletes()).toHaveLength(0);
+  });
+
+  it("propaga falha da limpeza dos papéis antigos", async () => {
+    harness.deleteError = { message: "permission denied for table user_roles" };
+    await expect(syncUserRole("u6", "supervisor")).rejects.toMatchObject({
+      message: "permission denied for table user_roles",
+    });
+    expect(upserts()).toHaveLength(1);
   });
 
   it("todo papel oferecido na aba de vínculos tem equivalente em app_role", () => {
@@ -157,17 +224,17 @@ describe("updateSicoobUserAssignment — ficha e permissão na mesma ação", ()
       updateSicoobUserAssignment({ userId: "profile-1", role: "gestor_pa" }),
     ).resolves.toEqual({ appRole: "gerente_pa" });
 
-    expect(updates()).toEqual([
+    // SIC-010: o papel não é mais gravado em profiles (vocabulário legado +
+    // trigger só-admin) — só há ficha a gravar quando vêm cooperativa/PA/teto.
+    expect(updates()).toHaveLength(0);
+    expect(upserts()).toEqual([
       {
-        kind: "update",
-        table: "profiles",
-        values: { role: "gestor_pa" },
-        column: "id",
-        userId: "profile-1",
+        kind: "upsert",
+        table: "user_roles",
+        row: { user_id: "auth-1", role: "gerente_pa" },
+        onConflict: "user_id,role",
+        ignoreDuplicates: true,
       },
-    ]);
-    expect(inserts()).toEqual([
-      { kind: "insert", table: "user_roles", row: { user_id: "auth-1", role: "gerente_pa" } },
     ]);
   });
 
@@ -179,7 +246,7 @@ describe("updateSicoobUserAssignment — ficha e permissão na mesma ação", ()
     ).rejects.toThrow(/sem conta vinculada/);
 
     expect(updates()).toHaveLength(0);
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
     expect(deletes()).toHaveLength(0);
   });
 
@@ -192,7 +259,7 @@ describe("updateSicoobUserAssignment — ficha e permissão na mesma ação", ()
     ).rejects.toThrow(/próprio papel/);
 
     expect(updates()).toHaveLength(0);
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
     expect(deletes()).toHaveLength(0);
   });
 
@@ -201,10 +268,10 @@ describe("updateSicoobUserAssignment — ficha e permissão na mesma ação", ()
     await expect(
       updateSicoobUserAssignment({ userId: "profile-2", role: "vendedor" }),
     ).rejects.toMatchObject({ message: "permission denied for table profiles" });
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
   });
 
-  it("grava profiles e concede o papel real em user_roles", async () => {
+  it("grava a ficha sem papel e concede o papel real em user_roles", async () => {
     await expect(
       updateSicoobUserAssignment({ userId: "u1", role: "gestor_pa", cooperativaId: "coop-1" }),
     ).resolves.toEqual({ appRole: "gerente_pa" });
@@ -212,29 +279,37 @@ describe("updateSicoobUserAssignment — ficha e permissão na mesma ação", ()
     expect(updates()[0]).toEqual({
       kind: "update",
       table: "profiles",
-      values: { cooperativa_id: "coop-1", role: "gestor_pa" },
+      values: { cooperativa_id: "coop-1" },
       column: "id",
       userId: "u1",
     });
-    expect(inserts()).toEqual([
-      { kind: "insert", table: "user_roles", row: { user_id: "u1", role: "gerente_pa" } },
+    expect(upserts()).toEqual([
+      {
+        kind: "upsert",
+        table: "user_roles",
+        row: { user_id: "u1", role: "gerente_pa" },
+        onConflict: "user_id,role",
+        ignoreDuplicates: true,
+      },
     ]);
   });
 
   it("sem papel, não mexe em user_roles", async () => {
     await expect(updateSicoobUserAssignment({ userId: "u2", paId: "pa-1" })).resolves.toEqual({});
     expect(deletes()).toHaveLength(0);
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
     expect(harness.ops.filter((op) => op.kind === "select")).toHaveLength(0);
   });
 
   it("se a ficha falhar, nenhuma permissão é concedida", async () => {
     harness.updateError = { message: "permission denied for table profiles" };
-    await expect(updateSicoobUserAssignment({ userId: "u3", role: "supervisor" })).rejects.toMatchObject({
+    await expect(
+      updateSicoobUserAssignment({ userId: "u3", role: "supervisor", paId: "pa-9" }),
+    ).rejects.toMatchObject({
       message: "permission denied for table profiles",
     });
     expect(deletes()).toHaveLength(0);
-    expect(inserts()).toHaveLength(0);
+    expect(upserts()).toHaveLength(0);
   });
 
   it("a aba de vínculos usa este serviço em vez de gravar papel por conta própria", () => {
