@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 import {
   useQuotesDashboard,
   statusConfig,
@@ -365,6 +366,8 @@ function RecentResponses({
 }
 
 export function QuotesDashboardPage() {
+  const log = createClientLogger('quotes.dashboard');
+  log.debug('quotes.dashboard.view');
   const navigate = useNavigate();
   const s = useQuotesDashboard();
 

@@ -36,6 +36,7 @@ import { TagManager } from "@/components/quotes/TagManager";
 import { ReorderCatalogValidityBanner } from "@/components/quotes/ReorderCatalogValidityBanner";
 import type { SelectedCompanyInfo, SelectedContactInfo } from "@/components/quotes/CompanyContactSelector";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 function isSelectedInfo(value: unknown): value is SelectedCompanyInfo & SelectedContactInfo {
   if (typeof value !== "object" || value === null) return false;
   const candidate = value as Record<string, unknown>;
@@ -147,6 +148,8 @@ export function QuoteBuilderDialogs({ state }: { state: QuoteProductSelectorStat
 }
 
 export default function QuoteBuilderPage() {
+  const log = createClientLogger('quotes.builder');
+  log.debug('quotes.builder.view');
   const state = useQuoteBuilderState();
   // Sair sem salvar descarta também o rascunho local: senão a edição recusada
   // volta sozinha na próxima vez que o orçamento abrir.

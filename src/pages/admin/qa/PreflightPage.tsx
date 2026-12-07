@@ -21,6 +21,7 @@ import {
 import { toast } from 'sonner';
 import { runQaSeed } from '@/lib/qa-seed';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface PreflightData {
   users: boolean;
   pas: boolean;
@@ -238,6 +239,8 @@ function usePreflight() {
 }
 
 export default function PreflightPage() {
+  const log = createClientLogger('admin.qa.preflightpage');
+  log.debug('admin.qa.preflightpage.view');
   const { loading, data, seeding, checkStatus, seed } = usePreflight();
 
   return (

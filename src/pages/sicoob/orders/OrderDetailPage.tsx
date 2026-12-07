@@ -45,6 +45,7 @@ import { canManageSicoobOrderFulfillment } from "@/lib/sicoob/order-permissions"
 import { type OrderStatus, type SicoobOrder, type SicoobOrderItem, canEditSicoobOrderItems, canSicoobTransitionTo, ORDER_STATUS_CONFIG } from "@/types/sicoob/orders";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const formatOrderCurrency = (value?: number | null) => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const canTransitionTo = (current: OrderStatus, next: OrderStatus) => canSicoobTransitionTo(current, next);
 const ACTION_BUTTON_CLASS = "bg-sicoob-green hover:bg-sicoob-green-dark text-white";
@@ -374,6 +375,8 @@ function IntelligenceSidebar({ controller }: { controller: DetailController }) {
 }
 
 export default function OrderDetailPage() {
+  const log = createClientLogger('sicoob.orders.detail');
+  log.debug('sicoob.orders.detail.view');
   const controller = useOrderDetailController();
   if (controller.resources.orderQuery.isLoading) return <div className="flex items-center justify-center h-64"><p>Carregando detalhes do pedido...</p></div>;
   if (!controller.order) return null;

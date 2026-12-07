@@ -35,6 +35,7 @@ import { ptBR } from 'date-fns/locale';
 import { useRBAC } from '@/hooks/useRBAC';
 import type { DateRange } from 'react-day-picker';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type QuoteRow = ReturnType<typeof useQuotes>['quotes'][number];
 
 function quoteMatchesSearch(quote: QuoteRow, search: string) {
@@ -293,6 +294,8 @@ function ActiveQuoteFilters({
 }
 
 export default function QuotesKanbanPage() {
+  const log = createClientLogger('quoteskanbanpage');
+  log.debug('quoteskanbanpage.view');
   const navigate = useNavigate();
   const { quotes, isLoading, fetchQuotes } = useQuotes();
   const { isSupervisorOrAbove } = useRBAC();

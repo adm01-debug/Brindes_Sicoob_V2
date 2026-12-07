@@ -64,6 +64,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type SortOption = 'newest' | 'oldest' | 'highest' | 'lowest' | 'expiring';
 const DATE_FORMAT = 'dd/MM/yyyy';
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -691,6 +692,8 @@ function QuotesLoaded({ state }: { state: QuotesState }) {
 }
 
 export function QuotesListPage() {
+  const log = createClientLogger('quotes.list');
+  log.debug('quotes.list.view');
   const state = useQuotesListState();
   if (state.isLoading) return <QuotesLoading />;
   return <QuotesLoaded state={state} />;
