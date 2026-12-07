@@ -4267,6 +4267,42 @@ export type Database = {
         }
         Relationships: []
       }
+      monthly_health_reports: {
+        Row: {
+          created_at: string
+          generated_at: string
+          id: string
+          metrics: Json
+          period: string
+          provider_message_id: string | null
+          recipients: string[]
+          sent_at: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period: string
+          provider_message_id?: string | null
+          recipients?: string[]
+          sent_at?: string | null
+          status: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period?: string
+          provider_message_id?: string | null
+          recipients?: string[]
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       magic_up_brand_kits: {
         Row: {
           client_id: string | null
