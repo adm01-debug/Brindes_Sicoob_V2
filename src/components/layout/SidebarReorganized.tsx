@@ -54,6 +54,7 @@ import {
   Database,
   Search,
   Store,
+  Network,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -285,6 +286,7 @@ export const navGroups: NavGroup[] = [
           { icon: Package, label: 'Produtos', href: '/admin/cadastros?tab=products' },
           { icon: Truck, label: 'Fornecedores', href: '/admin/cadastros?tab=suppliers' },
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
+          { icon: Network, label: 'Ramos e segmentos', href: '/admin/cadastros?tab=ramos' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           { icon: ClipboardCheck, label: 'Qualidade do catálogo', href: '/admin/qualidade-catalogo' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },

@@ -908,14 +908,18 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: P
 - Prioridade: P3
 
-#### FE-194  Cadastro de ramos e segmentos de atividade sem tela
-- Status: ORFA
-- Origem: `src/hooks/useRamoAtividade.ts:16-108` e `src/hooks/useRamoAtividadeFilho.ts:16-132` (listar, criar, atualizar, excluir e ativar ramos e segmentos).
-- Evidência no código: nenhum consumidor. No admin só existe a associação produto↔ramo (`components/admin/products/ProductRamosSection.tsx`). Os hooks `useProdutoRamoAtividade.ts` e `useProdutoPersonalizacao.ts` também estão órfãos.
-- O que falta: uma tela de manutenção da taxonomia, que hoje alimenta o filtro "Ramos/Segmentos".
-- Impacto no negócio: a taxonomia de público só muda por banco.
+#### FE-194  Cadastro de ramos e segmentos de atividade — TELA ENTREGUE
+- Status: COMPLETA
+- Origem: `src/hooks/useRamoAtividade.ts:16-126` e `src/hooks/useRamoAtividadeFilho.ts:16-148` (listar, criar, atualizar, excluir e ativar ramos e segmentos). Os hooks estavam completos, sem nenhuma tela que os usasse.
+- Evidência no código: `src/components/admin/ramos-segmentos-manager/` (index, parts, RamoCard, RamoDialog, SegmentoDialog, mutations, useRamosSegmentosManager, useTaxonomiaController, types) + `src/lib/admin/ramos-slug.ts`. A aba "Ramos e segmentos" está em `src/pages/admin/AdminCadastrosPage.tsx` (`VALID_TABS` inclui `ramos`, `TabsContent value="ramos"` monta o manager com `lazyWithRetry`) e o item de menu em `src/components/layout/SidebarReorganized.tsx` ("Ramos e segmentos" → `/admin/cadastros?tab=ramos`).
+- O que faltava: uma tela de manutenção da taxonomia, que hoje alimenta o filtro "Ramos/Segmentos".
+- O que foi feito: CRUD completo de ramos (nome, descrição, ícone, cor, ordem, ativo; slug gerado por `toRamoSlug` e preservado na edição para não quebrar filtros salvos) e de segmentos (vinculados ao ramo, mesmo conjunto menos cor/ícone obrigatório), busca que filtra ramo ou segmento, contagem por ramo, alternância ativo/inativo por `Switch` e exclusão com confirmação explícita. Toda escrita passa por `ramoAtividadeService` (`external-db-bridge`) via react-query, com invalidação de cache e toast.
+- Pendência menor: `useRamoAtividadeGroups`/`useSegmentosCompletos` continuam usados só pelo filtro; a tela usa as listas completas (`apenasAtivos = false`) porque precisa mostrar e reativar inativos.
+- Testes: `tests/components/admin/ramos-segmentos-manager.test.tsx` (lista ramos/segmentos, filtro por busca, abertura do diálogo de novo ramo) e `tests/lib/admin/ramos-slug.test.ts` (acentos, separadores, entrada inválida).
+- Impacto no negócio: a taxonomia de público deixa de depender de SQL — quem cuida do catálogo cria ramo e segmento pela tela.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros; `eslint` 0 erros e 0 warnings nos arquivos novos; 6 testes verdes; `npm run build` ✓ 57,40s; `check:routes-map` ✓ (nenhuma rota nova).
 
 #### FE-195  Bloqueio geográfico por país gravado como cidade ("provisório")
 - Status: PARCIAL
