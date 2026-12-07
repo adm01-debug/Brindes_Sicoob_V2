@@ -14,6 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { UsageEventsPanel } from '@/components/admin/telemetry/UsageEventsPanel';
 import {
   Zap,
   Clock,
@@ -382,6 +383,8 @@ export default function AdminPerformancePage() {
       </div>
 
       <PerformanceDashboard stats={stats} chartData={chartData} isLoading={isLoading} />
+
+      <UsageEventsPanel />
     </div>
   );
 }
