@@ -32,16 +32,10 @@ const corsHeaders = {
  * valido a chamada de cron nao envia e registra o motivo: e configuracao, nao
  * falha de codigo.
  */
-function serviceClient() {
-  return createClient(
-    Deno.env.get('SUPABASE_URL') ?? '',
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
-  )
-}
-
-// `ReturnType<typeof createClient>` escolhe a sobrecarga sem argumentos, que
-// devolve schema `never` e reprova o `deno check` em todo `.from(...)`.
-type SupabaseClient = ReturnType<typeof serviceClient>;
+// Tipo do cliente real: `ReturnType<typeof createClient>` puro escolheria a
+// sobrecarga sem argumentos e devolveria schema `never`, reprovando todo
+// `.from(...)` no `deno check`.
+type SupabaseClient = ReturnType<typeof createClient<any, 'public', any>>;
 
 async function resolveRecipients(
   supabaseClient: SupabaseClient,
@@ -100,7 +94,10 @@ Deno.serve(async (req) => {
   log.info("report_generation_start", { trigger: isCron ? "cron" : "manual" });
 
   try {
-    const supabaseClient = serviceClient()
+    const supabaseClient = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+    )
 
     const report = await buildMonthlyHealthReport({ supabase: supabaseClient });
     log.info("report_generated", { period: report.period, status: report.status });
