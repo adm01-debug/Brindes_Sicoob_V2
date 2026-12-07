@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, type Dispatch, type SetStateAction } from "react";
+import { useState, useEffect, useMemo, type Dispatch, type SetStateAction, type ComponentProps } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { getCdnUrl } from "@/utils/image-utils";
@@ -27,6 +27,7 @@ import { IntelligenceBadges } from "@/components/common/IntelligenceBadges";
 import { useProductIntelligenceBadges } from "@/hooks/useProductIntelligenceBadges";
 import { useProductPriceHistory } from "@/hooks/useProductPriceHistory";
 import { ProductSectionNav } from "@/components/products/ProductSectionNav";
+import { TechniqueSLACard } from "@/components/personalization/TechniqueSLACard";
 import { PriceHistoryChart } from "@/components/products/PriceHistoryChart";
 import { FloatingCompareBar } from "@/components/compare/FloatingCompareBar";
 import { MobileProductActions } from "@/components/mobile/MobileProductActions";
@@ -35,6 +36,9 @@ import { useFavoritesStore } from "@/stores/useFavoritesStore";
 import { ProductDetailHero } from "./product-detail/ProductDetailHero";
 import type { ProductVariation } from "@/types/product-catalog";
 import type { ExternalVariantStock } from "@/hooks/useExternalVariantStock";
+
+type TechniqueSLACardProps = ComponentProps<typeof TechniqueSLACard>;
+type PersonalizationTechnique = Parameters<NonNullable<TechniqueSLACardProps["onSelectTechnique"]>>[0];
 
 async function fetchProductViewCount(productId: string | undefined): Promise<number> {
   if (!productId) return 0;
@@ -201,6 +205,7 @@ export default function ProductDetail() {
   const [supplierCompareOpen, setSupplierCompareOpen] = useState(false);
   const [futureStockOpen, setFutureStockOpen] = useState(false);
   const [packagingModalOpen, setPackagingModalOpen] = useState(false);
+  const [selectedTechnique, setSelectedTechnique] = useState<PersonalizationTechnique | null | undefined>(undefined);
   const { addToRecentlyViewed } = useRecentlyViewedStore();
 
   const { data: product, isLoading, isError } = useProduct(routeProductId(id));
@@ -270,6 +275,7 @@ export default function ProductDetail() {
     setFutureStockOpen={setFutureStockOpen} packagingModalOpen={packagingModalOpen}
     setPackagingModalOpen={setPackagingModalOpen} favPickerOpen={favPickerOpen}
     setFavPickerOpen={setFavPickerOpen} onFavoriteVariant={handleFavoriteVariantSelected}
+    selectedTechnique={selectedTechnique} setSelectedTechnique={setSelectedTechnique}
   />;
 }
 
@@ -302,14 +308,28 @@ interface LoadedProductDetailProps {
   favPickerOpen: boolean;
   setFavPickerOpen: Dispatch<SetStateAction<boolean>>;
   onFavoriteVariant: (variant: ExternalVariantStock | null) => void;
+  selectedTechnique: PersonalizationTechnique | null | undefined;
+  setSelectedTechnique: Dispatch<SetStateAction<PersonalizationTechnique | null | undefined>>;
 }
 
+function PersonalizationTechniquesSection({ productId, quantity, selected, onSelect }: {
+  productId: string; quantity: number;
+  selected: PersonalizationTechnique | null | undefined;
+  onSelect: Dispatch<SetStateAction<PersonalizationTechnique | null | undefined>>;
+}) {
+  return (
+    <div id="sec-tecnicas" className="pt-6 xl:pt-8 border-t border-border/60 space-y-4">
+      <TechniqueSLACard productId={productId} quantity={quantity} onSelectTechnique={onSelect} selectedTechniqueId={selected?.id} />
+    </div>
+  );
+}
 function LoadedProductDetail({
   product, id, isFavorite, onFavorite, intelligenceBadges, turnoverScore,
   intelligenceIsError, intelligenceIsEmpty, intelligenceHasMarketData, intelligenceIsFetching, onRetryIntelligence,
   selectedVariation, setSelectedVariation, viewCount, aiCandidates, navigate,
   supplierCompareOpen, setSupplierCompareOpen, futureStockOpen, setFutureStockOpen,
   packagingModalOpen, setPackagingModalOpen, favPickerOpen, setFavPickerOpen, onFavoriteVariant,
+  selectedTechnique, setSelectedTechnique,
 }: LoadedProductDetailProps) {
   const priceHistory = useProductPriceHistory(product.id);
 
@@ -335,6 +355,7 @@ function LoadedProductDetail({
 
         <ProductSectionNav
           tabs={[
+            { id: "sec-tecnicas", label: "Técnicas & Prazo" },
             { id: "sec-historico", label: "Histórico & Tendências" },
             { id: "sec-preco", label: "Histórico de Preço" },
             { id: "sec-similares", label: "Similares" },
@@ -349,6 +370,8 @@ function LoadedProductDetail({
           onOpenFutureStock={() => setFutureStockOpen(true)}
           onOpenSupplierComparison={() => setSupplierCompareOpen(true)}
         />
+
+        <PersonalizationTechniquesSection productId={product.id} quantity={product.minQuantity || 100} selected={selectedTechnique} onSelect={setSelectedTechnique} />
 
         <div id="sec-similares" className="pt-6 xl:pt-8 border-t border-border/60">
           <SimilarProducts currentProduct={product} />
