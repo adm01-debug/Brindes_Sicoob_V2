@@ -86,10 +86,10 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Prioridade: P2
 
 ### QA-05  `no-empty-rls-policies` nunca é ligado ao CI
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `tests/rls/no-empty-rls-policies.test.ts:1-25` ("RLS Coverage Gate — Falha se qualquer tabela… estiver com RLS habilitado mas SEM nenhuma policy")
-- Evidência: o teste exige `VITE_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (`:28-32`). `ci.yml` não fornece essas variáveis, e `e2e.yml:84-92` só executa `edge-authz-bypass` e `e2e-cleanup-rate-limit`. Os secrets já existem no GitHub, falta só ligar o teste.
-- O que falta: incluir o arquivo no passo "Validar autorização remota e RLS técnico" de `e2e.yml` ou no `security-compliance.yml`.
+- Veredito: ligado em `.github/workflows/security-compliance.yml`, job `compliance-audit` (push na main + cron semanal), passo "Gate de tabelas com RLS habilitado e zero policies (QA-05)" com `VITE_SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` e script `npm run test:rls-empty-policies`.
+- Evidência de execução: o RPC `audit_empty_rls_policies()` existe e é chamado pelo passo; contra o projeto canônico `cfmzkthhgliqelozlmwu` devolveu **lista vazia** e o teste passou **1/1** em 2026-12-03. `assert_database_auditor()` exige `service_role`, então a chave service_role é requisito real, não atalho.
 - Impacto no negócio: uma tabela nova pode ficar totalmente bloqueada (ou mal configurada) sem que ninguém perceba antes do usuário.
 - Esforço: P
 - Prioridade: P2
@@ -547,10 +547,10 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P3
 
 ### QA-49  Gates de qualidade prontos que nunca rodam contra o código real
-- Status: ORFA
+- Status: COMPLETA (parte estática; o healthcheck foi para QA-40)
 - Origem: `package.json:16,37,39,66`; `docs/GO_LIVE_CHECKLIST.md:12` ("Preflight check passando (`npm run healthcheck`)")
-- Evidência: `check:route-error-element` e `check:route-ref-usage` só são exercitados em fixtures temporárias (`tests/admin/route-error-element-checker.test.ts:31`, `tests/admin/route-ref-checker.test.ts:26`), nunca contra `src`. `test:price-freshness` e `scripts/check-price-freshness-coverage.mjs` estão fora do CI. `healthcheck` está fora do CI e de qualquer pós-deploy. O `typecheck` completo e o `lint:check` completo não rodam: o CI usa só as baselines, hoje em zero (`.typecheck-baseline.json`, `.eslint-baseline.json`).
-- O que falta: adicionar ao `ci.yml` (são baratos) e ligar o `healthcheck` ao pós-deploy (QA-40).
+- Veredito: `check-search-imports.mjs` e `check-sicoob-hardcoded-colors.mjs` entraram no `ci.yml` (passo "Gates estáticos que existiam mas nunca rodavam (QA-49)"), registrados como `npm run check:search-imports` / `npm run check:sicoob-colors`. Ambos com exit 0 na árvore atual em 2026-12-03.
+- Decisão de escopo: `scripts/check-edge-functions-health.mjs` bate HTTP nas Edge Functions publicadas e precisa de `VITE_SUPABASE_URL`/`SUPABASE_ANON_KEY` — é pós-deploy, não CI, e segue em QA-40. `scripts/check_tables.js` só imprime a lista de tabelas do catálogo externo, não é gate. `check:route-error-element`/`check:route-ref-usage` continuam exercitados só por fixture e `healthcheck` continua fora do CI (QA-40).
 - Impacto no negócio: regressões de roteamento e de frescor de preço passam sem bloqueio.
 - Esforço: P
 - Prioridade: P2
@@ -730,7 +730,7 @@ Legenda da última coluna: **[FUNC]** esconde funcionalidade não implementada; 
 |---|---|---|
 | tests/lib/personalization/adapters/price-response.adapter.test.ts:162 | `it.skip` "ativar quando defaults explícitos para markup ausente forem implementados (passo 4 do plano de fallback)" | [FUNC] |
 | tests/rls/personas.test.ts:17 | `describe.skip` sem `TEST_SELLER_PASSWORD`/`TEST_ADMIN_PASSWORD` | [ENV][PERM] |
-| tests/rls/no-empty-rls-policies.test.ts:32 | `describe.skip` sem `VITE_SUPABASE_URL`+`SUPABASE_SERVICE_ROLE_KEY` (não fornecidos em nenhum job) | [ENV][PERM] |
+| tests/rls/no-empty-rls-policies.test.ts:32 | `describe.skip` sem `VITE_SUPABASE_URL`+`SUPABASE_SERVICE_ROLE_KEY` (o CI agora fornece via `security-compliance.yml`) | [ENV][PERM] |
 | tests/integration/discountApprovalFlow.test.ts:370 | `describe.skip` sem `INTEGRATION_TEST_*` | [ENV][PERM] |
 | tests/rls/e2e-cleanup-rate-limit.test.ts:26 | sem `RUN_REMOTE_RLS_TESTS=1` (roda só em e2e.yml:84-92) | [ENV] |
 | tests/security/edge-authz-bypass.test.ts:29 | sem `RUN_REMOTE_AUTHZ_TESTS=1` (roda só em e2e.yml:84-92) | [ENV] |

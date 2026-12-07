@@ -76,6 +76,14 @@ jobs:
         # no CI: o documento listava rotas que não existem e omitia ~40 reais (DOC-50).
         run: npm run check:routes-map
 
+      - name: Gates estáticos que existiam mas nunca rodavam (QA-49)
+        # Ambos os scripts estavam no repositório sem nenhuma referência em
+        # package.json ou workflow, então nunca protegiam nada. Verificados com
+        # exit 0 contra a árvore atual em 2026-12-03.
+        run: |
+          npm run check:search-imports
+          npm run check:sicoob-colors
+
       - name: Verificar dependências e autorização das Edge Functions
         run: |
           npm run check:npm-audit
