@@ -47,6 +47,7 @@ import {
   Megaphone,
   Mail,
   Wallet,
+  Target,
   ShieldAlert,
   LayoutDashboard,
   Database,
@@ -108,6 +109,11 @@ export const navGroups: NavGroup[] = [
         label: 'Verbas dos PAs',
         href: '/gestor/verbas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
+      },      {
+        icon: Target,
+        label: 'Metas de Vendas',
+        href: '/gestor/metas',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
         icon: Bell,
