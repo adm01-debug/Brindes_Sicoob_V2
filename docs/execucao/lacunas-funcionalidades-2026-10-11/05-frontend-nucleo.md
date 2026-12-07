@@ -823,7 +823,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 18. Feature flags e variáveis de ambiente
 
 #### FE-180  Registro de feature flags inteiro órfão
-- Status: ORFA
+- Status: COMPLETA (2026-12-07)
 - Origem: `src/lib/feature-flags.ts:1-10` ("Para ativar/desativar, basta alterar o valor default ou configurar via Supabase").
 - Evidência no código: 0 importadores de `isFeatureEnabled`, `getAllFlags` e `setFeatureFlag`. Flags e defaults:
   - `mfa=false`
@@ -837,10 +837,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
   - `canary_release=false` (release gradual, não iniciada)
 
   A "configuração via Supabase" não existe. A única flag efetiva do app é a constante de build `__ENABLE_DEMO_PAGES__` (`vite.config.ts:27-31`, `src/routes/config/public.ts:1,10-19`): falsa em produção, desliga `/loja-demo` e `/demonstracao`.
-- O que falta: decidir entre usar o registro (com fonte remota) ou removê-lo; documentar `__ENABLE_DEMO_PAGES__`.
+- O que falta: nada.
 - Impacto no negócio: não há como ligar ou desligar funcionalidades por cooperativa ou piloto sem novo deploy.
 - Esforço: M
 - Prioridade: P3
+- Veredito 2026-12-07: as duas capacidades que o registro prometia e não entregava foram portadas para a fonte única `src/lib/system-features.ts` — papel (`allowedRoles`) e rollout gradual (`rolloutPercentage`, com hash determinístico `isUserInRollout`) —, decididas por `resolveFeatureAccess` e aplicadas em `useSystemFeature` (`src/contexts/SystemFeaturesContext.tsx`), que é o caminho real dos três consumidores (carrinho no header, newsletter na sidebar e painel admin). O admin passou a ver o alcance de cada flag em `SystemFeatureToggles` ("Alcance: só admin, supervisor · rollout 20% dos usuários"), o que antes era invisível.
+- O registro de `src/lib/feature-flags.ts` foi **preservado inteiro** (as nove flags, defaults, `allowedRoles`, override de runtime e de `localStorage` em dev, `getFlagRegistry`, `getAllFlags`), porque é o único inventário existente das funcionalidades planejadas; `isUserInCanary` passou a delegar para `isUserInRollout`, para o balde do usuário ser o mesmo nas duas leituras. Continua com 0 importadores — nenhuma flag nova deve nascer ali: flag que vale algo entra em `SYSTEM_FEATURES` e é lida de `system_settings`.
+- `__ENABLE_DEMO_PAGES__` documentada: constante de build definida em `vite.config.ts:27-31` a partir de `VITE_ENABLE_DEMO_PAGES`; falsa em produção, desliga `/loja-demo` e `/demonstracao` (`src/routes/config/public.ts:1,10-19`). É a única flag que já funcionava antes deste item.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/lib/system-features.test.ts` 14/14 e `tests/lib/feature-flags-legacy.test.ts` 4/4; suíte completa 761 arquivos passando.
 
 #### FE-181  Variáveis de ambiente usadas e não documentadas (Sentry desligado)
 - Status: BLOQUEADA_EXTERNA
