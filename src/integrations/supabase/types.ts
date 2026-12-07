@@ -1657,6 +1657,36 @@ export type Database = {
         }
         Relationships: []
       }
+      health_probe_runs: {
+        Row: {
+          error_message: string | null
+          id: number
+          latency_ms: number | null
+          ok: boolean
+          probed_at: string
+          status_code: number | null
+          target: string
+        }
+        Insert: {
+          error_message?: string | null
+          id?: number
+          latency_ms?: number | null
+          ok: boolean
+          probed_at?: string
+          status_code?: number | null
+          target: string
+        }
+        Update: {
+          error_message?: string | null
+          id?: number
+          latency_ms?: number | null
+          ok?: boolean
+          probed_at?: string
+          status_code?: number | null
+          target?: string
+        }
+        Relationships: []
+      }
       audit_evidence: {
         Row: {
           acceptance_criterion: string
