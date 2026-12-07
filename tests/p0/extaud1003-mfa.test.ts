@@ -9,6 +9,8 @@ const manageUsers = read("supabase/functions/manage-users/index.ts");
 const secretsManager = read("supabase/functions/secrets-manager/index.ts");
 const authorize = read("supabase/functions/_shared/authorize.ts");
 
+const migration = read("supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql");
+
 describe("EXT-AUD10-03 — ações privilegiadas exigem segundo fator", () => {
   it("lê o nível do claim `aal` do JWT assinado, não do corpo do request", () => {
     expect(mfaModule).toContain("payload?.aal");
@@ -55,5 +57,22 @@ describe("EXT-AUD10-03 — ações privilegiadas exigem segundo fator", () => {
     expect(roles).toBeGreaterThan(-1);
     expect(gate).toBeLessThan(roles);
     expect(authorize).toContain('error: "mfa_required"');
+  });
+  it("trava também no banco: gatilho em user_roles e integration_credentials", () => {
+    expect(migration).toContain("BEFORE INSERT OR UPDATE OR DELETE ON public.user_roles");
+    expect(migration).toContain("BEFORE INSERT OR UPDATE OR DELETE ON public.integration_credentials");
+    expect(migration).toContain("current_aal_is_2()");
+    expect(migration).toContain("request.jwt.claims");
+  });
+
+  it("banco usa o mesmo critério da edge: só cobra de quem tem fator verificado", () => {
+    expect(migration).toContain("FROM auth.mfa_factors f");
+    expect(migration).toContain("f.status::text = 'verified'");
+    expect(migration).toContain("IF auth.uid() IS NULL THEN");
+  });
+
+  it("migration documenta o rollback", () => {
+    expect(migration).toContain("-- Rollback:");
+    expect(migration).toContain("DROP TRIGGER IF EXISTS trg_user_roles_require_aal2");
   });
 });
