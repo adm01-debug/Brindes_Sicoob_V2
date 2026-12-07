@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3ace68e981a1ce61ac5b4a898c84053c162faf68",
+  "sha": "4f5296daa1e4969a00c3a50fb210b8107fbb9af6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-07 01:16 UTC",
-  "files_total": 5531,
-  "code_files": 4084,
-  "code_lines": 602603
+  "generated_at": "2026-12-07 01:27 UTC",
+  "files_total": 5536,
+  "code_files": 4089,
+  "code_lines": 603084
  },
  "version": "1.3.2",
- "facts_hash": "0e343b1133171727",
+ "facts_hash": "afdff8ec38e5950a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,8 +382,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1584,
-   ".tsx": 1537,
+   ".ts": 1587,
+   ".tsx": 1539,
    ".sql": 733,
    ".mjs": 161,
    ".py": 76,
@@ -59039,6 +59039,7 @@
      "seller_carts",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -59058,7 +59059,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -59252,6 +59253,7 @@
      "sicoob_order_items",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -59282,7 +59284,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 151
+    "deps_count": 152
    },
    {
     "path": "",
@@ -59303,6 +59305,7 @@
      "seller_cart_items",
      "seller_carts",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -59324,7 +59327,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -59502,6 +59505,7 @@
      "seller_cart_items",
      "seller_carts",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -59524,7 +59528,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -60042,6 +60046,7 @@
      "sicoob_order_items",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -60070,7 +60075,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -60132,6 +60137,7 @@
      "sicoob_order_items",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -60166,7 +60172,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 170
+    "deps_count": 171
    },
    {
     "path": "",
@@ -60183,6 +60189,7 @@
      "seller_cart_items",
      "seller_carts",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding"
     ],
     "invokes_transitive": [
@@ -60201,7 +60208,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -60217,6 +60224,7 @@
      "seller_cart_items",
      "seller_carts",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -60238,7 +60246,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 110
+    "deps_count": 111
    },
    {
     "path": "",
@@ -60254,6 +60262,7 @@
      "quote_items",
      "quotes",
      "role_permissions",
+     "telemetry_logs",
      "user_roles"
     ],
     "invokes_transitive": [
@@ -60274,7 +60283,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 93
+    "deps_count": 94
    },
    {
     "path": "",
@@ -60681,6 +60690,7 @@
      "sicoob_order_items",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles"
     ],
@@ -60708,7 +60718,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 135
+    "deps_count": 136
    },
    {
     "path": "",
@@ -61120,6 +61130,7 @@
      "quote_items",
      "quotes",
      "role_permissions",
+     "telemetry_logs",
      "user_roles"
     ],
     "invokes_transitive": [
@@ -61138,7 +61149,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "/clientes/:id",
@@ -65880,7 +65891,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1340,
+  "components_count": 1342,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -68007,6 +68018,10 @@
     "file": "src/pages/admin/telemetry/useTelemetryData.ts"
    },
    {
+    "name": "useUsageEvents",
+    "file": "src/pages/admin/telemetry/useUsageEvents.ts"
+   },
+   {
     "name": "useAdvancedPriceSearch",
     "file": "src/pages/advanced-price-search/useAdvancedPriceSearch.ts"
    },
@@ -68776,8 +68791,8 @@
   },
   {
    "module": "src/components",
-   "files": 1137,
-   "lines": 170578,
+   "files": 1138,
+   "lines": 170740,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -69407,12 +69422,13 @@
   },
   {
    "module": "src/lib",
-   "files": 174,
-   "lines": 23588,
+   "files": 175,
+   "lines": 23625,
    "tables": [
     "push_subscriptions",
     "quotes",
     "telemetry_events",
+    "telemetry_logs",
     "workspace_notifications"
    ],
    "exports": [
@@ -69548,6 +69564,7 @@
     "src/lib/theme-presets.ts",
     "src/lib/trending-score.ts",
     "src/lib/trends-export.ts",
+    "src/lib/usage-telemetry.ts",
     "src/lib/utils.ts",
     "src/lib/uxMetrics.ts",
     "src/lib/variant-matching.ts",
@@ -69569,14 +69586,13 @@
     "src/lib/auth/visibility-scope.ts",
     "src/lib/bi/categoryResolver.ts",
     "src/lib/bi/demoClient.ts",
-    "src/lib/bi/dossierPdfGenerator.ts",
-    "src/lib/bi/executive-summary.ts"
+    "src/lib/bi/dossierPdfGenerator.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 199,
-   "lines": 53018,
+   "files": 200,
+   "lines": 53094,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -69633,6 +69649,7 @@
     "sicoob_rls_audit_logs",
     "sicoob_temas",
     "telemetry_events",
+    "telemetry_logs",
     "user_comparisons"
    ],
    "exports": [
@@ -69844,7 +69861,7 @@
   {
    "module": "src/services",
    "files": 26,
-   "lines": 4057,
+   "lines": 4072,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -70592,8 +70609,8 @@
   },
   {
    "module": "tests",
-   "files": 811,
-   "lines": 104285,
+   "files": 813,
+   "lines": 104476,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73121,6 +73138,14 @@
      "src/pages/admin/AdminPerformancePage.tsx"
     ]
    },
+   "telemetry_logs": {
+    "insert": [
+     "src/lib/usage-telemetry.ts"
+    ],
+    "select": [
+     "src/pages/admin/telemetry/useUsageEvents.ts"
+    ]
+   },
    "telemetry_query_performance": {
     "select": [
      "supabase/functions/error-monitor/index.ts",
@@ -74706,6 +74731,12 @@
    ],
    "telemetry_events": [
     "event_type"
+   ],
+   "telemetry_logs": [
+    "created_at",
+    "event_name",
+    "id",
+    "page_path"
    ],
    "telemetry_query_performance": [
     "created_at",
@@ -77088,7 +77119,6 @@
    "store_rewards",
    "sync_jobs",
    "t_ids",
-   "telemetry_logs",
    "template_versions",
    "test_suites_runs",
    "two_factor_secrets",
@@ -81024,6 +81054,10 @@
    {
     "file": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
     "msg": "Regressão crítica de performance"
+   },
+   {
+    "file": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+    "msg": "\n      className="
    },
    {
     "file": "src/components/admin/users/PromotionDialog.tsx",
@@ -85462,6 +85496,10 @@
     "text": "ultrapassa o limite configurado, mostra um alerta destacado com"
    },
    {
+    "file": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+    "text": "quantas vezes cada ação de negócio aconteceu e as últimas ocorrências."
+   },
+   {
     "file": "src/components/admin/users/PromotionDialog.tsx",
     "text": "- obriga justificativa (mínimo 10 caracteres)"
    },
@@ -86616,6 +86654,10 @@
    {
     "file": "src/lib/trending-score.ts",
     "text": "Peso por volume mínimo: produtos com <3 eventos no recente têm peso reduzido"
+   },
+   {
+    "file": "src/lib/usage-telemetry.ts",
+    "text": "erros): aqui ficam ações de negócio — quem criou orçamento, quem recomprou."
    },
    {
     "file": "src/lib/access/dev-route-telemetry.ts",
@@ -99834,6 +99876,16 @@
     "value": "'—'"
    },
    {
+    "file": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+    "name": "SEM_VALOR",
+    "value": "'—'"
+   },
+   {
+    "file": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+    "name": "ULTIMOS",
+    "value": "20"
+   },
+   {
     "file": "src/components/admin/telemetry/WebVitalsPanel.tsx",
     "name": "NEEDS_IMPROVEMENT",
     "value": "'needs-improvement'"
@@ -101384,6 +101436,16 @@
     "value": "'330 85% 58%'"
    },
    {
+    "file": "src/lib/usage-telemetry.ts",
+    "name": "EVENTO_ORCAMENTO_CRIADO",
+    "value": "'orcamento_criado'"
+   },
+   {
+    "file": "src/lib/usage-telemetry.ts",
+    "name": "EVENTO_RECOMPRA",
+    "value": "'recompra_iniciada'"
+   },
+   {
     "file": "src/lib/webhook-events-payload-samples.ts",
     "name": "QUOTE_NUMBER",
     "value": "\"ORC-25-0001\""
@@ -101727,6 +101789,16 @@
     "file": "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts",
     "name": "MIN_SAMPLES_BASELINE",
     "value": "10"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useUsageEvents.ts",
+    "name": "LIMITE_DE_LINHAS",
+    "value": "1000"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useUsageEvents.ts",
+    "name": "DIAS",
+    "value": "7"
    },
    {
     "file": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
@@ -118726,6 +118798,10 @@
     "line": "await new Promise(r => setTimeout(r, 1500));"
    },
    {
+    "file": "src/pages/admin/telemetry/useUsageEvents.ts",
+    "line": "return new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
     "file": "src/pages/quotes-dashboard/useQuotesDashboard.ts",
     "line": "if (period === 'quarter') return subMonths(startOfMonth(now), 2);"
    },
@@ -127964,6 +128040,42 @@
    {
     "file": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
     "name": "o botão Atualizar refaz a consulta"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "UsageEventsPanel"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "mostra a falha de leitura como alerta, não como lista vazia"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "diz que nada foi registrado quando a consulta volta vazia"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "avisa quando carrega"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "lista a ação em português, a tela e a contagem"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "avisa que a amostra foi truncada quando o teto de linhas é atingido"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "atualiza a leitura pelo botão do cabeçalho"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "contarPorEvento"
+   },
+   {
+    "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    "name": "agrupa por nome do evento e ordena do mais frequente para o menos"
    },
    {
     "file": "tests/components/ai/aichat-stream.test.tsx",
@@ -142448,6 +142560,26 @@
    {
     "file": "tests/lib/theme-radius-smoke.test.ts",
     "name": "clássicas (10) usam o radius do slider; GX (9) força 10px via preset"
+   },
+   {
+    "file": "tests/lib/usage-telemetry.test.ts",
+    "name": "registrarEventoDeUso"
+   },
+   {
+    "file": "tests/lib/usage-telemetry.test.ts",
+    "name": "grava em telemetry_logs com o usuário autenticado e o metadata recebido"
+   },
+   {
+    "file": "tests/lib/usage-telemetry.test.ts",
+    "name": "grava user_id nulo quando ninguém está autenticado"
+   },
+   {
+    "file": "tests/lib/usage-telemetry.test.ts",
+    "name": "não lança quando o banco recusa a escrita"
+   },
+   {
+    "file": "tests/lib/usage-telemetry.test.ts",
+    "name": "não lança quando a chamada explode"
    },
    {
     "file": "tests/lib/utils.test.ts",
@@ -202942,6 +203074,30 @@
     "const bucketMs = timeFilter === \"1h\" ? 5 * 60 * 1000"
    ]
   },
+  "src/components/admin/telemetry/UsageEventsPanel.tsx": {
+   "path": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+   "lines": 162,
+   "exports": [
+    "function UsageEventsPanel"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "params": [
+    {
+     "name": "SEM_VALOR",
+     "value": "'—'"
+    },
+    {
+     "name": "ULTIMOS",
+     "value": "20"
+    }
+   ],
+   "rule_comments": [
+    "quantas vezes cada ação de negócio aconteceu e as últimas ocorrências."
+   ],
+   "doc": "UsageEventsPanel -------------------------------------------------------------- Mostra os eventos de uso do produto (`telemetry_logs`) dos últimos 7 dias: quantas vezes cada ação de negócio aconteceu e as últimas ocorrências. Separado dos painéis de `telemetry_events`, que guardam sinal técnico."
+  },
   "src/components/admin/telemetry/WebVitalsPanel.tsx": {
    "path": "src/components/admin/telemetry/WebVitalsPanel.tsx",
    "lines": 70,
@@ -229790,6 +229946,35 @@
    ],
    "doc": "Export utilities for Trends module — CSV (lightweight, no deps). PDF/Excel users can leverage the existing excelExport.ts for richer formats."
   },
+  "src/lib/usage-telemetry.ts": {
+   "path": "src/lib/usage-telemetry.ts",
+   "lines": 37,
+   "exports": [
+    "const EVENTO_ORCAMENTO_CRIADO",
+    "const EVENTO_RECOMPRA",
+    "function registrarEventoDeUso"
+   ],
+   "tables": [
+    {
+     "table": "telemetry_logs",
+     "op": "insert"
+    }
+   ],
+   "params": [
+    {
+     "name": "EVENTO_ORCAMENTO_CRIADO",
+     "value": "'orcamento_criado'"
+    },
+    {
+     "name": "EVENTO_RECOMPRA",
+     "value": "'recompra_iniciada'"
+    }
+   ],
+   "rule_comments": [
+    "erros): aqui ficam ações de negócio — quem criou orçamento, quem recomprou."
+   ],
+   "doc": "Telemetria de uso do produto (`telemetry_logs`). -------------------------------------------------------------- Diferente de `telemetry_events`, que guarda sinal técnico (web vitals e erros): aqui ficam ações de negócio — quem criou orçamento, quem recomprou. Nunca interrompe o fluxo do usuário e nã …"
+  },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
    "lines": 18,
@@ -235458,7 +235643,7 @@
   },
   "src/pages/admin/AdminPerformancePage.tsx": {
    "path": "src/pages/admin/AdminPerformancePage.tsx",
-   "lines": 388,
+   "lines": 391,
    "exports": [
     "function AdminPerformancePage"
    ],
@@ -237563,6 +237748,49 @@
    ],
    "pagination": [
     "500"
+   ]
+  },
+  "src/pages/admin/telemetry/useUsageEvents.ts": {
+   "path": "src/pages/admin/telemetry/useUsageEvents.ts",
+   "lines": 73,
+   "exports": [
+    "const USAGE_EVENTS_KEY",
+    "const LIMITE_DE_LINHAS",
+    "interface UsageEvent",
+    "interface UsageEventCount",
+    "function contarPorEvento",
+    "function useUsageEvents"
+   ],
+   "tables": [
+    {
+     "table": "telemetry_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "telemetry_logs": [
+     "created_at",
+     "event_name",
+     "id",
+     "page_path"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_DE_LINHAS",
+     "value": "1000"
+    },
+    {
+     "name": "DIAS",
+     "value": "7"
+    }
+   ],
+   "doc": "useUsageEvents -------------------------------------------------------------- Leitura dos eventos de uso do produto (`telemetry_logs`), gravados por `registrarEventoDeUso`. A policy de SELECT libera admin e dev; demais perfis só veem as próprias linhas.",
+   "hooks": [
+    "useUsageEvents"
+   ],
+   "temporal": [
+    "return new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();"
    ]
   },
   "src/pages/advanced-price-search/ResultViews.tsx": {
@@ -240306,7 +240534,7 @@
   },
   "src/services/QuoteService.ts": {
    "path": "src/services/QuoteService.ts",
-   "lines": 573,
+   "lines": 588,
    "exports": [
     "const ROTA_ATESTADO_DE_PRECO",
     "class QuoteService"
@@ -260166,6 +260394,27 @@
     "o botão Atualizar refaz a consulta"
    ]
   },
+  "tests/components/admin/telemetry/UsageEventsPanel.test.tsx": {
+   "path": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+   "lines": 126,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n    expect(screen.getByText(/Nenhum evento de uso nos últimos 7 dias/)).toBeTruthy();\n  });\n\n  it(",
+    ");\n    expect(alerta.textContent).toContain("
+   ],
+   "doc": "O painel de uso do produto precisa distinguir \"nenhum evento registrado\" de \"a leitura falhou\", rotular os eventos em português e contar por ação.",
+   "tests": [
+    "UsageEventsPanel",
+    "mostra a falha de leitura como alerta, não como lista vazia",
+    "diz que nada foi registrado quando a consulta volta vazia",
+    "avisa quando carrega",
+    "lista a ação em português, a tela e a contagem",
+    "avisa que a amostra foi truncada quando o teto de linhas é atingido",
+    "atualiza a leitura pelo botão do cabeçalho",
+    "contarPorEvento",
+    "agrupa por nome do evento e ordena do mais frequente para o menos"
+   ]
+  },
   "tests/components/ai/aichat-stream.test.tsx": {
    "path": "tests/components/ai/aichat-stream.test.tsx",
    "lines": 220,
@@ -267784,6 +268033,19 @@
     "clássicas (10) usam o radius do slider; GX (9) força 10px via preset"
    ]
   },
+  "tests/lib/usage-telemetry.test.ts": {
+   "path": "tests/lib/usage-telemetry.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "doc": "O registro de evento de uso nunca pode derrubar o fluxo do usuário: falha de RLS ou de rede vira log, não exceção. E o payload precisa ser o que a tabela `telemetry_logs` espera.",
+   "tests": [
+    "registrarEventoDeUso",
+    "grava em telemetry_logs com o usuário autenticado e o metadata recebido",
+    "grava user_id nulo quando ninguém está autenticado",
+    "não lança quando o banco recusa a escrita",
+    "não lança quando a chamada explode"
+   ]
+  },
   "tests/lib/utils.test.ts": {
    "path": "tests/lib/utils.test.ts",
    "lines": 35,
@@ -272832,10 +273094,25 @@
   }
  },
  "git": {
-  "sha": "3ace68e981a1ce61ac5b4a898c84053c162faf68",
+  "sha": "4f5296daa1e4969a00c3a50fb210b8107fbb9af6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4f5296d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): eventos de uso do produto gravados e exibidos em /admin/performance (#760)",
+    "files": [
+     "src/components/admin/telemetry/UsageEventsPanel.tsx",
+     "src/lib/usage-telemetry.ts",
+     "src/pages/admin/AdminPerformancePage.tsx",
+     "src/pages/admin/telemetry/useUsageEvents.ts",
+     "src/services/QuoteService.ts",
+     "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+     "tests/lib/usage-telemetry.test.ts"
+    ]
+   },
    {
     "sha": "3ace68e",
     "date": "2026-12-06",
@@ -273175,21 +273452,12 @@
      "supabase/functions/ownership-audit/index.ts",
      "tests/security/ownership-audit-manual.test.ts"
     ]
-   },
-   {
-    "sha": "8aceb21",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): fecha QA-02, QA-12, QA-13, QA-14, QA-21, EDG-20/28 e EDG-32 (#650)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    9
+    8
    ],
    [
     "src/components/kit-builder/FreightEstimator.tsx",
@@ -273202,6 +273470,34 @@
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "src/components/admin/telemetry/UsageEventsPanel.tsx",
+    1
+   ],
+   [
+    "src/lib/usage-telemetry.ts",
+    1
+   ],
+   [
+    "src/pages/admin/AdminPerformancePage.tsx",
+    1
+   ],
+   [
+    "src/pages/admin/telemetry/useUsageEvents.ts",
+    1
+   ],
+   [
+    "src/services/QuoteService.ts",
+    1
+   ],
+   [
+    "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
+    1
+   ],
+   [
+    "tests/lib/usage-telemetry.test.ts",
+    1
    ],
    [
     "docs/SINCRONIZACAO_ENTRE_SISTEMAS.md",
@@ -273237,34 +273533,6 @@
    ],
    [
     "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
-    1
-   ],
-   [
-    "tests/lib/carriers-for-destination.test.ts",
-    1
-   ],
-   [
-    "tests/lib/suppliers-from-singu.test.ts",
-    1
-   ],
-   [
-    "docs/API.md",
-    1
-   ],
-   [
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    1
-   ],
-   [
-    "sicoob_rls_validation.sql",
     1
    ]
   ]

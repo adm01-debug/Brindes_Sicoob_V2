@@ -6,22 +6,22 @@
    "src/pages (130)"
   ],
   "componentes": [
-   "src/components (1006)",
+   "src/components (1007)",
    "src/pages (162)",
    "src/contexts (10)"
   ],
   "hooks": [
    "src/hooks (299)",
    "src/components (65)",
-   "src/pages (23)"
+   "src/pages (24)"
   ],
   "servicos_logica": [
-   "src/lib (174)",
+   "src/lib (175)",
    "src/utils (34)",
    "src/services (26)"
   ],
   "testes": [
-   "tests/ (787)",
+   "tests/ (789)",
    "e2e/ (154)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1181)"
+  ".tsx (1182)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telemetria): eventos de uso do produto gravados e exibidos em /admin/performance (#760)",
    "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)",
    "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)",
    "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)",
-   "docs(admin): ADM-44 deixa de constar como mock pendente (#766)",
-   "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)"
+   "docs(admin): ADM-44 deixa de constar como mock pendente (#766)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

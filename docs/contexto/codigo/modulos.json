@@ -170,13 +170,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 297,
+   "arquivos": 298,
    "testes": 0,
-   "linhas": 51762,
+   "linhas": 51924,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 242,
+   "componentes": 243,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -298,6 +298,7 @@
     "useTecnicasResumo",
     "useTecnicasUnificadas",
     "useToast",
+    "useUsageEvents",
     "useUserManagement",
     "useUserProfile",
     "useUserRoles",
@@ -418,6 +419,7 @@
     "secret_rotation_log",
     "seller_discount_limits",
     "system_settings",
+    "telemetry_logs",
     "user_roles",
     "v_full_scope_grants",
     "video_variant_links",
@@ -1865,6 +1867,7 @@
     "quotes",
     "role_permissions",
     "sicoob_orders",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -2251,6 +2254,7 @@
     "quote_item_personalizations",
     "quote_items",
     "quotes",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -3551,6 +3555,7 @@
     "sicoob_orders",
     "simulator_wizard_drafts",
     "system_settings",
+    "telemetry_logs",
     "user_comparisons",
     "user_onboarding",
     "user_roles",
@@ -4321,6 +4326,7 @@
     "sicoob_order_items",
     "sicoob_orders",
     "simulator_wizard_drafts",
+    "telemetry_logs",
     "user_comparisons",
     "user_roles",
     "voice_command_logs",
@@ -5027,6 +5033,7 @@
     "sicoob_order_items",
     "sicoob_order_payments",
     "sicoob_orders",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -5629,6 +5636,7 @@
     "quote_item_personalizations",
     "quote_items",
     "quotes",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -5767,6 +5775,7 @@
     "sicoob_order_item_logs",
     "sicoob_order_items",
     "sicoob_orders",
+    "telemetry_logs",
     "user_roles",
     "workspace_notifications"
    ],
@@ -8166,6 +8175,7 @@
     "sicoob_orders",
     "system_settings",
     "telemetry_events",
+    "telemetry_logs",
     "user_comparisons",
     "user_known_devices",
     "user_onboarding",
@@ -9551,6 +9561,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -9659,6 +9670,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -10397,9 +10409,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 62,
+   "arquivos": 63,
    "testes": 0,
-   "linhas": 8518,
+   "linhas": 8555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10832,6 +10844,7 @@
     "sicoob_orders",
     "simulator_wizard_drafts",
     "telemetry_events",
+    "telemetry_logs",
     "user_comparisons",
     "user_roles",
     "voice_command_logs",
@@ -10933,7 +10946,8 @@
     ],
     "tabelas": [
      "push_subscriptions",
-     "telemetry_events"
+     "telemetry_events",
+     "telemetry_logs"
     ],
     "rpcs": [
      "seed_qa_scenario"
@@ -12626,6 +12640,7 @@
     "sicoob_order_payments",
     "sicoob_orders",
     "simulator_wizard_drafts",
+    "telemetry_logs",
     "user_comparisons",
     "user_onboarding",
     "user_roles",
@@ -12880,9 +12895,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 71,
+   "arquivos": 72,
    "testes": 3,
-   "linhas": 17903,
+   "linhas": 17979,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -13105,6 +13120,7 @@
     "useToast",
     "useUpdateQuota",
     "useUpsertFreshnessOverride",
+    "useUsageEvents",
     "useUserManagement",
     "useUserProfile",
     "useUserRoles",
@@ -13127,7 +13143,8 @@
     "useProductsListingLatencyAlert",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
-    "useTelemetryData"
+    "useTelemetryData",
+    "useUsageEvents"
    ],
    "edges": [
     "admin-audit-hook",
@@ -13249,6 +13266,7 @@
     "sicoob_temas",
     "system_settings",
     "telemetry_events",
+    "telemetry_logs",
     "user_known_devices",
     "user_roles",
     "v_full_scope_grants",
@@ -13387,7 +13405,8 @@
      "sicoob_centrais",
      "sicoob_rls_audit_logs",
      "sicoob_temas",
-     "telemetry_events"
+     "telemetry_events",
+     "telemetry_logs"
     ],
     "rpcs": [
      "check_telemetry_regression",
@@ -14388,6 +14407,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -14571,6 +14591,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -15536,6 +15557,7 @@
     "useUpdateSicoobShipment",
     "useUpsertFreshnessOverride",
     "useUrlBoolean",
+    "useUsageEvents",
     "useUserManagement",
     "useUserProfile",
     "useUserRoles",
@@ -15767,6 +15789,7 @@
     "simulator_wizard_drafts",
     "system_settings",
     "telemetry_events",
+    "telemetry_logs",
     "user_comparisons",
     "user_known_devices",
     "user_onboarding",
@@ -15967,7 +15990,7 @@
    "modulo": "services",
    "arquivos": 6,
    "testes": 0,
-   "linhas": 1665,
+   "linhas": 1680,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16001,6 +16024,7 @@
     "quote_item_personalizations",
     "quote_items",
     "quotes",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -16551,6 +16575,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [
@@ -16799,6 +16824,7 @@
     "quote_templates",
     "quotes",
     "role_permissions",
+    "telemetry_logs",
     "user_roles"
    ],
    "rpcs": [

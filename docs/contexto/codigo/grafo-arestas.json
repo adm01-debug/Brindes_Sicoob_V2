@@ -2360,6 +2360,12 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/label.tsx"
   ],
+  "src/components/admin/telemetry/UsageEventsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/pages/admin/telemetry/useUsageEvents.ts"
+  ],
   "src/components/admin/telemetry/WebVitalsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -9909,6 +9915,10 @@
    "src/lib/sentry.ts",
    "src/lib/telemetry/structuredLogger.ts"
   ],
+  "src/lib/usage-telemetry.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
+  ],
   "src/lib/uxMetrics.ts": [
    "src/lib/diagnostics.ts"
   ],
@@ -11135,6 +11145,7 @@
    "src/stores/useConfirmDialogStore.ts"
   ],
   "src/pages/admin/AdminPerformancePage.tsx": [
+   "src/components/admin/telemetry/UsageEventsPanel.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -11632,6 +11643,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/telemetry/useTelemetryData.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/pages/admin/telemetry/useUsageEvents.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/advanced-price-search/ResultViews.tsx": [
@@ -12317,6 +12331,7 @@
    "src/lib/auth/apply-seller-scope.ts",
    "src/lib/auth/visibility-scope.ts",
    "src/lib/logger.ts",
+   "src/lib/usage-telemetry.ts",
    "src/services/sicoob/reorderIdempotency.ts"
   ],
   "src/services/admin/UserService.ts": [

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 259,
+ "total": 260,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 174,
+  "lib": 175,
   "python": 12,
   "services": 26,
   "stores": 6,
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 417,
+   "usado_por": 419,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -3173,7 +3173,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "usado_por_modulos": [
     "components/admin",
     "components/compare",
@@ -5672,6 +5672,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/usage-telemetry.ts",
+   "camada": "lib",
+   "exports": [
+    "EVENTO_ORCAMENTO_CRIADO",
+    "EVENTO_RECOMPRA",
+    "registrarEventoDeUso"
+   ],
+   "export_default": null,
+   "linhas": 37,
+   "tabelas": [
+    "telemetry_logs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/utils.ts",
    "camada": "lib",
    "exports": [
@@ -6227,7 +6254,7 @@
     "ROTA_ATESTADO_DE_PRECO"
    ],
    "export_default": null,
-   "linhas": 573,
+   "linhas": 588,
    "tabelas": [
     "quote_item_personalizations",
     "quote_items",

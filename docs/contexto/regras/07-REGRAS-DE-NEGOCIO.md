@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ace68e981` · branch `main` · 2026-12-07 01:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4f5296daa1` · branch `main` · 2026-12-07 01:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4769,6 +4769,8 @@ _nenhum item encontrado_
 | `RECENT_LIMIT` | `20` | `src/components/admin/telemetry/BridgesLiveCard.tsx` |
 | `POLL_MS` | `30` | `src/components/admin/telemetry/ColdVsWarmCrmCard.tsx` |
 | `SEM_VALOR` | `'—'` | `src/components/admin/telemetry/OptimizationRunsPanel.tsx` |
+| `SEM_VALOR` | `'—'` | `src/components/admin/telemetry/UsageEventsPanel.tsx` |
+| `ULTIMOS` | `20` | `src/components/admin/telemetry/UsageEventsPanel.tsx` |
 | `NEEDS_IMPROVEMENT` | `'needs-improvement'` | `src/components/admin/telemetry/WebVitalsPanel.tsx` |
 | `MAX_RECENT` | `5` | `src/components/cart/CartCompanyPickerDialog.tsx` |
 | `PAGE_SIZE` | `100` | `src/components/cart/cart-company-options.ts` |
@@ -5010,9 +5012,7 @@ _nenhum item encontrado_
 | `DAYS_WINDOW` | `180` | `src/hooks/bi/useClientVsIndustry.ts` |
 | `RECS` | `"industry_recommendations"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | `PRODS` | `"industry_recommendation_products"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
-| `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
-| `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
-| … +257 linhas — lista completa em `context.json` | | |
+| … +263 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5291,6 +5291,7 @@ _nenhum item encontrado_
 | `const end = new Date(start.getTime() + 7 * 24 * 60 * 60 * 1_000);` | `src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx` |
 | `const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/telemetry/useOptimizationMetrics.ts` |
 | `await new Promise(r => setTimeout(r, 1500));` | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
+| `return new Date(Date.now() - DIAS * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/telemetry/useUsageEvents.ts` |
 | `if (period === 'quarter') return subMonths(startOfMonth(now), 2);` | `src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | `if (period === 'year') return subMonths(startOfMonth(now), 11);` | `src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | `.gte('created_at', startOfDay(from \|\| subMonths(new Date(), 6)).toISOString())` | `src/pages/sicoob/reports/SicoobKpiPage.tsx` |
@@ -5317,8 +5318,7 @@ _nenhum item encontrado_
 | `.gte('created_at', new Date(Date.now() - 5 * 60 * 1000).toISOString());` | `supabase/functions/qa-block-monitor/index.ts` |
 | `if (!lastTelemetry \|\| (Date.now() - new Date(lastTelemetry.created_at).getTime() > 10 * 60 * 1000)) {` | `supabase/functions/qa-block-monitor/index.ts` |
 | `const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/quote-followup-reminders/index.ts` |
-| `const timeoutId = setTimeout(() => controller.abort(), 10000);` | `supabase/functions/secure-upload/index.ts` |
-| … +108 linhas — lista completa em `context.json` | |
+| … +109 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5762,7 +5762,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| … +1068 linhas — lista completa em `context.json` | |
+| … +1069 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5872,7 +5872,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7570 testes em 854 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7584 testes em 856 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6110,6 +6110,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
+| `tests/components/admin/telemetry/UsageEventsPanel.test.tsx` | 9 | UsageEventsPanel · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi registrado quando a consulta volta vazia · avisa quando carrega … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
 | `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` | 9 | MagicUpFeedbackPanel · pede uma geração antes de aceitar comentário · mostra a falha de leitura como alerta, não como  · diz que não há comentário quando a consulta volta vazia … |
@@ -6175,8 +6176,7 @@ _nenhum item encontrado_
 | `tests/lib/format-utils.test.ts` | 8 | formatCurrency · formats zero · formats positive values · formats negative values … |
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
-| `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
-| … +554 linhas — lista completa em `context.json` | | |
+| … +556 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6428,6 +6428,7 @@ _nenhum item encontrado_
 | * O catálogo de origem é somente leitura: nenhuma gravação sai do app. */ | `src/components/admin/techniques-manager/TechniqueTable.tsx` |
 | * Sem persistência (memória apenas). Atualiza em tempo real via subscribe. | `src/components/admin/telemetry/BridgesLiveCard.tsx` |
 | ultrapassa o limite configurado, mostra um alerta destacado com | `src/components/admin/telemetry/PlatformFailureAlertBanner.tsx` |
+| quantas vezes cada ação de negócio aconteceu e as últimas ocorrências. | `src/components/admin/telemetry/UsageEventsPanel.tsx` |
 | - obriga justificativa (mínimo 10 caracteres) | `src/components/admin/users/PromotionDialog.tsx` |
 | * Dados de catálogo (somente rótulos) usados pelo modo `layout`. */ | `src/components/ai/AIChat.tsx` |
 | " value={client.name} onChange={onFieldChange("name")} aria-label="Nome do cliente" required /> | `src/components/ai/AIRecommendationsPanel.tsx` |
@@ -6663,5 +6664,4 @@ _nenhum item encontrado_
 | Falha de leitura não pode virar "sem histórico": são decisões diferentes | `src/hooks/bi/useChurnRisk.ts` |
 | * Falha de consulta nunca deve ser serializada como um cliente sem compras. */ | `src/hooks/bi/useClientBI.ts` |
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
-| A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
-| … +451 linhas — lista completa em `context.json` | |
+| … +453 linhas — lista completa em `context.json` | |

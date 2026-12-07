@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1181,
+ "total": 1182,
  "orfaos": 70,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -3846,6 +3846,22 @@
    "linhas": 286,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/UsageEventsPanel.tsx",
+   "exports": [
+    "UsageEventsPanel"
+   ],
+   "export_default": null,
+   "linhas": 162,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useUsageEvents"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -14977,7 +14993,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 518,
+   "usado_por": 519,
    "orfao": false
   },
   {
@@ -15012,7 +15028,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 641,
+   "usado_por": 642,
    "orfao": false
   },
   {
@@ -15046,7 +15062,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 403,
+   "usado_por": 404,
    "orfao": false
   },
   {
@@ -16365,7 +16381,7 @@
     "AdminPerformancePage"
    ],
    "export_default": "AdminPerformancePage",
-   "linhas": 388,
+   "linhas": 391,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
