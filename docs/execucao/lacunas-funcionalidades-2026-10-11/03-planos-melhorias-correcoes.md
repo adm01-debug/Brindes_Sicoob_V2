@@ -99,11 +99,20 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Prioridade: P2
 
 ### PLC-06  Comparador "código publicado × repositório" das Edge Functions não está ligado
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-03)
 - Origem do plano: plano-reconciliacao:528 (Etapa 36 "Diff automático deploy ↔ repositório… Job criado; Teste de falha induzida").
 - Evidência no código: `scripts/compare-edge-functions.mjs` existe, mas `grep -rn "compare-edge-functions" .github/workflows package.json` não tem resultado. A paridade de 142 arquivos foi provada só manualmente em 28/09 (reconciliacao-online-2026-09-28.md:21).
-- O que falta: job agendado que baixe as funções publicadas e falhe quando houver divergência.
-- Impacto no negócio: uma função alterada direto no Supabase passa despercebida.
+- O que foi ligado:
+  - O comparador real é `scripts/check-edge-published-source.mjs` (já em `package.json:77` como `check:edge-publicado`); `compare-edge-functions.mjs` era o antecessor.
+  - `.github/workflows/edge-published-drift.yml` — cron diário 05:00 UTC (antes do `migration-ledger-drift` das 06:00) + `workflow_dispatch`, `environment: construction`, `concurrency` serializada, artifact do JSON por 7 dias. `actionlint` OK.
+  - `scripts/ci/edge-published-drift-gate.mjs` — a catraca que faltava. O comparador é diagnóstico e sempre saía 0; o gate traduz o estado de cada módulo em severidade: **bloqueio** (`ausente-no-repo`, `nao-colhida`), **alerta** (`simbolo-so-em-producao` = edição fora do fluxo versionado), **aviso** (`a-classificar`). Estado desconhecido cai em bloqueio, para um relatório que mudou de formato não passar calado. Registrado em `package.json` como `check:edge-publicado:gate`.
+  - `scripts/ci/edge-published-drift-gate.unit.mjs` — 6 testes (`node --test`), rodados como passo do próprio workflow.
+- Medição real em produção (2026-12-03): 100 funções, **640 módulos**, 630 equivalentes, 9 avisos, **1 alerta**, 0 módulos publicados sem arquivo no repo, 0 não colhidas.
+  - O alerta é verdadeiro: `health-check` publicado está atrás do repo (não tem `createLivenessResponse`/`guardPublicEndpoint`/`publicEndpointBudgets`) e `_shared/credentials.ts` publicado ainda traz `sanitizeResolvedCredential` inline, enquanto o repo já extraiu a função para `supabase/functions/_shared/credential-placeholder.ts:65`. É **produção desatualizada**, não trabalho de agente perdido.
+  - Os 9 avisos são valores vivos que o repo não tem na mesma forma (mensagens de log em `send-digest`, `process-queue`, `visual-search`, `health-check`) — o próprio comparador registra que em 02/12 os 8 casos eram benignos.
+- O que falta: publicar `health-check` e `_shared` para zerar o alerta; isso depende da ampliação da allowlist do `deploy-sicoob-functions.yml` (PLC-04).
+- Atualização 2026-12-07: a ampliação da allowlist foi feita — 100 funções publicáveis (era 32), incluindo `health-check` e `ai-workflow-step`. Verificado: `node scripts/ci/check-edge-allowlist-coverage.mjs` → `100 publicáveis, 0 invocadas pelo front sem caminho de publicação`, baseline zerado, `tests/scripts/verify-supabase-functions-published.test.ts` confirma paridade loop × verificador. Basta rodar o workflow `Publicar funções Sicoob` com `PUBLICAR` para o `health-check` sair da versão antiga. `_shared` sobe junto, porque `supabase functions deploy` empacota os módulos compartilhados importados.
+- Impacto no negócio: qualquer alteração feita direto no painel do Supabase passa a aparecer no dia seguinte, com o caso nomeado.
 - Esforço: P
 - Prioridade: P2
 
@@ -493,11 +502,26 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 (origem: `plano-correcoes-auditoria-50-etapas-20260917.md` Fases D e E, `decisoes_pendentes.md`, `correcoes-validacao-2026-09-14.md`, `correcoes-reconciliacao-20260922.md`, `retomada-mcp-20260922.md`)
 
 ### PLC-47  Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)
-- Status: STUB/MOCK (a UI existe e o salvamento falha sempre)
-- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo": "há interfaces legadas que ainda oferecem edição de produtos, imagens, variantes, fornecedores e técnicas… falharão com `CATALOG_READ_ONLY`. Migrar… ou retirar os controles"); autorizacao-observabilidade-20260922.md ("controles legados de edição exigem adaptação local").
-- Evidência no código: `/admin/cadastros` → `src/pages/ProductRegistrationPage.tsx` → `useProductRegistration.ts:171` → `useExternalDatabase.ts:174` `invoke('insert')`. O bridge responde 403 (`external-db-bridge/index.ts:479–481`). Outros 23 arquivos chamam `operation: 'insert'|'update'|'delete'` no bridge, entre eles `src/hooks/tecnicas/useTecnicaMutations.ts:22`, `src/components/admin/products/useProductsManager.ts`, `useProductVariants.ts`, `image-gallery/useProductImageGallery.ts`, `suppliers-manager/useSuppliersManager.ts` e `hooks/gravacao/*`.
-- O que falta: decidir o fluxo de cadastro (entidades locais ou edição no sistema de origem) e retirar ou desabilitar os controles que não podem funcionar.
-- Impacto no negócio: o administrador preenche formulários de produto e técnica que nunca são salvos.
+- Status: PARCIAL (o bloqueio de escrita é contrato; o que falta é cadastro local das técnicas)
+- Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo"); autorizacao-observabilidade-20260922.md.
+- Defeito original: 23 arquivos chamavam `operation: 'insert'|'update'|'delete'` no `external-db-bridge`; o bridge responde **403** `CATALOG_READ_ONLY` para toda escrita. O administrador preenchia formulário que nunca era salvo.
+
+**Qual é o "catálogo externo" (esclarecido pelo dono em 2026-12-03).** Não é um fornecedor qualquer: é o **Promo Gifts V4**, o sistema de gestão de produtos da Promo. `CATALOG_ORIGIN` no `external-db-bridge` aponta para `https://doufsxqlfjyuvxuezpln.supabase.co`, que é o `project_id` do repositório do V4 — conferido em `Promo_Gifts_V4/supabase/config.toml` e em `integration_credentials.EXTERNAL_PROMOBRIND_URL`.
+
+- **O contrato é deliberado, não um bug.** `supabase/functions/_shared/external-read-only.ts` aceita apenas `select`, `ping`, `rpc` e `batch` de leituras; e `ALLOWED_RPCS` (`_shared/external-db-config.ts:8-16`) tem 7 RPCs, **todas de leitura** (`fn_get_*`, `fn_find_*`, `get_category_descendants`). Não existe caminho de escrita no catálogo mestre, por desenho de segurança.
+- Estado real verificado em `main` (3074f5435):
+  - `/admin/cadastros` monta `ProductsManager` **apenas para consulta** (`ProductsManager.tsx:2,161`; só a ação "Classificar", que grava taxonomia editorial local).
+  - Fornecedores já recebem `<SuppliersManager readOnly />` (`AdminCadastrosPage.tsx:78`) e a tabela esconde os botões de ação (`SupplierTable.tsx:35,46`).
+  - `TechniquesManager` já nasce com `readOnly = true` por padrão (`TechniquesManager.tsx:12`);
+  - As tabs de gravação que ainda escrevem (`ProductGroupsManager`, `GroupPersonalizationManager`, `ProductPersonalizationManager`) usam Supabase **local**, onde `product_groups` e as tabelas de personalização existem com RLS (4 policies cada). Essas gravações funcionam.
+- **Não há mais formulário de escrita do catálogo montado na UI.** Os 20 arquivos que ainda chamam escrita no bridge são código órfão (nenhum import): `products/sections/ProductMediaSection.tsx`, `ProductClassificationSection.tsx`, `ProductEngravingSection.tsx`, `ProductVideoGallery.tsx`, `kit-components/api.ts`, `new-supplier/*`, `hooks/gravacao/*`, `lib/personalization/repositories/technique.repository.ts`.
+
+**O que realmente falta (e não é "escolher onde editar").** Consequência direta do mapa de fontes: produto, grade, imagem e opção de personalização têm **dono único, o V4**. O Brindes não deve criar segunda fonte para isso — a consulta somente leitura está correta. O que não tem dono é a **tabela de preço de personalização por técnica**, que o comercial precisa ajustar sem abrir o V4. Duas saídas, e só a segunda preserva o dono único:
+  1. Editar a técnica dentro do V4 e o Brindes apenas ler (mais simples, zero duplicidade) — mas continua exigindo acesso ao V4 para uma mudança comercial;
+  2. **Camada local de preço por técnica** no Supabase do Brindes, com RLS, referenciando o `id` do produto/técnica do V4 como chave estrangeira lógica (não copiando o cadastro). O cadastro segue no V4; o preço comercial fica ajustável no portal, com trilha de alteração.
+- Recomendação técnica: opção 2, por ser o caso de negócio real (negociar gravação por cooperativa) e por não duplicar cadastro de produto. Depende de liberação do dono porque cria tabela nova em produção.
+- Impacto no negócio: hoje **não há perda de dado** (nada é preenchido em vão na UI ativa), mas técnica e preço de gravação não podem ser mantidos dentro do portal.
+- O que falta para fechar o item: liberar a opção 2, criar a migration com RLS e ligar `TechniquesManager` a ela; apagar o código órfão de escrita no bridge.
 - Esforço: M
 - Prioridade: P1
 
@@ -520,40 +544,52 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Prioridade: P2
 
 ### PLC-50  RPCs e tabelas prontas sem nenhuma tela
-- Status: ORFA
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:237–244 (Etapa 25 "RPCs Sicoob prontas mas nunca chamadas"); evidencias/etapa25_rpcs_sicoob_nao_ligadas_20260917.md:9–14.
-- Evidência no código: `generate_sicoob_performance_report`, `sicoob_performance_reports`, `log_quote_action`, `quote_audit_logs` e `sicoob_approval_policies` têm zero referências em `src/` e `supabase/functions/` fora de `types.ts`.
-- O que falta: tela de relatório de performance Sicoob, trilha `quote_audit_logs` e gestão de políticas de aprovação, ou retirada formal.
+- Veredito: os cinco artefatos foram ligados por rodadas anteriores; a auditoria de 2026-12-03 confirmou a cadeia completa até a rota. `generate_sicoob_performance_report` + `sicoob_performance_reports` → `PerformanceReportPanel` montado em `AdminPerformancePage` (rota `/admin/performance` em `routes/config/dev.ts:15`). `log_quote_action` + `quote_audit_logs` → `useQuoteAccessLog` (`registrarAcessoOrcamento` em `QuoteViewPage` e `useQuoteViewData`) e `QuoteAccessLogCard` dentro de `QuoteViewPage`. `sicoob_approval_policies` → `approvalPolicyService` consumido por `ApprovalPolicyTab` em `SicoobManagementPage`.
 - Impacto no negócio: um relatório de desempenho das cooperativas já modelado no banco não chega ao gestor.
 - Esforço: M
 - Prioridade: P2
 
 ### PLC-51  Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`)
-- Status: ORFA
+- Status: COMPLETA (falso positivo da auditoria de 26/11)
 - Origem do plano: plano-correcoes:245–253 (Etapa 26 "adicionar seção ao dashboard consumindo essas 2 views"); decisoes_pendentes.md:49–53; revisao-do-plano-2026-09-28.md:58 (P127).
-- Evidência no código: `grep -rn "sicoob_budget_audit\|v_full_scope_grants" src` só traz `types.ts`. A view foi corrigida em `20260922150000_reconcile_audit_controls.sql:251–279`.
-- O que falta: cards em `src/pages/admin/AuditEvidenceDashboard.tsx` (reconciliação de verba por PA e concessões de escopo total).
-- Impacto no negócio: divergências entre a verba registrada e a gasta não aparecem para ninguém.
-- Esforço: P
-- Prioridade: P2
+- Evidência no código (revisão de 2026-12-07): as duas views têm consumidor final com tela.
+  - `sicoob_budget_audit` → `src/components/sicoob/BudgetAuditCard.tsx` (useQuery com `BUDGET_AUDIT_QUERY_KEY`, exportação nomeada na linha 254), montado em `src/pages/sicoob/GestorAuditPage.tsx:203`, na rota `/gestor/auditoria` (`src/routes/config/sicoob-rbac.ts:26`).
+  - `v_full_scope_grants` → `src/components/admin/security/keys/audit/useFullScopeGrants.ts` (select de 15 colunas, busca por `filtrarConcessoes`, `error` propagado para não confundir falha de leitura com "nenhuma concessão") + `FullScopeGrantsPanel.tsx`, montado em `src/pages/admin/AdminSegurancaChavesPage.tsx:67` (rota registrada em `src/routes/config/dev.ts:73`).
+- Estado em produção (conferido em 2026-12-07 via Management API): `sicoob_budget_audit` tem 8 colunas e 6 linhas reais (PA TESTE 01/02, ago–out/2026, todas com `discrepancia = 0.00`); `v_full_scope_grants` tem 18 colunas e 0 linhas. Ambas com `security_invoker=on`; `authenticated` tem SELECT e `anon` não tem.
+- Impacto no negócio: nenhum pendente — divergência entre verba registrada e gasta aparece no card do gestor, e quem recebeu escopo FULL aparece na tela de chaves administrativas.
+- Esforço: —
+- Prioridade: —
 
-### PLC-52  Magic Up colaborativo (comentários, compartilhamento público, reações)
-- Status: ORFA
+### PLC-52  Magic Up colaborativo — LINK PÚBLICO ENTREGUE
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:230–236 (Etapa 24); decisoes_pendentes.md:46–47; revisao-do-plano-2026-09-28.md:58 (P123).
-- Evidência no código: `magic_up_comments`, `magic_up_public_shares` e `magic_up_reactions` estão nos tipos, sem consumidor em `src` nem em `supabase/functions`.
-- O que falta: decisão de produto (construir ou remover).
-- Impacto no negócio: baixo; schema sem uso.
+- Correção do diagnóstico original: as três tabelas **já tinham consumidor**. `src/hooks/useMagicUpFeedback.ts` grava `magic_up_comments` (como nota interna) e `magic_up_reactions` (3 reações do dono: aprovado/amei/ajustar), renderizados por `MagicUpFeedbackPanel` dentro do `MagicUpResultPanel`. O que estava realmente órfão era `magic_up_public_shares` — não havia como enviar a imagem ao cliente, nem página que validasse `is_public`.
+- O que foi entregue:
+  - Edge `supabase/functions/magic-up-public-share/index.ts` — ações `view`, `react` e `comment` sobre um `share_token`; valida `status='active'` e `expires_at`; usa `service_role` porque as policies de `magic_up_*` são só do dono (`auth.uid() = user_id`) e `anon` não tem acesso; rate limit de 10 escritas/min/IP em `bot_detection_log`; `ip_hash` (SHA-256) para o toggle de reação anônima.
+  - Página pública `/magic-up-publico/:token` (`src/pages/MagicUpPublicSharePage.tsx`) — sem login, `noindex`, com `PublicReactionBar`, download condicional a `allow_download` e comentários condicionais a `allow_comments`.
+  - Botão "Link público para o cliente" (`MagicUpShareButton`) + diálogo (`MagicUpShareDialog`) para criar o link com validade, permissões de download/comentário, copiar o endereço e desativar depois. Fica no painel de resultado, abaixo do painel de feedback.
+  - Comentários agora têm visibilidade controlada: o painel de retorno mostra "Publicar no link público"/"Ocultar do link" por comentário (badge "No link público"), via `setCommentVisibility` → `magic_up_comments.is_public`. Sem esse controle o cliente nunca veria um comentário, porque todo comentário nasce interno (`is_public: false`).
+  - Rotas: `docs/ROUTES.md` regenerado (139 rotas) e `src/lib/rbac/route-matrix.ts` com a entrada `public`.
+- Funções publicadas: `magic-up-public-share` entrou nas duas allowlists na mesma ordem (`scripts/ci/verify-supabase-functions-published.mjs` e `.github/workflows/deploy-sicoob-functions.yml`). A função só existe em produção depois do merge + "Publicar funções Sicoob".
+- Testes: `tests/lib/magic-up/magicUpPublicShareService.test.ts` (4 casos — normalizadores de reação/comentário/visão e payload sem imagem), `tests/components/magic-up/MagicUpShareButton.test.tsx` (2 casos — desabilitado sem geração, diálogo aberto com formulário) e 2 casos novos em `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` (publicar e ocultar comentário do link).
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros, `eslint` 0 erros, `tests/components/magic-up-result-panel-keyboard.test.tsx` 276/276, `npm run check:routes-map` ✓ 139 rotas. A edge não foi executada em produção nesta sessão (NÃO VERIFICADO).
+- Impacto no negócio: o vendedor manda um link da imagem para a cooperativa sem exigir login; a cooperativa reage e comenta, e o comentário só aparece no link quando o dono publica.
 - Esforço: M
 - Prioridade: P3
 
-### PLC-53  Módulo white-label de comparação sem importador
-- Status: ORFA
+### PLC-53  Módulo white-label de comparação — REATIVADO
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:153 (Etapa 15 item 4 "decidir entre corrigir… ou remover o módulo"); decisoes_pendentes.md:34–35.
-- Evidência no código: `src/lib/pdf/whitelabel-comparison.ts` existe e `grep -rln "whitelabel-comparison" src` só traz o próprio arquivo.
-- O que falta: decidir se reativa ou remove.
-- Impacto no negócio: código morto.
+- Evidência no código: `src/lib/pdf/whitelabel-comparison.ts` exporta `exportWhitelabelComparisonPDF` (jsPDF A4 paisagem + html2canvas, cabeçalho com cor da marca, logo e nome do cliente) e `fetchClientBranding`. Antes era órfão; agora `src/components/compare/ExportComparisonButton.tsx:12` importa o módulo e o item "PDF (paisagem)" do menu chama `exportWhitelabelComparisonPDF({ targetSelector, clientId })`. `src/pages/ComparePage.tsx:144` passa `clientId={client?.id ?? null}` do seletor de cliente da própria tela.
+- Decisão: reativar em vez de remover — o botão de exportação já fazia a mesma captura com um PDF duplicado e **sem** branding; o módulo é a versão superior. O bloco duplicado de jsPDF/html2canvas foi removido do botão (93 linhas a menos), restando um único caminho de exportação.
+- Pendência menor: `ClientBranding.brandColor` nunca é preenchido (`fetchClientBranding` devolve `null`), então o cabeçalho usa o azul padrão `#0f172a` do módulo; a coluna de cor de marca não existe em `companies`.
+- Teste: `tests/lib/pdf/whitelabel-comparison.test.ts` — 4 casos de `fetchClientBranding` (sem cliente, cliente inexistente, precedência title → nome_fantasia → razao_social, falha do CRM).
+- Impacto no negócio: orçamento/comparação enviado ao cliente sai com o nome e o logo da empresa dele.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros, `eslint` 0 erros (2 warnings herdados de `max-lines-per-function`), 4 testes verdes, `npm run build` ✓ 35,71s.
 
 ### PLC-54  Objetos candidatos à remoção sem decisão
 - Status: BLOQUEADA_EXTERNA (aprovação de quem decide)

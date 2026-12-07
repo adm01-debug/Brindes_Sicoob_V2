@@ -12,8 +12,13 @@ que o teste em questão não use `installReactWarningGuard` localmente.
 | `tests/setup-ref-warning-capture.ts` | Setup global do Vitest. Intercepta `console.error/warn` de todos os testes, grava em snapshot e (se `STRICT_REF_WARNINGS=1`) eleva `process.exitCode = 1` em `afterAll` se houver ref warnings. |
 | `scripts/consolidate-console-snapshot.mjs` | Funde os snapshots por-worker (`coverage/console-snapshot.<id>.json`) em um único `coverage/console-snapshot.json` para upload como artifact e auditoria humana. |
 | `npm run test:strict-ref` | Roda a suite com a flag estrita + consolida snapshots. |
-| `.github/workflows/ci.yml` step **"Strict ref-warning gate"** | Executa o script no CI. |
-| `.github/workflows/ci.yml` step **"Upload console snapshot"** | Anexa o snapshot consolidado como artifact (`console-snapshot-<run_id>`), retido por 14 dias. |
+| `.github/workflows/ci.yml` job `strict-ref` | Roda em paralelo com o job `qualidade` para não dobrar o tempo do CI. |
+| `.github/workflows/ci.yml` step **"Strict ref-warning gate"** | Executa `npm run test:strict-ref` no job `strict-ref`. |
+| `.github/workflows/ci.yml` step **"Upload console snapshot"** | Anexa o snapshot consolidado como artifact (`console-snapshot-<run_id>`), retido por 14 dias, mesmo quando o gate falha. |
+
+O `vitest.config.ts` carrega `./src/test/setup.ts` **e** `./tests/setup-ref-warning-capture.ts`
+em `setupFiles`. Até 2026-12-07 só o primeiro estava registrado, então o capturador
+nunca rodava e `npm run test:strict-ref` testava sem gate nenhum.
 
 ## Como funciona a coexistência com `installReactWarningGuard`
 
