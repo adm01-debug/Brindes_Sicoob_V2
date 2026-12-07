@@ -509,7 +509,7 @@ e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
 | Página | `src/pages/CustomizableDashboard.tsx` | React, DnD Kit |
-| Dashboard Arrastável | `src/components/dashboard/DraggableDashboard.tsx` | React, @dnd-kit |
+| Dashboard Arrastável | `src/pages/CustomizableDashboard.tsx` (DnD inline com @dnd-kit) | React, @dnd-kit |
 
 ### 8.3 Tendências
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |

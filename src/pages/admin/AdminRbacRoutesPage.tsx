@@ -41,6 +41,7 @@ import {
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useAuth } from '@/contexts/AuthContext';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const ROLE_LABEL: Record<RouteRole, string> = {
   public: 'Público',
   authenticated: 'Autenticado',
@@ -101,6 +102,8 @@ function routeMatchesFilters(
 }
 
 export default function AdminRbacRoutesPage() {
+  const log = createClientLogger('admin.adminrbacroutespage');
+  log.debug('admin.adminrbacroutespage.view');
   const { isDev } = useAuth();
   const [query, setQuery] = useState('');
   const [roleFilter, setRoleFilter] = useState<RouteRole | 'all'>('all');

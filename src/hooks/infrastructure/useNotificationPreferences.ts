@@ -17,6 +17,24 @@ export interface NotificationPreferences {
   channel_priorities: Record<string, number>;
 }
 
+/**
+ * DB-24: `is_dnd_active()` existia no banco (SECURITY DEFINER sobre `auth.uid()`)
+ * e a ficha dizia "sem consumidor em src/". A tela avisa quando o período de
+ * silêncio está valendo agora, para ninguém achar que a notificação sumiu.
+ */
+export function useIsDndActive(enabled: boolean) {
+  return useQuery({
+    queryKey: ["notification_preferences", "dnd-active"],
+    enabled,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("is_dnd_active");
+      if (error) throw error;
+      return Boolean(data);
+    },
+  });
+}
+
 export function useNotificationPreferences() {
   const queryClient = useQueryClient();
 

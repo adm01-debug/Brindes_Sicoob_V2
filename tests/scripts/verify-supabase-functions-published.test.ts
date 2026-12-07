@@ -108,7 +108,10 @@ describe('verifyPublishedFunctions', () => {
     // contra injecao de prompt nao chega a producao.
     // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
     // CORS por requisicao (#596) e rate limit antes da auditoria (#595).
-    expect(requiredFunctions).toHaveLength(96);
+    // +2 que fecharam o furo medido em 07/12/2026: `ai-workflow-step` era a
+    // unica invocada pelo produto e fora da allowlist (ADM-31) e `health-check`
+    // estava publicada atras do repo (PLC-06).
+    expect(requiredFunctions).toHaveLength(101);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -154,6 +157,8 @@ describe('verifyPublishedFunctions', () => {
       'rls-matrix-export',
       'secrets-manager',
       'step-up-verify',
+      'ai-workflow-step',
+      'health-check',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }
