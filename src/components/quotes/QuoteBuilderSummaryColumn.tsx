@@ -214,19 +214,35 @@ function apparentDiscount(props: Props) {
   return (props.discountValue / (base * (1 + (props.negotiationMarkup || 0) / 100))) * 100;
 }
 
+function temValor(value?: number | null): value is number {
+  return value !== null && value !== undefined;
+}
+
+/** Estado visual dos avisos de desconto/margem, isolado do JSX. */
+function discountHintState(props: Props) {
+  const margemPositiva = temValor(props.marginPercent) && props.marginPercent > 0;
+  const margem = margemPositiva ? (props.marginPercent as number) : null;
+  const margemBaixa = margem !== null && margem < 20;
+  return {
+    margem,
+    margemBaixa,
+    mostraInsight: margem !== null && !margemBaixa,
+    mostraLimite: temValor(props.maxDiscountPercent),
+  };
+}
+
 function DiscountHints({ props }: { props: Props }) {
   // FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca
   // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria
   // mediana em qualquer faixa, sem duplicar o aviso de margem baixa.
-  const mostraInsight = props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0
-    && !(props.marginPercent < 20);
-  return <>{props.maxDiscountPercent !== null && props.maxDiscountPercent !== undefined && <p className="text-xs text-muted-foreground">
+  const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props);
+  return <>{mostraLimite && <p className="text-xs text-muted-foreground">
     Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>}
-    {mostraInsight && <MarginInsightBadge currentMarginPercent={Number(props.marginPercent)}
+    {mostraInsight && <MarginInsightBadge currentMarginPercent={Number(margem)}
       realMarginPercent={props.realDiscountPercent ?? undefined} markupPercent={props.negotiationMarkup || 0} />}
     {props.isDiscountExceeded && <p className="text-xs text-amber-600"><AlertTriangle className="inline h-3 w-3 mr-1" />Desconto acima do autorizado</p>}
-    {props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0 && props.marginPercent < 20 && <p className="text-[11px] text-primary">
-      <Sparkles className="inline h-3 w-3 mr-1" />Margem atual: {props.marginPercent.toFixed(1)}%</p>}</>;
+    {margemBaixa && <p className="text-[11px] text-primary">
+      <Sparkles className="inline h-3 w-3 mr-1" />Margem atual: {margem?.toFixed(1)}%</p>}</>;
 }
 
 function NegotiationMarkup({ props }: { props: Props }) {
