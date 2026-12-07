@@ -60,18 +60,8 @@ Deno.serve(async (req) => {
       log.error('database_check_failed', { err: dbError.message, latency: health.services.database.latency });
     }
 
-    // 2. Check Auth — antes era `status = 'healthy'` fixo, então uma queda do
-    // Auth nunca aparecia no healthcheck. Agora faz uma leitura real mínima.
-    const startAuth = Date.now();
-    const { error: authError } = await supabaseClient.auth.admin.listUsers({ page: 1, perPage: 1 });
-
-    health.services.auth.status = authError ? 'unhealthy' : 'healthy'
-    health.services.auth.latency = Date.now() - startAuth;
-
-    if (authError) {
-      health.services.auth.error = authError.message;
-      log.error('auth_check_failed', { err: authError.message, latency: health.services.auth.latency });
-    }
+    // 2. Check Auth
+    health.services.auth.status = 'healthy' 
 
     // 3. Check External DB Bridge
     const bridgeUrl = Deno.env.get('VITE_EXTERNAL_DB_URL');

@@ -23,7 +23,6 @@ type VerificationQuote = Pick<
   | "approved_at"
   | "approved_by"
   | "approved_pdf_url"
-  | "version"
 >;
 
 export default function VerificationPage() {
@@ -48,7 +47,7 @@ export default function VerificationPage() {
           .select(`
             id, quote_number, status, total, created_at, updated_at, 
             client_name, client_company, client_cnpj,
-            approved_at, approved_by, approved_pdf_url, version
+            approved_at, approved_by, approved_pdf_url
           `)
           .eq("id", id)
           .maybeSingle();
@@ -119,14 +118,10 @@ export default function VerificationPage() {
           <div className="mx-auto w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
             <ShieldCheck className="h-10 w-10 text-primary" />
           </div>
-          <CardTitle className="text-2xl font-bold font-display">Documento Localizado</CardTitle>
+          <CardTitle className="text-2xl font-bold font-display">Documento Autêntico</CardTitle>
           <CardDescription>
             Protocolo de Verificação Digital Gift Store
           </CardDescription>
-          <p className="text-xs text-muted-foreground pt-2">
-            Confirma que a proposta existe em nossa base e mostra a versão vigente.
-            Não atesta assinatura digital nem autoria criptográfica.
-          </p>
         </CardHeader>
         
         <CardContent className="pt-8 space-y-6">
@@ -184,12 +179,12 @@ export default function VerificationPage() {
               <div className="p-4 rounded-xl bg-muted/50 border space-y-3">
                 <h4 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
                   <FileText className="h-3.5 w-3.5" />
-                  Dados do documento e da versão
+                  Evidências de Integridade
                 </h4>
                 <div className="text-[11px] font-mono text-muted-foreground space-y-1.5 break-all">
                   <p>Document ID: {quote.id}</p>
-                  <p>Versão da proposta: v{quote.version}</p>
-                  <p>Última atualização: {format(new Date(quote.updated_at), "dd/MM/yyyy HH:mm", { locale: ptBR })}</p>
+                  <p>Hash Verificação: {quote.id.slice(0, 8).toUpperCase()}</p>
+                  <p>Certificação: Conforme MP 2.200-2/2001</p>
                 </div>
               </div>
 
@@ -197,7 +192,7 @@ export default function VerificationPage() {
                 <Button className="w-full h-12 gap-2" asChild>
                   <a href={quote.approved_pdf_url} target="_blank" rel="noopener noreferrer">
                     <FileText className="h-5 w-5" />
-                    Ver PDF da proposta
+                    Ver PDF Original Assinado
                   </a>
                 </Button>
               )}

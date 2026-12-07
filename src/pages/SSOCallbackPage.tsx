@@ -13,7 +13,6 @@ import {
 } from '@/lib/auth/auth-debug';
 import { buildSsoFailurePath, type SsoFailureReason } from '@/lib/auth/sso-errors';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 /**
  * Callback do login social.
  *
@@ -27,8 +26,6 @@ import { createClientLogger } from '@/lib/telemetry/structuredLogger';
  *     supabase detecta automaticamente em `getSession()`.
  */
 export default function SSOCallbackPage() {
-  const log = createClientLogger('auth.ssoCallback');
-  log.debug('auth.ssoCallback.view');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { refreshSession } = useAuth();

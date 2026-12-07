@@ -158,14 +158,13 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-12 — Página dedicada de status de conexões substituída
-- Status: RESOLVIDO
+- Status: ORFA
 - Origem: `docs/ROUTES.md` (`/admin/conexoes/status` → `AdminConexoesStatusPage`).
-- Evidência no código: o arquivo **não existe mais** — `find src -iname "*Conexoes*" -o -iname "*StatusPage*"` devolve só `src/pages/admin/AdminConexoesPage.tsx` e `src/pages/SystemStatusPage.tsx`. Foi removido no commit `ccb8551` porque a rota `/admin/conexoes/status` montava a mesma página do hub (`src/routes/config/dev.ts:28-33`), e o próprio hub já tem pulse bar, faixa de incidentes, timeline de 72h e `IntegrationsHealthCard`. O achado F-018 em `docs/qa/03-ACHADOS.md:1740` registra o caso como "já corrigido".
-- O que falta: nada.
-- Impacto no negócio: nenhum — a tela de status dedicada foi absorvida pelo hub, sem perder informação.
-- Esforço: —
-- Prioridade: —
-- Verificado em 2026-12-03: `find` e `grep` não encontram `AdminConexoesStatusPage` em `src`, só em documentação histórica.
+- Evidência no código: `src/routes/config/dev.ts:31-33` aponta `/admin/conexoes/status` para `AdminConexoesPage`. `src/pages/admin/AdminConexoesStatusPage.tsx` (345 linhas, `external_connections` e `integration_credentials`) ficou sem uso.
+- O que falta: decidir entre religar ou remover.
+- Impacto no negócio: baixo, porque o hub de Conexões cobre o assunto.
+- Esforço: P
+- Prioridade: P3
 
 ### ADM-13 — Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais
 - Status: PARCIAL
@@ -208,29 +207,23 @@ Números de apoio:
 - Esforço: P
 - Prioridade: P3
 
-### ADM-17 — Página de exemplos de desafio MFA (dev) — COM ROTA
-- Status: COMPLETA
-- Origem: `src/pages/admin/DevChallengeExamplesPage.tsx` (18 KB de documentação interativa do challenge reutilizável).
-- Evidência no código: a rota existe em `src/routes/config/admin.ts:119` (`lazyWithRetry(() => import('@/pages/admin/DevChallengeExamplesPage'))`). A documentação dizia "sem rota" e estava desatualizada.
-- O que falta: nada.
-- Impacto no negócio: nenhum direto — é tela de apoio ao desenvolvimento do desafio MFA.
-- Esforço: —
-- Prioridade: —
-- Verificado em 2026-12-03: `grep -rn "DevChallengeExamplesPage" src` → componente `:273` e rota `admin.ts:119`.
+### ADM-17 — Página de exemplos de desafio MFA (dev) sem rota
+- Status: ORFA
+- Origem: `docs/ROUTES.md` (`/admin/seguranca/exemplos-challenge`).
+- Evidência no código: `src/pages/admin/DevChallengeExamplesPage.tsx` (440 linhas) não tem rota.
+- O que falta: rota ou remoção.
+- Impacto no negócio: baixo, é documentação técnica.
+- Esforço: P
+- Prioridade: P3
 
 ### Usuários, papéis e segurança
 
 ### ADM-18 — Cupons: histórico "em breve" e uso nunca contabilizado
-- Status: **COMPLETA (verificado 2026-12-07)** — migration `20261207120000` aguardando liberação; resgate já é atômico no banco.
-- Origem: aba "Histórico" em `src/components/admin/CouponManager.tsx`.
-- Evidência no código:
-  - `supabase/migrations/20261207120000_*.sql` — tabela `coupon_redemptions` (RLS + 2 policies) e RPC `redeem_coupon` `SECURITY DEFINER` com `SET search_path`, validando janela/limite/mínimo sob `FOR UPDATE`, calculando desconto com `max_discount_amount`, incrementando `usage_count` e gravando o resgate.
-  - `src/components/cart/CouponInput.tsx` — chama a RPC com o subtotal do carrinho, traduz os erros (`cupom_expirado`, `limite_de_uso_atingido`, …) e agora expõe `onApplied({ code, discountAmount })` para o carrinho.
-  - `src/components/admin/CouponRedemptionsPanel.tsx` — substitui o "Em breve" com tabela real, total concedido e estados de loading/erro/vazio.
-  - **Ponto de aplicação (2026-12-07):** o cupom passou a ser renderizado no rodapé do `src/components/cart/CartHeaderButton.tsx` (o carrinho B2B ativo), junto de verba e alçada, exibindo "Cupom X − R$ …" e "Total com desconto". O `state` da navegação para `/orcamentos/novo` leva `couponCode` e `discountAmount`, e `src/hooks/quote/useQuoteInitialization.ts` aplica isso como `setDiscountType('amount')` + `setDiscountValue(...)` — antes o desconto morria no carrinho e o orçamento saía com o valor cheio.
-  - `MiniCart` (que apontava para `/checkout`, rota inexistente) foi removido: cada recurso dele existe no `CartHeaderButton`, incluindo o cupom agora portado.
-- Teste: `tests/hooks/quote/useQuoteInitialization.coupon.test.tsx` (2 casos — aplica e não aplica quando não há cupom).
-- Impacto no negócio: o limite de uso do cupom passa a valer de verdade e o desconto chega ao orçamento.
+- Status: STUB/MOCK
+- Origem: aba "Histórico" em `src/components/admin/CouponManager.tsx:178`.
+- Evidência no código: `:204-215` mostra o texto fixo "Em breve você poderá visualizar aqui o histórico detalhado de cada utilização dos cupons". Nenhum código ou migration incrementa `coupons.usage_count` (grep só encontra leituras em `CouponManager.tsx:48` e `cart/CouponInput.tsx:15`), e não existe tabela de resgates. O `MiniCart` leva a `/checkout`, que não existe.
+- O que falta: tabela ou registro de resgate, incremento atômico de uso e a tela de histórico.
+- Impacto no negócio: o limite de uso do cupom nunca é atingido, então um cupom limitado vale infinitas vezes.
 - Esforço: M
 - Prioridade: P2
 
@@ -390,12 +383,11 @@ Números de apoio:
 - Prioridade: P3
 
 ### ADM-33 — Componentes legados ou duplicados órfãos
-- Status: RESOLVIDA (2026-12-07)
+- Status: ORFA
 - Origem: substituições sem limpeza.
-- Evidência da resolução (verificada arquivo por arquivo em 2026-12-07):
-  - **Removidos** (não existem mais no repo): `DiscountApprovalQueue.tsx`, `SellerDiscountLimitsPanel.tsx`, `connections/ConnectionErrorDetailsDialog.tsx`, `products/CategorySelect.tsx`, `dashboard/DraggableDashboard.tsx`, `inventory/StockBadge.tsx`, `inventory/StockCategoryTreeSelect.tsx`. Os substitutos estão ativos: `DiscountManagementPanel` em `pages/admin/AdminUsuariosPage.tsx:197`, `connections/ErrorDetailsDialog.tsx` em `connections/SecretField.tsx:28`, tela `/admin/limites-desconto` (`pages/admin/SellerDiscountLimitsAdminPage.tsx`) e DnD inline em `pages/CustomizableDashboard.tsx:353`.
-  - **Não eram órfãos** (o item estava desatualizado): `components/expert/ExpertChatButton.tsx` é usado em `src/components/clients/ClientDetailHeader.tsx:9`; `components/admin/ProductPersonalizationManager.tsx` é usado via barrel por `src/pages/EngravingRegistrationPage.tsx:8`.
-- Correção de documentação: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:512` apontava "Dashboard Arrastável" para `components/dashboard/DraggableDashboard.tsx` (inexistente); agora aponta para `pages/CustomizableDashboard.tsx`. As citações de `ExpertChatButton` (linha 95) e `ProductPersonalizationManager` (linha 261) estavam corretas e foram mantidas.
+- Evidência no código: `components/admin/DiscountApprovalQueue.tsx` (substituído por `DiscountManagementPanel`), `SellerDiscountLimitsPanel.tsx` (pela página `/admin/limites-desconto`), `connections/ConnectionErrorDetailsDialog.tsx` (por `ErrorDetailsDialog`), `components/admin/ProductPersonalizationManager.tsx` (versão antiga de `personalization-manager/`), `products/CategorySelect.tsx`, `components/dashboard/DraggableDashboard.tsx` + `index.ts` (substituídos pelo DnD inline de `pages/CustomizableDashboard.tsx`), `components/inventory/StockBadge.tsx` e `StockCategoryTreeSelect.tsx`, `components/expert/ExpertChatButton.tsx` (substituído por `quote/QuickQuoteFAB.tsx:78-80`), barrels `product-registration/index.ts` e `products/kit-components/index.ts`. `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` ainda cita vários deles como ativos.
+- O que falta: remover ou religar e atualizar os docs.
+- Impacto no negócio: código morto aumenta custo de manutenção e confunde auditorias.
 - Esforço: P
 - Prioridade: P3
 
@@ -514,20 +506,12 @@ Fontes: a Inteligência Comercial usa dados reais do banco do portal (`quotes`, 
 - Esforço: P
 - Prioridade: P1
 
-### ADM-44  Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico
-- Status: RESOLVIDO
+### ADM-44 — Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico
+- Status: STUB/MOCK
 - Origem: `src/components/intelligence/MarketIntelligenceChart.tsx:5` ("Inclui mock data quando não há dados reais").
-- Defeito original: `generateMockMarketData` usava `Math.random()` e fornecedores fictícios ("Brasil Brindes", "Master Promo"); o mock era usado sempre que `stock_daily_summary` vinha vazio, então os KPIs de demanda mudavam a cada render de período.
-- Evidência da correção:
-  - `grep -rn "generateMockMarketData\|Math.random\|Brasil Brindes\|Master Promo" src/components/intelligence/` → **zero ocorrências**.
-  - `src/components/intelligence/MarketIntelligenceChart.tsx:231-232` passou a renderizar `ErrorCard` (falha na consulta) e `EmptyCard` (sem histórico) em vez de série inventada. Nenhum valor fabricado chega à tela.
-- Impacto no negócio: os KPIs de demanda mostram dado real ou explicitam que não há dado — nunca aleatoriedade disfarçada de métrica.
-- Esforço: P
-- Prioridade: P2
-
-u00eancias**.
-  - `src/components/intelligence/MarketIntelligenceChart.tsx:231-232` passou a renderizar `ErrorCard` (falha na consulta) e `EmptyCard` (sem histórico) em vez de série inventada. Nenhum valor fabricado chega à tela.
-- Impacto no negócio: os KPIs de demanda mostram dado real ou explicitam que não há dado — nunca aleatoriedade disfarçada de métrica.
+- Evidência no código: `:70-110` (`generateMockMarketData`) usa `Math.random()` e fornecedores fictícios ("Brasil Brindes", "Master Promo"). `:136-139` usa o mock sempre que `stock_daily_summary` vem vazio. O badge "dados ilustrativos" aparece (`:176`).
+- O que falta: estado vazio em vez de série aleatória, que muda a cada render de período.
+- Impacto no negócio: KPIs de demanda ("Mercado Aquecido 🚀") podem ser pura aleatoriedade.
 - Esforço: P
 - Prioridade: P2
 

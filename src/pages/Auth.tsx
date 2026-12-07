@@ -10,7 +10,6 @@ import {
 
 import { Eye, EyeOff, Loader2, Mail, Lock, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { AuthBrandingPanel } from './auth/AuthBranding';
-import { GoogleLoginButton } from '@/components/auth/GoogleLoginButton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -397,7 +396,6 @@ function LoginForm({
         </Button>
       </div>
       <LoginSubmitButton isSubmitting={isSubmitting} authLoading={authLoading} />
-      <GoogleLoginButton />
       {import.meta.env.DEV && (
         <div className="border-t border-border pt-5 text-center">
           <p className="mb-3 text-xs leading-relaxed text-muted-foreground">

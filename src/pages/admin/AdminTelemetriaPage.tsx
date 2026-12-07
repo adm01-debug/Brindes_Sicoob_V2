@@ -45,7 +45,6 @@ import {
 } from './telemetry/TelemetrySkeletons';
 import { InstrumentationToggleButton } from '@/components/admin/telemetry/InstrumentationToggleButton';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 // ============================================================================
 // CODE-SPLIT: cada card pesado entra como chunk próprio.
 // O shell + KPIs renderizam imediatamente no FCP; cada card aparece ao vivo
@@ -229,8 +228,6 @@ function ErrorCounterCard({
 }
 
 export default function AdminTelemetriaPage() {
-  const log = createClientLogger('admin.admintelemetriapage');
-  log.debug('admin.admintelemetriapage.view');
   const {
     rows,
     isLoading,

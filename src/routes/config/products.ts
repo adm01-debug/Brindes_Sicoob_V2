@@ -7,10 +7,6 @@ import { defineRoute } from "@/lib/router-utils";
  */
 export const productRoutes = [
   defineRoute({
-    path: "/loja",
-    component: lazyWithRetry(() => import("@/pages/sicoob/StorePage"))
-  }),
-  defineRoute({
     path: "/produtos",
     component: lazyWithRetry(() => import("@/pages/FiltersPage"))
   }),

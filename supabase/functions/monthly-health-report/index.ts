@@ -3,68 +3,12 @@ import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
-import { sendScheduledReportEmail } from "../_shared/scheduled-report-email.ts";
-import {
-  buildMonthlyHealthReport,
-  markMonthlyReportSent,
-  monthlyReportIdempotencyKey,
-  persistMonthlyHealthReport,
-  renderMonthlyHealthHtml,
-} from "./report-data.ts";
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : "erro_desconhecido";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-request-id',
-}
-
-/**
- * DOC-34: a gestao recebe o relatorio mensal.
- *
- * O envio acontece aqui, nao no cron: `net.http_post` do despachante descarta
- * o corpo da resposta, entao a edge precisa ter o efeito (gravar o ciclo e
- * mandar o e-mail). O caminho manual (admin pedindo o relatorio) nao envia,
- * so devolve — quem pediu esta vendo a tela.
- *
- * Destinatarios: `SICOOB_MONTHLY_REPORT_RECIPIENTS` (lista separada por virgula)
- * e, na falta dela, todos os usuarios com papel `admin`. Sem destinatario
- * valido a chamada de cron nao envia e registra o motivo: e configuracao, nao
- * falha de codigo.
- */
-// Tipo do cliente real: `ReturnType<typeof createClient>` puro escolheria a
-// sobrecarga sem argumentos e devolveria schema `never`, reprovando todo
-// `.from(...)` no `deno check`.
-type SupabaseClient = ReturnType<typeof createClient<any, 'public', any>>;
-
-async function resolveRecipients(
-  supabaseClient: SupabaseClient,
-): Promise<string[]> {
-  const configured = (Deno.env.get("SICOOB_MONTHLY_REPORT_RECIPIENTS") ?? "")
-    .split(",")
-    .map((email) => email.trim())
-    .filter((email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
-  if (configured.length > 0) return [...new Set(configured)];
-
-  const { data: admins, error } = await supabaseClient
-    .from("user_roles")
-    .select("user_id")
-    .eq("role", "admin");
-  if (error) throw error;
-  const ids = (admins ?? []).map((row: { user_id: string }) => row.user_id).filter(Boolean);
-  if (ids.length === 0) return [];
-
-  const { data: profiles, error: profilesError } = await supabaseClient
-    .from("profiles")
-    .select("email")
-    .in("id", ids);
-  if (profilesError) throw profilesError;
-
-  return [...new Set(
-    (profiles ?? [])
-      .map((row: { email?: string | null }) => (row.email ?? "").trim())
-      .filter((email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)),
-  )] as string[];
 }
 
 Deno.serve(async (req) => {
@@ -87,11 +31,7 @@ Deno.serve(async (req) => {
 
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: "monthly-health-report", requestId, req });
-  const isCron = await req.clone().json().then(
-    (body: { trigger?: string }) => body?.trigger === 'cron',
-    () => false,
-  );
-  log.info("report_generation_start", { trigger: isCron ? "cron" : "manual" });
+  log.info("report_generation_start");
 
   try {
     const supabaseClient = createClient(
@@ -99,65 +39,43 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     )
 
-    const report = await buildMonthlyHealthReport({ supabase: supabaseClient });
-    log.info("report_generated", { period: report.period, status: report.status });
+    const now = new Date();
+    const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).toISOString();
 
-    // Consulta manual: devolve sem gravar e sem enviar.
-    if (!isCron) {
-      return log.respond(new Response(JSON.stringify(report), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      }));
-    }
+    const { data: errorStats } = await supabaseClient
+      .from('telemetry_query_performance')
+      .select('severity')
+      .gte('created_at', firstDay);
 
-    const recipients = await resolveRecipients(supabaseClient);
-    if (recipients.length === 0) {
-      log.warn("report_no_recipients", { period: report.period });
-      return log.respond(new Response(JSON.stringify({
-        ...report,
-        delivered: false,
-        reason: "sem_destinatario_configurado",
-      }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      }));
-    }
+    const errorCount = errorStats?.filter(s => s.severity === 'error').length || 0;
+    const slowCount = errorStats?.filter(s => s.severity === 'slow' || s.severity === 'very_slow').length || 0;
 
-    const { created } = await persistMonthlyHealthReport({
-      supabase: supabaseClient,
-      report,
-      recipients,
-    });
-    if (!created) {
-      log.info("report_already_delivered", { period: report.period });
-      return log.respond(new Response(JSON.stringify({
-        ...report,
-        delivered: false,
-        reason: "ciclo_ja_registrado",
-      }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      }));
-    }
+    const { data: slaStats } = await supabaseClient
+      .from('sicoob_orders')
+      .select('sla_status')
+      .gte('created_at', firstDay);
 
-    const emailSent = await sendScheduledReportEmail(
-      {
-        apiKey: Deno.env.get("RESEND_API_KEY"),
-        to: recipients.join(","),
-        subject: `Relatorio mensal de saude - ${report.period} (${report.status})`,
-        html: renderMonthlyHealthHtml(report),
-        idempotencyKey: monthlyReportIdempotencyKey(report.period),
+    const slaCompliance = slaStats?.length 
+      ? (slaStats.filter(s => s.sla_status === 'met').length / slaStats.length) * 100 
+      : 100;
+
+    const report = {
+      month: now.getMonth() + 1,
+      year: now.getFullYear(),
+      telemetry: {
+        total_errors: errorCount,
+        total_slow_queries: slowCount,
       },
-      async (providerId) => {
-        await markMonthlyReportSent(supabaseClient, report.period, providerId);
+      business: {
+        sla_compliance: `${slaCompliance.toFixed(1)}%`,
+        total_orders: slaStats?.length || 0
       },
-    );
+      status: errorCount > 50 ? 'Critical' : errorCount > 10 ? 'Degraded' : 'Healthy'
+    };
 
-    log.info("report_delivered", { period: report.period, recipients: recipients.length, emailSent });
+    log.info("report_generated", { status: report.status, orders: slaStats?.length });
 
-    return log.respond(new Response(JSON.stringify({
-      ...report,
-      delivered: true,
-      recipients: recipients.length,
-      provider_message_id: emailSent,
-    }), {
+    return log.respond(new Response(JSON.stringify(report), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }
     }));
 

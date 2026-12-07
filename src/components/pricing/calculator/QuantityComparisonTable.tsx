@@ -29,19 +29,10 @@ export function QuantityComparisonTable({ product, selectedConfigs, quantities }
     modifiedUnitPrice *= sizeModifier;
 
     const customizationTotal = modifiedUnitPrice * quantity + calc.setupPrice;
-    // FE-120: sem preco de venda valido o produto nao entra no total. Antes o valor
-    // virava 0 e a tabela apresentava a gravacao pura como total final.
-    const productTotal = product.priceAvailable === false ? null : product.price * quantity;
-    const grandTotal = productTotal === null ? null : productTotal + customizationTotal;
-    return {
-      unitPrice: modifiedUnitPrice,
-      customizationTotal,
-      productTotal,
-      grandTotal,
-      unitTotal: grandTotal === null ? null : grandTotal / quantity,
-      slaDays: calc.slaDays,
-    };
-  }, [techniques, calculatePrice, product.price, product.priceAvailable]);
+    const productTotal = product.price * quantity;
+    const grandTotal = productTotal + customizationTotal;
+    return { unitPrice: modifiedUnitPrice, customizationTotal, productTotal, grandTotal, unitTotal: grandTotal / quantity, slaDays: calc.slaDays };
+  }, [techniques, calculatePrice, product.price]);
 
   const bestPricePerConfig = useMemo(() => {
     const map = new Map<string, number>();
@@ -49,7 +40,7 @@ export function QuantityComparisonTable({ product, selectedConfigs, quantities }
       let bestQty = -1, bestUnit = Infinity;
       quantities.forEach(qty => {
         const result = calculateForConfig(config, qty);
-        if (result && result.unitTotal !== null && result.unitTotal < bestUnit) { bestUnit = result.unitTotal; bestQty = qty; }
+        if (result && result.unitTotal < bestUnit) { bestUnit = result.unitTotal; bestQty = qty; }
       });
       if (bestQty > 0) map.set(config.technique.id, bestQty);
     });
@@ -78,9 +69,6 @@ export function QuantityComparisonTable({ product, selectedConfigs, quantities }
                   const result = calculateForConfig(config, qty);
                   const isBest = bestPricePerConfig.get(config.technique.id) === qty;
                   if (!result) return <TableCell key={qty} className="text-center text-xs text-muted-foreground">N/D</TableCell>;
-                  if (result.unitTotal === null || result.grandTotal === null) {
-                    return <TableCell key={qty} className="text-center text-xs text-muted-foreground">Sem preço de produto</TableCell>;
-                  }
                   return (
                     <TableCell key={qty} className={cn("text-center relative", isBest && "bg-success/10 border border-success/30 rounded-lg")}>
                       {isBest && <Trophy className="w-3 h-3 text-success absolute top-1 right-1" />}
@@ -92,22 +80,14 @@ export function QuantityComparisonTable({ product, selectedConfigs, quantities }
             ))}
             <TableRow className="bg-muted/30">
               <TableCell><div><p className="font-medium text-sm">Apenas Produto</p><p className="text-xs text-muted-foreground">Sem gravação</p></div></TableCell>
-              {quantities.map(qty => (
-                <TableCell key={qty} className="text-center">
-                  {product.priceAvailable === false
-                    ? <p className="text-xs text-muted-foreground">Sem preço</p>
-                    : <div className="space-y-1"><p className="font-bold text-sm">{formatCurrency(product.price)}</p><p className="text-xs text-muted-foreground">Total: {formatCurrency(product.price * qty)}</p></div>}
-                </TableCell>
-              ))}
+              {quantities.map(qty => <TableCell key={qty} className="text-center"><div className="space-y-1"><p className="font-bold text-sm">{formatCurrency(product.price)}</p><p className="text-xs text-muted-foreground">Total: {formatCurrency(product.price * qty)}</p></div></TableCell>)}
             </TableRow>
           </TableBody>
         </Table>
       </div>
       <div className="text-xs text-muted-foreground p-3 bg-muted/50 rounded-lg">
         <p className="font-medium mb-1">Valores incluem:</p>
-        {product.priceAvailable === false
-          ? <p className="text-destructive font-medium">Este produto não tem preço de venda cadastrado: os totais mostram apenas o custo de gravação.</p>
-          : <ul className="list-disc list-inside space-y-0.5"><li>Preço do produto ({formatCurrency(product.price)}/un)</li><li>Custo de gravação por unidade</li><li>Custo de setup (quando aplicável)</li></ul>}
+        <ul className="list-disc list-inside space-y-0.5"><li>Preço do produto ({formatCurrency(product.price)}/un)</li><li>Custo de gravação por unidade</li><li>Custo de setup (quando aplicável)</li></ul>
       </div>
     </div>
   );

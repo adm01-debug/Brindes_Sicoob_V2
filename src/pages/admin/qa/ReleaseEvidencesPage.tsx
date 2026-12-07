@@ -10,7 +10,6 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const SEGUNDOS_DA_ASSINATURA = 60;
 
 /**
@@ -34,8 +33,6 @@ async function abrirEvidencia(caminho: string): Promise<void> {
 }
 
 export default function ReleaseEvidencesPage() {
-  const log = createClientLogger('admin.qa.releaseevidencespage');
-  log.debug('admin.qa.releaseevidencespage.view');
   const queryClient = useQueryClient();
   const [newReleaseTag, setNewReleaseTag] = useState("");
   const [selectedReleaseId, setSelectedReleaseId] = useState<string | null>(null);

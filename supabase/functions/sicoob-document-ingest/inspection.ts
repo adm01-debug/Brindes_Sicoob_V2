@@ -1,4 +1,4 @@
-export type DocumentPurpose = 'invoice_pdf' | 'invoice_xml' | 'delivery_proof' | 'artwork' | 'artwork_pdf';
+export type DocumentPurpose = 'invoice_pdf' | 'invoice_xml' | 'delivery_proof';
 
 export interface InspectionResult {
   mime: 'application/pdf' | 'application/xml' | 'image/jpeg' | 'image/png' | 'image/webp';
@@ -50,7 +50,7 @@ function inspectImage(bytes: Uint8Array): InspectionResult {
 
 export function inspectDocumentBytes(bytes: Uint8Array, purpose: DocumentPurpose): InspectionResult {
   if (bytes.length === 0) throw new DocumentInspectionError('Arquivo vazio.');
-  if (purpose === 'invoice_pdf' || purpose === 'artwork_pdf') return inspectPdf(bytes);
+  if (purpose === 'invoice_pdf') return inspectPdf(bytes);
   if (purpose === 'invoice_xml') return inspectXml(bytes);
   return inspectImage(bytes);
 }

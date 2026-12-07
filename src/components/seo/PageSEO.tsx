@@ -1,6 +1,5 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
-import { useCmsConfig } from "@/hooks/useCmsConfig";
 
 interface PageSEOProps {
   title: string;
@@ -38,19 +37,16 @@ function OptionalSeoTags({ noIndex, image, url, jsonLd }: OptionalSeoTagsProps) 
 }
 
 export const PageSEO = React.forwardRef<HTMLElement, PageSEOProps>(function PageSEO({ title, description, path, noIndex, ogImage, ogType, jsonLd }, _ref) {
-  // ADM-26: keywords e og:image vem do CMS (`seo_global`), com o prop vencendo.
-  const { keywords, ogImagePadrao } = useCmsConfig();
   const fullTitle = `${title} | ${SITE_NAME}`;
   const desc = description || DEFAULT_DESC;
   const url = path ? `${BASE_URL}${path}` : undefined;
-  const image = ogImage ?? ogImagePadrao;
+  const image = ogImage;
 
   return (
     <>
       <Helmet>
         <title>{fullTitle}</title>
         <meta name="description" content={desc} />
-        {keywords && <meta name="keywords" content={keywords} />}
 
         {/* Open Graph */}
         <meta property="og:title" content={fullTitle} />

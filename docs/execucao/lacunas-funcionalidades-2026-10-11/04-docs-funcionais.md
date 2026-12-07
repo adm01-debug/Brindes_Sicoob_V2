@@ -134,7 +134,7 @@ Limitações de verificação:
 - Prioridade: P3
 
 ### DOC-11  BI: dossiê em PDF de 5 páginas e link público de dossiê sem acesso
-- Status: COMPLETA — `ExportDossierButton` está montado no cabeçalho do BI (`BusinessIntelligencePage.tsx:129`). O POST que faltava está em `src/components/bi/ShareDossierButton.tsx`: escolhe a validade (7/15/30 dias), chama `bi-share-dossier` e devolve o link assinado com botão de copiar; 503 vira mensagem de serviço desativado. `resolveBiShareSecret` (`bi-share-dossier/contract.ts`) não tem mais fallback para a service role: sem `BI_SHARE_SECRET` a edge falha fechado com 503. **Pendente: cadastrar `BI_SHARE_SECRET` em produção** — até lá o botão informa a indisponibilidade.
+- Status: ORFA
 - Origem: `.lovable/memory/features/business-intelligence-module.md:12-13` ("header inclui `<ExportDossierButton>`") e `:42-50`; rota `/dossie/:token` em `docs/ROUTES.md:71`.
 - Evidência no código: `src/components/bi/ExportDossierButton.tsx` não é importado em nenhum lugar (a página importa só `ExecutiveSummaryButton`, que gera PPTX — `BusinessIntelligencePage.tsx:27-46`). `bi-share-dossier/index.ts:126` cria token via POST, mas nenhum código do front chama POST (`PublicDossierPage.tsx:42` só lê). A assinatura usa `BI_SHARE_SECRET` com fallback para `SUPABASE_SERVICE_ROLE_KEY` (`bi-share-dossier/index.ts:14`).
 - O que falta: montar `ExportDossierButton` no cabeçalho, criar o botão "Compartilhar dossiê" (POST) e exigir `BI_SHARE_SECRET` próprio.
@@ -189,38 +189,32 @@ Limitações de verificação:
 - Esforço: M
 - Prioridade: P2
 
-### DOC-17  Painel de recomendações de IA e chat reutilizável — COBERTOS
-- Status: RESOLVIDO
+### DOC-17  Painel de recomendações de IA e chat reutilizável
+- Status: ORFA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:101-109` (`AIRecommendationsPanel`, `AIChat`); `docs/API.md:5-32`.
-- Evidência no código: o barrel `src/components/ai/index.ts` continua sem importadores, mas as duas funções já existem em superfícies ativas: recomendação de produtos na página de produto por `SmartRecommendations` e upsell no passo de especificações do simulador (FE-121); chat do especialista por `ExpertChatDialog`, aberto globalmente pelo `QuickQuoteFAB` montado em `MainLayout.tsx:219` (inclusive pelo comando de voz).
-- O que foi decidido: não criar uma terceira superfície de recomendação nem um segundo chat — duplicaria o que já está no ar e confundiria o usuário. `AIRecommendationsPanel` e `AIChat` ficam como componentes reutilizáveis de reserva, e os dois documentos passam a apontar para as superfícies vivas.
-- Impacto no negócio: nenhum — sugestão por IA e chat com especialista já estão disponíveis.
-- Esforço: —
-- Prioridade: —
-- Verificado em 2026-12-03: `grep -rn "components/ai" src` → 0 importadores; `MainLayout.tsx:219` monta `QuickQuoteFAB`, que abre o `ExpertChatDialog`; `ProductDetail.tsx` usa `SmartRecommendations`.
+- Evidência no código: o barrel `src/components/ai/index.ts` e seus componentes não são importados por nenhum arquivo (`grep -rn "components/ai" src` → 0). Na página de produto só está ligado `SmartRecommendations` (`ProductDetail.tsx`).
+- O que falta: montar o painel no dashboard ou no orçamento, ou apagar o código.
+- Impacto no negócio: sugestões de venda cruzada por IA ficam restritas à página de produto.
+- Esforço: P
+- Prioridade: P3
 
 ### DOC-18  Gerador de mockups: templates de posicionamento e upload de arquivo de arte
-- Status: COMPLETA
+- Status: ORFA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:146-149` (`ArtFileUpload`, `TemplateSelector`, `SaveTemplateDialog`) e a tabela `mockup_templates`/`art_file_attachments`.
-- Evidência no código (verificada 2026-12-03): o inventário de origem estava desatualizado — os três componentes estão ligados:
-  - `ArtFileUpload` → `src/components/mockup/MockupConfigPanel.tsx:23,119`.
-  - `TemplateSelector` e `SaveTemplateDialog` → `src/components/mockup/MockupTemplatesMenu.tsx:12,165` e `:11,173`; esse menu é montado por `MultiAreaManager` (`MockupConfigPanel.tsx:21,200`), que por sua vez é montado por `MockupConfigPanel` (lazy em `src/pages/MockupGenerator.tsx:38`, renderizado em `:304`).
-  - `MockupTemplateMenu` (singular) → `src/pages/MockupGenerator.tsx:22,274`, no cabeçalho da aba "Gerar Mockup".
-  - `mockup_templates` é lida e escrita em `src/hooks/useMockupTemplates.ts:72,88`; `art_file_attachments` em `ArtFileUpload.tsx:96,149` (upload passa pelo `secure-upload`, coberto por `tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx`).
-- Órfão real encontrado e resolvido: `src/components/mockup/GenerateButton.tsx` era um CTA alternativo sem nenhum importador, subconjunto do CTA ativo (`approval/MockupLayoutButtons.tsx:229-270`). A única melhoria exclusiva dele — o pulse de destaque quando o formulário está pronto — foi portada para o `AiLayoutButton` e o arquivo morto removido.
-- `lib/print-area-grouping.ts` citado na origem nunca existiu no repositório; o que existe é `src/lib/fetch-print-areas.ts` e `src/lib/personalization/adapters/print-area.adapter.ts`.
-- Impacto no negócio: o vendedor salva a configuração de posicionamento, reaplica em outro produto/cliente e anexa a arte final do cliente — sem refazer o posicionamento a cada mockup.
+- Evidência no código: os três componentes, mais `GenerateButton` (`:155`) e `lib/print-area-grouping.ts` (`:166`), não são importados por nenhum arquivo; `mockup_templates` não é lida em `src/`.
+- O que falta: ligar à `MockupGenerator`.
+- Impacto no negócio: o vendedor refaz o posicionamento do logo a cada mockup e não anexa a arte final do cliente.
 - Esforço: P
 - Prioridade: P2
 
-### DOC-19  Gráfico de histórico de preços do produto — ENTREGUE
-- Status: COMPLETA
-- Origem: documentação funcional citava o gráfico como planejado.
-- Evidência no código: `src/components/products/PriceHistoryChart.tsx` é renderizado em `src/pages/ProductDetail.tsx:393`, dentro da seção `sec-historico` (`:387`, rótulo "Histórico & Tendências" no `ProductSectionNav`), alimentado por `useProductPriceHistory(product.id)` (`ProductDetail.tsx:336`).
-- Impacto no negócio: o vendedor vê a tendência de preço do produto antes de orçar.
-- Esforço: —
-- Prioridade: —
-- Verificado em 2026-12-03: `grep -n "PriceHistoryChart" src/pages/ProductDetail.tsx` → import `:33`, render `:393`.
+### DOC-19  Gráfico de histórico de preços do produto
+- Status: ORFA
+- Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:281-284`.
+- Evidência no código: `src/components/products/PriceHistoryChart.tsx` não é importado por nenhum arquivo.
+- O que falta: montar na página do produto (havendo fonte de histórico no catálogo externo).
+- Impacto no negócio: o vendedor não mostra a evolução de preço ao negociar.
+- Esforço: P
+- Prioridade: P3
 
 ### DOC-20  Cadastros administrativos (produtos, fornecedores, preços de gravação) não gravam nada
 - Status: STUB/MOCK
@@ -507,26 +501,28 @@ Limitações de verificação:
 ### Tema G — Rotas (docs/ROUTES.md, INVENTARIO, menus)
 
 ### DOC-50  ROUTES.md desatualizado e páginas planejadas sem rota
-- Status: COMPLETA (verificado 2026-12-03)
+- Status: ORFA
 - Origem: `docs/ROUTES.md:3` ("gerado automaticamente via `scripts/generate-routes-map.mjs`"), `:9` (`/admin/usuarios/promover`), `:14` (`/admin/cadastros/produto/:id`), `:20` (`/admin/kit-templates/metricas`), `:28` (`/admin/seguranca/exemplos-challenge`), `:39` (`AdminConexoesStatusPage`), `:43` (`/admin/qa` → `QAPage`), `:53` (`/favoritos` → FiltersPage), `:55` (`/carrinhos/:cartId`), `:65-66` (`PublicQuoteApprovalPage`), `:72` (`/auth/callback`), `:84` (`/orcamentos/:id` → QuoteViewPage); `.lovable/memory/features/kit-library-system.md:50` (métricas de templates).
-- Auditoria das 12 páginas citadas como "existentes e não importadas": **9 já estavam roteadas** — `AdminPromoverUsuarioPage`, `KitTemplatesMetricsPage`, `DevChallengeExamplesPage`, `AdminPAsPage`, `AdminCentraisPage`, `AdminCampanhasPage` em `src/routes/config/admin.ts`; `RLSAuditPage` em `src/routes/config/dev.ts`; `GestorApprovalsPage` em `src/routes/config/sicoob-rbac.ts`. **3 não existem no repositório**: `AdminProductFormPage`, `AdminConexoesStatusPage` (a rota `/admin/conexoes/status` usa `AdminConexoesPage`, `dev.ts:30-33`) e `PublicQuoteApprovalPage` (a rota `/public/orcamento/:token/aprovacao` usa `QuoteApprovalPage`, `public.ts:73-75`).
-- Única órfã real: `src/pages/QAPage.tsx` (240 linhas) — bancada manual do `DevInfraGate` (viewport, contagem de renders, burst de `localStorage`). Em vez de apagar, foi ligada: rota `/admin/qa/laboratorio` em `src/routes/config/dev.ts`, entrada em `src/lib/rbac/route-matrix.ts` (`DevRoute`, `mfaAal2`, `category: ops`) e item `devOnly` no subgrupo "Diagnóstico técnico" da sidebar.
-- `docs/ROUTES.md` regenerado: **138 rotas, 8 arquivos**. O gerador já tinha `--check` e códigos de saída desde que foi reescrito, mas **nunca rodava no CI**; agora `npm run check:routes-map` é passo do `ci.yml`, logo após `check-runtime-refs`.
-- O que falta: nada neste escopo. `/admin/cadastros/produto/:id` segue sem rota porque a página não existe — registrar quando existir.
-- Impacto no negócio: o mapa de rotas passa a refletir o sistema, e o CI impede que volte a mentir.
+- Evidência no código: nenhuma dessas rotas está em `src/routes/config/*.ts` nem em `App.tsx` (lista extraída: 126 caminhos). Páginas existentes e **não importadas**: `AdminPromoverUsuarioPage`, `AdminProductFormPage`, `KitTemplatesMetricsPage`, `DevChallengeExamplesPage`, `AdminConexoesStatusPage`, `QAPage`, `PublicQuoteApprovalPage`, além de `AdminPAsPage`, `AdminSingularesPage`, `AdminCooperativasPage`, `AdminCentraisPage`, `AdminCampanhasPage`, `AdminNewsletterPage`, `AdminBusinessDashboardPage`, `AdminAuditPage`, `AuditEnterprisePage`, `AuditEvidenceDashboard`, `RLSAuditPage`, `qa/QARunDetailPage`, `qa/ReleaseEvidencesPage`, `quotes/QuoteApprovalHistoryPage` e `GestorApprovalsPage` (raiz). O gerador não roda no CI (`grep generate-routes-map package.json .github` → nenhuma ocorrência). O ROUTES.md omite cerca de 40 rotas reais (sicoob-rbac, públicas `/public/*`, `/status`…).
+- O que falta: decidir rota a rota (registrar ou apagar), rodar o gerador no CI e falhar quando houver divergência.
+- Impacto no negócio: telas prontas (promover supervisor, métricas de templates, gestão de centrais, histórico de aprovações) ficam inacessíveis; o mapa engana o time.
 - Esforço: P
 - Prioridade: P2
 
 ### DOC-51  "Instalar App" leva a rota inexistente (`/instalar` → 404)
-- Status: RESOLVIDO (verificado 2026-12-03)
+- Status: ORFA
 - Origem: `docs/MOBILE.md:83` ("Service Worker para offline", PWA); `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:641-646`.
-- Evidência no código: **a rota existe** — `src/routes/config/tools.ts:17-18` registra `/instalar` → `@/pages/PWAInstallPage`. `src/components/layout/Header.tsx` navega para `/instalar` só quando `model.isInstallable`, e a página é roteada. O veredito ORFA original estava errado.
-- O que falta: nada.
+- Evidência no código: `src/components/layout/Header.tsx:118` faz `navigate('/instalar')`, mas `/instalar` não está registrada; `src/pages/PWAInstallPage.tsx` (que declara `path="/instalar"` no SEO, linha 12) não é importada.
+- O que falta: registrar a rota pública ou protegida para `PWAInstallPage`.
+- Impacto no negócio: o usuário de celular clica em "Instalar App" e cai em "Página não encontrada".
+- Esforço: P
+- Prioridade: P2
 
 ### DOC-52  Menu do usuário: item "Ajuda" sem ação
-- Status: RESOLVIDO (verificado 2026-12-03)
+- Status: STUB/MOCK
 - Origem: menu de conta do cabeçalho (navegação documentada em `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:660-667`).
-- Evidência no código: o item do menu tem `onClick={() => model.navigate('/ajuda')}` e `src/routes/config/tools.ts:10` roteia `/ajuda` para `HelpCenterPage`. O veredito STUB/MOCK original estava errado.
+- Evidência no código: `src/components/layout/Header.tsx:130` — `<DropdownMenuItem …><HelpCircle/>Ajuda</DropdownMenuItem>` sem `onClick` nem link.
+- O que falta: apontar para uma central de ajuda, FAQ ou canal de suporte.
 - Impacto no negócio: o usuário procura ajuda e nada acontece.
 - Esforço: P
 - Prioridade: P3

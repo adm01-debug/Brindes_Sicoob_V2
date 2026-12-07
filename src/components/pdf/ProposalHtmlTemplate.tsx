@@ -62,12 +62,6 @@ export interface ProposalTemplateData {
   shippingCost?: number;
   shippingType?: string;
   total: number;
-  /** PLB-10: tributos já dentro do total. Vazio = situação desconhecida. */
-  taxesIncluded?: string[];
-  /** PLB-10: tributos calculados depois, na emissão da nota fiscal. */
-  taxesPending?: string[];
-  /** PLB-10: ressalva livre do vendedor sobre a tributação. */
-  taxNote?: string;
   notes?: string;
   paymentTerms?: string;
   deliveryTime?: string;

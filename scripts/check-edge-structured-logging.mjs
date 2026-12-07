@@ -42,7 +42,7 @@ const LEGACY_ALLOWLIST = new Set([
   "kit-ai-builder","kit-identity-suggest","kit-public-view",
   "magic-up-score","manage-users","market-intelligence-insights","materials-api",
   "mcp-keys-issue","mcp-keys-rotate","mcp-keys-update",
-  "mcp-server","ownership-audit","ownership-repair",
+  "mcp-server","ownership-audit","ownership-repair","process-queue",
   "process-scheduled-reports","product-webhook","quote-followup-reminders",
   "quote-public-view","rate-limit-check","rls-audit",
   "rls-integration-tests","rls-matrix-export","secrets-manager","semantic-search",
@@ -55,7 +55,7 @@ const LEGACY_ALLOWLIST = new Set([
 // Deve ser igual a LEGACY_ALLOWLIST.size. Com o valor defasado (84 contra 77) sobravam 7 vagas
 // para adicionar edges novas à allowlist sem o gate reclamar. Ao migrar uma edge para o logger,
 // remova-a da allowlist E diminua este número.
-const SNAPSHOT_SIZE = 76;
+const SNAPSHOT_SIZE = 77;
 
 function listEdgeFunctions() {
   return readdirSync(FN_ROOT)

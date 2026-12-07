@@ -2,7 +2,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.42.7"
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
-import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -19,12 +18,7 @@ Deno.serve(async (req) => {
   log.info("monitor_start");
 
   const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
-  if (!auth.ok) {
-    // QA-62: além do supervisor humano, o cron do banco precisa poder disparar
-    // o monitor sem JWT de pessoa. Sem este caminho a funcao era inagendavel.
-    const denied = await requireInternalService(req);
-    if (denied) return log.respond(auth.response);
-  }
+  if (!auth.ok) return log.respond(auth.response);
 
   try {
     const supabaseClient = createClient(

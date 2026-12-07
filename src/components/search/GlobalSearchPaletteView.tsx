@@ -26,17 +26,11 @@ import { paletteItemStateClass, staggerStyle, type QuickAction } from './GlobalS
 import { GlobalSearchIdleState } from './GlobalSearchIdleState';
 import { HighlightMatch } from './HighlightMatch';
 import { typeConfig } from './search-types';
-import {
-  VisualSearchButton,
-  type ProductAnalysis,
-  type SearchResult as VisualSearchResult,
-} from './VisualSearchButton';
 import type { SearchResult, useGlobalSearch } from './useGlobalSearch';
 
 const LazyVoiceOverlay = lazyWithRetry(() => import('./VoiceSearchOverlayConnected'));
 
 type GlobalSearchState = ReturnType<typeof useGlobalSearch>;
-type VisualSearchHandler = (products: VisualSearchResult[], analysis: ProductAnalysis) => void;
 type ResultConfig = (typeof typeConfig)[keyof typeof typeConfig];
 
 const quickActions: QuickAction[] = [
@@ -411,13 +405,7 @@ function SearchFooter() {
   );
 }
 
-function SearchDialog({
-  search,
-  onVisualSearchResults,
-}: {
-  search: GlobalSearchState;
-  onVisualSearchResults: VisualSearchHandler;
-}) {
+function SearchDialog({ search }: { search: GlobalSearchState }) {
   return (
     <CommandDialog open={search.open} onOpenChange={search.setOpen}>
       <div className="relative">
@@ -426,11 +414,7 @@ function SearchDialog({
           value={search.query}
           onValueChange={search.setQuery}
           data-testid="global-search-input"
-          className="pr-10"
         />
-        <div className="absolute right-2 top-1/2 -translate-y-1/2">
-          <VisualSearchButton onResultsFound={onVisualSearchResults} />
-        </div>
         <div className="absolute bottom-0 left-6 right-6 h-[2px] rounded-full bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
       </div>
       <CommandList data-testid="global-search-results" className="scrollbar-thin max-h-[520px] px-1 [background-color:hsl(var(--command-surface))]">
@@ -447,18 +431,12 @@ function SearchDialog({
   );
 }
 
-export function GlobalSearchPaletteView({
-  search,
-  onVisualSearchResults,
-}: {
-  search: GlobalSearchState;
-  onVisualSearchResults: VisualSearchHandler;
-}) {
+export function GlobalSearchPaletteView({ search }: { search: GlobalSearchState }) {
   return (
     <>
       <SearchTrigger search={search} />
       <VoiceOverlay search={search} />
-      <SearchDialog search={search} onVisualSearchResults={onVisualSearchResults} />
+      <SearchDialog search={search} />
     </>
   );
 }

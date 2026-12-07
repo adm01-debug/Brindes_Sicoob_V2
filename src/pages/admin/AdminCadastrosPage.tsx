@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Package, Palette, FolderOpen, Truck, Network } from "lucide-react";
+import { Package, Palette, FolderOpen, Truck } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
@@ -16,9 +16,6 @@ const SuppliersManager = lazyWithRetry(() =>
 const EngravingRegistrationContent = lazyWithRetry(() =>
   import("@/pages/EngravingRegistrationPage").then(m => ({ default: m.EngravingRegistrationContent }))
 );
-const RamosSegmentosManager = lazyWithRetry(() =>
-  import("@/components/admin/ramos-segmentos-manager").then(m => ({ default: m.RamosSegmentosManager }))
-);
 
 function TabFallback() {
   return (
@@ -29,7 +26,7 @@ function TabFallback() {
   );
 }
 
-const VALID_TABS = ["products", "suppliers", "personalizacao", "ramos"] as const;
+const VALID_TABS = ["products", "suppliers", "personalizacao"] as const;
 
 export default function AdminCadastrosPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -68,10 +65,6 @@ export default function AdminCadastrosPage() {
               <Palette className="h-4 w-4" />
               Personalização
             </TabsTrigger>
-            <TabsTrigger value="ramos" className="gap-2">
-              <Network className="h-4 w-4" />
-              Ramos e segmentos
-            </TabsTrigger>
           </TabsList>
 
           <TabsContent value="products">
@@ -89,12 +82,6 @@ export default function AdminCadastrosPage() {
           <TabsContent value="personalizacao">
             <Suspense fallback={<TabFallback />}>
               <EngravingRegistrationContent />
-            </Suspense>
-          </TabsContent>
-
-          <TabsContent value="ramos">
-            <Suspense fallback={<TabFallback />}>
-              <RamosSegmentosManager />
             </Suspense>
           </TabsContent>
         </Tabs>

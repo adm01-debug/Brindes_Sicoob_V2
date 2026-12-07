@@ -175,9 +175,4 @@ export interface ProductLightweight {
   brand: string | null;
   category_id: string | null;
   is_active: boolean;
-  min_quantity: number | null;
-  allows_personalization: boolean;
-  is_featured: boolean;
-  is_bestseller: boolean;
-  is_new: boolean;
 }

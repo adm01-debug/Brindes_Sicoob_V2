@@ -47,7 +47,10 @@ export default function PriceSimulatorPage() {
           </TabsContent>
 
           <TabsContent value="by-quantity" className="mt-6 animate-fade-in">
-            <QuantityPriceCalculator />
+            <QuantityPriceCalculator 
+              productBasePrice={0}
+              onSelectTechnique={() => {}}
+            />
           </TabsContent>
         </Tabs>
       </div>

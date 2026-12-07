@@ -4,7 +4,7 @@
  */
 import { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useCustomizationPricing } from '@/hooks/useTecnicasUnificadas';
+import { useCustomizationPricing, type PriceCalculation } from '@/hooks/useTecnicasUnificadas';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -24,10 +24,10 @@ function podeSimularPreco(produto: CalcProduct | null): produto is CalcProduct {
   return produto !== null && produto.priceAvailable !== false;
 }
 
-// FE-120: o produto vem do ProductSearch deste componente, com o price/priceAvailable
-// reais do cat?logo. As props productBasePrice/onSelectTechnique foram removidas porque
-// nenhum consumidor as fornecia e o chamador passava 0/() => {}, o que descartava o pre?o.
 interface QuantityPriceCalculatorProps {
+  productBasePrice?: number;
+  productName?: string;
+  onSelectTechnique?: (techniqueCode: string, calculation: PriceCalculation) => void;
   className?: string;
 }
 

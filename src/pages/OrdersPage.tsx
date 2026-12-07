@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { Package, Download, FileSpreadsheet, FileText, ShoppingBag, AlertCircle, } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { useOrdersList, useOrderActions, ORDER_STATUS_LABELS } from '@/hooks/orders/useOrders';
+import { useOrdersList, ORDER_STATUS_LABELS } from '@/hooks/orders/useOrders';
 import { OrderCard } from '@/components/orders/OrderCard';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSalesScope } from '@/lib/auth/visibility-scope';
@@ -113,16 +113,12 @@ export function OrdersContent({
   isError,
   onRetry,
   search,
-  onDuplicate,
-  duplicatingId,
 }: {
   orders: Order[];
   isLoading: boolean;
   isError?: boolean;
   onRetry?: () => void;
   search: string;
-  onDuplicate?: (orderId: string) => void;
-  duplicatingId?: string | null;
 }) {
   const navigate = useNavigate();
   if (isLoading)
@@ -142,13 +138,7 @@ export function OrdersContent({
     <div className="grid gap-3">
       {isError && <OrdersStaleNotice onRetry={onRetry} />}
       {orders.map((order) => (
-        <OrderCard
-          key={order.id}
-          order={order}
-          onClick={() => navigate(`/pedidos/${order.id}`)}
-          onDuplicate={onDuplicate ? () => onDuplicate(order.id) : undefined}
-          isDuplicating={duplicatingId === order.id}
-        />
+        <OrderCard key={order.id} order={order} onClick={() => navigate(`/pedidos/${order.id}`)} />
       ))}
     </div>
   );
@@ -296,30 +286,6 @@ function useFiltrosDePedidosNaUrl() {
   return { filters, setFilters };
 }
 
-/**
- * Duplicação de pedido pela RPC `duplicate_order_atomic` (via
- * `useOrderActions`), que já emite os toasts e invalida a lista. Aqui só se
- * controla qual card está em curso e a ida para o pedido novo.
- */
-function useDuplicacaoDePedido() {
-  const navigate = useNavigate();
-  const { duplicateOrder } = useOrderActions();
-  const [duplicatingId, setDuplicatingId] = useState<string | null>(null);
-
-  const duplicar = async (orderId: string) => {
-    if (duplicatingId) return;
-    setDuplicatingId(orderId);
-    try {
-      const novo = await duplicateOrder(orderId);
-      if (novo?.id) navigate(`/pedidos/${novo.id}`);
-    } finally {
-      setDuplicatingId(null);
-    }
-  };
-
-  return { duplicatingId, duplicar };
-}
-
 function useOrdersPageState() {
   const { user } = useAuth();
   const scope = useSalesScope();
@@ -348,7 +314,6 @@ function useOrdersPageState() {
 
 export function OrdersPage() {
   const state = useOrdersPageState();
-  const duplicacao = useDuplicacaoDePedido();
 
   return (
     <>
@@ -372,8 +337,6 @@ export function OrdersPage() {
           isError={state.isError}
           onRetry={state.refetch}
           search={state.filters.search}
-          onDuplicate={(orderId) => void duplicacao.duplicar(orderId)}
-          duplicatingId={duplicacao.duplicatingId}
         />
         <OrdersPagination
           page={state.filters.page}

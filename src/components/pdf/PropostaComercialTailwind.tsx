@@ -4,7 +4,6 @@ import { ProposalHeader } from "./proposal/ProposalHeader";
 import { ProposalClientBar } from "./proposal/ProposalClientBar";
 import { ProposalProductTable } from "./proposal/ProposalProductTable";
 import { ProposalTotals } from "./proposal/ProposalTotals";
-import { ProposalTaxes } from "./proposal/ProposalTaxes";
 import { ProposalNotes } from "./proposal/ProposalNotes";
 import { ProposalSellerSignature } from "./proposal/ProposalSellerSignature";
 import { ProposalFooter } from "./proposal/ProposalFooter";
@@ -59,7 +58,7 @@ function ProposalPageClient({ first, data }: { first: boolean; data: ProposalTem
 
 function ProposalPageTotals({ last, hidden, data }: { last: boolean; hidden: boolean | undefined; data: ProposalTemplateData }) {
   if (!last || hidden) return null;
-  return <><ProposalTotals data={data} /><ProposalTaxes data={data} /><div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}><ProposalSellerSignature data={data} /><ProposalClientSignature data={data} /></div></>;
+  return <><ProposalTotals data={data} /><div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}><ProposalSellerSignature data={data} /><ProposalClientSignature data={data} /></div></>;
 }
 
 function ProposalPage({ items, pageIndex, totalPages, startIndex, data, draft, options }: { items: ProposalItem[]; pageIndex: number; totalPages: number; startIndex: number; data: ProposalTemplateData; draft: boolean; options: ProposalOptions }) {
