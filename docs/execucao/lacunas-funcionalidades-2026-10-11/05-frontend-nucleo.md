@@ -534,14 +534,18 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 - Resolução (26/11/2026): `src/pages/GestorCompras.tsx` (132 linhas) não tem mais número literal; os KPIs vêm de `src/components/sicoob/GestorComprasMetrics.tsx:69` (`usePurchasingMetrics`) e `:114` (`useManagerDashboardStats`), com estados de carregando/erro/recarregar. O botão morto "Aprovação em Lote" foi removido e a ação virou link para a fila real (`GestorCompras.tsx:76` → `/gestor/aprovacoes`, rota em `src/routes/config/sicoob-rbac.ts:21`) e para `/gestor`. Travado por `tests/pages/GestorCompras.test.tsx` e `tests/pages/GestorCompras.metrics.test.tsx`. A antiga ação em lote virou link para a fila real, então este item não deixa aprovação em lote pendente — aprovar/reprovar em lote seria funcionalidade nova, fora do escopo do FE-095. O que continua pendente em SIC-026 é outra coisa: o servidor ignorar as alçadas configuradas (valor, categoria e pessoa).
 
-#### FE-096  Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã
-- Status: ORFA
-- Origem: `src/pages/GestorApprovalsPage.tsx` (raiz; a rota `/gestor/aprovacoes` usa `pages/sicoob/GestorApprovalsPage.tsx`).
-- Evidência no código: 0 importadores. A aba "Canais" (`:361-389`) tem switches de e-mail e Slack e um campo de webhook sem persistência. Aprovar ou reprovar grava direto em `orders` (`:147-187`).
-- O que falta: decidir se a notificação por Slack e e-mail do gestor será feita e remover a página duplicada.
-- Impacto no negócio: a configuração de canais de alerta prometida não existe.
-- Esforço: P (remover) / M (implementar canais)
+#### FE-096  Canais de notificação do gestor — IMPLEMENTADOS
+- Status: COMPLETA
+- Origem: `src/pages/GestorApprovalsPage.tsx` (raiz, 394 linhas) tinha a aba "Canais" (`:361-389`) com switches de e-mail/Slack e campo de webhook **sem persistência** — `Switch defaultChecked`, `Switch` sem handler e `Input` sem estado. A página viva `/gestor/aprovacoes` (`src/pages/sicoob/GestorApprovalsPage.tsx`) é a que decide aprovações de verdade, via `sicoobApprovalService`.
+- O que foi feito: a funcionalidade da aba foi recuperada e ligada na página viva, com persistência real na tabela `manager_notification_config` (colunas `user_id`, `email_enabled`, `slack_enabled`, `slack_webhook_url`; policy "Managers can manage their own configs" com `auth.uid() = user_id`).
+  - `src/services/sicoob/managerNotificationConfigService.ts` — `getConfig`/`saveConfig`, `normalizeSlackWebhookUrl`, `validateSlackWebhookUrl` (aceita só `https://hooks.slack.com/`, para a tabela não virar proxy de URL arbitrária) e `readConfig` (coluna nula cai no padrão: e-mail ligado, Slack desligado). Como não há UNIQUE em `user_id`, o serviço procura a linha do gestor e atualiza; se não existir, cria.
+  - `src/components/sicoob/ManagerNotificationChannelsCard.tsx` — card "Canais de Notificação" com `LinhaDeCanal`, `CampoWebhookSlack` (mensagem de erro inline e `aria-describedby`), estados de leitura (`SkeletonDeCanais`), erro com "Tentar de novo" e salvamento com toast.
+  - `src/pages/sicoob/GestorApprovalsPage.tsx` — `<ManagerNotificationChannelsCard />` renderizado abaixo de `LimitIncreaseApprovalsCard`.
+- A página raiz `src/pages/GestorApprovalsPage.tsx` continua no repositório, sem alteração: é a variante do modelo antigo (`orders`/`enviado_gestor`) e não tem consumidor — fica como referência, nada apagado.
+- Impacto no negócio: o gestor passa a escolher de fato onde é avisado de pedido acima da alçada, e a escolha fica gravada.
+- Esforço: M
 - Prioridade: P3
+- Verificado em 2026-12-03: `npx tsc --noEmit` sem erros; `eslint` nos 3 arquivos sem problemas; `npx vitest run tests/lib/sicoob/managerNotificationConfigService.test.ts` → 7 testes, 7 passando. Tabela e policy conferidas no banco de produção com `information_schema.columns` e `pg_policies`. **Não verificado**: envio efetivo de e-mail ou Slack a partir dessa configuração — nenhuma edge consome a tabela hoje, então a preferência é lida e gravada, mas ainda não dispara mensagem.
 
 #### FE-097  Histórico de aprovações Sicoob (página) órfão
 - Status: ORFA
