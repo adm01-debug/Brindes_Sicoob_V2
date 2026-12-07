@@ -34,6 +34,7 @@ import { useCurrentSection } from "@/hooks/useCurrentSection";
 import { cn, lazyWithRetry } from "@/lib";
 import { RoleBadge } from "@/components/ui/RoleBadge";
 import { BackButton } from "@/components/common/BackButton";
+import { CooperativeIdentityBadge } from "@/components/layout/CooperativeIdentityBadge";
 
 
 // Lazy load non-critical Header sub-components
@@ -132,7 +133,7 @@ function UserMenu({ model }: { model: HeaderModel }) {
 
 function HeaderActions({ model }: { model: HeaderModel }) {
   const openSearch = () => document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true }));
-  return <div className="flex items-center gap-0.5 sm:gap-0.5"><Button variant="ghost" size="icon" aria-label="Abrir busca global" className="md:hidden h-8 w-8 hover:bg-brand/10 hover:text-brand" onClick={openSearch}><Search className="h-4 w-4" aria-hidden="true" /></Button><TransactionCluster /><div className="h-5 w-px bg-border/60 mx-1.5 hidden md:block" /><DesktopUtilities model={model} /><MobileOverflow model={model} /><div className="h-5 w-px bg-border/60 mx-1.5 hidden sm:block" /><UserMenu model={model} /></div>;
+  return <div className="flex items-center gap-0.5 sm:gap-0.5"><CooperativeIdentityBadge /><Button variant="ghost" size="icon" aria-label="Abrir busca global" className="md:hidden h-8 w-8 hover:bg-brand/10 hover:text-brand" onClick={openSearch}><Search className="h-4 w-4" aria-hidden="true" /></Button><TransactionCluster /><div className="h-5 w-px bg-border/60 mx-1.5 hidden md:block" /><DesktopUtilities model={model} /><MobileOverflow model={model} /><div className="h-5 w-px bg-border/60 mx-1.5 hidden sm:block" /><UserMenu model={model} /></div>;
 }
 
 export function Header({ onMenuToggle }: HeaderProps) {
