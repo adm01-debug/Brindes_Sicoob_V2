@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3242)",
+   "TypeScript (3247)",
    "Markdown (969)",
    "SQL (757)",
    "JSON (300)",
@@ -169,9 +169,9 @@
   "dependencias": 104,
   "dev_dependencias": 22,
   "principais": {
-   "@supabase/supabase-js": "^2.119.2",
+   "@supabase/supabase-js": "^2.120.0",
    "@tanstack/react-query": "^5.108.4",
-   "@tanstack/react-virtual": "^3.14.28",
+   "@tanstack/react-virtual": "^3.14.32",
    "date-fns": "^2.30.0",
    "framer-motion": "^11.0.0",
    "react": "^18.3.1",
@@ -1575,7 +1575,7 @@
    {
     "pacote": "@elevenlabs/react",
     "servico": "ElevenLabs",
-    "versao": "^1.24.0"
+    "versao": "^1.25.0"
    },
    {
     "pacote": "@tanstack/react-query",
@@ -1590,7 +1590,7 @@
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.119.2"
+    "versao": "^2.120.0"
    },
    {
     "pacote": "zod",
@@ -2012,6 +2012,10 @@
     "arquivos": 1
    },
    {
+    "host": "scanner.example",
+    "arquivos": 1
+   },
+   {
     "host": "scanner.test",
     "arquivos": 1
    },
@@ -2150,7 +2154,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 48
+    "ocorrencias": 49
    },
    {
     "papel": "supervisor",

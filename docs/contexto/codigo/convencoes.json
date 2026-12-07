@@ -11,7 +11,7 @@
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (305)",
+   "src/hooks (306)",
    "src/components (68)",
    "src/pages (24)"
   ],
@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (835)",
+   "tests/ (838)",
    "e2e/ (155)",
    "outro (62)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)",
-   "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)",
-   "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)",
-   "test(qa-09): liga os testes Deno das Edge Functions no CI (#771)",
-   "chore(inventario): estado real do banco e do codigo [auto] (#774)"
+   "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)",
+   "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)",
+   "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)",
+   "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)",
+   "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

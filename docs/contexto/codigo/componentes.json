@@ -5538,7 +5538,7 @@
     "GlobalCommandBar"
    ],
    "export_default": null,
-   "linhas": 227,
+   "linhas": 253,
    "dominio": "components/command",
    "hooks_locais": [
     "useAuth",
@@ -6871,7 +6871,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -9608,7 +9608,7 @@
     "KeyboardShortcutsHint"
    ],
    "export_default": null,
-   "linhas": 108,
+   "linhas": 116,
    "dominio": "components/mockup",
    "hooks_locais": [
     "useKeyboardShortcuts"
@@ -9776,7 +9776,7 @@
     "MockupConfigPanel"
    ],
    "export_default": null,
-   "linhas": 250,
+   "linhas": 249,
    "dominio": "components/mockup",
    "hooks_locais": [
     "useAuth"
@@ -12340,7 +12340,7 @@
     "SmartRecommendationsProps"
    ],
    "export_default": null,
-   "linhas": 237,
+   "linhas": 221,
    "dominio": "components/products",
    "hooks_locais": [
     "useAIRecommendations"
@@ -12949,7 +12949,7 @@
     "QuoteBuilderSummaryColumn"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 308,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useAuth"
@@ -14394,9 +14394,10 @@
     "NotificationPreferences"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 140,
    "dominio": "components/settings",
    "hooks_locais": [
+    "useAuth",
     "useIsDndActive",
     "useNotificationPreferences"
    ],
@@ -16395,7 +16396,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 175,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -17171,7 +17172,7 @@
     "AuditEnterprisePage"
    ],
    "export_default": "AuditEnterprisePage",
-   "linhas": 216,
+   "linhas": 247,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -17638,7 +17639,7 @@
     "ClientDetailPage"
    ],
    "export_default": "ClientDetailPage",
-   "linhas": 290,
+   "linhas": 307,
    "dominio": "pages",
    "hooks_locais": [
     "useClientOrdersHistory",
@@ -17816,7 +17817,7 @@
     "FavoritesPage"
    ],
    "export_default": "FavoritesPage",
-   "linhas": 784,
+   "linhas": 789,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogSelection",
@@ -17825,6 +17826,7 @@
     "useFavoriteTrash",
     "useFavoritesGlobalShortcuts",
     "useFavoritesStore",
+    "useFavoritesUrlIntent",
     "useLegacyFavoritesMigration",
     "useProductsContext",
     "useUndoStack"

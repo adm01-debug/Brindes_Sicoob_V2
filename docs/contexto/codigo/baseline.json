@@ -2,11 +2,121 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
+  "commit": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
   "branch": "main",
-  "data_commit": "2026-12-07T19:49:11-03:00",
+  "data_commit": "2026-12-07T20:16:29-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e5748f5",
+    "data": "2026-12-07",
+    "assunto": "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)"
+   },
+   {
+    "sha": "5610a2e",
+    "data": "2026-12-07",
+    "assunto": "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)"
+   },
+   {
+    "sha": "9281639",
+    "data": "2026-12-07",
+    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)"
+   },
+   {
+    "sha": "70f8726",
+    "data": "2026-12-07",
+    "assunto": "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)"
+   },
+   {
+    "sha": "9c70419",
+    "data": "2026-12-07",
+    "assunto": "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)"
+   },
+   {
+    "sha": "10fd2fa",
+    "data": "2026-12-07",
+    "assunto": "fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)"
+   },
+   {
+    "sha": "cb62378",
+    "data": "2026-12-07",
+    "assunto": "docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)"
+   },
+   {
+    "sha": "e1a4fb5",
+    "data": "2026-12-07",
+    "assunto": "fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)"
+   },
+   {
+    "sha": "1811dc4",
+    "data": "2026-12-07",
+    "assunto": "fix(plc-38): limita as 3 rotas publicas sem protecao (#694)"
+   },
+   {
+    "sha": "085ab39",
+    "data": "2026-12-07",
+    "assunto": "fix(ia): recomendacoes avisam quando a selecao e automatica (EDG-02) (#712)"
+   },
+   {
+    "sha": "0721a6d",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): match cobre catalogo inteiro e cupom medido no banco (FE-132, ADM-18) (#721)"
+   },
+   {
+    "sha": "a2456fb",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): ajuda do menu e exportacao Excel de clientes ja existem no codigo (#726)"
+   },
+   {
+    "sha": "87dad75",
+    "data": "2026-12-07",
+    "assunto": "fix(bi): categoria sem base de comparacao deixa de ser rotulada estavel (ADM-40) (#742)"
+   },
+   {
+    "sha": "253d543",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): EDG-16 resolvido - segredo HMAC chega a entrada e a saida via resolveCredential (#689)"
+   },
+   {
+    "sha": "07c7896",
+    "data": "2026-12-07",
+    "assunto": "chore(deps)(deps-dev): bump the development-all group with 2 updates (#773)"
+   },
+   {
+    "sha": "87e0dfa",
+    "data": "2026-12-07",
+    "assunto": "feat(flow): ficha do cliente abre o Flow em modo CRM com os dados do cliente (#725)"
+   },
+   {
+    "sha": "672cf45",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): DOC-19 ja resolvido - grafico de historico de precos montado na pagina do produto (#731)"
+   },
+   {
+    "sha": "39c124d",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): ADM-30 ja resolvido - toda chamada de IA passa pela cota (#737)"
+   },
+   {
+    "sha": "efef432",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): ADM-32 ja resolvido - qualidade do catalogo usa contagem real (#738)"
+   },
+   {
+    "sha": "4eec1b3",
+    "data": "2026-12-07",
+    "assunto": "fix(command-bar): liga os atalhos anunciados e conserta destinos mortos (FE-007) (#769)"
+   },
+   {
+    "sha": "8f3a82d",
+    "data": "2026-12-07",
+    "assunto": "test(pla-t075): cobre o portao antimalware do document-ingest (EICAR e falha fechada) (#691)"
+   },
+   {
+    "sha": "f8d4b1a",
+    "data": "2026-12-07",
+    "assunto": "fix(healthcheck): auth deixa de ser healthy fixo e passa a ser medido (#709)"
+   },
    {
     "sha": "1ed215a",
     "data": "2026-12-07",
@@ -21,119 +131,9 @@
     "sha": "af2e49b",
     "data": "2026-12-07",
     "assunto": "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)"
-   },
-   {
-    "sha": "d5c5e9b",
-    "data": "2026-12-07",
-    "assunto": "test(qa-09): liga os testes Deno das Edge Functions no CI (#771)"
-   },
-   {
-    "sha": "25b9ec1",
-    "data": "2026-12-07",
-    "assunto": "chore(inventario): estado real do banco e do codigo [auto] (#774)"
-   },
-   {
-    "sha": "4f5296d",
-    "data": "2026-12-06",
-    "assunto": "feat(telemetria): eventos de uso do produto gravados e exibidos em /admin/performance (#760)"
-   },
-   {
-    "sha": "3ace68e",
-    "data": "2026-12-06",
-    "assunto": "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)"
-   },
-   {
-    "sha": "f828228",
-    "data": "2026-12-06",
-    "assunto": "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)"
-   },
-   {
-    "sha": "91b4aa0",
-    "data": "2026-12-06",
-    "assunto": "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)"
-   },
-   {
-    "sha": "01aae22",
-    "data": "2026-12-06",
-    "assunto": "docs(admin): ADM-44 deixa de constar como mock pendente (#766)"
-   },
-   {
-    "sha": "52cb668",
-    "data": "2026-12-06",
-    "assunto": "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)"
-   },
-   {
-    "sha": "3074f54",
-    "data": "2026-12-06",
-    "assunto": "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)"
-   },
-   {
-    "sha": "e146216",
-    "data": "2026-12-06",
-    "assunto": "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)"
-   },
-   {
-    "sha": "db803b2",
-    "data": "2026-12-06",
-    "assunto": "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)"
-   },
-   {
-    "sha": "74202e6",
-    "data": "2026-12-06",
-    "assunto": "feat(mockup): templates de posicionamento no gerador de mockup (#756)"
-   },
-   {
-    "sha": "84c2dcd",
-    "data": "2026-12-06",
-    "assunto": "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)"
-   },
-   {
-    "sha": "bdaa426",
-    "data": "2026-12-06",
-    "assunto": "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)"
-   },
-   {
-    "sha": "b9068cf",
-    "data": "2026-12-06",
-    "assunto": "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)"
-   },
-   {
-    "sha": "15ff9a4",
-    "data": "2026-12-06",
-    "assunto": "feat(orçamentos): coluna com as consolidações feitas na Singular (#751)"
-   },
-   {
-    "sha": "e04f319",
-    "data": "2026-12-06",
-    "assunto": "feat(sicoob): historico de recebimento por item do lote consolidado (#750)"
-   },
-   {
-    "sha": "58059c5",
-    "data": "2026-12-06",
-    "assunto": "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)"
-   },
-   {
-    "sha": "1959978",
-    "data": "2026-12-06",
-    "assunto": "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)"
-   },
-   {
-    "sha": "ae3b9de",
-    "data": "2026-12-06",
-    "assunto": "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)"
-   },
-   {
-    "sha": "082a557",
-    "data": "2026-12-06",
-    "assunto": "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)"
-   },
-   {
-    "sha": "8891391",
-    "data": "2026-12-06",
-    "assunto": "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)"
    }
   ],
-  "arquivos_mudados_7d": 930,
+  "arquivos_mudados_7d": 945,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 144
+    "mudancas": 146
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 113
+    "mudancas": 122
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 108
+    "mudancas": 107
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 99
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -176,30 +176,30 @@
     "mudancas": 53
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/components/mockup",
     "mudancas": 51
+   },
+   {
+    "pasta": "src/components/orders",
+    "mudancas": 50
    },
    {
     "pasta": "src/components/kit-builder",
     "mudancas": 49
    },
    {
-    "pasta": "src/components/mockup",
-    "mudancas": 49
-   },
-   {
     "pasta": "src/components/sicoob",
-    "mudancas": 44
+    "mudancas": 42
    },
    {
     "pasta": "src/components/search",
-    "mudancas": 38
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 58
+    "mudancas": 67
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,11 +207,11 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -234,19 +234,19 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "package-lock.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
@@ -267,10 +267,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
     "mudancas": 8
    },
    {
@@ -296,16 +292,20 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5674,
-  "arquivos_codigo": 3492,
-  "linhas_codigo": 547706,
+  "arquivos_total": 5679,
+  "arquivos_codigo": 3497,
+  "linhas_codigo": 548478,
   "rotas": 161,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
   "modulos": 148,
   "componentes": 1214,
-  "hooks": 417,
+  "hooks": 418,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 692,
   "cron_jobs": 44,
-  "testes": 1113,
+  "testes": 1117,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 969
@@ -816,7 +816,7 @@
   },
   "src/components": {
    "arquivos": 1170,
-   "linhas": 174871
+   "linhas": 174911
   },
   "src/constants": {
    "arquivos": 3,
@@ -831,8 +831,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 333,
-   "linhas": 51523
+   "arquivos": 334,
+   "linhas": 51592
   },
   "src/integrations": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54642
+   "linhas": 54724
   },
   "src/routes": {
    "arquivos": 9,
@@ -879,8 +879,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 255,
-   "linhas": 43290
+   "arquivos": 256,
+   "linhas": 43587
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -919,8 +919,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 219,
-   "linhas": 35035
+   "arquivos": 220,
+   "linhas": 35145
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -959,8 +959,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 183,
-   "linhas": 20598
+   "arquivos": 185,
+   "linhas": 20740
   },
   "tests/integration": {
    "arquivos": 4,
@@ -984,7 +984,7 @@
   },
   "tests/pages": {
    "arquivos": 45,
-   "linhas": 4626
+   "linhas": 4658
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1173,15 +1173,15 @@
    "linhas": 790
   },
   {
+   "arquivo": "src/pages/FavoritesPage.tsx",
+   "linhas": 789
+  },
+  {
    "arquivo": "supabase/functions/bitrix-sync/index.ts",
    "linhas": 788
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 784
-  },
-  {
-   "arquivo": "src/pages/FavoritesPage.tsx",
    "linhas": 784
   },
   {

@@ -7452,6 +7452,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
+   "src/contexts/AuthContext.tsx",
    "src/hooks/infrastructure/useNotificationPreferences.ts"
   ],
   "src/components/settings/OrderEventAlerts.tsx": [
@@ -9275,6 +9276,7 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useNotificationOmnichannel.ts": [
+   "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useNotifications.ts": [
@@ -10295,6 +10297,7 @@
   "src/pages/ClientDetailPage.tsx": [
    "src/components/clients/ClientDetailHeader.tsx",
    "src/components/clients/ClientStatsCards.tsx",
+   "src/components/expert/ExpertChatDialog.tsx",
    "src/components/orders/OrderCard.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/button.tsx",
@@ -10491,6 +10494,7 @@
    "src/hooks/useEnrichedFavoriteItems.ts",
    "src/hooks/useFavoriteLists.ts",
    "src/hooks/useFavoritesGlobalShortcuts.ts",
+   "src/hooks/useFavoritesUrlIntent.ts",
    "src/hooks/useProducts.ts",
    "src/hooks/useUndoStack.ts",
    "src/lib/logger.ts",
@@ -13034,6 +13038,7 @@
    "supabase/functions/_shared/rate-limiter.ts"
   ],
   "supabase/functions/bi-share-dossier/index.ts": [
+   "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/bi-share-dossier/contract.ts"
   ],
@@ -13140,6 +13145,7 @@
    "supabase/functions/dispatch-notification-queue/notification-email.ts"
   ],
   "supabase/functions/dropbox-list/index.ts": [
+   "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/external-fetch.ts"
   ],
@@ -13263,6 +13269,7 @@
    "supabase/functions/_shared/structured-logger.ts"
   ],
   "supabase/functions/get-visitor-info/index.ts": [
+   "supabase/functions/_shared/bot-protection.ts",
    "supabase/functions/_shared/cors.ts"
   ],
   "supabase/functions/github-credentials-test/index.ts": [

@@ -311,7 +311,7 @@
    "nome": "bi-share-dossier",
    "entrada": "supabase/functions/bi-share-dossier/index.ts",
    "arquivos": 2,
-   "linhas": 236,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -332,6 +332,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "bot-protection.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -967,7 +968,7 @@
    "nome": "dispatch-notification-queue",
    "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
    "arquivos": 4,
-   "linhas": 392,
+   "linhas": 431,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1006,7 +1007,7 @@
    "nome": "dropbox-list",
    "entrada": "supabase/functions/dropbox-list/index.ts",
    "arquivos": 1,
-   "linhas": 144,
+   "linhas": 156,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1023,6 +1024,7 @@
     "content.dropboxapi.com"
    ],
    "usa_shared": [
+    "bot-protection.ts",
     "cors.ts",
     "external-fetch.ts"
    ],
@@ -1700,7 +1702,7 @@
    "nome": "get-visitor-info",
    "entrada": "supabase/functions/get-visitor-info/index.ts",
    "arquivos": 1,
-   "linhas": 47,
+   "linhas": 59,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1714,6 +1716,7 @@
     "ipwho.is"
    ],
    "usa_shared": [
+    "bot-protection.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [],
@@ -2732,7 +2735,7 @@
    "nome": "quote-followup-reminders",
    "entrada": "supabase/functions/quote-followup-reminders/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 146,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2741,9 +2744,12 @@
    "tabelas": [
     "follow_up_reminders",
     "quote_approval_tokens",
-    "quotes"
+    "quotes",
+    "workspace_notifications"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "enqueue_notification_push"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -3179,7 +3185,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 1,
-   "linhas": 318,
+   "linhas": 341,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3434,7 +3440,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "sicoob-kit-quote",
@@ -3750,7 +3756,7 @@
    "nome": "system-healthcheck",
    "entrada": "supabase/functions/system-healthcheck/index.ts",
    "arquivos": 1,
-   "linhas": 139,
+   "linhas": 149,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -3762,6 +3768,7 @@
    ],
    "rpcs": [],
    "env": [
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "VITE_CRM_BRIDGE_URL",

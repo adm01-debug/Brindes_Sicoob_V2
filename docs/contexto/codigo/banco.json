@@ -43049,6 +43049,7 @@
     "error-monitor",
     "favorites-watcher",
     "process-batch-export",
+    "quote-followup-reminders",
     "seasonal-peak-reminders",
     "send-notification"
    ],
@@ -43320,6 +43321,11 @@
   },
   {
    "nome": "enqueue_due_sicoob_scheduled_exports",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "enqueue_notification_push",
    "definida": true,
    "usada_em": 1
   },

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2380,
- "arestas": 9767,
+ "nos": 2381,
+ "arestas": 9774,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 186
+   "importado_por": 188
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -413,7 +413,7 @@
   },
   {
    "modulo": "pages",
-   "depende_de": 84,
+   "depende_de": 85,
    "importado_por": 3
   },
   {
@@ -429,7 +429,7 @@
   {
    "modulo": "contexts",
    "depende_de": 12,
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "modulo": "types",

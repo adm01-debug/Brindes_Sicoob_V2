@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
+  "sha": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-07 23:14 UTC",
-  "files_total": 5678,
-  "code_files": 4228,
-  "code_lines": 620331
+  "generated_at": "2026-12-07 23:27 UTC",
+  "files_total": 5683,
+  "code_files": 4233,
+  "code_lines": 621103
  },
  "version": "1.3.2",
- "facts_hash": "bb13aaea6da6c264",
+ "facts_hash": "05b012f0a073ec8f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,7 +22,7 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.119.2",
+    "version": "^2.120.0",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
@@ -82,7 +82,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.65.1",
+    "version": "^1.65.2",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -399,8 +399,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1646,
-   ".tsx": 1591,
+   ".ts": 1649,
+   ".tsx": 1593,
    ".sql": 757,
    ".mjs": 165,
    ".py": 76,
@@ -60939,7 +60939,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 185
+    "deps_count": 186
    },
    {
     "path": "",
@@ -61451,12 +61451,14 @@
      "notification_logs",
      "notification_preferences",
      "notifications",
+     "profiles",
      "push_subscriptions",
      "scheduled_notifications",
      "seller_cart_items",
      "seller_carts",
      "system_settings",
      "user_onboarding",
+     "user_roles",
      "workspace_notifications"
     ],
     "invokes_transitive": [
@@ -61470,7 +61472,7 @@
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 84
+    "deps_count": 87
    },
    {
     "path": "",
@@ -62512,6 +62514,8 @@
      "cart_templates",
      "city_whitelist",
      "cms_config",
+     "expert_conversations",
+     "expert_messages",
      "export_jobs",
      "ip_whitelist",
      "notification_preferences",
@@ -62519,9 +62523,12 @@
      "order_audit_events",
      "order_items",
      "orders",
+     "organization_members",
      "pa_budgets",
      "pa_category_thresholds",
      "profiles",
+     "quote_item_personalizations",
+     "quote_items",
      "quotes",
      "scheduled_exports",
      "seller_cart_items",
@@ -62533,19 +62540,25 @@
     ],
     "invokes_transitive": [
      "crm-db-bridge",
-     "log-login-attempt"
+     "log-login-attempt",
+     "sicoob-reorder"
     ],
     "rpc_transitive": [
      "add_sicoob_order_invoice",
+     "append_quote_history_note",
      "bulk_update_quote_status_atomic",
+     "consolidate_sicoob_quotes",
+     "get_quote_save_idempotent_replay",
      "get_sicoob_access_state",
      "get_unread_count",
      "is_dnd_active",
      "mark_all_notifications_read",
      "mark_notification_read",
-     "retry_own_sicoob_export_job"
+     "retry_own_sicoob_export_job",
+     "save_quote_atomic_attested",
+     "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 80
+    "deps_count": 101
    },
    {
     "path": "",
@@ -63185,6 +63198,8 @@
      "cart_templates",
      "city_whitelist",
      "cms_config",
+     "expert_conversations",
+     "expert_messages",
      "export_jobs",
      "ip_whitelist",
      "notification_preferences",
@@ -63213,6 +63228,7 @@
      "sicoob_order_invoices",
      "sicoob_orders",
      "system_settings",
+     "telemetry_logs",
      "user_onboarding",
      "user_roles",
      "workspace_notifications"
@@ -63244,7 +63260,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 111
+    "deps_count": 148
    },
    {
     "path": "/entrar, /login",
@@ -63458,7 +63474,9 @@
      "POST"
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
-    "tables": [],
+    "tables": [
+     "bot_detection_log"
+    ],
     "env": [
      "BI_SHARE_SECRET",
      "SUPABASE_ANON_KEY",
@@ -63962,8 +63980,10 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
-    "tables": [],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "bot_detection_log"
+    ],
     "env": [
      "DROPBOX_ACCESS_TOKEN"
     ],
@@ -64454,8 +64474,10 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "n/d",
-    "tables": [],
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
+    "tables": [
+     "bot_detection_log"
+    ],
     "env": [],
     "external": [
      "https://ipwho.is/${ip}"
@@ -65183,7 +65205,8 @@
     "tables": [
      "follow_up_reminders",
      "quote_approval_tokens",
-     "quotes"
+     "quotes",
+     "workspace_notifications"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -65191,7 +65214,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica).",
+    "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica). EDG-25: a versão anterior gravava `is_sent: true` em `follow_up_reminders` e não avisava ninguém - o vendedor ficava sem lembr …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -65939,6 +65962,7 @@
      "user_roles"
     ],
     "env": [
+     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL",
      "VITE_CRM_BRIDGE_URL",
@@ -68085,7 +68109,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1390,
+  "components_count": 1391,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69410,6 +69434,10 @@
    {
     "name": "useFavoritesGlobalShortcuts",
     "file": "src/hooks/useFavoritesGlobalShortcuts.ts"
+   },
+   {
+    "name": "useFavoritesUrlIntent",
+    "file": "src/hooks/useFavoritesUrlIntent.ts"
    },
    {
     "name": "useFreightTable",
@@ -71043,7 +71071,7 @@
   {
    "module": "src/components",
    "files": 1170,
-   "lines": 174871,
+   "lines": 174911,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71388,8 +71416,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 333,
-   "lines": 51523,
+   "files": 334,
+   "lines": 51592,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -71648,10 +71676,10 @@
     "src/hooks/useFavoriteReactions.ts",
     "src/hooks/useFavorites.ts",
     "src/hooks/useFavoritesGlobalShortcuts.ts",
+    "src/hooks/useFavoritesUrlIntent.ts",
     "src/hooks/useFreightTable.ts",
     "src/hooks/useGenericFuzzySearch.ts",
-    "src/hooks/useGeoBlocking.ts",
-    "src/hooks/useGlobalShortcuts.ts"
+    "src/hooks/useGeoBlocking.ts"
    ]
   },
   {
@@ -71851,7 +71879,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 54642,
+   "lines": 54724,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72517,8 +72545,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 255,
-   "lines": 43290,
+   "files": 256,
+   "lines": 43587,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72900,8 +72928,8 @@
   },
   {
    "module": "tests",
-   "files": 859,
-   "lines": 107746,
+   "files": 862,
+   "lines": 108030,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75746,6 +75774,7 @@
      "supabase/functions/error-monitor/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
      "supabase/functions/process-batch-export/index.ts",
+     "supabase/functions/quote-followup-reminders/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
     "update": [
@@ -76465,6 +76494,9 @@
     "scheduled_for",
     "status",
     "subject",
+    "user_id"
+   ],
+   "notification_logs": [
     "user_id"
    ],
    "notification_preferences": [
@@ -77970,6 +78002,7 @@
     "supabase/functions/sicoob-kit-quote/index.ts",
     "supabase/functions/sicoob-reorder/index.ts",
     "supabase/functions/step-up-verify/index.ts",
+    "supabase/functions/system-healthcheck/index.ts",
     "supabase/functions/trends-insights/index.ts",
     "supabase/functions/validate-access/index.ts"
    ],
@@ -78501,6 +78534,9 @@
    ],
    "enqueue_due_sicoob_scheduled_exports": [
     "supabase/functions/process-batch-export/index.ts"
+   ],
+   "enqueue_notification_push": [
+    "supabase/functions/quote-followup-reminders/index.ts"
    ],
    "enqueue_optimization": [
     "src/pages/admin/telemetry/useOptimizationQueue.ts"
@@ -86344,7 +86380,7 @@
    },
    {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
-    "msg": "Falha ao reivindicar: ${claimErr.message}"
+    "msg": "Falha ao reivindicar: ${error.message}"
    },
    {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
@@ -87737,6 +87773,10 @@
     "value": "granted"
    },
    {
+    "file": "src/components/settings/NotificationPreferences.tsx",
+    "value": "dev"
+   },
+   {
     "file": "src/hooks/usePushNotifications.tsx",
     "value": "granted"
    },
@@ -88781,6 +88821,10 @@
    {
     "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "text": "* QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs"
+   },
+   {
+    "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "text": "* Estado visual dos avisos de desconto/margem, isolado do JSX. */"
    },
    {
     "file": "src/components/quotes/QuoteOrderBadge.tsx",
@@ -90560,6 +90604,10 @@
    },
    {
     "file": "supabase/functions/bi-share-dossier/index.ts",
+    "text": "PLC-38: o dossie e publico por token. Sem limite, o token vira alvo de"
+   },
+   {
+    "file": "supabase/functions/bi-share-dossier/index.ts",
     "text": "POST: criar token (auth required)"
    },
    {
@@ -90637,6 +90685,10 @@
    {
     "file": "supabase/functions/crm-db-bridge/index.ts",
     "text": "Batch handler (no table validation needed — done per-query inside)"
+   },
+   {
+    "file": "supabase/functions/dropbox-list/index.ts",
+    "text": "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta"
    },
    {
     "file": "supabase/functions/e2e-cleanup/index.ts",
@@ -90773,6 +90825,10 @@
    {
     "file": "supabase/functions/generate-product-seo/index.ts",
     "text": "O limite acompanha o `max` do schema para não cortar texto que antes"
+   },
+   {
+    "file": "supabase/functions/get-visitor-info/index.ts",
+    "text": "PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a"
    },
    {
     "file": "supabase/functions/github-fix-config/index.ts",
@@ -105443,6 +105499,11 @@
     "value": "\"id, first_name, last_name, full_name, cargo\""
    },
    {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "name": "FUSO_HORARIO",
+    "value": "\"America/Sao_Paulo\""
+   },
+   {
     "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
     "name": "BATCH_LIMIT",
     "value": "25"
@@ -113605,8 +113666,32 @@
    {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
     "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    "field": "status",
+    "value": "blocked",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    "field": "status",
     "value": "skipped",
     "kind": "escreve"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    "field": "status",
+    "value": "blocked",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
    },
    {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
@@ -116706,6 +116791,12 @@
    },
    {
     "file": "supabase/functions/quote-followup-reminders/index.ts",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/quote-followup-reminders/index.ts",
     "field": "status",
     "value": "sent",
     "kind": "filtra"
@@ -118450,7 +118541,7 @@
     "file": "src/components/mockup/KeyboardShortcuts.tsx",
     "name": "runGenerateShortcut",
     "params": "event: KeyboardEvent, props: KeyboardShortcutsProps",
-    "body": "if (!hasCommandModifier(event) || event.key !== \"Enter\") return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info(\"⌨️ Gerando mockup...\", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning(\"Complete todos os campos antes de gerar\"); } return true;"
+    "body": "if (!hasCommandModifier(event) || !keyIs(event, \"enter\")) return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info(\"⌨️ Gerando mockup...\", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning(\"Complete todos os campos antes de gerar\"); } return true;"
    },
    {
     "file": "src/components/mockup/LogoPositionEditor.tsx",
@@ -118874,9 +118965,21 @@
    },
    {
     "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "name": "temValor",
+    "params": "value?: number | null",
+    "body": "return value !== null && value !== undefined;"
+   },
+   {
+    "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "name": "discountHintState",
+    "params": "props: Props",
+    "body": "const margemPositiva = temValor(props.marginPercent) && props.marginPercent > 0; const margem = margemPositiva ? (props.marginPercent as number) : null; const margemBaixa = margem !== null && margem < 20; return { margem, margemBaixa, mostraInsight: margem !== null && !margemBaixa, mostraLimite: temValor(props.maxDiscountPercent), };"
+   },
+   {
+    "file": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
     "name": "DiscountHints",
     "params": "{ props }: { props: Props }",
-    "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const mostraInsight = props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0 && !(props.marginPercent < 20); return <>{props.maxDiscountPercent !== null && props.maxDiscountPercent !== undefined && <p className=\"text-xs text-muted-foregro …"
+    "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className=\"text-xs text-muted-foreground\"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …"
    },
    {
     "file": "src/components/quotes/QuoteConvertToOrder.tsx",
@@ -120794,6 +120897,12 @@
    },
    {
     "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    "name": "applyItemAction",
+    "params": "action: ActionPayload | undefined",
+    "body": "if (!action) { return { applied: false, notes: 'Sem acao declarada: item e checklist manual. Nada foi alterado.', resultPayload: { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() }, errorMsg: null, }; } const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, { _action: action, _dry_run: false, } as never); if (applyErr) { return { applied: false, notes: `Executor falhou: ${applyErr.message}`, resultPayload: { action, fai …"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
     "name": "invalidate",
     "params": "",
     "body": "queryClient.invalidateQueries({ queryKey: QUEUE_KEY });"
@@ -121361,6 +121470,12 @@
     "name": "canaisHabilitados",
     "params": "prefs: NotificationPreferences | null",
     "body": "if (!prefs) return DEFAULT_CHANNELS; const canais: NotificationChannel[] = [\"app\"]; if (prefs.email_enabled) canais.push(\"email\"); if (prefs.whatsapp_enabled) canais.push(\"whatsapp\"); return canais;"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    "name": "valor",
+    "params": "tipo: string",
+    "body": "Number(partes.find((p) => p.type === tipo)?.value ?? 0);"
    },
    {
     "file": "supabase/functions/expert-chat/index.ts",
@@ -125895,6 +126010,18 @@
     "name": "falha do provedor marca como failed e conta falha"
    },
    {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "DND usa a hora de Brasilia, nao a do servidor (UTC)"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "fim do DND devolve 08:00 de Brasilia (11:00 UTC)"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+    "name": "resumo diario vence as 08:00 de Brasilia"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts",
     "name": "applyFilters: nunca chama .select() (filtro vazio)"
    },
@@ -126413,6 +126540,34 @@
    {
     "file": "supabase/functions/sicoob-document-ingest/registration-state.test.ts",
     "name": "falha de transporte sem SQLSTATE preserva os objetos"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "sem URL ou token o envio para em 503 (nunca passa sem escanear)"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "falha de rede e timeout viram 503, não passes livres"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "resposta não-2xx vira 503"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "parecer que não é JSON vira 503"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "EICAR detectado (clean=false) vira 422 e não registra o arquivo"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "clean=true sem engine continua sendo parecer inconclusivo (422)"
+   },
+   {
+    "file": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+    "name": "arquivo limpo devolve o parecer e envia hash, propósito e bearer"
    },
    {
     "file": "supabase/functions/tests/external-fetch_test.ts",
@@ -132783,6 +132938,14 @@
     "name": "continua abrindo com Ctrl+K fora de campo de texto"
    },
    {
+    "file": "tests/components/command/GlobalCommandBar.test.tsx",
+    "name": "os atalhos anunciados na folha de atalhos disparam a acao (FE-007)"
+   },
+   {
+    "file": "tests/components/command/GlobalCommandBar.test.tsx",
+    "name": "atalho nao dispara enquanto o foco esta num campo de texto"
+   },
+   {
     "file": "tests/components/command/commandActions.test.tsx",
     "name": "ações da barra global"
    },
@@ -133585,6 +133748,30 @@
    {
     "file": "tests/components/magic-up/MagicUpShareButton.test.tsx",
     "name": "abre o diálogo e oferece gerar o link quando há geração"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "useKeyboardShortcuts (FE-171)"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "dispara geracao com Ctrl+Enter"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "dispara download com CapsLock ligado, quando event.key vem maiusculo"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "nao intercepta Ctrl+Shift+R, que e o reload forcado do navegador"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "limpa o formulario com Ctrl+R puro"
+   },
+   {
+    "file": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+    "name": "nao rouba tecla quando o foco esta em campo de texto"
    },
    {
     "file": "tests/components/mockup/MockupHistoryPanel.test.tsx",
@@ -137792,6 +137979,14 @@
    },
    {
     "file": "tests/hooks/useAIRecommendations.test.ts",
+    "name": "exposes isFallback when the backend returned the deterministic selection"
+   },
+   {
+    "file": "tests/hooks/useAIRecommendations.test.ts",
+    "name": "keeps isFallback false when the provider answered normally"
+   },
+   {
+    "file": "tests/hooks/useAIRecommendations.test.ts",
     "name": "uses cache on repeated identical requests"
    },
    {
@@ -139357,6 +139552,38 @@
    {
     "file": "tests/hooks/useFavorites.test.ts",
     "name": "loads from localStorage on init"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "lerIntencaoDeFavoritos"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "entende o link da notificação de queda de preço"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "entende a lista pedida no link"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "ignora filtro desconhecido e lista vazia"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "useFavoritesUrlIntent"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "devolve a intenção e limpa o parâmetro já consumido da URL"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "preserva os outros parâmetros da URL ao limpar"
+   },
+   {
+    "file": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+    "name": "não mexe na URL quando o link não pede nada"
    },
    {
     "file": "tests/hooks/useFocusContext.test.ts",
@@ -142325,6 +142552,18 @@
    {
     "file": "tests/hooks/bi/useClientBI.test.tsx",
     "name": "falha de consulta e estado proprio, nao cliente sem compras"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+    "name": "categoryTrend"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+    "name": "nao afirma estabilidade quando nao ha janela anterior"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+    "name": "mantem os limiares de 15% quando ha base"
    },
    {
     "file": "tests/hooks/bi/useClientHealthScore.diagnostico.test.ts",
@@ -148781,6 +149020,14 @@
    {
     "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
     "name": "histórico vazio de verdade segue dizendo que não há pedido"
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "ClientDetailPage: Flow abre no modo CRM com o cliente da ficha (DOC-03)"
+   },
+   {
+    "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
+    "name": "o botao abre o Flow passando o id e o nome do cliente da ficha"
    },
    {
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
@@ -176681,7 +176928,8 @@
       "escreve:src/hooks/useDiscountApproval.ts",
       "escreve:src/lib/access/log-access-denied.ts",
       "escreve:supabase/functions/connections-health-check/health-core.ts",
-      "escreve:supabase/functions/connections-health-check/index.ts"
+      "escreve:supabase/functions/connections-health-check/index.ts",
+      "escreve:supabase/functions/quote-followup-reminders/index.ts"
      ],
      "toggle_active": [
       "compara:src/components/admin/products/useProductVariants.ts",
@@ -177481,6 +177729,7 @@
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "compara:src/pages/admin/telemetry/useOptimizationQueue.ts",
       "escreve:src/components/admin/connections/SmokeTestChecklist.tsx",
+      "escreve:src/pages/admin/telemetry/useOptimizationQueue.ts",
       "escreve:supabase/functions/bitrix-sync/index.ts",
       "escreve:supabase/functions/process-batch-export/index.ts",
       "escreve:supabase/functions/send-notification/index.ts",
@@ -177886,6 +178135,7 @@
       "compara:src/pages/admin/telemetry/useOptimizationQueue.ts",
       "compara:supabase/functions/process-scheduled-reports/index.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
+      "escreve:src/pages/admin/telemetry/useOptimizationQueue.ts",
       "escreve:supabase/functions/process-scheduled-reports/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts"
      ],
@@ -211858,7 +212108,7 @@
   },
   "src/components/command/GlobalCommandBar.tsx": {
    "path": "src/components/command/GlobalCommandBar.tsx",
-   "lines": 227,
+   "lines": 253,
    "exports": [
     "function GlobalCommandBar",
     "function useCommandBar"
@@ -216195,7 +216445,7 @@
   },
   "src/components/mockup/KeyboardShortcuts.tsx": {
    "path": "src/components/mockup/KeyboardShortcuts.tsx",
-   "lines": 108,
+   "lines": 116,
    "exports": [
     "function useKeyboardShortcuts",
     "function KeyboardShortcutsHint"
@@ -216213,7 +216463,7 @@
     {
      "name": "runGenerateShortcut",
      "params": "event: KeyboardEvent, props: KeyboardShortcutsProps",
-     "body": "if (!hasCommandModifier(event) || event.key !== \"Enter\") return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info(\"⌨️ Gerando mockup...\", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning(\"Complete todos os campos antes de gerar\"); } return true;"
+     "body": "if (!hasCommandModifier(event) || !keyIs(event, \"enter\")) return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info(\"⌨️ Gerando mockup...\", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning(\"Complete todos os campos antes de gerar\"); } return true;"
     }
    ]
   },
@@ -216282,7 +216532,7 @@
   },
   "src/components/mockup/MockupConfigPanel.tsx": {
    "path": "src/components/mockup/MockupConfigPanel.tsx",
-   "lines": 250,
+   "lines": 249,
    "exports": [
     "interface MockupClient",
     "function MockupConfigPanel"
@@ -218917,7 +219167,7 @@
   },
   "src/components/products/SmartRecommendations.tsx": {
    "path": "src/components/products/SmartRecommendations.tsx",
-   "lines": 237,
+   "lines": 221,
    "exports": [
     "interface SmartRecommendationsProps",
     "function SmartRecommendations"
@@ -219904,7 +220154,7 @@
   },
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": {
    "path": "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-   "lines": 292,
+   "lines": 308,
    "exports": [
     "function QuoteBuilderSummaryColumn"
    ],
@@ -219916,7 +220166,8 @@
     }
    ],
    "rule_comments": [
-    "* QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs"
+    "* QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs",
+    "* Estado visual dos avisos de desconto/margem, isolado do JSX. */"
    ],
    "doc": "QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs",
    "calc_fns": [
@@ -219931,9 +220182,19 @@
      "body": "if (props.discountType === \"percent\") return props.discountValue; const base = props.realSubtotal || 0; if (base <= 0) return 0; return (props.discountValue / (base * (1 + (props.negotiationMarkup || 0) / 100))) * 100;"
     },
     {
+     "name": "temValor",
+     "params": "value?: number | null",
+     "body": "return value !== null && value !== undefined;"
+    },
+    {
+     "name": "discountHintState",
+     "params": "props: Props",
+     "body": "const margemPositiva = temValor(props.marginPercent) && props.marginPercent > 0; const margem = margemPositiva ? (props.marginPercent as number) : null; const margemBaixa = margem !== null && margem < 20; return { margem, margemBaixa, mostraInsight: margem !== null && !margemBaixa, mostraLimite: temValor(props.maxDiscountPercent), };"
+    },
+    {
      "name": "DiscountHints",
      "params": "{ props }: { props: Props }",
-     "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const mostraInsight = props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0 && !(props.marginPercent < 20); return <>{props.maxDiscountPercent !== null && props.maxDiscountPercent !== undefined && <p className=\"text-xs text-muted-foregro …"
+     "body": "// FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className=\"text-xs text-muted-foreground\"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …"
     }
    ],
    "percents": [
@@ -222200,10 +222461,13 @@
   },
   "src/components/settings/NotificationPreferences.tsx": {
    "path": "src/components/settings/NotificationPreferences.tsx",
-   "lines": 133,
+   "lines": 140,
    "exports": [
     "function DndStatusBanner",
     "function NotificationPreferences"
+   ],
+   "role_checks": [
+    "dev"
    ]
   },
   "src/components/settings/OrderEventAlerts.tsx": {
@@ -224520,7 +224784,7 @@
   },
   "src/hooks/useAIRecommendations.ts": {
    "path": "src/hooks/useAIRecommendations.ts",
-   "lines": 229,
+   "lines": 228,
    "exports": [
     "interface ClientProfile",
     "interface ProductForRecommendation",
@@ -227422,6 +227686,20 @@
     "useFavoritesGlobalShortcuts"
    ]
   },
+  "src/hooks/useFavoritesUrlIntent.ts": {
+   "path": "src/hooks/useFavoritesUrlIntent.ts",
+   "lines": 58,
+   "exports": [
+    "interface FavoritesUrlIntent",
+    "const INTENCAO_VAZIA",
+    "function lerIntencaoDeFavoritos",
+    "function useFavoritesUrlIntent"
+   ],
+   "doc": "useFavoritesUrlIntent -------------------------------------------------------------- Lê o que o link de entrada pede para /favoritos. Hoje quem gera esses links é a notificação de queda de preço (`favorites-watcher` → `/favoritos?filter=drops`), que até agora caía na lista normal porque a tela ignor …",
+   "hooks": [
+    "useFavoritesUrlIntent"
+   ]
+  },
   "src/hooks/useFreightTable.ts": {
    "path": "src/hooks/useFreightTable.ts",
    "lines": 122,
@@ -228807,7 +229085,7 @@
   },
   "src/hooks/useNotificationOmnichannel.ts": {
    "path": "src/hooks/useNotificationOmnichannel.ts",
-   "lines": 67,
+   "lines": 77,
    "exports": [
     "function useNotificationOmnichannel"
    ],
@@ -228830,8 +229108,15 @@
     }
    ],
    "table_cols": {
+    "notification_digests": [
+     "user_id"
+    ],
     "scheduled_notifications": [
-     "id"
+     "id",
+     "user_id"
+    ],
+    "notification_logs": [
+     "user_id"
     ]
    },
    "status_values": [
@@ -232917,11 +233202,12 @@
   },
   "src/hooks/bi/useClientCategoryAffinity.ts": {
    "path": "src/hooks/bi/useClientCategoryAffinity.ts",
-   "lines": 229,
+   "lines": 231,
    "exports": [
     "interface ClientTopProductRow",
     "interface CategoryAggregate",
     "interface ClientCategoryAffinityResult",
+    "function categoryTrend",
     "function useClientCategoryAffinity"
    ],
    "rpc": [
@@ -241339,7 +241625,7 @@
   },
   "src/pages/ClientDetailPage.tsx": {
    "path": "src/pages/ClientDetailPage.tsx",
-   "lines": 290,
+   "lines": 307,
    "exports": [
     "function ClientDetailPage"
    ],
@@ -241518,7 +241804,7 @@
   },
   "src/pages/FavoritesPage.tsx": {
    "path": "src/pages/FavoritesPage.tsx",
-   "lines": 784,
+   "lines": 789,
    "exports": [
     "function FavoritesPage"
    ],
@@ -243836,7 +244122,7 @@
   },
   "src/pages/admin/AuditEnterprisePage.tsx": {
    "path": "src/pages/admin/AuditEnterprisePage.tsx",
-   "lines": 216,
+   "lines": 247,
    "exports": [
     "function AuditEnterprisePage"
    ],
@@ -245170,7 +245456,7 @@
   },
   "src/pages/admin/telemetry/useOptimizationQueue.ts": {
    "path": "src/pages/admin/telemetry/useOptimizationQueue.ts",
-   "lines": 311,
+   "lines": 340,
    "exports": [
     "function isBridgeColdStartError",
     "interface OptimizationItem",
@@ -245188,7 +245474,7 @@
     "Bridge ainda indisponível. Tente novamente em alguns segundos.",
     "Execução pausada por regressão de KPIs",
     "Falha ao enfileirar: ${error.message}",
-    "Falha ao reivindicar: ${claimErr.message}",
+    "Falha ao reivindicar: ${error.message}",
     "Falha ao remover: ${error.message}",
     "Falha ao resetar: ${error.message}"
    ],
@@ -245200,8 +245486,28 @@
     },
     {
      "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
      "value": "skipped",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "compara"
     },
     {
      "field": "status",
@@ -245239,6 +245545,11 @@
     "useOptimizationQueue"
    ],
    "calc_fns": [
+    {
+     "name": "applyItemAction",
+     "params": "action: ActionPayload | undefined",
+     "body": "if (!action) { return { applied: false, notes: 'Sem acao declarada: item e checklist manual. Nada foi alterado.', resultPayload: { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() }, errorMsg: null, }; } const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, { _action: action, _dry_run: false, } as never); if (applyErr) { return { applied: false, notes: `Executor falhou: ${applyErr.message}`, resultPayload: { action, fai …"
+    },
     {
      "name": "invalidate",
      "params": "",
@@ -253863,7 +254174,7 @@
   },
   "supabase/functions/bi-share-dossier/index.ts": {
    "path": "supabase/functions/bi-share-dossier/index.ts",
-   "lines": 220,
+   "lines": 232,
    "rpc": [
     "get_client_seasonality_para_lembrete"
    ],
@@ -253879,6 +254190,7 @@
    ],
    "rule_comments": [
     "do dossiê BI (read-only, expira em 7 dias).",
+    "PLC-38: o dossie e publico por token. Sem limite, o token vira alvo de",
     "POST: criar token (auth required)",
     "Log server-side com traceback completo; o client recebe apenas \"Internal server error\""
    ],
@@ -255488,7 +255800,7 @@
   },
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": {
    "path": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
-   "lines": 91,
+   "lines": 130,
    "exports": [
     "type NotificationChannel",
     "interface NotificationPreferences",
@@ -255504,6 +255816,12 @@
     {
      "name": "NotificationChannel",
      "values": "app | email | whatsapp"
+    }
+   ],
+   "params": [
+    {
+     "name": "FUSO_HORARIO",
+     "value": "\"America/Sao_Paulo\""
     }
    ],
    "status_values": [
@@ -255544,6 +255862,11 @@
      "name": "canaisHabilitados",
      "params": "prefs: NotificationPreferences | null",
      "body": "if (!prefs) return DEFAULT_CHANNELS; const canais: NotificationChannel[] = [\"app\"]; if (prefs.email_enabled) canais.push(\"email\"); if (prefs.whatsapp_enabled) canais.push(\"whatsapp\"); return canais;"
+    },
+    {
+     "name": "valor",
+     "params": "tipo: string",
+     "body": "Number(partes.find((p) => p.type === tipo)?.value ?? 0);"
     }
    ]
   },
@@ -255587,8 +255910,11 @@
   },
   "supabase/functions/dispatch-notification-queue/notification-queue.test.ts": {
    "path": "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
-   "lines": 117,
+   "lines": 160,
    "is_test": true,
+   "rule_comments": [
+    "08:01 de Brasilia = 11:01 UTC: liberado (o limite 08:00 e inclusivo)."
+   ],
    "doc": "ADM-27: preferências (canal, DND, resumo) nunca eram aplicadas.",
    "tests": [
     "canal padrao entrega app e e-mail quando nao ha preferencias",
@@ -255600,7 +255926,10 @@
     "roteamento prioriza DND, depois resumo, depois imediato",
     "fila despacha agendada e digest, gravando no app mesmo sem Resend",
     "usuario que desativou e-mail nao recebe e-mail mas ve no app",
-    "falha do provedor marca como failed e conta falha"
+    "falha do provedor marca como failed e conta falha",
+    "DND usa a hora de Brasilia, nao a do servidor (UTC)",
+    "fim do DND devolve 08:00 de Brasilia (11:00 UTC)",
+    "resumo diario vence as 08:00 de Brasilia"
    ]
   },
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": {
@@ -255665,7 +255994,7 @@
   },
   "supabase/functions/dropbox-list/index.ts": {
    "path": "supabase/functions/dropbox-list/index.ts",
-   "lines": 144,
+   "lines": 156,
    "env": [
     "DROPBOX_ACCESS_TOKEN"
    ],
@@ -255677,6 +256006,9 @@
      "refines": [],
      "chain": []
     }
+   ],
+   "rule_comments": [
+    "PLC-38: cada chamada consome a API do Dropbox. Sem limite, a rota aberta"
    ]
   },
   "supabase/functions/e2e-auth-test/index.ts": {
@@ -257343,9 +257675,12 @@
   },
   "supabase/functions/get-visitor-info/index.ts": {
    "path": "supabase/functions/get-visitor-info/index.ts",
-   "lines": 47,
+   "lines": 59,
    "external_urls": [
     "https://ipwho.is/${ip}"
+   ],
+   "rule_comments": [
+    "PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a"
    ]
   },
   "supabase/functions/github-credentials-test/index.ts": {
@@ -259516,7 +259851,7 @@
   },
   "supabase/functions/quote-followup-reminders/index.ts": {
    "path": "supabase/functions/quote-followup-reminders/index.ts",
-   "lines": 108,
+   "lines": 146,
    "tables": [
     {
      "table": "quotes",
@@ -259529,6 +259864,10 @@
     {
      "table": "follow_up_reminders",
      "op": "select"
+    },
+    {
+     "table": "workspace_notifications",
+     "op": "insert"
     },
     {
      "table": "follow_up_reminders",
@@ -259552,18 +259891,26 @@
      "quote_id"
     ]
    },
+   "rpc": [
+    "enqueue_notification_push"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "status_values": [
     {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
      "field": "status",
      "value": "sent",
      "kind": "filtra"
     }
    ],
-   "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica).",
+   "doc": "quote-followup-reminders Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica). EDG-25: a versão anterior gravava `is_sent: true` em `follow_up_reminders` e não avisava ninguém - o vendedor ficava sem lembr …",
    "temporal": [
     "const twoDaysAgo = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString();"
    ],
@@ -260511,7 +260858,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 318,
+   "lines": 341,
    "tables": [
     {
      "table": "notification_preferences",
@@ -261310,6 +261657,23 @@
      "value": "rejected",
      "kind": "compara"
     }
+   ]
+  },
+  "supabase/functions/sicoob-document-ingest/scanner.test.ts": {
+   "path": "supabase/functions/sicoob-document-ingest/scanner.test.ts",
+   "lines": 108,
+   "is_test": true,
+   "rule_comments": [
+    "`clean=true` sem `engine` cai na mesma regra de \"parecer inconclusivo\"."
+   ],
+   "tests": [
+    "sem URL ou token o envio para em 503 (nunca passa sem escanear)",
+    "falha de rede e timeout viram 503, não passes livres",
+    "resposta não-2xx vira 503",
+    "parecer que não é JSON vira 503",
+    "EICAR detectado (clean=false) vira 422 e não registra o arquivo",
+    "clean=true sem engine continua sendo parecer inconclusivo (422)",
+    "arquivo limpo devolve o parecer e envia hash, propósito e bearer"
    ]
   },
   "supabase/functions/sicoob-document-ingest/scanner.ts": {
@@ -262120,7 +262484,7 @@
   },
   "supabase/functions/system-healthcheck/index.ts": {
    "path": "supabase/functions/system-healthcheck/index.ts",
-   "lines": 139,
+   "lines": 149,
    "tables": [
     {
      "table": "profiles",
@@ -262133,6 +262497,7 @@
     ]
    },
    "env": [
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "VITE_CRM_BRIDGE_URL",
@@ -269835,7 +270200,7 @@
   },
   "tests/components/command/GlobalCommandBar.test.tsx": {
    "path": "tests/components/command/GlobalCommandBar.test.tsx",
-   "lines": 107,
+   "lines": 153,
    "is_test": true,
    "doc": "Tests for GlobalCommandBar (644 lines)",
    "tests": [
@@ -269845,7 +270210,9 @@
     "abre a barra global com Ctrl+K",
     "mantém Ctrl+K exclusivo e reserva Ctrl+Shift+P para o spotlight",
     "não abre com Ctrl+K enquanto o foco está num campo de texto",
-    "continua abrindo com Ctrl+K fora de campo de texto"
+    "continua abrindo com Ctrl+K fora de campo de texto",
+    "os atalhos anunciados na folha de atalhos disparam a acao (FE-007)",
+    "atalho nao dispara enquanto o foco esta num campo de texto"
    ]
   },
   "tests/components/command/commandActions.test.tsx": {
@@ -270286,6 +270653,19 @@
     "MagicUpShareButton",
     "fica desabilitado quando ainda não há geração",
     "abre o diálogo e oferece gerar o link quando há geração"
+   ]
+  },
+  "tests/components/mockup/KeyboardShortcuts.test.tsx": {
+   "path": "tests/components/mockup/KeyboardShortcuts.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "useKeyboardShortcuts (FE-171)",
+    "dispara geracao com Ctrl+Enter",
+    "dispara download com CapsLock ligado, quando event.key vem maiusculo",
+    "nao intercepta Ctrl+Shift+R, que e o reload forcado do navegador",
+    "limpa o formulario com Ctrl+R puro",
+    "nao rouba tecla quando o foco esta em campo de texto"
    ]
   },
   "tests/components/mockup/MockupHistoryPanel.test.tsx": {
@@ -272613,7 +272993,7 @@
   },
   "tests/hooks/useAIRecommendations.test.ts": {
    "path": "tests/hooks/useAIRecommendations.test.ts",
-   "lines": 267,
+   "lines": 304,
    "is_test": true,
    "rule_comments": [
     "Fake timers SOMENTE neste teste para pular os backoffs exponenciais (500ms + 1000ms)"
@@ -272621,6 +273001,8 @@
    "tests": [
     "useAIRecommendations",
     "returns recommendations on success",
+    "exposes isFallback when the backend returned the deterministic selection",
+    "keeps isFallback false when the provider answered normally",
     "uses cache on repeated identical requests",
     "handles 429 rate limit without retry",
     "handles 402 credits exhausted",
@@ -273494,6 +273876,22 @@
     "clears all favorites",
     "persists to localStorage",
     "loads from localStorage on init"
+   ]
+  },
+  "tests/hooks/useFavoritesUrlIntent.test.tsx": {
+   "path": "tests/hooks/useFavoritesUrlIntent.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "doc": "O link da notificação de queda de preço (`/favoritos?filter=drops`) precisa ser entendido pela tela: até agora a query string era ignorada e o usuário caía na lista normal, sem ver o que tinha baixado de preço.",
+   "tests": [
+    "lerIntencaoDeFavoritos",
+    "entende o link da notificação de queda de preço",
+    "entende a lista pedida no link",
+    "ignora filtro desconhecido e lista vazia",
+    "useFavoritesUrlIntent",
+    "devolve a intenção e limpa o parâmetro já consumido da URL",
+    "preserva os outros parâmetros da URL ao limpar",
+    "não mexe na URL quando o link não pede nada"
    ]
   },
   "tests/hooks/useFocusContext.test.ts": {
@@ -275177,6 +275575,17 @@
     "cliente real sem pedido nao recebe o conjunto simulado, nem com flag",
     "cliente de demonstracao continua recebendo o conjunto simulado",
     "falha de consulta e estado proprio, nao cliente sem compras"
+   ]
+  },
+  "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts": {
+   "path": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "doc": "Regressao ADM-40: categoria sem base de comparacao era rotulada \"estavel\". Sem receita na janela anterior, \"estavel\" e afirmacao sem dado.",
+   "tests": [
+    "categoryTrend",
+    "nao afirma estabilidade quando nao ha janela anterior",
+    "mantem os limiares de 15% quando ha base"
    ]
   },
   "tests/hooks/bi/useClientHealthScore.diagnostico.test.ts": {
@@ -278257,7 +278666,7 @@
   },
   "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx": {
    "path": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
-   "lines": 98,
+   "lines": 130,
    "is_test": true,
    "routes": [
     {
@@ -278273,7 +278682,9 @@
     "erro no histórico não mostra LTV zerado nem ",
     "erro na consulta do cliente não vira ",
     "cliente que de fato não existe continua dando ",
-    "histórico vazio de verdade segue dizendo que não há pedido"
+    "histórico vazio de verdade segue dizendo que não há pedido",
+    "ClientDetailPage: Flow abre no modo CRM com o cliente da ficha (DOC-03)",
+    "o botao abre o Flow passando o id e o nome do cliente da ficha"
    ]
   },
   "tests/pages/GestorCompras.metrics.test.tsx": {
@@ -282690,10 +283101,231 @@
   }
  },
  "git": {
-  "sha": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
+  "sha": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e5748f5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)",
+    "files": [
+     "src/components/mockup/MockupConfigPanel.tsx",
+     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+     "src/pages/admin/AuditEnterprisePage.tsx",
+     "src/pages/admin/telemetry/useOptimizationQueue.ts"
+    ]
+   },
+   {
+    "sha": "5610a2e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)",
+    "files": [
+     "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+     "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
+     "supabase/functions/send-notification/index.ts"
+    ]
+   },
+   {
+    "sha": "9281639",
+    "date": "2026-12-07",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "70f8726",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)",
+    "files": []
+   },
+   {
+    "sha": "9c70419",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)",
+    "files": [
+     "src/components/mockup/KeyboardShortcuts.tsx",
+     "tests/components/mockup/KeyboardShortcuts.test.tsx"
+    ]
+   },
+   {
+    "sha": "10fd2fa",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "supabase/functions/quote-followup-reminders/index.ts"
+    ]
+   },
+   {
+    "sha": "cb62378",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)",
+    "files": [
+     "docs/adr/0003-zod-edge-functions.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "e1a4fb5",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)",
+    "files": [
+     "src/hooks/useFavoritesUrlIntent.ts",
+     "src/pages/FavoritesPage.tsx",
+     "tests/hooks/useFavoritesUrlIntent.test.tsx"
+    ]
+   },
+   {
+    "sha": "1811dc4",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(plc-38): limita as 3 rotas publicas sem protecao (#694)",
+    "files": [
+     "supabase/functions/bi-share-dossier/index.ts",
+     "supabase/functions/dropbox-list/index.ts",
+     "supabase/functions/get-visitor-info/index.ts"
+    ]
+   },
+   {
+    "sha": "085ab39",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ia): recomendacoes avisam quando a selecao e automatica (EDG-02) (#712)",
+    "files": [
+     "src/components/products/SmartRecommendations.tsx",
+     "src/components/settings/NotificationPreferences.tsx",
+     "src/hooks/useAIRecommendations.ts",
+     "src/hooks/useNotificationOmnichannel.ts",
+     "tests/hooks/useAIRecommendations.test.ts"
+    ]
+   },
+   {
+    "sha": "0721a6d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): match cobre catalogo inteiro e cupom medido no banco (FE-132, ADM-18) (#721)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "a2456fb",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): ajuda do menu e exportacao Excel de clientes ja existem no codigo (#726)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "87dad75",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(bi): categoria sem base de comparacao deixa de ser rotulada estavel (ADM-40) (#742)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/bi/ClientCategoryRadar.tsx",
+     "src/hooks/bi/useClientCategoryAffinity.ts",
+     "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts"
+    ]
+   },
+   {
+    "sha": "253d543",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): EDG-16 resolvido - segredo HMAC chega a entrada e a saida via resolveCredential (#689)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "07c7896",
+    "date": "2026-12-07",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps)(deps-dev): bump the development-all group with 2 updates (#773)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "87e0dfa",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(flow): ficha do cliente abre o Flow em modo CRM com os dados do cliente (#725)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/pages/ClientDetailPage.tsx",
+     "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx"
+    ]
+   },
+   {
+    "sha": "672cf45",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): DOC-19 ja resolvido - grafico de historico de precos montado na pagina do produto (#731)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "39c124d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): ADM-30 ja resolvido - toda chamada de IA passa pela cota (#737)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "efef432",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): ADM-32 ja resolvido - qualidade do catalogo usa contagem real (#738)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "4eec1b3",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(command-bar): liga os atalhos anunciados e conserta destinos mortos (FE-007) (#769)",
+    "files": [
+     "src/components/command/GlobalCommandBar.tsx",
+     "src/components/command/commandActions.tsx",
+     "tests/components/command/GlobalCommandBar.test.tsx"
+    ]
+   },
+   {
+    "sha": "8f3a82d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(pla-t075): cobre o portao antimalware do document-ingest (EICAR e falha fechada) (#691)",
+    "files": [
+     "supabase/functions/sicoob-document-ingest/scanner.test.ts"
+    ]
+   },
+   {
+    "sha": "f8d4b1a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(healthcheck): auth deixa de ser healthy fixo e passa a ser medido (#709)",
+    "files": [
+     "supabase/functions/system-healthcheck/index.ts"
+    ]
+   },
    {
     "sha": "1ed215a",
     "date": "2026-12-07",
@@ -283196,268 +283828,60 @@
      "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "91b4aa0",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): prova real de isolamento entre cooperativas (SIC-140) (#765)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "sicoob_rls_validation.sql",
-     "supabase/tests/sicoob_isolamento_cooperativas.sql"
-    ]
-   },
-   {
-    "sha": "01aae22",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs(admin): ADM-44 deixa de constar como mock pendente (#766)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "52cb668",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(kit-builder): estimativa de frete por UF de destino (PLB-09) (#768)",
-    "files": [
-     "src/components/kit-builder/FreightEstimator.tsx",
-     "src/lib/freight-estimate.ts",
-     "tests/lib/freight-estimate.test.ts"
-    ]
-   },
-   {
-    "sha": "3074f54",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): histórico de execuções da fila de otimizações em /admin/telemetria (#759)",
-    "files": [
-     "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
-     "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
-     "src/pages/admin/telemetry/useOptimizationRuns.ts",
-     "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "e146216",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(magic-up): painel de retorno do cliente na imagem gerada (#757)",
-    "files": [
-     "src/components/magic-up/MagicUpFeedbackPanel.tsx",
-     "src/hooks/useMagicUpFeedback.ts",
-     "src/pages/magic-up/MagicUpResultPanel.tsx",
-     "tests/components/magic-up-result-panel-keyboard.test.tsx",
-     "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "db803b2",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): trilha de auditoria do convite institucional na tela (#752)",
-    "files": [
-     "src/components/sicoob/invitations/InvitationEventsTimeline.tsx",
-     "src/pages/sicoob/SicoobInvitationsPage.tsx",
-     "src/services/sicoob/invitationEventsService.ts",
-     "tests/components/sicoob/InvitationEventsTimeline.test.tsx"
-    ]
-   },
-   {
-    "sha": "74202e6",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(mockup): templates de posicionamento no gerador de mockup (#756)",
-    "files": [
-     "src/components/mockup/MockupTemplatesMenu.tsx",
-     "src/components/mockup/MultiAreaManager.tsx",
-     "src/hooks/useMockupTemplates.ts",
-     "tests/components/mockup/MockupTemplatesMenu.test.tsx"
-    ]
-   },
-   {
-    "sha": "84c2dcd",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(cms): aba Blog em /admin/cms — publicar, editar e excluir posts (#755)",
-    "files": [
-     "src/components/admin/cms/BlogPostFormDialog.tsx",
-     "src/components/admin/cms/BlogPostsTab.tsx",
-     "src/hooks/useBlogPosts.ts",
-     "src/pages/admin/AdminCMSPage.tsx",
-     "tests/components/admin/BlogPostsTab.test.tsx"
-    ]
-   },
-   {
-    "sha": "bdaa426",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): detalhes da entrega na aba Logística (peso, volumes, quem recebeu, link de rastreio) (#754)",
-    "files": [
-     "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
-     "src/components/sicoob/orders/OrderLogisticsTab.tsx",
-     "src/hooks/orders/extensions/useOrderLogisticsTracking.ts",
-     "tests/components/sicoob/OrderDeliveryDetailsCard.test.tsx",
-     "tests/components/sicoob/OrderOperationalTabs.test.tsx"
-    ]
-   },
-   {
-    "sha": "b9068cf",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): baixa de pagamento recebida com comprovante na aba Pagamento do pedido (#753)",
-    "files": [
-     "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
-     "src/components/sicoob/orders/OrderPaymentsTab.tsx",
-     "src/hooks/orders/extensions/index.ts",
-     "src/hooks/orders/extensions/useOrderPaymentReceipts.ts",
-     "tests/components/sicoob/OrderPaymentReceiptsCard.test.tsx"
-    ]
-   },
-   {
-    "sha": "15ff9a4",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(orçamentos): coluna com as consolidações feitas na Singular (#751)",
-    "files": [
-     "src/components/orders/ConsolidationHistoryColumn.tsx",
-     "src/components/orders/OrderConsolidationPanel.tsx",
-     "src/hooks/quotes/useQuoteConsolidations.ts",
-     "tests/components/orders/ConsolidationHistoryColumn.test.tsx"
-    ]
-   },
-   {
-    "sha": "e04f319",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): historico de recebimento por item do lote consolidado (#750)",
-    "files": [
-     "src/components/sicoob/DeliveryReceiptHistoryDialog.tsx",
-     "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
-     "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
-     "tests/components/sicoob/DeliveryReceiptHistoryDialog.test.tsx"
-    ]
-   },
-   {
-    "sha": "58059c5",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): aba \"Concessões FULL\" na tela de chaves MCP lendo v_full_scope_grants (#749)",
-    "files": [
-     "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx",
-     "src/components/admin/security/keys/audit/useFullScopeGrants.ts",
-     "src/pages/admin/AdminSegurancaChavesPage.tsx",
-     "tests/components/admin/security/FullScopeGrantsPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "1959978",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(orçamentos): liga a trilha de acessos ao RPC log_quote_action (DB-09) (#748)",
-    "files": [
-     "docs/pendencias/DB-09-trilha-de-auditoria-de-a-es-do-or-amento-n-o-lig.md",
-     "src/components/quotes/QuoteAccessLogCard.tsx",
-     "src/hooks/useQuoteAccessLog.ts",
-     "src/pages/QuoteViewPage.tsx",
-     "src/pages/quote-view/useQuoteViewData.ts",
-     "tests/hooks/quote/QuoteAccessLogCard.test.tsx",
-     "tests/hooks/quote/useQuoteAccessLog.test.ts"
-    ]
-   },
-   {
-    "sha": "ae3b9de",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(pedidos): botão \"Duplicar pedido\" na lista, ligado ao duplicate_order_atomic (#747)",
-    "files": [
-     "src/components/orders/OrderCard.tsx",
-     "src/pages/OrdersPage.tsx",
-     "tests/components/orders/OrderCard.duplicar.test.tsx",
-     "tests/pages/OrdersPage.duplicar.test.tsx",
-     "tests/pages/OrdersPage.page.test.tsx",
-     "tests/pages/OrdersPage.retry-names.test.tsx"
-    ]
-   },
-   {
-    "sha": "082a557",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "fix(busca-visual): RPC de re-rank passa a receber os candidatos do catalogo (DB-06) (#746)",
-    "files": [
-     "docs/pendencias/DB-06-busca-visual-por-imagem-chama-rpc-com-assinatura.md",
-     "supabase/functions/visual-search/index.ts",
-     "supabase/functions/visual-search/rerank.ts",
-     "tests/edge-functions/visual-search-rerank.test.ts"
-    ]
-   },
-   {
-    "sha": "8891391",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)",
-    "files": [
-     "src/hooks/useQuoteComments.ts"
-    ]
-   },
-   {
-    "sha": "c4e5601",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "c0266be",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)",
-    "files": [
-     "src/components/quotes/PdfGenerationDialog.tsx"
-    ]
-   },
-   {
-    "sha": "eae775d",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)",
-    "files": [
-     "docs/execucao/auditoria-branches-orfas-2026-12-05.md"
-    ]
-   },
-   {
-    "sha": "974ffbd",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "582b6ac",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha 5 lacunas que ja estavam implementadas na main (#705)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
+    15
    ],
    [
-    "src/components/kit-builder/FreightEstimator.tsx",
+    "package.json",
     3
+   ],
+   [
+    "src/components/mockup/MockupConfigPanel.tsx",
+    2
+   ],
+   [
+    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/AuditEnterprisePage.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/telemetry/useOptimizationQueue.ts",
+    2
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "supabase/functions/get-visitor-info/index.ts",
+    2
+   ],
+   [
+    "src/components/products/SmartRecommendations.tsx",
+    2
+   ],
+   [
+    "src/components/settings/NotificationPreferences.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAIRecommendations.ts",
+    2
+   ],
+   [
+    "tests/hooks/useAIRecommendations.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/system-healthcheck/index.ts",
+    2
    ],
    [
     "src/pages/admin/AdminTelemetriaPage.tsx",
@@ -283476,14 +283900,6 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    2
-   ],
-   [
     "inventario/estado/rotas.json",
     2
    ],
@@ -283493,42 +283909,6 @@
    ],
    [
     "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
-    2
-   ],
-   [
-    "src/components/magic-up/MagicUpFeedbackPanel.tsx",
-    2
-   ],
-   [
-    "src/components/orders/ConsolidationHistoryColumn.tsx",
-    2
-   ],
-   [
-    "src/components/quotes/PdfGenerationDialog.tsx",
-    2
-   ],
-   [
-    "src/hooks/useMagicUpFeedback.ts",
-    2
-   ],
-   [
-    "src/lib/carriers-for-destination.ts",
-    2
-   ],
-   [
-    "src/lib/freight-estimate.ts",
-    2
-   ],
-   [
-    "src/pages/QuoteViewPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/AdminCMSPage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/AdminPerformancePage.tsx",
     2
    ]
   ]

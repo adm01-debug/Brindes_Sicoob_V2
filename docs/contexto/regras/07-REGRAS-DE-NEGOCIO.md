@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ed215a31a` · branch `main` · 2026-12-07 23:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e5748f59f2` · branch `main` · 2026-12-07 23:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1314,7 +1314,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `unknown` | escreve | `src/lib/telemetry/webVitals.ts` |
 | `type` | `update_stock` | compara | `src/components/admin/products/useProductVariants.ts` |
 | `type` | `view` | escreve | `src/hooks/useProductInsights.ts` |
-| `type` | `warning` | compara, escreve | `src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/orders/SmartAlertsPanel.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/useDiscountApproval.ts`<br>`src/lib/access/log-access-denied.ts`<br>… +2 |
+| `type` | `warning` | compara, escreve | `src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/orders/SmartAlertsPanel.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/useDiscountApproval.ts`<br>`src/lib/access/log-access-denied.ts`<br>… +3 |
 | `type` | `webhook_outbound` | compara | `supabase/functions/_shared/connection-test-runner.ts` |
 | `type` | `weekly` | compara | `src/hooks/useSalesGoals.ts` |
 | `type` | `window` | escreve | `public/sw.js` |
@@ -2657,7 +2657,7 @@ _nenhum item encontrado_
   ```
 - **runGenerateShortcut(event: KeyboardEvent, props: KeyboardShortcutsProps)** — `src/components/mockup/KeyboardShortcuts.tsx`
   ```
-  if (!hasCommandModifier(event) || event.key !== "Enter") return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info("⌨️ Gerando mockup...", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning("Complete todos os campos antes de gerar"); } return true;
+  if (!hasCommandModifier(event) || !keyIs(event, "enter")) return false; event.preventDefault(); if (props.canGenerate && !props.isLoading) { props.onGenerate(); toast.info("⌨️ Gerando mockup...", { duration: 1500 }); } else if (!props.canGenerate) { toast.warning("Complete todos os campos antes de gerar"); } return true;
   ```
 - **calculateLogoDisplay(props: LogoPositionEditorProps, containerSize: { width: number; height: number }, bounds: ProductBounds)** — `src/components/mockup/LogoPositionEditor.tsx`
   ```
@@ -2939,9 +2939,17 @@ _nenhum item encontrado_
   ```
   if (props.discountType === "percent") return props.discountValue; const base = props.realSubtotal || 0; if (base <= 0) return 0; return (props.discountValue / (base * (1 + (props.negotiationMarkup || 0) / 100))) * 100;
   ```
+- **temValor(value?: number | null)** — `src/components/quotes/QuoteBuilderSummaryColumn.tsx`
+  ```
+  return value !== null && value !== undefined;
+  ```
+- **discountHintState(props: Props)** — `src/components/quotes/QuoteBuilderSummaryColumn.tsx`
+  ```
+  const margemPositiva = temValor(props.marginPercent) && props.marginPercent > 0; const margem = margemPositiva ? (props.marginPercent as number) : null; const margemBaixa = margem !== null && margem < 20; return { margem, margemBaixa, mostraInsight: margem !== null && !margemBaixa, mostraLimite: temValor(props.maxDiscountPercent), };
+  ```
 - **DiscountHints({ props }: { props: Props })** — `src/components/quotes/QuoteBuilderSummaryColumn.tsx`
   ```
-  // FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const mostraInsight = props.marginPercent !== null && props.marginPercent !== undefined && props.marginPercent > 0 && !(props.marginPercent < 20); return <>{props.maxDiscountPercent !== null && props.maxDiscountPercent !== undefined && <p className="text-xs text-muted-foregro …
+  // FE-082: a margem atual só aparecia quando estava entre 0% e 20%, e nunca // comparada ao histórico do vendedor. O badge mostra o desvio contra a própria // mediana em qualquer faixa, sem duplicar o aviso de margem baixa. const { margem, margemBaixa, mostraInsight, mostraLimite } = discountHintState(props); return <>{mostraLimite && <p className="text-xs text-muted-foreground"> Seu limite: <strong>{props.maxDiscountPercent}%</strong></p>} {mostraInsight && <MarginInsightBadge currentMarginPerc …
   ```
 - **convertQuote()** — `src/components/quotes/QuoteConvertToOrder.tsx`
   ```
@@ -4219,6 +4227,10 @@ _nenhum item encontrado_
   ```
   const isSelf = !!actorUser?.id && actorUser.id === profileUserId; return isSelf ? gates.canEditOwnProfile : gates.canEditOtherProfile;
   ```
+- **applyItemAction(action: ActionPayload | undefined)** — `src/pages/admin/telemetry/useOptimizationQueue.ts`
+  ```
+  if (!action) { return { applied: false, notes: 'Sem acao declarada: item e checklist manual. Nada foi alterado.', resultPayload: { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() }, errorMsg: null, }; } const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, { _action: action, _dry_run: false, } as never); if (applyErr) { return { applied: false, notes: `Executor falhou: ${applyErr.message}`, resultPayload: { action, fai …
+  ```
 - **invalidate()** — `src/pages/admin/telemetry/useOptimizationQueue.ts`
   ```
   queryClient.invalidateQueries({ queryKey: QUEUE_KEY });
@@ -4598,6 +4610,10 @@ _nenhum item encontrado_
 - **canaisHabilitados(prefs: NotificationPreferences | null)** — `supabase/functions/dispatch-notification-queue/notification-channels.ts`
   ```
   if (!prefs) return DEFAULT_CHANNELS; const canais: NotificationChannel[] = ["app"]; if (prefs.email_enabled) canais.push("email"); if (prefs.whatsapp_enabled) canais.push("whatsapp"); return canais;
+  ```
+- **valor(tipo: string)** — `supabase/functions/dispatch-notification-queue/notification-channels.ts`
+  ```
+  Number(partes.find((p) => p.type === tipo)?.value ?? 0);
   ```
 - **applyProductFilters(products: any[], filters: { categoryFilters: string[]; materialFilters: string[]; colorFilters: string[]; genderFilters:)** — `supabase/functions/expert-chat/index.ts`
   ```
@@ -5146,7 +5162,7 @@ _nenhum item encontrado_
 | `WINDOW_MONTHS` | `24` | `src/hooks/bi/useClientSeasonality.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useClientSeasonality.ts` |
 | `THRESHOLD` | `15` | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +282 linhas — lista completa em `context.json` | | |
+| … +283 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5930,6 +5946,7 @@ _nenhum item encontrado_
 | `false` | `src/components/products/ProductCard.tsx` |
 | `denied` | `src/components/security/PushNotificationSettings.tsx` |
 | `granted` | `src/components/security/PushNotificationSettings.tsx` |
+| `dev` | `src/components/settings/NotificationPreferences.tsx` |
 | `granted` | `src/hooks/usePushNotifications.tsx` |
 | `comprador_pac` | `src/hooks/useQuoteBuilderState.ts` |
 | `admin` | `src/hooks/useQuoteTemplates.ts` |
@@ -6013,7 +6030,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7869 testes em 900 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7902 testes em 904 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6121,6 +6138,7 @@ _nenhum item encontrado_
 | `tests/components/admin/SecretField.test.tsx` | 16 | SecretField — banner de sufixo inválido (<4 chars) · constante MIN_SUFFIX_LENGTH é 4 (premissa do banner) · não exibe banner quando o input está vazio · exibe banner para %i char(s) com a contagem correta (%s) … |
 | `tests/edge-functions/injecao-prompt-cerca-e-template.test.ts` | 16 | o mecanismo: cadeia de .replace reexpande e interpreta $ · a cadeia deixa o nome de produto virar MARCADOR do template · uma passada não: o marcador injetado continua texto · a cadeia interpreta $ … |
 | `tests/edge-functions/injecao-prompt-escape-de-linha.test.ts` | 16 | o mecanismo: por que a função de bloco não serve para prompt de linha · escapePromptDataBlock DEIXA o dado externo forjar linhas · escapePromptField NÃO deixa: o valor continua uma linha só · as duas escapam os delimitadores de cerca, que é o outro vetor … |
+| `tests/hooks/useAIRecommendations.test.ts` | 16 | useAIRecommendations · returns recommendations on success · exposes isFallback when the backend returned the deterministic selection · keeps isFallback false when the provider answered normally … |
 | `tests/lib/validate.test.ts` | 16 | safeParseBody · parses valid JSON · returns null for empty body · returns null for invalid JSON … |
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |
 | `tests/components/PriceFreshnessBadge.labels-parity.test.tsx` | 15 | PriceFreshnessBadge — paridade de rótulos com getPriceFreshness · rótulo principal sem threshold explícito (catálogo padrão) · usa  · usa singular  … |
@@ -6140,7 +6158,6 @@ _nenhum item encontrado_
 | `tests/components/BulkSelectionBar.test.tsx` | 14 | BulkSelectionBar · renders when isActive is true · does not render when isActive is false · shows selected count badge … |
 | `tests/components/kit-builder/DashboardAndManagement.test.tsx` | 14 | RecentKitsWidget · renders empty state when no kits · renders component without errors · MeusKitsPage Filters Logic … |
 | `tests/edge-functions/credencial-placeholder.test.ts` | 14 | palavra de template em pt-BR não passa por credencial · anula %s · continua anulando os de inglês que já cobria · não confunde valor real que apenas começa com essas letras … |
-| `tests/hooks/useAIRecommendations.test.ts` | 14 | useAIRecommendations · returns recommendations on success · uses cache on repeated identical requests · handles 429 rate limit without retry … |
 | `tests/hooks/useCollections.test.ts` | 14 | useCollections — variant architecture · creates a collection with empty productItems · stores variant info when adding product to collection · stores product without variant when none is provided … |
 | `tests/hooks/useMarketIntelligenceMacro.order.test.tsx` | 14 | janela de consulta do mercado macro · pagina por id (ordem total) para não repetir nem omitir dias empatados · entrega a série em ordem cronológica mesmo paginando por id · amplia a janela no servidor: 360 dias pede um corte anterior ao de 30 dias … |
 | `tests/lib/freight-estimate.test.ts` | 14 | regionFactor · usa fator 1 para SP · trata UF vazia como referencia (fator 1) · cobra mais caro quanto mais distante o destino … |
@@ -6150,6 +6167,7 @@ _nenhum item encontrado_
 | `tests/scripts/rules-definer-search-path.test.ts` | 14 | rules/plano-definer-sem-search-path · acusa DEFINER sem SET (atributos antes do corpo) · aceita SET search_path antes ou depois do corpo · reconhece o schema public entre aspas (CREATE, ALTER e DROP) … |
 | `tests/unit/scheduled-report-invoice-amount.test.ts` | 14 | faturamento por nota fiscal no relatorio agendado · preserva o valor informado no anexo anterior quando o mais recente vem em branco · nao soma em ajustes o anexo atrasado de nota que ja esta no faturamento · nao soma a mesma nota duas vezes nos ajustes quando os dois anexos trazem valor … |
 | `e2e/rbac-navigation.spec.ts` | 13 | RBAC e navegação · Perfil vendedor · acessa as áreas comerciais · recebe 403 nas áreas administrativas … |
+| `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 13 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx` | 13 | Quick View / hosts compactos — alwaysShow=false respeita aging\|stale · variant=%s sem alwaysShow · fresh: NÃO renderiza badge · unknown: NÃO renderiza badge … |
 | `tests/components/search/HighlightMatch.test.tsx` | 13 | HighlightMatch · Renderização básica · renderiza texto sem query · renderiza texto com query curta (< 2 chars) sem highlight … |
 | `tests/components/sicoob/OrderInvoicesTab.amount.test.ts` | 13 | parseAmountBR · lê milhar sem decimais como milhar · lê o separador decimal correto · lê milhar no formato US com centavos … |
@@ -6216,7 +6234,6 @@ _nenhum item encontrado_
 | `tests/services/sicoobApprovalService.test.ts` | 11 | sicoobApprovalService.rejectOrderWithoutApproval · registra a rejeição sem solicitação pela RPC auditável · sicoobApprovalService.createLimitIncreaseRequest · grava o solicitante, que é o que a policy de INSERT exige … |
 | `tests/services/sicoob/cooperativaBudgetService.test.ts` | 11 | saveCeiling · atualiza a competência existente sem tentar inserir · insere quando a competência ainda não tem teto · refaz o update quando outra sessão cria a linha antes do insert … |
 | `e2e/editor-permissions.spec.ts` | 10 | Gestor de Compras — permissões e navegação · acessa catálogo, orçamentos e painéis próprios da Singular · carrega os módulos de governança e gestão de compras · bloqueia painéis administrativos reservados ao supervisor … |
-| `supabase/functions/dispatch-notification-queue/notification-queue.test.ts` | 10 | canal padrao entrega app e e-mail quando nao ha preferencias · canais respeitam as chaves habilitadas · DND atravessa a meia-noite · DND desabilitado nunca bloqueia … |
 | `tests/a11y/onda5-a11y.test.tsx` | 10 | Onda 5 — auditoria automatizada axe-core (WCAG 2.1 AA) · MagicUpVariationComparator · não viola regras WCAG com 3 variações (button-name, aria-*, nested-interactive) · não viola WCAG quando uma variação está ativa e outra é vencedora (aria-pressed/aria-current) … |
 | `tests/admin/admin-route-contract.test.ts` | 10 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/AdminConexoesAccess.test.tsx` | 10 | Acesso a /admin/conexoes · redireciona para /login quando não há sessão · exibe bloqueio técnico para vendedor · exibe bloqueio técnico para supervisor … |
@@ -6262,6 +6279,7 @@ _nenhum item encontrado_
 | `tests/components/admin/telemetry/UsageEventsPanel.test.tsx` | 9 | UsageEventsPanel · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi registrado quando a consulta volta vazia · avisa quando carrega … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
+| `tests/components/command/GlobalCommandBar.test.tsx` | 9 | GlobalCommandBar · exports GlobalCommandBar component · exports useCommandBar hook · abre a barra global com Ctrl+K … |
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
 | `tests/components/quotes/QuoteAutoSave.transicao.test.tsx` | 9 | QuoteAutoSave quando o orçamento deixa de ser editável · grava no mesmo rascunho a edição feita durante o envio · apaga o rascunho do orçamento que o usuário descartou · não apaga o rascunho que outra aba gravou … |
 | `tests/components/quotes/QuoteShareDialog.test.tsx` | 9 | QuoteShareDialog · reutiliza o token ativo e compartilha somente a rota pública · gera um novo token pelo fluxo canônico quando não há link · oferece novo link quando o token está %s … |
@@ -6316,8 +6334,7 @@ _nenhum item encontrado_
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
 | `tests/hooks/useFavoriteQuickAdd.test.tsx` | 8 | useFavoriteQuickAdd · reflete a inclusão local antes de a gravação remota terminar · serializa duas alterações rápidas e preserva a intenção mais recente · mantém removido quando inclusão e remoção rápidas falham no banco … |
-| `tests/hooks/useLoginRateLimit.test.ts` | 8 | useLoginRateLimit · permite login quando não há registro · incrementa tentativas e bloqueia após 5 · é case-insensitive no email … |
-| … +600 linhas — lista completa em `context.json` | | |
+| … +604 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6698,6 +6715,7 @@ _nenhum item encontrado_
 | * Limite de desconto do vendedor; null = sem limite definido */ | `src/components/quote/NegotiationMarkupCard.tsx` |
 | em duas abas tem a mesma chave, e o descarte de uma não pode apagar o | `src/components/quotes/QuoteAutoSave.tsx` |
 | * QuoteBuilderSummaryColumn — Coluna 3: Resumo com cards de itens, desconto e CTAs | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
+| * Estado visual dos avisos de desconto/margem, isolado do JSX. */ | `src/components/quotes/QuoteBuilderSummaryColumn.tsx` |
 | * Quando true, mostra apenas se houver pedido (silencia loading). */ | `src/components/quotes/QuoteOrderBadge.tsx` |
 | * Quando a cotação não aceita mais edição (salvando/enviada), o seletor não pode reabrir. */ | `src/components/quotes/QuoteProductSelector.tsx` |
 | quando a tela sai de fato: mudar apenas os parametros da URL (menu | `src/components/routing/GlobalExitGuard.tsx` |
@@ -6818,5 +6836,4 @@ _nenhum item encontrado_
 | Stop all tracks immediately — we just needed permission | `src/hooks/useVoiceAgent.ts` |
 | 1. Request microphone permission first | `src/hooks/useVoiceAgent.ts` |
 | * A alcada que decide a aprovacao do pedido e a do PA (limite aprovado para a | `src/hooks/admin/useApprovalThreshold.ts` |
-| cooperativa); o limite pessoal do perfil so vale quando o PA nao tem limite | `src/hooks/admin/useApprovalThreshold.ts` |
-| … +483 linhas — lista completa em `context.json` | |
+| … +487 linhas — lista completa em `context.json` | |

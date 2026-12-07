@@ -658,6 +658,7 @@
    "arquivo": "src/pages/admin/AuditEnterprisePage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useAuditQueries",
     "useQuery"
    ],
    "hooks_locais": [],
@@ -5687,12 +5688,14 @@
     "useFavoriteTrash",
     "useFavoritesGlobalShortcuts",
     "useFavoritesStore",
+    "useFavoritesUrlIntent",
     "useFullscreen",
     "useImageLoadState",
     "useKeyboardNavigation",
     "useLegacyFavoritesMigration",
     "useListForm",
     "useListItemDialogs",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useNavigate",
@@ -5765,6 +5768,7 @@
     "useFavoriteTrash",
     "useFavoritesGlobalShortcuts",
     "useFavoritesStore",
+    "useFavoritesUrlIntent",
     "useLegacyFavoritesMigration",
     "useOptionalSellerCartContext",
     "usePrimaryImage",
@@ -5832,7 +5836,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -8906,6 +8910,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "dev",
     "dialog",
     "manager",
     "status"
