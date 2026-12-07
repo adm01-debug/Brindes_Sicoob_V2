@@ -419,10 +419,11 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-082  Insight de margem vs. histórico do vendedor não exibido
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `src/components/quote/MarginInsightBadge.tsx:1-3` ("margem do orçamento atual vs mediana histórica do vendedor").
-- Evidência no código: 0 importadores; a consulta já está pronta (`:23`).
-- O que falta: incluir no construtor ou no resumo do orçamento.
+- Evidência no código: ligado em `src/components/quotes/QuoteBuilderSummaryColumn.tsx` (`DiscountHints`), ao lado do limite de desconto. Modo dual (aparente × real) quando há markup.
+- O que falta: nada. `tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx` (3/3) cobre mediana, não duplicação com o aviso de margem baixa e o caso sem margem.
+- Bug de brinde: `QuoteSummary` só barrava `undefined` e quebrava a tela quando `marginPercent` vinha `null`; agora exige número finito.
 - Impacto no negócio: o vendedor não percebe que está dando desconto acima do seu padrão.
 - Esforço: P
 - Prioridade: P2
