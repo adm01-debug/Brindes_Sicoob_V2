@@ -8,11 +8,12 @@ import { Sel } from '../../fixtures/selectors';
 import { mockEdgeFunctionFailure } from './_mocks';
 
 test.describe('P0 — Checkout bloqueado', () => {
+  // Exige sessão e carrinho montado; o gate `e2e` do PR roda sem backend.
   test.skip('create-order 500: carrinho permanece intacto, mostra erro acionável', async ({
     page,
   }) => {
     await mockEdgeFunctionFailure(page, 'create-order', 500, { error: 'internal_error' });
-    await gotoAndSettle(page, '/carrinhos');
+    await gotoAndSettle(page, '/estoque');
     await expect(page.locator(Sel.app.errorBanner).or(page.locator(Sel.app.toast))).toBeVisible();
     expect(await page.locator(Sel.cart.item).count()).toBeGreaterThanOrEqual(0);
   });

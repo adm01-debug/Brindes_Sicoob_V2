@@ -15,6 +15,9 @@ import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { UsageEventsPanel } from '@/components/admin/telemetry/UsageEventsPanel';
+import { MonthlyHealthReportHistory } from '@/components/admin/connections/MonthlyHealthReportHistory';
+import { PerformanceReportPanel } from '@/components/admin/connections/PerformanceReportPanel';
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 import {
   Zap,
   Clock,
@@ -268,11 +271,15 @@ function PerformanceDashboard({
         <PerformanceChart data={chartData} />
         <PerformanceRecommendations stats={values} />
       </div>
+      <PerformanceReportPanel />
+      <MonthlyHealthReportHistory />
     </>
   );
 }
 
 export default function AdminPerformancePage() {
+  const log = createClientLogger('admin.adminperformancepage');
+  log.debug('admin.adminperformancepage.view');
   const [deviceFilter, setDeviceFilter] = useState('all');
   const [versionFilter] = useState('all');
 

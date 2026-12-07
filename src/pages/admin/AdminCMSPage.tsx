@@ -19,6 +19,7 @@ import { logAdminAction } from "@/utils/adminAudit";
 import type { Tables } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 import { BlogPostsTab } from '@/components/admin/cms/BlogPostsTab';
+import { invalidarCmsConfig } from '@/hooks/useCmsConfig';
 // XLSX will be loaded dynamically when needed
 
 export default function AdminCMSPage() {
@@ -266,6 +267,7 @@ function SeoTab() {
         .upsert({ key: 'seo_global', value: seoConfig }, { onConflict: 'key' });
       
       if (error) throw error;
+      invalidarCmsConfig();
 
       toast.success("Configurações de SEO salvas!");
       await logAdminAction({
@@ -376,6 +378,7 @@ function VisualTab() {
         .upsert({ key: 'visual_identity', value: theme }, { onConflict: 'key' });
       
       if (error) throw error;
+      invalidarCmsConfig();
       toast.success("Identidade visual salva! Recarregue para aplicar.");
     } catch {
       toast.error("Erro ao salvar visual");

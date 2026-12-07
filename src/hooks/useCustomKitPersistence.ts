@@ -24,6 +24,7 @@ export interface CustomKitRow {
   status: string;
   box_data: Record<string, unknown> | null;
   items_data: Record<string, unknown>[];
+  kit_type: string;
   personalization_data: Record<string, unknown>;
   kit_quantity: number;
   box_price: number;
@@ -76,7 +77,7 @@ export function useCustomKitPersistence() {
       if (!user?.id) return [];
       const { data, error } = await supabase
         .from('custom_kits')
-        .select('id, user_id, name, status, box_data, items_data, personalization_data, kit_quantity, box_price, items_price, personalization_price, total_price, volume_usage_percent, color, icon, tag, description, is_favorite, is_pinned, last_used_at, created_at, updated_at')
+        .select('id, user_id, name, status, kit_type, box_data, items_data, personalization_data, kit_quantity, box_price, items_price, personalization_price, total_price, volume_usage_percent, color, icon, tag, description, is_favorite, is_pinned, last_used_at, created_at, updated_at')
         .eq('user_id', user.id)
         .order('updated_at', { ascending: false });
 

@@ -5,6 +5,9 @@ import { gotoAndSettle } from "../helpers/nav";
 test.describe("PWA Performance & Resilience", () => {
   test.beforeEach(() => requireAuth());
 
+  // Roda no build de produção (playwright.pwa.config.ts): o Vite dev desregistra
+  // o Service Worker de propósito (src/main.tsx), então aqui a ausência de
+  // registro é regressão real e falha — não motivo para pular.
   test("Service Worker registrado atende navegação offline", async ({ page, context }) => {
     await loginAs(page);
     await gotoAndSettle(page, "/produtos");
@@ -13,7 +16,7 @@ test.describe("PWA Performance & Resilience", () => {
       const registration = await navigator.serviceWorker.getRegistration();
       return !!registration;
     });
-    test.skip(!swRegistration, "O servidor E2E de desenvolvimento não registra Service Worker.");
+    expect(swRegistration, "Service Worker deve estar registrado no build de produção").toBe(true);
 
     await context.setOffline(true);
     await page.reload({ waitUntil: "domcontentloaded" });
