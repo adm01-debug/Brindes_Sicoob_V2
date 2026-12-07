@@ -388,13 +388,21 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 7. Comparador
 
 #### FE-070  "Onda C6" do comparador praticamente toda órfã
-- Status: ORFA
+- Status: PARCIAL — 6 de 8 itens ligados em 2026-12-07; faltam #3 (white-label, decisão de produto) e #4 (colunas arrastáveis, exige reescrever a `<Table>`).
 - Origem: marcadores no código: `ComparisonWeightsPopover.tsx:2` (C6 #1 "pesos persistentes"), `hooks/useComparisonWeights.ts:2` (C6 #1), `HistoricalPriceOverlay.tsx:2` (C6 #2), `lib/pdf/whitelabel-comparison.ts:2` (C6 #3 PDF white-label com marca do cliente), `SortableColumnWrapper.tsx:2` (C6 #4 colunas arrastáveis), `FocusModeToggle.tsx:2` (C6 #5 modo foco, tecla F), `ImageZoomCell.tsx:2` (C6 #6 lupa), `ComparisonShortcutsCheatsheet.tsx:2` (C6 #8); `supabase/functions/comparison-price-watcher/index.ts:4` (C6 #7).
-- Evidência no código: os 8 itens existem e nenhum está ligado. #1, #2, #4, #5, #6 e #8 têm 0 importadores. #3 também tem 0 e é decisão pendente em `docs/execucao/decisoes_pendentes.md` §6. #7 não tem cron (FE-061). O `ComparisonScoreCard.tsx:35` usa pesos em `useState` não persistidos.
-- O que falta: ligar os componentes em `ComparePage` e decidir o white-label.
-- Impacto no negócio: uma onda inteira de melhorias pagas e não entregue ao usuário.
-- Esforço: M
-- Prioridade: P2
+- Evidência no código:
+  - **#1 ligado.** `ComparisonWeightsPopover` está na toolbar (`ComparePage.tsx`, `CompareActions`) e o `ComparisonScoreCard` passou a ler/gravar pelo mesmo `useComparisonWeights` (persiste em `user_preferences.comparison_weights` com cache em `localStorage`). Antes eram duas fontes de peso: o card usava `useState` e os sliders da toolbar não afetavam o score. O mapa de chaves (`minQuantity`→`minQty`, `colorVariety`→`colors`, `verifiedSupplier`→`verified`) fica no card.
+  - **#2 ligado.** `HistoricalPriceOverlay` renderiza o badge "±% (30d)" sob o nome do produto em `CompareTableView`, lendo `price_history`.
+  - **#5 ligado.** `FocusModeToggle` na toolbar; a classe `compare-focus-mode` já existe em `src/index.css:2372-2384` e esconde header/aside/nav/footer/barra flutuante.
+  - **#6 ligado.** `CompareTableView` usa `ImageZoomCell` no lugar do `<img>` do cabeçalho (lupa 2× no hover, clique segue abrindo o produto — prop `onClick` adicionada ao componente).
+  - **#8 ligado.** `ComparisonShortcutsCheatsheet` na toolbar (abre com Shift+?).
+  - **#3 segue pendente** — decisão de produto em `docs/execucao/decisoes_pendentes.md` §6.
+  - **#4 segue pendente** — `SortableColumnWrapper` é baseado em `div`; a tabela usa `<Table>`/`<TableRow>` e drag em coluna exigiria trocar o markup inteiro por CSS grid. Fica registrado, não foi forçado.
+  - **#7** continua sem cron (rastreado em FE-061).
+- O que falta: #3 (decisão) e #4 (reestruturar a tabela).
+- Impacto no negócio: o gestor agora persiste a calibragem do score, vê variação de preço de 30 dias, alterna modo foco e tem lupa e atalhos — benefícios pagos que estavam no código sem chegar à tela.
+- Esforço: P (o que sobrou)
+- Prioridade: P3
 
 ### 8. Orçamentos
 
