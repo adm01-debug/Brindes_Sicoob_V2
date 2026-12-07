@@ -268,6 +268,18 @@ export default defineConfig({
       retries: 0,
     },
     {
+      // Resiliência P0 (QA-13) — roda no gate de PR, sem backend remoto.
+      // Cada spec intercepta as edges com `page.route` e verifica o
+      // comportamento degradado da interface. Ficam fora de `chromium-public`
+      // (que ignora `flows/`) e de `chromium-authed` (que exige sessão), para
+      // não pular silenciosamente por falta de credenciais.
+      name: "chromium-p0",
+      use: { ...CHROMIUM_DESKTOP },
+      testMatch: /flows\/p0\/.*\.spec\.ts/,
+      testIgnore: /flows\/p0\/(06-auth-lifecycle|07-rls-enforcement)\.spec\.ts/,
+      grepInvert: /@smoke/,
+    },
+    {
       // Specs por rota — área pública (sem auth). Ex.: routes/public/*.spec.ts
       name: "routes-public",
       use: { ...CHROMIUM_DESKTOP },
