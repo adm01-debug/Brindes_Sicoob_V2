@@ -102,6 +102,7 @@
 | `/comparar-publica/:token` | `@/pages/PublicComparisonPage` |
 | `/dossie/:token` | `@/pages/PublicDossierPage` |
 | `/lista-publica/:token` | `@/pages/PublicFavoriteListPage` |
+| `/magic-up-publico/:token` | `@/pages/MagicUpPublicSharePage` |
 | `/public/colecao/:token` | `@/pages/PublicCollectionPage` |
 | `/public/orcamento/:token/aprovacao` | `@/pages/QuoteApprovalPage` |
 | `/public/kit/:token` | `@/pages/PublicKitViewPage` |

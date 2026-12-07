@@ -61,6 +61,7 @@ export const requiredFunctions = [
   'generate-mockup',
   'generate-product-seo',
   'magic-up-score',
+  'magic-up-public-share',
   'market-intelligence-insights',
   'semantic-search',
   'voice-agent',

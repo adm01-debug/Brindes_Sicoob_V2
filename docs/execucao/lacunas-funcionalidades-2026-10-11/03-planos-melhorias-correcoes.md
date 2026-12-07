@@ -562,12 +562,20 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Esforço: —
 - Prioridade: —
 
-### PLC-52  Magic Up colaborativo (comentários, compartilhamento público, reações)
-- Status: ORFA
+### PLC-52  Magic Up colaborativo — LINK PÚBLICO ENTREGUE
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:230–236 (Etapa 24); decisoes_pendentes.md:46–47; revisao-do-plano-2026-09-28.md:58 (P123).
-- Evidência no código: `magic_up_comments`, `magic_up_public_shares` e `magic_up_reactions` estão nos tipos, sem consumidor em `src` nem em `supabase/functions`.
-- O que falta: decisão de produto (construir ou remover).
-- Impacto no negócio: baixo; schema sem uso.
+- Correção do diagnóstico original: as três tabelas **já tinham consumidor**. `src/hooks/useMagicUpFeedback.ts` grava `magic_up_comments` (como nota interna) e `magic_up_reactions` (3 reações do dono: aprovado/amei/ajustar), renderizados por `MagicUpFeedbackPanel` dentro do `MagicUpResultPanel`. O que estava realmente órfão era `magic_up_public_shares` — não havia como enviar a imagem ao cliente, nem página que validasse `is_public`.
+- O que foi entregue:
+  - Edge `supabase/functions/magic-up-public-share/index.ts` — ações `view`, `react` e `comment` sobre um `share_token`; valida `status='active'` e `expires_at`; usa `service_role` porque as policies de `magic_up_*` são só do dono (`auth.uid() = user_id`) e `anon` não tem acesso; rate limit de 10 escritas/min/IP em `bot_detection_log`; `ip_hash` (SHA-256) para o toggle de reação anônima.
+  - Página pública `/magic-up-publico/:token` (`src/pages/MagicUpPublicSharePage.tsx`) — sem login, `noindex`, com `PublicReactionBar`, download condicional a `allow_download` e comentários condicionais a `allow_comments`.
+  - Botão "Link público para o cliente" (`MagicUpShareButton`) + diálogo (`MagicUpShareDialog`) para criar o link com validade, permissões de download/comentário, copiar o endereço e desativar depois. Fica no painel de resultado, abaixo do painel de feedback.
+  - Comentários agora têm visibilidade controlada: o painel de retorno mostra "Publicar no link público"/"Ocultar do link" por comentário (badge "No link público"), via `setCommentVisibility` → `magic_up_comments.is_public`. Sem esse controle o cliente nunca veria um comentário, porque todo comentário nasce interno (`is_public: false`).
+  - Rotas: `docs/ROUTES.md` regenerado (139 rotas) e `src/lib/rbac/route-matrix.ts` com a entrada `public`.
+- Funções publicadas: `magic-up-public-share` entrou nas duas allowlists na mesma ordem (`scripts/ci/verify-supabase-functions-published.mjs` e `.github/workflows/deploy-sicoob-functions.yml`). A função só existe em produção depois do merge + "Publicar funções Sicoob".
+- Testes: `tests/lib/magic-up/magicUpPublicShareService.test.ts` (4 casos — normalizadores de reação/comentário/visão e payload sem imagem), `tests/components/magic-up/MagicUpShareButton.test.tsx` (2 casos — desabilitado sem geração, diálogo aberto com formulário) e 2 casos novos em `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` (publicar e ocultar comentário do link).
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros, `eslint` 0 erros, `tests/components/magic-up-result-panel-keyboard.test.tsx` 276/276, `npm run check:routes-map` ✓ 139 rotas. A edge não foi executada em produção nesta sessão (NÃO VERIFICADO).
+- Impacto no negócio: o vendedor manda um link da imagem para a cooperativa sem exigir login; a cooperativa reage e comenta, e o comentário só aparece no link quando o dono publica.
 - Esforço: M
 - Prioridade: P3
 

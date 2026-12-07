@@ -52,6 +52,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/colecao-publica/:token", label: "Coleção pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/comparar-publica/:token", label: "Comparação pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/dossie/:token", label: "Dossiê público", guard: "public", role: "public", mfaAal2: false, category: "public" },
+  { path: "/magic-up-publico/:token", label: "Imagem Magic Up pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/auth/callback", label: "Callback SSO", guard: "public", role: "public", mfaAal2: false, category: "public" },
 
   // ─── Autenticadas (qualquer papel logado) ────────────────────────────
