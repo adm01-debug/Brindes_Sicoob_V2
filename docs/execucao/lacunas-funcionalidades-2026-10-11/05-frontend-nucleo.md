@@ -605,11 +605,15 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-121  Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados
-- Status: ORFA
-- Origem e evidência: o cluster está inteiro inalcançável. `hooks/useSimulation.ts`, `components/simulator/ScenarioComparison.tsx` ("Comparativo de Cenários A vs B"), `NicheRecommendationBadge.tsx`, `TechniqueCard.tsx`, `StockAlert.tsx`, `MockupPreview.tsx`, `hooks/useTechniqueRecommendations.ts:77` ("histórico simulado"). Também `components/pricing/simulator/upsell/UpsellPlusPlus.tsx` + `upsell-engine.ts` (sugestões de upsell por faixa de quantidade), `PriceResultV51.tsx`, `QuantityAndResult.tsx`, `StepIndicator.tsx`, `components/personalization/TechniqueSelector.tsx` e `TechniqueSLACard.tsx` (prazo por técnica).
-- O que falta: avaliar e portar para o `SimuladorWizard` (upsell e cenários), depois remover o resto.
-- Impacto no negócio: sugestões de "leve mais e pague menos por unidade" não aparecem.
-- Esforço: M
+- Status: PARCIAL — upsell e recomendações por faixa de quantidade ligados em 2026-12-07; cenários A×B seguem pendentes.
+- Origem e evidência: o cluster estava inteiro inalcançável. `hooks/useSimulation.ts`, `components/simulator/ScenarioComparison.tsx` ("Comparativo de Cenários A vs B"), `NicheRecommendationBadge.tsx`, `TechniqueCard.tsx`, `StockAlert.tsx`, `MockupPreview.tsx`, `hooks/useTechniqueRecommendations.ts:77` ("histórico simulado"). Também `components/pricing/simulator/upsell/UpsellPlusPlus.tsx` + `upsell-engine.ts` (sugestões de upsell por faixa de quantidade), `PriceResultV51.tsx`, `QuantityAndResult.tsx`, `StepIndicator.tsx`, `components/personalization/TechniqueSelector.tsx` e `TechniqueSLACard.tsx` (prazo por técnica).
+- Evidência no código (revisão de 2026-12-07):
+  - **Upsell ligado.** `src/components/simulator/wizard/UpsellSuggestions.tsx` traduz o estado do wizard (`personalizations`, `availableLocations`, `quantity`, `selectedProduct`) para o dialeto do `upsell-engine` (`ConfiguredEngraving` / `ProductTechnique`) e renderiza `UpsellPlusPlus` no passo de especificações (`StepSpecs.tsx`, entre o preview de preço e a navegação). Clicar numa sugestão de faixa de quantidade (`qty-tier-<n>`) aplica o novo volume via `wizard.setQuantity`; sugestões de técnica, posição e complemento levam de volta às specs. Como o motor só emite sugestões quando há engraving configurada ou local livre, o card aparece sem poluir o passo vazio.
+  - **Cenários A×B continuam pendentes.** `ScenarioComparison` depende do modelo antigo (`SimulationOption`, `Product` de `@/types/simulation`) e o `StepComparison` novo já faz comparativo lado a lado de técnicas com seleção múltipla; portar A×B exigiria um segundo modelo de estado no wizard. Não foi forçado.
+  - `NicheRecommendationBadge`, `TechniqueCard`, `StockAlert`, `MockupPreview`, `PriceResultV51`, `QuantityAndResult`, `StepIndicator`, `TechniqueSelector` e `TechniqueSLACard` seguem sem importador — são candidatos a remoção depois da decisão sobre cenários.
+- O que falta: decidir se os cenários A×B voltam (exigem estado próprio) e remover o resto do cluster antigo.
+- Impacto no negócio: o vendedor volta a ver "leve mais e pague menos por unidade" e sugestões de posição/técnica premium no passo de especificações.
+- Esforço: M (o que sobrou)
 - Prioridade: P2
 
 #### FE-122  Calculadora didática de personalização sem rota
