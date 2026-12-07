@@ -13557,6 +13557,14 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      escalate_sicoob_order_above_board_ceiling: {
+        Args: {
+          p_expected_status: string
+          p_order_id: string
+          p_reason?: string
+        }
+        Returns: string
+      }
       sicoob_inviter_can_issue: {
         Args: {
           p_actor_id: string
