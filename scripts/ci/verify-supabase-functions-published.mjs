@@ -140,6 +140,15 @@ export const requiredFunctions = [
   'system-healthcheck',
   'validate-access',
   'visual-search',
+  // ADM-31: o canvas "Workflows IA" executa cada etapa pela edge
+  // `ai-workflow-step` (src/services/AiWorkflowRunner.ts:67). Era a única
+  // função invocada pelo produto e fora da allowlist — correção nela ficava no
+  // repositório para sempre e o botão "Ativar" rodava a versão antiga.
+  'ai-workflow-step',
+  // PLC-06: o drift de 03/12/2026 mediu `health-check` publicado ATRÁS do repo
+  // (sem `createLivenessResponse`/`guardPublicEndpoint`). Sem allowlist a
+  // sonda de liveness nunca seria republicada.
+  'health-check',
 ];
 
 function getFunctions(payload, label) {
