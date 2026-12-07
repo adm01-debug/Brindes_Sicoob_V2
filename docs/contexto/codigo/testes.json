@@ -5,30 +5,30 @@
   "vitest",
   "playwright"
  ],
- "total": 1060,
+ "total": 1112,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 163,
+  "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 829
+  "unit": 880
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 789
+   "arquivos": 834
   },
   {
    "padrao": "e2e/",
-   "arquivos": 154
+   "arquivos": 155
   },
   {
    "padrao": "outro",
-   "arquivos": 61
+   "arquivos": 62
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 53
+   "arquivos": 58
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -130,7 +130,7 @@
   {
    "arquivo": "e2e/fixtures/selectors.ts",
    "tipo": "e2e",
-   "linhas": 339,
+   "linhas": 346,
    "testa": [],
    "casos": 0
   },
@@ -242,9 +242,9 @@
   {
    "arquivo": "e2e/flows/12-cart-checkout.spec.ts",
    "tipo": "e2e",
-   "linhas": 225,
+   "linhas": 238,
    "testa": [],
-   "casos": 10
+   "casos": 8
   },
   {
    "arquivo": "e2e/flows/13-favorites-empty-state.spec.ts",
@@ -312,9 +312,9 @@
   {
    "arquivo": "e2e/flows/21-feature-matrix.spec.ts",
    "tipo": "e2e",
-   "linhas": 72,
+   "linhas": 78,
    "testa": [],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "e2e/flows/22-header-sticky.spec.ts",
@@ -389,14 +389,14 @@
   {
    "arquivo": "e2e/flows/p0/03-quote-blocked.spec.ts",
    "tipo": "e2e",
-   "linhas": 27,
+   "linhas": 29,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "e2e/flows/p0/04-checkout-blocked.spec.ts",
    "tipo": "e2e",
-   "linhas": 28,
+   "linhas": 29,
    "testa": [],
    "casos": 3
   },
@@ -429,11 +429,11 @@
    "casos": 7
   },
   {
-   "arquivo": "e2e/flows/pwa-performance.spec.ts",
+   "arquivo": "e2e/flows/pwa-resilience.spec.ts",
    "tipo": "e2e",
-   "linhas": 44,
+   "linhas": 47,
    "testa": [],
-   "casos": 3
+   "casos": 2
   },
   {
    "arquivo": "e2e/global-setup.ts",
@@ -464,6 +464,13 @@
     "scripts/e2e-target.mjs"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "e2e/helpers/crm-company-fixture.ts",
+   "tipo": "e2e",
+   "linhas": 161,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "e2e/helpers/e2e-resources.ts",
@@ -1136,6 +1143,15 @@
    "casos": 35
   },
   {
+   "arquivo": "scripts/ci/edge-published-drift-gate.unit.mjs",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "scripts/ci/edge-published-drift-gate.mjs"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "scripts/graphify-local.unit.mjs",
    "tipo": "unit",
    "linhas": 463,
@@ -1555,13 +1571,14 @@
   {
    "arquivo": "src/pages/admin/qa/PreflightPage.tsx",
    "tipo": "qa",
-   "linhas": 253,
+   "linhas": 260,
    "testa": [
     "src/components/ui/badge.tsx",
     "src/components/ui/button.tsx",
     "src/components/ui/card.tsx",
     "src/integrations/supabase/client.ts",
-    "src/lib/qa-seed.ts"
+    "src/lib/qa-seed.ts",
+    "src/lib/telemetry/structuredLogger.ts"
    ],
    "casos": 0
   },
@@ -1582,14 +1599,15 @@
   {
    "arquivo": "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
    "tipo": "qa",
-   "linhas": 237,
+   "linhas": 240,
    "testa": [
     "src/components/seo/PageSEO.tsx",
     "src/components/ui/button.tsx",
     "src/components/ui/card.tsx",
     "src/components/ui/input.tsx",
     "src/components/ui/label.tsx",
-    "src/integrations/supabase/client.ts"
+    "src/integrations/supabase/client.ts",
+    "src/lib/telemetry/structuredLogger.ts"
    ],
    "casos": 0
   },
@@ -1650,6 +1668,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/bitrix-webhook-base.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "supabase/functions/_shared/credentials.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/comparison-price-watcher-contract.test.ts",
    "tipo": "contrato",
    "linhas": 97,
@@ -1657,6 +1684,15 @@
     "supabase/functions/_shared/comparison-price-watcher-contract.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "supabase/functions/_shared/connection-test-runner.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/connection-test-runner.test.ts",
@@ -1838,21 +1874,21 @@
   {
    "arquivo": "supabase/functions/crm-db-bridge/breaker-status.test.ts",
    "tipo": "unit",
-   "linhas": 47,
+   "linhas": 51,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/creds_health.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 107,
    "testa": [],
    "casos": 3
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/diag.test.ts",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 53,
    "testa": [],
    "casos": 2
   },
@@ -1877,7 +1913,7 @@
   {
    "arquivo": "supabase/functions/crm-db-bridge/ping.test.ts",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 48,
    "testa": [],
    "casos": 3
   },
@@ -1962,7 +1998,7 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/singleton.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 47,
    "testa": [],
    "casos": 2
   },
@@ -1987,6 +2023,15 @@
    "tipo": "unit",
    "linhas": 234,
    "testa": [],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/monthly-health-report/report-data.test.ts",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "supabase/functions/monthly-health-report/report-data.ts"
+   ],
    "casos": 6
   },
   {
@@ -2067,6 +2112,24 @@
    "linhas": 14,
    "testa": [],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "supabase/functions/webhook-dispatcher/dispatch-policy.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "supabase/functions/webhook-inbound/inbound-policy.test.ts",
+   "tipo": "unit",
+   "linhas": 126,
+   "testa": [
+    "supabase/functions/webhook-inbound/inbound-policy.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/_helpers/connection-fixtures.ts",
@@ -2363,6 +2426,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/components/admin/ramos-segmentos-manager.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/components/admin/ramos-segmentos-manager/index.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/admin/SecretField.a11y.test.tsx",
    "tipo": "unit",
    "linhas": 167,
@@ -2394,6 +2466,15 @@
     "src/components/admin/security/keys/audit/useFullScopeGrants.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/components/admin/technique-price-tiers-dialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
@@ -2461,6 +2542,24 @@
     "src/components/ai/AIMockupAssistant.tsx"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/components/ai/aimockup-assistant-suggestions.test.tsx",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/components/ai/AIMockupAssistant.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "tests/components/auth/GoogleLoginButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/auth/GoogleLoginButton.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/bi/bi-origem-do-dado.test.tsx",
@@ -2646,6 +2745,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/components/bi/ShareDossierButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/components/bi/ShareDossierButton.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx",
    "tipo": "unit",
    "linhas": 52,
@@ -2716,7 +2824,7 @@
   {
    "arquivo": "tests/components/cart/cart-header-scroll.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 157,
    "testa": [
     "src/components/cart/CartHeaderButton.tsx",
     "src/components/ui/scroll-area.tsx",
@@ -2962,6 +3070,13 @@
    "casos": 16
   },
   {
+   "arquivo": "tests/components/help-center-shortcuts.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/intelligence/analytics-query-errors.test.tsx",
    "tipo": "unit",
    "linhas": 137,
@@ -3137,7 +3252,7 @@
   {
    "arquivo": "tests/components/magic-up-result-panel-keyboard.test.tsx",
    "tipo": "unit",
-   "linhas": 4017,
+   "linhas": 4019,
    "testa": [
     "src/pages/magic-up/MagicUpResultPanel.tsx"
    ],
@@ -3155,12 +3270,22 @@
   {
    "arquivo": "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 187,
    "testa": [
     "src/components/magic-up/MagicUpFeedbackPanel.tsx",
     "src/hooks/useMagicUpFeedback.ts"
    ],
-   "casos": 7
+   "casos": 9
+  },
+  {
+   "arquivo": "tests/components/magic-up/MagicUpShareButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/magic-up/MagicUpShareButton.tsx",
+    "src/services/magic-up/magicUpCollaborationService.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/components/McpAccessViolationsPanel.test.tsx",
@@ -3179,6 +3304,16 @@
     "src/components/layout/MfaGate.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/components/mockup-template-areas.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/components/mockup/MockupTemplateMenu.tsx",
+    "src/components/mockup/MultiAreaManager.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx",
@@ -3283,6 +3418,16 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/components/notifications/SystemAlertsSection.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/components/notifications/SystemAlertsSection.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/components/novelties/NoveltyCards.test.tsx",
    "tipo": "unit",
    "linhas": 110,
@@ -3374,6 +3519,15 @@
     "src/components/orders/OrderStatsBar.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/components/orders/OrderTrackingTimeline.test.tsx",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/components/orders/OrderTrackingTimeline.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/pages/AdvancedPriceSearchPage.test.tsx",
@@ -3638,6 +3792,16 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/components/products/product-action-badges-mockup.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/components/products/ProductCategoryBadges.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "tests/components/products/ProductCard.test.tsx",
    "tipo": "unit",
    "linhas": 319,
@@ -3715,6 +3879,17 @@
    "casos": 6
   },
   {
+   "arquivo": "tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
+    "src/components/ui/tooltip.tsx",
+    "src/hooks/quotes/useQuotes.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/QuoteBuilderSummaryColumn.readOnly.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -3786,6 +3961,16 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/components/quotes/QuoteAIRecommendationsDialog.tsx",
+    "src/hooks/useAIRecommendations.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/components/quotes/QuoteAutoSave.origem.test.tsx",
    "tipo": "unit",
    "linhas": 116,
@@ -3833,6 +4018,16 @@
     "src/components/quotes/QuoteShareDialog.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "tests/components/quotes/QuotesViewSwitcher.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/components/quotes/QuotesViewSwitcher.tsx",
+    "src/components/ui/tooltip.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/quotes/ReopenExpiredQuoteButton.test.tsx",
@@ -3946,6 +4141,16 @@
     "src/components/security/SecurityDashboard.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/components/settings/DndStatusBanner.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/settings/NotificationPreferences.tsx",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/sicoob/ApprovalPolicyTab.test.tsx",
@@ -4150,6 +4355,15 @@
     "src/pages/product-detail/ProductDetailHeroSections.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/components/system/MigrationHealthCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/system/MigrationHealthCard.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/systemFeatureTogglesPersistencia.test.tsx",
@@ -4365,6 +4579,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/edge-functions/connections-hub-audit.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "supabase/functions/connections-hub-audit/audit-core.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/edge-functions/cors-por-requisicao.test.ts",
    "tipo": "unit",
    "linhas": 134,
@@ -4390,6 +4613,13 @@
    "casos": 11
   },
   {
+   "arquivo": "tests/edge-functions/digest-notificacoes.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/edge-functions/expert-chat-message-schema.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -4397,6 +4627,15 @@
     "supabase/functions/_shared/expert-chat-contract.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/edge-functions/fila-notificacoes-agendadas.test.ts",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "supabase/functions/process-queue/contract.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
@@ -4504,6 +4743,15 @@
     "supabase/functions/sicoob-artwork-register/identity.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/edge-functions/sicoob-document-ingest-artwork.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "supabase/functions/sicoob-document-ingest/inspection.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/sicoob-kit-quote-catalog.test.ts",
@@ -4841,6 +5089,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/hooks/quote/useQuoteInitialization.coupon.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/hooks/quote/useQuoteInitialization.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/hooks/quote/useQuoteInitialization.load-error.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -4956,6 +5213,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/hooks/use-product-recommendations.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/hooks/useProductRecommendations.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/hooks/use2FA.test.ts",
    "tipo": "unit",
    "linhas": 44,
@@ -4988,12 +5254,12 @@
   {
    "arquivo": "tests/hooks/useAIRecommendations.test.ts",
    "tipo": "unit",
-   "linhas": 229,
+   "linhas": 267,
    "testa": [
     "src/hooks/useAIRecommendations.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 11
+   "casos": 13
   },
   {
    "arquivo": "tests/hooks/useAllowedIPs.test.ts",
@@ -5229,6 +5495,15 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/hooks/useCmsConfig.test.ts",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/hooks/useCmsConfig.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/hooks/useCollections.react.test.tsx",
    "tipo": "unit",
    "linhas": 55,
@@ -5300,6 +5575,15 @@
     "src/hooks/useContextualSuggestions.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "tests/hooks/useCooperativeIdentity.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/hooks/sicoob/useCooperativeIdentity.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/hooks/useCrmCompanies.test.ts",
@@ -6193,11 +6477,11 @@
   {
    "arquivo": "tests/hooks/useWebAuthn.test.tsx",
    "tipo": "unit",
-   "linhas": 15,
+   "linhas": 85,
    "testa": [
     "src/hooks/useWebAuthn.ts"
    ],
-   "casos": 1
+   "casos": 4
   },
   {
    "arquivo": "tests/hooks/useWorkspaceNotifications-badge-render-log.test.tsx",
@@ -6355,6 +6639,15 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/lib/admin/ramos-slug.test.ts",
+   "tipo": "unit",
+   "linhas": 17,
+   "testa": [
+    "src/lib/admin/ramos-slug.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/lib/ai-error-copy.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -6421,12 +6714,22 @@
   {
    "arquivo": "tests/lib/bridge.test.ts",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 181,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/lib/external-db/bridge.ts"
    ],
-   "casos": 7
+   "casos": 9
+  },
+  {
+   "arquivo": "tests/lib/build-custom-kit-insert.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/hooks/useCustomKitPersistence.ts",
+    "src/lib/kit-library/buildCustomKitInsert.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/lib/carriers-for-destination.test.ts",
@@ -6672,6 +6975,16 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/feature-flags-legacy.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/feature-flags.ts",
+    "src/lib/system-features.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/filter-restricted-items.test.ts",
    "tipo": "unit",
    "linhas": 78,
@@ -6792,6 +7105,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/magic-up/magicUpPublicShareService.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [
+    "src/services/magic-up/magicUpPublicShareService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/masked-suffix.test.ts",
    "tipo": "unit",
    "linhas": 176,
@@ -6850,6 +7172,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/lib/pdf/whitelabel-comparison.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/pdf/whitelabel-comparison.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/personalization/adapters/customization-options.adapter.test.ts",
    "tipo": "unit",
    "linhas": 105,
@@ -6875,6 +7206,16 @@
     "src/lib/personalization/adapters/index.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "tests/lib/personalization/pricing-service.test.ts",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/lib/personalization/services/pricing.service.ts",
+    "src/types/tecnica-unificada.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/lib/personalization/rpc-contracts.test.ts",
@@ -7039,6 +7380,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/services/sicoob/managerNotificationConfigService.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/lib/sicoob/order-permissions.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -7114,11 +7464,21 @@
   {
    "arquivo": "tests/lib/system-features.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 136,
    "testa": [
     "src/lib/system-features.ts"
    ],
-   "casos": 6
+   "casos": 14
+  },
+  {
+   "arquivo": "tests/lib/tax-situation.test.ts",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/components/pdf/proposal/ProposalTaxes.tsx",
+    "src/lib/taxSituation.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "tests/lib/telemetry-logic.test.ts",
@@ -7254,6 +7614,13 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/p0/alcada-desconto-real.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/p0/auth-entry-performance.test.ts",
    "tipo": "unit",
    "linhas": 15,
@@ -7277,6 +7644,13 @@
    "casos": 9
   },
   {
+   "arquivo": "tests/p0/extaud1003-mfa.test.ts",
+   "tipo": "unit",
+   "linhas": 79,
+   "testa": [],
+   "casos": 9
+  },
+  {
    "arquivo": "tests/p0/external-integrations.test.ts",
    "tipo": "unit",
    "linhas": 120,
@@ -7295,9 +7669,16 @@
    "casos": 17
   },
   {
+   "arquivo": "tests/p0/sic021-verba-pa.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/p0/webhooks-resilience.test.ts",
    "tipo": "unit",
-   "linhas": 120,
+   "linhas": 122,
    "testa": [],
    "casos": 10
   },
@@ -7357,7 +7738,7 @@
   {
    "arquivo": "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 104,
    "testa": [
     "src/pages/BusinessIntelligencePage.tsx"
    ],
@@ -7527,7 +7908,7 @@
   {
    "arquivo": "tests/pages/ProductDetail.intelligence-errors.test.tsx",
    "tipo": "unit",
-   "linhas": 143,
+   "linhas": 144,
    "testa": [
     "src/components/ui/tooltip.tsx",
     "src/pages/ProductDetail.tsx"
@@ -7555,9 +7936,19 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/pages/ProductMatchPage.candidatos-categoria.test.tsx",
+   "tipo": "unit",
+   "linhas": 117,
+   "testa": [
+    "src/hooks/useProducts.ts",
+    "src/pages/ProductMatchPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 83,
    "testa": [
     "src/hooks/useProducts.ts",
     "src/pages/ProductMatchPage.tsx"
@@ -7583,6 +7974,16 @@
     "src/pages/PWAInstallPage.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/pages/quote-view-total-do-banco.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/hooks/quotes/useQuotes.ts",
+    "src/pages/quote-view/useQuoteViewData.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/pages/QuoteApprovalPage.test.tsx",
@@ -7621,6 +8022,15 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/pages/sicoob-management-aba-na-url.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/pages/admin/sicoob/SicoobManagementPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/pages/SicoobReportsPage.budgetHistory.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -7628,6 +8038,15 @@
     "src/pages/sicoob/reports/SicoobReportsPage.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/pages/test-dashboard-sem-dados-fixos.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/pages/TestDashboard.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/pages/trends-demo-mode.test.ts",
@@ -7889,7 +8308,7 @@
   {
    "arquivo": "tests/scenarios/edge-authorization.mjs",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 85,
    "testa": [],
    "casos": 7
   },
@@ -7912,7 +8331,7 @@
   {
    "arquivo": "tests/scenarios/edge-runtime-contract.scenario.mjs",
    "tipo": "contrato",
-   "linhas": 68,
+   "linhas": 75,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -8027,7 +8446,7 @@
   {
    "arquivo": "tests/scenarios/producao-publicada.mjs",
    "tipo": "unit",
-   "linhas": 60,
+   "linhas": 69,
    "testa": [],
    "casos": 3
   },
@@ -8292,9 +8711,16 @@
   {
    "arquivo": "tests/scripts/edge-runtime-contract.test.ts",
    "tipo": "contrato",
-   "linhas": 106,
+   "linhas": 119,
    "testa": [],
    "casos": 6
+  },
+  {
+   "arquivo": "tests/scripts/export-queue-v3-desativada.test.ts",
+   "tipo": "unit",
+   "linhas": 60,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/fuso-dos-testes.test.ts",
@@ -8312,6 +8738,13 @@
     "scripts/lib/edge-authorization-contract.mjs"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/scripts/inventario-gerar-repo.test.ts",
@@ -8434,6 +8867,13 @@
    "casos": 6
   },
   {
+   "arquivo": "tests/scripts/seed-qa-real-db33.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/scripts/supabase-js-version-spread.test.ts",
    "tipo": "unit",
    "linhas": 113,
@@ -8457,7 +8897,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 173,
+   "linhas": 178,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -8624,6 +9064,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/services/sales-goal-progress.test.ts",
+   "tipo": "unit",
+   "linhas": 69,
+   "testa": [
+    "src/services/sicoob/salesGoalService.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/services/sicoob-common-service.test.ts",
    "tipo": "unit",
    "linhas": 82,
@@ -8653,7 +9102,7 @@
   {
    "arquivo": "tests/services/sicoob/userService.syncUserRole.test.ts",
    "tipo": "unit",
-   "linhas": 282,
+   "linhas": 356,
    "testa": [
     "src/services/sicoob/userService.ts"
    ],
@@ -8744,6 +9193,24 @@
    "casos": 0
   },
   {
+   "arquivo": "tests/sicoob-frete-tarifa-real-plb09.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/lib/freight-estimate.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "tests/sicoob-order-mentions-sic115.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/services/OrderService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/sicoob-status-mapping.test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -8811,7 +9278,7 @@
   {
    "arquivo": "tests/sicoob/order-comments-accessibility.test.tsx",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 48,
    "testa": [
     "src/components/sicoob/orders/OrderCommentsTab.tsx"
    ],
@@ -8983,18 +9450,20 @@
   {
    "arquivo": "tests/unit/database-integrity-card.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 158,
    "testa": [
     "src/components/admin/security/DatabaseIntegrityCard.tsx"
    ],
-   "casos": 20
+   "casos": 24
   },
   {
    "arquivo": "tests/unit/fuzzing.test.ts",
    "tipo": "unit",
-   "linhas": 105,
-   "testa": [],
-   "casos": 10
+   "linhas": 109,
+   "testa": [
+    "src/components/admin/products/ProductFormSchema.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "tests/unit/hooks/useDevGate.test.ts",
@@ -9328,6 +9797,7 @@
   "scripts/check-seller-scope.mjs": 1,
   "scripts/check-smoke-tags.mjs": 1,
   "scripts/ci/check-edge-allowlist-coverage.mjs": 1,
+  "scripts/ci/edge-published-drift-gate.mjs": 1,
   "scripts/ci/verify-supabase-functions-published.mjs": 6,
   "scripts/db/apply-sicoob-migrations.mjs": 9,
   "scripts/db/audit-core-rls.mjs": 1,
@@ -9386,17 +9856,20 @@
   "src/components/admin/connections/secretValidators.ts": 2,
   "src/components/admin/connections/useFocusContext.ts": 1,
   "src/components/admin/connections/useZoneCollapse.ts": 1,
-  "src/components/admin/products/ProductFormSchema.ts": 1,
+  "src/components/admin/products/ProductFormSchema.ts": 2,
+  "src/components/admin/ramos-segmentos-manager/index.tsx": 1,
   "src/components/admin/security/DatabaseIntegrityCard.tsx": 1,
   "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": 1,
   "src/components/admin/security/keys/audit/useFullScopeGrants.ts": 1,
   "src/components/admin/suppliers-manager/suppliers-from-singu.ts": 2,
+  "src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx": 1,
   "src/components/admin/telemetry/OptimizationRunsPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/admin/telemetry/UsageEventsPanel.tsx": 1,
   "src/components/ai/AIChat.tsx": 1,
-  "src/components/ai/AIMockupAssistant.tsx": 2,
+  "src/components/ai/AIMockupAssistant.tsx": 3,
   "src/components/ai/AIRecommendationsPanel.tsx": 1,
+  "src/components/auth/GoogleLoginButton.tsx": 1,
   "src/components/bi/BIAiCopilot.tsx": 3,
   "src/components/bi/BIBriefingMode.tsx": 2,
   "src/components/bi/BIDataSourceBadge.tsx": 1,
@@ -9411,6 +9884,7 @@
   "src/components/bi/ConfirmQuoteSuggestionsModal.tsx": 2,
   "src/components/bi/ExecutiveSummaryButton.tsx": 2,
   "src/components/bi/IndustryTrendingProducts.tsx": 1,
+  "src/components/bi/ShareDossierButton.tsx": 1,
   "src/components/cart/CartApprovalThresholdNotice.tsx": 1,
   "src/components/cart/CartCompanyPicker.tsx": 1,
   "src/components/cart/CartCompanyPickerDialog.tsx": 1,
@@ -9472,13 +9946,16 @@
   "src/components/magic-up/MagicUpFeedbackPanel.tsx": 1,
   "src/components/magic-up/MagicUpQualityChecklist.tsx": 2,
   "src/components/magic-up/MagicUpQualityScore.tsx": 2,
+  "src/components/magic-up/MagicUpShareButton.tsx": 1,
   "src/components/magic-up/MagicUpVariationComparator.tsx": 2,
   "src/components/mockup/ArtFileUpload.tsx": 1,
   "src/components/mockup/KeyboardShortcuts.tsx": 1,
   "src/components/mockup/MockupHistoryPanel.tsx": 1,
+  "src/components/mockup/MockupTemplateMenu.tsx": 1,
   "src/components/mockup/MockupTemplatesMenu.tsx": 1,
-  "src/components/mockup/MultiAreaManager.tsx": 1,
+  "src/components/mockup/MultiAreaManager.tsx": 2,
   "src/components/notifications/NotificationDrawer.tsx": 6,
+  "src/components/notifications/SystemAlertsSection.tsx": 1,
   "src/components/novelties/NoveltyCards.tsx": 1,
   "src/components/onboarding/OnboardingTour.tsx": 3,
   "src/components/orders/ApprovalKanbanBoard.tsx": 1,
@@ -9488,6 +9965,8 @@
   "src/components/orders/OrderCard.tsx": 1,
   "src/components/orders/OrderFilters.tsx": 1,
   "src/components/orders/OrderStatsBar.tsx": 1,
+  "src/components/orders/OrderTrackingTimeline.tsx": 1,
+  "src/components/pdf/proposal/ProposalTaxes.tsx": 1,
   "src/components/pricing/ProductPriceSimulator.tsx": 1,
   "src/components/pricing/QuantityPriceCalculator.tsx": 1,
   "src/components/pricing/simulator/ProductSearch.tsx": 1,
@@ -9501,6 +9980,7 @@
   "src/components/products/ProductCard.tsx": 1,
   "src/components/products/ProductCardImage.tsx": 1,
   "src/components/products/ProductCardSkeleton.tsx": 1,
+  "src/components/products/ProductCategoryBadges.tsx": 1,
   "src/components/products/ProductGallery.tsx": 1,
   "src/components/products/ProductGrid.tsx": 1,
   "src/components/products/ProductSparkline.tsx": 1,
@@ -9508,13 +9988,15 @@
   "src/components/products/StatsPopover.tsx": 1,
   "src/components/products/useStockChartData.ts": 1,
   "src/components/quotes/CompanyContactSelector.tsx": 1,
+  "src/components/quotes/QuoteAIRecommendationsDialog.tsx": 1,
   "src/components/quotes/QuoteAccessLogCard.tsx": 1,
   "src/components/quotes/QuoteApprovalCard.tsx": 1,
   "src/components/quotes/QuoteAutoSave.tsx": 4,
-  "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 4,
+  "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 5,
   "src/components/quotes/QuoteConsolidationPanel.tsx": 1,
   "src/components/quotes/QuoteProductSelector.tsx": 1,
   "src/components/quotes/QuoteShareDialog.tsx": 1,
+  "src/components/quotes/QuotesViewSwitcher.tsx": 1,
   "src/components/quotes/ReopenExpiredQuoteButton.tsx": 1,
   "src/components/quotes/ReorderCatalogValidityBanner.tsx": 1,
   "src/components/quotes/quoteConsolidationHelpers.ts": 2,
@@ -9530,6 +10012,7 @@
   "src/components/security/MfaEnrollmentDialog.tsx": 1,
   "src/components/security/SecurityDashboard.tsx": 1,
   "src/components/seo/PageSEO.tsx": 3,
+  "src/components/settings/NotificationPreferences.tsx": 1,
   "src/components/sicoob/BudgetAuditCard.tsx": 1,
   "src/components/sicoob/BudgetEntriesDialog.tsx": 1,
   "src/components/sicoob/CooperativaCeilingCard.tsx": 1,
@@ -9552,6 +10035,7 @@
   "src/components/simulator/wizard/MobilePersonalizationSummary.tsx": 1,
   "src/components/simulator/wizard/PersonalizationSummary.tsx": 1,
   "src/components/system/CloudStatusBanner.tsx": 2,
+  "src/components/system/MigrationHealthCard.tsx": 1,
   "src/components/ui/alert-dialog.tsx": 2,
   "src/components/ui/avatar.tsx": 1,
   "src/components/ui/badge.tsx": 2,
@@ -9564,7 +10048,7 @@
   "src/components/ui/label.tsx": 1,
   "src/components/ui/popover.tsx": 2,
   "src/components/ui/scroll-area.tsx": 1,
-  "src/components/ui/tooltip.tsx": 34,
+  "src/components/ui/tooltip.tsx": 37,
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
   "src/contexts/AuthContext.tsx": 11,
@@ -9598,7 +10082,7 @@
   "src/hooks/orders/extensions/useOrderPayments.ts": 1,
   "src/hooks/orders/useOrders.ts": 1,
   "src/hooks/quote/quote-url-prefill.ts": 2,
-  "src/hooks/quote/useQuoteInitialization.ts": 4,
+  "src/hooks/quote/useQuoteInitialization.ts": 5,
   "src/hooks/quote/useQuoteProductSearch.ts": 1,
   "src/hooks/quote/useQuotesStockStatus.ts": 1,
   "src/hooks/quotes/quoteHelpers.ts": 2,
@@ -9606,9 +10090,10 @@
   "src/hooks/quotes/quoteTypes.ts": 3,
   "src/hooks/quotes/quoteVariantIdentity.ts": 1,
   "src/hooks/quotes/useQuoteConsolidations.ts": 1,
-  "src/hooks/quotes/useQuotes.ts": 1,
+  "src/hooks/quotes/useQuotes.ts": 3,
   "src/hooks/search/usePopularSearchItems.ts": 1,
   "src/hooks/search/useVoiceSearchAction.ts": 1,
+  "src/hooks/sicoob/useCooperativeIdentity.ts": 1,
   "src/hooks/sicoob/useDeliveryReceiptEvents.ts": 1,
   "src/hooks/simulation/simulationPriceFetcher.ts": 2,
   "src/hooks/simulator/useSimulatorWizard.ts": 2,
@@ -9618,7 +10103,7 @@
   "src/hooks/stock/stockFetcher.ts": 1,
   "src/hooks/tecnicas/useTecnicasList.ts": 2,
   "src/hooks/use2FA.ts": 1,
-  "src/hooks/useAIRecommendations.ts": 2,
+  "src/hooks/useAIRecommendations.ts": 3,
   "src/hooks/useAccessSecurity.ts": 1,
   "src/hooks/useAllowedIPs.ts": 2,
   "src/hooks/useAutoSave.ts": 1,
@@ -9633,6 +10118,7 @@
   "src/hooks/useClientOrdersHistory.ts": 1,
   "src/hooks/useClientTopProducts.ts": 1,
   "src/hooks/useClientsPortfolioKpis.ts": 1,
+  "src/hooks/useCmsConfig.ts": 1,
   "src/hooks/useCollections.ts": 2,
   "src/hooks/useColorSystem.ts": 1,
   "src/hooks/useCommemorativeDates.ts": 1,
@@ -9645,7 +10131,7 @@
   "src/hooks/useContextualSuggestions.ts": 1,
   "src/hooks/useCrmCompanies.ts": 2,
   "src/hooks/useCurrentOrgId.ts": 1,
-  "src/hooks/useCustomKitPersistence.ts": 1,
+  "src/hooks/useCustomKitPersistence.ts": 2,
   "src/hooks/useCustomizationPrice.ts": 3,
   "src/hooks/useDebounce.ts": 2,
   "src/hooks/useDebouncedFilters.ts": 1,
@@ -9690,7 +10176,8 @@
   "src/hooks/useProductIntelligenceBadges.ts": 5,
   "src/hooks/useProductMatch.ts": 1,
   "src/hooks/useProductPriceHistory.ts": 1,
-  "src/hooks/useProducts.ts": 8,
+  "src/hooks/useProductRecommendations.ts": 1,
+  "src/hooks/useProducts.ts": 9,
   "src/hooks/useProductsByCategory.ts": 1,
   "src/hooks/useProductsByColor.ts": 1,
   "src/hooks/useProductsLightweight.ts": 1,
@@ -9735,9 +10222,10 @@
   "src/hooks/voice/retry.ts": 3,
   "src/hooks/voice/types.ts": 1,
   "src/hooks/voice/webSpeechFallback.ts": 1,
-  "src/integrations/supabase/client.ts": 18,
+  "src/integrations/supabase/client.ts": 20,
   "src/lib/access/dev-route-telemetry.ts": 1,
   "src/lib/access/role-policy.ts": 5,
+  "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
   "src/lib/auth/apply-seller-scope.ts": 2,
@@ -9774,8 +10262,9 @@
   "src/lib/external-db/products-lightweight.ts": 1,
   "src/lib/external-db/tables.ts": 1,
   "src/lib/external-rpc.ts": 6,
+  "src/lib/feature-flags.ts": 1,
   "src/lib/format.ts": 3,
-  "src/lib/freight-estimate.ts": 1,
+  "src/lib/freight-estimate.ts": 2,
   "src/lib/image-converter.ts": 2,
   "src/lib/kit-builder/custom-kit-payload.ts": 2,
   "src/lib/kit-builder/index.ts": 4,
@@ -9784,6 +10273,7 @@
   "src/lib/kit-builder/status.ts": 2,
   "src/lib/kit-builder/types.ts": 3,
   "src/lib/kit-builder/volume-calculator.ts": 1,
+  "src/lib/kit-library/buildCustomKitInsert.ts": 1,
   "src/lib/logger.ts": 1,
   "src/lib/masked-suffix.ts": 2,
   "src/lib/navigation/dirty-registry.ts": 6,
@@ -9792,10 +10282,12 @@
   "src/lib/notifications-metrics.ts": 8,
   "src/lib/orders/purchasing-sla.ts": 1,
   "src/lib/overlay.ts": 1,
+  "src/lib/pdf/whitelabel-comparison.ts": 1,
   "src/lib/personalization/adapters/index.ts": 5,
   "src/lib/personalization/adapters/schema-detection.ts": 1,
   "src/lib/personalization/rpc-contracts.ts": 1,
   "src/lib/personalization/rpc-validator.ts": 1,
+  "src/lib/personalization/services/pricing.service.ts": 1,
   "src/lib/private-storage.ts": 1,
   "src/lib/push-subscription.ts": 1,
   "src/lib/qa-seed.ts": 1,
@@ -9817,13 +10309,14 @@
   "src/lib/sicoob/sla-cycle.ts": 1,
   "src/lib/supabase-untyped.ts": 1,
   "src/lib/supplier-colors.ts": 1,
-  "src/lib/system-features.ts": 1,
+  "src/lib/system-features.ts": 2,
   "src/lib/system/dev-gate/DevInfraGate.ts": 4,
   "src/lib/system/dev-gate/providers.ts": 1,
   "src/lib/system/dev-gate/types.ts": 2,
+  "src/lib/taxSituation.ts": 1,
   "src/lib/telemetry/bridgeCallMetrics.ts": 3,
   "src/lib/telemetry/longTaskWatchdog.ts": 1,
-  "src/lib/telemetry/structuredLogger.ts": 1,
+  "src/lib/telemetry/structuredLogger.ts": 3,
   "src/lib/textUtils.ts": 2,
   "src/lib/theme-presets.ts": 2,
   "src/lib/usage-telemetry.ts": 1,
@@ -9845,11 +10338,12 @@
   "src/pages/OrdersPage.tsx": 5,
   "src/pages/PWAInstallPage.tsx": 1,
   "src/pages/ProductDetail.tsx": 1,
-  "src/pages/ProductMatchPage.tsx": 1,
+  "src/pages/ProductMatchPage.tsx": 2,
   "src/pages/PublicFavoriteListPage.tsx": 1,
   "src/pages/QuoteApprovalPage.tsx": 1,
   "src/pages/QuoteBuilderPage.tsx": 1,
   "src/pages/QuotesListPage.tsx": 1,
+  "src/pages/TestDashboard.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
   "src/pages/admin/AdminCentraisPage.tsx": 1,
   "src/pages/admin/AdminLoginAttemptsPage.tsx": 1,
@@ -9859,6 +10353,7 @@
   "src/pages/admin/AdminVideoVariantsPage.tsx": 1,
   "src/pages/admin/RLSAuditPage.tsx": 1,
   "src/pages/admin/ai-usage/AiQuotaManager.tsx": 1,
+  "src/pages/admin/sicoob/SicoobManagementPage.tsx": 1,
   "src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx": 1,
   "src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx": 1,
   "src/pages/admin/sicoob/tabs/BudgetsTab.tsx": 1,
@@ -9870,6 +10365,7 @@
   "src/pages/magic-up/MagicUpResultPanel.tsx": 1,
   "src/pages/magic-up/magicUpStrategy.ts": 4,
   "src/pages/product-detail/ProductDetailHeroSections.tsx": 3,
+  "src/pages/quote-view/useQuoteViewData.ts": 1,
   "src/pages/sicoob/SicoobInvitationAcceptPage.tsx": 2,
   "src/pages/sicoob/SicoobInvitationsPage.tsx": 1,
   "src/pages/sicoob/orders/OrderDetailPage.tsx": 1,
@@ -9888,9 +10384,11 @@
   "src/routes/config/quotes.ts": 2,
   "src/routes/config/sicoob.ts": 3,
   "src/routes/config/tools.ts": 2,
-  "src/services/OrderService.ts": 1,
+  "src/services/OrderService.ts": 2,
   "src/services/QuoteService.ts": 4,
   "src/services/favorites/publicFavoriteListService.ts": 1,
+  "src/services/magic-up/magicUpCollaborationService.ts": 1,
+  "src/services/magic-up/magicUpPublicShareService.ts": 1,
   "src/services/quoteStatusTransition.ts": 1,
   "src/services/quotes/quoteVersionService.ts": 1,
   "src/services/sicoob/approvalDelegationService.ts": 1,
@@ -9903,7 +10401,9 @@
   "src/services/sicoob/fulfillmentService.ts": 1,
   "src/services/sicoob/invitationEventsService.ts": 1,
   "src/services/sicoob/logisticsReportService.ts": 1,
+  "src/services/sicoob/managerNotificationConfigService.ts": 1,
   "src/services/sicoob/orderService.ts": 1,
+  "src/services/sicoob/salesGoalService.ts": 1,
   "src/services/sicoob/statsService.ts": 1,
   "src/services/sicoob/userService.ts": 1,
   "src/stores/useComparisonStore.ts": 1,
@@ -9919,6 +10419,7 @@
   "src/types/sicoob/orders.ts": 3,
   "src/types/simulation.ts": 2,
   "src/types/stock.ts": 4,
+  "src/types/tecnica-unificada.ts": 1,
   "src/utils/campaignExport.ts": 1,
   "src/utils/cloudflare-stream.ts": 1,
   "src/utils/color-group-hex.ts": 1,
@@ -9939,10 +10440,10 @@
   "supabase/functions/_shared/background-task.ts": 1,
   "supabase/functions/_shared/catalog-redaction.ts": 2,
   "supabase/functions/_shared/comparison-price-watcher-contract.ts": 1,
-  "supabase/functions/_shared/connection-test-runner.ts": 2,
+  "supabase/functions/_shared/connection-test-runner.ts": 3,
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/credential-placeholder.ts": 1,
-  "supabase/functions/_shared/credentials.ts": 1,
+  "supabase/functions/_shared/credentials.ts": 2,
   "supabase/functions/_shared/edge-authz-manifest.ts": 1,
   "supabase/functions/_shared/expert-chat-contract.ts": 1,
   "supabase/functions/_shared/external-db-aliases.ts": 2,
@@ -9970,7 +10471,7 @@
   "supabase/functions/bi-share-dossier/contract.ts": 1,
   "supabase/functions/connections-auto-test/index.ts": 3,
   "supabase/functions/connections-health-check/health-core.ts": 1,
-  "supabase/functions/connections-hub-audit/audit-core.ts": 1,
+  "supabase/functions/connections-hub-audit/audit-core.ts": 2,
   "supabase/functions/crm-db-bridge/index.ts": 3,
   "supabase/functions/crm-db-bridge/search-query.ts": 1,
   "supabase/functions/dispatch-notification-queue/notification-channels.ts": 1,
@@ -9978,6 +10479,8 @@
   "supabase/functions/external-db-bridge/index.ts": 4,
   "supabase/functions/health-check/contract.ts": 1,
   "supabase/functions/migration-health-check/contract.ts": 1,
+  "supabase/functions/monthly-health-report/report-data.ts": 1,
+  "supabase/functions/process-queue/contract.ts": 1,
   "supabase/functions/process-scheduled-reports/report-scope.ts": 1,
   "supabase/functions/product-webhook/index.ts": 1,
   "supabase/functions/quote-price-attestation/contract.ts": 2,
@@ -9988,7 +10491,7 @@
   "supabase/functions/send-transactional-email/deliver.ts": 1,
   "supabase/functions/send-transactional-email/templates.ts": 1,
   "supabase/functions/sicoob-artwork-register/identity.ts": 1,
-  "supabase/functions/sicoob-document-ingest/inspection.ts": 1,
+  "supabase/functions/sicoob-document-ingest/inspection.ts": 2,
   "supabase/functions/sicoob-document-ingest/registration-state.ts": 1,
   "supabase/functions/sicoob-document-ingest/scanner.ts": 1,
   "supabase/functions/sicoob-kit-quote/catalog.ts": 1,
@@ -9997,10 +10500,13 @@
   "supabase/functions/sicoob-reorder/idempotency.ts": 1,
   "supabase/functions/trends-insights/pagination.ts": 1,
   "supabase/functions/verify-email/index.ts": 1,
-  "supabase/functions/visual-search/rerank.ts": 1
+  "supabase/functions/visual-search/rerank.ts": 1,
+  "supabase/functions/webhook-dispatcher/dispatch-policy.ts": 1,
+  "supabase/functions/webhook-inbound/inbound-policy.ts": 1
  },
  "sem_teste": {
   "telas": [
+   "src/pages/AdvancedSearchPage.tsx",
    "src/pages/ClientComparatorPage.tsx",
    "src/pages/ClientsPage.tsx",
    "src/pages/CollectionDetailPage.tsx",
@@ -10015,18 +10521,22 @@
    "src/pages/GestorOrcamentos.tsx",
    "src/pages/KitBuilderPage.tsx",
    "src/pages/KitLibraryPage.tsx",
+   "src/pages/MagicUpPublicSharePage.tsx",
    "src/pages/MeusOrcamentos.tsx",
+   "src/pages/MinhaSegurancaPage.tsx",
    "src/pages/MockupGenerator.tsx",
    "src/pages/NotificationsPage.tsx",
    "src/pages/NoveltiesPage.tsx",
    "src/pages/OrderAuditPage.tsx",
    "src/pages/OrderDetailPage.tsx",
    "src/pages/PermissionsPage.tsx",
+   "src/pages/PersonalizationSimulator.tsx",
    "src/pages/PriceSimulatorPage.tsx",
    "src/pages/PublicCollectionPage.tsx",
    "src/pages/PublicComparisonPage.tsx",
    "src/pages/PublicDossierPage.tsx",
    "src/pages/PublicKitViewPage.tsx",
+   "src/pages/QAPage.tsx",
    "src/pages/QuoteTemplatesPage.tsx",
    "src/pages/QuoteViewPage.tsx",
    "src/pages/QuotesDashboardPage.tsx",
@@ -10041,7 +10551,6 @@
    "src/pages/SimuladorWizard.tsx",
    "src/pages/StockDashboardPage.tsx",
    "src/pages/SystemStatusPage.tsx",
-   "src/pages/TestDashboard.tsx",
    "src/pages/VerificationPage.tsx",
    "src/pages/admin/AdminAiUsagePage.tsx",
    "src/pages/admin/AdminAuditPage.tsx",
@@ -10068,8 +10577,10 @@
    "src/pages/admin/AdminTemasPage.tsx",
    "src/pages/admin/AdminUsuariosPage.tsx",
    "src/pages/admin/AdminWorkflowsPage.tsx",
+   "src/pages/admin/AuditEnterprisePage.tsx",
    "src/pages/admin/AuditEvidenceDashboard.tsx",
    "src/pages/admin/ColorDocumentationPage.tsx",
+   "src/pages/admin/DevChallengeExamplesPage.tsx",
    "src/pages/admin/KitTemplatesAdminPage.tsx",
    "src/pages/admin/KitTemplatesMetricsPage.tsx",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
@@ -10080,7 +10591,6 @@
    "src/pages/admin/qa/QARunDetailPage.tsx",
    "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
    "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
-   "src/pages/admin/sicoob/SicoobManagementPage.tsx",
    "src/pages/quotes/QuoteApprovalHistoryPage.tsx",
    "src/pages/sicoob/DemoPortalPage.tsx",
    "src/pages/sicoob/GestorAlertsPage.tsx",
@@ -10090,9 +10600,11 @@
    "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
    "src/pages/sicoob/GestorDashboardPage.tsx",
    "src/pages/sicoob/GestorDelegationsPage.tsx",
+   "src/pages/sicoob/GestorMetasPage.tsx",
    "src/pages/sicoob/LogisticsReportPage.tsx",
    "src/pages/sicoob/PADashboardPage.tsx",
    "src/pages/sicoob/PAWalletPage.tsx",
+   "src/pages/sicoob/StorePage.tsx",
    "src/pages/sicoob/StorefrontDemoPage.tsx",
    "src/pages/sicoob/admin/CostCentersPage.tsx",
    "src/pages/sicoob/orders/OrdersKanbanPage.tsx",
@@ -10126,6 +10638,9 @@
    "src/components/admin/products/useProductsManager.ts",
    "src/components/admin/products/useProductVariants.ts",
    "src/components/admin/products/video-gallery/useProductVideoGallery.ts",
+   "src/components/admin/ramos-segmentos-manager/mutations.ts",
+   "src/components/admin/ramos-segmentos-manager/useRamosSegmentosManager.ts",
+   "src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts",
    "src/components/admin/security/keys/audit/useAutoRevocations.ts",
    "src/components/admin/security/keys/audit/useMcpAuditFeed.ts",
    "src/components/admin/security/keys/audit/useStepUpAttempts.ts",
@@ -10194,6 +10709,7 @@
    "src/hooks/quote/useQuoteUrlPrefill.ts",
    "src/hooks/quotes/usePendingQuotesCount.ts",
    "src/hooks/sicoob/useAIOrderPredictor.ts",
+   "src/hooks/sicoob/useBoardCeiling.ts",
    "src/hooks/sicoob/useManagerDashboardStats.ts",
    "src/hooks/sicoob/usePaDashboardStats.ts",
    "src/hooks/sicoob/usePurchasingMetrics.ts",
@@ -10253,6 +10769,7 @@
    "src/hooks/useKitTemplates.ts",
    "src/hooks/useKitVariants.ts",
    "src/hooks/useLogoColorAnalysis.ts",
+   "src/hooks/useMagicUpCollaboration.ts",
    "src/hooks/useMaterialFilter.ts",
    "src/hooks/useMaterialGroups.ts",
    "src/hooks/useMaterialTypes.ts",
@@ -10270,7 +10787,6 @@
    "src/hooks/useProductFuzzySearch.ts",
    "src/hooks/useProductImages.ts",
    "src/hooks/useProductInsights.ts",
-   "src/hooks/useProductRecommendations.ts",
    "src/hooks/useProductsByMaterial.ts",
    "src/hooks/useProductSeoAI.ts",
    "src/hooks/useProductSupplierSources.ts",
@@ -10311,6 +10827,7 @@
    "src/hooks/useVariantStock.ts",
    "src/hooks/useVariantSupplierSources.ts",
    "src/hooks/useVoiceCommandHistory.ts",
+   "src/hooks/useWorkflowPersistence.ts",
    "src/hooks/voice/useVoiceHistory.ts",
    "src/lib/auth/visibility-scope.ts",
    "src/pages/admin/telemetry/useAppHealth.ts",
@@ -10329,7 +10846,6 @@
    "src/pages/filters/useFiltersPageState.ts",
    "src/pages/filters/useFiltersSelectionMode.ts",
    "src/pages/mockup-generator/MockupTechniqueHandlers.tsx",
-   "src/pages/quote-view/useQuoteViewData.ts",
    "src/pages/quotes-dashboard/useQuotesDashboard.ts",
    "src/pages/seller-carts/useSellerCartsPage.ts",
    "src/stores/oracleVoiceBridge.ts"
@@ -10337,6 +10853,7 @@
   "edges": [
    "admin-audit-hook",
    "ai-recommendations",
+   "ai-workflow-step",
    "analyze-logo-colors",
    "auth-integrity-check",
    "bi-copilot",
@@ -10380,6 +10897,7 @@
    "kit-identity-suggest",
    "kit-public-view",
    "log-login-attempt",
+   "magic-up-public-share",
    "magic-up-score",
    "manage-users",
    "market-intelligence-insights",
@@ -10389,7 +10907,6 @@
    "mcp-keys-update",
    "mcp-server",
    "migrate-helper",
-   "monthly-health-report",
    "ownership-audit",
    "ownership-repair",
    "process-batch-export",
@@ -10421,14 +10938,16 @@
    "trends-insights",
    "validate-access",
    "visual-search",
-   "webhook-dispatcher",
-   "webhook-inbound"
+   "webauthn"
   ],
   "servicos": [
    "src/services/admin/UserService.ts",
+   "src/services/AiWorkflowRunner.ts",
    "src/services/authService.ts",
+   "src/services/bitrixSyncService.ts",
    "src/services/infrastructure/BaseHttpService.ts",
    "src/services/materialService.ts",
+   "src/services/quoteConsolidationService.ts",
    "src/services/ramoAtividadeService.ts",
    "src/services/sicoob/costCenterService.ts",
    "src/services/sicoob/managerStatsService.ts",

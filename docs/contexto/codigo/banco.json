@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 668,
+ "migrations": 692,
  "seeds": [],
  "avisos": [
-  "53 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -120,10 +120,13 @@
   "allocate_sicoob_consolidation_by_order_pa",
   "append_quote_history_note",
   "apply_local_quote_approval_response",
+  "apply_optimization_action",
   "approve_quote_with_pdf_atomic",
   "approve_sicoob_order",
   "archive_sicoob_approval_deliveries",
+  "assert_aal2_for_privileged_write",
   "assert_database_auditor",
+  "assert_pa_budget_value_authority",
   "assert_quote_content_editable",
   "assert_quote_transition",
   "assert_sicoob_approval_actor",
@@ -142,6 +145,7 @@
   "audit_user_role_changes",
   "auto_block_extreme_offenders",
   "auto_revoke_orphan_full_keys",
+  "build_pending_digests",
   "bulk_update_quote_status_atomic",
   "can_approve_discount",
   "can_decide_limit_increase",
@@ -170,7 +174,9 @@
   "check_sicoob_access_matrix",
   "check_tables_rls",
   "check_telemetry_regression",
+  "check_webhook_delivery_health",
   "claim_next_optimization",
+  "claim_scheduled_notification",
   "claim_sicoob_approval_delivery",
   "claim_sicoob_export_jobs",
   "cleanup_discount_test_data",
@@ -186,6 +192,7 @@
   "cleanup_webhook_logs",
   "cleanup_workspace_notification_alerts",
   "close_sicoob_order_sla",
+  "collect_sicoob_portal_health",
   "complete_optimization",
   "confirm_sicoob_order",
   "connections_auto_test_interval_from_schedule",
@@ -202,12 +209,16 @@
   "create_sicoob_kit_quote",
   "create_sicoob_order_artwork_version",
   "create_sicoob_order_consolidation",
+  "current_aal_is_2",
   "current_user_cooperativa_id",
   "current_user_pa_id",
   "decide_limit_increase_request",
   "decide_sicoob_order_artwork",
   "desativar_ausentes_espelho",
   "determine_sicoob_order_flow_status",
+  "dispatch_bitrix_sync_full",
+  "dispatch_digest_notifications",
+  "dispatch_error_monitor",
   "dispatch_notification_queue",
   "dispatch_quote_webhook_event",
   "dispatch_scheduled_reports",
@@ -217,9 +228,11 @@
   "dispatch_sicoob_connections_health_check",
   "dispatch_sicoob_export_worker",
   "dispatch_sicoob_external_db_keepalive",
+  "dispatch_sicoob_monthly_health_report",
   "dispatch_sicoob_order_consolidation",
   "dispatch_sicoob_ownership_audit",
   "dispatch_sicoob_price_watchers",
+  "dispatch_sicoob_quote_consolidation",
   "dispatch_sicoob_quote_followup",
   "dispatch_sincronizacao_cadastros",
   "duplicate_order_atomic",
@@ -235,8 +248,10 @@
   "ensure_admin_audit_log_partitions",
   "ensure_default_favorite_list",
   "ensure_single_default_filter",
+  "escalate_sicoob_order_above_board_ceiling",
   "execute_role_migration_batch",
   "fill_integration_credential_metadata",
+  "finish_scheduled_notification",
   "finish_sicoob_approval_delivery",
   "fn_audit_config_change",
   "fn_audit_order_status_change",
@@ -383,6 +398,7 @@
   "prevent_profile_role_change",
   "prevent_role_self_update",
   "private",
+  "probe_sicoob_portal_health",
   "process_export_queue_v3",
   "products_generate_search_vector",
   "protect_latest_quote_version_deletion",
@@ -401,6 +417,7 @@
   "quote_approval_content_snapshot",
   "quote_approval_public_items",
   "reconcile_sicoob_approval_delivery",
+  "record_ai_workflow_run",
   "record_dev_route_telemetry",
   "record_mcp_access_violation",
   "record_platform_failure",
@@ -409,6 +426,7 @@
   "record_sicoob_delivery_receipt",
   "record_sicoob_order_payment",
   "record_sicoob_order_status_event",
+  "redeem_coupon",
   "refresh_mv_benchmark_setorial",
   "refresh_sicoob_order_sla_status",
   "refresh_sicoob_reorder_quote",
@@ -478,6 +496,7 @@
   "sicoob_export_orders_for_actor",
   "sicoob_guard_reorder_catalog_validity",
   "sicoob_inviter_can_issue",
+  "sicoob_order_exceeds_board_ceiling",
   "sicoob_pa_notification_settings_set",
   "sicoob_pa_slack_webhook",
   "snapshot_hardening_status",
@@ -497,6 +516,8 @@
   "tg_sicoob_order_budget_after_insert",
   "tg_sync_pa_budget_planejada",
   "tg_validate_order_allocations",
+  "touch_ai_workflow",
+  "touch_audit_evidence_updated_at",
   "transition_sicoob_order_status",
   "trg_auto_revoke_mcp_on_role_loss",
   "trg_sync_external_connections",
@@ -543,11 +564,25 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "ai_workflows_touch",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "ai_workflows",
+   "funcao": "touch_ai_workflow"
+  },
+  {
    "nome": "update_art_files_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "art_file_attachments",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_audit_evidence_updated_at",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "audit_evidence",
+   "funcao": "touch_audit_evidence_updated_at"
   },
   {
    "nome": "on_auth_user_created",
@@ -865,6 +900,13 @@
    "funcao": "fill_integration_credential_metadata"
   },
   {
+   "nome": "trg_integration_credentials_require_aal2",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "integration_credentials",
+   "funcao": "assert_aal2_for_privileged_write"
+  },
+  {
    "nome": "trg_ip_access_control_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1164,6 +1206,20 @@
    "evento": "insert or update or delete",
    "tabela": "pa_budget_entries",
    "funcao": "tg_recalc_pa_budget_states"
+  },
+  {
+   "nome": "trg_pa_budget_value_authority_del",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "pa_budgets",
+   "funcao": "assert_pa_budget_value_authority"
+  },
+  {
+   "nome": "trg_pa_budget_value_authority_ins",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "pa_budgets",
+   "funcao": "assert_pa_budget_value_authority"
   },
   {
    "nome": "trg_pa_budgets_updated",
@@ -1936,6 +1992,13 @@
    "funcao": "trg_auto_revoke_mcp_on_role_loss"
   },
   {
+   "nome": "trg_user_roles_require_aal2",
+   "quando": "before",
+   "evento": "insert or update or delete",
+   "tabela": "user_roles",
+   "funcao": "assert_aal2_for_privileged_write"
+  },
+  {
    "nome": "trig_audit_user_roles",
    "quando": "after",
    "evento": "insert or update or delete",
@@ -2028,6 +2091,11 @@
    "migration": "20261118130000_harden_storage_and_public_favorites_acl.sql"
   },
   {
+   "nome": "digest-notifications",
+   "agenda": "0 8 * * *",
+   "migration": "20261207170000_digest_notificacoes_produtor.sql"
+  },
+  {
    "nome": "ensure-admin-audit-log-partitions",
    "agenda": "0 3 1 * *",
    "migration": "20260916120000_admin_audit_log_operations.sql"
@@ -2080,14 +2148,39 @@
    "migration": "20260922224300_schedule_sicoob_approval_worker.sql"
   },
   {
+   "nome": "sicoob-bitrix-sync-full",
+   "agenda": "10 7 * * *",
+   "migration": "20261207240000_edg10_agenda_sync_full_bitrix.sql"
+  },
+  {
+   "nome": "sicoob-error-monitor",
+   "agenda": "*/10 * * * *",
+   "migration": "20261206233000_agenda_monitor_de_erros.sql"
+  },
+  {
    "nome": "sicoob-materialize-overdue-payments",
    "agenda": "17 * * * *",
    "migration": "20260922225200_materialize_overdue_sicoob_payments.sql"
   },
   {
+   "nome": "sicoob-monthly-health-report",
+   "agenda": "10 7 1 * *",
+   "migration": "20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+  },
+  {
    "nome": "sicoob-ownership-audit",
    "agenda": "50 6 * * *",
    "migration": "20261202013000_agenda_followup_e_auditoria_de_dono.sql"
+  },
+  {
+   "nome": "sicoob-portal-health-collect",
+   "agenda": "2-59/5 * * * *",
+   "migration": "20261207260000_edg45_monitor_de_disponibilidade.sql"
+  },
+  {
+   "nome": "sicoob-portal-health-probe",
+   "agenda": "*/5 * * * *",
+   "migration": "20261207260000_edg45_monitor_de_disponibilidade.sql"
   },
   {
    "nome": "sicoob-price-watchers",
@@ -2113,6 +2206,11 @@
    "nome": "sicoob-sincroniza-cadastros",
    "agenda": "20 4 * * *",
    "migration": "20261203010000_espelho_de_cadastros_externos.sql"
+  },
+  {
+   "nome": "sicoob-webhook-health",
+   "agenda": "*/15 * * * *",
+   "migration": "20261207280000_qa63_alerta_de_webhooks.sql"
   },
   {
    "nome": "snapshot-hardening-daily",
@@ -4151,6 +4249,149 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "ai_workflows": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "description": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "''",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "last_run_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_run_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "last_run_summary": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "owner_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'draft'",
+     "ref": null
+    },
+    "steps": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "ai_workflows_atualizacao_propria",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "ai_workflows_escrita_propria",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "ai_workflows_exclusao_propria",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "ai_workflows_leitura_propria",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "ai_workflows_owner_idx",
+     "colunas": "owner_id, updated_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "owner_id->auth"
+   ],
+   "criada_em": "20261207010000_workflows_ia_persistidos.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "description": "string | null",
+    "id": "string",
+    "last_run_at": "string | null",
+    "last_run_status": "string | null",
+    "last_run_summary": "Json | null",
+    "name": "string",
+    "owner_id": "string",
+    "status": "string",
+    "steps": "Json",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "ai_workflows_touch"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "analytics_events": {
    "colunas": {
     "created_at": {
@@ -4429,6 +4670,153 @@
    "usada_em_edges": [],
    "triggers": [
     "update_art_files_updated_at"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "audit_evidence": {
+   "colunas": {
+    "acceptance_criterion": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "category": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evidence_path": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evidence_snippet": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "feature": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "notes": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "priority": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'P2'",
+     "ref": null
+    },
+    "reviewed_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reviewed_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "audit_evidence_read_authenticated",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "audit_evidence_write_admin",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_audit_evidence_status_priority",
+     "colunas": "status, priority",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "reviewed_by->auth"
+   ],
+   "criada_em": "20261207250000_plax02_evidencias_de_auditoria.sql",
+   "colunas_types": {
+    "acceptance_criterion": "string",
+    "category": "string",
+    "created_at": "string",
+    "evidence_path": "string",
+    "evidence_snippet": "string",
+    "feature": "string",
+    "id": "string",
+    "notes": "string | null",
+    "priority": "string",
+    "reviewed_at": "string | null",
+    "reviewed_by": "string | null",
+    "status": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_audit_evidence_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -5402,7 +5790,8 @@
     "_shared",
     "collections-public-react",
     "comparisons-public-react",
-    "favorites-public-react"
+    "favorites-public-react",
+    "magic-up-public-share"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -6572,7 +6961,7 @@
      "key"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_cms_config_updated_at"
@@ -9244,7 +9633,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "sicoob-seed",
     "sicoob-seed-qa"
@@ -9455,6 +9844,133 @@
     "so_na_migration": [
      "observacoes"
     ],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "coupon_redemptions": {
+   "colunas": {
+    "coupon_code": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coupon_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "coupons"
+    },
+    "discount_amount": {
+     "tipo": "numeric(14, 2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "purchase_amount": {
+     "tipo": "numeric(14, 2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "quote_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "redeemed_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "source": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'cart'",
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "coupon_redemptions_admin_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "coupon_redemptions_proprio_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "coupon_redemptions_code_idx",
+     "colunas": "coupon_code, redeemed_at DESC",
+     "unico": false
+    },
+    {
+     "nome": "coupon_redemptions_coupon_idx",
+     "colunas": "coupon_id, redeemed_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "coupon_id->coupons",
+    "user_id->auth"
+   ],
+   "criada_em": "20261207120000_cupom_resgate_atomico.sql",
+   "colunas_types": {
+    "coupon_code": "string",
+    "coupon_id": "string",
+    "discount_amount": "number",
+    "id": "string",
+    "order_id": "string | null",
+    "purchase_amount": "number",
+    "quote_id": "string | null",
+    "redeemed_at": "string",
+    "source": "string",
+    "user_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -13450,6 +13966,95 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "health_probe_runs": {
+   "colunas": {
+    "error_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "latency_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ok": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "probed_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "status_code": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "target": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "health_probe_runs_read_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_health_probe_runs_probed_at",
+     "colunas": "probed_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261207260000_edg45_monitor_de_disponibilidade.sql",
+   "colunas_types": {
+    "error_message": "string | null",
+    "id": "number",
+    "latency_ms": "number | null",
+    "ok": "boolean",
+    "probed_at": "string",
+    "status_code": "number | null",
+    "target": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "inbound_webhook_endpoints": {
    "colunas": {
     "active": {
@@ -14067,7 +14672,8 @@
    ],
    "triggers": [
     "sync_external_connections_on_credential_change",
-    "trg_fill_integration_credential_metadata"
+    "trg_fill_integration_credential_metadata",
+    "trg_integration_credentials_require_aal2"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -15857,7 +16463,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "magic-up-public-share"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -16184,7 +16792,9 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "magic-up-public-share"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -16343,13 +16953,15 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "magic-up-public-share"
+   ],
    "triggers": [
     "set_magic_up_public_shares_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "magic_up_reactions": {
    "colunas": {
@@ -16455,7 +17067,9 @@
     "so_no_types": []
    },
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "magic-up-public-share"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -16827,7 +17441,6 @@
    },
    "usada_no_front": 4,
    "usada_em_edges": [
-    "_shared",
     "mcp-keys-issue",
     "mcp-keys-revoke",
     "mcp-keys-rotate",
@@ -17669,6 +18282,113 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "monthly_health_reports": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "generated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "metrics": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "period": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provider_message_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recipients": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "sent_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": false,
+   "policies": [
+    {
+     "nome": "monthly_health_reports_admin_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_monthly_health_reports_period_desc",
+     "colunas": "period DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "generated_at": "string",
+    "id": "string",
+    "metrics": "Json",
+    "period": "string",
+    "provider_message_id": "string | null",
+    "recipients": "string[]",
+    "sent_at": "string | null",
+    "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "monthly-health-report"
+   ],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": false
+  },
   "newsletter_subscribers": {
    "colunas": {
     "created_at": {
@@ -18058,6 +18778,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [
     "dispatch-notification-queue",
+    "process-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -23231,6 +23952,8 @@
     "sicoob-seed-qa"
    ],
    "triggers": [
+    "trg_pa_budget_value_authority_del",
+    "trg_pa_budget_value_authority_ins",
     "trg_pa_budgets_updated",
     "trg_sync_pa_budget_planejada",
     "update_pa_budgets_updated_at"
@@ -27269,7 +27992,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 39,
+   "usada_no_front": 40,
    "usada_em_edges": [
     "crm-db-bridge",
     "e2e-auth-test",
@@ -27277,6 +28000,7 @@
     "force-global-logout",
     "kit-public-view",
     "manage-users",
+    "monthly-health-report",
     "process-scheduled-reports",
     "quote-sync",
     "rls-audit",
@@ -27533,6 +28257,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [
+    "process-queue",
     "send-notification"
    ],
    "triggers": [],
@@ -30687,6 +31412,27 @@
      "default": "'{}'",
      "ref": null
     },
+    "tax_note": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "taxes_included": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
+    "taxes_pending": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::text[]",
+     "ref": null
+    },
     "total": {
      "tipo": "numeric",
      "nn": true,
@@ -31000,6 +31746,9 @@
     "synced_at": "string | null",
     "synced_to_bitrix": "boolean | null",
     "tags": "string[] | null",
+    "tax_note": "string | null",
+    "taxes_included": "string[]",
+    "taxes_pending": "string[]",
     "total": "number",
     "total_cost": "number | null",
     "updated_at": "string",
@@ -32101,7 +32850,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "audit_sales_goals",
@@ -32505,6 +33254,13 @@
      "default": "now()",
      "ref": null
     },
+    "error_code": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "error_message": {
      "tipo": "text",
      "nn": false,
@@ -32526,9 +33282,30 @@
      "default": null,
      "ref": null
     },
+    "lease_expires_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "lease_token": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "payload": {
      "tipo": "jsonb",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provider_response": {
+     "tipo": "jsonb",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -32561,6 +33338,13 @@
      "default": null,
      "ref": null
     },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
     "user_id": {
      "tipo": "uuid",
      "nn": false,
@@ -32582,6 +33366,11 @@
     {
      "nome": "idx_fk_scheduled_notifications_user_id_fkey",
      "colunas": "user_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_scheduled_notif_due",
+     "colunas": "scheduled_for, id",
      "unico": false
     },
     {
@@ -32613,7 +33402,13 @@
     "user_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "lease_token",
+     "lease_expires_at",
+     "error_code",
+     "provider_response",
+     "updated_at"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -36926,7 +37721,7 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": "order_consolidations"
+     "ref": null
     },
     "cooperative_id": {
      "tipo": "uuid",
@@ -37153,6 +37948,11 @@
      "unico": false
     },
     {
+     "nome": "idx_sicoob_orders_consolidation",
+     "colunas": "consolidation_id",
+     "unico": false
+    },
+    {
      "nome": "idx_sicoob_orders_cooperative_id",
      "colunas": "cooperative_id",
      "unico": false
@@ -37197,6 +37997,7 @@
     "approval_policy_id->sicoob_approval_policies",
     "approved_by->auth",
     "consolidation_id->order_consolidations",
+    "consolidation_id->quote_consolidations",
     "cooperative_id->cooperativas",
     "cost_center_id->cost_centers",
     "created_by->auth",
@@ -37356,11 +38157,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "sicoob_quote_reorder_requests": {
    "colunas": {
@@ -37755,7 +38556,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -39474,7 +40275,7 @@
      "key"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -40629,14 +41430,14 @@
   "user_passkeys": {
    "colunas": {
     "counter": {
-     "tipo": "integer",
+     "tipo": "bigint",
      "nn": true,
      "pk": false,
      "default": "0",
      "ref": null
     },
     "created_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": true,
      "pk": false,
      "default": "now()",
@@ -40658,13 +41459,13 @@
     },
     "id": {
      "tipo": "uuid",
-     "nn": true,
+     "nn": false,
      "pk": true,
      "default": "gen_random_uuid()",
      "ref": null
     },
     "last_used_at": {
-     "tipo": "timestamp with time zone",
+     "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": null,
@@ -40689,7 +41490,7 @@
      "nn": true,
      "pk": false,
      "default": null,
-     "ref": null
+     "ref": "auth"
     }
    },
    "rls": true,
@@ -40731,13 +41532,17 @@
      "unico": false
     }
    ],
-   "fks": [],
+   "fks": [
+    "user_id->auth"
+   ],
    "criada_em": "20251231124614_527fd53c-cfd4-4106-b454-fdc2ed3a708e.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "webauthn"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "user_preferences": {
    "colunas": {
@@ -40999,7 +41804,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
     "block-ip-temporarily",
@@ -41010,6 +41815,7 @@
     "force-global-logout",
     "github-credentials-test",
     "manage-users",
+    "monthly-health-report",
     "ownership-repair",
     "process-scheduled-reports",
     "rls-integration-tests",
@@ -41024,6 +41830,7 @@
     "trg_user_roles_audit_ins",
     "trg_user_roles_audit_upd",
     "trg_user_roles_auto_revoke_mcp",
+    "trg_user_roles_require_aal2",
     "trig_audit_user_roles"
    ],
    "sem_rls": false,
@@ -41267,6 +42074,72 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "webauthn_challenges": {
+   "colunas": {
+    "challenge": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "expires_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now() + interval '5 minutes'",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "kind": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_webauthn_challenges_user",
+     "colunas": "user_id, kind, expires_at",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "user_id->auth"
+   ],
+   "criada_em": "20261207160000_passkeys_webauthn.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "webauthn"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -42165,7 +43038,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 8,
+   "usada_no_front": 9,
    "usada_em_edges": [
     "_shared",
     "collections-watcher",
@@ -42176,9 +43049,7 @@
     "error-monitor",
     "favorites-watcher",
     "process-batch-export",
-    "process-queue",
     "seasonal-peak-reminders",
-    "send-digest",
     "send-notification"
    ],
    "triggers": [
@@ -42233,6 +43104,11 @@
    "usada_em": 2
   },
   {
+   "nome": "apply_optimization_action",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "approve_quote_with_pdf_atomic",
    "definida": true,
    "usada_em": 1
@@ -42248,12 +43124,22 @@
    "usada_em": 1
   },
   {
+   "nome": "audit_rls_coverage",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "audit_rls_matrix",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "audit_security_definer_acl",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "build_pending_digests",
    "definida": true,
    "usada_em": 1
   },
@@ -42300,7 +43186,7 @@
   {
    "nome": "check_security_health",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "check_telemetry_regression",
@@ -42309,6 +43195,11 @@
   },
   {
    "nome": "claim_next_optimization",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "claim_scheduled_notification",
    "definida": true,
    "usada_em": 1
   },
@@ -42325,7 +43216,7 @@
   {
    "nome": "cleanup_old_notifications",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 1
   },
   {
    "nome": "cleanup_test_auth_orphans",
@@ -42385,7 +43276,7 @@
   {
    "nome": "create_sicoob_order_artwork_version",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "create_sicoob_order_consolidation",
@@ -42409,6 +43300,11 @@
   },
   {
    "nome": "dispatch_sicoob_order_consolidation",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "dispatch_sicoob_quote_consolidation",
    "definida": true,
    "usada_em": 1
   },
@@ -42443,7 +43339,17 @@
    "usada_em": 1
   },
   {
+   "nome": "escalate_sicoob_order_above_board_ceiling",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "execute_role_migration_batch",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "finish_scheduled_notification",
    "definida": true,
    "usada_em": 1
   },
@@ -42460,6 +43366,11 @@
   {
    "nome": "fn_get_product_customization_options",
    "definida": false,
+   "usada_em": 1
+  },
+  {
+   "nome": "generate_sicoob_performance_report",
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -42643,6 +43554,11 @@
    "usada_em": 1
   },
   {
+   "nome": "get_unread_count",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "get_upcoming_commemorative_dates",
    "definida": false,
    "usada_em": 1
@@ -42676,6 +43592,11 @@
    "nome": "is_dev",
    "definida": true,
    "usada_em": 6
+  },
+  {
+   "nome": "is_dnd_active",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "is_supervisor_or_above",
@@ -42723,6 +43644,16 @@
    "usada_em": 1
   },
   {
+   "nome": "mark_all_notifications_read",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "mark_notification_read",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "mark_step_up_password_verified",
    "definida": true,
    "usada_em": 1
@@ -42763,6 +43694,11 @@
    "usada_em": 1
   },
   {
+   "nome": "record_ai_workflow_run",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "record_dev_route_telemetry",
    "definida": true,
    "usada_em": 1
@@ -42794,6 +43730,11 @@
   },
   {
    "nome": "record_sicoob_order_payment",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "redeem_coupon",
    "definida": true,
    "usada_em": 1
   },
@@ -42896,11 +43837,6 @@
    "nome": "search_products_semantic",
    "definida": true,
    "usada_em": 2
-  },
-  {
-   "nome": "seed_qa_scenario",
-   "definida": true,
-   "usada_em": 1
   },
   {
    "nome": "set_connection_failure_window_minutes",

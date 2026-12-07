@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 152,
+  "urls": 161,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 91,
-  "lazy": 75
+  "itens_menu": 124,
+  "lazy": 77
  },
  "urls": [
   {
@@ -58,6 +58,7 @@
     "useCategoryProductIds",
     "useCloseOnOutsideClick",
     "useClosingTransition",
+    "useCmsConfig",
     "useCollectionState",
     "useCollections",
     "useCollectionsContext",
@@ -222,6 +223,7 @@
     "useSuggestionKeyboard",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSyncExternalStore",
     "useToast",
     "useToggleRamoAtividade",
     "useToggleSegmento",
@@ -272,6 +274,7 @@
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorEnrichment",
@@ -402,6 +405,7 @@
     "catalog_product_marketing",
     "category_icons",
     "cms_banners",
+    "cms_config",
     "cms_sections",
     "collection_items",
     "collection_items_trash",
@@ -451,7 +455,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 272
+   "arquivos_puxados": 277
   },
   {
    "protegida": false,
@@ -468,17 +472,24 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useCmsConfig",
     "useEffect",
-    "useLocation"
+    "useLocation",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 4
+   "arquivos_puxados": 7
   },
   {
    "protegida": false,
@@ -517,16 +528,24 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
-    "useLocation"
+    "useCmsConfig",
+    "useEffect",
+    "useLocation",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 4
+   "arquivos_puxados": 7
   },
   {
    "protegida": true,
@@ -564,21 +583,28 @@
    "arquivo": "src/pages/admin/AdminAuditPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useMemo",
     "useNavigate",
-    "useState"
+    "useQuery",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
-    "admin_audit_log"
+    "admin_audit_log",
+    "cms_config",
+    "health_probe_runs"
    ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -592,13 +618,19 @@
    "arquivo": "src/pages/admin/OwnershipAuditAdminPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
     "useQueryClient",
     "useRlsIntegrationTests",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "ownership_audit_reports"
    ],
    "rpcs": [],
@@ -612,7 +644,33 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 18
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/auditoria/enterprise",
+   "componente": null,
+   "arquivo": "src/pages/admin/AuditEnterprisePage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useQuery"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "audit_rls_coverage",
+    "check_security_health"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 6
   },
   {
    "protegida": true,
@@ -626,11 +684,18 @@
    "arquivo": "src/pages/admin/AuditEvidenceDashboard.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "audit_evidence",
+    "cms_config",
     "rls_denial_log"
    ],
    "rpcs": [],
@@ -638,7 +703,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -655,6 +720,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useConversionData",
     "useCustomizationPriceReactive",
@@ -663,6 +729,7 @@
     "useId",
     "useMemo",
     "useMonthlySalesGoal",
+    "useMutation",
     "useOrganization",
     "useProductPrintAreasV2",
     "useQuery",
@@ -672,14 +739,17 @@
     "useRBAC",
     "useRealtimeSync",
     "useRef",
+    "useSalesGoals",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useMonthlySalesGoal",
@@ -689,12 +759,14 @@
     "useQuotes",
     "useRBAC",
     "useRealtimeSync",
+    "useSalesGoals",
     "useSalesScope",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
     "admin_settings",
+    "cms_config",
     "orders",
     "organization_members",
     "organizations",
@@ -704,6 +776,7 @@
     "quote_items",
     "quotes",
     "role_permissions",
+    "sales_goals",
     "search_analytics",
     "telemetry_logs",
     "user_roles"
@@ -733,11 +806,12 @@
     "admin",
     "alert",
     "dev",
+    "dialog",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -756,9 +830,14 @@
     "useCatalogMarketingProductFilter",
     "useCategoriasTecnicas",
     "useCategoryProductIds",
+    "useCmsConfig",
+    "useCreateRamoAtividade",
+    "useCreateSegmento",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useCustomizationPricing",
+    "useDeleteRamoAtividade",
+    "useDeleteSegmento",
     "useEffect",
     "useGroupPersonalization",
     "useHasPrintAreas",
@@ -777,16 +856,28 @@
     "useProductsManager",
     "useQuery",
     "useQueryClient",
+    "useRamoAtividade",
+    "useRamoMutations",
+    "useRamosAtividade",
+    "useRamosAtividadeGroups",
+    "useRamosSegmentosManager",
     "useRef",
     "useSearchParams",
+    "useSegmento",
+    "useSegmentoMutations",
+    "useSegmentos",
+    "useSegmentosCompletos",
+    "useSegmentosPorRamo",
     "useSensor",
     "useSensors",
     "useSortable",
     "useState",
     "useSuppliersManager",
+    "useSyncExternalStore",
     "useTabelaPorCodigo",
     "useTabelasPorTecnica",
     "useTabelasPreco",
+    "useTaxonomiaController",
     "useTechniqueStats",
     "useTechniques",
     "useTecnicaByCodigo",
@@ -794,15 +885,24 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas"
+    "useTecnicasUnificadas",
+    "useToggleRamoAtividade",
+    "useToggleSegmento",
+    "useUpdateRamoAtividade",
+    "useUpdateSegmento"
    ],
    "hooks_locais": [
     "useCatalogMarketingOptions",
     "useCatalogMarketingProductFilter",
     "useCategoriasTecnicas",
+    "useCmsConfig",
+    "useCreateRamoAtividade",
+    "useCreateSegmento",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useCustomizationPricing",
+    "useDeleteRamoAtividade",
+    "useDeleteSegmento",
     "useGroupPersonalization",
     "useHasPrintAreas",
     "useInvalidateTecnicas",
@@ -814,10 +914,21 @@
     "useProductGroups",
     "useProductPrintAreasV2",
     "useProductsManager",
+    "useRamoAtividade",
+    "useRamoMutations",
+    "useRamosAtividade",
+    "useRamosAtividadeGroups",
+    "useRamosSegmentosManager",
+    "useSegmento",
+    "useSegmentoMutations",
+    "useSegmentos",
+    "useSegmentosCompletos",
+    "useSegmentosPorRamo",
     "useSuppliersManager",
     "useTabelaPorCodigo",
     "useTabelasPorTecnica",
     "useTabelasPreco",
+    "useTaxonomiaController",
     "useTechniqueStats",
     "useTechniques",
     "useTecnicaByCodigo",
@@ -825,12 +936,17 @@
     "useTecnicaMutations",
     "useTecnicasList",
     "useTecnicasResumo",
-    "useTecnicasUnificadas"
+    "useTecnicasUnificadas",
+    "useToggleRamoAtividade",
+    "useToggleSegmento",
+    "useUpdateRamoAtividade",
+    "useUpdateSegmento"
    ],
    "tabelas": [
     "catalog_marketing_term_usage",
     "catalog_marketing_terms",
     "catalog_product_marketing",
+    "cms_config",
     "product_components",
     "product_group_members",
     "product_groups"
@@ -851,7 +967,7 @@
     "dialog",
     "img"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -865,13 +981,18 @@
    "arquivo": "src/pages/admin/AdminCampanhasPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useMemo",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
-    "campaigns"
+    "campaigns",
+    "cms_config"
    ],
    "rpcs": [],
    "edges": [
@@ -882,7 +1003,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 19
   },
   {
    "protegida": true,
@@ -900,11 +1021,13 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -912,10 +1035,12 @@
     "useAdminPermissions",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "product_categories",
     "profiles",
     "user_roles"
@@ -938,7 +1063,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 52
   },
   {
    "protegida": true,
@@ -952,11 +1077,16 @@
    "arquivo": "src/pages/admin/AdminCentraisPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "sicoob_centrais"
    ],
    "rpcs": [],
@@ -966,7 +1096,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -981,6 +1111,7 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useBlogPosts",
+    "useCmsConfig",
     "useEffect",
     "useFormularioDePost",
     "useGestaoDePosts",
@@ -988,10 +1119,12 @@
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
-    "useBlogPosts"
+    "useBlogPosts",
+    "useCmsConfig"
    ],
    "tabelas": [
     "blog_posts",
@@ -1009,7 +1142,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1026,6 +1159,7 @@
     "useAutoTestInterval",
     "useCallback",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useConnectionTestDetails",
     "useConnectionTestHistory",
     "useConnectionTester",
@@ -1098,6 +1232,7 @@
    ],
    "hooks_locais": [
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useConnectionTestDetails",
     "useConnectionTestHistory",
     "useConnectionTester",
@@ -1149,6 +1284,7 @@
    ],
    "tabelas": [
     "admin_settings",
+    "cms_config",
     "connection_test_history",
     "external_connections",
     "external_connections_sync_log",
@@ -1170,6 +1306,7 @@
     "set_connections_auto_test_interval"
    ],
    "edges": [
+    "bitrix-sync",
     "connection-tester",
     "connections-hub-audit",
     "external-connections-sync",
@@ -1196,7 +1333,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
@@ -1213,6 +1350,7 @@
     "useAutoTestInterval",
     "useCallback",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useConnectionTestDetails",
     "useConnectionTestHistory",
     "useConnectionTester",
@@ -1285,6 +1423,7 @@
    ],
    "hooks_locais": [
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useConnectionTestDetails",
     "useConnectionTestHistory",
     "useConnectionTester",
@@ -1336,6 +1475,7 @@
    ],
    "tabelas": [
     "admin_settings",
+    "cms_config",
     "connection_test_history",
     "external_connections",
     "external_connections_sync_log",
@@ -1357,6 +1497,7 @@
     "set_connections_auto_test_interval"
    ],
    "edges": [
+    "bitrix-sync",
     "connection-tester",
     "connections-hub-audit",
     "external-connections-sync",
@@ -1383,7 +1524,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
@@ -1404,6 +1545,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -1412,6 +1554,7 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUpdateQuota",
     "useUserProfile",
     "useUserRoles"
@@ -1423,6 +1566,7 @@
     "useAiUsageStats",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUpdateQuota",
     "useUserProfile",
     "useUserRoles"
@@ -1432,6 +1576,7 @@
     "ai_usage_events",
     "ai_usage_logs",
     "ai_usage_quotas",
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -1450,7 +1595,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -1465,12 +1610,17 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useCooperativesAdmin",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "cooperativas_parceiras"
    ],
    "rpcs": [],
@@ -1480,7 +1630,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -1529,21 +1679,26 @@
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useEffect",
     "useExternalDbInspect",
     "useProductPrintAreasV2",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useExternalDbInspect",
     "useProductPrintAreasV2"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "external-db-bridge",
@@ -1553,7 +1708,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 52
+   "arquivos_puxados": 55
   },
   {
    "protegida": true,
@@ -1571,6 +1726,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useKitTemplates",
@@ -1580,6 +1736,7 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -1587,11 +1744,13 @@
     "useAdminKitTemplates",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useKitTemplates",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "custom_kits",
     "kit_templates",
     "profiles",
@@ -1627,11 +1786,18 @@
    "arquivo": "src/pages/admin/KitTemplatesMetricsPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
-    "useQuery"
+    "useQuery",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "custom_kits",
     "kit_share_tokens",
     "kit_templates"
@@ -1655,13 +1821,20 @@
    "arquivo": "src/pages/admin/SellerDiscountLimitsAdminPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "discount_approval_requests",
     "profiles",
     "seller_discount_limits"
@@ -1673,7 +1846,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -1687,16 +1860,21 @@
    "arquivo": "src/pages/admin/AdminLoginAttemptsPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useLoginAttemptStats",
     "useLoginAttempts",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useLoginAttemptStats",
     "useLoginAttempts"
    ],
    "tabelas": [
+    "cms_config",
     "login_attempts"
    ],
    "rpcs": [],
@@ -1704,7 +1882,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -1718,33 +1896,56 @@
    "arquivo": "src/pages/admin/AdminNewsletterPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useQuery",
+    "useRef",
     "useState",
+    "useSyncExternalStore",
     "useSystemFeature",
-    "useSystemFeatures"
+    "useSystemFeatures",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useCmsConfig",
     "useSystemFeature",
-    "useSystemFeatures"
+    "useSystemFeatures",
+    "useUserProfile",
+    "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "newsletter_subscribers",
-    "system_settings"
+    "profiles",
+    "system_settings",
+    "user_roles"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
    "edges": [
-    "admin-audit-hook"
+    "admin-audit-hook",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
-    "dialog"
+    "dialog",
+    "manager"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -1758,11 +1959,16 @@
    "arquivo": "src/pages/admin/AdminPAsPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "cooperativas",
     "postos_atendimento"
    ],
@@ -1773,7 +1979,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -1787,26 +1993,38 @@
    "arquivo": "src/pages/admin/AdminPerformancePage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCallback",
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
     "useQuery",
     "useState",
+    "useSyncExternalStore",
+    "useToast",
     "useUsageEvents"
    ],
    "hooks_locais": [
+    "useCmsConfig",
+    "useToast",
     "useUsageEvents"
    ],
    "tabelas": [
+    "cms_config",
+    "monthly_health_reports",
+    "sicoob_performance_reports",
     "telemetry_events",
     "telemetry_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "generate_sicoob_performance_report"
+   ],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 22
   },
   {
    "protegida": true,
@@ -1821,6 +2039,7 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIsMobile",
@@ -1832,10 +2051,12 @@
     "useSmartBackRegistration",
     "useSmartNavigation",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTrackNavigation"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useIsMobile",
     "useNavigationStore",
     "useSidebar",
@@ -1843,6 +2064,7 @@
     "useToast"
    ],
    "tabelas": [
+    "cms_config",
     "permissions"
    ],
    "rpcs": [],
@@ -1856,7 +2078,7 @@
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 32
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -1871,19 +2093,23 @@
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useEffect",
     "useProductPrintAreasV2",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useProductPrintAreasV2"
    ],
    "tabelas": [
+    "cms_config",
     "mockup_prompt_configs",
     "mockup_prompt_history"
    ],
@@ -1897,7 +2123,59 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 58
+   "arquivos_puxados": 61
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/qa/laboratorio",
+   "componente": null,
+   "arquivo": "src/pages/QAPage.tsx",
+   "definida_em": "src/routes/config/dev.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useDevGate",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useState",
+    "useSyncExternalStore",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useDevGate",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 41
   },
   {
    "protegida": true,
@@ -1923,10 +2201,11 @@
     "qa_runs"
    ],
    "rpcs": [
-    "qa_preflight_check",
-    "seed_qa_scenario"
+    "qa_preflight_check"
    ],
-   "edges": [],
+   "edges": [
+    "sicoob-seed-qa"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
@@ -1944,13 +2223,19 @@
    "arquivo": "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "qa_release_evidences",
     "qa_releases"
    ],
@@ -1959,7 +2244,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -1973,15 +2258,21 @@
    "arquivo": "src/pages/admin/qa/QARunDetailPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMutation",
     "useNavigate",
     "useQaRunDetail",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "qa_run_steps",
     "qa_runs"
    ],
@@ -1990,7 +2281,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -2004,11 +2295,18 @@
    "arquivo": "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
-    "useQuery"
+    "useQuery",
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "product_sync_logs"
    ],
    "rpcs": [],
@@ -2019,7 +2317,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -2033,14 +2331,18 @@
    "arquivo": "src/pages/RateLimitDashboardPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useState",
+    "useSyncExternalStore",
     "useToast"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useToast"
    ],
    "tabelas": [
+    "cms_config",
     "login_attempts"
    ],
    "rpcs": [],
@@ -2048,7 +2350,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2123,6 +2425,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIndustryRecommendationMutations",
@@ -2133,6 +2436,7 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -2140,6 +2444,7 @@
     "useAuditLog",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useIndustryRecommendationMutations",
     "useIndustryRecommendations",
     "useUserProfile",
@@ -2147,6 +2452,7 @@
    ],
    "tabelas": [
     "audit_log",
+    "cms_config",
     "industry_recommendations",
     "profiles",
     "user_roles"
@@ -2165,7 +2471,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -2179,12 +2485,18 @@
    "arquivo": "src/pages/admin/RlsDenialsAdminPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "rls_denial_log"
    ],
    "rpcs": [],
@@ -2194,7 +2506,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2209,6 +2521,7 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIsMobile",
@@ -2220,10 +2533,12 @@
     "useSmartBackRegistration",
     "useSmartNavigation",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTrackNavigation"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useIsMobile",
     "useNavigationStore",
     "useSidebar",
@@ -2231,6 +2546,7 @@
     "useToast"
    ],
    "tabelas": [
+    "cms_config",
     "permissions",
     "role_permissions"
    ],
@@ -2245,7 +2561,7 @@
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -2260,6 +2576,7 @@
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIsMobile",
@@ -2271,15 +2588,19 @@
     "useSmartBackRegistration",
     "useSmartNavigation",
     "useState",
+    "useSyncExternalStore",
     "useTrackNavigation"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useIsMobile",
     "useNavigationStore",
     "useSidebar",
     "useSmartNavigation"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -2291,7 +2612,7 @@
     "menu",
     "tooltip"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -2307,15 +2628,25 @@
    "arquivo": "src/pages/TestDashboard.tsx",
    "definida_em": "src/App.tsx",
    "redireciona": null,
-   "hooks": [],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useSnapshotCI",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 7
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -2336,6 +2667,7 @@
     "useAuthAAL",
     "useCallback",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useContext",
     "useCountryForm",
     "useDevChallenge",
@@ -2362,6 +2694,7 @@
     "useStartEnrollment",
     "useState",
     "useStepUpAuth",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles",
@@ -2375,6 +2708,7 @@
     "useAuth",
     "useAuthAAL",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useDevChallenge",
     "useDeviceDetection",
     "useGeoBlocking",
@@ -2394,6 +2728,7 @@
     "access_security_settings",
     "admin_audit_log",
     "city_whitelist",
+    "cms_config",
     "file_scan_logs",
     "ip_whitelist",
     "login_attempts",
@@ -2417,7 +2752,8 @@
     "log-login-attempt",
     "mcp-keys-revoke",
     "mcp-keys-update",
-    "secure-upload"
+    "secure-upload",
+    "webauthn"
    ],
    "canais_realtime": [
     "security-notifications"
@@ -2430,7 +2766,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -2448,6 +2784,7 @@
     "useAutoDefenseRows",
     "useBlockIp",
     "useCallback",
+    "useCmsConfig",
     "useCooperativasAtivas",
     "useEffect",
     "useForceGlobalLogout",
@@ -2455,14 +2792,17 @@
     "useHardeningTrend",
     "useMemo",
     "useState",
+    "useSyncExternalStore",
     "useToast"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useToast"
    ],
    "tabelas": [
     "admin_audit_log",
     "bot_detection_log",
+    "cms_config",
     "cooperativas",
     "hardening_health_snapshots",
     "ip_access_control",
@@ -2488,7 +2828,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 33
   },
   {
    "protegida": true,
@@ -2505,6 +2845,7 @@
     "useAutoRevocations",
     "useCallback",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useContext",
     "useDevChallenge",
     "useEffect",
@@ -2516,11 +2857,13 @@
     "useRef",
     "useState",
     "useStepUpAttempts",
-    "useStepUpAuth"
+    "useStepUpAuth",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
     "useAutoRevocations",
     "useCanGrantMcpFull",
+    "useCmsConfig",
     "useDevChallenge",
     "useFullScopeGrants",
     "useMcpAuditFeed",
@@ -2530,6 +2873,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "mcp_api_keys",
     "mcp_key_auto_revocations",
     "profiles",
@@ -2549,7 +2893,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -2564,15 +2908,19 @@
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useEffect",
     "useMemo",
     "useRoleMigration",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useRoleMigration"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "role_migration_batches",
     "role_migration_items",
@@ -2587,7 +2935,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -2601,11 +2949,17 @@
    "arquivo": "src/pages/admin/RLSAuditPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "sicoob_rls_audit_logs"
    ],
    "rpcs": [],
@@ -2613,7 +2967,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 14
   },
   {
    "protegida": true,
@@ -2638,6 +2992,7 @@
     "useQueryClient",
     "useRef",
     "useRelogio",
+    "useSearchParams",
     "useState",
     "useUserProfile",
     "useUserRoles"
@@ -2703,13 +3058,20 @@
    "arquivo": "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "sicoob-approval-reconciliation"
@@ -2717,7 +3079,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 11
+   "arquivos_puxados": 12
   },
   {
    "protegida": true,
@@ -2731,11 +3093,16 @@
    "arquivo": "src/pages/admin/AdminSingularesPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "cooperativas",
     "sicoob_centrais",
     "sicoob_temas"
@@ -2747,7 +3114,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2765,6 +3132,7 @@
     "useBreakerStatus",
     "useBridgeAlerts",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useErrorCounters",
@@ -2787,6 +3155,7 @@
    ],
    "hooks_locais": [
     "useAppHealth",
+    "useCmsConfig",
     "useErrorCounters",
     "useHighLimitTelemetry",
     "useOptimizationMetrics",
@@ -2800,11 +3169,13 @@
     "useTelemetryData"
    ],
    "tabelas": [
+    "cms_config",
     "optimization_queue",
     "optimization_queue_runs",
     "query_telemetry"
    ],
    "rpcs": [
+    "apply_optimization_action",
     "check_telemetry_regression",
     "claim_next_optimization",
     "complete_optimization",
@@ -2825,7 +3196,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -2843,16 +3214,21 @@
    "redireciona": null,
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useState",
+    "useSyncExternalStore",
     "useTheme"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useTheme"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -2861,7 +3237,7 @@
     "radio",
     "radiogroup"
    ],
-   "arquivos_puxados": 13
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -2878,6 +3254,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useDebounce",
     "useDevAccessAudit",
@@ -2898,6 +3275,7 @@
     "useSellerDiscountLimits",
     "useSicoobHierarchy",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserManagement",
     "useUserProfile",
@@ -2906,6 +3284,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useDebounce",
     "useDevAccessAudit",
     "useDiscountApproval",
@@ -2923,6 +3302,8 @@
     "admin_audit_log",
     "admin_config_audit",
     "avatars",
+    "cms_config",
+    "coupon_redemptions",
     "coupons",
     "discount_approval_requests",
     "permissions",
@@ -2958,7 +3339,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -2975,11 +3356,13 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserManagement",
     "useUserProfile",
     "useUserRoles"
@@ -2987,12 +3370,14 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserManagement",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
     "avatars",
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -3016,7 +3401,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -3031,21 +3416,27 @@
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
     "useAllFreshnessOverrides",
+    "useCmsConfig",
     "useDeleteFreshnessOverride",
+    "useEffect",
     "useMemo",
     "useMutation",
     "useProductFreshnessOverride",
     "useQuery",
     "useQueryClient",
+    "useState",
+    "useSyncExternalStore",
     "useUpsertFreshnessOverride"
    ],
    "hooks_locais": [
     "useAllFreshnessOverrides",
+    "useCmsConfig",
     "useDeleteFreshnessOverride",
     "useProductFreshnessOverride",
     "useUpsertFreshnessOverride"
    ],
    "tabelas": [
+    "cms_config",
     "product_price_freshness_overrides"
    ],
    "rpcs": [],
@@ -3053,7 +3444,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
@@ -3067,14 +3458,19 @@
    "arquivo": "src/pages/admin/AdminVerbasPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "cooperativa_budgets",
     "pa_budgets",
     "pa_category_thresholds",
@@ -3092,7 +3488,7 @@
     "dialog",
     "progressbar"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -3106,46 +3502,23 @@
    "arquivo": "src/pages/admin/AdminVideoVariantsPage.tsx",
    "definida_em": "src/routes/config/admin.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMutation",
     "useQuery",
     "useQueryClient",
     "useState",
+    "useSyncExternalStore",
     "useVideoVariantLinks"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useVideoVariantLinks"
    ],
    "tabelas": [
+    "cms_config",
     "video_variant_links"
    ],
-   "rpcs": [],
-   "edges": [],
-   "canais_realtime": [],
-   "flags": [],
-   "papeis": [
-    "dialog"
-   ],
-   "arquivos_puxados": 13
-  },
-  {
-   "protegida": true,
-   "wrappers": [],
-   "pai": null,
-   "indice": false,
-   "lazy": true,
-   "tipo": "tela",
-   "caminho": "/admin/workflows",
-   "componente": null,
-   "arquivo": "src/pages/admin/AdminWorkflowsPage.tsx",
-   "definida_em": "src/routes/config/dev.ts",
-   "hooks": [
-    "useCallback",
-    "useSensor",
-    "useSensors",
-    "useSortable"
-   ],
-   "hooks_locais": [],
-   "tabelas": [],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -3162,6 +3535,68 @@
    "indice": false,
    "lazy": true,
    "tipo": "tela",
+   "caminho": "/admin/workflows",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminWorkflowsPage.tsx",
+   "definida_em": "src/routes/config/dev.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useCmsConfig",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useRef",
+    "useSensor",
+    "useSensors",
+    "useSortable",
+    "useState",
+    "useSyncExternalStore",
+    "useUserProfile",
+    "useUserRoles",
+    "useWorkflowPersistence"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useCmsConfig",
+    "useUserProfile",
+    "useUserRoles",
+    "useWorkflowPersistence"
+   ],
+   "tabelas": [
+    "ai_workflows",
+    "cms_config",
+    "profiles",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state",
+    "record_ai_workflow_run"
+   ],
+   "edges": [
+    "ai-workflow-step",
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "dialog",
+    "manager"
+   ],
+   "arquivos_puxados": 45
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
    "caminho": "/ajuda",
    "componente": null,
    "arquivo": "src/pages/HelpCenterPage.tsx",
@@ -3170,6 +3605,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -3178,18 +3614,21 @@
     "useOnboardingHook",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useOnboarding",
     "useOnboardingContext",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_onboarding",
     "user_roles"
@@ -3208,7 +3647,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,
@@ -3222,15 +3661,21 @@
    "arquivo": "src/pages/QuoteApprovalPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
     "useQuoteApprovalToken",
     "useSignature",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useQuoteApprovalToken"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "quote-approval"
@@ -3238,7 +3683,161 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/busca-avancada",
+   "componente": null,
+   "arquivo": "src/pages/AdvancedSearchPage.tsx",
+   "definida_em": "src/routes/config/tools.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useAutoListening",
+    "useBootingTimeout",
+    "useCallback",
+    "useCategoriesByIds",
+    "useCategoryById",
+    "useClosingTransition",
+    "useContext",
+    "useCrmCompanies",
+    "useCustomizationPriceReactive",
+    "useCustomizationPriceV2",
+    "useDropTarget",
+    "useEffect",
+    "useExternalBusinessSectors",
+    "useExternalCategories",
+    "useExternalCategoriesQuery",
+    "useExternalClientContacts",
+    "useExternalCollections",
+    "useExternalColorGroups",
+    "useExternalColorVariations",
+    "useExternalCompanies",
+    "useExternalMaterialGroups",
+    "useExternalMaterialTypes",
+    "useExternalOrganizations",
+    "useExternalPriceTables",
+    "useExternalProductImages",
+    "useExternalProductSuppliers",
+    "useExternalProductVariants",
+    "useExternalProducts",
+    "useExternalRamosAtividade",
+    "useExternalRamosAtividadeFilho",
+    "useExternalSupplierAttributeDefinitions",
+    "useExternalSupplierColors",
+    "useExternalSupplierMaterials",
+    "useExternalSupplierProductAttributes",
+    "useExternalSuppliers",
+    "useExternalTags",
+    "useExternalTechniques",
+    "useId",
+    "useImageSelection",
+    "useMemo",
+    "useNavigate",
+    "usePhaseColors",
+    "usePhaseFeedback",
+    "useProduct",
+    "useProductAnalytics",
+    "useProductPrintAreasV2",
+    "useProducts",
+    "useProductsContext",
+    "useProductsContextSafe",
+    "useQuery",
+    "useRef",
+    "useRelatedProducts",
+    "useScribe",
+    "useSearch",
+    "useState",
+    "useSuppliers",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles",
+    "useVisualSearch",
+    "useVisualSearchRequest",
+    "useVoiceAgent",
+    "useVoiceHistory"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useCategoriesByIds",
+    "useCategoryById",
+    "useCrmCompanies",
+    "useCustomizationPriceReactive",
+    "useCustomizationPriceV2",
+    "useExternalBusinessSectors",
+    "useExternalCategories",
+    "useExternalCategoriesQuery",
+    "useExternalClientContacts",
+    "useExternalCollections",
+    "useExternalColorGroups",
+    "useExternalColorVariations",
+    "useExternalCompanies",
+    "useExternalMaterialGroups",
+    "useExternalMaterialTypes",
+    "useExternalOrganizations",
+    "useExternalPriceTables",
+    "useExternalProductImages",
+    "useExternalProductSuppliers",
+    "useExternalProductVariants",
+    "useExternalProducts",
+    "useExternalRamosAtividade",
+    "useExternalRamosAtividadeFilho",
+    "useExternalSupplierAttributeDefinitions",
+    "useExternalSupplierColors",
+    "useExternalSupplierMaterials",
+    "useExternalSupplierProductAttributes",
+    "useExternalSuppliers",
+    "useExternalTags",
+    "useExternalTechniques",
+    "usePhaseColors",
+    "useProduct",
+    "useProductAnalytics",
+    "useProductPrintAreasV2",
+    "useProducts",
+    "useProductsContext",
+    "useProductsContextSafe",
+    "useRelatedProducts",
+    "useSearch",
+    "useSuppliers",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles",
+    "useVoiceAgent",
+    "useVoiceHistory"
+   ],
+   "tabelas": [
+    "profiles",
+    "user_roles",
+    "voice_command_logs"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "elevenlabs-scribe-token",
+    "external-db-bridge",
+    "log-login-attempt",
+    "system-healthcheck",
+    "visual-search"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "button",
+    "dialog",
+    "manager",
+    "status"
+   ],
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -3254,6 +3853,7 @@
    "hooks": [
     "useAdvancedPriceSearch",
     "useCallback",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -3289,10 +3889,12 @@
     "useProducts",
     "useQuery",
     "useRelatedProducts",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
     "useAdvancedPriceSearch",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -3325,7 +3927,9 @@
     "useProducts",
     "useRelatedProducts"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "external-db-bridge",
@@ -3334,7 +3938,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 63
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -3353,6 +3957,7 @@
     "useCallback",
     "useCartNotesFocus",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -3379,6 +3984,7 @@
     "useSensors",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -3386,6 +3992,7 @@
     "useAuth",
     "useAuthAAL",
     "useCartTemplates",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOptionalSellerCartContext",
@@ -3403,6 +4010,7 @@
    ],
    "tabelas": [
     "cart_templates",
+    "cms_config",
     "profiles",
     "seller_cart_items",
     "seller_carts",
@@ -3426,7 +4034,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -3445,6 +4053,7 @@
     "useCallback",
     "useCartNotesFocus",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -3471,6 +4080,7 @@
     "useSensors",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -3478,6 +4088,7 @@
     "useAuth",
     "useAuthAAL",
     "useCartTemplates",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOptionalSellerCartContext",
@@ -3495,6 +4106,7 @@
    ],
    "tabelas": [
     "cart_templates",
+    "cms_config",
     "profiles",
     "seller_cart_items",
     "seller_carts",
@@ -3518,7 +4130,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -3537,6 +4149,7 @@
     "useCallback",
     "useCartNotesFocus",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -3563,6 +4176,7 @@
     "useSensors",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -3570,6 +4184,7 @@
     "useAuth",
     "useAuthAAL",
     "useCartTemplates",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOptionalSellerCartContext",
@@ -3587,6 +4202,7 @@
    ],
    "tabelas": [
     "cart_templates",
+    "cms_config",
     "profiles",
     "seller_cart_items",
     "seller_carts",
@@ -3610,7 +4226,7 @@
     "manager",
     "tab"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -3631,6 +4247,7 @@
     "useAuthAAL",
     "useCallback",
     "useClientsPortfolioKpis",
+    "useCmsConfig",
     "useContext",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
@@ -3644,6 +4261,7 @@
     "useRef",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -3651,6 +4269,7 @@
     "useAuth",
     "useAuthAAL",
     "useClientsPortfolioKpis",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
     "useCrmCompany",
@@ -3662,6 +4281,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "orders",
     "profiles",
     "user_roles"
@@ -3683,7 +4303,7 @@
     "presentation",
     "supervisor"
    ],
-   "arquivos_puxados": 53
+   "arquivos_puxados": 54
   },
   {
    "protegida": false,
@@ -3762,6 +4382,7 @@
     "useCategoryDescendants",
     "useCategoryIcons",
     "useCategoryProductIds",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useCollectionsGlobalShortcuts",
@@ -3881,6 +4502,7 @@
     "useState",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSyncExternalStore",
     "useToast",
     "useToggleRamoAtividade",
     "useToggleSegmento",
@@ -3912,6 +4534,7 @@
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useCollectionsGlobalShortcuts",
@@ -4026,6 +4649,7 @@
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -4060,7 +4684,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 176
+   "arquivos_puxados": 177
   },
   {
    "protegida": true,
@@ -4084,6 +4708,7 @@
     "useCardVisuals",
     "useCategoryIcons",
     "useCloseOnOutsideClick",
+    "useCmsConfig",
     "useCollectionDetailState",
     "useCollectionState",
     "useCollections",
@@ -4145,6 +4770,7 @@
     "useSparklineData",
     "useSparklineHover",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles",
@@ -4158,6 +4784,7 @@
     "useAuth",
     "useAuthAAL",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -4195,6 +4822,7 @@
    ],
    "tabelas": [
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -4226,7 +4854,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 158
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -4241,6 +4869,7 @@
    "definida_em": "src/routes/config/products.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useCompareEntries",
     "useComparisonAnnouncement",
     "useComparisonHighlight",
@@ -4248,10 +4877,12 @@
     "useComparisonShortcuts",
     "useComparisonStore",
     "useComparisonSync",
+    "useComparisonWeights",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useEffect",
+    "useFocusMode",
     "useMemo",
     "useNavigate",
     "useProduct",
@@ -4264,16 +4895,20 @@
     "useRelatedProducts",
     "useState",
     "useSupplierComparison",
+    "useSyncExternalStore",
     "useWinnerIndex"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useComparisonHighlight",
     "useComparisonScore",
     "useComparisonShortcuts",
     "useComparisonStore",
     "useComparisonSync",
+    "useComparisonWeights",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
+    "useFocusMode",
     "useProduct",
     "useProductPrintAreasV2",
     "useProducts",
@@ -4283,8 +4918,10 @@
     "useSupplierComparison"
    ],
    "tabelas": [
+    "cms_config",
     "price_history",
-    "user_comparisons"
+    "user_comparisons",
+    "user_preferences"
    ],
    "rpcs": [
     "get_top_compared_products",
@@ -4300,7 +4937,7 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 99
   },
   {
    "protegida": false,
@@ -4361,22 +4998,26 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useMutation",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -4394,7 +5035,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -4411,6 +5052,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useInvitationController",
@@ -4422,16 +5064,19 @@
     "useQuery",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -4453,7 +5098,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -4474,6 +5119,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useCommemorativeDateColorGroups",
     "useCommemorativeDatesWithColors",
     "useContext",
@@ -4503,6 +5149,7 @@
     "useSmartAlerts",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUpcomingCommemorativeDates",
     "useUserProfile",
     "useUserRoles"
@@ -4511,6 +5158,7 @@
     "useActiveCommemorativeDates",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCommemorativeDateColorGroups",
     "useCommemorativeDatesWithColors",
     "useCurrentOrgId",
@@ -4533,6 +5181,7 @@
    ],
    "tabelas": [
     "admin_settings",
+    "cms_config",
     "custom_kits",
     "discount_approval_requests",
     "orders",
@@ -4576,7 +5225,7 @@
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -4645,9 +5294,18 @@
    "componente": null,
    "arquivo": "src/pages/sicoob/DemoPortalPage.tsx",
    "definida_em": "src/routes/config/public.ts",
-   "hooks": [],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -4655,7 +5313,44 @@
     "ENABLE_DEMO_PAGES"
    ],
    "papeis": [],
-   "arquivos_puxados": 7
+   "arquivos_puxados": 10
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/dev/challenge-examples",
+   "componente": null,
+   "arquivo": "src/pages/admin/DevChallengeExamplesPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useCallback",
+    "useContext",
+    "useDevChallenge",
+    "useEffect",
+    "useRef",
+    "useState",
+    "useStepUpAuth"
+   ],
+   "hooks_locais": [
+    "useDevChallenge",
+    "useStepUpAuth"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "mcp-keys-update"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "dialog"
+   ],
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -4679,6 +5374,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIndustryCategoryTrends",
@@ -4686,7 +5382,8 @@
     "useMemo",
     "useNavigate",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
     "useBICategoryFocus",
@@ -4697,10 +5394,12 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useIndustryCategoryTrends",
     "useIndustryTrends"
    ],
    "tabelas": [
+    "cms_config",
     "order_items",
     "orders"
    ],
@@ -4721,7 +5420,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -4736,14 +5435,19 @@
    "definida_em": "src/routes/config/products.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useDropboxFiles",
     "useEffect",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useDropboxFiles"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "dropbox-list"
@@ -4751,7 +5455,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 10
+   "arquivos_puxados": 11
   },
   {
    "protegida": true,
@@ -4769,6 +5473,7 @@
     "useCategoriesByIds",
     "useCategoryById",
     "useCategoryIcons",
+    "useCmsConfig",
     "useColorFilterController",
     "useColorGroups",
     "useColorNuances",
@@ -4795,6 +5500,7 @@
     "useStockActivity",
     "useStockDailySummary",
     "useStockVelocity",
+    "useSyncExternalStore",
     "useToast",
     "useVariantStock",
     "useVirtualizer"
@@ -4803,6 +5509,7 @@
     "useCategoriesByIds",
     "useCategoryById",
     "useCategoryIcons",
+    "useCmsConfig",
     "useColorGroups",
     "useColorNuances",
     "useColorSystem",
@@ -4819,7 +5526,8 @@
     "useVariantStock"
    ],
    "tabelas": [
-    "category_icons"
+    "category_icons",
+    "cms_config"
    ],
    "rpcs": [],
    "edges": [
@@ -4841,7 +5549,7 @@
     "radiogroup",
     "status"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 96
   },
   {
    "protegida": true,
@@ -4856,6 +5564,7 @@
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useCrmCompanies",
     "useEffect",
     "useExternalBusinessSectors",
@@ -4883,9 +5592,11 @@
     "useExternalSuppliers",
     "useExternalTags",
     "useExternalTechniques",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useCrmCompanies",
     "useExternalBusinessSectors",
     "useExternalCategories",
@@ -4912,7 +5623,9 @@
     "useExternalTags",
     "useExternalTechniques"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "external-db-bridge",
@@ -4921,7 +5634,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 24
   },
   {
    "protegida": true,
@@ -4947,6 +5660,7 @@
     "useCatalogSelection",
     "useCategoryIcons",
     "useCloseOnOutsideClick",
+    "useCmsConfig",
     "useCollectionState",
     "useCollections",
     "useCollectionsContext",
@@ -5012,6 +5726,7 @@
     "useSparklineData",
     "useSparklineHover",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUndoStack",
     "useUserProfile",
@@ -5030,6 +5745,7 @@
     "useAuthAAL",
     "useCatalogSelection",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -5071,6 +5787,7 @@
    ],
    "tabelas": [
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -5112,7 +5829,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -5129,6 +5846,7 @@
     "useAuth",
     "useAuthAAL",
     "useBICategoryFocus",
+    "useBIDossierExport",
     "useCallback",
     "useChurnRisk",
     "useClientAffinity",
@@ -5140,6 +5858,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useContext",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
@@ -5162,6 +5881,7 @@
     "useSearchParams",
     "useSeasonalPeakNotifications",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -5169,6 +5889,7 @@
     "useAuth",
     "useAuthAAL",
     "useBICategoryFocus",
+    "useBIDossierExport",
     "useChurnRisk",
     "useClientAffinity",
     "useClientBI",
@@ -5177,6 +5898,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
     "useCrmCompany",
@@ -5191,6 +5913,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "industry_recommendations",
     "order_items",
     "orders",
@@ -5227,7 +5950,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -5249,6 +5972,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
     "useCrmCompany",
@@ -5262,7 +5986,8 @@
     "useQuery",
     "useSearchParams",
     "useSingleClientComparisonRow",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
     "useClientAffinity",
@@ -5272,6 +5997,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
     "useCrmCompany",
@@ -5282,6 +6008,7 @@
     "useSingleClientComparisonRow"
    ],
    "tabelas": [
+    "cms_config",
     "order_items",
     "orders"
    ],
@@ -5301,7 +6028,7 @@
     "combobox",
     "status"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -5339,6 +6066,7 @@
     "useCategoryProductIds",
     "useCloseOnOutsideClick",
     "useClosingTransition",
+    "useCmsConfig",
     "useCollectionState",
     "useCollections",
     "useCollectionsContext",
@@ -5493,6 +6221,7 @@
     "useSuggestionKeyboard",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSyncExternalStore",
     "useToast",
     "useToggleRamoAtividade",
     "useToggleSegmento",
@@ -5532,6 +6261,7 @@
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorEnrichment",
@@ -5651,6 +6381,7 @@
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -5693,7 +6424,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 259
   },
   {
    "protegida": true,
@@ -5831,6 +6562,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useEnrollmentClose",
@@ -5846,6 +6578,7 @@
     "useRef",
     "useStartEnrollment",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles",
     "useVerifyEnrollment"
@@ -5853,10 +6586,12 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "pa_notification_settings",
     "postos_atendimento",
     "profiles",
@@ -5879,7 +6614,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -5896,6 +6631,8 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCanaisDoGestor",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -5905,16 +6642,19 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "limit_increase_requests",
     "profiles",
     "sicoob_approval_requests",
@@ -5943,7 +6683,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -5961,6 +6701,7 @@
     "useAuthAAL",
     "useBudgetAuditData",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -5968,17 +6709,20 @@
     "useRef",
     "useScrollLockFix",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useScrollLockFix",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "pa_budget_entries",
     "pa_budgets",
     "postos_atendimento",
@@ -6006,7 +6750,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 45
   },
   {
    "protegida": true,
@@ -6023,6 +6767,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -6031,16 +6776,19 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "cooperativas",
     "cost_centers",
     "pa_budget_allocations",
@@ -6064,7 +6812,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -6086,6 +6834,7 @@
     "useCallback",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
@@ -6098,9 +6847,12 @@
     "useExportJobs",
     "useFiltrosDePedidosNaUrl",
     "useId",
+    "useIsDndActive",
     "useIsMobile",
     "useLocation",
     "useManagerDashboardStats",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMemo",
     "useMonthlySalesGoal",
     "useMutation",
@@ -6142,7 +6894,9 @@
     "useSmartBackRegistration",
     "useSmartNavigation",
     "useState",
+    "useSyncExternalStore",
     "useTrackNavigation",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -6155,13 +6909,17 @@
     "useAuthAAL",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDuplicateEntity",
     "useExportJobs",
+    "useIsDndActive",
     "useIsMobile",
     "useManagerDashboardStats",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMonthlySalesGoal",
     "useNavigationStore",
     "useNotificationPreferences",
@@ -6191,6 +6949,7 @@
     "useSicoobOrdersOptimistic",
     "useSmartAlerts",
     "useSmartNavigation",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -6203,6 +6962,7 @@
     "cart_items",
     "cart_templates",
     "city_whitelist",
+    "cms_config",
     "cooperativas",
     "export_jobs",
     "exports",
@@ -6240,7 +7000,8 @@
     "sicoob_order_payments",
     "sicoob_orders",
     "telemetry_logs",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "add_sicoob_order_invoice",
@@ -6251,11 +7012,17 @@
     "convert_quote_to_sicoob_order",
     "create_organization_with_owner",
     "decide_sicoob_order_artwork",
+    "dispatch_sicoob_quote_consolidation",
     "duplicate_order_atomic",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
+    "get_unread_count",
+    "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "prepare_sicoob_order_confirmation",
     "record_sicoob_order_payment",
     "refund_sicoob_order_payment",
@@ -6270,7 +7037,6 @@
     "external-db-bridge",
     "log-login-attempt",
     "send-transactional-email",
-    "sicoob-artwork-register",
     "sicoob-document-ingest",
     "sicoob-reorder",
     "system-healthcheck"
@@ -6294,7 +7060,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 168
   },
   {
    "protegida": true,
@@ -6311,6 +7077,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useInvitationFields",
@@ -6325,16 +7092,19 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "sicoob_invitation_events",
     "user_roles"
@@ -6358,7 +7128,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -6372,14 +7142,20 @@
    "arquivo": "src/pages/sicoob/GestorDelegationsPage.tsx",
    "definida_em": "src/routes/config/sicoob-rbac.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
     "useMutation",
     "useQuery",
     "useQueryClient",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "sicoob_approval_delegations"
    ],
@@ -6394,7 +7170,63 @@
    "papeis": [
     "dialog"
    ],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 18
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/gestor/metas",
+   "componente": null,
+   "arquivo": "src/pages/sicoob/GestorMetasPage.tsx",
+   "definida_em": "src/routes/config/sicoob-rbac.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useTeamMembers",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "profiles",
+    "sales_goals",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 44
   },
   {
    "protegida": true,
@@ -6414,6 +7246,7 @@
     "useBulkSelection",
     "useCallback",
     "useChart",
+    "useCmsConfig",
     "useConsolidatedData",
     "useConsolidationFilters",
     "useConsolidationHistory",
@@ -6429,6 +7262,7 @@
     "useKanbanDrag",
     "useLinkedOrder",
     "useListSelection",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -6456,6 +7290,7 @@
     "useShareController",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useTooltipLabel",
     "useUserProfile",
     "useUserRoles"
@@ -6464,6 +7299,7 @@
     "useAuth",
     "useAuthAAL",
     "useBulkSelection",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
@@ -6483,6 +7319,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "orders",
     "organization_members",
     "organizations",
@@ -6502,6 +7339,7 @@
     "bulk_update_quote_status_atomic",
     "consolidate_sicoob_quotes",
     "create_organization_with_owner",
+    "dispatch_sicoob_quote_consolidation",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "save_quote_atomic_attested",
@@ -6523,11 +7361,12 @@
     "button",
     "dev",
     "dialog",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 136
+   "arquivos_puxados": 138
   },
   {
    "protegida": true,
@@ -6544,6 +7383,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useEnrollmentClose",
@@ -6559,6 +7399,7 @@
     "useRef",
     "useStartEnrollment",
     "useState",
+    "useSyncExternalStore",
     "useTetoData",
     "useUserProfile",
     "useUserRoles",
@@ -6567,10 +7408,12 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "cooperativa_budgets",
     "pa_budgets",
     "postos_atendimento",
@@ -6596,7 +7439,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -6610,20 +7453,25 @@
    "arquivo": "src/pages/PWAInstallPage.tsx",
    "definida_em": "src/routes/config/tools.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "usePWAInstall",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "usePWAInstall"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 9
   },
   {
    "protegida": true,
@@ -6642,6 +7490,7 @@
     "useCallback",
     "useCategories",
     "useCategoryRanking",
+    "useCmsConfig",
     "useCommercialKPIs",
     "useContext",
     "useCrmCompanies",
@@ -6700,6 +7549,7 @@
     "useSupplierNames",
     "useSupplierSales",
     "useSuppliers",
+    "useSyncExternalStore",
     "useToast",
     "useTopClients",
     "useTrendingProducts",
@@ -6711,6 +7561,7 @@
     "useAuthAAL",
     "useCategories",
     "useCategoryRanking",
+    "useCmsConfig",
     "useCommercialKPIs",
     "useCrmCompanies",
     "useCurrentOrgId",
@@ -6766,6 +7617,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "order_items",
     "orders",
     "organization_members",
@@ -6798,7 +7650,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 120
   },
   {
    "protegida": false,
@@ -6812,13 +7664,19 @@
    "arquivo": "src/pages/PublicKitViewPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useMemo",
     "usePublicKitData",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "kit-public-view"
@@ -6826,7 +7684,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -6893,6 +7751,7 @@
    "arquivo": "src/pages/PublicFavoriteListPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useFavoriteReactions",
     "useMemo",
@@ -6900,13 +7759,17 @@
     "useMyListReactions",
     "usePublicFavoriteListData",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useFavoriteReactions",
     "useMyListReactions"
    ],
    "tabelas": [
+    "cms_config",
     "favorite_item_reactions"
    ],
    "rpcs": [
@@ -6922,7 +7785,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -6941,7 +7804,9 @@
     "useAuthAAL",
     "useAuthenticatedRedirect",
     "useCallback",
+    "useCmsConfig",
     "useContext",
+    "useCorporateLogin",
     "useEffect",
     "useIPValidation",
     "useLocation",
@@ -6951,6 +7816,7 @@
     "useRef",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles"
@@ -6958,6 +7824,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useIPValidation",
     "usePasswordResetRequests",
     "useToast",
@@ -6965,7 +7832,9 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
+    "system_settings",
     "user_roles"
    ],
    "rpcs": [
@@ -6986,7 +7855,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -7004,7 +7873,9 @@
     "useAuthAAL",
     "useAuthenticatedRedirect",
     "useCallback",
+    "useCmsConfig",
     "useContext",
+    "useCorporateLogin",
     "useEffect",
     "useIPValidation",
     "useLocation",
@@ -7014,6 +7885,7 @@
     "useRef",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles"
@@ -7021,6 +7893,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useIPValidation",
     "usePasswordResetRequests",
     "useToast",
@@ -7028,7 +7901,9 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
+    "system_settings",
     "user_roles"
    ],
    "rpcs": [
@@ -7049,7 +7924,83 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 47
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/loja",
+   "componente": null,
+   "arquivo": "src/pages/sicoob/StorePage.tsx",
+   "definida_em": "src/routes/config/products.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useCmsConfig",
+    "useContext",
+    "useCustomizationPriceReactive",
+    "useCustomizationPriceV2",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useNavigate",
+    "useOptionalSellerCartContext",
+    "useProductPrintAreasV2",
+    "useProductsCatalog",
+    "useProductsLightweight",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useSellerCartContext",
+    "useSellerCarts",
+    "useState",
+    "useSyncExternalStore",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useCmsConfig",
+    "useCustomizationPriceReactive",
+    "useCustomizationPriceV2",
+    "useOptionalSellerCartContext",
+    "useProductPrintAreasV2",
+    "useProductsCatalog",
+    "useProductsLightweight",
+    "useSellerCartContext",
+    "useSellerCarts",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "cms_config",
+    "profiles",
+    "seller_cart_items",
+    "seller_carts",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt",
+    "system-healthcheck"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "manager"
+   ],
+   "arquivos_puxados": 73
   },
   {
    "protegida": false,
@@ -7063,11 +8014,18 @@
    "arquivo": "src/pages/sicoob/StorefrontDemoPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useMemo",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -7077,7 +8035,7 @@
    "papeis": [
     "img"
    ],
-   "arquivos_puxados": 6
+   "arquivos_puxados": 9
   },
   {
    "protegida": true,
@@ -7098,15 +8056,18 @@
     "useAuthAAL",
     "useCallback",
     "useCampaignSettings",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useCustomizationState",
     "useDebounce",
     "useEffect",
+    "useEscritasDeComentario",
     "useFilteredTechniques",
     "useFocusTrap",
     "useFormularioDeComentario",
+    "useGenerationShares",
     "useKeyboardShortcut",
     "useLocation",
     "useMagicUpFeedback",
@@ -7122,6 +8083,7 @@
     "useRef",
     "useSearchAsYouType",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -7130,11 +8092,13 @@
     "useAriaLive",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDebounce",
     "useFilteredTechniques",
     "useFocusTrap",
+    "useGenerationShares",
     "useKeyboardShortcut",
     "useMagicUpFeedback",
     "useMagicUpGeneration",
@@ -7146,10 +8110,12 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "magic_up_brand_kits",
     "magic_up_campaigns",
     "magic_up_comments",
     "magic_up_generations",
+    "magic_up_public_shares",
     "magic_up_reactions",
     "profiles",
     "user_roles"
@@ -7182,7 +8148,34 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 116
+   "arquivos_puxados": 122
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/magic-up-publico/:token",
+   "componente": null,
+   "arquivo": "src/pages/MagicUpPublicSharePage.tsx",
+   "definida_em": "src/routes/config/public.ts",
+   "hooks": [
+    "useCallback",
+    "useEffect",
+    "useEnviarComentarioPublico",
+    "usePublicShareView",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 10
   },
   {
    "protegida": true,
@@ -7197,6 +8190,8 @@
    "definida_em": "src/routes/config/tools.ts",
    "hooks": [
     "useCallback",
+    "useCandidatosDaCategoria",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDebounce",
@@ -7211,9 +8206,11 @@
     "useRef",
     "useRelatedProducts",
     "useSearchAsYouType",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDebounce",
@@ -7224,7 +8221,9 @@
     "useRelatedProducts",
     "useSearchAsYouType"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "external-db-bridge",
@@ -7236,7 +8235,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 69
   },
   {
    "protegida": true,
@@ -7253,6 +8252,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomKitPersistence",
     "useEffect",
@@ -7268,12 +8268,14 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomKitPersistence",
     "useKitAutoSave",
     "useKitShare",
@@ -7284,6 +8286,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "custom_kits",
     "kit_share_tokens",
     "kit_templates",
@@ -7307,7 +8310,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 61
+   "arquivos_puxados": 64
   },
   {
    "protegida": true,
@@ -7325,6 +8328,7 @@
     "useAuthAAL",
     "useBulkSelection",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -7334,6 +8338,7 @@
     "useId",
     "useLinkedOrder",
     "useListSelection",
+    "useLocation",
     "useMemo",
     "useMutation",
     "useNavigate",
@@ -7358,6 +8363,7 @@
     "useShareController",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -7365,6 +8371,7 @@
     "useAuth",
     "useAuthAAL",
     "useBulkSelection",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
@@ -7381,6 +8388,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "notifications",
     "order_approval_history",
     "order_audit_events",
@@ -7400,7 +8408,8 @@
     "quotes",
     "role_permissions",
     "telemetry_logs",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "append_quote_history_note",
@@ -7430,11 +8439,12 @@
     "button",
     "dev",
     "dialog",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 121
+   "arquivos_puxados": 123
   },
   {
    "protegida": true,
@@ -7456,6 +8466,7 @@
     "useAuthAAL",
     "useCallback",
     "useClientFuzzySearch",
+    "useCmsConfig",
     "useContext",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
@@ -7506,6 +8517,7 @@
     "useSendTurn",
     "useState",
     "useSuccessAnimation",
+    "useSyncExternalStore",
     "useTechniqueHandlers",
     "useTechniqueState",
     "useUserProfile",
@@ -7517,6 +8529,7 @@
     "useAuth",
     "useAuthAAL",
     "useClientFuzzySearch",
+    "useCmsConfig",
     "useCrmCompanies",
     "useCrmCompaniesLegacy",
     "useCrmCompany",
@@ -7554,6 +8567,8 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "art_file_attachments",
+    "cms_config",
     "generated_mockups",
     "mockup_drafts",
     "mockup_templates",
@@ -7569,6 +8584,7 @@
     "external-db-bridge",
     "generate-mockup",
     "log-login-attempt",
+    "secure-upload",
     "system-healthcheck"
    ],
    "canais_realtime": [],
@@ -7586,10 +8602,11 @@
     "manager",
     "menu",
     "separator",
+    "status",
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 173
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -7606,22 +8623,26 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useQuery",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "generated_mockups",
     "profiles",
     "user_roles"
@@ -7640,7 +8661,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -7657,6 +8678,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomKitPersistence",
     "useCustomKitsRealtime",
@@ -7701,6 +8723,7 @@
     "useSmartNavigation",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useTemplateSnapshot",
     "useTrackNavigation",
     "useUnsavedChangesGuard",
@@ -7710,6 +8733,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomKitPersistence",
     "useCustomKitsRealtime",
     "useCustomizationPriceCalculator",
@@ -7744,6 +8768,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "custom_kits",
     "kit_collaborators",
     "kit_comments",
@@ -7805,19 +8830,27 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
+    "useIsDndActive",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMemo",
     "useMutation",
     "useNavigate",
     "useNotificationOmnichannel",
     "useNotificationPreferences",
     "useNotifications",
+    "useOrderNotifications",
+    "useOrderStatusNotifications",
     "usePushNotifications",
     "useQuery",
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
+    "useUnreadNotificationsCount",
     "useUserProfile",
     "useUserRoles",
     "useWorkspaceNotifications"
@@ -7825,18 +8858,27 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
+    "useIsDndActive",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useNotificationOmnichannel",
     "useNotificationPreferences",
     "useNotifications",
+    "useOrderNotifications",
+    "useOrderStatusNotifications",
     "usePushNotifications",
+    "useUnreadNotificationsCount",
     "useUserProfile",
     "useUserRoles",
     "useWorkspaceNotifications"
    ],
    "tabelas": [
+    "cms_config",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
+    "notifications",
     "profiles",
     "push_subscriptions",
     "scheduled_notifications",
@@ -7844,7 +8886,11 @@
     "workspace_notifications"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "get_sicoob_access_state",
+    "get_unread_count",
+    "is_dnd_active",
+    "mark_all_notifications_read",
+    "mark_notification_read"
    ],
    "edges": [
     "crm-db-bridge",
@@ -7858,9 +8904,10 @@
    "papeis": [
     "admin",
     "dialog",
-    "manager"
+    "manager",
+    "status"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 58
   },
   {
    "protegida": true,
@@ -7881,6 +8928,7 @@
     "useCallback",
     "useCategoryIcons",
     "useCloseOnOutsideClick",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -7929,6 +8977,7 @@
     "useSparklineData",
     "useSparklineHover",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles"
@@ -7937,6 +8986,7 @@
     "useAuth",
     "useAuthAAL",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -7975,6 +9025,7 @@
    ],
    "tabelas": [
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -8006,7 +9057,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 144
+   "arquivos_puxados": 145
   },
   {
    "protegida": true,
@@ -8024,6 +9075,7 @@
     "useAuthAAL",
     "useBulkSelection",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8033,6 +9085,7 @@
     "useId",
     "useLinkedOrder",
     "useListSelection",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -8056,6 +9109,7 @@
     "useShareController",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -8063,6 +9117,7 @@
     "useAuth",
     "useAuthAAL",
     "useBulkSelection",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
@@ -8079,6 +9134,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "orders",
     "organization_members",
     "organizations",
@@ -8116,11 +9172,12 @@
     "button",
     "dev",
     "dialog",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -8143,6 +9200,7 @@
     "useBodyScrollLock",
     "useCallback",
     "useCatalogRecord",
+    "useCmsConfig",
     "useCommentItemState",
     "useContext",
     "useConvertQuoteToOrder",
@@ -8186,6 +9244,7 @@
     "useRef",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles",
@@ -8194,6 +9253,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8220,6 +9280,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "discount_approval_requests",
     "notifications",
     "order_approval_history",
@@ -8259,6 +9320,7 @@
     "convert_quote_to_sicoob_order",
     "create_organization_with_owner",
     "duplicate_order_atomic",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_order_audit_event",
@@ -8292,7 +9354,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 159
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -8306,11 +9368,13 @@
    "arquivo": "src/pages/QuoteBuilderPage.tsx",
    "definida_em": "src/routes/config/quotes.ts",
    "hooks": [
+    "useAIRecommendations",
     "useAuth",
     "useAuthAAL",
     "useAutoSave",
     "useCallback",
     "useCatalogRecord",
+    "useCmsConfig",
     "useCompanyContactData",
     "useContext",
     "useCrossTabDraftGuard",
@@ -8330,6 +9394,7 @@
     "useHasChanges",
     "useId",
     "useLocation",
+    "useMedianMargin",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -8366,14 +9431,17 @@
     "useSortable",
     "useState",
     "useSummaryModel",
+    "useSyncExternalStore",
     "useUnsavedChangesGuard",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
+    "useAIRecommendations",
     "useAuth",
     "useAuthAAL",
     "useAutoSave",
+    "useCmsConfig",
     "useCustomizationPriceCalculator",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8407,6 +9475,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "discount_approval_requests",
     "organization_members",
     "organizations",
@@ -8431,6 +9500,7 @@
     "confirm_sicoob_order",
     "consolidate_sicoob_quotes",
     "create_organization_with_owner",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_rls_denial",
@@ -8459,11 +9529,12 @@
     "dialog",
     "manager",
     "owner",
+    "separator",
     "status",
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -8486,6 +9557,7 @@
     "useBodyScrollLock",
     "useCallback",
     "useCatalogRecord",
+    "useCmsConfig",
     "useCommentItemState",
     "useContext",
     "useConvertQuoteToOrder",
@@ -8529,6 +9601,7 @@
     "useRef",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles",
@@ -8537,6 +9610,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8563,6 +9637,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "discount_approval_requests",
     "notifications",
     "order_approval_history",
@@ -8602,6 +9677,7 @@
     "convert_quote_to_sicoob_order",
     "create_organization_with_owner",
     "duplicate_order_atomic",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_order_audit_event",
@@ -8635,7 +9711,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 159
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -8654,6 +9730,7 @@
     "useAuthAAL",
     "useCallback",
     "useChart",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8661,6 +9738,7 @@
     "useDashboardClients",
     "useEffect",
     "useId",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -8674,6 +9752,7 @@
     "useRef",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useTooltipLabel",
     "useUserProfile",
     "useUserRoles"
@@ -8681,6 +9760,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOrganization",
@@ -8694,6 +9774,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "organization_members",
     "organizations",
     "profiles",
@@ -8729,11 +9810,12 @@
     "admin",
     "button",
     "dev",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -8751,6 +9833,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -8759,6 +9842,7 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -8766,10 +9850,12 @@
     "useApprovalRequests",
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "limit_increase_requests",
     "profiles",
     "sicoob_approval_requests",
@@ -8783,6 +9869,7 @@
     "can_decide_limit_increase",
     "confirm_sicoob_order",
     "decide_limit_increase_request",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_sicoob_access_state",
     "prepare_sicoob_order_confirmation",
     "reject_sicoob_order",
@@ -8804,7 +9891,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": true,
@@ -8822,12 +9909,14 @@
     "useAuthAAL",
     "useBulkQuoteActions",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useEffect",
     "useId",
     "useKanbanDrag",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -8844,12 +9933,14 @@
     "useSensors",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOrganization",
@@ -8863,6 +9954,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "organization_members",
     "organizations",
     "profiles",
@@ -8897,11 +9989,12 @@
    "papeis": [
     "admin",
     "dev",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -8919,6 +10012,7 @@
     "useAuthAAL",
     "useBulkSelection",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -8928,6 +10022,7 @@
     "useId",
     "useLinkedOrder",
     "useListSelection",
+    "useLocation",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -8951,6 +10046,7 @@
     "useShareController",
     "useSortable",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
@@ -8958,6 +10054,7 @@
     "useAuth",
     "useAuthAAL",
     "useBulkSelection",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useFiltrosNaUrl",
@@ -8974,6 +10071,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "orders",
     "organization_members",
     "organizations",
@@ -9011,11 +10109,12 @@
     "button",
     "dev",
     "dialog",
+    "group",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 115
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -9029,11 +10128,13 @@
    "arquivo": "src/pages/QuoteBuilderPage.tsx",
    "definida_em": "src/routes/config/quotes.ts",
    "hooks": [
+    "useAIRecommendations",
     "useAuth",
     "useAuthAAL",
     "useAutoSave",
     "useCallback",
     "useCatalogRecord",
+    "useCmsConfig",
     "useCompanyContactData",
     "useContext",
     "useCrossTabDraftGuard",
@@ -9053,6 +10154,7 @@
     "useHasChanges",
     "useId",
     "useLocation",
+    "useMedianMargin",
     "useMemo",
     "useNavigate",
     "useOrganization",
@@ -9089,14 +10191,17 @@
     "useSortable",
     "useState",
     "useSummaryModel",
+    "useSyncExternalStore",
     "useUnsavedChangesGuard",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
+    "useAIRecommendations",
     "useAuth",
     "useAuthAAL",
     "useAutoSave",
+    "useCmsConfig",
     "useCustomizationPriceCalculator",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -9130,6 +10235,7 @@
    ],
    "tabelas": [
     "admin_audit_log",
+    "cms_config",
     "discount_approval_requests",
     "organization_members",
     "organizations",
@@ -9154,6 +10260,7 @@
     "confirm_sicoob_order",
     "consolidate_sicoob_quotes",
     "create_organization_with_owner",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
     "log_rls_denial",
@@ -9182,11 +10289,12 @@
     "dialog",
     "manager",
     "owner",
+    "separator",
     "status",
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 165
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -9203,6 +10311,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -9220,6 +10329,7 @@
     "useRef",
     "useSalesScope",
     "useState",
+    "useSyncExternalStore",
     "useTemplateActions",
     "useTemplateFilters",
     "useTemplateSellers",
@@ -9230,6 +10340,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOrganization",
@@ -9243,6 +10354,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "organization_members",
     "organizations",
     "profiles",
@@ -9374,6 +10486,7 @@
     "useCallback",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
@@ -9384,8 +10497,11 @@
     "useExportJobs",
     "useFiltrosDePedidosNaUrl",
     "useId",
+    "useIsDndActive",
     "useIsMobile",
     "useLocation",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMemo",
     "useMonthlySalesGoal",
     "useMutation",
@@ -9415,7 +10531,9 @@
     "useSmartBackRegistration",
     "useSmartNavigation",
     "useState",
+    "useSyncExternalStore",
     "useTrackNavigation",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -9428,12 +10546,16 @@
     "useAuthAAL",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDuplicateEntity",
     "useExportJobs",
+    "useIsDndActive",
     "useIsMobile",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMonthlySalesGoal",
     "useNavigationStore",
     "useNotificationPreferences",
@@ -9453,6 +10575,7 @@
     "useSalesScope",
     "useSmartAlerts",
     "useSmartNavigation",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -9465,6 +10588,7 @@
     "cart_items",
     "cart_templates",
     "city_whitelist",
+    "cms_config",
     "export_jobs",
     "exports",
     "ip_whitelist",
@@ -9492,7 +10616,8 @@
     "sicoob_order_invoices",
     "sicoob_orders",
     "telemetry_logs",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "add_sicoob_order_invoice",
@@ -9504,8 +10629,12 @@
     "duplicate_order_atomic",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
+    "get_unread_count",
+    "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "retry_own_sicoob_export_job",
     "save_quote_atomic_attested",
     "save_quote_atomic_idempotent_attested"
@@ -9535,7 +10664,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 134
   },
   {
    "protegida": true,
@@ -9560,6 +10689,7 @@
     "useCallback",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useContext",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
@@ -9569,8 +10699,11 @@
     "useExportJobs",
     "useFulfillmentForm",
     "useId",
+    "useIsDndActive",
     "useIsMobile",
     "useLogisticsTracking",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMemo",
     "useMonthlySalesGoal",
     "useMutation",
@@ -9602,8 +10735,11 @@
     "useRealtimeSync",
     "useRef",
     "useSalesScope",
+    "useSicoobBudget",
     "useSmartAlerts",
     "useState",
+    "useSyncExternalStore",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -9616,13 +10752,17 @@
     "useAuthAAL",
     "useCart",
     "useCartTemplates",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDuplicateEntity",
     "useExportJobs",
+    "useIsDndActive",
     "useIsMobile",
     "useLogisticsTracking",
+    "useMarkAllNotificationsRead",
+    "useMarkNotificationRead",
     "useMonthlySalesGoal",
     "useNotificationPreferences",
     "useOrderActions",
@@ -9648,7 +10788,9 @@
     "useRBAC",
     "useRealtimeSync",
     "useSalesScope",
+    "useSicoobBudget",
     "useSmartAlerts",
+    "useUnreadNotificationsCount",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -9661,6 +10803,7 @@
     "cart_items",
     "cart_templates",
     "city_whitelist",
+    "cms_config",
     "export_jobs",
     "ip_whitelist",
     "notification_preferences",
@@ -9679,18 +10822,21 @@
     "organizations",
     "pa_budgets",
     "pa_category_thresholds",
+    "postos_atendimento",
     "profiles",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
     "role_permissions",
     "scheduled_exports",
+    "sicoob_budget_audit",
     "sicoob_order_artwork_versions",
     "sicoob_order_invoices",
     "sicoob_order_payments",
     "sicoob_orders",
     "telemetry_logs",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "add_sicoob_order_invoice",
@@ -9703,8 +10849,12 @@
     "duplicate_order_atomic",
     "get_quote_save_idempotent_replay",
     "get_sicoob_access_state",
+    "get_unread_count",
+    "is_dnd_active",
     "log_order_audit_event",
     "log_rls_denial",
+    "mark_all_notifications_read",
+    "mark_notification_read",
     "record_sicoob_order_payment",
     "refund_sicoob_order_payment",
     "retry_own_sicoob_export_job",
@@ -9716,7 +10866,6 @@
     "external-db-bridge",
     "log-login-attempt",
     "send-transactional-email",
-    "sicoob-artwork-register",
     "sicoob-document-ingest",
     "sicoob-reorder",
     "system-healthcheck"
@@ -9725,12 +10874,14 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "dev",
+    "dialog",
     "manager",
     "owner",
     "supervisor"
    ],
-   "arquivos_puxados": 141
+   "arquivos_puxados": 151
   },
   {
    "protegida": true,
@@ -9750,6 +10901,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useConvertQuoteToOrder",
     "useEffect",
@@ -9770,6 +10922,7 @@
     "useQueryClient",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUpdateOrder",
     "useUserProfile",
     "useUserRoles"
@@ -9777,6 +10930,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useConvertQuoteToOrder",
     "useOrderActions",
     "useOrderAudit",
@@ -9793,6 +10947,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "notifications",
     "order_approval_history",
     "order_audit_events",
@@ -9808,7 +10963,8 @@
     "sicoob_order_artwork_versions",
     "sicoob_order_invoices",
     "sicoob_order_payments",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "add_sicoob_order_invoice",
@@ -9825,7 +10981,6 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
-    "sicoob-artwork-register",
     "sicoob-document-ingest"
    ],
    "canais_realtime": [],
@@ -9835,7 +10990,7 @@
     "all",
     "manager"
    ],
-   "arquivos_puxados": 56
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -9855,22 +11010,26 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
     "useMutation",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -9888,7 +11047,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 39
+   "arquivos_puxados": 40
   },
   {
    "protegida": true,
@@ -10069,7 +11228,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 195
   },
   {
    "protegida": true,
@@ -10107,6 +11266,7 @@
     "useCategoryProductIds",
     "useCloseOnOutsideClick",
     "useClosingTransition",
+    "useCmsConfig",
     "useCollectionState",
     "useCollections",
     "useCollectionsContext",
@@ -10261,6 +11421,7 @@
     "useSuggestionKeyboard",
     "useSupplierSalesRanking",
     "useSuppliers",
+    "useSyncExternalStore",
     "useToast",
     "useToggleRamoAtividade",
     "useToggleSegmento",
@@ -10300,6 +11461,7 @@
     "useCategoryById",
     "useCategoryDescendants",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorEnrichment",
@@ -10419,6 +11581,7 @@
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -10461,7 +11624,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 259
   },
   {
    "protegida": false,
@@ -10475,15 +11638,21 @@
    "arquivo": "src/pages/QuoteApprovalPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
     "useQuoteApprovalToken",
     "useSignature",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useQuoteApprovalToken"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "quote-approval"
@@ -10491,7 +11660,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": false,
@@ -10598,6 +11767,7 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useIndustryCategoryTrends",
@@ -10605,7 +11775,8 @@
     "useMemo",
     "useNavigate",
     "useQuery",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
     "useBICategoryFocus",
@@ -10616,10 +11787,12 @@
     "useClientOrdersHistory",
     "useClientSeasonality",
     "useClientVsIndustry",
+    "useCmsConfig",
     "useIndustryCategoryTrends",
     "useIndustryTrends"
    ],
    "tabelas": [
+    "cms_config",
     "order_items",
     "orders"
    ],
@@ -10640,7 +11813,7 @@
     "dialog",
     "status"
    ],
-   "arquivos_puxados": 46
+   "arquivos_puxados": 47
   },
   {
    "protegida": false,
@@ -10654,6 +11827,7 @@
    "arquivo": "src/pages/PublicFavoriteListPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useFavoriteReactions",
     "useMemo",
@@ -10661,13 +11835,17 @@
     "useMyListReactions",
     "usePublicFavoriteListData",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useFavoriteReactions",
     "useMyListReactions"
    ],
    "tabelas": [
+    "cms_config",
     "favorite_item_reactions"
    ],
    "rpcs": [
@@ -10683,7 +11861,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -10697,13 +11875,19 @@
    "arquivo": "src/pages/PublicKitViewPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
     "useMemo",
     "usePublicKitData",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
-   "hooks_locais": [],
-   "tabelas": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "kit-public-view"
@@ -10711,7 +11895,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 9
+   "arquivos_puxados": 10
   },
   {
    "protegida": false,
@@ -10725,15 +11909,21 @@
    "arquivo": "src/pages/QuoteApprovalPage.tsx",
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
+    "useCmsConfig",
+    "useEffect",
     "useQuery",
     "useQuoteApprovalToken",
     "useSignature",
-    "useState"
+    "useState",
+    "useSyncExternalStore"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useQuoteApprovalToken"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "quote-approval"
@@ -10741,7 +11931,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -10817,6 +12007,7 @@
     "useCallback",
     "useCategoryIcons",
     "useCloseOnOutsideClick",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -10862,6 +12053,7 @@
     "useSparklineData",
     "useSparklineHover",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUserProfile",
     "useUserRoles",
@@ -10871,6 +12063,7 @@
     "useAuth",
     "useAuthAAL",
     "useCategoryIcons",
+    "useCmsConfig",
     "useCollections",
     "useCollectionsContext",
     "useColorGroups",
@@ -10905,6 +12098,7 @@
    ],
    "tabelas": [
     "category_icons",
+    "cms_config",
     "collection_items",
     "collection_items_trash",
     "collections",
@@ -10941,7 +12135,7 @@
     "tablist",
     "toolbar"
    ],
-   "arquivos_puxados": 148
+   "arquivos_puxados": 149
   },
   {
    "protegida": false,
@@ -10957,6 +12151,7 @@
    "redireciona": null,
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useDebounce",
     "useEffect",
     "useMemo",
@@ -10967,15 +12162,19 @@
     "useRef",
     "useSearchAsYouType",
     "useState",
+    "useSyncExternalStore",
     "useToast"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useDebounce",
     "usePasswordBreachCheck",
     "useSearchAsYouType",
     "useToast"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -10983,7 +12182,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
   },
   {
    "protegida": false,
@@ -10998,6 +12197,7 @@
    "definida_em": "src/routes/config/public.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useDebounce",
     "useEffect",
     "useMemo",
@@ -11008,15 +12208,19 @@
     "useRef",
     "useSearchAsYouType",
     "useState",
+    "useSyncExternalStore",
     "useToast"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useDebounce",
     "usePasswordBreachCheck",
     "useSearchAsYouType",
     "useToast"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [],
    "canais_realtime": [],
@@ -11024,7 +12228,112 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 15
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "RouteSuspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/seguranca",
+   "componente": "MinhaSegurancaPage",
+   "arquivo": "src/pages/MinhaSegurancaPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAdminProfiles",
+    "useAllowedIPs",
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useCmsConfig",
+    "useContext",
+    "useCountryForm",
+    "useDeviceDetection",
+    "useEffect",
+    "useEnrollmentClose",
+    "useEnrollmentState",
+    "useGeoBlocking",
+    "useGeoCountryActions",
+    "useGeoToggle",
+    "useIpActions",
+    "useIpForm",
+    "useMemo",
+    "useMfaDisable",
+    "useMfaEnrollment",
+    "useNavigate",
+    "useNotifications",
+    "usePasskeyManager",
+    "usePushNotificationSettings",
+    "usePushNotifications",
+    "useRef",
+    "useSecurityData",
+    "useStartEnrollment",
+    "useState",
+    "useSyncExternalStore",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles",
+    "useVerifyEnrollment",
+    "useWebAuthn",
+    "useWorkspaceNotifications"
+   ],
+   "hooks_locais": [
+    "useAllowedIPs",
+    "useAuth",
+    "useAuthAAL",
+    "useCmsConfig",
+    "useDeviceDetection",
+    "useGeoBlocking",
+    "useNotifications",
+    "usePushNotifications",
+    "useSecurityData",
+    "useToast",
+    "useUserProfile",
+    "useUserRoles",
+    "useWebAuthn",
+    "useWorkspaceNotifications"
+   ],
+   "tabelas": [
+    "access_security_settings",
+    "city_whitelist",
+    "cms_config",
+    "ip_whitelist",
+    "login_attempts",
+    "notifications",
+    "profiles",
+    "push_subscriptions",
+    "telemetry_events",
+    "user_known_devices",
+    "user_roles",
+    "workspace_notifications"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "detect-new-device",
+    "external-db-bridge",
+    "log-login-attempt",
+    "webauthn"
+   ],
+   "canais_realtime": [
+    "security-notifications"
+   ],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "alert",
+    "dialog",
+    "manager",
+    "status"
+   ],
+   "arquivos_puxados": 69
   },
   {
    "protegida": true,
@@ -11052,6 +12361,7 @@
    ],
    "rpcs": [
     "confirm_sicoob_order",
+    "escalate_sicoob_order_above_board_ceiling",
     "prepare_sicoob_order_confirmation",
     "request_sicoob_order_approval",
     "transition_sicoob_order_status"
@@ -11062,7 +12372,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 12
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -11079,6 +12389,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -11093,16 +12404,19 @@
     "useRef",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "cooperativas",
     "postos_atendimento",
     "profiles",
@@ -11113,6 +12427,7 @@
    ],
    "rpcs": [
     "confirm_sicoob_order",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_sicoob_access_state",
     "prepare_sicoob_order_confirmation",
     "request_sicoob_order_approval",
@@ -11132,7 +12447,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -11151,8 +12466,11 @@
     "useApprovalThreshold",
     "useAuth",
     "useAuthAAL",
+    "useBoardCeiling",
+    "useBoardCeilingEscalation",
     "useCallback",
     "useCategories",
+    "useCmsConfig",
     "useContext",
     "useCooperativaDoPa",
     "useCustomizationPriceReactive",
@@ -11193,6 +12511,7 @@
     "useSicoobOrderItems",
     "useSicoobShipment",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useUpdateSicoobOrderStatus",
     "useUpdateSicoobShipment",
@@ -11204,7 +12523,9 @@
     "useApprovalThreshold",
     "useAuth",
     "useAuthAAL",
+    "useBoardCeiling",
     "useCategories",
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useOrderComments",
@@ -11232,6 +12553,8 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
+    "cooperativas",
     "cost_centers",
     "limit_increase_requests",
     "notifications",
@@ -11259,7 +12582,8 @@
     "sicoob_order_items",
     "sicoob_order_payments",
     "sicoob_orders",
-    "user_roles"
+    "user_roles",
+    "workspace_notifications"
    ],
    "rpcs": [
     "add_sicoob_order_invoice",
@@ -11270,6 +12594,7 @@
     "decide_limit_increase_request",
     "decide_sicoob_order_artwork",
     "duplicate_order_atomic",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_sicoob_access_state",
     "log_order_audit_event",
     "mutate_sicoob_order_item",
@@ -11288,7 +12613,6 @@
     "external-db-bridge",
     "log-login-attempt",
     "send-transactional-email",
-    "sicoob-artwork-register",
     "sicoob-document-ingest",
     "sicoob-reorder",
     "system-healthcheck"
@@ -11303,7 +12627,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 143
+   "arquivos_puxados": 145
   },
   {
    "protegida": true,
@@ -11320,6 +12644,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useDraggable",
     "useDroppable",
@@ -11334,17 +12659,20 @@
     "useSensors",
     "useSicoobOrdersOptimistic",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useSicoobOrdersOptimistic",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "cooperativas",
     "postos_atendimento",
     "profiles",
@@ -11355,6 +12683,7 @@
    ],
    "rpcs": [
     "confirm_sicoob_order",
+    "escalate_sicoob_order_above_board_ceiling",
     "get_sicoob_access_state",
     "prepare_sicoob_order_confirmation",
     "request_sicoob_order_approval",
@@ -11374,7 +12703,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -11400,10 +12729,11 @@
     "qa_runs"
    ],
    "rpcs": [
-    "qa_preflight_check",
-    "seed_qa_scenario"
+    "qa_preflight_check"
    ],
-   "edges": [],
+   "edges": [
+    "sicoob-seed-qa"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
@@ -11424,6 +12754,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -11431,16 +12762,19 @@
     "useQuery",
     "useRef",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "sicoob_orders",
     "user_roles"
@@ -11460,7 +12794,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 39
   },
   {
    "protegida": true,
@@ -11475,6 +12809,7 @@
    "definida_em": "src/routes/config/tools.ts",
    "hooks": [
     "useCallback",
+    "useCmsConfig",
     "useComparisonSelection",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -11496,6 +12831,7 @@
     "useScreenDirtyState",
     "useSimulatorWizard",
     "useState",
+    "useSyncExternalStore",
     "useUndoableReducer",
     "useVirtualizer",
     "useWizardDrafts",
@@ -11503,6 +12839,7 @@
     "useWizardPricing"
    ],
    "hooks_locais": [
+    "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useExternalPrintAreas",
@@ -11519,6 +12856,7 @@
     "useWizardPricing"
    ],
    "tabelas": [
+    "cms_config",
     "simulator_wizard_drafts"
    ],
    "rpcs": [],
@@ -11532,7 +12870,37 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 98
+  },
+  {
+   "protegida": true,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/simulador-personalizacao",
+   "componente": null,
+   "arquivo": "src/pages/PersonalizationSimulator.tsx",
+   "definida_em": "src/routes/config/tools.ts",
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 8
   },
   {
    "protegida": true,
@@ -11548,6 +12916,7 @@
    "hooks": [
     "useCallback",
     "useCategoriasTecnicas",
+    "useCmsConfig",
     "useCustomizationPriceLegacy",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -11572,6 +12941,7 @@
     "useQuery",
     "useQueryClient",
     "useState",
+    "useSyncExternalStore",
     "useTabelaPorCodigo",
     "useTabelaPrecoPorCodigo",
     "useTabelasPorTecnica",
@@ -11589,6 +12959,7 @@
    ],
    "hooks_locais": [
     "useCategoriasTecnicas",
+    "useCmsConfig",
     "useCustomizationPriceLegacy",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
@@ -11621,7 +12992,9 @@
     "useTecnicasResumo",
     "useTecnicasUnificadas"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "cms_config"
+   ],
    "rpcs": [],
    "edges": [
     "external-db-bridge",
@@ -11632,7 +13005,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 114
+   "arquivos_puxados": 115
   },
   {
    "protegida": false,
@@ -11650,6 +13023,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -11657,16 +13031,19 @@
     "useRef",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -11684,7 +13061,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -11701,6 +13078,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useEffect",
     "useMemo",
@@ -11708,16 +13086,19 @@
     "useRef",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useUserProfile",
     "useUserRoles"
    ],
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useUserProfile",
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "profiles",
     "user_roles"
    ],
@@ -11735,7 +13116,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": true,
@@ -11749,12 +13130,18 @@
    "arquivo": "src/pages/SystemStatusPage.tsx",
    "definida_em": "src/routes/config/dev.ts",
    "hooks": [
+    "useCmsConfig",
     "useEffect",
+    "useQuery",
     "useState",
+    "useSyncExternalStore",
     "useSystemStatusModel"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useCmsConfig"
+   ],
    "tabelas": [
+    "cms_config",
     "profiles"
    ],
    "rpcs": [],
@@ -11762,7 +13149,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 17
   },
   {
    "protegida": true,
@@ -11779,6 +13166,7 @@
     "useAuth",
     "useAuthAAL",
     "useCallback",
+    "useCmsConfig",
     "useContext",
     "useConversionData",
     "useEffect",
@@ -11793,6 +13181,7 @@
     "useSalesScope",
     "useSearchParams",
     "useState",
+    "useSyncExternalStore",
     "useToast",
     "useTrendQueries",
     "useTrendRefresh",
@@ -11808,6 +13197,7 @@
    "hooks_locais": [
     "useAuth",
     "useAuthAAL",
+    "useCmsConfig",
     "useRefetchOnRevision",
     "useSalesScope",
     "useToast",
@@ -11816,6 +13206,7 @@
     "useUserRoles"
    ],
    "tabelas": [
+    "cms_config",
     "orders",
     "product_views",
     "profiles",
@@ -11847,7 +13238,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 68
+   "arquivos_puxados": 69
   },
   {
    "protegida": true,
@@ -11884,6 +13275,7 @@
    "tabelas": [
     "pa_budgets",
     "profiles",
+    "sales_goals",
     "sicoob_order_history",
     "sicoob_orders",
     "user_roles"
@@ -11902,7 +13294,7 @@
     "admin",
     "manager"
    ],
-   "arquivos_puxados": 38
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -12393,6 +13785,15 @@
    "resolve_para": "src/pages/admin/RLSAuditPage.tsx"
   },
   {
+   "rotulo": "Banco externo",
+   "destino": "/admin/external-db",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminExternalDbPage.tsx"
+  },
+  {
    "rotulo": "Bem-vindo ao Brindes Sicoob!",
    "destino": "welcome",
    "grupo": null,
@@ -12400,6 +13801,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/constants/onboarding.ts",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Busca Avançada",
+   "destino": "/busca-avancada",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/AdvancedSearchPage.tsx"
   },
   {
    "rotulo": "Busca Inteligente",
@@ -12506,6 +13916,15 @@
    "resolve_para": null
   },
   {
+   "rotulo": "Chaves de MCP",
+   "destino": "/admin/seguranca/chaves",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminSegurancaChavesPage.tsx"
+  },
+  {
    "rotulo": "CMS",
    "destino": "/admin/cms",
    "grupo": null,
@@ -12513,6 +13932,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/AdminCMSPage.tsx"
+  },
+  {
+   "rotulo": "Cobertura de RLS",
+   "destino": "/admin/auditoria/enterprise",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AuditEnterprisePage.tsx"
   },
   {
    "rotulo": "Coleções",
@@ -12569,6 +13997,15 @@
    "resolve_para": "src/pages/admin/AdminConexoesPage.tsx"
   },
   {
+   "rotulo": "Consumo de IA",
+   "destino": "/admin/consumo-ia",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminAiUsagePage.tsx"
+  },
+  {
    "rotulo": "Convites institucionais",
    "destino": "/gestor/convites",
    "grupo": null,
@@ -12583,6 +14020,15 @@
    "resolve_para": "src/pages/sicoob/SicoobInvitationsPage.tsx"
   },
   {
+   "rotulo": "Cores do design system",
+   "destino": "/admin/design-system/colors",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/ColorDocumentationPage.tsx"
+  },
+  {
    "rotulo": "CRM de Clientes",
    "destino": "clients",
    "grupo": null,
@@ -12590,6 +14036,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/constants/onboarding.ts",
    "resolve_para": null
+  },
+  {
+   "rotulo": "Dashboard executivo",
+   "destino": "/admin/business",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminBusinessDashboardPage.tsx"
   },
   {
    "rotulo": "Delegações de aprovação",
@@ -12613,6 +14068,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/StockDashboardPage.tsx"
+  },
+  {
+   "rotulo": "Evid?ncias",
+   "destino": "/admin/auditoria/evidencias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AuditEvidenceDashboard.tsx"
   },
   {
    "rotulo": "Evidências QA",
@@ -12719,6 +14183,15 @@
    "resolve_para": "src/pages/admin/AdminCadastrosPage.tsx"
   },
   {
+   "rotulo": "Histórico de mockups",
+   "destino": "/mockups/historico",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/MockupHistoryPage.tsx"
+  },
+  {
    "rotulo": "Início",
    "destino": "/",
    "grupo": null,
@@ -12746,6 +14219,33 @@
    "resolve_para": "src/pages/KitBuilderPage.tsx"
   },
   {
+   "rotulo": "Laboratório de QA",
+   "destino": "/admin/qa/laboratorio",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/QAPage.tsx"
+  },
+  {
+   "rotulo": "Limites de desconto",
+   "destino": "/admin/limites-desconto",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/SellerDiscountLimitsAdminPage.tsx"
+  },
+  {
+   "rotulo": "Limites de requisição",
+   "destino": "/admin/rate-limit",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/RateLimitDashboardPage.tsx"
+  },
+  {
    "rotulo": "Lista de usuários",
    "destino": "/admin/usuarios",
    "grupo": null,
@@ -12764,6 +14264,15 @@
    "resolve_para": "src/pages/sicoob/LogisticsReportPage.tsx"
   },
   {
+   "rotulo": "Loja",
+   "destino": "/loja",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/sicoob/StorePage.tsx"
+  },
+  {
    "rotulo": "Magic Up",
    "destino": "/magic-up",
    "grupo": null,
@@ -12780,6 +14289,29 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/ProductMatchPage.tsx"
+  },
+  {
+   "rotulo": "Metas de Vendas",
+   "destino": "/gestor/metas",
+   "grupo": null,
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/sicoob/GestorMetasPage.tsx"
+  },
+  {
+   "rotulo": "Métricas de templates",
+   "destino": "/admin/kit-templates/metricas",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/KitTemplatesMetricsPage.tsx"
   },
   {
    "rotulo": "Meu orçamento",
@@ -12809,6 +14341,15 @@
    "resolve_para": "src/pages/MeusOrcamentos.tsx"
   },
   {
+   "rotulo": "Migração de papéis",
+   "destino": "/admin/seguranca/migracao-papeis",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminMigracaoPapeisPage.tsx"
+  },
+  {
    "rotulo": "Minha Carteira",
    "destino": "/vendedor/dashboard",
    "grupo": null,
@@ -12825,6 +14366,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/mobile/SmartMobileNav.tsx",
    "resolve_para": "src/pages/MockupGenerator.tsx"
+  },
+  {
+   "rotulo": "Negativas de RLS",
+   "destino": "/admin/rls-denials",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/RlsDenialsAdminPage.tsx"
   },
   {
    "rotulo": "Newsletter",
@@ -12881,6 +14431,15 @@
    "resolve_para": "src/pages/QuotesListPage.tsx"
   },
   {
+   "rotulo": "Painel do vendedor",
+   "destino": "/sicoob/vendas",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/sicoob/orders/SellerPanelPage.tsx"
+  },
+  {
    "rotulo": "Painel Gestor",
    "destino": "/gestor",
    "grupo": null,
@@ -12904,6 +14463,15 @@
    "resolve_para": "src/pages/sicoob/PADashboardPage.tsx"
   },
   {
+   "rotulo": "Pap?is",
+   "destino": "/admin/roles",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/RolesPage.tsx"
+  },
+  {
    "rotulo": "Parceiros",
    "destino": "/admin/cooperativas",
    "grupo": null,
@@ -12920,6 +14488,33 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/orders/OrdersPage.tsx"
+  },
+  {
+   "rotulo": "Performance",
+   "destino": "/admin/performance",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminPerformancePage.tsx"
+  },
+  {
+   "rotulo": "Permissões",
+   "destino": "/admin/permissoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/PermissionsPage.tsx"
+  },
+  {
+   "rotulo": "Permissões por papel",
+   "destino": "/admin/role-permissoes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/RolePermissionsPage.tsx"
   },
   {
    "rotulo": "Postos de Atendimento",
@@ -12985,6 +14580,15 @@
    "resolve_para": null
   },
   {
+   "rotulo": "Propriedade de registros",
+   "destino": "/admin/auditoria-propriedade",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/OwnershipAuditAdminPage.tsx"
+  },
+  {
    "rotulo": "QA Pré-flight",
    "destino": "/admin/qa/preflight",
    "grupo": null,
@@ -13001,6 +14605,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/AdminQualidadeCatalogoPage.tsx"
+  },
+  {
+   "rotulo": "Ramos e segmentos",
+   "destino": "/admin/cadastros?tab=ramos",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminCadastrosPage.tsx"
   },
   {
    "rotulo": "Recomendações por ramo",
@@ -13048,6 +14661,15 @@
    "resolve_para": null
   },
   {
+   "rotulo": "Saúde dos testes",
+   "destino": "/admin/saude-testes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/TestDashboard.tsx"
+  },
+  {
    "rotulo": "Segurança",
    "destino": "/admin/seguranca",
    "grupo": null,
@@ -13064,6 +14686,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/quote/QuickQuoteFAB.tsx",
    "resolve_para": "src/pages/SimuladorWizard.tsx"
+  },
+  {
+   "rotulo": "Simulador de Personalização",
+   "destino": "/simulador-personalizacao",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/PersonalizationSimulator.tsx"
   },
   {
    "rotulo": "Simulador de Personalização",
@@ -13084,6 +14715,24 @@
    "resolve_para": "src/pages/admin/AdminSingularesPage.tsx"
   },
   {
+   "rotulo": "Status das conexões",
+   "destino": "/admin/conexoes/status",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminConexoesPage.tsx"
+  },
+  {
+   "rotulo": "Status do sistema",
+   "destino": "/status",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/SystemStatusPage.tsx"
+  },
+  {
    "rotulo": "Super Filtro",
    "destino": "/filtros",
    "grupo": null,
@@ -13102,6 +14751,15 @@
    "resolve_para": "src/pages/admin/AdminTelemetriaPage.tsx"
   },
   {
+   "rotulo": "Templates de kit",
+   "destino": "/admin/kit-templates",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/KitTemplatesAdminPage.tsx"
+  },
+  {
    "rotulo": "Tendências",
    "destino": "/tendencias",
    "grupo": null,
@@ -13109,6 +14767,33 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/TrendsPage.tsx"
+  },
+  {
+   "rotulo": "Tentativas de login",
+   "destino": "/admin/login-attempts",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminLoginAttemptsPage.tsx"
+  },
+  {
+   "rotulo": "Teste do banco externo",
+   "destino": "/external-db-test",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/ExternalDatabaseTest.tsx"
+  },
+  {
+   "rotulo": "Trilha de auditoria",
+   "destino": "/admin/auditoria",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminAuditPage.tsx"
   },
   {
    "rotulo": "Verbas",
@@ -13131,6 +14816,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/GestorBudgetsPage.tsx"
+  },
+  {
+   "rotulo": "Vídeos por variante",
+   "destino": "/admin/video-variantes",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminVideoVariantsPage.tsx"
   },
   {
    "rotulo": "Workflows IA",
@@ -13179,6 +14873,7 @@
   "LogoPositionEditor": "src/components/mockup/LogoPositionEditor.tsx",
   "MainLayout": "src/components/layout/MainLayout.tsx",
   "MeuPerfilPage": "src/pages/MeuPerfilPage.tsx",
+  "MinhaSegurancaPage": "src/pages/MinhaSegurancaPage.tsx",
   "MockupConfigPanel": "src/components/mockup/MockupConfigPanel.tsx",
   "MockupHistoryPanel": "src/components/mockup/MockupHistoryPanel.tsx",
   "MockupLayoutButtons": "src/components/mockup/approval/MockupLayoutButtons.tsx",
@@ -13202,6 +14897,7 @@
   "ProductsListingLatencyAlert": "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
   "ProductsManager": "src/components/admin/ProductsManager.tsx",
   "QuickQuoteFAB": "src/components/quote/QuickQuoteFAB.tsx",
+  "RamosSegmentosManager": "src/components/admin/ramos-segmentos-manager/index.tsx",
   "RegressionGuardrailBanner": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
   "ResetPassword": "src/pages/ResetPassword.tsx",
   "ResolveProductsSelectComparisonCard": "src/components/admin/telemetry/ResolveProductsSelectComparisonCard.tsx",

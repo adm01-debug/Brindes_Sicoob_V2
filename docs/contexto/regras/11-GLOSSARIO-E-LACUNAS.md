@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `25b9ec14b4` · branch `main` · 2026-12-07 15:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5c5e9b5e5` · branch `main` · 2026-12-07 21:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -37,8 +37,10 @@
 | `ai_usage_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `ai_usage_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `ai_usage_quotas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `ai_workflows` | ADM-31: definicao persistida dos fluxos do canvas "Workflows IA". A execucao e feita por execute_ai_workflow(). | 11 colunas | migration |
 | `analytics_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `art_file_attachments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `audit_evidence` | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. | 13 colunas | migration |
 | `audit_log` | Registro de auditoria para todas as alterações no sistema | 10 colunas | migration |
 | `audit_trail` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `bitrix_clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -79,6 +81,7 @@
 | `cooperativas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `cooperativas_parceiras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `cost_centers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `coupon_redemptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `coupons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `custom_kits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `device_login_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -106,6 +109,7 @@
 | `generated_mockups` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `geo_allowed_countries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `hardening_health_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `health_probe_runs` | EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos. | 7 colunas | migration |
 | `inbound_webhook_endpoints` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `inbound_webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `industry_recommendation_products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -136,6 +140,7 @@
 | `mockup_prompt_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `mockup_prompt_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `mockup_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
+| `monthly_health_reports` | DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue. | 9 colunas | migration |
 | `newsletter_subscribers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `notification_channels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `notification_digests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -219,7 +224,7 @@
 | `quote_number_counters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `quote_save_idempotency` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `quote_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
-| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 57 colunas | migration |
+| `quotes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 60 colunas | migration |
 | `rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `redis_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `request_rate_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -232,7 +237,7 @@
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 11 colunas | migration |
 | `saved_trends_views` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `scheduled_exports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `scheduled_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `scheduled_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `scheduled_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `search_analytics` | Telemetria imutável de buscas: authenticated possui apenas SELECT/INSERT sujeitos à RLS. | 8 colunas | migration |
 | `secret_rotation_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -302,12 +307,7 @@
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `video_variant_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `voice_command_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `webhook_configs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `webhook_deliveries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `webhook_delivery_metrics` | Append-only webhook delivery telemetry. Written by edge functions via service_role. Used for OBSERVABILITY dashboards and alerts. | 15 colunas | migration |
-| `webhook_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| … +198 linhas — lista completa em `context.json` | | | |
+| … +207 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -325,6 +325,7 @@
 | status | valor `step_up_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`compara:src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`compara:src/pages/admin/DevChallengeExamplesPage.tsx` |
 | status | valor `passed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/SmokeTestChecklist.tsx`<br>`escreve:src/components/admin/connections/SmokeTestChecklist.tsx` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/audit/AuditHistory.tsx` |
+| status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/GoogleLoginButton.tsx` |
 | status | valor `super` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx`<br>`escreve:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `client-only` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/bi/ClientCategoryRadar.tsx` |
 | status | valor `gap` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx`<br>`escreve:src/components/bi/ClientCategoryRadar.tsx` |
@@ -334,10 +335,11 @@
 | status | valor `incoming` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/inventory/StockDashboard.tsx`<br>`compara:src/hooks/useVariantStock.ts`<br>`compara:src/types/stock.ts` |
 | status | valor `destructive` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/kit-builder/VolumeIndicator.tsx` |
 | status | valor `current` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/mockup/GeneratingOverlay.tsx`<br>`compara:src/components/orders/MultiLevelTracker.tsx`<br>`compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
+| status | valor `consolidated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/orders/ConsolidationHistoryColumn.tsx`<br>`compara:src/services/quoteConsolidationService.ts`<br>`escreve:src/services/quoteConsolidationService.ts` |
 | status | valor `saving` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `saved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
-| status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/AuditEvidenceDashboard.tsx`<br>`escreve:src/components/search/GlobalSearch.tsx`<br>`escreve:src/pages/admin/AuditEvidenceDashboard.tsx` |
+| status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/search/GlobalSearch.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaChallengeDialog.tsx`<br>`compara:src/components/security/TwoFactorSetup.tsx`<br>`compara:src/hooks/use2FA.ts`<br>`compara:src/services/authService.ts` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaEnrollmentDialog.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtimeSync.ts` |
@@ -345,7 +347,6 @@
 | status | valor `disconnected` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/cloud-status.ts`<br>`compara:src/lib/quote-status-config.ts`<br>`compara:supabase/functions/process-batch-export/index.ts`<br>`compara:supabase/functions/send-transactional-email/index.ts` |
 | status | valor `archived` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/KitLibraryPage.tsx` |
-| status | valor `Achado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/AuditEvidenceDashboard.tsx`<br>`escreve:src/pages/admin/AuditEvidenceDashboard.tsx` |
 | status | valor `failure` para `status` usado no código não existe em nenhum enum do banco/TS | `filtra:src/pages/admin/RLSAuditPage.tsx` |
 | status | valor `pending_seller` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | status | valor `partially_received` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
@@ -390,7 +391,8 @@
 | status | valor `Respondidos` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | status | valor `Aprovados` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/quotes-dashboard/useQuotesDashboard.ts` |
 | status | valor `connection` para `stage` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/_shared/connection-test-runner.ts` |
-| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/index.ts` |
+| status | valor `restrito` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/system/MigrationHealthCard.tsx`<br>`escreve:src/components/system/MigrationHealthCard.tsx` |
+| status | valor `met` para `sla_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/monthly-health-report/report-data.ts` |
 | status | valor `ready` para `cloudflare_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/external-db/products-detail.ts` |
 | status | valor `Aprovação` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
 | status | valor `Produção` para `situacao` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sicoob/DemoPortalPage.tsx` |
@@ -455,11 +457,13 @@
 | rls | `espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `monthly_health_reports`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/connections/MonthlyHealthReportHistory.tsx` |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
 | rls | `sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `v_full_scope_grants`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | rls | `v_sicoob_hierarchy`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |
+| rls | `webauthn_challenges`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `fixture-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `ghost-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -499,12 +503,13 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/mockup/ArtFileUpload.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | dinâmico | 5 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useCommercialIntelligence.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWebAuthn.ts` |
 | dinâmico | 8 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/common/useDuplicateEntity.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/orders/extensions/useOrderPilotApprovals.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/MeuPerfilPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/SystemStatusPage.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/OrderService.ts` |
+| dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/sicoob/managerNotificationConfigService.ts` |
 | dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/crm-db-bridge/index.ts` |
 | dinâmico | 6 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/e2e-cleanup/index.ts` |
 | dinâmico | 14 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
@@ -522,7 +527,6 @@
 | segurança | função `permanent_delete_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | segurança | função `get_quote_token_by_value` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `search_records_rerank` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
-| segurança | função `snapshot_hardening_status` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `auto_block_extreme_offenders` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `sync_external_connections_from_credentials` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `request_step_up_challenge` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
@@ -531,7 +535,6 @@
 | segurança | função `auto_revoke_orphan_full_keys` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `validate_mcp_key` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `lookup_request_id` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
-| segurança | função `generate_sicoob_performance_report` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `fn_audit_order_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260502175334_93cdfc03-97b2-4de9-9e60-5152452316b5.sql` |
 | segurança | função `is_singular_buyer_for_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503150940_278af794-cf56-48b3-a1c1-e8b3e9548a70.sql` |
 | segurança | função `send_notification` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503151554_c98e739b-b86f-42f6-9afa-19f4c8243298.sql` |
@@ -541,7 +544,6 @@
 | segurança | função `audit_sicoob_order_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503195511_9bfebfbb-30c5-44b0-b1b4-7fa3a00d6bdb.sql` |
 | segurança | função `qa_preflight_check` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `fn_audit_config_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503210523_c20e48ce-121f-47b6-b504-857d41593aa1.sql` |
-| segurança | função `check_security_health` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `provision_qa_accounts` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
 | segurança | função `seed_qa_scenario` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260503213627_e07b8683-875e-4805-8129-f9ccc126e10d.sql` |
 | segurança | função `get_query_telemetry_p95` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
@@ -553,6 +555,7 @@
 | segurança | função `sicoob_current_actor_approval_authority` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `reorder_sicoob_quote_as_quote` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
 | segurança | função `reorder_sicoob_order_as_quote_legacy_20260927` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` |
+| webhook | edge function `magic-up-public-share` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/magic-up-public-share/index.ts` |
 | webhook | edge function `manage-users` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/manage-users/index.ts` |
 | webhook | edge function `sicoob-approval-reconciliation` processa eventos de webhook sem sinal de idempotência (evento duplicado = efeito duplicado) | `supabase/functions/sicoob-approval-reconciliation/index.ts` |
 
@@ -626,7 +629,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 282/303 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 284/309 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

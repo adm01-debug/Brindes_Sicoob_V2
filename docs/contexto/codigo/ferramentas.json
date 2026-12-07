@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3131)",
-   "Markdown (968)",
-   "SQL (733)",
-   "JSON (299)",
-   "JavaScript (173)",
+   "TypeScript (3239)",
+   "Markdown (969)",
+   "SQL (757)",
+   "JSON (300)",
+   "JavaScript (177)",
    "Python (76)",
-   "YAML (26)",
+   "YAML (27)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -63,17 +63,26 @@
    "build:dev": "npm run typecheck:baseline && vite build --mode development",
    "check:agents-md": "node scripts/ci/check-agents-md-integrity.mjs",
    "check:aschild-nesting": "node scripts/check-aschild-nesting.mjs",
+   "check:client-logging": "node scripts/check-client-logging.mjs",
    "check:critical-test-skips": "node scripts/check-critical-test-skip-budget.mjs",
+   "check:docs-consistency": "node scripts/validate-docs-consistency.mjs",
    "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
    "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
+   "check:edge-health": "node scripts/check-edge-functions-health.mjs",
    "check:edge-publicado": "node scripts/check-edge-published-source.mjs",
+   "check:edge-publicado:gate": "node scripts/ci/edge-published-drift-gate.mjs",
+   "check:edge-request-id": "node scripts/check-edge-request-id-propagation.mjs",
    "check:live-api-inventory": "node scripts/db/check-live-api-inventory.mjs",
    "check:migrations-manifest": "node scripts/db/classify-migrations-manifest.mjs",
    "check:npm-audit": "node scripts/check-npm-audit.mjs",
    "check:route-error-element": "node scripts/check-route-error-element.mjs",
    "check:route-ref-usage": "node scripts/check-route-ref-usage.mjs",
+   "check:routes-map": "node scripts/generate-routes-map.mjs --check",
+   "check:search-imports": "node scripts/check-search-imports.mjs",
    "check:security-definer-acl": "node scripts/check-security-definer-acl.mjs",
    "check:seller-scope": "node scripts/check-seller-scope.mjs",
+   "check:sicoob-colors": "node scripts/check-sicoob-hardcoded-colors.mjs",
+   "check:wcag-colors": "node scripts/validate-wcag-colors.mjs",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:cenarios": "node scripts/ai-context/cenarios.mjs",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
@@ -134,7 +143,6 @@
    "test:e2e:regression:ui": "npx playwright test --project=chromium-public --project=chromium-authed --project=routes-public --project=routes-authed --grep-invert '@smoke|@header-sticky' --ui",
    "test:e2e:report": "npx playwright show-report",
    "test:e2e:smoke": "node scripts/run-smoke-filtered.mjs",
-   "test:e2e:smoke:2h": "node scripts/run-smoke-filtered.mjs --tag @smoke-2h",
    "test:e2e:smoke:debug": "npx playwright test --project=chromium-smoke --workers=1 --debug",
    "test:e2e:smoke:headed": "npx playwright test --project=chromium-smoke --workers=1 --headed",
    "test:e2e:smoke:report": "npm run test:e2e:smoke; node scripts/e2e-smoke-summary.mjs; node scripts/e2e-feature-summary.mjs",
@@ -147,6 +155,7 @@
    "test:maintenance": "node --test scripts/maintenance/maintenance.unit.mjs",
    "test:price-freshness": "bash -c 'set -euo pipefail; files=( tests/utils/price-freshness*.test.ts tests/components/PriceFreshnessBadge*.test.tsx ); vitest run \"${files[@]}\" --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.include=src/utils/price-freshness.ts --coverage.include=src/components/products/PriceFreshnessBadge.tsx --coverage.thresholds.statements=0 --coverage.thresholds.branches=0 --coverage.thresholds.functions=0 --coverage.thresholds.lines=0 && node scripts/check-price-freshness-coverage.mjs'",
    "test:rls": "node scripts/test-rls.mjs",
+   "test:rls-empty-policies": "vitest run tests/rls/no-empty-rls-policies.test.ts",
    "test:run": "vitest run",
    "test:scenarios": "node --test tests/scenarios/*.mjs",
    "test:simulation": "node scripts/simulate-webhooks.mjs",
@@ -334,7 +343,8 @@
     "main"
    ],
    "jobs": [
-    "qualidade"
+    "qualidade",
+    "strict-ref"
    ],
    "permissoes": [
     "contents: read"
@@ -371,17 +381,22 @@
     "check:agents-md",
     "check:critical-test-skips",
     "check:npm-audit",
+    "check:routes-map",
+    "check:search-imports",
     "check:seller-scope",
+    "check:sicoob-colors",
     "lint:baseline",
     "test:coverage:ci",
     "test:edge",
     "test:scenarios",
+    "test:strict-ref",
     "typecheck:baseline"
    ],
    "secrets": [],
    "actions": [
     "actions/checkout",
     "actions/setup-node",
+    "actions/upload-artifact",
     "denoland/setup-deno"
    ]
   },
@@ -627,6 +642,37 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/edge-published-drift.yml",
+   "nome": "Edge published drift",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "0 5 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "drift-check"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-edge-published-source.mjs",
+    "scripts/ci/edge-published-drift-gate.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "actions/upload-artifact"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
    "nome": "Inventário do estado real (semanal)",
    "gatilhos": [
@@ -782,7 +828,8 @@
     "scripts/validate-e2e-target.mjs"
    ],
    "npm_scripts": [
-    "check:security-definer-acl"
+    "check:security-definer-acl",
+    "test:rls-empty-policies"
    ],
    "secrets": [
     "E2E_SUPABASE_PROJECT_ID",
@@ -848,6 +895,7 @@
    "jobs": [
     "transacoes",
     "experiencia",
+    "edges-deno",
     "sicoob-gate"
    ],
    "permissoes": [
@@ -889,7 +937,8 @@
     "actions/cache",
     "actions/checkout",
     "actions/setup-node",
-    "actions/upload-artifact"
+    "actions/upload-artifact",
+    "denoland/setup-deno"
    ]
   }
  ],
@@ -911,12 +960,7 @@
   {
    "arquivo": ".github/PULL_REQUEST_TEMPLATE.md",
    "titulo": null,
-   "linhas": 27
-  },
-  {
-   "arquivo": ".github/pull_request_template.md",
-   "titulo": null,
-   "linhas": 27
+   "linhas": 26
   },
   {
    "arquivo": "AGENTS.md",
@@ -1091,7 +1135,7 @@
   {
    "arquivo": "docs/EDGE_FUNCTIONS.md",
    "titulo": "Edge Functions — Referência histórica",
-   "linhas": 96
+   "linhas": 97
   },
   {
    "arquivo": "docs/EDGE_FUNCTIONS_DRIFT.md",
@@ -1161,7 +1205,7 @@
   {
    "arquivo": "docs/OBSERVABILITY.md",
    "titulo": "Observabilidade — Promo Gifts",
-   "linhas": 184
+   "linhas": 193
   },
   {
    "arquivo": "docs/ONBOARDING.md",
@@ -1206,7 +1250,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 155
+   "linhas": 175
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1371,6 +1415,7 @@
  "env": {
   "declaradas_no_env_example": [],
   "usadas_no_front": [
+   "BASE_URL",
    "DEV",
    "MODE",
    "PROD",
@@ -1378,6 +1423,7 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
+   "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -1385,7 +1431,7 @@
   ],
   "usadas_nas_edges": [
    "ALLOW_HTTP_FETCH",
-   "BITRIX24_WEBHOOK_URL",
+   "APP_ORIGIN",
    "BI_SHARE_SECRET",
    "CNPJA_API_KEY",
    "CRM_SUPABASE_ANON_KEY",
@@ -1397,7 +1443,9 @@
    "E2E_CLEANUP_RATE_LIMIT_WINDOW_SECONDS",
    "E2E_CLEANUP_TOKEN",
    "ELEVENLABS_API_KEY",
+   "GITHUB_FIX_REPO",
    "GITHUB_PAT",
+   "GITHUB_TOKEN",
    "LOG_CREDENTIAL_RESOLUTION",
    "LOG_CRM_BRIDGE_VERBOSE",
    "LOVABLE_API_KEY",
@@ -1406,10 +1454,13 @@
    "PUBLIC_APP_URL",
    "QUOTE_SYNC_API_KEY",
    "RESEND_API_KEY",
+   "RP_ID",
+   "RP_ORIGINS",
    "SALESPRO_WEBHOOK_URL",
    "SICOOB_APPROVAL_WORKER_SECRET",
    "SICOOB_MALWARE_SCANNER_TOKEN",
    "SICOOB_MALWARE_SCANNER_URL",
+   "SICOOB_MONTHLY_REPORT_RECIPIENTS",
    "SICOOB_QA_USER_PASSWORD",
    "SICOOB_TEST_EMAIL_CENTRAL",
    "SICOOB_TEST_EMAIL_GESTOR",
@@ -1454,6 +1505,7 @@
    "SUPABASE_SNAPSHOT_PUBLICACAO"
   ],
   "usadas_mas_nao_declaradas": [
+   "BASE_URL",
    "DEV",
    "MODE",
    "PROD",
@@ -1461,6 +1513,7 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
+   "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
@@ -1559,6 +1612,10 @@
     "arquivos": 8
    },
    {
+    "host": "hooks.slack.com",
+    "arquivos": 6
+   },
+   {
     "host": "simulacao.invalid",
     "arquivos": 6
    },
@@ -1591,10 +1648,6 @@
     "arquivos": 4
    },
    {
-    "host": "hooks.slack.com",
-    "arquivos": 3
-   },
-   {
     "host": "imagedelivery.net",
     "arquivos": 3
    },
@@ -1611,7 +1664,15 @@
     "arquivos": 2
    },
    {
+    "host": "app.exemplo",
+    "arquivos": 2
+   },
+   {
     "host": "catalogo.example",
+    "arquivos": 2
+   },
+   {
+    "host": "exemplo.com",
     "arquivos": 2
    },
    {
@@ -1627,7 +1688,7 @@
     "arquivos": 2
    },
    {
-    "host": "ip-api.com",
+    "host": "ipwho.is",
     "arquivos": 2
    },
    {
@@ -1640,6 +1701,10 @@
    },
    {
     "host": "outro.supabase.co",
+    "arquivos": 2
+   },
+   {
+    "host": "projeto.supabase.co",
     "arquivos": 2
    },
    {
@@ -1675,11 +1740,19 @@
     "arquivos": 2
    },
    {
+    "host": "x.test",
+    "arquivos": 2
+   },
+   {
     "host": "a.exemplo",
     "arquivos": 1
    },
    {
     "host": "abc.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "acme.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -1715,7 +1788,7 @@
     "arquivos": 1
    },
    {
-    "host": "app.exemplo",
+    "host": "app.sicoob.com.br",
     "arquivos": 1
    },
    {
@@ -1803,7 +1876,7 @@
     "arquivos": 1
    },
    {
-    "host": "exemplo.com",
+    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {
@@ -1931,10 +2004,6 @@
     "arquivos": 1
    },
    {
-    "host": "projeto.supabase.co",
-    "arquivos": 1
-   },
-   {
     "host": "promobrind-real.supabase.co",
     "arquivos": 1
    },
@@ -1983,6 +2052,10 @@
     "arquivos": 1
    },
    {
+    "host": "www.googletagmanager.com",
+    "arquivos": 1
+   },
+   {
     "host": "www.promogifts.com.br",
     "arquivos": 1
    },
@@ -2001,19 +2074,15 @@
    {
     "host": "www.youtube.com",
     "arquivos": 1
-   },
-   {
-    "host": "x.test",
-    "arquivos": 1
    }
   ],
   "env_de_integracao": [
-   "BITRIX24_WEBHOOK_URL",
    "BI_SHARE_SECRET",
    "CNPJA_API_KEY",
    "DROPBOX_ACCESS_TOKEN",
    "E2E_CLEANUP_TOKEN",
    "ELEVENLABS_API_KEY",
+   "GITHUB_TOKEN",
    "LOVABLE_API_KEY",
    "N8N_QUOTE_WEBHOOK_URL",
    "QUOTE_SYNC_API_KEY",
@@ -2025,6 +2094,7 @@
    "VITE_SENTRY_DSN"
   ],
   "webhooks_recebidos": [
+   "bitrix-sync",
    "cleanup-notifications",
    "collections-watcher",
    "comparison-price-watcher",
@@ -2033,12 +2103,14 @@
    "crm-db-bridge",
    "detect-new-device",
    "dispatch-notification-queue",
+   "error-monitor",
    "expert-chat",
    "external-db-bridge",
    "favorites-watcher",
    "health-check",
    "kit-ai-builder",
    "kit-identity-suggest",
+   "magic-up-public-share",
    "migrate-helper",
    "monthly-health-report",
    "ownership-audit",
@@ -2070,11 +2142,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 84
+    "ocorrencias": 83
    },
    {
     "papel": "status",
-    "ocorrencias": 58
+    "ocorrencias": 61
    },
    {
     "papel": "dev",
@@ -2082,19 +2154,19 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 32
+    "ocorrencias": 33
    },
    {
     "papel": "user",
-    "ocorrencias": 29
+    "ocorrencias": 30
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 25
+    "ocorrencias": 26
    },
    {
     "papel": "admin",
-    "ocorrencias": 22
+    "ocorrencias": 24
    },
    {
     "papel": "agente",
@@ -2102,7 +2174,7 @@
    },
    {
     "papel": "system",
-    "ocorrencias": 16
+    "ocorrencias": 17
    },
    {
     "papel": "button",
@@ -2114,7 +2186,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 11
+    "ocorrencias": 12
    },
    {
     "papel": "list",
@@ -2129,15 +2201,15 @@
     "ocorrencias": 7
    },
    {
-    "papel": "region",
-    "ocorrencias": 7
-   },
-   {
     "papel": "combobox",
     "ocorrencias": 6
    },
    {
     "papel": "progressbar",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "region",
     "ocorrencias": 6
    },
    {
@@ -2181,6 +2253,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "gestor_compras",
+    "ocorrencias": 4
+   },
+   {
     "papel": "listbox",
     "ocorrencias": 4
    },
@@ -2191,10 +2267,6 @@
    {
     "papel": "switch",
     "ocorrencias": 4
-   },
-   {
-    "papel": "gestor_compras",
-    "ocorrencias": 3
    },
    {
     "papel": "main",
@@ -2384,6 +2456,7 @@
    "get_test_auth_integrity",
    "has_role",
    "is_dev",
+   "is_dnd_active",
    "is_supervisor_or_above",
    "sicoob_current_actor_approval_authority",
    "sicoob_current_actor_can_manage_fulfillment"
@@ -2393,7 +2466,7 @@
    "src/components/layout/ProtectedRoute.tsx",
    "src/components/routing/GlobalExitGuard.tsx"
   ],
-  "rotas_protegidas": 125,
+  "rotas_protegidas": 133,
   "rotas_publicas": [
    "/*",
    "/*",
@@ -2409,6 +2482,7 @@
    "/login",
    "/login",
    "/loja-demo",
+   "/magic-up-publico/:token",
    "/proposta/:token",
    "/public/colecao/:token",
    "/public/comparativo/:token",
@@ -2492,6 +2566,15 @@
     ]
    },
    {
+    "rotulo": "Metas de Vendas",
+    "papeis": [
+     "comprador_singular",
+     "dev",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
     "rotulo": "Painel Gestor",
     "papeis": [
      "comprador_singular",
@@ -2527,11 +2610,12 @@
    "admin_audit_log_y2026_m12",
    "admin_audit_log_y2027_m01",
    "admin_audit_log_y2027_m02",
-   "admin_audit_log_y2027_m03"
+   "admin_audit_log_y2027_m03",
+   "monthly_health_reports"
   ]
  },
  "feature_flags": {
-  "total": 7,
+  "total": 11,
   "flags": [
    {
     "flag": "ENABLE_DEMO_PAGES",
@@ -2550,7 +2634,23 @@
     "arquivos": 1
    },
    {
+    "flag": "advanced_analytics",
+    "arquivos": 1
+   },
+   {
+    "flag": "ai_recommendations",
+    "arquivos": 1
+   },
+   {
+    "flag": "custom_kits_v2",
+    "arquivos": 1
+   },
+   {
     "flag": "feature_marketing_newsletter",
+    "arquivos": 1
+   },
+   {
+    "flag": "mfa",
     "arquivos": 1
    },
    {

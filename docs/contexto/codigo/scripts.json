@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 131,
+ "total": 134,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -137,6 +137,17 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/check-client-logging.mjs",
+   "descricao": "* QA-63 — Client Logging Gate.",
+   "linhas": 90,
+   "env": [],
+   "npm_scripts": [
+    "check:client-logging"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/check-codeql-sarif.mjs",
    "descricao": null,
    "linhas": 138,
@@ -150,7 +161,7 @@
   {
    "arquivo": "scripts/check-critical-test-skip-budget.mjs",
    "descricao": "* check-critical-test-skip-budget.mjs",
-   "linhas": 147,
+   "linhas": 149,
    "env": [
     "CI"
    ],
@@ -182,7 +193,9 @@
     "SUPABASE_ANON_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:edge-health"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -196,7 +209,9 @@
    "npm_scripts": [
     "check:edge-publicado"
    ],
-   "workflows": [],
+   "workflows": [
+    "edge-published-drift.yml"
+   ],
    "orfao": false
   },
   {
@@ -206,7 +221,9 @@
    "env": [
     "LIST_ONLY"
    ],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:edge-request-id"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -303,7 +320,9 @@
    "descricao": "* check-search-imports",
    "linhas": 106,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:search-imports"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -339,7 +358,9 @@
    "descricao": "* Script para evitar regressão de cores hardcoded em caminhos Sicoob.",
    "linhas": 80,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:sicoob-colors"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -382,6 +403,15 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci-health-snapshot.mjs",
+   "descricao": "* FE-191: snapshot de fatos reais de CI/testes para o painel",
+   "linhas": 96,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/check-agents-md-integrity.mjs",
    "descricao": "* GA02 (replicado do Zapp Web V2, scripts/ci/check-claude-md-integrity.mjs): garante que as instrucoes para agentes nao foram apagadas ou esvaziadas por outra sessao.",
    "linhas": 161,
@@ -408,9 +438,24 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/ci/edge-published-drift-gate.mjs",
+   "descricao": "* Catraca sobre o relatório de `scripts/check-edge-published-source.mjs`.",
+   "linhas": 117,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [
+    "check:edge-publicado:gate"
+   ],
+   "workflows": [
+    "edge-published-drift.yml"
+   ],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
    "descricao": null,
-   "linhas": 219,
+   "linhas": 233,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -767,7 +812,9 @@
    "descricao": "* generate-routes-map",
    "linhas": 114,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:routes-map"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -950,8 +997,12 @@
   {
    "arquivo": "scripts/load-test.mjs",
    "descricao": "* Load and Stress Testing Script",
-   "linhas": 63,
+   "linhas": 85,
    "env": [
+    "LOAD_TEST_CONCURRENCY",
+    "LOAD_TEST_MAX_ERROR_RATE",
+    "LOAD_TEST_P95_MS",
+    "LOAD_TEST_REQUESTS",
     "SUPABASE_ANON_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -1322,8 +1373,7 @@
    "linhas": 68,
    "env": [],
    "npm_scripts": [
-    "test:e2e:smoke",
-    "test:e2e:smoke:2h"
+    "test:e2e:smoke"
    ],
    "workflows": [],
    "orfao": false
@@ -1365,7 +1415,7 @@
   {
    "arquivo": "scripts/simulate-webhooks.mjs",
    "descricao": "* Webhook Simulation and Fuzzing Script",
-   "linhas": 97,
+   "linhas": 101,
    "env": [
     "VITE_SUPABASE_URL",
     "WEBHOOK_HMAC_SECRET"
@@ -1500,7 +1550,9 @@
    "descricao": "* validate-docs-consistency",
    "linhas": 96,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:docs-consistency"
+   ],
    "workflows": [],
    "orfao": false
   },
@@ -1542,7 +1594,9 @@
    "descricao": "* validate-wcag-colors",
    "linhas": 170,
    "env": [],
-   "npm_scripts": [],
+   "npm_scripts": [
+    "check:wcag-colors"
+   ],
    "workflows": [],
    "orfao": false
   },

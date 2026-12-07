@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25b9ec14b4ba56d1afa3afc15439d9b2a1eae95f",
+  "commit": "d5c5e9b5e5ff23894ec64d5ad1c344678e9d58df",
   "branch": "main",
-  "data_commit": "2026-12-07T11:18:08Z",
+  "data_commit": "2026-12-07T18:39:14-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d5c5e9b",
+    "data": "2026-12-07",
+    "assunto": "test(qa-09): liga os testes Deno das Edge Functions no CI (#771)"
+   },
    {
     "sha": "25b9ec1",
     "data": "2026-12-07",
@@ -126,80 +131,75 @@
     "sha": "eae775d",
     "data": "2026-12-06",
     "assunto": "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)"
-   },
-   {
-    "sha": "974ffbd",
-    "data": "2026-12-06",
-    "assunto": "fix(indice): fecha aspas de 4 lacunas que corrompiam o CSV (#695)"
    }
   ],
-  "arquivos_mudados_7d": 620,
+  "arquivos_mudados_7d": 926,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 334
+    "mudancas": 357
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 143
    },
    {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 131
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 116
-   },
-   {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 101
+    "mudancas": 111
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 101
+    "mudancas": 108
    },
    {
     "pasta": "src/components/products",
-    "mudancas": 96
+    "mudancas": 99
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 90
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
     "mudancas": 85
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 84
-   },
-   {
     "pasta": "src/components/ui",
     "mudancas": 62
    },
    {
-    "pasta": "src/components/kit-builder",
-    "mudancas": 48
+    "pasta": "src/pages/sicoob",
+    "mudancas": 53
    },
    {
     "pasta": "src/components/orders",
-    "mudancas": 46
+    "mudancas": 51
+   },
+   {
+    "pasta": "src/components/kit-builder",
+    "mudancas": 49
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 45
-   },
-   {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 44
+    "mudancas": 49
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 41
+    "mudancas": 44
    },
    {
-    "pasta": "src/components/bi",
-    "mudancas": 35
+    "pasta": "src/components/search",
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,15 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 13
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 12
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -226,27 +230,31 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "mudancas": 10
    },
    {
     "arquivo": "AGENTS.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "arquivo": "package-lock.json",
     "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 9
    },
    {
@@ -258,11 +266,19 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 8
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
+    "arquivo": "src/hooks/useQuoteBuilderState.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
    {
@@ -270,19 +286,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
@@ -292,20 +296,16 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5532,
-  "arquivos_codigo": 3377,
-  "linhas_codigo": 533353,
-  "rotas": 152,
+  "arquivos_total": 5671,
+  "arquivos_codigo": 3489,
+  "linhas_codigo": 547411,
+  "rotas": 161,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 91,
-  "modulos": 146,
-  "componentes": 1182,
-  "hooks": 408,
-  "edge_functions": 110,
-  "tabelas": 302,
-  "migrations": 668,
-  "cron_jobs": 37,
-  "testes": 1060,
-  "workflows": 19,
-  "scripts": 131,
-  "docs_md": 968
+  "itens_menu": 124,
+  "modulos": 148,
+  "componentes": 1213,
+  "hooks": 416,
+  "edge_functions": 113,
+  "tabelas": 308,
+  "migrations": 692,
+  "cron_jobs": 44,
+  "testes": 1112,
+  "workflows": 20,
+  "scripts": 134,
+  "docs_md": 969
  },
  "por_pasta": {
   "docs/execucao": {
@@ -380,11 +380,11 @@
   },
   "e2e/fixtures": {
    "arquivos": 5,
-   "linhas": 776
+   "linhas": 783
   },
   "e2e/flows": {
    "arquivos": 41,
-   "linhas": 5407
+   "linhas": 5432
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 20
   },
   "e2e/helpers": {
-   "arquivos": 9,
-   "linhas": 1870
+   "arquivos": 10,
+   "linhas": 2031
   },
   "e2e/login.spec.ts": {
    "arquivos": 1,
@@ -464,7 +464,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 327
+   "linhas": 341
   },
   "playwright.pwa.config.ts": {
    "arquivos": 1,
@@ -506,13 +506,17 @@
    "arquivos": 1,
    "linhas": 109
   },
+  "scripts/check-client-logging.mjs": {
+   "arquivos": 1,
+   "linhas": 90
+  },
   "scripts/check-codeql-sarif.mjs": {
    "arquivos": 1,
    "linhas": 138
   },
   "scripts/check-critical-test-skip-budget.mjs": {
    "arquivos": 1,
-   "linhas": 147
+   "linhas": 149
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
@@ -587,8 +591,12 @@
    "linhas": 68
   },
   "scripts/ci": {
-   "arquivos": 5,
-   "linhas": 625
+   "arquivos": 7,
+   "linhas": 801
+  },
+  "scripts/ci-health-snapshot.mjs": {
+   "arquivos": 1,
+   "linhas": 96
   },
   "scripts/compare-edge-functions.mjs": {
    "arquivos": 1,
@@ -688,7 +696,7 @@
   },
   "scripts/load-test.mjs": {
    "arquivos": 1,
-   "linhas": 63
+   "linhas": 85
   },
   "scripts/maintenance": {
    "arquivos": 4,
@@ -740,7 +748,7 @@
   },
   "scripts/simulate-webhooks.mjs": {
    "arquivos": 1,
-   "linhas": 97
+   "linhas": 101
   },
   "scripts/smoke-tests.mjs": {
    "arquivos": 1,
@@ -800,15 +808,15 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 207
+   "linhas": 211
   },
   "src/AuthEntry.tsx": {
    "arquivos": 1,
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1138,
-   "linhas": 170740
+   "arquivos": 1169,
+   "linhas": 174769
   },
   "src/constants": {
    "arquivos": 3,
@@ -816,39 +824,39 @@
   },
   "src/contexts": {
    "arquivos": 11,
-   "linhas": 1635
+   "linhas": 1647
   },
   "src/data": {
    "arquivos": 3,
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 327,
-   "linhas": 50560
+   "arquivos": 332,
+   "linhas": 51386
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 13874
+   "linhas": 14103
   },
   "src/lib": {
-   "arquivos": 175,
-   "linhas": 23625
+   "arquivos": 176,
+   "linhas": 23750
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 200,
-   "linhas": 53094
+   "arquivos": 205,
+   "linhas": 54631
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 563
+   "linhas": 592
   },
   "src/services": {
-   "arquivos": 26,
-   "linhas": 4072
+   "arquivos": 33,
+   "linhas": 4927
   },
   "src/stores": {
    "arquivos": 6,
@@ -864,15 +872,15 @@
   },
   "src/types": {
    "arquivos": 26,
-   "linhas": 3993
+   "linhas": 4004
   },
   "src/utils": {
    "arquivos": 34,
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 242,
-   "linhas": 40720
+   "arquivos": 255,
+   "linhas": 43290
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -911,8 +919,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 203,
-   "linhas": 33933
+   "arquivos": 219,
+   "linhas": 35035
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -935,8 +943,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 28,
-   "linhas": 2449
+   "arquivos": 32,
+   "linhas": 2702
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -951,16 +959,16 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 178,
-   "linhas": 20162
+   "arquivos": 182,
+   "linhas": 20553
   },
   "tests/integration": {
    "arquivos": 4,
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 95,
-   "linhas": 10823
+   "arquivos": 103,
+   "linhas": 11402
   },
   "tests/load": {
    "arquivos": 1,
@@ -971,12 +979,12 @@
    "linhas": 65
   },
   "tests/p0": {
-   "arquivos": 8,
-   "linhas": 882
+   "arquivos": 11,
+   "linhas": 1030
   },
   "tests/pages": {
-   "arquivos": 41,
-   "linhas": 4346
+   "arquivos": 45,
+   "linhas": 4626
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1000,11 +1008,11 @@
   },
   "tests/scenarios": {
    "arquivos": 43,
-   "linhas": 4222
+   "linhas": 4242
   },
   "tests/scripts": {
-   "arquivos": 40,
-   "linhas": 4388
+   "arquivos": 43,
+   "linhas": 4573
   },
   "tests/search": {
    "arquivos": 1,
@@ -1015,8 +1023,8 @@
    "linhas": 1591
   },
   "tests/services": {
-   "arquivos": 18,
-   "linhas": 2172
+   "arquivos": 19,
+   "linhas": 2315
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1032,7 +1040,15 @@
   },
   "tests/sicoob": {
    "arquivos": 9,
-   "linhas": 634
+   "linhas": 641
+  },
+  "tests/sicoob-frete-tarifa-real-plb09.test.ts": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "tests/sicoob-order-mentions-sic115.test.ts": {
+   "arquivos": 1,
+   "linhas": 36
   },
   "tests/sicoob-status-mapping.test.ts": {
    "arquivos": 1,
@@ -1068,7 +1084,7 @@
   },
   "tests/unit": {
    "arquivos": 17,
-   "linhas": 1525
+   "linhas": 1553
   },
   "tests/utils": {
    "arquivos": 20,
@@ -1084,13 +1100,13 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 78
+   "linhas": 87
   }
  },
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13763
+   "linhas": 13992
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1118,7 +1134,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1172
+   "linhas": 1190
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1153,6 +1169,18 @@
    "linhas": 794
   },
   {
+   "arquivo": "src/pages/KitLibraryPage.tsx",
+   "linhas": 790
+  },
+  {
+   "arquivo": "supabase/functions/bitrix-sync/index.ts",
+   "linhas": 788
+  },
+  {
+   "arquivo": "src/components/layout/SidebarReorganized.tsx",
+   "linhas": 784
+  },
+  {
    "arquivo": "src/pages/FavoritesPage.tsx",
    "linhas": 784
   },
@@ -1175,27 +1203,15 @@
   {
    "arquivo": "src/pages/magic-up/MagicUpConfigPanel.tsx",
    "linhas": 723
-  },
-  {
-   "arquivo": "src/pages/TrendsPage.tsx",
-   "linhas": 715
-  },
-  {
-   "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 713
-  },
-  {
-   "arquivo": "src/pages/Auth.tsx",
-   "linhas": 713
   }
  ],
  "qualidade": {
   "any": 520,
-  "console_log": 519,
+  "console_log": 525,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 76
+  "arquivos_acima_500_linhas": 78
  },
  "todos": [
   {
@@ -1242,7 +1258,7 @@
   },
   {
    "arquivo": "supabase/functions/webhook-inbound/index.ts",
-   "linha": 99,
+   "linha": 96,
    "tipo": "TODO",
    "texto": "evento chegava com `signature_valid = false`. A recusa ja era"
   },
@@ -1337,13 +1353,11 @@
   "edges_orfas": [
    "ai-recommendations",
    "auth-integrity-check",
-   "bitrix-sync",
    "cleanup-novelties",
    "commemorative-dates",
    "e2e-auth-test",
    "e2e-cleanup",
    "elevenlabs-tts",
-   "error-monitor",
    "generate-ad-image",
    "generate-mockup-nanobanana",
    "get-visitor-info",
@@ -1362,9 +1376,9 @@
    "rls-audit",
    "rls-integration-tests",
    "rls-matrix-export",
+   "sicoob-artwork-register",
    "sicoob-seed",
    "sicoob-seed-debug",
-   "sicoob-seed-qa",
    "step-up-verify",
    "sync-quote-bitrix",
    "verify-email",
@@ -1389,7 +1403,8 @@
    "admin_audit_log_y2026_m12",
    "admin_audit_log_y2027_m01",
    "admin_audit_log_y2027_m02",
-   "admin_audit_log_y2027_m03"
+   "admin_audit_log_y2027_m03",
+   "monthly_health_reports"
   ],
   "tabelas_usadas_sem_definicao": [
    "avatars",
@@ -1442,6 +1457,7 @@
    "quote_items",
    "quotes",
    "saved_filters",
+   "scheduled_notifications",
    "scheduled_reports",
    "search_analytics",
    "sicoob_orders",
@@ -1480,40 +1496,23 @@
    "src/components/admin/products/sections/ProductPriceSection.tsx",
    "src/components/admin/products/sections/ProductSeoSection.tsx",
    "src/components/admin/products/sections/ProductSupplierSection.tsx",
-   "src/components/bi/ExportDossierButton.tsx",
    "src/components/cart/BundleSuggestionCard.tsx",
-   "src/components/cart/MiniCart.tsx",
    "src/components/common/GlassElements.tsx",
    "src/components/common/GlobalMotionOverlay.tsx",
    "src/components/common/ImageWithFallback.tsx",
    "src/components/common/StatusTimeline.tsx",
-   "src/components/compare/ComparisonShortcutsCheatsheet.tsx",
-   "src/components/compare/ComparisonWeightsPopover.tsx",
-   "src/components/compare/FocusModeToggle.tsx",
-   "src/components/compare/HistoricalPriceOverlay.tsx",
-   "src/components/compare/ImageZoomCell.tsx",
    "src/components/compare/SortableColumnWrapper.tsx",
    "src/components/effects/SkeletonTransition.tsx",
-   "src/components/expert/ExpertChatButton.tsx",
-   "src/components/favorites/QuickListPicker.tsx",
    "src/components/filters/FilterSection.tsx",
-   "src/components/goals/SalesGoalsCard.tsx",
-   "src/components/kit-builder/KitComparisonDialog.tsx",
    "src/components/layout/PageHeader.tsx",
-   "src/components/mockup/ArtFileUpload.tsx",
-   "src/components/mockup/GenerateButton.tsx",
    "src/components/navigation/DynamicBreadcrumbs.tsx",
    "src/components/navigation/FlowProgressBar.tsx",
    "src/components/novelties/NoveltiesSection.tsx",
    "src/components/orders/OrderEmptyState.tsx",
    "src/components/orders/OrderSkeletonCard.tsx",
-   "src/components/orders/OrderTrackingTimeline.tsx",
-   "src/components/orders/PilotApprovalPanel.tsx",
-   "src/components/orders/RevisionRequest.tsx",
    "src/components/personalization/ThemeCustomization.tsx",
    "src/components/products/KitVisualComposition.tsx",
    "src/components/products/ProductVariations.tsx",
-   "src/components/quote/MarginInsightBadge.tsx",
    "src/components/quotes/ClientPicker.tsx",
    "src/components/quotes/ItemsListEditor.tsx",
    "src/components/quotes/QuoteCard.tsx",
@@ -1525,8 +1524,6 @@
    "src/components/search/GlobalSearch.tsx",
    "src/components/search/SmartSuggestions.tsx",
    "src/components/search/voice/VoiceOverlaySections.tsx",
-   "src/components/security/SecuritySettings.tsx",
-   "src/components/sicoob/BudgetExceededBanner.tsx",
    "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderAuditTimeline.tsx",
    "src/components/simulator/MockupPreview.tsx",
@@ -1540,6 +1537,7 @@
    "CardSkeleton",
    "CompareCartsDialog",
    "DashboardSkeleton",
+   "DeleteConfirmDialog",
    "FadeInView",
    "FilterSection",
    "GestorApprovalsPage",
@@ -1577,6 +1575,7 @@
   ],
   "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
+   "BASE_URL",
    "DEV",
    "MODE",
    "PROD",
@@ -1584,6 +1583,7 @@
    "VITE_LOVABLE_PREVIEW",
    "VITE_SENTRY_DSN",
    "VITE_SHOW_DEV_INFRA_MESSAGES",
+   "VITE_SSO_PROVIDER",
    "VITE_SUPABASE_PROJECT_ID",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
