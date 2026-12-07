@@ -51,6 +51,7 @@ import {
   LayoutDashboard,
   Database,
   Search,
+  Store,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -192,6 +193,7 @@ export const navGroups: NavGroup[] = [
     defaultOpen: false,
     items: [
       { icon: Package, label: 'Produtos', href: '/', tourId: 'products', shortcut: 'Alt+P' },
+      { icon: Store, label: 'Loja', href: '/loja' },
       { icon: SlidersHorizontal, label: 'Super Filtro', href: '/filtros', shortcut: 'Alt+F' },
       { icon: Zap, label: 'Novidades', href: '/novidades' },
       { icon: RefreshCw, label: 'Reposição', href: '/reposicao' },
