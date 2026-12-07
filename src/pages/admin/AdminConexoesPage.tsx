@@ -45,6 +45,7 @@ import {
 import { ZoneCommandTrigger } from "@/components/admin/connections/ZoneCommandTrigger";
 import { useFocusContext } from "@/components/admin/connections/useFocusContext";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 /**
  * /admin/conexoes — Hub Central de Integrações
  *
@@ -58,6 +59,8 @@ import { useFocusContext } from "@/components/admin/connections/useFocusContext"
  * (space-y-8 entre zonas, space-y-4 dentro de cada zona).
  */
 export default function AdminConexoesPage() {
+  const log = createClientLogger('admin.adminconexoespage');
+  log.debug('admin.adminconexoespage.view');
   const { secrets, list, refreshCache, isLoading: secretsLoading } = useSecretsManager();
   const [refreshTick, setRefreshTick] = useState(0);
   const { visible, toggle, showAll, isolateZone, hiddenCount } = useZoneVisibility();

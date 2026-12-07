@@ -1465,6 +1465,48 @@ export type Database = {
         }
         Relationships: []
       }
+      ai_workflows: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          last_run_at: string | null
+          last_run_status: string | null
+          last_run_summary: Json | null
+          name: string
+          owner_id: string
+          status: string
+          steps: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_run_at?: string | null
+          last_run_status?: string | null
+          last_run_summary?: Json | null
+          name: string
+          owner_id: string
+          status?: string
+          steps?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          last_run_at?: string | null
+          last_run_status?: string | null
+          last_run_summary?: Json | null
+          name?: string
+          owner_id?: string
+          status?: string
+          steps?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ai_usage_events: {
         Row: {
           created_at: string
@@ -1612,6 +1654,84 @@ export type Database = {
           quote_id?: string | null
           updated_at?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      health_probe_runs: {
+        Row: {
+          error_message: string | null
+          id: number
+          latency_ms: number | null
+          ok: boolean
+          probed_at: string
+          status_code: number | null
+          target: string
+        }
+        Insert: {
+          error_message?: string | null
+          id?: number
+          latency_ms?: number | null
+          ok: boolean
+          probed_at?: string
+          status_code?: number | null
+          target: string
+        }
+        Update: {
+          error_message?: string | null
+          id?: number
+          latency_ms?: number | null
+          ok?: boolean
+          probed_at?: string
+          status_code?: number | null
+          target?: string
+        }
+        Relationships: []
+      }
+      audit_evidence: {
+        Row: {
+          acceptance_criterion: string
+          category: string
+          created_at: string
+          evidence_path: string
+          evidence_snippet: string
+          feature: string
+          id: string
+          notes: string | null
+          priority: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          acceptance_criterion: string
+          category: string
+          created_at?: string
+          evidence_path: string
+          evidence_snippet: string
+          feature: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          acceptance_criterion?: string
+          category?: string
+          created_at?: string
+          evidence_path?: string
+          evidence_snippet?: string
+          feature?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -2755,6 +2875,45 @@ export type Database = {
           updated_at?: string | null
           usage_count?: number | null
           usage_limit?: number | null
+        }
+        Relationships: []
+      }
+      coupon_redemptions: {
+        Row: {
+          coupon_code: string
+          coupon_id: string
+          discount_amount: number
+          id: string
+          order_id: string | null
+          purchase_amount: number
+          quote_id: string | null
+          redeemed_at: string
+          source: string
+          user_id: string | null
+        }
+        Insert: {
+          coupon_code: string
+          coupon_id: string
+          discount_amount?: number
+          id?: string
+          order_id?: string | null
+          purchase_amount?: number
+          quote_id?: string | null
+          redeemed_at?: string
+          source?: string
+          user_id?: string | null
+        }
+        Update: {
+          coupon_code?: string
+          coupon_id?: string
+          discount_amount?: number
+          id?: string
+          order_id?: string | null
+          purchase_amount?: number
+          quote_id?: string | null
+          redeemed_at?: string
+          source?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -4183,6 +4342,42 @@ export type Database = {
           success?: boolean
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      monthly_health_reports: {
+        Row: {
+          created_at: string
+          generated_at: string
+          id: string
+          metrics: Json
+          period: string
+          provider_message_id: string | null
+          recipients: string[]
+          sent_at: string | null
+          status: string
+        }
+        Insert: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period: string
+          provider_message_id?: string | null
+          recipients?: string[]
+          sent_at?: string | null
+          status: string
+        }
+        Update: {
+          created_at?: string
+          generated_at?: string
+          id?: string
+          metrics?: Json
+          period?: string
+          provider_message_id?: string | null
+          recipients?: string[]
+          sent_at?: string | null
+          status?: string
         }
         Relationships: []
       }
@@ -8455,6 +8650,9 @@ export type Database = {
           synced_at: string | null
           synced_to_bitrix: boolean | null
           tags: string[] | null
+          tax_note: string | null
+          taxes_included: string[]
+          taxes_pending: string[]
           total: number
           total_cost: number | null
           updated_at: string
@@ -8507,6 +8705,9 @@ export type Database = {
           sent_at?: string | null
           shipping_cost?: number | null
           shipping_type?: string | null
+          tax_note?: string | null
+          taxes_included?: string[]
+          taxes_pending?: string[]
           singular_id?: string | null
           status?: string
           subtotal?: number
@@ -8566,6 +8767,9 @@ export type Database = {
           sent_at?: string | null
           shipping_cost?: number | null
           shipping_type?: string | null
+          tax_note?: string | null
+          taxes_included?: string[]
+          taxes_pending?: string[]
           singular_id?: string | null
           status?: string
           subtotal?: number
@@ -12353,6 +12557,10 @@ export type Database = {
         Args: { p_consolidation_id: string }
         Returns: undefined
       }
+      dispatch_sicoob_quote_consolidation: {
+        Args: { p_consolidation_id: string; p_dispatch?: boolean }
+        Returns: Json
+      }
       duplicate_order_atomic: {
         Args: { p_idempotency_key: string; p_order_id: string }
         Returns: {
@@ -12905,6 +13113,16 @@ export type Database = {
         Args: { p_quote_id: string }
         Returns: Json
       }
+      redeem_coupon: {
+        Args: {
+          p_code: string
+          p_order_id?: string
+          p_purchase_amount?: number
+          p_quote_id?: string
+          p_source?: string
+        }
+        Returns: Json
+      }
       reconcile_sicoob_approval_delivery: {
         Args: {
           p_delivery_id: string
@@ -13145,6 +13363,10 @@ export type Database = {
           requested_discount_percent: number
           seller_id: string
         }[]
+      }
+      record_ai_workflow_run: {
+        Args: { p_run_status: string; p_summary?: Json; p_workflow_id: string }
+        Returns: undefined
       }
       retry_failed_webhook_deliveries: { Args: never; Returns: Json }
       retry_own_sicoob_export_job: {
@@ -13416,6 +13638,14 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      escalate_sicoob_order_above_board_ceiling: {
+        Args: {
+          p_expected_status: string
+          p_order_id: string
+          p_reason?: string
+        }
+        Returns: string
       }
       sicoob_inviter_can_issue: {
         Args: {
