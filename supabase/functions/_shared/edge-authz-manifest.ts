@@ -209,7 +209,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "block-ip-temporarily": { category: "supervisor", rationale: "Bloqueio de IP — has_role inline", enforcedBy: "custom" },
   "ownership-repair": { category: "supervisor", rationale: "Reparo de órfãos com autorização central e validação adicional na RPC", enforcedBy: "shared-authorize" },
   "sicoob-approval-reconciliation": { category: "supervisor", rationale: "Reconciliação auditada de notificações incertas ou falhas", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
-  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; fonte preservada para futura republicação", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; cron usa x-internal-secret, humano exige supervisor (QA-62)", enforcedBy: "shared-authorize" },
   "external-connections-sync": { category: "supervisor", rationale: "Sincroniza credenciais externas por uma fronteira administrativa autenticada", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
 
   // ---------------- Dev-only ----------------

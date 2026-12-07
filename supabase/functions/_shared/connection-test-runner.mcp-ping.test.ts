@@ -6,7 +6,7 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   pingMcp,
-} from "../../supabase/functions/_shared/connection-test-runner.ts";
+} from "./connection-test-runner.ts";
 
 type Chamada = { method: string; url: string; key: string | undefined; body: string };
 
@@ -87,7 +87,7 @@ Deno.test("com chave recusada: 401 vira falha, nao verde", async () => {
 
 Deno.test("o caso mcp nao conta mais chaves do banco para aprovar", async () => {
   const fonte = await Deno.readTextFile(
-    new URL("../../supabase/functions/_shared/connection-test-runner.ts", import.meta.url),
+    new URL("./connection-test-runner.ts", import.meta.url),
   );
   assertEquals(fonte.includes("chave(s) MCP ativa(s)"), false);
   assertEquals(fonte.includes("await pingMcp("), true);

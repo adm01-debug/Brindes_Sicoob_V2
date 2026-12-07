@@ -10,8 +10,7 @@
  * (IP anonimizado) e as variáveis CSS de marca (`--primary`,
  * `--accent`, `--radius`, `--font-display`).
  */
-import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface SeoGlobalConfig {
@@ -36,6 +35,69 @@ export interface CmsConfig {
 
 const VAZIO: CmsConfig = { seo: {}, visual: {} };
 const GA_SCRIPT_ID = "cms-google-analytics";
+const CACHE_TTL_MS = 5 * 60_000;
+
+/**
+ * Cache de módulo: `PageSEO` é montado em praticamente toda tela, então a
+ * mesma leitura não pode virar 32 consultas. Guardar em singleton também
+ * mantém `useCmsConfig` independente de `QueryClientProvider` — `PageSEO`
+ * precisa funcionar em qualquer árvore (inclusive em teste).
+ */
+let cache: CmsConfig = VAZIO;
+let carregadoEm = 0;
+let emVoo: Promise<CmsConfig> | null = null;
+const ouvintes = new Set<() => void>();
+
+function publicar(config: CmsConfig) {
+  cache = config;
+  carregadoEm = Date.now();
+  ouvintes.forEach((ouvir) => ouvir());
+}
+
+async function buscarConfig(): Promise<CmsConfig> {
+  // Leitura pública e não essencial: qualquer falha vira configuração vazia,
+  // nunca exceção não tratada nem tela derrubada.
+  try {
+    const { data, error } = await supabase
+      .from("cms_config")
+      .select("key, value")
+      .in("key", ["seo_global", "visual_identity"]);
+    if (error) return VAZIO;
+    const porChave = new Map((data ?? []).map((linha) => [linha.key, linha.value]));
+    return {
+      seo: (porChave.get("seo_global") as SeoGlobalConfig | undefined) ?? {},
+      visual: (porChave.get("visual_identity") as VisualIdentityConfig | undefined) ?? {},
+    };
+  } catch {
+    return VAZIO;
+  }
+}
+
+function garantirConfig(): Promise<CmsConfig> {
+  if (Date.now() - carregadoEm < CACHE_TTL_MS) return Promise.resolve(cache);
+  emVoo ??= buscarConfig()
+    .then((config) => {
+      publicar(config);
+      return config;
+    })
+    .finally(() => {
+      emVoo = null;
+    });
+  return emVoo;
+}
+
+function assinar(ouvir: () => void) {
+  ouvintes.add(ouvir);
+  return () => {
+    ouvintes.delete(ouvir);
+  };
+}
+
+/** Descarta o cache — usado depois que o admin salva o CMS. */
+export function invalidarCmsConfig() {
+  carregadoEm = 0;
+  publicar(VAZIO);
+}
 
 /** Só aceita valor que o CSS entende: `#rgb`, `#rrggbb`, `hsl(...)`, `oklch(...)`. */
 function corSegura(valor: string | undefined): string | null {
@@ -99,25 +161,19 @@ function carregarAnalytics(id: string): () => void {
 }
 
 export function useCmsConfig() {
-  const query = useQuery<CmsConfig>({
-    queryKey: ["cms-config"],
-    staleTime: 5 * 60_000,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("cms_config")
-        .select("key, value")
-        .in("key", ["seo_global", "visual_identity"]);
-      // Leitura pública e não essencial: falha aqui não pode derrubar a tela.
-      if (error) return VAZIO;
-      const porChave = new Map((data ?? []).map((linha) => [linha.key, linha.value]));
-      return {
-        seo: (porChave.get("seo_global") as SeoGlobalConfig | undefined) ?? {},
-        visual: (porChave.get("visual_identity") as VisualIdentityConfig | undefined) ?? {},
-      };
-    },
-  });
+  const config = useSyncExternalStore(assinar, () => cache, () => VAZIO);
+  const [isLoading, setIsLoading] = useState(() => carregadoEm === 0);
 
-  const config = query.data ?? VAZIO;
+  useEffect(() => {
+    let ativo = true;
+    garantirConfig().finally(() => {
+      if (ativo) setIsLoading(false);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, []);
+
   const gaId = gaIdSeguro(config.seo.google_analytics_id);
 
   useEffect(() => aplicarVisual(config.visual), [config.visual]);
@@ -132,6 +188,6 @@ export function useCmsConfig() {
     visual: config.visual,
     keywords: config.seo.keywords?.trim() || undefined,
     ogImagePadrao: config.seo.og_image?.trim() || undefined,
-    isLoading: query.isLoading,
+    isLoading,
   };
 }

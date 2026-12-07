@@ -36,19 +36,25 @@ function useCorporateLogin(): { provider: Provider | null; status: Status } {
   useEffect(() => {
     if (fixo) return;
     let ativo = true;
-    supabase
-      .from("system_settings")
-      .select("value")
-      .eq("key", "integrations.google_login_enabled")
-      .maybeSingle()
-      .then(({ data, error }) => {
+    // Flag de integração é opcional: falha de leitura esconde o botão, não
+    // derruba a tela de login nem deixa rejeição não tratada.
+    (async () => {
+      try {
+        const { data, error } = await supabase
+          .from("system_settings")
+          .select("value")
+          .eq("key", "integrations.google_login_enabled")
+          .maybeSingle();
         if (!ativo) return;
         if (error) {
           setStatus("error");
           return;
         }
         setStatus(data?.value === true ? "on" : "off");
-      });
+      } catch {
+        if (ativo) setStatus("error");
+      }
+    })();
     return () => {
       ativo = false;
     };

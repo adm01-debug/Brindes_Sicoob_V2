@@ -47,6 +47,10 @@ export default defineConfig({
       ...configDefaults.exclude,
       'e2e/**',
       'supabase/functions/**/*.test.ts',
+      // Contratos Deno (importam std de https:) rodam em `deno test`; o loader do
+      // Vitest so aceita file:/data: e quebra a suite inteira sem rodar nada.
+      'tests/**/*.deno.test.ts',
+      'tests/edge-functions/mcp-ping-real.test.ts',
       'tests/scenarios/**',
     ],
     coverage: {

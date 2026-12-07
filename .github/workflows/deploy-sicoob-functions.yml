@@ -68,6 +68,7 @@ jobs:
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
+            webauthn \
             ai-recommendations \
             analyze-logo-colors \
             generate-ad-image \
@@ -84,7 +85,6 @@ jobs:
             collections-watcher \
             quote-followup-reminders \
             seasonal-peak-reminders \
-            error-monitor \
             ownership-audit \
             block-ip-temporarily \
             force-global-logout \
@@ -97,6 +97,7 @@ jobs:
             secrets-manager \
             step-up-verify \
             admin-audit-hook \
+            error-monitor \
             bi-share-dossier \
             bitrix-sync \
             categories-api \

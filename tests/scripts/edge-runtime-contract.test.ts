@@ -62,7 +62,7 @@ describe('contrato de runtime — manifesto real', () => {
       .sort();
     // Travar a lista: tirar uma daqui é publicar a função, e isso tem de ser
     // decisão escrita, não efeito colateral de edição no manifesto.
-    expect(somenteFonte).toEqual(['e2e-auth-test', 'error-monitor', 'qa-block-monitor', 'sicoob-seed-debug']);
+    expect(somenteFonte).toEqual(['e2e-auth-test', 'qa-block-monitor', 'sicoob-seed-debug']);
   });
 });
 

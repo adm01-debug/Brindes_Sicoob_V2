@@ -97,6 +97,9 @@ export const requiredFunctions = [
   'secrets-manager',
   'step-up-verify',
   'admin-audit-hook',
+  // QA-62: monitor de erros agendado por cron; sem allowlist o deploy
+  // automatizado nunca o publica e o job falhava em silencio.
+  'error-monitor',
   'bi-share-dossier',
   'bitrix-sync',
   'categories-api',

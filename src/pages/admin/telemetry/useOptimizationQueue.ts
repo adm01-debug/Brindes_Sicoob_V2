@@ -2,9 +2,9 @@
  * useOptimizationQueue
  * --------------------------------------------------------------
  * Gerencia a fila automática de otimizações:
- *   - executa uma de cada vez via claim_next_optimization + apply_optimization_action + complete_optimization
- *   - item sem acao automatica vira checklist manual e a fila continua
- *   - executa uma de cada vez via `claim_next_optimization` + `complete_optimization`
+ *   - executa uma de cada vez via `claim_next_optimization` + `apply_optimization_action` + `complete_optimization`
+ *   - item sem acao automatica vira checklist manual (`finalStatus: 'skipped' | 'blocked' = 'skipped'`,
+ *     `reason: 'no_executor'`) e a fila continua
  *   - respeita o guardrail (`check_telemetry_regression`): se status = 'regression',
  *     o item é marcado como 'blocked' e a fila pausa.
  */
@@ -157,7 +157,7 @@ export function useOptimizationQueue() {
       }
     } else {
       notes = 'Sem acao declarada: item e checklist manual. Nada foi alterado.';
-      resultPayload = { applied: false, reason: 'no_action', skipped_at: new Date().toISOString() };
+      resultPayload = { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() };
     }
 
     // Aguarda janela curta para guardrail medir possiveis regressoes pos-execucao.
