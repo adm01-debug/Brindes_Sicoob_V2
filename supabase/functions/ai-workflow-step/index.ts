@@ -6,6 +6,8 @@ import { callAiWithFallback } from '../_shared/ai-usage.ts';
 import { z } from '../_shared/zod-validate.ts';
 import { rateLimiters, applyRateLimit } from '../_shared/rate-limiter.ts';
 import { escapePromptField } from '../_shared/prompt-safety.ts';
+import { createStructuredLogger } from '../_shared/structured-logger.ts';
+import { getOrCreateRequestId } from '../_shared/request-id.ts';
 
 const StepSchema = z.object({
   type: z.enum(['agent', 'tool', 'condition', 'output']),
@@ -47,6 +49,11 @@ function json(body: unknown, status: number, corsHeaders: Record<string, string>
 }
 
 Deno.serve(async (req) => {
+  const log = createStructuredLogger({
+    fn: 'ai-workflow-step',
+    requestId: getOrCreateRequestId(req),
+    req,
+  });
   const corsHeaders = getCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405, corsHeaders);
@@ -123,6 +130,7 @@ Deno.serve(async (req) => {
       if (response.status === 402) return json({ error: 'Creditos de IA esgotados' }, 402, corsHeaders);
       const detalhe = await response.text();
       console.error('[ai-workflow-step] gateway error', response.status, detalhe.slice(0, 500));
+      log.error('gateway_error', { status: response.status, detalhe: detalhe.slice(0, 500) });
       return json({ error: `Provedor de IA respondeu ${response.status}` }, 502, corsHeaders);
     }
 
@@ -137,6 +145,7 @@ Deno.serve(async (req) => {
     const message = error instanceof Error ? error.message : String(error);
     if (/unauthor|jwt|token/i.test(message)) return json({ error: 'Nao autenticado' }, 401, corsHeaders);
     console.error('[ai-workflow-step] erro', message);
+    log.error('request_failed', { message });
     return json({ error: 'Falha ao executar a etapa' }, 500, corsHeaders);
   }
 });

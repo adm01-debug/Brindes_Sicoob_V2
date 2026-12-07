@@ -7,6 +7,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { z } from "npm:zod@3.23.8";
+import { withStructuredLogging } from "../_shared/structured-logger.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -215,7 +216,7 @@ async function handleComment(
   return json({ comment: data }, 201);
 }
 
-Deno.serve(async (req: Request) => {
+Deno.serve(withStructuredLogging("magic-up-public-share", async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
@@ -258,4 +259,4 @@ Deno.serve(async (req: Request) => {
   const ipHash = await hashVisitor(ip, body.anon_id);
   if (body.action === "react") return handleReact(supabase, target, body, ipHash, userAgent);
   return handleComment(supabase, target, body);
-});
+}));
