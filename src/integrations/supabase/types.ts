@@ -1657,6 +1657,54 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_evidence: {
+        Row: {
+          acceptance_criterion: string
+          category: string
+          created_at: string
+          evidence_path: string
+          evidence_snippet: string
+          feature: string
+          id: string
+          notes: string | null
+          priority: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          acceptance_criterion: string
+          category: string
+          created_at?: string
+          evidence_path: string
+          evidence_snippet: string
+          feature: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          acceptance_criterion?: string
+          category?: string
+          created_at?: string
+          evidence_path?: string
+          evidence_snippet?: string
+          feature?: string
+          id?: string
+          notes?: string | null
+          priority?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       audit_log: {
         Row: {
           action: string
