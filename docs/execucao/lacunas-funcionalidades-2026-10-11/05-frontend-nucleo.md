@@ -668,7 +668,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 - Veredito 2026-12-07: a parte que faltava era o `onSuggestionApply` — a IA sugeria a técnica em texto livre e o vendedor tinha que procurar a técnica na lista à mão. Agora `AIChat` expõe `onAssistantReply` (`AIChat.tsx:62,238`), `findMentionedTechniques` reconhece na resposta as técnicas que o mockup aceita (`AIMockupAssistant.tsx:148-172`) e o painel mostra até três chips "Aplicar no mockup". O clique chama `onApplyTechnique`, ligado em `MockupGenerator.tsx:441-442` ao `technique.handleTechniqueChange`, o mesmo caminho da lista de técnicas — então a troca continua pedindo confirmação quando há logo aplicado e continua abrindo a configuração de cores da técnica.
 - Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `eslint` sem erros nos arquivos tocados; `tests/components/ai/` 17/17 (5 novos cobrindo acento, nome curto, limite de três e clique de aplicação).
-- Pendência registrada: `AIRecommendationsPanel` (`src/components/ai/AIRecommendationsPanel.tsx`) continua com 0 consumidores fora do barrel — recomendação de produtos por perfil de cliente pronta, sem tela.
+- Pendência registrada (histórico 2026-12-07): `AIRecommendationsPanel` estava com 0 consumidores fora do barrel — recomendação de produtos por perfil de cliente pronta, sem tela.
+- Veredito 2026-12-07: resolvida. O painel agora é montado dentro do construtor de orçamento por `src/components/quotes/QuoteAIRecommendationsDialog.tsx`, aberto pelo botão "Sugerir" (ícone `Sparkles`) ao lado de "+ Produto" em `QuoteBuilderPage.tsx`. O diálogo converte os produtos já carregados no orçamento (`ProdutoParaSugestao`), usa a empresa do orçamento como cliente inicial (`hideClientForm`) e devolve o produto escolhido ao `handleProductClick` da página, fechando o diálogo. Verificado em 2026-12-07: `tsc --noEmit` = 0; eslint sem erros; `tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx` 4/4.
 
 #### FE-131  "Visualizar com Logo" não pré-seleciona o produto no gerador
 - Status: COMPLETA (2026-12-07)
@@ -972,7 +973,7 @@ Método: o script `<scripts-da-auditoria>/graph.mjs` (Node puro, alias `@/` → 
 | `src/components/BridgeStatusBanner.tsx` | (barrel/re-export) | 0 importadores |
 | `src/components/LoadingScreen.tsx` | (barrel/re-export) | 0 importadores |
 | `src/components/ai/AIChat.tsx` | ChatMessage, ProductMention, AIChatProps, AIChat | só importado por órfão: components/ai/index.ts |
-| `src/components/ai/AIRecommendationsPanel.tsx` | AIRecommendationsPanelProps, AIRecommendationsPanel | só importado por órfão: components/ai/index.ts |
+| `src/components/ai/AIRecommendationsPanel.tsx` | AIRecommendationsPanelProps, AIRecommendationsPanel, ProdutoParaSugestao (via diálogo) | em uso por `components/quotes/QuoteAIRecommendationsDialog.tsx` (botão "Sugerir" do orçamento) |
 | `src/components/audit/AuditHistory.tsx` | AuditHistory | só importado por órfão: components/audit/index.ts, pages/admin/AdminProductFormPage.tsx |
 | `src/components/audit/index.ts` | (barrel/re-export) | 0 importadores |
 | `src/components/auth/PasskeyLogin.tsx` | PasskeyLogin | 0 importadores |
