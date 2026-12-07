@@ -62,7 +62,20 @@ describe('contrato de runtime — manifesto real', () => {
       .sort();
     // Travar a lista: tirar uma daqui é publicar a função, e isso tem de ser
     // decisão escrita, não efeito colateral de edição no manifesto.
-    expect(somenteFonte).toEqual(['e2e-auth-test', 'qa-block-monitor', 'sicoob-seed-debug']);
+    // As seis entradas inertes (410, despublicadas em 01/12) entraram com a
+    // medição EDG-08/EDG-31: migraram de `deployed` para `source-only` no
+    // manifesto, sem voltar ao runtime canônico.
+    expect(somenteFonte).toEqual([
+      'cleanup-novelties',
+      'e2e-auth-test',
+      'generate-mockup-nanobanana',
+      'migrate-helper',
+      'product-webhook',
+      'qa-block-monitor',
+      'quote-public-view',
+      'sicoob-seed-debug',
+      'verify-email',
+    ]);
   });
 });
 

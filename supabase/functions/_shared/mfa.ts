@@ -20,7 +20,17 @@
 // nao serve aqui: a versao resolvida pelo Deno nao recebe o token e leria a sessao
 // do client (que e stateless).
 
-import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
+/** O pedaco do client que a checagem realmente usa. */
+type AalClient = {
+  auth: {
+    mfa: {
+      listFactors: () => Promise<{
+        data: { all?: Array<{ status?: string }> } | null;
+        error: unknown;
+      }>;
+    };
+  };
+};
 
 export type MfaCheck =
   | { ok: true; forced: boolean }
@@ -41,7 +51,11 @@ export function jwtPayload(token: string): Record<string, unknown> | null {
 
 /** Le o nivel de garantia do token. Nao confia em nada vindo do corpo do request. */
 export async function checkAal2(
-  client: SupabaseClient,
+  // Tipado pelo que a funcao usa (`auth.mfa.listFactors`), nao pelo
+  // `SupabaseClient` nominal: este modulo nao importa `supabase-js` justamente
+  // para nao entrar na catraca de versao do `_shared` e para aceitar client de
+  // qualquer versao do pacote que a edge chamadora use.
+  client: AalClient,
   token: string,
 ): Promise<MfaCheck> {
   const payload = jwtPayload(token);

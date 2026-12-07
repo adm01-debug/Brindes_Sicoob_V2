@@ -70,7 +70,7 @@ export function useSystemFeature(key: SystemFeatureKey): boolean {
   const { features } = useSystemFeatures();
   const { role, rolesRaw, user } = useAuth();
   return resolveFeatureAccess(key, features, {
-    role: role ?? rolesRaw[0] ?? null,
+    role: role ?? rolesRaw?.[0] ?? null,
     userId: user?.id ?? null,
   });
 }
