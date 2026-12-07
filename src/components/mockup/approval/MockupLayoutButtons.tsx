@@ -267,7 +267,10 @@ function StaticLayoutButton({ disabled, loading, onClick }: { disabled: boolean;
 }
 
 function AiLayoutButton({ disabled, loading, onClick }: { disabled: boolean; loading: boolean; onClick: () => void }) {
-  return <Tooltip><TooltipTrigger asChild><span className="flex-1"><Button size="sm" onClick={onClick} disabled={disabled || loading} className="w-full gap-1.5 !bg-primary hover:!bg-primary/80 !text-primary-foreground font-semibold shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all disabled:!opacity-40 disabled:cursor-not-allowed">{loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}Gerar Layout - IA</Button></span></TooltipTrigger>
+  const isReady = !disabled && !loading;
+  return <Tooltip><TooltipTrigger asChild><span className="flex-1 relative">
+    {isReady && <span aria-hidden className="absolute inset-0 rounded-md bg-primary/40 blur-md animate-pulse" />}
+    <Button size="sm" onClick={onClick} disabled={disabled || loading} className="relative w-full gap-1.5 !bg-primary hover:!bg-primary/80 !text-primary-foreground font-semibold shadow-md shadow-primary/30 hover:shadow-lg hover:shadow-primary/40 transition-all disabled:!opacity-40 disabled:cursor-not-allowed">{loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}Gerar Layout - IA</Button></span></TooltipTrigger>
     {disabled && <TooltipContent side="bottom"><p>Faça upload do logo primeiro</p></TooltipContent>}
   </Tooltip>;
 }

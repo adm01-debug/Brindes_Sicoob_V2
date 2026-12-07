@@ -1,77 +1,73 @@
+/**
+ * EDG-22: gera os resumos (digests) de notificacoes.
+ *
+ * Antes esta funcao lia as notificacoes nao lidas, agrupava num Map e
+ * descartava tudo -- respondia `users_with_unread` sem gravar nada. Como
+ * ninguem mais criava linha em `notification_digests`, a tabela estava com 0
+ * linhas em producao: quem ligava o resumo diario na UI nunca recebia e-mail.
+ *
+ * Agora ela chama `build_pending_digests()`, que monta uma linha 'pending' por
+ * usuario com a preferencia ligada (sem novidade na janela => nao cria). O
+ * envio em si continua em dispatch-notification-queue/queue-runner.ts, que ja
+ * respeita canais, DND e marca o digest como enviado.
+ *
+ * Chamada pelo pg_cron (`digest-notifications`), uma vez por dia.
+ */
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { getCorsHeaders } from "../_shared/cors.ts";
+import { createStructuredLogger } from "../_shared/structured-logger.ts";
+import { getOrCreateRequestId } from "../_shared/request-id.ts";
 
-const corsHeaders = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+const FN = "send-digest";
+
+function json(req: Request, body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...getCorsHeaders(req), "Content-Type": "application/json" },
+  });
+}
 
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+  const logger = createStructuredLogger({ fn: FN, requestId: getOrCreateRequestId(req), req });
 
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "send-digest", publicEndpointBudgets.generic);
+  if (req.method === "OPTIONS") {
+    return new Response("ok", { headers: getCorsHeaders(req) });
+  }
+
+  const limitado = await guardPublicEndpoint(req, FN, publicEndpointBudgets.generic);
   if (limitado) return limitado;
-    return new Response('ok', { headers: corsHeaders });
+
+  if (req.method !== "POST") {
+    return json(req, { error: "metodo_nao_permitido" }, 405);
   }
-  if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'metodo_nao_permitido' }), {
-      status: 405, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
-  }
+
   const denied = await requireInternalService(req);
   if (denied) return denied;
 
   try {
     const supabase = createClient(
-      Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+      Deno.env.get("SUPABASE_URL") ?? "",
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
     );
 
-    // Fetch unread notifications grouped by user
-    const { data: unreadNotifs, error } = await supabase
-      .from('workspace_notifications')
-      .select('user_id, id, title, message, type, category, created_at')
-      .eq('is_read', false)
-      .order('created_at', { ascending: false })
-      .limit(500);
-
+    const { data, error } = await supabase.rpc("build_pending_digests");
     if (error) throw error;
 
-    if (!unreadNotifs || unreadNotifs.length === 0) {
-      return new Response(
-        JSON.stringify({ 
-          success: true, 
-          digests_sent: 0,
-          message: 'No unread notifications for digest'
-        }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+    const resultado = (Array.isArray(data) ? data[0] : data) ?? {};
+    logger.info("digests_gerados", {
+      criados: resultado.digests_criados ?? 0,
+      avaliados: resultado.usuarios_avaliados ?? 0,
+    });
 
-    // Group by user
-    const byUser = new Map<string, typeof unreadNotifs>();
-    for (const notif of unreadNotifs) {
-      const existing = byUser.get(notif.user_id) || [];
-      existing.push(notif);
-      byUser.set(notif.user_id, existing);
-    }
-
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        users_with_unread: byUser.size,
-        total_unread: unreadNotifs.length,
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
-
-  } catch (error) {
-    console.error('Digest error:', error);
-    return new Response(
-      JSON.stringify({ error: 'erro_interno' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json(req, {
+      success: true,
+      digests_created: resultado.digests_criados ?? 0,
+      users_evaluated: resultado.usuarios_avaliados ?? 0,
+    });
+  } catch (erro) {
+    logger.error("falha_gerar_digests", { erro: (erro as Error).message });
+    return json(req, { error: "erro_interno" }, 500);
   }
 });

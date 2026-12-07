@@ -1211,20 +1211,17 @@ Esses W foram absorvidos pelos itens PLA-T011, T012, T015, T016, T017, T019 e T0
 - Prioridade: P3
 
 ### PLA-X03  `sicoobBudgetService.updateBudget` órfão que grava verba pelo cliente
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem do plano: P124 (`matriz-150.csv:125`: "updateBudget escreve verba_consumida por pa_id")
-- Evidência: `src/services/sicoob/budgetService.ts:54-66`. Grep `.updateBudget(` em `src/` = 0 chamadores.
-- O que falta: remover, já que a verba deve ser alterada só por trigger ou RPC no servidor.
-- Impacto no negócio: se alguém religar, a verba pode ser sobrescrita pelo navegador.
+- Evidência da resolução: `updateBudget` não existe mais — grep `updateBudget` em `src/`, `tests/` e `supabase/` = 0 ocorrências. Removido em `483b647ae` ("Corrige autoridade de verbas e governança de orçamentos", PR #106). `budgetService.ts` hoje expõe só leitura (`getBudgetByPa`, `listBudgetAudit`, `getLatestBudgetAuditPeriod`), então a verba só muda por trigger/RPC no servidor.
 - Esforço: P
 - Prioridade: P3
 
 ### PLA-X04  Alçada de diretoria fixa no cliente e sem uso
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem do plano: T052 ("limites monetários… por cooperativa com vigência")
-- Evidência: `src/hooks/usePaBudget.ts:51-56` (`isBoardApprovalRequired`: >150% da alçada ou > R$ 50.000). Grep em `src/` = 0 consumidores.
-- O que falta: remover ou levar para a política versionada no servidor (T052).
-- Impacto no negócio: regra de negócio escondida no código, sem dono nem aprovação.
+- Evidência da resolução: `isBoardApprovalRequired` (e os tetos fixos de 150% / R$ 50.000) não existe mais — grep em `src/hooks/usePaBudget.ts` = 0 ocorrências. Removido em `ee56b7fbb` ("verba e alçada usam a competência do pedido", SIC-028, PR #469). A alçada passou a vir da política do servidor, lida por `useApprovalThreshold` (`src/hooks/admin/useApprovalThreshold.ts`) sobre `sicoob_approval_policies`/`approval_threshold`.
+- O que falta (fora deste item, em PLA-T052): a tela de gestão das políticas.
 - Esforço: P
 - Prioridade: P3
 

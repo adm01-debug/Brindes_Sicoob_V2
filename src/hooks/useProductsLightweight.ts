@@ -29,6 +29,11 @@ function mapLightweight(p: LightweightProduct): ProductLightweight {
     brand: p.brand,
     category_id: productCategoryId(p),
     is_active: p.is_active,
+    min_quantity: p.min_quantity ?? null,
+    allows_personalization: p.allows_personalization === true,
+    is_featured: p.is_featured === true,
+    is_bestseller: p.is_bestseller === true,
+    is_new: p.is_new === true,
   };
 }
 

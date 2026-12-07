@@ -82,6 +82,9 @@ export interface Quote {
   shipping_method?: string;
   shipping_type?: string;
   shipping_cost?: number;
+  taxes_included?: string[];
+  taxes_pending?: string[];
+  tax_note?: string | null;
   /** Margem de negociação interna 0–50% (default 0). Infla o subtotal apresentado para criar margem psicológica de desconto. NUNCA exposto ao cliente. */
   negotiation_markup_percent?: number;
   /** Subtotal real (sem markup). Calculado pelo trigger; somente leitura. */

@@ -15,8 +15,5 @@
 *.yaml                      @adm01-debug
 *.yml                       @adm01-debug
 .coderabbit.yaml            @adm01-debug
-.env.example                @adm01-debug
 package.json                @adm01-debug
-pnpm-lock.yaml              @adm01-debug
 package-lock.json           @adm01-debug
-bun.lock                    @adm01-debug

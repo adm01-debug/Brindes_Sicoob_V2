@@ -6,8 +6,9 @@
 
 import { useEffect, useState } from 'react';
 import { Truck, AlertCircle, Info } from 'lucide-react';
-import { fetchCarriersForUf, type CarrierOption } from '@/lib/carriers-for-destination';
+import { fetchCarriersForUf, cotarFreteNoEspelho, type CarrierOption, type CotacaoTransportadora } from '@/lib/carriers-for-destination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -67,8 +68,41 @@ function FreightSelectors({ uf, method, onUf, onMethod }: { uf: string; method: 
   );
 }
 
-function FreightResult({ quote, method }: { quote: FreightQuote; method: FreightMethod }) {
+/** Cotacao real pelas tarifas do espelho (PLB-09). Vazio = nenhuma tarifa cadastrada. */
+function RealTariffQuotes({ cotacoes, uf }: { cotacoes: CotacaoTransportadora[]; uf: string }) {
+  const [expandido, setExpandido] = useState(false);
+  if (cotacoes.length === 0) return null;
+  const visiveis = expandido ? cotacoes : cotacoes.slice(0, 3);
+  const melhor = cotacoes[0];
   return (
+    <div className="rounded-lg border border-sicoob-green/30 bg-sicoob-green/5 p-2.5 space-y-1.5">
+      <p className="text-[11px] font-medium text-foreground">
+        Cotacao real para {uf} - melhor: {melhor?.nome} {formatCurrency(melhor?.total ?? 0)}
+      </p>
+      <div className="space-y-1">
+        {visiveis.map((cotacao) => (
+          <div key={cotacao.id} className="flex items-center justify-between text-[11px]">
+            <span className="text-muted-foreground truncate pr-2">{cotacao.nome}</span>
+            <span className="font-semibold text-foreground">{formatCurrency(cotacao.total)}</span>
+          </div>
+        ))}
+      </div>
+      {cotacoes.length > 3 ? (
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="h-6 px-1 text-[10px] text-muted-foreground"
+          onClick={() => setExpandido((valor) => !valor)}
+        >
+          {expandido ? "Ver menos" : `Ver todas (${cotacoes.length})`}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
+function FreightResult({ quote, method }: { quote: FreightQuote; method: FreightMethod }) {  return (
     <>
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-lg bg-secondary/50 p-2">
@@ -100,7 +134,6 @@ function FreightResult({ quote, method }: { quote: FreightQuote; method: Freight
 function DestinationCarriers({ uf }: { uf: string }) {
   const [carriers, setCarriers] = useState<CarrierOption[]>([]);
   const [loading, setLoading] = useState(false);
-
   useEffect(() => {
     if (!uf) {
       setCarriers([]);
@@ -152,6 +185,29 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
   const totalWeightKg = (totalWeightGrams * kitQuantity) / 1000;
   const quote = estimateFreight({ method, totalWeightKg, quantity: kitQuantity, uf: destinationUf });
 
+  // PLB-09: tarifa real do espelho manda; sem tarifa cadastrada, a UI avisa
+  // que o numero da tabela interna e apenas referencia.
+  const [cotacoes, setCotacoes] = useState<CotacaoTransportadora[]>([]);
+  const [consultandoTarifa, setConsultandoTarifa] = useState(false);
+  useEffect(() => {
+    if (!destinationUf) {
+      setCotacoes([]);
+      return;
+    }
+    let cancelado = false;
+    setConsultandoTarifa(true);
+    cotarFreteNoEspelho(totalWeightKg, destinationUf)
+      .then(({ cotacoes: resultado }) => {
+        if (!cancelado) setCotacoes(resultado);
+      })
+      .finally(() => {
+        if (!cancelado) setConsultandoTarifa(false);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, [destinationUf, totalWeightKg]);
+
   return (
     <Card>
       <CardHeader className="pb-3">
@@ -181,7 +237,13 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
           </div>
         )}
         <FreightSelectors uf={destinationUf} method={method} onUf={handleUfChange} onMethod={setMethod} />
+        <RealTariffQuotes cotacoes={cotacoes} uf={destinationUf} />
         <FreightResult quote={quote} method={method} />
+        {destinationUf && !consultandoTarifa && cotacoes.length === 0 ? (
+          <p className="text-[11px] text-muted-foreground text-center">
+            Nenhuma transportadora com tarifa cadastrada para {destinationUf}. O valor abaixo e referencia interna, nao cotacao.
+          </p>
+        ) : null}
         <DestinationCarriers uf={destinationUf} />
       </CardContent>
     </Card>
