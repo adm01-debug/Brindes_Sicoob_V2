@@ -439,6 +439,7 @@ function MockupDialogs({ mg, technique }: { mg: MockupState; technique: Techniqu
       onOpenChange={technique.setColorConfigDialogOpen} techniqueName={mg.selectedTechnique?.name || ''}
       techniqueCode={mg.selectedTechnique?.code} detectedColors={mg.logoColorAnalysis.colors} currentConfig={mg.techniqueColorConfig}
       onConfirm={(config) => confirmColorConfig(config, mg)} /></Suspense>
-    <Suspense fallback={null}><AIMockupAssistant productName={mg.selectedProduct?.name} techniqueName={mg.selectedTechnique?.name} /></Suspense>
+    <Suspense fallback={null}><AIMockupAssistant productName={mg.selectedProduct?.name} techniqueName={mg.selectedTechnique?.name}
+      techniques={mg.techniques} onApplyTechnique={(id) => technique.handleTechniqueChange(mg.techniques.find(t => t.id === id) ?? null)} /></Suspense>
   </>;
 }

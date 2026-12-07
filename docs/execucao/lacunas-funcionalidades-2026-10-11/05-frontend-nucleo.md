@@ -657,13 +657,16 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 13. Mockup, IA e Match
 
 #### FE-130  "Assistente IA" do Gerador de Mockup é simulado
-- Status: STUB/MOCK
-- Origem: `src/components/ai/AIMockupAssistant.tsx`, renderizado em `src/pages/MockupGenerator.tsx:41,420`.
-- Evidência no código: `:70-90` tem o comentário "// Simulate AI response" e responde com uma de 4 frases fixas sorteadas por `Math.random()` depois de `setTimeout(1500)`. As ações rápidas (`:33-36`) têm `action: () => {}` e respostas fixas (`:104-109`). A prop `onSuggestionApply` nunca é usada. Já existe chat real com streaming (`src/components/ai/AIChat.tsx:90` → `expert-chat`) e `AIRecommendationsPanel`, mas os dois estão órfãos (só em `components/ai/index.ts:2-4`).
-- O que falta: ligar o assistente ao `expert-chat` com o contexto de produto e técnica, ou remover.
-- Impacto no negócio: o usuário acredita receber orientação de IA e recebe texto genérico aleatório.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/components/ai/AIMockupAssistant.tsx`, renderizado em `src/pages/MockupGenerator.tsx:441-442`.
+- Evidência no código: o texto fixo sorteado por `Math.random()` depois de `setTimeout(1500)` e os botões de ação vazios (`action: () => {}`) **não existem mais** — o componente repassa a conversa para `AIChat`, que chama a edge function `expert-chat` em SSE no modo `layout` (`AIChat.tsx:104-238`), com `assistantContext` limitado a 500 caracteres contendo produto e técnica (`AIMockupAssistant.tsx:124-131`). A IA que responde é a mesma do Expert Chat.
+- O que falta: nada.
+- Impacto no negócio: o vendedor conversa com a IA real, com o contexto do produto e da técnica que está editando.
 - Esforço: M
 - Prioridade: P1
+- Veredito 2026-12-07: a parte que faltava era o `onSuggestionApply` — a IA sugeria a técnica em texto livre e o vendedor tinha que procurar a técnica na lista à mão. Agora `AIChat` expõe `onAssistantReply` (`AIChat.tsx:62,238`), `findMentionedTechniques` reconhece na resposta as técnicas que o mockup aceita (`AIMockupAssistant.tsx:148-172`) e o painel mostra até três chips "Aplicar no mockup". O clique chama `onApplyTechnique`, ligado em `MockupGenerator.tsx:441-442` ao `technique.handleTechniqueChange`, o mesmo caminho da lista de técnicas — então a troca continua pedindo confirmação quando há logo aplicado e continua abrindo a configuração de cores da técnica.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `eslint` sem erros nos arquivos tocados; `tests/components/ai/` 17/17 (5 novos cobrindo acento, nome curto, limite de três e clique de aplicação).
+- Pendência registrada: `AIRecommendationsPanel` (`src/components/ai/AIRecommendationsPanel.tsx`) continua com 0 consumidores fora do barrel — recomendação de produtos por perfil de cliente pronta, sem tela.
 
 #### FE-131  "Visualizar com Logo" não pré-seleciona o produto no gerador
 - Status: PARCIAL
