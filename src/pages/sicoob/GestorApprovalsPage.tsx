@@ -14,6 +14,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Skeleton } from "@/components/ui/skeleton";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 import { LimitIncreaseApprovalsCard } from '@/components/sicoob/LimitIncreaseApprovalsCard';
+import { ManagerNotificationChannelsCard } from '@/components/sicoob/ManagerNotificationChannelsCard';
 
 const usesDelegatedAuthority = (approval: {
   approve: { source: string };
@@ -198,6 +199,8 @@ export default function GestorApprovalsPage() {
         </Card>
 
         <LimitIncreaseApprovalsCard />
+
+        <ManagerNotificationChannelsCard />
       </div>
     </>
   );

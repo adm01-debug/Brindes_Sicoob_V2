@@ -25,6 +25,7 @@ import { ALL_CONTRACTS } from "@/lib/personalization/rpc-contracts";
 import { validateRpcPayload, type ValidationResult } from "@/lib/personalization/rpc-validator";
 import { invokeExternalRpc } from "@/lib/external-rpc";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 async function inspectEngravingTable(table: ExpectedTable): Promise<TableDiff> {
   const { data, error } = await supabase.functions.invoke("external-db-inspect", {
     body: { mode: "columns", tableName: table.table },
@@ -61,6 +62,8 @@ async function collectEngravingDiffs(): Promise<TableDiff[]> {
 }
 
 export default function AdminExternalDbPage() {
+  const log = createClientLogger('admin.adminexternaldbpage');
+  log.debug('admin.adminexternaldbpage.view');
   const { result, isLoading, listTables, describeTable } = useExternalDbInspect();
   const [selectedTable, setSelectedTable] = useState<string | null>(null);
   const [diffs, setDiffs] = useState<TableDiff[] | null>(null);

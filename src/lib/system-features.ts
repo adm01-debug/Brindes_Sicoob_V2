@@ -14,6 +14,16 @@ export interface SystemFeatureDefinition {
   /** Valor usado quando a linha não existe em `system_settings`. */
   defaultValue: boolean;
   description: string;
+  /**
+   * Papéis que podem usar a feature quando ela está ligada. Ausente = todos.
+   * Os valores são os de `user_roles` (`rolesRaw`), não os normalizados.
+   */
+  allowedRoles?: readonly string[];
+  /**
+   * Percentual (0-100) de usuários que entram no rollout gradual (canary).
+   * Ausente = todos os usuários com a feature ligada.
+   */
+  rolloutPercentage?: number;
 }
 
 export const SYSTEM_FEATURES: readonly SystemFeatureDefinition[] = [
@@ -55,4 +65,64 @@ export function resolveFeatureState(
     if (typeof linha.value === "boolean") estado[linha.key] = linha.value;
   }
   return estado;
+}
+
+/**
+ * Hash determinístico do id do usuário, para o rollout ser estável entre
+ * sessões e navegadores (o mesmo usuário sempre cai no mesmo balde).
+ *
+ * Migrado do antigo `isUserInCanary` de `src/lib/feature-flags.ts`: a
+ * capacidade é a mesma, mas passa a viver na fonte única de flags.
+ */
+export function isUserInRollout(userId: string | null | undefined, percentage: number): boolean {
+  if (!userId) return false;
+  if (percentage >= 100) return true;
+  if (percentage <= 0) return false;
+  let hash = 0;
+  for (let i = 0; i < userId.length; i++) {
+    hash = ((hash << 5) - hash) + userId.charCodeAt(i);
+    hash |= 0;
+  }
+  return Math.abs(hash) % 100 < percentage;
+}
+
+export interface FeatureAccessContext {
+  /** Papel como está em `user_roles` (`rolesRaw`), não o normalizado. */
+  role?: string | null;
+  userId?: string | null;
+}
+
+/**
+ * Decisão final de acesso a uma feature: estado do banco + papel + rollout.
+ * O estado vem de `system_settings`; papel e rollout são metadados do
+ * catálogo (`SYSTEM_FEATURES`).
+ */
+export function resolveDefinitionAccess(
+  definicao: SystemFeatureDefinition,
+  enabled: boolean,
+  context: FeatureAccessContext = {},
+): boolean {
+  if (!enabled) return false;
+
+  if (definicao.allowedRoles && definicao.allowedRoles.length > 0) {
+    const papel = context.role ?? null;
+    if (!papel || !definicao.allowedRoles.includes(papel)) return false;
+  }
+
+  if (typeof definicao.rolloutPercentage === "number") {
+    return isUserInRollout(context.userId, definicao.rolloutPercentage);
+  }
+
+  return true;
+}
+
+export function resolveFeatureAccess(
+  key: SystemFeatureKey,
+  state: SystemFeatureState,
+  context: FeatureAccessContext = {},
+): boolean {
+  if (!state[key]) return false;
+  const definicao = SYSTEM_FEATURES.find((feature) => feature.key === key);
+  if (!definicao) return false;
+  return resolveDefinitionAccess(definicao, true, context);
 }

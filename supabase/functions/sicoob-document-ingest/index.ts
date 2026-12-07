@@ -16,6 +16,8 @@ const MAX_BYTES: Record<DocumentPurpose, number> = {
   invoice_pdf: 10 * 1024 * 1024,
   invoice_xml: 10 * 1024 * 1024,
   delivery_proof: 5 * 1024 * 1024,
+  artwork: 20 * 1024 * 1024,
+  artwork_pdf: 20 * 1024 * 1024,
 };
 
 function json(req: Request, body: Record<string, unknown>, status = 200): Response {
@@ -26,7 +28,21 @@ function json(req: Request, body: Record<string, unknown>, status = 200): Respon
 }
 
 function isPurpose(value: unknown): value is DocumentPurpose {
-  return value === 'invoice_pdf' || value === 'invoice_xml' || value === 'delivery_proof';
+  return value === 'invoice_pdf' || value === 'invoice_xml' || value === 'delivery_proof'
+    || value === 'artwork' || value === 'artwork_pdf';
+}
+
+// A arte é a única finalidade que não entra no registro de documentos fiscais:
+// ela alimenta as versões do pedido e precisa preservar o caminho escolhido pelo
+// cliente. Por isso a extensão vem dele, não da inspeção.
+const isArtwork = (purpose: DocumentPurpose) => purpose === 'artwork' || purpose === 'artwork_pdf';
+
+function extensionFromPath(path: string): string {
+  const extension = path.split('.').pop()?.toLowerCase() ?? '';
+  if (!['pdf', 'png', 'jpg', 'jpeg', 'webp'].includes(extension)) {
+    throw new DocumentInspectionError('Formato de arte não permitido.');
+  }
+  return extension === 'jpeg' ? 'jpg' : extension;
 }
 
 async function removeUploadedObject(
@@ -89,9 +105,13 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
     const sha256 = await sha256Hex(bytes);
     const documentId = crypto.randomUUID();
     registrationDocumentId = documentId;
-    quarantinePath = `${authData.user.id}/${orderId}/${purpose}/${documentId}.${detected.extension}`;
-    const folder = purpose === 'delivery_proof' ? 'delivery' : 'invoices';
-    finalPath = `${orderId}/${folder}/${documentId}.${detected.extension}`;
+    const declaredPath = form.get('filePath');
+    const extension = isArtwork(purpose) && typeof declaredPath === 'string'
+      ? extensionFromPath(declaredPath)
+      : detected.extension;
+    quarantinePath = `${authData.user.id}/${orderId}/${purpose}/${documentId}.${extension}`;
+    const folder = purpose === 'delivery_proof' ? 'delivery' : isArtwork(purpose) ? 'artwork' : 'invoices';
+    finalPath = `${orderId}/${folder}/${documentId}.${extension}`;
 
     const { error: quarantineError } = await adminClient.storage.from(QUARANTINE_BUCKET)
       .upload(quarantinePath, bytes, { contentType: detected.mime, upsert: false });
@@ -100,7 +120,7 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
     const verdict = await requireCleanScannerVerdict({
       bytes,
       mime: detected.mime,
-      purpose,
+      purpose: purpose === 'artwork_pdf' ? 'invoice_pdf' : purpose,
       sha256,
       url: scannerUrl,
       token: scannerToken,
@@ -134,6 +154,26 @@ Deno.serve(withStructuredLogging('sicoob-document-ingest', async (req) => {
       byte_size: bytes.length,
     };
     registrationState = 'unknown';
+    if (isArtwork(purpose)) {
+      const { data: artworkId, error: artworkError } = await adminClient.rpc('create_sicoob_order_artwork_version', {
+        p_actor_id: authData.user.id,
+        p_order_id: orderId,
+        p_file_path: finalPath,
+        p_file_sha256: sha256,
+        p_identity_snapshot: {
+          bucket: FINAL_BUCKET,
+          path: finalPath,
+          sha256,
+          byte_size: bytes.length,
+          content_type: detected.mime,
+          verified_at: evidence.inspectedAt,
+          verifier: 'sicoob-artwork-register',
+        },
+      });
+      if (artworkError || !artworkId) throw artworkError ?? new Error('O banco não confirmou o registro da arte.');
+      await removeUploadedObject(adminClient, QUARANTINE_BUCKET, quarantinePath);
+      return json(req, { documentId: artworkId, path: finalPath, sha256, detectedMime: detected.mime });
+    }
     const { data: registeredId, error: registerError } = await adminClient.rpc('register_sicoob_clean_document', {
       p_document_id: documentId,
       p_actor_id: authData.user.id,

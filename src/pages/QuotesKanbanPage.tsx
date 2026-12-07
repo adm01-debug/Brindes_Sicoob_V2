@@ -17,14 +17,13 @@ import {
 import {
   ArrowLeft,
   Plus,
-  LayoutGrid,
-  List,
   Building2,
   Search,
   X,
   User,
   Calendar as CalendarIcon,
 } from 'lucide-react';
+import { QuotesViewSwitcher } from '@/components/quotes/QuotesViewSwitcher';
 import { useQuotes } from '@/hooks/quotes/useQuotes';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
@@ -35,6 +34,7 @@ import { ptBR } from 'date-fns/locale';
 import { useRBAC } from '@/hooks/useRBAC';
 import type { DateRange } from 'react-day-picker';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type QuoteRow = ReturnType<typeof useQuotes>['quotes'][number];
 
 function quoteMatchesSearch(quote: QuoteRow, search: string) {
@@ -193,21 +193,7 @@ function QuotesKanbanHeader({
             />
           </PopoverContent>
         </Popover>
-        <div className="flex rounded-lg bg-muted p-1">
-          <Button variant="ghost" size="sm" className="h-7 px-2 text-xs" onClick={onBack}>
-            <List className="mr-1 h-3.5 w-3.5" />
-            Lista
-          </Button>
-          <Button
-            variant="secondary"
-            size="sm"
-            className="h-7 bg-background px-2 text-xs shadow-sm"
-            disabled
-          >
-            <LayoutGrid className="mr-1 h-3.5 w-3.5" />
-            Kanban
-          </Button>
-        </div>
+        <QuotesViewSwitcher currentPath="/orcamentos/kanban" />
         <Button onClick={onNew} size="sm" className="h-9 shadow-sm">
           <Plus className="mr-1 h-4 w-4" />
           Novo
@@ -293,6 +279,8 @@ function ActiveQuoteFilters({
 }
 
 export default function QuotesKanbanPage() {
+  const log = createClientLogger('quoteskanbanpage');
+  log.debug('quoteskanbanpage.view');
   const navigate = useNavigate();
   const { quotes, isLoading, fetchQuotes } = useQuotes();
   const { isSupervisorOrAbove } = useRBAC();

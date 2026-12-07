@@ -12,6 +12,10 @@ import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.t
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
 const FN_URL = `${SUPABASE_URL}/functions/v1/crm-db-bridge`;
+// Teste de contato com a edge publicada: sem ambiente configurado ele e pulado,
+// nao derrubado (QA-09). O job unitario roda sem rede.
+const SEM_AMBIENTE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
+
 
 const VALID_HEALTHS = new Set(["healthy", "degraded", "missing"]);
 const VALID_SOURCES = new Set(["db", "env", "none"]);
@@ -40,7 +44,7 @@ function assertCredentialEntry(label: string, entry: unknown) {
   }
 }
 
-Deno.test("creds_health (GET ?op=creds_health) returns shape contract", async () => {
+Deno.test({ name: "creds_health (GET ?op=creds_health) returns shape contract", ignore: SEM_AMBIENTE, fn: async () => {
   const res = await fetch(`${FN_URL}?op=creds_health`, {
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY },
@@ -70,9 +74,9 @@ Deno.test("creds_health (GET ?op=creds_health) returns shape contract", async ()
   if (!url.present) assertEquals(body.health, "missing");
   else if (!service.present && !anon.present) assertEquals(body.health, "degraded");
   else assertEquals(body.health, "healthy");
-});
+} });
 
-Deno.test("creds_health (POST { operation: 'creds_health' }) returns same shape", async () => {
+Deno.test({ name: "creds_health (POST { operation: 'creds_health' }) returns same shape", ignore: SEM_AMBIENTE, fn: async () => {
   const res = await fetch(FN_URL, {
     method: "POST",
     headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY },
@@ -84,9 +88,9 @@ Deno.test("creds_health (POST { operation: 'creds_health' }) returns same shape"
   assert(VALID_HEALTHS.has(body.health));
   assert(Array.isArray(body.credentials));
   assertEquals(body.credentials.length, EXPECTED_NAMES.length);
-});
+} });
 
-Deno.test("creds_health bypasses auth (no apikey header)", async () => {
+Deno.test({ name: "creds_health bypasses auth (no apikey header)", ignore: SEM_AMBIENTE, fn: async () => {
   // Operadores precisam diagnosticar mesmo com JWT/keys quebrados.
   // Igual a ping/diag/breaker_status: bypass total de auth.
   const res = await fetch(`${FN_URL}?op=creds_health`, { method: "GET" });
@@ -99,4 +103,4 @@ Deno.test("creds_health bypasses auth (no apikey header)", async () => {
     const body = await res.json();
     assertEquals(body.ok, true);
   }
-});
+} });

@@ -45,6 +45,7 @@ import { cn } from '@/lib/utils';
 import { Input } from '@/components/ui/input';
 import { motion, AnimatePresence } from 'framer-motion';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 // ---------- Domain types ----------
 type StatusId = OrderStatus;
 
@@ -212,6 +213,8 @@ export function DroppableColumn({
 
 // ---------- Page ----------
 export default function OrdersKanbanPage() {
+  const log = createClientLogger('sicoob.orders.orderskanbanpage');
+  log.debug('sicoob.orders.orderskanbanpage.view');
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { isSupervisorOrAbove, isGerentePa } = useAuth();
