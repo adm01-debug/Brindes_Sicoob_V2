@@ -646,11 +646,13 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Verificado em 2026-12-03: grep com 0 ocorrências para os três nomes.
 
 #### FE-123  Camada service/repository de personalização sem uso
-- Status: ORFA
-- Origem: `src/lib/personalization/services/pricing.service.ts` (`calculatePricing`, `calculateBatchPricing`, `comparePricing`, `findBestTechnique`, `calculateQuantitySavings`), `repositories/technique.repository.ts` (CRUD) e `repositories/priceTable.repository.ts`. Também `selectors.ts:82-270`, `transformers.ts:320-370` e `validators.ts:94-300` sem uso. O README.md:166 cita "Engine de cálculo de personalização".
-- Evidência no código: inalcançáveis pelo grafo (o app usa só os `adapters`).
-- O que falta: decidir a arquitetura (usar a camada ou removê-la).
-- Impacto no negócio: dívida técnica e risco de cálculo divergente.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/lib/personalization/services/pricing.service.ts`, `repositories/technique.repository.ts`, `repositories/priceTable.repository.ts`.
+- Decisão de arquitetura (o que o item pedia): **reaproveitar os repositórios na leitura e manter o `pricing.service` como camada de reserva com contrato**, em vez de religar um segundo motor de preço. O motor de produção é o do simulador (`fn_get_customization_price`, RPC no servidor); religar `calculatePricing` na UI criaria duas verdades sobre preço — o risco que o próprio item aponta.
+- Reaproveitamento entregue: `PriceTableRepository.findByTechniqueName` passou a alimentar o diálogo **"Faixas"** na tela de técnicas (`src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx`), aberto pelo botão `Faixas` de cada linha (`TechniqueTable.tsx`). Antes a tela mostrava só setup, manuseio e quantidade mínima; as faixas com preço unitário e SLA ficavam só no catálogo de origem. Leitura apenas — nenhuma gravação sai do app.
+- Contrato da camada: `tests/lib/personalization/pricing-service.test.ts` (6 casos) fixa escolha de faixa, soma de setup/manuseio, falha em quantidade inválida, ausência de tabela, ordenação por preço, melhor técnica e economia por volume. Sem isso a camada apodrecia em silêncio.
+- Evidência de teste: `tests/components/admin/technique-price-tiers-dialog.test.tsx` (2 casos), `tests/components/admin` + `tests/lib/personalization` = 179 passando (1 skip).
+- Pendência registrada (não apagada): `technique.repository.ts` (CRUD completo) e as partes sem uso de `selectors.ts`/`transformers.ts`/`validators.ts` seguem como reserva; o admin só lê o catálogo externo.
 - Esforço: M
 - Prioridade: P3
 
