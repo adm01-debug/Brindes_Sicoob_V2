@@ -48,8 +48,10 @@ export const BASELINE_BY_FILE = {
   // E2E. 01 e 08 já foram destravados (auth sem returnTo inventado e link de
   // "esqueci a senha" que existe na UI) e por isso não aparecem mais abaixo.
   // A catraca só aperta: ao destravar um cenário, baixe o número aqui.
-  "e2e/flows/p0/02-catalog-degraded.spec.ts": 3,
-  "e2e/flows/p0/03-quote-blocked.spec.ts": 2,
+  // 02: cenário do bridge não exigia banner (que só existe autenticado) — passa
+  //     a exigir erro visível, sem tela branca. 03 e 04: cenário destravado
+  //     passou a exigir sessão no gate de PR (sem backend) e volta ao skip.
+  "e2e/flows/p0/03-quote-blocked.spec.ts": 1,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
   "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,

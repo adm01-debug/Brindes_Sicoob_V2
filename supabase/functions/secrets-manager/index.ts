@@ -11,6 +11,7 @@ import {
 import { writeAuditEntry, extractRequestMeta } from "../_shared/audit-log.ts";
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.ts";
 import { deferBackgroundTask } from "../_shared/background-task.ts";
+import { bearerToken, checkAal2 } from "../_shared/mfa.ts";
 
 import { RateLimiter, applyRateLimit } from "../_shared/rate-limiter.ts";
 
@@ -161,6 +162,36 @@ Deno.serve(async (req) => {
       await auditDenied(userData.user.id, "not_dev", { roles: (roles ?? []).map((r: { role: string }) => r.role) });
       return new Response(
         JSON.stringify({ ok: false, error: { code: "forbidden", message: "Apenas desenvolvedores (dev) podem gerenciar credenciais técnicas" } }),
+        { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+      );
+    }
+
+    // EXT-AUD10-03: escrever/rotacionar credencial técnica é a ação de maior
+    // impacto do sistema — exigir segundo fator quando o caller tem fator
+    // verificado. Sem isto, um token de senha vazado de um dev trocava a
+    // service_role sem MFA.
+    const aalToken = bearerToken(authHeader);
+    if (!aalToken) {
+      deferBackgroundTask(auditDenied(null, "missing_token"), "secrets-manager:missing-token");
+      return new Response(JSON.stringify({ error: "Token de autenticação ausente" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const mfa = await checkAal2(userClient, aalToken);
+    if (!mfa.ok) {
+      deferBackgroundTask(
+        auditDenied(userData.user.id, mfa.reason, { roles: (roles ?? []).map((r: { role: string }) => r.role) }),
+        "secrets-manager:mfa-check",
+      );
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: {
+            code: "mfa_required",
+            message: "Confirme o segundo fator (MFA) na sessão antes de gerenciar credenciais técnicas",
+            reason: mfa.reason,
+          },
+        }),
         { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }

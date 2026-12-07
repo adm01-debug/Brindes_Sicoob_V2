@@ -63,7 +63,7 @@ describe('ConsolidationHistoryColumn', () => {
   it('mostra data, status, autor, quantidade e observação', () => {
     montar({ data: [consolidacao] });
     expect(screen.getByText('02/12/2026 às 11:30')).toBeTruthy();
-    expect(screen.getByText('Consolidado')).toBeTruthy();
+    expect(screen.getByText('Desdobrada em pedidos')).toBeTruthy();
     expect(screen.getByText(/2 orçamento\(s\) · Carla Compras/)).toBeTruthy();
     expect(screen.getByText(/ORC-101, ORC-102/)).toBeTruthy();
     expect(screen.getByText('Consolidação de 2 orçamentos.')).toBeTruthy();

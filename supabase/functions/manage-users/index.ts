@@ -2,6 +2,7 @@ import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts'
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { z } from "npm:zod@3.23.8";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
+import { bearerToken, checkAal2 } from "../_shared/mfa.ts";
 
 const uuidSchema = z.string().uuid();
 const emailSchema = z.string().email().max(255);
@@ -109,6 +110,33 @@ Deno.serve(async (req) => {
     ));
     if (sopErr || !isSupOrAbove) {
       return jsonRes(corsHeaders, { error: 'Apenas supervisores podem gerenciar usuários' }, 403);
+    }
+
+    // EXT-AUD10-03: criar conta, trocar senha e conceder papel são ações
+    // privilegiadas — exigem segundo fator na sessão quando o caller já tem
+    // fator verificado. Antes desta checagem, um token de senha vazado criava
+    // admin sem 2º fator.
+    const token = bearerToken(authHeader);
+    if (!token) {
+      return jsonRes(corsHeaders, { error: 'Não autorizado' }, 401);
+    }
+    const mfa = await checkAal2(callerClient, token);
+    if (!mfa.ok) {
+      return jsonRes(
+        corsHeaders,
+        {
+          error: 'mfa_required',
+          message: 'Confirme o segundo fator (MFA) na sessão antes de gerenciar usuários.',
+          reason: mfa.reason,
+        },
+        403,
+      );
+    }
+    const mfaEnrollmentPending = !mfa.forced;
+    if (mfaEnrollmentPending) {
+      console.warn('[manage-users] caller sem segundo fator verificado; gate MFA inativo para ele', {
+        user_id: caller.id,
+      });
     }
 
     // `is_supervisor_or_above` e verdadeiro para dev, supervisor e os aliases legados,

@@ -4,9 +4,11 @@
  */
 import {
   atendeUf,
+  fetchTarifasFromEspelho,
   fetchTransportadorasFromEspelho,
   type TransportadoraEspelho,
 } from '@/components/admin/suppliers-manager/suppliers-from-singu';
+import { cotarPorTarifa, normalizarTabelaFrete } from '@/lib/freight-estimate';
 
 export interface CarrierOption {
   id: string;
@@ -45,3 +47,33 @@ export async function fetchCarriersForUf(uf: string): Promise<{ carriers: Carrie
   const { transportadoras, ok } = await fetchTransportadorasFromEspelho();
   return { carriers: carriersForUf(transportadoras, uf), ok };
 }
+
+export interface CotacaoTransportadora {
+  id: string;
+  nome: string;
+  total: number;
+}
+
+/**
+ * Cota o frete nas tarifas reais do espelho (PLB-09).
+ * Devolve as transportadoras com tarifa valida, da mais barata para a mais cara.
+ * Lista vazia = nenhuma tarifa cadastrada; a UI deve dizer que o valor e referencia.
+ */
+export async function cotarFreteNoEspelho(
+  totalWeightKg: number,
+  uf?: string | null,
+): Promise<{ cotacoes: CotacaoTransportadora[]; ok: boolean }> {
+  const { tarifas, ok } = await fetchTarifasFromEspelho();
+  if (!ok || tarifas.length === 0) return { cotacoes: [], ok };
+
+  const cotacoes: CotacaoTransportadora[] = [];
+  for (const tarifa of tarifas) {
+    const tabela = normalizarTabelaFrete(tarifa.tabela_frete);
+    if (!tabela) continue;
+    const cotacao = cotarPorTarifa(tabela, totalWeightKg, uf);
+    if (cotacao) cotacoes.push({ id: tarifa.source_id, nome: tarifa.nome, total: cotacao.total });
+  }
+  cotacoes.sort((a, b) => a.total - b.total);
+  return { cotacoes, ok: true };
+}
+
