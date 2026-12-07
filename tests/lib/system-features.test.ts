@@ -3,6 +3,9 @@ import {
   SYSTEM_FEATURES,
   defaultFeatureState,
   isSystemFeatureKey,
+  isUserInRollout,
+  resolveDefinitionAccess,
+  resolveFeatureAccess,
   resolveFeatureState,
 } from "@/lib/system-features";
 
@@ -57,5 +60,76 @@ describe("resolveFeatureState", () => {
       "feature_cart_system",
       "feature_marketing_newsletter",
     ]);
+  });
+});
+
+describe("isUserInRollout (FE-180)", () => {
+  it("0% nunca entra e 100% sempre entra", () => {
+    expect(isUserInRollout("usuario-1", 0)).toBe(false);
+    expect(isUserInRollout("usuario-1", 100)).toBe(true);
+    expect(isUserInRollout("usuario-1", 150)).toBe(true);
+    expect(isUserInRollout("usuario-1", -10)).toBe(false);
+  });
+
+  it("sem usuário não há rollout", () => {
+    expect(isUserInRollout(null, 100)).toBe(false);
+    expect(isUserInRollout(undefined, 50)).toBe(false);
+    expect(isUserInRollout("", 50)).toBe(false);
+  });
+
+  it("é determinístico: o mesmo usuário cai sempre no mesmo balde", () => {
+    const primeiro = isUserInRollout("f4b1c2d3-0000-4000-8000-000000000001", 37);
+    for (let i = 0; i < 5; i++) {
+      expect(isUserInRollout("f4b1c2d3-0000-4000-8000-000000000001", 37)).toBe(primeiro);
+    }
+  });
+
+  it("distribui perto do percentual pedido", () => {
+    const amostra = Array.from({ length: 400 }, (_, i) => `user-${i}`);
+    const dentro = amostra.filter((id) => isUserInRollout(id, 25)).length;
+    expect(dentro).toBeGreaterThan(60);
+    expect(dentro).toBeLessThan(140);
+  });
+});
+
+describe("resolveFeatureAccess (FE-180)", () => {
+  const base = {
+    key: "feature_cart_system" as const,
+    defaultValue: true,
+    description: "teste",
+  };
+
+  it("flag desligada vence papel e rollout", () => {
+    expect(
+      resolveDefinitionAccess({ ...base, allowedRoles: ["admin"] }, false, {
+        role: "admin",
+        userId: "u1",
+      }),
+    ).toBe(false);
+  });
+
+  it("sem papel em `allowedRoles` o acesso é negado", () => {
+    const definicao = { ...base, allowedRoles: ["admin", "supervisor"] };
+    expect(resolveDefinitionAccess(definicao, true, { role: null })).toBe(false);
+    expect(resolveDefinitionAccess(definicao, true, { role: "vendedor" })).toBe(false);
+    expect(resolveDefinitionAccess(definicao, true, { role: "supervisor" })).toBe(true);
+  });
+
+  it("rollout decide depois do papel", () => {
+    const definicao = { ...base, allowedRoles: ["admin"], rolloutPercentage: 0 };
+    expect(resolveDefinitionAccess(definicao, true, { role: "admin", userId: "u1" })).toBe(false);
+    expect(
+      resolveDefinitionAccess({ ...base, rolloutPercentage: 100 }, true, { userId: "u1" }),
+    ).toBe(true);
+  });
+
+  it("catálogo atual não restringe papel nem rollout", () => {
+    expect(resolveFeatureAccess("feature_cart_system", defaultFeatureState())).toBe(true);
+    expect(
+      resolveFeatureAccess("feature_cart_system", {
+        ...defaultFeatureState(),
+        feature_cart_system: false,
+      }),
+    ).toBe(false);
   });
 });

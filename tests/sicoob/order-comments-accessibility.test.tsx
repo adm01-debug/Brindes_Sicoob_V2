@@ -3,8 +3,15 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "jest-axe";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { OrderCommentsTab } from "@/components/sicoob/orders/OrderCommentsTab";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
-const mocks = vi.hoisted(() => ({ mutate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ mutate: vi.fn(), gestores: [{ id: "perfil-1", full_name: "Admin Central", role: "admin" }] }));
+
+// SIC-115: a lista de menções vem de `useQuery`; o provider isola o cache por teste.
+vi.mock("@tanstack/react-query", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@tanstack/react-query")>();
+  return { ...real, useQuery: () => ({ data: mocks.gestores }) };
+});
 
 vi.mock("@/contexts/AuthContext", () => ({
   useAuth: () => ({ profile: { id: "perfil-1" }, isSupervisorOrAbove: true }),

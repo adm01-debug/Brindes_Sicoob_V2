@@ -102,7 +102,7 @@ export function QuoteSummary(props: QuoteSummaryProps) {
             </span>
           </div>
 
-          {isInternal && marginPercent !== undefined && <Profitability margin={marginPercent} profit={profit} />}
+          {isInternal && typeof marginPercent === "number" && Number.isFinite(marginPercent) && <Profitability margin={marginPercent} profit={profit} />}
         </div>
 
         {/* Condições Rápidas */}

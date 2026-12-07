@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
 import { PageSEO } from "@/components/seo/PageSEO";
@@ -39,10 +39,13 @@ import { OneClickReorder } from "@/components/orders/OneClickReorder";
 import { OrderAddItemDialog } from "@/components/sicoob/orders/OrderAddItemDialog";
 import { cn } from "@/lib/utils";
 import { sicoobApprovalService } from "@/services/sicoob/approvalService";
+import { sicoobOrderService } from "@/services/sicoob/orderService";
+import { useBoardCeiling } from "@/hooks/sicoob/useBoardCeiling";
 import { canManageSicoobOrderFulfillment } from "@/lib/sicoob/order-permissions";
 import { type OrderStatus, type SicoobOrder, type SicoobOrderItem, canEditSicoobOrderItems, canSicoobTransitionTo, ORDER_STATUS_CONFIG } from "@/types/sicoob/orders";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const formatOrderCurrency = (value?: number | null) => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 const canTransitionTo = (current: OrderStatus, next: OrderStatus) => canSicoobTransitionTo(current, next);
 const ACTION_BUTTON_CLASS = "bg-sicoob-green hover:bg-sicoob-green-dark text-white";
@@ -175,6 +178,37 @@ function canApproveOrder(resources: DetailResources, order: SicoobOrder | undefi
   return Boolean(resources.auth.isGerentePa && order?.pa_id === resources.auth.profile?.pa_id);
 }
 
+/**
+ * FE-092 — pedido acima do teto da cooperativa não pode ser confirmado dentro
+ * da alçada do PA: sobe automaticamente para a Diretoria, uma única vez.
+ */
+function useBoardCeilingEscalation(resources: DetailResources, order: SicoobOrder | undefined) {
+  const [sentOrderId, setSentOrderId] = useState<string | null>(null);
+  const ceiling = useBoardCeiling(order?.cooperative_id);
+  const alreadyEscalated = order?.status === "escalated_to_board";
+  const aboveCeiling = Boolean(order) && ceiling.exceedsCeiling(order?.total_amount ?? 0);
+
+  useEffect(() => {
+    if (!order || alreadyEscalated || !aboveCeiling) return;
+    if (order.status !== "pending" && order.status !== "waiting_approval") return;
+    if (sentOrderId === order.id) return;
+
+    setSentOrderId(order.id);
+    void sicoobOrderService
+      .escalateAboveBoardCeiling(order.id, order.status, "Envio automático: valor acima do teto da Diretoria.")
+      .then(() => {
+        toast.info("Pedido enviado automaticamente à Diretoria: valor acima do teto da cooperativa.");
+        void resources.queryClient.invalidateQueries({ queryKey: ["sicoob_order", order.id] });
+        void resources.queryClient.invalidateQueries({ queryKey: ["sicoob_order_details", order.id] });
+      })
+      .catch((error: unknown) => {
+        toast.error(error instanceof Error ? error.message : "Não foi possível enviar o pedido à Diretoria.");
+      });
+  }, [order, alreadyEscalated, aboveCeiling, sentOrderId, resources.queryClient]);
+
+  return { ceiling: ceiling.ceiling, aboveCeiling, alreadyEscalated };
+}
+
 function useOrderDetailController() {
   const { id } = useParams();
   const orderId = id ?? "";
@@ -194,16 +228,19 @@ function useOrderDetailController() {
   const isOverBudget = isOrderOverPaBudget(budgetState, orderTotal, resources.budget.remainingBudget, order?.status);
   const slaCycleStartedAt = getSlaCycleStartedAt(order?.status, resources.history.history);
   const canManageFulfillment = canManageSicoobOrderFulfillment(order, resources.auth.profile, resources.auth.roles);
+  const boardCeiling = useBoardCeilingEscalation(resources, order);
   const context = { orderId, order, dialogs, resources, activeRequest, orderTotal, isOverBudget };
   const exportDossier = () => { if (!order) return; exportOrderDossier({ orderData: order, orderItems: resources.details.items ?? [], orderHistory: resources.history.history ?? [], orderTotal }); toast.success("Dossiê exportado com sucesso"); };
-  return { orderId, navigate, dialogs, resources, order, activeRequest, orderTotal, isOverThreshold, isOverBudget, canManageFulfillment, slaCycleStartedAt, canApprove: canApproveOrder(resources, order), canEditItems: Boolean(order && canManageFulfillment && canEditSicoobOrderItems(order.status)), allowedTabs: allowedOrderTabs(canManageFulfillment, resources.auth.isSupervisorOrAbove), actions: { requestApproval: requestApprovalAction(context), approve: approveAction(context), reject: rejectAction(context), escalate: escalateAction(context), updateStatus: statusUpdateAction(context), exportDossier } };
+  return { orderId, navigate, dialogs, resources, order, activeRequest, orderTotal, isOverThreshold, isOverBudget, boardCeiling, canManageFulfillment, slaCycleStartedAt, canApprove: canApproveOrder(resources, order), canEditItems: Boolean(order && canManageFulfillment && canEditSicoobOrderItems(order.status)), allowedTabs: allowedOrderTabs(canManageFulfillment, resources.auth.isSupervisorOrAbove), actions: { requestApproval: requestApprovalAction(context), approve: approveAction(context), reject: rejectAction(context), escalate: escalateAction(context), updateStatus: statusUpdateAction(context), exportDossier } };
 }
 
 type DetailController = ReturnType<typeof useOrderDetailController>;
 
 function OrderAlerts({ controller }: { controller: DetailController }) {
-  const { activeRequest, order } = controller;
-  return <div>{activeRequest && <Alert className="bg-warning/10 border-warning/20"><AlertTriangle className="h-5 w-5 text-warning-foreground dark:text-warning" /><AlertTitle className="text-warning-foreground dark:text-warning">Solicitação de Aprovação Pendente</AlertTitle><AlertDescription className="text-warning-foreground/90 dark:text-warning">Este pedido excedeu a alçada de <strong>R$ {activeRequest.threshold_at_request.toLocaleString("pt-BR")}</strong> e aguarda aprovação de um gestor.<p className="mt-2"><strong>Motivo:</strong> {activeRequest.request_reason}</p></AlertDescription></Alert>}{order?.status === "rejected" && <Alert variant="destructive"><AlertCircle className="h-5 w-5" /><AlertTitle>Pedido Rejeitado</AlertTitle><AlertDescription>Este pedido foi rejeitado por um gestor. Verifique o histórico para mais detalhes.</AlertDescription></Alert>}</div>;
+  const { activeRequest, order, boardCeiling } = controller;
+  const ceilingAmount = boardCeiling.ceiling ?? 0;
+  const orderAmount = order?.total_amount ?? 0;
+  return <div>{activeRequest && <Alert className="bg-warning/10 border-warning/20"><AlertTriangle className="h-5 w-5 text-warning-foreground dark:text-warning" /><AlertTitle className="text-warning-foreground dark:text-warning">Solicitação de Aprovação Pendente</AlertTitle><AlertDescription className="text-warning-foreground/90 dark:text-warning">Este pedido excedeu a alçada de <strong>R$ {activeRequest.threshold_at_request.toLocaleString("pt-BR")}</strong> e aguarda aprovação de um gestor.<p className="mt-2"><strong>Motivo:</strong> {activeRequest.request_reason}</p></AlertDescription></Alert>}{boardCeiling.aboveCeiling && <Alert className="bg-warning/10 border-warning/20"><ArrowUpCircle className="h-5 w-5 text-warning-foreground dark:text-warning" /><AlertTitle className="text-warning-foreground dark:text-warning">Decisão da Diretoria</AlertTitle><AlertDescription className="text-warning-foreground/90 dark:text-warning">Este pedido de <strong>R$ {orderAmount.toLocaleString("pt-BR")}</strong> supera o teto da cooperativa de <strong>R$ {ceilingAmount.toLocaleString("pt-BR")}</strong>. O envio para a alçada superior é automático; a aprovação só pode ser feita na instância da Diretoria.</AlertDescription></Alert>}{order?.status === "rejected" && <Alert variant="destructive"><AlertCircle className="h-5 w-5" /><AlertTitle>Pedido Rejeitado</AlertTitle><AlertDescription>Este pedido foi rejeitado por um gestor. Verifique o histórico para mais detalhes.</AlertDescription></Alert>}</div>;
 }
 
 function ManagerApprovalActions({ controller }: { controller: DetailController }) {
@@ -338,6 +375,8 @@ function IntelligenceSidebar({ controller }: { controller: DetailController }) {
 }
 
 export default function OrderDetailPage() {
+  const log = createClientLogger('sicoob.orders.detail');
+  log.debug('sicoob.orders.detail.view');
   const controller = useOrderDetailController();
   if (controller.resources.orderQuery.isLoading) return <div className="flex items-center justify-center h-64"><p>Carregando detalhes do pedido...</p></div>;
   if (!controller.order) return null;
