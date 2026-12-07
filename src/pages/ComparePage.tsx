@@ -141,7 +141,7 @@ function CompareActions({
         Criar orçamento
       </Button>
       <ComparisonPresentationLauncher products={products} formatCurrency={formatCurrency} />
-      <ExportComparisonButton products={products} formatCurrency={formatCurrency} />
+      <ExportComparisonButton products={products} formatCurrency={formatCurrency} clientId={client?.id ?? null} />
       <Button variant="outline" size="sm" onClick={share}>
         <Share2 className="mr-2 h-4 w-4" />
         Compartilhar

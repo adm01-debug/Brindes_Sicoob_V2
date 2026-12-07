@@ -571,14 +571,17 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Esforço: M
 - Prioridade: P3
 
-### PLC-53  Módulo white-label de comparação sem importador
-- Status: ORFA
+### PLC-53  Módulo white-label de comparação — REATIVADO
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:153 (Etapa 15 item 4 "decidir entre corrigir… ou remover o módulo"); decisoes_pendentes.md:34–35.
-- Evidência no código: `src/lib/pdf/whitelabel-comparison.ts` existe e `grep -rln "whitelabel-comparison" src` só traz o próprio arquivo.
-- O que falta: decidir se reativa ou remove.
-- Impacto no negócio: código morto.
+- Evidência no código: `src/lib/pdf/whitelabel-comparison.ts` exporta `exportWhitelabelComparisonPDF` (jsPDF A4 paisagem + html2canvas, cabeçalho com cor da marca, logo e nome do cliente) e `fetchClientBranding`. Antes era órfão; agora `src/components/compare/ExportComparisonButton.tsx:12` importa o módulo e o item "PDF (paisagem)" do menu chama `exportWhitelabelComparisonPDF({ targetSelector, clientId })`. `src/pages/ComparePage.tsx:144` passa `clientId={client?.id ?? null}` do seletor de cliente da própria tela.
+- Decisão: reativar em vez de remover — o botão de exportação já fazia a mesma captura com um PDF duplicado e **sem** branding; o módulo é a versão superior. O bloco duplicado de jsPDF/html2canvas foi removido do botão (93 linhas a menos), restando um único caminho de exportação.
+- Pendência menor: `ClientBranding.brandColor` nunca é preenchido (`fetchClientBranding` devolve `null`), então o cabeçalho usa o azul padrão `#0f172a` do módulo; a coluna de cor de marca não existe em `companies`.
+- Teste: `tests/lib/pdf/whitelabel-comparison.test.ts` — 4 casos de `fetchClientBranding` (sem cliente, cliente inexistente, precedência title → nome_fantasia → razao_social, falha do CRM).
+- Impacto no negócio: orçamento/comparação enviado ao cliente sai com o nome e o logo da empresa dele.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros, `eslint` 0 erros (2 warnings herdados de `max-lines-per-function`), 4 testes verdes, `npm run build` ✓ 35,71s.
 
 ### PLC-54  Objetos candidatos à remoção sem decisão
 - Status: BLOQUEADA_EXTERNA (aprovação de quem decide)
