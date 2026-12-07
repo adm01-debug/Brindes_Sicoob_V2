@@ -1,5 +1,6 @@
 import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
 import { authorize } from '../_shared/authorize.ts';
+import { getCredential } from '../_shared/credentials.ts';
 
 // CORS headers are now dynamic — use getCorsHeaders(req) inside the handler
 // See _shared/cors.ts for the centralized configuration
@@ -16,11 +17,22 @@ Deno.serve(async (req) => {
   if (!auth.ok) return auth.response;
 
   try {
-    const GITHUB_TOKEN = Deno.env.get('GITHUB_PAT');
-    const REPO = "adm01-debug/gifts-store";
-    
+    // EDG-14: o token que o admin cadastra na tela de conexoes e `GITHUB_TOKEN`
+    // (allowlist do secrets-manager) — antes esta funcao lia so `GITHUB_PAT` da
+    // env, entao configurar pela UI nao tinha efeito. Ordem: banco (UI) -> env
+    // `GITHUB_PAT` legado -> env `GITHUB_TOKEN`.
+    const GITHUB_TOKEN =
+      (await getCredential('GITHUB_TOKEN')) ??
+      Deno.env.get('GITHUB_PAT') ??
+      Deno.env.get('GITHUB_TOKEN');
+    // Antes gravava em `adm01-debug/gifts-store`, repositorio de outro projeto.
+    const REPO =
+      Deno.env.get('GITHUB_FIX_REPO') ??
+      (await getCredential('GITHUB_REPO')) ??
+      "adm01-debug/Brindes_Sicoob_V2";
+
     if (!GITHUB_TOKEN) {
-      throw new Error('GITHUB_PAT not configured');
+      throw new Error('GITHUB_TOKEN nao configurado (tela de conexoes ou secret GITHUB_PAT)');
     }
 
     const headers = {

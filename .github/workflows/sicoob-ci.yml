@@ -20,7 +20,7 @@ on:
       - 'tests/sicoob/**'
       - 'tests/services/sicoobOrderService.test.ts'
       - 'scripts/qa/**'
-      - 'e2e/pwa-resilience.spec.ts'
+      - 'e2e/flows/pwa-resilience.spec.ts'
       - 'playwright.pwa.config.ts'
       - 'public/sw.js'
       - 'public/offline.html'
@@ -129,6 +129,22 @@ jobs:
           path: docs/execucao/evidencias/visual/
           retention-days: 7
 
+  edges-deno:
+    # QA-09: 52 arquivos de teste Deno das Edge Functions existiam no repo e
+    # nenhum era executado. Unitarios rodam sempre (sem rede); os que exigem
+    # ambiente real se auto-pulam via `ignore: SEM_AMBIENTE`.
+    if: github.actor != 'Copilot'
+    name: Contratos das Edge Functions (Deno)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: Executar contratos das Edge Functions
+        working-directory: supabase/functions
+        run: deno test --allow-all --no-check
   sicoob-gate:
     name: sicoob-gate
     # `!cancelled()` evita que run cancelado vire vermelho permanente: com

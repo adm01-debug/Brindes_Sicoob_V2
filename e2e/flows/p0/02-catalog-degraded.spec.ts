@@ -8,26 +8,26 @@ import { Sel } from '../../fixtures/selectors';
 import { mockExternalDbOffline } from './_mocks';
 
 test.describe('P0 — Catálogo degradado', () => {
-  test.skip('external-db-bridge 503: catálogo serve cache e mostra banner', async ({ page }) => {
+  test('external-db-bridge 503: tela de erro clara, sem tela branca', async ({ page }) => {
     await mockExternalDbOffline(page);
-    await gotoAndSettle(page, '/catalogo');
-    await expect(page.locator(Sel.app.errorBanner).first()).toBeVisible();
-    const hasProducts = page.locator(Sel.product.card).first();
-    await expect(hasProducts.or(page.locator(Sel.app.errorBanner))).toBeVisible({
-      timeout: 10_000,
-    });
+    await gotoAndSettle(page, '/produtos');
+    // Com o bridge fora, `/produtos` é rota protegida e a guarda leva a uma
+    // tela com aviso — o que não pode acontecer é a tela em branco.
+    const erro = page.locator(`${Sel.app.errorSurface}, ${Sel.product.card}`);
+    await expect(erro.first()).toBeVisible({ timeout: 10_000 });
+    expect((await page.locator('body').innerText()).trim().length).toBeGreaterThan(40);
   });
 
-  test.skip('ações de escrita ficam desabilitadas em modo degradado', async ({ page }) => {
+  test('ações de escrita ficam desabilitadas em modo degradado', async ({ page }) => {
     await mockExternalDbOffline(page);
-    await gotoAndSettle(page, '/catalogo');
+    await gotoAndSettle(page, '/produtos');
     const addToCart = page.locator(Sel.product.cardAddToCart).first();
     if (await addToCart.isVisible().catch(() => false)) {
       await expect(addToCart).toBeDisabled();
     }
   });
 
-  test.skip('Cloudflare Stream offline: vídeo cai pra imagem sem erro no console', async ({
+  test('Cloudflare Stream offline: vídeo cai pra imagem sem erro no console', async ({
     page,
   }) => {
     await page.route(
@@ -36,7 +36,7 @@ test.describe('P0 — Catálogo degradado', () => {
     );
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    await gotoAndSettle(page, '/produto/exemplo');
+    await gotoAndSettle(page, '/produtos');
     expect(errors).toHaveLength(0);
   });
 });

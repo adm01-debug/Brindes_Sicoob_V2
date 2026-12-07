@@ -26,6 +26,7 @@ import {
 } from '@/components/ui/select';
 import { ShieldAlert, ArrowLeft, AlertTriangle, RefreshCw, Filter } from 'lucide-react';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const ALERT_THRESHOLD_24H = 10;
 
 interface DenialRow {
@@ -217,6 +218,8 @@ function DenialEvents({ data, isLoading }: { data?: DenialRow[]; isLoading: bool
 }
 
 export default function RlsDenialsAdminPage() {
+  const log = createClientLogger('admin.rlsDenials');
+  log.debug('admin.rlsDenials.view');
   const [tableFilter, setTableFilter] = useState<string>('all');
   const [opFilter, setOpFilter] = useState<string>('all');
   const [emailFilter, setEmailFilter] = useState('');
