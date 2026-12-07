@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-07 03:34 UTC
+
+- **functions** alterado (2): `public.desativar_ausentes_espelho(p_tabela text, p_ids uuid[])`, `public.dispatch_sincronizacao_cadastros()`
+
 ## 2026-12-06 22:31 UTC
 
 - **colunas** adicionado (75): `public.espelho_colaboradores.ativo`, `public.espelho_colaboradores.cargo_nome`, `public.espelho_colaboradores.created_at`, `public.espelho_colaboradores.data_admissao`, `public.espelho_colaboradores.departamento_nome`, `public.espelho_colaboradores.email_corporativo`, `public.espelho_colaboradores.matricula`, `public.espelho_colaboradores.nome_completo`, `public.espelho_colaboradores.source_hash`, `public.espelho_colaboradores.source_id`, `public.espelho_colaboradores.status`, `public.espelho_colaboradores.synced_at`, `public.espelho_colaboradores.updated_at`, `public.espelho_fornecedores.api_url`, `public.espelho_fornecedores.ativo`, `public.espelho_fornecedores.categoria`, `public.espelho_fornecedores.cnpj`, `public.espelho_fornecedores.company_id`, `public.espelho_fornecedores.created_at`, `public.espelho_fornecedores.forma_pagamento`, `public.espelho_fornecedores.homologado`, `public.espelho_fornecedores.inscricao_estadual`, `public.espelho_fornecedores.logo_url`, `public.espelho_fornecedores.nome_crm`, `public.espelho_fornecedores.nome_fantasia`, `public.espelho_fornecedores.pedido_minimo`, `public.espelho_fornecedores.perfil_preco`, `public.espelho_fornecedores.prazo_entrega_medio`, `public.espelho_fornecedores.prazo_pagamento`, `public.espelho_fornecedores.produtos`, `public.espelho_fornecedores.razao_social`, `public.espelho_fornecedores.servicos`, `public.espelho_fornecedores.source_hash`, `public.espelho_fornecedores.source_id`, `public.espelho_fornecedores.status`, `public.espelho_fornecedores.supplier_id`, `public.espelho_fornecedores.synced_at`, `public.espelho_fornecedores.tem_integracao`, `public.espelho_fornecedores.tipo_fornecedor`, `public.espelho_fornecedores.updated_at` … (+35)
