@@ -15,6 +15,14 @@ import { fetchExternal } from "../_shared/external-fetch.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { decidirAssinatura, validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
+import {
+  backoffDelayMs,
+  breakerReason,
+  buildDeliveryBody,
+  buildDeliveryHeaders,
+  decideBreaker,
+  resolveRetryPolicy,
+} from "./dispatch-policy.ts";
 
 /**
  * EDG-16: resolve o segredo no banco primeiro e entrega a decisao ao contrato.
@@ -43,8 +51,7 @@ const BodySchema = z.object({
   test_webhook_id: z.string().uuid().optional(),
 });
 
-// Circuit breaker: 5 falhas consecutivas → desativa o webhook
-const CIRCUIT_BREAKER_THRESHOLD = 5;
+// Circuit breaker: ver dispatch-policy.ts (CIRCUIT_BREAKER_THRESHOLD).
 const MAX_RESPONSE_BODY_BYTES = 16_384;
 
 async function hmacSign(payload: string, secret: string): Promise<string> {
@@ -132,19 +139,17 @@ Deno.serve(async (req) => {
           status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const bodyJson = JSON.stringify({
+      const bodyJson = buildDeliveryBody({
         event,
+        payload,
         timestamp: new Date().toISOString(),
-        test: true,
-        data: payload ?? null,
+        testMode: true,
       });
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-        "User-Agent": "PromoGifts-Webhooks/1.0 (test)",
-        "X-Event": event,
-        "X-Webhook-Id": hook.id,
-        "X-Test-Mode": "1",
-      };
+      const headers: Record<string, string> = buildDeliveryHeaders({
+        event,
+        webhookId: hook.id,
+        testMode: true,
+      });
       const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
       if (assinatura.erro) {
         return new Response(JSON.stringify({
@@ -221,31 +226,28 @@ Deno.serve(async (req) => {
       });
     }
 
-    const bodyJson = JSON.stringify({
+    const bodyJson = buildDeliveryBody({
       event,
+      payload,
       timestamp: new Date().toISOString(),
-      data: payload ?? null,
     });
     const phash = await payloadHash(bodyJson);
     const results: Array<Record<string, unknown>> = [];
 
     for (const hook of hooks) {
-      const policy = hook.retry_policy ?? { max_attempts: 3, backoff_seconds: [5, 30, 120] };
-      const max = Math.max(1, Math.min(5, Number(policy.max_attempts ?? 3)));
-      const backoff = Array.isArray(policy.backoff_seconds) ? policy.backoff_seconds : [5, 30, 120];
+      const policy = resolveRetryPolicy(hook.retry_policy);
+      const max = policy.attempts;
       let success = false;
       let attempt = retry_after_attempt ?? 0;
 
       while (attempt < max && !success) {
         attempt++;
         try {
-          const headers: Record<string, string> = {
-            "Content-Type": "application/json",
-            "User-Agent": "PromoGifts-Webhooks/1.0",
-            "X-Event": event,
-            "X-Webhook-Id": hook.id,
-            "X-Delivery-Attempt": String(attempt),
-          };
+          const headers: Record<string, string> = buildDeliveryHeaders({
+            event,
+            webhookId: hook.id,
+            attempt,
+          });
           const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
           if (assinatura.erro) {
             // Tentar de novo nao faz o segredo aparecer: registra e encerra as
@@ -261,7 +263,6 @@ Deno.serve(async (req) => {
           if (assinatura.segredo) {
             headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, assinatura.segredo);
           }
-
           const res = await fetchExternal(hook.url, { method: "POST", headers, body: bodyJson });
           const responseBody = await readLimitedBody(res.body, MAX_RESPONSE_BODY_BYTES);
           const decodedResponse = decodeLimitedBody(responseBody);
@@ -289,8 +290,7 @@ Deno.serve(async (req) => {
             }).eq("id", hook.id);
             results.push({ webhook_id: hook.id, status: "success", attempt });
           } else if (attempt < max) {
-            const delay = (backoff[attempt - 1] ?? backoff[backoff.length - 1] ?? 30) * 1000;
-            await new Promise((r) => setTimeout(r, delay));
+            await new Promise((r) => setTimeout(r, backoffDelayMs(policy, attempt)));
           }
         } catch (err) {
           const msg = err instanceof Error ? err.message : "Erro desconhecido";
@@ -300,15 +300,19 @@ Deno.serve(async (req) => {
             attempt, success: false, error_message: msg,
           });
           if (attempt < max) {
-            const delay = (backoff[attempt - 1] ?? 30) * 1000;
-            await new Promise((r) => setTimeout(r, delay));
+            await new Promise((r) => setTimeout(r, backoffDelayMs(policy, attempt)));
           }
         }
       }
 
       if (!success) {
-        const newConsecutive = (hook.consecutive_failures ?? 0) + 1;
-        const shouldAutoDisable = !replayHookId && newConsecutive >= CIRCUIT_BREAKER_THRESHOLD && hook.active;
+        const breaker = decideBreaker({
+          active: Boolean(hook.active),
+          consecutiveFailures: hook.consecutive_failures,
+          isReplay: Boolean(replayHookId),
+        });
+        const newConsecutive = breaker.consecutiveFailures;
+        const shouldAutoDisable = breaker.autoDisable;
         const updatePayload: Record<string, unknown> = {
           total_failure: (hook.total_failure ?? 0) + 1,
           consecutive_failures: newConsecutive,
@@ -316,7 +320,7 @@ Deno.serve(async (req) => {
         if (shouldAutoDisable) {
           updatePayload.active = false;
           updatePayload.auto_disabled_at = new Date().toISOString();
-          updatePayload.auto_disabled_reason = `${newConsecutive} falhas consecutivas (circuit breaker)`;
+          updatePayload.auto_disabled_reason = breakerReason(newConsecutive);
         }
         await supabase.from("outbound_webhooks").update(updatePayload).eq("id", hook.id);
         results.push({
