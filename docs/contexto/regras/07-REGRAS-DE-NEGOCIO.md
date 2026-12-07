@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5c5e9b5e5` · branch `main` · 2026-12-07 21:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ed215a31a` · branch `main` · 2026-12-07 23:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1354,7 +1354,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `approved_singular` | compara, filtra | `src/components/quotes/QuoteConvertToOrder.tsx`<br>`src/pages/QuotesListPage.tsx`<br>`src/services/QuoteService.ts` |
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
+| `status` | `atencao` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/send-scheduled-reports/index.ts`<br>… +1 |
+| `status` | `bom` | compara, escreve | `src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/common/StatusTimeline.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>… +6 |
 | `status` | `clean` | compara | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
@@ -1449,12 +1451,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `scheduled` | compara, escreve, filtra | `src/components/settings/NotificationOmnichannelPanel.tsx`<br>`supabase/functions/dispatch-notification-queue/index.ts`<br>`supabase/functions/send-notification/index.ts` |
 | `status` | `scope_mismatch` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
+| `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +10 |
 | `status` | `short` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
-| `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
-| `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
-| `status` | `stale` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
-| … +129 linhas — lista completa em `context.json` | | | |
+| … +132 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4688,8 +4688,6 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
-| `// 'bom' do Core Web Vitals (<=2500) com folga de 12% para ruido.` | `.lighthouserc.cjs` |
-| `// reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite` | `.lighthouserc.cjs` |
 | `<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `transition={{ delay: idx * 0.02 }}` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `ocorrem 100% no servidor — apenas administradores podem` | `src/components/admin/connections/McpTab.tsx` |
@@ -5148,7 +5146,7 @@ _nenhum item encontrado_
 | `WINDOW_MONTHS` | `24` | `src/hooks/bi/useClientSeasonality.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useClientSeasonality.ts` |
 | `THRESHOLD` | `15` | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +279 linhas — lista completa em `context.json` | | |
+| … +282 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5388,6 +5386,8 @@ _nenhum item encontrado_
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/gravacao/useFornecedoresGravacao.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/gravacao/useTecnicasGravacao.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/gravacao/useVariantesGravacao.ts` |
+| `const since = new Date(Date.now() - SLOS_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/infrastructure/useServiceLevels.ts` |
+| `staleTime: 5 * 60 * 1000,` | `src/hooks/infrastructure/useServiceLevels.ts` |
 | `setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd")));` | `src/hooks/quote/useQuoteInitialization.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/quote/useQuoteProductSearch.ts` |
 | `staleTime: 15 * 60 * 1000, // 15 minutes` | `src/hooks/search/usePopularSearchItems.ts` |
@@ -5452,9 +5452,7 @@ _nenhum item encontrado_
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
 | `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| `const timeout = setTimeout(() => controller.abort(), 5000);` | `supabase/functions/connections-hub-audit/audit-core.ts` |
-| `const fiveMinutesAgo = new Date(now.getTime() - 5 * 60 * 1000).toISOString();` | `supabase/functions/error-monitor/index.ts` |
-| … +131 linhas — lista completa em `context.json` | |
+| … +133 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5905,7 +5903,7 @@ _nenhum item encontrado_
 | Erro ao adicionar localização | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao associar técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao atualizar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1110 linhas — lista completa em `context.json` | |
+| … +1111 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6015,7 +6013,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7864 testes em 899 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7869 testes em 900 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6319,7 +6317,7 @@ _nenhum item encontrado_
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
 | `tests/hooks/useFavoriteQuickAdd.test.tsx` | 8 | useFavoriteQuickAdd · reflete a inclusão local antes de a gravação remota terminar · serializa duas alterações rápidas e preserva a intenção mais recente · mantém removido quando inclusão e remoção rápidas falham no banco … |
 | `tests/hooks/useLoginRateLimit.test.ts` | 8 | useLoginRateLimit · permite login quando não há registro · incrementa tentativas e bloqueia após 5 · é case-insensitive no email … |
-| … +599 linhas — lista completa em `context.json` | | |
+| … +600 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6521,7 +6519,6 @@ _nenhum item encontrado_
 
 | Comentário | Arquivo |
 |---|---|
-| reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite | `.lighthouserc.cjs` |
 | A regra continua ativa como aviso usando a contagem física estável. | `eslint.config.js` |
 | permanece coberto pela regra estrita definida no bloco principal. | `eslint.config.js` |
 | // Apenas o project `chromium-smoke` executa testes marcados `@smoke`. | `playwright.config.ts` |
@@ -6821,4 +6818,5 @@ _nenhum item encontrado_
 | Stop all tracks immediately — we just needed permission | `src/hooks/useVoiceAgent.ts` |
 | 1. Request microphone permission first | `src/hooks/useVoiceAgent.ts` |
 | * A alcada que decide a aprovacao do pedido e a do PA (limite aprovado para a | `src/hooks/admin/useApprovalThreshold.ts` |
+| cooperativa); o limite pessoal do perfil so vale quando o PA nao tem limite | `src/hooks/admin/useApprovalThreshold.ts` |
 | … +483 linhas — lista completa em `context.json` | |

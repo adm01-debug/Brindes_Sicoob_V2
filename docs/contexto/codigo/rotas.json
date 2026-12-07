@@ -6,7 +6,7 @@
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
-  "lazy": 77
+  "lazy": 78
  },
  "urls": [
   {
@@ -3149,6 +3149,7 @@
     "useRef",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
+    "useServiceLevels",
     "useState",
     "useSyncExternalStore",
     "useTelemetryData"
@@ -3166,13 +3167,15 @@
     "useProductsListingLatencyAlert",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
+    "useServiceLevels",
     "useTelemetryData"
    ],
    "tabelas": [
     "cms_config",
     "optimization_queue",
     "optimization_queue_runs",
-    "query_telemetry"
+    "query_telemetry",
+    "telemetry_events"
    ],
    "rpcs": [
     "apply_optimization_action",
@@ -3196,7 +3199,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 79
+   "arquivos_puxados": 81
   },
   {
    "protegida": true,
@@ -14904,6 +14907,7 @@
   "SSOCallbackPage": "src/pages/SSOCallbackPage.tsx",
   "ScrollProgressIndicator": "src/components/common/ScrollProgress.tsx",
   "ScrollToTopButton": "src/components/common/ScrollProgress.tsx",
+  "ServiceLevelsCard": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
   "SidebarReorganized": "src/components/layout/SidebarReorganized.tsx",
   "SmartMobileNav": "src/components/mobile/SmartMobileNav.tsx",
   "Sonner": "src/components/ui/sonner.tsx",

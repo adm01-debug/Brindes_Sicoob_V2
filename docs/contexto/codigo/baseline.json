@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d5c5e9b5e5ff23894ec64d5ad1c344678e9d58df",
+  "commit": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
   "branch": "main",
-  "data_commit": "2026-12-07T18:39:14-03:00",
+  "data_commit": "2026-12-07T19:49:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ed215a",
+    "data": "2026-12-07",
+    "assunto": "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)"
+   },
+   {
+    "sha": "144c50b",
+    "data": "2026-12-07",
+    "assunto": "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)"
+   },
+   {
+    "sha": "af2e49b",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)"
+   },
    {
     "sha": "d5c5e9b",
     "data": "2026-12-07",
@@ -116,32 +131,17 @@
     "sha": "8891391",
     "data": "2026-12-06",
     "assunto": "feat(orcamentos): citar @nome em comentario notifica de verdade o mencionado (SIC-115) (#718)"
-   },
-   {
-    "sha": "c4e5601",
-    "data": "2026-12-06",
-    "assunto": "docs(indice): BI so mostra dado simulado no cliente de demonstracao (DOC-12) (#722)"
-   },
-   {
-    "sha": "c0266be",
-    "data": "2026-12-05",
-    "assunto": "fix(quotes): remove parametro version sem uso que travava o gate de lint da main (#723)"
-   },
-   {
-    "sha": "eae775d",
-    "data": "2026-12-06",
-    "assunto": "docs(auditoria): veredito byte a byte das 23 branches orfas arquivadas em tag (#686)"
    }
   ],
-  "arquivos_mudados_7d": 926,
+  "arquivos_mudados_7d": 930,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 357
+    "mudancas": 358
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 143
+    "mudancas": 144
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 111
+    "mudancas": 113
    },
    {
     "pasta": "src/components/quotes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5671,
-  "arquivos_codigo": 3489,
-  "linhas_codigo": 547411,
+  "arquivos_total": 5674,
+  "arquivos_codigo": 3492,
+  "linhas_codigo": 547706,
   "rotas": 161,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
   "modulos": 148,
-  "componentes": 1213,
-  "hooks": 416,
+  "componentes": 1214,
+  "hooks": 417,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 692,
   "cron_jobs": 44,
-  "testes": 1112,
+  "testes": 1113,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 969
@@ -815,8 +815,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1169,
-   "linhas": 174769
+   "arquivos": 1170,
+   "linhas": 174871
   },
   "src/constants": {
    "arquivos": 3,
@@ -831,8 +831,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 332,
-   "linhas": 51386
+   "arquivos": 333,
+   "linhas": 51523
   },
   "src/integrations": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54631
+   "linhas": 54642
   },
   "src/routes": {
    "arquivos": 9,
@@ -959,8 +959,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 182,
-   "linhas": 20553
+   "arquivos": 183,
+   "linhas": 20598
   },
   "tests/integration": {
    "arquivos": 4,

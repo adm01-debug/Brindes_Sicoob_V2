@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d5c5e9b5e5` · branch `main` · 2026-12-07 21:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1ed215a31a` · branch `main` · 2026-12-07 23:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -324,6 +324,9 @@
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ImageUploadButton.tsx`<br>`compara:src/components/admin/connections/SecretsManagerHealthPanel.tsx`<br>`compara:src/components/admin/connections/TestAllConnectionsButton.tsx`<br>`compara:src/components/admin/telemetry/BridgeCallDetailDrawer.tsx` |
 | status | valor `step_up_error` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`compara:src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`compara:src/pages/admin/DevChallengeExamplesPage.tsx` |
 | status | valor `passed` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/connections/SmokeTestChecklist.tsx`<br>`escreve:src/components/admin/connections/SmokeTestChecklist.tsx` |
+| status | valor `bom` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`escreve:src/hooks/infrastructure/useServiceLevels.ts` |
+| status | valor `atencao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx` |
+| status | valor `sem_dados` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/audit/AuditHistory.tsx` |
 | status | valor `on` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/GoogleLoginButton.tsx` |
 | status | valor `super` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/bi/ClientCategoryRadar.tsx`<br>`escreve:src/components/bi/ClientCategoryRadar.tsx` |

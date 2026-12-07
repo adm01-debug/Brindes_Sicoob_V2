@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1213,
+ "total": 1214,
  "orfaos": 51,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -4011,6 +4011,22 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useResolveProductsSelectComparison"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+   "exports": [
+    "ServiceLevelsCard"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useServiceLevels"
    ],
    "tabelas": [],
    "edges": [],
@@ -15422,7 +15438,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 533,
+   "usado_por": 534,
    "orfao": false
   },
   {
@@ -15457,7 +15473,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 661,
+   "usado_por": 662,
    "orfao": false
   },
   {
@@ -15491,7 +15507,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 413,
+   "usado_por": 414,
    "orfao": false
   },
   {
@@ -16071,7 +16087,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -16975,7 +16991,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 655,
+   "linhas": 666,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useErrorCounters",

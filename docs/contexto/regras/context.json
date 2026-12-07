@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d5c5e9b5e5ff23894ec64d5ad1c344678e9d58df",
+  "sha": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-07 21:40 UTC",
-  "files_total": 5675,
-  "code_files": 4225,
-  "code_lines": 620021
+  "generated_at": "2026-12-07 23:14 UTC",
+  "files_total": 5678,
+  "code_files": 4228,
+  "code_lines": 620331
  },
  "version": "1.3.2",
- "facts_hash": "97f597cb9df61343",
+ "facts_hash": "bb13aaea6da6c264",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -399,8 +399,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1644,
-   ".tsx": 1590,
+   ".ts": 1646,
+   ".tsx": 1591,
    ".sql": 757,
    ".mjs": 165,
    ".py": 76,
@@ -68085,7 +68085,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1389,
+  "components_count": 1390,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -68570,6 +68570,10 @@
    {
     "name": "useNotificationPreferences",
     "file": "src/hooks/infrastructure/useNotificationPreferences.ts"
+   },
+   {
+    "name": "useServiceLevels",
+    "file": "src/hooks/infrastructure/useServiceLevels.ts"
    },
    {
     "name": "useWebVitals",
@@ -70508,7 +70512,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1237,
+   "lines": 1252,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -71038,8 +71042,8 @@
   },
   {
    "module": "src/components",
-   "files": 1169,
-   "lines": 174769,
+   "files": 1170,
+   "lines": 174871,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71384,8 +71388,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 332,
-   "lines": 51386,
+   "files": 333,
+   "lines": 51523,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -71847,7 +71851,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 54631,
+   "lines": 54642,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72896,8 +72900,8 @@
   },
   {
    "module": "tests",
-   "files": 858,
-   "lines": 107701,
+   "files": 859,
+   "lines": 107746,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75507,6 +75511,7 @@
      "src/lib/error-reporter.ts"
     ],
     "select": [
+     "src/hooks/infrastructure/useServiceLevels.ts",
      "src/pages/admin/AdminPerformancePage.tsx"
     ]
    },
@@ -77199,7 +77204,9 @@
     "tabela_preco_gravacao_id"
    ],
    "telemetry_events": [
-    "event_type"
+    "created_at",
+    "event_type",
+    "metadata"
    ],
    "telemetry_logs": [
     "created_at",
@@ -83744,6 +83751,10 @@
     "msg": "Regressão crítica de performance"
    },
    {
+    "file": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/admin/telemetry/UsageEventsPanel.tsx",
     "msg": "\n      className="
    },
@@ -88056,10 +88067,6 @@
   ],
   "comments": [
    {
-    "file": ".lighthouserc.cjs",
-    "text": "reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite"
-   },
-   {
     "file": "eslint.config.js",
     "text": "A regra continua ativa como aviso usando a contagem física estável."
    },
@@ -89334,6 +89341,10 @@
    {
     "file": "src/hooks/catalog/useCatalogDisplay.ts",
     "text": "(3 é o mínimo válido de ColumnCount — 4 colunas só fica disponível a partir de 768px, ver columnOptions em ColumnSelector.tsx)"
+   },
+   {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "text": "* Mínimo de amostras para o p75 valer como veredito. */"
    },
    {
     "file": "src/hooks/mockup/mockupGenerationService.ts",
@@ -104402,6 +104413,21 @@
     "value": "60"
    },
    {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "name": "MIN_SAMPLES",
+    "value": "10"
+   },
+   {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "name": "SLOS_WINDOW_DAYS",
+    "value": "30"
+   },
+   {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "name": "SLOS_ROW_LIMIT",
+    "value": "5000"
+   },
+   {
     "file": "src/hooks/mockup/mockupGenerationService.ts",
     "name": "MOCKUP_ART_BUCKET",
     "value": "'mockup-art-files'"
@@ -106998,6 +107024,24 @@
     "file": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
     "field": "status",
     "value": "regression",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+    "field": "status",
+    "value": "bom",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+    "field": "status",
+    "value": "atencao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+    "field": "status",
+    "value": "sem_dados",
     "kind": "compara"
    },
    {
@@ -111132,6 +111176,12 @@
     "file": "src/hooks/infrastructure/useExportJobs.ts",
     "field": "status",
     "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "field": "status",
+    "value": "bom",
     "kind": "escreve"
    },
    {
@@ -122377,6 +122427,14 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "line": "const since = new Date(Date.now() - SLOS_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();"
+   },
+   {
+    "file": "src/hooks/infrastructure/useServiceLevels.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "line": "setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), \"yyyy-MM-dd\")));"
    },
@@ -123166,14 +123224,6 @@
    }
   ],
   "percents": [
-   {
-    "file": ".lighthouserc.cjs",
-    "line": "// 'bom' do Core Web Vitals (<=2500) com folga de 12% para ruido."
-   },
-   {
-    "file": ".lighthouserc.cjs",
-    "line": "// reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite"
-   },
    {
     "file": "src/components/admin/DiscountManagementPanel.tsx",
     "line": "<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>"
@@ -142403,6 +142453,26 @@
    {
     "file": "tests/hooks/bi/useSeasonalPeakNotifications.demo.test.tsx",
     "name": "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+    "name": "SLIs medidos (DOC-33)"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+    "name": "percentile interpola entre amostras vizinhas"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+    "name": "menos de 10 amostras nao vira veredito"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+    "name": "p75 acima da meta e atencao; abaixo e bom"
+   },
+   {
+    "file": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+    "name": "separa as metricas pelo metadata.name e ignora lixo"
    },
    {
     "file": "tests/hooks/quote/QuoteAccessLogCard.test.tsx",
@@ -177828,6 +177898,16 @@
      "regression": [
       "compara:src/components/admin/telemetry/RegressionGuardrailBanner.tsx"
      ],
+     "bom": [
+      "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx",
+      "escreve:src/hooks/infrastructure/useServiceLevels.ts"
+     ],
+     "atencao": [
+      "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
+     ],
+     "sem_dados": [
+      "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
+     ],
      "Status": [
       "escreve:src/components/audit/AuditHistory.tsx"
      ],
@@ -194002,6 +194082,28 @@
    },
    {
     "kind": "status",
+    "msg": "valor `bom` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx",
+     "escreve:src/hooks/infrastructure/useServiceLevels.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `atencao` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `sem_dados` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/admin/telemetry/ServiceLevelsCard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/audit/AuditHistory.tsx"
@@ -195706,14 +195808,7 @@
  "code_files": {
   ".lighthouserc.cjs": {
    "path": ".lighthouserc.cjs",
-   "lines": 34,
-   "rule_comments": [
-    "reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite"
-   ],
-   "percents": [
-    "// 'bom' do Core Web Vitals (<=2500) com folga de 12% para ruido.",
-    "// reprovava por 1,4% e derrubava TODA PR; 2800 ainda segura o limite"
-   ]
+   "lines": 49
   },
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -209959,6 +210054,33 @@
    "lines": 167,
    "exports": [
     "function ResolveProductsSelectComparisonCard"
+   ]
+  },
+  "src/components/admin/telemetry/ServiceLevelsCard.tsx": {
+   "path": "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+   "lines": 102,
+   "exports": [
+    "function ServiceLevelsCard"
+   ],
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "bom",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "atencao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sem_dados",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
@@ -233724,6 +233846,68 @@
     "useNotificationPreferences"
    ]
   },
+  "src/hooks/infrastructure/useServiceLevels.ts": {
+   "path": "src/hooks/infrastructure/useServiceLevels.ts",
+   "lines": 137,
+   "exports": [
+    "const SLO_LIMITS",
+    "type VitalsMetricName",
+    "interface SlosMetric",
+    "interface SlosResult",
+    "const MIN_SAMPLES",
+    "function percentile",
+    "function evaluateMetric",
+    "function buildSlos",
+    "const SLOS_WINDOW_DAYS",
+    "const SLOS_ROW_LIMIT",
+    "function fetchSlos",
+    "function useServiceLevels"
+   ],
+   "tables": [
+    {
+     "table": "telemetry_events",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "telemetry_events": [
+     "created_at",
+     "event_type",
+     "metadata"
+    ]
+   },
+   "params": [
+    {
+     "name": "MIN_SAMPLES",
+     "value": "10"
+    },
+    {
+     "name": "SLOS_WINDOW_DAYS",
+     "value": "30"
+    },
+    {
+     "name": "SLOS_ROW_LIMIT",
+     "value": "5000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "bom",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Mínimo de amostras para o p75 valer como veredito. */"
+   ],
+   "hooks": [
+    "useServiceLevels"
+   ],
+   "temporal": [
+    "const since = new Date(Date.now() - SLOS_WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();",
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/infrastructure/useWebVitals.ts": {
    "path": "src/hooks/infrastructure/useWebVitals.ts",
    "lines": 87,
@@ -243494,7 +243678,7 @@
   },
   "src/pages/admin/AdminTelemetriaPage.tsx": {
    "path": "src/pages/admin/AdminTelemetriaPage.tsx",
-   "lines": 655,
+   "lines": 666,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -275089,6 +275273,18 @@
     "monta sem marca, grava a notificacao e a marca, e remontar no mesmo dia deduplica"
    ]
   },
+  "tests/hooks/infrastructure/useServiceLevels.test.ts": {
+   "path": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "SLIs medidos (DOC-33)",
+    "percentile interpola entre amostras vizinhas",
+    "menos de 10 amostras nao vira veredito",
+    "p75 acima da meta e atencao; abaixo e bom",
+    "separa as metricas pelo metadata.name e ignora lixo"
+   ]
+  },
   "tests/hooks/quote/QuoteAccessLogCard.test.tsx": {
    "path": "tests/hooks/quote/QuoteAccessLogCard.test.tsx",
    "lines": 64,
@@ -282494,10 +282690,42 @@
   }
  },
  "git": {
-  "sha": "d5c5e9b5e5ff23894ec64d5ad1c344678e9d58df",
+  "sha": "1ed215a31afdaa0708079a25e447a13e6d2aa1a6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1ed215a",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)",
+    "files": [
+     "docs/SLO.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/admin/telemetry/ServiceLevelsCard.tsx",
+     "src/hooks/infrastructure/useServiceLevels.ts",
+     "src/pages/admin/AdminTelemetriaPage.tsx",
+     "tests/hooks/infrastructure/useServiceLevels.test.ts"
+    ]
+   },
+   {
+    "sha": "144c50b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)",
+    "files": [
+     ".lighthouserc.cjs"
+    ]
+   },
+   {
+    "sha": "af2e49b",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "d5c5e9b",
     "date": "2026-12-07",
@@ -283220,54 +283448,24 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "175949b",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)",
-    "files": [
-     "supabase/functions/_shared/web-push.ts"
-    ]
-   },
-   {
-    "sha": "4d928d0",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)",
-    "files": [
-     "src/components/pdf/ProposalHtmlTemplate.tsx",
-     "src/components/pdf/proposal/ProposalFooter.tsx",
-     "src/components/quotes/PdfGenerationDialog.tsx",
-     "src/routes/config/public.ts",
-     "tests/pdf/plb31-rodape-verificacao.test.ts",
-     "tests/routes/app-router-parity.test.tsx"
-    ]
-   },
-   {
-    "sha": "3f2fa83",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(plb09): tabela de frete configuravel em system_settings (#703)",
-    "files": [
-     "src/components/kit-builder/FreightEstimator.tsx",
-     "src/hooks/useFreightTable.ts",
-     "tests/hooks/useFreightTable.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    10
    ],
    [
     "src/components/kit-builder/FreightEstimator.tsx",
-    4
+    3
    ],
    [
-    "src/components/quotes/PdfGenerationDialog.tsx",
-    3
+    "src/pages/admin/AdminTelemetriaPage.tsx",
+    2
+   ],
+   [
+    ".lighthouserc.cjs",
+    2
    ],
    [
     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
@@ -283306,7 +283504,7 @@
     2
    ],
    [
-    "src/components/pdf/ProposalHtmlTemplate.tsx",
+    "src/components/quotes/PdfGenerationDialog.tsx",
     2
    ],
    [
@@ -283331,10 +283529,6 @@
    ],
    [
     "src/pages/admin/AdminPerformancePage.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/AdminSegurancaChavesPage.tsx",
     2
    ]
   ]

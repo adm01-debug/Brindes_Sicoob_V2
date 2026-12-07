@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1112,
+ "total": 1113,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 880
+  "unit": 881
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 834
+   "arquivos": 835
   },
   {
    "padrao": "e2e/",
@@ -5031,6 +5031,15 @@
     "src/hooks/useComparisonSync.ts"
    ],
    "casos": 0
+  },
+  {
+   "arquivo": "tests/hooks/infrastructure/useServiceLevels.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/hooks/infrastructure/useServiceLevels.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/hooks/intelligence-badges.test.ts",
@@ -10075,6 +10084,7 @@
   "src/hooks/catalog/useCatalogFilters.ts": 1,
   "src/hooks/dev/useBridgeMetrics.ts": 5,
   "src/hooks/index.ts": 2,
+  "src/hooks/infrastructure/useServiceLevels.ts": 1,
   "src/hooks/orders/extensions/index.ts": 1,
   "src/hooks/orders/extensions/useOrderInvoices.ts": 1,
   "src/hooks/orders/extensions/useOrderLogisticsTracking.ts": 1,

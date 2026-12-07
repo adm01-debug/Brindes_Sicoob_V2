@@ -6,12 +6,12 @@
    "src/pages (139)"
   ],
   "componentes": [
-   "src/components (1033)",
+   "src/components (1034)",
    "src/pages (167)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (304)",
+   "src/hooks (305)",
    "src/components (68)",
    "src/pages (24)"
   ],
@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (834)",
+   "tests/ (835)",
    "e2e/ (155)",
    "outro (62)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1213)"
+  ".tsx (1214)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)",
+   "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)",
+   "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)",
    "test(qa-09): liga os testes Deno das Edge Functions no CI (#771)",
-   "chore(inventario): estado real do banco e do codigo [auto] (#774)",
-   "feat(telemetria): eventos de uso do produto gravados e exibidos em /admin/performance (#760)",
-   "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)",
-   "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)"
+   "chore(inventario): estado real do banco e do codigo [auto] (#774)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

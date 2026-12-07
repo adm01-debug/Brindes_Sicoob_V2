@@ -170,13 +170,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 313,
+   "arquivos": 314,
    "testes": 0,
-   "linhas": 53705,
+   "linhas": 53807,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 254,
+   "componentes": 255,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -292,6 +292,7 @@
     "useSegmentosCompletos",
     "useSegmentosPorRamo",
     "useSellerDiscountLimits",
+    "useServiceLevels",
     "useSeverityChangeNotifier",
     "useSeverityFilter",
     "useSkuValidation",
@@ -447,6 +448,7 @@
     "seller_discount_limits",
     "sicoob_performance_reports",
     "system_settings",
+    "telemetry_events",
     "telemetry_logs",
     "user_roles",
     "v_full_scope_grants",
@@ -624,6 +626,7 @@
     "hooks",
     "hooks/admin",
     "hooks/common",
+    "hooks/infrastructure",
     "integrations/supabase",
     "lib",
     "lib/admin",
@@ -9461,9 +9464,9 @@
   },
   {
    "modulo": "hooks/infrastructure",
-   "arquivos": 3,
+   "arquivos": 4,
    "testes": 0,
-   "linhas": 358,
+   "linhas": 495,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9472,12 +9475,14 @@
     "useExportJobs",
     "useIsDndActive",
     "useNotificationPreferences",
+    "useServiceLevels",
     "useWebVitals"
    ],
    "hooks_definidos": [
     "useExportJobs",
     "useIsDndActive",
     "useNotificationPreferences",
+    "useServiceLevels",
     "useWebVitals"
    ],
    "edges": [],
@@ -9514,6 +9519,7 @@
     ]
    },
    "importado_por_outros_modulos": [
+    "components/admin",
     "components/orders",
     "components/settings",
     "hooks"
@@ -13304,7 +13310,7 @@
    "modulo": "pages/admin",
    "arquivos": 72,
    "testes": 3,
-   "linhas": 18268,
+   "linhas": 18279,
    "itens_menu": [
     "Acesso & Bots",
     "Aprovações de desconto",
@@ -13541,6 +13547,7 @@
     "useSegmentosCompletos",
     "useSegmentosPorRamo",
     "useSellerDiscountLimits",
+    "useServiceLevels",
     "useSeverityChangeNotifier",
     "useSeverityFilter",
     "useStepUpAttempts",
@@ -16002,6 +16009,7 @@
     "useSellerCartsPage",
     "useSellerDashboardStats",
     "useSellerDiscountLimits",
+    "useServiceLevels",
     "useSeverityChangeNotifier",
     "useSeverityFilter",
     "useSicoobOrder",

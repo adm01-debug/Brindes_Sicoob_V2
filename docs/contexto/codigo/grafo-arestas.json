@@ -2469,6 +2469,13 @@
    "src/lib/utils.ts",
    "src/pages/admin/telemetry/useResolveProductsSelectComparison.ts"
   ],
+  "src/components/admin/telemetry/ServiceLevelsCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/infrastructure/useServiceLevels.ts"
+  ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8484,6 +8491,9 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/hooks/infrastructure/useServiceLevels.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/infrastructure/useWebVitals.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
@@ -11601,6 +11611,7 @@
    "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
    "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
    "src/components/admin/telemetry/ResolveProductsSelectComparisonCard.tsx",
+   "src/components/admin/telemetry/ServiceLevelsCard.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",

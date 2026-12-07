@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3239)",
+   "TypeScript (3242)",
    "Markdown (969)",
    "SQL (757)",
    "JSON (300)",
@@ -1305,7 +1305,7 @@
   {
    "arquivo": "docs/SLO.md",
    "titulo": "📉 Metas de Nível de Serviço (SLO)",
-   "linhas": 29
+   "linhas": 46
   },
   {
    "arquivo": "docs/TESTING.md",
@@ -2142,7 +2142,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 83
+    "ocorrencias": 84
    },
    {
     "papel": "status",
