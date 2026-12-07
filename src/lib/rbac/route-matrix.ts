@@ -112,6 +112,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   // ─── Dev / Técnicas (exigem AAL2 + role dev) ──────────────────────────
   { path: "/sicoob/qa/preflight", label: "Pré-flight Sicoob", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
   { path: "/admin/qa/preflight", label: "Pré-flight técnico", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
+  { path: "/admin/qa/laboratorio", label: "Laboratório de QA", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops", notes: "Bancada manual de render/viewport e burst de localStorage do DevInfraGate." },
   { path: "/admin/performance", label: "Performance", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "telemetry" },
   { path: "/admin/seguranca", label: "Segurança", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "admin_audit_log e RLS de baixo nível." },
   { path: "/admin/seguranca-acesso", label: "Acesso & Bots", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "ip_access_control, bot_detection_log, login_attempts." },

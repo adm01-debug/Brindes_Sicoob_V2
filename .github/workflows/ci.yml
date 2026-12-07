@@ -71,6 +71,11 @@ jobs:
       - name: Bloquear referências de runtime sem objeto correspondente no banco
         run: node scripts/db/check-runtime-refs.mjs
 
+      - name: Falhar quando o mapa de rotas estiver desatualizado
+        # docs/ROUTES.md se diz "gerado automaticamente", mas o gerador nunca rodava
+        # no CI: o documento listava rotas que não existem e omitia ~40 reais (DOC-50).
+        run: npm run check:routes-map
+
       - name: Verificar dependências e autorização das Edge Functions
         run: |
           npm run check:npm-audit

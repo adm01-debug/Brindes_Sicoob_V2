@@ -506,28 +506,26 @@ Limitações de verificação:
 ### Tema G — Rotas (docs/ROUTES.md, INVENTARIO, menus)
 
 ### DOC-50  ROUTES.md desatualizado e páginas planejadas sem rota
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-03)
 - Origem: `docs/ROUTES.md:3` ("gerado automaticamente via `scripts/generate-routes-map.mjs`"), `:9` (`/admin/usuarios/promover`), `:14` (`/admin/cadastros/produto/:id`), `:20` (`/admin/kit-templates/metricas`), `:28` (`/admin/seguranca/exemplos-challenge`), `:39` (`AdminConexoesStatusPage`), `:43` (`/admin/qa` → `QAPage`), `:53` (`/favoritos` → FiltersPage), `:55` (`/carrinhos/:cartId`), `:65-66` (`PublicQuoteApprovalPage`), `:72` (`/auth/callback`), `:84` (`/orcamentos/:id` → QuoteViewPage); `.lovable/memory/features/kit-library-system.md:50` (métricas de templates).
-- Evidência no código: nenhuma dessas rotas está em `src/routes/config/*.ts` nem em `App.tsx` (lista extraída: 126 caminhos). Páginas existentes e **não importadas**: `AdminPromoverUsuarioPage`, `AdminProductFormPage`, `KitTemplatesMetricsPage`, `DevChallengeExamplesPage`, `AdminConexoesStatusPage`, `QAPage`, `PublicQuoteApprovalPage`, além de `AdminPAsPage`, `AdminSingularesPage`, `AdminCooperativasPage`, `AdminCentraisPage`, `AdminCampanhasPage`, `AdminNewsletterPage`, `AdminBusinessDashboardPage`, `AdminAuditPage`, `AuditEnterprisePage`, `AuditEvidenceDashboard`, `RLSAuditPage`, `qa/QARunDetailPage`, `qa/ReleaseEvidencesPage`, `quotes/QuoteApprovalHistoryPage` e `GestorApprovalsPage` (raiz). O gerador não roda no CI (`grep generate-routes-map package.json .github` → nenhuma ocorrência). O ROUTES.md omite cerca de 40 rotas reais (sicoob-rbac, públicas `/public/*`, `/status`…).
-- O que falta: decidir rota a rota (registrar ou apagar), rodar o gerador no CI e falhar quando houver divergência.
-- Impacto no negócio: telas prontas (promover supervisor, métricas de templates, gestão de centrais, histórico de aprovações) ficam inacessíveis; o mapa engana o time.
+- Auditoria das 12 páginas citadas como "existentes e não importadas": **9 já estavam roteadas** — `AdminPromoverUsuarioPage`, `KitTemplatesMetricsPage`, `DevChallengeExamplesPage`, `AdminPAsPage`, `AdminCentraisPage`, `AdminCampanhasPage` em `src/routes/config/admin.ts`; `RLSAuditPage` em `src/routes/config/dev.ts`; `GestorApprovalsPage` em `src/routes/config/sicoob-rbac.ts`. **3 não existem no repositório**: `AdminProductFormPage`, `AdminConexoesStatusPage` (a rota `/admin/conexoes/status` usa `AdminConexoesPage`, `dev.ts:30-33`) e `PublicQuoteApprovalPage` (a rota `/public/orcamento/:token/aprovacao` usa `QuoteApprovalPage`, `public.ts:73-75`).
+- Única órfã real: `src/pages/QAPage.tsx` (240 linhas) — bancada manual do `DevInfraGate` (viewport, contagem de renders, burst de `localStorage`). Em vez de apagar, foi ligada: rota `/admin/qa/laboratorio` em `src/routes/config/dev.ts`, entrada em `src/lib/rbac/route-matrix.ts` (`DevRoute`, `mfaAal2`, `category: ops`) e item `devOnly` no subgrupo "Diagnóstico técnico" da sidebar.
+- `docs/ROUTES.md` regenerado: **138 rotas, 8 arquivos**. O gerador já tinha `--check` e códigos de saída desde que foi reescrito, mas **nunca rodava no CI**; agora `npm run check:routes-map` é passo do `ci.yml`, logo após `check-runtime-refs`.
+- O que falta: nada neste escopo. `/admin/cadastros/produto/:id` segue sem rota porque a página não existe — registrar quando existir.
+- Impacto no negócio: o mapa de rotas passa a refletir o sistema, e o CI impede que volte a mentir.
 - Esforço: P
 - Prioridade: P2
 
 ### DOC-51  "Instalar App" leva a rota inexistente (`/instalar` → 404)
-- Status: ORFA
+- Status: RESOLVIDO (verificado 2026-12-03)
 - Origem: `docs/MOBILE.md:83` ("Service Worker para offline", PWA); `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:641-646`.
-- Evidência no código: `src/components/layout/Header.tsx:118` faz `navigate('/instalar')`, mas `/instalar` não está registrada; `src/pages/PWAInstallPage.tsx` (que declara `path="/instalar"` no SEO, linha 12) não é importada.
-- O que falta: registrar a rota pública ou protegida para `PWAInstallPage`.
-- Impacto no negócio: o usuário de celular clica em "Instalar App" e cai em "Página não encontrada".
-- Esforço: P
-- Prioridade: P2
+- Evidência no código: **a rota existe** — `src/routes/config/tools.ts:17-18` registra `/instalar` → `@/pages/PWAInstallPage`. `src/components/layout/Header.tsx` navega para `/instalar` só quando `model.isInstallable`, e a página é roteada. O veredito ORFA original estava errado.
+- O que falta: nada.
 
 ### DOC-52  Menu do usuário: item "Ajuda" sem ação
-- Status: STUB/MOCK
+- Status: RESOLVIDO (verificado 2026-12-03)
 - Origem: menu de conta do cabeçalho (navegação documentada em `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:660-667`).
-- Evidência no código: `src/components/layout/Header.tsx:130` — `<DropdownMenuItem …><HelpCircle/>Ajuda</DropdownMenuItem>` sem `onClick` nem link.
-- O que falta: apontar para uma central de ajuda, FAQ ou canal de suporte.
+- Evidência no código: o item do menu tem `onClick={() => model.navigate('/ajuda')}` e `src/routes/config/tools.ts:10` roteia `/ajuda` para `HelpCenterPage`. O veredito STUB/MOCK original estava errado.
 - Impacto no negócio: o usuário procura ajuda e nada acontece.
 - Esforço: P
 - Prioridade: P3
