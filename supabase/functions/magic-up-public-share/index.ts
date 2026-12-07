@@ -100,7 +100,17 @@ async function logAttempt(supabase: SupabaseClient, ip: string, body: Body, user
   });
 }
 
-type SupabaseClient = ReturnType<typeof createClient>;
+// `ReturnType<typeof createClient>` escolhe a sobrecarga sem argumentos, que
+// devolve schema `never` e reprova o `deno check` em todo `.from(...)`. Derivar
+// de uma chamada real mantem o tipo identico ao do cliente usado em runtime.
+function serviceClient() {
+  return createClient(
+    Deno.env.get("SUPABASE_URL")!,
+    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+  );
+}
+
+type SupabaseClient = ReturnType<typeof serviceClient>;
 
 async function loadShare(supabase: SupabaseClient, token: string): Promise<{ share: ShareRow; generation: GenerationRow } | null> {
   const { data: share } = await supabase
@@ -226,10 +236,7 @@ Deno.serve(async (req: Request) => {
   if (!parsed.success) return json({ error: "Validation failed", details: parsed.error.flatten() }, 400);
   const body = parsed.data;
 
-  const supabase = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  const supabase = serviceClient();
   const ip = clientIp(req);
   const userAgent = req.headers.get("user-agent")?.slice(0, 200) ?? null;
 
