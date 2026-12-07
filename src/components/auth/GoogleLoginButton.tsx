@@ -8,29 +8,44 @@
  */
 import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
+import type { Provider as OAuthProvider } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
-type Provider = "google" | "azure" | "sicoob";
+type NomeConfiguracao = "google" | "azure" | "microsoft" | "sicoob";
 
-const ROTULO: Record<Provider, string> = {
+/**
+ * `VITE_SSO_PROVIDER` aceita nomes de negócio; `signInWithOAuth` só aceita os
+ * provedores que o Supabase Auth conhece. `sicoob` não é um deles: a conta
+ * corporativa entra pelo provedor OIDC configurado no projeto, que o Supabase
+ * expõe como `azure`. Quem define o IdP real é o painel do Supabase.
+ */
+const PROVIDER_SUPABASE: Record<NomeConfiguracao, OAuthProvider> = {
+  google: "google",
+  azure: "azure",
+  microsoft: "azure",
+  sicoob: "azure",
+};
+
+const ROTULO: Record<NomeConfiguracao, string> = {
   google: "Entrar com Google",
   azure: "Entrar com Microsoft",
+  microsoft: "Entrar com Microsoft",
   sicoob: "Entrar com a conta Sicoob",
 };
 
-const PROVIDERS = Object.keys(ROTULO) as Provider[];
+const CONFIGURACOES = Object.keys(ROTULO) as NomeConfiguracao[];
 
-function providerDaConfiguracao(): Provider | null {
+function configuracaoDaEnv(): NomeConfiguracao | null {
   const bruto = (import.meta.env.VITE_SSO_PROVIDER as string | undefined)?.toLowerCase();
-  return PROVIDERS.includes(bruto as Provider) ? (bruto as Provider) : null;
+  return CONFIGURACOES.includes(bruto as NomeConfiguracao) ? (bruto as NomeConfiguracao) : null;
 }
 
 type Status = "off" | "on" | "error";
 
-function useCorporateLogin(): { provider: Provider | null; status: Status } {
-  const fixo = providerDaConfiguracao();
+function useCorporateLogin(): { nome: NomeConfiguracao | null; status: Status } {
+  const fixo = configuracaoDaEnv();
   const [status, setStatus] = useState<Status>(fixo ? "on" : "off");
 
   useEffect(() => {
@@ -60,21 +75,21 @@ function useCorporateLogin(): { provider: Provider | null; status: Status } {
     };
   }, [fixo]);
 
-  if (fixo) return { provider: fixo, status };
-  if (status !== "on") return { provider: null, status };
-  return { provider: "google", status };
+  if (fixo) return { nome: fixo, status };
+  if (status !== "on") return { nome: null, status };
+  return { nome: "google", status };
 }
 
 export function GoogleLoginButton() {
-  const { provider } = useCorporateLogin();
+  const { nome } = useCorporateLogin();
   const [carregando, setCarregando] = useState(false);
 
-  if (!provider) return null;
+  if (!nome) return null;
 
   const entrar = async () => {
     setCarregando(true);
     const { error } = await supabase.auth.signInWithOAuth({
-      provider,
+      provider: PROVIDER_SUPABASE[nome],
       options: { redirectTo: `${window.location.origin}/sso/callback` },
     });
     if (error) {
@@ -101,7 +116,7 @@ export function GoogleLoginButton() {
         data-testid="login-corporate-button"
       >
         {carregando && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-        {ROTULO[provider]}
+        {ROTULO[nome]}
       </Button>
     </div>
   );

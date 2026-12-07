@@ -543,22 +543,23 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Prioridade: P2
 
 ### PLC-50  RPCs e tabelas prontas sem nenhuma tela
-- Status: ORFA
+- Status: COMPLETA
 - Origem do plano: plano-correcoes:237–244 (Etapa 25 "RPCs Sicoob prontas mas nunca chamadas"); evidencias/etapa25_rpcs_sicoob_nao_ligadas_20260917.md:9–14.
-- Evidência no código: `generate_sicoob_performance_report`, `sicoob_performance_reports`, `log_quote_action`, `quote_audit_logs` e `sicoob_approval_policies` têm zero referências em `src/` e `supabase/functions/` fora de `types.ts`.
-- O que falta: tela de relatório de performance Sicoob, trilha `quote_audit_logs` e gestão de políticas de aprovação, ou retirada formal.
+- Veredito: os cinco artefatos foram ligados por rodadas anteriores; a auditoria de 2026-12-03 confirmou a cadeia completa até a rota. `generate_sicoob_performance_report` + `sicoob_performance_reports` → `PerformanceReportPanel` montado em `AdminPerformancePage` (rota `/admin/performance` em `routes/config/dev.ts:15`). `log_quote_action` + `quote_audit_logs` → `useQuoteAccessLog` (`registrarAcessoOrcamento` em `QuoteViewPage` e `useQuoteViewData`) e `QuoteAccessLogCard` dentro de `QuoteViewPage`. `sicoob_approval_policies` → `approvalPolicyService` consumido por `ApprovalPolicyTab` em `SicoobManagementPage`.
 - Impacto no negócio: um relatório de desempenho das cooperativas já modelado no banco não chega ao gestor.
 - Esforço: M
 - Prioridade: P2
 
 ### PLC-51  Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`)
-- Status: ORFA
+- Status: COMPLETA (falso positivo da auditoria de 26/11)
 - Origem do plano: plano-correcoes:245–253 (Etapa 26 "adicionar seção ao dashboard consumindo essas 2 views"); decisoes_pendentes.md:49–53; revisao-do-plano-2026-09-28.md:58 (P127).
-- Evidência no código: `grep -rn "sicoob_budget_audit\|v_full_scope_grants" src` só traz `types.ts`. A view foi corrigida em `20260922150000_reconcile_audit_controls.sql:251–279`.
-- O que falta: cards em `src/pages/admin/AuditEvidenceDashboard.tsx` (reconciliação de verba por PA e concessões de escopo total).
-- Impacto no negócio: divergências entre a verba registrada e a gasta não aparecem para ninguém.
-- Esforço: P
-- Prioridade: P2
+- Evidência no código (revisão de 2026-12-07): as duas views têm consumidor final com tela.
+  - `sicoob_budget_audit` → `src/components/sicoob/BudgetAuditCard.tsx` (useQuery com `BUDGET_AUDIT_QUERY_KEY`, exportação nomeada na linha 254), montado em `src/pages/sicoob/GestorAuditPage.tsx:203`, na rota `/gestor/auditoria` (`src/routes/config/sicoob-rbac.ts:26`).
+  - `v_full_scope_grants` → `src/components/admin/security/keys/audit/useFullScopeGrants.ts` (select de 15 colunas, busca por `filtrarConcessoes`, `error` propagado para não confundir falha de leitura com "nenhuma concessão") + `FullScopeGrantsPanel.tsx`, montado em `src/pages/admin/AdminSegurancaChavesPage.tsx:67` (rota registrada em `src/routes/config/dev.ts:73`).
+- Estado em produção (conferido em 2026-12-07 via Management API): `sicoob_budget_audit` tem 8 colunas e 6 linhas reais (PA TESTE 01/02, ago–out/2026, todas com `discrepancia = 0.00`); `v_full_scope_grants` tem 18 colunas e 0 linhas. Ambas com `security_invoker=on`; `authenticated` tem SELECT e `anon` não tem.
+- Impacto no negócio: nenhum pendente — divergência entre verba registrada e gasta aparece no card do gestor, e quem recebeu escopo FULL aparece na tela de chaves administrativas.
+- Esforço: —
+- Prioridade: —
 
 ### PLC-52  Magic Up colaborativo (comentários, compartilhamento público, reações)
 - Status: ORFA
