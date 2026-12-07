@@ -158,13 +158,14 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-12 — Página dedicada de status de conexões substituída
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `docs/ROUTES.md` (`/admin/conexoes/status` → `AdminConexoesStatusPage`).
-- Evidência no código: `src/routes/config/dev.ts:31-33` aponta `/admin/conexoes/status` para `AdminConexoesPage`. `src/pages/admin/AdminConexoesStatusPage.tsx` (345 linhas, `external_connections` e `integration_credentials`) ficou sem uso.
-- O que falta: decidir entre religar ou remover.
-- Impacto no negócio: baixo, porque o hub de Conexões cobre o assunto.
-- Esforço: P
-- Prioridade: P3
+- Evidência no código: o arquivo **não existe mais** — `find src -iname "*Conexoes*" -o -iname "*StatusPage*"` devolve só `src/pages/admin/AdminConexoesPage.tsx` e `src/pages/SystemStatusPage.tsx`. Foi removido no commit `ccb8551` porque a rota `/admin/conexoes/status` montava a mesma página do hub (`src/routes/config/dev.ts:28-33`), e o próprio hub já tem pulse bar, faixa de incidentes, timeline de 72h e `IntegrationsHealthCard`. O achado F-018 em `docs/qa/03-ACHADOS.md:1740` registra o caso como "já corrigido".
+- O que falta: nada.
+- Impacto no negócio: nenhum — a tela de status dedicada foi absorvida pelo hub, sem perder informação.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `find` e `grep` não encontram `AdminConexoesStatusPage` em `src`, só em documentação histórica.
 
 ### ADM-13 — Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais
 - Status: PARCIAL
@@ -207,14 +208,15 @@ Números de apoio:
 - Esforço: P
 - Prioridade: P3
 
-### ADM-17 — Página de exemplos de desafio MFA (dev) sem rota
-- Status: ORFA
-- Origem: `docs/ROUTES.md` (`/admin/seguranca/exemplos-challenge`).
-- Evidência no código: `src/pages/admin/DevChallengeExamplesPage.tsx` (440 linhas) não tem rota.
-- O que falta: rota ou remoção.
-- Impacto no negócio: baixo, é documentação técnica.
-- Esforço: P
-- Prioridade: P3
+### ADM-17 — Página de exemplos de desafio MFA (dev) — COM ROTA
+- Status: COMPLETA
+- Origem: `src/pages/admin/DevChallengeExamplesPage.tsx` (18 KB de documentação interativa do challenge reutilizável).
+- Evidência no código: a rota existe em `src/routes/config/admin.ts:119` (`lazyWithRetry(() => import('@/pages/admin/DevChallengeExamplesPage'))`). A documentação dizia "sem rota" e estava desatualizada.
+- O que falta: nada.
+- Impacto no negócio: nenhum direto — é tela de apoio ao desenvolvimento do desafio MFA.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `grep -rn "DevChallengeExamplesPage" src` → componente `:273` e rota `admin.ts:119`.
 
 ### Usuários, papéis e segurança
 

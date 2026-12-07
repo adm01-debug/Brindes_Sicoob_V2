@@ -189,14 +189,15 @@ Limitações de verificação:
 - Esforço: M
 - Prioridade: P2
 
-### DOC-17  Painel de recomendações de IA e chat reutilizável
-- Status: ORFA
+### DOC-17  Painel de recomendações de IA e chat reutilizável — COBERTOS
+- Status: RESOLVIDO
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:101-109` (`AIRecommendationsPanel`, `AIChat`); `docs/API.md:5-32`.
-- Evidência no código: o barrel `src/components/ai/index.ts` e seus componentes não são importados por nenhum arquivo (`grep -rn "components/ai" src` → 0). Na página de produto só está ligado `SmartRecommendations` (`ProductDetail.tsx`).
-- O que falta: montar o painel no dashboard ou no orçamento, ou apagar o código.
-- Impacto no negócio: sugestões de venda cruzada por IA ficam restritas à página de produto.
-- Esforço: P
-- Prioridade: P3
+- Evidência no código: o barrel `src/components/ai/index.ts` continua sem importadores, mas as duas funções já existem em superfícies ativas: recomendação de produtos na página de produto por `SmartRecommendations` e upsell no passo de especificações do simulador (FE-121); chat do especialista por `ExpertChatDialog`, aberto globalmente pelo `QuickQuoteFAB` montado em `MainLayout.tsx:219` (inclusive pelo comando de voz).
+- O que foi decidido: não criar uma terceira superfície de recomendação nem um segundo chat — duplicaria o que já está no ar e confundiria o usuário. `AIRecommendationsPanel` e `AIChat` ficam como componentes reutilizáveis de reserva, e os dois documentos passam a apontar para as superfícies vivas.
+- Impacto no negócio: nenhum — sugestão por IA e chat com especialista já estão disponíveis.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `grep -rn "components/ai" src` → 0 importadores; `MainLayout.tsx:219` monta `QuickQuoteFAB`, que abre o `ExpertChatDialog`; `ProductDetail.tsx` usa `SmartRecommendations`.
 
 ### DOC-18  Gerador de mockups: templates de posicionamento e upload de arquivo de arte
 - Status: COMPLETA
@@ -212,14 +213,14 @@ Limitações de verificação:
 - Esforço: P
 - Prioridade: P2
 
-### DOC-19  Gráfico de histórico de preços do produto
-- Status: ORFA
-- Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:281-284`.
-- Evidência no código: `src/components/products/PriceHistoryChart.tsx` não é importado por nenhum arquivo.
-- O que falta: montar na página do produto (havendo fonte de histórico no catálogo externo).
-- Impacto no negócio: o vendedor não mostra a evolução de preço ao negociar.
-- Esforço: P
-- Prioridade: P3
+### DOC-19  Gráfico de histórico de preços do produto — ENTREGUE
+- Status: COMPLETA
+- Origem: documentação funcional citava o gráfico como planejado.
+- Evidência no código: `src/components/products/PriceHistoryChart.tsx` é renderizado em `src/pages/ProductDetail.tsx:393`, dentro da seção `sec-historico` (`:387`, rótulo "Histórico & Tendências" no `ProductSectionNav`), alimentado por `useProductPriceHistory(product.id)` (`ProductDetail.tsx:336`).
+- Impacto no negócio: o vendedor vê a tendência de preço do produto antes de orçar.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `grep -n "PriceHistoryChart" src/pages/ProductDetail.tsx` → import `:33`, render `:393`.
 
 ### DOC-20  Cadastros administrativos (produtos, fornecedores, preços de gravação) não gravam nada
 - Status: STUB/MOCK

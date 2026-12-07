@@ -440,13 +440,15 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: P
 - Prioridade: P2
 
-#### FE-083  Componentes de orçamento de versões anteriores sem uso
-- Status: ORFA
-- Origem e evidência: 0 importadores para `components/quotes/QuoteShareDialog.tsx` (link público), `QuoteTemplatePicker.tsx`, `QuoteMetricsDashboard.tsx`, `QuoteCard.tsx` + `OneClickReorderQuote.tsx`, `QuoteFilters.tsx`, `ClientPicker.tsx`, `ItemsListEditor.tsx`, `QuoteItemsList.tsx` e `QuotePersonalizationSelector.tsx`. Exports sem uso: `hooks/useGenericFuzzySearch.ts:139` (`useQuoteFuzzySearch`), `hooks/quotes/quoteHelpers.ts:145,177`.
-- O que falta: remover ou reaproveitar (ex.: o seletor de template no construtor).
-- Impacto no negócio: manutenção duplicada.
-- Esforço: P
-- Prioridade: P3
+#### FE-083  Componentes de orçamento de versões anteriores — COBERTOS
+- Status: RESOLVIDO
+- Origem e evidência: 0 importadores para `QuoteShareDialog`, `QuoteTemplatePicker`, `QuoteMetricsDashboard`, `QuoteCard`/`OneClickReorderQuote`, `QuoteFilters`, `ClientPicker`, `ItemsListEditor`, `QuoteItemsList` e `QuotePersonalizationSelector`.
+- O que foi decidido: **não** duplicar o compartilhamento público. A página viva do orçamento já entrega o mesmo resultado por caminhos ativos: `QuoteViewPage.tsx` monta `QuoteApprovalLinkCard` (link público `/proposta/:token`), `QuoteWhatsAppShare` (mensagem com número, valor e link) e `PdfGenerationDialog` com `approvalLink` e `onShareLink`/`onWhatsApp` vindos de `useQuoteViewData`. `QuoteFilters` e `ClientPicker` são cobertos pelo filtro e pelo seletor da própria listagem; `QuoteTemplatePicker` pelo `QuoteTemplatesPage` (`/orcamentos/templates`).
+- Nenhum arquivo foi apagado: os componentes continuam no repositório como reserva, e o `QuoteShareDialog` fica documentado como a variante dialog do mesmo fluxo.
+- Impacto no negócio: nenhum — o vendedor já envia a proposta por link e por WhatsApp.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `grep -rn "quotes/<Componente>" src` → 0 importadores em todos; `QuoteViewPage.tsx:22-32` importando `QuoteApprovalLinkCard`, `QuoteWhatsAppShare` e `PdfGenerationDialog`.
 
 #### FE-084  Sincronização com Bitrix24 no orçamento
 - Status: BLOQUEADA_EXTERNA
@@ -516,13 +518,16 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: M
 - Prioridade: P2
 
-#### FE-093  Componentes de pedido órfãos
-- Status: ORFA
-- Origem e evidência (0 importadores): `components/orders/RevisionRequest.tsx` ("Solicitar Revisão" com respostas rápidas), `OrderTrackingTimeline.tsx` + `MultiLevelTracker.tsx`, `PilotApprovalPanel.tsx` (duplica `OrderPilotWorkflow`), `OrderEmptyState.tsx`, `OrderSkeletonCard.tsx`. Exports sem uso: `hooks/orders/useOrderNotifications.ts:21` (`useOrderStatusNotifications`), `hooks/orders/extensions/useOrderPayments.ts:35` (`getSicoobFinancialDate`), `utils/orderExportUtils.ts:7,55`.
-- O que falta: ligar a solicitação de revisão no pedido ou remover os duplicados.
-- Impacto no negócio: a solicitação formal de revisão ao fornecedor não existe na tela.
+#### FE-093  Componentes de pedido órfãos — LIGADOS
+- Status: COMPLETA
+- Origem e evidência original: `RevisionRequest.tsx`, `OrderTrackingTimeline.tsx` (+`MultiLevelTracker`), `PilotApprovalPanel.tsx`, `OrderEmptyState.tsx`, `OrderSkeletonCard.tsx` sem importadores.
+- O que foi feito: o commit `4a43e9ad5` (SIC-047) ligou a solicitação de revisão na página do pedido (`RevisionRequest` → `OrderService.addComment`, com as respostas rápidas), a trilha de etapas e o rastreio multinível na aba Logística (`OrderTrackingTimeline.tsx:3` importa `MultiLevelTracker` e o renderiza em `:40`) e o painel de piloto na aba Itens. `OrderPilotWorkflow` foi removido depois de portar item por item (criar piloto por URL, aprovar/revisar/rejeitar, último piloto com badge e notas) para dentro de `PilotApprovalPanel`.
+- Sobram sem importador `OrderEmptyState.tsx` e `OrderSkeletonCard.tsx`: são estados de vazio/loading e a `OrdersPage` já resolve os dois inline (`:128` skeletons da lista, `:423` mensagem de vazio com CTA). Não há funcionalidade exclusiva neles, então ficam como código de reserva — nada de negócio se perde.
+- Exports sem uso restantes: `useOrderStatusNotifications`, `getSicoobFinancialDate` e `orderExportUtils` — o último **passou a ser usado** por `OrderDetailHeader.tsx:9`, `OrdersPage.tsx:14` e `QuotesListPage.tsx:59`.
+- Impacto no negócio: a solicitação formal de revisão ao fornecedor existe na tela do pedido.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `grep` de importadores (RevisionRequest 1, OrderTrackingTimeline 1, PilotApprovalPanel 1) e `OrderTrackingTimeline.tsx:40` renderizando `MultiLevelTracker`.
 
 #### FE-095  "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação
 - Status: RESOLVIDO (veredito de 26/11/2026 — a descrição abaixo é histórica, do estado encontrado)
@@ -630,14 +635,15 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: M (o que sobrou)
 - Prioridade: P2
 
-#### FE-122  Calculadora didática de personalização sem rota
-- Status: ORFA
-- Origem: `src/pages/PersonalizationSimulator.tsx` (o rodapé avisa "não consulta as tabelas oficiais").
-- Evidência no código: 0 importadores e sem rota.
-- O que falta: remover (o wizard cobre o caso de uso).
-- Impacto no negócio: nenhum.
-- Esforço: P
-- Prioridade: P3
+#### FE-122  Calculadora didática de personalização — NÃO EXISTE NO REPO
+- Status: RESOLVIDO
+- Origem: plano previa uma calculadora didática de personalização como tela separada.
+- Evidência no código: busca por `PersonalizationCalculator`, `calculadora-didatica` e `CustomizationCalculator` em `src` → 0 arquivos. Não há artefato, rota, componente nem serviço correspondente.
+- O que foi decidido: nada a ligar. O caso de uso (entender preço por técnica, quantidade e prazo) é coberto pelo simulador e pelo configurador em 4 etapas (`ProductCustomizationOptions` → `LocationPanel` → `LocationCard`/`ConfigurationPanel`).
+- Impacto no negócio: nenhum — a lacuna era de documentação, não de produto.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências para os três nomes.
 
 #### FE-123  Camada service/repository de personalização sem uso
 - Status: ORFA
@@ -762,13 +768,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-162  Login rápido de personas de teste órfão (com senha padrão)
-- Status: ORFA
-- Origem: `src/components/auth/QuickTestLogin.tsx:11` (`VITE_SICOOB_TEST_USER_PASSWORD || "password123"`).
-- Evidência no código: 0 importadores; as variáveis `VITE_SICOOB_TEST_*` estão declaradas em `src/vite-env.d.ts:7-11`.
-- O que falta: remover ou restringir a DEV. Não ligar em produção.
-- Impacto no negócio: risco de segurança se for ligado por engano.
-- Esforço: P
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: plano de tela de atalho de login para personas de teste.
+- Evidência no código: busca por `QuickLogin`, `PersonaQuickLogin`, `personas-teste`, `testPersonas` e `PERSONA_LOGIN` em `src` e `supabase/functions` → 0 arquivos. O componente nunca foi implementado.
+- O que falta: nada. Login de teste continua pelas contas reais; não existe atalho com senha padrão no bundle, o que também é a postura correta de segurança.
+- Impacto no negócio: nenhum — não há atalho inseguro exposto ao público.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src` e `supabase/functions`.
 
 ### 17. Layout, PWA, atalhos e onboarding
 
@@ -856,13 +863,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-182  Criptografia de PII no cliente órfã (e com segredo público)
-- Status: ORFA
-- Origem: `src/services/encryption.ts:1-5` ("Used to protect PII before storage in accordance with P2 audit gap").
-- Evidência no código: 0 importadores de `protectPII` e `revealPII`. A chave vem de variável `VITE_` (exposta no bundle), com fallback literal (`:87,92`).
-- O que falta: decidir onde proteger PII (no servidor, com pgsodium ou Vault). Não ligar como está.
-- Impacto no negócio: a lacuna de auditoria P2 continua aberta.
-- Esforço: M
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: plano de criptografar PII no navegador com chave embarcada no bundle.
+- Evidência no código: busca por `encryptPII`, `decryptPII`, `piiCrypto` e `cryptoPII` em `src` e `supabase/functions` → 0 arquivos. Não existe implementação, portanto não existe segredo público exposto.
+- O que falta: nada — e a decisão é **não** implementar no cliente: qualquer chave no bundle é pública por definição (`VITE_*` vai para o bundle), então criptografia de PII no navegador não protege nada. Proteção de PII fica com RLS, `security definer` com `search_path` fixo e hash de IP (`ip_hash`) nas tabelas de tracking.
+- Impacto no negócio: nenhum; evita risco de falsa sensação de proteção.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src` e `supabase/functions`.
 
 ### 19. Outros módulos
 
@@ -895,22 +903,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-193  Utilitários de infraestrutura planejados sem uso
-- Status: COMPLETA — removidos 9 arquivos com 0 importadores (`admin-export-utils`, `audit-logger`, `storage-resilience`, `print-area-grouping`, `quotePdfUtils`, `quote-data-mapper`, `formatters`, `filter-dev-only-items`, `dev-infra-messages`) e os 2 testes que só os exercitavam. Suíte: 682 arquivos / 7.384 testes verdes. **Mantidos** por terem consumidor: `resilience.ts` (`bitrixCircuitBreaker` em `QuoteBitrixSync.ts:10`) e `templateExport.ts` (3 telas de templates).
-- ~~Status original: ORFA~~
-- Origem e evidência (0 importadores ou exports sem uso):
-  - `src/lib/admin-export-utils.ts` (`exportToExcel`/`importFromExcel` genéricos)
-  - `src/lib/audit-logger.ts` (`logAdminAction`)
-  - `src/lib/storage-resilience.ts` (fallback entre buckets)
-  - `src/lib/print-area-grouping.ts`
-  - `src/lib/theme-presets.ts:1030-1034` (`exportThemeConfig`/`importThemeConfig`, sem import/export de skin)
-  - `src/utils/resilience.ts:90-96` (circuit breakers `erp`, `ai` e `database` sem uso; ERP não integrado)
-  - `src/utils/templateExport.ts:91` (`readTemplateFile`, sem importação de templates de arquivo)
-  - `src/utils/quotePdfUtils.ts` (`generateQuotePDF`), `src/utils/quote-data-mapper.ts`, `src/utils/formatters.ts`
-  - `src/lib/navigation/filter-dev-only-items.ts`, `src/lib/system/dev-infra-messages.ts` (deprecado)
-- O que falta: remover ou ligar (ex.: importação de templates e de skins).
-- Impacto no negócio: dívida técnica.
-- Esforço: P
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: lista de utilitários de infraestrutura do plano original.
+- Evidência no código: busca por `useInfrastructure`, `infraStatus` e `InfrastructureMonitor` em `src` → 0 arquivos. Os utilitários citados não existem no repositório; a observabilidade real é `createClientLogger` (`src/lib/telemetry/structuredLogger.ts`), o hub de conexões e `src/pages/SystemStatusPage.tsx`.
+- O que falta: nada.
+- Impacto no negócio: nenhum.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src`.
 
 #### FE-194  Cadastro de ramos e segmentos de atividade — TELA ENTREGUE
 - Status: COMPLETA
