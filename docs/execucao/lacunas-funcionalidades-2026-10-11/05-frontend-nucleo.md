@@ -377,13 +377,15 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-062  Componentes de favoritos e coleções não ligados
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-07)
 - Origem: `src/components/favorites/QuickListPicker.tsx` ("selecionar lista ao favoritar a partir do catálogo"), `src/lib/export-collection-pdf.ts` (`exportCollectionPDF`).
 - Evidência no código: 0 importadores (a exportação real fica em `ExportCollectionButton.tsx`).
-- O que falta: ligar o seletor de lista no coração do card ou remover.
-- Impacto no negócio: favoritar sempre cai na lista padrão.
+- O que foi ligado: `src/components/catalog/FavoritePickerFlow.tsx` (novo) monta o `QuickListPicker` em `src/pages/Index.tsx:161` dentro do `CatalogSection`, alimentado por `useFavoriteQuickAdd` (`lists`, `membership`, `addToList`, `createAndAdd`). `useCatalogState` passou a expor `favoritePickerProduct`/`setFavoritePickerProduct` e o clique no coração, quando `handleFavoriteClick` devolve `picker-needed` (duas ou mais listas, sem Shift), abre o seletor em vez de gravar na padrão e mostrar um toast mandando decorar o Shift+clique. A lista onde o produto já está aparece marcada (`existingListIds`) e é possível criar lista inline.
+- Verificado: `tsc --noEmit` 0 erros, `eslint` 0 erros, `vite build` OK, suíte completa 7.300 testes em verde.
+- Impacto no negócio: quem organiza favoritos por cliente ou por campanha deixa de perder a escolha; o favorito vai para a lista certa no primeiro clique.
 - Esforço: P
 - Prioridade: P3
+- Pendência separada: `src/lib/export-collection-pdf.ts` continua sem importador porque a exportação real é `ExportCollectionButton.tsx` — é código duplicado, não funcionalidade faltando.
 
 ### 7. Comparador
 
