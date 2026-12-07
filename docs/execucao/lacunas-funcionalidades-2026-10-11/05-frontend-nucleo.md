@@ -347,13 +347,16 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: P
 - Prioridade: P2
 
-#### FE-051  Mini-carrinho com checkout e cupom (modelo e-commerce) órfão
-- Status: ORFA
-- Origem: `src/components/cart/MiniCart.tsx:128` (`<Link to="/checkout">Finalizar Compra</Link>`), `CouponInput.tsx`.
-- Evidência no código: 0 importadores. Não há rota `/checkout` nem lógica de cupom.
-- O que falta: decidir se o portal B2B terá checkout e cupom. Se não, remover.
-- Impacto no negócio: nenhum hoje; é resíduo de outro modelo de negócio.
-- Esforço: P (remover) / G (implementar)
+#### FE-051  Mini-carrinho absorvido pelo carrinho do header; cupom portado
+- Status: COMPLETA (verificado 2026-12-07) — `MiniCart.tsx` removido após portar o que só ele tinha.
+- Origem: `src/components/cart/MiniCart.tsx` (`<Link to="/checkout">Finalizar Compra</Link>`), `CouponInput.tsx`.
+- Evidência no código (comparação item por item, 2026-12-07):
+  - **`src/components/cart/CartHeaderButton.tsx`** (montado em `src/components/layout/Header.tsx:104`) já entrega lista de itens com imagem/preço/quantidade/remoção (`CartItemRow`), contagem, verba PA (`CartPaBudgetBalance`), alçada com herança de competência (`CartApprovalThresholdNotice`) e CTA para `/orcamentos/novo` com `items`/`companyId` — mais completo que o `MiniCart`.
+  - **Cupom portado.** O `MiniCart` era o único consumidor de `CouponInput` (ADM-18). O componente ganhou `onApplied({ code, discountAmount })` e agora é renderizado no rodapé do `CartHeaderButton`, com linhas "Cupom X − R$ …" e "Total com desconto". O código do cupom e o desconto viajam no `state` da navegação e `src/hooks/quote/useQuoteInitialization.ts` os aplica via `setDiscountType('amount')` + `setDiscountValue(...)`.
+  - **`Redefinir carrinho`** tinha equivalente por carrinho (`deleteCart`) no `CartHeaderButton`; o CTA `/checkout` apontava para rota inexistente e o fluxo B2B correto é `/orcamentos/novo`.
+  - **Removido:** `src/components/cart/MiniCart.tsx`. Teste: `tests/hooks/quote/useQuoteInitialization.coupon.test.tsx`.
+- Impacto no negócio: nenhuma funcionalidade de carrinho se perdeu — o cupom, que estava inalcançável, passou a valer no orçamento.
+- Esforço: P
 - Prioridade: P3
 
 ### 6. Favoritos e coleções

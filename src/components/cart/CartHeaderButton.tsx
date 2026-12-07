@@ -17,6 +17,7 @@ import { useOptionalSellerCartContext } from "@/contexts/SellerCartContext";
 import { CartCompanyPicker } from "./CartCompanyPicker";
 import { CartPaBudgetBalance } from "./CartPaBudgetBalance";
 import { CartApprovalThresholdNotice } from "./CartApprovalThresholdNotice";
+import { CouponInput, type AppliedCouponInfo } from "./CouponInput";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -128,6 +129,7 @@ function CartHeaderButtonConteudo() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   // Listen for FAB "open cart" event
   useEffect(() => {
@@ -297,6 +299,7 @@ function CartHeaderButtonConteudo() {
                       <div className="p-3 space-y-2">
                         <CartPaBudgetBalance />
                         <CartApprovalThresholdNotice items={activeCart.items} />
+                        <CouponInput purchaseAmount={subtotal} onApplied={setAppliedCoupon} />
                       </div>
                       <div className="px-3 pb-3 space-y-2">
                         {/* Subtotal */}
@@ -308,6 +311,22 @@ function CartHeaderButtonConteudo() {
                             {formatCurrency(subtotal)}
                           </span>
                         </div>
+                        {appliedCoupon && appliedCoupon.discountAmount > 0 && (
+                          <>
+                            <div className="flex items-center justify-between px-1">
+                              <span className="text-xs text-muted-foreground">Cupom {appliedCoupon.code}</span>
+                              <span className="text-xs font-semibold text-primary tabular-nums">
+                                − {formatCurrency(appliedCoupon.discountAmount)}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between px-1 border-t border-border/40 pt-1.5">
+                              <span className="text-xs font-semibold text-foreground">Total com desconto</span>
+                              <span className="text-sm font-bold text-foreground tabular-nums">
+                                {formatCurrency(Math.max(0, subtotal - appliedCoupon.discountAmount))}
+                              </span>
+                            </div>
+                          </>
+                        )}
                         <Button
                           data-testid="cart-checkout-cta"
                           className="w-full gap-2 text-xs h-10 rounded-lg font-semibold bg-primary hover:bg-primary/90 text-primary-foreground"
@@ -321,6 +340,8 @@ function CartHeaderButtonConteudo() {
                                 companyId: activeCart.company_id,
                                 companyName: activeCart.company_name,
                                 companyLocation: activeCart.company_location,
+                                couponCode: appliedCoupon?.code ?? null,
+                                discountAmount: appliedCoupon?.discountAmount ?? 0,
                                 items: activeCart.items.map(i => ({
                                   product_id: i.product_id,
                                   product_name: i.product_name,

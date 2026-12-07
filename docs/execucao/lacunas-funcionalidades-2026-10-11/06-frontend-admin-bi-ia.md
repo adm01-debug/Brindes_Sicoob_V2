@@ -219,11 +219,16 @@ Números de apoio:
 ### Usuários, papéis e segurança
 
 ### ADM-18 — Cupons: histórico "em breve" e uso nunca contabilizado
-- Status: STUB/MOCK
-- Origem: aba "Histórico" em `src/components/admin/CouponManager.tsx:178`.
-- Evidência no código: `:204-215` mostra o texto fixo "Em breve você poderá visualizar aqui o histórico detalhado de cada utilização dos cupons". Nenhum código ou migration incrementa `coupons.usage_count` (grep só encontra leituras em `CouponManager.tsx:48` e `cart/CouponInput.tsx:15`), e não existe tabela de resgates. O `MiniCart` leva a `/checkout`, que não existe.
-- O que falta: tabela ou registro de resgate, incremento atômico de uso e a tela de histórico.
-- Impacto no negócio: o limite de uso do cupom nunca é atingido, então um cupom limitado vale infinitas vezes.
+- Status: **COMPLETA (verificado 2026-12-07)** — migration `20261207120000` aguardando liberação; resgate já é atômico no banco.
+- Origem: aba "Histórico" em `src/components/admin/CouponManager.tsx`.
+- Evidência no código:
+  - `supabase/migrations/20261207120000_*.sql` — tabela `coupon_redemptions` (RLS + 2 policies) e RPC `redeem_coupon` `SECURITY DEFINER` com `SET search_path`, validando janela/limite/mínimo sob `FOR UPDATE`, calculando desconto com `max_discount_amount`, incrementando `usage_count` e gravando o resgate.
+  - `src/components/cart/CouponInput.tsx` — chama a RPC com o subtotal do carrinho, traduz os erros (`cupom_expirado`, `limite_de_uso_atingido`, …) e agora expõe `onApplied({ code, discountAmount })` para o carrinho.
+  - `src/components/admin/CouponRedemptionsPanel.tsx` — substitui o "Em breve" com tabela real, total concedido e estados de loading/erro/vazio.
+  - **Ponto de aplicação (2026-12-07):** o cupom passou a ser renderizado no rodapé do `src/components/cart/CartHeaderButton.tsx` (o carrinho B2B ativo), junto de verba e alçada, exibindo "Cupom X − R$ …" e "Total com desconto". O `state` da navegação para `/orcamentos/novo` leva `couponCode` e `discountAmount`, e `src/hooks/quote/useQuoteInitialization.ts` aplica isso como `setDiscountType('amount')` + `setDiscountValue(...)` — antes o desconto morria no carrinho e o orçamento saía com o valor cheio.
+  - `MiniCart` (que apontava para `/checkout`, rota inexistente) foi removido: cada recurso dele existe no `CartHeaderButton`, incluindo o cupom agora portado.
+- Teste: `tests/hooks/quote/useQuoteInitialization.coupon.test.tsx` (2 casos — aplica e não aplica quando não há cupom).
+- Impacto no negócio: o limite de uso do cupom passa a valer de verdade e o desconto chega ao orçamento.
 - Esforço: M
 - Prioridade: P2
 

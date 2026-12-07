@@ -372,7 +372,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
 
   // 3. Pre-fill from cart
   useEffect(() => {
-    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; items?: CartImportItem[] } | null;
+    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; couponCode?: string | null; discountAmount?: number; items?: CartImportItem[] } | null;
     if (!state?.fromCart || !state.items?.length) return;
     if (state.companyId) setters.setClientId(state.companyId);
     const cartItems: QuoteItem[] = state.items.map((i) => ({
@@ -382,7 +382,12 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
       color_hex: i.color_hex || undefined, personalizations: [],
     }));
     setters.setItems(cartItems);
-    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho`);
+    if (typeof state.discountAmount === 'number' && state.discountAmount > 0) {
+      setters.setDiscountType('amount');
+      setters.setDiscountValue(state.discountAmount);
+    }
+    const cupom = state.couponCode ? ` · cupom ${state.couponCode} aplicado` : '';
+    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho${cupom}`);
     window.history.replaceState({}, document.title);
   }, [locationState, setters, getProductCost]);
 

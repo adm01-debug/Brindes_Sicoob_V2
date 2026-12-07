@@ -73,7 +73,25 @@ function CouponForm({ code, loading, onCodeChange, onApply }: { code: string; lo
   );
 }
 
-export function CouponInput({ purchaseAmount = 0 }: { purchaseAmount?: number }) {
+export interface AppliedCouponInfo {
+  code: string;
+  discountAmount: number;
+}
+
+function notifyApplied(
+  onApplied: ((applied: AppliedCouponInfo | null) => void) | undefined,
+  applied: AppliedCouponInfo | null,
+) {
+  if (onApplied) onApplied(applied);
+}
+
+export function CouponInput({
+  purchaseAmount = 0,
+  onApplied,
+}: {
+  purchaseAmount?: number;
+  onApplied?: (applied: AppliedCouponInfo | null) => void;
+}) {
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
@@ -102,7 +120,7 @@ export function CouponInput({ purchaseAmount = 0 }: { purchaseAmount?: number })
 
       setAppliedCoupon(data);
       const discount = redeemed.discount_amount ?? 0;
-      toast.success(
+      notifyApplied(onApplied, { code: data.code, discountAmount: discount });      toast.success(
         discount > 0
           ? `Cupom ${data.code} aplicado! Desconto de R$ ${discount.toFixed(2)}`
           : `Cupom ${data.code} aplicado!`,
@@ -118,6 +136,7 @@ export function CouponInput({ purchaseAmount = 0 }: { purchaseAmount?: number })
   const removeCoupon = () => {
     setAppliedCoupon(null);
     setCode("");
+    onApplied?.(null);
   };
 
   if (appliedCoupon) {
