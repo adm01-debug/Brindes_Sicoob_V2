@@ -390,11 +390,12 @@ Números de apoio:
 - Prioridade: P3
 
 ### ADM-33 — Componentes legados ou duplicados órfãos
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem: substituições sem limpeza.
-- Evidência no código: `components/admin/DiscountApprovalQueue.tsx` (substituído por `DiscountManagementPanel`), `SellerDiscountLimitsPanel.tsx` (pela página `/admin/limites-desconto`), `connections/ConnectionErrorDetailsDialog.tsx` (por `ErrorDetailsDialog`), `components/admin/ProductPersonalizationManager.tsx` (versão antiga de `personalization-manager/`), `products/CategorySelect.tsx`, `components/dashboard/DraggableDashboard.tsx` + `index.ts` (substituídos pelo DnD inline de `pages/CustomizableDashboard.tsx`), `components/inventory/StockBadge.tsx` e `StockCategoryTreeSelect.tsx`, `components/expert/ExpertChatButton.tsx` (substituído por `quote/QuickQuoteFAB.tsx:78-80`), barrels `product-registration/index.ts` e `products/kit-components/index.ts`. `docs/FUNCIONALIDADES_E_FERRAMENTAS.md` ainda cita vários deles como ativos.
-- O que falta: remover ou religar e atualizar os docs.
-- Impacto no negócio: código morto aumenta custo de manutenção e confunde auditorias.
+- Evidência da resolução (verificada arquivo por arquivo em 2026-12-07):
+  - **Removidos** (não existem mais no repo): `DiscountApprovalQueue.tsx`, `SellerDiscountLimitsPanel.tsx`, `connections/ConnectionErrorDetailsDialog.tsx`, `products/CategorySelect.tsx`, `dashboard/DraggableDashboard.tsx`, `inventory/StockBadge.tsx`, `inventory/StockCategoryTreeSelect.tsx`. Os substitutos estão ativos: `DiscountManagementPanel` em `pages/admin/AdminUsuariosPage.tsx:197`, `connections/ErrorDetailsDialog.tsx` em `connections/SecretField.tsx:28`, tela `/admin/limites-desconto` (`pages/admin/SellerDiscountLimitsAdminPage.tsx`) e DnD inline em `pages/CustomizableDashboard.tsx:353`.
+  - **Não eram órfãos** (o item estava desatualizado): `components/expert/ExpertChatButton.tsx` é usado em `src/components/clients/ClientDetailHeader.tsx:9`; `components/admin/ProductPersonalizationManager.tsx` é usado via barrel por `src/pages/EngravingRegistrationPage.tsx:8`.
+- Correção de documentação: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:512` apontava "Dashboard Arrastável" para `components/dashboard/DraggableDashboard.tsx` (inexistente); agora aponta para `pages/CustomizableDashboard.tsx`. As citações de `ExpertChatButton` (linha 95) e `ProductPersonalizationManager` (linha 261) estavam corretas e foram mantidas.
 - Esforço: P
 - Prioridade: P3
 
