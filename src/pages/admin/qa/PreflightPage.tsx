@@ -218,11 +218,15 @@ function usePreflight() {
   const seed = useCallback(async () => {
     setSeeding(true);
     try {
-      await runQaSeed();
-      toast.success('Seed executado com sucesso');
+      const relatorio = await runQaSeed();
+      // DB-33: o aviso carrega o que a Edge realmente gravou (qa_runs.runId).
+      toast.success('Seed executado', {
+        description: `Execucao ${relatorio.runId}: ${relatorio.created.length} item(ns) criado(s), ${relatorio.errors.length} erro(s).`,
+      });
       await checkStatus();
-    } catch {
-      toast.error('Falha ao executar seed');
+    } catch (error) {
+      const mensagem = error instanceof Error ? error.message : 'Falha ao executar seed';
+      toast.error('Falha ao executar seed', { description: mensagem });
     } finally {
       setSeeding(false);
     }
