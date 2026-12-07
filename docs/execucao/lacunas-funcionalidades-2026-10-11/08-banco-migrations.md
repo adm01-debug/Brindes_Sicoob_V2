@@ -214,14 +214,12 @@
 ### Arte
 
 ### DB-18  Templates de mockup, mídia de componente e buckets de arte planejados
-- Status: ORFA
-- Origem: `supabase/migrations/20260216125012_7b8dd710-…sql:3` (`mockup_templates`); `20260325152410_9454cf25-…sql:3,8` (bucket `component-media` + tabela `component_media`); `20260215185444_…sql:3` (bucket `mockup-assets`); `20260208141021_…sql:2` (bucket `art-files`)
-- Evidência: `mockup_templates` e `component_media` estão vivas, com zero `.from()`. A UI de mídia de componente usa `kit_component_media` do catálogo externo (`src/components/admin/products/kit-components/api.ts:103-133`). O bucket `component-media` está vivo com 0 objetos e sem upload (`docs/execucao/evidencias/etapa28_buckets_orfaos_20260917.md`). Os buckets `mockup-assets` e `art-files` não existem no banco vivo (renomeados para `mockup-art-files`/`proposals`, ADR 0001).
-- O que falta: decidir sobre a biblioteca de templates de mockup e remover os objetos órfãos.
-- Impacto no negócio: a reutilização de templates de mockup, planejada, não existe; o designer refaz a arte do zero.
+- Status: RESOLVIDA (07/12/2026) — a ficha estava **vencida**: a biblioteca de templates de mockup existe e está montada em tela. Cadeia verificada: `src/pages/MockupGenerator.tsx:22,274` monta `src/components/mockup/MockupTemplateMenu.tsx`, que na linha 55 chama `useMockupTemplates()` (`src/hooks/useMockupTemplates.ts`), e esse hook faz `select/insert/delete/update` em `mockup_templates` com `user_id`, `personalization_areas` (jsonb), `usage_count` e incremento de uso no `onApply` (linha 69). O `SaveTemplateDialog` também está montado (linha 115). Medido no banco em 07/12: `mockup_templates` tem RLS ligada com 4 policies por dono (`Users view/insert/update/delete own mockup templates`) e 0 linhas — vazia porque é biblioteca por usuário, não porque falte tela.
+- `component_media`: **substituída com evidência** — a UI de mídia de componente grava em `kit_component_media` do catálogo externo (`src/components/admin/products/kit-components/api.ts:103-133`; `ComponentMediaManager.tsx:3` diz "no local storage"). A tabela local `component_media` tem RLS e 0 linhas, e não há `.from('component_media')` em `src/`. Preservada por regra, marcada como candidata a remoção na mesma migration de limpeza do DB-21/SIC-006.
+- Buckets: `mockup-assets` e `art-files` não existem no banco vivo (renomeados para `mockup-art-files`/`proposals`, ADR 0001); o bucket `component-media` segue com 0 objetos.
+- Impacto no negócio: o designer deixa de refazer a arte do zero — salva a configuração de áreas e reaplica em outro produto.
 - Esforço: P
 - Prioridade: P3
-
 ### Verba/Sicoob
 
 ### DB-19  Verba por cooperativa, checagem de saldo e conciliação de verba
