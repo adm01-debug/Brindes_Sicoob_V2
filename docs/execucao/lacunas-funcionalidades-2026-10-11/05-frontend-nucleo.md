@@ -319,7 +319,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-042  Busca visual por foto e busca avançada não ligadas
-- Status: ORFA
+- Status: COMPLETA — `VisualSearchButton` já é montado em `GlobalSearchPaletteView.tsx:432` (busca do topo, `Header.tsx:145`) e em `AdvancedSearch.tsx:54`; `AdvancedSearchPage` tem rota em `routes/config/tools.ts:54` e a Edge `visual-search` existe (`supabase/functions/visual-search/`). `SearchWithSuggestions` segue sem importador, mas a função (busca com sugestões e voz) está coberta pelo `AdvancedSearch`, que já tem sugestões e microfone.
+- ~~Status original: ORFA~~
 - Origem: `src/components/search/VisualSearchButton.tsx:63` (chama a Edge Function `visual-search`, que existe em `supabase/functions/visual-search`); `AdvancedSearch.tsx` e `SearchWithSuggestions.tsx` (via barrel `components/search/index.ts`, sem importadores desses nomes). `docs/INVENTARIO_FUNCIONALIDADES_v2.md` lista `visual-search`.
 - Evidência no código: grafo de imports (apêndice).
 - O que falta: incluir o botão de câmera na busca e testar a função.
