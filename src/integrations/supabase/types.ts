@@ -12557,6 +12557,10 @@ export type Database = {
         Args: { p_consolidation_id: string }
         Returns: undefined
       }
+      dispatch_sicoob_quote_consolidation: {
+        Args: { p_consolidation_id: string; p_dispatch?: boolean }
+        Returns: Json
+      }
       duplicate_order_atomic: {
         Args: { p_idempotency_key: string; p_order_id: string }
         Returns: {
