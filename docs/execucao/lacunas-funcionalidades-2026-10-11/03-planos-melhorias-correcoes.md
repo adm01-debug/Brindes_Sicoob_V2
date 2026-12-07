@@ -99,11 +99,19 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 - Prioridade: P2
 
 ### PLC-06  Comparador "código publicado × repositório" das Edge Functions não está ligado
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-03)
 - Origem do plano: plano-reconciliacao:528 (Etapa 36 "Diff automático deploy ↔ repositório… Job criado; Teste de falha induzida").
 - Evidência no código: `scripts/compare-edge-functions.mjs` existe, mas `grep -rn "compare-edge-functions" .github/workflows package.json` não tem resultado. A paridade de 142 arquivos foi provada só manualmente em 28/09 (reconciliacao-online-2026-09-28.md:21).
-- O que falta: job agendado que baixe as funções publicadas e falhe quando houver divergência.
-- Impacto no negócio: uma função alterada direto no Supabase passa despercebida.
+- O que foi ligado:
+  - O comparador real é `scripts/check-edge-published-source.mjs` (já em `package.json:77` como `check:edge-publicado`); `compare-edge-functions.mjs` era o antecessor.
+  - `.github/workflows/edge-published-drift.yml` — cron diário 05:00 UTC (antes do `migration-ledger-drift` das 06:00) + `workflow_dispatch`, `environment: construction`, `concurrency` serializada, artifact do JSON por 7 dias. `actionlint` OK.
+  - `scripts/ci/edge-published-drift-gate.mjs` — a catraca que faltava. O comparador é diagnóstico e sempre saía 0; o gate traduz o estado de cada módulo em severidade: **bloqueio** (`ausente-no-repo`, `nao-colhida`), **alerta** (`simbolo-so-em-producao` = edição fora do fluxo versionado), **aviso** (`a-classificar`). Estado desconhecido cai em bloqueio, para um relatório que mudou de formato não passar calado. Registrado em `package.json` como `check:edge-publicado:gate`.
+  - `scripts/ci/edge-published-drift-gate.unit.mjs` — 6 testes (`node --test`), rodados como passo do próprio workflow.
+- Medição real em produção (2026-12-03): 100 funções, **640 módulos**, 630 equivalentes, 9 avisos, **1 alerta**, 0 módulos publicados sem arquivo no repo, 0 não colhidas.
+  - O alerta é verdadeiro: `health-check` publicado está atrás do repo (não tem `createLivenessResponse`/`guardPublicEndpoint`/`publicEndpointBudgets`) e `_shared/credentials.ts` publicado ainda traz `sanitizeResolvedCredential` inline, enquanto o repo já extraiu a função para `supabase/functions/_shared/credential-placeholder.ts:65`. É **produção desatualizada**, não trabalho de agente perdido.
+  - Os 9 avisos são valores vivos que o repo não tem na mesma forma (mensagens de log em `send-digest`, `process-queue`, `visual-search`, `health-check`) — o próprio comparador registra que em 02/12 os 8 casos eram benignos.
+- O que falta: publicar `health-check` e `_shared` para zerar o alerta; isso depende da ampliação da allowlist do `deploy-sicoob-functions.yml` (PLC-04).
+- Impacto no negócio: qualquer alteração feita direto no painel do Supabase passa a aparecer no dia seguinte, com o caso nomeado.
 - Esforço: P
 - Prioridade: P2
 

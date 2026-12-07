@@ -75,6 +75,7 @@
     "check:npm-audit": "node scripts/check-npm-audit.mjs",
     "check:edge-allowlist": "node scripts/ci/check-edge-allowlist-coverage.mjs",
     "check:edge-publicado": "node scripts/check-edge-published-source.mjs",
+    "check:edge-publicado:gate": "node scripts/ci/edge-published-drift-gate.mjs",
     "verify:csp-producao": "node scripts/verify-csp-producao.mjs",
     "check:edge-allowlist:listar": "node scripts/ci/check-edge-allowlist-coverage.mjs --listar",
     "release:manifesto": "node scripts/release/gerar-manifesto-ambientes.mjs",
