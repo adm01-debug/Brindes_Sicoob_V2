@@ -586,12 +586,17 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: M
 - Prioridade: P2
 
-#### FE-112  Comparar kits e dados mock do construtor sem uso
-- Status: ORFA
-- Origem: `src/components/kit-builder/KitComparisonDialog.tsx` ("Compare 2-3 kits side by side"); `src/lib/kit-builder/mock-data.ts` (`MOCK_BOXES`, `MOCK_ITEMS`, exportados por `lib/kit-builder/index.ts:10-11`); flag `custom_kits_v2: false` (`src/lib/feature-flags.ts:63-66`).
-- Evidência no código: 0 importadores para o diálogo e para os nomes mock.
-- O que falta: ligar a comparação na biblioteca de kits e remover o mock.
-- Impacto no negócio: o vendedor não compara alternativas de kit lado a lado.
+#### FE-112  Comparar kits lado a lado na biblioteca
+- Status: COMPLETA (verificado 2026-12-07)
+- Origem: `src/components/kit-builder/KitComparisonDialog.tsx` ("Compare 2-3 kits side by side"); `src/lib/kit-builder/mock-data.ts` (`MOCK_BOXES`, `MOCK_ITEMS`, exportados por `lib/kit-builder/index.ts`); flag `custom_kits_v2: false` (`src/lib/feature-flags.ts:62`).
+- Evidência no código (revisão de 2026-12-07):
+  - **Diálogo ligado.** `src/pages/KitLibraryPage.tsx` mantém `compareIds`/`compareOpen`, converte `CustomKitRow → KitForComparison` em `toKitForComparison` e monta `<KitComparisonDialog open={compareOpen} onOpenChange={setCompareOpen} kits={compareKits} />`. O botão "Comparar (N)" no cabeçalho aparece a partir de 1 kit marcado e habilita com 2; o limite de 3 é imposto em `toggleCompare` (toast "Compare no máximo 3 kits por vez").
+  - **Seleção na UI.** `src/components/kit-library/KitCard.tsx` ganhou `selectable`/`selected`/`onToggleSelect` e renderiza um `Checkbox` "Comparar" acima do conteúdo; `KitLibraryPage` propaga a marcação nas abas Meus Kits (incluindo o kit fixado) e Favoritos via `CustomKitCard`.
+  - **`kit_type` preservado.** `src/hooks/useCustomKitPersistence.ts` passou a selecionar/declarar `kit_type`, e `src/lib/kit-library/buildCustomKitInsert.ts` o inclui no payload — antes o clone a partir de template caía no default da tabela.
+  - **Mock removido.** `src/lib/kit-builder/mock-data.ts` apagado e o reexport de `src/lib/kit-builder/index.ts` removido — `MOCK_BOXES`/`MOCK_ITEMS` não tinham nenhum consumidor (verificado por grep no repo inteiro).
+  - **Teste.** `tests/lib/build-custom-kit-insert.test.ts` cobre preservação, override e default de `kit_type`.
+  - **Pendência menor registrada:** a flag `custom_kits_v2` só existe declarada em `src/lib/feature-flags.ts:62` e nunca é lida — candidata a remoção.
+- Impacto no negócio: o vendedor compara alternativas de kit (composição, peso, ocupação, preço) lado a lado antes de oferecer.
 - Esforço: P
 - Prioridade: P3
 
