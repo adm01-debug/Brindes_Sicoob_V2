@@ -669,13 +669,15 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Pendência registrada: `AIRecommendationsPanel` (`src/components/ai/AIRecommendationsPanel.tsx`) continua com 0 consumidores fora do barrel — recomendação de produtos por perfil de cliente pronta, sem tela.
 
 #### FE-131  "Visualizar com Logo" não pré-seleciona o produto no gerador
-- Status: PARCIAL
-- Origem: `src/components/products/ProductCategoryBadges.tsx:76` (`navigate("/mockup-generator", { state: { preSelectedProduct } })`).
-- Evidência no código: `src/hooks/useMockupGenerator.ts:154-166,350` só lê `?product_id=` e `?technique=` da URL e ignora `location.state` (o kit-builder usa a URL corretamente, `KitCompositionCard.tsx:87`).
-- O que falta: usar `?product_id=` no badge.
-- Impacto no negócio: o vendedor precisa procurar o produto de novo no gerador.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/components/products/ProductCategoryBadges.tsx` (badge "Visualizar com Logo").
+- Evidência no código: o badge fazia `navigate("/mockup-generator", { state: { preSelectedProduct } })`, e `src/hooks/useMockupGenerator.ts:155-168` só lê `?product_id=` e `?technique=` da URL — o `location.state` era descartado e o vendedor caía no gerador vazio.
+- O que falta: nada.
+- Impacto no negócio: o vendedor abria o gerador sem o produto e precisava procurá-lo de novo.
 - Esforço: P
 - Prioridade: P2
+- Veredito 2026-12-07: o badge passou a navegar para `/mockup-generator?product_id=<id>`, que é o contrato já usado pelo kit-builder (`KitCompositionCard.tsx`). A pré-seleção acontece depois de carregadas as técnicas e restaurado o rascunho, e a query string é limpa em seguida para não ser reaplicada a cada render.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/components/products/product-action-badges-mockup.test.tsx` 1/1 conferindo a URL navegada.
 
 #### FE-132  Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
 - Status: STUB/MOCK
