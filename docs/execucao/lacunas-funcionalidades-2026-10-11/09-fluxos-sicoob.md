@@ -229,7 +229,7 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-021  RLS de pa_budgets permite autoalteração e acesso entre cooperativas
-- Status: PARCIAL
+- Status: RESOLVIDO (2026-12-07)
 - Origem: `dossie.md:186-190`; `anexos/documentos-fornecidos.md:318` (DOC-05)
 - Evidência no código: `20260502143127:192-199` — `pa_budgets_select/insert/update` com `is_gestor_compras()` sem escopo (função em `:111-114`). `20260502143725:81-88` — `pa_budgets_gerente_update` deixa o `gerente_pa` alterar a linha inteira do próprio PA (`verba_total`, `verba_consumida`, `limite_alcada`). Nenhuma migration remove essas políticas, e a consolidação `20261007233000:1-7` preserva a semântica. Não há trigger que proteja `verba_consumida`.
 - O que falta: RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a própria verba ou alçada e fazer ajustes só por RPC com trilha. Confirmar em `pg_policies` no banco.
