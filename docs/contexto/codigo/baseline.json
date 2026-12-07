@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f82822856082aa6af0d15b461ac6c8d39afb6274",
+  "commit": "3ace68e981a1ce61ac5b4a898c84053c162faf68",
   "branch": "main",
-  "data_commit": "2026-12-06T17:11:54-03:00",
+  "data_commit": "2026-12-06T21:56:44Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ace68e",
+    "data": "2026-12-06",
+    "assunto": "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)"
+   },
    {
     "sha": "f828228",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "175949b",
     "data": "2026-12-05",
     "assunto": "fix(webpush): HKDF recebe BufferSource copiado em todos os salts (#706)"
-   },
-   {
-    "sha": "4d928d0",
-    "data": "2026-12-05",
-    "assunto": "fix(plb31): proposta em PDF imprime a versao e o QR leva a pagina de verificacao (#704)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 613,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 331
+    "mudancas": 333
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -148,12 +148,12 @@
     "mudancas": 114
    },
    {
-    "pasta": "src/components/quotes",
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
     "mudancas": 101
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 99
+    "pasta": "src/components/quotes",
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/components/orders",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11.md",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5519,
-  "arquivos_codigo": 3367,
-  "linhas_codigo": 532006,
+  "arquivos_total": 5527,
+  "arquivos_codigo": 3372,
+  "linhas_codigo": 532872,
   "rotas": 152,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -324,14 +324,14 @@
   "modulos": 146,
   "componentes": 1181,
   "hooks": 407,
-  "edge_functions": 109,
-  "tabelas": 298,
-  "migrations": 666,
-  "cron_jobs": 36,
-  "testes": 1056,
+  "edge_functions": 110,
+  "tabelas": 302,
+  "migrations": 668,
+  "cron_jobs": 37,
+  "testes": 1058,
   "workflows": 19,
   "scripts": 131,
-  "docs_md": 967
+  "docs_md": 968
  },
  "por_pasta": {
   "docs/execucao": {
@@ -807,8 +807,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1136,
-   "linhas": 170356
+   "arquivos": 1137,
+   "linhas": 170578
   },
   "src/constants": {
    "arquivos": 3,
@@ -831,8 +831,8 @@
    "linhas": 13874
   },
   "src/lib": {
-   "arquivos": 173,
-   "linhas": 23540
+   "arquivos": 174,
+   "linhas": 23588
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -871,8 +871,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 241,
-   "linhas": 40352
+   "arquivos": 242,
+   "linhas": 40720
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -959,8 +959,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 92,
-   "linhas": 10530
+   "arquivos": 94,
+   "linhas": 10758
   },
   "tests/load": {
    "arquivos": 1,

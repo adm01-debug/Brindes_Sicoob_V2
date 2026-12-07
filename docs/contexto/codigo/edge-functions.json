@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 109,
+ "total": 110,
  "verify_jwt_false": [
   "cleanup-notifications",
   "collections-watcher",
@@ -32,6 +32,7 @@
   "send-notification",
   "send-scheduled-reports",
   "sicoob-approval-notifications",
+  "sincronizar-cadastros-externos",
   "webhook-dispatcher",
   "webhook-inbound"
  ],
@@ -3518,6 +3519,47 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "sincronizar-cadastros-externos",
+   "entrada": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+   "arquivos": 1,
+   "linhas": 367,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "espelho_colaboradores",
+    "espelho_fornecedores",
+    "espelho_transportadoras",
+    "sincronizacoes_execucoes"
+   ],
+   "rpcs": [
+    "desativar_ausentes_espelho"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "cors.ts",
+    "credentials.ts",
+    "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
+    "request-id.ts",
+    "structured-logger.ts",
+    "supabase-client-adapter.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": true,
+   "orfa": false,
    "testes": 0
   },
   {

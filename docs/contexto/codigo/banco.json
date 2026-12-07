@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 666,
+ "migrations": 668,
  "seeds": [],
  "avisos": [
-  "51 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "53 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -206,6 +206,7 @@
   "current_user_pa_id",
   "decide_limit_increase_request",
   "decide_sicoob_order_artwork",
+  "desativar_ausentes_espelho",
   "determine_sicoob_order_flow_status",
   "dispatch_notification_queue",
   "dispatch_quote_webhook_event",
@@ -220,6 +221,7 @@
   "dispatch_sicoob_ownership_audit",
   "dispatch_sicoob_price_watchers",
   "dispatch_sicoob_quote_followup",
+  "dispatch_sincronizacao_cadastros",
   "duplicate_order_atomic",
   "e2e_cleanup_check_rate_limit",
   "enforce_created_by_owner",
@@ -2106,6 +2108,11 @@
    "nome": "sicoob-seasonal-peak-reminders",
    "agenda": "10 11 * * *",
    "migration": "20261204231000_lembrete_sazonal_por_cron.sql"
+  },
+  {
+   "nome": "sicoob-sincroniza-cadastros",
+   "agenda": "20 4 * * *",
+   "migration": "20261203010000_espelho_de_cadastros_externos.sql"
   },
   {
    "nome": "snapshot-hardening-daily",
@@ -10507,6 +10514,542 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "espelho_colaboradores": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "cargo_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "data_admissao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "departamento_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email_corporativo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "matricula": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_completo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_hash": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_espelho_colaboradores_cargo",
+     "colunas": "cargo_nome, departamento_nome",
+     "unico": false
+    },
+    {
+     "nome": "idx_espelho_colaboradores_email",
+     "colunas": "lower(email_corporativo",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203010000_espelho_de_cadastros_externos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "sincronizar-cadastros-externos"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "espelho_fornecedores": {
+   "colunas": {
+    "api_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "categoria": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnpj": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "forma_pagamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "homologado": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "inscricao_estadual": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "logo_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_crm": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_fantasia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pedido_minimo": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "perfil_preco": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_entrega_medio": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_pagamento": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "produtos": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "razao_social": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "servicos": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_hash": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "supplier_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tem_integracao": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_fornecedor": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "website": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_espelho_fornecedores_ativo",
+     "colunas": "ativo, razao_social",
+     "unico": false
+    },
+    {
+     "nome": "idx_espelho_fornecedores_cnpj",
+     "colunas": "cnpj",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203010000_espelho_de_cadastros_externos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "sincronizar-cadastros-externos"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "espelho_transportadoras": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "carrier_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cidades_atendidas": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "cnpj": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "company_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "estados_atendidos": {
+     "tipo": "text[]",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "homologado": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "logo_url": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_crm": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "nome_fantasia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_por_trecho": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "razao_social": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "score_geral": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_hash": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "source_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "synced_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "tabela_frete": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_frete": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo_transporte": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "transportadora_validada": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "website": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_espelho_transportadoras_ativo",
+     "colunas": "ativo, razao_social",
+     "unico": false
+    },
+    {
+     "nome": "idx_espelho_transportadoras_uf",
+     "colunas": "estados_atendidos",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203010000_espelho_de_cadastros_externos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "sincronizar-cadastros-externos"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "expert_conversations": {
    "colunas": {
@@ -37361,6 +37904,98 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "sincronizacoes_execucoes": {
+   "colunas": {
+    "alvo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "erro": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "finalizado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fonte": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "iniciado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "registros_desativados": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "registros_gravados": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "registros_lidos": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'em_andamento'",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_sincronizacoes_execucoes_recente",
+     "colunas": "fonte, alvo, iniciado_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261203010000_espelho_de_cadastros_externos.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "sincronizar-cadastros-externos"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "singulares": {
    "colunas": {
     "address": {
@@ -41764,6 +42399,11 @@
   },
   {
    "nome": "decide_sicoob_order_artwork",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "desativar_ausentes_espelho",
    "definida": true,
    "usada_em": 1
   },

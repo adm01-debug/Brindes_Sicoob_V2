@@ -7858,7 +7858,7 @@
     "FreightEstimator"
    ],
    "export_default": null,
-   "linhas": 146,
+   "linhas": 190,
    "dominio": "components/kit-builder",
    "hooks_locais": [],
    "tabelas": [],

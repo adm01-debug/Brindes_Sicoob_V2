@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f82822856082aa6af0d15b461ac6c8d39afb6274",
+  "sha": "3ace68e981a1ce61ac5b4a898c84053c162faf68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-06 22:30 UTC",
-  "files_total": 5523,
-  "code_files": 4077,
-  "code_lines": 601426
+  "generated_at": "2026-12-07 01:16 UTC",
+  "files_total": 5531,
+  "code_files": 4084,
+  "code_lines": 602603
  },
  "version": "1.3.2",
- "facts_hash": "7368f4271ec3ddd5",
+ "facts_hash": "0e343b1133171727",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -382,9 +382,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1579,
+   ".ts": 1584,
    ".tsx": 1537,
-   ".sql": 731,
+   ".sql": 733,
    ".mjs": 161,
    ".py": 76,
    ".cjs": 7,
@@ -396,6 +396,7 @@
     "expert-chat",
     "external-db-bridge",
     "crm-db-bridge",
+    "sincronizar-cadastros-externos",
     "migrate-helper",
     "sicoob-approval-notifications",
     "quote-approval",
@@ -23200,6 +23201,563 @@
     "comment": "",
     "origin": "migration"
    },
+   "sincronizacoes_execucoes": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "fonte",
+      "type": "text NOT NULL CHECK (fonte IN ('singu', 'departamento_pessoal'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "alvo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "iniciado_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "finalizado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'em_andamento' CHECK (status IN ('em_andamento', 'sucesso', 'parcial', 'erro'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "registros_lidos",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "registros_gravados",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "registros_desativados",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "erro",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "comment": "DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino.",
+    "origin": "migration"
+   },
+   "espelho_fornecedores": {
+    "columns": [
+     {
+      "name": "source_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "supplier_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "razao_social",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "nome_fantasia",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "nome_crm",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "cnpj",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "inscricao_estadual",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "website",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "logo_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "categoria",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "tipo_fornecedor",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "produtos",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "servicos",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "perfil_preco",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "prazo_entrega_medio",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "pedido_minimo",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "forma_pagamento",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "prazo_pagamento",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "api_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "tem_integracao",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "homologado",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "source_hash",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "comment": "DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu.",
+    "origin": "migration"
+   },
+   "espelho_transportadoras": {
+    "columns": [
+     {
+      "name": "source_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "company_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "carrier_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "razao_social",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "nome_fantasia",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "nome_crm",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "cnpj",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "website",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "logo_url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "tipo_transporte",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "estados_atendidos",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "cidades_atendidas",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "prazo_por_trecho",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "tipo_frete",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "tabela_frete",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "transportadora_validada",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "homologado",
+      "type": "boolean",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "score_geral",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "source_hash",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "comment": "DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete.",
+    "origin": "migration"
+   },
+   "espelho_colaboradores": {
+    "columns": [
+     {
+      "name": "source_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "nome_completo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "email_corporativo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "matricula",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "cargo_nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "departamento_nome",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "data_admissao",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "source_hash",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "synced_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "comment": "DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD).",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -43338,6 +43896,21 @@
      "user_roles"
     ]
    },
+   "dispatch_sincronizacao_cadastros": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_enfileiradas integer := 0; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Sincronizacao de cadastros nao configurada no Vault'; RETURN 0; END IF; PERFORM net.http_post( url := v_project_u …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "vault"
+    ]
+   },
    "normalizar_ip": {
     "args": "_ip text",
     "returns": "text",
@@ -43394,6 +43967,21 @@
      "v_project_url",
      "v_request_id",
      "vault"
+    ]
+   },
+   "desativar_ausentes_espelho": {
+    "args": "p_tabela text, p_ids uuid[] DEFAULT '{}'::uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_desativados integer := 0; BEGIN IF p_tabela NOT IN ('espelho_fornecedores', 'espelho_transportadoras', 'espelho_colaboradores') THEN RAISE EXCEPTION 'tabela de espelho desconhecida: %', p_tabela; END IF; EXECUTE format( 'UPDATE public.%I SET ativo = false, updated_at = now() WHERE ativo = true AND NOT (source_id = ANY($1))', p_tabela ) USING COALESCE(p_ids, '{}'::uuid[]); GET DIAGNOSTICS v_desativados = ROW_COUNT; RETURN v_desativados; END",
+    "raises": [
+     "tabela de espelho desconhecida: %"
+    ],
+    "tables": [
+     "public"
     ]
    },
    "assume_igual": {
@@ -48891,6 +49479,62 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "name": "idx_sincronizacoes_execucoes_recente",
+    "table": "sincronizacoes_execucoes",
+    "columns": "fonte, alvo, iniciado_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_fornecedores_ativo",
+    "table": "espelho_fornecedores",
+    "columns": "ativo, razao_social",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_fornecedores_cnpj",
+    "table": "espelho_fornecedores",
+    "columns": "cnpj",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_transportadoras_ativo",
+    "table": "espelho_transportadoras",
+    "columns": "ativo, razao_social",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_transportadoras_uf",
+    "table": "espelho_transportadoras",
+    "columns": "estados_atendidos",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_colaboradores_email",
+    "table": "espelho_colaboradores",
+    "columns": "lower(email_corporativo",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "name": "idx_espelho_colaboradores_cargo",
+    "table": "espelho_colaboradores",
+    "columns": "cargo_nome, departamento_nome",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
    }
   ],
   "cron_jobs": [
@@ -48983,6 +49627,12 @@
     "schedule": "10 4 * * *",
     "body": "SELECT public.cleanup_discount_test_data()",
     "src": "supabase/migrations/20260916120000_admin_audit_log_operations.sql"
+   },
+   {
+    "job": "sicoob-sincroniza-cadastros",
+    "schedule": "20 4 * * *",
+    "body": "SELECT public.dispatch_sincronizacao_cadastros()",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
    }
   ],
   "views": {
@@ -49680,9 +50330,11 @@
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
    "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+   "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
+   "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -49969,7 +50621,11 @@
    "pa_budget_allocations": "enabled",
    "industry_recommendations": "enabled",
    "industry_recommendation_products": "enabled",
-   "pa_budget_adjustments": "enabled"
+   "pa_budget_adjustments": "enabled",
+   "sincronizacoes_execucoes": "enabled",
+   "espelho_fornecedores": "enabled",
+   "espelho_transportadoras": "enabled",
+   "espelho_colaboradores": "enabled"
   },
   "grants": [
    {
@@ -56973,6 +57629,134 @@
     "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "verificar_acesso_por_ip",
@@ -57059,6 +57843,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
    }
   ],
   "raises": [
@@ -57878,6 +58694,11 @@
     "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    },
    {
+    "function": "desativar_ausentes_espelho",
+    "msg": "tabela de espelho desconhecida: %",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -57978,7 +58799,11 @@
    "table:private.quote_price_attestations": "Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo.",
    "table:_backup_custom_kits_pinned_20261118": "Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem.",
    "table:sicoob_approval_worker_dispatches": "Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega.",
-   "column:private.quote_price_attestations.attested_total": "SIC-053: total do orçamento no momento do atestado. Lastro de auditoria; a autoridade continua sendo payload_hash."
+   "column:private.quote_price_attestations.attested_total": "SIC-053: total do orçamento no momento do atestado. Lastro de auditoria; a autoridade continua sendo payload_hash.",
+   "table:sincronizacoes_execucoes": "DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino.",
+   "table:espelho_fornecedores": "DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu.",
+   "table:espelho_transportadoras": "DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete.",
+   "table:espelho_colaboradores": "DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -58584,7 +59409,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 182
+    "deps_count": 186
    },
    {
     "path": "",
@@ -62905,6 +63730,38 @@
     "idempotency": false
    },
    {
+    "name": "sincronizar-cadastros-externos",
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "espelho_colaboradores",
+     "espelho_fornecedores",
+     "espelho_transportadoras",
+     "integration_credentials",
+     "sincronizacoes_execucoes"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "DAT-01 / DAT-02: espelha cadastros que pertencem a outros sistemas. fornecedor, transportadora -> Singu V2 (EXTERNAL_CRM_*) colaborador, cargo -> Departamento Pessoal V3 (EXTERNAL_HR_*) Regra (ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md): o Brindes so LE a origem e grava a copia em `espelho_*`. Nunca e …",
+    "errors": [
+     "${tabela}: HTTP ${resposta.status} ${(await resposta.text()).slice(0, 200)}",
+     "${tabela}: desativacao falhou: ${error.message}",
+     "espelho_colaboradores: ${error.message}",
+     "espelho_fornecedores: ${error.message}",
+     "espelho_transportadoras: ${error.message}"
+    ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "step-up-verify",
     "file": "supabase/functions/step-up-verify/index.ts",
     "methods": [
@@ -65023,7 +65880,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1339,
+  "components_count": 1340,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -67919,8 +68776,8 @@
   },
   {
    "module": "src/components",
-   "files": 1136,
-   "lines": 170356,
+   "files": 1137,
+   "lines": 170578,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -68550,8 +69407,8 @@
   },
   {
    "module": "src/lib",
-   "files": 173,
-   "lines": 23540,
+   "files": 174,
+   "lines": 23588,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -68562,6 +69419,7 @@
     "ai-error-copy.ts: AiErrorCode, AiErrorCopy, detectAiErrorCode, describeAiError, aiErrorMessage",
     "assistant-message-window.ts: EXPERT_CHAT_MAX_MESSAGES, EXPERT_CHAT_MAX_CONTENT_LENGTH, EXPERT_CHAT_MAX_MESSAGE_LENGTH, AssistantMessageLike, selectExpertChatMessages",
     "assistant-stream.ts: parseExpertStreamLine, readExpertStream",
+    "carriers-for-destination.ts: CarrierOption, carrierOptionFromEspelho, carriersForUf, fetchCarriersForUf",
     "catalog-filter-state.ts: canApplyCatalogFilter",
     "chunk-recovery.ts: clearChunkRecoveryState, isChunkLoadError, extractChunkUrl, attemptChunkRecovery, markBootSuccessful",
     "circuit-breaker.ts: CircuitState, CircuitBreakerOptions, CircuitBreaker, getCircuitBreaker",
@@ -68597,16 +69455,15 @@
     "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva",
     "qa-seed.ts: runQaSeed",
     "query-config.ts: CACHE_TIMES, GC_TIMES, QUERY_KEY_PREFIXES, createQueryClient, getStaleTimeForKey, getGcTimeForKey",
-    "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel",
-    "request-id-injection.ts: injectRequestId"
+    "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
     "assistant-message-window.ts: Contrato de tamanho aceito pela Edge Function expert-chat.",
     "assistant-stream.ts: Leitura do stream SSE da edge function `expert-chat` (`data: {\"choices\":[{\"delta\":{\"content\":\"...\"}}]}` terminando em `data: [DONE]`). Compartilhado entre o chat comercial, o assistente de layouts e o `AIChat`.",
+    "carriers-for-destination.ts: Transportadoras que atendem um destino. Le do espelho local (copia do Singu V2) — nunca da origem.",
     "catalog-filter-state.ts: Mantém um filtro relacional ativo quando um refetch falha, desde que exista uma resposta anterior (inclusive uma lista vazia) ainda disponível no cache.",
-    "circuit-breaker.ts: Generic Circuit Breaker implementation to prevent overwhelming failing services. Can be used for Edge Functions, external APIs, etc.",
-    "connections-config.ts: Configuração compartilhada para o hub de conexões em /admin/conexoes. Centralizada para reuso futuro em alertas e jobs cron."
+    "circuit-breaker.ts: Generic Circuit Breaker implementation to prevent overwhelming failing services. Can be used for Edge Functions, external APIs, etc."
    ],
    "deps": [
     "@sentry/react",
@@ -68626,6 +69483,7 @@
     "zod"
    ],
    "imports_modules": [
+    "src/components",
     "src/contexts",
     "src/hooks",
     "src/integrations",
@@ -68636,6 +69494,7 @@
     "src/lib/ai-error-copy.ts",
     "src/lib/assistant-message-window.ts",
     "src/lib/assistant-stream.ts",
+    "src/lib/carriers-for-destination.ts",
     "src/lib/catalog-filter-state.ts",
     "src/lib/chunk-recovery.ts",
     "src/lib/circuit-breaker.ts",
@@ -68711,8 +69570,7 @@
     "src/lib/bi/categoryResolver.ts",
     "src/lib/bi/demoClient.ts",
     "src/lib/bi/dossierPdfGenerator.ts",
-    "src/lib/bi/executive-summary.ts",
-    "src/lib/bi/industryRecommendations.ts"
+    "src/lib/bi/executive-summary.ts"
    ]
   },
   {
@@ -69360,8 +70218,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 241,
-   "lines": 40352,
+   "files": 242,
+   "lines": 40720,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -69389,6 +70247,9 @@
     "customers",
     "device_login_notifications",
     "e2e_cleanup_audit",
+    "espelho_colaboradores",
+    "espelho_fornecedores",
+    "espelho_transportadoras",
     "export_audit_log",
     "export_jobs",
     "external_connections",
@@ -69452,6 +70313,7 @@
     "sicoob_order_invoices",
     "sicoob_order_items",
     "sicoob_orders",
+    "sincronizacoes_execucoes",
     "step_up_audit_log",
     "step_up_challenges",
     "step_up_tokens",
@@ -69612,8 +70474,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 666,
-   "lines": 61385,
+   "files": 668,
+   "lines": 61696,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -69730,8 +70592,8 @@
   },
   {
    "module": "tests",
-   "files": 809,
-   "lines": 104057,
+   "files": 811,
+   "lines": 104285,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -70507,6 +71369,21 @@
    "emails": {
     "insert": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   "espelho_colaboradores": {
+    "upsert": [
+     "supabase/functions/sincronizar-cadastros-externos/index.ts"
+    ]
+   },
+   "espelho_fornecedores": {
+    "upsert": [
+     "supabase/functions/sincronizar-cadastros-externos/index.ts"
+    ]
+   },
+   "espelho_transportadoras": {
+    "upsert": [
+     "supabase/functions/sincronizar-cadastros-externos/index.ts"
     ]
    },
    "expert_conversations": {
@@ -72164,6 +73041,11 @@
     ],
     "delete": [
      "src/hooks/simulator/useWizardDrafts.ts"
+    ]
+   },
+   "sincronizacoes_execucoes": {
+    "insert": [
+     "supabase/functions/sincronizar-cadastros-externos/index.ts"
     ]
    },
    "so_teste": {
@@ -74621,6 +75503,7 @@
     "supabase/functions/sicoob-reorder/index.ts",
     "supabase/functions/sicoob-seed-qa/index.ts",
     "supabase/functions/sicoob-seed/index.ts",
+    "supabase/functions/sincronizar-cadastros-externos/index.ts",
     "supabase/functions/step-up-verify/index.ts",
     "supabase/functions/system-healthcheck/index.ts",
     "supabase/functions/validate-access/index.ts",
@@ -74709,6 +75592,7 @@
     "supabase/functions/sicoob-reorder/index.ts",
     "supabase/functions/sicoob-seed-qa/index.ts",
     "supabase/functions/sicoob-seed/index.ts",
+    "supabase/functions/sincronizar-cadastros-externos/index.ts",
     "supabase/functions/step-up-verify/index.ts",
     "supabase/functions/sync-quote-bitrix/index.ts",
     "supabase/functions/system-healthcheck/index.ts",
@@ -75009,6 +75893,9 @@
    ],
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
+   ],
+   "desativar_ausentes_espelho": [
+    "supabase/functions/sincronizar-cadastros-externos/index.ts"
    ],
    "dispatch_sicoob_order_consolidation": [
     "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx"
@@ -83775,6 +84662,26 @@
     "msg": "Somente pedidos concluídos podem ser refeitos."
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "msg": "${tabela}: HTTP ${resposta.status} ${(await resposta.text()).slice(0, 200)}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "msg": "${tabela}: desativacao falhou: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "msg": "espelho_colaboradores: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "msg": "espelho_fornecedores: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "msg": "espelho_transportadoras: ${error.message}"
+   },
+   {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
     "msg": "As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24."
    },
@@ -87085,6 +87992,14 @@
    {
     "file": "supabase/functions/sicoob-reorder/catalog.ts",
     "text": "* Erro de regra comercial seguro para apresentar a quem iniciou a recompra. */"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "text": "// Regra (ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md): o Brindes so LE a origem"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "text": "LGPD: so o minimo para identificar a pessoa e o cargo. Nada de CPF,"
    },
    {
     "file": "supabase/functions/step-up-verify/index.ts",
@@ -98042,6 +98957,131 @@
     "rule": "CONSTRAINT pa_budget_adjustments_mudou CHECK ( campo <> 'criacao' OR valor_novo IS NOT NULL OR valor_anterior IS NULL )"
    },
    {
+    "table": "sincronizacoes_execucoes",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "fonte",
+    "rule": "obrigatório; CHECK fonte IN ('singu', 'departamento_pessoal')"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "alvo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "iniciado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "status",
+    "rule": "default 'em_andamento'; CHECK status IN ('em_andamento', 'sucesso', 'parcial', 'erro')"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "registros_lidos",
+    "rule": "default 0"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "registros_gravados",
+    "rule": "default 0"
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "column": "registros_desativados",
+    "rule": "default 0"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "source_id",
+    "rule": "PK"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "company_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "synced_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_fornecedores",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "source_id",
+    "rule": "PK"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "company_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "synced_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_transportadoras",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_colaboradores",
+    "column": "source_id",
+    "rule": "PK"
+   },
+   {
+    "table": "espelho_colaboradores",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "espelho_colaboradores",
+    "column": "synced_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_colaboradores",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "espelho_colaboradores",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -101182,6 +102222,11 @@
     "file": "supabase/functions/sicoob-kit-quote/index.ts",
     "name": "LIMITE_CORPO_ATESTADO",
     "value": "524"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "name": "PAGINA",
+    "value": "1000"
    },
    {
     "file": "supabase/functions/trends-insights/index.ts",
@@ -112391,6 +113436,18 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/step-up-verify/index.ts",
     "field": "step",
     "value": "request",
@@ -118797,6 +119854,10 @@
    {
     "file": "supabase/functions/comparison-price-watcher/index.ts",
     "line": "* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    "line": "// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas)."
    },
    {
     "file": "tests/load/basic-smoke.js",
@@ -137381,6 +138442,42 @@
     "name": "fragmenta queries acima do limite de batch"
    },
    {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "carrierOptionFromEspelho"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "prefere o nome fantasia"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "cai na razao social e depois no cnpj"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "marca homologada so quando homologado e true"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "carriersForUf"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "filtra pela UF sem diferenciar caixa e mantem as sem lista"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "aceita UF com espacos"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "devolve lista vazia quando ninguem atende"
+   },
+   {
+    "file": "tests/lib/carriers-for-destination.test.ts",
+    "name": "coloca homologadas primeiro e depois ordena por nome"
+   },
+   {
     "file": "tests/lib/catalog-filter-state.test.ts",
     "name": "canApplyCatalogFilter"
    },
@@ -140451,6 +141548,74 @@
    {
     "file": "tests/lib/supplier-colors.test.ts",
     "name": "includes border class for known suppliers"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "supplierFromEspelho"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "mapeia os campos do espelho para o fornecedor da tela"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "cai no nome fantasia quando nao ha razao social"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "usa nome_crm quando razao social e fantasia estao vazios"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "marca inativo pelo status da origem mesmo com ativo=true no espelho"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "marca inativo quando a linha foi desativada na sincronizacao"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "considera fornecedor de produto quando a origem tem api_url"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "fallback de pagamento usa forma_pagamento quando nao ha prazo"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "fetchSuppliersFromEspelho"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "devolve ok=true e as linhas do espelho"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "sinaliza espelho nunca sincronizado quando volta vazio"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "devolve ok=false com a mensagem quando a leitura falha"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "fetchTransportadorasFromEspelho"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "devolve erro explicito quando o espelho de transportadoras falha"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "atendeUf"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "aceita qualquer UF quando a origem nao informa lista"
+   },
+   {
+    "file": "tests/lib/suppliers-from-singu.test.ts",
+    "name": "compara UF sem diferenciar maiuscula"
    },
    {
     "file": "tests/lib/system-features.test.ts",
@@ -166976,6 +168141,21 @@
      "user_roles"
     ]
    },
+   "dispatch_sincronizacao_cadastros": {
+    "args": "",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_enfileiradas integer := 0; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Sincronizacao de cadastros nao configurada no Vault'; RETURN 0; END IF; PERFORM net.http_post( url := v_project_u …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "vault"
+    ]
+   },
    "normalizar_ip": {
     "args": "_ip text",
     "returns": "text",
@@ -167032,6 +168212,21 @@
      "v_project_url",
      "v_request_id",
      "vault"
+    ]
+   },
+   "desativar_ausentes_espelho": {
+    "args": "p_tabela text, p_ids uuid[] DEFAULT '{}'::uuid[]",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_desativados integer := 0; BEGIN IF p_tabela NOT IN ('espelho_fornecedores', 'espelho_transportadoras', 'espelho_colaboradores') THEN RAISE EXCEPTION 'tabela de espelho desconhecida: %', p_tabela; END IF; EXECUTE format( 'UPDATE public.%I SET ativo = false, updated_at = now() WHERE ativo = true AND NOT (source_id = ANY($1))', p_tabela ) USING COALESCE(p_ids, '{}'::uuid[]); GET DIAGNOSTICS v_desativados = ROW_COUNT; RETURN v_desativados; END",
+    "raises": [
+     "tabela de espelho desconhecida: %"
+    ],
+    "tables": [
+     "public"
     ]
    },
    "assume_igual": {
@@ -167968,6 +169163,11 @@
     "function": "salvar_verba_pa",
     "msg": "Verba nao encontrada para este posto e competencia.",
     "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+   },
+   {
+    "function": "desativar_ausentes_espelho",
+    "msg": "tabela de espelho desconhecida: %",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
    },
    {
     "function": "assume_igual",
@@ -169267,6 +170467,43 @@
      ],
      "default": "",
      "type": "TEXT NOT NULL"
+    },
+    {
+     "table": "sincronizacoes_execucoes",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "em_andamento",
+      "erro",
+      "parcial",
+      "sucesso"
+     ],
+     "default": "em_andamento",
+     "type": "text NOT NULL DEFAULT 'em_andamento' CHECK (status IN ('em_andamento', 'sucesso', 'parcial', 'erro'))"
+    },
+    {
+     "table": "espelho_fornecedores",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
+     "table": "espelho_transportadoras",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
+     "table": "espelho_colaboradores",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "admin_audit_log_default",
@@ -171162,6 +172399,12 @@
      "clean": [
       "compara:supabase/functions/sicoob-document-ingest/registration-state.ts"
      ],
+     "sucesso": [
+      "escreve:supabase/functions/sincronizar-cadastros-externos/index.ts"
+     ],
+     "erro": [
+      "escreve:supabase/functions/sincronizar-cadastros-externos/index.ts"
+     ],
      "local_sem_ledger": [
       "escreve:tests/scenarios/migration-ledger.mjs"
      ],
@@ -172728,6 +173971,27 @@
     "INSERT": [
      "public: auth.uid() = changed_by OR changed_by IS NULL"
     ],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "espelho_colaboradores": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "espelho_fornecedores": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "espelho_transportadoras": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -175478,6 +176742,13 @@
      "authenticated: user_id = auth.uid()"
     ]
    },
+   "sincronizacoes_execucoes": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "singulares": {
     "rls": "enabled",
     "SELECT": [
@@ -175967,6 +177238,21 @@
     ]
    },
    {
+    "table": "espelho_colaboradores",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
+    "table": "espelho_fornecedores",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
+    "table": "espelho_transportadoras",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
     "table": "scheduled_notifications",
     "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "files": [
@@ -175979,6 +177265,11 @@
     "files": [
      "src/services/sicoob/budgetService.ts"
     ]
+   },
+   {
+    "table": "sincronizacoes_execucoes",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
    },
    {
     "table": "v_full_scope_grants",
@@ -176144,6 +177435,7 @@
    "supabase/functions/sicoob-reorder/index.ts",
    "supabase/functions/sicoob-seed-qa/index.ts",
    "supabase/functions/sicoob-seed/index.ts",
+   "supabase/functions/sincronizar-cadastros-externos/index.ts",
    "supabase/functions/step-up-verify/index.ts",
    "supabase/functions/sync-quote-bitrix/index.ts",
    "supabase/functions/system-healthcheck/index.ts",
@@ -176291,8 +177583,10 @@
    "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
    "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
    "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+   "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+   "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -176429,6 +177723,7 @@
    "current_user_pa_id",
    "decide_limit_increase_request",
    "decide_sicoob_order_artwork",
+   "desativar_ausentes_espelho",
    "dispatch_notification_queue",
    "dispatch_quote_webhook_event",
    "dispatch_scheduled_reports",
@@ -176442,6 +177737,7 @@
    "dispatch_sicoob_ownership_audit",
    "dispatch_sicoob_price_watchers",
    "dispatch_sicoob_quote_followup",
+   "dispatch_sincronizacao_cadastros",
    "duplicate_order_atomic",
    "e2e_cleanup_check_rate_limit",
    "enforce_created_by_owner",
@@ -176711,6 +178007,7 @@
    "expert-chat",
    "external-db-bridge",
    "crm-db-bridge",
+   "sincronizar-cadastros-externos",
    "migrate-helper",
    "sicoob-approval-notifications",
    "quote-approval",
@@ -183743,6 +185040,134 @@
     "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sincronizacoes_execucoes",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_fornecedores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_transportadoras",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "espelho_colaboradores",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sincronizacao_cadastros",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "verificar_acesso_por_ip",
@@ -183829,6 +185254,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "desativar_ausentes_espelho",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
    }
   ],
   "guards": [
@@ -184025,15 +185482,16 @@
    }
   ],
   "middleware_matchers": [],
-  "tenant_key": "organization_id",
+  "tenant_key": "company_id",
   "tenant_tables": [
-   "quotes",
-   "orders",
-   "order_items",
-   "organization_members"
+   "company_contacts",
+   "company_addresses",
+   "seller_carts",
+   "espelho_fornecedores",
+   "espelho_transportadoras"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.01,
+  "tenant_cov": 0.02,
   "soft_delete": [
    [
     "webhook_configs",
@@ -184314,6 +185772,18 @@
    [
     "industry_recommendations",
     "is_active"
+   ],
+   [
+    "espelho_fornecedores",
+    "ativo"
+   ],
+   [
+    "espelho_transportadoras",
+    "ativo"
+   ],
+   [
+    "espelho_colaboradores",
+    "ativo"
    ]
   ],
   "audit": {
@@ -185248,6 +186718,19 @@
    "pa_budget_adjustments": [
     "created_at"
    ],
+   "sincronizacoes_execucoes": [],
+   "espelho_fornecedores": [
+    "created_at",
+    "updated_at"
+   ],
+   "espelho_transportadoras": [
+    "created_at",
+    "updated_at"
+   ],
+   "espelho_colaboradores": [
+    "created_at",
+    "updated_at"
+   ],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -185499,6 +186982,14 @@
    [
     "sicoob_invitations",
     "email"
+   ],
+   [
+    "espelho_fornecedores",
+    "cnpj"
+   ],
+   [
+    "espelho_transportadoras",
+    "cnpj"
    ],
    [
     "admin_audit_log_default",
@@ -186843,6 +188334,21 @@
    },
    {
     "kind": "rls",
+    "msg": "`espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
+    "msg": "`espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
+    "msg": "`espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
+   },
+   {
+    "kind": "rls",
     "msg": "`scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "where": [
      "src/hooks/useNotificationOmnichannel.ts"
@@ -186854,6 +188360,11 @@
     "where": [
      "src/services/sicoob/budgetService.ts"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "rls",
@@ -187588,6 +189099,9 @@
    "`qa_run_steps.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`notification_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`espelho_fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`espelho_transportadoras.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`espelho_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_default.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2024.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2025.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -187606,7 +189120,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "282/299 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "282/303 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -200993,6 +202507,18 @@
    "path": "src/components/admin/suppliers-manager/index.ts",
    "lines": 2
   },
+  "src/components/admin/suppliers-manager/suppliers-from-singu.ts": {
+   "path": "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
+   "lines": 165,
+   "exports": [
+    "function supplierFromEspelho",
+    "interface SinguSuppliersLoad",
+    "function fetchSuppliersFromEspelho",
+    "interface TransportadoraEspelho",
+    "function fetchTransportadorasFromEspelho",
+    "function atendeUf"
+   ]
+  },
   "src/components/admin/suppliers-manager/types.ts": {
    "path": "src/components/admin/suppliers-manager/types.ts",
    "lines": 105,
@@ -201015,7 +202541,7 @@
   },
   "src/components/admin/suppliers-manager/useSuppliersManager.ts": {
    "path": "src/components/admin/suppliers-manager/useSuppliersManager.ts",
-   "lines": 669,
+   "lines": 682,
    "exports": [
     "function useSuppliersManager"
    ],
@@ -206131,7 +207657,7 @@
   },
   "src/components/kit-builder/FreightEstimator.tsx": {
    "path": "src/components/kit-builder/FreightEstimator.tsx",
-   "lines": 146,
+   "lines": 190,
    "exports": [
     "function FreightEstimator"
    ],
@@ -226798,6 +228324,17 @@
    ],
    "doc": "Leitura do stream SSE da edge function `expert-chat` (`data: {\"choices\":[{\"delta\":{\"content\":\"...\"}}]}` terminando em `data: [DONE]`). Compartilhado entre o chat comercial, o assistente de layouts e o `AIChat`."
   },
+  "src/lib/carriers-for-destination.ts": {
+   "path": "src/lib/carriers-for-destination.ts",
+   "lines": 48,
+   "exports": [
+    "interface CarrierOption",
+    "function carrierOptionFromEspelho",
+    "function carriersForUf",
+    "function fetchCarriersForUf"
+   ],
+   "doc": "Transportadoras que atendem um destino. Le do espelho local (copia do Singu V2) — nunca da origem."
+  },
   "src/lib/catalog-filter-state.ts": {
    "path": "src/lib/catalog-filter-state.ts",
    "lines": 12,
@@ -242401,7 +243938,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 243,
+   "lines": 244,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -251489,6 +253026,73 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/sincronizar-cadastros-externos/index.ts": {
+   "path": "supabase/functions/sincronizar-cadastros-externos/index.ts",
+   "lines": 367,
+   "tables": [
+    {
+     "table": "espelho_fornecedores",
+     "op": "upsert"
+    },
+    {
+     "table": "espelho_transportadoras",
+     "op": "upsert"
+    },
+    {
+     "table": "espelho_colaboradores",
+     "op": "upsert"
+    },
+    {
+     "table": "sincronizacoes_execucoes",
+     "op": "insert"
+    },
+    {
+     "table": "sincronizacoes_execucoes",
+     "op": "insert"
+    }
+   ],
+   "rpc": [
+    "desativar_ausentes_espelho"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "${tabela}: HTTP ${resposta.status} ${(await resposta.text()).slice(0, 200)}",
+    "${tabela}: desativacao falhou: ${error.message}",
+    "espelho_colaboradores: ${error.message}",
+    "espelho_fornecedores: ${error.message}",
+    "espelho_transportadoras: ${error.message}"
+   ],
+   "params": [
+    {
+     "name": "PAGINA",
+     "value": "1000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "// Regra (ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md): o Brindes so LE a origem",
+    "LGPD: so o minimo para identificar a pessoa e o cargo. Nada de CPF,"
+   ],
+   "doc": "DAT-01 / DAT-02: espelha cadastros que pertencem a outros sistemas. fornecedor, transportadora -> Singu V2 (EXTERNAL_CRM_*) colaborador, cargo -> Departamento Pessoal V3 (EXTERNAL_HR_*) Regra (ver docs/SINCRONIZACAO_ENTRE_SISTEMAS.md): o Brindes so LE a origem e grava a copia em `espelho_*`. Nunca e …",
+   "percents": [
+    "// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas)."
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/step-up-verify/index.ts": {
    "path": "supabase/functions/step-up-verify/index.ts",
    "lines": 392,
@@ -255494,6 +257098,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql": {
+   "path": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+   "lines": 268,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql": {
    "path": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "lines": 124,
@@ -255510,6 +257119,11 @@
   "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql": {
    "path": "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
    "lines": 61
+  },
+  "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql": {
+   "path": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+   "lines": 43,
+   "uses_service_role": true
   },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -264570,6 +266184,22 @@
     "fragmenta queries acima do limite de batch"
    ]
   },
+  "tests/lib/carriers-for-destination.test.ts": {
+   "path": "tests/lib/carriers-for-destination.test.ts",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "carrierOptionFromEspelho",
+    "prefere o nome fantasia",
+    "cai na razao social e depois no cnpj",
+    "marca homologada so quando homologado e true",
+    "carriersForUf",
+    "filtra pela UF sem diferenciar caixa e mantem as sem lista",
+    "aceita UF com espacos",
+    "devolve lista vazia quando ninguem atende",
+    "coloca homologadas primeiro e depois ordena por nome"
+   ]
+  },
   "tests/lib/catalog-filter-state.test.ts": {
    "path": "tests/lib/catalog-filter-state.test.ts",
    "lines": 18,
@@ -265825,6 +267455,30 @@
     "getSupplierBadgeClasses",
     "returns combined CSS classes",
     "includes border class for known suppliers"
+   ]
+  },
+  "tests/lib/suppliers-from-singu.test.ts": {
+   "path": "tests/lib/suppliers-from-singu.test.ts",
+   "lines": 154,
+   "is_test": true,
+   "tests": [
+    "supplierFromEspelho",
+    "mapeia os campos do espelho para o fornecedor da tela",
+    "cai no nome fantasia quando nao ha razao social",
+    "usa nome_crm quando razao social e fantasia estao vazios",
+    "marca inativo pelo status da origem mesmo com ativo=true no espelho",
+    "marca inativo quando a linha foi desativada na sincronizacao",
+    "considera fornecedor de produto quando a origem tem api_url",
+    "fallback de pagamento usa forma_pagamento quando nao ha prazo",
+    "fetchSuppliersFromEspelho",
+    "devolve ok=true e as linhas do espelho",
+    "sinaliza espelho nunca sincronizado quando volta vazio",
+    "devolve ok=false com a mensagem quando a leitura falha",
+    "fetchTransportadorasFromEspelho",
+    "devolve erro explicito quando o espelho de transportadoras falha",
+    "atendeUf",
+    "aceita qualquer UF quando a origem nao informa lista",
+    "compara UF sem diferenciar maiuscula"
    ]
   },
   "tests/lib/system-features.test.ts": {
@@ -271178,10 +272832,33 @@
   }
  },
  "git": {
-  "sha": "f82822856082aa6af0d15b461ac6c8d39afb6274",
+  "sha": "3ace68e981a1ce61ac5b4a898c84053c162faf68",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3ace68e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)",
+    "files": [
+     "docs/SINCRONIZACAO_ENTRE_SISTEMAS.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
+     "src/components/admin/suppliers-manager/useSuppliersManager.ts",
+     "src/components/kit-builder/FreightEstimator.tsx",
+     "src/lib/carriers-for-destination.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/sincronizar-cadastros-externos/index.ts",
+     "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+     "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+     "tests/lib/carriers-for-destination.test.ts",
+     "tests/lib/suppliers-from-singu.test.ts"
+    ]
+   },
    {
     "sha": "f828228",
     "date": "2026-12-06",
@@ -271507,15 +273184,6 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "363b086",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs(indice): PLA-T075, PLC-40 e EDG-28 com lado tecnico concluido (#692)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -271525,11 +273193,63 @@
    ],
    [
     "src/components/kit-builder/FreightEstimator.tsx",
+    3
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
     2
    ],
    [
     "src/components/quotes/PdfGenerationDialog.tsx",
     2
+   ],
+   [
+    "docs/SINCRONIZACAO_ENTRE_SISTEMAS.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+    1
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    1
+   ],
+   [
+    "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
+    1
+   ],
+   [
+    "src/components/admin/suppliers-manager/useSuppliersManager.ts",
+    1
+   ],
+   [
+    "src/lib/carriers-for-destination.ts",
+    1
+   ],
+   [
+    "supabase/config.toml",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-externos/index.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+    1
+   ],
+   [
+    "tests/lib/carriers-for-destination.test.ts",
+    1
+   ],
+   [
+    "tests/lib/suppliers-from-singu.test.ts",
+    1
    ],
    [
     "docs/API.md",
@@ -271545,58 +273265,6 @@
    ],
    [
     "sicoob_rls_validation.sql",
-    1
-   ],
-   [
-    "supabase/tests/sicoob_isolamento_cooperativas.sql",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    1
-   ],
-   [
-    "src/lib/freight-estimate.ts",
-    1
-   ],
-   [
-    "tests/lib/freight-estimate.test.ts",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/OptimizationQueuePanel.tsx",
-    1
-   ],
-   [
-    "src/components/admin/telemetry/OptimizationRunsPanel.tsx",
-    1
-   ],
-   [
-    "src/pages/admin/telemetry/useOptimizationRuns.ts",
-    1
-   ],
-   [
-    "tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/magic-up/MagicUpFeedbackPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/useMagicUpFeedback.ts",
-    1
-   ],
-   [
-    "src/pages/magic-up/MagicUpResultPanel.tsx",
-    1
-   ],
-   [
-    "tests/components/magic-up-result-panel-keyboard.test.tsx",
-    1
-   ],
-   [
-    "tests/components/magic-up/MagicUpFeedbackPanel.test.tsx",
     1
    ]
   ]

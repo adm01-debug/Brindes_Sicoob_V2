@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3121)",
-   "Markdown (967)",
-   "SQL (731)",
+   "TypeScript (3126)",
+   "Markdown (968)",
+   "SQL (733)",
    "JSON (299)",
    "JavaScript (173)",
    "Python (76)",
@@ -1244,6 +1244,11 @@
    "linhas": 66
   },
   {
+   "arquivo": "docs/SINCRONIZACAO_ENTRE_SISTEMAS.md",
+   "titulo": "Sincronizacao entre sistemas",
+   "linhas": 64
+  },
+  {
    "arquivo": "docs/SKINS_INVENTORY.md",
    "titulo": "Inventário Visual de Skins — Skins Factory",
    "linhas": 45
@@ -1678,7 +1683,15 @@
     "arquivos": 1
    },
    {
+    "host": "acme.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "ai.gateway.lovable.dev",
+    "arquivos": 1
+   },
+   {
+    "host": "api.acme.com",
     "arquivos": 1
    },
    {
@@ -2040,6 +2053,7 @@
    "send-notification",
    "send-scheduled-reports",
    "sicoob-approval-notifications",
+   "sincronizar-cadastros-externos",
    "webhook-dispatcher",
    "webhook-inbound"
   ],

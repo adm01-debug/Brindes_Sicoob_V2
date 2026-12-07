@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1056,
+ "total": 1058,
  "por_tipo": {
   "contrato": 14,
   "e2e": 163,
   "pytest": 2,
   "qa": 51,
-  "unit": 825
+  "unit": 827
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 785
+   "arquivos": 787
   },
   {
    "padrao": "e2e/",
@@ -6419,6 +6419,16 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/lib/carriers-for-destination.test.ts",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
+    "src/lib/carriers-for-destination.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/lib/catalog-filter-state.test.ts",
    "tipo": "unit",
    "linhas": 18,
@@ -7081,6 +7091,15 @@
     "src/lib/supplier-colors.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/lib/suppliers-from-singu.test.ts",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/components/admin/suppliers-manager/suppliers-from-singu.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "tests/lib/system-features.test.ts",
@@ -9352,6 +9371,7 @@
   "src/components/admin/security/DatabaseIntegrityCard.tsx": 1,
   "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": 1,
   "src/components/admin/security/keys/audit/useFullScopeGrants.ts": 1,
+  "src/components/admin/suppliers-manager/suppliers-from-singu.ts": 2,
   "src/components/admin/telemetry/OptimizationRunsPanel.tsx": 1,
   "src/components/admin/telemetry/TelemetryCharts.tsx": 1,
   "src/components/ai/AIChat.tsx": 1,
@@ -9711,6 +9731,7 @@
   "src/lib/bi/executive-summary.ts": 1,
   "src/lib/bi/industryRecommendations.ts": 1,
   "src/lib/bi/mockData.ts": 1,
+  "src/lib/carriers-for-destination.ts": 1,
   "src/lib/catalog-filter-state.ts": 1,
   "src/lib/cloud-status.ts": 2,
   "src/lib/connection-error-copy.ts": 1,
@@ -10371,6 +10392,7 @@
    "sicoob-seed",
    "sicoob-seed-debug",
    "sicoob-seed-qa",
+   "sincronizar-cadastros-externos",
    "step-up-verify",
    "sync-quote-bitrix",
    "system-healthcheck",

@@ -915,7 +915,7 @@
    "hooks_exportados": [
     "useSuppliersManager"
    ],
-   "linhas": 669,
+   "linhas": 682,
    "dominio": "components/admin",
    "tabelas": [],
    "rpcs": [],

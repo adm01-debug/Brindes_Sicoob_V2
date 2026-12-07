@@ -170,9 +170,9 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 296,
+   "arquivos": 297,
    "testes": 0,
-   "linhas": 51584,
+   "linhas": 51762,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -572,6 +572,7 @@
    "importado_por_outros_modulos": [
     "components/layout",
     "hooks",
+    "lib",
     "pages",
     "pages/admin",
     "utils"
@@ -2891,7 +2892,7 @@
    "modulo": "components/kit-builder",
    "arquivos": 42,
    "testes": 0,
-   "linhas": 4905,
+   "linhas": 4949,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10396,9 +10397,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 61,
+   "arquivos": 62,
    "testes": 0,
-   "linhas": 8470,
+   "linhas": 8518,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11034,6 +11035,7 @@
     "utils"
    ],
    "depende_de_modulos": [
+    "components/admin",
     "hooks",
     "integrations/supabase",
     "lib/auth",

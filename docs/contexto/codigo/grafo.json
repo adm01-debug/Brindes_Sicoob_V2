@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2312,
- "arestas": 9406,
+ "nos": 2315,
+ "arestas": 9418,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 86
+   "importado_por": 87
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
@@ -130,7 +130,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/structured-logger.ts",
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "arquivo": "src/components/admin/utils/nullish.ts",
@@ -138,6 +138,10 @@
   },
   {
    "arquivo": "src/stores/useConfirmDialogStore.ts",
+   "importado_por": 29
+  },
+  {
+   "arquivo": "supabase/functions/_shared/request-id.ts",
    "importado_por": 29
   },
   {
@@ -154,10 +158,6 @@
   },
   {
    "arquivo": "src/types/product-catalog.ts",
-   "importado_por": 28
-  },
-  {
-   "arquivo": "supabase/functions/_shared/request-id.ts",
    "importado_por": 28
   },
   {
@@ -426,7 +426,7 @@
   },
   {
    "modulo": "lib",
-   "depende_de": 10,
+   "depende_de": 11,
    "importado_por": 93
   },
   {
@@ -470,14 +470,14 @@
    "importado_por": 1
   },
   {
+   "modulo": "components/admin",
+   "depende_de": 23,
+   "importado_por": 6
+  },
+  {
    "modulo": "pages/admin",
    "depende_de": 26,
    "importado_por": 3
-  },
-  {
-   "modulo": "components/admin",
-   "depende_de": 23,
-   "importado_por": 5
   },
   {
    "modulo": "lib/external-db",

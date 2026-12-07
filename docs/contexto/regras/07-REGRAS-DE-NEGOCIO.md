@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f828228560` · branch `main` · 2026-12-06 22:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ace68e981` · branch `main` · 2026-12-07 01:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `personalization_simulations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
 | `personalization_simulations` | `product_name` | obrigatório |
 | `personalization_simulations` | `quantity` | default 1; CHECK quantity > 0 |
-| … +1942 linhas — lista completa em `context.json` | | |
+| … +1967 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1002,6 +1002,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
 | `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
 | `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
+| `desativar_ausentes_espelho` | tabela de espelho desconhecida: % | `supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1083,6 +1084,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sicoob_document_registry` | `status` | `clean` |  |
 | `sicoob_invitations` | `status` | `accepted`, `pending`, `revoked`, `superseded` | `pending` |
 | `pa_budget_entries` | `estado` | `comprometido`, `consumido`, `reservado` |  |
+| `sincronizacoes_execucoes` | `status` | `em_andamento`, `erro`, `parcial`, `sucesso` | `em_andamento` |
+| `espelho_fornecedores` | `status` | **livre (sem enum/CHECK)** |  |
+| `espelho_transportadoras` | `status` | **livre (sem enum/CHECK)** |  |
+| `espelho_colaboradores` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_default` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2024` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2025` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1342,6 +1347,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
+| `status` | `erro` | escreve | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>`src/lib/auth/invoke-full-scope.ts`<br>… +17 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
@@ -1414,11 +1420,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `step_up_error` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/lib/auth/invoke-full-scope.ts`<br>`src/pages/admin/DevChallengeExamplesPage.tsx` |
 | `status` | `string` | compara | `src/lib/cloud-status.ts`<br>`src/lib/quote-status-config.ts`<br>`supabase/functions/process-batch-export/index.ts`<br>`supabase/functions/send-transactional-email/index.ts` |
 | `status` | `success` | compara, escreve, filtra | `src/components/admin/connections/FailedDeliveriesPanel.tsx`<br>`src/components/admin/security/keys/audit/McpAuditRow.tsx`<br>`src/components/kit-builder/VolumeIndicator.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useAiUsage.ts`<br>… +14 |
+| `status` | `sucesso` | escreve | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `status` | `super` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `unauthorized` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
-| `status` | `unconfigured` | compara, escreve | `src/components/admin/connections/DataSourceDebugTab.tsx`<br>`src/pages/SystemStatusPage.tsx` |
-| `status` | `underindex` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| … +115 linhas — lista completa em `context.json` | | | |
+| … +117 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -4697,6 +4702,7 @@ _nenhum item encontrado_
 | `* Aceita qualquer Database / SchemaName, com default "public" — cobre 100%` | `supabase/functions/_shared/supabase-client-adapter.ts` |
 | `score: Math.max(0.5, 0.8 - index * 0.05),` | `supabase/functions/ai-recommendations/index.ts` |
 | `* 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira` | `supabase/functions/comparison-price-watcher/index.ts` |
+| `// `email_corporativo` e `cargo_id` estao nulos em 100% das linhas).` | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s` | `tests/load/basic-smoke.js` |
 | `http_req_failed: ['rate<0.01'], // Error rate below 1%` | `tests/load/basic-smoke.js` |
 
@@ -5006,7 +5012,7 @@ _nenhum item encontrado_
 | `PRODS` | `"industry_recommendation_products"` | `src/hooks/bi/useIndustryRecommendationMutations.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useIndustryTrends.ts` |
 | `RPC_ROW_LIMIT` | `1000` | `src/hooks/bi/useIndustryTrends.ts` |
-| … +256 linhas — lista completa em `context.json` | | |
+| … +257 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5756,7 +5762,7 @@ _nenhum item encontrado_
 | Erro ao remover técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Técnica externa indisponível | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao copiar regras do grupo | `src/components/admin/personalization/GroupInheritance.tsx` |
-| … +1063 linhas — lista completa em `context.json` | |
+| … +1068 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5866,7 +5872,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7544 testes em 852 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7570 testes em 854 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5965,6 +5971,7 @@ _nenhum item encontrado_
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
+| `tests/lib/suppliers-from-singu.test.ts` | 17 | supplierFromEspelho · mapeia os campos do espelho para o fornecedor da tela · cai no nome fantasia quando nao ha razao social · usa nome_crm quando razao social e fantasia estao vazios … |
 | `tests/scripts/check-edge-allowlist-coverage.test.ts` | 17 | detectarInvocadas — só invocação, nunca menção · reconhece as quatro formas reais de chamar uma edge · NÃO conta menção em comentário, tipo ou string de telemetria · reconhece a URL montada por getSupabaseFunctionUrl … |
 | `tests/utils/price-freshness-coverage.test.ts` | 17 | getPriceFreshness — bordas de threshold · dia exatamente no meio do threshold ainda é  · um dia após o meio do threshold vira  · dia exatamente no threshold ainda é  … |
 | `tests/components/DevRoute.test.tsx` | 16 | DevRoute — loading e anônimo · mostra spinner enquanto isLoading=true · redireciona anon para /login (sem expor a página técnica) · DevRoute — DEV passa por telemetria, conexões e MCP … |
@@ -6123,6 +6130,7 @@ _nenhum item encontrado_
 | `tests/hooks/bi/industry-recommendations.test.ts` | 9 | matchRecommendation · casa pelo nome do ramo, ignorando caixa e espaço · casa por apelido contido no texto do ramo · devolve null quando nenhum ramo casa … |
 | `tests/hooks/quote/quote-url-prefill.test.ts` | 9 | pré-carga de orçamento por URL · busca IDs de produto, comparação e tendência sem confiar em preço ou quantidade da URL · expande comparação em lista, remove IDs repetidos e associa cliente sem aceitar nome fornecido pela URL · ignora IDs vazios ou excessivamente longos e limita a carga de produtos … |
 | `tests/integration/discountApprovalFlow.test.ts` | 9 | E2E: Vendedor solicita aprovação de desconto · confirma pedido, status e histórico em uma RPC e só então notifica admins · retorna false se não houver usuário autenticado · não envia notificação se nenhum admin existir … |
+| `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
@@ -6168,9 +6176,7 @@ _nenhum item encontrado_
 | `tests/lib/overlay.test.tsx` | 8 | overlay — detecção com componentes Radix reais · tooltip aberto NÃO conta como overlay · popover aberto conta como overlay · dialog Radix real fecha com dismissTopmostOverlay … |
 | `tests/lib/product-record-images.test.ts` | 8 | resolveProductRecordImages · assina as referencias privadas guardadas no proprio registro do produto · mantem o valor original quando o storage nao consegue assinar · resolveProductImageRecords … |
 | `tests/lib/system-features.test.ts` | 8 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
-| `tests/lib/textUtils.test.ts` | 8 | toTitleCase · should capitalize first letter of each word · should keep prepositions lowercase (except first word) · should capitalize first word even if preposition … |
-| `tests/p0/auth-recovery.test.ts` | 8 | P0 — recuperação de autenticação · login: uma falha do Auth sempre libera novamente o formulário · sessão expirada: preserva a rota solicitada e aceita somente retorno interno · logout global: exige papel privilegiado e confirmação antes de revogar sessões … |
-| … +552 linhas — lista completa em `context.json` | | |
+| … +554 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6658,4 +6664,4 @@ _nenhum item encontrado_
 | * Falha de consulta nunca deve ser serializada como um cliente sem compras. */ | `src/hooks/bi/useClientBI.ts` |
 | * Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */ | `src/hooks/bi/useClientHealthScore.ts` |
 | A falha do histórico não pode ser interpretada como zero compras/risco. | `src/hooks/bi/useClientHealthScore.ts` |
-| … +449 linhas — lista completa em `context.json` | |
+| … +451 linhas — lista completa em `context.json` | |

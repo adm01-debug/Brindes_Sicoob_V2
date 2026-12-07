@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 258,
+ "total": 259,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 173,
+  "lib": 174,
   "python": 12,
   "services": 26,
   "stores": 6,
@@ -1464,6 +1464,32 @@
     "components/bi"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/carriers-for-destination.ts",
+   "camada": "lib",
+   "exports": [
+    "CarrierOption",
+    "carrierOptionFromEspelho",
+    "carriersForUf",
+    "fetchCarriersForUf"
+   ],
+   "export_default": null,
+   "linhas": 48,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/kit-builder"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -5093,7 +5119,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/admin",
     "hooks",

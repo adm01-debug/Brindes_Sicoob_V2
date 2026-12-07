@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f828228560` · branch `main` · 2026-12-06 22:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ace68e981` · branch `main` · 2026-12-07 01:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -86,6 +86,9 @@
 | `e2e_cleanup_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `e2e_cleanup_rate_limit` | Rate limit interno do edge e2e-cleanup. Acesso exclusivo via service_role / RPC SECURITY DEFINER. Policies explícitas negam anon/authenticated por defesa em profundidade. | 4 colunas | migration |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `espelho_colaboradores` | DAT-02: copia somente leitura de Dep. Pessoal V3 colaboradores + cargos + departamentos. Sem dado sensivel (LGPD). | 13 colunas | migration |
+| `espelho_fornecedores` | DAT-01: copia somente leitura de Singu V2 companies(is_supplier) + suppliers. Dono continua sendo o Singu. | 28 colunas | migration |
+| `espelho_transportadoras` | DAT-01: copia somente leitura de Singu V2 companies(is_carrier) + carriers. Alimenta a estimativa de frete. | 24 colunas | migration |
 | `expert_conversations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `expert_messages` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `export_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -270,6 +273,7 @@
 | `sicoob_rls_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `sicoob_temas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `simulator_wizard_drafts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `sincronizacoes_execucoes` | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. | 10 colunas | migration |
 | `singulares` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `step_up_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `step_up_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -303,11 +307,7 @@
 | `webhook_deliveries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `webhook_delivery_metrics` | Append-only webhook delivery telemetry. Written by edge functions via service_role. Used for OBSERVABILITY dashboards and alerts. | 15 colunas | migration |
 | `webhook_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `webhook_retry_claims` | Reserva durável de tentativas antes do enqueue assíncrono; não representa uma entrega nem participa das métricas de sucesso/falha. | 7 colunas | migration |
-| `websocket_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `workspace_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `app_role` (enum) | Hierarquia ativa: dev > supervisor > vendedor (=agente no UI).  |  | banco |
-| … +194 linhas — lista completa em `context.json` | | | |
+| … +198 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -452,8 +452,12 @@
 | tabela | tabela `v_commemorative_dates_with_colors` usada no código não existe nas migrations/types do repo | `supabase/functions/commemorative-dates/index.ts` |
 | rls | `admin_audit_log`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/hooks/useDiscountApproval.ts` |
 | rls | `catalog_marketing_term_usage`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/hooks/useCatalogMarketing.ts` |
+| rls | `espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa |  |
+| rls | `espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
+| rls | `sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `v_full_scope_grants`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/security/keys/audit/useFullScopeGrants.ts` |
 | rls | `v_sicoob_hierarchy`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/sicoob/HierarchyPath.tsx` |
 | edge | edge function `dashboard-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
@@ -601,6 +605,9 @@
 - `qa_run_steps.step_name` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `notification_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `espelho_fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `espelho_transportadoras.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `espelho_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_default.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2024.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2025.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -619,7 +626,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 282/299 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 282/303 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

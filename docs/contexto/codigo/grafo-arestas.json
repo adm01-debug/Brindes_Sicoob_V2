@@ -2158,7 +2158,12 @@
   "src/components/admin/suppliers-manager/index.ts": [
    "src/components/admin/suppliers-manager/SuppliersManager.tsx"
   ],
+  "src/components/admin/suppliers-manager/suppliers-from-singu.ts": [
+   "src/components/admin/suppliers-manager/types.ts",
+   "src/lib/supabase-untyped.ts"
+  ],
   "src/components/admin/suppliers-manager/useSuppliersManager.ts": [
+   "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
    "src/components/admin/suppliers-manager/types.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/crm-db.ts",
@@ -4234,6 +4239,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/carriers-for-destination.ts",
    "src/lib/freight-estimate.ts",
    "src/lib/kit-builder/index.ts"
   ],
@@ -9515,6 +9521,9 @@
    "src/hooks/bi/useIndustryTrends.ts",
    "src/lib/bi/executive-summary.ts"
   ],
+  "src/lib/carriers-for-destination.ts": [
+   "src/components/admin/suppliers-manager/suppliers-from-singu.ts"
+  ],
   "src/lib/chunk-recovery.ts": [
    "src/lib/logger.ts"
   ],
@@ -13142,6 +13151,15 @@
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
+  ],
+  "supabase/functions/sincronizar-cadastros-externos/index.ts": [
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/credentials.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
+   "supabase/functions/_shared/request-id.ts",
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/step-up-verify/index.ts": [
    "supabase/functions/_shared/cors.ts",
