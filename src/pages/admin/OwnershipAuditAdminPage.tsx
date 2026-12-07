@@ -36,7 +36,6 @@ import { toast } from 'sonner';
 import { RlsIntegrationTestsDialog } from '@/components/admin/RlsIntegrationTestsDialog';
 import { OwnershipRepairDialog } from '@/components/admin/OwnershipRepairDialog';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface ReportDetail {
   table: string;
   owner_column: string;
@@ -407,8 +406,6 @@ function AuditHistory({
 }
 
 export default function OwnershipAuditAdminPage() {
-  const log = createClientLogger('admin.ownershipauditadminpage');
-  log.debug('admin.ownershipauditadminpage.view');
   const qc = useQueryClient();
   const [running, setRunning] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);

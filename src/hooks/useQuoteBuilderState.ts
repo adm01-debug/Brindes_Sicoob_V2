@@ -10,7 +10,6 @@ import { useDiscountApproval } from '@/hooks/useDiscountApproval';
 import { format, addDays } from 'date-fns';
 import { toast } from 'sonner';
 import { validateQuoteForm, QUOTE_FIELD_LABELS } from '@/lib/validations';
-import { parseTaxList } from '@/lib/taxSituation';
 import {
   useQuotes,
   type Quote,
@@ -286,8 +285,6 @@ interface QuoteDataParams {
   deliveryTime: string;
   shippingType: string;
   shippingCost: number;
-  taxesIncluded: string;
-  taxesPending: string;
 }
 
 function buildQuoteData(params: QuoteDataParams): Partial<Quote> {
@@ -312,8 +309,6 @@ function buildQuoteData(params: QuoteDataParams): Partial<Quote> {
     delivery_time: truthyOr(params.deliveryTime, undefined),
     shipping_type: truthyOr(params.shippingType, undefined),
     shipping_cost: paidShipping ? params.shippingCost : undefined,
-    taxes_included: parseTaxList(params.taxesIncluded),
-    taxes_pending: parseTaxList(params.taxesPending),
   };
 }
 
@@ -566,8 +561,6 @@ export function useQuoteBuilderState() {
   const [deliveryDate, setDeliveryDate] = useState<Date | undefined>(undefined);
   const [shippingType, setShippingType] = useState('');
   const [shippingCost, setShippingCost] = useState(0);
-  const [taxesIncluded, setTaxesIncluded] = useState('');
-  const [taxesPending, setTaxesPending] = useState('');
   const [selectedProductForColor, setSelectedProductForColor] = useState<Product | null>(null);
   const [templateApplied, setTemplateApplied] = useState<string | null>(null);
   const [loadingQuote, setLoadingQuote] = useState(isEditMode);
@@ -613,8 +606,6 @@ export function useQuoteBuilderState() {
       setPaymentTerms,
       setShippingType,
       setShippingCost,
-      setTaxesIncluded,
-      setTaxesPending,
       setDeliveryMode,
       setDeliveryDate,
       setDeliveryTime,
@@ -812,8 +803,6 @@ export function useQuoteBuilderState() {
       deliveryDate,
       shippingType,
       shippingCost,
-      taxesIncluded,
-      taxesPending,
       discountType,
       discountValue,
       negotiationMarkup,
@@ -834,8 +823,6 @@ export function useQuoteBuilderState() {
     deliveryDate,
     shippingType,
     shippingCost,
-    taxesIncluded,
-    taxesPending,
     discountType,
     discountValue,
     negotiationMarkup,
@@ -998,8 +985,6 @@ export function useQuoteBuilderState() {
         deliveryTime,
         shippingType,
         shippingCost,
-        taxesIncluded,
-        taxesPending,
       });
       const result = await persistQuote({
         isEditMode,
@@ -1069,8 +1054,6 @@ export function useQuoteBuilderState() {
       deliveryTime,
       shippingType,
       shippingCost,
-      taxesIncluded,
-      taxesPending,
       isEditMode,
       quoteId,
       items,
@@ -1109,7 +1092,6 @@ export function useQuoteBuilderState() {
     paymentTerms, setPaymentTerms, deliveryTime, setDeliveryTime,
     deliveryMode, setDeliveryMode, deliveryDate, setDeliveryDate,
     shippingType, setShippingType, shippingCost, setShippingCost,
-    taxesIncluded, setTaxesIncluded, taxesPending, setTaxesPending,
     ...search,
     selectedProductForColor,
     setSelectedProductForColor,

@@ -11,7 +11,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { AreaCard } from "./AreaCard";
-import { MockupTemplatesMenu } from "./MockupTemplatesMenu";
 
 export interface PersonalizationArea {
   id: string;
@@ -80,13 +79,6 @@ function useLogoDrop(areas: PersonalizationArea[], activeAreaId: string | null, 
   return { dragging, onDragOver, onDragLeave, onDrop };
 }
 
-function aplicarLogoEmTodasAsAreas(areas: PersonalizationArea[], activeAreaId: string | null, onAreasChange: MultiAreaManagerProps["onAreasChange"]) {
-  const activeArea = areas.find((a) => a.id === activeAreaId);
-  if (!activeArea?.logoPreview) { toast.error("Selecione uma área com logo primeiro"); return; }
-  onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview })));
-  toast.success(`Logo aplicado em ${areas.length} áreas`);
-}
-
 export function MultiAreaManager({
   areas,
   activeAreaId,
@@ -99,6 +91,13 @@ export function MultiAreaManager({
   const drop = useLogoDrop(areas, activeAreaId, onLogoUpload);
 
   const activeAreaHasLogo = areas.find((a) => a.id === activeAreaId)?.logoPreview;
+
+  const applyLogoToAllAreas = () => {
+    const activeArea = areas.find((a) => a.id === activeAreaId);
+    if (!activeArea?.logoPreview) { toast.error("Selecione uma área com logo primeiro"); return; }
+    onAreasChange(areas.map((a) => ({ ...a, logoPreview: activeArea.logoPreview })));
+    toast.success(`Logo aplicado em ${areas.length} áreas`);
+  };
 
   return (
     <Card
@@ -117,12 +116,8 @@ export function MultiAreaManager({
           <CardContent className="space-y-3 pt-0">
             <AreasList areas={areas} activeAreaId={activeAreaId} onAreasChange={onAreasChange} onActiveAreaChange={onActiveAreaChange} onLogoUpload={onLogoUpload} onLogoRemove={onLogoRemove} />
 
-            <div className="flex gap-2">
-              <MockupTemplatesMenu areas={areas} onAreasChange={onAreasChange} />
-            </div>
-
             {areas.length > 1 && activeAreaHasLogo && (
-              <Button variant="secondary" size="sm" onClick={() => aplicarLogoEmTodasAsAreas(areas, activeAreaId, onAreasChange)} className="w-full">
+              <Button variant="secondary" size="sm" onClick={applyLogoToAllAreas} className="w-full">
                 <Copy className="h-4 w-4 mr-1" /> Aplicar Logo em Todas as Áreas
               </Button>
             )}

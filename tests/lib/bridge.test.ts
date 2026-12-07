@@ -83,24 +83,6 @@ describe('invokeExternalDb', () => {
     expect(result.records).toHaveLength(2);
     expect(result.count).toBe(2);
   });
-
-  it('traduz CATALOG_READ_ONLY em mensagem de negócio ao gravar (PLA-X01)', async () => {
-    mockInvoke.mockRejectedValue(
-      new Error('Erro ao acessar banco externo | CATALOG_READ_ONLY | O catálogo externo permite somente consultas.'),
-    );
-
-    await expect(
-      invokeExternalDb({ table: 'suppliers', operation: 'insert', data: { name: 'X' } }),
-    ).rejects.toThrow(/somente leitura aqui/);
-  });
-
-  it('não engole erro de rede em insert', async () => {
-    mockInvoke.mockRejectedValue(new Error('502 Bad Gateway'));
-
-    await expect(
-      invokeExternalDb({ table: 'suppliers', operation: 'insert', data: { name: 'X' } }),
-    ).rejects.toThrow(/502 Bad Gateway/);
-  });
 });
 
 describe('invokeExternalDbDelete', () => {

@@ -50,7 +50,6 @@ import { format } from 'date-fns';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { QuoteCardSkeleton } from '@/components/common/ContextualSkeleton';
 import { FadeInView, AnimatedCounter } from '@/components/common/MicroInteractions';
-import { QuotesViewSwitcher } from '@/components/quotes/QuotesViewSwitcher';
 import { QuotesConfigurableList } from '@/components/quotes/QuotesConfigurableList';
 import { QuotesStatusChips } from '@/components/quotes/QuotesStatusChips';
 import { QuotesFunnelChart } from '@/components/quotes/QuotesFunnelChart';
@@ -65,7 +64,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { cn } from '@/lib/utils';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type SortOption = 'newest' | 'oldest' | 'highest' | 'lowest' | 'expiring';
 const DATE_FORMAT = 'dd/MM/yyyy';
 const sortOptions: { value: SortOption; label: string }[] = [
@@ -350,7 +348,6 @@ function QuotesHeader({ state }: { state: QuotesState }) {
         </div>
       </FadeInView>
       <div className="flex gap-2">
-        <QuotesViewSwitcher currentPath="/orcamentos" />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
@@ -694,8 +691,6 @@ function QuotesLoaded({ state }: { state: QuotesState }) {
 }
 
 export function QuotesListPage() {
-  const log = createClientLogger('quotes.list');
-  log.debug('quotes.list.view');
   const state = useQuotesListState();
   if (state.isLoading) return <QuotesLoading />;
   return <QuotesLoaded state={state} />;

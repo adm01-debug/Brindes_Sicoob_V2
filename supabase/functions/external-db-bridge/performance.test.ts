@@ -14,12 +14,12 @@ const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
 const TEST_USER_JWT = Deno.env.get("TEST_USER_JWT")!;
 const ENDPOINT = `${SUPABASE_URL}/functions/v1/external-db-bridge`;
-// Teste de contato com a edge publicada: sem ambiente configurado ele e pulado,
-// nao derrubado (QA-09). O job unitario roda sem rede.
-const SEM_AMBIENTE = !SUPABASE_URL || !SUPABASE_ANON_KEY || !TEST_USER_JWT;
 
-
-
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !TEST_USER_JWT) {
+  throw new Error(
+    "Teste de performance requer VITE_SUPABASE_URL, VITE_SUPABASE_PUBLISHABLE_KEY e TEST_USER_JWT",
+  );
+}
 
 // SLAs (ms). Ajustados a partir da telemetria validada (~1.7s média pós-otimização).
 const SLA_MEDIAN_MS = 3500;       // mediana deve ficar bem abaixo do baseline (~3000ms pré-otimização)
@@ -72,7 +72,7 @@ async function callListing(limit: number): Promise<{ ms: number; rows: any[]; st
   return { ms, rows, status: res.status };
 }
 
-Deno.test({ name: "perf: listing limit=150 enforces lightweight select (no heavy JSONB fields)", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("perf: listing limit=150 enforces lightweight select (no heavy JSONB fields)", async () => {
   const { rows, status } = await callListing(150);
   assertEquals(status, 200, "endpoint deve responder 200");
   assert(rows.length > 0, "esperava pelo menos 1 produto retornado");
@@ -92,9 +92,9 @@ Deno.test({ name: "perf: listing limit=150 enforces lightweight select (no heavy
     columnCount <= LIGHTWEIGHT_MAX_COLUMNS,
     `payload lightweight tem ${columnCount} colunas (esperado ≤ ${LIGHTWEIGHT_MAX_COLUMNS}) — regra de force-lightweight pode ter regredido`,
   );
-} });
+});
 
-Deno.test({ name: "perf: listing limit=200 stays under latency SLA (median)", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("perf: listing limit=200 stays under latency SLA (median)", async () => {
   // Warm-up para mitigar cold start da edge function
   await callListing(200);
 
@@ -117,9 +117,9 @@ Deno.test({ name: "perf: listing limit=200 stays under latency SLA (median)", ig
     median < SLA_MEDIAN_MS,
     `latência mediana ${median.toFixed(0)}ms acima do SLA ${SLA_MEDIAN_MS}ms — possível regressão de performance`,
   );
-} });
+});
 
-Deno.test({ name: "perf: small limit=10 still receives full payload (no over-eager lightweight)", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("perf: small limit=10 still receives full payload (no over-eager lightweight)", async () => {
   // Garante que o teste de performance não mascarou regressão na regra inversa:
   // listings pequenos devem manter campos completos para detail/edit pages.
   const { rows, status } = await callListing(10);
@@ -134,4 +134,4 @@ Deno.test({ name: "perf: small limit=10 still receives full payload (no over-eag
     columnCount >= FULL_MIN_COLUMNS,
     `listing pequeno (limit=10) deveria preservar payload completo (≥ ${FULL_MIN_COLUMNS} colunas), recebeu ${columnCount} — regra de lightweight pode estar agressiva demais`,
   );
-} });
+});

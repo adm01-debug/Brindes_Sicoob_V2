@@ -1,6 +1,5 @@
 /**
- * ExportComparisonButton — Exporta comparação em PDF (A4 paisagem, cabeçalho white-label
- * quando há cliente selecionado) / PNG / CSV.
+ * ExportComparisonButton — Exporta comparação em PDF (A4 paisagem) / PNG / CSV.
  */
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -8,21 +7,14 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Download, FileText, Image as ImageIcon, FileSpreadsheet, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import type { Product } from "@/hooks/useProducts";
-import { exportWhitelabelComparisonPDF } from "@/lib/pdf/whitelabel-comparison";
 
 interface Props {
   products: Product[];
   targetSelector?: string; // CSS selector for PNG capture
   formatCurrency: (v: number) => string;
-  /** Cliente selecionado na comparação; habilita cabeçalho white-label no PDF. */
-  clientId?: string | null;
 }
 
-export function ExportComparisonButton({
-  products,
-  targetSelector = "#compare-export-area",
-  clientId = null,
-}: Props) {
+export function ExportComparisonButton({ products, targetSelector = "#compare-export-area" }: Props) {
   const [busy, setBusy] = useState(false);
 
   const exportCSV = () => {
@@ -77,11 +69,48 @@ export function ExportComparisonButton({
   const exportPDF = async () => {
     setBusy(true);
     try {
-      await exportWhitelabelComparisonPDF({ targetSelector, clientId });
+      const [{ default: jsPDF }, html2canvasMod] = await Promise.all([
+        import("jspdf"),
+        import("html2canvas"),
+      ]);
+      const html2canvas = html2canvasMod.default;
+      const el = document.querySelector(targetSelector) as HTMLElement | null;
+      if (!el) { toast.error("Área não encontrada"); return; }
+      const canvas = await html2canvas(el, { backgroundColor: "#ffffff", scale: 2, useCORS: true });
+      const imgData = canvas.toDataURL("image/png");
+
+      const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      const imgWidth = pageWidth - 20;
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+      pdf.setFontSize(16);
+      pdf.text("Comparação de Produtos — Brindes Sicoob", 10, 12);
+      pdf.setFontSize(9);
+      pdf.text(new Date().toLocaleDateString("pt-BR"), pageWidth - 30, 12);
+
+      if (imgHeight < pageHeight - 25) {
+        pdf.addImage(imgData, "PNG", 10, 18, imgWidth, imgHeight);
+      } else {
+        // multiple pages
+        let position = 18;
+        let remaining = imgHeight;
+        const sliceHeight = pageHeight - 25;
+        while (remaining > 0) {
+          pdf.addImage(imgData, "PNG", 10, position - (imgHeight - remaining), imgWidth, imgHeight);
+          remaining -= sliceHeight;
+          if (remaining > 0) {
+            pdf.addPage();
+            position = 10;
+          }
+        }
+      }
+      pdf.save(`comparacao-${new Date().toISOString().slice(0, 10)}.pdf`);
       toast.success("PDF exportado");
     } catch (e) {
       console.error(e);
-      toast.error(e instanceof Error ? e.message : "Falha ao exportar PDF");
+      toast.error("Falha ao exportar PDF");
     } finally {
       setBusy(false);
     }

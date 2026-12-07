@@ -3,10 +3,7 @@ import { MockupPromptManager } from "@/components/admin/MockupPromptManager";
 import { Brain } from "lucide-react";
 import { PageSEO } from "@/components/seo/PageSEO";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function AdminPromptsIAPage() {
-  const log = createClientLogger('admin.adminpromptsiapage');
-  log.debug('admin.adminpromptsiapage.view');
   return (
     <>
       <PageSEO title="Prompts de IA" description="Configure e gerencie prompts de inteligência artificial." path="/admin/prompts-ia" noIndex />

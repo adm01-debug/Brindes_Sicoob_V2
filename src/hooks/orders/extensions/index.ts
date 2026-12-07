@@ -3,7 +3,6 @@ export * from "./useOrderInvoices";
 export * from "./useOrderLogistics";
 export * from "./useOrderAudit";
 export * from "./useOrderPayments";
-export * from "./useOrderPaymentReceipts";
 export * from "./useOrderPilotApprovals";
 export * from "./useOrderProductionReadiness";
 

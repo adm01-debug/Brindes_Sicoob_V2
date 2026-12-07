@@ -5,8 +5,6 @@ import { useRef, type KeyboardEvent, type MutableRefObject } from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { AdImageResult } from '@/components/magic-up/AdImageResult';
-import { MagicUpFeedbackPanel } from '@/components/magic-up/MagicUpFeedbackPanel';
-import { MagicUpShareButton } from '@/components/magic-up/MagicUpShareButton';
 import { MagicUpVariationComparator } from '@/components/magic-up/MagicUpVariationComparator';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
@@ -230,13 +228,6 @@ export function MagicUpResultPanel({ m }: MagicUpResultPanelProps) {
 
       <VariationNavigation state={m} />
       <MagicImageResult state={m} />
-
-      <MagicUpFeedbackPanel
-        generationId={m.currentVariation?.id ?? null}
-        authorPadrao={m.selectedClient?.name}
-      />
-
-      <MagicUpShareButton generationId={m.currentVariation?.id ?? null} />
 
       <MagicUpVariationComparator
         variations={m.variations}

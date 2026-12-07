@@ -1,9 +1,8 @@
 import { type ChangeEvent, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Camera, CheckCircle, XCircle, Loader2, Upload, MessageSquare, Link2 } from "lucide-react";
+import { Camera, CheckCircle, XCircle, Loader2, Upload, MessageSquare } from "lucide-react";
 import { type OrderRow } from "@/hooks/orders/useOrders";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { usePilotApprovals, type PilotApproval } from "@/hooks/usePilotApprovals";
 import { useAuth } from "@/contexts/AuthContext";
@@ -49,14 +48,11 @@ function mayUploadPilot(isSeller: boolean, approval?: PilotApproval): boolean {
   return approval.status === 'rejected' || approval.status === 'revision';
 }
 
-const ERRO_DESCONHECIDO = "erro desconhecido";
-
 export function PilotApprovalPanel({ order }: PilotApprovalPanelProps) {
   const { user, isVendedor, isGestorCompras, isGerentePa } = useAuth();
   const { approvals, isLoading, createApproval, updateStatus } = usePilotApprovals(order.id);
   const [isUploading, setIsUploading] = useState(false);
   const [notes, setNotes] = useState("");
-  const [mockupUrl, setMockupUrl] = useState("");
   const latestApproval = approvals[0];
   const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -66,19 +62,7 @@ export function PilotApprovalPanel({ order }: PilotApprovalPanelProps) {
       const publicUrl = await OrderService.uploadPilotPhoto(order.id, file);
       await createApproval.mutateAsync({ mockup_url: publicUrl, status: 'pending' });
     } catch (error: unknown) {
-      toast.error("Erro ao enviar foto: " + (error instanceof Error ? error.message : ERRO_DESCONHECIDO));
-    } finally {
-      setIsUploading(false);
-    }
-  };
-  const handleUrlSubmit = async () => {
-    if (!mockupUrl.trim()) return;
-    setIsUploading(true);
-    try {
-      await createApproval.mutateAsync({ mockup_url: mockupUrl.trim(), status: 'pending' });
-      setMockupUrl("");
-    } catch (error: unknown) {
-      toast.error("Erro ao registrar piloto: " + (error instanceof Error ? error.message : ERRO_DESCONHECIDO));
+      toast.error("Erro ao enviar foto: " + (error instanceof Error ? error.message : "erro desconhecido"));
     } finally {
       setIsUploading(false);
     }
@@ -89,7 +73,7 @@ export function PilotApprovalPanel({ order }: PilotApprovalPanelProps) {
       await updateStatus.mutateAsync({ id: latestApproval.id, status, notes });
       setNotes("");
     } catch (error: unknown) {
-      toast.error("Erro ao atualizar status: " + (error instanceof Error ? error.message : ERRO_DESCONHECIDO));
+      toast.error("Erro ao atualizar status: " + (error instanceof Error ? error.message : "erro desconhecido"));
     }
   };
 
@@ -102,26 +86,6 @@ export function PilotApprovalPanel({ order }: PilotApprovalPanelProps) {
       <CardContent className="p-4 space-y-4">
         <ApprovalContent approval={latestApproval} canReview={canReview} notes={notes} pending={updateStatus.isPending} onNotesChange={setNotes} onAction={status => { void handleAction(status); }} />
         <PilotUpload visible={uploadVisible} uploading={isUploading} onUpload={handleFileUpload} />
-        {uploadVisible && (
-          <div className="flex items-end gap-2 border-t border-border/40 pt-3">
-            <div className="flex-1 space-y-1">
-              <label htmlFor="pilot-mockup-url" className="flex items-center gap-1 text-[10px] font-bold uppercase text-muted-foreground">
-                <Link2 className="h-3 w-3" /> Ou use a URL de uma arte já hospedada
-              </label>
-              <Input
-                id="pilot-mockup-url"
-                type="url"
-                placeholder="https://..."
-                className="h-8 text-xs"
-                value={mockupUrl}
-                onChange={(event) => setMockupUrl(event.target.value)}
-              />
-            </div>
-            <Button size="sm" className="h-8 text-[10px]" onClick={() => { void handleUrlSubmit(); }} disabled={isUploading || !mockupUrl.trim()}>
-              Registrar
-            </Button>
-          </div>
-        )}
       </CardContent>
     </Card>
   );

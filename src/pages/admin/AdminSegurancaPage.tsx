@@ -7,7 +7,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SecureUploadManager } from "@/components/admin/security/SecureUploadManager";
 import { McpKeysList } from "@/components/admin/security/keys/McpKeysList";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 function SecurityTabs() {
   return (
     <Tabs defaultValue="central" className="space-y-6">
@@ -50,8 +49,6 @@ function SecurityTabs() {
 }
 
 export default function AdminSegurancaPage() {
-  const log = createClientLogger('admin.adminsegurancapage');
-  log.debug('admin.adminsegurancapage.view');
   return (
     <>
       <PageSEO title="Segurança" description="Central de segurança, monitoramento de acessos e restrições." path="/admin/seguranca" noIndex />

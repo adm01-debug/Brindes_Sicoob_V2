@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { getCompanyDisplayName, type CrmCompany } from "@/types/crm";
-import { ExpertChatButton } from "@/components/expert/ExpertChatButton";
 
 interface ClientDetailHeaderProps {
   client: CrmCompany;
@@ -53,10 +52,6 @@ export function ClientDetailHeader({ client }: ClientDetailHeaderProps) {
             {client.is_supplier && <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30">Fornecedor</Badge>}
             {client.ramo_atividade && <Badge variant="outline">{client.ramo_atividade}</Badge>}
           </div>
-        </div>
-        {/* DOC-03: o Flow aceitava clientId/clientName, mas nenhuma tela os enviava. */}
-        <div className="ml-auto shrink-0">
-          <ExpertChatButton clientId={client.id} clientName={name} />
         </div>
       </div>
     </div>

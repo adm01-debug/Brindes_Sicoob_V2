@@ -14,12 +14,13 @@ export interface OrderPilotApproval {
   file_path: string;
 }
 
+const ARTWORK_BUCKET = 'sicoob-order-documents';
 const artworkQueryKey = (orderId?: string) => ['sicoob-order-artwork', orderId] as const;
 const MAX_ARTWORK_BYTES = 20 * 1024 * 1024;
 const ALLOWED_ARTWORK_TYPES = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/webp']);
 const ALLOWED_ARTWORK_EXTENSIONS = new Set(['pdf', 'png', 'jpg', 'jpeg', 'webp']);
 
-function assertArtworkFile(file: File): void {
+function buildArtworkPath(orderId: string, file: File): string {
   const extension = file.name.split('.').pop()?.toLowerCase() || '';
   if (!ALLOWED_ARTWORK_EXTENSIONS.has(extension) || !ALLOWED_ARTWORK_TYPES.has(file.type)) {
     throw new Error('Envie uma arte em PDF, PNG, JPG ou WebP.');
@@ -27,6 +28,14 @@ function assertArtworkFile(file: File): void {
   if (file.size <= 0 || file.size > MAX_ARTWORK_BYTES) {
     throw new Error('A arte precisa ter conteúdo e no máximo 20 MB.');
   }
+  const baseName = file.name
+    .slice(0, -(extension.length + 1))
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9_-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 70) || 'arte';
+  return `${orderId}/artwork/${crypto.randomUUID()}-${baseName}.${extension}`;
 }
 
 export function useOrderPilotApprovals(orderId?: string) {
@@ -74,24 +83,20 @@ export function useOrderPilotApprovals(orderId?: string) {
   const uploadArtwork = useMutation({
     mutationFn: async (file: File) => {
       if (!orderId) throw new Error('Pedido não informado.');
-      assertArtworkFile(file);
-      // A arte passa pela quarentena e pelo scanner antimalware da ingestão.
-      // Finalidade `artwork_pdf` para PDF e `artwork` para imagem: o servidor
-      // não confia no MIME nem no hash informados pelo navegador.
-      const purpose = file.type === 'application/pdf' ? 'artwork_pdf' : 'artwork';
-      const form = new FormData();
-      form.append('orderId', orderId);
-      form.append('purpose', purpose);
-      form.append('file', file);
-      const { data: sessionData } = await supabase.auth.getSession();
-      const accessToken = sessionData.session?.access_token;
-      if (!accessToken) throw new Error('Sessão expirada. Entre novamente para enviar a arte.');
-      const { data, error: invokeError } = await supabase.functions.invoke('sicoob-document-ingest', {
-        body: form,
-        headers: { Authorization: `Bearer ${accessToken}` },
+      const filePath = buildArtworkPath(orderId, file);
+      const { error: uploadError } = await supabase.storage
+        .from(ARTWORK_BUCKET)
+        .upload(filePath, file, { contentType: file.type, upsert: false });
+      if (uploadError) throw uploadError;
+
+      const registration = await supabase.functions.invoke('sicoob-artwork-register', {
+        body: { orderId, filePath },
       });
-      if (invokeError) throw invokeError;
-      return data as { documentId: string; path: string; sha256: string };
+      if (registration.error) {
+        await supabase.storage.from(ARTWORK_BUCKET).remove([filePath]);
+        throw registration.error;
+      }
+      return registration.data as { artworkId: string; sha256: string };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: artworkQueryKey(orderId) });

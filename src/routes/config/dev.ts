@@ -57,10 +57,6 @@ export const devRoutes = [
     component: lazyWithRetry(() => import("@/pages/admin/qa/PreflightPage")) 
   }),
   defineRoute({
-    path: "/admin/qa/laboratorio",
-    component: lazyWithRetry(() => import("@/pages/QAPage"))
-  }),
-  defineRoute({
     path: "/admin/qa/release-evidences",
     component: lazyWithRetry(() => import("@/pages/admin/qa/ReleaseEvidencesPage"))
   }),

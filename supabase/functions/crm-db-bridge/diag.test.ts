@@ -4,12 +4,8 @@ import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.t
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
 const FN_URL = `${SUPABASE_URL}/functions/v1/crm-db-bridge`;
-// Teste de contato com a edge publicada: sem ambiente configurado ele e pulado,
-// nao derrubado (QA-09). O job unitario roda sem rede.
-const SEM_AMBIENTE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
-
-Deno.test({ name: "diag (GET ?op=diag) returns boot/runtime/isolate snapshot", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("diag (GET ?op=diag) returns boot/runtime/isolate snapshot", async () => {
   const res = await fetch(`${FN_URL}?op=diag`, {
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY },
@@ -37,9 +33,9 @@ Deno.test({ name: "diag (GET ?op=diag) returns boot/runtime/isolate snapshot", i
   // runtime
   assert(body.runtime, "runtime block missing");
   assert(body.runtime.first_request_ms === null || typeof body.runtime.first_request_ms === "number");
-} });
+});
 
-Deno.test({ name: "diag (POST { operation: 'diag' }) returns same snapshot shape", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("diag (POST { operation: 'diag' }) returns same snapshot shape", async () => {
   const res = await fetch(FN_URL, {
     method: "POST",
     headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY },
@@ -49,4 +45,4 @@ Deno.test({ name: "diag (POST { operation: 'diag' }) returns same snapshot shape
   assertEquals(res.status, 200);
   assertEquals(body.ok, true);
   assert(body.boot && body.runtime && body.isolate);
-} });
+});

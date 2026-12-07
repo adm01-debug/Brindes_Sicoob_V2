@@ -1,7 +1,7 @@
 name: 🐛 Bug Report
 description: Reportar um problema reproduzível
 title: "[BUG] "
-labels: ["bug"]
+labels: ["bug", "triage"]
 body:
   - type: textarea
     id: description

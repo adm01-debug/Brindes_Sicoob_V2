@@ -16,7 +16,6 @@ import { format } from 'date-fns';
 import { History, CheckCircle2, XCircle, Clock } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 function ApprovalStatusBadge({ request }: { request: ApprovalRequest }) {
   const variant =
     request.status === 'approved'
@@ -132,8 +131,6 @@ function ApprovalContent({
 }
 
 export default function QuoteApprovalHistoryPage() {
-  const log = createClientLogger('quotes.quoteapprovalhistorypage');
-  log.debug('quotes.quoteapprovalhistorypage.view');
   const { requests, isLoading } = useApprovalRequests();
 
   return (

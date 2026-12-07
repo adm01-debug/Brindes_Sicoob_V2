@@ -170,14 +170,11 @@
 - Prioridade: P2
 
 ### DB-14  Enums de status de pedido sem coluna
-- Status: RESOLVIDA no repositório · DROP do enum pendente do dono
-- Resolvido em: 2026-12-07
+- Status: ORFA
 - Origem: `supabase/migrations/20260503151802_66e34da7-…sql:1-17` (`order_status` pt-BR); `20251220141234_12ce9efd-…sql:3-20` (`order_status` inglês com `ready_for_pickup` + `fulfillment_status`)
-- Decisão tomada: **o CHECK é a fonte, o enum é duplicata.** `orders.status` é `text` com `orders_status_check` aceitando exatamente os 10 rótulos do enum (`rascunho`, `enviado_gestor`, `aprovado_gestor`, `enviado_vendedor`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `concluido`, `cancelado`) — medido em `pg_constraint` em 07/12/2026, com `order_status` referenciado por **0 colunas** (`pg_attribute`). Manter os dois cria duas verdades sobre a mesma etapa, e trocar a coluna para enum exigiria reescrever o fluxo e os triggers só para ganhar tipagem que o CHECK já garante.
-- Correção factual da ficha: ela dizia que `fulfillment_status` "nunca chegou ao banco". **Chegou**, como coluna `text` em `orders` com `orders_fulfillment_status_check` (`unfulfilled`, `partially_fulfilled`, `fulfilled`), e tem consumidor na UI (`src/components/orders/detail/OrderDetailHeader.tsx:29-30` usa `FULFILLMENT_COLORS`/`FULFILLMENT_LABELS`; `src/types/orders.ts:17`) e no `mcp-server/index.ts:345`. Não há enum `fulfillment_status` no banco.
-- `ready_for_pickup` ("pronto para retirada") continua inexistente: só a migration de 20/12/2025 o cita, 0 ocorrências em `src/`. Não é etapa do fluxo atual — se virar regra de negócio, entra como novo valor no CHECK, não como enum.
-- O que falta: só o `DROP TYPE public.order_status` numa migration de limpeza (junto com DB-18/DB-21). É DDL de produção — fica com o dono.
-- Impacto no negócio: nenhum em operação; o ganho é não haver duas definições divergentes de etapa de pedido.
+- Evidência: o enum `order_status` existe (`types.ts:12979-12989`), mas nenhuma coluna o referencia; o `types.ts` só usa os enums `app_role`, `org_role`, `step_up_action` e `role_migration_*`. `orders.status` é texto com CHECK (`20260927200207_duplicate_order_atomic.sql:101-106`). `fulfillment_status` (enum) e `ready_for_pickup` (retirada no local) nunca chegaram ao banco nem ao código (0 ocorrências).
+- O que falta: decidir entre enum e CHECK (e remover o enum morto); avaliar se "pronto para retirada" é etapa de negócio.
+- Impacto no negócio: baixo; a duplicidade confunde e a etapa "retirada no local" planejada não existe.
 - Esforço: P
 - Prioridade: P3
 
@@ -217,12 +214,14 @@
 ### Arte
 
 ### DB-18  Templates de mockup, mídia de componente e buckets de arte planejados
-- Status: RESOLVIDA (07/12/2026) — a ficha estava **vencida**: a biblioteca de templates de mockup existe e está montada em tela. Cadeia verificada: `src/pages/MockupGenerator.tsx:22,274` monta `src/components/mockup/MockupTemplateMenu.tsx`, que na linha 55 chama `useMockupTemplates()` (`src/hooks/useMockupTemplates.ts`), e esse hook faz `select/insert/delete/update` em `mockup_templates` com `user_id`, `personalization_areas` (jsonb), `usage_count` e incremento de uso no `onApply` (linha 69). O `SaveTemplateDialog` também está montado (linha 115). Medido no banco em 07/12: `mockup_templates` tem RLS ligada com 4 policies por dono (`Users view/insert/update/delete own mockup templates`) e 0 linhas — vazia porque é biblioteca por usuário, não porque falte tela.
-- `component_media`: **substituída com evidência** — a UI de mídia de componente grava em `kit_component_media` do catálogo externo (`src/components/admin/products/kit-components/api.ts:103-133`; `ComponentMediaManager.tsx:3` diz "no local storage"). A tabela local `component_media` tem RLS e 0 linhas, e não há `.from('component_media')` em `src/`. Preservada por regra, marcada como candidata a remoção na mesma migration de limpeza do DB-21/SIC-006.
-- Buckets: `mockup-assets` e `art-files` não existem no banco vivo (renomeados para `mockup-art-files`/`proposals`, ADR 0001); o bucket `component-media` segue com 0 objetos.
-- Impacto no negócio: o designer deixa de refazer a arte do zero — salva a configuração de áreas e reaplica em outro produto.
+- Status: ORFA
+- Origem: `supabase/migrations/20260216125012_7b8dd710-…sql:3` (`mockup_templates`); `20260325152410_9454cf25-…sql:3,8` (bucket `component-media` + tabela `component_media`); `20260215185444_…sql:3` (bucket `mockup-assets`); `20260208141021_…sql:2` (bucket `art-files`)
+- Evidência: `mockup_templates` e `component_media` estão vivas, com zero `.from()`. A UI de mídia de componente usa `kit_component_media` do catálogo externo (`src/components/admin/products/kit-components/api.ts:103-133`). O bucket `component-media` está vivo com 0 objetos e sem upload (`docs/execucao/evidencias/etapa28_buckets_orfaos_20260917.md`). Os buckets `mockup-assets` e `art-files` não existem no banco vivo (renomeados para `mockup-art-files`/`proposals`, ADR 0001).
+- O que falta: decidir sobre a biblioteca de templates de mockup e remover os objetos órfãos.
+- Impacto no negócio: a reutilização de templates de mockup, planejada, não existe; o designer refaz a arte do zero.
 - Esforço: P
 - Prioridade: P3
+
 ### Verba/Sicoob
 
 ### DB-19  Verba por cooperativa, checagem de saldo e conciliação de verba
@@ -244,30 +243,24 @@
 - Prioridade: P3
 
 ### DB-21  Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`)
-- Status: RESOLVIDA no repositório · DROP pendente do dono
-- Resolvido em: 2026-12-07
+- Status: ORFA
 - Origem: `supabase/migrations/20260503172408_b6bcb7cb-…sql:16`; `20260503175512_115f0a9c-…sql:24,44`
-- Medição no banco (07/12/2026, `pg_stat_user_tables`): `singulares` 0 · `pontos_atendimento` 0 · `pa_singularidades` 0, contra `cooperativas` 2 e `postos_atendimento` 3 linhas vivas. Nenhum `.from()` em `src/` para as três legadas; as ocorrências são só os tipos gerados (`types.ts:6838,6991`) e o comentário em `AdminCentraisPage.tsx:95` sobre a FK sem `ON DELETE`.
-- A parte que confundia quem lê já foi corrigida: `docs/architecture/ER_DIAGRAM.md` desenhava `SINGULARES → PONTOS_ATENDIMENTO` como hierarquia principal e listava as legadas em "Organização Sicoob". Agora o ER desenha `COOPERATIVAS ||--o{ POSTOS_ATENDIMENTO` + `PA_BUDGETS ||--|| POSTOS_ATENDIMENTO` e avisa que as três legadas estão vazias e não devem receber cadastro.
-- O que falta: só o `DROP` (`_backup_<tabela>` + migration de limpeza, junto com `component_media` do DB-18 e o enum morto do DB-14). É DDL de produção — fica com o dono.
-- Impacto no negócio: nenhuma tela escreve nessas tabelas, então o risco documentado (cadastro/relatório na entidade errada) vinha só da documentação — que foi corrigida.
+- Evidência: as tabelas estão vivas, com zero `.from()`. As telas usam `cooperativas`/`postos_atendimento` (`docs/execucao/evidencias/etapa22_pontos_atendimento_20260917.md`), mas o ER oficial (`docs/architecture/ER_DIAGRAM.md:21-22,36-38`) documenta as legadas como entidades principais. Constam como candidatas a remoção em `decisoes_pendentes.md:41`.
+- O que falta: aprovar a remoção e corrigir o ER.
+- Impacto no negócio: nomes duplicados da hierarquia (PA, singular) levam a cadastros e relatórios na tabela errada.
 - Esforço: P
 - Prioridade: P3
 
 ### Notificações
 
-### DB-22  Pipeline de notificações omnichannel (DND, resumo e canais)
-- Status: RESOLVIDO no pipeline · pendente só dispositivo inscrito e WhatsApp
-- Atualizado em: 2026-12-07 — a ficha estava vencida nos três pontos que reclamava
-- Origem: `docs/NOTIFICATION_SYSTEM.md:24,94-105`; `supabase/migrations/20260504210817_51f845c9-…sql:11-36`
-- **Roteamento de eventos — existe.** `20261129120000_push_real_para_notificacoes_de_negocio.sql` liga os triggers de `quotes`/`orders`/`quote_approval_tokens`/`discount_approval_requests`; o trigger `trg_workspace_notification_push` (AFTER INSERT em `workspace_notifications`) chama `public.enqueue_notification_push()`, único chamador de `send-notification` — protegido contra laço por `_shared/notification-loop-guard.ts` e `20261202130000_quebra_laco_notificacao_na_raiz.sql`.
-- **Worker de DND e resumo — existe e roda.** `cron.job` medido em 07/12/2026: `notification-queue-dispatch` ativo a cada 5 min chamando `public.dispatch_notification_queue()` (`20261130210000`), que faz `net.http_post` para `dispatch-notification-queue` lendo URL e segredo do Vault. `notification_logs` com 79.528 linhas; `scheduled_notifications` e `notification_digests` sem acúmulo (fila é consumida).
-- **Produtor de resumo — criado agora.** `notification_digests` estava em 0 porque ninguém chamava `build_pending_digests()`: o `send-digest` foi reescrito para chamá-la (EDG-22) e o comentário do código já dizia "chamada pelo pg_cron (`digest-notifications`)" **sem que o job existisse**. `20261207170000_digest_notificacoes_produtor.sql` agora cria `dispatch_digest_notifications()` (mesmo padrão Vault) e agenda `digest-notifications` diário às 08:00 UTC com assert. Coberto por `tests/edge-functions/digest-notificacoes.test.ts` (7 casos).
-- **Não Perturbe visível — criado agora.** `is_dnd_active()` não tinha consumidor; agora `useIsDndActive()` alimenta `DndStatusBanner` (`src/components/settings/NotificationPreferences.tsx:39`), avisando "silêncio ativo agora" ou "entrega normal" (3 casos em `tests/components/settings/DndStatusBanner.test.tsx`).
-- O que falta: `push_subscriptions` com **0 linhas** — medido em 07/12/2026 — ou seja, nenhum dispositivo inscrito para Web Push, e o canal **WhatsApp** (a UI já o mostra desabilitado com o motivo: conta sem número e envio inexistente).
-- Impacto no negócio: quem liga "Não Perturbe" ou "Resumo diário" tem o comportamento prometido; o push no navegador depende de o usuário inscrever o dispositivo.
-- Esforço: M (WhatsApp) · P (push)
-- Prioridade: P1 para WhatsApp
+### DB-22  Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem efeito)
+- Status: PARCIAL
+- Origem: `docs/NOTIFICATION_SYSTEM.md:24,94-105` ("✅ Canais: In-App, Email, Push, SMS, WhatsApp", "✅ Digest Diário"); `supabase/migrations/20260504210817_51f845c9-…sql:11-36` (`notification_digests`, `scheduled_notifications`)
+- Evidência: a Edge `send-notification` lê `notification_preferences`, respeita "Não perturbe" agendando em `scheduled_notifications` e agrupa em `notification_digests` (`supabase/functions/send-notification/index.ts:50-99,136-175`). Porém **nenhum** código invoca `send-notification`: a única ocorrência fora da própria função é o manifesto `supabase/functions/_shared/edge-authz-manifest.ts:105`. Nenhum worker ou cron lê `scheduled_notifications` ou `notification_digests` para entregar; só a listagem em `src/hooks/useNotificationOmnichannel.ts:9-54` e a gravação na Edge. O "envio imediato" grava `notification_logs` com `channel: 'push'` e `execution_time_ms: 0` sem enviar push (`send-notification/index.ts:107-134`). As preferências são editáveis na UI (`src/components/settings/NotificationPreferences.tsx:36-64`) e `send-digest` lê `workspace_notifications`, não `notification_digests`.
+- O que falta: rotear os eventos de negócio por `send-notification`, criar o worker agendado que despacha `scheduled_notifications` e `notification_digests` vencidos, e registrar o canal real.
+- Impacto no negócio: quem configura "Não perturbe" ou "Resumo diário" acha que está protegido, mas a configuração é ignorada e as notificações adiadas nunca chegam.
+- Esforço: M
+- Prioridade: P1
 
 ### DB-23  Web Push, SMS e WhatsApp
 - Status: NAO_INICIADA
@@ -279,14 +272,14 @@
 - Prioridade: P2
 
 ### DB-24  RPCs de notificação duplicadas e não usadas
-- Status: RESOLVIDA (07/12/2026) para as RPCs de leitura. As quatro RPCs de leitura/contagem passaram a **ter consumidor real**: `src/hooks/orders/useOrderNotifications.ts` ganhou `useUnreadNotificationsCount` (`rpc("get_unread_count")`), `useMarkNotificationRead` (`rpc("mark_notification_read", { p_notification_id })`) e `useMarkAllNotificationsRead` (`rpc("mark_all_notifications_read")`), e o componente novo `src/components/notifications/SystemAlertsSection.tsx` monta isso na Central de Notificações (`src/pages/NotificationsPage.tsx`).
-- Por que era bug e não só duplicidade: a tela lia `workspace_notifications` (com `update` direto), mas `useOrderNotifications` lia a tabela `notifications` **sem nunca marcar `is_read`** — então todo alerta de status de pedido ficava eternamente não lido e `get_unread_count()` só crescia. O hook também estava órfão (só exportado em `src/hooks/index.ts`); agora é exibido na tela.
-- Teste: `tests/components/notifications/SystemAlertsSection.test.tsx`, 4 casos (contagem, marcar uma com o id correto, marcar todas, botão desativado sem não lidas) — 4/4.
-- Continua pendente de decisão (DDL, não feita aqui): `is_dnd_active` e a `send_notification` em SQL seguem sem consumidor, porque a regra de "Não perturbe" foi reescrita em TypeScript (`send-notification/index.ts:62-76`). Usar ou remover é migration — fica com o dono.
-- Origem: `supabase/migrations/004_notification_functions.sql:6,41,54,67`; redefinidas em `20260312110229_71c6cfbf-…sql:56,91,104,117`; `20260503151554_c98e739b-…sql:35`.
-- Impacto no negócio: o usuário finalmente consegue ver e limpar os alertas de pedido e de segurança.
+- Status: ORFA
+- Origem: `supabase/migrations/004_notification_functions.sql:6,41,54,67`; redefinidas em `20260312110229_71c6cfbf-…sql:56,91,104,117`; `20260503151554_c98e739b-…sql:35` (`send_notification` SQL)
+- Evidência: `is_dnd_active`, `mark_notification_read`, `mark_all_notifications_read`, `get_unread_count` e `send_notification` estão vivas e não têm `.rpc()`, chamada por outra função, policy nem cron. A lógica de DND foi reescrita em TypeScript (`send-notification/index.ts:62-76`).
+- O que falta: usar as RPCs (contagem de não lidas, marcar como lidas) ou removê-las.
+- Impacto no negócio: baixo; manutenção dupla da regra de "Não perturbe".
 - Esforço: P
 - Prioridade: P3
+
 ### DB-25  Assinaturas Realtime sem publicação correspondente
 - Status: PARCIAL
 - Origem: `src/components/admin/DiscountApprovalHeaderBadge.tsx:20`; `src/hooks/useKitCollaboration.ts:107`; `src/services/sicoob/commonService.ts:17-24`; `src/hooks/useCustomKitsRealtime.ts:21`; `src/components/intelligence/RealtimeBadge.tsx:19,22`; `src/hooks/usePushNotifications.tsx:126,147`

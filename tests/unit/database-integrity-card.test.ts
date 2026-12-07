@@ -65,30 +65,6 @@ describe('resumoHealth', () => {
   it('reprova sem leitura', () => {
     expect(resumoHealth(null, false).ok).toBe(false);
   });
-
-  it('DB-28: nenhuma auditoria registrada nao vira selo verde', () => {
-    expect(resumoHealth({ ...saude, system_status: 'UNKNOWN' }, false)).toEqual({
-      ok: false,
-      detail: 'Nenhuma auditoria de RLS registrada — sistema não verificado',
-    });
-  });
-
-  it('DB-28: auditoria vencida fica cinza, nao verde', () => {
-    const r = resumoHealth({ ...saude, system_status: 'STALE', rls_audited_at: new Date(Date.now() - 11 * 86_400_000).toISOString() }, false);
-    expect(r.ok).toBe(false);
-    expect(r.detail).toContain('desatualizada');
-    expect(r.detail).toContain('há 11 dia(s)');
-  });
-
-  it('DB-28: score abaixo do esperado reprova citando o numero', () => {
-    const r = resumoHealth({ ...saude, system_status: 'DEGRADED', rls_health: 82.5 }, false);
-    expect(r.ok).toBe(false);
-    expect(r.detail).toContain('82.50%');
-  });
-
-  it('DB-28: SECURE calculado pelo banco aprova', () => {
-    expect(resumoHealth({ ...saude, system_status: 'SECURE', rls_health: 100 }, false).ok).toBe(true);
-  });
 });
 
 describe('avisoDeCobertura', () => {

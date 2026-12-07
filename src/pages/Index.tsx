@@ -10,7 +10,6 @@ import { CatalogToolbar } from '@/components/catalog/CatalogToolbar';
 import { CatalogActiveFilters } from '@/components/catalog/CatalogActiveFilters';
 import { CatalogContent } from '@/components/catalog/CatalogContent';
 import { CatalogStorefrontHero } from '@/components/catalog/CatalogStorefrontHero';
-import { FavoritePickerFlow } from '@/components/catalog/FavoritePickerFlow';
 import { useCatalogState } from '@/hooks/useCatalogState';
 import { BannerCarousel } from '@/components/cms/BannerCarousel';
 import type { ExternalVariantStock } from '@/hooks/useExternalVariantStock';
@@ -110,7 +109,8 @@ function activeColorFilter(catalog: CatalogState) {
 function SearchContent({ catalog }: { catalog: CatalogState }) {
   return (
     <CatalogContent
-      viewMode={catalog.viewMode}      shouldShowCatalogSkeleton={catalog.shouldShowCatalogSkeleton}
+      viewMode={catalog.viewMode}
+      shouldShowCatalogSkeleton={catalog.shouldShowCatalogSkeleton}
       shouldShowEmptyState={catalog.shouldShowEmptyState}
       catalogError={catalog.catalogError}
       onRetryCatalog={() => {
@@ -158,10 +158,6 @@ function CatalogSection({ catalog }: { catalog: CatalogState }) {
         activeFiltersCount={catalog.activeFiltersCount}
       />
       <SearchContent catalog={catalog} />
-      <FavoritePickerFlow
-        product={catalog.favoritePickerProduct}
-        onClose={() => catalog.setFavoritePickerProduct(null)}
-      />
     </section>
   );
 }

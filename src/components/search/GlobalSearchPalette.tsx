@@ -1,13 +1,9 @@
 /**
  * GlobalSearchPalette — orquestra atalhos e a visualização da busca global.
  */
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { GlobalSearchPaletteView } from './GlobalSearchPaletteView';
 import { useGlobalSearch, type SearchResult } from './useGlobalSearch';
-import {
-  VisualSearchResultsDialog,
-  type VisualSearchOutcome,
-} from './VisualSearchResultsDialog';
 
 type GlobalSearchState = ReturnType<typeof useGlobalSearch>;
 
@@ -46,16 +42,6 @@ function useResultShortcuts(search: GlobalSearchState) {
 
 export function GlobalSearchPalette() {
   const search = useGlobalSearch();
-  const [visualOutcome, setVisualOutcome] = useState<VisualSearchOutcome | null>(null);
   useResultShortcuts(search);
-  const handleVisualResults = (products: VisualSearchOutcome['products'], analysis: VisualSearchOutcome['analysis']) => {
-    search.setOpen(false);
-    setVisualOutcome({ products, analysis });
-  };
-  return (
-    <>
-      <GlobalSearchPaletteView search={search} onVisualSearchResults={handleVisualResults} />
-      <VisualSearchResultsDialog outcome={visualOutcome} onClose={() => setVisualOutcome(null)} />
-    </>
-  );
+  return <GlobalSearchPaletteView search={search} />;
 }

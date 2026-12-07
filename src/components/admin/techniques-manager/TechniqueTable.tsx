@@ -4,12 +4,10 @@ import { Switch } from "@/components/ui/switch";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
-import { useState } from "react";
-import { Trash2, Loader2, Palette, Droplets, Ruler, Hash, ListOrdered } from "lucide-react";
+import { Trash2, Loader2, Palette, Droplets, Ruler, Hash } from "lucide-react";
 import { InlineEditField } from "../InlineEditField";
 import { buildTecnicaUpdatePayload } from "@/lib/personalization/adapters";
 import type { PersonalizationTechniqueRaw } from "@/types/tecnica-unificada";
-import { TechniquePriceTiersDialog, type TechniquePriceTiersTarget } from "./TechniquePriceTiersDialog";
 
 interface TecnicaRow {
   id: string;
@@ -50,7 +48,7 @@ function getPricingBadges(tecnica: TecnicaRow) {
 const numberText = (value: number | null): string => value?.toString() ?? "";
 const nullableNumber = (value: string): number | null => value ? Number(value) : null;
 
-function TechniqueRow({ tecnica, isRemoving, onToggleStatus, onUpdate, onRemove, onShowPriceTiers, readOnly }: { tecnica: TecnicaRow; onShowPriceTiers: (t: TechniquePriceTiersTarget) => void } & Pick<TechniqueTableProps, "isRemoving" | "onToggleStatus" | "onUpdate" | "onRemove" | "readOnly">) {
+function TechniqueRow({ tecnica, isRemoving, onToggleStatus, onUpdate, onRemove, readOnly }: { tecnica: TecnicaRow } & Pick<TechniqueTableProps, "isRemoving" | "onToggleStatus" | "onUpdate" | "onRemove" | "readOnly">) {
   const pricingBadges = getPricingBadges(tecnica);
   return (
     <TableRow>
@@ -63,11 +61,6 @@ function TechniqueRow({ tecnica, isRemoving, onToggleStatus, onUpdate, onRemove,
       <TableCell>{tecnica.maxCores ? <span className="text-sm">{tecnica.minCores ?? 1} - {tecnica.maxCores}</span> : <span className="text-muted-foreground text-xs">—</span>}</TableCell>
       <TableCell><InlineEditField value={numberText(tecnica.quantidadeMinima)} disabled={readOnly} onSave={(value) => onUpdate({ id: tecnica.id, ...buildTecnicaUpdatePayload({ min_quantity: nullableNumber(value) }) })} type="number" placeholder="—" /></TableCell>
       <TableCell><InlineEditField value={numberText(tecnica.prazoEstimado)} disabled={readOnly} onSave={(value) => onUpdate({ id: tecnica.id, ...buildTecnicaUpdatePayload({ estimated_days: nullableNumber(value) }) })} type="number" placeholder="—" /></TableCell>
-      <TableCell>
-        <Button size="sm" variant="ghost" onClick={() => onShowPriceTiers({ id: tecnica.id, nome: tecnica.nome })} title="Ver faixas de preço">
-          <ListOrdered className="h-4 w-4 mr-1" />Faixas
-        </Button>
-      </TableCell>
       <TableCell className="text-center"><Switch checked={tecnica.ativo} disabled={readOnly} onCheckedChange={(checked) => onToggleStatus({ id: tecnica.id, ativo: checked })} /></TableCell>
       {!readOnly && <TableCell><Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => onRemove(tecnica.id)} disabled={isRemoving}><Trash2 className="h-4 w-4" /></Button></TableCell>}
     </TableRow>
@@ -75,10 +68,6 @@ function TechniqueRow({ tecnica, isRemoving, onToggleStatus, onUpdate, onRemove,
 }
 
 export function TechniqueTable({ tecnicas, isLoading, isRemoving, onToggleStatus, onUpdate, onRemove, readOnly = false }: TechniqueTableProps) {
-  const [faixasDe, setFaixasDe] = useState<TechniquePriceTiersTarget | null>(null);
-  const priceTiersDialog = (
-    <TechniquePriceTiersDialog tecnica={faixasDe} onOpenChange={(open) => { if (!open) setFaixasDe(null); }} />
-  );
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
@@ -97,8 +86,6 @@ export function TechniqueTable({ tecnicas, isLoading, isRemoving, onToggleStatus
   }
 
   return (
-    <>
-    {priceTiersDialog}
     <Table>
       <TableHeader>
         <TableRow>
@@ -111,17 +98,15 @@ export function TechniqueTable({ tecnicas, isLoading, isRemoving, onToggleStatus
           <TableHead>Cores</TableHead>
           <TableHead>Qtd. Mín.</TableHead>
           <TableHead>Prazo</TableHead>
-          <TableHead>Faixas</TableHead>
           <TableHead className="text-center">Status</TableHead>
           {!readOnly && <TableHead></TableHead>}
         </TableRow>
       </TableHeader>
       <TableBody>
         {tecnicas.map((tecnica) => (
-          <TechniqueRow key={tecnica.id} tecnica={tecnica} isRemoving={isRemoving} onToggleStatus={onToggleStatus} onUpdate={onUpdate} onRemove={onRemove} onShowPriceTiers={setFaixasDe} readOnly={readOnly} />
+          <TechniqueRow key={tecnica.id} tecnica={tecnica} isRemoving={isRemoving} onToggleStatus={onToggleStatus} onUpdate={onUpdate} onRemove={onRemove} readOnly={readOnly} />
         ))}
       </TableBody>
     </Table>
-    </>
   );
 }

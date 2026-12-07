@@ -5,7 +5,7 @@ import { gotoAndSettle } from '../../helpers/nav';
  * Cobre o fluxo de plataforma fechada (mem://security/password-recovery-flow):
  *  1. Usuário pede reset → solicitação criada na tabela `password_reset_requests`.
  *  2. Gestor aprova manualmente → email de reset disparado pelo Supabase Auth.
- *  3. Usuário acessa `/reset-password` com `access_token` e define nova senha.
+ *  3. Usuário acessa `/redefinir-senha` com `access_token` e define nova senha.
  *
  * Aqui validamos via UI (sem mockar) os pontos NEGATIVOS (não-bypass) e o
  * acesso POSITIVO ao formulário pós-reset:
@@ -30,10 +30,10 @@ const UNKNOWN_EMAIL = 'usuario-totalmente-inexistente-e2e@example.com';
 test.describe('P0 — Password recovery', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('positivo: /reset-password com token válido aceita senha forte e habilita submit', async ({
+  test('positivo: /redefinir-senha com token válido aceita senha forte e habilita submit', async ({
     page,
   }) => {
-    await gotoAndSettle(page, '/reset-password#access_token=fake&type=recovery');
+    await gotoAndSettle(page, '/redefinir-senha#access_token=fake&type=recovery');
     await waitRouteReady(page);
 
     const pwds = page.locator('input[type="password"]');
@@ -48,10 +48,10 @@ test.describe('P0 — Password recovery', () => {
     await expect(submit).toBeEnabled({ timeout: 4_000 });
   });
 
-  test('negativo: acesso a /reset-password SEM token → mensagem ou redirect, nunca habilita reset', async ({
+  test('negativo: acesso a /redefinir-senha SEM token → mensagem ou redirect, nunca habilita reset', async ({
     page,
   }) => {
-    await gotoAndSettle(page, '/reset-password');
+    await gotoAndSettle(page, '/redefinir-senha');
     await waitRouteReady(page);
 
     const hasInvalidMsg = await page
@@ -75,7 +75,7 @@ test.describe('P0 — Password recovery', () => {
       return route.fulfill({ status: 400, body: JSON.stringify({ error: 'weak_password' }) });
     });
 
-    await gotoAndSettle(page, '/reset-password#access_token=fake&type=recovery');
+    await gotoAndSettle(page, '/redefinir-senha#access_token=fake&type=recovery');
     await waitRouteReady(page);
 
     const pwds = page.locator('input[type="password"]');
@@ -97,7 +97,7 @@ test.describe('P0 — Password recovery', () => {
   });
 
   test('negativo: senhas divergentes mostram erro de confirmação', async ({ page }) => {
-    await gotoAndSettle(page, '/reset-password#access_token=fake&type=recovery');
+    await gotoAndSettle(page, '/redefinir-senha#access_token=fake&type=recovery');
     await waitRouteReady(page);
 
     const pwds = page.locator('input[type="password"]');
@@ -123,7 +123,7 @@ test.describe('P0 — Password recovery', () => {
       route.fulfill({ status: 500, body: JSON.stringify({ error: 'server_error' }) }),
     );
 
-    await gotoAndSettle(page, '/reset-password#access_token=fake&type=recovery');
+    await gotoAndSettle(page, '/redefinir-senha#access_token=fake&type=recovery');
     await waitRouteReady(page);
 
     const pwds = page.locator('input[type="password"]');

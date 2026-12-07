@@ -53,8 +53,7 @@ function UnsupportedPasskeyCard({ managingOther }: { managingOther: boolean }) {
           <div>
             <p className="font-medium text-foreground">Indisponível por enquanto</p>
             <p className="text-sm text-muted-foreground">
-              Este navegador não suporta WebAuthn. Use Chrome, Edge ou Safari atualizados para
-              cadastrar uma passkey.
+              O login com passkey aguarda validação segura no servidor.
             </p>
           </div>
         </div>

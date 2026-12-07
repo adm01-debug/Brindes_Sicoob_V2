@@ -2,7 +2,6 @@
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Card, CardContent } from "@/components/ui/card";
 import { GoalTracker } from "@/components/admin/GoalTracker";
-import { SalesGoalsCard } from "@/components/goals/SalesGoalsCard";
 import { OrdersHeatmap } from "@/components/admin/OrdersHeatmap";
 import { ConversionFunnel } from "@/components/intelligence/ConversionFunnel";
 import { QuotesFunnelChart } from "@/components/quotes/QuotesFunnelChart";
@@ -102,8 +101,6 @@ export default function AdminBusinessDashboardPage() {
           
           <div className="space-y-6">
             <GoalTracker />
-            {/* ADM-10: metas por periodo (semanal/trimestral) estavam prontas e sem consumidor. */}
-            <SalesGoalsCard />
           </div>
         </div>
       </div>

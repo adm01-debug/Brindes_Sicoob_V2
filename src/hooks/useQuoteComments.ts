@@ -145,35 +145,6 @@ export function useQuoteComments(quoteId: string | undefined) {
   return { comments, isLoading, addComment, updateComment, deleteComment, refetch: fetchComments };
 }
 
-/**
- * SIC-115: citar alguem com `@nome` nao gerava nada — o usuario achava que
- * tinha avisado a pessoa. Extrai os nomes citados e resolve para user_id em
- * `profiles.full_name`, aceitando o nome completo ou uma palavra dele.
- */
-async function resolveMentionedUserIds(content: string, authorId: string): Promise<string[]> {
-  const citados = [...content.matchAll(/@([\p{L}][\p{L}\d._-]*(?:\s+[\p{L}][\p{L}\d._-]*)?)/gu)]
-    .map((m) => (m[1] ?? "").trim().toLowerCase())
-    .filter((nome) => nome.length >= 2);
-  if (citados.length === 0) return [];
-
-  const { data } = await supabase
-    .from("profiles")
-    .select("user_id, full_name")
-    .not("full_name", "is", null)
-    .limit(500);
-
-  const encontrados = (data ?? [])
-    .filter((p) => {
-      const nome = (p.full_name ?? "").toLowerCase().trim();
-      if (!nome) return false;
-      return citados.some((c) => nome === c || nome.startsWith(c + " ") || nome.split(/\s+/).includes(c));
-    })
-    .map((p) => p.user_id as string)
-    .filter((uid) => uid !== authorId);
-
-  return [...new Set(encontrados)];
-}
-
 async function createCommentNotification(quoteId: string, authorId: string, content: string, parentId?: string) {
   try {
     // Get all participants in this quote's comments (except the author)
@@ -185,32 +156,18 @@ async function createCommentNotification(quoteId: string, authorId: string, cont
     const uniqueUsers = [...new Set((participants || []).map((p) => p.user_id))].filter(
       (uid) => uid !== authorId
     );
-    // SIC-115: quem foi citado com @nome recebe mesmo sem ter comentado antes.
-    const mencionados = (await resolveMentionedUserIds(content, authorId)).filter(
-      (uid) => !uniqueUsers.includes(uid)
-    );
 
-    if (uniqueUsers.length === 0 && mencionados.length === 0) return;
+    if (uniqueUsers.length === 0) return;
 
-    const preview = content.length > 60 ? content.slice(0, 60) + "?" : content;
-    const notifications = [
-      ...uniqueUsers.map((uid) => ({
-        user_id: uid,
-        title: parentId ? "Nova resposta em or?amento" : "Novo coment?rio em or?amento",
-        message: preview,
-        type: "quote_comment",
-        category: "quotes",
-        metadata: { quote_id: quoteId },
-      })),
-      ...mencionados.map((uid) => ({
-        user_id: uid,
-        title: "Voc? foi mencionado em um or?amento",
-        message: preview,
-        type: "quote_mention",
-        category: "quotes",
-        metadata: { quote_id: quoteId },
-      })),
-    ];
+    const preview = content.length > 60 ? content.slice(0, 60) + "…" : content;
+    const notifications = uniqueUsers.map((uid) => ({
+      user_id: uid,
+      title: parentId ? "Nova resposta em orçamento" : "Novo comentário em orçamento",
+      message: preview,
+      type: "quote_comment",
+      category: "quotes",
+      metadata: { quote_id: quoteId },
+    }));
 
     await supabase.from("workspace_notifications").insert(notifications);
   } catch {

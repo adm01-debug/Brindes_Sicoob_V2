@@ -11,7 +11,6 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { PageSEO } from "@/components/seo/PageSEO";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface RateLimitLog {
   id: string;
   ip_address: string;
@@ -25,8 +24,6 @@ const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : "Erro desconhecido";
 
 export default function RateLimitDashboardPage() {
-  const log = createClientLogger('ratelimitdashboardpage');
-  log.debug('ratelimitdashboardpage.view');
   const [logs, setLogs] = useState<RateLimitLog[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [stats, setStats] = useState({ totalRequests: 0, blockedRequests: 0, uniqueIPs: 0 });

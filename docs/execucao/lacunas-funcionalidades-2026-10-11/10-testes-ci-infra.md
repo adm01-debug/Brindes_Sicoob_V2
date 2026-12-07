@@ -86,10 +86,10 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Prioridade: P2
 
 ### QA-05  `no-empty-rls-policies` nunca é ligado ao CI
-- Status: COMPLETA
+- Status: ORFA
 - Origem: `tests/rls/no-empty-rls-policies.test.ts:1-25` ("RLS Coverage Gate — Falha se qualquer tabela… estiver com RLS habilitado mas SEM nenhuma policy")
-- Veredito: ligado em `.github/workflows/security-compliance.yml`, job `compliance-audit` (push na main + cron semanal), passo "Gate de tabelas com RLS habilitado e zero policies (QA-05)" com `VITE_SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` e script `npm run test:rls-empty-policies`.
-- Evidência de execução: o RPC `audit_empty_rls_policies()` existe e é chamado pelo passo; contra o projeto canônico `cfmzkthhgliqelozlmwu` devolveu **lista vazia** e o teste passou **1/1** em 2026-12-03. `assert_database_auditor()` exige `service_role`, então a chave service_role é requisito real, não atalho.
+- Evidência: o teste exige `VITE_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (`:28-32`). `ci.yml` não fornece essas variáveis, e `e2e.yml:84-92` só executa `edge-authz-bypass` e `e2e-cleanup-rate-limit`. Os secrets já existem no GitHub, falta só ligar o teste.
+- O que falta: incluir o arquivo no passo "Validar autorização remota e RLS técnico" de `e2e.yml` ou no `security-compliance.yml`.
 - Impacto no negócio: uma tabela nova pode ficar totalmente bloqueada (ou mal configurada) sem que ninguém perceba antes do usuário.
 - Esforço: P
 - Prioridade: P2
@@ -103,11 +103,14 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Esforço: P
 - Prioridade: P2
 
-### QA-07  Gate "Strict ref-warning" ligado (setup no Vitest + job no CI)
-- Status: COMPLETA
+### QA-07  Gate "Strict ref-warning" documentado, mas desligado (setups órfãos)
+- Status: ORFA
 - Origem: `docs/testing/STRICT_REF_WARNING_GATE.md:12-16` (cita steps "Strict ref-warning gate" e "Upload console snapshot" no `ci.yml`)
-- Veredito (2026-12-07): `vitest.config.ts` passou a carregar `./tests/setup-ref-warning-capture.ts` no `setupFiles` (antes só `./src/test/setup.ts`, então o capturador nunca rodava e `npm run test:strict-ref` testava sem gate). O `ci.yml` ganhou o job `strict-ref` com os dois steps que o documento prometia — `npm run test:strict-ref` e upload do artefato `console-snapshot-<run_id>` (retenção 14 dias). Job separado do `qualidade` para não dobrar o tempo do job principal. `actionlint .github/workflows/ci.yml` sem erros. O smoke `tests/admin/__strict-ref-gate-smoke.skip.ts` continua `.skip` porque testa o guard local, não este job.
-- Efeito: um `forwardRef` indevido ou um ref passado a componente de função passa a reprovar o CI em vez de virar warning silencioso no console.
+- Evidência: esses steps não existem em `ci.yml:21-135`. `vitest.config.ts:17` usa `setupFiles: './src/test/setup.ts'`, então `tests/setup-ref-warning-capture.ts` e `tests/setup.ts` nunca são carregados. `package.json:40` (`test:strict-ref`) termina em `scripts/consolidate-console-snapshot.mjs:38-41` ("sem snapshots para consolidar", exit 0). `tests/admin/__strict-ref-gate-smoke.skip.ts:12-13` cita o job `test:strict-ref-smoke`, que não existe.
+- O que falta: registrar o setup no `vitest.config.ts`, criar o step no CI ou apagar o documento e os arquivos.
+- Impacto no negócio: avisos de React que quebram menus e diálogos passam silenciosamente.
+- Esforço: P
+- Prioridade: P3
 
 ### QA-08  Markup padrão para resposta de preço sem markup (teste desligado aguardando implementação)
 - Status: NAO_INICIADA
@@ -310,12 +313,14 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Esforço: P
 - Prioridade: P3
 
-### QA-27  Teste de carga com limites que reprovam
-- Status: COMPLETA (execução periódica continua fora do CI)
+### QA-27  Teste de carga não operacional
+- Status: ORFA
 - Origem: `tests/load/basic-smoke.js:1-17` (k6 com limites p95 < 1 s e erro < 1%); `package.json:68` (`test:load`)
-- Veredito (2026-12-07): `scripts/load-test.mjs` imprimia p95 e taxa de erro mas **sempre saía com código 0** — não aprovava nem reprovava nada. Agora compara contra limites (`LOAD_TEST_P95_MS`, padrão 1000 ms, e `LOAD_TEST_MAX_ERROR_RATE`, padrão 1 %), imprime o resultado da comparação e sai com código 1 na violação; concorrência e volume também são configuráveis (`LOAD_TEST_CONCURRENCY`, `LOAD_TEST_REQUESTS`). Não entra no CI porque depende de um ambiente publicado (exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY`).
-- O que falta: agendar a execução em homologação — depende de runner com acesso ao ambiente (QA-54).
-- Impacto no negócio: a capacidade para campanhas com picos de pedidos passa a ter como ser medida com veredito objetivo.
+- Evidência: o script k6 não tem runner, script npm nem workflow (k6 não é dependência). `scripts/load-test.mjs:6-8` dispara 1.000 requisições contra o `health-check` do projeto canônico, sem limites de aprovação e fora do CI.
+- O que falta: executar periodicamente em homologação, com limites que reprovem.
+- Impacto no negócio: a capacidade para campanhas com picos de pedidos é desconhecida.
+- Esforço: P
+- Prioridade: P3
 
 ### F. PWA
 
@@ -504,11 +509,11 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-45  Templates e CODEOWNERS com referências quebradas
-- Status: RESOLVIDA (2026-12-07)
+- Status: ORFA
 - Origem: `plano-workflows…:144,146` (etapas 77 e 79)
-- Evidência do estado anterior: dois templates de PR com md5 idêntico (`5cf1313598536a04636487813b2cef0f`), ambos com o rodapé apontando para a sessão de outro agente (`https://claude.ai/code/session_01AP1isQxX3w6D7nw4D5fgdB`); `.github/ISSUE_TEMPLATE/config.yml` apontava para `adm01-debug/Promo_Gifts`; label `triage` inexistente em ambos os formulários; `.github/CODEOWNERS` listava `.env.example`, `pnpm-lock.yaml` e `bun.lock`, que não existem no repo.
-- Correção aplicada: removido o duplicado `pull_request_template.md` (conteúdo 100% igual ao canônico, nada se perdeu) e mantido `.github/PULL_REQUEST_TEMPLATE.md` como fonte única; rodapé de sessão alheia trocado por instrução neutra; `config.yml` agora aponta `CONTRIBUTING.md` e o canal de segurança para `adm01-debug/Brindes_Sicoob_V2`; label `triage` removida de `bug_report.yml:4` e `feature_request.yml:4` (labels existentes: `bug`, `enhancement`); CODEOWNERS reduzido de 22 para 19 linhas, mantendo `package-lock.json` (o lockfile real) e removendo os três arquivos inexistentes.
-- Verificação executada: `yaml.safe_load` OK nos três arquivos de `.github/ISSUE_TEMPLATE/`; `grep -c Promo_Gifts` em `config.yml` = 0; `ls .github | grep -i pull_request` = 1 arquivo; `grep -c claude.ai/code/session_` = 0.
+- Evidência: há dois templates de PR divergentes (`.github/PULL_REQUEST_TEMPLATE.md` com 50 linhas e `.github/pull_request_template.md` com 26). `.github/ISSUE_TEMPLATE/config.yml:3-8` aponta para `adm01-debug/Promo_Gifts`. A label `triage` não existe (`bug_report.yml:4`, `feature_request.yml:4`; API labels). `.github/CODEOWNERS:18,20,22` referencia `.env.example`, `pnpm-lock.yaml` e `bun.lock`, que não existem.
+- O que falta: unificar o template, corrigir as URLs, criar a label e limpar o CODEOWNERS.
+- Impacto no negócio: bugs reportados vão parar em outro repositório.
 - Esforço: P
 - Prioridade: P3
 
@@ -532,17 +537,20 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 
 ### I. Scripts npm
 
-### QA-48  Scripts npm quebrados ou ilusórios (todos corrigidos)
-- Status: COMPLETA
+### QA-48  Scripts npm quebrados ou ilusórios
+- Status: ORFA
 - Origem: `package.json` (bloco `scripts`)
-- Veredito (2026-12-07): `test:e2e:smoke:2h` **removido** — filtrava a tag `@smoke-2h`, que não existe em nenhum spec, e portanto rodava o smoke inteiro fingindo ser um recorte de 2 h (`npm run test:e2e:smoke -- --tag <regex>` cobre o caso real). `test:fuzzing` (`tests/unit/fuzzing.test.ts`) foi **reescrito contra o código real**: os validadores locais que testavam a si mesmos saíram e os 18 casos passam agora pelo `productFormSchema` usado no cadastro de produto. `test:simulation` (`scripts/simulate-webhooks.mjs`) **falha com exit 2** quando falta `WEBHOOK_HMAC_SECRET` — antes assinava com `test-secret` e todo request voltava 401 sem explicar o motivo. `test:strict-ref` entrou no CI (QA-07).
-- Efeito: os comandos documentados deixam de dar falso positivo.
+- Evidência: `package.json:43` (`test:e2e:smoke:2h` filtra a tag `@smoke-2h`, que não existe em nenhum spec). `:35` (`test:cleanup` limpa um e-mail fixo `test@example.com` com `dryRun:false`). `:69` (`test:fuzzing` roda `tests/unit/fuzzing.test.ts`, que não importa código real). `:67` (`test:simulation` exige `WEBHOOK_HMAC_SECRET`, inexistente). `:40` (`test:strict-ref`, ver QA-07). Nenhuma referência de arquivo em `package.json` aponta para arquivo inexistente (verificado).
+- O que falta: corrigir ou remover.
+- Impacto no negócio: comandos documentados dão falso positivo.
+- Esforço: P
+- Prioridade: P3
 
 ### QA-49  Gates de qualidade prontos que nunca rodam contra o código real
-- Status: COMPLETA (parte estática; o healthcheck foi para QA-40)
+- Status: ORFA
 - Origem: `package.json:16,37,39,66`; `docs/GO_LIVE_CHECKLIST.md:12` ("Preflight check passando (`npm run healthcheck`)")
-- Veredito: `check-search-imports.mjs` e `check-sicoob-hardcoded-colors.mjs` entraram no `ci.yml` (passo "Gates estáticos que existiam mas nunca rodavam (QA-49)"), registrados como `npm run check:search-imports` / `npm run check:sicoob-colors`. Ambos com exit 0 na árvore atual em 2026-12-03.
-- Decisão de escopo: `scripts/check-edge-functions-health.mjs` bate HTTP nas Edge Functions publicadas e precisa de `VITE_SUPABASE_URL`/`SUPABASE_ANON_KEY` — é pós-deploy, não CI, e segue em QA-40. `scripts/check_tables.js` só imprime a lista de tabelas do catálogo externo, não é gate. `check:route-error-element`/`check:route-ref-usage` continuam exercitados só por fixture e `healthcheck` continua fora do CI (QA-40).
+- Evidência: `check:route-error-element` e `check:route-ref-usage` só são exercitados em fixtures temporárias (`tests/admin/route-error-element-checker.test.ts:31`, `tests/admin/route-ref-checker.test.ts:26`), nunca contra `src`. `test:price-freshness` e `scripts/check-price-freshness-coverage.mjs` estão fora do CI. `healthcheck` está fora do CI e de qualquer pós-deploy. O `typecheck` completo e o `lint:check` completo não rodam: o CI usa só as baselines, hoje em zero (`.typecheck-baseline.json`, `.eslint-baseline.json`).
+- O que falta: adicionar ao `ci.yml` (são baratos) e ligar o `healthcheck` ao pós-deploy (QA-40).
 - Impacto no negócio: regressões de roteamento e de frescor de preço passam sem bloqueio.
 - Esforço: P
 - Prioridade: P2
@@ -568,16 +576,11 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-52  Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` histórico
-- Status: PARCIAL (2026-12-07)
+- Status: ORFA
 - Origem: os próprios scripts; `docs/OBSERVABILITY.md:121` (gate de Request-Id, ver QA-63)
 - Evidência (sem consumidor em npm, workflows, husky, outros scripts ou testes): `scripts/api_map.cjs`, `generate_api_map.js`, `audit-technical-rls.sql`, `check-edge-functions-health.mjs`, `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs`, `compare-edge-functions.mjs`, `fix-edge-cors-allowlist.mjs`, `migrate-edge-cors-allowlist.mjs`, `generate-routes-map.mjs`, `md-to-pdf-stub.mjs` (stub), `triage-edge-typecheck.mjs` com `typecheck-edge-functions.mjs`, `validate-docs-consistency.mjs`, `validate-lovable-sync-target.mjs`, `validate-wcag-colors.mjs`, `check_tables.js` e `db/compare-types-api.mjs`. Em `scripts/revisao/` há 18 arquivos (geradores Python, `*.cenarios.tsx`, `vitest-*.config.ts`) citados só em `docs/execucao/*`.
 - O que falta: ligar os úteis (cores WCAG, saúde das funções, consistência de documentação) e arquivar o resto.
 - Impacto no negócio: ferramentas pagas em horas de desenvolvimento não protegem nada.
-- **Progresso em 2026-12-07:** `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs` e `generate-routes-map.mjs` já estavam religados por agente anterior (`check:search-imports`, `check:sicoob-colors`, `check:routes-map`). Nesta rodada foram religados três gates que estavam sem consumidor: `check:wcag-colors` (`scripts/validate-wcag-colors.mjs`), `check:docs-consistency` (`scripts/validate-docs-consistency.mjs`) e `check:edge-health` (`scripts/check-edge-functions-health.mjs`, manual — exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY`).
-- **Achado real ao religar o WCAG:** `npm run check:wcag-colors` sai com código 1 — par `brand vs background` no modo light mede **2.67:1**, abaixo do mínimo 4.5:1 do AA (os outros 8 pares passam, dark mode incluso). O gate estava órfão justamente por mascarar essa reprovação. Corrigir exige decisão de design sobre o tom da marca, registrada em "Próximos passos" do relatório da sessão.
-- `npm run check:docs-consistency` sai com código 0 (5 rotas críticas conferidas), então já pode entrar no CI.
-- **Não religados (com motivo):** `compare-edge-functions.mjs` e `triage-edge-typecheck.mjs`/`typecheck-edge-functions.mjs` foram superados por `check:edge-publicado`, `check:edge-publicado:gate` e pelo gate de typecheck de edge do CI; `fix-edge-cors-allowlist.mjs`/`migrate-edge-cors-allowlist.mjs` eram scripts de migração one-shot já aplicados (allowlist zerada em SIC-047); `validate-lovable-sync-target.mjs`, `md-to-pdf-stub.mjs`, `api_map.cjs`, `generate_api_map.js`, `check_tables.js`, `audit-technical-rls.sql` e `db/compare-types-api.mjs` são utilitários históricos/exploratórios sem uso no fluxo atual; `scripts/revisao/` são 18 geradores Python de análise histórica citados só em `docs/execucao/*`.
-- **Nenhum arquivo removido** — a instrução do dono é preservar trabalho de outro agente; os não religados ficam registrados como reserva histórica.
 - Esforço: P
 - Prioridade: P3
 
@@ -593,13 +596,11 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P3
 
 ### QA-54  Runner self-hosted abandonado, mas ainda registrado no repositório
-- Status: RESOLVIDA no repositório · desregistro pendente do dono
-- Resolvido em: 2026-12-07
-- Origem: `infrastructure/github-runner/docker-compose.yml`
-- Evidência: nenhum workflow usa `self-hosted` (`grep -rn "self-hosted" .github/workflows/` vazio; 27 jobs em `ubuntu-latest`, 1 em `ubuntu-24.04`). O compose monta `/var/run/docker.sock` e desliga o auto-update; num repositório **público com forks habilitados**, uma PR de fork pode apontar `runs-on: self-hosted` e ganhar root no VPS — é o achado F-093 de `docs/qa/02-CENARIOS.md`.
-- O que foi feito: `infrastructure/github-runner/README.md` documenta o diretório como desativado, explica o risco (socket do Docker + repo público + `DISABLE_AUTO_UPDATE`), registra que nada aponta para ele e lista o procedimento seguro caso um runner volte a ser necessário (repo privado, efêmero, sem bind do socket, aprovação de todos os contribuidores externos). O compose é **preservado** — apagar arquivo de outra sessão não é decisão deste fluxo.
-- O que falta: remover os runners `vps-runner-*` em Settings → Actions → Runners e derrubar a stack `github-runner` no Portainer. É infraestrutura de produção — fica com o dono.
-- Impacto no negócio: a superfície de root remoto continua aberta até o desregistro; o risco agora está escrito no lugar onde alguém iria copiar o compose.
+- Status: ORFA
+- Origem: `infrastructure/github-runner/docker-compose.yml:1-63`
+- Evidência: nenhum workflow usa `self-hosted` desde `dc08200`. A API mostra 3 runners `vps-runner-*` registrados (1 `online`, 2 `offline`). O compose monta `/var/run/docker.sock` (`:57`) e desliga o auto-update (`:55`).
+- O que falta: remover os runners, derrubar a stack no Portainer e apagar (ou documentar) o diretório.
+- Impacto no negócio: um servidor com acesso total ao Docker continua ligado ao repositório privado sem uso.
 - Esforço: P
 - Prioridade: P2
 
@@ -729,7 +730,7 @@ Legenda da última coluna: **[FUNC]** esconde funcionalidade não implementada; 
 |---|---|---|
 | tests/lib/personalization/adapters/price-response.adapter.test.ts:162 | `it.skip` "ativar quando defaults explícitos para markup ausente forem implementados (passo 4 do plano de fallback)" | [FUNC] |
 | tests/rls/personas.test.ts:17 | `describe.skip` sem `TEST_SELLER_PASSWORD`/`TEST_ADMIN_PASSWORD` | [ENV][PERM] |
-| tests/rls/no-empty-rls-policies.test.ts:32 | `describe.skip` sem `VITE_SUPABASE_URL`+`SUPABASE_SERVICE_ROLE_KEY` (o CI agora fornece via `security-compliance.yml`) | [ENV][PERM] |
+| tests/rls/no-empty-rls-policies.test.ts:32 | `describe.skip` sem `VITE_SUPABASE_URL`+`SUPABASE_SERVICE_ROLE_KEY` (não fornecidos em nenhum job) | [ENV][PERM] |
 | tests/integration/discountApprovalFlow.test.ts:370 | `describe.skip` sem `INTEGRATION_TEST_*` | [ENV][PERM] |
 | tests/rls/e2e-cleanup-rate-limit.test.ts:26 | sem `RUN_REMOTE_RLS_TESTS=1` (roda só em e2e.yml:84-92) | [ENV] |
 | tests/security/edge-authz-bypass.test.ts:29 | sem `RUN_REMOTE_AUTHZ_TESTS=1` (roda só em e2e.yml:84-92) | [ENV] |

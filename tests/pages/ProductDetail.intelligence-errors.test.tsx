@@ -51,7 +51,6 @@ vi.mock("@/utils/undoToast", () => ({ showUndoToast: vi.fn() }));
 vi.mock("react-helmet-async", () => ({ Helmet: ({ children }: { children: ReactNode }) => <>{children}</> }));
 vi.mock("@/components/products/ProductStickyHeader", () => ({ ProductStickyHeader: () => null }));
 vi.mock("@/components/products/SimilarProducts", () => ({ SimilarProducts: () => null }));
-vi.mock("@/components/products/FrequentlyBoughtTogetherCard", () => ({ FrequentlyBoughtTogetherCard: () => null }));
 vi.mock("@/components/products/SmartRecommendations", () => ({ SmartRecommendations: () => null }));
 vi.mock("@/components/products/StockHistoryChart", () => ({ StockHistoryChart: () => null }));
 vi.mock("@/components/products/SalesHistoryChart", () => ({ SalesHistoryChart: () => null }));

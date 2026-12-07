@@ -23,10 +23,6 @@ vi.mock("@/components/magic-up/MagicUpVariationComparator", () => ({
   MagicUpVariationComparator: () => <div data-testid="comparator-stub" />,
 }));
 
-vi.mock("@/components/magic-up/MagicUpFeedbackPanel", () => ({
-  MagicUpFeedbackPanel: () => <div data-testid="feedback-panel-stub" />,
-}));
-
 type StubState = Parameters<typeof MagicUpResultPanel>[0]["m"];
 
 function buildStubState({
@@ -3140,12 +3136,10 @@ describe("MagicUpResultPanel — Onda 5: próximo Tab target após troca de vari
       const newDot = getDots()[target];
       newDot.focus();
       const after = pressTab(newDot, container);
-      // Após o dot ativo, o próximo focável é "Avançar" (se enabled), o thumb ativo
-      // ou o botão do link público, que fica no fim do painel de resultado.
+      // Após o dot ativo, o próximo focável é "Avançar" (se enabled) ou o thumb ativo
       const candidates = [
         screen.queryByRole("button", { name: "Avançar" }),
         thumbs[target],
-        screen.queryByRole("button", { name: /Link público para o cliente/ }),
       ].filter(Boolean);
       expect(candidates).toContain(after);
     }

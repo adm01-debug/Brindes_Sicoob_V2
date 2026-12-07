@@ -1,5 +1,3 @@
-import { useCallback } from "react";
-import { useSearchParams } from "react-router-dom";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Building2, Landmark, Wallet, Users, BellRing, UserCog, ShieldCheck } from "lucide-react";
 import { CooperativasTab } from "./tabs/CooperativasTab";
@@ -10,35 +8,7 @@ import { NotificationSettingsTab } from "./tabs/NotificationSettingsTab";
 import { ApprovalDelegationsTab } from "./tabs/ApprovalDelegationsTab";
 import { ApprovalPolicyTab } from "./tabs/ApprovalPolicyTab";
 
-/** Abas da gestão Sicoob. A aba viva fica na URL (`?aba=`) para link direto funcionar. */
-const ABAS = [
-  "cooperativas",
-  "pas",
-  "budgets",
-  "users",
-  "notifications",
-  "delegations",
-  "policies",
-] as const;
-type Aba = (typeof ABAS)[number];
-const ABA_PADRAO: Aba = "cooperativas";
-
 const SicoobManagementPage = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const abaDaUrl = searchParams.get("aba");
-  const aba: Aba = ABAS.includes(abaDaUrl as Aba) ? (abaDaUrl as Aba) : ABA_PADRAO;
-
-  const trocarAba = useCallback(
-    (valor: string) => {
-      const proximos = new URLSearchParams(searchParams);
-      if (valor === ABA_PADRAO) proximos.delete("aba");
-      else proximos.set("aba", valor);
-      setSearchParams(proximos, { replace: true });
-    },
-    [searchParams, setSearchParams],
-  );
-
   return (
     <div className="container mx-auto py-6 space-y-6">
       <div className="flex flex-col gap-2">
@@ -48,7 +18,7 @@ const SicoobManagementPage = () => {
         </p>
       </div>
 
-      <Tabs value={aba} onValueChange={trocarAba} className="space-y-4">
+      <Tabs defaultValue="cooperativas" className="space-y-4">
         <TabsList className="grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3 xl:w-[1085px] xl:grid-cols-7">
           <TabsTrigger value="cooperativas" className="flex items-center gap-2">
             <Landmark className="h-4 w-4" />

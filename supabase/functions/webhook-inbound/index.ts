@@ -7,18 +7,14 @@ import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
-import {
-  decideInbound,
-  isValidSlug,
-  MAX_PAYLOAD_BYTES,
-  parsePayloadSafely,
-} from "./inbound-policy.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-signature-256, x-event",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
+
+const MAX_PAYLOAD_BYTES = 1_048_576;
 
 async function hmacSign(payload: string, secret: string): Promise<string> {
   const enc = new TextEncoder();
@@ -27,6 +23,13 @@ async function hmacSign(payload: string, secret: string): Promise<string> {
   );
   const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
   return encodeHex(new Uint8Array(sig));
+}
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
 }
 
 Deno.serve(async (req) => {
@@ -51,7 +54,7 @@ Deno.serve(async (req) => {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    if (!isValidSlug(slug)) {
+    if (!/^[a-z0-9][a-z0-9_-]{0,99}$/i.test(slug)) {
       return new Response(JSON.stringify({ error: "slug inválido" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -102,17 +105,17 @@ Deno.serve(async (req) => {
     const secret = refDoSegredo === ""
       ? null
       : (await resolveCredential(refDoSegredo)).value;
-    const expectedHex = secret ? await hmacSign(rawBody, secret) : null;
-    const decision = decideInbound({
-      endpoint,
-      secret,
-      signatureHeader,
-      expectedHex,
-      eventType,
-    });
-    const { signatureValid, eventAllowed, accepted, status: rejectionStatus, error: decisionError } = decision;
+    let signatureValid = false;
+    if (secret) {
+      const expected = "sha256=" + await hmacSign(rawBody, secret);
+      const provided = signatureHeader.startsWith("sha256=") ? signatureHeader : "sha256=" + signatureHeader;
+      signatureValid = timingSafeEqual(expected, provided);
+    }
+    const eventAllowed = endpoint.allowed_events.length === 0 || endpoint.allowed_events.includes(eventType);
+    const accepted = signatureValid && eventAllowed;
 
-    const parsedPayload = parsePayloadSafely(rawBody);
+    let parsedPayload: unknown = null;
+    try { parsedPayload = JSON.parse(rawBody); } catch { /* keep null */ }
 
     const { error: eventError } = await supabase.from("inbound_webhook_events").insert({
       endpoint_id: endpoint.id,
@@ -121,7 +124,9 @@ Deno.serve(async (req) => {
       signature_valid: signatureValid,
       processed: accepted,
       source_ip: sourceIp,
-      error: decisionError,
+      error: !signatureValid
+        ? "HMAC inválido ou ausente"
+        : eventAllowed ? null : "Evento não permitido para este endpoint",
     });
     // Não confirme o recebimento ao emissor se o evento não foi duravelmente registrado.
     // Isso permite que o mecanismo de retry do emissor recupere a entrega.
@@ -136,12 +141,14 @@ Deno.serve(async (req) => {
     });
     if (metricsError) console.error("Falha ao atualizar métricas do webhook:", metricsError.message);
 
-    if (!accepted) {
-      const mensagem = signatureValid
-        ? "Evento não permitido"
-        : "Assinatura inválida";
-      return new Response(JSON.stringify({ error: mensagem }), {
-        status: rejectionStatus, headers: { ...corsHeaders, "Content-Type": "application/json" },
+    if (!signatureValid) {
+      return new Response(JSON.stringify({ error: "Assinatura inválida" }), {
+        status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    if (!eventAllowed) {
+      return new Response(JSON.stringify({ error: "Evento não permitido" }), {
+        status: 422, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 

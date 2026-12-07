@@ -19,7 +19,6 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { TechniqueChangeDialog, DeleteMockupDialog } from "./mockup-generator/MockupDialogs";
 import { MockupToolbar } from "./mockup-generator/MockupToolbar";
-import { MockupTemplateMenu } from "@/components/mockup/MockupTemplateMenu";
 import { MockupEmptyState } from "./mockup-generator/MockupEmptyState";
 import { useKeyboardShortcuts } from "@/components/mockup/KeyboardShortcuts";
 import { GeneratingOverlay } from "@/components/mockup/GeneratingOverlay";
@@ -270,13 +269,9 @@ function MockupTabHeader({ mg }: { mg: MockupState }) {
     <TabsList><TabsTrigger value="generator" className="flex items-center gap-2"><Wand2 className="h-4 w-4" /> Gerar Mockup</TabsTrigger>
       <TabsTrigger value="history" className="flex items-center gap-2"><History className="h-4 w-4" /> Histórico ({mg.mockupHistory.length})</TabsTrigger>
     </TabsList>
-    <div className="flex items-center gap-2">
-      <MockupTemplateMenu currentAreas={mg.personalizationAreas}
-        onApply={(areas) => mg.setPersonalizationAreas(areas)} />
-      <MockupToolbar canUndo={mg.positionHistory.canUndo} canRedo={mg.positionHistory.canRedo}
-        onUndo={() => restorePosition('undo', mg)} onRedo={() => restorePosition('redo', mg)}
-        isDraftSaving={mg.isDraftSaving} lastSaved={mg.lastSaved} draftError={mg.draftError} />
-    </div>
+    <MockupToolbar canUndo={mg.positionHistory.canUndo} canRedo={mg.positionHistory.canRedo}
+      onUndo={() => restorePosition('undo', mg)} onRedo={() => restorePosition('redo', mg)}
+      isDraftSaving={mg.isDraftSaving} lastSaved={mg.lastSaved} draftError={mg.draftError} />
   </div>;
 }
 
@@ -439,7 +434,6 @@ function MockupDialogs({ mg, technique }: { mg: MockupState; technique: Techniqu
       onOpenChange={technique.setColorConfigDialogOpen} techniqueName={mg.selectedTechnique?.name || ''}
       techniqueCode={mg.selectedTechnique?.code} detectedColors={mg.logoColorAnalysis.colors} currentConfig={mg.techniqueColorConfig}
       onConfirm={(config) => confirmColorConfig(config, mg)} /></Suspense>
-    <Suspense fallback={null}><AIMockupAssistant productName={mg.selectedProduct?.name} techniqueName={mg.selectedTechnique?.name}
-      techniques={mg.techniques} onApplyTechnique={(id) => technique.handleTechniqueChange(mg.techniques.find(t => t.id === id) ?? null)} /></Suspense>
+    <Suspense fallback={null}><AIMockupAssistant productName={mg.selectedProduct?.name} techniqueName={mg.selectedTechnique?.name} /></Suspense>
   </>;
 }

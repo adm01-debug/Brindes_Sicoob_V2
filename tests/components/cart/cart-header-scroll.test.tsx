@@ -95,10 +95,8 @@ describe("ScrollArea", () => {
 });
 
 describe("CartHeaderButton — janela baixa", () => {
-  // `100dvh` em vez da variável do Radix: ela é publicada só na abertura do
-  // popover e congelava o teto quando a janela mudava depois.
-  const panelWithFooter = "max-h-[min(calc(440px+15.5rem),calc(100dvh-4.5rem))]";
-  const panelWithoutFooter = "max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]";
+  const panelWithFooter = "max-h-[min(calc(440px+15.5rem),var(--radix-popover-content-available-height))]";
+  const panelWithoutFooter = "max-h-[min(calc(440px+4.5rem),var(--radix-popover-content-available-height))]";
 
   it("limita o painel e deixa a lista ceder altura para o rodapé", async () => {
     renderWithProviders(<CartHeaderButton />, { route: "/" });
