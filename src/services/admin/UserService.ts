@@ -59,7 +59,7 @@ export class UserService {
       },
     });
     if (error) throw error;
-    if (data?.error) throw new Error(data.error);
+    if (data?.error) throw new Error((data as { message?: string }).message ?? data.error);
     return data;
   }
 
@@ -68,7 +68,7 @@ export class UserService {
       body: { action: "delete", user_id: userId },
     });
     if (error) throw error;
-    if (data?.error) throw new Error(data.error);
+    if (data?.error) throw new Error((data as { message?: string }).message ?? data.error);
     return data;
   }
 

@@ -162,3 +162,43 @@ export function atendeUf(transportadora: Pick<TransportadoraEspelho, 'estados_at
   const alvo = uf.trim().toUpperCase();
   return ufs.some((u) => u.trim().toUpperCase() === alvo);
 }
+
+export interface TarifaEspelho {
+  source_id: string;
+  nome: string;
+  tabela_frete: unknown;
+  prazo_por_trecho: unknown;
+}
+
+/** Le do espelho as transportadoras com tarifa de frete cadastrada (PLB-09). */
+export async function fetchTarifasFromEspelho(limit = 500): Promise<{
+  tarifas: TarifaEspelho[];
+  ok: boolean;
+  error?: string;
+}> {
+  const { data, error } = await untypedFrom<{
+    source_id: string;
+    nome_fantasia: string | null;
+    razao_social: string | null;
+    tabela_frete: unknown;
+    prazo_por_trecho: unknown;
+  }>('espelho_transportadoras')
+    .select('source_id,nome_fantasia,razao_social,tabela_frete,prazo_por_trecho')
+    .eq('ativo', true)
+    .order('razao_social', { ascending: true })
+    .limit(limit);
+
+  if (error) {
+    return { tarifas: [], ok: false, error: error.message };
+  }
+  const linhas: Array<{ source_id: string; nome_fantasia: string | null; razao_social: string | null; tabela_frete: unknown; prazo_por_trecho: unknown }> = data ?? [];
+  const tarifas = linhas
+    .filter((linha) => linha.tabela_frete !== null)
+    .map((linha) => ({
+      source_id: linha.source_id,
+      nome: (linha.nome_fantasia ?? linha.razao_social ?? '').trim() || 'Transportadora sem nome',
+      tabela_frete: linha.tabela_frete,
+      prazo_por_trecho: linha.prazo_por_trecho,
+    }));
+  return { tarifas, ok: true };
+}

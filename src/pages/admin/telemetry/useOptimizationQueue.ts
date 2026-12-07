@@ -2,9 +2,9 @@
  * useOptimizationQueue
  * --------------------------------------------------------------
  * Gerencia a fila automática de otimizações:
- *   - lista os itens (auto-refresh 10s)
- *   - enfileira novos itens
- *   - executa uma de cada vez via `claim_next_optimization` + `complete_optimization`
+ *   - executa uma de cada vez via `claim_next_optimization` + `apply_optimization_action` + `complete_optimization`
+ *   - item sem acao automatica vira checklist manual (`finalStatus: 'skipped' | 'blocked' = 'skipped'`,
+ *     `reason: 'no_executor'`) e a fila continua
  *   - respeita o guardrail (`check_telemetry_regression`): se status = 'regression',
  *     o item é marcado como 'blocked' e a fila pausa.
  */
@@ -73,12 +73,19 @@ export function useOptimizationQueue() {
   const invalidate = () => queryClient.invalidateQueries({ queryKey: QUEUE_KEY });
 
   const enqueue = useCallback(
-    async (input: { title: string; description?: string; category?: string; priority?: number }) => {
+    async (input: {
+      title: string;
+      description?: string;
+      category?: string;
+      priority?: number;
+      action?: Record<string, unknown>;
+    }) => {
       const { error } = await supabase.rpc('enqueue_optimization' as never, {
         _title: input.title,
         _description: input.description ?? null,
         _category: input.category ?? 'performance',
         _priority: input.priority ?? 100,
+        _action: input.action ?? null,
       } as never);
       if (error) {
         toast.error(`Falha ao enfileirar: ${error.message}`);
@@ -110,8 +117,8 @@ export function useOptimizationQueue() {
     invalidate();
   }, []);
 
-  /** Executa um item: simula trabalho leve + checa guardrail. */
-  const runOne = useCallback(async (): Promise<'skipped' | 'blocked' | 'empty' | 'error'> => {
+  /** Executa um item: aplica a acao declarada e checa o guardrail. */
+  const runOne = useCallback(async (): Promise<'skipped' | 'done' | 'blocked' | 'empty' | 'error'> => {
     const { data: claimed, error: claimErr } = await supabase.rpc('claim_next_optimization' as never);
     if (claimErr) {
       toast.error(`Falha ao reivindicar: ${claimErr.message}`);
@@ -124,21 +131,50 @@ export function useOptimizationQueue() {
     const item = (Array.isArray(claimedResult) ? claimedResult[0] : claimedResult) as OptimizationItem;
     invalidate();
 
-    // Aguarda janela curta para guardrail medir possíveis regressões pós-execução.
+    // Aplica a acao declarada no item (quando houver). Sem acao = checklist manual.
+    const action = (item.result as { action?: Record<string, unknown> } | null)?.action;
+    let applied = false;
+    let notes: string;
+    let resultPayload: Record<string, unknown>;
+    let errorMsg: string | null = null;
+
+    if (action) {
+      const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, {
+        _action: action,
+        _dry_run: false,
+      } as never);
+      if (applyErr) {
+        errorMsg = applyErr.message;
+        notes = `Executor falhou: ${applyErr.message}`;
+        resultPayload = { action, failed_at: new Date().toISOString() };
+      } else {
+        const outcome = (appliedData ?? {}) as { applied?: boolean; skipped_reason?: string; kind?: string; target?: string };
+        applied = outcome.applied === true;
+        notes = applied
+          ? `Aplicado automaticamente (${outcome.kind ?? 'acao'} em ${outcome.target ?? '?'}).`
+          : `Nao aplicado: ${outcome.skipped_reason ?? 'motivo desconhecido'}.`;
+        resultPayload = { action, outcome, applied_at: new Date().toISOString() };
+      }
+    } else {
+      notes = 'Sem acao declarada: item e checklist manual. Nada foi alterado.';
+      resultPayload = { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() };
+    }
+
+    // Aguarda janela curta para guardrail medir possiveis regressoes pos-execucao.
     await new Promise(r => setTimeout(r, 1500));
 
     // Checa guardrail
     const { data: guardrail } = await supabase.rpc('check_telemetry_regression' as never);
     const guardrailStatus = (guardrail as { status?: string } | null)?.status ?? 'insufficient_data';
 
-    let finalStatus: 'skipped' | 'blocked' = 'skipped';
-    let notes = 'Sem executor de otimizacao: nenhuma alteracao foi aplicada. Execucao automatica desligada ate existir pipeline.';
-    let errorMsg: string | null = null;
+    let finalStatus: 'done' | 'failed' | 'skipped' | 'blocked' = applied ? 'done' : 'skipped';
 
-    if (guardrailStatus === 'regression') {
+    if (errorMsg) {
+      finalStatus = 'failed';
+    } else if (guardrailStatus === 'regression') {
       finalStatus = 'blocked';
-      errorMsg = 'KPIs pioraram (guardrail=regression). Execução pausada.';
-      notes = errorMsg;
+      errorMsg = 'KPIs pioraram (guardrail=regression). Execucao pausada.';
+      notes = `${notes} ${errorMsg}`;
     }
 
     await supabase.rpc('complete_optimization' as never, {
@@ -146,25 +182,25 @@ export function useOptimizationQueue() {
       _status: finalStatus,
       _notes: notes,
       _guardrail_status: guardrailStatus,
-      _result: { skipped_at: new Date().toISOString(), reason: 'no_executor' } as never,
+      _result: resultPayload as never,
       _error: errorMsg,
     } as never);
 
     invalidate();
-    return finalStatus === 'blocked' ? 'blocked' : 'skipped';
+    if (finalStatus === 'blocked') return 'blocked';
+    if (finalStatus === 'failed') return 'error';
+    return applied ? 'done' : 'skipped';
   }, []);
-
-  /** Loop sequencial: executa enquanto houver pending e o guardrail permitir. */
   const startAuto = useCallback(async () => {
     if (isExecuting) return;
     setIsExecuting(true);
     setAutoRun(true);
-    stopRef.current = false;
+    let skippedCount = 0;
     try {
       while (!stopRef.current) {
         const result = await runOne();
         if (result === 'empty') {
-          toast.success('Fila concluída ✓');
+          toast.success(skippedCount > 0 ? "Fila concluida - " + skippedCount + " item(ns) manual(is) pendente(s)" : "Fila concluida");
           break;
         }
         if (result === 'blocked') {
@@ -175,8 +211,8 @@ export function useOptimizationQueue() {
           break;
         }
         if (result === 'skipped') {
-          toast.info('Sem executor de otimizacao: itens marcados como ignorados. Nenhuma alteracao aplicada.');
-          break;
+          toast.info('Item sem acao automatica: marcado como checklist manual. A fila continua.');
+          skippedCount += 1;
         }
         await new Promise(r => setTimeout(r, 800));
       }

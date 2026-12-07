@@ -34,7 +34,7 @@ function successRate(logs: LogItem[]): { value: string; description: string } {
 function SummaryCards({ scheduled, digests, logs }: Pick<OmnichannelData, "scheduled" | "digests" | "logs">) {
   const taxa = successRate(logs ?? []);
   const cards = [
-    { title: "Agendadas", value: scheduled?.filter((item) => item.status === "scheduled").length || 0, description: "Pr?ximos disparos inteligentes" },
+    { title: "Agendadas", value: scheduled?.filter((item) => item.status === "scheduled").length || 0, description: "Próximos disparos inteligentes" },
     { title: "Digests Ativos", value: digests?.filter((item) => item.status === "pending").length || 0, description: "Resumos sendo agrupados" },
     { title: "Taxa de Sucesso", value: taxa.value, description: taxa.description },
   ];

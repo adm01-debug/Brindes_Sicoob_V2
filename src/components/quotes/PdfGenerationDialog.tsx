@@ -144,7 +144,7 @@ function usePdfFinalization({ blob, quoteId, quoteNumber, version, onStatusUpdat
       const { error } = await supabase.storage.from("proposals").upload(filePath, blob, { upsert: true });
       if (error) throw error;
       await approveQuoteWithPdfAtomically(quoteId, filePath);
-      toast.success("Orçamento aprovado e PDF assinado salvo!"); onStatusUpdate?.("approved", filePath); close();
+      toast.success("Orçamento aprovado e PDF da proposta salvo!"); onStatusUpdate?.("approved", filePath); close();
     } catch (error) { console.error("Error finalizing quote:", error); toast.error("Erro ao finalizar orçamento"); }
     finally { setFinalizing(false); }
   };
@@ -204,7 +204,7 @@ function ReadyStage({ document, finalizing, finalize, download, canFinalize }: {
     <p className="font-semibold text-lg">PDF pronto!</p></div><div className="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-lg">
     <ActionButton icon={<Download className="h-5 w-5" />} label="Baixar" onClick={download} variant="default" />
     {document.blob && canFinalize && <ActionButton icon={finalizing ? <Loader2 className="h-5 w-5 animate-spin" /> : <Check className="h-5 w-5" />}
-      label={finalizing ? 'Salvando...' : 'Aprovar e Salvar Assinado'} onClick={finalize} variant="primary" disabled={finalizing} />}
+      label={finalizing ? 'Salvando...' : 'Aprovar e Salvar PDF'} onClick={finalize} variant="primary" disabled={finalizing} />}
   </div><Separator className="w-full max-w-lg" /><div className="flex gap-2">
     <Button variant="ghost" size="sm" className="gap-2" onClick={document.print}><Printer className="h-4 w-4" />Imprimir</Button>
     <Button variant="ghost" size="sm" className="gap-2" onClick={document.generate}><FileText className="h-4 w-4" />Regenerar</Button>

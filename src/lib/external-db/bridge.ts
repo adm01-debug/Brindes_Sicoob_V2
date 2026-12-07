@@ -85,12 +85,33 @@ export async function invokeBatchBridge(queries: BatchQuery[]): Promise<BatchRes
 }
 
 /**
+ * O catálogo externo é somente consulta por contrato (`external-read-only.ts`).
+ * Sem esta tradução o admin via "CATALOG_READ_ONLY | O catálogo externo permite
+ * somente consultas." no toast e interpretava como sistema quebrado (PLA-X01).
+ */
+export const CATALOG_READ_ONLY_MESSAGE =
+  'O catálogo é somente leitura aqui. A alteração precisa ser feita no sistema de origem do catálogo (Promo Gifts).';
+
+function isCatalogReadOnlyError(error: unknown): boolean {
+  const message = error instanceof Error ? error.message : String(error ?? '');
+  return /CATALOG_READ_ONLY/i.test(message);
+}
+
+/**
  * CRUD helper.
  */
 export async function invokeExternalDb<T>(
   options: InvokeOptions
 ): Promise<InvokeResult<T>> {
-  const response = await invokeBridge<InvokeResult<T> | T>(options as unknown as Record<string, unknown>);
+  let response;
+  try {
+    response = await invokeBridge<InvokeResult<T> | T>(options as unknown as Record<string, unknown>);
+  } catch (error) {
+    if (options.operation !== 'select' && isCatalogReadOnlyError(error)) {
+      throw new Error(CATALOG_READ_ONLY_MESSAGE);
+    }
+    throw error;
+  }
   const payload = response.data;
 
   if (
@@ -118,9 +139,14 @@ export async function invokeExternalDbDelete(
   table: string,
   id: string
 ): Promise<void> {
-  await invokeBridge<{ success: boolean; deleted_id: string }>({
-    table,
-    operation: 'delete',
-    id,
-  });
+  try {
+    await invokeBridge<{ success: boolean; deleted_id: string }>({
+      table,
+      operation: 'delete',
+      id,
+    });
+  } catch (error) {
+    if (isCatalogReadOnlyError(error)) throw new Error(CATALOG_READ_ONLY_MESSAGE);
+    throw error;
+  }
 }

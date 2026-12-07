@@ -59,9 +59,16 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
   // Trava a lista: tirar uma daqui é publicar a função, e isso tem de ser uma
   // decisão escrita, não um efeito colateral de edição no manifesto.
   assert.deepEqual(somenteFonte, [
+    // Stubs inertes (respondem 410): fonte preservada, fora do runtime.
+    'cleanup-novelties',
+    // Preservadas para uso local/dev; retiradas do runtime por capacidade.
     'e2e-auth-test',
-    'error-monitor',
+    'generate-mockup-nanobanana',
+    'migrate-helper',
+    'product-webhook',
     'qa-block-monitor',
+    'quote-public-view',
     'sicoob-seed-debug',
+    'verify-email',
   ]);
 });
