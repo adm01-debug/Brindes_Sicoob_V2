@@ -56,9 +56,9 @@ export interface AuthzEntry {
 
 export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   // ---------------- Públicas por design ----------------
-  "migrate-helper": { category: "public", rationale: "Função desativada: retorna somente HTTP 410, sem acesso a ambiente ou banco" },
+  "migrate-helper": { category: "public", rationale: "Função desativada: retorna somente HTTP 410, sem acesso a ambiente ou banco", enforcedBy: "shared-authorize", runtime: "source-only" },
   "kit-public-view": { category: "public", rationale: "Visualização de kit por token público" },
-  "quote-public-view": { category: "public", rationale: "Endpoint legado inerte: retorna 410 sem acessar dados, credenciais ou rede" },
+  "quote-public-view": { category: "public", rationale: "Endpoint legado inerte: retorna 410 sem acessar dados, credenciais ou rede; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "favorites-public-react": { category: "public", rationale: "Reactions anônimas em lista pública" },
   "comparisons-public-react": { category: "public", rationale: "Reactions em comparação pública" },
   "collections-public-react": { category: "public", rationale: "Reactions em coleção pública" },
@@ -78,6 +78,8 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     category: "authenticated",
     rationale: "Endpoint legado inerte; confirmação ocorre somente pelo fluxo assinado do Supabase Auth",
     gatewayVerifyJwt: true,
+    enforcedBy: "shared-authorize",
+    runtime: "source-only",
   },
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico restrito à administração técnica" },
@@ -102,12 +104,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   // ---------------- Webhooks (assinatura própria) ----------------
   "webhook-inbound": { category: "scoped", rationale: "HMAC-SHA256 inline" },
   "webhook-dispatcher": { category: "scoped", rationale: "Disparo interno com segredo; teste/replay exigem supervisor", enforcedBy: "custom" },
-  "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos" },
+  "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
   "cleanup-notifications": { category: "service", rationale: "pg_cron diário" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
-  "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos" },
+  "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
@@ -191,7 +193,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "generate-ad-image": { category: "authenticated", rationale: "Magic Up Ads do user" },
   "generate-ad-prompt": { category: "authenticated", rationale: "Magic Up Ads do user" },
   "generate-mockup": { category: "authenticated", rationale: "Mockup IA do user" },
-  "generate-mockup-nanobanana": { category: "authenticated", rationale: "Stub 410 legado consolidado em generate-mockup" },
+  "generate-mockup-nanobanana": { category: "authenticated", rationale: "Stub 410 legado consolidado em generate-mockup; fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
   "generate-product-seo": { category: "authenticated", rationale: "SEO de produto do user" },
   "kit-ai-builder": { category: "authenticated", rationale: "Kit IA do user", gatewayVerifyJwt: false },
   "kit-identity-suggest": { category: "authenticated", rationale: "Sugestão visual do user", gatewayVerifyJwt: false },

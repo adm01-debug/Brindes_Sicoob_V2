@@ -18,7 +18,7 @@
 | `bitrix-sync` | JWT | Restrita | Zod | Não | Sincroniza orçamento ↔ Bitrix24 CRM |
 | `categories-api` | JWT | Restrita | Zod | Não | CRUD de categorias do catálogo externo |
 | `cleanup-notifications` | Service | Restrita | N/A | Não | Job pg_cron — apaga notificações > 90d lidas |
-| `cleanup-novelties` | Service | Restrita | N/A | Não | Job pg_cron — limpa flags de novidade |
+| `cleanup-novelties` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `cnpj-lookup` | JWT | Restrita | Zod | RateLimiter | Consulta CNPJ via CNPJa API |
 | `commemorative-dates` | JWT | Restrita | Zod | Não | Lista datas comemorativas para campanhas |
 | `crm-db-bridge` | Public | Restrita | Zod | RateLimiter | Ponte para Supabase secundário (CRM) |
@@ -32,7 +32,7 @@
 | `generate-ad-image` | JWT | Restrita | Zod | DB (ai) | Gera imagem publicitária (Magic Up) |
 | `generate-ad-prompt` | JWT | Restrita | Zod | DB (ai) | Gera prompt para campanha |
 | `generate-mockup` | JWT | Restrita | Zod | DB (ai) | Mockup via Gemini 2.5 Pro |
-| `generate-mockup-nanobanana` | JWT | Restrita | Zod | DB (ai) | Mockup via Gemini 3 Flash Image |
+| `generate-mockup-nanobanana` | JWT | Restrita | Zod | DB (ai) | Stub 410 legado — consolidado em `generate-mockup` (source-only, EDG-04) |
 | `generate-product-seo` | JWT | Restrita | Zod | DB (ai) | Gera meta description SEO |
 | `get-visitor-info` | Public | **Pública** | N/A | Não | Geo-IP do visitante |
 | `github-fix-config` | JWT | Restrita | N/A | Não | Tool dev — corrige tsconfig via API GitHub |
@@ -44,8 +44,8 @@
 | `materials-api` | JWT | Restrita | Zod | Não | CRUD de materiais do catálogo |
 | `process-queue` | Service | Restrita | N/A | Não | Job pg_cron — processa fila genérica |
 | `process-scheduled-reports` | Service | Restrita | N/A | Não | Job pg_cron — relatórios agendados |
-| `product-webhook` | Public | Restrita | Zod | DB | Webhook do ERP — atualiza catálogo |
-| `quote-public-view` | Public | Restrita | Zod (token) | RateLimiter | Visualização pública de orçamento |
+| `product-webhook` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
+| `quote-public-view` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-sync` | JWT | Restrita | Zod | Não | Sync de orçamento (interno) |
 | `rate-limit-check` | JWT | Restrita | Zod | In-memory | Endpoint genérico de rate-limit |
 | `semantic-search` | JWT | Restrita | Zod | DB (search) | Busca semântica via pg_trgm + IA |

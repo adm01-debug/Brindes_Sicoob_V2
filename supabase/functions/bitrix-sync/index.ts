@@ -5,7 +5,7 @@ import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from "../_shared/external-fetch.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
-import { resolveCredential } from "../_shared/credentials.ts";
+import { resolveBitrixWebhookBase } from "../_shared/credentials.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const BitrixSyncSchema = z.object({
@@ -52,7 +52,8 @@ Deno.serve(async (req) => {
       }
     }
 
-    const bitrixWebhookUrl = (await resolveCredential('BITRIX24_WEBHOOK_URL')).value;
+    // EDG-14: aceita a Webhook URL completa OU dominio + user id + token.
+    const bitrixWebhookUrl = await resolveBitrixWebhookBase();
 
     if (!bitrixWebhookUrl) {
       return new Response(

@@ -2,7 +2,7 @@
 // Used by `connection-tester` (manual, JWT-protected) and
 // `connections-auto-test` (cron, service-role).
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
-import { getCredential } from "./credentials.ts";
+import { getCredential, resolveBitrixWebhookBase } from "./credentials.ts";
 import { type ConnectionType, resolveTimeout } from "./connection-timeouts.ts";
 
 export type { ConnectionType };
@@ -428,9 +428,9 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       }
       result = await pingSupabase(url, key, timeoutMs);
     } else if (type === "bitrix24") {
-      const url = config.webhook_url ||
-        (await getCredential("BITRIX24_WEBHOOK_URL", service)) || "";
-      if (!url) throw new Error("Webhook URL ausente");
+      // EDG-14: mesma base do bitrix-sync — Webhook URL completa ou as tres partes.
+      const url = config.webhook_url || (await resolveBitrixWebhookBase(service)) || "";
+      if (!url) throw new Error("Webhook URL (ou dominio + user id + token) ausente");
       result = await pingBitrix(url, timeoutMs);
     } else if (type === "n8n") {
       const base = config.base_url ||
