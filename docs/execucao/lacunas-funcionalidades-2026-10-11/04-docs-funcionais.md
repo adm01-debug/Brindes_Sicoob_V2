@@ -199,11 +199,16 @@ Limitações de verificação:
 - Prioridade: P3
 
 ### DOC-18  Gerador de mockups: templates de posicionamento e upload de arquivo de arte
-- Status: ORFA
+- Status: COMPLETA
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:146-149` (`ArtFileUpload`, `TemplateSelector`, `SaveTemplateDialog`) e a tabela `mockup_templates`/`art_file_attachments`.
-- Evidência no código: os três componentes, mais `GenerateButton` (`:155`) e `lib/print-area-grouping.ts` (`:166`), não são importados por nenhum arquivo; `mockup_templates` não é lida em `src/`.
-- O que falta: ligar à `MockupGenerator`.
-- Impacto no negócio: o vendedor refaz o posicionamento do logo a cada mockup e não anexa a arte final do cliente.
+- Evidência no código (verificada 2026-12-03): o inventário de origem estava desatualizado — os três componentes estão ligados:
+  - `ArtFileUpload` → `src/components/mockup/MockupConfigPanel.tsx:23,119`.
+  - `TemplateSelector` e `SaveTemplateDialog` → `src/components/mockup/MockupTemplatesMenu.tsx:12,165` e `:11,173`; esse menu é montado por `MultiAreaManager` (`MockupConfigPanel.tsx:21,200`), que por sua vez é montado por `MockupConfigPanel` (lazy em `src/pages/MockupGenerator.tsx:38`, renderizado em `:304`).
+  - `MockupTemplateMenu` (singular) → `src/pages/MockupGenerator.tsx:22,274`, no cabeçalho da aba "Gerar Mockup".
+  - `mockup_templates` é lida e escrita em `src/hooks/useMockupTemplates.ts:72,88`; `art_file_attachments` em `ArtFileUpload.tsx:96,149` (upload passa pelo `secure-upload`, coberto por `tests/components/mockup/art-upload-passa-pelo-scanner.test.tsx`).
+- Órfão real encontrado e resolvido: `src/components/mockup/GenerateButton.tsx` era um CTA alternativo sem nenhum importador, subconjunto do CTA ativo (`approval/MockupLayoutButtons.tsx:229-270`). A única melhoria exclusiva dele — o pulse de destaque quando o formulário está pronto — foi portada para o `AiLayoutButton` e o arquivo morto removido.
+- `lib/print-area-grouping.ts` citado na origem nunca existiu no repositório; o que existe é `src/lib/fetch-print-areas.ts` e `src/lib/personalization/adapters/print-area.adapter.ts`.
+- Impacto no negócio: o vendedor salva a configuração de posicionamento, reaplica em outro produto/cliente e anexa a arte final do cliente — sem refazer o posicionamento a cada mockup.
 - Esforço: P
 - Prioridade: P2
 
