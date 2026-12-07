@@ -44,9 +44,9 @@ export interface AIRecommendationsResult {
   recommendations: Recommendation[];
   insights: string;
   /**
-   * EDG-02: `true` quando a IA não rodou e a lista é a ordem determinística do
-   * catálogo. A UI precisa dizer isso ao vendedor — antes o campo era descartado
-   * e a "recomendação" parecia gerada por IA.
+   * EDG-02: true quando a IA estava indisponivel e o backend devolveu a
+   * selecao deterministica. A UI precisa avisar, senao o usuario le um
+   * ranking fixo como se fosse sugestao do modelo.
    */
   fallback?: boolean;
   source?: string;
@@ -217,7 +217,6 @@ export function useAIRecommendations() {
     data,
     recommendations: data?.recommendations ?? [],
     insights: data?.insights ?? "",
-    /** EDG-02: a lista é determinística porque a IA falhou ou não está configurada. */
     isFallback: data?.fallback === true,
     isLoading,
     error,
