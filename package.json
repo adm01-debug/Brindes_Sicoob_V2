@@ -230,7 +230,7 @@
     "zustand": "^4.5.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@types/node": "^25.9.12",
     "@types/papaparse": "^5.5.2",
     "@types/pdf-parse": "^1.1.5",
@@ -243,7 +243,7 @@
     "braces": "file:vendor/braces",
     "eslint-plugin-clean-code": "^0.1.12",
     "eslint-plugin-sonarjs": "^4.2.3",
-    "marked": "18.3.0",
+    "marked": "18.4.0",
     "pdf-parse": "^2.4.5",
     "pg": "^8.23.1",
     "postcss": "^8.5.34",
