@@ -584,7 +584,7 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-072  Upload de arte sem quarentena nem scanner
-- Status: PARCIAL
+- Status: COMPLETA — o upload nao escreve mais direto no bucket. `useOrderPilotApprovals.uploadArtwork` chama `sicoob-document-ingest` com finalidade `artwork_pdf` (PDF) ou `artwork` (imagem); a edge inspeciona a assinatura real, exige parecer limpo do scanner (`SICOOB_MALWARE_SCANNER_URL`), grava em `sicoob-document-quarantine`, promove para `sicoob-order-documents/<pedido>/artwork/` e so entao chama `create_sicoob_order_artwork_version`. Migration `20261205110000_sicoob_artwork_through_quarantine.sql` abre as finalidades na constraint e na RPC (dry-run validado no projeto cfmzkthhgliqelozlmwu em transacao revertida). **Pendente: aplicar a migration e configurar o scanner em producao** — sem `SICOOB_MALWARE_SCANNER_URL`/`_TOKEN` a edge devolve 503 e o envio fica bloqueado de proposito.
 - Origem: matriz P105-P107; plano T074
 - Evidência no código: `src/hooks/orders/extensions/useOrderPilotApprovals.ts:85-101` faz upload direto em `sicoob-order-documents` e registra. A edge só inspeciona bytes e hash (`sicoob-artwork-register/index.ts:54-79`). O gate de quarentena cobre só NF e comprovante (`20260922225600:117-150`).
 - O que falta: edge — passar a arte pela ingestão com scanner (finalidade `artwork`).
