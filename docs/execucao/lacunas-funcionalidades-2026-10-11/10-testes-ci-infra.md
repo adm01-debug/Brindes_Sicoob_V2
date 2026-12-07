@@ -504,11 +504,11 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-45  Templates e CODEOWNERS com referências quebradas
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem: `plano-workflows…:144,146` (etapas 77 e 79)
-- Evidência: há dois templates de PR divergentes (`.github/PULL_REQUEST_TEMPLATE.md` com 50 linhas e `.github/pull_request_template.md` com 26). `.github/ISSUE_TEMPLATE/config.yml:3-8` aponta para `adm01-debug/Promo_Gifts`. A label `triage` não existe (`bug_report.yml:4`, `feature_request.yml:4`; API labels). `.github/CODEOWNERS:18,20,22` referencia `.env.example`, `pnpm-lock.yaml` e `bun.lock`, que não existem.
-- O que falta: unificar o template, corrigir as URLs, criar a label e limpar o CODEOWNERS.
-- Impacto no negócio: bugs reportados vão parar em outro repositório.
+- Evidência do estado anterior: dois templates de PR com md5 idêntico (`5cf1313598536a04636487813b2cef0f`), ambos com o rodapé apontando para a sessão de outro agente (`https://claude.ai/code/session_01AP1isQxX3w6D7nw4D5fgdB`); `.github/ISSUE_TEMPLATE/config.yml` apontava para `adm01-debug/Promo_Gifts`; label `triage` inexistente em ambos os formulários; `.github/CODEOWNERS` listava `.env.example`, `pnpm-lock.yaml` e `bun.lock`, que não existem no repo.
+- Correção aplicada: removido o duplicado `pull_request_template.md` (conteúdo 100% igual ao canônico, nada se perdeu) e mantido `.github/PULL_REQUEST_TEMPLATE.md` como fonte única; rodapé de sessão alheia trocado por instrução neutra; `config.yml` agora aponta `CONTRIBUTING.md` e o canal de segurança para `adm01-debug/Brindes_Sicoob_V2`; label `triage` removida de `bug_report.yml:4` e `feature_request.yml:4` (labels existentes: `bug`, `enhancement`); CODEOWNERS reduzido de 22 para 19 linhas, mantendo `package-lock.json` (o lockfile real) e removendo os três arquivos inexistentes.
+- Verificação executada: `yaml.safe_load` OK nos três arquivos de `.github/ISSUE_TEMPLATE/`; `grep -c Promo_Gifts` em `config.yml` = 0; `ls .github | grep -i pull_request` = 1 arquivo; `grep -c claude.ai/code/session_` = 0.
 - Esforço: P
 - Prioridade: P3
 
@@ -568,11 +568,16 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P1
 
 ### QA-52  Cerca de 20 scripts utilitários órfãos e o diretório `scripts/revisao/` histórico
-- Status: ORFA
+- Status: PARCIAL (2026-12-07)
 - Origem: os próprios scripts; `docs/OBSERVABILITY.md:121` (gate de Request-Id, ver QA-63)
 - Evidência (sem consumidor em npm, workflows, husky, outros scripts ou testes): `scripts/api_map.cjs`, `generate_api_map.js`, `audit-technical-rls.sql`, `check-edge-functions-health.mjs`, `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs`, `compare-edge-functions.mjs`, `fix-edge-cors-allowlist.mjs`, `migrate-edge-cors-allowlist.mjs`, `generate-routes-map.mjs`, `md-to-pdf-stub.mjs` (stub), `triage-edge-typecheck.mjs` com `typecheck-edge-functions.mjs`, `validate-docs-consistency.mjs`, `validate-lovable-sync-target.mjs`, `validate-wcag-colors.mjs`, `check_tables.js` e `db/compare-types-api.mjs`. Em `scripts/revisao/` há 18 arquivos (geradores Python, `*.cenarios.tsx`, `vitest-*.config.ts`) citados só em `docs/execucao/*`.
 - O que falta: ligar os úteis (cores WCAG, saúde das funções, consistência de documentação) e arquivar o resto.
 - Impacto no negócio: ferramentas pagas em horas de desenvolvimento não protegem nada.
+- **Progresso em 2026-12-07:** `check-search-imports.mjs`, `check-sicoob-hardcoded-colors.mjs` e `generate-routes-map.mjs` já estavam religados por agente anterior (`check:search-imports`, `check:sicoob-colors`, `check:routes-map`). Nesta rodada foram religados três gates que estavam sem consumidor: `check:wcag-colors` (`scripts/validate-wcag-colors.mjs`), `check:docs-consistency` (`scripts/validate-docs-consistency.mjs`) e `check:edge-health` (`scripts/check-edge-functions-health.mjs`, manual — exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY`).
+- **Achado real ao religar o WCAG:** `npm run check:wcag-colors` sai com código 1 — par `brand vs background` no modo light mede **2.67:1**, abaixo do mínimo 4.5:1 do AA (os outros 8 pares passam, dark mode incluso). O gate estava órfão justamente por mascarar essa reprovação. Corrigir exige decisão de design sobre o tom da marca, registrada em "Próximos passos" do relatório da sessão.
+- `npm run check:docs-consistency` sai com código 0 (5 rotas críticas conferidas), então já pode entrar no CI.
+- **Não religados (com motivo):** `compare-edge-functions.mjs` e `triage-edge-typecheck.mjs`/`typecheck-edge-functions.mjs` foram superados por `check:edge-publicado`, `check:edge-publicado:gate` e pelo gate de typecheck de edge do CI; `fix-edge-cors-allowlist.mjs`/`migrate-edge-cors-allowlist.mjs` eram scripts de migração one-shot já aplicados (allowlist zerada em SIC-047); `validate-lovable-sync-target.mjs`, `md-to-pdf-stub.mjs`, `api_map.cjs`, `generate_api_map.js`, `check_tables.js`, `audit-technical-rls.sql` e `db/compare-types-api.mjs` são utilitários históricos/exploratórios sem uso no fluxo atual; `scripts/revisao/` são 18 geradores Python de análise histórica citados só em `docs/execucao/*`.
+- **Nenhum arquivo removido** — a instrução do dono é preservar trabalho de outro agente; os não religados ficam registrados como reserva histórica.
 - Esforço: P
 - Prioridade: P3
 
