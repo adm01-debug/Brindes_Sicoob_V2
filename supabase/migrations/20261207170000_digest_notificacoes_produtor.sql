@@ -84,4 +84,96 @@ $$;
 REVOKE ALL ON FUNCTION public.build_pending_digests() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.build_pending_digests() TO service_role;
 
+-- O produtor sozinho nao resolve: nada chamava `send-digest` em producao, e o
+-- proprio comentario do codigo dizia "chamada pelo pg_cron
+-- (digest-notifications)" sem que o job existisse. `cron.job` medido em
+-- 07/12/2026 tinha apenas `notification-queue-dispatch` e
+-- `cleanup-old-notifications` — `notification_digests` seguia em 0.
+--
+-- Mesmo padrao de `dispatch_notification_queue`: RPC SECURITY DEFINER le URL e
+-- segredo do Vault, sem credencial no texto do job, e WARNING (sem quebra)
+-- quando os segredos nao existem.
+
+CREATE OR REPLACE FUNCTION public.dispatch_digest_notifications()
+RETURNS bigint
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, public, vault, net
+AS $function$
+DECLARE
+  v_project_url text;
+  v_internal_secret text;
+  v_request_id bigint;
+BEGIN
+  SELECT decrypted_secret INTO v_project_url
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_project_url'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  SELECT decrypted_secret INTO v_internal_secret
+  FROM vault.decrypted_secrets
+  WHERE name = 'sicoob_internal_function_secret'
+  ORDER BY updated_at DESC
+  LIMIT 1;
+
+  v_project_url := rtrim(COALESCE(v_project_url, ''), '/');
+  IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$'
+     OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN
+    RAISE WARNING 'Resumo de notificacoes nao configurado no Vault';
+    RETURN NULL;
+  END IF;
+
+  SELECT net.http_post(
+    url := v_project_url || '/functions/v1/send-digest',
+    headers := jsonb_build_object(
+      'Content-Type', 'application/json',
+      'x-sicoob-internal-secret', v_internal_secret
+    ),
+    body := '{"trigger":"cron"}'::jsonb,
+    timeout_milliseconds := 30000
+  ) INTO v_request_id;
+
+  RETURN v_request_id;
+END
+$function$;
+
+REVOKE ALL ON FUNCTION public.dispatch_digest_notifications() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.dispatch_digest_notifications() TO service_role;
+
+COMMENT ON FUNCTION public.dispatch_digest_notifications() IS
+'Monta os resumos pendentes (build_pending_digests via send-digest) uma vez por dia; le URL e segredo do Vault a cada execucao.';
+
+DO $block$
+BEGIN
+  PERFORM cron.unschedule(jobid)
+  FROM cron.job
+  WHERE jobname = 'digest-notifications';
+END
+$block$;
+
+-- 08:00 UTC: a janela diaria e de 24h e o despachante de fila roda a cada 5
+-- minutos, entao o resumo sai poucos minutos depois de ser criado.
+SELECT cron.schedule(
+  'digest-notifications',
+  '0 8 * * *',
+  $cron$SELECT public.dispatch_digest_notifications();$cron$
+);
+
+DO $assert$
+DECLARE
+  v_job integer;
+BEGIN
+  SELECT count(*) INTO v_job
+  FROM cron.job
+  WHERE jobname = 'digest-notifications';
+
+  IF v_job <> 1 THEN
+    RAISE EXCEPTION 'Job digest-notifications nao foi agendado (encontrado %)', v_job;
+  END IF;
+END
+$assert$;
+
 -- Rollback: DROP FUNCTION IF EXISTS public.build_pending_digests();
+-- SELECT cron.unschedule('digest-notifications');
+-- DROP FUNCTION IF EXISTS public.dispatch_digest_notifications();

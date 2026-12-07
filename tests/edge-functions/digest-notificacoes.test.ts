@@ -50,4 +50,17 @@ describe('geracao de digest de notificacoes', () => {
     expect(migration).toContain('SET search_path = public');
     expect(migration).toContain('GRANT EXECUTE ON FUNCTION public.build_pending_digests() TO service_role');
   });
+
+  it('agenda quem chama o produtor: sem cron o resumo nunca era gerado', () => {
+    expect(migration).toContain("cron.schedule(\n  'digest-notifications'");
+    expect(migration).toContain('/functions/v1/send-digest');
+    expect(edge).toContain('digest-notifications');
+  });
+
+  it('o despacho diario le URL e segredo do Vault em vez de fixar credencial', () => {
+    expect(migration).toContain('vault.decrypted_secrets');
+    expect(migration).toContain('sicoob_internal_function_secret');
+    expect(migration).toContain('RAISE WARNING');
+    expect(migration).toContain('GRANT EXECUTE ON FUNCTION public.dispatch_digest_notifications() TO service_role');
+  });
 });

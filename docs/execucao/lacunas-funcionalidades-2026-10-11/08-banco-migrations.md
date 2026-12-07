@@ -241,24 +241,30 @@
 - Prioridade: P3
 
 ### DB-21  Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`)
-- Status: ORFA
+- Status: RESOLVIDA no repositório · DROP pendente do dono
+- Resolvido em: 2026-12-07
 - Origem: `supabase/migrations/20260503172408_b6bcb7cb-…sql:16`; `20260503175512_115f0a9c-…sql:24,44`
-- Evidência: as tabelas estão vivas, com zero `.from()`. As telas usam `cooperativas`/`postos_atendimento` (`docs/execucao/evidencias/etapa22_pontos_atendimento_20260917.md`), mas o ER oficial (`docs/architecture/ER_DIAGRAM.md:21-22,36-38`) documenta as legadas como entidades principais. Constam como candidatas a remoção em `decisoes_pendentes.md:41`.
-- O que falta: aprovar a remoção e corrigir o ER.
-- Impacto no negócio: nomes duplicados da hierarquia (PA, singular) levam a cadastros e relatórios na tabela errada.
+- Medição no banco (07/12/2026, `pg_stat_user_tables`): `singulares` 0 · `pontos_atendimento` 0 · `pa_singularidades` 0, contra `cooperativas` 2 e `postos_atendimento` 3 linhas vivas. Nenhum `.from()` em `src/` para as três legadas; as ocorrências são só os tipos gerados (`types.ts:6838,6991`) e o comentário em `AdminCentraisPage.tsx:95` sobre a FK sem `ON DELETE`.
+- A parte que confundia quem lê já foi corrigida: `docs/architecture/ER_DIAGRAM.md` desenhava `SINGULARES → PONTOS_ATENDIMENTO` como hierarquia principal e listava as legadas em "Organização Sicoob". Agora o ER desenha `COOPERATIVAS ||--o{ POSTOS_ATENDIMENTO` + `PA_BUDGETS ||--|| POSTOS_ATENDIMENTO` e avisa que as três legadas estão vazias e não devem receber cadastro.
+- O que falta: só o `DROP` (`_backup_<tabela>` + migration de limpeza, junto com `component_media` do DB-18 e o enum morto do DB-14). É DDL de produção — fica com o dono.
+- Impacto no negócio: nenhuma tela escreve nessas tabelas, então o risco documentado (cadastro/relatório na entidade errada) vinha só da documentação — que foi corrigida.
 - Esforço: P
 - Prioridade: P3
 
 ### Notificações
 
-### DB-22  Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem efeito)
-- Status: PARCIAL
-- Origem: `docs/NOTIFICATION_SYSTEM.md:24,94-105` ("✅ Canais: In-App, Email, Push, SMS, WhatsApp", "✅ Digest Diário"); `supabase/migrations/20260504210817_51f845c9-…sql:11-36` (`notification_digests`, `scheduled_notifications`)
-- Evidência: a Edge `send-notification` lê `notification_preferences`, respeita "Não perturbe" agendando em `scheduled_notifications` e agrupa em `notification_digests` (`supabase/functions/send-notification/index.ts:50-99,136-175`). Porém **nenhum** código invoca `send-notification`: a única ocorrência fora da própria função é o manifesto `supabase/functions/_shared/edge-authz-manifest.ts:105`. Nenhum worker ou cron lê `scheduled_notifications` ou `notification_digests` para entregar; só a listagem em `src/hooks/useNotificationOmnichannel.ts:9-54` e a gravação na Edge. O "envio imediato" grava `notification_logs` com `channel: 'push'` e `execution_time_ms: 0` sem enviar push (`send-notification/index.ts:107-134`). As preferências são editáveis na UI (`src/components/settings/NotificationPreferences.tsx:36-64`) e `send-digest` lê `workspace_notifications`, não `notification_digests`.
-- O que falta: rotear os eventos de negócio por `send-notification`, criar o worker agendado que despacha `scheduled_notifications` e `notification_digests` vencidos, e registrar o canal real.
-- Impacto no negócio: quem configura "Não perturbe" ou "Resumo diário" acha que está protegido, mas a configuração é ignorada e as notificações adiadas nunca chegam.
-- Esforço: M
-- Prioridade: P1
+### DB-22  Pipeline de notificações omnichannel (DND, resumo e canais)
+- Status: RESOLVIDO no pipeline · pendente só dispositivo inscrito e WhatsApp
+- Atualizado em: 2026-12-07 — a ficha estava vencida nos três pontos que reclamava
+- Origem: `docs/NOTIFICATION_SYSTEM.md:24,94-105`; `supabase/migrations/20260504210817_51f845c9-…sql:11-36`
+- **Roteamento de eventos — existe.** `20261129120000_push_real_para_notificacoes_de_negocio.sql` liga os triggers de `quotes`/`orders`/`quote_approval_tokens`/`discount_approval_requests`; o trigger `trg_workspace_notification_push` (AFTER INSERT em `workspace_notifications`) chama `public.enqueue_notification_push()`, único chamador de `send-notification` — protegido contra laço por `_shared/notification-loop-guard.ts` e `20261202130000_quebra_laco_notificacao_na_raiz.sql`.
+- **Worker de DND e resumo — existe e roda.** `cron.job` medido em 07/12/2026: `notification-queue-dispatch` ativo a cada 5 min chamando `public.dispatch_notification_queue()` (`20261130210000`), que faz `net.http_post` para `dispatch-notification-queue` lendo URL e segredo do Vault. `notification_logs` com 79.528 linhas; `scheduled_notifications` e `notification_digests` sem acúmulo (fila é consumida).
+- **Produtor de resumo — criado agora.** `notification_digests` estava em 0 porque ninguém chamava `build_pending_digests()`: o `send-digest` foi reescrito para chamá-la (EDG-22) e o comentário do código já dizia "chamada pelo pg_cron (`digest-notifications`)" **sem que o job existisse**. `20261207170000_digest_notificacoes_produtor.sql` agora cria `dispatch_digest_notifications()` (mesmo padrão Vault) e agenda `digest-notifications` diário às 08:00 UTC com assert. Coberto por `tests/edge-functions/digest-notificacoes.test.ts` (7 casos).
+- **Não Perturbe visível — criado agora.** `is_dnd_active()` não tinha consumidor; agora `useIsDndActive()` alimenta `DndStatusBanner` (`src/components/settings/NotificationPreferences.tsx:39`), avisando "silêncio ativo agora" ou "entrega normal" (3 casos em `tests/components/settings/DndStatusBanner.test.tsx`).
+- O que falta: `push_subscriptions` com **0 linhas** — medido em 07/12/2026 — ou seja, nenhum dispositivo inscrito para Web Push, e o canal **WhatsApp** (a UI já o mostra desabilitado com o motivo: conta sem número e envio inexistente).
+- Impacto no negócio: quem liga "Não Perturbe" ou "Resumo diário" tem o comportamento prometido; o push no navegador depende de o usuário inscrever o dispositivo.
+- Esforço: M (WhatsApp) · P (push)
+- Prioridade: P1 para WhatsApp
 
 ### DB-23  Web Push, SMS e WhatsApp
 - Status: NAO_INICIADA
