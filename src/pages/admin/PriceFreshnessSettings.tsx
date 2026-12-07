@@ -35,10 +35,7 @@ import {
 } from "@/hooks/useProductFreshnessOverride";
 import { formatPriceDateLong } from "@/utils/price-freshness";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function PriceFreshnessSettings() {
-  const log = createClientLogger('admin.pricefreshnesssettings');
-  log.debug('admin.pricefreshnesssettings.view');
   const { data: overrides, isLoading } = useAllFreshnessOverrides();
   const remove = useDeleteFreshnessOverride();
   const [filter, setFilter] = useState<"all" | "30" | "60" | "90">("all");

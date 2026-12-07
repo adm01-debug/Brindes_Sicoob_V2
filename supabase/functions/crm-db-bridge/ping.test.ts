@@ -4,12 +4,8 @@ import { assertEquals, assert } from "https://deno.land/std@0.224.0/assert/mod.t
 const SUPABASE_URL = Deno.env.get("VITE_SUPABASE_URL")!;
 const SUPABASE_ANON_KEY = Deno.env.get("VITE_SUPABASE_PUBLISHABLE_KEY")!;
 const FN_URL = `${SUPABASE_URL}/functions/v1/crm-db-bridge`;
-// Teste de contato com a edge publicada: sem ambiente configurado ele e pulado,
-// nao derrubado (QA-09). O job unitario roda sem rede.
-const SEM_AMBIENTE = !SUPABASE_URL || !SUPABASE_ANON_KEY;
 
-
-Deno.test({ name: "ping (GET ?op=ping) bypasses auth and returns ok/ts/warm", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("ping (GET ?op=ping) bypasses auth and returns ok/ts/warm", async () => {
   const res = await fetch(`${FN_URL}?op=ping`, {
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY },
@@ -19,9 +15,9 @@ Deno.test({ name: "ping (GET ?op=ping) bypasses auth and returns ok/ts/warm", ig
   assertEquals(body.ok, true);
   assert(typeof body.ts === "number" && body.ts > 0, "ts must be positive number");
   assert(typeof body.warm === "boolean", "warm must be boolean");
-} });
+});
 
-Deno.test({ name: "ping (POST { operation: 'ping' }) bypasses auth and returns ok/ts/warm", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("ping (POST { operation: 'ping' }) bypasses auth and returns ok/ts/warm", async () => {
   const res = await fetch(FN_URL, {
     method: "POST",
     headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY },
@@ -32,9 +28,9 @@ Deno.test({ name: "ping (POST { operation: 'ping' }) bypasses auth and returns o
   assertEquals(body.ok, true);
   assert(typeof body.ts === "number" && body.ts > 0);
   assert(typeof body.warm === "boolean");
-} });
+});
 
-Deno.test({ name: "non-ping POST without auth is rejected (proves ping bypass is scoped)", ignore: SEM_AMBIENTE, fn: async () => {
+Deno.test("non-ping POST without auth is rejected (proves ping bypass is scoped)", async () => {
   const res = await fetch(FN_URL, {
     method: "POST",
     headers: { "content-type": "application/json", apikey: SUPABASE_ANON_KEY },
@@ -44,4 +40,4 @@ Deno.test({ name: "non-ping POST without auth is rejected (proves ping bypass is
   // 401 (auth) ou 403 (bot-protection) — ambos provam que o bypass é exclusivo do ping.
   assert(res.status === 401 || res.status === 403, `expected 401|403, got ${res.status}`);
   assert(typeof body.error === "string");
-} });
+});

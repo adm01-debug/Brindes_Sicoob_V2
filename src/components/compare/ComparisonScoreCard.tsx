@@ -2,7 +2,7 @@
  * ComparisonScoreCard — Card com score ponderado + popover para ajustar pesos.
  * Mostra o vencedor recomendado com badge Crown.
  */
-import { useCallback, useMemo } from "react";
+import { useState } from "react";
 import { Crown, Sliders, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,6 @@ import {
   DEFAULT_SCORE_WEIGHTS,
   type ComparisonScoreWeights,
 } from "@/hooks/useComparisonScore";
-import { useComparisonWeights, type ComparisonWeights } from "@/hooks/useComparisonWeights";
 import type { Product } from "@/hooks/useProducts";
 
 interface ComparisonScoreCardProps {
@@ -33,30 +32,7 @@ const WEIGHT_LABELS: Record<keyof ComparisonScoreWeights, string> = {
 };
 
 export function ComparisonScoreCard({ products, className }: ComparisonScoreCardProps) {
-  const { weights: pesosPersistidos, setWeights: salvarPesos } = useComparisonWeights();
-  const weights = useMemo<ComparisonScoreWeights>(
-    () => ({
-      price: pesosPersistidos.price,
-      stock: pesosPersistidos.stock,
-      minQuantity: pesosPersistidos.minQty,
-      colorVariety: pesosPersistidos.colors,
-      verifiedSupplier: pesosPersistidos.verified,
-      leadTime: pesosPersistidos.leadTime,
-    }),
-    [pesosPersistidos],
-  );
-  const setWeights = useCallback(
-    (proximo: ComparisonScoreWeights) =>
-      salvarPesos({
-        price: proximo.price,
-        stock: proximo.stock,
-        minQty: proximo.minQuantity,
-        colors: proximo.colorVariety,
-        verified: proximo.verifiedSupplier,
-        leadTime: proximo.leadTime,
-      } satisfies ComparisonWeights),
-    [salvarPesos],
-  );
+  const [weights, setWeights] = useState<ComparisonScoreWeights>(DEFAULT_SCORE_WEIGHTS);
   const scores = useComparisonScore(products, weights);
   const winner = scores.find(s => s.isWinner);
   const winnerProduct = winner ? products.find(p => String(p.id) === winner.productId) : null;

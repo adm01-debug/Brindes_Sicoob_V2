@@ -22,7 +22,6 @@
 import { createClient, SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { getCorsHeaders } from "./cors.ts";
 import { hasJwtStructure } from "./jwt-structure.ts";
-import { checkAal2 } from "./mfa.ts";
 
 export type AppRole = "dev" | "supervisor" | "agente";
 
@@ -31,12 +30,6 @@ export interface AuthorizeOptions {
   requireRole?: AppRole;
   /** Forçar verificação adicional via has_role() RPC (server-side, RLS-safe). */
   enforceServerSide?: boolean;
-  /**
-   * EXT-AUD10-03: exigir segundo fator na sessão. Quando o chamador tem fator
-   * verificado, a sessão precisa estar em `aal2`; aal1 é recusado. Quem ainda
-   * não cadastrou fator não é travado (evita derrubar a operação do admin).
-   */
-  requireAal2?: boolean;
 }
 
 export type AuthorizeResult =
@@ -145,26 +138,6 @@ export async function authorize(
 
   const userId = userResp.user.id;
   const userEmail = userResp.user.email ?? undefined;
-
-  // EXT-AUD10-03: gate de segundo fator, antes de resolver papel, para não
-  // revelar a hierarquia a quem só tem a senha.
-  if (opts.requireAal2) {
-    const mfa = await checkAal2(supabaseUser, token);
-    if (!mfa.ok) {
-      return {
-        ok: false,
-        response: jsonResponse(
-          {
-            error: "mfa_required",
-            message: "Multi-factor authentication is required for this operation",
-            reason: mfa.reason,
-          },
-          403,
-          corsHeaders,
-        ),
-      };
-    }
-  }
 
   // Resolve role mais alta. user_roles é a SSOT (nunca confiar em profiles).
   const { data: roles, error: rolesErr } = await supabaseAdmin

@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ArrowLeft, FileText, Users } from 'lucide-react';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type ViewMode = 'list' | 'create' | 'edit';
 type ActiveTab = 'my-templates' | 'all-templates';
 
@@ -124,8 +123,6 @@ function TemplatesContent({
 }
 
 export default function QuoteTemplatesPage() {
-  const log = createClientLogger('quotetemplatespage');
-  log.debug('quotetemplatespage.view');
   const [viewMode, setViewMode] = useState<ViewMode>('list');
   const [editingTemplate, setEditingTemplate] = useState<QuoteTemplate | null>(null);
   const [activeTab, setActiveTab] = useState<ActiveTab>('my-templates');

@@ -42,7 +42,6 @@ import { registrarAcessoOrcamento } from "@/hooks/useQuoteAccessLog";
 import { updateQuoteStatusAtomically } from "@/services/quoteStatusTransition";
 import type { Quote, QuoteItem } from "@/hooks/quotes/useQuotes";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const statusConfig = Object.fromEntries(
   Object.entries(QUOTE_STATUS_CONFIG).map(([k, v]) => [k, { label: v.label, variant: v.badgeVariant }])
 ) as Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }>;
@@ -161,8 +160,6 @@ function LoadedQuote({ state, quote, quoteId, navigate, approval }: { state: Quo
 }
 
 export default function QuoteViewPage() {
-  const log = createClientLogger('quotes.view');
-  log.debug('quotes.view.view');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { getApprovalStatus } = useDiscountApproval();

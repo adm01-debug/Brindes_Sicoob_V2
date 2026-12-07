@@ -21,7 +21,6 @@ import {
 import { toast } from 'sonner';
 import { runQaSeed } from '@/lib/qa-seed';
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface PreflightData {
   users: boolean;
   pas: boolean;
@@ -219,15 +218,11 @@ function usePreflight() {
   const seed = useCallback(async () => {
     setSeeding(true);
     try {
-      const relatorio = await runQaSeed();
-      // DB-33: o aviso carrega o que a Edge realmente gravou (qa_runs.runId).
-      toast.success('Seed executado', {
-        description: `Execucao ${relatorio.runId}: ${relatorio.created.length} item(ns) criado(s), ${relatorio.errors.length} erro(s).`,
-      });
+      await runQaSeed();
+      toast.success('Seed executado com sucesso');
       await checkStatus();
-    } catch (error) {
-      const mensagem = error instanceof Error ? error.message : 'Falha ao executar seed';
-      toast.error('Falha ao executar seed', { description: mensagem });
+    } catch {
+      toast.error('Falha ao executar seed');
     } finally {
       setSeeding(false);
     }
@@ -239,8 +234,6 @@ function usePreflight() {
 }
 
 export default function PreflightPage() {
-  const log = createClientLogger('admin.qa.preflightpage');
-  log.debug('admin.qa.preflightpage.view');
   const { loading, data, seeding, checkStatus, seed } = usePreflight();
 
   return (

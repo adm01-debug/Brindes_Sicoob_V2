@@ -6,7 +6,7 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { Plus, Search, Library, Sparkles, Star, Pin, Archive, Undo2, GitCompare } from 'lucide-react';
+import { Plus, Search, Library, Sparkles, Star, Pin, Archive, Undo2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { Button } from '@/components/ui/button';
@@ -34,8 +34,6 @@ import { useKitTemplates, type KitTemplateRow } from '@/hooks/useKitTemplates';
 import { useCustomKitPersistence, type CustomKitRow } from '@/hooks/useCustomKitPersistence';
 import { useKitShareSummary } from '@/hooks/useKitShare';
 import { buildCustomKitInsert } from '@/lib/kit-library/buildCustomKitInsert';
-import { KitComparisonDialog } from '@/components/kit-builder/KitComparisonDialog';
-import type { KitBox, KitItem } from '@/lib/kit-builder';
 
 function getItemsCount(items: unknown): number {
   if (!Array.isArray(items)) return 0;
@@ -119,23 +117,16 @@ function CustomKitCard({
   data,
   actions,
   pinValue,
-  selected = false,
-  onToggleSelection,
 }: {
   kit: CustomKitRow;
   data: KitCardData;
   actions: CustomKitActions;
   pinValue: boolean;
-  selected?: boolean;
-  onToggleSelection?: (kit: CustomKitRow) => void;
 }) {
   return (
     <KitCard
       variant="mine"
       data={data}
-      selectable={Boolean(onToggleSelection)}
-      selected={selected}
-      onToggleSelect={onToggleSelection ? () => onToggleSelection(kit) : undefined}
       onEdit={() => actions.edit(kit)}
       onDuplicate={() => actions.duplicate(kit)}
       onDelete={() => actions.remove(kit)}
@@ -155,8 +146,6 @@ function MineKitsTab({
   actions,
   onCreate,
   onShowTemplates,
-  selection,
-  onToggleSelection,
 }: {
   isLoading: boolean;
   pinnedKit: CustomKitRow | null;
@@ -166,8 +155,6 @@ function MineKitsTab({
   actions: CustomKitActions;
   onCreate: () => void;
   onShowTemplates: () => void;
-  selection: ReadonlySet<string>;
-  onToggleSelection: (kit: CustomKitRow) => void;
 }) {
   if (isLoading) {
     return <KitCardSkeletonGrid count={8} />;
@@ -212,8 +199,6 @@ function MineKitsTab({
               data={toCard(pinnedKit)}
               actions={actions}
               pinValue={false}
-              selected={selection.has(pinnedKit.id)}
-              onToggleSelection={onToggleSelection}
             />
           </div>
         </div>
@@ -221,15 +206,7 @@ function MineKitsTab({
       {kits.length > 0 && (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {kits.map((kit) => (
-            <CustomKitCard
-              key={kit.id}
-              kit={kit}
-              data={toCard(kit)}
-              actions={actions}
-              pinValue
-              selected={selection.has(kit.id)}
-              onToggleSelection={onToggleSelection}
-            />
+            <CustomKitCard key={kit.id} kit={kit} data={toCard(kit)} actions={actions} pinValue />
           ))}
         </div>
       )}
@@ -314,14 +291,10 @@ function FavoriteKitsTab({
   kits,
   toCard,
   actions,
-  selection,
-  onToggleSelection,
 }: {
   kits: CustomKitRow[];
   toCard: (kit: CustomKitRow) => KitCardData;
   actions: CustomKitActions;
-  selection: ReadonlySet<string>;
-  onToggleSelection: (kit: CustomKitRow) => void;
 }) {
   if (kits.length === 0) {
     return (
@@ -341,8 +314,6 @@ function FavoriteKitsTab({
           data={toCard(kit)}
           actions={actions}
           pinValue={!kit.is_pinned}
-          selected={selection.has(kit.id)}
-          onToggleSelection={onToggleSelection}
         />
       ))}
     </div>
@@ -362,8 +333,6 @@ export default function KitLibraryPage() {
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [sort, setSort] = useState<SortOption>('recent');
   const [previewTemplate, setPreviewTemplate] = useState<KitTemplateRow | null>(null);
-  const [compareIds, setCompareIds] = useState<string[]>([]);
-  const [compareOpen, setCompareOpen] = useState(false);
 
   // Mine
   const { data: myKits = [], isLoading: loadingMine } = useQuery({
@@ -524,35 +493,6 @@ export default function KitLibraryPage() {
     };
   };
 
-  const toKitForComparison = (k: CustomKitRow) => ({
-    id: k.id,
-    name: k.name,
-    kit_type: k.kit_type || 'montado',
-    status: k.status,
-    box_data: (k.box_data as Partial<KitBox> | null) ?? null,
-    items_data: (k.items_data as unknown as KitItem[]) || [],
-    kit_quantity: Number(k.kit_quantity) || 1,
-    box_price: Number(k.box_price) || 0,
-    items_price: Number(k.items_price) || 0,
-    personalization_price: Number(k.personalization_price) || 0,
-    total_price: Number(k.total_price) || 0,
-    volume_usage_percent: Number(k.volume_usage_percent) || 0,
-  });
-
-  const compareSelection = new Set(compareIds);
-  const compareKits = myKits.filter((k) => compareSelection.has(k.id)).map(toKitForComparison);
-
-  const toggleCompare = (kit: CustomKitRow) => {
-    setCompareIds((prev) => {
-      if (prev.includes(kit.id)) return prev.filter((id) => id !== kit.id);
-      if (prev.length >= 3) {
-        toast.warning('Compare no máximo 3 kits por vez');
-        return prev;
-      }
-      return [...prev, kit.id];
-    });
-  };
-
   const tplToCard = (t: KitTemplateRow): KitCardData => ({
     id: t.id,
     name: t.name,
@@ -613,21 +553,9 @@ export default function KitLibraryPage() {
             Acesse seus kits salvos ou clone um template do sistema para acelerar sua rotina.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {compareKits.length > 0 && (
-            <Button
-              variant="outline"
-              className="gap-2"
-              disabled={compareKits.length < 2}
-              onClick={() => setCompareOpen(true)}
-            >
-              <GitCompare className="h-4 w-4" /> Comparar ({compareKits.length})
-            </Button>
-          )}
-          <Button onClick={() => navigate('/montar-kit')} className="gap-2">
-            <Plus className="h-4 w-4" /> Montar novo kit
-          </Button>
-        </div>
+        <Button onClick={() => navigate('/montar-kit')} className="gap-2">
+          <Plus className="h-4 w-4" /> Montar novo kit
+        </Button>
       </div>
 
       {/* Search */}
@@ -698,8 +626,6 @@ export default function KitLibraryPage() {
             actions={customKitActions}
             onCreate={() => navigate('/montar-kit')}
             onShowTemplates={() => setTab('suggested')}
-            selection={compareSelection}
-            onToggleSelection={toggleCompare}
           />
         </TabsContent>
 
@@ -714,13 +640,7 @@ export default function KitLibraryPage() {
         </TabsContent>
 
         <TabsContent value="favorites">
-          <FavoriteKitsTab
-            kits={filteredFavs}
-            toCard={toCard}
-            actions={customKitActions}
-            selection={compareSelection}
-            onToggleSelection={toggleCompare}
-          />
+          <FavoriteKitsTab kits={filteredFavs} toCard={toCard} actions={customKitActions} />
         </TabsContent>
 
         <TabsContent value="archived" className="space-y-4">
@@ -738,8 +658,6 @@ export default function KitLibraryPage() {
         onSelectRelated={(t) => setPreviewTemplate(t)}
         isCloning={isCloning}
       />
-
-      <KitComparisonDialog open={compareOpen} onOpenChange={setCompareOpen} kits={compareKits} />
 
       {/* Delete dialog */}
       <AlertDialog open={!!deleteId} onOpenChange={(o) => !o && setDeleteId(null)}>

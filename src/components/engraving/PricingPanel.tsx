@@ -154,10 +154,6 @@ export function PricingPanel() {
             <CardDescription>
               {isLoading ? "Carregando..." : `${tabelas.length} tabelas de preço do banco externo`}
             </CardDescription>
-            <p className="text-xs text-muted-foreground pt-1">
-              Consulta e simulador. A manutenção destes valores é feita no sistema de origem do catálogo —
-              alterações aqui não seriam refletidas na cotação.
-            </p>
           </div>
           <Button onClick={() => refetch()} variant="outline" size="sm" disabled={isLoading}>
             <RotateCcw className={`h-4 w-4 mr-2 ${isLoading ? "animate-spin" : ""}`} />

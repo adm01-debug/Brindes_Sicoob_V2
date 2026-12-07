@@ -21,15 +21,13 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // Server-side geolocation lookup (no CORS/sandbox issues)
     if (ip && ip !== 'unknown') {
       try {
-        const geoRes = await fetch(`https://ipwho.is/${ip}?fields=success,city,country_code`, {
+        const geoRes = await fetch(`http://ip-api.com/json/${ip}?fields=city,countryCode`, {
           signal: AbortSignal.timeout(3000),
         });
         if (geoRes.ok) {
           const geo = await geoRes.json();
-          if (geo.success === true) {
-            city = geo.city || null;
-            countryCode = geo.country_code || null;
-          }
+          city = geo.city || null;
+          countryCode = geo.countryCode || null;
         }
       } catch {
         // Geo lookup failed, still return IP

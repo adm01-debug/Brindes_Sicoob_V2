@@ -3,12 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import {
   defaultFeatureState,
-  resolveFeatureAccess,
   resolveFeatureState,
   type SystemFeatureKey,
   type SystemFeatureState,
 } from "@/lib/system-features";
-import { useAuth } from "@/contexts/AuthContext";
 
 interface SystemFeaturesContextValue {
   features: SystemFeatureState;
@@ -60,17 +58,7 @@ export function useSystemFeatures(): SystemFeaturesContextValue {
   return useContext(SystemFeaturesContext);
 }
 
-/**
- * Atalho para um flag só: `const carrinhoLigado = useSystemFeature("feature_cart_system")`.
- *
- * Aplica papel e rollout do catálogo (FE-180). Antes só o valor do banco era
- * considerado, então uma flag restrita a papéis ficava aberta para todos.
- */
+/** Atalho para um flag só: `const carrinhoLigado = useSystemFeature("feature_cart_system")`. */
 export function useSystemFeature(key: SystemFeatureKey): boolean {
-  const { features } = useSystemFeatures();
-  const { role, rolesRaw, user } = useAuth();
-  return resolveFeatureAccess(key, features, {
-    role: role ?? rolesRaw?.[0] ?? null,
-    userId: user?.id ?? null,
-  });
+  return useSystemFeatures().isEnabled(key);
 }

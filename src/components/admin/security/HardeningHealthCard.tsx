@@ -38,18 +38,11 @@ function hardeningChecks(status: HardeningStatus | null): CheckItem[] {
       ok: status.pg_trgm_in_extensions,
       detail: status.pg_trgm_in_extensions ? "Isolada de public" : "Ainda em public",
     },
-    {
-      // DB-32: medido em auth.mfa_factors (fator verificado em admin/dev), nao "assumido true".
-      label: "MFA admin obrigatório",
-      ok: status.mfa_enforced_in_app,
-      detail: status.mfa_enforced_in_app
-        ? "Fator MFA verificado em admin/dev"
-        : "Nenhum fator MFA verificado em admin/dev",
-    },
+    { label: "MFA admin obrigatório", ok: status.mfa_enforced_in_app, detail: "Enforced no AdminRoute" },
     {
       label: "Limpeza automática diária",
       ok: status.cleanup_job_active,
-      detail: status.cleanup_job_active ? "cleanup-security-logs ativo" : "Job de cron não está ativo",
+      detail: status.cleanup_job_active ? "cleanup-security-logs-daily ativo" : "Job de cron não está ativo",
     },
   ];
 }

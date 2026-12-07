@@ -258,23 +258,6 @@ export const sicoobOrderService = {
     }
   },
 
-  /**
-   * FE-092: envia o pedido acima do teto da cooperativa para a Diretoria.
-   * A decisão final é do banco (`escalate_sicoob_order_above_board_ceiling`),
-   * que também valida escopo, status e o teto configurado.
-   */
-  async escalateAboveBoardCeiling(orderId: string, currentStatus: string, reason?: string): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) throw new Error(UNAUTHENTICATED_USER_ERROR);
-
-    const { error } = await supabase.rpc('escalate_sicoob_order_above_board_ceiling', {
-      p_order_id: orderId,
-      p_expected_status: currentStatus,
-      p_reason: reason?.trim() || undefined,
-    });
-    if (error) throw error;
-  },
-
   async approveOrdersBulk(orderIds: string[]): Promise<{ successes: string[], failures: { id: string, reason: string }[] }> {
     const results = await Promise.allSettled(
       orderIds.map(async (id) => {

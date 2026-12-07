@@ -19,18 +19,17 @@ interface GeoInfo {
 
 async function getGeoInfo(ip: string): Promise<GeoInfo | null> {
   try {
-    // ipwho.is: HTTPS e gratuito para qualquer uso. O ip-api.com era HTTP e
-    // só aceitava uso não-comercial (`validate-access/index.ts:22-23`).
-    const response = await fetch(`https://ipwho.is/${ip}?fields=success,city,region,country_code,connection,ip`);
+    // Usa ip-api.com (gratuito para uso não-comercial, 45 req/min)
+    const response = await fetch(`http://ip-api.com/json/${ip}?fields=status,city,regionName,countryCode,org,query`);
     const data = await response.json();
 
-    if (data.success === true) {
+    if (data.status === "success") {
       return {
-        ip: data.ip || ip,
+        ip: data.query || ip,
         city: data.city || "Desconhecida",
-        region: data.region || "",
-        country: data.country_code || "",
-        org: data.connection?.isp || data.connection?.org || "",
+        region: data.regionName || "",
+        country: data.countryCode || "",
+        org: data.org || "",
       };
     }
     return null;

@@ -31,7 +31,6 @@ import { DatabaseIntegrityCard } from "@/components/admin/security/DatabaseInteg
 import { ActiveIpsList } from "@/components/admin/security/ActiveIpsList";
 import { AutoDefenseTab } from "@/components/admin/security/AutoDefenseTab";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface BotLog {
   id: string;
   ip_address: string;
@@ -75,8 +74,6 @@ const ipSchema = z.object({
 });
 
 export default function AdminSegurancaAcessoPage() {
-  const log = createClientLogger('admin.segurancaAcesso');
-  log.debug('admin.segurancaAcesso.view');
   const [botLogs, setBotLogs] = useState<BotLog[]>([]);
   const [rateLimits, setRateLimits] = useState<RateLimit[]>([]);
   const [ipList, setIpList] = useState<IpAccessEntry[]>([]);

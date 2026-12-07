@@ -10,13 +10,12 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Plus, Play, Pause, Workflow, Sparkles, Save, Trash2, Loader2, ListRestart } from "lucide-react";
+import { Plus, Play, Pause, Workflow, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { STEP_TYPES } from "./workflowConstants";
 import { SortableStep } from "./WorkflowStepCard";
 import { WorkflowEditDialog } from "./WorkflowEditDialog";
-import { useWorkflowPersistence, type StoredWorkflow } from "@/hooks/useWorkflowPersistence";
 
 // Types
 export interface WorkflowStep {
@@ -36,10 +35,16 @@ export interface WorkflowDefinition {
   steps: WorkflowStep[];
   status: "draft" | "active" | "paused";
 }
-// eslint-disable-next-line complexity, max-lines-per-function -- canvas de edicao; divisao em subcomponentes fora do escopo desta recuperacao
+
 export function WorkflowCanvas() {
-  const { workflows, loading, saving, save, remove, recordRun } = useWorkflowPersistence();
-  const [workflow, setWorkflow] = useState<WorkflowDefinition>(() => emptyWorkflow());
+  const [workflow, setWorkflow] = useState<WorkflowDefinition>({
+    id: crypto.randomUUID(),
+    name: "Novo Workflow",
+    description: "Orquestração multiagente",
+    steps: [],
+    status: "draft",
+  });
+
   const [editDialog, setEditDialog] = useState<WorkflowStep | null>(null);
   const [editForm, setEditForm] = useState<Partial<WorkflowStep>>({});
 
@@ -98,60 +103,6 @@ export function WorkflowCanvas() {
     toast.success("Etapa atualizada");
   };
 
-  const handleSave = async () => {
-    const id = await save(workflow);
-    if (id) toast.success("Workflow salvo");
-  };
-
-  const handleToggleStatus = async () => {
-    const next: WorkflowDefinition = {
-      ...workflow,
-      status: workflow.status === "active" ? "paused" : "active",
-    };
-    setWorkflow(next);
-    if (workflows.some((item) => item.id === next.id)) await save(next);
-  };
-
-  const handleRun = async () => {
-    if (!workflows.some((item) => item.id === workflow.id)) {
-      toast.error("Salve o workflow antes de executar");
-      return;
-    }
-    if (workflow.steps.length === 0) {
-      toast.error("Adicione ao menos uma etapa para executar");
-      return;
-    }
-    const { aiWorkflowRunner } = await import("@/services/AiWorkflowRunner");
-    const result = await aiWorkflowRunner.run(workflow);
-    await recordRun(workflow.id, result.status, result);
-    if (result.status === "success") toast.success("Execução concluída");
-    else if (result.status === "partial") toast.warning(result.message);
-    else toast.error(result.message);
-  };
-
-  const handleDelete = async () => {
-    const stored = workflows.some((item) => item.id === workflow.id);
-    if (!stored) {
-      setWorkflow(emptyWorkflow());
-      return;
-    }
-    const ok = await remove(workflow.id);
-    if (ok) {
-      toast.success("Workflow excluído");
-      setWorkflow(emptyWorkflow());
-    }
-  };
-
-  const loadWorkflow = (item: StoredWorkflow) => {
-    setWorkflow({
-      id: item.id,
-      name: item.name,
-      description: item.description ?? "",
-      steps: (item.steps ?? []) as WorkflowStep[],
-      status: item.status,
-    });
-  };
-
   const statusColor = {
     draft: "bg-muted text-muted-foreground",
     active: "bg-primary/10 text-primary",
@@ -160,6 +111,7 @@ export function WorkflowCanvas() {
 
   return (
     <div className="space-y-6">
+      {/* Workflow Header */}
       <Card className="border-border/50">
         <CardHeader className="pb-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -183,56 +135,23 @@ export function WorkflowCanvas() {
                 />
               </div>
             </div>
-            <div className="flex items-center gap-2 flex-wrap">
+            <div className="flex items-center gap-2">
               <Badge className={cn("text-xs", statusColor[workflow.status])}>
                 {workflow.status === "draft" ? "Rascunho" : workflow.status === "active" ? "Ativo" : "Pausado"}
               </Badge>
-              <Button variant="outline" size="sm" onClick={handleToggleStatus}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setWorkflow((p) => ({ ...p, status: p.status === "active" ? "paused" : "active" }))}
+              >
                 {workflow.status === "active" ? <><Pause className="h-4 w-4 mr-1" />Pausar</> : <><Play className="h-4 w-4 mr-1" />Ativar</>}
-              </Button>
-              <Button size="sm" onClick={handleSave} disabled={saving}>
-                {saving ? <Loader2 className="h-4 w-4 mr-1 animate-spin" /> : <Save className="h-4 w-4 mr-1" />}
-                Salvar
-              </Button>
-              <Button variant="secondary" size="sm" onClick={handleRun}>
-                <Play className="h-4 w-4 mr-1" />Executar
-              </Button>
-              <Button variant="ghost" size="icon" onClick={() => setWorkflow(emptyWorkflow())} aria-label="Novo workflow">
-                <ListRestart className="h-4 w-4" />
-              </Button>
-              <Button variant="ghost" size="icon" onClick={handleDelete} aria-label="Excluir workflow">
-                <Trash2 className="h-4 w-4 text-destructive" />
               </Button>
             </div>
           </div>
         </CardHeader>
       </Card>
 
-      {(loading || workflows.length > 0) && (
-        <Card className="border-border/50">
-          <CardHeader className="pb-2">
-            <h2 className="text-sm font-semibold">Workflows salvos</h2>
-          </CardHeader>
-          <CardContent className="flex flex-wrap gap-2">
-            {loading ? (
-              <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
-            ) : (
-              workflows.map((item) => (
-                <Button
-                  key={item.id}
-                  variant={item.id === workflow.id ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => loadWorkflow(item)}
-                  className="max-w-[240px] truncate"
-                >
-                  {item.name}
-                </Button>
-              ))
-            )}
-          </CardContent>
-        </Card>
-      )}
-
+      {/* Add Step Toolbar */}
       <div className="flex items-center gap-2 flex-wrap">
         <span className="text-sm font-medium text-muted-foreground mr-1">Adicionar:</span>
         {STEP_TYPES.map((type) => {
@@ -252,6 +171,7 @@ export function WorkflowCanvas() {
         })}
       </div>
 
+      {/* Canvas */}
       <Card className="border-border/50 min-h-[300px]">
         <CardContent className="p-6">
           {workflow.steps.length === 0 ? (
@@ -289,6 +209,7 @@ export function WorkflowCanvas() {
         </CardContent>
       </Card>
 
+      {/* Step summary */}
       {workflow.steps.length > 0 && (
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span>{workflow.steps.length} etapa{workflow.steps.length > 1 ? "s" : ""}</span>
@@ -299,6 +220,7 @@ export function WorkflowCanvas() {
         </div>
       )}
 
+      {/* Edit Step Dialog */}
       <WorkflowEditDialog
         step={editDialog}
         form={editForm}
@@ -308,14 +230,4 @@ export function WorkflowCanvas() {
       />
     </div>
   );
-}
-
-function emptyWorkflow(): WorkflowDefinition {
-  return {
-    id: crypto.randomUUID(),
-    name: "Novo Workflow",
-    description: "Orquestração multiagente",
-    steps: [],
-    status: "draft",
-  };
 }

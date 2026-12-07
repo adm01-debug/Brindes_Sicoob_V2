@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from '@/components/seo/PageSEO';
-import { QuotesViewSwitcher } from '@/components/quotes/QuotesViewSwitcher';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -44,7 +43,6 @@ import {
 } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 import {
   useQuotesDashboard,
   statusConfig,
@@ -91,7 +89,6 @@ function DashboardHeader({ state, onBack }: { state: DashboardState; onBack: () 
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <QuotesViewSwitcher currentPath="/orcamentos/dashboard" />
         <Select value={state.selectedClientId} onValueChange={state.setSelectedClientId}>
           <SelectTrigger className="w-[200px]">
             <Building2 className="mr-2 h-4 w-4 text-muted-foreground" />
@@ -368,8 +365,6 @@ function RecentResponses({
 }
 
 export function QuotesDashboardPage() {
-  const log = createClientLogger('quotes.dashboard');
-  log.debug('quotes.dashboard.view');
   const navigate = useNavigate();
   const s = useQuotesDashboard();
 

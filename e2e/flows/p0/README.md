@@ -7,19 +7,19 @@ com `test.skip` são contabilizados por arquivo em `BASELINE_BY_FILE`, dentro de
 CI. Destrave cada cenário junto com sua UX de degradação e **baixe o número no
 orçamento no mesmo PR** — a catraca só aperta.
 
-As specs **sem sessão** (01, 02 e 08) rodam no project `chromium-p0`, que o job
-`e2e` do `e2e.yml` executa em todo PR sem backend remoto. As specs que exigem
-sessão só rodam em `chromium-authed`, que **requer `E2E_USER_EMAIL` e
-`E2E_USER_PASSWORD`**. As rotas usadas aqui saíram do RUNBOOK e precisam existir
-em `src/routes` (`/produtos`, `/reset-password`, `/favoritos`).
+Estas specs rodam no project `chromium-authed`, que **requer `E2E_USER_EMAIL` e
+`E2E_USER_PASSWORD`**; sem as credenciais o `testIgnore` do project descarta
+todo `flows/` e o job `public` do `e2e.yml` nunca as executa. As rotas usadas
+aqui saíram do RUNBOOK e precisam existir em `src/routes` (`/produtos`,
+`/redefinir-senha`, `/favoritos`).
 
 ## Mapeamento
 
 | Spec                           | Cenário                                         | Skips no orçamento |
 | ------------------------------ | ----------------------------------------------- | ------------------ |
 | `01-auth-recovery.spec.ts`     | Auth fora do ar / sessão expirada               | 0 |
-| `02-catalog-degraded.spec.ts`  | DB externo offline → tela de erro, sem branco   | 3 |
-| `03-quote-blocked.spec.ts`     | Bitrix/CRM offline durante criação de orçamento | 1 |
+| `02-catalog-degraded.spec.ts`  | DB externo offline → cache + banner             | 3 |
+| `03-quote-blocked.spec.ts`     | Bitrix/CRM offline durante criação de orçamento | 3 |
 | `04-checkout-blocked.spec.ts`  | Edge functions de pagamento/order com 5xx       | 3 |
 | `05-admin-down.spec.ts`        | full-op-diagnostics ou MCP fora do ar           | 4 |
 | `06-auth-lifecycle.spec.ts`    | Login, refresh e logout (requer conta E2E)      | 4 |

@@ -12,7 +12,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 
-export interface ProductAnalysis {
+interface ProductAnalysis {
   productType: string;
   material: string;
   colors: string[];
@@ -21,7 +21,7 @@ export interface ProductAnalysis {
   description: string;
 }
 
-export interface SearchResult {
+interface SearchResult {
   id: string;
   name: string;
   sku: string;
@@ -32,7 +32,7 @@ export interface SearchResult {
   relevance: number;
 }
 
-export interface VisualSearchProps {
+interface VisualSearchProps {
   onResultsFound: (products: SearchResult[], analysis: ProductAnalysis) => void;
 }
 

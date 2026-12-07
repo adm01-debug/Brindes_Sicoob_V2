@@ -15,6 +15,7 @@ import type { Quote, QuoteItem, PersonalizationTechnique } from "./quoteTypes";
 export type { Quote, QuoteItem, QuoteItemPersonalization, PersonalizationTechnique } from "./quoteTypes";
 import { invokeExternalDb } from "@/lib/external-db";
 import { useRBAC } from "@/hooks/useRBAC";
+import { invokeEdgeFunction } from "@/lib/edge-function-client";
 import { sendTransactionalEmail } from "@/hooks/useTransactionalEmail";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
 
@@ -272,6 +273,22 @@ export function useQuotes() {
     }
   };
 
+  const syncQuoteToBitrix = async (quoteId: string) => {
+    const log = createClientLogger('quote.syncBitrix', { base: { quoteId } });
+    try {
+      await invokeEdgeFunction("quote-sync", {
+        body: { action: "sync_quote", data: { quoteId } },
+        headers: log.headers(),
+      });
+      toast.success("Sincronizado com Bitrix!");
+      fetchQuotes();
+      return true;
+    } catch {
+      toast.error("Erro ao sincronizar");
+      return false;
+    }
+  };
+
   const fetchTechniques = async () => {
     try {
       const result = await invokeExternalDb<PersonalizationTechnique>({
@@ -301,7 +318,7 @@ export function useQuotes() {
   return {
     quotes, techniques, isLoading, error,
     fetchQuotes, fetchQuote, createQuote, updateQuote, updateQuoteStatus, bulkUpdateStatus,
-    deleteQuote, reorderQuote, reorderFromOrder,
+    deleteQuote, reorderQuote, reorderFromOrder, syncQuoteToBitrix,
     logQuoteHistory: (id: string, action: string, desc: string, opts?: Record<string, unknown>) =>
       QuoteService.logHistory({ quoteId: id, userId: user?.id || "", action, description: desc, ...opts })
   };

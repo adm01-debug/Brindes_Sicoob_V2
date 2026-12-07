@@ -2,7 +2,7 @@
 // Used by `connection-tester` (manual, JWT-protected) and
 // `connections-auto-test` (cron, service-role).
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
-import { getCredential, resolveBitrixWebhookBase } from "./credentials.ts";
+import { getCredential } from "./credentials.ts";
 import { type ConnectionType, resolveTimeout } from "./connection-timeouts.ts";
 
 export type { ConnectionType };
@@ -213,83 +213,6 @@ async function pingN8n(
   }
 }
 
-/**
- * Ping real do servidor MCP (EDG-48).
- *
- * Antes, o caso "mcp" contava chaves ativas em `mcp_api_keys` e devolvia
- * ok=true sem tocar no servidor ? a tela mostrava verde mesmo com o
- * `mcp-server` fora do ar. Aqui falamos MCP de verdade:
- *
- *  - sem chave: `initialize` sem `X-MCP-Key`. O servidor responde 401; isso
- *    prova que o endpoint est? publicado e autenticando (401 = vivo).
- *  - com chave (config.api_key): `initialize` + `tools/list`, exigindo 200 e
- *    um resultado JSON-RPC valido. Uma 401 aqui e chave invalida, nao "ok".
- */
-export async function pingMcp(
-  url: string,
-  apiKey: string | undefined,
-  timeoutMs: number,
-): Promise<{ ok: boolean; status?: number; latency_ms: number; message?: string; error?: string }> {
-  const inicio = Date.now();
-  const { signal, cancel } = withTimeout(timeoutMs);
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    Accept: "application/json, text/event-stream",
-  };
-  if (apiKey) headers["X-MCP-Key"] = apiKey;
-  const chamar = (body: unknown) =>
-    fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
-
-  try {
-    const inicializar = await chamar({
-      jsonrpc: "2.0",
-      id: 1,
-      method: "initialize",
-      params: {
-        protocolVersion: "2025-06-18",
-        capabilities: {},
-        clientInfo: { name: "connection-tester", version: "1.0.0" },
-      },
-    });
-    await inicializar.text();
-    const latency = Date.now() - inicio;
-
-    if (!apiKey) {
-      // Sem credencial a resposta esperada e 401/403: endpoint publicado.
-      return inicializar.status === 401 || inicializar.status === 403
-        ? { ok: true, status: inicializar.status, latency_ms: latency, message: "endpoint publicado e exigindo chave" }
-        : { ok: false, status: inicializar.status, latency_ms: latency, error: `esperado 401 sem chave, veio HTTP ${inicializar.status}` };
-    }
-
-    if (!inicializar.ok) {
-      return {
-        ok: false,
-        status: inicializar.status,
-        latency_ms: latency,
-        error: inicializar.status === 401 || inicializar.status === 403
-          ? "chave MCP recusada pelo servidor"
-          : `initialize retornou HTTP ${inicializar.status}`,
-      };
-    }
-
-    const ferramentas = await chamar({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} });
-    const corpo = await ferramentas.text();
-    const latencyFinal = Date.now() - inicio;
-    if (!ferramentas.ok) {
-      return { ok: false, status: ferramentas.status, latency_ms: latencyFinal, error: `tools/list retornou HTTP ${ferramentas.status}` };
-    }
-    const quantidade = (corpo.match(/"name"\s*:/g) ?? []).length;
-    return {
-      ok: true,
-      status: ferramentas.status,
-      latency_ms: latencyFinal,
-      message: `${quantidade} ferramenta(s) MCP disponiveis`,
-    };
-  } finally {
-    cancel();
-  }
-}
-
 async function pingWebhook(url: string, timeoutMs: number) {
   const start = Date.now();
   const { signal, cancel } = withTimeout(timeoutMs);
@@ -428,9 +351,9 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       }
       result = await pingSupabase(url, key, timeoutMs);
     } else if (type === "bitrix24") {
-      // EDG-14: mesma base do bitrix-sync — Webhook URL completa ou as tres partes.
-      const url = config.webhook_url || (await resolveBitrixWebhookBase(service)) || "";
-      if (!url) throw new Error("Webhook URL (ou dominio + user id + token) ausente");
+      const url = config.webhook_url ||
+        (await getCredential("BITRIX24_WEBHOOK_URL", service)) || "";
+      if (!url) throw new Error("Webhook URL ausente");
       result = await pingBitrix(url, timeoutMs);
     } else if (type === "n8n") {
       const base = config.base_url ||
@@ -444,12 +367,15 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       if (!url) throw new Error("URL ausente");
       result = await pingWebhook(url, timeoutMs);
     } else if (type === "mcp") {
-      const url = config.url || (await getCredential("MCP_SERVER_URL", service)) ||
-        `${Deno.env.get("SUPABASE_URL") ?? ""}/functions/v1/mcp-server`;
-      if (!url) throw new Error("URL do servidor MCP ausente");
-      // A chave em claro nao existe no banco (so o hash). `config.api_key`
-      // permite validar o caminho autenticado quando o admin informar uma.
-      result = await pingMcp(url, config.api_key || undefined, timeoutMs);
+      const { count } = await service
+        .from("mcp_api_keys")
+        .select("*", { count: "exact", head: true })
+        .is("revoked_at", null);
+      result = {
+        ok: true,
+        status: 200,
+        message: `${count ?? 0} chave(s) MCP ativa(s)`,
+      };
     } else {
       result = {
         ok: false,

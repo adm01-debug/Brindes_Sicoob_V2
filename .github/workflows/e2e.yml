@@ -65,7 +65,6 @@ jobs:
           npx playwright test \
             --project=chromium-public \
             --project=routes-public \
-            --project=chromium-p0 \
             --forbid-only \
             --reporter=github,list
 

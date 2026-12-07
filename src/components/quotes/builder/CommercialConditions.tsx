@@ -21,10 +21,6 @@ interface CommercialConditionsProps {
   setShippingType: (val: string) => void;
   shippingCost: number;
   setShippingCost: (val: number) => void;
-  taxesIncluded: string;
-  setTaxesIncluded: (val: string) => void;
-  taxesPending: string;
-  setTaxesPending: (val: string) => void;
   validationErrors: string[];
 }
 
@@ -85,16 +81,6 @@ function ShippingConditions(props: Pick<CommercialConditionsProps, "shippingType
   );
 }
 
-function TaxConditions({ taxesIncluded, setTaxesIncluded, taxesPending, setTaxesPending }: Pick<CommercialConditionsProps, "taxesIncluded" | "setTaxesIncluded" | "taxesPending" | "setTaxesPending">) {
-  return (
-    <div className="space-y-2 rounded-lg border border-amber-200 bg-amber-50/60 p-2">
-      <Label className={cn(FIELD_LABEL_CLASS, MUTED_LABEL_CLASS)}>Tributos | Situação na proposta</Label>
-      <Input className="h-8 text-xs" value={taxesIncluded} onChange={(e) => setTaxesIncluded(e.target.value)} placeholder="Incluídos: ICMS, PIS/COFINS" />
-      <Input className="h-8 text-xs" value={taxesPending} onChange={(e) => setTaxesPending(e.target.value)} placeholder="Calculados na nota: IPI, frete" />
-      <p className="text-[10px] text-muted-foreground">Separe por vírgula. O que não estiver declarado aparece na proposta como não informado.</p>
-    </div>
-  );
-}
 export function CommercialConditions({
   paymentTerms,
   setPaymentTerms,
@@ -108,10 +94,6 @@ export function CommercialConditions({
   setShippingType,
   shippingCost,
   setShippingCost,
-  taxesIncluded,
-  setTaxesIncluded,
-  taxesPending,
-  setTaxesPending,
   validationErrors
 }: CommercialConditionsProps) {
   const hasError = validationErrors.some(error => ["prazo_pagamento", "prazo_entrega", "frete", "valor_frete"].includes(error));
@@ -121,7 +103,6 @@ export function CommercialConditions({
       <PaymentConditions paymentTerms={paymentTerms} setPaymentTerms={setPaymentTerms} validationErrors={validationErrors} />
       <DeliveryConditions deliveryMode={deliveryMode} setDeliveryMode={setDeliveryMode} deliveryTime={deliveryTime} setDeliveryTime={setDeliveryTime} deliveryDate={deliveryDate} setDeliveryDate={setDeliveryDate} validationErrors={validationErrors} />
       <ShippingConditions shippingType={shippingType} setShippingType={setShippingType} shippingCost={shippingCost} setShippingCost={setShippingCost} validationErrors={validationErrors} />
-      <TaxConditions taxesIncluded={taxesIncluded} setTaxesIncluded={setTaxesIncluded} taxesPending={taxesPending} setTaxesPending={setTaxesPending} />
     </div>
   );
 }

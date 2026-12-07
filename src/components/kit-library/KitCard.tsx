@@ -8,7 +8,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Checkbox } from '@/components/ui/checkbox';
 import { formatCurrency } from '@/lib/kit-builder';
 import { cn } from '@/lib/utils';
 
@@ -42,10 +41,6 @@ interface Props {
   onArchive?: () => void;
   onUseTemplate?: () => void;
   isBusy?: boolean;
-  /** Liga a marcação de kits para comparação lado a lado. */
-  selectable?: boolean;
-  selected?: boolean;
-  onToggleSelect?: () => void;
 }
 
 function ClientViewedBadge({ data }: { readonly data: KitCardData }) {
@@ -72,7 +67,6 @@ function KitFooterActions(props: Pick<Props, 'variant' | 'onEdit' | 'onDuplicate
 
 export function KitCard({
   data, variant, onEdit, onDuplicate, onDelete, onArchive, onToggleFavorite, onTogglePin, onUseTemplate, isBusy,
-  selectable = false, selected = false, onToggleSelect,
 }: Props) {
   const Icon =
     (Lucide as unknown as Record<string, ComponentType<{ className?: string }>>)[data.icon] ||
@@ -84,22 +78,6 @@ export function KitCard({
       data.isPinned && 'ring-2 ring-primary/50',
     )}>
       <div className="h-1.5 w-full" style={{ background: data.color }} aria-hidden />
-
-      {selectable && (
-        <div className="flex items-center gap-2 px-4 pt-3">
-          <Checkbox
-            id={`comparar-${data.id}`}
-            checked={selected}
-            onCheckedChange={() => onToggleSelect?.()}
-          />
-          <label
-            htmlFor={`comparar-${data.id}`}
-            className="cursor-pointer text-[10px] font-medium uppercase tracking-wider text-muted-foreground"
-          >
-            Comparar
-          </label>
-        </div>
-      )}
 
       <CardContent className="p-4 space-y-3">
         <div className="flex items-start gap-3">

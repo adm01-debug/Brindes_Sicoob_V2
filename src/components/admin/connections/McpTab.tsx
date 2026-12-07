@@ -11,7 +11,6 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger,
 } from "@/components/ui/dialog";
 import { ConnectionTestHistoryPanel } from "./ConnectionTestHistoryPanel";
-import { useConnectionTester } from "@/hooks/useConnectionTester";
 import { SecretField } from "./SecretField";
 import { useSecretsManager } from "@/hooks/useSecretsManager";
 import { GitHubCredentialsTester } from "./GitHubCredentialsTester";
@@ -50,9 +49,6 @@ export function McpTab() {
   const [keys, setKeys] = useState<McpKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
-  const { test, isTesting, lastResult } = useConnectionTester();
-  // Opcional: sem chave o teste valida so a publicacao do endpoint (401 esperado).
-  const [chaveTeste, setChaveTeste] = useState("");
 
   const getSecret = (n: string) => secrets.find((s) => s.name === n);
 
@@ -112,36 +108,6 @@ export function McpTab() {
             <p className="text-xs text-muted-foreground mt-1">
               Autentique enviando o header <code className="bg-muted px-1 rounded">X-MCP-Key</code> com sua chave.
             </p>
-          </div>
-          <div className="space-y-2">
-            <Label className="text-xs text-muted-foreground">
-              Chave MCP para o teste autenticado (opcional)
-            </Label>
-            <Input
-              type="password"
-              value={chaveTeste}
-              onChange={(e) => setChaveTeste(e.target.value)}
-              placeholder="mcp_..."
-              className="font-mono text-xs"
-              autoComplete="off"
-            />
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                size="sm"
-                disabled={isTesting}
-                onClick={() =>
-                  void test("mcp", { config: { url: MCP_URL, ...(chaveTeste ? { api_key: chaveTeste } : {}) } })}
-              >
-                {isTesting ? "Testando..." : "Testar servidor MCP"}
-              </Button>
-              <span className="text-xs text-muted-foreground">
-                {lastResult
-                  ? (lastResult.ok
-                    ? (lastResult.message ?? "Servidor MCP respondeu")
-                    : (lastResult.error ?? "Falha ao falar com o servidor MCP"))
-                  : "Sem chave, testa apenas se o endpoint est? publicado."}
-              </span>
-            </div>
           </div>
           <ConnectionTestHistoryPanel type="mcp" label="Servidor MCP" />
         </CardContent>

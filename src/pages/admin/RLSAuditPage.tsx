@@ -14,7 +14,6 @@ import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Database } from "@/integrations/supabase/types";
 
-import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type RLSAuditLog = Database["public"]["Tables"]["sicoob_rls_audit_logs"]["Row"];
 
 export function summarizeLatestRlsAuditLogs(logs: RLSAuditLog[] | undefined) {
@@ -34,8 +33,6 @@ function csvCell(value: string | boolean | null) {
 }
 
 export default function RLSAuditPage() {
-  const log = createClientLogger('admin.rlsAudit');
-  log.debug('admin.rlsAudit.view');
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
 

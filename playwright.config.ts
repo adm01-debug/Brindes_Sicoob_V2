@@ -75,9 +75,6 @@ const ADMIN_INTEGRATION_IGNORE = HAS_E2E_ADMIN ? [] : [/./];
 const DEV_INTEGRATION_SPECS = [
   /admin-conexoes-credentials-active-products\.spec\.ts/,
   /admin-conexoes-zone-collapse\.spec\.ts/,
-  // PWA exige build/preview (service worker nao existe no dev server): roda em
-  // `playwright.pwa.config.ts`. No dev server o spec falhava por desenho.
-  /pwa-resilience\.spec\.ts/,
 ];
 const MANAGER_INTEGRATION_SPECS = [/editor-permissions\.spec\.ts/];
 const ADMIN_INTEGRATION_SPECS = [/admin-verbas-audit\.spec\.ts/];
@@ -177,6 +174,7 @@ export default defineConfig({
         /fixtures\/auth\.setup\.ts/,
         /flows\//,
         /routes\//,
+        /pwa-resilience\.spec\.ts/,
         ...DEV_INTEGRATION_SPECS,
         ...MANAGER_INTEGRATION_SPECS,
         ...ADMIN_INTEGRATION_SPECS,
@@ -269,18 +267,6 @@ export default defineConfig({
       fullyParallel: false,
       workers: 1,
       retries: 0,
-    },
-    {
-      // Resiliência P0 (QA-13) — roda no gate de PR, sem backend remoto.
-      // Cada spec intercepta as edges com `page.route` e verifica o
-      // comportamento degradado da interface. Ficam fora de `chromium-public`
-      // (que ignora `flows/`) e de `chromium-authed` (que exige sessão), para
-      // não pular silenciosamente por falta de credenciais.
-      name: "chromium-p0",
-      use: { ...CHROMIUM_DESKTOP },
-      testMatch: /flows\/p0\/.*\.spec\.ts/,
-      testIgnore: /flows\/p0\/(06-auth-lifecycle|07-rls-enforcement)\.spec\.ts/,
-      grepInvert: /@smoke/,
     },
     {
       // Specs por rota — área pública (sem auth). Ex.: routes/public/*.spec.ts

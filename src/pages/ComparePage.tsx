@@ -44,9 +44,6 @@ import { ComparisonMobileView } from '@/components/compare/ComparisonMobileView'
 import { ComparisonPresentationLauncher } from '@/components/compare/ComparisonPresentationLauncher';
 import { SimilarProductsRail } from '@/components/compare/SimilarProductsRail';
 import { CompareEmptyStateSmart } from '@/components/compare/CompareEmptyStateSmart';
-import { ComparisonWeightsPopover } from '@/components/compare/ComparisonWeightsPopover';
-import { FocusModeToggle } from '@/components/compare/FocusModeToggle';
-import { ComparisonShortcutsCheatsheet } from '@/components/compare/ComparisonShortcutsCheatsheet';
 import { RecentComparisonsSidebar } from '@/components/compare/RecentComparisonsSidebar';
 import { FavoritesClientPicker } from '@/components/favorites/FavoritesClientPicker';
 import { useComparisonSync } from '@/hooks/useComparisonSync';
@@ -133,15 +130,12 @@ function CompareActions({
         <Filter className="mr-2 h-4 w-4" />
         {differencesOnly ? 'Mostrando diferenças' : 'Só diferenças'}
       </Button>
-      <ComparisonWeightsPopover />
-      <FocusModeToggle />
-      <ComparisonShortcutsCheatsheet />
       <Button variant="default" size="sm" onClick={createQuote}>
         <FileText className="mr-2 h-4 w-4" />
         Criar orçamento
       </Button>
       <ComparisonPresentationLauncher products={products} formatCurrency={formatCurrency} />
-      <ExportComparisonButton products={products} formatCurrency={formatCurrency} clientId={client?.id ?? null} />
+      <ExportComparisonButton products={products} formatCurrency={formatCurrency} />
       <Button variant="outline" size="sm" onClick={share}>
         <Share2 className="mr-2 h-4 w-4" />
         Compartilhar

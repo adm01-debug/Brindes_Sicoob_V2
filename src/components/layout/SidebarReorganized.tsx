@@ -38,7 +38,6 @@ import {
   BarChart3,
   Crosshair,
   Plug,
-  FlaskConical,
   X,
   LayoutGrid,
   Bell,
@@ -48,13 +47,8 @@ import {
   Megaphone,
   Mail,
   Wallet,
-  Target,
   ShieldAlert,
   LayoutDashboard,
-  Database,
-  Search,
-  Store,
-  Network,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -111,11 +105,6 @@ export const navGroups: NavGroup[] = [
         label: 'Verbas dos PAs',
         href: '/gestor/verbas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
-      },      {
-        icon: Target,
-        label: 'Metas de Vendas',
-        href: '/gestor/metas',
-        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
         icon: Bell,
@@ -125,7 +114,6 @@ export const navGroups: NavGroup[] = [
       },
       { icon: Building, label: 'Painel PA', href: '/dashboard-pa' },
       { icon: Users, label: 'Minha Carteira', href: '/vendedor/dashboard' },
-      { icon: LayoutDashboard, label: 'Painel do vendedor', href: '/sicoob/vendas' },
     ],
   },
   {
@@ -202,7 +190,6 @@ export const navGroups: NavGroup[] = [
     defaultOpen: false,
     items: [
       { icon: Package, label: 'Produtos', href: '/', tourId: 'products', shortcut: 'Alt+P' },
-      { icon: Store, label: 'Loja', href: '/loja' },
       { icon: SlidersHorizontal, label: 'Super Filtro', href: '/filtros', shortcut: 'Alt+F' },
       { icon: Zap, label: 'Novidades', href: '/novidades' },
       { icon: RefreshCw, label: 'Reposição', href: '/reposicao' },
@@ -219,15 +206,12 @@ export const navGroups: NavGroup[] = [
     defaultOpen: false,
     items: [
       { icon: ImagePlus, label: 'Mockup', href: '/mockup-generator', shortcut: 'Alt+M' },
-      { icon: ImagePlus, label: 'Histórico de mockups', href: '/mockups/historico' },
       { icon: Sparkles, label: 'Magic Up', href: '/magic-up' },
       { icon: Crosshair, label: 'Match', href: '/match' },
       { icon: Boxes, label: 'Kit Maker', href: '/montar-kit' },
       { icon: Calculator, label: 'Simulador', href: '/simulador', shortcut: 'Alt+S' },
       { icon: BarChart3, label: 'Preços por Tiragem', href: '/simulador-precos' },
       { icon: DollarSign, label: 'Busca por Preço', href: '/busca-preco' },
-      { icon: Palette, label: 'Simulador de Personalização', href: '/simulador-personalizacao' },
-      { icon: Search, label: 'Busca Avançada', href: '/busca-avancada' },
     ],
   },
   {
@@ -286,11 +270,9 @@ export const navGroups: NavGroup[] = [
           { icon: Package, label: 'Produtos', href: '/admin/cadastros?tab=products' },
           { icon: Truck, label: 'Fornecedores', href: '/admin/cadastros?tab=suppliers' },
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
-          { icon: Network, label: 'Ramos e segmentos', href: '/admin/cadastros?tab=ramos' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           { icon: ClipboardCheck, label: 'Qualidade do catálogo', href: '/admin/qualidade-catalogo' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
-          { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
       },
       {
@@ -330,25 +312,6 @@ export const navGroups: NavGroup[] = [
       { icon: Sparkles, label: 'Prompts IA', href: '/admin/prompts-ia', devOnly: true },
       { icon: Workflow, label: 'Workflows IA', href: '/admin/workflows', devOnly: true },
       { icon: ShieldCheck, label: 'Auditoria RBAC', href: '/admin/rbac-rotas', devOnly: true },
-      {
-        icon: Gauge,
-        label: 'Diagnóstico técnico',
-        href: '',
-        children: [
-          { icon: Activity, label: 'Status do sistema', href: '/status', devOnly: true },
-          { icon: Gauge, label: 'Performance', href: '/admin/performance', devOnly: true },
-          { icon: Sparkles, label: 'Consumo de IA', href: '/admin/consumo-ia', devOnly: true },
-          { icon: ShieldAlert, label: 'Negativas de RLS', href: '/admin/rls-denials', devOnly: true },
-          { icon: ShieldCheck, label: 'Limites de requisição', href: '/admin/rate-limit', devOnly: true },
-          { icon: ShieldCheck, label: 'Tentativas de login', href: '/admin/login-attempts', devOnly: true },
-          { icon: Database, label: 'Banco externo', href: '/admin/external-db', devOnly: true },
-          { icon: Database, label: 'Teste do banco externo', href: '/external-db-test', devOnly: true },
-          { icon: Plug, label: 'Status das conexões', href: '/admin/conexoes/status', devOnly: true },
-          { icon: FlaskConical, label: 'Laboratório de QA', href: '/admin/qa/laboratorio', devOnly: true },
-          { icon: Palette, label: 'Cores do design system', href: '/admin/design-system/colors' },
-          { icon: ClipboardCheck, label: 'Saúde dos testes', href: '/admin/saude-testes' },
-        ],
-      },
       { icon: ShieldAlert, label: 'QA Pré-flight', href: '/admin/qa/preflight', devOnly: true },
       {
         icon: FileText,
@@ -357,40 +320,6 @@ export const navGroups: NavGroup[] = [
         devOnly: true,
       },
       { icon: ShieldCheck, label: 'Auditoria RLS', href: '/admin/seguranca/rls', devOnly: true },
-      {
-        icon: BarChart3,
-        label: 'Auditoria de dados',
-        href: '',
-        children: [
-          { icon: ShieldCheck, label: 'Trilha de auditoria', href: '/admin/auditoria' },
-          { icon: Database, label: 'Evid?ncias', href: '/admin/auditoria/evidencias' },
-          { icon: Database, label: 'Cobertura de RLS', href: '/admin/auditoria/enterprise' },
-          { icon: ShieldAlert, label: 'Propriedade de registros', href: '/admin/auditoria-propriedade', devOnly: true },
-        ],
-      },
-      {
-        icon: FileText,
-        label: 'Regras de neg?cio',
-        href: '',
-        children: [
-          { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
-          { icon: Boxes, label: 'Templates de kit', href: '/admin/kit-templates' },
-          { icon: BarChart3, label: 'Métricas de templates', href: '/admin/kit-templates/metricas' },
-          { icon: Activity, label: 'Dashboard executivo', href: '/admin/business' },
-        ],
-      },
-      {
-        icon: Users,
-        label: 'Governan?a de acesso',
-        href: '',
-        children: [
-          { icon: Filter, label: 'Permissões', href: '/admin/permissoes' },
-          { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
-          { icon: ShieldCheck, label: 'Permissões por papel', href: '/admin/role-permissoes' },
-          { icon: ShieldCheck, label: 'Migração de papéis', href: '/admin/seguranca/migracao-papeis', devOnly: true },
-          { icon: ShieldCheck, label: 'Chaves de MCP', href: '/admin/seguranca/chaves', devOnly: true },
-        ],
-      },
     ],
   },
 ];

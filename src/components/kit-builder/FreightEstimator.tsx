@@ -4,11 +4,9 @@
  * A tabela base usa SP Capital como referencia; cada UF aplica fator de distancia.
  */
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Truck, AlertCircle, Info } from 'lucide-react';
-import { fetchCarriersForUf, cotarFreteNoEspelho, type CarrierOption, type CotacaoTransportadora } from '@/lib/carriers-for-destination';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -68,41 +66,8 @@ function FreightSelectors({ uf, method, onUf, onMethod }: { uf: string; method: 
   );
 }
 
-/** Cotacao real pelas tarifas do espelho (PLB-09). Vazio = nenhuma tarifa cadastrada. */
-function RealTariffQuotes({ cotacoes, uf }: { cotacoes: CotacaoTransportadora[]; uf: string }) {
-  const [expandido, setExpandido] = useState(false);
-  if (cotacoes.length === 0) return null;
-  const visiveis = expandido ? cotacoes : cotacoes.slice(0, 3);
-  const melhor = cotacoes[0];
+function FreightResult({ quote, method }: { quote: FreightQuote; method: FreightMethod }) {
   return (
-    <div className="rounded-lg border border-sicoob-green/30 bg-sicoob-green/5 p-2.5 space-y-1.5">
-      <p className="text-[11px] font-medium text-foreground">
-        Cotacao real para {uf} - melhor: {melhor?.nome} {formatCurrency(melhor?.total ?? 0)}
-      </p>
-      <div className="space-y-1">
-        {visiveis.map((cotacao) => (
-          <div key={cotacao.id} className="flex items-center justify-between text-[11px]">
-            <span className="text-muted-foreground truncate pr-2">{cotacao.nome}</span>
-            <span className="font-semibold text-foreground">{formatCurrency(cotacao.total)}</span>
-          </div>
-        ))}
-      </div>
-      {cotacoes.length > 3 ? (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          className="h-6 px-1 text-[10px] text-muted-foreground"
-          onClick={() => setExpandido((valor) => !valor)}
-        >
-          {expandido ? "Ver menos" : `Ver todas (${cotacoes.length})`}
-        </Button>
-      ) : null}
-    </div>
-  );
-}
-
-function FreightResult({ quote, method }: { quote: FreightQuote; method: FreightMethod }) {  return (
     <>
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="rounded-lg bg-secondary/50 p-2">
@@ -130,47 +95,6 @@ function FreightResult({ quote, method }: { quote: FreightQuote; method: Freight
   );
 }
 
-/** Lista as transportadoras do espelho local que atendem a UF de destino. */
-function DestinationCarriers({ uf }: { uf: string }) {
-  const [carriers, setCarriers] = useState<CarrierOption[]>([]);
-  const [loading, setLoading] = useState(false);
-  useEffect(() => {
-    if (!uf) {
-      setCarriers([]);
-      return;
-    }
-    let cancelado = false;
-    setLoading(true);
-    fetchCarriersForUf(uf)
-      .then(({ carriers: opcoes }) => {
-        if (!cancelado) setCarriers(opcoes);
-      })
-      .finally(() => {
-        if (!cancelado) setLoading(false);
-      });
-    return () => {
-      cancelado = true;
-    };
-  }, [uf]);
-
-  if (!uf || loading || carriers.length === 0) return null;
-
-  return (
-    <div className="rounded-lg border border-border/60 p-2.5 space-y-1.5">
-      <p className="text-[11px] text-muted-foreground">
-        Transportadoras que atendem {uf}
-      </p>
-      <div className="flex flex-wrap gap-1">
-        {carriers.map((carrier) => (
-          <Badge key={carrier.id} variant={carrier.homologada ? 'default' : 'outline'} className="text-[10px] font-normal">
-            {carrier.nome}
-          </Badge>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange }: FreightEstimatorProps) {
   const [method, setMethod] = useState<FreightMethod>('transportadora');
   const [internalUf, setInternalUf] = useState<string>('');
@@ -184,29 +108,6 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
 
   const totalWeightKg = (totalWeightGrams * kitQuantity) / 1000;
   const quote = estimateFreight({ method, totalWeightKg, quantity: kitQuantity, uf: destinationUf });
-
-  // PLB-09: tarifa real do espelho manda; sem tarifa cadastrada, a UI avisa
-  // que o numero da tabela interna e apenas referencia.
-  const [cotacoes, setCotacoes] = useState<CotacaoTransportadora[]>([]);
-  const [consultandoTarifa, setConsultandoTarifa] = useState(false);
-  useEffect(() => {
-    if (!destinationUf) {
-      setCotacoes([]);
-      return;
-    }
-    let cancelado = false;
-    setConsultandoTarifa(true);
-    cotarFreteNoEspelho(totalWeightKg, destinationUf)
-      .then(({ cotacoes: resultado }) => {
-        if (!cancelado) setCotacoes(resultado);
-      })
-      .finally(() => {
-        if (!cancelado) setConsultandoTarifa(false);
-      });
-    return () => {
-      cancelado = true;
-    };
-  }, [destinationUf, totalWeightKg]);
 
   return (
     <Card>
@@ -237,14 +138,7 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
           </div>
         )}
         <FreightSelectors uf={destinationUf} method={method} onUf={handleUfChange} onMethod={setMethod} />
-        <RealTariffQuotes cotacoes={cotacoes} uf={destinationUf} />
         <FreightResult quote={quote} method={method} />
-        {destinationUf && !consultandoTarifa && cotacoes.length === 0 ? (
-          <p className="text-[11px] text-muted-foreground text-center">
-            Nenhuma transportadora com tarifa cadastrada para {destinationUf}. O valor abaixo e referencia interna, nao cotacao.
-          </p>
-        ) : null}
-        <DestinationCarriers uf={destinationUf} />
       </CardContent>
     </Card>
   );
