@@ -1,1 +1,0 @@
-export { ProductPersonalizationManager } from "./ProductPersonalizationManager";
