@@ -43,7 +43,10 @@ function mergeCatalogo(...listas: Product[][]): Product[] {
  * buscados na origem, que e onde estao os identicos e os similares.
  */
 function useCandidatosDaCategoria(produto: Product | null) {
-  const categoria = produto?.main_category_id ?? produto?.category_id ?? null;
+  const categoria =
+    (produto as (Product & { main_category_id?: string | null }) | null)?.main_category_id ??
+    produto?.category_id ??
+    null;
   return useQuery({
     queryKey: ['match-candidatos-categoria', categoria],
     enabled: Boolean(categoria),

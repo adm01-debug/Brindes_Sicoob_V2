@@ -17,7 +17,8 @@ Deno.serve(async (req) => {
 
   try {
     const GITHUB_TOKEN = Deno.env.get('GITHUB_PAT');
-    const REPO = "adm01-debug/gifts-store";
+    // Antes gravava em `adm01-debug/gifts-store`, repositório de outro projeto.
+    const REPO = Deno.env.get('GITHUB_FIX_REPO') ?? "adm01-debug/Brindes_Sicoob_V2";
     
     if (!GITHUB_TOKEN) {
       throw new Error('GITHUB_PAT not configured');

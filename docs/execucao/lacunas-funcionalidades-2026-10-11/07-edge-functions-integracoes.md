@@ -559,10 +559,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-37  Utilitários órfãos publicados
-- Status: ORFA
+- Status: PARCIAL (2026-12-07) — correções de código aplicadas; despublicação depende de release (regra 8)
 - Origem: `docs/EDGE_FUNCTIONS.md:37,38,50`.
 - Evidência no código: `get-visitor-info` e `rate-limit-check` sem chamador; `github-fix-config/index.ts:19-20` grava no repositório fixo `adm01-debug/gifts-store` com `GITHUB_PAT`; `github-credentials-test` valida `GITHUB_TOKEN/REPO` sem consumidor (`index.ts:78-79`); `get-visitor-info` e `validate-access` usam `http://ip-api.com` (plano gratuito não comercial, `validate-access/index.ts:22-23`).
 - O que falta: despublicar os quatro; trocar o provedor de geolocalização de `validate-access`.
+- **Aplicado em 2026-12-07:** (a) provedor de geolocalização trocado — `validate-access/index.ts:22-23` e `get-visitor-info/index.ts:24` usavam `http://ip-api.com` (HTTP e gratuito **apenas para uso não-comercial**); agora usam `https://ipwho.is/<ip>`, HTTPS e gratuito para qualquer uso, com os mesmos campos (`city`, `region`, `country_code`, `connection.org`); o retorno `validate-access` continua no mesmo formato (`ip`, `city`, `region`, `country`, `org`) e `get-visitor-info` passou a exigir `success === true` antes de usar a resposta. (b) `github-fix-config/index.ts:20` gravava no repositório fixo `adm01-debug/gifts-store` — agora usa `Deno.env.get('GITHUB_FIX_REPO') ?? "adm01-debug/Brindes_Sicoob_V2"`.
+- Verificação executada: `grep -rn ip-api.com supabase/functions/` só encontra o comentário histórico; `npm run check:edge-allowlist` = 0 (115 funções, 66 invocadas, 101 publicáveis); `node scripts/check-edge-authorization.mjs` = 0 (113/113); `node scripts/check-edge-structured-logging.mjs` = 0.
+- **Ainda falta (regra 8):** despublicar `get-visitor-info`, `rate-limit-check`, `github-fix-config` e `github-credentials-test` — exige ação em produção.
 - Impacto no negócio: superfície de ataque e vagas consumidas sem retorno.
 - Esforço: P
 - Prioridade: P3
@@ -671,11 +674,14 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P3
 
 ### EDG-49  `migration-health-check` sem chamador
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem: manifesto (`edge-authz-manifest.ts:65`).
 - Evidência no código: nenhum chamador; só teste do contrato (`tests/edge-functions/migration-health-check.test.ts:2`).
-- O que falta: ligar a um painel dev ou despublicar.
-- Impacto no negócio: nenhum direto; vaga ocupada.
+- **Resolução:** criado `src/components/system/MigrationHealthCard.tsx`, consumidor real da função. Ele chama `migration-health-check` (que já tinha o contrato coberto em `contract.ts`/`evaluateMigrationHealth`) e mostra na tela `/status` o estado (OK / Atenção / Restrito), os papéis de enum retornados, as tabelas críticas verificadas e os códigos de erro. Negativa por permissão (401/403 — a função exige papel `dev`) aparece como "Restrito" em vez de erro, espelhando o padrão já usado por `cloud-status.ts:141`.
+- Ligações: `src/pages/SystemStatusPage.tsx` importa o cartão e o renderiza após `CrmStatusCard`.
+- Verificação executada: `tests/components/system/MigrationHealthCard.test.tsx` — 3 casos (aprovado, migration pendente, perfil restrito) passando; `tsc --noEmit -p tsconfig.app.json` = 0; `eslint` = 0 erros; `npm run check:edge-allowlist` = 0.
+- Pendência de negócio: `get_enum_values` e `check_rls_enabled` (migration `20260922151000_migration_health_contract.sql`) precisam existir em produção para o cartão responder OK — sem elas a função retorna 503 e o cartão mostra "Atenção", nunca falso positivo.
+- Impacto no negócio: quem opera passa a ver na tela se o banco está com a estrutura que o código espera, sem depender de acesso ao painel do Supabase.
 - Esforço: P
 - Prioridade: P3
 
