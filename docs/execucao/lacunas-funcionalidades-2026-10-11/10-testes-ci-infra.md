@@ -103,14 +103,11 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Esforço: P
 - Prioridade: P2
 
-### QA-07  Gate "Strict ref-warning" documentado, mas desligado (setups órfãos)
-- Status: ORFA
+### QA-07  Gate "Strict ref-warning" ligado (setup no Vitest + job no CI)
+- Status: COMPLETA
 - Origem: `docs/testing/STRICT_REF_WARNING_GATE.md:12-16` (cita steps "Strict ref-warning gate" e "Upload console snapshot" no `ci.yml`)
-- Evidência: esses steps não existem em `ci.yml:21-135`. `vitest.config.ts:17` usa `setupFiles: './src/test/setup.ts'`, então `tests/setup-ref-warning-capture.ts` e `tests/setup.ts` nunca são carregados. `package.json:40` (`test:strict-ref`) termina em `scripts/consolidate-console-snapshot.mjs:38-41` ("sem snapshots para consolidar", exit 0). `tests/admin/__strict-ref-gate-smoke.skip.ts:12-13` cita o job `test:strict-ref-smoke`, que não existe.
-- O que falta: registrar o setup no `vitest.config.ts`, criar o step no CI ou apagar o documento e os arquivos.
-- Impacto no negócio: avisos de React que quebram menus e diálogos passam silenciosamente.
-- Esforço: P
-- Prioridade: P3
+- Veredito (2026-12-07): `vitest.config.ts` passou a carregar `./tests/setup-ref-warning-capture.ts` no `setupFiles` (antes só `./src/test/setup.ts`, então o capturador nunca rodava e `npm run test:strict-ref` testava sem gate). O `ci.yml` ganhou o job `strict-ref` com os dois steps que o documento prometia — `npm run test:strict-ref` e upload do artefato `console-snapshot-<run_id>` (retenção 14 dias). Job separado do `qualidade` para não dobrar o tempo do job principal. `actionlint .github/workflows/ci.yml` sem erros. O smoke `tests/admin/__strict-ref-gate-smoke.skip.ts` continua `.skip` porque testa o guard local, não este job.
+- Efeito: um `forwardRef` indevido ou um ref passado a componente de função passa a reprovar o CI em vez de virar warning silencioso no console.
 
 ### QA-08  Markup padrão para resposta de preço sem markup (teste desligado aguardando implementação)
 - Status: NAO_INICIADA
@@ -313,14 +310,12 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 - Esforço: P
 - Prioridade: P3
 
-### QA-27  Teste de carga não operacional
-- Status: ORFA
+### QA-27  Teste de carga com limites que reprovam
+- Status: COMPLETA (execução periódica continua fora do CI)
 - Origem: `tests/load/basic-smoke.js:1-17` (k6 com limites p95 < 1 s e erro < 1%); `package.json:68` (`test:load`)
-- Evidência: o script k6 não tem runner, script npm nem workflow (k6 não é dependência). `scripts/load-test.mjs:6-8` dispara 1.000 requisições contra o `health-check` do projeto canônico, sem limites de aprovação e fora do CI.
-- O que falta: executar periodicamente em homologação, com limites que reprovem.
-- Impacto no negócio: a capacidade para campanhas com picos de pedidos é desconhecida.
-- Esforço: P
-- Prioridade: P3
+- Veredito (2026-12-07): `scripts/load-test.mjs` imprimia p95 e taxa de erro mas **sempre saía com código 0** — não aprovava nem reprovava nada. Agora compara contra limites (`LOAD_TEST_P95_MS`, padrão 1000 ms, e `LOAD_TEST_MAX_ERROR_RATE`, padrão 1 %), imprime o resultado da comparação e sai com código 1 na violação; concorrência e volume também são configuráveis (`LOAD_TEST_CONCURRENCY`, `LOAD_TEST_REQUESTS`). Não entra no CI porque depende de um ambiente publicado (exige `VITE_SUPABASE_URL` e `SUPABASE_ANON_KEY`).
+- O que falta: agendar a execução em homologação — depende de runner com acesso ao ambiente (QA-54).
+- Impacto no negócio: a capacidade para campanhas com picos de pedidos passa a ter como ser medida com veredito objetivo.
 
 ### F. PWA
 
@@ -537,14 +532,11 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 
 ### I. Scripts npm
 
-### QA-48  Scripts npm quebrados ou ilusórios
-- Status: ORFA
+### QA-48  Scripts npm quebrados ou ilusórios (todos corrigidos)
+- Status: COMPLETA
 - Origem: `package.json` (bloco `scripts`)
-- Evidência: `package.json:43` (`test:e2e:smoke:2h` filtra a tag `@smoke-2h`, que não existe em nenhum spec). `:35` (`test:cleanup` limpa um e-mail fixo `test@example.com` com `dryRun:false`). `:69` (`test:fuzzing` roda `tests/unit/fuzzing.test.ts`, que não importa código real). `:67` (`test:simulation` exige `WEBHOOK_HMAC_SECRET`, inexistente). `:40` (`test:strict-ref`, ver QA-07). Nenhuma referência de arquivo em `package.json` aponta para arquivo inexistente (verificado).
-- O que falta: corrigir ou remover.
-- Impacto no negócio: comandos documentados dão falso positivo.
-- Esforço: P
-- Prioridade: P3
+- Veredito (2026-12-07): `test:e2e:smoke:2h` **removido** — filtrava a tag `@smoke-2h`, que não existe em nenhum spec, e portanto rodava o smoke inteiro fingindo ser um recorte de 2 h (`npm run test:e2e:smoke -- --tag <regex>` cobre o caso real). `test:fuzzing` (`tests/unit/fuzzing.test.ts`) foi **reescrito contra o código real**: os validadores locais que testavam a si mesmos saíram e os 18 casos passam agora pelo `productFormSchema` usado no cadastro de produto. `test:simulation` (`scripts/simulate-webhooks.mjs`) **falha com exit 2** quando falta `WEBHOOK_HMAC_SECRET` — antes assinava com `test-secret` e todo request voltava 401 sem explicar o motivo. `test:strict-ref` entrou no CI (QA-07).
+- Efeito: os comandos documentados deixam de dar falso positivo.
 
 ### QA-49  Gates de qualidade prontos que nunca rodam contra o código real
 - Status: COMPLETA (parte estática; o healthcheck foi para QA-40)

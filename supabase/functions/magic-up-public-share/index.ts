@@ -5,7 +5,7 @@
 // - Ações: view (leitura), react (reações anônimas), comment (comentário público).
 // - Rate limit por IP via bot_detection_log; IP nunca é armazenado cru.
 
-import { createClient } from "npm:@supabase/supabase-js@2.45.0";
+import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { z } from "npm:zod@3.23.8";
 
 const CORS = {

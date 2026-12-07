@@ -22,7 +22,12 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: './src/test/setup.ts',
+    // O capturador global roda em toda a suite: coleta os console.error/warn e
+    // exporta coverage/console-snapshot.json. Só falha o processo quando
+    // STRICT_REF_WARNINGS=1 (npm run test:strict-ref) e há o aviso canônico de
+    // ref do React. Antes ficava fora do setupFiles e o gate documentado em
+    // docs/testing/STRICT_REF_WARNING_GATE.md nunca rodava.
+    setupFiles: ['./src/test/setup.ts', './tests/setup-ref-warning-capture.ts'],
     // O runner da CI roda em UTC; o produto roda no fuso de Brasília. A
     // diferença não é cosmética: `new Date('2026-11-19')` resolve para o dia 19
     // em UTC e para o dia 18 às 21h aqui, então um filtro de período lido assim

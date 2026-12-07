@@ -158,3 +158,8 @@ verify_jwt = false
 
 [functions.kit-identity-suggest]
 verify_jwt = false
+
+# Imagem do Magic Up compartilhada por link (PLC-52): a rota e publica por
+# share_token, validado dentro do handler — nao ha JWT para o gateway exigir.
+[functions.magic-up-public-share]
+verify_jwt = false

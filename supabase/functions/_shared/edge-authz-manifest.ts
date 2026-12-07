@@ -63,6 +63,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "comparisons-public-react": { category: "public", rationale: "Reactions em comparação pública" },
   "collections-public-react": { category: "public", rationale: "Reactions em coleção pública" },
   "image-proxy": { category: "public", rationale: "Proxy de imagens (anti-hotlink CDN externos)" },
+  "magic-up-public-share": {
+    category: "public",
+    rationale: "Imagem do Magic Up compartilhada por share_token (PLC-52): token, expiração e status são validados no handler, sem JWT",
+    enforcedBy: "custom",
+    gatewayVerifyJwt: false,
+  },
   "cnpj-lookup": { category: "public", rationale: "Lookup CNPJ via API pública" },
   "health-check": { category: "public", rationale: "Liveness sem dependências internas para uptime monitors", gatewayVerifyJwt: false },
   "system-healthcheck": { category: "dev", rationale: "Diagnóstico global revela topologia e latência internas" },
