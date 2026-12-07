@@ -315,7 +315,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-11  `quote-sync` legado: sem uso, sem autenticação e lendo a base errada
-- Status: ORFA
+- Status: COMPLETA — despublicada logicamente: `QUOTE_SYNC_DISABLED = true` faz a edge responder 410 antes de criar client, ler o CRM ou chamar n8n/SalesPro, com teto por IP (`guardPublicEndpoint` + `check_rate_limit`, PLC-38) e manifesto `public` com rationale de 410. O chamador órfão `syncQuoteToBitrix` (que oferecia o endpoint já desativado) foi removido de `src/hooks/quotes/useQuotes.ts`; o fluxo vigente é `sync-quote-bitrix`. Mantida no repositório como registro do desligamento, não como caminho ativo.
 - Origem: `docs/EDGE_FUNCTIONS.md:49` ("Sync de orçamento (interno)", JWT); manifesto `authenticated` (`edge-authz-manifest.ts:167`).
 - Evidência no código: `quote-sync/index.ts:102-120` não valida usuário e usa service role; busca o orçamento no banco do CRM (`index.ts:245-258`), não no portal; integra SalesPro (`index.ts:331-350`); único chamador `src/hooks/quotes/useQuotes.ts:261-275` exportado e nunca usado.
 - O que falta: despublicar (o fluxo vigente é `sync-quote-bitrix`) ou, se SalesPro for requisito, reescrever com auth e fonte correta.
