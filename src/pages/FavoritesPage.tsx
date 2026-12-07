@@ -9,6 +9,7 @@ import {
   useLegacyFavoritesMigration,
 } from "@/hooks/useFavoriteLists";
 import { useEnrichedFavoriteItems } from "@/hooks/useEnrichedFavoriteItems";
+import { useFavoritesUrlIntent } from "@/hooks/useFavoritesUrlIntent";
 import { useProductsContext } from "@/contexts/ProductsContext";
 import { ProductCard } from "@/components/products/ProductCard";
 import { ProductListItem } from "@/components/products/ProductListItem";
@@ -221,9 +222,12 @@ export default function FavoritesPage() {
   const { items: trashItems } = useFavoriteTrash();
 
   // Estado: lista selecionada (null = view legado/todos) + lixeira
+  // O link de entrada (notifica??o de queda de pre?o) manda `?filter=drops` e
+  // `?list=<id>`; antes a tela ignorava a query e ca?a na lista normal.
+  const intencao = useFavoritesUrlIntent();
   const [selectedListId, setSelectedListId] = useState<string | null>(() => {
     try {
-      return localStorage.getItem(SELECTED_LIST_KEY);
+      return intencao.listId ?? localStorage.getItem(SELECTED_LIST_KEY);
     } catch (error) {
       logger.warn("Não foi possível ler a lista de favoritos selecionada", error);
       return null;
@@ -256,6 +260,7 @@ export default function FavoritesPage() {
   const [sort, setSort] = useState<FavoritesSort>(() => loadSort());
   const [selectionMode, setSelectionMode] = useState(false);
   const [onlyPriceDrops, setOnlyPriceDrops] = useState<boolean>(() => {
+    if (intencao.onlyPriceDrops) return true;
     try {
       return localStorage.getItem(PRICE_DROP_FILTER_KEY) === "1";
     } catch (error) {
