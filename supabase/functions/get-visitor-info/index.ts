@@ -1,4 +1,5 @@
 import { getCorsHeaders } from '../_shared/cors.ts';
+import { runBotProtection } from '../_shared/bot-protection.ts';
 
 Deno.serve(async (req: Request): Promise<Response> => {
   const corsHeaders = getCorsHeaders(req);
@@ -7,6 +8,17 @@ Deno.serve(async (req: Request): Promise<Response> => {
   }
 
   const headers = { ...corsHeaders, 'Content-Type': 'application/json' };
+
+  // PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a
+  // rota aberta vira proxy de geolocalizacao de terceiros.
+  const protection = await runBotProtection(req, {
+    endpoint: 'get-visitor-info',
+    maxRequests: 30,
+    windowSeconds: 60,
+    blockSeconds: 300,
+    allowSearchBots: false,
+  }, corsHeaders);
+  if (!protection.allowed) return protection.blockResponse!;
 
   try {
     // Extract visitor IP from proxy headers
@@ -21,13 +33,15 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // Server-side geolocation lookup (no CORS/sandbox issues)
     if (ip && ip !== 'unknown') {
       try {
-        const geoRes = await fetch(`http://ip-api.com/json/${ip}?fields=city,countryCode`, {
+        const geoRes = await fetch(`https://ipwho.is/${ip}?fields=success,city,country_code`, {
           signal: AbortSignal.timeout(3000),
         });
         if (geoRes.ok) {
           const geo = await geoRes.json();
-          city = geo.city || null;
-          countryCode = geo.countryCode || null;
+          if (geo.success === true) {
+            city = geo.city || null;
+            countryCode = geo.country_code || null;
+          }
         }
       } catch {
         // Geo lookup failed, still return IP

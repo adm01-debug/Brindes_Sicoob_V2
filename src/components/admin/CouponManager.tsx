@@ -13,6 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Database } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { CouponRedemptionsPanel } from './CouponRedemptionsPanel';
 
 type Coupon = Database["public"]["Tables"]["coupons"]["Row"];
 type CouponDraft = Database["public"]["Tables"]["coupons"]["Insert"] & { id?: string };
@@ -203,17 +204,7 @@ export function CouponManager() {
       </TabsContent>
 
       <TabsContent value="history" className="mt-0">
-        <div className="rounded-md border bg-card p-12 text-center space-y-3">
-          <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center mx-auto">
-            <History className="h-6 w-6 text-muted-foreground" />
-          </div>
-          <div>
-            <h3 className="font-medium">Histórico de Uso</h3>
-            <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-              Em breve você poderá visualizar aqui o histórico detalhado de cada utilização dos cupons.
-            </p>
-          </div>
-        </div>
+        <CouponRedemptionsPanel />
       </TabsContent>
 
       <CouponForm coupon={editingCoupon} open={isFormOpen} onOpenChange={setIsFormOpen}

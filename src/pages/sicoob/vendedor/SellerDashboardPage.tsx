@@ -13,6 +13,7 @@ import { useSellerDashboardStats } from '@/hooks/sicoob/useSellerDashboardStats'
 import { formatCurrency } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { MonthlyGoalCard } from '@/components/sicoob/MonthlyGoalCard';
 
 type SellerStats = NonNullable<ReturnType<typeof useSellerDashboardStats>['data']>;
 
@@ -211,6 +212,7 @@ export default function SellerDashboardPage() {
       <SellerHeader />
       <SellerError error={isError ? error : null} />
       <SellerSummary stats={stats} />
+      <MonthlyGoalCard />
       <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
         <TopClients stats={stats} isLoading={isLoading} />
         <RecentActivity stats={stats} isLoading={isLoading} />

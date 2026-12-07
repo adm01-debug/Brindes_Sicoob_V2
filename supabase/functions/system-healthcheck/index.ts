@@ -61,7 +61,27 @@ Deno.serve(async (req) => {
     }
 
     // 2. Check Auth
-    health.services.auth.status = 'healthy' 
+    // Chamada real ao GoTrue: um 'healthy' fixo escondia o Auth fora do ar e o
+    // status geral continuava verde, porque auth esta na lista de criticos.
+    const startAuth = Date.now();
+    try {
+      const authRes = await fetch(`${Deno.env.get('SUPABASE_URL') ?? ''}/auth/v1/health`, {
+        headers: { apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '' },
+        signal: AbortSignal.timeout(3000),
+      });
+      health.services.auth.status = authRes.ok ? 'healthy' : 'unhealthy';
+      health.services.auth.latency = Date.now() - startAuth;
+      if (!authRes.ok) {
+        health.services.auth.error = `http_${authRes.status}`;
+        log.warn('auth_check_failed', { status: authRes.status, latency: health.services.auth.latency });
+      }
+    } catch (e) {
+      const message = errorMessage(e);
+      health.services.auth.status = 'unhealthy';
+      health.services.auth.latency = Date.now() - startAuth;
+      health.services.auth.error = message;
+      log.warn('auth_check_failed', { err: message });
+    }
 
     // 3. Check External DB Bridge
     const bridgeUrl = Deno.env.get('VITE_EXTERNAL_DB_URL');
