@@ -25,7 +25,8 @@ import type { SellerCart, SellerCartItem } from "@/hooks/useSellerCarts";
 
 /**
  * Tetos de altura do painel de orçamentos. O painel é limitado ao espaço
- * realmente disponível na janela (variável publicada pelo Radix Popover) e o
+ * realmente disponível na janela (`calc(100dvh-4.5rem)`, o equivalente ao
+ * espaço abaixo do gatilho) e o
  * miolo é uma coluna flex: o cabeçalho e o rodapé (verba + alçada + subtotal +
  * CTA) não encolhem, e a lista cede altura para eles. Antes o teto ficava na
  * própria lista, descontando um valor fixo de rodapé: quando o rodapé crescia
@@ -33,9 +34,22 @@ import type { SellerCart, SellerCartItem } from "@/hooks/useSellerCarts";
  * altura disponível e o `overflow-hidden` do painel cortava "Gerar Orçamento".
  * Os tetos abaixo somam o teto da lista ao cabeçalho/rodapé para preservar o
  * mesmo tamanho total de antes.
+ *
+ * A variável `--radix-popover-content-available-height` era usada aqui, mas ela
+ * é publicada uma vez, quando o popover abre: se a janela diminuir depois
+ * (rotação, redimensionar, teclado virtual) o teto ficava congelado no valor
+ * antigo e o `overflow-hidden` voltava a cortar "Gerar Orçamento". `100dvh`
+ * acompanha a janela em tempo real.
  */
-const CART_PANEL_MAX_HEIGHT_WITH_FOOTER = "max-h-[min(calc(440px+15.5rem),var(--radix-popover-content-available-height))]";
-const CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER = "max-h-[min(calc(440px+4.5rem),var(--radix-popover-content-available-height))]";
+const CART_PANEL_MAX_HEIGHT_WITH_FOOTER = "max-h-[min(calc(440px+15.5rem),calc(100dvh-4.5rem))]";
+const CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER = "max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]";
+/**
+ * Teto do bloco auxiliar do rodapé (verba, alçada, cupom). `min-h-0` +
+ * `overflow-y-auto` deixam a lista ceder altura para ele primeiro; o teto em
+ * `dvh` garante que subtotal e "Gerar Orçamento" continuem cabendo quando a
+ * janela é baixa demais para verba + alçada + cupom ao mesmo tempo.
+ */
+const CART_AUX_HEIGHT_CLASS = "min-h-0 max-h-[min(16rem,calc(100dvh-14rem))] overflow-y-auto";
 /**
  * O viewport do ScrollArea precisa de altura definida para rolar de fato. Com
  * `h-full` (height: 100%) o Chrome não resolve a porcentagem contra a altura
@@ -294,9 +308,12 @@ function CartHeaderButtonConteudo() {
                       (sum, item) => sum + item.product_price * item.quantity,
                       0
                     );
+                    // O rodapé inteiro cabe quando há espaço; em janela baixa a
+                    // lista cede altura para ele (o auxiliar tem teto e rola), então
+                    // "Gerar Orçamento" nunca é recortado.
                     return (
                       <div className="shrink-0 border-t border-border/40">
-                      <div className="p-3 space-y-2">
+                      <div className={cn(CART_AUX_HEIGHT_CLASS, "p-3 space-y-2")}>
                         <CartPaBudgetBalance />
                         <CartApprovalThresholdNotice items={activeCart.items} />
                         <CouponInput purchaseAmount={subtotal} onApplied={setAppliedCoupon} />
