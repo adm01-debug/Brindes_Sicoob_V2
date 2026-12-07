@@ -134,7 +134,7 @@ Limitações de verificação:
 - Prioridade: P3
 
 ### DOC-11  BI: dossiê em PDF de 5 páginas e link público de dossiê sem acesso
-- Status: ORFA
+- Status: COMPLETA — `ExportDossierButton` está montado no cabeçalho do BI (`BusinessIntelligencePage.tsx:129`). O POST que faltava está em `src/components/bi/ShareDossierButton.tsx`: escolhe a validade (7/15/30 dias), chama `bi-share-dossier` e devolve o link assinado com botão de copiar; 503 vira mensagem de serviço desativado. `resolveBiShareSecret` (`bi-share-dossier/contract.ts`) não tem mais fallback para a service role: sem `BI_SHARE_SECRET` a edge falha fechado com 503. **Pendente: cadastrar `BI_SHARE_SECRET` em produção** — até lá o botão informa a indisponibilidade.
 - Origem: `.lovable/memory/features/business-intelligence-module.md:12-13` ("header inclui `<ExportDossierButton>`") e `:42-50`; rota `/dossie/:token` em `docs/ROUTES.md:71`.
 - Evidência no código: `src/components/bi/ExportDossierButton.tsx` não é importado em nenhum lugar (a página importa só `ExecutiveSummaryButton`, que gera PPTX — `BusinessIntelligencePage.tsx:27-46`). `bi-share-dossier/index.ts:126` cria token via POST, mas nenhum código do front chama POST (`PublicDossierPage.tsx:42` só lê). A assinatura usa `BI_SHARE_SECRET` com fallback para `SUPABASE_SERVICE_ROLE_KEY` (`bi-share-dossier/index.ts:14`).
 - O que falta: montar `ExportDossierButton` no cabeçalho, criar o botão "Compartilhar dossiê" (POST) e exigir `BI_SHARE_SECRET` próprio.
