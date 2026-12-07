@@ -123,6 +123,7 @@ export const navGroups: NavGroup[] = [
       },
       { icon: Building, label: 'Painel PA', href: '/dashboard-pa' },
       { icon: Users, label: 'Minha Carteira', href: '/vendedor/dashboard' },
+      { icon: LayoutDashboard, label: 'Painel do vendedor', href: '/sicoob/vendas' },
     ],
   },
   {
@@ -216,6 +217,7 @@ export const navGroups: NavGroup[] = [
     defaultOpen: false,
     items: [
       { icon: ImagePlus, label: 'Mockup', href: '/mockup-generator', shortcut: 'Alt+M' },
+      { icon: ImagePlus, label: 'Histórico de mockups', href: '/mockups/historico' },
       { icon: Sparkles, label: 'Magic Up', href: '/magic-up' },
       { icon: Crosshair, label: 'Match', href: '/match' },
       { icon: Boxes, label: 'Kit Maker', href: '/montar-kit' },
@@ -285,6 +287,7 @@ export const navGroups: NavGroup[] = [
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
           { icon: ClipboardCheck, label: 'Qualidade do catálogo', href: '/admin/qualidade-catalogo' },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
+          { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
       },
       {
@@ -324,6 +327,24 @@ export const navGroups: NavGroup[] = [
       { icon: Sparkles, label: 'Prompts IA', href: '/admin/prompts-ia', devOnly: true },
       { icon: Workflow, label: 'Workflows IA', href: '/admin/workflows', devOnly: true },
       { icon: ShieldCheck, label: 'Auditoria RBAC', href: '/admin/rbac-rotas', devOnly: true },
+      {
+        icon: Gauge,
+        label: 'Diagnóstico técnico',
+        href: '',
+        children: [
+          { icon: Activity, label: 'Status do sistema', href: '/status', devOnly: true },
+          { icon: Gauge, label: 'Performance', href: '/admin/performance', devOnly: true },
+          { icon: Sparkles, label: 'Consumo de IA', href: '/admin/consumo-ia', devOnly: true },
+          { icon: ShieldAlert, label: 'Negativas de RLS', href: '/admin/rls-denials', devOnly: true },
+          { icon: ShieldCheck, label: 'Limites de requisição', href: '/admin/rate-limit', devOnly: true },
+          { icon: ShieldCheck, label: 'Tentativas de login', href: '/admin/login-attempts', devOnly: true },
+          { icon: Database, label: 'Banco externo', href: '/admin/external-db', devOnly: true },
+          { icon: Database, label: 'Teste do banco externo', href: '/external-db-test', devOnly: true },
+          { icon: Plug, label: 'Status das conexões', href: '/admin/conexoes/status', devOnly: true },
+          { icon: Palette, label: 'Cores do design system', href: '/admin/design-system/colors' },
+          { icon: ClipboardCheck, label: 'Saúde dos testes', href: '/admin/saude-testes' },
+        ],
+      },
       { icon: ShieldAlert, label: 'QA Pré-flight', href: '/admin/qa/preflight', devOnly: true },
       {
         icon: FileText,

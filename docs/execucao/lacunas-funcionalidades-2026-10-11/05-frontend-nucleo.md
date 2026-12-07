@@ -131,19 +131,18 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-009  35 rotas sem nenhum ponto de entrada na navegação
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-03)
 - Origem: rotas declaradas em `src/routes/config/*.ts` e `src/App.tsx`.
-- Evidência no código (busca por `navigate`/`to`/`href`/`goTo`/`path` literais em todo `src/`; no máximo aparece autorreferência em `PageSEO`):
-  - Usuário final:
-    - `/notificacoes` (o sino em `components/notifications/NotificationDrawer.tsx` não tem "ver todas").
-    - `/mockups/historico`, `/dropbox`, `/orcamentos/kanban`, `/orcamentos/dashboard`, `/orcamentos/lista` (a lista não tem alternador de visão; o Kanban só tem "Lista" de volta, `QuotesKanbanPage.tsx:197-200`).
-    - `/clientes` (só via `pages/sicoob/vendedor/SellerDashboardPage.tsx`).
-    - `/gestor/compras` e `/pa/verba` (só breadcrumb ou `role-policy`), `/gestor/aprovacoes` (só pelo painel do gestor).
-    - `/sicoob/vendas` (só como destino pós-login do vendedor, `lib/auth/auth-utils.ts:70-71`).
-    - `/ferramentas/bi/comparar` (só a partir do BI), `/meus-kits` (só widget e atalho G K; fora da sidebar).
-  - Admin/dev: `/admin/limites-desconto`, `/admin/permissoes`, `/admin/roles`, `/admin/role-permissoes`, `/admin/video-variantes`, `/admin/kit-templates`, `/admin/performance`, `/admin/consumo-ia`, `/admin/external-db`, `/admin/rate-limit`, `/admin/login-attempts`, `/admin/rls-denials`, `/admin/auditoria-propriedade`, `/admin/validade-precos`, `/admin/saude-testes`, `/admin/design-system/colors`, `/admin/conexoes/status`, `/sicoob/qa/preflight`, `/status`, `/external-db-test`.
-- O que falta: adicionar entradas no menu ou nos alternadores de visão, ou remover as rotas mortas.
-- Impacto no negócio: funcionalidades prontas (Kanban e dashboard de orçamentos, histórico de mockups, notificações, clientes) ficam invisíveis para quem não sabe a URL.
+- Veredito: LIGADA — as entradas que faltavam agora existem; as duas que continuam fora do menu têm motivo registrado.
+- O que foi ligado nesta correção:
+  - `/notificacoes` — `components/notifications/NotificationDrawer.tsx` ganhou o rodapé "Ver todas as notificações", que fecha o drawer e navega. Antes o sino não tinha saída para a página.
+  - `/orcamentos`, `/orcamentos/kanban`, `/orcamentos/dashboard` — `src/components/quotes/QuotesViewSwitcher.tsx` (novo, com teste próprio) alterna Lista/Quadro/Painel e é montado em `QuotesListPage`, `QuotesKanbanPage` e `QuotesDashboardPage`. O Kanban tinha um botão "Kanban" `disabled`; foi substituído pelo alternador.
+  - `/mockups/historico`, `/sicoob/vendas`, `/admin/video-variantes` — novas entradas em `src/components/layout/SidebarReorganized.tsx` (Ferramentas, Portal SICOOB e Estrutura SICOOB).
+  - Diagnóstico técnico — novo subgrupo dev-only na sidebar com `/status`, `/admin/performance`, `/admin/consumo-ia`, `/admin/rls-denials`, `/admin/rate-limit`, `/admin/login-attempts`, `/admin/external-db`, `/external-db-test`, `/admin/conexoes/status`, `/admin/design-system/colors`, `/admin/saude-testes`.
+  - `/admin/design-system/colors` e `/admin/saude-testes` entram em `src/lib/rbac/route-matrix.ts` (guard `AdminRoute`, `mfaAal2`) **sem** `devOnly`, porque em `App.tsx` moram sob `<AdminRoute>`: marcá-los devOnly esconderia o link de quem consegue abrir a rota.
+- Já estavam na sidebar (o veredito anterior estava errado): `/gestor/aprovacoes`, `/admin/limites-desconto`, `/admin/permissoes`, `/admin/roles`, `/admin/role-permissoes`, `/admin/kit-templates`, `/admin/auditoria-propriedade`, `/admin/qa/preflight`.
+- Fora do menu por decisão (com motivo): `/dropbox` (`BLOQUEADA_EXTERNA`, depende de `DROPBOX_ACCESS_TOKEN`), `/pa/verba` (link próprio em `PADashboardPage.tsx:242`, alcançável pelo painel do PA), `/clientes`, `/gestor/compras`, `/ferramentas/bi/comparar`, `/meus-kits` (atalho de teclado/widget e fluxos internos).
+- Gates: `tests/sicoob/rbac-routes-integrity.test.ts` (7), `tests/components/layout`, `tests/components/quotes`, `tests/pages` — todos verdes.
 - Esforço: P
 - Prioridade: P2
 
