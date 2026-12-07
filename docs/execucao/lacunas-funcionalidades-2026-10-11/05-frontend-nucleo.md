@@ -680,11 +680,12 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/components/products/product-action-badges-mockup.test.tsx` 1/1 conferindo a URL navegada.
 
 #### FE-132  Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
-- Status: STUB/MOCK
-- Origem: `src/pages/ProductMatchPage.tsx:30-32`.
-- Evidência no código: `useProducts({ limit: 500 })`. Se a lista vier vazia (por erro, carregamento ou ponte fora do ar), usa `MOCK_MATCH_PRODUCTS` (`src/data/mock-match-products.ts`, imagens `/placeholder.svg`, preços inventados). O catálogo tem mais de 6.100 itens (README.md:50).
-- O que falta: tirar o fallback mock, buscar no servidor e cobrir o catálogo inteiro.
-- Impacto no negócio: pode sugerir produto inexistente e deixa de achar similares fora dos primeiros 500.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/pages/ProductMatchPage.tsx`.
+- Veredito: o fallback fictício já tinha sido corrigido: `escolherProdutos(dbProducts, demo)` só usa `MOCK_MATCH_PRODUCTS` com `?demo=1` explícito, e `MatchSemCatalogo` cobre carregando, erro (distingue `CATALOG_NOT_CONFIGURED`/`CATALOG_READ_ONLY` de falha de rede) e vazio.
+- Faltava o teto de 500, que é o que fazia o vendedor não achar similar fora dos 500 primeiros de 6.100. Resolvido com `useCandidatosDaCategoria`: ao escolher o produto, os itens da mesma categoria são buscados na origem (`fetchPromobrindProducts({ filters: { main_category_id }, limit: 1000 })`) e mesclados por id aos 500 gerais. Em modo demo a mescla não acontece, para não misturar catálogo fictício com real.
+- Evidência de teste: `tests/pages/ProductMatchPage.candidatos-categoria.test.tsx` (2 casos: consulta pela categoria do produto e ausência de consulta quando o produto não tem categoria) e `tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx` (5 casos de não-fictício), `tests/pages` = 268/268.
+- Pendência conhecida: a busca por texto continua local (`applyProductFilters`); o painel de busca enxerga os 500 gerais + a categoria do selecionado, não o catálogo inteiro por termo.
 - Esforço: M
 - Prioridade: P2
 
