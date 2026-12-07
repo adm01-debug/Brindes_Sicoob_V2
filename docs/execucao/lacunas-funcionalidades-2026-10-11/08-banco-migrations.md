@@ -170,11 +170,14 @@
 - Prioridade: P2
 
 ### DB-14  Enums de status de pedido sem coluna
-- Status: ORFA
+- Status: RESOLVIDA no repositório · DROP do enum pendente do dono
+- Resolvido em: 2026-12-07
 - Origem: `supabase/migrations/20260503151802_66e34da7-…sql:1-17` (`order_status` pt-BR); `20251220141234_12ce9efd-…sql:3-20` (`order_status` inglês com `ready_for_pickup` + `fulfillment_status`)
-- Evidência: o enum `order_status` existe (`types.ts:12979-12989`), mas nenhuma coluna o referencia; o `types.ts` só usa os enums `app_role`, `org_role`, `step_up_action` e `role_migration_*`. `orders.status` é texto com CHECK (`20260927200207_duplicate_order_atomic.sql:101-106`). `fulfillment_status` (enum) e `ready_for_pickup` (retirada no local) nunca chegaram ao banco nem ao código (0 ocorrências).
-- O que falta: decidir entre enum e CHECK (e remover o enum morto); avaliar se "pronto para retirada" é etapa de negócio.
-- Impacto no negócio: baixo; a duplicidade confunde e a etapa "retirada no local" planejada não existe.
+- Decisão tomada: **o CHECK é a fonte, o enum é duplicata.** `orders.status` é `text` com `orders_status_check` aceitando exatamente os 10 rótulos do enum (`rascunho`, `enviado_gestor`, `aprovado_gestor`, `enviado_vendedor`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `concluido`, `cancelado`) — medido em `pg_constraint` em 07/12/2026, com `order_status` referenciado por **0 colunas** (`pg_attribute`). Manter os dois cria duas verdades sobre a mesma etapa, e trocar a coluna para enum exigiria reescrever o fluxo e os triggers só para ganhar tipagem que o CHECK já garante.
+- Correção factual da ficha: ela dizia que `fulfillment_status` "nunca chegou ao banco". **Chegou**, como coluna `text` em `orders` com `orders_fulfillment_status_check` (`unfulfilled`, `partially_fulfilled`, `fulfilled`), e tem consumidor na UI (`src/components/orders/detail/OrderDetailHeader.tsx:29-30` usa `FULFILLMENT_COLORS`/`FULFILLMENT_LABELS`; `src/types/orders.ts:17`) e no `mcp-server/index.ts:345`. Não há enum `fulfillment_status` no banco.
+- `ready_for_pickup` ("pronto para retirada") continua inexistente: só a migration de 20/12/2025 o cita, 0 ocorrências em `src/`. Não é etapa do fluxo atual — se virar regra de negócio, entra como novo valor no CHECK, não como enum.
+- O que falta: só o `DROP TYPE public.order_status` numa migration de limpeza (junto com DB-18/DB-21). É DDL de produção — fica com o dono.
+- Impacto no negócio: nenhum em operação; o ganho é não haver duas definições divergentes de etapa de pedido.
 - Esforço: P
 - Prioridade: P3
 
