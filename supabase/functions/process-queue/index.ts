@@ -165,7 +165,8 @@ Deno.serve(async (req) => {
       const reserva = await supabase.rpc('claim_scheduled_notification');
       if (reserva.error) {
         log.error('claim_falhou', { erro: reserva.error.message });
-        return json({ error: 'fila_indisponivel' }, 503);
+        // Codigo estavel no corpo: o detalhe fica so no log estruturado.
+        return json({ error: 'erro_interno', motivo: 'fila_indisponivel' }, 503);
       }
       const bruto = Array.isArray(reserva.data) ? reserva.data[0] : undefined;
       if (!bruto) break;
@@ -211,6 +212,6 @@ Deno.serve(async (req) => {
     return json({ success: true, processed: processadas, ...resumo });
   } catch (erro) {
     log.error('fila_indisponivel', { erro: erro instanceof Error ? erro.message : String(erro) });
-    return json({ error: 'fila_indisponivel' }, 503);
+    return json({ error: 'erro_interno', motivo: 'fila_indisponivel' }, 503);
   }
 });

@@ -75,6 +75,9 @@ const ADMIN_INTEGRATION_IGNORE = HAS_E2E_ADMIN ? [] : [/./];
 const DEV_INTEGRATION_SPECS = [
   /admin-conexoes-credentials-active-products\.spec\.ts/,
   /admin-conexoes-zone-collapse\.spec\.ts/,
+  // PWA exige build/preview (service worker nao existe no dev server): roda em
+  // `playwright.pwa.config.ts`. No dev server o spec falhava por desenho.
+  /pwa-resilience\.spec\.ts/,
 ];
 const MANAGER_INTEGRATION_SPECS = [/editor-permissions\.spec\.ts/];
 const ADMIN_INTEGRATION_SPECS = [/admin-verbas-audit\.spec\.ts/];
