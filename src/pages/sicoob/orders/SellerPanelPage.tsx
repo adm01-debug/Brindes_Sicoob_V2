@@ -24,7 +24,10 @@ import { formatCurrency } from "@/lib/format";
 import { OrderStatusBadge } from "@/components/sicoob/orders/OrderStatusBadge";
 import type { OrderStatus } from "@/types/sicoob/orders";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function SellerPanelPage() {
+  const log = createClientLogger('sicoob.orders.sellerpanelpage');
+  log.debug('sicoob.orders.sellerpanelpage.view');
   const { user } = useAuth();
   const navigate = useNavigate();
   const ordersQuery = useQuery({

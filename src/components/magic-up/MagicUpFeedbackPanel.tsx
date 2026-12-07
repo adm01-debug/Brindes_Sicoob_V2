@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, Heart, MessageSquare, ThumbsUp, Trash2, Wrench } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff, Heart, MessageSquare, ThumbsUp, Trash2, Wrench } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -94,9 +94,11 @@ function BotoesDeReacao({
 function LinhaDeComentario({
   comentario,
   onExcluir,
+  onAlternarVisibilidade,
 }: {
   comentario: MagicUpComment;
   onExcluir: (id: string) => void;
+  onAlternarVisibilidade: (id: string, isPublic: boolean) => void;
 }) {
   return (
     <li className="rounded-lg border border-border/60 p-2 text-sm">
@@ -109,18 +111,55 @@ function LinhaDeComentario({
             </span>
           </p>
           <p className="mt-1 whitespace-pre-wrap text-muted-foreground">{comentario.comment}</p>
+          {comentario.isPublic && (
+            <Badge variant="outline" className="mt-1 h-5 px-1.5 text-[10px]">
+              No link público
+            </Badge>
+          )}
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-7 w-7 text-destructive hover:bg-destructive/10"
-          aria-label={`Excluir comentário de ${comentario.authorName}`}
-          onClick={() => onExcluir(comentario.id)}
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </Button>
+        <AcoesDoComentario
+          comentario={comentario}
+          onExcluir={onExcluir}
+          onAlternarVisibilidade={onAlternarVisibilidade}
+        />
       </div>
     </li>
+  );
+}
+
+function AcoesDoComentario({
+  comentario,
+  onExcluir,
+  onAlternarVisibilidade,
+}: {
+  comentario: MagicUpComment;
+  onExcluir: (id: string) => void;
+  onAlternarVisibilidade: (id: string, isPublic: boolean) => void;
+}) {
+  const rotulo = comentario.isPublic
+    ? `Ocultar comentário de ${comentario.authorName} do link público`
+    : `Publicar comentário de ${comentario.authorName} no link público`;
+  return (
+    <div className="flex shrink-0 items-center gap-0.5">
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-7 w-7"
+        aria-label={rotulo}
+        onClick={() => onAlternarVisibilidade(comentario.id, !comentario.isPublic)}
+      >
+        {comentario.isPublic ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="h-7 w-7 text-destructive hover:bg-destructive/10"
+        aria-label={`Excluir comentário de ${comentario.authorName}`}
+        onClick={() => onExcluir(comentario.id)}
+      >
+        <Trash2 className="h-3.5 w-3.5" />
+      </Button>
+    </div>
   );
 }
 
@@ -128,10 +167,12 @@ function ListaDeComentarios({
   feedback,
   isLoading,
   onExcluir,
+  onAlternarVisibilidade,
 }: {
   feedback: MagicUpFeedback | undefined;
   isLoading: boolean;
   onExcluir: (id: string) => void;
+  onAlternarVisibilidade: (id: string, isPublic: boolean) => void;
 }) {
   if (isLoading) {
     return <div className="h-10 animate-pulse rounded-lg bg-muted" />;
@@ -143,7 +184,12 @@ function ListaDeComentarios({
   return (
     <ul className="space-y-2">
       {comentarios.map((comentario) => (
-        <LinhaDeComentario key={comentario.id} comentario={comentario} onExcluir={onExcluir} />
+        <LinhaDeComentario
+          key={comentario.id}
+          comentario={comentario}
+          onExcluir={onExcluir}
+          onAlternarVisibilidade={onAlternarVisibilidade}
+        />
       ))}
     </ul>
   );
@@ -236,6 +282,7 @@ function CorpoDoRetorno({
         feedback={painel.feedback}
         isLoading={painel.isLoading}
         onExcluir={(id) => painel.deleteComment.mutate(id)}
+        onAlternarVisibilidade={(id, isPublic) => painel.setCommentVisibility.mutate({ id, isPublic })}
       />
       <FormularioDeComentario
         formulario={formulario}

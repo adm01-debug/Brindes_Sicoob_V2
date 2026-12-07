@@ -43,6 +43,13 @@ export interface Recommendation {
 export interface AIRecommendationsResult {
   recommendations: Recommendation[];
   insights: string;
+  /**
+   * EDG-02: `true` quando a IA não rodou e a lista é a ordem determinística do
+   * catálogo. A UI precisa dizer isso ao vendedor — antes o campo era descartado
+   * e a "recomendação" parecia gerada por IA.
+   */
+  fallback?: boolean;
+  source?: string;
 }
 
 // ============================================
@@ -210,6 +217,8 @@ export function useAIRecommendations() {
     data,
     recommendations: data?.recommendations ?? [],
     insights: data?.insights ?? "",
+    /** EDG-02: a lista é determinística porque a IA falhou ou não está configurada. */
+    isFallback: data?.fallback === true,
     isLoading,
     error,
     fetchRecommendations,
