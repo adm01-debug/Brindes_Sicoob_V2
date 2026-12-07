@@ -174,7 +174,6 @@ export default defineConfig({
         /fixtures\/auth\.setup\.ts/,
         /flows\//,
         /routes\//,
-        /pwa-resilience\.spec\.ts/,
         ...DEV_INTEGRATION_SPECS,
         ...MANAGER_INTEGRATION_SPECS,
         ...ADMIN_INTEGRATION_SPECS,

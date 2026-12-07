@@ -20,7 +20,7 @@ on:
       - 'tests/sicoob/**'
       - 'tests/services/sicoobOrderService.test.ts'
       - 'scripts/qa/**'
-      - 'e2e/pwa-resilience.spec.ts'
+      - 'e2e/flows/pwa-resilience.spec.ts'
       - 'playwright.pwa.config.ts'
       - 'public/sw.js'
       - 'public/offline.html'
