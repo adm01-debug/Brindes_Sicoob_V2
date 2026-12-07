@@ -42,6 +42,7 @@ import { ClientLookalikes } from '@/components/bi/ClientLookalikes';
 import { ClientCategoryRadar } from '@/components/bi/ClientCategoryRadar';
 import { BundleSuggestions } from '@/components/bi/BundleSuggestions';
 import { ExecutiveSummaryButton } from '@/components/bi/ExecutiveSummaryButton';
+import { ExportDossierButton } from '@/components/bi/ExportDossierButton';
 import { BITourGuide } from '@/components/bi/BITourGuide';
 import { useSeasonalPeakNotifications } from '@/hooks/bi/useSeasonalPeakNotifications';
 import { useClientSeasonality } from '@/hooks/bi/useClientSeasonality';
@@ -124,6 +125,8 @@ function BIActions({
         clientName={clientName}
         ramoAtividade={ramoAtividade}
       />
+      {/* ADM-36: o dossiê em PDF existia inteiro e nunca era montado. */}
+      <ExportDossierButton clientId={clientId} />
     </div>
   );
 }
