@@ -10,6 +10,8 @@ export interface MagicUpComment {
   authorName: string;
   comment: string;
   createdAt: string;
+  /** Visível para quem receber o link público da imagem. */
+  isPublic: boolean;
 }
 
 export interface MagicUpReaction {
@@ -47,7 +49,7 @@ async function buscarFeedback(generationId: string): Promise<MagicUpFeedback> {
   const [comentarios, reacoes] = await Promise.all([
     supabase
       .from('magic_up_comments')
-      .select('id, author_name, comment, created_at')
+      .select('id, author_name, comment, created_at, is_public')
       .eq('generation_id', generationId)
       .order('created_at', { ascending: false }),
     supabase
@@ -63,6 +65,7 @@ async function buscarFeedback(generationId: string): Promise<MagicUpFeedback> {
       authorName: linha.author_name,
       comment: linha.comment,
       createdAt: linha.created_at,
+      isPublic: linha.is_public === true,
     })),
     reactions: (reacoes.data ?? []).map((linha) => ({
       id: linha.id,
@@ -81,9 +84,21 @@ async function inserirComentario(
     user_id: userId,
     author_name: input.authorName,
     comment: input.comment,
-    // Não existe página pública consumindo estes comentários: entram como nota interna.
+    // Nasce como nota interna; o painel permite publicar no link depois.
     is_public: false,
   });
+  if (error) throw error;
+}
+
+/**
+ * O comentário nasce como nota interna (is_public = false); só aparece em
+ * /magic-up-publico/:token depois que o dono marca como público.
+ */
+async function alterarVisibilidadeDoComentario(commentId: string, isPublic: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('magic_up_comments')
+    .update({ is_public: isPublic })
+    .eq('id', commentId);
   if (error) throw error;
 }
 
@@ -115,20 +130,18 @@ async function alternarReacao(
   if (error) throw error;
 }
 
-export function useMagicUpFeedback(generationId: string | null) {
-  const { user } = useAuth();
-  const userId = user?.id;
-  const queryClient = useQueryClient();
-  const invalidar = () =>
-    queryClient.invalidateQueries({ queryKey: [MAGIC_UP_FEEDBACK_KEY, generationId] });
-  const avisarErro = (error: unknown) => toast.error(mensagemDeFalhaNoFeedback(error));
+type VisibilidadeDoComentario = { id: string; isPublic: boolean };
 
-  const query = useQuery({
-    queryKey: [MAGIC_UP_FEEDBACK_KEY, generationId],
-    queryFn: () => buscarFeedback(generationId as string),
-    enabled: Boolean(generationId),
-  });
+function mensagemDeVisibilidade(isPublic: boolean): string {
+  return isPublic ? 'Comentário publicado no link' : 'Comentário ocultado do link';
+}
 
+function useEscritasDeComentario(
+  generationId: string | null,
+  userId: string | undefined,
+  invalidar: () => void,
+  avisarErro: (error: unknown) => void,
+) {
   const addComment = useMutation({
     mutationFn: (input: AddCommentInput) =>
       inserirComentario(generationId as string, userId as string, input),
@@ -145,6 +158,40 @@ export function useMagicUpFeedback(generationId: string | null) {
     onError: avisarErro,
   });
 
+  const setCommentVisibility = useMutation({
+    mutationFn: (input: VisibilidadeDoComentario) =>
+      alterarVisibilidadeDoComentario(input.id, input.isPublic),
+    onSuccess: (_, input) => {
+      toast.success(mensagemDeVisibilidade(input.isPublic));
+      invalidar();
+    },
+    onError: avisarErro,
+  });
+
+  return { addComment, deleteComment, setCommentVisibility };
+}
+
+export function useMagicUpFeedback(generationId: string | null) {
+  const { user } = useAuth();
+  const userId = user?.id;
+  const queryClient = useQueryClient();
+  const invalidar = () =>
+    queryClient.invalidateQueries({ queryKey: [MAGIC_UP_FEEDBACK_KEY, generationId] });
+  const avisarErro = (error: unknown) => toast.error(mensagemDeFalhaNoFeedback(error));
+
+  const query = useQuery({
+    queryKey: [MAGIC_UP_FEEDBACK_KEY, generationId],
+    queryFn: () => buscarFeedback(generationId as string),
+    enabled: Boolean(generationId),
+  });
+
+  const { addComment, deleteComment, setCommentVisibility } = useEscritasDeComentario(
+    generationId,
+    userId,
+    invalidar,
+    avisarErro,
+  );
+
   const toggleReaction = useMutation({
     mutationFn: (input: ToggleReactionInput) =>
       alternarReacao(generationId as string, userId as string, input),
@@ -159,6 +206,7 @@ export function useMagicUpFeedback(generationId: string | null) {
     refetch: query.refetch,
     addComment,
     deleteComment,
+    setCommentVisibility,
     toggleReaction,
   };
 }

@@ -14,6 +14,7 @@ import { AiTables } from './ai-usage/AiTables';
 import { AiQuotaManager } from './ai-usage/AiQuotaManager';
 import { MarketIntelInsightsUsagePanel } from './ai-usage/MarketIntelInsightsUsagePanel';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const formatCurrency = (val: number) => `$${val.toFixed(4)}`;
 const formatNumber = (val: number) => val.toLocaleString('pt-BR');
 
@@ -103,6 +104,8 @@ function AiUsageHeader({
 }
 
 export default function AdminAiUsagePage() {
+  const log = createClientLogger('admin.adminaiusagepage');
+  log.debug('admin.adminaiusagepage.view');
   const [period, setPeriod] = useState<UsagePeriod>('month');
   const { data: stats, isLoading: statsLoading } = useAiUsageStats(period);
   const { data: logs, isLoading: logsLoading } = useAiUsageLogs({ period, limit: 200 });

@@ -23,6 +23,10 @@ function carregarAutorizador(papeis, confirmarPapel = async (_nome, args) => ({ 
             // Estrutura do JWT é coberta pelo teste dedicado (authorize-jwt-structure.test.ts);
             // aqui o transporte/ambiente é substituído como ocorre com cors.ts.
             if (nome === './jwt-structure.ts') return { hasJwtStructure: () => true };
+      // EXT-AUD10-03: `authorize.ts` passou a importar o gate de segundo fator.
+      // Sem stub o módulo real nem carregava e os casos de papel viravam erro.
+      // Fator verificado/aal2 tem teste dedicado (tests/p0/extaud1003-mfa.test.ts).
+      if (nome === './mfa.ts') return { checkAal2: async () => ({ ok: true, forced: false }) };
       throw new Error(`Dependência não simulada: ${nome}`);
     },
   };

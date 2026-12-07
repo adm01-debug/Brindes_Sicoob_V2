@@ -363,21 +363,17 @@ export function useCatalogState() {
     setShareProduct(product);
   }, []);
 
+  // FE-062: quem tem mais de uma lista escolhe o destino no próprio card.
+  // Antes o clique gravava direto na padrão e um toast mandava decorar o
+  // Shift+clique — a escolha existia no código, mas nunca aparecia na tela.
+  const [favoritePickerProduct, setFavoritePickerProduct] = useState<Product | null>(null);
+
   const handleFavoriteProduct = useCallback((product: Product, e?: MouseEvent) => {
     const result = favQuickAdd.handleFavoriteClick(product, { shiftKey: e?.shiftKey });
     if (!result.resolved && result.reason === "picker-needed") {
-      const target = favQuickAdd.defaultList;
-      if (target) {
-        void favQuickAdd.addToList(target.id, product);
-        toast({
-          title: "Adicionado aos Favoritos",
-          description: `Salvo em "${target.name}". Use Shift+clique para confirmar a lista padrão sem confirmação.`,
-        });
-      } else {
-        toggleFavorite(product.id);
-      }
+      setFavoritePickerProduct(product);
     }
-  }, [favQuickAdd, toggleFavorite, toast]);
+  }, [favQuickAdd]);
 
   return {
     searchHistoryScope,
@@ -407,6 +403,8 @@ export function useCatalogState() {
     shareProduct, 
     setShareProduct,
     handleFavoriteProduct,
+    favoritePickerProduct,
+    setFavoritePickerProduct,
 
     isFavorite,
     toggleFavorite,

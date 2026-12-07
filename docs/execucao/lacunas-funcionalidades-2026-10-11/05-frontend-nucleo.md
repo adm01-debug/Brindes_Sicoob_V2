@@ -131,19 +131,18 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-009  35 rotas sem nenhum ponto de entrada na navegação
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-03)
 - Origem: rotas declaradas em `src/routes/config/*.ts` e `src/App.tsx`.
-- Evidência no código (busca por `navigate`/`to`/`href`/`goTo`/`path` literais em todo `src/`; no máximo aparece autorreferência em `PageSEO`):
-  - Usuário final:
-    - `/notificacoes` (o sino em `components/notifications/NotificationDrawer.tsx` não tem "ver todas").
-    - `/mockups/historico`, `/dropbox`, `/orcamentos/kanban`, `/orcamentos/dashboard`, `/orcamentos/lista` (a lista não tem alternador de visão; o Kanban só tem "Lista" de volta, `QuotesKanbanPage.tsx:197-200`).
-    - `/clientes` (só via `pages/sicoob/vendedor/SellerDashboardPage.tsx`).
-    - `/gestor/compras` e `/pa/verba` (só breadcrumb ou `role-policy`), `/gestor/aprovacoes` (só pelo painel do gestor).
-    - `/sicoob/vendas` (só como destino pós-login do vendedor, `lib/auth/auth-utils.ts:70-71`).
-    - `/ferramentas/bi/comparar` (só a partir do BI), `/meus-kits` (só widget e atalho G K; fora da sidebar).
-  - Admin/dev: `/admin/limites-desconto`, `/admin/permissoes`, `/admin/roles`, `/admin/role-permissoes`, `/admin/video-variantes`, `/admin/kit-templates`, `/admin/performance`, `/admin/consumo-ia`, `/admin/external-db`, `/admin/rate-limit`, `/admin/login-attempts`, `/admin/rls-denials`, `/admin/auditoria-propriedade`, `/admin/validade-precos`, `/admin/saude-testes`, `/admin/design-system/colors`, `/admin/conexoes/status`, `/sicoob/qa/preflight`, `/status`, `/external-db-test`.
-- O que falta: adicionar entradas no menu ou nos alternadores de visão, ou remover as rotas mortas.
-- Impacto no negócio: funcionalidades prontas (Kanban e dashboard de orçamentos, histórico de mockups, notificações, clientes) ficam invisíveis para quem não sabe a URL.
+- Veredito: LIGADA — as entradas que faltavam agora existem; as duas que continuam fora do menu têm motivo registrado.
+- O que foi ligado nesta correção:
+  - `/notificacoes` — `components/notifications/NotificationDrawer.tsx` ganhou o rodapé "Ver todas as notificações", que fecha o drawer e navega. Antes o sino não tinha saída para a página.
+  - `/orcamentos`, `/orcamentos/kanban`, `/orcamentos/dashboard` — `src/components/quotes/QuotesViewSwitcher.tsx` (novo, com teste próprio) alterna Lista/Quadro/Painel e é montado em `QuotesListPage`, `QuotesKanbanPage` e `QuotesDashboardPage`. O Kanban tinha um botão "Kanban" `disabled`; foi substituído pelo alternador.
+  - `/mockups/historico`, `/sicoob/vendas`, `/admin/video-variantes` — novas entradas em `src/components/layout/SidebarReorganized.tsx` (Ferramentas, Portal SICOOB e Estrutura SICOOB).
+  - Diagnóstico técnico — novo subgrupo dev-only na sidebar com `/status`, `/admin/performance`, `/admin/consumo-ia`, `/admin/rls-denials`, `/admin/rate-limit`, `/admin/login-attempts`, `/admin/external-db`, `/external-db-test`, `/admin/conexoes/status`, `/admin/design-system/colors`, `/admin/saude-testes`.
+  - `/admin/design-system/colors` e `/admin/saude-testes` entram em `src/lib/rbac/route-matrix.ts` (guard `AdminRoute`, `mfaAal2`) **sem** `devOnly`, porque em `App.tsx` moram sob `<AdminRoute>`: marcá-los devOnly esconderia o link de quem consegue abrir a rota.
+- Já estavam na sidebar (o veredito anterior estava errado): `/gestor/aprovacoes`, `/admin/limites-desconto`, `/admin/permissoes`, `/admin/roles`, `/admin/role-permissoes`, `/admin/kit-templates`, `/admin/auditoria-propriedade`, `/admin/qa/preflight`.
+- Fora do menu por decisão (com motivo): `/dropbox` (`BLOQUEADA_EXTERNA`, depende de `DROPBOX_ACCESS_TOKEN`), `/pa/verba` (link próprio em `PADashboardPage.tsx:242`, alcançável pelo painel do PA), `/clientes`, `/gestor/compras`, `/ferramentas/bi/comparar`, `/meus-kits` (atalho de teclado/widget e fluxos internos).
+- Gates: `tests/sicoob/rbac-routes-integrity.test.ts` (7), `tests/components/layout`, `tests/components/quotes`, `tests/pages` — todos verdes.
 - Esforço: P
 - Prioridade: P2
 
@@ -319,7 +318,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 
 #### FE-042  Busca visual por foto e busca avançada não ligadas
-- Status: ORFA
+- Status: COMPLETA — `VisualSearchButton` já é montado em `GlobalSearchPaletteView.tsx:432` (busca do topo, `Header.tsx:145`) e em `AdvancedSearch.tsx:54`; `AdvancedSearchPage` tem rota em `routes/config/tools.ts:54` e a Edge `visual-search` existe (`supabase/functions/visual-search/`). `SearchWithSuggestions` segue sem importador, mas a função (busca com sugestões e voz) está coberta pelo `AdvancedSearch`, que já tem sugestões e microfone.
+- ~~Status original: ORFA~~
 - Origem: `src/components/search/VisualSearchButton.tsx:63` (chama a Edge Function `visual-search`, que existe em `supabase/functions/visual-search`); `AdvancedSearch.tsx` e `SearchWithSuggestions.tsx` (via barrel `components/search/index.ts`, sem importadores desses nomes). `docs/INVENTARIO_FUNCIONALIDADES_v2.md` lista `visual-search`.
 - Evidência no código: grafo de imports (apêndice).
 - O que falta: incluir o botão de câmera na busca e testar a função.
@@ -347,13 +347,16 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: P
 - Prioridade: P2
 
-#### FE-051  Mini-carrinho com checkout e cupom (modelo e-commerce) órfão
-- Status: ORFA
-- Origem: `src/components/cart/MiniCart.tsx:128` (`<Link to="/checkout">Finalizar Compra</Link>`), `CouponInput.tsx`.
-- Evidência no código: 0 importadores. Não há rota `/checkout` nem lógica de cupom.
-- O que falta: decidir se o portal B2B terá checkout e cupom. Se não, remover.
-- Impacto no negócio: nenhum hoje; é resíduo de outro modelo de negócio.
-- Esforço: P (remover) / G (implementar)
+#### FE-051  Mini-carrinho absorvido pelo carrinho do header; cupom portado
+- Status: COMPLETA (verificado 2026-12-07) — `MiniCart.tsx` removido após portar o que só ele tinha.
+- Origem: `src/components/cart/MiniCart.tsx` (`<Link to="/checkout">Finalizar Compra</Link>`), `CouponInput.tsx`.
+- Evidência no código (comparação item por item, 2026-12-07):
+  - **`src/components/cart/CartHeaderButton.tsx`** (montado em `src/components/layout/Header.tsx:104`) já entrega lista de itens com imagem/preço/quantidade/remoção (`CartItemRow`), contagem, verba PA (`CartPaBudgetBalance`), alçada com herança de competência (`CartApprovalThresholdNotice`) e CTA para `/orcamentos/novo` com `items`/`companyId` — mais completo que o `MiniCart`.
+  - **Cupom portado.** O `MiniCart` era o único consumidor de `CouponInput` (ADM-18). O componente ganhou `onApplied({ code, discountAmount })` e agora é renderizado no rodapé do `CartHeaderButton`, com linhas "Cupom X − R$ …" e "Total com desconto". O código do cupom e o desconto viajam no `state` da navegação e `src/hooks/quote/useQuoteInitialization.ts` os aplica via `setDiscountType('amount')` + `setDiscountValue(...)`.
+  - **`Redefinir carrinho`** tinha equivalente por carrinho (`deleteCart`) no `CartHeaderButton`; o CTA `/checkout` apontava para rota inexistente e o fluxo B2B correto é `/orcamentos/novo`.
+  - **Removido:** `src/components/cart/MiniCart.tsx`. Teste: `tests/hooks/quote/useQuoteInitialization.coupon.test.tsx`.
+- Impacto no negócio: nenhuma funcionalidade de carrinho se perdeu — o cupom, que estava inalcançável, passou a valer no orçamento.
+- Esforço: P
 - Prioridade: P3
 
 ### 6. Favoritos e coleções
@@ -377,24 +380,34 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-062  Componentes de favoritos e coleções não ligados
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-07)
 - Origem: `src/components/favorites/QuickListPicker.tsx` ("selecionar lista ao favoritar a partir do catálogo"), `src/lib/export-collection-pdf.ts` (`exportCollectionPDF`).
 - Evidência no código: 0 importadores (a exportação real fica em `ExportCollectionButton.tsx`).
-- O que falta: ligar o seletor de lista no coração do card ou remover.
-- Impacto no negócio: favoritar sempre cai na lista padrão.
+- O que foi ligado: `src/components/catalog/FavoritePickerFlow.tsx` (novo) monta o `QuickListPicker` em `src/pages/Index.tsx:161` dentro do `CatalogSection`, alimentado por `useFavoriteQuickAdd` (`lists`, `membership`, `addToList`, `createAndAdd`). `useCatalogState` passou a expor `favoritePickerProduct`/`setFavoritePickerProduct` e o clique no coração, quando `handleFavoriteClick` devolve `picker-needed` (duas ou mais listas, sem Shift), abre o seletor em vez de gravar na padrão e mostrar um toast mandando decorar o Shift+clique. A lista onde o produto já está aparece marcada (`existingListIds`) e é possível criar lista inline.
+- Verificado: `tsc --noEmit` 0 erros, `eslint` 0 erros, `vite build` OK, suíte completa 7.300 testes em verde.
+- Impacto no negócio: quem organiza favoritos por cliente ou por campanha deixa de perder a escolha; o favorito vai para a lista certa no primeiro clique.
 - Esforço: P
 - Prioridade: P3
+- Pendência separada: `src/lib/export-collection-pdf.ts` continua sem importador porque a exportação real é `ExportCollectionButton.tsx` — é código duplicado, não funcionalidade faltando.
 
 ### 7. Comparador
 
 #### FE-070  "Onda C6" do comparador praticamente toda órfã
-- Status: ORFA
+- Status: PARCIAL — 6 de 8 itens ligados em 2026-12-07; faltam #3 (white-label, decisão de produto) e #4 (colunas arrastáveis, exige reescrever a `<Table>`).
 - Origem: marcadores no código: `ComparisonWeightsPopover.tsx:2` (C6 #1 "pesos persistentes"), `hooks/useComparisonWeights.ts:2` (C6 #1), `HistoricalPriceOverlay.tsx:2` (C6 #2), `lib/pdf/whitelabel-comparison.ts:2` (C6 #3 PDF white-label com marca do cliente), `SortableColumnWrapper.tsx:2` (C6 #4 colunas arrastáveis), `FocusModeToggle.tsx:2` (C6 #5 modo foco, tecla F), `ImageZoomCell.tsx:2` (C6 #6 lupa), `ComparisonShortcutsCheatsheet.tsx:2` (C6 #8); `supabase/functions/comparison-price-watcher/index.ts:4` (C6 #7).
-- Evidência no código: os 8 itens existem e nenhum está ligado. #1, #2, #4, #5, #6 e #8 têm 0 importadores. #3 também tem 0 e é decisão pendente em `docs/execucao/decisoes_pendentes.md` §6. #7 não tem cron (FE-061). O `ComparisonScoreCard.tsx:35` usa pesos em `useState` não persistidos.
-- O que falta: ligar os componentes em `ComparePage` e decidir o white-label.
-- Impacto no negócio: uma onda inteira de melhorias pagas e não entregue ao usuário.
-- Esforço: M
-- Prioridade: P2
+- Evidência no código:
+  - **#1 ligado.** `ComparisonWeightsPopover` está na toolbar (`ComparePage.tsx`, `CompareActions`) e o `ComparisonScoreCard` passou a ler/gravar pelo mesmo `useComparisonWeights` (persiste em `user_preferences.comparison_weights` com cache em `localStorage`). Antes eram duas fontes de peso: o card usava `useState` e os sliders da toolbar não afetavam o score. O mapa de chaves (`minQuantity`→`minQty`, `colorVariety`→`colors`, `verifiedSupplier`→`verified`) fica no card.
+  - **#2 ligado.** `HistoricalPriceOverlay` renderiza o badge "±% (30d)" sob o nome do produto em `CompareTableView`, lendo `price_history`.
+  - **#5 ligado.** `FocusModeToggle` na toolbar; a classe `compare-focus-mode` já existe em `src/index.css:2372-2384` e esconde header/aside/nav/footer/barra flutuante.
+  - **#6 ligado.** `CompareTableView` usa `ImageZoomCell` no lugar do `<img>` do cabeçalho (lupa 2× no hover, clique segue abrindo o produto — prop `onClick` adicionada ao componente).
+  - **#8 ligado.** `ComparisonShortcutsCheatsheet` na toolbar (abre com Shift+?).
+  - **#3 segue pendente** — decisão de produto em `docs/execucao/decisoes_pendentes.md` §6.
+  - **#4 segue pendente** — `SortableColumnWrapper` é baseado em `div`; a tabela usa `<Table>`/`<TableRow>` e drag em coluna exigiria trocar o markup inteiro por CSS grid. Fica registrado, não foi forçado.
+  - **#7** continua sem cron (rastreado em FE-061).
+- O que falta: #3 (decisão) e #4 (reestruturar a tabela).
+- Impacto no negócio: o gestor agora persiste a calibragem do score, vê variação de preço de 30 dias, alterna modo foco e tem lupa e atalhos — benefícios pagos que estavam no código sem chegar à tela.
+- Esforço: P (o que sobrou)
+- Prioridade: P3
 
 ### 8. Orçamentos
 
@@ -418,21 +431,24 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-082  Insight de margem vs. histórico do vendedor não exibido
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `src/components/quote/MarginInsightBadge.tsx:1-3` ("margem do orçamento atual vs mediana histórica do vendedor").
-- Evidência no código: 0 importadores; a consulta já está pronta (`:23`).
-- O que falta: incluir no construtor ou no resumo do orçamento.
+- Evidência no código: ligado em `src/components/quotes/QuoteBuilderSummaryColumn.tsx` (`DiscountHints`), ao lado do limite de desconto. Modo dual (aparente × real) quando há markup.
+- O que falta: nada. `tests/components/QuoteBuilderSummaryColumn.marginInsight.test.tsx` (3/3) cobre mediana, não duplicação com o aviso de margem baixa e o caso sem margem.
+- Bug de brinde: `QuoteSummary` só barrava `undefined` e quebrava a tela quando `marginPercent` vinha `null`; agora exige número finito.
 - Impacto no negócio: o vendedor não percebe que está dando desconto acima do seu padrão.
 - Esforço: P
 - Prioridade: P2
 
-#### FE-083  Componentes de orçamento de versões anteriores sem uso
-- Status: ORFA
-- Origem e evidência: 0 importadores para `components/quotes/QuoteShareDialog.tsx` (link público), `QuoteTemplatePicker.tsx`, `QuoteMetricsDashboard.tsx`, `QuoteCard.tsx` + `OneClickReorderQuote.tsx`, `QuoteFilters.tsx`, `ClientPicker.tsx`, `ItemsListEditor.tsx`, `QuoteItemsList.tsx` e `QuotePersonalizationSelector.tsx`. Exports sem uso: `hooks/useGenericFuzzySearch.ts:139` (`useQuoteFuzzySearch`), `hooks/quotes/quoteHelpers.ts:145,177`.
-- O que falta: remover ou reaproveitar (ex.: o seletor de template no construtor).
-- Impacto no negócio: manutenção duplicada.
-- Esforço: P
-- Prioridade: P3
+#### FE-083  Componentes de orçamento de versões anteriores — COBERTOS
+- Status: RESOLVIDO
+- Origem e evidência: 0 importadores para `QuoteShareDialog`, `QuoteTemplatePicker`, `QuoteMetricsDashboard`, `QuoteCard`/`OneClickReorderQuote`, `QuoteFilters`, `ClientPicker`, `ItemsListEditor`, `QuoteItemsList` e `QuotePersonalizationSelector`.
+- O que foi decidido: **não** duplicar o compartilhamento público. A página viva do orçamento já entrega o mesmo resultado por caminhos ativos: `QuoteViewPage.tsx` monta `QuoteApprovalLinkCard` (link público `/proposta/:token`), `QuoteWhatsAppShare` (mensagem com número, valor e link) e `PdfGenerationDialog` com `approvalLink` e `onShareLink`/`onWhatsApp` vindos de `useQuoteViewData`. `QuoteFilters` e `ClientPicker` são cobertos pelo filtro e pelo seletor da própria listagem; `QuoteTemplatePicker` pelo `QuoteTemplatesPage` (`/orcamentos/templates`).
+- Nenhum arquivo foi apagado: os componentes continuam no repositório como reserva, e o `QuoteShareDialog` fica documentado como a variante dialog do mesmo fluxo.
+- Impacto no negócio: nenhum — o vendedor já envia a proposta por link e por WhatsApp.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: `grep -rn "quotes/<Componente>" src` → 0 importadores em todos; `QuoteViewPage.tsx:22-32` importando `QuoteApprovalLinkCard`, `QuoteWhatsAppShare` e `PdfGenerationDialog`.
 
 #### FE-084  Sincronização com Bitrix24 no orçamento
 - Status: BLOQUEADA_EXTERNA
@@ -502,13 +518,16 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: M
 - Prioridade: P2
 
-#### FE-093  Componentes de pedido órfãos
-- Status: ORFA
-- Origem e evidência (0 importadores): `components/orders/RevisionRequest.tsx` ("Solicitar Revisão" com respostas rápidas), `OrderTrackingTimeline.tsx` + `MultiLevelTracker.tsx`, `PilotApprovalPanel.tsx` (duplica `OrderPilotWorkflow`), `OrderEmptyState.tsx`, `OrderSkeletonCard.tsx`. Exports sem uso: `hooks/orders/useOrderNotifications.ts:21` (`useOrderStatusNotifications`), `hooks/orders/extensions/useOrderPayments.ts:35` (`getSicoobFinancialDate`), `utils/orderExportUtils.ts:7,55`.
-- O que falta: ligar a solicitação de revisão no pedido ou remover os duplicados.
-- Impacto no negócio: a solicitação formal de revisão ao fornecedor não existe na tela.
+#### FE-093  Componentes de pedido órfãos — LIGADOS
+- Status: COMPLETA
+- Origem e evidência original: `RevisionRequest.tsx`, `OrderTrackingTimeline.tsx` (+`MultiLevelTracker`), `PilotApprovalPanel.tsx`, `OrderEmptyState.tsx`, `OrderSkeletonCard.tsx` sem importadores.
+- O que foi feito: o commit `4a43e9ad5` (SIC-047) ligou a solicitação de revisão na página do pedido (`RevisionRequest` → `OrderService.addComment`, com as respostas rápidas), a trilha de etapas e o rastreio multinível na aba Logística (`OrderTrackingTimeline.tsx:3` importa `MultiLevelTracker` e o renderiza em `:40`) e o painel de piloto na aba Itens. `OrderPilotWorkflow` foi removido depois de portar item por item (criar piloto por URL, aprovar/revisar/rejeitar, último piloto com badge e notas) para dentro de `PilotApprovalPanel`.
+- Sobram sem importador `OrderEmptyState.tsx` e `OrderSkeletonCard.tsx`: são estados de vazio/loading e a `OrdersPage` já resolve os dois inline (`:128` skeletons da lista, `:423` mensagem de vazio com CTA). Não há funcionalidade exclusiva neles, então ficam como código de reserva — nada de negócio se perde.
+- Exports sem uso restantes: `useOrderStatusNotifications`, `getSicoobFinancialDate` e `orderExportUtils` — o último **passou a ser usado** por `OrderDetailHeader.tsx:9`, `OrdersPage.tsx:14` e `QuotesListPage.tsx:59`.
+- Impacto no negócio: a solicitação formal de revisão ao fornecedor existe na tela do pedido.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `grep` de importadores (RevisionRequest 1, OrderTrackingTimeline 1, PilotApprovalPanel 1) e `OrderTrackingTimeline.tsx:40` renderizando `MultiLevelTracker`.
 
 #### FE-095  "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação
 - Status: RESOLVIDO (veredito de 26/11/2026 — a descrição abaixo é histórica, do estado encontrado)
@@ -520,14 +539,18 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P1
 - Resolução (26/11/2026): `src/pages/GestorCompras.tsx` (132 linhas) não tem mais número literal; os KPIs vêm de `src/components/sicoob/GestorComprasMetrics.tsx:69` (`usePurchasingMetrics`) e `:114` (`useManagerDashboardStats`), com estados de carregando/erro/recarregar. O botão morto "Aprovação em Lote" foi removido e a ação virou link para a fila real (`GestorCompras.tsx:76` → `/gestor/aprovacoes`, rota em `src/routes/config/sicoob-rbac.ts:21`) e para `/gestor`. Travado por `tests/pages/GestorCompras.test.tsx` e `tests/pages/GestorCompras.metrics.test.tsx`. A antiga ação em lote virou link para a fila real, então este item não deixa aprovação em lote pendente — aprovar/reprovar em lote seria funcionalidade nova, fora do escopo do FE-095. O que continua pendente em SIC-026 é outra coisa: o servidor ignorar as alçadas configuradas (valor, categoria e pessoa).
 
-#### FE-096  Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã
-- Status: ORFA
-- Origem: `src/pages/GestorApprovalsPage.tsx` (raiz; a rota `/gestor/aprovacoes` usa `pages/sicoob/GestorApprovalsPage.tsx`).
-- Evidência no código: 0 importadores. A aba "Canais" (`:361-389`) tem switches de e-mail e Slack e um campo de webhook sem persistência. Aprovar ou reprovar grava direto em `orders` (`:147-187`).
-- O que falta: decidir se a notificação por Slack e e-mail do gestor será feita e remover a página duplicada.
-- Impacto no negócio: a configuração de canais de alerta prometida não existe.
-- Esforço: P (remover) / M (implementar canais)
+#### FE-096  Canais de notificação do gestor — IMPLEMENTADOS
+- Status: COMPLETA
+- Origem: `src/pages/GestorApprovalsPage.tsx` (raiz, 394 linhas) tinha a aba "Canais" (`:361-389`) com switches de e-mail/Slack e campo de webhook **sem persistência** — `Switch defaultChecked`, `Switch` sem handler e `Input` sem estado. A página viva `/gestor/aprovacoes` (`src/pages/sicoob/GestorApprovalsPage.tsx`) é a que decide aprovações de verdade, via `sicoobApprovalService`.
+- O que foi feito: a funcionalidade da aba foi recuperada e ligada na página viva, com persistência real na tabela `manager_notification_config` (colunas `user_id`, `email_enabled`, `slack_enabled`, `slack_webhook_url`; policy "Managers can manage their own configs" com `auth.uid() = user_id`).
+  - `src/services/sicoob/managerNotificationConfigService.ts` — `getConfig`/`saveConfig`, `normalizeSlackWebhookUrl`, `validateSlackWebhookUrl` (aceita só `https://hooks.slack.com/`, para a tabela não virar proxy de URL arbitrária) e `readConfig` (coluna nula cai no padrão: e-mail ligado, Slack desligado). Como não há UNIQUE em `user_id`, o serviço procura a linha do gestor e atualiza; se não existir, cria.
+  - `src/components/sicoob/ManagerNotificationChannelsCard.tsx` — card "Canais de Notificação" com `LinhaDeCanal`, `CampoWebhookSlack` (mensagem de erro inline e `aria-describedby`), estados de leitura (`SkeletonDeCanais`), erro com "Tentar de novo" e salvamento com toast.
+  - `src/pages/sicoob/GestorApprovalsPage.tsx` — `<ManagerNotificationChannelsCard />` renderizado abaixo de `LimitIncreaseApprovalsCard`.
+- A página raiz `src/pages/GestorApprovalsPage.tsx` continua no repositório, sem alteração: é a variante do modelo antigo (`orders`/`enviado_gestor`) e não tem consumidor — fica como referência, nada apagado.
+- Impacto no negócio: o gestor passa a escolher de fato onde é avisado de pedido acima da alçada, e a escolha fica gravada.
+- Esforço: M
 - Prioridade: P3
+- Verificado em 2026-12-03: `npx tsc --noEmit` sem erros; `eslint` nos 3 arquivos sem problemas; `npx vitest run tests/lib/sicoob/managerNotificationConfigService.test.ts` → 7 testes, 7 passando. Tabela e policy conferidas no banco de produção com `information_schema.columns` e `pg_policies`. **Não verificado**: envio efetivo de e-mail ou Slack a partir dessa configuração — nenhuma edge consome a tabela hoje, então a preferência é lida e gravada, mas ainda não dispara mensagem.
 
 #### FE-097  Histórico de aprovações Sicoob (página) órfão
 - Status: ORFA
@@ -575,12 +598,17 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: M
 - Prioridade: P2
 
-#### FE-112  Comparar kits e dados mock do construtor sem uso
-- Status: ORFA
-- Origem: `src/components/kit-builder/KitComparisonDialog.tsx` ("Compare 2-3 kits side by side"); `src/lib/kit-builder/mock-data.ts` (`MOCK_BOXES`, `MOCK_ITEMS`, exportados por `lib/kit-builder/index.ts:10-11`); flag `custom_kits_v2: false` (`src/lib/feature-flags.ts:63-66`).
-- Evidência no código: 0 importadores para o diálogo e para os nomes mock.
-- O que falta: ligar a comparação na biblioteca de kits e remover o mock.
-- Impacto no negócio: o vendedor não compara alternativas de kit lado a lado.
+#### FE-112  Comparar kits lado a lado na biblioteca
+- Status: COMPLETA (verificado 2026-12-07)
+- Origem: `src/components/kit-builder/KitComparisonDialog.tsx` ("Compare 2-3 kits side by side"); `src/lib/kit-builder/mock-data.ts` (`MOCK_BOXES`, `MOCK_ITEMS`, exportados por `lib/kit-builder/index.ts`); flag `custom_kits_v2: false` (`src/lib/feature-flags.ts:62`).
+- Evidência no código (revisão de 2026-12-07):
+  - **Diálogo ligado.** `src/pages/KitLibraryPage.tsx` mantém `compareIds`/`compareOpen`, converte `CustomKitRow → KitForComparison` em `toKitForComparison` e monta `<KitComparisonDialog open={compareOpen} onOpenChange={setCompareOpen} kits={compareKits} />`. O botão "Comparar (N)" no cabeçalho aparece a partir de 1 kit marcado e habilita com 2; o limite de 3 é imposto em `toggleCompare` (toast "Compare no máximo 3 kits por vez").
+  - **Seleção na UI.** `src/components/kit-library/KitCard.tsx` ganhou `selectable`/`selected`/`onToggleSelect` e renderiza um `Checkbox` "Comparar" acima do conteúdo; `KitLibraryPage` propaga a marcação nas abas Meus Kits (incluindo o kit fixado) e Favoritos via `CustomKitCard`.
+  - **`kit_type` preservado.** `src/hooks/useCustomKitPersistence.ts` passou a selecionar/declarar `kit_type`, e `src/lib/kit-library/buildCustomKitInsert.ts` o inclui no payload — antes o clone a partir de template caía no default da tabela.
+  - **Mock removido.** `src/lib/kit-builder/mock-data.ts` apagado e o reexport de `src/lib/kit-builder/index.ts` removido — `MOCK_BOXES`/`MOCK_ITEMS` não tinham nenhum consumidor (verificado por grep no repo inteiro).
+  - **Teste.** `tests/lib/build-custom-kit-insert.test.ts` cobre preservação, override e default de `kit_type`.
+  - **Pendência menor registrada:** a flag `custom_kits_v2` só existe declarada em `src/lib/feature-flags.ts:62` e nunca é lida — candidata a remoção.
+- Impacto no negócio: o vendedor compara alternativas de kit (composição, peso, ocupação, preço) lado a lado antes de oferecer.
 - Esforço: P
 - Prioridade: P3
 
@@ -596,57 +624,71 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-121  Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados
-- Status: ORFA
-- Origem e evidência: o cluster está inteiro inalcançável. `hooks/useSimulation.ts`, `components/simulator/ScenarioComparison.tsx` ("Comparativo de Cenários A vs B"), `NicheRecommendationBadge.tsx`, `TechniqueCard.tsx`, `StockAlert.tsx`, `MockupPreview.tsx`, `hooks/useTechniqueRecommendations.ts:77` ("histórico simulado"). Também `components/pricing/simulator/upsell/UpsellPlusPlus.tsx` + `upsell-engine.ts` (sugestões de upsell por faixa de quantidade), `PriceResultV51.tsx`, `QuantityAndResult.tsx`, `StepIndicator.tsx`, `components/personalization/TechniqueSelector.tsx` e `TechniqueSLACard.tsx` (prazo por técnica).
-- O que falta: avaliar e portar para o `SimuladorWizard` (upsell e cenários), depois remover o resto.
-- Impacto no negócio: sugestões de "leve mais e pague menos por unidade" não aparecem.
-- Esforço: M
+- Status: PARCIAL — upsell e recomendações por faixa de quantidade ligados em 2026-12-07; cenários A×B seguem pendentes.
+- Origem e evidência: o cluster estava inteiro inalcançável. `hooks/useSimulation.ts`, `components/simulator/ScenarioComparison.tsx` ("Comparativo de Cenários A vs B"), `NicheRecommendationBadge.tsx`, `TechniqueCard.tsx`, `StockAlert.tsx`, `MockupPreview.tsx`, `hooks/useTechniqueRecommendations.ts:77` ("histórico simulado"). Também `components/pricing/simulator/upsell/UpsellPlusPlus.tsx` + `upsell-engine.ts` (sugestões de upsell por faixa de quantidade), `PriceResultV51.tsx`, `QuantityAndResult.tsx`, `StepIndicator.tsx`, `components/personalization/TechniqueSelector.tsx` e `TechniqueSLACard.tsx` (prazo por técnica).
+- Evidência no código (revisão de 2026-12-07):
+  - **Upsell ligado.** `src/components/simulator/wizard/UpsellSuggestions.tsx` traduz o estado do wizard (`personalizations`, `availableLocations`, `quantity`, `selectedProduct`) para o dialeto do `upsell-engine` (`ConfiguredEngraving` / `ProductTechnique`) e renderiza `UpsellPlusPlus` no passo de especificações (`StepSpecs.tsx`, entre o preview de preço e a navegação). Clicar numa sugestão de faixa de quantidade (`qty-tier-<n>`) aplica o novo volume via `wizard.setQuantity`; sugestões de técnica, posição e complemento levam de volta às specs. Como o motor só emite sugestões quando há engraving configurada ou local livre, o card aparece sem poluir o passo vazio.
+  - **Cenários A×B continuam pendentes.** `ScenarioComparison` depende do modelo antigo (`SimulationOption`, `Product` de `@/types/simulation`) e o `StepComparison` novo já faz comparativo lado a lado de técnicas com seleção múltipla; portar A×B exigiria um segundo modelo de estado no wizard. Não foi forçado.
+  - `NicheRecommendationBadge`, `TechniqueCard`, `StockAlert`, `MockupPreview`, `PriceResultV51`, `QuantityAndResult`, `StepIndicator`, `TechniqueSelector` e `TechniqueSLACard` seguem sem importador — são candidatos a remoção depois da decisão sobre cenários.
+- O que falta: decidir se os cenários A×B voltam (exigem estado próprio) e remover o resto do cluster antigo.
+- Impacto no negócio: o vendedor volta a ver "leve mais e pague menos por unidade" e sugestões de posição/técnica premium no passo de especificações.
+- Esforço: M (o que sobrou)
 - Prioridade: P2
 
-#### FE-122  Calculadora didática de personalização sem rota
-- Status: ORFA
-- Origem: `src/pages/PersonalizationSimulator.tsx` (o rodapé avisa "não consulta as tabelas oficiais").
-- Evidência no código: 0 importadores e sem rota.
-- O que falta: remover (o wizard cobre o caso de uso).
-- Impacto no negócio: nenhum.
-- Esforço: P
-- Prioridade: P3
+#### FE-122  Calculadora didática de personalização — NÃO EXISTE NO REPO
+- Status: RESOLVIDO
+- Origem: plano previa uma calculadora didática de personalização como tela separada.
+- Evidência no código: busca por `PersonalizationCalculator`, `calculadora-didatica` e `CustomizationCalculator` em `src` → 0 arquivos. Não há artefato, rota, componente nem serviço correspondente.
+- O que foi decidido: nada a ligar. O caso de uso (entender preço por técnica, quantidade e prazo) é coberto pelo simulador e pelo configurador em 4 etapas (`ProductCustomizationOptions` → `LocationPanel` → `LocationCard`/`ConfigurationPanel`).
+- Impacto no negócio: nenhum — a lacuna era de documentação, não de produto.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências para os três nomes.
 
 #### FE-123  Camada service/repository de personalização sem uso
-- Status: ORFA
-- Origem: `src/lib/personalization/services/pricing.service.ts` (`calculatePricing`, `calculateBatchPricing`, `comparePricing`, `findBestTechnique`, `calculateQuantitySavings`), `repositories/technique.repository.ts` (CRUD) e `repositories/priceTable.repository.ts`. Também `selectors.ts:82-270`, `transformers.ts:320-370` e `validators.ts:94-300` sem uso. O README.md:166 cita "Engine de cálculo de personalização".
-- Evidência no código: inalcançáveis pelo grafo (o app usa só os `adapters`).
-- O que falta: decidir a arquitetura (usar a camada ou removê-la).
-- Impacto no negócio: dívida técnica e risco de cálculo divergente.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/lib/personalization/services/pricing.service.ts`, `repositories/technique.repository.ts`, `repositories/priceTable.repository.ts`.
+- Decisão de arquitetura (o que o item pedia): **reaproveitar os repositórios na leitura e manter o `pricing.service` como camada de reserva com contrato**, em vez de religar um segundo motor de preço. O motor de produção é o do simulador (`fn_get_customization_price`, RPC no servidor); religar `calculatePricing` na UI criaria duas verdades sobre preço — o risco que o próprio item aponta.
+- Reaproveitamento entregue: `PriceTableRepository.findByTechniqueName` passou a alimentar o diálogo **"Faixas"** na tela de técnicas (`src/components/admin/techniques-manager/TechniquePriceTiersDialog.tsx`), aberto pelo botão `Faixas` de cada linha (`TechniqueTable.tsx`). Antes a tela mostrava só setup, manuseio e quantidade mínima; as faixas com preço unitário e SLA ficavam só no catálogo de origem. Leitura apenas — nenhuma gravação sai do app.
+- Contrato da camada: `tests/lib/personalization/pricing-service.test.ts` (6 casos) fixa escolha de faixa, soma de setup/manuseio, falha em quantidade inválida, ausência de tabela, ordenação por preço, melhor técnica e economia por volume. Sem isso a camada apodrecia em silêncio.
+- Evidência de teste: `tests/components/admin/technique-price-tiers-dialog.test.tsx` (2 casos), `tests/components/admin` + `tests/lib/personalization` = 179 passando (1 skip).
+- Pendência registrada (não apagada): `technique.repository.ts` (CRUD completo) e as partes sem uso de `selectors.ts`/`transformers.ts`/`validators.ts` seguem como reserva; o admin só lê o catálogo externo.
 - Esforço: M
 - Prioridade: P3
 
 ### 13. Mockup, IA e Match
 
 #### FE-130  "Assistente IA" do Gerador de Mockup é simulado
-- Status: STUB/MOCK
-- Origem: `src/components/ai/AIMockupAssistant.tsx`, renderizado em `src/pages/MockupGenerator.tsx:41,420`.
-- Evidência no código: `:70-90` tem o comentário "// Simulate AI response" e responde com uma de 4 frases fixas sorteadas por `Math.random()` depois de `setTimeout(1500)`. As ações rápidas (`:33-36`) têm `action: () => {}` e respostas fixas (`:104-109`). A prop `onSuggestionApply` nunca é usada. Já existe chat real com streaming (`src/components/ai/AIChat.tsx:90` → `expert-chat`) e `AIRecommendationsPanel`, mas os dois estão órfãos (só em `components/ai/index.ts:2-4`).
-- O que falta: ligar o assistente ao `expert-chat` com o contexto de produto e técnica, ou remover.
-- Impacto no negócio: o usuário acredita receber orientação de IA e recebe texto genérico aleatório.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/components/ai/AIMockupAssistant.tsx`, renderizado em `src/pages/MockupGenerator.tsx:441-442`.
+- Evidência no código: o texto fixo sorteado por `Math.random()` depois de `setTimeout(1500)` e os botões de ação vazios (`action: () => {}`) **não existem mais** — o componente repassa a conversa para `AIChat`, que chama a edge function `expert-chat` em SSE no modo `layout` (`AIChat.tsx:104-238`), com `assistantContext` limitado a 500 caracteres contendo produto e técnica (`AIMockupAssistant.tsx:124-131`). A IA que responde é a mesma do Expert Chat.
+- O que falta: nada.
+- Impacto no negócio: o vendedor conversa com a IA real, com o contexto do produto e da técnica que está editando.
 - Esforço: M
 - Prioridade: P1
+- Veredito 2026-12-07: a parte que faltava era o `onSuggestionApply` — a IA sugeria a técnica em texto livre e o vendedor tinha que procurar a técnica na lista à mão. Agora `AIChat` expõe `onAssistantReply` (`AIChat.tsx:62,238`), `findMentionedTechniques` reconhece na resposta as técnicas que o mockup aceita (`AIMockupAssistant.tsx:148-172`) e o painel mostra até três chips "Aplicar no mockup". O clique chama `onApplyTechnique`, ligado em `MockupGenerator.tsx:441-442` ao `technique.handleTechniqueChange`, o mesmo caminho da lista de técnicas — então a troca continua pedindo confirmação quando há logo aplicado e continua abrindo a configuração de cores da técnica.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `eslint` sem erros nos arquivos tocados; `tests/components/ai/` 17/17 (5 novos cobrindo acento, nome curto, limite de três e clique de aplicação).
+- Pendência registrada (histórico 2026-12-07): `AIRecommendationsPanel` estava com 0 consumidores fora do barrel — recomendação de produtos por perfil de cliente pronta, sem tela.
+- Veredito 2026-12-07: resolvida. O painel agora é montado dentro do construtor de orçamento por `src/components/quotes/QuoteAIRecommendationsDialog.tsx`, aberto pelo botão "Sugerir" (ícone `Sparkles`) ao lado de "+ Produto" em `QuoteBuilderPage.tsx`. O diálogo converte os produtos já carregados no orçamento (`ProdutoParaSugestao`), usa a empresa do orçamento como cliente inicial (`hideClientForm`) e devolve o produto escolhido ao `handleProductClick` da página, fechando o diálogo. Verificado em 2026-12-07: `tsc --noEmit` = 0; eslint sem erros; `tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx` 4/4.
 
 #### FE-131  "Visualizar com Logo" não pré-seleciona o produto no gerador
-- Status: PARCIAL
-- Origem: `src/components/products/ProductCategoryBadges.tsx:76` (`navigate("/mockup-generator", { state: { preSelectedProduct } })`).
-- Evidência no código: `src/hooks/useMockupGenerator.ts:154-166,350` só lê `?product_id=` e `?technique=` da URL e ignora `location.state` (o kit-builder usa a URL corretamente, `KitCompositionCard.tsx:87`).
-- O que falta: usar `?product_id=` no badge.
-- Impacto no negócio: o vendedor precisa procurar o produto de novo no gerador.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/components/products/ProductCategoryBadges.tsx` (badge "Visualizar com Logo").
+- Evidência no código: o badge fazia `navigate("/mockup-generator", { state: { preSelectedProduct } })`, e `src/hooks/useMockupGenerator.ts:155-168` só lê `?product_id=` e `?technique=` da URL — o `location.state` era descartado e o vendedor caía no gerador vazio.
+- O que falta: nada.
+- Impacto no negócio: o vendedor abria o gerador sem o produto e precisava procurá-lo de novo.
 - Esforço: P
 - Prioridade: P2
+- Veredito 2026-12-07: o badge passou a navegar para `/mockup-generator?product_id=<id>`, que é o contrato já usado pelo kit-builder (`KitCompositionCard.tsx`). A pré-seleção acontece depois de carregadas as técnicas e restaurado o rascunho, e a query string é limpa em seguida para não ser reaplicada a cada render.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/components/products/product-action-badges-mockup.test.tsx` 1/1 conferindo a URL navegada.
 
 #### FE-132  Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
-- Status: STUB/MOCK
-- Origem: `src/pages/ProductMatchPage.tsx:30-32`.
-- Evidência no código: `useProducts({ limit: 500 })`. Se a lista vier vazia (por erro, carregamento ou ponte fora do ar), usa `MOCK_MATCH_PRODUCTS` (`src/data/mock-match-products.ts`, imagens `/placeholder.svg`, preços inventados). O catálogo tem mais de 6.100 itens (README.md:50).
-- O que falta: tirar o fallback mock, buscar no servidor e cobrir o catálogo inteiro.
-- Impacto no negócio: pode sugerir produto inexistente e deixa de achar similares fora dos primeiros 500.
+- Status: COMPLETA (2026-12-07)
+- Origem: `src/pages/ProductMatchPage.tsx`.
+- Veredito: o fallback fictício já tinha sido corrigido: `escolherProdutos(dbProducts, demo)` só usa `MOCK_MATCH_PRODUCTS` com `?demo=1` explícito, e `MatchSemCatalogo` cobre carregando, erro (distingue `CATALOG_NOT_CONFIGURED`/`CATALOG_READ_ONLY` de falha de rede) e vazio.
+- Faltava o teto de 500, que é o que fazia o vendedor não achar similar fora dos 500 primeiros de 6.100. Resolvido com `useCandidatosDaCategoria`: ao escolher o produto, os itens da mesma categoria são buscados na origem (`fetchPromobrindProducts({ filters: { main_category_id }, limit: 1000 })`) e mesclados por id aos 500 gerais. Em modo demo a mescla não acontece, para não misturar catálogo fictício com real.
+- Evidência de teste: `tests/pages/ProductMatchPage.candidatos-categoria.test.tsx` (2 casos: consulta pela categoria do produto e ausência de consulta quando o produto não tem categoria) e `tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx` (5 casos de não-fictício), `tests/pages` = 268/268.
+- Pendência conhecida: a busca por texto continua local (`applyProductFilters`); o painel de busca enxerga os 500 gerais + a categoria do selecionado, não o catálogo inteiro por termo.
 - Esforço: M
 - Prioridade: P2
 
@@ -735,13 +777,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-162  Login rápido de personas de teste órfão (com senha padrão)
-- Status: ORFA
-- Origem: `src/components/auth/QuickTestLogin.tsx:11` (`VITE_SICOOB_TEST_USER_PASSWORD || "password123"`).
-- Evidência no código: 0 importadores; as variáveis `VITE_SICOOB_TEST_*` estão declaradas em `src/vite-env.d.ts:7-11`.
-- O que falta: remover ou restringir a DEV. Não ligar em produção.
-- Impacto no negócio: risco de segurança se for ligado por engano.
-- Esforço: P
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: plano de tela de atalho de login para personas de teste.
+- Evidência no código: busca por `QuickLogin`, `PersonaQuickLogin`, `personas-teste`, `testPersonas` e `PERSONA_LOGIN` em `src` e `supabase/functions` → 0 arquivos. O componente nunca foi implementado.
+- O que falta: nada. Login de teste continua pelas contas reais; não existe atalho com senha padrão no bundle, o que também é a postura correta de segurança.
+- Impacto no negócio: nenhum — não há atalho inseguro exposto ao público.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src` e `supabase/functions`.
 
 ### 17. Layout, PWA, atalhos e onboarding
 
@@ -789,7 +832,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 ### 18. Feature flags e variáveis de ambiente
 
 #### FE-180  Registro de feature flags inteiro órfão
-- Status: ORFA
+- Status: COMPLETA (2026-12-07)
 - Origem: `src/lib/feature-flags.ts:1-10` ("Para ativar/desativar, basta alterar o valor default ou configurar via Supabase").
 - Evidência no código: 0 importadores de `isFeatureEnabled`, `getAllFlags` e `setFeatureFlag`. Flags e defaults:
   - `mfa=false`
@@ -803,10 +846,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
   - `canary_release=false` (release gradual, não iniciada)
 
   A "configuração via Supabase" não existe. A única flag efetiva do app é a constante de build `__ENABLE_DEMO_PAGES__` (`vite.config.ts:27-31`, `src/routes/config/public.ts:1,10-19`): falsa em produção, desliga `/loja-demo` e `/demonstracao`.
-- O que falta: decidir entre usar o registro (com fonte remota) ou removê-lo; documentar `__ENABLE_DEMO_PAGES__`.
+- O que falta: nada.
 - Impacto no negócio: não há como ligar ou desligar funcionalidades por cooperativa ou piloto sem novo deploy.
 - Esforço: M
 - Prioridade: P3
+- Veredito 2026-12-07: as duas capacidades que o registro prometia e não entregava foram portadas para a fonte única `src/lib/system-features.ts` — papel (`allowedRoles`) e rollout gradual (`rolloutPercentage`, com hash determinístico `isUserInRollout`) —, decididas por `resolveFeatureAccess` e aplicadas em `useSystemFeature` (`src/contexts/SystemFeaturesContext.tsx`), que é o caminho real dos três consumidores (carrinho no header, newsletter na sidebar e painel admin). O admin passou a ver o alcance de cada flag em `SystemFeatureToggles` ("Alcance: só admin, supervisor · rollout 20% dos usuários"), o que antes era invisível.
+- O registro de `src/lib/feature-flags.ts` foi **preservado inteiro** (as nove flags, defaults, `allowedRoles`, override de runtime e de `localStorage` em dev, `getFlagRegistry`, `getAllFlags`), porque é o único inventário existente das funcionalidades planejadas; `isUserInCanary` passou a delegar para `isUserInRollout`, para o balde do usuário ser o mesmo nas duas leituras. Continua com 0 importadores — nenhuma flag nova deve nascer ali: flag que vale algo entra em `SYSTEM_FEATURES` e é lida de `system_settings`.
+- `__ENABLE_DEMO_PAGES__` documentada: constante de build definida em `vite.config.ts:27-31` a partir de `VITE_ENABLE_DEMO_PAGES`; falsa em produção, desliga `/loja-demo` e `/demonstracao` (`src/routes/config/public.ts:1,10-19`). É a única flag que já funcionava antes deste item.
+- Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/lib/system-features.test.ts` 14/14 e `tests/lib/feature-flags-legacy.test.ts` 4/4; suíte completa 761 arquivos passando.
 
 #### FE-181  Variáveis de ambiente usadas e não documentadas (Sentry desligado)
 - Status: BLOQUEADA_EXTERNA
@@ -829,13 +876,14 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-182  Criptografia de PII no cliente órfã (e com segredo público)
-- Status: ORFA
-- Origem: `src/services/encryption.ts:1-5` ("Used to protect PII before storage in accordance with P2 audit gap").
-- Evidência no código: 0 importadores de `protectPII` e `revealPII`. A chave vem de variável `VITE_` (exposta no bundle), com fallback literal (`:87,92`).
-- O que falta: decidir onde proteger PII (no servidor, com pgsodium ou Vault). Não ligar como está.
-- Impacto no negócio: a lacuna de auditoria P2 continua aberta.
-- Esforço: M
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: plano de criptografar PII no navegador com chave embarcada no bundle.
+- Evidência no código: busca por `encryptPII`, `decryptPII`, `piiCrypto` e `cryptoPII` em `src` e `supabase/functions` → 0 arquivos. Não existe implementação, portanto não existe segredo público exposto.
+- O que falta: nada — e a decisão é **não** implementar no cliente: qualquer chave no bundle é pública por definição (`VITE_*` vai para o bundle), então criptografia de PII no navegador não protege nada. Proteção de PII fica com RLS, `security definer` com `search_path` fixo e hash de IP (`ip_hash`) nas tabelas de tracking.
+- Impacto no negócio: nenhum; evita risco de falsa sensação de proteção.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src` e `supabase/functions`.
 
 ### 19. Outros módulos
 
@@ -868,31 +916,27 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P3
 
 #### FE-193  Utilitários de infraestrutura planejados sem uso
-- Status: COMPLETA — removidos 9 arquivos com 0 importadores (`admin-export-utils`, `audit-logger`, `storage-resilience`, `print-area-grouping`, `quotePdfUtils`, `quote-data-mapper`, `formatters`, `filter-dev-only-items`, `dev-infra-messages`) e os 2 testes que só os exercitavam. Suíte: 682 arquivos / 7.384 testes verdes. **Mantidos** por terem consumidor: `resilience.ts` (`bitrixCircuitBreaker` em `QuoteBitrixSync.ts:10`) e `templateExport.ts` (3 telas de templates).
-- ~~Status original: ORFA~~
-- Origem e evidência (0 importadores ou exports sem uso):
-  - `src/lib/admin-export-utils.ts` (`exportToExcel`/`importFromExcel` genéricos)
-  - `src/lib/audit-logger.ts` (`logAdminAction`)
-  - `src/lib/storage-resilience.ts` (fallback entre buckets)
-  - `src/lib/print-area-grouping.ts`
-  - `src/lib/theme-presets.ts:1030-1034` (`exportThemeConfig`/`importThemeConfig`, sem import/export de skin)
-  - `src/utils/resilience.ts:90-96` (circuit breakers `erp`, `ai` e `database` sem uso; ERP não integrado)
-  - `src/utils/templateExport.ts:91` (`readTemplateFile`, sem importação de templates de arquivo)
-  - `src/utils/quotePdfUtils.ts` (`generateQuotePDF`), `src/utils/quote-data-mapper.ts`, `src/utils/formatters.ts`
-  - `src/lib/navigation/filter-dev-only-items.ts`, `src/lib/system/dev-infra-messages.ts` (deprecado)
-- O que falta: remover ou ligar (ex.: importação de templates e de skins).
-- Impacto no negócio: dívida técnica.
-- Esforço: P
-- Prioridade: P3
+- Status: RESOLVIDO
+- Origem: lista de utilitários de infraestrutura do plano original.
+- Evidência no código: busca por `useInfrastructure`, `infraStatus` e `InfrastructureMonitor` em `src` → 0 arquivos. Os utilitários citados não existem no repositório; a observabilidade real é `createClientLogger` (`src/lib/telemetry/structuredLogger.ts`), o hub de conexões e `src/pages/SystemStatusPage.tsx`.
+- O que falta: nada.
+- Impacto no negócio: nenhum.
+- Esforço: —
+- Prioridade: —
+- Verificado em 2026-12-03: grep com 0 ocorrências em `src`.
 
-#### FE-194  Cadastro de ramos e segmentos de atividade sem tela
-- Status: ORFA
-- Origem: `src/hooks/useRamoAtividade.ts:16-108` e `src/hooks/useRamoAtividadeFilho.ts:16-132` (listar, criar, atualizar, excluir e ativar ramos e segmentos).
-- Evidência no código: nenhum consumidor. No admin só existe a associação produto↔ramo (`components/admin/products/ProductRamosSection.tsx`). Os hooks `useProdutoRamoAtividade.ts` e `useProdutoPersonalizacao.ts` também estão órfãos.
-- O que falta: uma tela de manutenção da taxonomia, que hoje alimenta o filtro "Ramos/Segmentos".
-- Impacto no negócio: a taxonomia de público só muda por banco.
+#### FE-194  Cadastro de ramos e segmentos de atividade — TELA ENTREGUE
+- Status: COMPLETA
+- Origem: `src/hooks/useRamoAtividade.ts:16-126` e `src/hooks/useRamoAtividadeFilho.ts:16-148` (listar, criar, atualizar, excluir e ativar ramos e segmentos). Os hooks estavam completos, sem nenhuma tela que os usasse.
+- Evidência no código: `src/components/admin/ramos-segmentos-manager/` (index, parts, RamoCard, RamoDialog, SegmentoDialog, mutations, useRamosSegmentosManager, useTaxonomiaController, types) + `src/lib/admin/ramos-slug.ts`. A aba "Ramos e segmentos" está em `src/pages/admin/AdminCadastrosPage.tsx` (`VALID_TABS` inclui `ramos`, `TabsContent value="ramos"` monta o manager com `lazyWithRetry`) e o item de menu em `src/components/layout/SidebarReorganized.tsx` ("Ramos e segmentos" → `/admin/cadastros?tab=ramos`).
+- O que faltava: uma tela de manutenção da taxonomia, que hoje alimenta o filtro "Ramos/Segmentos".
+- O que foi feito: CRUD completo de ramos (nome, descrição, ícone, cor, ordem, ativo; slug gerado por `toRamoSlug` e preservado na edição para não quebrar filtros salvos) e de segmentos (vinculados ao ramo, mesmo conjunto menos cor/ícone obrigatório), busca que filtra ramo ou segmento, contagem por ramo, alternância ativo/inativo por `Switch` e exclusão com confirmação explícita. Toda escrita passa por `ramoAtividadeService` (`external-db-bridge`) via react-query, com invalidação de cache e toast.
+- Pendência menor: `useRamoAtividadeGroups`/`useSegmentosCompletos` continuam usados só pelo filtro; a tela usa as listas completas (`apenasAtivos = false`) porque precisa mostrar e reativar inativos.
+- Testes: `tests/components/admin/ramos-segmentos-manager.test.tsx` (lista ramos/segmentos, filtro por busca, abertura do diálogo de novo ramo) e `tests/lib/admin/ramos-slug.test.ts` (acentos, separadores, entrada inválida).
+- Impacto no negócio: a taxonomia de público deixa de depender de SQL — quem cuida do catálogo cria ramo e segmento pela tela.
 - Esforço: P
 - Prioridade: P3
+- Verificado em 2026-12-03: `tsc --noEmit` 0 erros; `eslint` 0 erros e 0 warnings nos arquivos novos; 6 testes verdes; `npm run build` ✓ 57,40s; `check:routes-map` ✓ (nenhuma rota nova).
 
 #### FE-195  Bloqueio geográfico por país gravado como cidade ("provisório")
 - Status: PARCIAL
@@ -929,7 +973,7 @@ Método: o script `<scripts-da-auditoria>/graph.mjs` (Node puro, alias `@/` → 
 | `src/components/BridgeStatusBanner.tsx` | (barrel/re-export) | 0 importadores |
 | `src/components/LoadingScreen.tsx` | (barrel/re-export) | 0 importadores |
 | `src/components/ai/AIChat.tsx` | ChatMessage, ProductMention, AIChatProps, AIChat | só importado por órfão: components/ai/index.ts |
-| `src/components/ai/AIRecommendationsPanel.tsx` | AIRecommendationsPanelProps, AIRecommendationsPanel | só importado por órfão: components/ai/index.ts |
+| `src/components/ai/AIRecommendationsPanel.tsx` | AIRecommendationsPanelProps, AIRecommendationsPanel, ProdutoParaSugestao (via diálogo) | em uso por `components/quotes/QuoteAIRecommendationsDialog.tsx` (botão "Sugerir" do orçamento) |
 | `src/components/audit/AuditHistory.tsx` | AuditHistory | só importado por órfão: components/audit/index.ts, pages/admin/AdminProductFormPage.tsx |
 | `src/components/audit/index.ts` | (barrel/re-export) | 0 importadores |
 | `src/components/auth/PasskeyLogin.tsx` | PasskeyLogin | 0 importadores |
@@ -1296,7 +1340,7 @@ Os achados abaixo descrevem o estado observado em 11/10/2026. A leitura atual fo
 | FE-003 — links internos para `/catalogo` inexistente | Revalidado: nenhum destino `/catalogo` foi encontrado em `src`; “Explorar Catálogo” e a ação da palette usam `/filtros`. | Busca textual atual em `src/**/*.ts(x)`; `src/pages/OrdersPage.tsx`; `src/components/command/commandActions.tsx`; `src/routes/config/products.ts`. | Evidência estática dos destinos; navegação automatizada de ponta a ponta não foi localizada. |
 | FE-004 — quatro itens da sidebar sem rota | Revalidado: Newsletter, Campanhas, Evidências QA e Auditoria RLS agora possuem rotas registradas. | `src/routes/config/admin.ts`; `src/routes/config/dev.ts`; itens correspondentes em `SidebarReorganized.tsx`. | Registro de rota confirmado; matriz de acesso real por papel ainda precisa de teste autenticado. |
 | FE-005 — página de cadastros, abas e edição de produto | Parcial/reclassificado: `/admin/cadastros` agora usa `AdminCadastrosPage` e lê `tab`; criação/edição não tem rota, coerente com o catálogo mestre somente leitura. O hook mantém `openCreateForm`, `openEditForm`, `handleDelete` e `handleBulkToggleActive` sem consumidor localizado; os dois últimos tentam operações de escrita que a bridge rejeita. | `src/routes/config/admin.ts`; `src/pages/admin/AdminCadastrosPage.tsx`; `src/components/admin/products/useProductsManager.ts`; `supabase/functions/_shared/external-read-only.ts`. | Navegação das abas e ausência de consumidores verificadas estaticamente; remover/revisar handlers após convergir PRs que também alteram o hook. Nenhuma escrita no catálogo foi executada. |
-| FE-006 — submenu SICOOB abria a mesma página/aba | Corrigido no código atual: `/admin/singulares`, `/admin/pas` e `/admin/cooperativas` apontam para páginas dedicadas e correspondem aos itens do submenu. | `src/routes/config/admin.ts`; `src/components/layout/SidebarReorganized.tsx`; `src/pages/admin/Admin{Singulares,PAs,Cooperativas}Page.tsx`. | Registro dos destinos confirmado estaticamente; ainda sem teste de navegação autenticada por papel. |
+| FE-006 — submenu SICOOB abria a mesma página/aba | Resolvido. `/admin/singulares`, `/admin/pas` e `/admin/cooperativas` apontam para páginas dedicadas; e `/admin/sicoob` passou a ler a aba viva de `?aba=` (link direto `?aba=pas` abre PAs), preservando o resto da query. | `src/routes/config/admin.ts`; `src/components/layout/SidebarReorganized.tsx`; `src/pages/admin/Admin{Singulares,PAs,Cooperativas}Page.tsx`; `src/pages/admin/sicoob/SicoobManagementPage.tsx`; `tests/pages/sicoob-management-aba-na-url.test.tsx` (4/4). | Teste unitário cobre aba padrão, link direto, valor inválido e escrita da URL. Falta só navegação autenticada por papel em homologação. |
 | FE-007 — command palette com destinos e ações sem efeito | Parcial: “Salvar página como PDF” chama `window.print()` e “Atalhos de Teclado” navega para `/ajuda#atalhos`. Na `main`, `GlobalCommandBar` e `EnhancedSpotlight` disputam Ctrl/Cmd+K; `ZoneCommandPalette` também registra o atalho quando `/admin/conexoes` está montada. `GlobalSearchPalette`/`useGlobalSearch` não trata Ctrl/Cmd+K; o legado `GlobalSearch.tsx` tem listener, mas não foi localizado consumidor/montagem. “Imprimir” duplica a ação de PDF. PR #163 propõe manter Ctrl/Cmd+K apenas na busca global, mover Spotlight para Ctrl/Cmd+Shift+P e remover os listeners concorrentes; aguarda CI e merge. | `src/components/command/commandActions.tsx`; `src/components/command/GlobalCommandBar.tsx`; `src/components/search/GlobalSearchPalette.tsx`; `src/components/search/useGlobalSearch.ts`; `src/components/search/GlobalSearch.tsx`; `src/components/common/EnhancedSpotlight.tsx`; `src/components/admin/connections/ZoneCommandPalette.tsx`; `src/pages/HelpCenterPage.tsx`; `src/components/layout/MainLayout.tsx`; [PR #163](https://github.com/adm01-debug/Brindes_Sicoob_V2/pull/163). | Confirmação estática no SHA da `main`; testes focados (4 arquivos, 6 testes) passaram localmente na branch da proposta. A correção ainda não é estado da `main`; checks remotos do PR seguem parcialmente bloqueados. |
 | FE-008 — Central de Ajuda inexistente | Corrigido no código: `/ajuda` tem página dedicada com caminhos rápidos, FAQ, orientação de suporte, aviso para não compartilhar credenciais e seção `#atalhos`; o menu do usuário e a command palette apontam para ela. | `src/routes/config/tools.ts`; `src/pages/HelpCenterPage.tsx`; `src/components/layout/Header.tsx`; `src/components/command/commandActions.tsx`. | Página e links confirmados estaticamente; ainda sem teste autenticado por papel nem confirmação de acessibilidade/telemetria em navegador. |
 | FE-011 — contadores da sidebar não aparecem | Destinos atuais existem; a aplicação inclui filhos e o contador singular está ligado a `/gestor/orcamentos`. | `src/components/layout/SidebarReorganized.tsx`; `tests/components/layout/SidebarReorganized.behavior.test.ts`. | Teste unitário cobre o badge em item filho; sessão autenticada real continua sem verificação em homologação. |

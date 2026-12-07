@@ -19,36 +19,22 @@ import { fetchQuoteDirectoryCompanies, selectCrmById } from '@/lib/crm-db';
 import { toast } from 'sonner';
 import { generateProposalPDFv2, downloadPDF } from '@/utils/proposalPdfReactGenerator';
 import { type ProposalTemplateData } from '@/components/pdf/ProposalHtmlTemplate';
-import {
-  formatCurrency as formatCurrencyHelper,
-  calcPersTotal,
-  formatCNPJ,
-} from './QuoteActionHandlers';
+import { formatCurrency as formatCurrencyHelper, formatCNPJ } from './QuoteActionHandlers';
 import type { CrmCompany } from '@/types/crm';
 
 type QuoteItem = NonNullable<Quote['items']>[number];
 
-function calculateQuoteTotals(quote: Quote) {
-  const items = quote.items || [];
-  const productSubtotal = items.reduce((sum, item) => sum + item.quantity * item.unit_price, 0);
-  const personalizationSubtotal = items.reduce(
-    (sum, item) =>
-      sum +
-      (item.personalizations || []).reduce(
-        (itemSum: number, personalization: { total_cost?: number }) =>
-          itemSum + calcPersTotal(personalization.total_cost || 0, item.quantity),
-        0,
-      ),
-    0,
-  );
-  const subtotal = productSubtotal + personalizationSubtotal;
-  const discount = quote.discount_percent
-    ? Math.round(subtotal * (quote.discount_percent / 100) * 100) / 100
-    : quote.discount_amount || 0;
-  const shipping = ['fob', 'fob_pre'].includes(quote.shipping_type || '')
-    ? quote.shipping_cost || 0
-    : 0;
-  return { subtotal, discount, total: subtotal - discount + shipping };
+// EXT-AUD10-02: o PDF mostrava um total próprio, somando item a item e ignorando
+// `negotiation_markup_percent`, então divergia do total gravado. `save_quote_atomic`
+// calcula esses três campos e recusa o save quando divergem (>0,01) do enviado,
+// então `quotes.subtotal/discount_amount/total` já são a verdade — inclusive o frete
+// fob/fob_pre embutido em `total`.
+export function quoteTotalsFromDatabase(quote: Quote) {
+  return {
+    subtotal: quote.subtotal || 0,
+    discount: quote.discount_amount || 0,
+    total: quote.total || 0,
+  };
 }
 
 function getComposedProductCode(item: QuoteItem) {
@@ -100,7 +86,7 @@ function buildProposalData(
   clientCnpj: string | undefined,
   seller: { name: string; email?: string },
 ): ProposalTemplateData {
-  const totals = calculateQuoteTotals(quote);
+  const totals = quoteTotalsFromDatabase(quote);
   return {
     quoteNumber: String(asOptional(quote.quote_number) ?? '').replace(/\s+/g, ''),
     date: formatProposalDate(quote.created_at, ''),
@@ -118,6 +104,9 @@ function buildProposalData(
     discount: asOptional(totals.discount),
     shippingCost: asOptional(quote.shipping_cost),
     shippingType: asOptional(quote.shipping_type),
+    taxesIncluded: quote.taxes_included ?? [],
+    taxesPending: quote.taxes_pending ?? [],
+    taxNote: asOptional(quote.tax_note),
     total: totals.total,
     notes: asOptional(quote.notes),
     paymentTerms: asOptional(quote.payment_terms),
