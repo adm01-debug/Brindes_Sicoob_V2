@@ -40,6 +40,7 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  'webauthn',
   // As 10 edges de IA que a PR #580 endureceu contra injecao de prompt e que NAO
   // tinham caminho de publicacao: o fix chegou a 6 de 16. Sem entrar aqui,
   // correcao nelas fica no repositorio para sempre.

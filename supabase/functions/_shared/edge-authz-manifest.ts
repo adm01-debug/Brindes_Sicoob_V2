@@ -82,6 +82,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "analyze-logo-colors": { category: "public", rationale: "Extração de cores via foto pública" },
   "visual-search": { category: "public", rationale: "Busca por imagem (anônima)" },
   "semantic-search": { category: "public", rationale: "Busca semântica (anônima)" },
+  "webauthn": { category: "authenticated", rationale: "Emite desafio e verifica assinatura da passkey do pr?prio usu?rio (userId vem do JWT; desafio de uso ?nico no servidor)" },
   "detect-new-device": { category: "authenticated", rationale: "Registra o dispositivo do próprio usuário (userId do corpo = JWT)", gatewayVerifyJwt: false },
   "bi-share-dossier": { category: "public", rationale: "Dossiê compartilhado por token" },
   "dropbox-list": { category: "public", rationale: "Listagem pública de arquivos curados" },
