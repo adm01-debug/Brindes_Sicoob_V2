@@ -103,4 +103,51 @@ describe("GlobalCommandBar", () => {
 
     expect(await screen.findByRole("dialog")).toBeTruthy();
   });
+  it("os atalhos anunciados na folha de atalhos disparam a acao (FE-007)", async () => {
+    // Antes so Ctrl+K respondia: Cmd/Ctrl+D, P, R, N, S e / apareciam na tela
+    // e em /ajuda#atalhos mas nao faziam nada.
+    const setTheme = vi.fn();
+    const theme = await import("@/contexts/ThemeContext");
+    vi.mocked(theme.useTheme).mockReturnValue({
+      theme: "light",
+      actualTheme: "light",
+      setTheme,
+      toggleTheme: vi.fn(),
+    } as never);
+
+    const { GlobalCommandBar } = await import("@/components/command/GlobalCommandBar");
+    renderWithProviders(<GlobalCommandBar />);
+
+    fireEvent.keyDown(document.body, { key: "d", ctrlKey: true });
+    expect(setTheme).toHaveBeenCalledWith("dark");
+
+    const print = vi.spyOn(window, "print").mockImplementation(() => {});
+    fireEvent.keyDown(document.body, { key: "p", ctrlKey: true });
+    expect(print).toHaveBeenCalled();
+    print.mockRestore();
+  });
+
+  it("atalho nao dispara enquanto o foco esta num campo de texto", async () => {
+    const setTheme = vi.fn();
+    const theme = await import("@/contexts/ThemeContext");
+    vi.mocked(theme.useTheme).mockReturnValue({
+      theme: "light",
+      actualTheme: "light",
+      setTheme,
+      toggleTheme: vi.fn(),
+    } as never);
+
+    const { GlobalCommandBar } = await import("@/components/command/GlobalCommandBar");
+    renderWithProviders(
+      <>
+        <input data-testid="campo-atalho" />
+        <GlobalCommandBar />
+      </>,
+    );
+
+    const campo = screen.getByTestId("campo-atalho");
+    campo.focus();
+    fireEvent.keyDown(campo, { key: "d", ctrlKey: true });
+    expect(setTheme).not.toHaveBeenCalled();
+  });
 });
