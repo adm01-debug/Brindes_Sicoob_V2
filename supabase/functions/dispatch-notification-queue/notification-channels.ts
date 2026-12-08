@@ -27,6 +27,39 @@ export function canaisHabilitados(prefs: NotificationPreferences | null): Notifi
   return canais;
 }
 
+/** Fuso oficial das janelas de silencio e dos resumos. O runtime (Deno) roda em
+ * UTC: sem converter, um "Nao Perturbe" de 22:00-08:00 so comecava as 19:00 de
+ * Brasilia e o resumo "das 08:00" chegava as 05:00. */
+const FUSO_HORARIO = "America/Sao_Paulo";
+
+interface DataLocal {
+  horas: number;
+  minutos: number;
+}
+
+function partesLocais(instante: Date): DataLocal {
+  const partes = new Intl.DateTimeFormat("en-GB", {
+    timeZone: FUSO_HORARIO,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(instante);
+  const valor = (tipo: string) => Number(partes.find((p) => p.type === tipo)?.value ?? 0);
+  return { horas: valor("hour"), minutos: valor("minute") };
+}
+
+/** Instante UTC correspondente a `horas:minutos` do fuso, no dia local do
+ * instante de referencia, somado de `dias` dias locais. */
+function instanteLocal(instante: Date, horas: number, minutos: number, dias = 0): Date {
+  const { horas: hLocal, minutos: mLocal } = partesLocais(instante);
+  const alvo = new Date(instante);
+  // Ajusta pelo desvio entre a hora local e a do runtime, sem depender do
+  // horario de verao: a diferenca de Brasilia e fixa em -03:00 desde 2019.
+  const desvioMinutos = (horas - hLocal) * 60 + (minutos - mLocal) + dias * 24 * 60;
+  alvo.setMinutes(alvo.getMinutes() + desvioMinutos);
+  return alvo;
+}
+
 function minutos(hhmm: string | null | undefined, padrao: string): number {
   const [h, m] = (hhmm || padrao).split(":").map(Number);
   if (!Number.isFinite(h) || !Number.isFinite(m)) return 0;
@@ -42,7 +75,8 @@ export function dentroDoDnd(
   agora: Date = new Date(),
 ): boolean {
   if (!prefs?.dnd_enabled) return false;
-  const atual = agora.getHours() * 60 + agora.getMinutes();
+  const { horas, minutos: minutoLocal } = partesLocais(agora);
+  const atual = horas * 60 + minutoLocal;
   const inicio = minutos(prefs.dnd_start, "22:00");
   const fim = minutos(prefs.dnd_end, "08:00");
   return inicio > fim ? atual >= inicio || atual <= fim : atual >= inicio && atual <= fim;
@@ -51,9 +85,8 @@ export function dentroDoDnd(
 /** Data em que a janela de DND termina a partir de `agora`. */
 export function fimDoDnd(prefs: NotificationPreferences | null, agora: Date = new Date()): Date {
   const fim = minutos(prefs?.dnd_end, "08:00");
-  const resultado = new Date(agora);
-  resultado.setHours(Math.floor(fim / 60), fim % 60, 0, 0);
-  if (resultado <= agora) resultado.setDate(resultado.getDate() + 1);
+  let resultado = instanteLocal(agora, Math.floor(fim / 60), fim % 60);
+  if (resultado <= agora) resultado = instanteLocal(agora, Math.floor(fim / 60), fim % 60, 1);
   return resultado;
 }
 
@@ -62,15 +95,21 @@ export function proximoResumo(
   frequencia: string | null | undefined,
   agora: Date = new Date(),
 ): Date {
-  const alvo = new Date(agora);
-  alvo.setHours(8, 0, 0, 0);
   if (frequencia === "weekly") {
-    // Segunda-feira às 08:00
-    const diasAteSegunda = (8 - alvo.getDay()) % 7 || 7;
-    alvo.setDate(alvo.getDate() + (alvo <= agora ? diasAteSegunda : diasAteSegunda - 7));
-    return alvo;
+    // Segunda-feira as 08:00 locais
+    const diaLocal = new Date(
+      new Intl.DateTimeFormat("en-CA", {
+        timeZone: FUSO_HORARIO,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(agora) + "T12:00:00Z",
+    ).getUTCDay();
+    const diasAteSegunda = (8 - diaLocal) % 7 || 7;
+    return instanteLocal(agora, 8, 0, diasAteSegunda);
   }
-  if (alvo <= agora) alvo.setDate(alvo.getDate() + 1);
+  let alvo = instanteLocal(agora, 8, 0);
+  if (alvo <= agora) alvo = instanteLocal(agora, 8, 0, 1);
   return alvo;
 }
 
