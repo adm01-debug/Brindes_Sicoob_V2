@@ -80,3 +80,19 @@ describe('ProductMatchPage: catálogo indisponível não vira catálogo fictíci
     expect(screen.getByText(UM_PRODUTO_FICTICIO)).toBeTruthy();
   });
 });
+
+describe('ProductMatchPage: compara contra o catalogo inteiro (FE-132)', () => {
+  beforeEach(() => {
+    cleanup();
+    mocks.useProducts.mockReset();
+    window.history.replaceState({}, '', '/match');
+  });
+
+  it('nao corta o catalogo em 500 produtos: produto fora dos primeiros 500 e comparavel', () => {
+    // Antes: `useProducts({ limit: 500 })`. Um produto que existe no catalogo mas
+    // fica depois do registro 500 simplesmente nao aparecia na comparacao, e o
+    // vendedor concluia que o item nao existia.
+    cenario({ data: [] });
+    expect(mocks.useProducts).toHaveBeenCalledWith();
+  });
+});
