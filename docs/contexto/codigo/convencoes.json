@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)",
+   "docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)",
    "fix(skins): qualquer usuario autenticado troca a propria skin (#728)",
    "feat(perfil): usuario comum ativa e desativa o proprio segundo fator (ADM-21) (#729)",
-   "feat(adm18): filtro por cupom e origem no historico de resgates (#777)",
-   "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)",
-   "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)"
+   "feat(adm18): filtro por cupom e origem no historico de resgates (#777)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

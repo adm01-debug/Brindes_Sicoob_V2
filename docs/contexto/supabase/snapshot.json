@@ -52758,9 +52758,13 @@
             {
               "file": "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.confirm_sicoob_order",
@@ -52990,11 +52994,15 @@
               "hits": 1
             },
             {
+              "file": "src/pages/admin/AuditEnterprisePage.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260426142016_3b87fd6f-3511-47b4-82cd-9eb128864567.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.audit_ownership_orphans"
@@ -54168,9 +54176,13 @@
             {
               "file": "src/components/admin/security/HardeningHealthCard.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54471,9 +54483,17 @@
             {
               "file": "src/components/admin/security/DatabaseIntegrityCard.tsx",
               "hits": 1
+            },
+            {
+              "file": "src/pages/admin/AuditEnterprisePage.tsx",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54619,8 +54639,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54953,10 +54978,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/process-queue/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/000_notification_functions_replay_guard.sql",
               "hits": 1
             },
@@ -54985,7 +55006,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 9,
           "cron": [
             "8:cleanup-old-notifications"
           ],
@@ -55258,9 +55279,13 @@
             {
               "file": "src/services/sicoob/orderService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55466,9 +55491,13 @@
             {
               "file": "supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55882,9 +55911,13 @@
             {
               "file": "supabase/functions/sicoob-artwork-register/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/functions/sicoob-document-ingest/index.ts",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56020,9 +56053,13 @@
             {
               "file": "supabase/migrations/20261127120000_limit_increase_requests_escopo_por_pa.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -56279,9 +56316,13 @@
             {
               "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56629,9 +56670,13 @@
             {
               "file": "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -57049,6 +57094,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/quote-followup-reminders/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261129120000_push_real_para_notificacoes_de_negocio.sql",
               "hits": 1
             },
@@ -57061,7 +57110,7 @@
               "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trg_workspace_notification_push"
@@ -57646,8 +57695,17 @@
       {
         "args": "_role_name text, _table_name text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/components/admin/connections/PerformanceReportPanel.tsx",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -57984,9 +58042,13 @@
             {
               "file": "supabase/migrations/20261118130000_harden_storage_and_public_favorites_acl.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -58774,9 +58836,13 @@
             {
               "file": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.assert_sicoob_approval_actor",
@@ -59050,11 +59116,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/orders/useOrderNotifications.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -59459,9 +59529,13 @@
             {
               "file": "supabase/migrations/20261107190600_harden_rpc_acl_and_fk_indexes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.check_webhook_delivery_health"
@@ -60164,7 +60238,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 174,
+          "code_total_files": 180,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
@@ -60744,6 +60818,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/infrastructure/useNotificationPreferences.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
               "hits": 8
             },
@@ -60752,7 +60830,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60783,6 +60861,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/infrastructure/useNotificationPreferences.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261125193000_revoke_execute_legacy_notification_helpers.sql",
               "hits": 8
             },
@@ -60791,7 +60873,7 @@
               "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60935,9 +61017,13 @@
             {
               "file": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok",
@@ -61379,9 +61465,17 @@
             {
               "file": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
+              "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 28,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -62008,11 +62102,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/orders/useOrderNotifications.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62043,11 +62141,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/orders/useOrderNotifications.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261201230000_pin_search_path_helpers_notificacao.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -62527,9 +62629,13 @@
             {
               "file": "supabase/migrations/20261201125000_remover_credenciais_do_realtime.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -63392,9 +63498,13 @@
             {
               "file": "supabase/migrations/20261107190600_harden_rpc_acl_and_fk_indexes.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64893,9 +65003,13 @@
             {
               "file": "src/services/sicoob/orderService.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65795,13 +65909,8 @@
       {
         "args": "scenario_name text",
         "callers": {
-          "code": [
-            {
-              "file": "src/lib/qa-seed.ts",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 1,
+          "code": [],
+          "code_total_files": 0,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -66256,9 +66365,13 @@
             {
               "file": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.allocate_sicoob_consolidation_by_order_pa",
@@ -66397,9 +66510,13 @@
             {
               "file": "supabase/migrations/20261118130700_bind_sicoob_scan_evidence_hash.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.add_sicoob_order_invoice",
@@ -66535,9 +66652,13 @@
             {
               "file": "supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.prepare_sicoob_order_confirmation",
@@ -67336,9 +67457,13 @@
             {
               "file": "supabase/migrations/20260419125044_030d3b11-a20a-4092-8fd3-f30da17ff7e8.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -68887,9 +69012,13 @@
             {
               "file": "supabase/migrations/20260417002650_32b39205-15c0-414a-806d-a6559212727d.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [

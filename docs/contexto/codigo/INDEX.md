@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d0bce08d87804807ae562fa12f7a6383c1279ec9` (2026-12-07T20:55:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a68e686b6e338153c65c4769957498d2a1f5e4a` (2026-12-07T21:02:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -515,27 +515,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 39830 nós · 67039 arestas · 2938 comunidades · grafo do commit `d0bce08d`
+- 39830 nós · 67039 arestas · 2938 comunidades · grafo do commit `7a68e686`
 - comunidades maiores: ref_components (884), ref_integrations (483), ref_lib (291), lucide-react (245), getCorsHeaders (234), framer-motion (219), react-router-dom (216), sonner (213), react (209), expert-chat/index.ts (208), ref_contexts (191), ref_node_fs (187)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (67)
-- scripts/db/apply-sicoob-migrations.mjs (26)
+- scripts/db/apply-sicoob-migrations.mjs (24)
 - package.json (17)
-- scripts/automation.config.json (14)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
+- scripts/automation.config.json (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (11)
 - scripts/ci/verify-supabase-functions-published.mjs (11)
 - tests/scripts/verify-supabase-functions-published.test.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (10)
 - package-lock.json (10)
 - .github/workflows/ci.yml (9)
-- src/components/layout/SidebarReorganized.tsx (9)
 - src/routes/config/admin.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
+- AGENTS.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -763,6 +763,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-07 `7a68e68` docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)
+- 2026-12-07 `9ff2212` docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)
 - 2026-12-07 `d0bce08` fix(skins): qualquer usuario autenticado troca a propria skin (#728)
 - 2026-12-07 `b8eb2b4` feat(perfil): usuario comum ativa e desativa o proprio segundo fator (ADM-21) (#729)
 - 2026-12-07 `ccfcda8` feat(adm18): filtro por cupom e origem no historico de resgates (#777)
@@ -776,8 +778,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `cb62378` docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)
 - 2026-12-07 `e1a4fb5` fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)
 - 2026-12-07 `1811dc4` fix(plc-38): limita as 3 rotas publicas sem protecao (#694)
-- 2026-12-07 `085ab39` fix(ia): recomendacoes avisam quando a selecao e automatica (EDG-02) (#712)
-- 2026-12-07 `0721a6d` docs(indice): match cobre catalogo inteiro e cupom medido no banco (FE-132, ADM-18) (#721)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

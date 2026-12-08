@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d0bce08d87804807ae562fa12f7a6383c1279ec9",
+  "commit": "7a68e686b6e338153c65c4769957498d2a1f5e4a",
   "branch": "main",
-  "data_commit": "2026-12-07T20:55:38-03:00",
+  "data_commit": "2026-12-07T21:02:57-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7a68e68",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)"
+   },
+   {
+    "sha": "9ff2212",
+    "data": "2026-12-07",
+    "assunto": "docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)"
+   },
    {
     "sha": "d0bce08",
     "data": "2026-12-07",
@@ -121,16 +131,6 @@
     "sha": "efef432",
     "data": "2026-12-07",
     "assunto": "docs(indice): ADM-32 ja resolvido - qualidade do catalogo usa contagem real (#738)"
-   },
-   {
-    "sha": "4eec1b3",
-    "data": "2026-12-07",
-    "assunto": "fix(command-bar): liga os atalhos anunciados e conserta destinos mortos (FE-007) (#769)"
-   },
-   {
-    "sha": "8f3a82d",
-    "data": "2026-12-07",
-    "assunto": "test(pla-t075): cobre o portao antimalware do document-ingest (EICAR e falha fechada) (#691)"
    }
   ],
   "arquivos_mudados_7d": 948,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 146
+    "mudancas": 145
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -169,14 +169,14 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 62
-   },
-   {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 53
+    "mudancas": 61
    },
    {
     "pasta": "src/components/mockup",
+    "mudancas": 51
+   },
+   {
+    "pasta": "src/pages/sicoob",
     "mudancas": 51
    },
    {
@@ -203,15 +203,11 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 26
+    "mudancas": 24
    },
    {
     "arquivo": "package.json",
     "mudancas": 17
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 14
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -219,6 +215,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
@@ -246,10 +246,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 9
    },
@@ -274,12 +270,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 6
    }
   ],
