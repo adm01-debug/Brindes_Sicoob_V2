@@ -17,6 +17,14 @@ const fonte = readFileSync(
   'utf8',
 );
 
+// A assinatura e produzida pelo despachante (saida) e apenas verificada pelo
+// inbound (entrada). Asserir o literal do HMAC no inbound reprovava a main para
+// sempre: o arquivo certo e webhook-dispatcher.
+const despachante = readFileSync(
+  resolve(process.cwd(), 'supabase/functions/webhook-dispatcher/index.ts'),
+  'utf8',
+);
+
 const SEGREDO = 'segredo-de-teste';
 function assinar(corpo: string, segredo = SEGREDO): string {
   return 'sha256=' + createHmac('sha256', segredo).update(corpo).digest('hex');
@@ -25,7 +33,8 @@ function assinar(corpo: string, segredo = SEGREDO): string {
 describe('webhook-inbound: assinatura HMAC (EDG-56)', () => {
   it('usa o cabecalho x-signature-256 e o prefixo sha256=', () => {
     expect(fonte).toContain('x-signature-256');
-    expect(fonte).toContain('"sha256=" + await hmacSign');
+    expect(despachante).toContain('"sha256=" + await hmacSign');
+    expect(despachante).toContain('X-Signature-256');
   });
 
   it('assina o corpo cru, nao o JSON re-serializado', () => {
