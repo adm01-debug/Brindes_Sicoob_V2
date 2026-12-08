@@ -167,7 +167,11 @@ const router = createBrowserRouter([
                             <Route path="/clientes" element={<RouteSuspense><ClientsPage /></RouteSuspense>} />
                             <Route path={CLIENT_DETAIL_ROUTE} element={<RouteSuspense><ClientDetailPage /></RouteSuspense>} />
                             <Route path="/notificacoes" element={<RouteSuspense><NotificationsPage /></RouteSuspense>} />
+                            {/* Skins do menu do usuario (Header.tsx) gravam so no localStorage do navegador:
+                                nao tocam configuracao da plataforma, entao qualquer usuario
+                                autenticado escolhe a sua (ADM-14). */}
                             <Route path="/admin/temas" element={<RouteSuspense><AdminTemasPage /></RouteSuspense>} />
+                            <Route path="/minhas-skins" element={<RouteSuspense><AdminTemasPage /></RouteSuspense>} />
                             <Route path="/pedidos/:id/auditoria" element={<RouteSuspense><OrderAuditPage /></RouteSuspense>} />
 
                           </Route>
