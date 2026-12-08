@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
+  "commit": "e3725c71f5eea5de4187543b487487700b004156",
   "branch": "main",
-  "data_commit": "2026-12-08T11:05:06-03:00",
+  "data_commit": "2026-12-08T13:16:44-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e3725c7",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)"
+   },
+   {
+    "sha": "2ac60ef",
+    "data": "2026-12-08",
+    "assunto": "chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)"
+   },
    {
     "sha": "54199f4",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "c08a5e7",
     "data": "2026-12-08",
     "assunto": "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)"
-   },
-   {
-    "sha": "7a68e68",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)"
-   },
-   {
-    "sha": "9ff2212",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)"
    }
   ],
-  "arquivos_mudados_7d": 993,
+  "arquivos_mudados_7d": 996,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 17
+    "mudancas": 15
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -238,10 +238,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
@@ -259,6 +255,10 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 8
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 7
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5707,
-  "arquivos_codigo": 3518,
-  "linhas_codigo": 550641,
+  "arquivos_total": 5710,
+  "arquivos_codigo": 3519,
+  "linhas_codigo": 550714,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 308,
   "migrations": 697,
   "cron_jobs": 44,
-  "testes": 1128,
+  "testes": 1129,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 970
+  "docs_md": 972
  },
  "por_pasta": {
   "docs/execucao": {
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 43579
+   "linhas": 43626
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 37,
-   "linhas": 2919
+   "arquivos": 38,
+   "linhas": 2945
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1121,11 +1121,11 @@
    "linhas": 2197
   },
   {
-   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1961
+   "arquivo": "supabase/functions/external-db-bridge/index.ts",
+   "linhas": 1980
   },
   {
-   "arquivo": "supabase/functions/external-db-bridge/index.ts",
+   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "linhas": 1961
   },
   {
@@ -1134,7 +1134,7 @@
   },
   {
    "arquivo": "supabase/functions/expert-chat/index.ts",
-   "linhas": 1386
+   "linhas": 1414
   },
   {
    "arquivo": "supabase/functions/crm-db-bridge/index.ts",

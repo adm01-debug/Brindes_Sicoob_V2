@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1128,
+ "total": 1129,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 896
+  "unit": 897
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 851
+   "arquivos": 852
   },
   {
    "padrao": "e2e/",
@@ -4694,6 +4694,13 @@
     "supabase/functions/_shared/credential-placeholder.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "tests/edge-functions/creds-health-expandido.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "tests/edge-functions/digest-notificacoes.test.ts",

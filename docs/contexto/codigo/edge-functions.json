@@ -1199,7 +1199,7 @@
    "nome": "expert-chat",
    "entrada": "supabase/functions/expert-chat/index.ts",
    "arquivos": 1,
-   "linhas": 1386,
+   "linhas": 1414,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1278,7 +1278,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 1961,
+   "linhas": 1980,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [

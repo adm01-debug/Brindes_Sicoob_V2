@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54199f43a5` · branch `main` · 2026-12-08 15:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3725c71f5` · branch `main` · 2026-12-08 16:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6041,7 +6041,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7980 testes em 915 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7983 testes em 916 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6345,7 +6345,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientsComparison.availability.test.tsx` | 8 | useSingleClientComparisonRow — disponibilidade por fonte · descarta afinidade em cache após falha e usa histórico confiável como fallback · isola falhas de categoria e usa a afinidade confiável como fallback do topo · propaga CRM indisponível para métricas dependentes do ramo e permite retry … |
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
-| … +615 linhas — lista completa em `context.json` | | |
+| … +616 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

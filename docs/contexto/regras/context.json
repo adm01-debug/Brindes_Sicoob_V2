@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
+  "sha": "e3725c71f5eea5de4187543b487487700b004156",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-08 15:30 UTC",
-  "files_total": 5711,
-  "code_files": 4259,
-  "code_lines": 624015
+  "generated_at": "2026-12-08 16:34 UTC",
+  "files_total": 5714,
+  "code_files": 4260,
+  "code_lines": 624088
  },
  "version": "1.3.2",
- "facts_hash": "a2e5adc1ff08b198",
+ "facts_hash": "14a5c8c19d287b69",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1655,
+   ".ts": 1656,
    ".tsx": 1604,
    ".sql": 762,
    ".mjs": 169,
@@ -72715,7 +72715,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 43579,
+   "lines": 43626,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73097,8 +73097,8 @@
   },
   {
    "module": "tests",
-   "files": 875,
-   "lines": 108986,
+   "files": 876,
+   "lines": 109012,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -90978,6 +90978,10 @@
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
+    "text": "EDG-09: diagnóstico de credencial do catálogo. Fica antes do rate limit"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "Ping é diagnóstico/warm-up — deve responder mesmo com circuito aberto."
    },
    {
@@ -91019,10 +91023,6 @@
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "This prevents regressions where detail/edit pages (id present, or limit ≤ 50) lose JSONB columns."
-   },
-   {
-    "file": "supabase/functions/external-db-bridge/index.ts",
-    "text": "limit ≤ 50                              → keep caller's select (small reads)"
    },
    {
     "file": "supabase/functions/external-db-inspect/index.ts",
@@ -137154,6 +137154,18 @@
    {
     "file": "tests/edge-functions/credencial-placeholder.test.ts",
     "name": "URL sem https ou curta demais continua anulada"
+   },
+   {
+    "file": "tests/edge-functions/creds-health-expandido.test.ts",
+    "name": "?op=creds_health nas edges de chat e catálogo"
+   },
+   {
+    "file": "tests/edge-functions/creds-health-expandido.test.ts",
+    "name": "expert-chat expõe o snapshot das credenciais do CRM"
+   },
+   {
+    "file": "tests/edge-functions/creds-health-expandido.test.ts",
+    "name": "external-db-bridge expõe o snapshot do Promobrind"
    },
    {
     "file": "tests/edge-functions/digest-notificacoes.test.ts",
@@ -184473,6 +184485,7 @@
    "tests/e2e/cleanup-target-guard.test.ts",
    "tests/edge-functions/connection-test-mcp-real.test.ts",
    "tests/edge-functions/credencial-placeholder.test.ts",
+   "tests/edge-functions/creds-health-expandido.test.ts",
    "tests/edge-functions/digest-notificacoes.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
@@ -257141,7 +257154,7 @@
   },
   "supabase/functions/expert-chat/index.ts": {
    "path": "supabase/functions/expert-chat/index.ts",
-   "lines": 1386,
+   "lines": 1414,
    "tables": [
     {
      "table": "products",
@@ -257520,7 +257533,7 @@
   },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 1961,
+   "lines": 1980,
    "exports": [
     "function applyFilters",
     "const LIGHTWEIGHT_LIMIT_THRESHOLD",
@@ -257684,6 +257697,7 @@
     "degradation fallback (smaller limit, no count) handled downstream. Retrying",
     "Arrays are allowed only if every element is a primitive.",
     "If we reach here (e.g. internal call site bypassed validation), refuse loudly instead of silently dropping.",
+    "EDG-09: diagnóstico de credencial do catálogo. Fica antes do rate limit",
     "Ping é diagnóstico/warm-up — deve responder mesmo com circuito aberto.",
     "Falha operacional não pode ser interpretada como consulta vazia bem-sucedida.",
     "Use centralized resolver (same hard guard: limit > 50 AND no id) for batch too",
@@ -257694,8 +257708,7 @@
     "On statement timeout for products, retry with even smaller limit and no count",
     "PRODUCTS SELECT RESOLVER — single source of truth for the lightweight rule",
     "HARD GUARD: lightweight is ONLY applied when limit > LIGHTWEIGHT_LIMIT_THRESHOLD AND no `id` is set.",
-    "This prevents regressions where detail/edit pages (id present, or limit ≤ 50) lose JSONB columns.",
-    "limit ≤ 50                              → keep caller's select (small reads)"
+    "This prevents regressions where detail/edit pages (id present, or limit ≤ 50) lose JSONB columns."
    ],
    "doc": "supabase/functions/external-db-bridge/index.ts Lean orchestrator — delegates config, aliases, telemetry and cache to shared modules.",
    "calc_fns": [
@@ -273260,6 +273273,18 @@
    ],
    "uses_service_role": true
   },
+  "tests/edge-functions/creds-health-expandido.test.ts": {
+   "path": "tests/edge-functions/creds-health-expandido.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "doc": "Regressao EDG-09: o snapshot de credenciais existia so no crm-db-bridge, mas quem quebra por credencial errada com mais frequencia e o chat (contexto do cliente) e o catalogo externo. Sem o op, o diagnostico era manual.",
+   "tests": [
+    "?op=creds_health nas edges de chat e catálogo",
+    "expert-chat expõe o snapshot das credenciais do CRM",
+    "external-db-bridge expõe o snapshot do Promobrind"
+   ],
+   "uses_service_role": true
+  },
   "tests/edge-functions/digest-notificacoes.test.ts": {
    "path": "tests/edge-functions/digest-notificacoes.test.ts",
    "lines": 67,
@@ -284166,10 +284191,31 @@
   }
  },
  "git": {
-  "sha": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
+  "sha": "e3725c71f5eea5de4187543b487487700b004156",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e3725c7",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)",
+    "files": [
+     "supabase/functions/expert-chat/index.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "tests/edge-functions/creds-health-expandido.test.ts"
+    ]
+   },
+   {
+    "sha": "2ac60ef",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)",
+    "files": [
+     "docs/RECUPERACAO/auditoria-descartes-2026-12-08.md",
+     "docs/RECUPERACAO/branches-locais-arquivadas-2026-12-08.md"
+    ]
+   },
    {
     "sha": "54199f4",
     "date": "2026-12-08",
@@ -284482,25 +284528,6 @@
      "src/components/admin/CouponRedemptionsPanel.tsx",
      "tests/components/admin/CouponRedemptionsPanel.test.tsx"
     ]
-   },
-   {
-    "sha": "20b1228",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)",
-    "files": []
-   },
-   {
-    "sha": "e5748f5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)",
-    "files": [
-     "src/components/mockup/MockupConfigPanel.tsx",
-     "src/components/quotes/QuoteBuilderSummaryColumn.tsx",
-     "src/pages/admin/AuditEnterprisePage.tsx",
-     "src/pages/admin/telemetry/useOptimizationQueue.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -284523,6 +284550,26 @@
    [
     "src/pages/BusinessIntelligencePage.tsx",
     2
+   ],
+   [
+    "supabase/functions/expert-chat/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/external-db-bridge/index.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/creds-health-expandido.test.ts",
+    1
+   ],
+   [
+    "docs/RECUPERACAO/auditoria-descartes-2026-12-08.md",
+    1
+   ],
+   [
+    "docs/RECUPERACAO/branches-locais-arquivadas-2026-12-08.md",
+    1
    ],
    [
     "supabase/functions/_shared/connection-test-runner.test.ts",
@@ -284562,26 +284609,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    1
-   ],
-   [
-    ".github/workflows/codeql.yml",
-    1
-   ],
-   [
-    ".github/workflows/contexto.yml",
-    1
-   ],
-   [
-    ".github/workflows/db-performance-audit.yml",
-    1
-   ],
-   [
-    ".github/workflows/e2e.yml",
-    1
-   ],
-   [
-    ".github/workflows/edge-published-drift.yml",
     1
    ]
   ]
