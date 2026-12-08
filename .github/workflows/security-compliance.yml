@@ -54,6 +54,15 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: npm run check:security-definer-acl
 
+      - name: Gate de tabelas com RLS habilitado e zero policies (QA-05)
+        # tests/rls/no-empty-rls-policies.test.ts existia com describe.skip e
+        # nenhum workflow definia as credenciais: o gate nunca rodava. O RPC
+        # audit_empty_rls_policies existe no projeto e devolveu [] em 2026-12-03.
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run test:rls-empty-policies
+
       - name: Generate Audit Dossier V5
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
