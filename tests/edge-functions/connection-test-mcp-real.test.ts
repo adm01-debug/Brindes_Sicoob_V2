@@ -14,9 +14,17 @@ const fonte = readFileSync(
 
 describe("connection-test-runner / MCP", () => {
   it("faz POST real no mcp-server em vez de só contar chaves", () => {
-    expect(fonte).toContain('method: "tools/call"');
-    expect(fonte).toContain('name: "ping"');
+    // O protocolo que ficou na main e o handshake MCP (`initialize` + `tools/list`);
+    // a versao anterior desta assercao esperava `tools/call ping`, que nunca existiu.
+    expect(fonte).toContain('method: "initialize"');
+    expect(fonte).toContain('method: "tools/list"');
     expect(fonte).toContain("/functions/v1/mcp-server");
+  });
+
+  it("atravessa o gateway com sessao de servico", () => {
+    // Sem `Authorization` o 401 vem do gateway e o painel leria como "publicado".
+    expect(fonte).toContain("SUPABASE_SERVICE_ROLE_KEY");
+    expect(fonte).toContain("Bearer ${serviceKey}");
   });
 
   it("não afirma sucesso quando o pong não chega", () => {
