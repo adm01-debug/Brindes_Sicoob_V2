@@ -6,12 +6,12 @@
    "src/pages (139)"
   ],
   "componentes": [
-   "src/components (1036)",
+   "src/components (1039)",
    "src/pages (167)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (306)",
+   "src/hooks (307)",
    "src/components (68)",
    "src/pages (24)"
   ],
@@ -21,9 +21,9 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (844)",
+   "tests/ (849)",
    "e2e/ (155)",
-   "outro (62)"
+   "outro (61)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1216)"
+  ".tsx (1219)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)",
-   "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)",
-   "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)",
-   "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)",
-   "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)"
+   "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)",
+   "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)",
+   "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)",
+   "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)",
+   "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1123,
+ "total": 1126,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 891
+  "unit": 894
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 844
+   "arquivos": 849
   },
   {
    "padrao": "e2e/",
@@ -24,11 +24,11 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 62
+   "arquivos": 61
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 59
+   "arquivos": 58
   },
   {
    "padrao": "co-localizado (__tests__)",
@@ -1803,13 +1803,6 @@
    "casos": 3
   },
   {
-   "arquivo": "supabase/functions/_shared/tests/integration.test.ts",
-   "tipo": "unit",
-   "linhas": 17,
-   "testa": [],
-   "casos": 2
-  },
-  {
    "arquivo": "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
    "tipo": "contrato",
    "linhas": 48,
@@ -2114,13 +2107,6 @@
     "supabase/functions/_shared/external-fetch.ts"
    ],
    "casos": 3
-  },
-  {
-   "arquivo": "supabase/functions/tests/webhook_test.ts",
-   "tipo": "unit",
-   "linhas": 14,
-   "testa": [],
-   "casos": 1
   },
   {
    "arquivo": "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts",
@@ -2431,6 +2417,16 @@
     "src/components/admin/connections/SecretField.tsx",
     "src/components/ui/tooltip.tsx",
     "src/lib/masked-suffix.ts"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "tests/components/admin/PortfolioItemsTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 162,
+   "testa": [
+    "src/components/admin/cms/PortfolioItemsTab.tsx",
+    "src/hooks/usePortfolioItems.ts"
    ],
    "casos": 9
   },
@@ -2851,6 +2847,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/components/cart/CouponInput.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/cart/CouponInput.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/components/catalog/active-filters-category-label.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -2878,6 +2883,15 @@
     "src/lib/cloud-status.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/components/cms/PortfolioShowcase.test.tsx",
+   "tipo": "unit",
+   "linhas": 85,
+   "testa": [
+    "src/components/cms/PortfolioShowcase.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/components/command/commandActions.test.tsx",
@@ -4693,6 +4707,13 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/edge-functions/health-check-contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
    "tipo": "unit",
    "linhas": 159,
@@ -4877,6 +4898,13 @@
    "linhas": 130,
    "testa": [],
    "casos": 13
+  },
+  {
+   "arquivo": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [],
+   "casos": 5
   },
   {
    "arquivo": "tests/fixtures/personalization-payloads.ts",
@@ -9943,6 +9971,7 @@
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,
   "src/components/admin/SystemFeatureToggles.tsx": 1,
   "src/components/admin/cms/BlogPostsTab.tsx": 1,
+  "src/components/admin/cms/PortfolioItemsTab.tsx": 1,
   "src/components/admin/connections/CardSourceDiagnostic.tsx": 1,
   "src/components/admin/connections/CredentialsChangedBanner.tsx": 1,
   "src/components/admin/connections/CredentialsSourceFilterContext.tsx": 3,
@@ -9991,12 +10020,14 @@
   "src/components/cart/CartCompanyPicker.tsx": 1,
   "src/components/cart/CartCompanyPickerDialog.tsx": 1,
   "src/components/cart/CartHeaderButton.tsx": 1,
+  "src/components/cart/CouponInput.tsx": 1,
   "src/components/cart/cart-company-options.ts": 1,
   "src/components/cart/cart-utils/CartExport.ts": 1,
   "src/components/catalog/CatalogActiveFilters.tsx": 1,
   "src/components/catalog/CatalogContent.tsx": 1,
   "src/components/catalog/CatalogHeader.tsx": 1,
   "src/components/catalog/CatalogStorefrontHero.tsx": 1,
+  "src/components/cms/PortfolioShowcase.tsx": 1,
   "src/components/command/GlobalCommandBar.tsx": 1,
   "src/components/command/commandActions.tsx": 1,
   "src/components/common/BulkSelectionBar.tsx": 1,
@@ -10276,6 +10307,7 @@
   "src/hooks/usePWAInstall.ts": 2,
   "src/hooks/usePaBudget.ts": 1,
   "src/hooks/usePasswordBreachCheck.tsx": 1,
+  "src/hooks/usePortfolioItems.ts": 1,
   "src/hooks/usePrintAreas.ts": 1,
   "src/hooks/useProductAnalytics.ts": 1,
   "src/hooks/useProductCustomizationOptions.ts": 1,

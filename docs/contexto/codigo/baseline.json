@@ -2,11 +2,46 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6fa9493f75036e97d864f4d206f7f478947ea18a",
+  "commit": "a370dc32b30290ab33f1107b7168465e53facaa6",
   "branch": "main",
-  "data_commit": "2026-12-08T09:26:00-03:00",
+  "data_commit": "2026-12-08T10:48:18-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a370dc3",
+    "data": "2026-12-08",
+    "assunto": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)"
+   },
+   {
+    "sha": "8261e85",
+    "data": "2026-12-08",
+    "assunto": "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)"
+   },
+   {
+    "sha": "edd2afb",
+    "data": "2026-12-08",
+    "assunto": "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)"
+   },
+   {
+    "sha": "9b1cf75",
+    "data": "2026-12-08",
+    "assunto": "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)"
+   },
+   {
+    "sha": "09072dd",
+    "data": "2026-12-08",
+    "assunto": "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)"
+   },
+   {
+    "sha": "cac020d",
+    "data": "2026-12-08",
+    "assunto": "feat(cms): aba Portfólio no CMS e vitrine de cases na página inicial (#758)"
+   },
+   {
+    "sha": "b12553b",
+    "data": "2026-12-08",
+    "assunto": "test(adm18): garante que o desconto do cupom chega ao carrinho (#779)"
+   },
    {
     "sha": "6fa9493",
     "data": "2026-12-08",
@@ -96,60 +131,25 @@
     "sha": "b8eb2b4",
     "data": "2026-12-07",
     "assunto": "feat(perfil): usuario comum ativa e desativa o proprio segundo fator (ADM-21) (#729)"
-   },
-   {
-    "sha": "ccfcda8",
-    "data": "2026-12-07",
-    "assunto": "feat(adm18): filtro por cupom e origem no historico de resgates (#777)"
-   },
-   {
-    "sha": "20b1228",
-    "data": "2026-12-07",
-    "assunto": "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)"
-   },
-   {
-    "sha": "e5748f5",
-    "data": "2026-12-07",
-    "assunto": "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)"
-   },
-   {
-    "sha": "5610a2e",
-    "data": "2026-12-07",
-    "assunto": "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)"
-   },
-   {
-    "sha": "9281639",
-    "data": "2026-12-07",
-    "assunto": "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)"
-   },
-   {
-    "sha": "70f8726",
-    "data": "2026-12-07",
-    "assunto": "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)"
-   },
-   {
-    "sha": "9c70419",
-    "data": "2026-12-07",
-    "assunto": "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)"
    }
   ],
-  "arquivos_mudados_7d": 967,
+  "arquivos_mudados_7d": 989,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 361
+    "mudancas": 363
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 145
+    "mudancas": 146
+   },
+   {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 132
    },
    {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 131
-   },
-   {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 128
    },
    {
     "pasta": "src/components/quotes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 70
+    "mudancas": 72
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -210,11 +210,15 @@
     "mudancas": 17
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 12
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
@@ -222,8 +226,8 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -236,10 +240,6 @@
    {
     "arquivo": "package-lock.json",
     "mudancas": 10
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
@@ -292,20 +296,16 @@
    {
     "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5696,
-  "arquivos_codigo": 3509,
-  "linhas_codigo": 549450,
+  "arquivos_total": 5704,
+  "arquivos_codigo": 3516,
+  "linhas_codigo": 550548,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
   "modulos": 148,
-  "componentes": 1216,
-  "hooks": 418,
+  "componentes": 1219,
+  "hooks": 419,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 695,
+  "migrations": 696,
   "cron_jobs": 44,
-  "testes": 1123,
+  "testes": 1126,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 970
@@ -752,7 +752,7 @@
   },
   "scripts/simulate-webhooks.mjs": {
    "arquivos": 1,
-   "linhas": 101
+   "linhas": 107
   },
   "scripts/smoke-tests.mjs": {
    "arquivos": 1,
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1172,
-   "linhas": 175032
+   "arquivos": 1175,
+   "linhas": 175595
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 334,
-   "linhas": 51592
+   "arquivos": 335,
+   "linhas": 51695
   },
   "src/integrations": {
    "arquivos": 3,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54834
+   "linhas": 54851
   },
   "src/routes": {
    "arquivos": 9,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 256,
-   "linhas": 43583
+   "arquivos": 254,
+   "linhas": 43551
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 222,
-   "linhas": 35255
+   "arquivos": 225,
+   "linhas": 35592
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 33,
-   "linhas": 2750
+   "arquivos": 35,
+   "linhas": 2854
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1215,7 +1215,7 @@
  ],
  "qualidade": {
   "any": 519,
-  "console_log": 528,
+  "console_log": 529,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,

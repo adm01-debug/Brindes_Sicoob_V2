@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fa9493f75` · branch `main` · 2026-12-08 13:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a370dc32b3` · branch `main` · 2026-12-08 14:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1455,7 +1455,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
 | `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
 | `status` | `stale` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
-| … +129 linhas — lista completa em `context.json` | | | |
+| … +130 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2179,6 +2179,10 @@ _nenhum item encontrado_
 - **valoresDoPost(post: BlogPost | null)** — `src/components/admin/cms/BlogPostFormDialog.tsx`
   ```
   if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };
+  ```
+- **valoresDoCase(item: PortfolioItem | null)** — `src/components/admin/cms/PortfolioItemFormDialog.tsx`
+  ```
+  if (!item) return FORMULARIO_VAZIO; return { title: item.title, description: item.description ?? '', image_url: item.image_url ?? '', client_name: item.client_name ?? '', category: item.category ?? '', link_url: item.link_url ?? '', sort_order: String(item.sort_order ?? 0), };
   ```
 - **validateCell(rowNumber: number, column: ColumnDefinition, value: unknown, errors: ImportError[])** — `src/components/admin/common/ImportExportManager.tsx`
   ```
@@ -3283,6 +3287,10 @@ _nenhum item encontrado_
 - **calcDaysRemaining(createdAt: string)** — `src/hooks/useNovelties.ts`
   ```
   const created = new Date(createdAt).getTime(); const now = Date.now(); const elapsed = Math.floor((now - created) / (1000 * 60 * 60 * 24)); return Math.max(0, NOVELTY_WINDOW_DAYS - elapsed);
+  ```
+- **invalidar()** — `src/hooks/usePortfolioItems.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: [PORTFOLIO_ITEMS_KEY] });
   ```
 - **fetchPriceTechniques()** — `src/hooks/usePrintAreas.ts`
   ```
@@ -4872,6 +4880,8 @@ _nenhum item encontrado_
 | `MUTED_CARD_BORDER` | `"border-border/50"` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `SEM_CATEGORIA` | `'—'` | `src/components/admin/cms/BlogPostsTab.tsx` |
 | `ENTIDADE` | `'blog_posts'` | `src/components/admin/cms/BlogPostsTab.tsx` |
+| `SEM_VALOR` | `'—'` | `src/components/admin/cms/PortfolioItemsTab.tsx` |
+| `ENTIDADE` | `'portfolio_items'` | `src/components/admin/cms/PortfolioItemsTab.tsx` |
 | `PREVIEW_LIMIT` | `8` | `src/components/admin/connections/ConnectionTestDetailsDialog.tsx` |
 | `DEFAULT_PREVIEW_SIZE` | `5` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx` |
@@ -4932,6 +4942,7 @@ _nenhum item encontrado_
 | `CART_PANEL_MAX_HEIGHT_WITH_FOOTER` | `"max-h-[min(calc(440px+15.5rem),calc(100dvh-4.5rem))]"` | `src/components/cart/CartHeaderButton.tsx` |
 | `CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER` | `"max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]"` | `src/components/cart/CartHeaderButton.tsx` |
 | `PAGE_SIZE` | `100` | `src/components/cart/cart-company-options.ts` |
+| `LIMITE` | `6` | `src/components/cms/PortfolioShowcase.tsx` |
 | `OPEN_SPOTLIGHT_EVENT` | `"sicoob:enhanced-spotlight:open"` | `src/components/common/EnhancedSpotlight.tsx` |
 | `GLASS_BORDER` | `"border border-white/20 dark:border-white/10"` | `src/components/common/GlassElements.tsx` |
 | `PULSE_ANIMATION` | `'animate-pulse'` | `src/components/common/IntelligenceBadges.tsx` |
@@ -5164,10 +5175,7 @@ _nenhum item encontrado_
 | `CACHE_TTL_MS` | `60` | `src/hooks/useWorkspaceNotifications.tsx` |
 | `PREFETCH_MIN_INTERVAL_MS` | `5` | `src/hooks/useWorkspaceNotifications.tsx` |
 | `DAY_MS` | `86400000` | `src/hooks/bi/useClientBI.ts` |
-| `CLIENT_ORDER_ITEMS_LIMIT` | `2000` | `src/hooks/bi/useClientBI.ts` |
-| `WINDOW_MONTHS` | `24` | `src/hooks/bi/useClientSeasonality.ts` |
-| `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useClientSeasonality.ts` |
-| … +284 linhas — lista completa em `context.json` | | |
+| … +287 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5866,6 +5874,7 @@ _nenhum item encontrado_
 | O nome da categoria é obrigatório | `src/components/admin/categories/CategoriesManager.tsx` |
 | O slug deve conter apenas letras minúsculas, números e hifens (ex: categoria-exemplo) | `src/components/admin/categories/CategoriesManager.tsx` |
 |        className= | `src/components/admin/cms/BlogPostsTab.tsx` |
+|        className= | `src/components/admin/cms/PortfolioItemsTab.tsx` |
 | Corrija os erros antes de importar. | `src/components/admin/common/ImportExportManager.tsx` |
 | Erro ao processar CSV: ${error.message} | `src/components/admin/common/ImportExportManager.tsx` |
 | Erro ao processar arquivo Excel | `src/components/admin/common/ImportExportManager.tsx` |
@@ -5922,8 +5931,7 @@ _nenhum item encontrado_
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
 | Preencha nome, URL e ao menos um evento | `src/components/admin/connections/WebhooksTab.tsx` |
-| Erro ao adicionar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1115 linhas — lista completa em `context.json` | |
+| … +1116 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6034,7 +6042,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7944 testes em 910 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7972 testes em 913 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6243,6 +6251,7 @@ _nenhum item encontrado_
 | `tests/admin/admin-route-contract.test.ts` | 10 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/AdminConexoesAccess.test.tsx` | 10 | Acesso a /admin/conexoes · redireciona para /login quando não há sessão · exibe bloqueio técnico para vendedor · exibe bloqueio técnico para supervisor … |
 | `tests/components/supplier-trust-badges.test.tsx` | 10 | DynamicTrustBadges com dado do catálogo · mostra o prazo real quando o produto tem lead time · não mostra selo nenhum quando o catálogo não tem prazo · não inventa fornecedor verificado nem avaliação … |
+| `tests/components/admin/PortfolioItemsTab.test.tsx` | 10 | PortfolioItemsTab · mostra o estado vazio quando não há case cadastrado · falha de leitura aparece como alerta com a mensagem do banco, não como lista vazia · o botão de tentar de novo refaz a consulta … |
 | `tests/components/admin/SecretField.a11y.test.tsx` | 10 | SecretField — banner de sufixo inválido (a11y) · expõe role= · é programaticamente focável (tabIndex=-1) para que screen readers/ações possam direcionar foco · expõe estilo de foco visível (focus-visible:ring-2 + ring-destructive) para conformidade com WCAG 2.4.7 … |
 | `tests/components/admin/connections/ZoneSection.test.tsx` | 10 | ZoneSection — colapso · renderiza conteúdo visível quando expandido (default) · oculta conteúdo via atributo hidden quando collapsed=true · não renderiza botão de toggle se onToggleCollapse não for fornecido … |
 | `tests/components/bi/BIDataSourceBadge.test.tsx` | 10 | biDataSourceKind · simulado tem precedência sobre falha e sobre histórico vazio · falha de consulta não é  · dado real só quando a consulta deu certo e há histórico … |
@@ -6337,8 +6346,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientsComparison.availability.test.tsx` | 8 | useSingleClientComparisonRow — disponibilidade por fonte · descarta afinidade em cache após falha e usa histórico confiável como fallback · isola falhas de categoria e usa a afinidade confiável como fallback do topo · propaga CRM indisponível para métricas dependentes do ramo e permite retry … |
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
-| `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
-| … +610 linhas — lista completa em `context.json` | | |
+| … +613 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

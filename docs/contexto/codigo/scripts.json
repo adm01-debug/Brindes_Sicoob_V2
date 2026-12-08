@@ -1466,7 +1466,7 @@
   {
    "arquivo": "scripts/simulate-webhooks.mjs",
    "descricao": "* Webhook Simulation and Fuzzing Script",
-   "linhas": 101,
+   "linhas": 107,
    "env": [
     "VITE_SUPABASE_URL",
     "WEBHOOK_HMAC_SECRET"

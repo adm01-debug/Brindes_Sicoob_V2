@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 695,
+ "migrations": 696,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -226,6 +226,7 @@
   "dispatch_sicoob_approval_worker",
   "dispatch_sicoob_connections_auto_test",
   "dispatch_sicoob_connections_health_check",
+  "dispatch_sicoob_error_monitor",
   "dispatch_sicoob_export_worker",
   "dispatch_sicoob_external_db_keepalive",
   "dispatch_sicoob_monthly_health_report",
@@ -25187,13 +25188,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_portfolio_items_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "postos_atendimento": {
    "colunas": {

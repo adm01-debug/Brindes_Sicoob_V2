@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1216,
+ "total": 1219,
  "orfaos": 53,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -422,6 +422,36 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+   "exports": [
+    "PortfolioItemFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 219,
+   "dominio": "components/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/cms/PortfolioItemsTab.tsx",
+   "exports": [
+    "PortfolioItemsTab"
+   ],
+   "export_default": null,
+   "linhas": 242,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "usePortfolioItems"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/common/AdminDataTable.tsx",
    "exports": [
     "AdminDataTable",
@@ -433,7 +463,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "orfao": false
   },
   {
@@ -5287,6 +5317,23 @@
     "useCMS"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/cms/PortfolioShowcase.tsx",
+   "exports": [
+    "PORTFOLIO_VITRINE_KEY",
+    "PortfolioShowcase"
+   ],
+   "export_default": null,
+   "linhas": 102,
+   "dominio": "components/cms",
+   "hooks_locais": [],
+   "tabelas": [
+    "portfolio_items"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -15467,7 +15514,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 535,
+   "usado_por": 537,
    "orfao": false
   },
   {
@@ -15502,7 +15549,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 664,
+   "usado_por": 666,
    "orfao": false
   },
   {
@@ -15536,7 +15583,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 415,
+   "usado_por": 417,
    "orfao": false
   },
   {
@@ -15649,7 +15696,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "orfao": false
   },
   {
@@ -15817,7 +15864,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 283,
+   "usado_por": 284,
    "orfao": false
   },
   {
@@ -15845,7 +15892,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 164,
+   "usado_por": 165,
    "orfao": false
   },
   {
@@ -16116,7 +16163,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -16204,7 +16251,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {
@@ -16257,7 +16304,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -16719,7 +16766,7 @@
     "AdminCMSPage"
    ],
    "export_default": "AdminCMSPage",
-   "linhas": 484,
+   "linhas": 494,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -17634,7 +17681,7 @@
     "BusinessIntelligencePage"
    ],
    "export_default": "BusinessIntelligencePage",
-   "linhas": 494,
+   "linhas": 499,
    "dominio": "pages",
    "hooks_locais": [
     "useBICategoryFocus",
@@ -17976,7 +18023,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 295,
+   "linhas": 297,
    "dominio": "pages",
    "hooks_locais": [
     "useCatalogState"

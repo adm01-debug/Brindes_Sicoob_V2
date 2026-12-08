@@ -105,7 +105,6 @@
   "supabase/functions/_shared/step-up-otp-delivery.ts",
   "supabase/functions/_shared/structured-logger.ts",
   "supabase/functions/_shared/supabase-client-adapter.ts",
-  "supabase/functions/_shared/tests/integration.test.ts",
   "supabase/functions/_shared/validate.ts",
   "supabase/functions/_shared/web-push.ts",
   "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
@@ -1166,7 +1165,7 @@
    "nome": "error-monitor",
    "entrada": "supabase/functions/error-monitor/index.ts",
    "arquivos": 1,
-   "linhas": 95,
+   "linhas": 94,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

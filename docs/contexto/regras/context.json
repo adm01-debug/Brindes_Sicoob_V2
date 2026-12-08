@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6fa9493f75036e97d864f4d206f7f478947ea18a",
+  "sha": "a370dc32b30290ab33f1107b7168465e53facaa6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-08 13:34 UTC",
-  "files_total": 5700,
-  "code_files": 4248,
-  "code_lines": 622671
+  "generated_at": "2026-12-08 14:21 UTC",
+  "files_total": 5708,
+  "code_files": 4256,
+  "code_lines": 623901
  },
  "version": "1.3.2",
- "facts_hash": "9575934ee43f263a",
+ "facts_hash": "ed8d42b6d6dd8f41",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1652,
-   ".tsx": 1598,
-   ".sql": 760,
+   ".ts": 1653,
+   ".tsx": 1604,
+   ".sql": 761,
    ".mjs": 169,
    ".py": 76,
    ".cjs": 7,
@@ -44635,6 +44635,22 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_error_monitor": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Monitor de erros nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "normalizar_ip": {
     "args": "_ip text",
     "returns": "text",
@@ -51483,6 +51499,7 @@
    "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
    "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
    "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
+   "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
@@ -59019,6 +59036,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "verificar_acesso_por_ip",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -61244,6 +61293,7 @@
      "favorite_items",
      "favorite_items_trash",
      "favorite_lists",
+     "portfolio_items",
      "profiles",
      "quote_items",
      "user_roles"
@@ -61261,7 +61311,7 @@
      "ensure_default_favorite_list",
      "get_sicoob_access_state"
     ],
-    "deps_count": 228
+    "deps_count": 231
    },
    {
     "path": "",
@@ -68187,7 +68237,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1395,
+  "components_count": 1401,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69790,6 +69840,10 @@
     "file": "src/hooks/usePilotApprovals.ts"
    },
    {
+    "name": "usePortfolioItems",
+    "file": "src/hooks/usePortfolioItems.ts"
+   },
+   {
     "name": "usePositionHistory",
     "file": "src/hooks/usePositionHistory.ts"
    },
@@ -70910,7 +70964,7 @@
   {
    "module": "scripts",
    "files": 196,
-   "lines": 45417,
+   "lines": 45423,
    "tables": [
     "a",
     "admin_audit_log",
@@ -70992,7 +71046,6 @@
     "axe-core",
     "braces",
     "child_process",
-    "crypto",
     "drizzle-orm",
     "eslint",
     "express",
@@ -71007,7 +71060,8 @@
     "node:child_process",
     "node:crypto",
     "node:events",
-    "node:fs"
+    "node:fs",
+    "node:module"
    ],
    "imports_modules": [
     "(raiz)",
@@ -71148,8 +71202,8 @@
   },
   {
    "module": "src/components",
-   "files": 1172,
-   "lines": 175032,
+   "files": 1175,
+   "lines": 175595,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71187,6 +71241,7 @@
     "outbound_webhooks",
     "pa_budget_entries",
     "permissions",
+    "portfolio_items",
     "price_history",
     "product_categories",
     "product_components",
@@ -71255,10 +71310,10 @@
     "CategoryTreeDiagram.tsx: CategoryTreeDiagram",
     "BlogPostFormDialog.tsx: CATEGORIAS_DO_BLOG, BlogPostFormDialog",
     "BlogPostsTab.tsx: BlogPostsTab",
+    "PortfolioItemFormDialog.tsx: PortfolioItemFormDialog",
+    "PortfolioItemsTab.tsx: PortfolioItemsTab",
     "AdminDataTable.tsx: Column, AdminDataTable",
-    "ImportExportManager.tsx: ImportExportManager",
-    "AutoTestIntervalCard.tsx: AutoTestIntervalCard",
-    "AutoTestJobStatusCard.tsx: AutoTestJobStatusCard"
+    "ImportExportManager.tsx: ImportExportManager"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
@@ -71349,6 +71404,8 @@
     "src/components/admin/categories/CategoryTreeDiagram.tsx",
     "src/components/admin/cms/BlogPostFormDialog.tsx",
     "src/components/admin/cms/BlogPostsTab.tsx",
+    "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+    "src/components/admin/cms/PortfolioItemsTab.tsx",
     "src/components/admin/common/AdminDataTable.tsx",
     "src/components/admin/common/ImportExportManager.tsx",
     "src/components/admin/connections/AutoTestIntervalCard.tsx",
@@ -71387,9 +71444,7 @@
     "src/components/admin/connections/FailureWindowCard.tsx",
     "src/components/admin/connections/FieldSourceDrillDownDialog.tsx",
     "src/components/admin/connections/GitHubCredentialsTester.tsx",
-    "src/components/admin/connections/GlobalRefreshFromDbButton.tsx",
-    "src/components/admin/connections/HeaderSeveritySummary.tsx",
-    "src/components/admin/connections/InboundEventsPanel.tsx"
+    "src/components/admin/connections/GlobalRefreshFromDbButton.tsx"
    ]
   },
   {
@@ -71494,8 +71549,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 334,
-   "lines": 51592,
+   "files": 335,
+   "lines": 51695,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -71557,6 +71612,7 @@
     "pa_budgets",
     "pa_category_thresholds",
     "personalization_simulations",
+    "portfolio_items",
     "price_history",
     "product_component_locations",
     "product_components",
@@ -71957,7 +72013,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 54834,
+   "lines": 54851,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72623,8 +72679,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 256,
-   "lines": 43583,
+   "files": 254,
+   "lines": 43551,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72874,7 +72930,6 @@
     "supabase/functions/_shared/webhook-dispatcher-contract.test.ts",
     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
     "supabase/functions/_shared/zod-validate.ts",
-    "supabase/functions/_shared/tests/integration.test.ts",
     "supabase/functions/admin-audit-hook/index.ts",
     "supabase/functions/ai-recommendations/index.ts",
     "supabase/functions/ai-workflow-step/index.ts",
@@ -72883,13 +72938,14 @@
     "supabase/functions/bi-copilot/index.ts",
     "supabase/functions/bi-share-dossier/contract.ts",
     "supabase/functions/bi-share-dossier/index.ts",
-    "supabase/functions/bitrix-sync/index.ts"
+    "supabase/functions/bitrix-sync/index.ts",
+    "supabase/functions/block-ip-temporarily/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 695,
-   "lines": 65168,
+   "files": 696,
+   "lines": 65300,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73006,8 +73062,8 @@
   },
   {
    "module": "tests",
-   "files": 868,
-   "lines": 108480,
+   "files": 873,
+   "lines": 108921,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -74667,6 +74723,21 @@
     ],
     "delete": [
      "src/hooks/useSimulation.ts"
+    ]
+   },
+   "portfolio_items": {
+    "select": [
+     "src/components/cms/PortfolioShowcase.tsx",
+     "src/hooks/usePortfolioItems.ts"
+    ],
+    "update": [
+     "src/hooks/usePortfolioItems.ts"
+    ],
+    "insert": [
+     "src/hooks/usePortfolioItems.ts"
+    ],
+    "delete": [
+     "src/hooks/usePortfolioItems.ts"
     ]
    },
    "postos_atendimento": {
@@ -76723,6 +76794,10 @@
    ],
    "personalization_simulations": [
     "id"
+   ],
+   "portfolio_items": [
+    "id",
+    "is_active"
    ],
    "postos_atendimento": [
     "codigo",
@@ -79807,7 +79882,6 @@
    "personalization_sizes",
    "personalization_techniques",
    "pontos_atendimento",
-   "portfolio_items",
    "product_component_location_techniques",
    "product_group_components",
    "product_group_location_techniques",
@@ -83094,6 +83168,10 @@
    },
    {
     "file": "src/components/admin/cms/BlogPostsTab.tsx",
+    "msg": "\n      className="
+   },
+   {
+    "file": "src/components/admin/cms/PortfolioItemsTab.tsx",
     "msg": "\n      className="
    },
    {
@@ -103025,6 +103103,16 @@
     "value": "'blog_posts'"
    },
    {
+    "file": "src/components/admin/cms/PortfolioItemsTab.tsx",
+    "name": "SEM_VALOR",
+    "value": "'—'"
+   },
+   {
+    "file": "src/components/admin/cms/PortfolioItemsTab.tsx",
+    "name": "ENTIDADE",
+    "value": "'portfolio_items'"
+   },
+   {
     "file": "src/components/admin/connections/ConnectionTestDetailsDialog.tsx",
     "name": "PREVIEW_LIMIT",
     "value": "8"
@@ -103323,6 +103411,11 @@
     "file": "src/components/cart/cart-company-options.ts",
     "name": "PAGE_SIZE",
     "value": "100"
+   },
+   {
+    "file": "src/components/cms/PortfolioShowcase.tsx",
+    "name": "LIMITE",
+    "value": "6"
    },
    {
     "file": "src/components/common/EnhancedSpotlight.tsx",
@@ -106163,6 +106256,12 @@
    {
     "file": "src/components/admin/categories/CategoriesManager.tsx",
     "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+    "field": "tipo",
     "value": "number",
     "kind": "escreve"
    },
@@ -117917,6 +118016,12 @@
     "body": "if (!post) return FORMULARIO_VAZIO; return { title: post.title, slug: post.slug, excerpt: post.excerpt ?? '', content: post.content, category: post.category ?? '', featuredImageUrl: post.featured_image_url ?? '', isPublished: Boolean(post.is_published), };"
    },
    {
+    "file": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+    "name": "valoresDoCase",
+    "params": "item: PortfolioItem | null",
+    "body": "if (!item) return FORMULARIO_VAZIO; return { title: item.title, description: item.description ?? '', image_url: item.image_url ?? '', client_name: item.client_name ?? '', category: item.category ?? '', link_url: item.link_url ?? '', sort_order: String(item.sort_order ?? 0), };"
+   },
+   {
     "file": "src/components/admin/common/ImportExportManager.tsx",
     "name": "validateCell",
     "params": "rowNumber: number, column: ColumnDefinition, value: unknown, errors: ImportError[]",
@@ -119571,6 +119676,12 @@
     "name": "calcDaysRemaining",
     "params": "createdAt: string",
     "body": "const created = new Date(createdAt).getTime(); const now = Date.now(); const elapsed = Math.floor((now - created) / (1000 * 60 * 60 * 24)); return Math.max(0, NOVELTY_WINDOW_DAYS - elapsed);"
+   },
+   {
+    "file": "src/hooks/usePortfolioItems.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: [PORTFOLIO_ITEMS_KEY] });"
    },
    {
     "file": "src/hooks/usePrintAreas.ts",
@@ -125849,14 +125960,6 @@
     "name": "os modos de despacho seguem exclusivos"
    },
    {
-    "file": "supabase/functions/_shared/tests/integration.test.ts",
-    "name": "Health Check Function - Success Scenario"
-   },
-   {
-    "file": "supabase/functions/_shared/tests/integration.test.ts",
-    "name": "Auth Integrity - Payload Validation"
-   },
-   {
     "file": "supabase/functions/connections-auto-test/assertServiceClient.test.ts",
     "name": "assertServiceClient: aceita mock com forma de SupabaseClient"
    },
@@ -126671,10 +126774,6 @@
    {
     "file": "supabase/functions/tests/external-fetch_test.ts",
     "name": "external-fetch cancela uma dependência externa que não responde"
-   },
-   {
-    "file": "supabase/functions/tests/webhook_test.ts",
-    "name": "Webhook Inbound - Basic Test"
    },
    {
     "file": "supabase/functions/webhook-dispatcher/dispatch-policy.test.ts",
@@ -132013,6 +132112,46 @@
     "name": "showSuffix=false oculta o sufixo no caminho válido"
    },
    {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "PortfolioItemsTab"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "mostra o estado vazio quando não há case cadastrado"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "falha de leitura aparece como alerta com a mensagem do banco, não como lista vazia"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "o botão de tentar de novo refaz a consulta"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "lista o case com cliente, ordem e situação na vitrine"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "case oculto aparece marcado como fora da vitrine"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "novo case envia campos vazios como null e a ordem como inteiro"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "editar envia o id do case junto dos campos"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "excluir pede confirmação antes de apagar"
+   },
+   {
+    "file": "tests/components/admin/PortfolioItemsTab.test.tsx",
+    "name": "não apaga quando a confirmação é negada"
+   },
+   {
     "file": "tests/components/admin/ProductsManager.test.tsx",
     "name": "consulta administrativa de produtos"
    },
@@ -132877,6 +133016,22 @@
     "name": "cliente com histórico: mantém o selo de dado real"
    },
    {
+    "file": "tests/components/cart/CouponInput.test.tsx",
+    "name": "CouponInput (ADM-18)"
+   },
+   {
+    "file": "tests/components/cart/CouponInput.test.tsx",
+    "name": "repassa ao chamador o desconto calculado pelo servidor"
+   },
+   {
+    "file": "tests/components/cart/CouponInput.test.tsx",
+    "name": "nao anuncia desconto quando o servidor recusa o resgate"
+   },
+   {
+    "file": "tests/components/cart/CouponInput.test.tsx",
+    "name": "nao chama o resgate quando o cupom nao existe"
+   },
+   {
     "file": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
     "name": "CartApprovalThresholdNotice"
    },
@@ -133015,6 +133170,26 @@
    {
     "file": "tests/components/catalog/active-filters-category-label.test.ts",
     "name": "degrada para o id quando a lista ainda está carregando"
+   },
+   {
+    "file": "tests/components/cms/PortfolioShowcase.test.tsx",
+    "name": "PortfolioShowcase"
+   },
+   {
+    "file": "tests/components/cms/PortfolioShowcase.test.tsx",
+    "name": "mostra os cases ativos retornados pelo banco"
+   },
+   {
+    "file": "tests/components/cms/PortfolioShowcase.test.tsx",
+    "name": "filtra apenas is_active = true, que é o que a RLS libera sem login"
+   },
+   {
+    "file": "tests/components/cms/PortfolioShowcase.test.tsx",
+    "name": "sem case ativo não renderiza seção alguma na home"
+   },
+   {
+    "file": "tests/components/cms/PortfolioShowcase.test.tsx",
+    "name": "erro de leitura não vira seção quebrada na home"
    },
    {
     "file": "tests/components/command/GlobalCommandBar.test.tsx",
@@ -136989,6 +137164,30 @@
     "name": "monta o e-mail com titulo, mensagem e link quando a URL e segura"
    },
    {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "health-check: contrato da sonda de liveness (EDG-56)"
+   },
+   {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "OPTIONS responde 204 sem corpo"
+   },
+   {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "GET responde 200 com { status: "
+   },
+   {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "metodo nao suportado responde 405 dizendo o que e aceito"
+   },
+   {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "nao guarda em cache: monitor precisa ver o estado de agora"
+   },
+   {
+    "file": "tests/edge-functions/health-check-contrato.test.ts",
+    "name": "a sonda nao acessa banco nem credencial externa"
+   },
+   {
     "file": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
     "name": "o mecanismo: cadeia de .replace reexpande e interpreta $"
    },
@@ -137727,6 +137926,30 @@
    {
     "file": "tests/edge-functions/voice-agent.test.ts",
     "name": "should accept valid sort value: ${sort}"
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "webhook-inbound: assinatura HMAC (EDG-56)"
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "usa o cabecalho x-signature-256 e o prefixo sha256="
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "assina o corpo cru, nao o JSON re-serializado"
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "detecta corpo adulterado"
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "detecta segredo errado"
+   },
+   {
+    "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+    "name": "assina de forma deterministica e estavel entre chamadas"
    },
    {
     "file": "tests/functions/aiRecommendationsJsonParsing.test.ts",
@@ -174060,6 +174283,22 @@
      "vault"
     ]
    },
+   "dispatch_sicoob_error_monitor": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Monitor de erros nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
+    "raises": [],
+    "tables": [
+     "v_internal_secret",
+     "v_project_url",
+     "v_request_id",
+     "vault"
+    ]
+   },
    "normalizar_ip": {
     "args": "_ip text",
     "returns": "text",
@@ -178864,6 +179103,71 @@
       "compara:tests/scenarios/migration-ledger.mjs"
      ]
     },
+    "tipo": {
+     "number": [
+      "escreve:src/components/admin/cms/PortfolioItemFormDialog.tsx"
+     ],
+     "ramo": [
+      "compara:src/components/admin/ramos-segmentos-manager/parts.tsx",
+      "compara:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts",
+      "escreve:src/components/admin/ramos-segmentos-manager/types.ts",
+      "escreve:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts"
+     ],
+     "segmento": [
+      "escreve:src/components/admin/ramos-segmentos-manager/types.ts",
+      "escreve:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts"
+     ],
+     "aprovado": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "amei": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "ajustar": [
+      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
+     ],
+     "date": [
+      "escreve:src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx"
+     ],
+     "aprovar": [
+      "compara:src/hooks/useQuoteBuilderState.ts",
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "status": [
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "nada": [
+      "compara:src/hooks/useQuoteBuilderState.ts",
+      "escreve:src/hooks/useQuoteBuilderState.ts"
+     ],
+     "metalico": [
+      "escreve:src/types/infrastructure/promobrind.ts"
+     ],
+     "CPF": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "CNPJ": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Telefone": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Email": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "Aleatória": [
+      "compara:src/utils/pixMask.ts"
+     ],
+     "imediato": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "agendado": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ],
+     "resumo": [
+      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
+     ]
+    },
     "state": {
      "none": [
       "escreve:src/components/admin/connections/ConnectionRowSourceBadge.tsx"
@@ -179103,68 +179407,6 @@
      "cancel": [
       "compara:supabase/functions/step-up-verify/index.ts",
       "escreve:src/hooks/useStepUpAuth.ts"
-     ]
-    },
-    "tipo": {
-     "ramo": [
-      "compara:src/components/admin/ramos-segmentos-manager/parts.tsx",
-      "compara:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts",
-      "escreve:src/components/admin/ramos-segmentos-manager/types.ts",
-      "escreve:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts"
-     ],
-     "segmento": [
-      "escreve:src/components/admin/ramos-segmentos-manager/types.ts",
-      "escreve:src/components/admin/ramos-segmentos-manager/useTaxonomiaController.ts"
-     ],
-     "aprovado": [
-      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
-     ],
-     "amei": [
-      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
-     ],
-     "ajustar": [
-      "escreve:src/components/magic-up/MagicUpFeedbackPanel.tsx"
-     ],
-     "date": [
-      "escreve:src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx"
-     ],
-     "aprovar": [
-      "compara:src/hooks/useQuoteBuilderState.ts",
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "status": [
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "nada": [
-      "compara:src/hooks/useQuoteBuilderState.ts",
-      "escreve:src/hooks/useQuoteBuilderState.ts"
-     ],
-     "metalico": [
-      "escreve:src/types/infrastructure/promobrind.ts"
-     ],
-     "CPF": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "CNPJ": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Telefone": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Email": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "Aleatória": [
-      "compara:src/utils/pixMask.ts"
-     ],
-     "imediato": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
-     ],
-     "agendado": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
-     ],
-     "resumo": [
-      "escreve:supabase/functions/dispatch-notification-queue/notification-channels.ts"
      ]
     },
     "old_status": {
@@ -184133,6 +184375,7 @@
    "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
    "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
    "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+   "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
@@ -184305,6 +184548,7 @@
    "dispatch_sicoob_approval_worker",
    "dispatch_sicoob_connections_auto_test",
    "dispatch_sicoob_connections_health_check",
+   "dispatch_sicoob_error_monitor",
    "dispatch_sicoob_export_worker",
    "dispatch_sicoob_external_db_keepalive",
    "dispatch_sicoob_monthly_health_report",
@@ -191832,6 +192076,38 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_error_monitor",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
    },
    {
     "kind": "revoke",
@@ -200244,7 +200520,7 @@
   },
   "scripts/simulate-webhooks.mjs": {
    "path": "scripts/simulate-webhooks.mjs",
-   "lines": 101,
+   "lines": 107,
    "env": [
     "VITE_SUPABASE_URL",
     "WEBHOOK_HMAC_SECRET"
@@ -204612,6 +204888,47 @@
     {
      "name": "ENTIDADE",
      "value": "'blog_posts'"
+    }
+   ]
+  },
+  "src/components/admin/cms/PortfolioItemFormDialog.tsx": {
+   "path": "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+   "lines": 219,
+   "exports": [
+    "function PortfolioItemFormDialog"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "number",
+     "kind": "escreve"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valoresDoCase",
+     "params": "item: PortfolioItem | null",
+     "body": "if (!item) return FORMULARIO_VAZIO; return { title: item.title, description: item.description ?? '', image_url: item.image_url ?? '', client_name: item.client_name ?? '', category: item.category ?? '', link_url: item.link_url ?? '', sort_order: String(item.sort_order ?? 0), };"
+    }
+   ]
+  },
+  "src/components/admin/cms/PortfolioItemsTab.tsx": {
+   "path": "src/components/admin/cms/PortfolioItemsTab.tsx",
+   "lines": 242,
+   "exports": [
+    "function PortfolioItemsTab"
+   ],
+   "errors": [
+    "\n      className="
+   ],
+   "params": [
+    {
+     "name": "SEM_VALOR",
+     "value": "'—'"
+    },
+    {
+     "name": "ENTIDADE",
+     "value": "'portfolio_items'"
     }
    ]
   },
@@ -212238,6 +212555,31 @@
    "lines": 105,
    "exports": [
     "function BannerCarousel"
+   ]
+  },
+  "src/components/cms/PortfolioShowcase.tsx": {
+   "path": "src/components/cms/PortfolioShowcase.tsx",
+   "lines": 102,
+   "exports": [
+    "const PORTFOLIO_VITRINE_KEY",
+    "function PortfolioShowcase"
+   ],
+   "tables": [
+    {
+     "table": "portfolio_items",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "portfolio_items": [
+     "is_active"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE",
+     "value": "6"
+    }
    ]
   },
   "src/components/collections/AddToCollectionModal.tsx": {
@@ -229782,6 +230124,50 @@
     "usePilotApprovals"
    ]
   },
+  "src/hooks/usePortfolioItems.ts": {
+   "path": "src/hooks/usePortfolioItems.ts",
+   "lines": 103,
+   "exports": [
+    "type PortfolioItem",
+    "const PORTFOLIO_ITEMS_KEY",
+    "interface SavePortfolioItemInput",
+    "function mensagemDeFalhaNoCase",
+    "function usePortfolioItems"
+   ],
+   "tables": [
+    {
+     "table": "portfolio_items",
+     "op": "select"
+    },
+    {
+     "table": "portfolio_items",
+     "op": "update"
+    },
+    {
+     "table": "portfolio_items",
+     "op": "insert"
+    },
+    {
+     "table": "portfolio_items",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "portfolio_items": [
+     "id"
+    ]
+   },
+   "hooks": [
+    "usePortfolioItems"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: [PORTFOLIO_ITEMS_KEY] });"
+    }
+   ]
+  },
   "src/hooks/usePositionHistory.ts": {
    "path": "src/hooks/usePositionHistory.ts",
    "lines": 124,
@@ -241985,7 +242371,7 @@
   },
   "src/pages/BusinessIntelligencePage.tsx": {
    "path": "src/pages/BusinessIntelligencePage.tsx",
-   "lines": 494,
+   "lines": 499,
    "exports": [
     "function BusinessIntelligencePage"
    ],
@@ -242380,7 +242766,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 295,
+   "lines": 297,
    "exports": [
     "function Index"
    ],
@@ -243747,7 +244133,7 @@
   },
   "src/pages/admin/AdminCMSPage.tsx": {
    "path": "src/pages/admin/AdminCMSPage.tsx",
-   "lines": 484,
+   "lines": 494,
    "exports": [
     "function AdminCMSPage"
    ],
@@ -254290,18 +254676,6 @@
    ],
    "doc": "Shared Zod validation utilities for edge functions. Provides type-safe request body parsing with clear error messages."
   },
-  "supabase/functions/_shared/tests/integration.test.ts": {
-   "path": "supabase/functions/_shared/tests/integration.test.ts",
-   "lines": 17,
-   "is_test": true,
-   "rule_comments": [
-    "Mock de erro de validação (simulando Zod ou similar)"
-   ],
-   "tests": [
-    "Health Check Function - Success Scenario",
-    "Auth Integrity - Payload Validation"
-   ]
-  },
   "supabase/functions/admin-audit-hook/index.ts": {
    "path": "supabase/functions/admin-audit-hook/index.ts",
    "lines": 110,
@@ -256590,7 +256964,7 @@
   },
   "supabase/functions/error-monitor/index.ts": {
    "path": "supabase/functions/error-monitor/index.ts",
-   "lines": 95,
+   "lines": 94,
    "tables": [
     {
      "table": "telemetry_query_performance",
@@ -262905,14 +263279,6 @@
     "external-fetch cancela uma dependência externa que não responde"
    ]
   },
-  "supabase/functions/tests/webhook_test.ts": {
-   "path": "supabase/functions/tests/webhook_test.ts",
-   "lines": 14,
-   "is_test": true,
-   "tests": [
-    "Webhook Inbound - Basic Test"
-   ]
-  },
   "supabase/functions/trends-insights/index.ts": {
    "path": "supabase/functions/trends-insights/index.ts",
    "lines": 271,
@@ -266801,6 +267167,11 @@
    "path": "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
    "lines": 23
   },
+  "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql": {
+   "path": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+   "lines": 132,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql": {
    "path": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
    "lines": 124,
@@ -269881,6 +270252,27 @@
     "showSuffix=false oculta o sufixo no caminho válido"
    ]
   },
+  "tests/components/admin/PortfolioItemsTab.test.tsx": {
+   "path": "tests/components/admin/PortfolioItemsTab.test.tsx",
+   "lines": 162,
+   "is_test": true,
+   "errors": [
+    ");\n    expect(alerta).toHaveTextContent("
+   ],
+   "doc": "A aba Portfólio do CMS precisa distinguir \"nenhum case cadastrado\" de \"a leitura falhou\", e o formulário precisa montar o payload exato que o banco espera (campos vazios como null, ordem como inteiro, is_active booleano).",
+   "tests": [
+    "PortfolioItemsTab",
+    "mostra o estado vazio quando não há case cadastrado",
+    "falha de leitura aparece como alerta com a mensagem do banco, não como lista vazia",
+    "o botão de tentar de novo refaz a consulta",
+    "lista o case com cliente, ordem e situação na vitrine",
+    "case oculto aparece marcado como fora da vitrine",
+    "novo case envia campos vazios como null e a ordem como inteiro",
+    "editar envia o id do case junto dos campos",
+    "excluir pede confirmação antes de apagar",
+    "não apaga quando a confirmação é negada"
+   ]
+  },
   "tests/components/admin/ProductsManager.test.tsx": {
    "path": "tests/components/admin/ProductsManager.test.tsx",
    "lines": 81,
@@ -270485,6 +270877,21 @@
     "cliente com histórico: mantém o selo de dado real"
    ]
   },
+  "tests/components/cart/CouponInput.test.tsx": {
+   "path": "tests/components/cart/CouponInput.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "rule_comments": [
+    "* ADM-18: o cupom e consumido no servidor pela RPC `redeem_coupon` e o desconto"
+   ],
+   "doc": "ADM-18: o cupom e consumido no servidor pela RPC `redeem_coupon` e o desconto devolvido precisa chegar ao chamador (`onApplied`). Sem esta garantia o carrinho mostra \"cupom aplicado\" e cobra o valor cheio.",
+   "tests": [
+    "CouponInput (ADM-18)",
+    "repassa ao chamador o desconto calculado pelo servidor",
+    "nao anuncia desconto quando o servidor recusa o resgate",
+    "nao chama o resgate quando o cupom nao existe"
+   ]
+  },
   "tests/components/cart/cart-approval-threshold-notice.test.tsx": {
    "path": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
    "lines": 156,
@@ -270570,6 +270977,19 @@
     "cobre categoria real fora da lista fixa de 12 do mock",
     "degrada para o id quando a categoria sumiu do banco",
     "degrada para o id quando a lista ainda está carregando"
+   ]
+  },
+  "tests/components/cms/PortfolioShowcase.test.tsx": {
+   "path": "tests/components/cms/PortfolioShowcase.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "doc": "A vitrine da home só pode mostrar case ativo, e nunca deixar um bloco vazio (ou um erro de leitura) aparecendo como seção na página inicial.",
+   "tests": [
+    "PortfolioShowcase",
+    "mostra os cases ativos retornados pelo banco",
+    "filtra apenas is_active = true, que é o que a RLS libera sem login",
+    "sem case ativo não renderiza seção alguma na home",
+    "erro de leitura não vira seção quebrada na home"
    ]
   },
   "tests/components/command/GlobalCommandBar.test.tsx": {
@@ -272755,6 +273175,20 @@
     "monta o e-mail com titulo, mensagem e link quando a URL e segura"
    ]
   },
+  "tests/edge-functions/health-check-contrato.test.ts": {
+   "path": "tests/edge-functions/health-check-contrato.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "doc": "EDG-56: `_shared/tests/integration.test.ts` so comparava constantes (`assertEquals(200, 200)`). Este substitui o scaffold por checagem do contrato real da sonda de liveness.",
+   "tests": [
+    "health-check: contrato da sonda de liveness (EDG-56)",
+    "OPTIONS responde 204 sem corpo",
+    "GET responde 200 com { status: ",
+    "metodo nao suportado responde 405 dizendo o que e aceito",
+    "nao guarda em cache: monitor precisa ver o estado de agora",
+    "a sonda nao acessa banco nem credencial externa"
+   ]
+  },
   "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts": {
    "path": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
    "lines": 159,
@@ -273126,6 +273560,29 @@
     "should accept valid route: ${route}",
     "sortBy validation",
     "should accept valid sort value: ${sort}"
+   ]
+  },
+  "tests/edge-functions/webhook-inbound-assinatura.test.ts": {
+   "path": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    }
+   ],
+   "rule_comments": [
+    "A assinatura e produzida pelo despachante (saida) e apenas verificada pelo"
+   ],
+   "doc": "EDG-56: `supabase/functions/tests/webhook_test.ts` era `assertEquals(1, 1)` e `_shared/tests/integration.test.ts` era scaffold. Nenhum dos dois pegava qualquer regressao da assinatura do webhook. Aqui a verificacao de HMAC e reproduzida a partir do fonte da funcao: mesmo corpo + mesmo segredo tem de …",
+   "tests": [
+    "webhook-inbound: assinatura HMAC (EDG-56)",
+    "usa o cabecalho x-signature-256 e o prefixo sha256=",
+    "assina o corpo cru, nao o JSON re-serializado",
+    "detecta corpo adulterado",
+    "detecta segredo errado",
+    "assina de forma deterministica e estavel entre chamadas"
    ]
   },
   "tests/fixtures/personalization-payloads.ts": {
@@ -283564,10 +284021,104 @@
   }
  },
  "git": {
-  "sha": "6fa9493f75036e97d864f4d206f7f478947ea18a",
+  "sha": "a370dc32b30290ab33f1107b7168465e53facaa6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a370dc3",
+    "date": "2026-12-08",
+    "author": "dependabot[bot]",
+    "subject": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)",
+    "files": [
+     ".github/workflows/apply-sicoob-migrations.yml",
+     ".github/workflows/automation-local.yml",
+     ".github/workflows/bundle-check.yml",
+     ".github/workflows/ci.yml",
+     ".github/workflows/codeql.yml",
+     ".github/workflows/contexto.yml",
+     ".github/workflows/db-performance-audit.yml",
+     ".github/workflows/e2e.yml",
+     ".github/workflows/edge-published-drift.yml",
+     ".github/workflows/inventario-estado-semanal.yml",
+     ".github/workflows/inventario-runtime-semanal.yml",
+     ".github/workflows/lighthouse.yml",
+     ".github/workflows/migration-ledger-drift.yml",
+     ".github/workflows/security-compliance.yml",
+     ".github/workflows/security.yml",
+     ".github/workflows/sicoob-ci.yml"
+    ]
+   },
+   {
+    "sha": "8261e85",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)",
+    "files": [
+     "supabase/functions/error-monitor/index.ts",
+     "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
+    ]
+   },
+   {
+    "sha": "edd2afb",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "9b1cf75",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "scripts/simulate-webhooks.mjs",
+     "supabase/functions/_shared/tests/integration.test.ts",
+     "supabase/functions/tests/webhook_test.ts",
+     "tests/edge-functions/health-check-contrato.test.ts",
+     "tests/edge-functions/webhook-inbound-assinatura.test.ts"
+    ]
+   },
+   {
+    "sha": "09072dd",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/pages/BusinessIntelligencePage.tsx"
+    ]
+   },
+   {
+    "sha": "cac020d",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(cms): aba Portfólio no CMS e vitrine de cases na página inicial (#758)",
+    "files": [
+     "src/components/admin/cms/PortfolioItemFormDialog.tsx",
+     "src/components/admin/cms/PortfolioItemsTab.tsx",
+     "src/components/cms/PortfolioShowcase.tsx",
+     "src/hooks/usePortfolioItems.ts",
+     "src/pages/Index.tsx",
+     "src/pages/admin/AdminCMSPage.tsx",
+     "tests/components/admin/PortfolioItemsTab.test.tsx",
+     "tests/components/cms/PortfolioShowcase.test.tsx"
+    ]
+   },
+   {
+    "sha": "b12553b",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "test(adm18): garante que o desconto do cupom chega ao carrinho (#779)",
+    "files": [
+     "tests/components/cart/CouponInput.test.tsx"
+    ]
+   },
    {
     "sha": "6fa9493",
     "date": "2026-12-08",
@@ -283802,78 +284353,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "70f8726",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)",
-    "files": []
-   },
-   {
-    "sha": "9c70419",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)",
-    "files": [
-     "src/components/mockup/KeyboardShortcuts.tsx",
-     "tests/components/mockup/KeyboardShortcuts.test.tsx"
-    ]
-   },
-   {
-    "sha": "10fd2fa",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "supabase/functions/quote-followup-reminders/index.ts"
-    ]
-   },
-   {
-    "sha": "cb62378",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)",
-    "files": [
-     "docs/adr/0003-zod-edge-functions.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "e1a4fb5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)",
-    "files": [
-     "src/hooks/useFavoritesUrlIntent.ts",
-     "src/pages/FavoritesPage.tsx",
-     "tests/hooks/useFavoritesUrlIntent.test.tsx"
-    ]
-   },
-   {
-    "sha": "1811dc4",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(plc-38): limita as 3 rotas publicas sem protecao (#694)",
-    "files": [
-     "supabase/functions/bi-share-dossier/index.ts",
-     "supabase/functions/dropbox-list/index.ts",
-     "supabase/functions/get-visitor-info/index.ts"
-    ]
-   },
-   {
-    "sha": "085ab39",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ia): recomendacoes avisam quando a selecao e automatica (EDG-02) (#712)",
-    "files": [
-     "src/components/products/SmartRecommendations.tsx",
-     "src/components/settings/NotificationPreferences.tsx",
-     "src/hooks/useAIRecommendations.ts",
-     "src/hooks/useNotificationOmnichannel.ts",
-     "tests/hooks/useAIRecommendations.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -283883,78 +284362,78 @@
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    3
+    5
    ],
    [
-    "src/components/admin/connections/Bitrix24Tab.tsx",
+    "src/pages/BusinessIntelligencePage.tsx",
+    2
+   ],
+   [
+    ".github/workflows/apply-sicoob-migrations.yml",
     1
    ],
    [
-    "src/components/admin/connections/BitrixSyncButton.tsx",
+    ".github/workflows/automation-local.yml",
     1
    ],
    [
-    "supabase/functions/bitrix-sync/index.ts",
+    ".github/workflows/bundle-check.yml",
     1
    ],
    [
-    "tests/edge-functions/bitrix-sync-deal.test.ts",
+    ".github/workflows/ci.yml",
     1
    ],
    [
-    "src/components/security/ActiveSessionsCard.tsx",
+    ".github/workflows/codeql.yml",
     1
    ],
    [
-    "tests/components/security/active-sessions-card.test.tsx",
+    ".github/workflows/contexto.yml",
     1
    ],
    [
-    "supabase/functions/process-queue/index.ts",
+    ".github/workflows/db-performance-audit.yml",
     1
    ],
    [
-    "src/pages/ProductMatchPage.tsx",
+    ".github/workflows/e2e.yml",
     1
    ],
    [
-    "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
+    ".github/workflows/edge-published-drift.yml",
     1
    ],
    [
-    "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
+    ".github/workflows/inventario-estado-semanal.yml",
     1
    ],
    [
-    "docs/adr/0008-unified-soft-delete-policy.md",
+    ".github/workflows/inventario-runtime-semanal.yml",
     1
    ],
    [
-    ".github/workflows/pipeline-entrega.yml",
+    ".github/workflows/lighthouse.yml",
     1
    ],
    [
-    "docs/execucao/manifesto-ambientes.json",
+    ".github/workflows/migration-ledger-drift.yml",
     1
    ],
    [
-    "scripts/check-edge-authorization.mjs",
+    ".github/workflows/security-compliance.yml",
     1
    ],
    [
-    "scripts/deploy/contrato-publicacao.mjs",
+    ".github/workflows/security.yml",
     1
    ],
    [
-    "scripts/deploy/preflight-publicacao.mjs",
+    ".github/workflows/sicoob-ci.yml",
     1
    ],
    [
-    "scripts/deploy/publicar-funcoes.mjs",
-    1
-   ],
-   [
-    "scripts/deploy/sonda-pos-deploy.mjs",
+    "supabase/functions/error-monitor/index.ts",
     1
    ]
   ]

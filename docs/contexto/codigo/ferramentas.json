@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3255)",
+   "TypeScript (3262)",
    "Markdown (970)",
-   "SQL (760)",
+   "SQL (761)",
    "JSON (300)",
    "JavaScript (181)",
    "Python (76)",
@@ -1659,6 +1659,10 @@
     "arquivos": 8
    },
    {
+    "host": "exemplo.test",
+    "arquivos": 6
+   },
+   {
     "host": "hooks.slack.com",
     "arquivos": 6
    },
@@ -1680,10 +1684,6 @@
    },
    {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
-    "arquivos": 4
-   },
-   {
-    "host": "exemplo.test",
     "arquivos": 4
    },
    {
@@ -2193,7 +2193,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 85
+    "ocorrencias": 86
    },
    {
     "papel": "status",
