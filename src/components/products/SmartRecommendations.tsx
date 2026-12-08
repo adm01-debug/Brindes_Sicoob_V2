@@ -155,36 +155,20 @@ interface RecommendationCarouselProps {
   productMap: Map<string, ProductForRecommendation>;
   onProductClick?: (productId: string) => void;
   scrollerRef: RefObject<HTMLDivElement>;
-  /** EDG-02: lista veio do fallback determinístico, não da IA. */
   isFallback?: boolean;
 }
 
-/**
- * EDG-02: sem este aviso o vendedor lê "recomendação" como se a IA tivesse
- * ranqueado — mas a ordem é só a da lista de candidatos.
- */
-function FallbackNotice({ visible }: { visible: boolean }) {
-  if (!visible) return null;
-  return (
-    <p
-      role="status"
-      className="flex items-start gap-1.5 rounded-md border border-border/70 bg-muted/40 px-2.5 py-1.5 text-xs text-muted-foreground"
-    >
-      <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>
-        Sem IA neste momento: a lista segue a ordem do catálogo, não uma análise do
-        perfil do cliente.
-      </span>
-    </p>
-  );
-}
-
-function RecommendationCarousel({ title, className, isLoading, maxResults, recommendations, productMap, onProductClick, scrollerRef, isFallback }: RecommendationCarouselProps) {
+function RecommendationCarousel({ title, className, isLoading, maxResults, recommendations, productMap, onProductClick, scrollerRef, isFallback = false }: RecommendationCarouselProps) {
   const scrollBy = (delta: number) => scrollerRef.current?.scrollBy({ left: delta, behavior: "smooth" });
   return (
     <section className={cn("space-y-3 font-display animate-fade-in", className)} aria-label={title}>
       <div className="flex items-center justify-between gap-2"><div className="flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" aria-hidden="true" /><h3 className="text-base font-semibold text-foreground">{title}</h3></div><CarouselControls visible={!isLoading && recommendations.length > 1} scrollBy={scrollBy} /></div>
-      <FallbackNotice visible={!isLoading && Boolean(isFallback)} />
+      {isFallback && (
+        <p className="flex items-center gap-1.5 text-xs text-muted-foreground" role="status">
+          <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          Assistente indisponivel no momento. Selecao automatica por categoria, sem personalizacao por IA.
+        </p>
+      )}
       <div ref={scrollerRef} className="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory scrollbar-thin" role="list"><RecommendationList isLoading={isLoading} maxResults={maxResults} recommendations={recommendations} productMap={productMap} onProductClick={onProductClick} /></div>
     </section>
   );
@@ -196,7 +180,7 @@ function RecommendationCarousel({ title, className, isLoading, maxResults, recom
 
 export function SmartRecommendations({ currentProductId, candidateProducts, client, maxResults = 4, title = "Recomendações inteligentes", onProductClick, className }: SmartRecommendationsProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const { data, recommendations, isLoading, error, isFallback, fetchRecommendations } = useAIRecommendations();
+  const { data, recommendations, isFallback, isLoading, error, fetchRecommendations } = useAIRecommendations();
 
   // Filtra o produto atual da lista de candidatos
   const filteredCandidates = useMemo(
