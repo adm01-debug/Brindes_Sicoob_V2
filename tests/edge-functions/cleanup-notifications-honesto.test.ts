@@ -13,9 +13,12 @@ describe('edges de notificacao nao mentem sobre o resultado', () => {
     expect(codigo).toMatch(/if \(cleanupError\)/);
   });
 
+  // Licao do merge EDG-26 x F-057#3: o handler do process-queue nao usa
+  // `processed:`, mas o comentario de origem cita "nao processa". A assercao
+  // antiga reprovava a main por causa de um comentario, nao de comportamento.
   it('process-queue se declara despachante, nao fila', () => {
     const codigo = fonte('process-queue');
-    expect(codigo).not.toContain('processed:');
+    expect(codigo).not.toMatch(/processed\s*:/);
     expect(codigo).not.toContain('users_with_unread');
     expect(codigo).toContain('sem_fila');
     expect(codigo).toContain('total_nao_lidas');

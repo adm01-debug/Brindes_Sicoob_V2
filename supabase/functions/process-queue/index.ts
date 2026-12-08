@@ -172,44 +172,24 @@ Deno.serve(async (req) => {
       );
     }
 
-    // 2. Count unprocessed notifications per user for digest
-    const { data: unreadNotifs, error: fetchError } = await supabase
-      .from('workspace_notifications')
-      .select('user_id, id, title, message, type, category, created_at')
-      .eq('is_read', false)
-      .order('created_at', { ascending: false })
-      .limit(500);
+    // EDG-26: esta funcao nao entrega a fila. Quem entrega
+    // `scheduled_notifications` e o worker `dispatch-notification-queue`
+    // (cron notification-queue-dispatch). Antes ela lia
+    // `workspace_notifications`, agrupava por usuario, descartava o
+    // agrupamento e contava usuarios com pendencia como se tivesse entregue.
+    const { count: totalNaoLidas, error: contagemError } = await supabase
+      .from('scheduled_notifications')
+      .select('id', { count: 'exact', head: true })
+      .eq('status', 'scheduled');
+    if (contagemError) throw contagemError;
 
-    if (fetchError) throw fetchError;
-
-    if (!unreadNotifs || unreadNotifs.length === 0) {
-      return new Response(
-        JSON.stringify({ 
-          success: true, 
-          processed: 0,
-          message: 'No unread notifications to process'
-        }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // 3. Group by user
-    const byUser = new Map<string, typeof unreadNotifs>();
-    for (const notif of unreadNotifs) {
-      const existing = byUser.get(notif.user_id) || [];
-      existing.push(notif);
-      byUser.set(notif.user_id, existing);
-    }
-
-    return new Response(
-      JSON.stringify({ 
-        success: true,
-        users_with_unread: byUser.size,
-        total_unread: unreadNotifs.length,
-        cleanup_ran: true,
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    return json({
+      success: true,
+      despachante: 'dispatch-notification-queue',
+      sem_fila: (totalNaoLidas ?? 0) === 0,
+      total_nao_lidas: totalNaoLidas ?? 0,
+      cleanup_ran: true,
+    });
 
   } catch (error) {
     console.error('Queue processing error:', error);
