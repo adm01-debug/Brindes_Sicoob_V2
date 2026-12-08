@@ -6,6 +6,7 @@ import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from "../_sha
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { getCredential } from "../_shared/credentials.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const BitrixSyncSchema = z.object({
   action: z.enum([
