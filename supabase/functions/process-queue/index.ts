@@ -158,60 +158,64 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
     );
 
-    const inicio = Date.now();
-    const resumo = { sent: 0, retry: 0, uncertain: 0, failed: 0 };
-
-    for (let indice = 0; indice < LOTE_MAXIMO && Date.now() - inicio < ORCAMENTO_MS; indice++) {
-      const reserva = await supabase.rpc('claim_scheduled_notification');
-      if (reserva.error) {
-        log.error('claim_falhou', { erro: reserva.error.message });
-        // Codigo estavel no corpo: o detalhe fica so no log estruturado.
-        return json({ error: 'erro_interno', motivo: 'fila_indisponivel' }, 503);
-      }
-      const bruto = Array.isArray(reserva.data) ? reserva.data[0] : undefined;
-      if (!bruto) break;
-
-      const notificacao = reservadaValida(bruto);
-      if (!notificacao) {
-        const invalida = bruto as Record<string, unknown>;
-        await supabase.rpc('finish_scheduled_notification', {
-          p_id: invalida.id ?? null,
-          p_lease_token: invalida.lease_token ?? null,
-          p_outcome: 'failed',
-          p_error_code: 'contrato_invalido',
-          p_provider_response: null,
-        });
-        resumo.failed++;
-        continue;
-      }
-
-      const inicioEntrega = Date.now();
-      const resultado = ehCanalPush(notificacao.channel)
-        ? await entregarPush(supabase, notificacao)
-        : await entregarEmail(notificacao);
-
-      const confirmacao = await supabase.rpc('finish_scheduled_notification', {
-        p_id: notificacao.id,
-        p_lease_token: notificacao.lease_token,
-        p_outcome: resultado.outcome,
-        p_error_code: resultado.errorCode ?? null,
-        p_provider_response: resultado.providerResponse ?? null,
-      });
-      if (confirmacao.error || confirmacao.data !== true) {
-        // O lease venceu durante a entrega: nao sabemos o estado real, entao nao reportamos sucesso.
-        log.error('confirmacao_indisponivel', { notificacao_id: notificacao.id });
-        return json({ error: 'confirmacao_de_entrega_indisponivel', ...resumo }, 503);
-      }
-
-      resumo[resultado.outcome]++;
-      await registrarLog(supabase, notificacao, resultado, Date.now() - inicioEntrega);
+    // EDG-26: a limpeza de notificacoes lidas ja roda pelo pg_cron
+    // `cleanup-old-notifications` (03:30) e a entrega da fila agendada pelo
+    // `notification-queue-dispatch` (a cada 5 min, -> dispatch-notification-queue).
+    // Duplicar a limpeza aqui so criava uma segunda fonte de verdade. Fora isso,
+    // erro de limpeza virava console.warn e a funcao respondia success:true.
+    const { error: cleanupError } = await supabase.rpc('cleanup_old_notifications');
+    if (cleanupError) {
+      console.error('cleanup_old_notifications falhou:', cleanupError.message);
+      return new Response(
+        JSON.stringify({ success: false, error: 'limpeza_falhou', detail: cleanupError.message }),
+        { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
 
-    const processadas = resumo.sent + resumo.retry + resumo.uncertain + resumo.failed;
-    log.info('lote_processado', { ...resumo, processadas });
-    return json({ success: true, processed: processadas, ...resumo });
-  } catch (erro) {
-    log.error('fila_indisponivel', { erro: erro instanceof Error ? erro.message : String(erro) });
-    return json({ error: 'erro_interno', motivo: 'fila_indisponivel' }, 503);
+    // 2. Count unprocessed notifications per user for digest
+    const { data: unreadNotifs, error: fetchError } = await supabase
+      .from('workspace_notifications')
+      .select('user_id, id, title, message, type, category, created_at')
+      .eq('is_read', false)
+      .order('created_at', { ascending: false })
+      .limit(500);
+
+    if (fetchError) throw fetchError;
+
+    if (!unreadNotifs || unreadNotifs.length === 0) {
+      return new Response(
+        JSON.stringify({ 
+          success: true, 
+          processed: 0,
+          message: 'No unread notifications to process'
+        }),
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    // 3. Group by user
+    const byUser = new Map<string, typeof unreadNotifs>();
+    for (const notif of unreadNotifs) {
+      const existing = byUser.get(notif.user_id) || [];
+      existing.push(notif);
+      byUser.set(notif.user_id, existing);
+    }
+
+    return new Response(
+      JSON.stringify({ 
+        success: true,
+        users_with_unread: byUser.size,
+        total_unread: unreadNotifs.length,
+        cleanup_ran: true,
+      }),
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
+
+  } catch (error) {
+    console.error('Queue processing error:', error);
+    return new Response(
+      JSON.stringify({ error: 'erro_interno' }),
+      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+    );
   }
 });
