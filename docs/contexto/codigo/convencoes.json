@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (838)",
+   "tests/ (839)",
    "e2e/ (155)",
    "outro (62)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(adm18): filtro por cupom e origem no historico de resgates (#777)",
+   "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)",
    "fix(lint): mantem a main dentro do teto de complexidade do ESLint (#775)",
    "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)",
-   "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)",
-   "fix(notificacoes): painel omnichannel fica restrito a admin/dev e ao proprio usuario (ADM-28) (#711)",
-   "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)"
+   "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

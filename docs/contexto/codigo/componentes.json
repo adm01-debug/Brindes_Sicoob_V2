@@ -1752,7 +1752,7 @@
     "CouponRedemptionsPanel"
    ],
    "export_default": null,
-   "linhas": 138,
+   "linhas": 168,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -15789,7 +15789,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 282,
+   "usado_por": 283,
    "orfao": false
   },
   {

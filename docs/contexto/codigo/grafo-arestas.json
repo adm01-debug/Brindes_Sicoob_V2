@@ -275,6 +275,7 @@
   "src/components/admin/CouponRedemptionsPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts",

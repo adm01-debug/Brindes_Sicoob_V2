@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1117,
+ "total": 1118,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 885
+  "unit": 886
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 838
+   "arquivos": 839
   },
   {
    "padrao": "e2e/",
@@ -2401,6 +2401,15 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/components/admin/CouponRedemptionsPanel.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/admin/MaskedSuffixBadge.test.tsx",
@@ -9882,6 +9891,7 @@
   "src/components/BridgeStatusBanner.tsx": 3,
   "src/components/LoadingScreen.tsx": 1,
   "src/components/a11y/AriaLive.tsx": 1,
+  "src/components/admin/CouponRedemptionsPanel.tsx": 1,
   "src/components/admin/OwnershipRepairDialog.tsx": 1,
   "src/components/admin/ProductsManager.tsx": 1,
   "src/components/admin/RlsIntegrationTestsDialog.tsx": 1,

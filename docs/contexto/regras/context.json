@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
+  "sha": "ccfcda8a5916f106af2960c9839000ac46311350",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-07 23:27 UTC",
-  "files_total": 5683,
-  "code_files": 4233,
-  "code_lines": 621103
+  "generated_at": "2026-12-08 00:01 UTC",
+  "files_total": 5684,
+  "code_files": 4234,
+  "code_lines": 621198
  },
  "version": "1.3.2",
- "facts_hash": "05b012f0a073ec8f",
+ "facts_hash": "ead242a5eab64ae3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -400,7 +400,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1649,
-   ".tsx": 1593,
+   ".tsx": 1594,
    ".sql": 757,
    ".mjs": 165,
    ".py": 76,
@@ -68109,7 +68109,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1391,
+  "components_count": 1392,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -71071,7 +71071,7 @@
   {
    "module": "src/components",
    "files": 1170,
-   "lines": 174911,
+   "lines": 174941,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72928,8 +72928,8 @@
   },
   {
    "module": "tests",
-   "files": 862,
-   "lines": 108030,
+   "files": 863,
+   "lines": 108095,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -131856,6 +131856,22 @@
    {
     "file": "tests/components/admin/BlogPostsTab.test.tsx",
     "name": "traduz 42501 e 23505 em frases, sem vazar SQL"
+   },
+   {
+    "file": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+    "name": "CouponRedemptionsPanel"
+   },
+   {
+    "file": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+    "name": "mostra todos os resgates quando o filtro esta vazio"
+   },
+   {
+    "file": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+    "name": "filtra pelo codigo do cupom e recalcula o total concedido"
+   },
+   {
+    "file": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+    "name": "filtra pela origem traduzida e avisa quando nada corresponde"
    },
    {
     "file": "tests/components/admin/MaskedSuffixBadge.test.tsx",
@@ -203604,7 +203620,7 @@
   },
   "src/components/admin/CouponRedemptionsPanel.tsx": {
    "path": "src/components/admin/CouponRedemptionsPanel.tsx",
-   "lines": 138,
+   "lines": 168,
    "exports": [
     "function CouponRedemptionsPanel"
    ],
@@ -269488,6 +269504,21 @@
     "traduz 42501 e 23505 em frases, sem vazar SQL"
    ]
   },
+  "tests/components/admin/CouponRedemptionsPanel.test.tsx": {
+   "path": "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+   "lines": 65,
+   "is_test": true,
+   "rule_comments": [
+    "inteira. O filtro nao pode esconder o total concedido nem inventar estado"
+   ],
+   "doc": "O historico de resgates de cupom (ADM-18) ganhou filtro por codigo e por origem: com muitos resgates, achar um cupom especifico exigia rolar a lista inteira. O filtro nao pode esconder o total concedido nem inventar estado vazio quando a lista original tem itens.",
+   "tests": [
+    "CouponRedemptionsPanel",
+    "mostra todos os resgates quando o filtro esta vazio",
+    "filtra pelo codigo do cupom e recalcula o total concedido",
+    "filtra pela origem traduzida e avisa quando nada corresponde"
+   ]
+  },
   "tests/components/admin/MaskedSuffixBadge.test.tsx": {
    "path": "tests/components/admin/MaskedSuffixBadge.test.tsx",
    "lines": 91,
@@ -283101,10 +283132,27 @@
   }
  },
  "git": {
-  "sha": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
+  "sha": "ccfcda8a5916f106af2960c9839000ac46311350",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "ccfcda8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(adm18): filtro por cupom e origem no historico de resgates (#777)",
+    "files": [
+     "src/components/admin/CouponRedemptionsPanel.tsx",
+     "tests/components/admin/CouponRedemptionsPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "20b1228",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)",
+    "files": []
+   },
    {
     "sha": "e5748f5",
     "date": "2026-12-07",
@@ -283794,50 +283842,20 @@
      "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
      "tests/lib/usage-telemetry.test.ts"
     ]
-   },
-   {
-    "sha": "3ace68e",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "feat(sincronizacao): espelho de fornecedor/transportadora/colaborador + DAT-01, PLC-47 (#767)",
-    "files": [
-     "docs/SINCRONIZACAO_ENTRE_SISTEMAS.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
-     "src/components/admin/suppliers-manager/useSuppliersManager.ts",
-     "src/components/kit-builder/FreightEstimator.tsx",
-     "src/lib/carriers-for-destination.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/sincronizar-cadastros-externos/index.ts",
-     "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
-     "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
-     "tests/lib/carriers-for-destination.test.ts",
-     "tests/lib/suppliers-from-singu.test.ts"
-    ]
-   },
-   {
-    "sha": "f828228",
-    "date": "2026-12-06",
-    "author": "adm01-debug",
-    "subject": "docs(inventario): gamificacao e loja de recompensas saem como nao implementadas (DOC-22) (#736)",
-    "files": [
-     "docs/API.md",
-     "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    15
+    13
    ],
    [
     "package.json",
     3
+   ],
+   [
+    "src/components/admin/CouponRedemptionsPanel.tsx",
+    2
    ],
    [
     "src/components/mockup/MockupConfigPanel.tsx",
@@ -283892,24 +283910,20 @@
     2
    ],
    [
-    "docs/FUNCIONALIDADES_E_FERRAMENTAS.md",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
-    2
-   ],
-   [
     "inventario/estado/rotas.json",
     2
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "src/pages/admin/AdminPerformancePage.tsx",
     2
    ],
    [
-    "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
-    2
+    "tests/components/admin/CouponRedemptionsPanel.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
+    1
    ]
   ]
  }

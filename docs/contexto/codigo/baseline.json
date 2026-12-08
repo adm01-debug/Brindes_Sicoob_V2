@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e5748f59f2c86daa28d3224a8f502d5a0124622f",
+  "commit": "ccfcda8a5916f106af2960c9839000ac46311350",
   "branch": "main",
-  "data_commit": "2026-12-07T20:16:29-03:00",
+  "data_commit": "2026-12-07T20:38:45-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "ccfcda8",
+    "data": "2026-12-07",
+    "assunto": "feat(adm18): filtro por cupom e origem no historico de resgates (#777)"
+   },
+   {
+    "sha": "20b1228",
+    "data": "2026-12-07",
+    "assunto": "feat(db): fecha a Etapa 9 — os 676 arquivos de migration rotulados, com os 73 que travam o replay classificados (#607)"
+   },
    {
     "sha": "e5748f5",
     "data": "2026-12-07",
@@ -121,23 +131,13 @@
     "sha": "1ed215a",
     "data": "2026-12-07",
     "assunto": "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)"
-   },
-   {
-    "sha": "144c50b",
-    "data": "2026-12-07",
-    "assunto": "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)"
-   },
-   {
-    "sha": "af2e49b",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): SIC-022 resolvido no banco e na tela; SIC-026 fica PARCIAL so por alcada de categoria (#690)"
    }
   ],
-  "arquivos_mudados_7d": 945,
+  "arquivos_mudados_7d": 946,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 358
+    "mudancas": 359
    },
    {
     "pasta": "src/pages/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/components/search",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5679,
-  "arquivos_codigo": 3497,
-  "linhas_codigo": 548478,
+  "arquivos_total": 5680,
+  "arquivos_codigo": 3498,
+  "linhas_codigo": 548573,
   "rotas": 161,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 308,
   "migrations": 692,
   "cron_jobs": 44,
-  "testes": 1117,
+  "testes": 1118,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 969
@@ -816,7 +816,7 @@
   },
   "src/components": {
    "arquivos": 1170,
-   "linhas": 174911
+   "linhas": 174941
   },
   "src/constants": {
    "arquivos": 3,
@@ -919,8 +919,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 220,
-   "linhas": 35145
+   "arquivos": 221,
+   "linhas": 35210
   },
   "tests/contexts": {
    "arquivos": 3,
