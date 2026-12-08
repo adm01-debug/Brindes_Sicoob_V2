@@ -753,13 +753,18 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Esforço: P
 - Prioridade: P2
 
-### EDG-56  Testes e scripts de integração placeholder
-- Status: STUB/MOCK
+### EDG-56  Testes e scripts de integra\u00e7\u00e3o placeholder
+- Status: RESOLVIDO (E2E P0 fica fora deste item, ver \u00faltima linha)
 - Origem: cobertura de webhooks e health declarada em `docs/OBSERVABILITY.md:121-124` e E2E P0.
-- Evidência no código: `supabase/functions/tests/webhook_test.ts:9-13` (`assertEquals(1, 1)`); `_shared/tests/integration.test.ts:4-15` (scaffold com asserções triviais); `scripts/simulate-webhooks.mjs:5` importa `{ crypto } from 'crypto'` (exportação inexistente; o script falha ao assinar); E2E P0 em `test.skip` incluindo função inexistente `create-order` (`e2e/flows/p0/04-checkout-blocked.spec.ts:11-14`).
-- O que falta: testes reais de `webhook-inbound`/`webhook-dispatcher` e dos cenários P0.
-- Impacto no negócio: regressões nas integrações passam pelo CI sem serem pegas.
-- Esforço: M
+- Evid\u00eancia do defeito: `supabase/functions/tests/webhook_test.ts:9-13` era `assertEquals(1, 1)`; `_shared/tests/integration.test.ts:4-15` comparava constantes (`assertEquals(200, 200)`) e n\u00e3o tocava nenhuma fun\u00e7\u00e3o; `scripts/simulate-webhooks.mjs` rodava mas imprimia **`Result: 0 (undefinedms)`** em todos os 7 cen\u00e1rios \u2014 o `fetch` falhava e a mensagem de erro nunca era exibida, ent\u00e3o o relat\u00f3rio parecia medir algo.
+- Entrega:
+  - `tests/edge-functions/webhook-inbound-assinatura.test.ts` \u2014 5 testes: cabecalho `x-signature-256` e prefixo `sha256=`, assinatura sobre o **corpo cru** (n\u00e3o sobre JSON re-serializado), corpo adulterado falha, segredo errado falha, assinatura determin\u00edstica com 64 hex.
+  - `tests/edge-functions/health-check-contrato.test.ts` \u2014 5 testes sobre `health-check/contract.ts`: OPTIONS 204, GET 200 com `{"status":"ok"}`, 405 com `Allow` para m\u00e9todo errado, `Cache-Control: no-store`, e a sonda n\u00e3o acessa banco nem credencial.
+  - `scripts/simulate-webhooks.mjs` \u2014 passa a imprimir a causa real quando o `fetch` n\u00e3o completa. Rodado contra `cfmzkthhgliqelozlmwu` agora mede lat\u00eancia de verdade (404 para slug inexistente em ~400-1900 ms; 503 no payload de 1 MB).
+  - Arquivos placeholder removidos depois que os novos cobrem o mesmo terreno. As refer\u00eancias que sobraram a `supabase/functions/tests/webhook_test.ts` est\u00e3o em `docs/qa/04-PLANO.md` e nesta pr\u00f3pria doc \u2014 nenhuma em c\u00f3digo, CI ou script.
+- Verificado: 10 testes passando (`npx vitest run` nos dois arquivos); `eslint` no script sem aviso.
+- Fora de escopo: os E2E P0 em `test.skip` (incluindo `create-order`, fun\u00e7\u00e3o que n\u00e3o existe) continuam pulados \u2014 ligar exige decidir o fluxo de checkout, n\u00e3o \u00e9 s\u00f3 remover o skip.
+- Esfor\u00e7o: M
 - Prioridade: P3
 
 ## Fontes lidas
