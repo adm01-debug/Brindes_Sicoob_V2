@@ -300,11 +300,15 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### CRM / Bitrix
 
 ### EDG-10  `bitrix-sync` sem chamador e com ações de deal não implementadas
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `docs/CONNECTORS_INVENTORY.md:13-14` ("Sincronização de orçamentos e pedidos", "Importação de perfis de clientes e organizações"); `Bitrix24Tab.tsx:58` ("Sincronização automática de orçamentos e contatos com o Bitrix24").
-- Evidência no código: nenhum `invoke('bitrix-sync')` (só rótulo em `src/components/navigation/Breadcrumbs.tsx:54`); `bitrix-sync/index.ts:9-17` aceita `create_deal`/`update_deal`, mas o `switch` não os trata e cai em `Unknown action` (`index.ts:573-577`); credencial lida só do ambiente (`index.ts:44-50`), ignorando a salva pela UI; tabelas `bitrix_clients`/`bitrix_deals` sem leitor no front (`src/hooks/useCrmCompanies.ts:3` "Substitui useClients (que usava bitrix_clients)").
-- O que falta: decidir se a importação Bitrix→portal continua; se sim, agendar `sync_full`, implementar `create_deal`/`update_deal`, usar `resolveCredential`; se não, despublicar.
-- Impacto no negócio: a "sincronização automática" prometida na tela de conexões não acontece.
+- Evidência do defeito: `create_deal`/`update_deal` estavam no enum (`index.ts:10-15`) mas o `switch` não os tratava e caía em `Unknown action`; a credencial vinha só de `Deno.env.get('BITRIX24_WEBHOOK_URL')` (`index.ts:44`), ignorando a que a tela de conexões salva; e nenhum arquivo de `src/` chamava `invoke('bitrix-sync')` — só o rótulo de breadcrumb.
+- Entrega:
+  - `create_deal` e `update_deal` implementados (`index.ts:601-663`): validam com `DealInputSchema`, traduzem para os campos do portal via `toBitrixDealFields` (`TITLE`, `COMPANY_ID`, `OPPORTUNITY`, `CURRENCY_ID`, `STAGE_ID`, `CLOSEDATE`, `COMMENTS`), chamam `crm.deal.add` / `crm.deal.update` e refletem o resultado em `bitrix_deals` na hora, sem esperar o próximo `sync_full`. `update_deal` sem `bitrix_id` devolve 400.
+  - Credencial: `getCredential('BITRIX24_WEBHOOK_URL', ...)` (`index.ts:71`), então o que a tela salva vale de verdade e o env fica como fallback.
+  - UI: `src/components/admin/connections/BitrixSyncButton.tsx` — botão "Sincronizar agora" no card do Bitrix24, dispara `sync_full`, mostra a contagem de empresas e negócios ou o erro, e fica desabilitado enquanto o webhook não estiver preenchido. Montado em `Bitrix24Tab.tsx:19,59`.
+- Verificado: `deno check bitrix-sync/index.ts` sem erro; `npx tsc --noEmit` sem erro; `eslint` nos dois arquivos sem aviso; `tests/edge-functions/bitrix-sync-deal.test.ts` — 6 testes passando.
+- O que ficou de fora de propósito: agendar `sync_full` em cron. A UI agora dispara sob demanda; agendar em `pg_cron` é DDL e precisa de decisão à parte.
 - Esforço: M
 - Prioridade: P2
 
@@ -750,13 +754,18 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Esforço: P
 - Prioridade: P2
 
-### EDG-56  Testes e scripts de integração placeholder
-- Status: STUB/MOCK
+### EDG-56  Testes e scripts de integra\u00e7\u00e3o placeholder
+- Status: RESOLVIDO (E2E P0 fica fora deste item, ver \u00faltima linha)
 - Origem: cobertura de webhooks e health declarada em `docs/OBSERVABILITY.md:121-124` e E2E P0.
-- Evidência no código: `supabase/functions/tests/webhook_test.ts:9-13` (`assertEquals(1, 1)`); `_shared/tests/integration.test.ts:4-15` (scaffold com asserções triviais); `scripts/simulate-webhooks.mjs:5` importa `{ crypto } from 'crypto'` (exportação inexistente; o script falha ao assinar); E2E P0 em `test.skip` incluindo função inexistente `create-order` (`e2e/flows/p0/04-checkout-blocked.spec.ts:11-14`).
-- O que falta: testes reais de `webhook-inbound`/`webhook-dispatcher` e dos cenários P0.
-- Impacto no negócio: regressões nas integrações passam pelo CI sem serem pegas.
-- Esforço: M
+- Evid\u00eancia do defeito: `supabase/functions/tests/webhook_test.ts:9-13` era `assertEquals(1, 1)`; `_shared/tests/integration.test.ts:4-15` comparava constantes (`assertEquals(200, 200)`) e n\u00e3o tocava nenhuma fun\u00e7\u00e3o; `scripts/simulate-webhooks.mjs` rodava mas imprimia **`Result: 0 (undefinedms)`** em todos os 7 cen\u00e1rios \u2014 o `fetch` falhava e a mensagem de erro nunca era exibida, ent\u00e3o o relat\u00f3rio parecia medir algo.
+- Entrega:
+  - `tests/edge-functions/webhook-inbound-assinatura.test.ts` \u2014 5 testes: cabecalho `x-signature-256` e prefixo `sha256=`, assinatura sobre o **corpo cru** (n\u00e3o sobre JSON re-serializado), corpo adulterado falha, segredo errado falha, assinatura determin\u00edstica com 64 hex.
+  - `tests/edge-functions/health-check-contrato.test.ts` \u2014 5 testes sobre `health-check/contract.ts`: OPTIONS 204, GET 200 com `{"status":"ok"}`, 405 com `Allow` para m\u00e9todo errado, `Cache-Control: no-store`, e a sonda n\u00e3o acessa banco nem credencial.
+  - `scripts/simulate-webhooks.mjs` \u2014 passa a imprimir a causa real quando o `fetch` n\u00e3o completa. Rodado contra `cfmzkthhgliqelozlmwu` agora mede lat\u00eancia de verdade (404 para slug inexistente em ~400-1900 ms; 503 no payload de 1 MB).
+  - Arquivos placeholder removidos depois que os novos cobrem o mesmo terreno. As refer\u00eancias que sobraram a `supabase/functions/tests/webhook_test.ts` est\u00e3o em `docs/qa/04-PLANO.md` e nesta pr\u00f3pria doc \u2014 nenhuma em c\u00f3digo, CI ou script.
+- Verificado: 10 testes passando (`npx vitest run` nos dois arquivos); `eslint` no script sem aviso.
+- Fora de escopo: os E2E P0 em `test.skip` (incluindo `create-order`, fun\u00e7\u00e3o que n\u00e3o existe) continuam pulados \u2014 ligar exige decidir o fluxo de checkout, n\u00e3o \u00e9 s\u00f3 remover o skip.
+- Esfor\u00e7o: M
 - Prioridade: P3
 
 ## Fontes lidas
