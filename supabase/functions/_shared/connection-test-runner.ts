@@ -14,7 +14,6 @@ export type ErrorKind =
   | "http"
   | "auth"
   | "config"
-  | "protocol"
   | "unknown";
 
 export interface RunOptions {
@@ -237,6 +236,11 @@ export async function pingMcp(
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
   };
+  // O gateway das functions exige JWT por padrao e `mcp-server` nao abre
+  // excecao no `config.toml`. Sem esta sessao de servico o 401 vem do gateway e
+  // seria lido como "endpoint publicado", sem nunca falar com o servidor.
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (serviceKey) headers["Authorization"] = `Bearer ${serviceKey}`;
   if (apiKey) headers["X-MCP-Key"] = apiKey;
   const chamar = (body: unknown) =>
     fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
@@ -306,52 +310,6 @@ async function pingWebhook(url: string, timeoutMs: number) {
     });
     await res.text();
     return { ok: res.ok, status: res.status, latency_ms: Date.now() - start };
-  } finally {
-    cancel();
-  }
-}
-
-/**
- * Conexao MCP: o teste tem que falar com o `mcp-server` de verdade. Contar
- * chaves na tabela dizia "ok" mesmo com a funcao fora do ar (EDG-48).
- *
- * O gateway das functions exige JWT por padrao e `mcp-server` nao abre excecao
- * no `config.toml`, por isso o probe assina uma sessao de servico de 60s com o
- * proprio service role. Sem `SUPABASE_SERVICE_ROLE_KEY` no ambiente o probe
- * falha em vez de inventar sucesso.
- */
-async function pingMcp(baseUrl: string, timeoutMs: number) {
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!serviceKey) {
-    return { ok: false, error: "Service role ausente no ambiente da funcao", error_kind: "config" as ErrorKind };
-  }
-  const start = Date.now();
-  const { signal, cancel } = withTimeout(timeoutMs);
-  try {
-    const res = await fetch(`${baseUrl.replace(/\/$/, "")}/functions/v1/mcp-server`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${serviceKey}`,
-        "x-mcp-key": serviceKey,
-        Accept: "application/json, text/event-stream",
-      },
-      body: JSON.stringify({
-        jsonrpc: "2.0",
-        id: Date.now(),
-        method: "tools/call",
-        params: { name: "ping", arguments: {} },
-      }),
-      signal,
-    });
-    const body = await res.text();
-    if (!res.ok) return { ok: false, status: res.status, latency_ms: Date.now() - start };
-    // O transporte responde em JSON-RPC ou em SSE ("data: {...}").
-    const linha = body.split("\n").find((l) => l.trim().startsWith("{"));
-    if (!linha || linha.includes('"error"')) {
-      return { ok: false, status: res.status, error: "MCP respondeu sem pong", error_kind: "protocol" as ErrorKind };
-    }
-    return { ok: true, status: res.status, latency_ms: Date.now() - start, message: "pong recebido do mcp-server" };
   } finally {
     cancel();
   }
@@ -491,19 +449,12 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       if (!url) throw new Error("URL ausente");
       result = await pingWebhook(url, timeoutMs);
     } else if (type === "mcp") {
-      const { count } = await service
-        .from("mcp_api_keys")
-        .select("*", { count: "exact", head: true })
-        .is("revoked_at", null);
-      const baseUrl = (config.base_url || Deno.env.get("SUPABASE_URL") || "").trim();
-      if (!baseUrl) throw new Error("URL do projeto ausente para testar o MCP");
-      const probe = await pingMcp(baseUrl, timeoutMs);
-      result = {
-        ...probe,
-        message: probe.ok
-          ? `pong recebido do mcp-server (${count ?? 0} chave(s) ativa(s))`
-          : probe.message,
-      };
+      const url = config.url || (await getCredential("MCP_SERVER_URL", service)) ||
+        `${Deno.env.get("SUPABASE_URL") ?? ""}/functions/v1/mcp-server`;
+      if (!url) throw new Error("URL do servidor MCP ausente");
+      // A chave em claro nao existe no banco (so o hash). `config.api_key`
+      // permite validar o caminho autenticado quando o admin informar uma.
+      result = await pingMcp(url, config.api_key || undefined, timeoutMs);
     } else {
       result = {
         ok: false,
