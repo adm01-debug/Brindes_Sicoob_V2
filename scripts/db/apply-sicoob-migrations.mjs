@@ -380,6 +380,10 @@ const TARGETS = [
     file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
     sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
   },
+  {
+    file: "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
+    sha256: "d1b9a6b56883653f4ecc4ce6b8cb49bc37be863f5a5774f0f5d1ea48bf6850b1",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
