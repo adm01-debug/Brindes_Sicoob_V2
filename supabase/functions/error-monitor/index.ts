@@ -18,13 +18,12 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: "error-monitor", requestId, req });
   log.info("monitor_start");
 
-  const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
-  if (!auth.ok) {
-    // QA-62: além do supervisor humano, o cron do banco precisa poder disparar
-    // o monitor sem JWT de pessoa. Sem este caminho a funcao era inagendavel.
-    const denied = await requireInternalService(req);
-    if (denied) return log.respond(auth.response);
-  }
+  // QA-62: o cron entra por credencial interna; humanos seguem exigindo supervisor.
+  const recusa = await requireInternalService(req);
+  const auth = recusa === null
+    ? { ok: true as const, user: { id: "cron" }, role: null }
+    : await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
+  if (!auth.ok) return log.respond(auth.response);
 
   try {
     const supabaseClient = createClient(
