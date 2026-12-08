@@ -1,7 +1,7 @@
 -- ADM-29 (republicacao): o executor real da fila de otimizacoes.
 --
 -- A 20261207000000_executor_fila_otimizacoes.sql tem o mesmo DDL, mas abre e
--- fecha transacao propria (BEGIN;/COMMIT;), o que o aplicador atomico do repo
+-- fecha transacao propria (BEGIN + COMMIT), o que o aplicador atomico do repo
 -- recusa por definicao (scripts/db/apply-sicoob-migrations.mjs:595). Migration
 -- mesclada e imutavel, entao o conteudo e republicado aqui sem o wrapper.
 --

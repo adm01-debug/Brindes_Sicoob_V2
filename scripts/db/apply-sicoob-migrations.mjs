@@ -470,7 +470,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-    sha256: "4e99a4dabe6b7a528c192b136c5d4b290b0b759f3b3d20d50312a7f6f5bed1bb",
+    sha256: "8797ceabab301ebe68e21e09ed80b5afec89332a4761d126dad8dc4e454ffc8d",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
