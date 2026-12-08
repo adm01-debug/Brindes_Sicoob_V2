@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from '@/components/seo/PageSEO';
@@ -10,7 +11,8 @@ import { ClientDetailHeader } from '@/components/clients/ClientDetailHeader';
 import { ClientStatsCards } from '@/components/clients/ClientStatsCards';
 import { OrderCard } from '@/components/orders/OrderCard';
 import { Button } from '@/components/ui/button';
-import { Package, TrendingUp } from 'lucide-react';
+import { Package, TrendingUp, Sparkles } from 'lucide-react';
+import { ExpertChatDialog } from '@/components/expert/ExpertChatDialog';
 import { getCompanyDisplayName } from '@/types/crm';
 
 type ClientHistory = NonNullable<ReturnType<typeof useClientOrdersHistory>['data']>;
@@ -240,6 +242,7 @@ export default function ClientDetailPage() {
     refetch: recarregarHistory,
   } = useClientOrdersHistory(id);
   const { data: topProducts = [], isLoading: loadingProducts } = useClientTopProducts(id);
+  const [flowAberto, setFlowAberto] = useState(false);
 
   if (loadingClient) return CLIENT_FALLBACK;
   // Falha na consulta ao CRM nao e "cliente nao encontrado": antes as duas
@@ -267,6 +270,13 @@ export default function ClientDetailPage() {
 
       <div className="mx-auto w-full max-w-[1920px] space-y-5 px-3 py-3 pb-24 sm:px-4 sm:py-4 md:pb-6 lg:px-6 xl:px-8">
         <ClientDetailHeader client={client} />
+        {/* DOC-03: o Flow aceita clientId/clientName desde sempre, mas nenhuma
+            tela passava esses dados ? o "modo CRM" era inalcancavel. */}
+        <div className="flex justify-end">
+          <Button variant="outline" size="sm" onClick={() => setFlowAberto(true)}>
+            <Sparkles className="mr-2 h-4 w-4" /> Perguntar ao Flow sobre este cliente
+          </Button>
+        </div>
         <ClientStats
           history={history}
           loading={loadingHistory}
@@ -284,6 +294,13 @@ export default function ClientDetailPage() {
           <ClientTopProducts products={topProducts} loading={loadingProducts} />
         </div>
       </div>
+
+      <ExpertChatDialog
+        isOpen={flowAberto}
+        onClose={() => setFlowAberto(false)}
+        clientId={client.id}
+        clientName={name}
+      />
     </>
   );
 }

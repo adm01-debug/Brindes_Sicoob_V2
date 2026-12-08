@@ -1,13 +1,21 @@
 /**
- * Feature Flags — Controle de rollout de funcionalidades.
+ * Registro legado de feature flags (FE-180).
  *
- * Flags são definidas centralmente aqui. Para ativar/desativar,
- * basta alterar o valor default ou configurar via Supabase.
+ * A fonte única para flags novas é `src/lib/system-features.ts`: catálogo
+ * fechado, lido de `public.system_settings` e consumido por
+ * `SystemFeaturesContext` (com papel e rollout — ver `resolveFeatureAccess`).
  *
- * Usage:
- *   import { isFeatureEnabled } from '@/lib/feature-flags';
- *   if (isFeatureEnabled('mfa')) { ... }
+ * Este arquivo foi mantido íntegro porque o inventário abaixo é a única
+ * descrição existente de nove funcionalidades planejadas do produto, com seus
+ * defaults e restrições de papel. Nenhuma das funções tinha importador, então
+ * nada aqui estava valendo em runtime — mas apagar o inventário perderia a
+ * decisão de produto de outro agente.
+ *
+ * Regra: flag que vale alguma coisa entra em `SYSTEM_FEATURES` e é lida do
+ * banco. Nada novo deve ser ligado por default escrito no código.
  */
+
+import { isUserInRollout } from '@/lib/system-features';
 
 export type FeatureFlag =
   | 'mfa'
@@ -125,17 +133,13 @@ export function getFlagRegistry(): Record<FeatureFlag, FlagConfig> {
 
 /**
  * Canary Rollout Helper - Determina se um usuário específico entra no rollout baseado em porcentagem.
+ *
+ * Delega para `isUserInRollout` de `@/lib/system-features`: o hash determinístico
+ * existe em um lugar só, então o balde do usuário é o mesmo nas duas leituras.
+ *
  * @param userId UUID do usuário
  * @param percentage Porcentagem alvo (0-100)
  */
 export function isUserInCanary(userId: string | undefined, percentage: number): boolean {
-  if (!userId) return false;
-  // Hash determinístico simples
-  let hash = 0;
-  for (let i = 0; i < userId.length; i++) {
-    hash = ((hash << 5) - hash) + userId.charCodeAt(i);
-    hash |= 0; // Convert to 32bit integer
-  }
-  const score = Math.abs(hash) % 100;
-  return score < percentage;
+  return isUserInRollout(userId, percentage);
 }

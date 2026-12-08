@@ -116,6 +116,7 @@ export function SystemFeatureToggles() {
               icon={APRESENTACAO[feature.key].icon}
               label={APRESENTACAO[feature.key].label}
               description={feature.description}
+              alcance={descreverAlcance(feature)}
               enabled={!!features[feature.key]}
               onToggle={() => toggleFeature(feature.key)}
             />
@@ -141,15 +142,32 @@ export function SystemFeatureToggles() {
   );
 }
 
+/**
+ * FE-180: papel e rollout definidos no catálogo mudam quem recebe a feature.
+ * Sem isso o admin ligava a flag e não sabia se metade da cooperativa ficaria
+ * de fora — o alcance ficava invisível.
+ */
+function descreverAlcance(feature: (typeof SYSTEM_FEATURES)[number]): string | null {
+  const partes: string[] = [];
+  if (feature.allowedRoles && feature.allowedRoles.length > 0) {
+    partes.push(`só ${feature.allowedRoles.join(', ')}`);
+  }
+  if (typeof feature.rolloutPercentage === 'number') {
+    partes.push(`rollout ${feature.rolloutPercentage}% dos usuários`);
+  }
+  return partes.length > 0 ? partes.join(' · ') : null;
+}
+
 interface FeatureToggleProps {
   icon: ReactNode;
   label: string;
   description: string;
+  alcance: string | null;
   enabled: boolean;
   onToggle: (enabled: boolean) => void;
 }
 
-function FeatureToggle({ icon, label, description, enabled, onToggle }: FeatureToggleProps) {
+function FeatureToggle({ icon, label, description, alcance, enabled, onToggle }: FeatureToggleProps) {
   return (
     <div className="flex items-start justify-between gap-4 p-3 rounded-xl border border-border/40 bg-muted/10 hover:bg-muted/20 transition-colors">
       <div className="flex gap-3">
@@ -159,6 +177,9 @@ function FeatureToggle({ icon, label, description, enabled, onToggle }: FeatureT
         <div>
           <p className="text-xs font-bold">{label}</p>
           <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">{description}</p>
+          {alcance && (
+            <p className="text-[10px] text-primary leading-tight mt-1">Alcance: {alcance}</p>
+          )}
         </div>
       </div>
       <Switch checked={!!enabled} onCheckedChange={onToggle} />

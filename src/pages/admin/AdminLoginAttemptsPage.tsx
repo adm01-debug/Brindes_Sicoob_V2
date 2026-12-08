@@ -24,6 +24,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { PageSEO } from '@/components/seo/PageSEO';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 type LoginAttemptData = NonNullable<ReturnType<typeof useLoginAttempts>['data']>;
 type LoginAttemptStats = NonNullable<ReturnType<typeof useLoginAttemptStats>['data']>;
 
@@ -245,6 +246,8 @@ function AttemptsTable({
 }
 
 export default function AdminLoginAttemptsPage() {
+  const log = createClientLogger('admin.loginAttempts');
+  log.debug('admin.loginAttempts.view');
   const [page, setPage] = useState(1);
   const [emailFilter, setEmailFilter] = useState('');
   const [successFilter, setSuccessFilter] = useState<boolean | null>(null);

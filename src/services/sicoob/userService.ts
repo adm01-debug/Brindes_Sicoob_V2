@@ -4,15 +4,13 @@ import type { Database, TablesUpdate } from "@/integrations/supabase/types";
 type AppRole = Database["public"]["Enums"]["app_role"];
 
 /**
- * A aba de vínculos grava o papel em `profiles.role` (usado por filtros da
- * aplicação), mas o acesso é decidido por `user_roles` — é de lá que
- * `has_role`, `is_gestor_compras` e `is_gerente_pa` leem. Este mapa traduz o
- * vocabulário da tela para valores que existem em `app_role`; sem ele o botão
- * "definir papel" atualiza a ficha do usuário e não concede nenhum acesso.
+ * O acesso é decidido por `user_roles` — é de lá que `has_role`,
+ * `is_gestor_compras` e `is_gerente_pa` leem. Este mapa traduz o vocabulário
+ * da tela para valores que existem em `app_role`; sem ele o botão "definir
+ * papel" atualiza a ficha do usuário e não concede nenhum acesso.
  *
- * `gestor_pa` e `gestor_singular` são vocabulário legado de `profiles.role`:
- * não existem no enum `app_role` e continuam sendo gravados como estão para
- * não quebrar os filtros de `orderService`.
+ * `gestor_pa` e `gestor_singular` são vocabulário legado da tela: não existem
+ * no enum `app_role` e por isso nunca são gravados no banco (SIC-010).
  */
 export const APP_ROLE_BY_UI_ROLE: Record<string, AppRole> = {
   admin: "admin",
@@ -91,24 +89,40 @@ export function sicoobActorGates(rawRoles: readonly string[]): SicoobActorGates 
  * `authUserId` é o id de `auth.users` (ou seja, `profiles.user_id`), não o id
  * da ficha. Substitui os papéis gerenciados pela tela (preservando `dev`) para
  * que a lista de permissões não acumule papéis antigos.
+ *
+ * SIC-010: a concessão acontece **antes** da limpeza. Papéis são aditivos, e
+ * uma falha na concessão (RLS, rede) deixava a conta sem papel nenhum, porque
+ * o delete já tinha rodado. Nessa ordem, a falha preserva o papel antigo.
  */
 export async function syncUserRole(userId: string, uiRole: string): Promise<AppRole> {
   const appRole = APP_ROLE_BY_UI_ROLE[uiRole];
   if (!appRole) throw new Error(`Papel sem equivalente em app_role: ${uiRole}`);
 
+  if (PRESERVED_APP_ROLES.includes(appRole)) {
+    const { error: cleanupError } = await supabase
+      .from("user_roles")
+      .delete()
+      .eq("user_id", userId)
+      .not("role", "in", `(${PRESERVED_APP_ROLES.join(",")})`);
+    if (cleanupError) throw cleanupError;
+    return appRole;
+  }
+
+  const { error: grantError } = await supabase
+    .from("user_roles")
+    .upsert(
+      { user_id: userId, role: appRole },
+      { onConflict: "user_id,role", ignoreDuplicates: true },
+    );
+  if (grantError) throw grantError;
+
   const { error: deleteError } = await supabase
     .from("user_roles")
     .delete()
     .eq("user_id", userId)
+    .neq("role", appRole)
     .not("role", "in", `(${PRESERVED_APP_ROLES.join(",")})`);
   if (deleteError) throw deleteError;
-
-  if (PRESERVED_APP_ROLES.includes(appRole)) return appRole;
-
-  const { error: insertError } = await supabase
-    .from("user_roles")
-    .insert({ user_id: userId, role: appRole });
-  if (insertError) throw insertError;
 
   return appRole;
 }
@@ -143,7 +157,12 @@ function buildProfileUpdates(assignment: SicoobUserAssignment): TablesUpdate<"pr
   const updates: TablesUpdate<"profiles"> = {};
   if (assignment.cooperativaId !== undefined) updates.cooperativa_id = assignment.cooperativaId;
   if (assignment.paId !== undefined) updates.pa_id = assignment.paId;
-  if (assignment.role !== undefined) updates.role = assignment.role;
+  // SIC-010: `profiles.role` não é mais escrito pela tela. O papel vive em
+  // `user_roles` (fonte única) e os triggers `prevent_profile_role_change` e
+  // `prevent_role_self_update` recusam a escrita para quem não é admin — a
+  // aba aceita supervisor, que recebia "Only admins can change the role field
+  // on profiles" ao salvar, e o valor legado (`gestor_pa`) não existe em
+  // `app_role`, então nem os filtros por papel o reconheciam.
   if (assignment.approvalThreshold !== undefined) {
     updates.approval_threshold = assignment.approvalThreshold;
   }
@@ -151,10 +170,10 @@ function buildProfileUpdates(assignment: SicoobUserAssignment): TablesUpdate<"pr
 }
 
 /**
- * `syncUserRole` apaga o papel antigo antes de inserir o novo. Se a conta
- * editada for a do próprio ator, ele perde o `admin` na exclusão e a inserção
- * é recusada pela RLS — a conta fica sem papel nenhum. Trocar o próprio papel
- * é responsabilidade de outro administrador.
+ * `syncUserRole` limpa os papéis gerenciados pela tela depois de conceder o
+ * novo. A conta editada sendo a do próprio ator, ele perderia o `admin` na
+ * limpeza e deixaria de conseguir se recolocar — trocar o próprio papel é
+ * responsabilidade de outro administrador.
  */
 async function assertNotOwnRoleChange(authUserId: string | null): Promise<void> {
   if (authUserId === null) return;
@@ -179,11 +198,16 @@ export async function updateSicoobUserAssignment(
   const authUserId = role === undefined ? null : await resolveAuthUserId(userId);
   await assertNotOwnRoleChange(authUserId);
 
-  const { error } = await supabase
-    .from("profiles")
-    .update(buildProfileUpdates(assignment))
-    .eq("id", userId);
-  if (error) throw error;
+  // Só a troca de papel deixa o update de `profiles` vazio — nesse caso não
+  // há ficha a gravar e o PostgREST recusaria um PATCH sem campos.
+  const profileUpdates = buildProfileUpdates(assignment);
+  if (Object.keys(profileUpdates).length > 0) {
+    const { error } = await supabase
+      .from("profiles")
+      .update(profileUpdates)
+      .eq("id", userId);
+    if (error) throw error;
+  }
 
   if (authUserId === null) return {};
   return { appRole: await syncUserRole(authUserId, role as string) };

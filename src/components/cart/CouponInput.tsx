@@ -9,6 +9,38 @@ import type { Database } from "@/integrations/supabase/types";
 
 type Coupon = Database["public"]["Tables"]["coupons"]["Row"];
 
+/** Erros devolvidos pela RPC `redeem_coupon`, traduzidos para o usuário. */
+const REDEEM_ERROR_MESSAGE: Record<string, string> = {
+  cupom_inexistente: "Cupom inválido ou expirado",
+  cupom_inativo: "Este cupom não está mais ativo",
+  cupom_ainda_nao_ativo: "Este cupom ainda não está ativo",
+  cupom_expirado: "Este cupom expirou",
+  limite_de_uso_atingido: "Este cupom atingiu o limite de uso",
+  valor_minimo_nao_atingido: "O valor do carrinho não atinge o mínimo deste cupom",
+  nao_autenticado: "Entre na sua conta para aplicar o cupom",
+};
+
+interface RedeemResult {
+  ok: boolean;
+  error?: string;
+  code?: string;
+  discount_amount?: number;
+}
+
+/**
+ * Consome o cupom de verdade (ADM-18). A validacao local nao incrementa nada:
+ * o limite so passa a valer quando a RPC grava o resgate e o `usage_count`.
+ */
+async function redeemCoupon(code: string, purchaseAmount: number): Promise<RedeemResult> {
+  const { data, error } = await supabase.rpc("redeem_coupon", {
+    p_code: code.toUpperCase(),
+    p_purchase_amount: purchaseAmount,
+    p_source: "cart",
+  });
+  if (error) throw error;
+  return (data ?? { ok: false, error: "cupom_inexistente" }) as unknown as RedeemResult;
+}
+
 function couponValidationError(coupon: Coupon, now = new Date()): string | null {
   if (coupon.starts_at && new Date(coupon.starts_at) > now) return "Este cupom ainda não está ativo";
   if (coupon.expires_at && new Date(coupon.expires_at) < now) return "Este cupom expirou";
@@ -41,7 +73,25 @@ function CouponForm({ code, loading, onCodeChange, onApply }: { code: string; lo
   );
 }
 
-export function CouponInput() {
+export interface AppliedCouponInfo {
+  code: string;
+  discountAmount: number;
+}
+
+function notifyApplied(
+  onApplied: ((applied: AppliedCouponInfo | null) => void) | undefined,
+  applied: AppliedCouponInfo | null,
+) {
+  if (onApplied) onApplied(applied);
+}
+
+export function CouponInput({
+  purchaseAmount = 0,
+  onApplied,
+}: {
+  purchaseAmount?: number;
+  onApplied?: (applied: AppliedCouponInfo | null) => void;
+}) {
   const [code, setCode] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [appliedCoupon, setAppliedCoupon] = useState<Coupon | null>(null);
@@ -62,8 +112,19 @@ export function CouponInput() {
         return;
       }
 
+      const redeemed = await redeemCoupon(data.code, purchaseAmount);
+      if (!redeemed.ok) {
+        toast.error(REDEEM_ERROR_MESSAGE[redeemed.error ?? ""] ?? "Não foi possível aplicar o cupom");
+        return;
+      }
+
       setAppliedCoupon(data);
-      toast.success(`Cupom ${data.code} aplicado!`);
+      const discount = redeemed.discount_amount ?? 0;
+      notifyApplied(onApplied, { code: data.code, discountAmount: discount });      toast.success(
+        discount > 0
+          ? `Cupom ${data.code} aplicado! Desconto de R$ ${discount.toFixed(2)}`
+          : `Cupom ${data.code} aplicado!`,
+      );
     } catch (err: unknown) {
       toast.error("Erro ao validar cupom");
       console.error(err);
@@ -75,6 +136,7 @@ export function CouponInput() {
   const removeCoupon = () => {
     setAppliedCoupon(null);
     setCode("");
+    onApplied?.(null);
   };
 
   if (appliedCoupon) {

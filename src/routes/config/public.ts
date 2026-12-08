@@ -66,6 +66,10 @@ export const publicRoutes = [
     component: lazyWithRetry(() => import("@/pages/PublicFavoriteListPage"))
   }),
   defineRoute({
+    path: "/magic-up-publico/:token",
+    component: lazyWithRetry(() => import("@/pages/MagicUpPublicSharePage"))
+  }),
+  defineRoute({
     path: "/public/colecao/:token",
     component: lazyWithRetry(() => import("@/pages/PublicCollectionPage"))
   }),
