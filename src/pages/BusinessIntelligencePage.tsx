@@ -275,6 +275,11 @@ function IntelligenceZones({
   return (
     <BICategoryFocusProvider>
       <div className="space-y-4">
+        <ShareDossierButton
+          clientId={clientId}
+          clientName={clientName}
+          ramoAtividade={ramoAtividade}
+        />
         <ClientHealthHero
           clientId={clientId}
           ramoAtividade={ramoAtividade}

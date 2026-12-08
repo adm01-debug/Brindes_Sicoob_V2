@@ -574,11 +574,11 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P3
 
 ### EDG-38  Dossiê BI compartilhável sem criação de link e sem conteúdo
-- Status: PARCIAL
+- Status: PARCIAL ? botão e página pública entregues; segredo dedicado segue dependendo de configuração no Supabase.
 - Origem: rota pública `/dossie/:token` (`src/routes/config/public.ts:61,85`; `src/lib/rbac/route-matrix.ts:54`).
-- Evidência no código: POST que cria o token (`bi-share-dossier/index.ts:127-170`) sem chamador; a página só exibe o payload do token (`src/pages/PublicDossierPage.tsx:42-60`); sem `BI_SHARE_SECRET` a assinatura usa a service role (`index.ts:14`).
-- O que falta: botão "compartilhar dossiê" no BI, conteúdo do dossiê na página pública e segredo dedicado obrigatório.
-- Impacto no negócio: vendedor não consegue enviar o dossiê do cliente por link.
+- O que foi feito: o POST que cria o token (`bi-share-dossier/index.ts:127-170`) ganhou chamador real ? `src/components/bi/ShareDossierButton.tsx` (gerar/copiar link, mostra a data de expiração, mensagem própria quando o servidor responde 503 por falta de segredo), montado em `src/pages/BusinessIntelligencePage.tsx:271`. A página pública já renderizava Health, Radar de categorias, 360, sazonalidade e comparativo setorial.
+- O que ainda falta: definir `BI_SHARE_SECRET` no projeto Supabase. Sem ele `resolveBiShareSecret` devolve `null` e a função falha fechado (503), o que é o comportamento correto ? nenhum link sai assinado com a service role.
+- Impacto no negócio: o vendedor consegue enviar o dossiê do cliente por link de 7 dias, sem depender de PDF.
 - Esforço: P
 - Prioridade: P2
 
