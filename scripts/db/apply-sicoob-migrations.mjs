@@ -380,6 +380,26 @@ const TARGETS = [
     file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
     sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
   },
+  {
+    file: "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    sha256: "a9379fc391a7bc10e592034f33eabcb49d77451d7a85a6517bf92943299d9a39",
+  },
+  {
+    file: "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    sha256: "b5d2fa44eb382c623baad5408397eacdc56b5b4f0bfb1957d5ef7dd062bee614",
+  },
+  {
+    file: "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    sha256: "46e6b0084f3e6d99c806c490b10920cdcb6bca8c88b376c30801ee529c620477",
+  },
+  {
+    file: "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
+    sha256: "6fd479ae2ff68ee7d47de19247b235409294c2bddb32da134a8bde676171f1f9",
+  },
+  {
+    file: "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+    sha256: "0b2309376190507d947057f3625d4890a060043e336cf4ab23dc34356cd77e68",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
