@@ -247,7 +247,7 @@ function TrendIndicator({ category }: { category?: CategoryAggregate }) {
   if (category?.deltaPct === null || category?.deltaPct === undefined) return null;
   if (category.trend === "up") return <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0" title={`Receita 90d vs 90d anteriores: +${Math.round(category.deltaPct)}%`}><TrendingUp className="h-3 w-3" />+{Math.round(category.deltaPct)}%</span>;
   if (category.trend === "down") return <span className="inline-flex items-center gap-0.5 text-[10px] font-semibold text-red-600 dark:text-red-400 tabular-nums shrink-0" title={`Receita 90d vs 90d anteriores: ${Math.round(category.deltaPct)}%`}><TrendingDown className="h-3 w-3" />{Math.round(category.deltaPct)}%</span>;
-  if (category.trend === "stable") return <span className="inline-flex items-center gap-0.5 text-[10px] text-muted-foreground tabular-nums shrink-0" title="Receita estável nos últimos 90d"><Minus className="h-3 w-3" />estável</span>;
+  if (category.trend === "stable") return <span className="inline-flex items-center gap-0.5 text-[10px] text-muted-foreground tabular-nums shrink-0" title="Receita 90d vs 90d anteriores: variação dentro da faixa de ±15%"><Minus className="h-3 w-3" />estável</span>;
   return null;
 }
 
