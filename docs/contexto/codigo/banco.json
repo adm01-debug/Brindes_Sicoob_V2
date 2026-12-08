@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 692,
+ "migrations": 695,
  "seeds": [],
  "avisos": [
   "56 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -510,6 +510,7 @@
   "tg_pa_budget_entries_immutable",
   "tg_pa_budget_respects_cooperativa_ceiling",
   "tg_pa_transfer_respects_cooperativa_ceiling",
+  "tg_quote_respects_pa_alcada",
   "tg_recalc_pa_budget_states",
   "tg_set_order_cost_center",
   "tg_set_updated_at",
@@ -23947,7 +23948,6 @@
    },
    "usada_no_front": 9,
    "usada_em_edges": [
-    "e2e-auth-test",
     "sicoob-seed",
     "sicoob-seed-qa"
    ],
@@ -25332,7 +25332,6 @@
    },
    "usada_no_front": 10,
    "usada_em_edges": [
-    "e2e-auth-test",
     "sicoob-seed",
     "sicoob-seed-qa"
    ],
@@ -27995,7 +27994,6 @@
    "usada_no_front": 40,
    "usada_em_edges": [
     "crm-db-bridge",
-    "e2e-auth-test",
     "expert-chat",
     "force-global-logout",
     "kit-public-view",
@@ -29085,8 +29083,7 @@
    "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
-    "get-app-logs",
-    "qa-block-monitor"
+    "get-app-logs"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -43049,6 +43046,7 @@
     "error-monitor",
     "favorites-watcher",
     "process-batch-export",
+    "process-queue",
     "quote-followup-reminders",
     "seasonal-peak-reminders",
     "send-notification"
@@ -43200,11 +43198,6 @@
    "usada_em": 1
   },
   {
-   "nome": "claim_scheduled_notification",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "claim_sicoob_approval_delivery",
    "definida": true,
    "usada_em": 1
@@ -43217,7 +43210,7 @@
   {
    "nome": "cleanup_old_notifications",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "cleanup_test_auth_orphans",
@@ -43351,11 +43344,6 @@
   },
   {
    "nome": "execute_role_migration_batch",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "finish_scheduled_notification",
    "definida": true,
    "usada_em": 1
   },

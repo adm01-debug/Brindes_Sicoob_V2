@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (840)",
+   "tests/ (842)",
    "e2e/ (155)",
    "outro (62)"
   ],
@@ -33,7 +33,7 @@
    "scripts/rules (10)"
   ],
   "docs": [
-   "docs (67)",
+   "docs (68)",
    "(raiz) (11)",
    ".github (1)"
   ]
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)",
-   "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)",
-   "docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)",
-   "docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)",
-   "fix(skins): qualquer usuario autenticado troca a propria skin (#728)"
+   "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)",
+   "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)",
+   "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)",
+   "docs(adr): ADR 0008 de soft-delete aceita com estado verificado no banco (DOC-44) (#732)",
+   "docs(edges): EDG-55 medido - excedente de vagas caiu de 6 para 3 (#762)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

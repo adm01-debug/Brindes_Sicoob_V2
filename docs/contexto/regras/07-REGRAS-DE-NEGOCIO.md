@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4df4304288` · branch `main` · 2026-12-08 11:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be479d1af8` · branch `main` · 2026-12-08 11:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -834,6 +834,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_pa_transfer_respects_cooperativa_ceiling | AFTER UPDATE OF COOPERATIVA_ID | `postos_atendimento` | `tg_pa_transfer_respects_cooperativa_ceiling` |  |
 | trg_workspace_notification_push | AFTER INSERT | `workspace_notifications` | `trg_workspace_notification_push` |  |
 | trg_industry_recommendations_updated_at | BEFORE UPDATE | `industry_recommendations` | `set_updated_at_industry_recommendations` |  |
+| trg_quote_respects_pa_alcada | BEFORE INSERT OR UPDATE OF STATUS, TOTAL, PA_ID | `quotes` | `tg_quote_respects_pa_alcada` |  |
 | ai_workflows_touch | BEFORE UPDATE | `ai_workflows` | `touch_ai_workflow` |  |
 | trg_audit_evidence_updated_at | BEFORE INSERT OR UPDATE | `audit_evidence` | `touch_audit_evidence_updated_at` |  |
 | trg_pa_budget_value_authority_ins | BEFORE INSERT | `pa_budgets` | `assert_pa_budget_value_authority` |  |
@@ -1159,7 +1160,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `ALL` | compara, escreve | `src/pages/admin/AdminAuditPage.tsx` |
 | `type` | `CANCEL_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `CLEAR_OLD_CACHES` | compara, escreve | `public/sw.js`<br>`src/lib/sw-register.ts` |
-| `type` | `CRITICAL_ERRORS` | escreve | `supabase/functions/qa-block-monitor/index.ts` |
 | `type` | `Column` | escreve | `src/components/quotes/QuoteKanbanBoard.tsx` |
 | `type` | `DELETE` | escreve | `tests/scenarios/notificacoes-aprovacao.mjs` |
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1171,7 +1171,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `REMOVE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `RESET_WIZARD` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
-| `type` | `RLS_VIOLATION` | escreve | `supabase/functions/qa-block-monitor/index.ts` |
 | `type` | `SELECT_COMPARISON` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SELECT_LOCATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SELECT_PRODUCT` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
@@ -1183,7 +1182,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `SET_STEP` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw.js`<br>`src/lib/sw-register.ts` |
 | `type` | `START_NEW_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
-| `type` | `TELEMETRY_OFFLINE` | escreve | `supabase/functions/qa-block-monitor/index.ts` |
 | `type` | `UPDATE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `UPDATE_SPECS` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1454,7 +1452,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +10 |
 | `status` | `short` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
-| … +132 linhas — lista completa em `context.json` | | | |
+| `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
+| `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
+| `status` | `stale` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
+| … +129 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5468,7 +5469,7 @@ _nenhum item encontrado_
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
 | `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +133 linhas — lista completa em `context.json` | |
+| … +131 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5586,7 +5587,6 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/connections-health-check/index.ts` |
 | 1 | `supabase/functions/crm-db-bridge/index.ts` |
 | 50 | `supabase/functions/crm-db-bridge/index.ts` |
-| 1 | `supabase/functions/e2e-auth-test/index.ts` |
 | 10 | `supabase/functions/expert-chat/index.ts` |
 | 1000 | `supabase/functions/expert-chat/index.ts` |
 | 120 | `supabase/functions/expert-chat/index.ts` |
@@ -5599,8 +5599,8 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/magic-up-public-share/index.ts` |
 | 2000 | `supabase/functions/market-intelligence-insights/index.ts` |
 | 0 | `supabase/functions/migration-health-check/index.ts` |
+| 500 | `supabase/functions/process-queue/index.ts` |
 | 1 | `supabase/functions/process-scheduled-reports/index.ts` |
-| 1 | `supabase/functions/qa-block-monitor/index.ts` |
 | 500 | `supabase/functions/quote-followup-reminders/index.ts` |
 | 1 | `supabase/functions/rls-integration-tests/index.ts` |
 | 1 | `supabase/functions/seasonal-peak-reminders/index.ts` |
@@ -5750,6 +5750,9 @@ _nenhum item encontrado_
 | Runtime sem suporte a fetch. | `scripts/db/supabase-sql-client.mjs` |
 | SUPABASE_ACCESS_TOKEN não definido. | `scripts/db/supabase-sql-client.mjs` |
 | SUPABASE_DB_URL inválida. | `scripts/db/supabase-sql-client.mjs` |
+| Falha ao listar funções após a publicação. | `scripts/deploy/publicar-funcoes.mjs` |
+| Funções não publicadas:  | `scripts/deploy/publicar-funcoes.mjs` |
+| Informe --projeto (ou SUPABASE_PROJECT_ID). | `scripts/deploy/publicar-funcoes.mjs` |
 | ${TYPES_REL} sem o bloco public.Tables/Views esperado | `scripts/inventario/gerar-banco.mjs` |
 | ${TYPES_REL} sem tabelas: nao da para conferir a origem da resposta | `scripts/inventario/gerar-banco.mjs` |
 | --entrada exige o caminho do arquivo com a resposta do banco.sql | `scripts/inventario/gerar-banco.mjs` |
@@ -5916,10 +5919,7 @@ _nenhum item encontrado_
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
 | Preencha nome, URL e ao menos um evento | `src/components/admin/connections/WebhooksTab.tsx` |
 | Erro ao adicionar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| Erro ao adicionar localização | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| Erro ao associar técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| Erro ao atualizar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1111 linhas — lista completa em `context.json` | |
+| … +1114 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6030,7 +6030,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7910 testes em 906 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7933 testes em 908 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6143,6 +6143,7 @@ _nenhum item encontrado_
 | `tests/unit/fuzzing.test.ts` | 16 | Fuzz Testing — productFormSchema · Campos de texto · rejeita string gigante no nome · preserva unicode e emojis no nome … |
 | `tests/components/PriceFreshnessBadge.labels-parity.test.tsx` | 15 | PriceFreshnessBadge — paridade de rótulos com getPriceFreshness · rótulo principal sem threshold explícito (catálogo padrão) · usa  · usa singular  … |
 | `tests/components/pages/PageUtilities.test.ts` | 15 | Page Utilities - SellerCartsPage · calculates cart total correctly · handles empty cart · returns correct status colors … |
+| `tests/deploy/contrato-publicacao.test.ts` | 15 | parseFunctionConfig · lê verify_jwt do bloco certo, sem vazar para o seguinte · bloco sem verify_jwt herda o padrão true da CLI · nome com hífen não vira expressão regular … |
 | `tests/functions/aiRecommendationsJsonParsing.test.ts` | 15 | AI Recommendations — JSON parsing (PR inline logic) · parses plain JSON without any markdown fences · strips  · strips generic  … |
 | `tests/hooks/useKitBuilder-extended.test.ts` | 15 | useKitUndoRedo · initializes with empty history · pushes snapshot and enables undo · Kit Builder Pure Functions - Extended … |
 | `tests/hooks/useQuotes-helpers.test.ts` | 15 | Shipping encoding/decoding · encodes shipping into notes · returns null for empty notes without shipping · preserves base notes when no shipping … |
@@ -6333,8 +6334,7 @@ _nenhum item encontrado_
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
-| `tests/hooks/useFavoriteQuickAdd.test.tsx` | 8 | useFavoriteQuickAdd · reflete a inclusão local antes de a gravação remota terminar · serializa duas alterações rápidas e preserva a intenção mais recente · mantém removido quando inclusão e remoção rápidas falham no banco … |
-| … +606 linhas — lista completa em `context.json` | | |
+| … +608 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

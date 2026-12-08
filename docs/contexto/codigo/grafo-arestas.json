@@ -58,6 +58,16 @@
    "scripts/db/check-migration-ledger-drift.mjs",
    "scripts/db/supabase-sql-client.mjs"
   ],
+  "scripts/deploy/preflight-publicacao.mjs": [
+   "scripts/ci/verify-supabase-functions-published.mjs",
+   "scripts/deploy/contrato-publicacao.mjs"
+  ],
+  "scripts/deploy/publicar-funcoes.mjs": [
+   "scripts/ci/verify-supabase-functions-published.mjs"
+  ],
+  "scripts/deploy/sonda-pos-deploy.mjs": [
+   "scripts/deploy/contrato-publicacao.mjs"
+  ],
   "scripts/e2e-cleanup.mjs": [
    "scripts/e2e-target.mjs",
    "scripts/lib/cli.mjs"
@@ -13152,7 +13162,6 @@
    "supabase/functions/_shared/external-fetch.ts"
   ],
   "supabase/functions/e2e-auth-test/index.ts": [
-   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
@@ -13441,7 +13450,6 @@
    "supabase/functions/send-scheduled-reports/report-types.ts"
   ],
   "supabase/functions/qa-block-monitor/index.ts": [
-   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
@@ -13604,7 +13612,6 @@
    "supabase/functions/sicoob-reorder/idempotency.ts"
   ],
   "supabase/functions/sicoob-seed-debug/index.ts": [
-   "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],

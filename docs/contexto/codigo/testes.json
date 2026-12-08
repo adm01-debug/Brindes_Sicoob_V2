@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1119,
+ "total": 1121,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 887
+  "unit": 889
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 840
+   "arquivos": 842
   },
   {
    "padrao": "e2e/",
@@ -4495,6 +4495,17 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/deploy/contrato-publicacao.test.ts",
+   "tipo": "unit",
+   "linhas": 135,
+   "testa": [
+    "scripts/deploy/contrato-publicacao.mjs",
+    "scripts/deploy/preflight-publicacao.mjs",
+    "scripts/deploy/publicar-funcoes.mjs"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "tests/e2e-nav-helper.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -7717,6 +7728,13 @@
    "casos": 8
   },
   {
+   "arquivo": "tests/p0/quote-personalization-cost-coherence.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/p0/rls-data-integrity.test.ts",
    "tipo": "unit",
    "linhas": 199,
@@ -8012,12 +8030,12 @@
   {
    "arquivo": "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx",
    "tipo": "unit",
-   "linhas": 83,
+   "linhas": 99,
    "testa": [
     "src/hooks/useProducts.ts",
     "src/pages/ProductMatchPage.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "tests/pages/PublicFavoriteListPage.test.tsx",
@@ -9059,7 +9077,7 @@
   {
    "arquivo": "tests/security/sicoob-seed-authz.test.ts",
    "tipo": "unit",
-   "linhas": 37,
+   "linhas": 44,
    "testa": [],
    "casos": 3
   },
@@ -9872,6 +9890,9 @@
   "scripts/db/classify-migrations-manifest.mjs": 1,
   "scripts/db/import-api-inventory.mjs": 2,
   "scripts/db/supabase-sql-client.mjs": 3,
+  "scripts/deploy/contrato-publicacao.mjs": 1,
+  "scripts/deploy/preflight-publicacao.mjs": 1,
+  "scripts/deploy/publicar-funcoes.mjs": 1,
   "scripts/e2e-target.mjs": 4,
   "scripts/enterprise-dossier-builder.mjs": 1,
   "scripts/generate-audit-dossier.mjs": 1,

@@ -456,7 +456,7 @@
    "nome": "cleanup-notifications",
    "entrada": "supabase/functions/cleanup-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 62,
+   "linhas": 72,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1039,23 +1039,16 @@
    "nome": "e2e-auth-test",
    "entrada": "supabase/functions/e2e-auth-test/index.ts",
    "arquivos": 1,
-   "linhas": 50,
+   "linhas": 14,
    "verify_jwt": true,
-   "metodos": [
-    "OPTIONS"
-   ],
-   "tabelas": [
-    "pa_budgets",
-    "postos_atendimento",
-    "profiles"
-   ],
+   "metodos": [],
+   "tabelas": [],
    "rpcs": [],
    "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "authorize.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -2572,7 +2565,7 @@
    "nome": "process-queue",
    "entrada": "supabase/functions/process-queue/index.ts",
    "arquivos": 2,
-   "linhas": 288,
+   "linhas": 292,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2580,11 +2573,11 @@
    ],
    "tabelas": [
     "notification_logs",
-    "push_subscriptions"
+    "push_subscriptions",
+    "workspace_notifications"
    ],
    "rpcs": [
-    "claim_scheduled_notification",
-    "finish_scheduled_notification"
+    "cleanup_old_notifications"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2669,22 +2662,16 @@
    "nome": "qa-block-monitor",
    "entrada": "supabase/functions/qa-block-monitor/index.ts",
    "arquivos": 1,
-   "linhas": 72,
+   "linhas": 14,
    "verify_jwt": true,
    "metodos": [],
-   "tabelas": [
-    "query_telemetry"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "authorize.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -3569,7 +3556,7 @@
    "nome": "sicoob-seed-debug",
    "entrada": "supabase/functions/sicoob-seed-debug/index.ts",
    "arquivos": 1,
-   "linhas": 28,
+   "linhas": 14,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [],
@@ -3579,7 +3566,6 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "authorize.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],

@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3249)",
-   "Markdown (969)",
-   "SQL (757)",
+   "TypeScript (3251)",
+   "Markdown (970)",
+   "SQL (760)",
    "JSON (300)",
-   "JavaScript (177)",
+   "JavaScript (181)",
    "Python (76)",
-   "YAML (27)",
+   "YAML (28)",
    "CSS (7)"
   ],
   "linguagem_principal": "TypeScript",
@@ -798,6 +798,48 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/pipeline-entrega.yml",
+   "nome": "Pipeline de entrega",
+   "gatilhos": [
+    "pull_request",
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "dry-run",
+    "validar-referencia",
+    "entrega",
+    "verificar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/check-edge-authorization.mjs",
+    "scripts/ci/check-edge-allowlist-coverage.mjs",
+    "scripts/db/apply-sicoob-migrations.mjs",
+    "scripts/deploy/preflight-publicacao.mjs",
+    "scripts/deploy/publicar-funcoes.mjs",
+    "scripts/deploy/sonda-pos-deploy.mjs"
+   ],
+   "npm_scripts": [
+    "build"
+   ],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node",
+    "supabase/setup-cli"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/security-compliance.yml",
    "nome": "Enterprise Compliance & Audit Reporting",
    "gatilhos": [
@@ -1346,6 +1388,11 @@
    "arquivo": "docs/plano-melhorias-50-etapas.md",
    "titulo": "Runbook de correções e melhorias — 50 etapas",
    "linhas": 102
+  },
+  {
+   "arquivo": "docs/regras-orcamento.md",
+   "titulo": "Regras de preço e custo do orçamento",
+   "linhas": 54
   },
   {
    "arquivo": "docs/secrets.md",
@@ -2154,7 +2201,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 49
+    "ocorrencias": 46
    },
    {
     "papel": "supervisor",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 134,
+ "total": 138,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -174,13 +174,14 @@
   {
    "arquivo": "scripts/check-edge-authorization.mjs",
    "descricao": "* check-edge-authorization",
-   "linhas": 281,
+   "linhas": 288,
    "env": [
     "GITHUB_ACTIONS"
    ],
    "npm_scripts": [],
    "workflows": [
-    "ci.yml"
+    "ci.yml",
+    "pipeline-entrega.yml"
    ],
    "orfao": false
   },
@@ -434,7 +435,9 @@
     "check:edge-allowlist",
     "check:edge-allowlist:listar"
    ],
-   "workflows": [],
+   "workflows": [
+    "pipeline-entrega.yml"
+   ],
    "orfao": false
   },
   {
@@ -517,7 +520,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 1957,
+   "linhas": 1961,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -527,7 +530,8 @@
    "npm_scripts": [],
    "workflows": [
     "apply-sicoob-migrations.yml",
-    "ci.yml"
+    "ci.yml",
+    "pipeline-entrega.yml"
    ],
    "orfao": false
   },
@@ -661,6 +665,53 @@
     "test:edge:integration"
    ],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy/contrato-publicacao.mjs",
+   "descricao": "QA-40 — o que o pipeline de entrega precisa provar ANTES de publicar. O workflow de deploy publicava a lista de funções sem conferir nada além de",
+   "linhas": 100,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy/preflight-publicacao.mjs",
+   "descricao": "Pré-voo do deploy (QA-40): roda antes de publicar qualquer função. Falha o job quando a allowlist cita função que não existe no repositório, ou",
+   "linhas": 64,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "pipeline-entrega.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy/publicar-funcoes.mjs",
+   "descricao": "Publicador único (QA-40). O mesmo loop vive aqui e não num `for` dentro do YAML: a lista vem de",
+   "linhas": 67,
+   "env": [
+    "SUPABASE_PROJECT_ID"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "pipeline-entrega.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/deploy/sonda-pos-deploy.mjs",
+   "descricao": "Sonda pós-deploy (QA-40): prova que o endpoint publicado responde. `supabase functions deploy` terminando com código 0 diz que o código subiu,",
+   "linhas": 49,
+   "env": [
+    "SUPABASE_URL",
+    "VITE_SUPABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "pipeline-entrega.yml"
+   ],
    "orfao": false
   },
   {

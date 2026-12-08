@@ -2,11 +2,61 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4df43042883b4dba162cb61f5a341ad81ee12392",
+  "commit": "be479d1af828eca6c012aacaa8561dea652935b5",
   "branch": "main",
-  "data_commit": "2026-12-08T07:57:56-03:00",
+  "data_commit": "2026-12-08T08:20:48-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "be479d1",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)"
+   },
+   {
+    "sha": "aa59b3d",
+    "data": "2026-12-08",
+    "assunto": "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)"
+   },
+   {
+    "sha": "baf0339",
+    "data": "2026-12-08",
+    "assunto": "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)"
+   },
+   {
+    "sha": "8f3aa09",
+    "data": "2026-12-08",
+    "assunto": "docs(adr): ADR 0008 de soft-delete aceita com estado verificado no banco (DOC-44) (#732)"
+   },
+   {
+    "sha": "30260da",
+    "data": "2026-12-08",
+    "assunto": "docs(edges): EDG-55 medido - excedente de vagas caiu de 6 para 3 (#762)"
+   },
+   {
+    "sha": "a0cd839",
+    "data": "2026-12-08",
+    "assunto": "infra(deploy): pipeline de entrega com dry-run, publicador unico e smoke (QA-40) (#681)"
+   },
+   {
+    "sha": "7df68c1",
+    "data": "2026-12-08",
+    "assunto": "fix(db): corrige policies da ADM-39 para a guarda c44 e destrava o APLICAR (#614)"
+   },
+   {
+    "sha": "b0cef7e",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): falha na limpeza de notificacoes deixa de responder sucesso (EDG-26) (#715)"
+   },
+   {
+    "sha": "ddd8ff8",
+    "data": "2026-12-08",
+    "assunto": "fix(orcamento): servidor deriva e confere o custo da personalizacao (PLA-T037) (#639)"
+   },
+   {
+    "sha": "47afa0a",
+    "data": "2026-12-08",
+    "assunto": "docs(lacunas): DOC-27, EDG-22 e EDG-46 medidos na main (#710)"
+   },
    {
     "sha": "4df4304",
     "data": "2026-12-08",
@@ -81,59 +131,9 @@
     "sha": "cb62378",
     "data": "2026-12-07",
     "assunto": "docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)"
-   },
-   {
-    "sha": "e1a4fb5",
-    "data": "2026-12-07",
-    "assunto": "fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)"
-   },
-   {
-    "sha": "1811dc4",
-    "data": "2026-12-07",
-    "assunto": "fix(plc-38): limita as 3 rotas publicas sem protecao (#694)"
-   },
-   {
-    "sha": "085ab39",
-    "data": "2026-12-07",
-    "assunto": "fix(ia): recomendacoes avisam quando a selecao e automatica (EDG-02) (#712)"
-   },
-   {
-    "sha": "0721a6d",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): match cobre catalogo inteiro e cupom medido no banco (FE-132, ADM-18) (#721)"
-   },
-   {
-    "sha": "a2456fb",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): ajuda do menu e exportacao Excel de clientes ja existem no codigo (#726)"
-   },
-   {
-    "sha": "87dad75",
-    "data": "2026-12-07",
-    "assunto": "fix(bi): categoria sem base de comparacao deixa de ser rotulada estavel (ADM-40) (#742)"
-   },
-   {
-    "sha": "253d543",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): EDG-16 resolvido - segredo HMAC chega a entrada e a saida via resolveCredential (#689)"
-   },
-   {
-    "sha": "07c7896",
-    "data": "2026-12-07",
-    "assunto": "chore(deps)(deps-dev): bump the development-all group with 2 updates (#773)"
-   },
-   {
-    "sha": "87e0dfa",
-    "data": "2026-12-07",
-    "assunto": "feat(flow): ficha do cliente abre o Flow em modo CRM com os dados do cliente (#725)"
-   },
-   {
-    "sha": "672cf45",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): DOC-19 ja resolvido - grafico de historico de precos montado na pagina do produto (#731)"
    }
   ],
-  "arquivos_mudados_7d": 948,
+  "arquivos_mudados_7d": 965,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 124
+    "mudancas": 126
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 106
+    "mudancas": 105
    },
    {
     "pasta": "src/components/products",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/kit-builder",
-    "mudancas": 49
+    "mudancas": 46
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -208,10 +208,6 @@
    {
     "arquivo": "package.json",
     "mudancas": 17
-   },
-   {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 12
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
@@ -226,12 +222,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 11
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 10
    },
    {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 11
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 10
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
@@ -246,7 +242,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
    {
@@ -258,15 +254,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 8
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -278,11 +270,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 7
    },
    {
@@ -290,18 +282,26 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
+    "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5681,
-  "arquivos_codigo": 3499,
-  "linhas_codigo": 548729,
+  "arquivos_total": 5692,
+  "arquivos_codigo": 3505,
+  "linhas_codigo": 549135,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 418,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 692,
+  "migrations": 695,
   "cron_jobs": 44,
-  "testes": 1119,
-  "workflows": 20,
-  "scripts": 134,
-  "docs_md": 969
+  "testes": 1121,
+  "workflows": 21,
+  "scripts": 138,
+  "docs_md": 970
  },
  "por_pasta": {
   "docs/execucao": {
@@ -520,7 +520,7 @@
   },
   "scripts/check-edge-authorization.mjs": {
    "arquivos": 1,
-   "linhas": 281
+   "linhas": 288
   },
   "scripts/check-edge-functions-health.mjs": {
    "arquivos": 1,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4148
+   "linhas": 4152
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -621,6 +621,10 @@
   "scripts/deno-test.mjs": {
    "arquivos": 1,
    "linhas": 84
+  },
+  "scripts/deploy": {
+   "arquivos": 4,
+   "linhas": 280
   },
   "scripts/e2e-cleanup.mjs": {
    "arquivos": 1,
@@ -880,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 256,
-   "linhas": 43587
+   "linhas": 43493
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -934,6 +938,10 @@
    "arquivos": 1,
    "linhas": 31
   },
+  "tests/deploy": {
+   "arquivos": 1,
+   "linhas": 135
+  },
   "tests/e2e": {
    "arquivos": 8,
    "linhas": 1064
@@ -979,12 +987,12 @@
    "linhas": 65
   },
   "tests/p0": {
-   "arquivos": 11,
-   "linhas": 1030
+   "arquivos": 12,
+   "linhas": 1081
   },
   "tests/pages": {
    "arquivos": 46,
-   "linhas": 4741
+   "linhas": 4757
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1020,7 +1028,7 @@
   },
   "tests/security": {
    "arquivos": 11,
-   "linhas": 1591
+   "linhas": 1598
   },
   "tests/services": {
    "arquivos": 19,
@@ -1113,12 +1121,12 @@
    "linhas": 2197
   },
   {
-   "arquivo": "supabase/functions/external-db-bridge/index.ts",
+   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "linhas": 1961
   },
   {
-   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1957
+   "arquivo": "supabase/functions/external-db-bridge/index.ts",
+   "linhas": 1961
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
@@ -1206,8 +1214,8 @@
   }
  ],
  "qualidade": {
-  "any": 520,
-  "console_log": 525,
+  "any": 519,
+  "console_log": 528,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
