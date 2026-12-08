@@ -62,6 +62,24 @@ existem mais** na `main` (o BI migrou para `src/hooks/bi/` e `src/components/sic
 testes exigiria reescrevê-los contra as APIs novas — é trabalho de teste novo, não recuperação de trabalho
 perdido. Ficam listados aqui para virar tarefa própria.
 
+
+## Prova por camada (o que o sistema entrega)
+
+| Camada | Como foi comparado | Resultado |
+|---|---|---|
+| Edge Functions (back end) | diretórios `supabase/functions/*` das 519 branches contra os **116** da `main` | **0 ausentes** — as 42 que apareciam como "novas" (ex.: `process-queue`, `send-notification`, `bi-share-dossier`, `quote-followup-reminders`, `ownership-repair`) já existem na `main` |
+| Banco (tabelas) | `CREATE TABLE` de toda migration exclusiva contra as **554** tabelas conhecidas da `main` (migrations + `types.ts`) | **0 tabelas perdidas** — o único "faltante" era o schema `private`, presente na main |
+| Migrations críticas | comparação por nome + conteúdo | `20261030120000_quote_price_attestation_gate.sql` (atestado de preço) e `20261016180000_harden_storage_and_public_favorites_acl.sql` estão na `main` como `20261117092000_quote_price_attestation_gate.sql` e `20261118130000_harden_storage_and_public_favorites_acl.sql` |
+| UI / componentes | 64 caminhos de código inexistentes na `main`, validados por export e por equivalente funcional | **0 capacidades perdidas** (tabela acima) |
+| Rotas | `src/routes/` da `main` (`config/*` + `src/App.tsx`) vs `app-router.tsx` das branches | arquitetura trocada, nada removido |
+
+## Decisão sobre os 3 arquivos de código morto
+
+`src/services/encryption.ts`, `src/utils/quotePdfUtils.ts`, `src/utils/quote-data-mapper.ts` e
+`src/components/admin/DiscountApprovalQueue.tsx` não voltam: **nenhum tem importador** na própria branch.
+Recuperá-los criaria código sem consumidor — o oposto do que esta auditoria quer (funcionalidade integrada
+ponta a ponta). Ficam recuperáveis nas tags `arquivo/20261208/*` se algum dia forem necessários.
+
 ## Conclusão
 
 - **0 capacidades perdidas** nas 519 branches arquivadas; **501 tags `arquivo/20261208/<slug>`** no remoto
