@@ -16,6 +16,7 @@ import { AdminDataTable, type Column } from "@/components/admin/common/AdminData
 import { logAdminAction } from "@/utils/adminAudit";
 import type { Tables } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
+import { invalidarCmsConfig } from '@/hooks/useCmsConfig';
 import { BlogPostsTab } from '@/components/admin/cms/BlogPostsTab';
 import { PortfolioItemsTab } from '@/components/admin/cms/PortfolioItemsTab';
 // XLSX will be loaded dynamically when needed
