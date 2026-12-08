@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { useNotificationPreferences } from "@/hooks/infrastructure/useNotificationPreferences";
+import { useIsDndActive, useNotificationPreferences } from "@/hooks/infrastructure/useNotificationPreferences";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NotificationOmnichannelPanel } from "./NotificationOmnichannelPanel";
+import { useAuth } from "@/contexts/AuthContext";
 
 type PreferencesState = ReturnType<typeof useNotificationPreferences>["preferences"];
 type UpdatePreferences = ReturnType<typeof useNotificationPreferences>["updatePreferences"];
@@ -36,6 +37,26 @@ function NotificationChannels({ preferences, update }: { preferences: Preference
   );
 }
 
+export function DndStatusBanner({ enabled }: { enabled: boolean }) {
+  const { data: ativo } = useIsDndActive(enabled);
+  if (!enabled) return null;
+
+  if (ativo) {
+    return (
+      <div className="flex items-start gap-2 rounded-md border border-border bg-muted/50 p-3 pl-9 text-xs text-muted-foreground" role="status">
+        <Moon className="mt-0.5 h-4 w-4 text-primary" />
+        <p>Silêncio ativo agora. Notificações que chegarem neste período ficam guardadas e são entregues quando ele terminar.</p>
+      </div>
+    );
+  }
+
+  return (
+    <p className="pl-9 text-xs text-muted-foreground" role="status">
+      Fora do período de silêncio: as notificações são entregues normalmente.
+    </p>
+  );
+}
+
 function QuietHours({ preferences, update }: { preferences: PreferencesState; update: UpdatePreferences }) {
   return (
     <div className="space-y-4">
@@ -45,6 +66,7 @@ function QuietHours({ preferences, update }: { preferences: PreferencesState; up
         <div className="space-y-1.5"><Label className="text-xs">Início</Label><div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-muted-foreground" /><Input type="time" value={preferences.dnd_start?.substring(0, 5)} onChange={(event) => update({ dnd_start: event.target.value })} className="h-8" /></div></div>
         <div className="space-y-1.5"><Label className="text-xs">Fim</Label><div className="flex items-center gap-2"><Clock className="h-3.5 w-3.5 text-muted-foreground" /><Input type="time" value={preferences.dnd_end?.substring(0, 5)} onChange={(event) => update({ dnd_end: event.target.value })} className="h-8" /></div></div>
       </div> : null}
+      <DndStatusBanner enabled={Boolean(preferences?.dnd_enabled)} />
     </div>
   );
 }
@@ -74,6 +96,10 @@ function PreferencesCard({ preferences, update }: { preferences: PreferencesStat
 export function NotificationPreferences() {
   const { preferences, isLoading, updatePreferences } = useNotificationPreferences();
   const [activeView, setActiveView] = useState("preferences");
+  // ADM-28: o painel mostra logs, digests e filas de toda a base. Sem a guarda
+  // a aba aparecia para qualquer usuario e dependia so do RLS para esconder.
+  const { isAdmin, roles } = useAuth();
+  const canSeeOmnichannel = isAdmin || roles.includes("dev");
 
   if (isLoading) {
     return (
@@ -95,16 +121,18 @@ export function NotificationPreferences() {
       <Tabs value={activeView} onValueChange={setActiveView} className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="preferences" className="gap-2"><Settings2 className="h-4 w-4" /> Preferências</TabsTrigger>
-          <TabsTrigger value="omnichannel" className="gap-2"><Inbox className="h-4 w-4" /> Painel Omnichannel</TabsTrigger>
+          {canSeeOmnichannel && <TabsTrigger value="omnichannel" className="gap-2"><Inbox className="h-4 w-4" /> Painel Omnichannel</TabsTrigger>}
         </TabsList>
 
         <TabsContent value="preferences" className="space-y-6">
           <PreferencesCard preferences={preferences} update={updatePreferences} />
       </TabsContent>
 
-      <TabsContent value="omnichannel">
-        <NotificationOmnichannelPanel />
-      </TabsContent>
+      {canSeeOmnichannel && (
+        <TabsContent value="omnichannel">
+          <NotificationOmnichannelPanel />
+        </TabsContent>
+      )}
     </Tabs>
   </div>
 );

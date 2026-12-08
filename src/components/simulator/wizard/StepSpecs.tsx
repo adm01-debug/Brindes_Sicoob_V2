@@ -30,6 +30,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/format';
 import type { UseSimulatorWizardReturn } from '@/hooks/simulator/useSimulatorWizard';
+import { UpsellSuggestions } from './UpsellSuggestions';
 
 interface StepSpecsProps {
   wizard: UseSimulatorWizardReturn;
@@ -211,6 +212,7 @@ function LoadedStepSpecs(props: LoadedStepSpecsProps) {
       </div>
       <CompatibilityNotice compatibleCount={compatibleCount} totalCount={techniques.length} colors={wizard.engravingSpecs.colors} />
       <PricePreview estimate={estimate} loading={priceLoading} areaExceeded={areaExceeded} />
+      <UpsellSuggestions wizard={wizard} />
       <SpecsNavigation wizard={wizard} areaExceeded={areaExceeded} techniqueCount={techniques.length} estimate={estimate} priceLoading={priceLoading} onCompare={compare} />
     </div>
   );
