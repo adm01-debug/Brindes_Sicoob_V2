@@ -1,5 +1,4 @@
-import type { ReactNode } from "react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 /**
  * MockupConfigPanel — Configuration form for mockup generation
  * 
