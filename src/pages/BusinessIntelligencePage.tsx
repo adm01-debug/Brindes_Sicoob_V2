@@ -40,7 +40,6 @@ import { BIBriefingMode } from '@/components/bi/BIBriefingMode';
 import { BIAiCopilot } from '@/components/bi/BIAiCopilot';
 import { ClientLookalikes } from '@/components/bi/ClientLookalikes';
 import { ClientCategoryRadar } from '@/components/bi/ClientCategoryRadar';
-import { ShareDossierButton } from '@/components/bi/ShareDossierButton';
 import { BundleSuggestions } from '@/components/bi/BundleSuggestions';
 import { ExecutiveSummaryButton } from '@/components/bi/ExecutiveSummaryButton';
 import { ExportDossierButton } from '@/components/bi/ExportDossierButton';
