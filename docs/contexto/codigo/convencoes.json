@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (849)",
+   "tests/ (851)",
    "e2e/ (155)",
    "outro (61)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)",
+   "fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)",
    "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)",
    "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)",
-   "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)",
-   "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)",
-   "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)"
+   "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

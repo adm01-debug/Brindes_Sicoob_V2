@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a370dc32b30290ab33f1107b7168465e53facaa6",
+  "commit": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
   "branch": "main",
-  "data_commit": "2026-12-08T10:48:18-03:00",
+  "data_commit": "2026-12-08T11:05:06-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "54199f4",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)"
+   },
+   {
+    "sha": "d0354d3",
+    "data": "2026-12-08",
+    "assunto": "fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)"
+   },
    {
     "sha": "a370dc3",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "9ff2212",
     "data": "2026-12-07",
     "assunto": "docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)"
-   },
-   {
-    "sha": "d0bce08",
-    "data": "2026-12-07",
-    "assunto": "fix(skins): qualquer usuario autenticado troca a propria skin (#728)"
-   },
-   {
-    "sha": "b8eb2b4",
-    "data": "2026-12-07",
-    "assunto": "feat(perfil): usuario comum ativa e desativa o proprio segundo fator (ADM-21) (#729)"
    }
   ],
-  "arquivos_mudados_7d": 989,
+  "arquivos_mudados_7d": 993,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 91
+    "mudancas": 94
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -270,15 +270,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 7
    },
    {
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5704,
-  "arquivos_codigo": 3516,
-  "linhas_codigo": 550548,
+  "arquivos_total": 5707,
+  "arquivos_codigo": 3518,
+  "linhas_codigo": 550641,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 419,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 696,
+  "migrations": 697,
   "cron_jobs": 44,
-  "testes": 1126,
+  "testes": 1128,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 970
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 43551
+   "linhas": 43579
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 35,
-   "linhas": 2854
+   "arquivos": 37,
+   "linhas": 2919
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1219,7 +1219,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 78
+  "arquivos_acima_500_linhas": 79
  },
  "todos": [
   {

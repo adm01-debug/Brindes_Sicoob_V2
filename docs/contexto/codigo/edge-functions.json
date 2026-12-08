@@ -456,7 +456,7 @@
    "nome": "cleanup-notifications",
    "entrada": "supabase/functions/cleanup-notifications/index.ts",
    "arquivos": 1,
-   "linhas": 72,
+   "linhas": 67,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2565,7 +2565,7 @@
    "nome": "process-queue",
    "entrada": "supabase/functions/process-queue/index.ts",
    "arquivos": 2,
-   "linhas": 292,
+   "linhas": 272,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2574,7 +2574,7 @@
    "tabelas": [
     "notification_logs",
     "push_subscriptions",
-    "workspace_notifications"
+    "scheduled_notifications"
    ],
    "rpcs": [
     "cleanup_old_notifications"

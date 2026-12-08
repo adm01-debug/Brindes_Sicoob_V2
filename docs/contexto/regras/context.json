@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a370dc32b30290ab33f1107b7168465e53facaa6",
+  "sha": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-08 14:21 UTC",
-  "files_total": 5708,
-  "code_files": 4256,
-  "code_lines": 623901
+  "generated_at": "2026-12-08 15:30 UTC",
+  "files_total": 5711,
+  "code_files": 4259,
+  "code_lines": 624015
  },
  "version": "1.3.2",
- "facts_hash": "ed8d42b6d6dd8f41",
+ "facts_hash": "a2e5adc1ff08b198",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1653,
+   ".ts": 1655,
    ".tsx": 1604,
-   ".sql": 761,
+   ".sql": 762,
    ".mjs": 169,
    ".py": 76,
    ".cjs": 7,
@@ -51507,6 +51507,7 @@
    "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
    "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+   "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
    "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
    "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
@@ -59220,6 +59221,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "dispatch_error_monitor",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -63928,6 +63961,7 @@
      "connection_test_history",
      "external_connections",
      "integration_credentials",
+     "mcp_api_keys",
      "user_roles"
     ],
     "env": [
@@ -63952,7 +63986,8 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "external_connections",
-     "integration_credentials"
+     "integration_credentials",
+     "mcp_api_keys"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -65215,7 +65250,7 @@
     "tables": [
      "notification_logs",
      "push_subscriptions",
-     "workspace_notifications"
+     "scheduled_notifications"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -72680,7 +72715,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 43551,
+   "lines": 43579,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72944,8 +72979,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 696,
-   "lines": 65300,
+   "files": 697,
+   "lines": 65321,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73062,8 +73097,8 @@
   },
   {
    "module": "tests",
-   "files": 873,
-   "lines": 108921,
+   "files": 875,
+   "lines": 108986,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -74333,6 +74368,7 @@
      "src/components/admin/connections/McpTab.tsx",
      "src/components/admin/security/keys/audit/useStepUpAttempts.ts",
      "src/components/admin/security/keys/useMcpKeys.ts",
+     "supabase/functions/_shared/connection-test-runner.ts",
      "supabase/functions/mcp-keys-issue/index.ts",
      "supabase/functions/mcp-keys-issue/rls-isolation.test.ts",
      "supabase/functions/mcp-keys-revoke/index.ts",
@@ -75324,7 +75360,8 @@
    "scheduled_notifications": {
     "select": [
      "src/hooks/useNotificationOmnichannel.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts"
+     "supabase/functions/dispatch-notification-queue/index.ts",
+     "supabase/functions/process-queue/index.ts"
     ],
     "update": [
      "src/hooks/useNotificationOmnichannel.ts",
@@ -75897,7 +75934,6 @@
      "supabase/functions/collections-watcher/index.ts",
      "supabase/functions/connections-health-check/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
-     "supabase/functions/process-queue/index.ts",
      "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/send-notification/index.ts",
      "tests/integration/discountApprovalFlow.test.ts"
@@ -78196,6 +78232,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/authorize.ts",
     "supabase/functions/_shared/bot-protection.ts",
+    "supabase/functions/_shared/connection-test-runner.ts",
     "supabase/functions/_shared/credentials.ts",
     "supabase/functions/_shared/external-db-telemetry.ts",
     "supabase/functions/_shared/public-endpoint-guard.ts",
@@ -78283,6 +78320,7 @@
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/authorize.ts",
     "supabase/functions/_shared/bot-protection.ts",
+    "supabase/functions/_shared/connection-test-runner.test.ts",
     "supabase/functions/_shared/connection-test-runner.ts",
     "supabase/functions/_shared/credentials.ts",
     "supabase/functions/_shared/external-db-telemetry.ts",
@@ -116952,6 +116990,12 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/process-queue/index.ts",
+    "field": "status",
+    "value": "scheduled",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "field": "status",
     "value": "deactivated",
@@ -125682,6 +125726,10 @@
    {
     "file": "supabase/functions/_shared/connection-test-runner.mcp-ping.test.ts",
     "name": "o caso mcp nao conta mais chaves do banco para aprovar"
+   },
+   {
+    "file": "supabase/functions/_shared/connection-test-runner.test.ts",
+    "name": "EDG-48: MCP sem mcp-server configurado falha em vez de mentir ok"
    },
    {
     "file": "supabase/functions/_shared/connection-test-runner.test.ts",
@@ -136922,6 +136970,34 @@
    {
     "file": "tests/edge-functions/catalogo-rpc-get.test.ts",
     "name": "sem { get: true } o cliente emite POST e o transporte barra — é a regressão que isto trava"
+   },
+   {
+    "file": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+    "name": "edges de notificacao nao mentem sobre o resultado"
+   },
+   {
+    "file": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+    "name": "cleanup-notifications falha fechado quando a RPC de limpeza da erro"
+   },
+   {
+    "file": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+    "name": "process-queue se declara despachante, nao fila"
+   },
+   {
+    "file": "tests/edge-functions/connection-test-mcp-real.test.ts",
+    "name": "connection-test-runner / MCP"
+   },
+   {
+    "file": "tests/edge-functions/connection-test-mcp-real.test.ts",
+    "name": "faz POST real no mcp-server em vez de só contar chaves"
+   },
+   {
+    "file": "tests/edge-functions/connection-test-mcp-real.test.ts",
+    "name": "atravessa o gateway com sessao de servico"
+   },
+   {
+    "file": "tests/edge-functions/connection-test-mcp-real.test.ts",
+    "name": "não afirma sucesso quando o pong não chega"
    },
    {
     "file": "tests/edge-functions/connections-hub-audit.test.ts",
@@ -176276,10 +176352,6 @@
     "limit": "0"
    },
    {
-    "file": "supabase/functions/process-queue/index.ts",
-    "limit": "500"
-   },
-   {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "limit": "1"
    },
@@ -178915,7 +178987,8 @@
      "scheduled": [
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
       "escreve:supabase/functions/send-notification/index.ts",
-      "filtra:supabase/functions/dispatch-notification-queue/index.ts"
+      "filtra:supabase/functions/dispatch-notification-queue/index.ts",
+      "filtra:supabase/functions/process-queue/index.ts"
      ],
      "logistic": [
       "compara:src/components/sicoob/orders/LogisticsCommandCenter.tsx",
@@ -184380,6 +184453,7 @@
    "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
    "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
    "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+   "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
    "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
    "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
    "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
@@ -184397,6 +184471,7 @@
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
    "tests/e2e/cleanup-target-guard.test.ts",
+   "tests/edge-functions/connection-test-mcp-real.test.ts",
    "tests/edge-functions/credencial-placeholder.test.ts",
    "tests/edge-functions/digest-notificacoes.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
@@ -192260,6 +192335,38 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "process_export_queue_v3",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
    },
    {
     "kind": "revoke",
@@ -253235,10 +253342,14 @@
   },
   "supabase/functions/_shared/connection-test-runner.test.ts": {
    "path": "supabase/functions/_shared/connection-test-runner.test.ts",
-   "lines": 87,
+   "lines": 125,
    "is_test": true,
+   "env": [
+    "SUPABASE_URL"
+   ],
    "doc": "deno-lint-ignore-file no-import-prefix",
    "tests": [
+    "EDG-48: MCP sem mcp-server configurado falha em vez de mentir ok",
     "persistência propaga erro ao atualizar a conexão",
     "persistência propaga erro ao gravar histórico",
     "persistência bem-sucedida preserva o resultado do probe"
@@ -253246,7 +253357,7 @@
   },
   "supabase/functions/_shared/connection-test-runner.ts": {
    "path": "supabase/functions/_shared/connection-test-runner.ts",
-   "lines": 491,
+   "lines": 506,
    "exports": [
     "type TriggeredBy",
     "type ErrorKind",
@@ -253267,14 +253378,22 @@
     {
      "table": "external_connections",
      "op": "select,upsert"
+    },
+    {
+     "table": "mcp_api_keys",
+     "op": "select"
     }
    ],
    "table_cols": {
     "external_connections": [
      "id"
+    ],
+    "mcp_api_keys": [
+     "revoked_at"
     ]
    },
    "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
@@ -255198,7 +255317,7 @@
   },
   "supabase/functions/cleanup-notifications/index.ts": {
    "path": "supabase/functions/cleanup-notifications/index.ts",
-   "lines": 72,
+   "lines": 67,
    "rpc": [
     "cleanup_old_notifications"
    ],
@@ -260382,7 +260501,7 @@
   },
   "supabase/functions/process-queue/index.ts": {
    "path": "supabase/functions/process-queue/index.ts",
-   "lines": 222,
+   "lines": 202,
    "tables": [
     {
      "table": "push_subscriptions",
@@ -260397,7 +260516,7 @@
      "op": "insert"
     },
     {
-     "table": "workspace_notifications",
+     "table": "scheduled_notifications",
      "op": "select"
     }
    ],
@@ -260410,15 +260529,9 @@
      "p256dh",
      "user_id"
     ],
-    "workspace_notifications": [
-     "category",
-     "created_at",
+    "scheduled_notifications": [
      "id",
-     "is_read",
-     "message",
-     "title",
-     "type",
-     "user_id"
+     "status"
     ]
    },
    "rpc": [
@@ -260431,11 +260544,15 @@
     "VAPID_PUBLIC_KEY",
     "VAPID_SUBJECT"
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "scheduled",
+     "kind": "filtra"
+    }
+   ],
    "rule_comments": [
     "Falha ao gravar log nao pode desfazer uma entrega ja confirmada."
-   ],
-   "pagination": [
-    "500"
    ],
    "uses_service_role": true
   },
@@ -267207,6 +267324,11 @@
    "lines": 43,
    "uses_service_role": true
   },
+  "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql": {
+   "path": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+   "lines": 21,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql": {
    "path": "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
    "lines": 86,
@@ -273034,6 +273156,29 @@
     "com { get: true } o cliente emite GET e põe o parâmetro na query string",
     "sem { get: true } o cliente emite POST e o transporte barra — é a regressão que isto trava"
    ]
+  },
+  "tests/edge-functions/cleanup-notifications-honesto.test.ts": {
+   "path": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+   "lines": 27,
+   "is_test": true,
+   "tests": [
+    "edges de notificacao nao mentem sobre o resultado",
+    "cleanup-notifications falha fechado quando a RPC de limpeza da erro",
+    "process-queue se declara despachante, nao fila"
+   ]
+  },
+  "tests/edge-functions/connection-test-mcp-real.test.ts": {
+   "path": "tests/edge-functions/connection-test-mcp-real.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "doc": "Regressao EDG-48: a aba MCP de /admin/conexoes dizia \"ok\" contando chaves na tabela, sem falar com o `mcp-server`. Se o servidor estivesse fora, o painel continuava verde. Recuperado da branch `claude/fix-edg48-ping-mcp-real-261206-1940` (#744), que nao podia ser mergeada porque carregava o `connect …",
+   "tests": [
+    "connection-test-runner / MCP",
+    "faz POST real no mcp-server em vez de só contar chaves",
+    "atravessa o gateway com sessao de servico",
+    "não afirma sucesso quando o pong não chega"
+   ],
+   "uses_service_role": true
   },
   "tests/edge-functions/connections-hub-audit.test.ts": {
    "path": "tests/edge-functions/connections-hub-audit.test.ts",
@@ -284021,10 +284166,34 @@
   }
  },
  "git": {
-  "sha": "a370dc32b30290ab33f1107b7168465e53facaa6",
+  "sha": "54199f43a561baa7fb62582be18c2a4c1ac2ca2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "54199f4",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)",
+    "files": [
+     "supabase/functions/_shared/connection-test-runner.test.ts",
+     "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
+    ]
+   },
+   {
+    "sha": "d0354d3",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)",
+    "files": [
+     "supabase/functions/_shared/connection-test-runner.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/cleanup-notifications/index.ts",
+     "supabase/functions/process-queue/index.ts",
+     "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+     "tests/edge-functions/connection-test-mcp-real.test.ts"
+    ]
+   },
    {
     "sha": "a370dc3",
     "date": "2026-12-08",
@@ -284332,27 +284501,6 @@
      "src/pages/admin/AuditEnterprisePage.tsx",
      "src/pages/admin/telemetry/useOptimizationQueue.ts"
     ]
-   },
-   {
-    "sha": "5610a2e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(notificacoes): Nao Perturbe e resumo seguem o horario de Brasilia (#707)",
-    "files": [
-     "supabase/functions/dispatch-notification-queue/notification-channels.ts",
-     "supabase/functions/dispatch-notification-queue/notification-queue.test.ts",
-     "supabase/functions/send-notification/index.ts"
-    ]
-   },
-   {
-    "sha": "9281639",
-    "date": "2026-12-07",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps)(deps): bump the production-minor-patch group with 6 updates (#772)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -284365,8 +284513,40 @@
     5
    ],
    [
+    "supabase/functions/cleanup-notifications/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/process-queue/index.ts",
+    2
+   ],
+   [
     "src/pages/BusinessIntelligencePage.tsx",
     2
+   ],
+   [
+    "supabase/functions/_shared/connection-test-runner.test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+    1
+   ],
+   [
+    "supabase/functions/_shared/connection-test-runner.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/connection-test-mcp-real.test.ts",
+    1
    ],
    [
     ".github/workflows/apply-sicoob-migrations.yml",
@@ -284402,38 +284582,6 @@
    ],
    [
     ".github/workflows/edge-published-drift.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-estado-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/inventario-runtime-semanal.yml",
-    1
-   ],
-   [
-    ".github/workflows/lighthouse.yml",
-    1
-   ],
-   [
-    ".github/workflows/migration-ledger-drift.yml",
-    1
-   ],
-   [
-    ".github/workflows/security-compliance.yml",
-    1
-   ],
-   [
-    ".github/workflows/security.yml",
-    1
-   ],
-   [
-    ".github/workflows/sicoob-ci.yml",
-    1
-   ],
-   [
-    "supabase/functions/error-monitor/index.ts",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a370dc32b3` · branch `main` · 2026-12-08 14:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `54199f43a5` · branch `main` · 2026-12-08 15:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1446,7 +1446,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `running` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationQueuePanel.tsx`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`tests/p0/_mocks.ts` |
 | `status` | `saved` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `saving` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
-| `status` | `scheduled` | compara, escreve, filtra | `src/components/settings/NotificationOmnichannelPanel.tsx`<br>`supabase/functions/dispatch-notification-queue/index.ts`<br>`supabase/functions/send-notification/index.ts` |
+| `status` | `scheduled` | compara, escreve, filtra | `src/components/settings/NotificationOmnichannelPanel.tsx`<br>`supabase/functions/dispatch-notification-queue/index.ts`<br>`supabase/functions/process-queue/index.ts`<br>`supabase/functions/send-notification/index.ts` |
 | `status` | `scope_mismatch` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
@@ -5611,7 +5611,6 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/magic-up-public-share/index.ts` |
 | 2000 | `supabase/functions/market-intelligence-insights/index.ts` |
 | 0 | `supabase/functions/migration-health-check/index.ts` |
-| 500 | `supabase/functions/process-queue/index.ts` |
 | 1 | `supabase/functions/process-scheduled-reports/index.ts` |
 | 500 | `supabase/functions/quote-followup-reminders/index.ts` |
 | 1 | `supabase/functions/rls-integration-tests/index.ts` |
@@ -6042,7 +6041,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7972 testes em 913 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7980 testes em 915 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6346,7 +6345,7 @@ _nenhum item encontrado_
 | `tests/hooks/useClientsComparison.availability.test.tsx` | 8 | useSingleClientComparisonRow — disponibilidade por fonte · descarta afinidade em cache após falha e usa histórico confiável como fallback · isola falhas de categoria e usa a afinidade confiável como fallback do topo · propaga CRM indisponível para métricas dependentes do ramo e permite retry … |
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
-| … +613 linhas — lista completa em `context.json` | | |
+| … +615 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

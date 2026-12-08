@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1126,
+ "total": 1128,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 894
+  "unit": 896
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 849
+   "arquivos": 851
   },
   {
    "padrao": "e2e/",
@@ -1697,11 +1697,11 @@
   {
    "arquivo": "supabase/functions/_shared/connection-test-runner.test.ts",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 125,
    "testa": [
     "supabase/functions/_shared/connection-test-runner.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/credentials.test.ts",
@@ -4645,6 +4645,20 @@
    "testa": [
     "supabase/functions/_shared/external-read-only.ts"
    ],
+   "casos": 3
+  },
+  {
+   "arquivo": "tests/edge-functions/cleanup-notifications-honesto.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/connection-test-mcp-real.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [],
    "casos": 3
   },
   {
