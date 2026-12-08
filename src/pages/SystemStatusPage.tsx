@@ -4,6 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { supabase, supabasePublishableKey, supabaseUrl } from '@/integrations/supabase/client';
 import { invokeCrmBatch, isUnconfiguredMessage } from '@/lib/crm-db';
+import { MigrationHealthCard } from '@/components/system/MigrationHealthCard';
 import {
   CheckCircle,
   XCircle,
@@ -513,6 +514,7 @@ export default function SystemStatusPage() {
         <BuildInfoCard />
         <ServiceStatusCard statuses={model.statuses} />
         <CrmStatusCard model={model} />
+        <MigrationHealthCard />
         <LastCheck value={model.lastCheck} />
         <div className="text-center">
           <Button variant="ghost" onClick={() => window.history.back()}>

@@ -78,15 +78,14 @@ describe('verifyPublishedFunctions', () => {
     }
   });
 
-  it('lista quote-price-attestation sem arriscar o teto do plano', () => {
-    // A função ficou fora da allowlist em 19/11/2026 porque o projeto estava no
-    // teto de edge functions e `supabase functions deploy` respondia
-    // 402 function.max_count ao tentar CRIÁ-la — sendo o último item, toda
-    // publicação morria ali. QA-40 mediu a Management API em 05/12/2026: são 98
-    // publicadas (teto 100), então publicá-la é atualização, não criação. O
-    // atesto de preço segue servido por `sicoob-kit-quote` (ROTA_ATESTADO ...);
-    // a entrada aqui garante que a fonte não fica em versão desconhecida.
-    expect(requiredFunctions).toContain('quote-price-attestation');
+  it('não lista função que o teto do plano impede de criar', () => {
+    // `quote-price-attestation` saiu da allowlist em 19/11/2026: o projeto está
+    // no teto de edge functions e `supabase functions deploy` responde
+    // 402 entitlement_required / function.max_count ao tentar CRIÁ-la. Como ela
+    // era o último item e o passo roda com `set -euo pipefail`, toda publicação
+    // morria ali e o passo "Confirmar funções publicadas" nunca executava.
+    // O atesto de preço é servido por `sicoob-kit-quote` desde a #364.
+    expect(requiredFunctions).not.toContain('quote-price-attestation');
   });
 
   it('cobre as canônicas, as endurecidas, crm-db-bridge, os 6 workers de cron e o webhook', () => {
@@ -109,10 +108,10 @@ describe('verifyPublishedFunctions', () => {
     // contra injecao de prompt nao chega a producao.
     // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
     // CORS por requisicao (#596) e rate limit antes da auditoria (#595).
-    // QA-40: +5 rotinas sem chamador que o repo mantém como 410 (o manifesto
-    // as declarava `source-only` sem efeito nenhum) e +health-check (sonda de
-    // liveness externa), todas sem caminho de publicação até aqui.
-    expect(requiredFunctions).toHaveLength(102);
+    // +2 que fecharam o furo medido em 07/12/2026: `ai-workflow-step` era a
+    // unica invocada pelo produto e fora da allowlist (ADM-31) e `health-check`
+    // estava publicada atras do repo (PLC-06).
+    expect(requiredFunctions).toHaveLength(101);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
@@ -158,29 +157,21 @@ describe('verifyPublishedFunctions', () => {
       'rls-matrix-export',
       'secrets-manager',
       'step-up-verify',
-      'e2e-auth-test',
-      'error-monitor',
-      'qa-block-monitor',
-      'sicoob-seed-debug',
-      'quote-price-attestation',
+      'ai-workflow-step',
       'health-check',
     ]) {
       expect(requiredFunctions).toContain(slug);
     }
   });
 
-  it('o publicador do deploy usa a mesma lista do verificador', async () => {
-    // QA-40: a lista fixa saiu do YAML. Era cópia manual — divergia em silêncio
-    // e, com `set -euo pipefail`, um nome inexistente derrubava a publicação
-    // inteira. O publicador importa `requiredFunctions` e o workflow só o chama.
+  it('mantém a lista publicada no workflow em paridade com o verificador', () => {
     const workflow = readFileSync('.github/workflows/deploy-sicoob-functions.yml', 'utf8');
-    expect(workflow).not.toMatch(/for function_name in/);
-    expect(workflow).toContain('node scripts/deploy/publicar-funcoes.mjs');
-    expect(workflow).toContain('node scripts/deploy/preflight-publicacao.mjs');
-    const publicador = readFileSync('scripts/deploy/publicar-funcoes.mjs', 'utf8');
-    expect(publicador).toContain(
-      'import { requiredFunctions, verifyPublishedFunctions } from "../ci/verify-supabase-functions-published.mjs";',
-    );
-    expect(publicador).not.toMatch(/const requiredFunctions/);
+    const command = workflow.match(/for function_name in \\\n([\s\S]*?)\n\s*do/);
+    expect(command, 'loop de funções do workflow').not.toBeNull();
+    const workflowFunctions = command?.[1]
+      .split('\n')
+      .map((line) => line.replace(/\\\s*$/, '').trim())
+      .filter(Boolean);
+    expect(workflowFunctions).toEqual(requiredFunctions);
   });
 });

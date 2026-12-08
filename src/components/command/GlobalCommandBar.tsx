@@ -58,6 +58,26 @@ export function GlobalCommandBar({ children, showTrigger = false }: GlobalComman
     });
   }, []);
 
+
+  const goTo = useCallback(
+    (path: string, label: string, type: RecentItem["type"] = "page") => {
+      addToRecent({ id: path, type, label, path });
+      navigate(path);
+      setOpen(false);
+      setSearch("");
+      // `navigate` do react-router ignora o fragmento: /ajuda#atalhos abria
+      // o topo da pagina e a acao "Atalhos de Teclado" parecia morta.
+      const hash = path.indexOf("#");
+      if (hash >= 0) {
+        const alvo = path.slice(hash + 1);
+        setTimeout(() => {
+          document.getElementById(alvo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 0);
+      }
+    },
+    [navigate, addToRecent]
+  );
+
   // Keyboard shortcut
   useEffect(() => {
     /**
@@ -76,27 +96,33 @@ export function GlobalCommandBar({ children, showTrigger = false }: GlobalComman
       );
     };
 
+    // Os atalhos abaixo sao os mesmos exibidos nas acoes e em /ajuda#atalhos:
+    // antes so o Cmd/Ctrl+K respondia e o resto da folha de atalhos era morta.
     const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        if (isTyping(e.target)) return;
+      if (e.key === "Escape" && open) {
+        setOpen(false);
+        return;
+      }
+      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+      if (isTyping(e.target)) return;
+
+      const atalho = buildActions({ goTo, actualTheme, setTheme, setOpen }).find(
+        (a) => a.shortcut === `\u2318${e.key.toUpperCase()}`
+      );
+      if (atalho) {
+        e.preventDefault();
+        atalho.action();
+        return;
+      }
+
+      if (e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((prev) => !prev);
       }
-      if (e.key === "Escape" && open) setOpen(false);
     };
     document.addEventListener("keydown", down);
     return () => document.removeEventListener("keydown", down);
-  }, [open]);
-
-  const goTo = useCallback(
-    (path: string, label: string, type: RecentItem["type"] = "page") => {
-      addToRecent({ id: path, type, label, path });
-      navigate(path);
-      setOpen(false);
-      setSearch("");
-    },
-    [navigate, addToRecent]
-  );
+  }, [open, goTo, actualTheme, setTheme]);
 
   const actions = useMemo(() => {
     const all = buildActions({ goTo, actualTheme, setTheme, setOpen });

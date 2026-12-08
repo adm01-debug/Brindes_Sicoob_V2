@@ -5,7 +5,10 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { RoleMigrationPanel } from "@/components/admin/security/role-migration/RoleMigrationPanel";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function AdminMigracaoPapeisPage() {
+  const log = createClientLogger('admin.adminmigracaopapeispage');
+  log.debug('admin.adminmigracaopapeispage.view');
   return (
     <>
       <PageSEO

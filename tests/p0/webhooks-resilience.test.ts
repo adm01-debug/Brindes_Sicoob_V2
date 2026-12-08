@@ -92,15 +92,17 @@ describe("P0 — webhooks resilientes", () => {
 
   it("webhook inbound: rejeita HMAC inválido antes de processar o evento", () => {
     const handler = source("supabase/functions/webhook-inbound/index.ts");
+    // A comparação de assinatura vive na política (inbound-policy.ts), extraída
+    // para ser testada e reaproveitada; o handler só delega a decisão.
+    const policy = source("supabase/functions/webhook-inbound/inbound-policy.ts");
 
-    expectInOrder(handler, [
-      "crypto.subtle.importKey",
-      "crypto.subtle.sign",
-      "timingSafeEqual(expected, provided)",
+    expectContract(handler, ["decideInbound", "signatureValid", "status: rejectionStatus"]);
+    expectInOrder(policy, [
+      "timingSafeEqual(`sha256=${input.expectedHex}`, provided)",
       "if (!signatureValid)",
       "status: 401",
     ]);
-    expectContract(handler, ["eventAllowed", "signatureValid && eventAllowed"]);
+    expectContract(policy, ["eventAllowed", "signatureValid && eventAllowed"]);
   });
 
   it("webhooks: aplica limite ao stream de entrada e à resposta externa", () => {

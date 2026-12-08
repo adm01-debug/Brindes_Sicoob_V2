@@ -9,6 +9,7 @@ import { useQuoteUrlPrefill } from "./useQuoteUrlPrefill";
 import { logger } from "@/lib/logger";
 import type { Product } from "@/types/quote-builder";
 import { loadQuoteProductsByIds } from "@/hooks/quote/useQuoteProductSearch";
+import { formatTaxList } from "@/lib/taxSituation";
 
 export const QUOTE_LOAD_FAILED =
   "Não foi possível carregar este orçamento. Verifique a conexão e tente novamente.";
@@ -40,6 +41,8 @@ interface InitParams {
     setPaymentTerms: (v: string) => void;
     setShippingType: (v: string) => void;
     setShippingCost: (v: number) => void;
+    setTaxesIncluded: (v: string) => void;
+    setTaxesPending: (v: string) => void;
     setDeliveryMode: (v: "prazo" | "data") => void;
     setDeliveryDate: (v: Date | undefined) => void;
     setDeliveryTime: (v: string) => void;
@@ -220,6 +223,8 @@ function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
   if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms);
   if (quote.shipping_type) setters.setShippingType(quote.shipping_type);
   if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost);
+  setters.setTaxesIncluded(formatTaxList(quote.taxes_included));
+  setters.setTaxesPending(formatTaxList(quote.taxes_pending));
   if (quote.items) setters.setItems(quote.items);
   if (quote.tags) setters.setTags(quote.tags);
 }
@@ -367,7 +372,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
 
   // 3. Pre-fill from cart
   useEffect(() => {
-    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; items?: CartImportItem[] } | null;
+    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; couponCode?: string | null; discountAmount?: number; items?: CartImportItem[] } | null;
     if (!state?.fromCart || !state.items?.length) return;
     if (state.companyId) setters.setClientId(state.companyId);
     const cartItems: QuoteItem[] = state.items.map((i) => ({
@@ -377,7 +382,12 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
       color_hex: i.color_hex || undefined, personalizations: [],
     }));
     setters.setItems(cartItems);
-    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho`);
+    if (typeof state.discountAmount === 'number' && state.discountAmount > 0) {
+      setters.setDiscountType('amount');
+      setters.setDiscountValue(state.discountAmount);
+    }
+    const cupom = state.couponCode ? ` · cupom ${state.couponCode} aplicado` : '';
+    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho${cupom}`);
     window.history.replaceState({}, document.title);
   }, [locationState, setters, getProductCost]);
 

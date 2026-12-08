@@ -52,6 +52,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/colecao-publica/:token", label: "Coleção pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/comparar-publica/:token", label: "Comparação pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/dossie/:token", label: "Dossiê público", guard: "public", role: "public", mfaAal2: false, category: "public" },
+  { path: "/magic-up-publico/:token", label: "Imagem Magic Up pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/auth/callback", label: "Callback SSO", guard: "public", role: "public", mfaAal2: false, category: "public" },
 
   // ─── Autenticadas (qualquer papel logado) ────────────────────────────
@@ -91,8 +92,12 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/business", label: "Dashboard Executivo", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/limites-desconto", label: "Limites de desconto", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin()", category: "admin", notes: "Teto de desconto por papel; lido no calculo do orcamento." },
   { path: "/admin/auditoria", label: "Trilha de auditoria", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit" },
+  { path: "/admin/auditoria/enterprise", label: "Auditoria enterprise (RLS)", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "Cobertura de RLS e saude de seguranca via check_security_health." },
   { path: "/admin/auditoria/evidencias", label: "Evidencias de auditoria", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "Le rls_denial_log com polling de 30s." },
   { path: "/admin/kit-templates/metricas", label: "Metricas de templates de kit", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/simulador-personalizacao", label: "Simulador de personalizacao", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Calculo de personalizacao sem gerar mockup." },
+  { path: "/busca-avancada", label: "Busca avancada", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Busca com sugestoes, historico, voz e foto." },
+  { path: "/dev/challenge-examples", label: "Exemplos de challenge", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Documentacao interativa do useDevChallenge." },
   { path: "/admin/qa/run/:id", label: "Detalhe de execucao de QA", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Le qa_runs e qa_run_steps." },
   { path: "/admin/video-variantes", label: "Vídeos por variante", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/categories", label: "Categorias", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
@@ -102,10 +107,13 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/verbas", label: "Verbas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob", label: "Gestão SICOOB", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob/notificacoes", label: "Notificações Sicoob", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_supervisor_or_above", category: "admin", notes: "Operação e reconciliação da outbox de aprovações." },
+  { path: "/admin/design-system/colors", label: "Cores do design system", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Documentação dos tokens de cor; rota vive em App.tsx sob AdminRoute." },
+  { path: "/admin/saude-testes", label: "Saúde dos testes", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Painel de cobertura e resultados; rota vive em App.tsx sob AdminRoute." },
 
   // ─── Dev / Técnicas (exigem AAL2 + role dev) ──────────────────────────
   { path: "/sicoob/qa/preflight", label: "Pré-flight Sicoob", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
   { path: "/admin/qa/preflight", label: "Pré-flight técnico", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },
+  { path: "/admin/qa/laboratorio", label: "Laboratório de QA", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops", notes: "Bancada manual de render/viewport e burst de localStorage do DevInfraGate." },
   { path: "/admin/performance", label: "Performance", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_telemetry", category: "telemetry" },
   { path: "/admin/seguranca", label: "Segurança", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "admin_audit_log e RLS de baixo nível." },
   { path: "/admin/seguranca-acesso", label: "Acesso & Bots", guard: "DevRoute", role: "dev", mfaAal2: true, rlsHelper: "can_view_audit_logs", category: "audit", notes: "ip_access_control, bot_detection_log, login_attempts." },

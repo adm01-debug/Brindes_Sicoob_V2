@@ -56,13 +56,19 @@ export interface AuthzEntry {
 
 export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   // ---------------- Públicas por design ----------------
-  "migrate-helper": { category: "public", rationale: "Função desativada: retorna somente HTTP 410, sem acesso a ambiente ou banco" },
+  "migrate-helper": { category: "public", rationale: "Função desativada: retorna somente HTTP 410, sem acesso a ambiente ou banco", enforcedBy: "shared-authorize", runtime: "source-only" },
   "kit-public-view": { category: "public", rationale: "Visualização de kit por token público" },
-  "quote-public-view": { category: "public", rationale: "Endpoint legado inerte: retorna 410 sem acessar dados, credenciais ou rede" },
+  "quote-public-view": { category: "public", rationale: "Endpoint legado inerte: retorna 410 sem acessar dados, credenciais ou rede; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "favorites-public-react": { category: "public", rationale: "Reactions anônimas em lista pública" },
   "comparisons-public-react": { category: "public", rationale: "Reactions em comparação pública" },
   "collections-public-react": { category: "public", rationale: "Reactions em coleção pública" },
   "image-proxy": { category: "public", rationale: "Proxy de imagens (anti-hotlink CDN externos)" },
+  "magic-up-public-share": {
+    category: "public",
+    rationale: "Imagem do Magic Up compartilhada por share_token (PLC-52): token, expiração e status são validados no handler, sem JWT",
+    enforcedBy: "custom",
+    gatewayVerifyJwt: false,
+  },
   "cnpj-lookup": { category: "public", rationale: "Lookup CNPJ via API pública" },
   "health-check": { category: "public", rationale: "Liveness sem dependências internas para uptime monitors", gatewayVerifyJwt: false },
   "system-healthcheck": { category: "dev", rationale: "Diagnóstico global revela topologia e latência internas" },
@@ -72,6 +78,8 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     category: "authenticated",
     rationale: "Endpoint legado inerte; confirmação ocorre somente pelo fluxo assinado do Supabase Auth",
     gatewayVerifyJwt: true,
+    enforcedBy: "shared-authorize",
+    runtime: "source-only",
   },
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico restrito à administração técnica" },
@@ -82,6 +90,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "analyze-logo-colors": { category: "public", rationale: "Extração de cores via foto pública" },
   "visual-search": { category: "public", rationale: "Busca por imagem (anônima)" },
   "semantic-search": { category: "public", rationale: "Busca semântica (anônima)" },
+  "webauthn": { category: "authenticated", rationale: "Emite desafio e verifica assinatura da passkey do pr?prio usu?rio (userId vem do JWT; desafio de uso ?nico no servidor)" },
   "detect-new-device": { category: "authenticated", rationale: "Registra o dispositivo do próprio usuário (userId do corpo = JWT)", gatewayVerifyJwt: false },
   "bi-share-dossier": { category: "public", rationale: "Dossiê compartilhado por token" },
   "dropbox-list": { category: "public", rationale: "Listagem pública de arquivos curados" },
@@ -95,12 +104,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   // ---------------- Webhooks (assinatura própria) ----------------
   "webhook-inbound": { category: "scoped", rationale: "HMAC-SHA256 inline" },
   "webhook-dispatcher": { category: "scoped", rationale: "Disparo interno com segredo; teste/replay exigem supervisor", enforcedBy: "custom" },
-  "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos" },
+  "product-webhook": { category: "public", rationale: "Endpoint inerte: retorna 410, sem acesso a dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Cron / service-to-service ----------------
   "cleanup-notifications": { category: "service", rationale: "pg_cron diário" },
   "sincronizar-cadastros-externos": { category: "service", rationale: "pg_cron 04:20 - espelha fornecedor/transportadora do Singu V2 e colaborador do Dep. Pessoal V3 (DAT-01/DAT-02)" },
-  "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos" },
+  "cleanup-novelties": { category: "public", rationale: "Função inerte: responde 410 sem acessar dados ou segredos; despublicado em 01/12", enforcedBy: "shared-authorize", runtime: "source-only" },
   "collections-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "favorites-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
   "comparison-price-watcher": { category: "service", rationale: "pg_cron — price drop watcher" },
@@ -136,6 +145,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     enforcedBy: "custom",
   },
   "ai-recommendations": { category: "authenticated", rationale: "Recomendações IA do user logado" },
+  "ai-workflow-step": { category: "authenticated", rationale: "Executa uma etapa do canvas Workflows IA (ADM-31) do user logado" },
   "elevenlabs-scribe-token": { category: "authenticated", rationale: "Token TTS do user" },
   "elevenlabs-tts": { category: "authenticated", rationale: "TTS do user" },
   "expert-chat": {
@@ -183,7 +193,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "generate-ad-image": { category: "authenticated", rationale: "Magic Up Ads do user" },
   "generate-ad-prompt": { category: "authenticated", rationale: "Magic Up Ads do user" },
   "generate-mockup": { category: "authenticated", rationale: "Mockup IA do user" },
-  "generate-mockup-nanobanana": { category: "authenticated", rationale: "Stub 410 legado consolidado em generate-mockup" },
+  "generate-mockup-nanobanana": { category: "authenticated", rationale: "Stub 410 legado consolidado em generate-mockup; fonte preservada, fora do runtime", enforcedBy: "shared-authorize", runtime: "source-only" },
   "generate-product-seo": { category: "authenticated", rationale: "SEO de produto do user" },
   "kit-ai-builder": { category: "authenticated", rationale: "Kit IA do user", gatewayVerifyJwt: false },
   "kit-identity-suggest": { category: "authenticated", rationale: "Sugestão visual do user", gatewayVerifyJwt: false },
@@ -207,7 +217,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "block-ip-temporarily": { category: "supervisor", rationale: "Bloqueio de IP — has_role inline", enforcedBy: "custom" },
   "ownership-repair": { category: "supervisor", rationale: "Reparo de órfãos com autorização central e validação adicional na RPC", enforcedBy: "shared-authorize" },
   "sicoob-approval-reconciliation": { category: "supervisor", rationale: "Reconciliação auditada de notificações incertas ou falhas", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
-  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; rotina sem chamador desde a consolidacao em system-healthcheck, publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
+  "error-monitor": { category: "supervisor", rationale: "Monitoramento de erros e alertas de sistema; cron usa x-internal-secret, humano exige supervisor (QA-62)", enforcedBy: "shared-authorize" },
   "external-connections-sync": { category: "supervisor", rationale: "Sincroniza credenciais externas por uma fronteira administrativa autenticada", enforcedBy: "shared-authorize", gatewayVerifyJwt: true },
 
   // ---------------- Dev-only ----------------
@@ -225,12 +235,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "mcp-keys-revoke": { category: "dev", rationale: "MCP keys — has_role(dev) inline", enforcedBy: "custom" },
   "mcp-keys-rotate": { category: "dev", rationale: "MCP keys — has_role(dev) + step-up token", enforcedBy: "custom" },
   "mcp-keys-update": { category: "dev", rationale: "MCP keys — has_role(dev) inline", enforcedBy: "custom" },
-  "e2e-auth-test": { category: "dev", rationale: "Auxiliar de teste de fluxo auth sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
+  "e2e-auth-test": { category: "dev", rationale: "Teste de fluxo auth preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
   "get-app-logs": { category: "dev", rationale: "Acesso a logs estruturados via console dev", enforcedBy: "shared-authorize" },
-  "qa-block-monitor": { category: "dev", rationale: "Monitor de bloqueios sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
+  "qa-block-monitor": { category: "dev", rationale: "Monitor de bloqueios preservado como fonte local; retirado do runtime por capacidade", enforcedBy: "shared-authorize", runtime: "source-only" },
   "sicoob-seed": { category: "dev", rationale: "Seed do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-qa": { category: "dev", rationale: "Seed QA do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
-  "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado sem chamador; publicada como 410 (QA-40)", enforcedBy: "shared-authorize", runtime: "deployed" },
+  "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
 
   // ---------------- Scoped (auth custom) ----------------
   "mcp-server": { category: "scoped", rationale: "Token MCP com escopos read/write/admin", enforcedBy: "custom" },

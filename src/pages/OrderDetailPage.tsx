@@ -26,7 +26,9 @@ import { OrderStatusTimeline } from '@/components/orders/OrderStatusTimeline';
 import { OrderFulfillmentManager } from '@/components/orders/OrderFulfillmentManager';
 import { OrderInvoicesManager } from '@/components/orders/OrderInvoicesManager';
 import { OrderLogisticsTracking } from '@/components/orders/OrderLogisticsTracking';
-import { OrderPilotWorkflow } from '@/components/orders/OrderPilotWorkflow';
+import { PilotApprovalPanel } from '@/components/orders/PilotApprovalPanel';
+import { OrderTrackingTimeline } from '@/components/orders/OrderTrackingTimeline';
+import { BudgetExceededBanner } from '@/components/sicoob/BudgetExceededBanner';
 import { OrderAuditTimeline } from '@/components/orders/OrderAuditTimeline';
 import { OrderComments } from '@/components/orders/OrderComments';
 import { OrderSellerActions } from '@/components/orders/OrderSellerActions';
@@ -105,10 +107,11 @@ function OrderTabs({ order, items }: { order: OrderRow; items: OrderItem[] }) {
               </CardContent>
             </Card>
           </div>
-          <OrderPilotWorkflow orderId={order.id} />
+          <PilotApprovalPanel order={order} />
         </TabsContent>
         <TabsContent value="logistics" className="mt-4 space-y-4">
           <OrderLogisticsTracking orderId={order.id} />
+          <OrderTrackingTimeline orderId={order.id} status={order.status} />
           <OrderFulfillmentManager
             orderId={order.id}
             currentFulfillmentStatus={order.fulfillment_status}
@@ -257,6 +260,7 @@ function OrderDetails({
     <div className="mx-auto w-full max-w-[1920px] space-y-3 px-3 py-3 pb-24 sm:space-y-4 sm:px-4 sm:py-4 md:pb-6 lg:px-6 xl:px-8">
       <OrderDetailHeader order={order} items={items} />
       <OrderStatusTimeline status={order.status} orderId={order.id} />
+      <BudgetExceededBanner currentTotal={order.total ?? 0} />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           <OrderTabs order={order} items={items} />

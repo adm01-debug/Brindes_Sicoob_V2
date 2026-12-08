@@ -60,6 +60,43 @@ describe("useAIRecommendations", () => {
     expect(result.current.error).toBeNull();
   });
 
+  // EDG-02: quando a IA falha o backend devolve a selecao deterministica com
+  // fallback:true. O hook precisa repassar o sinal para a UI avisar o usuario.
+  it("exposes isFallback when the backend returned the deterministic selection", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({
+        recommendations: [{ productId: "1", score: 0.8, reason: "Aderente a categoria" }],
+        insights: "Selecao inicial",
+        fallback: true,
+        source: "deterministic",
+      }),
+    });
+
+    const { result } = renderHook(() => useAIRecommendations());
+
+    await act(async () => {
+      await result.current.fetchRecommendations(mockClient, mockProducts);
+    });
+
+    expect(result.current.isFallback).toBe(true);
+  });
+
+  it("keeps isFallback false when the provider answered normally", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve(mockResult),
+    });
+
+    const { result } = renderHook(() => useAIRecommendations());
+
+    await act(async () => {
+      await result.current.fetchRecommendations(mockClient, mockProducts);
+    });
+
+    expect(result.current.isFallback).toBe(false);
+  });
+
   it("uses cache on repeated identical requests", async () => {
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
@@ -224,5 +261,43 @@ describe("useAIRecommendations", () => {
 
     expect(result.current.error).toBeTruthy();
     expect(result.current.data).toBeNull();
+  });
+
+  // EDG-02: o vendedor precisa saber que a IA não rodou nesta resposta.
+  it("isFallback é true quando a edge devolve a lista determinística", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () =>
+        Promise.resolve({
+          ...mockResult,
+          recommendations: [{ productId: "2", score: 0.8, reason: "Opção aderente à categoria Bags." }],
+          fallback: true,
+          source: "deterministic",
+        }),
+    });
+
+    const { result } = renderHook(() => useAIRecommendations());
+
+    await act(async () => {
+      await result.current.fetchRecommendations(mockClient, mockProducts);
+    });
+
+    expect(result.current.isFallback).toBe(true);
+    expect(result.current.recommendations).toHaveLength(1);
+  });
+
+  it("isFallback é false quando o modelo respondeu", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve(mockResult),
+    });
+
+    const { result } = renderHook(() => useAIRecommendations());
+
+    await act(async () => {
+      await result.current.fetchRecommendations(mockClient, mockProducts);
+    });
+
+    expect(result.current.isFallback).toBe(false);
   });
 });

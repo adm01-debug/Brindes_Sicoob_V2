@@ -40,6 +40,7 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
+  'webauthn',
   // As 10 edges de IA que a PR #580 endureceu contra injecao de prompt e que NAO
   // tinham caminho de publicacao: o fix chegou a 6 de 16. Sem entrar aqui,
   // correcao nelas fica no repositorio para sempre.
@@ -60,6 +61,7 @@ export const requiredFunctions = [
   'generate-mockup',
   'generate-product-seo',
   'magic-up-score',
+  'magic-up-public-share',
   'market-intelligence-insights',
   'semantic-search',
   'voice-agent',
@@ -96,6 +98,9 @@ export const requiredFunctions = [
   'secrets-manager',
   'step-up-verify',
   'admin-audit-hook',
+  // QA-62: monitor de erros agendado por cron; sem allowlist o deploy
+  // automatizado nunca o publica e o job falhava em silencio.
+  'error-monitor',
   'bi-share-dossier',
   'bitrix-sync',
   'categories-api',
@@ -136,17 +141,14 @@ export const requiredFunctions = [
   'system-healthcheck',
   'validate-access',
   'visual-search',
-  // QA-40: rotinas que o repo mantém como 410 e que nenhum caminho publicava —
-  // a rota respondia 404 (ou versão antiga) em vez do desligamento explícito.
-  // As 5 abaixo não têm chamador em src/, e2e/, pg_cron ou outro endpoint; o
-  // manifesto as declarava `source-only`, o que era só declaração sem efeito.
-  'e2e-auth-test',
-  'error-monitor',
-  'qa-block-monitor',
-  'sicoob-seed-debug',
-  'quote-price-attestation',
-  // Sonda de liveness que monitores de disponibilidade chamam de fora do
-  // Supabase e que também não tinha caminho de publicação.
+  // ADM-31: o canvas "Workflows IA" executa cada etapa pela edge
+  // `ai-workflow-step` (src/services/AiWorkflowRunner.ts:67). Era a única
+  // função invocada pelo produto e fora da allowlist — correção nela ficava no
+  // repositório para sempre e o botão "Ativar" rodava a versão antiga.
+  'ai-workflow-step',
+  // PLC-06: o drift de 03/12/2026 mediu `health-check` publicado ATRÁS do repo
+  // (sem `createLivenessResponse`/`guardPublicEndpoint`). Sem allowlist a
+  // sonda de liveness nunca seria republicada.
   'health-check',
 ];
 

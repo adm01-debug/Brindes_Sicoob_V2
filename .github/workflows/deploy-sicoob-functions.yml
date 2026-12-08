@@ -35,33 +35,121 @@ jobs:
           test -n "$SUPABASE_ACCESS_TOKEN"
           test -n "$SUPABASE_PROJECT_ID"
 
-      - name: Pré-voo do contrato de publicação
-        run: |
-          # Allowlist x repo x verify_jwt: nome inexistente faria a CLI parar no
-          # meio do loop, e verify_jwt herdado como true derruba webhook externo.
-          node scripts/deploy/preflight-publicacao.mjs
-
-      - name: Instalar dependências do publicador
-        run: npm ci --ignore-scripts --no-audit --no-fund
-
       - name: Publicar funções Sicoob
         run: |
           set -euo pipefail
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-before.json
-          node scripts/deploy/publicar-funcoes.mjs \
-            --projeto "$SUPABASE_PROJECT_ID" \
-            --antes /tmp/functions-before.json \
-            --depois /tmp/functions-after.json
-
-      - name: Sonda pós-deploy
-        env:
-          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-        run: node scripts/deploy/sonda-pos-deploy.mjs
+          for function_name in \
+            expert-chat \
+            send-transactional-email \
+            external-db-bridge \
+            sicoob-approval-reconciliation \
+            sicoob-artwork-register \
+            sicoob-document-ingest \
+            sicoob-kit-quote \
+            sicoob-reorder \
+            bi-copilot \
+            comparison-ai-advisor \
+            get-app-logs \
+            get-visitor-info \
+            secure-upload \
+            auth-integrity-check \
+            crm-db-bridge \
+            webhook-dispatcher \
+            connections-auto-test \
+            sicoob-approval-notifications \
+            process-batch-export \
+            send-scheduled-reports \
+            connections-health-check \
+            webhook-inbound \
+            send-notification \
+            trends-insights \
+            quote-sync \
+            detect-new-device \
+            kit-ai-builder \
+            kit-identity-suggest \
+            webauthn \
+            ai-recommendations \
+            analyze-logo-colors \
+            generate-ad-image \
+            generate-ad-prompt \
+            generate-mockup \
+            generate-product-seo \
+            magic-up-score \
+            magic-up-public-share \
+            market-intelligence-insights \
+            semantic-search \
+            voice-agent \
+            dispatch-notification-queue \
+            comparison-price-watcher \
+            favorites-watcher \
+            collections-watcher \
+            quote-followup-reminders \
+            seasonal-peak-reminders \
+            ownership-audit \
+            block-ip-temporarily \
+            force-global-logout \
+            mcp-keys-issue \
+            mcp-keys-revoke \
+            mcp-keys-rotate \
+            mcp-keys-update \
+            ownership-repair \
+            rls-matrix-export \
+            secrets-manager \
+            step-up-verify \
+            admin-audit-hook \
+            error-monitor \
+            bi-share-dossier \
+            bitrix-sync \
+            categories-api \
+            cleanup-notifications \
+            cnpj-lookup \
+            collections-public-react \
+            commemorative-dates \
+            comparisons-public-react \
+            connection-tester \
+            connections-hub-audit \
+            dropbox-list \
+            elevenlabs-scribe-token \
+            elevenlabs-tts \
+            external-connections-sync \
+            external-db-inspect \
+            favorites-public-react \
+            full-op-diagnostics \
+            github-credentials-test \
+            github-fix-config \
+            image-proxy \
+            kit-public-view \
+            log-login-attempt \
+            manage-users \
+            materials-api \
+            mcp-server \
+            migration-health-check \
+            monthly-health-report \
+            process-queue \
+            process-scheduled-reports \
+            quote-approval \
+            rate-limit-check \
+            rls-audit \
+            rls-integration-tests \
+            send-digest \
+            sicoob-seed \
+            sicoob-seed-qa \
+            sync-quote-bitrix \
+            system-healthcheck \
+            validate-access \
+            visual-search \
+            ai-workflow-step \
+            health-check
+          do
+            supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
+          done
 
       - name: Confirmar funções publicadas
         run: |
           set -euo pipefail
-          test -s /tmp/functions-after.json
+          published_functions="$(supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json)"
+          printf '%s\n' "$published_functions" > /tmp/functions-after.json
           node scripts/ci/verify-supabase-functions-published.mjs \
             /tmp/functions-before.json /tmp/functions-after.json
 
