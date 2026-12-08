@@ -50,6 +50,75 @@ export interface OptimizationItem {
 
 const QUEUE_KEY = ['admin', 'optimization-queue'];
 
+type ActionPayload = Record<string, unknown>;
+
+interface ApplyOutcome {
+  applied: boolean;
+  notes: string;
+  resultPayload: Record<string, unknown>;
+  errorMsg: string | null;
+}
+
+/** Aplica a acao declarada no item. Sem acao declarada, o item e checklist manual. */
+async function applyItemAction(action: ActionPayload | undefined): Promise<ApplyOutcome> {
+  if (!action) {
+    return {
+      applied: false,
+      notes: 'Sem acao declarada: item e checklist manual. Nada foi alterado.',
+      resultPayload: { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() },
+      errorMsg: null,
+    };
+  }
+
+  const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, {
+    _action: action,
+    _dry_run: false,
+  } as never);
+
+  if (applyErr) {
+    return {
+      applied: false,
+      notes: `Executor falhou: ${applyErr.message}`,
+      resultPayload: { action, failed_at: new Date().toISOString() },
+      errorMsg: applyErr.message,
+    };
+  }
+
+  const outcome = (appliedData ?? {}) as { applied?: boolean; skipped_reason?: string; kind?: string; target?: string };
+  const applied = outcome.applied === true;
+  return {
+    applied,
+    notes: applied
+      ? `Aplicado automaticamente (${outcome.kind ?? 'acao'} em ${outcome.target ?? '?'}).`
+      : `Nao aplicado: ${outcome.skipped_reason ?? 'motivo desconhecido'}.`,
+    resultPayload: { action, outcome, applied_at: new Date().toISOString() },
+    errorMsg: null,
+  };
+}
+
+/** Reivindica o proximo item da fila. `failed` separa erro de RPC de fila vazia. */
+async function claimNextItem(): Promise<{ item: OptimizationItem | null; failed: boolean }> {
+  const { data: claimed, error } = await supabase.rpc('claim_next_optimization' as never);
+  if (error) {
+    toast.error(`Falha ao reivindicar: ${error.message}`);
+    return { item: null, failed: true };
+  }
+  const first = Array.isArray(claimed) ? claimed[0] : claimed;
+  return { item: (first as OptimizationItem) ?? null, failed: false };
+}
+
+/** Combina o resultado da acao com o guardrail para decidir o status final do item. */
+function resolveFinalStatus(outcome: ApplyOutcome, guardrailStatus: string) {
+  if (outcome.errorMsg) {
+    return { status: 'failed' as const, notes: outcome.notes, errorMsg: outcome.errorMsg };
+  }
+  if (guardrailStatus === 'regression') {
+    const errorMsg = 'KPIs pioraram (guardrail=regression). Execucao pausada.';
+    return { status: 'blocked' as const, notes: `${outcome.notes} ${errorMsg}`, errorMsg };
+  }
+  return { status: outcome.applied ? ('done' as const) : ('skipped' as const), notes: outcome.notes, errorMsg: null };
+}
+
 export function useOptimizationQueue() {
   const queryClient = useQueryClient();
   const [autoRun, setAutoRun] = useState(false);
@@ -119,46 +188,15 @@ export function useOptimizationQueue() {
 
   /** Executa um item: aplica a acao declarada e checa o guardrail. */
   const runOne = useCallback(async (): Promise<'skipped' | 'done' | 'blocked' | 'empty' | 'error'> => {
-    const { data: claimed, error: claimErr } = await supabase.rpc('claim_next_optimization' as never);
-    if (claimErr) {
-      toast.error(`Falha ao reivindicar: ${claimErr.message}`);
-      return 'error';
-    }
-    const claimedResult: unknown = claimed;
-    if (!claimedResult || (Array.isArray(claimedResult) && claimedResult.length === 0)) {
-      return 'empty';
-    }
-    const item = (Array.isArray(claimedResult) ? claimedResult[0] : claimedResult) as OptimizationItem;
+    const claim = await claimNextItem();
+    if (claim.failed) return 'error';
+    if (!claim.item) return 'empty';
+    const item = claim.item;
     invalidate();
 
     // Aplica a acao declarada no item (quando houver). Sem acao = checklist manual.
-    const action = (item.result as { action?: Record<string, unknown> } | null)?.action;
-    let applied = false;
-    let notes: string;
-    let resultPayload: Record<string, unknown>;
-    let errorMsg: string | null = null;
-
-    if (action) {
-      const { data: appliedData, error: applyErr } = await supabase.rpc('apply_optimization_action' as never, {
-        _action: action,
-        _dry_run: false,
-      } as never);
-      if (applyErr) {
-        errorMsg = applyErr.message;
-        notes = `Executor falhou: ${applyErr.message}`;
-        resultPayload = { action, failed_at: new Date().toISOString() };
-      } else {
-        const outcome = (appliedData ?? {}) as { applied?: boolean; skipped_reason?: string; kind?: string; target?: string };
-        applied = outcome.applied === true;
-        notes = applied
-          ? `Aplicado automaticamente (${outcome.kind ?? 'acao'} em ${outcome.target ?? '?'}).`
-          : `Nao aplicado: ${outcome.skipped_reason ?? 'motivo desconhecido'}.`;
-        resultPayload = { action, outcome, applied_at: new Date().toISOString() };
-      }
-    } else {
-      notes = 'Sem acao declarada: item e checklist manual. Nada foi alterado.';
-      resultPayload = { applied: false, reason: 'no_executor', skipped_at: new Date().toISOString() };
-    }
+    const action = (item.result as { action?: ActionPayload } | null)?.action;
+    const outcome = await applyItemAction(action);
 
     // Aguarda janela curta para guardrail medir possiveis regressoes pos-execucao.
     await new Promise(r => setTimeout(r, 1500));
@@ -166,30 +204,21 @@ export function useOptimizationQueue() {
     // Checa guardrail
     const { data: guardrail } = await supabase.rpc('check_telemetry_regression' as never);
     const guardrailStatus = (guardrail as { status?: string } | null)?.status ?? 'insufficient_data';
-
-    let finalStatus: 'done' | 'failed' | 'skipped' | 'blocked' = applied ? 'done' : 'skipped';
-
-    if (errorMsg) {
-      finalStatus = 'failed';
-    } else if (guardrailStatus === 'regression') {
-      finalStatus = 'blocked';
-      errorMsg = 'KPIs pioraram (guardrail=regression). Execucao pausada.';
-      notes = `${notes} ${errorMsg}`;
-    }
+    const final = resolveFinalStatus(outcome, guardrailStatus);
 
     await supabase.rpc('complete_optimization' as never, {
       _id: item.id,
-      _status: finalStatus,
-      _notes: notes,
+      _status: final.status,
+      _notes: final.notes,
       _guardrail_status: guardrailStatus,
-      _result: resultPayload as never,
-      _error: errorMsg,
+      _result: outcome.resultPayload as never,
+      _error: final.errorMsg,
     } as never);
 
     invalidate();
-    if (finalStatus === 'blocked') return 'blocked';
-    if (finalStatus === 'failed') return 'error';
-    return applied ? 'done' : 'skipped';
+    if (final.status === 'blocked') return 'blocked';
+    if (final.status === 'failed') return 'error';
+    return outcome.applied ? 'done' : 'skipped';
   }, []);
   const startAuto = useCallback(async () => {
     if (isExecuting) return;
