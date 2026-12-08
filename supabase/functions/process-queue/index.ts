@@ -33,14 +33,29 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-// Despachante de notificações. O nome antigo ("process-queue") sugeria que havia uma fila:
-// não há. O que esta função faz é agrupar em lembretes por usuário as notificações in-app
-// ainda não lidas de `workspace_notifications`, e disparar a limpeza de registros antigos.
-// Responder `processed` com o número de usuários e `sem_fila: true` evita que a operação
-// leia isso como "N itens processados de uma fila".
-
-Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
+async function entregarEmail(
+  notificacao: NotificacaoReservada,
+): Promise<ResultadoEntrega> {
+  const email = texto(notificacao.payload.recipient_email, 254);
+  if (!email) {
+    // Sem destinatario nao ha entrega possivel: falha definitiva, nao retenta para sempre.
+    return { outcome: 'failed', errorCode: 'destinatario_ausente' };
+  }
+  const resultado = await deliverTransactionalEmail({
+    eventType: 'scheduled_notification',
+    recipientEmail: email,
+    recipientName: texto(notificacao.payload.recipient_name, 200) || undefined,
+    subject: texto(notificacao.payload.title, 200),
+    html: corpoEmail(notificacao.payload),
+  });
+  if (resultado.accepted) {
+    return { outcome: 'sent', providerResponse: { provider: 'resend', id: resultado.providerId ?? null } };
+  }
+  const codigo = resultado.errorCode ?? 'provider_sem_resposta';
+  // Falta de configuracao do provedor nao e falha do destinatario: retentar quando estiver pronto.
+  const definitivo = codigo === 'invalid_recipient';
+  return { outcome: definitivo ? 'failed' : 'retry', errorCode: codigo };
+}
 
 async function entregarPush(
   supabase: any,
@@ -192,53 +207,11 @@ Deno.serve(async (req) => {
       await registrarLog(supabase, notificacao, resultado, Date.now() - inicioEntrega);
     }
 
-    // 2. Count unprocessed notifications per user for digest
-    const { data: unreadNotifs, error: fetchError } = await supabase
-      .from('workspace_notifications')
-      .select('user_id, id, title, message, type, category, created_at')
-      .eq('is_read', false)
-      .order('created_at', { ascending: false })
-      .limit(500);
-
-    if (fetchError) throw fetchError;
-
-    if (!unreadNotifs || unreadNotifs.length === 0) {
-      return new Response(
-        JSON.stringify({ 
-          success: true, 
-          sem_fila: true,
-          usuarios_com_nao_lidas: 0,
-          total_nao_lidas: 0,
-          limpeza_ok: !cleanupError,
-        }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // 3. Group by user
-    const byUser = new Map<string, typeof unreadNotifs>();
-    for (const notif of unreadNotifs) {
-      const existing = byUser.get(notif.user_id) || [];
-      existing.push(notif);
-      byUser.set(notif.user_id, existing);
-    }
-
-    return new Response(
-      JSON.stringify({ 
-        success: true, 
-        sem_fila: true,
-        usuarios_com_nao_lidas: byUser.size,
-        total_nao_lidas: unreadNotifs.length,
-        limpeza_ok: !cleanupError,
-      }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
-
-  } catch (error) {
-    console.error('Queue processing error:', error);
-    return new Response(
-      JSON.stringify({ error: 'erro_interno' }),
-      { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-    );
+    const processadas = resumo.sent + resumo.retry + resumo.uncertain + resumo.failed;
+    log.info('lote_processado', { ...resumo, processadas });
+    return json({ success: true, processed: processadas, ...resumo });
+  } catch (erro) {
+    log.error('fila_indisponivel', { erro: erro instanceof Error ? erro.message : String(erro) });
+    return json({ error: 'erro_interno', motivo: 'fila_indisponivel' }, 503);
   }
 });
