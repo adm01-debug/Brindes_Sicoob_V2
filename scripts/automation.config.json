@@ -1570,6 +1570,66 @@
         "manual"
       ],
       "reason": "Gera public/ci-health.json a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
+    },
+    {
+      "id": "legacy-deploy-contrato-publicacao",
+      "kind": "legacy",
+      "files": [
+        "scripts/deploy/contrato-publicacao.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/deploy/contrato-publicacao.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Contrato do pipeline de entrega (QA-40). Referencias literais: scripts/deploy/preflight-publicacao.mjs e scripts/deploy/sonda-pos-deploy.mjs recebem o modulo em .github/workflows/pipeline-entrega.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-deploy-preflight-publicacao",
+      "kind": "legacy",
+      "files": [
+        "scripts/deploy/preflight-publicacao.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/deploy/preflight-publicacao.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Pre-voo do deploy chamado em .github/workflows/pipeline-entrega.yml (linhas 52 e 132). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-deploy-publicar-funcoes",
+      "kind": "legacy",
+      "files": [
+        "scripts/deploy/publicar-funcoes.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/deploy/publicar-funcoes.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Publicador unico de Edge Functions chamado em .github/workflows/pipeline-entrega.yml (linha 144). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-deploy-sonda-pos-deploy",
+      "kind": "legacy",
+      "files": [
+        "scripts/deploy/sonda-pos-deploy.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/deploy/sonda-pos-deploy.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Sonda pos-deploy chamada em .github/workflows/pipeline-entrega.yml (linha 149). O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [
