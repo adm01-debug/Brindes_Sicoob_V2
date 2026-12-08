@@ -400,6 +400,78 @@ const TARGETS = [
     file: "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
     sha256: "0b2309376190507d947057f3625d4890a060043e336cf4ab23dc34356cd77e68",
   },
+  {
+    file: "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+    sha256: "50c7d8edcba7f1940fe8ab0fb06384b6b976d881eb56a40747391bc1a4373c26",
+  },
+  {
+    file: "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+    sha256: "577792189bc54919cfd0d0635104acc5402e75ea8d6da94c4ab62760e39eabfe",
+  },
+  {
+    file: "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
+    sha256: "71b043d0f9f480c8435f66dd6ad5cdc411748b8278b073e3fa7f48a34003ef33",
+  },
+  {
+    file: "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
+    sha256: "8aca839ea4fcf89a1423c27fba5372591c3d7e70a4326550234df54b9c849c58",
+  },
+  {
+    file: "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
+    sha256: "96440f901a7435852aa644e98a4f5b02f05394cc0c616e0a0d8c98fd72fe79c2",
+  },
+  {
+    file: "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
+    sha256: "c14e10f950d9274df355a3444368e7e446f02f935aa016104bb590cb17f448e8",
+  },
+  {
+    file: "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+    sha256: "2290f87849f9bb151bf3c3cfcc1f69ba43615d943093989aec56ee3b4f48d918",
+  },
+  {
+    file: "supabase/migrations/20261207160000_passkeys_webauthn.sql",
+    sha256: "67c3bdd42a2b5060177b9d6bd55c61a7edcec59944de074e4fad240319a3a9c4",
+  },
+  {
+    file: "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
+    sha256: "db133222fe3520cf773a474f3aec29257a3c9281d6bf55679c5ee518a2455475",
+  },
+  {
+    file: "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    sha256: "e4c847cc8af131ba8edb42afb809c4a0c2c3ce43a7f3457b1c931779a5d56623",
+  },
+  {
+    file: "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
+    sha256: "a0b43ac37325531e256ddf9ad5f92909d56418f18fa649fa2c0ba597832786f4",
+  },
+  {
+    file: "supabase/migrations/20261207250000_plax02_evidencias_de_auditoria.sql",
+    sha256: "cf510d9e19ddc1a825abd8ba1eb926cc28cdf88599bbcfb9fca775c309eddf67",
+  },
+  {
+    file: "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
+    sha256: "305b15be009d458dda580ae21bae725320ba494657072816728d8239177f40d8",
+  },
+  {
+    file: "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+    sha256: "9aeed921cfd06b5c2ffeb3c3c7ecc7987e94134328edb0dc48a859f066f78170",
+  },
+  {
+    file: "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
+    sha256: "35f8fcd83e92d87595ab2594dcdfa9a2e3e889189f8b8c1f595ca5cd94d2a81e",
+  },
+  {
+    file: "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
+    sha256: "c465887808240ab5eb759a3bc71c5427021a771a74d3fe287b83bb49a2102fcc",
+  },
+  {
+    file: "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
+    sha256: "d1b9a6b56883653f4ecc4ce6b8cb49bc37be863f5a5774f0f5d1ea48bf6850b1",
+  },
+  {
+    file: "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    sha256: "4e99a4dabe6b7a528c192b136c5d4b290b0b759f3b3d20d50312a7f6f5bed1bb",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
