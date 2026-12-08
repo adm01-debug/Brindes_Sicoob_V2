@@ -6,9 +6,10 @@
  * vem de `coupon_redemptions`, gravados pela RPC `redeem_coupon`.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { History, RefreshCw } from 'lucide-react';
+import { History, RefreshCw, Search } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -32,10 +33,21 @@ const SOURCE_LABEL: Record<string, string> = {
   manual: 'Manual',
 };
 
+/** Filtra por codigo do cupom ou pela origem traduzida. Vazio = lista inteira. */
+function filtrarResgates(rows: CouponRedemption[], busca: string): CouponRedemption[] {
+  const termo = busca.trim().toUpperCase();
+  if (!termo) return rows;
+  return rows.filter((row) => {
+    const origem = SOURCE_LABEL[row.source] ?? row.source;
+    return row.coupon_code.toUpperCase().includes(termo) || origem.toUpperCase().includes(termo);
+  });
+}
+
 export function CouponRedemptionsPanel() {
   const [rows, setRows] = useState<CouponRedemption[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [busca, setBusca] = useState('');
 
   const load = useCallback(async () => {
     setIsLoading(true);
@@ -91,19 +103,36 @@ export function CouponRedemptionsPanel() {
     );
   }
 
-  const totalDiscount = rows.reduce((sum, row) => sum + Number(row.discount_amount), 0);
+  const filtradas = filtrarResgates(rows, busca);
+
+  const totalDiscount = filtradas.reduce((sum, row) => sum + Number(row.discount_amount), 0);
 
   return (
     <div className="space-y-3">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="relative w-72">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            value={busca}
+            onChange={(event) => setBusca(event.target.value)}
+            placeholder="Filtrar por cupom ou origem"
+            className="h-9 pl-9"
+            aria-label="Filtrar resgates por cupom ou origem"
+          />
+        </div>
         <p className="text-sm text-muted-foreground">
-          {rows.length} resgate{rows.length === 1 ? '' : 's'} ?{' '}
+          {filtradas.length} resgate{filtradas.length === 1 ? '' : 's'} ?{' '}
           <span className="font-medium text-foreground">{formatCurrency(totalDiscount)}</span> concedidos
         </p>
         <Button variant="outline" size="sm" onClick={load} className="gap-2">
           <RefreshCw className="h-4 w-4" /> Atualizar
         </Button>
       </div>
+      {filtradas.length === 0 ? (
+        <div className="rounded-md border bg-card p-8 text-center text-sm text-muted-foreground">
+          Nenhum resgate corresponde a "{busca.trim()}".
+        </div>
+      ) : (
       <div className="rounded-md border overflow-x-auto">
         <Table>
           <TableHeader>
@@ -116,7 +145,7 @@ export function CouponRedemptionsPanel() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.map((row) => (
+            {filtradas.map((row) => (
               <TableRow key={row.id}>
                 <TableCell className="font-mono font-bold text-primary">{row.coupon_code}</TableCell>
                 <TableCell>
@@ -132,6 +161,7 @@ export function CouponRedemptionsPanel() {
           </TableBody>
         </Table>
       </div>
+      )}
     </div>
   );
 }
