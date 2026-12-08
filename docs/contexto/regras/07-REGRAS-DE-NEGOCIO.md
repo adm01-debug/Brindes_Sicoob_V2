@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afd1b371ad` · branch `main` · 2026-12-08 12:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6fa9493f75` · branch `main` · 2026-12-08 13:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1771,6 +1771,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **BitrixSyncSchema** (`supabase/functions/bitrix-sync/index.ts`, z.object):
   ```ts
   { action: z.enum([ 'get_companies', 'get_company', 'search_companies', 'get_deals', 'get_deal_products', 'sync_full', 'get_stored_clients', 'get_stored_deals', 'create_deal', 'update_deal', 'get_sync_logs', ]), data: z.record(z.unknown()).optional(), }
+  ```
+- **DealInputSchema** (`supabase/functions/bitrix-sync/index.ts`, z.object):
+  ```ts
+  { bitrix_id: z.string().min(1).optional(), title: z.string().min(1), company_id: z.string().min(1).optional(), opportunity: z.number().nonnegative().optional(), currency: z.string().length(3).optional(), stage_id: z.string().min(1).optional(), closedate: z.string().optional(), /** Comentário livre de CRM (COMMENTS). */ comments: z.string().optional(), }
   ```
 - **CategoriesRequestSchema** (`supabase/functions/categories-api/index.ts`, z.object):
   ```ts
@@ -5919,7 +5923,7 @@ _nenhum item encontrado_
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
 | Preencha nome, URL e ao menos um evento | `src/components/admin/connections/WebhooksTab.tsx` |
 | Erro ao adicionar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1114 linhas — lista completa em `context.json` | |
+| … +1115 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6030,7 +6034,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7937 testes em 909 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7944 testes em 910 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6334,7 +6338,7 @@ _nenhum item encontrado_
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
-| … +609 linhas — lista completa em `context.json` | | |
+| … +610 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6362,6 +6366,7 @@ _nenhum item encontrado_
 | `.add("keyboard-mode"` | `src/components/a11y/AccessibilityProvider.tsx` |
 | `invoke(` | `src/components/admin/ImageUploadButton.tsx` |
 | `invoke(` | `src/components/admin/OwnershipRepairDialog.tsx` |
+| `invoke(` | `src/components/admin/connections/BitrixSyncButton.tsx` |
 | `invoke(` | `src/components/admin/connections/CredentialCacheMetricsPanel.tsx` |
 | `invoke(` | `src/components/admin/connections/DataSourceDebugTab.tsx` |
 | `invoke(` | `src/components/admin/connections/FailedDeliveriesPanel.tsx` |
@@ -6835,4 +6840,4 @@ _nenhum item encontrado_
 | === Request microphone permission explicitly === | `src/hooks/useVoiceAgent.ts` |
 | Stop all tracks immediately — we just needed permission | `src/hooks/useVoiceAgent.ts` |
 | 1. Request microphone permission first | `src/hooks/useVoiceAgent.ts` |
-| … +488 linhas — lista completa em `context.json` | |
+| … +489 linhas — lista completa em `context.json` | |

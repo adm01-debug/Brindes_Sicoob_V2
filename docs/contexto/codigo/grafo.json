@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2386,
- "arestas": 9781,
+ "nos": 2387,
+ "arestas": 9783,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 667
+   "importado_por": 668
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 462
+   "importado_por": 463
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -311,6 +311,7 @@
   "src/components/BridgeStatusBanner.tsx",
   "src/components/LoadingScreen.tsx",
   "src/components/admin/ProductPersonalizationManager.tsx",
+  "src/components/admin/connections/BitrixSyncPanel.tsx",
   "src/components/admin/products/BulkImportDialog.tsx",
   "src/components/admin/products/CategoryCascadeSelector.tsx",
   "src/components/admin/products/HorizontalStepper.tsx",

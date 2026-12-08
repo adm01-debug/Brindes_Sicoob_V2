@@ -170,13 +170,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 314,
+   "arquivos": 315,
    "testes": 0,
-   "linhas": 53837,
+   "linhas": 53889,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 255,
+   "componentes": 256,
    "hooks_locais": [
     "useAccessSecurity",
     "useAdminPermissions",
@@ -529,6 +529,7 @@
    ],
    "diretos": {
     "edges": [
+     "bitrix-sync",
      "block-ip-temporarily",
      "connections-hub-audit",
      "external-connections-sync",

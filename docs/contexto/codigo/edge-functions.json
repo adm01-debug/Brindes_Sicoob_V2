@@ -348,7 +348,7 @@
    "nome": "bitrix-sync",
    "entrada": "supabase/functions/bitrix-sync/index.ts",
    "arquivos": 1,
-   "linhas": 788,
+   "linhas": 878,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -376,6 +376,7 @@
     "structured-logger.ts"
    ],
    "chamada_pelo_front": [
+    "src/components/admin/connections/BitrixSyncButton.tsx",
     "src/services/bitrixSyncService.ts"
    ],
    "chamada_por_edges": [],

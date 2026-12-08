@@ -6,7 +6,7 @@
    "src/pages (139)"
   ],
   "componentes": [
-   "src/components (1035)",
+   "src/components (1036)",
    "src/pages (167)",
    "src/contexts (10)"
   ],
@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (843)",
+   "tests/ (844)",
    "e2e/ (155)",
    "outro (62)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1215)"
+  ".tsx (1216)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)",
    "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)",
    "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)",
    "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)",
-   "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)",
-   "docs(adr): ADR 0008 de soft-delete aceita com estado verificado no banco (DOC-44) (#732)"
+   "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

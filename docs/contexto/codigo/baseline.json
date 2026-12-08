@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "afd1b371ad42f93f1a2be76b46558234267ab030",
+  "commit": "6fa9493f75036e97d864f4d206f7f478947ea18a",
   "branch": "main",
-  "data_commit": "2026-12-08T09:08:45-03:00",
+  "data_commit": "2026-12-08T09:26:00-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6fa9493",
+    "data": "2026-12-08",
+    "assunto": "feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)"
+   },
    {
     "sha": "afd1b37",
     "data": "2026-12-08",
@@ -126,18 +131,13 @@
     "sha": "9c70419",
     "data": "2026-12-07",
     "assunto": "fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)"
-   },
-   {
-    "sha": "10fd2fa",
-    "data": "2026-12-07",
-    "assunto": "fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)"
    }
   ],
-  "arquivos_mudados_7d": 966,
+  "arquivos_mudados_7d": 967,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 359
+    "mudancas": 361
    },
    {
     "pasta": "src/pages/admin",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 126
+    "mudancas": 128
    },
    {
     "pasta": "src/components/quotes",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -222,11 +222,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 10
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 10
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5694,
-  "arquivos_codigo": 3507,
-  "linhas_codigo": 549260,
+  "arquivos_total": 5696,
+  "arquivos_codigo": 3509,
+  "linhas_codigo": 549450,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
   "modulos": 148,
-  "componentes": 1215,
+  "componentes": 1216,
   "hooks": 418,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 695,
   "cron_jobs": 44,
-  "testes": 1122,
+  "testes": 1123,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 970
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1171,
-   "linhas": 174980
+   "arquivos": 1172,
+   "linhas": 175032
   },
   "src/constants": {
    "arquivos": 3,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 256,
-   "linhas": 43493
+   "linhas": 43583
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 32,
-   "linhas": 2702
+   "arquivos": 33,
+   "linhas": 2750
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1169,6 +1169,10 @@
    "linhas": 913
   },
   {
+   "arquivo": "supabase/functions/bitrix-sync/index.ts",
+   "linhas": 878
+  },
+  {
    "arquivo": "src/data/mockData.ts",
    "linhas": 825
   },
@@ -1183,10 +1187,6 @@
   {
    "arquivo": "src/pages/FavoritesPage.tsx",
    "linhas": 789
-  },
-  {
-   "arquivo": "supabase/functions/bitrix-sync/index.ts",
-   "linhas": 788
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
@@ -1487,6 +1487,7 @@
    "get_variants_for_commemorative_date"
   ],
   "componentes_orfaos": [
+   "src/components/admin/connections/BitrixSyncPanel.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/admin/products/CategoryCascadeSelector.tsx",

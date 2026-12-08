@@ -563,7 +563,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/admin/connections/Bitrix24Tab.tsx": [
-   "src/components/admin/connections/BitrixSyncPanel.tsx",
+   "src/components/admin/connections/BitrixSyncButton.tsx",
    "src/components/admin/connections/ConnectionPreflightAlert.tsx",
    "src/components/admin/connections/ConnectionStatusBadge.tsx",
    "src/components/admin/connections/ConnectionTestDetailsDialog.tsx",
@@ -580,6 +580,10 @@
    "src/components/ui/card.tsx",
    "src/hooks/useConnectionTester.ts",
    "src/hooks/useSecretsManager.ts"
+  ],
+  "src/components/admin/connections/BitrixSyncButton.tsx": [
+   "src/components/ui/button.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/components/admin/connections/BitrixSyncPanel.tsx": [
    "src/components/ui/badge.tsx",

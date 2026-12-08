@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1122,
+ "total": 1123,
  "por_tipo": {
   "contrato": 14,
   "e2e": 164,
   "pytest": 2,
   "qa": 51,
-  "unit": 890
+  "unit": 891
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 843
+   "arquivos": 844
   },
   {
    "padrao": "e2e/",
@@ -4607,6 +4607,13 @@
     "supabase/functions/_shared/jwt-structure.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "tests/edge-functions/bitrix-sync-deal.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "tests/edge-functions/catalog-readonly-rpc.test.ts",
