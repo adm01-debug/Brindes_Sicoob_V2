@@ -1,10 +1,10 @@
 {
   "versao_do_manifesto": 1,
-  "medido_em": "2026-12-02T16:22:35.960Z",
+  "medido_em": "2026-12-05T04:47:39.911Z",
   "artefato_servido": {
-    "sha": "dc562e9fc6be2e509b5c06eacecd426325a8bcde",
-    "sha_curto": "dc562e9fc",
-    "ref": "claude/fix-allowlist-edges-ia-261202-0145",
+    "sha": "6b4a9b4df2c00665a971b62f282d64d595802eab",
+    "sha_curto": "6b4a9b4df",
+    "ref": "claude/feat-plc34-sentry-261205-0330",
     "origem_do_sha": "git-local",
     "onde_conferir": [
       "https://brindes-sicoob-v2.vercel.app/version.json",
@@ -67,7 +67,7 @@
     "fonte_da_lista_de_proibidos": "scripts/e2e-target.mjs"
   },
   "edges": {
-    "total": 95,
+    "total": 101,
     "funcoes": [
       "admin-audit-hook",
       "ai-recommendations",
@@ -94,8 +94,10 @@
       "detect-new-device",
       "dispatch-notification-queue",
       "dropbox-list",
+      "e2e-auth-test",
       "elevenlabs-scribe-token",
       "elevenlabs-tts",
+      "error-monitor",
       "expert-chat",
       "external-connections-sync",
       "external-db-bridge",
@@ -112,6 +114,7 @@
       "get-visitor-info",
       "github-credentials-test",
       "github-fix-config",
+      "health-check",
       "image-proxy",
       "kit-ai-builder",
       "kit-identity-suggest",
@@ -133,8 +136,10 @@
       "process-batch-export",
       "process-queue",
       "process-scheduled-reports",
+      "qa-block-monitor",
       "quote-approval",
       "quote-followup-reminders",
+      "quote-price-attestation",
       "quote-sync",
       "rate-limit-check",
       "rls-audit",
@@ -154,6 +159,7 @@
       "sicoob-kit-quote",
       "sicoob-reorder",
       "sicoob-seed",
+      "sicoob-seed-debug",
       "sicoob-seed-qa",
       "step-up-verify",
       "sync-quote-bitrix",
@@ -170,10 +176,10 @@
     "observacao": "As que nao estao na allowlist nao sobem por deploy-sicoob-functions.yml."
   },
   "migrations": {
-    "arquivos_no_repo": 656,
+    "arquivos_no_repo": 658,
     "primeiro": "000_notification_functions_replay_guard.sql",
-    "ultimo": "20261202013000_agenda_followup_e_auditoria_de_dono.sql",
-    "na_allowlist_de_aplicacao": 83,
+    "ultimo": "20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+    "na_allowlist_de_aplicacao": 85,
     "fonte_allowlist": "scripts/db/apply-sicoob-migrations.mjs",
     "observacao": "O ledger ao vivo (supabase_migrations.schema_migrations) e a verdade; este bloco e so o lado versionado."
   },

@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import { useMutation } from "@tanstack/react-query";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { profileSchema, type ProfileFormData } from "@/lib/validations/profileSchema";
@@ -10,10 +10,10 @@ import { Label } from "@/components/ui/label";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Loader2, Upload, Trash2, KeyRound, User } from "lucide-react";
+import { Loader2, Upload, Trash2, KeyRound, User, ShieldCheck, ShieldOff } from "lucide-react";
+import { MfaEnrollmentDialog } from "@/components/security/MfaEnrollmentDialog";
 import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
-import { ActiveSessionsCard } from "@/components/security/ActiveSessionsCard";
 
 const AVATAR_BUCKET = "avatars";
 const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
@@ -297,6 +297,112 @@ function PasswordCard() {
   );
 }
 
+/**
+ * Segundo fator da propria conta (ADM-21).
+ *
+ * O fluxo de TOTP existia (`MfaEnrollmentDialog`) e so era alcancado pelo gate
+ * de admin: quem nao e admin nunca conseguia ativar 2FA. Aqui ele fica
+ * disponivel para qualquer usuario autenticado.
+ */
+function TwoFactorCard() {
+  const { user } = useAuth();
+  const [enrollOpen, setEnrollOpen] = useState(false);
+  const [verificado, setVerificado] = useState<boolean | null>(null);
+
+  const fatores = useQuery({
+    queryKey: ["mfa-fatores", user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase.auth.mfa.listFactors();
+      if (error) throw error;
+      return data.totp.filter((f) => f.status === "verified");
+    },
+  });
+
+  useEffect(() => {
+    if (fatores.data) setVerificado(fatores.data.length > 0);
+  }, [fatores.data]);
+
+  const desativar = useMutation({
+    mutationFn: async (factorId: string) => {
+      const { error } = await supabase.auth.mfa.unenroll({ factorId });
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      void fatores.refetch();
+      toast.success("Segundo fator desativado.");
+    },
+    onError: (error: Error) => toast.error(error.message || "Nao foi possivel desativar."),
+  });
+
+  const ativo = verificado === true;
+  let rodape: ReactNode = null;
+  if (fatores.isLoading) {
+    rodape = <p className="text-sm text-muted-foreground">Verificando...</p>;
+  } else if (fatores.isError) {
+    rodape = (
+      <p role="alert" className="text-sm text-muted-foreground">
+        Nao foi possivel consultar o segundo fator agora.{" "}
+        <Button variant="link" size="sm" className="h-auto p-0" onClick={() => void fatores.refetch()}>
+          Tentar novamente
+        </Button>
+      </p>
+    );
+  } else if (ativo) {
+    rodape = (
+      <div className="space-y-3">
+        <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">Ativo</Badge>
+        <p className="text-sm text-muted-foreground">
+          Voce pede um codigo do app autenticador a cada entrada, alem da senha.
+        </p>
+        {(fatores.data ?? []).map((fator) => (
+          <Button
+            key={fator.id}
+            variant="outline"
+            size="sm"
+            className="gap-2"
+            disabled={desativar.isPending}
+            onClick={() => desativar.mutate(fator.id)}
+          >
+            <ShieldOff className="h-4 w-4" /> Desativar
+          </Button>
+        ))}
+      </div>
+    );
+  } else {
+    rodape = (
+      <div className="space-y-3">
+        <Badge variant="outline">Inativo</Badge>
+        <p className="text-sm text-muted-foreground">
+          Proteja a conta com um codigo do app autenticador (Google Authenticator, 1Password...).
+        </p>
+        <Button variant="outline" size="sm" className="gap-2" onClick={() => setEnrollOpen(true)}>
+          <ShieldCheck className="h-4 w-4" /> Ativar segundo fator
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="text-base flex items-center gap-2">
+          <ShieldCheck className="h-4 w-4" /> Segundo fator (2FA)
+        </CardTitle>
+        <CardDescription>Aplicativo autenticador, sem depender do administrador.</CardDescription>
+      </CardHeader>
+      <CardContent>{rodape}</CardContent>
+      <MfaEnrollmentDialog
+        open={enrollOpen}
+        onOpenChange={(open) => {
+          setEnrollOpen(open);
+          if (!open) void fatores.refetch();
+        }}
+      />
+    </Card>
+  );
+}
+
 function collectErrors(data: ProfileFormData): Record<string, string> {
   const parsed = profileSchema.safeParse(data);
   if (parsed.success) return {};
@@ -377,7 +483,7 @@ export default function MeuPerfilPage() {
 
         <PasswordCard />
 
-        <ActiveSessionsCard />
+        <TwoFactorCard />
       </div>
     </>
   );
