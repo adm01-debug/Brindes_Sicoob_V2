@@ -236,6 +236,11 @@ export async function pingMcp(
     "Content-Type": "application/json",
     Accept: "application/json, text/event-stream",
   };
+  // O gateway das functions exige JWT por padrao e `mcp-server` nao abre
+  // excecao no `config.toml`. Sem esta sessao de servico o 401 vem do gateway e
+  // seria lido como "endpoint publicado", sem nunca falar com o servidor.
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (serviceKey) headers["Authorization"] = `Bearer ${serviceKey}`;
   if (apiKey) headers["X-MCP-Key"] = apiKey;
   const chamar = (body: unknown) =>
     fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
@@ -449,7 +454,17 @@ export async function runConnectionTest(opts: RunOptions): Promise<RunResult> {
       if (!url) throw new Error("URL do servidor MCP ausente");
       // A chave em claro nao existe no banco (so o hash). `config.api_key`
       // permite validar o caminho autenticado quando o admin informar uma.
-      result = await pingMcp(url, config.api_key || undefined, timeoutMs);
+      const probe = await pingMcp(url, config.api_key || undefined, timeoutMs);
+      const { count } = await service
+        .from("mcp_api_keys")
+        .select("*", { count: "exact", head: true })
+        .is("revoked_at", null);
+      result = {
+        ...probe,
+        message: probe.ok && count
+          ? `${probe.message ?? "pong recebido do mcp-server"} (${count} chave(s) ativa(s))`
+          : probe.message,
+      };
     } else {
       result = {
         ok: false,
