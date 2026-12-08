@@ -281,12 +281,11 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Esforço: M
 - Prioridade: P2
 
-### EDG-08  Endpoints inertes (410) — página morta e publicação
-- Status: RESOLVIDA (07/12/2026). As 3 rotas estão **despublicadas** em produção desde 01/12 — o próprio workflow registra "já 404 (removida em 01/12)" em `.github/workflows/despublicar-funcoes-inertes.yml:60-62`. A página morta também saiu: `ls src/pages/public-approval/` → "No such file or directory" e `grep -rn "public-approval\|usePublicQuoteApproval" src/` → vazio.
-- Veredito: o que restava era inventário. As 3 fontes foram **preservadas** (não apagadas) e marcadas `runtime: "source-only"` no manifesto (`quote-public-view`, `product-webhook`, `cleanup-novelties`), e `docs/EDGE_FUNCTIONS.md:21,47,48` passou a descrevê-las como inertes despublicadas em vez de ativas.
-- Origem: `docs/EDGE_FUNCTIONS.md:21,47,48`.
-- Evidência no código: `cleanup-novelties/index.ts:1-8`, `product-webhook/index.ts:1-6`, `quote-public-view/index.ts:12-27` (todos 410).
-- Impacto no negócio: 3 vagas de função liberadas na cota do plano.
+### EDG-08  Endpoints inertes (410) ainda publicados e página morta chamando um deles
+- Status: RESOLVIDO — medido em 06/12: as três funções já não existem em produção.
+- Medição: `OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>` devolve **404** para `cleanup-novelties`, `product-webhook` e `quote-public-view` (antes: 410/410/200). Controle positivo: `health-check`, `webhook-inbound` e `external-db-bridge` respondem **200** — ou seja, o 404 é ausência da função, não bloqueio do gateway.
+- Código no repo: `cleanup-novelties`, `product-webhook` e `quote-public-view` continuam na pasta `supabase/functions/` respondendo 410, o que é o estado seguro caso alguém as publique de novo; a página morta (`src/pages/public-approval/`) e o hook `usePublicQuoteApproval` já não existem (`ls: cannot access 'src/pages/public-approval'`).
+- Efeito: 3 das 100 vagas de função liberadas (EDG-55).
 - Esforço: P
 - Prioridade: P3
 ### EDG-09  Diagnóstico `creds_health` não expandido

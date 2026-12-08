@@ -1,4 +1,5 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { runBotProtection } from "../_shared/bot-protection.ts";
 import { createBiShareUnavailableResponse, resolveBiShareSecret } from "./contract.ts";
 /**
  * bi-share-dossier — gera token assinado HMAC para compartilhamento público
@@ -98,6 +99,17 @@ Deno.serve(async (req) => {
   if (SHARE_SECRET === null) {
     return createBiShareUnavailableResponse(corsHeaders);
   }
+
+  // PLC-38: o dossie e publico por token. Sem limite, o token vira alvo de
+  // forca bruta e cada GET valido custa consultas no servidor.
+  const protection = await runBotProtection(req, {
+    endpoint: 'bi-share-dossier',
+    maxRequests: 30,
+    windowSeconds: 60,
+    blockSeconds: 600,
+    allowSearchBots: false,
+  }, corsHeaders);
+  if (!protection.allowed) return protection.blockResponse!;
 
   try {
     const url = new URL(req.url);
