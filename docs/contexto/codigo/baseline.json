@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be479d1af828eca6c012aacaa8561dea652935b5",
+  "commit": "afd1b371ad42f93f1a2be76b46558234267ab030",
   "branch": "main",
-  "data_commit": "2026-12-08T08:20:48-03:00",
+  "data_commit": "2026-12-08T09:08:45-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "afd1b37",
+    "data": "2026-12-08",
+    "assunto": "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)"
+   },
    {
     "sha": "be479d1",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "10fd2fa",
     "data": "2026-12-07",
     "assunto": "fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)"
-   },
-   {
-    "sha": "cb62378",
-    "data": "2026-12-07",
-    "assunto": "docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)"
    }
   ],
-  "arquivos_mudados_7d": 965,
+  "arquivos_mudados_7d": 966,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5692,
-  "arquivos_codigo": 3505,
-  "linhas_codigo": 549135,
+  "arquivos_total": 5694,
+  "arquivos_codigo": 3507,
+  "linhas_codigo": 549260,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
   "modulos": 148,
-  "componentes": 1214,
+  "componentes": 1215,
   "hooks": 418,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 695,
   "cron_jobs": 44,
-  "testes": 1121,
+  "testes": 1122,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 970
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1170,
-   "linhas": 174899
+   "arquivos": 1171,
+   "linhas": 174980
   },
   "src/constants": {
    "arquivos": 3,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 221,
-   "linhas": 35211
+   "arquivos": 222,
+   "linhas": 35255
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -1532,6 +1532,7 @@
    "src/components/search/GlobalSearch.tsx",
    "src/components/search/SmartSuggestions.tsx",
    "src/components/search/voice/VoiceOverlaySections.tsx",
+   "src/components/security/ActiveSessionsCard.tsx",
    "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderAuditTimeline.tsx",
    "src/components/simulator/MockupPreview.tsx",

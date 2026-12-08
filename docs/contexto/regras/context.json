@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be479d1af828eca6c012aacaa8561dea652935b5",
+  "sha": "afd1b371ad42f93f1a2be76b46558234267ab030",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-08 11:41 UTC",
-  "files_total": 5696,
-  "code_files": 4244,
-  "code_lines": 622356
+  "generated_at": "2026-12-08 12:41 UTC",
+  "files_total": 5698,
+  "code_files": 4246,
+  "code_lines": 622481
  },
  "version": "1.3.2",
- "facts_hash": "75bb5deaee800e41",
+ "facts_hash": "faa5b15f6b389048",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -408,7 +408,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1651,
-   ".tsx": 1595,
+   ".tsx": 1597,
    ".sql": 760,
    ".mjs": 169,
    ".py": 76,
@@ -68187,7 +68187,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1392,
+  "components_count": 1394,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -71148,8 +71148,8 @@
   },
   {
    "module": "src/components",
-   "files": 1170,
-   "lines": 174899,
+   "files": 1171,
+   "lines": 174980,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73006,8 +73006,8 @@
   },
   {
    "module": "tests",
-   "files": 866,
-   "lines": 108388,
+   "files": 867,
+   "lines": 108432,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -135519,6 +135519,22 @@
    {
     "file": "tests/components/security/SecurityDashboard.test.tsx",
     "name": "exports SecurityDashboard component"
+   },
+   {
+    "file": "tests/components/security/active-sessions-card.test.tsx",
+    "name": "ActiveSessionsCard"
+   },
+   {
+    "file": "tests/components/security/active-sessions-card.test.tsx",
+    "name": "encerra apenas as outras sessoes"
+   },
+   {
+    "file": "tests/components/security/active-sessions-card.test.tsx",
+    "name": "encerra todas as sessoes quando pedido"
+   },
+   {
+    "file": "tests/components/security/active-sessions-card.test.tsx",
+    "name": "erro nao vira sucesso silencioso"
    },
    {
     "file": "tests/components/settings/DndStatusBanner.test.tsx",
@@ -222437,6 +222453,14 @@
     "usePhaseColors"
    ]
   },
+  "src/components/security/ActiveSessionsCard.tsx": {
+   "path": "src/components/security/ActiveSessionsCard.tsx",
+   "lines": 81,
+   "exports": [
+    "function ActiveSessionsCard"
+   ],
+   "doc": "DOC-14: reautenticacao e visibilidade de sessoes para o usuario comum. O app criava sessao em cada navegador/dispositivo (auth.sessions com milhares de linhas em producao) e a tela de perfil nao mostrava nenhuma delas: se uma senha vazasse, o dono da conta nao tinha como derrubar os acessos abertos. …"
+  },
   "src/components/security/GeoBlockingManager.tsx": {
    "path": "src/components/security/GeoBlockingManager.tsx",
    "lines": 484,
@@ -271841,6 +271865,18 @@
     "exports SecurityDashboard component"
    ]
   },
+  "tests/components/security/active-sessions-card.test.tsx": {
+   "path": "tests/components/security/active-sessions-card.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "doc": "DOC-14: a conta precisa conseguir derrubar os acessos abertos.",
+   "tests": [
+    "ActiveSessionsCard",
+    "encerra apenas as outras sessoes",
+    "encerra todas as sessoes quando pedido",
+    "erro nao vira sucesso silencioso"
+   ]
+  },
   "tests/components/settings/DndStatusBanner.test.tsx": {
    "path": "tests/components/settings/DndStatusBanner.test.tsx",
    "lines": 39,
@@ -283432,10 +283468,20 @@
   }
  },
  "git": {
-  "sha": "be479d1af828eca6c012aacaa8561dea652935b5",
+  "sha": "afd1b371ad42f93f1a2be76b46558234267ab030",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "afd1b37",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)",
+    "files": [
+     "src/components/security/ActiveSessionsCard.tsx",
+     "tests/components/security/active-sessions-card.test.tsx"
+    ]
+   },
    {
     "sha": "be479d1",
     "date": "2026-12-08",
@@ -283727,25 +283773,24 @@
     "files": [
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "a2456fb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(indice): ajuda do menu e exportacao Excel de clientes ja existem no codigo (#726)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    8
+    7
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
+   ],
+   [
+    "src/components/security/ActiveSessionsCard.tsx",
+    1
+   ],
+   [
+    "tests/components/security/active-sessions-card.test.tsx",
+    1
    ],
    [
     "supabase/functions/process-queue/index.ts",
@@ -283809,14 +283854,6 @@
    ],
    [
     "tests/deploy/contrato-publicacao.test.ts",
-    1
-   ],
-   [
-    "tests/security/sicoob-seed-authz.test.ts",
-    1
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
     1
    ]
   ]

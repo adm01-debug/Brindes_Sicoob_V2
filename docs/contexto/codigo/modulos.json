@@ -6471,13 +6471,13 @@
   },
   {
    "modulo": "components/security",
-   "arquivos": 11,
+   "arquivos": 12,
    "testes": 0,
-   "linhas": 3216,
+   "linhas": 3297,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 10,
+   "componentes": 11,
    "hooks_locais": [
     "useAllowedIPs",
     "useAuth",

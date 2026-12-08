@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be479d1af8` · branch `main` · 2026-12-08 11:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `afd1b371ad` · branch `main` · 2026-12-08 12:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6030,7 +6030,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7933 testes em 908 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7937 testes em 909 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6334,7 +6334,7 @@ _nenhum item encontrado_
 | `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
-| … +608 linhas — lista completa em `context.json` | | |
+| … +609 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

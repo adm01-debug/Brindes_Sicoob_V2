@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2385,
- "arestas": 9777,
+ "nos": 2386,
+ "arestas": 9781,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 666
+   "importado_por": 667
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 536
+   "importado_por": 537
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 461
+   "importado_por": 462
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 417
+   "importado_por": 418
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -372,6 +372,7 @@
   "src/components/search/GlobalSearch.tsx",
   "src/components/search/SmartSuggestions.tsx",
   "src/components/search/voice/VoiceOverlaySections.tsx",
+  "src/components/security/ActiveSessionsCard.tsx",
   "src/components/sicoob/orders/AIOrderPredictor.tsx",
   "src/components/sicoob/orders/OrderAuditTimeline.tsx",
   "src/components/simulator/MockupPreview.tsx",

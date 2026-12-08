@@ -7343,6 +7343,12 @@
   "src/components/search/voice/usePhaseColors.ts": [
    "src/hooks/useVoiceAgent.ts"
   ],
+  "src/components/security/ActiveSessionsCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/security/GeoBlockingManager.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
