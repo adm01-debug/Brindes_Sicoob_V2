@@ -4803,13 +4803,11 @@
     "ShareDossierButton"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 107,
    "dominio": "components/bi",
    "hooks_locais": [],
    "tabelas": [],
-   "edges": [
-    "bi-share-dossier"
-   ],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -17606,7 +17604,7 @@
     "BusinessIntelligencePage"
    ],
    "export_default": "BusinessIntelligencePage",
-   "linhas": 493,
+   "linhas": 494,
    "dominio": "pages",
    "hooks_locais": [
     "useBICategoryFocus",

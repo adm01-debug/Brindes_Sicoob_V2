@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a68e686b6e338153c65c4769957498d2a1f5e4a` (2026-12-07T21:02:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4df43042883b4dba162cb61f5a341ad81ee12392` (2026-12-08T07:57:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5681 |
 | arquivos_codigo | 3499 |
-| linhas_codigo | 548767 |
+| linhas_codigo | 548729 |
 | rotas | 162 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -331,7 +331,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `analyze-logo-colors` — tabelas: -; chamada por 1 arquivo(s) do front
 - `auth-integrity-check` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `bi-copilot` — tabelas: -; chamada por 1 arquivo(s) do front
-- `bi-share-dossier` — tabelas: -; chamada por 3 arquivo(s) do front
+- `bi-share-dossier` — tabelas: -; chamada por 2 arquivo(s) do front
 - `bitrix-sync` (verify_jwt=false) — tabelas: bitrix_clients, bitrix_deals, bitrix_sync_logs; chamada por 1 arquivo(s) do front, por SQL/cron
 - `block-ip-temporarily` — tabelas: admin_audit_log, ip_access_control, user_roles; chamada por 1 arquivo(s) do front
 - `categories-api` — tabelas: categories, categories_tree_visual, product_categories, product_category_assignments, products; chamada por 1 arquivo(s) do front
@@ -487,7 +487,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: ElevenLabs, Sentry, Supabase, react-query, zod
-- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, hooks.slack.com, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, imagedelivery.net, youtube.com, api.elevenlabs.io
+- hosts mais citados: wa.me, api.resend.com, cfmzkthhgliqelozlmwu.supabase.co, hooks.slack.com, simulacao.invalid, api.supabase.com, qa-sicoob-123.supabase.co, brindes-sicoob-v2.vercel.app, doufsxqlfjyuvxuezpln.supabase.co, exemplo.test, portal.invalid, test.supabase.co, imagedelivery.net, projeto.supabase.co, youtube.com
 - webhooks recebidos: bitrix-sync, cleanup-notifications, collections-watcher, comparison-price-watcher, connections-auto-test, connections-health-check, crm-db-bridge, detect-new-device, dispatch-notification-queue, error-monitor, expert-chat, external-db-bridge, favorites-watcher, health-check, kit-ai-builder, kit-identity-suggest, magic-up-public-share, migrate-helper, monthly-health-report, ownership-audit, process-batch-export, process-queue, process-scheduled-reports, quote-approval, quote-followup-reminders, quote-sync, seasonal-peak-reminders, send-digest, send-notification, send-scheduled-reports, sicoob-approval-notifications, sincronizar-cadastros-externos, webhook-dispatcher, webhook-inbound
 - env de integração (só nomes): BI_SHARE_SECRET, CNPJA_API_KEY, DROPBOX_ACCESS_TOKEN, E2E_CLEANUP_TOKEN, ELEVENLABS_API_KEY, GITHUB_TOKEN, LOVABLE_API_KEY, N8N_QUOTE_WEBHOOK_URL, QUOTE_SYNC_API_KEY, RESEND_API_KEY, SALESPRO_WEBHOOK_URL, SICOOB_APPROVAL_WORKER_SECRET, SICOOB_MALWARE_SCANNER_TOKEN, VIRUSTOTAL_API_KEY, VITE_SENTRY_DSN
 
@@ -515,13 +515,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 39830 nós · 67039 arestas · 2938 comunidades · grafo do commit `7a68e686`
-- comunidades maiores: ref_components (884), ref_integrations (483), ref_lib (291), lucide-react (245), getCorsHeaders (234), framer-motion (219), react-router-dom (216), sonner (213), react (209), expert-chat/index.ts (208), ref_contexts (191), ref_node_fs (187)
+- 39830 nós · 67041 arestas · 2923 comunidades · grafo do commit `4df43042`
+- comunidades maiores: ref_integrations (616), ref_components (477), ref_lib (361), lucide-react (293), ref_hooks (291), react (250), framer-motion (213), react-router-dom (201), ref_pages (199), date-fns (194), expert-chat/index.ts (191), ref_node_fs (187)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (67)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (68)
 - scripts/db/apply-sicoob-migrations.mjs (24)
 - package.json (17)
 - .github/workflows/deploy-sicoob-functions.yml (12)
@@ -533,9 +533,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md (10)
 - package-lock.json (10)
 - .github/workflows/ci.yml (9)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (9)
 - src/routes/config/admin.ts (9)
 - tests/admin/admin-route-contract.test.ts (9)
-- AGENTS.md (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -763,6 +763,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `4df4304` feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)
+- 2026-12-08 `c08a5e7` docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)
 - 2026-12-07 `7a68e68` docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)
 - 2026-12-07 `9ff2212` docs(indice): ADM-19 ja resolvido - flags de sistema sao lidas pelo app (#730)
 - 2026-12-07 `d0bce08` fix(skins): qualquer usuario autenticado troca a propria skin (#728)
@@ -776,8 +778,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `9c70419` fix(mockup): atalhos anunciados funcionam com CapsLock e nao roubam Ctrl+Shift+R (FE-171) (#717)
 - 2026-12-07 `10fd2fa` fix(lembretes): follow-up de orcamento sem visualizacao passa a avisar o vendedor (EDG-25) (#733)
 - 2026-12-07 `cb62378` docs(adr): mede quanto da ADR 0003 de Zod nas edges esta aplicado (DOC-43) (#735)
-- 2026-12-07 `e1a4fb5` fix(favoritos): link da notificacao de queda de preco passa a abrir o filtro (#770)
-- 2026-12-07 `1811dc4` fix(plc-38): limita as 3 rotas publicas sem protecao (#694)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

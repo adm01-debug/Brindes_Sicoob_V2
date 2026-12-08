@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a68e686b6e338153c65c4769957498d2a1f5e4a",
+  "sha": "4df43042883b4dba162cb61f5a341ad81ee12392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-08 04:17 UTC",
+  "generated_at": "2026-12-08 11:12 UTC",
   "files_total": 5685,
   "code_files": 4235,
-  "code_lines": 621392
+  "code_lines": 621354
  },
  "version": "1.3.2",
- "facts_hash": "e1a96424d3e4a5bf",
+ "facts_hash": "d084b148badc44f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -60633,7 +60633,6 @@
     ],
     "invokes_transitive": [
      "bi-copilot",
-     "bi-share-dossier",
      "crm-db-bridge",
      "log-login-attempt"
     ],
@@ -62486,7 +62485,6 @@
     ],
     "invokes_transitive": [
      "bi-copilot",
-     "bi-share-dossier",
      "crm-db-bridge",
      "log-login-attempt"
     ],
@@ -71096,7 +71094,7 @@
   {
    "module": "src/components",
    "files": 1170,
-   "lines": 174941,
+   "lines": 174899,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71904,7 +71902,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 54833,
+   "lines": 54834,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72954,7 +72952,7 @@
   {
    "module": "tests",
    "files": 864,
-   "lines": 108176,
+   "lines": 108179,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -78324,6 +78322,7 @@
     "e2e/flows/20-all-features-smoke.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
     "scripts/maintenance/maintenance.unit.mjs",
+    "src/components/bi/ShareDossierButton.tsx",
     "src/integrations/supabase/client.ts",
     "supabase/functions/crm-db-bridge/breaker-status.test.ts",
     "supabase/functions/crm-db-bridge/creds_health.test.ts",
@@ -78992,9 +78991,6 @@
    ],
    "bi-copilot": [
     "src/components/bi/BIAiCopilot.tsx"
-   ],
-   "bi-share-dossier": [
-    "src/components/bi/ShareDossierButton.tsx"
    ],
    "bitrix-sync": [
     "src/services/bitrixSyncService.ts"
@@ -83961,15 +83957,11 @@
    },
    {
     "file": "src/components/bi/ShareDossierButton.tsx",
-    "msg": "Não foi possível gerar o link"
+    "msg": "Faca login para compartilhar o dossie"
    },
    {
     "file": "src/components/bi/ShareDossierButton.tsx",
-    "msg": "O navegador bloqueou a cópia"
-   },
-   {
-    "file": "src/components/bi/ShareDossierButton.tsx",
-    "msg": "O servidor não devolveu o link do dossiê."
+    "msg": "Falha ao gerar o link do dossie"
    },
    {
     "file": "src/components/cart/CartCompanyPicker.tsx",
@@ -88442,6 +88434,10 @@
    {
     "file": "src/components/bi/ExecutiveSummaryButton.tsx",
     "text": "não pode sair daqui sem aviso."
+   },
+   {
+    "file": "src/components/bi/ShareDossierButton.tsx",
+    "text": "Clipboard bloqueado (http, permissao): o link fica visivel no toast."
    },
    {
     "file": "src/components/cart/CartApprovalThresholdNotice.tsx",
@@ -103221,6 +103217,11 @@
     "file": "src/components/admin/telemetry/WebVitalsPanel.tsx",
     "name": "NEEDS_IMPROVEMENT",
     "value": "'needs-improvement'"
+   },
+   {
+    "file": "src/components/bi/ShareDossierButton.tsx",
+    "name": "DIAS_DE_VALIDADE",
+    "value": "7"
    },
    {
     "file": "src/components/cart/CartCompanyPickerDialog.tsx",
@@ -118202,9 +118203,9 @@
    },
    {
     "file": "src/components/bi/ShareDossierButton.tsx",
-    "name": "gerar",
+    "name": "gerarLink",
     "params": "",
-    "body": "if (!clientId) return; setGerando(true); try { const { data, error } = await supabase.functions.invoke(\"bi-share-dossier\", { body: { clientId, clientName, ramoAtividade, expiresInDays: validade }, }); if (error) throw error; const resposta = data as { url?: string; expiresAt?: string } | null; if (!resposta?.url || !resposta.expiresAt) { throw new Error(\"O servidor não devolveu o link do dossiê.\"); } setLink({ url: resposta.url, expiresAt: resposta.expiresAt }); } catch (err) { // A edge respond …"
+    "body": "setGerando(true); try { const { data: sessao } = await supabase.auth.getSession(); const acesso = sessao.session?.access_token; if (!acesso) { toast.error(\"Faca login para compartilhar o dossie\"); return; } const resposta = await fetch(getSupabaseFunctionUrl(\"bi-share-dossier\"), { method: \"POST\", headers: { \"Content-Type\": \"application/json\", Authorization: `Bearer ${acesso}`, apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, }, body: JSON.stringify({ clientId, clientName, ramoAtividade, ex …"
    },
    {
     "file": "src/components/cart/CartHeaderButton.tsx",
@@ -121914,7 +121915,7 @@
    },
    {
     "file": "src/components/bi/ShareDossierButton.tsx",
-    "line": "setTimeout(() => setCopiado(false), 2000);"
+    "line": "setTimeout(() => setCopiado(false), 2500);"
    },
    {
     "file": "src/components/cart/CartCompanyPicker.tsx",
@@ -132758,19 +132759,19 @@
    },
    {
     "file": "tests/components/bi/ShareDossierButton.test.tsx",
-    "name": "ShareDossierButton"
+    "name": "ShareDossierButton: gera o link publico do dossie (DOC-11)"
    },
    {
     "file": "tests/components/bi/ShareDossierButton.test.tsx",
-    "name": "envia o POST com validade e mostra o link assinado"
+    "name": "faz POST em bi-share-dossier com o cliente e monta /dossie/:token"
    },
    {
     "file": "tests/components/bi/ShareDossierButton.test.tsx",
-    "name": "nao mostra link quando o servidor recusa"
+    "name": "sem sessao nao chama a funcao e nao gera link"
    },
    {
     "file": "tests/components/bi/ShareDossierButton.test.tsx",
-    "name": "explica a indisponibilidade quando o segredo nao esta configurado"
+    "name": "erro da funcao nao deixa link quebrado na tela"
    },
    {
     "file": "tests/components/bi/bi-origem-do-dado.test.tsx",
@@ -155818,10 +155819,6 @@
    },
    {
     "file": "src/components/bi/BIAiCopilot.tsx",
-    "call": "invoke("
-   },
-   {
-    "file": "src/components/bi/ShareDossierButton.tsx",
     "call": "invoke("
    },
    {
@@ -211418,31 +211415,36 @@
   },
   "src/components/bi/ShareDossierButton.tsx": {
    "path": "src/components/bi/ShareDossierButton.tsx",
-   "lines": 149,
+   "lines": 107,
    "exports": [
     "function ShareDossierButton"
    ],
-   "invokes": [
-    "bi-share-dossier"
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY"
    ],
    "errors": [
-    "Não foi possível gerar o link",
-    "O navegador bloqueou a cópia",
-    "O servidor não devolveu o link do dossiê."
+    "Faca login para compartilhar o dossie",
+    "Falha ao gerar o link do dossie"
    ],
-   "doc": "ShareDossierButton — cria o link público read-only do dossiê BI (DOC-11). A edge `bi-share-dossier` já sabia assinar o token e `PublicDossierPage` já sabia lê-lo, mas nenhum código do front fazia o POST: o dossiê só existia para quem estava com a sessão aberta. Aqui o vendedor escolhe a validade, ge …",
+   "params": [
+    {
+     "name": "DIAS_DE_VALIDADE",
+     "value": "7"
+    }
+   ],
+   "rule_comments": [
+    "Clipboard bloqueado (http, permissao): o link fica visivel no toast."
+   ],
+   "doc": "ShareDossierButton ? gera o link publico do Dossie BI (DOC-11). A edge function `bi-share-dossier` sempre soube criar o token via POST, mas nenhuma tela chamava o POST: so a leitura (`PublicDossierPage`) existia, entao o link publico do dossie nunca era gerado. Este botao fecha o ciclo.",
    "calc_fns": [
     {
-     "name": "gerar",
+     "name": "gerarLink",
      "params": "",
-     "body": "if (!clientId) return; setGerando(true); try { const { data, error } = await supabase.functions.invoke(\"bi-share-dossier\", { body: { clientId, clientName, ramoAtividade, expiresInDays: validade }, }); if (error) throw error; const resposta = data as { url?: string; expiresAt?: string } | null; if (!resposta?.url || !resposta.expiresAt) { throw new Error(\"O servidor não devolveu o link do dossiê.\"); } setLink({ url: resposta.url, expiresAt: resposta.expiresAt }); } catch (err) { // A edge respond …"
+     "body": "setGerando(true); try { const { data: sessao } = await supabase.auth.getSession(); const acesso = sessao.session?.access_token; if (!acesso) { toast.error(\"Faca login para compartilhar o dossie\"); return; } const resposta = await fetch(getSupabaseFunctionUrl(\"bi-share-dossier\"), { method: \"POST\", headers: { \"Content-Type\": \"application/json\", Authorization: `Bearer ${acesso}`, apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, }, body: JSON.stringify({ clientId, clientName, ramoAtividade, ex …"
     }
    ],
    "temporal": [
-    "setTimeout(() => setCopiado(false), 2000);"
-   ],
-   "side_effects": [
-    "invoke("
+    "setTimeout(() => setCopiado(false), 2500);"
    ]
   },
   "src/components/cart/BundleSuggestionCard.tsx": {
@@ -241668,7 +241670,7 @@
   },
   "src/pages/BusinessIntelligencePage.tsx": {
    "path": "src/pages/BusinessIntelligencePage.tsx",
-   "lines": 493,
+   "lines": 494,
    "exports": [
     "function BusinessIntelligencePage"
    ],
@@ -270158,14 +270160,14 @@
   },
   "tests/components/bi/ShareDossierButton.test.tsx": {
    "path": "tests/components/bi/ShareDossierButton.test.tsx",
-   "lines": 80,
+   "lines": 81,
    "is_test": true,
-   "doc": "DOC-11: a edge `bi-share-dossier` assinava o token e `PublicDossierPage` sabia lê-lo, mas nenhum código do front fazia o POST — o link nunca saía.",
+   "doc": "O link publico do dossie nunca era gerado: a edge function `bi-share-dossier` aceita POST, mas nenhuma tela chamava. Estes testes travam o ciclo completo: POST autenticado -> token -> URL publica /dossie/:token copiada.",
    "tests": [
-    "ShareDossierButton",
-    "envia o POST com validade e mostra o link assinado",
-    "nao mostra link quando o servidor recusa",
-    "explica a indisponibilidade quando o segredo nao esta configurado"
+    "ShareDossierButton: gera o link publico do dossie (DOC-11)",
+    "faz POST em bi-share-dossier com o cliente e monta /dossie/:token",
+    "sem sessao nao chama a funcao e nao gera link",
+    "erro da funcao nao deixa link quebrado na tela"
    ]
   },
   "tests/components/bi/bi-origem-do-dado.test.tsx": {
@@ -278752,7 +278754,7 @@
   },
   "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx": {
    "path": "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
-   "lines": 104,
+   "lines": 106,
    "is_test": true,
    "doc": "Ligacao: BusinessIntelligencePage repassa `seasonality.isMock` para useSeasonalPeakNotifications. Se a pagina mandar `isMock: false` quando a fonte sazonalidade e simulada, o alerta de pico grava na tabela real de toda equipe em modo demo (regressao do ADM-35).",
    "tests": [
@@ -283213,10 +283215,33 @@
   }
  },
  "git": {
-  "sha": "7a68e686b6e338153c65c4769957498d2a1f5e4a",
+  "sha": "4df43042883b4dba162cb61f5a341ad81ee12392",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4df4304",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/bi/ShareDossierButton.tsx",
+     "src/pages/BusinessIntelligencePage.tsx",
+     "tests/components/bi/ShareDossierButton.test.tsx",
+     "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx"
+    ]
+   },
+   {
+    "sha": "c08a5e7",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "7a68e68",
     "date": "2026-12-07",
@@ -283487,35 +283512,12 @@
     "files": [
      "supabase/functions/system-healthcheck/index.ts"
     ]
-   },
-   {
-    "sha": "1ed215a",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)",
-    "files": [
-     "docs/SLO.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/admin/telemetry/ServiceLevelsCard.tsx",
-     "src/hooks/infrastructure/useServiceLevels.ts",
-     "src/pages/admin/AdminTelemetriaPage.tsx",
-     "tests/hooks/infrastructure/useServiceLevels.test.ts"
-    ]
-   },
-   {
-    "sha": "144c50b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(perf): mede Lighthouse nas jornadas de pedidos e vitrine (#637)",
-    "files": [
-     ".lighthouserc.cjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    11
+    12
    ],
    [
     "package-lock.json",
@@ -283524,6 +283526,26 @@
    [
     "package.json",
     2
+   ],
+   [
+    "src/components/bi/ShareDossierButton.tsx",
+    1
+   ],
+   [
+    "src/pages/BusinessIntelligencePage.tsx",
+    1
+   ],
+   [
+    "tests/components/bi/ShareDossierButton.test.tsx",
+    1
+   ],
+   [
+    "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    1
    ],
    [
     "src/App.tsx",
@@ -283571,26 +283593,6 @@
    ],
    [
     "supabase/functions/send-notification/index.ts",
-    1
-   ],
-   [
-    "src/components/mockup/KeyboardShortcuts.tsx",
-    1
-   ],
-   [
-    "tests/components/mockup/KeyboardShortcuts.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/quote-followup-reminders/index.ts",
-    1
-   ],
-   [
-    "docs/adr/0003-zod-edge-functions.md",
-    1
-   ],
-   [
-    "src/hooks/useFavoritesUrlIntent.ts",
     1
    ]
   ]

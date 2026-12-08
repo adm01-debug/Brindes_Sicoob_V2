@@ -2765,7 +2765,7 @@
   {
    "arquivo": "tests/components/bi/ShareDossierButton.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 81,
    "testa": [
     "src/components/bi/ShareDossierButton.tsx"
    ],
@@ -7793,7 +7793,7 @@
   {
    "arquivo": "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 106,
    "testa": [
     "src/pages/BusinessIntelligencePage.tsx"
    ],

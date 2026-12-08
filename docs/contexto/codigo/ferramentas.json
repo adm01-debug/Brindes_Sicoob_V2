@@ -1652,6 +1652,10 @@
     "arquivos": 3
    },
    {
+    "host": "projeto.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "youtube.com",
     "arquivos": 3
    },
@@ -1661,10 +1665,6 @@
    },
    {
     "host": "api.ipify.org",
-    "arquivos": 2
-   },
-   {
-    "host": "app.exemplo",
     "arquivos": 2
    },
    {
@@ -1701,10 +1701,6 @@
    },
    {
     "host": "outro.supabase.co",
-    "arquivos": 2
-   },
-   {
-    "host": "projeto.supabase.co",
     "arquivos": 2
    },
    {
@@ -1785,6 +1781,10 @@
    },
    {
     "host": "api.x.com",
+    "arquivos": 1
+   },
+   {
+    "host": "app.exemplo",
     "arquivos": 1
    },
    {

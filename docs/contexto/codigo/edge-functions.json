@@ -336,7 +336,6 @@
     "cors.ts"
    ],
    "chamada_pelo_front": [
-    "src/components/bi/ShareDossierButton.tsx",
     "src/hooks/bi/useClientSeasonality.ts",
     "src/pages/PublicDossierPage.tsx"
    ],

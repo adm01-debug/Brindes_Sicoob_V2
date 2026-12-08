@@ -867,7 +867,7 @@
    "modulo": "components/bi",
    "arquivos": 24,
    "testes": 0,
-   "linhas": 4923,
+   "linhas": 4881,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -948,8 +948,7 @@
    ],
    "diretos": {
     "edges": [
-     "bi-copilot",
-     "bi-share-dossier"
+     "bi-copilot"
     ],
     "tabelas": [],
     "rpcs": [
@@ -12369,7 +12368,7 @@
    "modulo": "pages",
    "arquivos": 70,
    "testes": 0,
-   "linhas": 20995,
+   "linhas": 20996,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",

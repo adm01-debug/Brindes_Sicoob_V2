@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a68e686b6e338153c65c4769957498d2a1f5e4a",
+  "commit": "4df43042883b4dba162cb61f5a341ad81ee12392",
   "branch": "main",
-  "data_commit": "2026-12-07T21:02:57-03:00",
+  "data_commit": "2026-12-08T07:57:56-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4df4304",
+    "data": "2026-12-08",
+    "assunto": "feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)"
+   },
+   {
+    "sha": "c08a5e7",
+    "data": "2026-12-08",
+    "assunto": "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)"
+   },
    {
     "sha": "7a68e68",
     "data": "2026-12-07",
@@ -121,16 +131,6 @@
     "sha": "672cf45",
     "data": "2026-12-07",
     "assunto": "docs(indice): DOC-19 ja resolvido - grafico de historico de precos montado na pagina do produto (#731)"
-   },
-   {
-    "sha": "39c124d",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): ADM-30 ja resolvido - toda chamada de IA passa pela cota (#737)"
-   },
-   {
-    "sha": "efef432",
-    "data": "2026-12-07",
-    "assunto": "docs(indice): ADM-32 ja resolvido - qualidade do catalogo usa contagem real (#738)"
    }
   ],
   "arquivos_mudados_7d": 948,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 122
+    "mudancas": 124
    },
    {
     "pasta": "src/components/quotes",
@@ -192,14 +192,14 @@
     "mudancas": 41
    },
    {
-    "pasta": "src/components/search",
+    "pasta": "src/components/bi",
     "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -246,6 +246,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 9
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5681,
   "arquivos_codigo": 3499,
-  "linhas_codigo": 548767,
+  "linhas_codigo": 548729,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -816,7 +816,7 @@
   },
   "src/components": {
    "arquivos": 1170,
-   "linhas": 174941
+   "linhas": 174899
   },
   "src/constants": {
    "arquivos": 3,
@@ -848,7 +848,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54833
+   "linhas": 54834
   },
   "src/routes": {
    "arquivos": 9,
@@ -920,7 +920,7 @@
   },
   "tests/components": {
    "arquivos": 221,
-   "linhas": 35210
+   "linhas": 35211
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -984,7 +984,7 @@
   },
   "tests/pages": {
    "arquivos": 46,
-   "linhas": 4739
+   "linhas": 4741
   },
   "tests/pdf": {
    "arquivos": 1,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7a68e686b6` · branch `main` · 2026-12-08 04:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4df4304288` · branch `main` · 2026-12-08 11:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2407,9 +2407,9 @@ _nenhum item encontrado_
   ```
   return row.unavailable.health || row.tier === "unknown" ? "—" : row.score;
   ```
-- **gerar()** — `src/components/bi/ShareDossierButton.tsx`
+- **gerarLink()** — `src/components/bi/ShareDossierButton.tsx`
   ```
-  if (!clientId) return; setGerando(true); try { const { data, error } = await supabase.functions.invoke("bi-share-dossier", { body: { clientId, clientName, ramoAtividade, expiresInDays: validade }, }); if (error) throw error; const resposta = data as { url?: string; expiresAt?: string } | null; if (!resposta?.url || !resposta.expiresAt) { throw new Error("O servidor não devolveu o link do dossiê."); } setLink({ url: resposta.url, expiresAt: resposta.expiresAt }); } catch (err) { // A edge respond …
+  setGerando(true); try { const { data: sessao } = await supabase.auth.getSession(); const acesso = sessao.session?.access_token; if (!acesso) { toast.error("Faca login para compartilhar o dossie"); return; } const resposta = await fetch(getSupabaseFunctionUrl("bi-share-dossier"), { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${acesso}`, apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY, }, body: JSON.stringify({ clientId, clientName, ramoAtividade, ex …
   ```
 - **formatCurrency(value: number)** — `src/components/cart/CartHeaderButton.tsx`
   ```
@@ -4922,6 +4922,7 @@ _nenhum item encontrado_
 | `SEM_VALOR` | `'—'` | `src/components/admin/telemetry/UsageEventsPanel.tsx` |
 | `ULTIMOS` | `20` | `src/components/admin/telemetry/UsageEventsPanel.tsx` |
 | `NEEDS_IMPROVEMENT` | `'needs-improvement'` | `src/components/admin/telemetry/WebVitalsPanel.tsx` |
+| `DIAS_DE_VALIDADE` | `7` | `src/components/bi/ShareDossierButton.tsx` |
 | `MAX_RECENT` | `5` | `src/components/cart/CartCompanyPickerDialog.tsx` |
 | `CART_PANEL_MAX_HEIGHT_WITH_FOOTER` | `"max-h-[min(calc(440px+15.5rem),calc(100dvh-4.5rem))]"` | `src/components/cart/CartHeaderButton.tsx` |
 | `CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER` | `"max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]"` | `src/components/cart/CartHeaderButton.tsx` |
@@ -5161,8 +5162,7 @@ _nenhum item encontrado_
 | `CLIENT_ORDER_ITEMS_LIMIT` | `2000` | `src/hooks/bi/useClientBI.ts` |
 | `WINDOW_MONTHS` | `24` | `src/hooks/bi/useClientSeasonality.ts` |
 | `MIN_SECTOR_COMPANIES` | `3` | `src/hooks/bi/useClientSeasonality.ts` |
-| `THRESHOLD` | `15` | `src/hooks/bi/useClientVsIndustry.ts` |
-| … +283 linhas — lista completa em `context.json` | | |
+| … +284 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5236,7 +5236,7 @@ _nenhum item encontrado_
 | `const bucketMs = timeFilter === "1h" ? 5 * 60 * 1000` | `src/components/admin/telemetry/TelemetryCharts.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/bi/BundleSuggestions.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/components/bi/ClientLookalikes.tsx` |
-| `setTimeout(() => setCopiado(false), 2000);` | `src/components/bi/ShareDossierButton.tsx` |
+| `setTimeout(() => setCopiado(false), 2500);` | `src/components/bi/ShareDossierButton.tsx` |
 | `staleTime: 15 * 60 * 1000,` | `src/components/cart/CartCompanyPicker.tsx` |
 | `staleTime: 15 * 60 * 1000,` | `src/components/cart/CartCompanyPickerDialog.tsx` |
 | `setTimeout(() => { onOpenChange(false); onDone?.(); }, 1000);` | `src/components/catalog/BulkAddToCartModal.tsx` |
@@ -5919,7 +5919,7 @@ _nenhum item encontrado_
 | Erro ao adicionar localização | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao associar técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao atualizar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1112 linhas — lista completa em `context.json` | |
+| … +1111 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6394,7 +6394,6 @@ _nenhum item encontrado_
 | `enqueue(` | `src/components/admin/telemetry/OptimizationQueuePanel.tsx` |
 | `invoke(` | `src/components/admin/users/PromotionDialog.tsx` |
 | `invoke(` | `src/components/bi/BIAiCopilot.tsx` |
-| `invoke(` | `src/components/bi/ShareDossierButton.tsx` |
 | `notifyApplied` | `src/components/cart/CouponInput.tsx` |
 | `invoke(` | `src/components/compare/AIComparisonAdvisor.tsx` |
 | `invoke(` | `src/components/intelligence/MarketIntelligenceInsightsCard.tsx` |
@@ -6613,6 +6612,7 @@ _nenhum item encontrado_
 | ADM-34: Health Score sobre histórico de demonstração não pode passar por real. */} | `src/components/bi/ClientHealthHero.tsx` |
 | 50, 0); // estimativa volume mínimo | `src/components/bi/ConfirmQuoteSuggestionsModal.tsx` |
 | não pode sair daqui sem aviso. | `src/components/bi/ExecutiveSummaryButton.tsx` |
+| Clipboard bloqueado (http, permissao): o link fica visivel no toast. | `src/components/bi/ShareDossierButton.tsx` |
 | * Verba cadastrada apenas em competencia futura. O mes do carrinho continua sem | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | * Consome o cupom de verdade (ADM-18). A validacao local nao incrementa nada: | `src/components/cart/CouponInput.tsx` |
@@ -6835,5 +6835,4 @@ _nenhum item encontrado_
 | === Request microphone permission explicitly === | `src/hooks/useVoiceAgent.ts` |
 | Stop all tracks immediately — we just needed permission | `src/hooks/useVoiceAgent.ts` |
 | 1. Request microphone permission first | `src/hooks/useVoiceAgent.ts` |
-| * A alcada que decide a aprovacao do pedido e a do PA (limite aprovado para a | `src/hooks/admin/useApprovalThreshold.ts` |
-| … +487 linhas — lista completa em `context.json` | |
+| … +488 linhas — lista completa em `context.json` | |
