@@ -489,13 +489,11 @@
 
 ## 🏆 7. GAMIFICAÇÃO
 
-### 7.1 Sistema de Recompensas
-| Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
-|----------------|-------------------|-------------------------|
-| Página da Loja | `src/pages/RewardsStorePage.tsx` | React |
-| Hook Gamification | `src/hooks/useGamification.ts` | Supabase |
-| Hook Rewards Store | `src/hooks/useRewardsStore.ts` | Supabase |
-| Tabela: `achievements` | Supabase Database | PostgreSQL |
+### 7.1 Sistema de Recompensas — nao implementado
+
+Removido deste inventario em 2026-12-06: `src/pages/RewardsStorePage.tsx`, `src/hooks/useGamification.ts`,
+`src/hooks/useRewardsStore.ts` e a tabela `achievements` **nao existem** no repo nem no banco. O que existe
+e de vendas (abaixo), nao de gamificacao. Ver DOC-22 no indice de lacunas.
 
 ### 7.2 Metas de Vendas
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
@@ -511,7 +509,7 @@
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |
 |----------------|-------------------|-------------------------|
 | Página | `src/pages/CustomizableDashboard.tsx` | React, DnD Kit |
-| Dashboard Arrastável | `src/components/dashboard/DraggableDashboard.tsx` | React, @dnd-kit |
+| Dashboard Arrastável | `src/pages/CustomizableDashboard.tsx` (DnD inline com @dnd-kit) | React, @dnd-kit |
 
 ### 8.3 Tendências
 | Funcionalidade | Arquivo Principal | Ferramentas/Bibliotecas |

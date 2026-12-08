@@ -4,6 +4,7 @@ import { Check, Clipboard, Clock, Mail, RefreshCw, ShieldX, UserPlus } from 'luc
 import { toast } from 'sonner';
 
 import { PageSEO } from '@/components/seo/PageSEO';
+import { InvitationEventsTimeline } from '@/components/sicoob/invitations/InvitationEventsTimeline';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -681,6 +682,7 @@ function InvitationRowCard({
       {status === 'accepted' && invitation.accepted_by && (
         <AccessTerminationDialog userId={invitation.accepted_by} model={model} />
       )}
+      <InvitationEventsTimeline invitationId={invitation.id} />
     </article>
   );
 }

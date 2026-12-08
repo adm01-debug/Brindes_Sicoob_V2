@@ -35,12 +35,18 @@ test.describe("Cross-feature matrix", () => {
 
   test("Carrinho → Checkout → Confirm dialog renderiza", async ({ page }) => {
     await gotoAndSettle(page, "/carrinhos");
-    const cta = page.locator(Sel.cart.checkoutCta);
-    if (await cta.count()) {
-      await cta.first().click().catch(() => {});
-      await expect(page.locator(Sel.cart.confirmDialog)).toBeVisible({ timeout: 5_000 }).catch(() => {});
+    const cta = page.locator(Sel.cart.checkoutCta).first();
+    // Sem CTA o carrinho está vazio: cobre o estado vazio em vez de passar em falso.
+    if (!(await cta.isVisible().catch(() => false))) {
+      await expect(
+        page.getByRole("heading", { level: 3, name: /monte o carrinho perfeito/i }),
+      ).toBeVisible();
+      test.skip(true, "Nenhum carrinho ativo neste ambiente — estado vazio validado");
     }
-    expect(true).toBe(true);
+
+    await cta.click();
+    await expect(page.locator(Sel.cart.confirmDialog).first()).toBeVisible({ timeout: 8_000 });
+    await expect(page.locator(Sel.cart.confirmDialogYes).first()).toBeVisible();
   });
 
   test("Orçamentos → Novo Orçamento → Wizard renderiza", async ({ page }) => {

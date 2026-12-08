@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { useOptimizationQueue, type OptimizationItem } from '@/pages/admin/telemetry/useOptimizationQueue';
 import { formatDistanceToNow } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { OptimizationRunsPanel } from '@/components/admin/telemetry/OptimizationRunsPanel';
 
 const MUTED_STATUS_CLASS = 'bg-muted text-muted-foreground';
 
@@ -93,6 +94,7 @@ export function OptimizationQueuePanel() {
   };
 
   return (
+    <>
     <Card>
       {(<CardHeader className="pb-3">
         <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -236,5 +238,7 @@ export function OptimizationQueuePanel() {
         )}
       </CardContent>)}
     </Card>
+    <OptimizationRunsPanel />
+    </>
   );
 }

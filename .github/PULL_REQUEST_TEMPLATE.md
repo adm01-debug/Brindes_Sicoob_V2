@@ -21,6 +21,5 @@
 - [ ] PRs de banco/migrations deixei **sem** squash-merge automático
 
 ---
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-https://claude.ai/code/session_01AP1isQxX3w6D7nw4D5fgdB
+🤖 Gerado com apoio de agente de IA — preencha "Evidência verificada" com o que foi realmente executado.

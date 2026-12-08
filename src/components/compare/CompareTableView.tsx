@@ -18,6 +18,8 @@ import { useComparisonHighlight, highlightClasses } from "./ComparisonHighlights
 import { PriceSparkline } from "./PriceSparkline";
 import { StockRiskBadge } from "./StockRiskBadge";
 import { OtherSuppliersRow } from "./OtherSuppliersRow";
+import { ImageZoomCell } from "./ImageZoomCell";
+import { HistoricalPriceOverlay } from "./HistoricalPriceOverlay";
 import type { CompareVariantInfo } from "@/stores/useComparisonStore";
 import type { Product, ProductColor } from "@/hooks/useProducts";
 
@@ -159,14 +161,18 @@ export function CompareTableView({
                           <X className="h-3 w-3 text-muted-foreground hover:text-destructive" />
                         </button>
                         <div className="flex flex-col items-center gap-2">
-                          <img
-                            src={hoveredVariant[entry.index] ?? entry.product.images[0]}
+                          <ImageZoomCell
+                            src={hoveredVariant[entry.index] ?? entry.product.images[0] ?? ""}
                             alt={entry.product.name}
                             className="w-24 h-24 rounded-lg object-cover cursor-pointer hover:ring-2 hover:ring-primary transition-all"
                             onClick={() => navigate(`/produto/${entry.product.id}`)}
-                            loading="lazy"
                           />
                           <span className="font-medium text-foreground text-sm line-clamp-2">{entry.product.name}</span>
+                          <HistoricalPriceOverlay
+                            productId={entry.product.id}
+                            currentPrice={entry.product.price}
+                            formatCurrency={formatCurrency}
+                          />
                           {entry.variant?.color_name && (
                             <Badge variant="secondary" className="text-[10px] gap-1 px-1.5 py-0.5">
                               {entry.variant.color_hex && <span className="inline-block w-2.5 h-2.5 rounded-full border border-border/50 shrink-0" style={{ backgroundColor: entry.variant.color_hex }} />}

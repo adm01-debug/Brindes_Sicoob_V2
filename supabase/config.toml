@@ -30,6 +30,20 @@ verify_jwt = true
 [functions.sicoob-reorder]
 verify_jwt = true
 
+# Rodada diaria do cron com segredo interno (x-internal-secret), nao com JWT de usuario.
+[functions.sincronizar-cadastros-externos]
+verify_jwt = false
+
+# QA-62: o cron `sicoob-error-monitor` chama a funcao com
+# `x-sicoob-internal-secret` e sem Authorization; com o padrao `verify_jwt = true`
+# o gateway respondia 401 e o monitor nunca lia a telemetria.
+[functions.error-monitor]
+verify_jwt = false
+
+# Cron interno do Bitrix tambem chama sem Authorization (segredo proprio).
+[functions.bitrix-sync]
+verify_jwt = false
+
 [functions.migrate-helper]
 verify_jwt = false
 
@@ -98,6 +112,21 @@ verify_jwt = false
 [functions.webhook-dispatcher]
 verify_jwt = false
 
+# Fila de notificacoes acionada pelo cron `notification-queue-dispatch` por
+# net.http_post com `x-sicoob-internal-secret`. Sem esta declaracao o deploy
+# aplica `verify_jwt = true`, o gateway exige `Authorization` e recusa o cron
+# com `UNAUTHORIZED_NO_AUTH_HEADER` (401) antes de o handler ver o segredo
+# -- observado em producao: 72 respostas 401 em 6h, uma a cada 5 min.
+[functions.dispatch-notification-queue]
+verify_jwt = false
+
+# Acionada pelo cron `connections-auto-test` por net.http_post com o segredo
+# interno. Em producao ja esta `verify_jwt = false`, mas o repositorio nao
+# declarava -- um redeploy pela CLI voltaria ao padrao `true` e quebraria a
+# rotina com 401. Declarar alinha o repositorio ao estado correto.
+[functions.connections-auto-test]
+verify_jwt = false
+
 # Liveness publico para uptime monitors; sem dependencias internas.
 [functions.health-check]
 verify_jwt = false
@@ -138,4 +167,9 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.kit-identity-suggest]
+verify_jwt = false
+
+# Imagem do Magic Up compartilhada por link (PLC-52): a rota e publica por
+# share_token, validado dentro do handler — nao ha JWT para o gateway exigir.
+[functions.magic-up-public-share]
 verify_jwt = false

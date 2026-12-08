@@ -214,6 +214,14 @@
       "reason": "Compara o fonte publicado de cada edge com o do repo antes de ampliar a allowlist de publicacao, porque publicar por cima apagaria funcao editada fora do fluxo versionado. Mesmo padrao `legacy` dos vizinhos check-edge-*; referencias literais: package.json:scripts (check:edge-publicado). O dispatcher nao executa esta operacao porque ela le a Management API de producao."
     },
     {
+      "id": "legacy-verify-csp-producao",
+      "kind": "legacy",
+      "files": ["scripts/verify-csp-producao.mjs"],
+      "manual": ["node", "scripts/verify-csp-producao.mjs"],
+      "triggers": ["manual"],
+      "reason": "Confere a CSP realmente publicada pelo Vercel contra a do vercel.json depois do deploy, porque no CI do pull request a producao ainda serve a versao anterior e a comparacao reprovaria a propria correcao. Referencia literal: package.json:scripts (verify:csp-producao). O dispatcher nao executa esta operacao porque ela depende da URL publicada de producao."
+    },
+    {
       "id": "legacy-cd0cad3d411c424b",
       "kind": "legacy",
       "files": ["scripts/check-edge-functions-health.mjs"],
@@ -1498,6 +1506,70 @@
       "files": ["scripts/release/build-version.mjs"],
       "callers": ["scripts/release/gerar-manifesto-ambientes.mjs"],
       "triggers": []
+    },
+    {
+      "id": "legacy-check-client-logging",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-client-logging.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-client-logging.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate de contrato com entrypoint proprio, encadeado em package.json pelo alias check:client-logging. Registrado como legacy/manual porque kind tool exige casar com o entrypoint do dispatcher; referencia literal: package.json:scripts. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-edge-published-drift-gate",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edge-published-drift-gate.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/edge-published-drift-gate.mjs",
+        "--json",
+        "edge-published-drift.json",
+        "--resumo"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate que compara fonte publicado com o repo; roda no workflow dedicado .github/workflows/edge-published-drift.yml (linha 57) e no alias check:edge-publicado:gate. O dispatcher nao executa esta operacao porque le a Management API de producao."
+    },
+    {
+      "id": "legacy-edge-published-drift-gate-unit",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/edge-published-drift-gate.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/edge-published-drift-gate.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste do gate de drift, executado com node --test no workflow .github/workflows/edge-published-drift.yml (linha 48). Registrado como legacy porque usa node:test e nao a suite do dispatcher. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-ci-health-snapshot",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci-health-snapshot.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci-health-snapshot.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gera public/ci-health.json a partir do estado real da CI; operacao manual, sem chamador literal no inventario. O dispatcher nao executa esta operacao porque fala com a API do GitHub."
     }
   ],
   "ci": [

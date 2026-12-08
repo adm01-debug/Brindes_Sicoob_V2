@@ -8,10 +8,14 @@ import { McpKeysList } from "@/components/admin/security/keys/McpKeysList";
 import { McpAuditFeed } from "@/components/admin/security/keys/audit/McpAuditFeed";
 import { StepUpAttemptsPanel } from "@/components/admin/security/keys/audit/StepUpAttemptsPanel";
 import { AutoRevocationsPanel } from "@/components/admin/security/keys/audit/AutoRevocationsPanel";
+import { FullScopeGrantsPanel } from "@/components/admin/security/keys/audit/FullScopeGrantsPanel";
 import { FullOpDiagnosticsPanel } from "@/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel";
 import { RlsAuditPanel } from "@/components/admin/security/RlsAuditPanel";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function AdminSegurancaChavesPage() {
+  const log = createClientLogger('admin.adminsegurancachavespage');
+  log.debug('admin.adminsegurancachavespage.view');
   return (
     <>
       <PageSEO
@@ -45,6 +49,7 @@ export default function AdminSegurancaChavesPage() {
             <TabsTrigger value="keys">Chaves</TabsTrigger>
             <TabsTrigger value="audit">Histórico de auditoria</TabsTrigger>
             <TabsTrigger value="stepup">Tentativas FULL bloqueadas</TabsTrigger>
+            <TabsTrigger value="full-grants">Concessões FULL</TabsTrigger>
             <TabsTrigger value="auto-revoke">Auto-revogações</TabsTrigger>
             <TabsTrigger value="diagnostics">Diagnóstico</TabsTrigger>
             <TabsTrigger value="rls-audit">Auditoria RLS</TabsTrigger>
@@ -57,6 +62,9 @@ export default function AdminSegurancaChavesPage() {
           </TabsContent>
           <TabsContent value="stepup" className="m-0">
             <StepUpAttemptsPanel />
+          </TabsContent>
+          <TabsContent value="full-grants" className="m-0">
+            <FullScopeGrantsPanel />
           </TabsContent>
           <TabsContent value="auto-revoke" className="m-0">
             <AutoRevocationsPanel />

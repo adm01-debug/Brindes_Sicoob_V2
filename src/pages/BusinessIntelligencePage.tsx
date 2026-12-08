@@ -42,6 +42,8 @@ import { ClientLookalikes } from '@/components/bi/ClientLookalikes';
 import { ClientCategoryRadar } from '@/components/bi/ClientCategoryRadar';
 import { BundleSuggestions } from '@/components/bi/BundleSuggestions';
 import { ExecutiveSummaryButton } from '@/components/bi/ExecutiveSummaryButton';
+import { ExportDossierButton } from '@/components/bi/ExportDossierButton';
+import { ShareDossierButton } from '@/components/bi/ShareDossierButton';
 import { BITourGuide } from '@/components/bi/BITourGuide';
 import { useSeasonalPeakNotifications } from '@/hooks/bi/useSeasonalPeakNotifications';
 import { useClientSeasonality } from '@/hooks/bi/useClientSeasonality';
@@ -120,6 +122,12 @@ function BIActions({
         Pergunte ao BI
       </Button>
       <ExecutiveSummaryButton
+        clientId={clientId}
+        clientName={clientName}
+        ramoAtividade={ramoAtividade}
+      />
+      <ExportDossierButton clientId={clientId} />
+      <ShareDossierButton
         clientId={clientId}
         clientName={clientName}
         ramoAtividade={ramoAtividade}
@@ -267,6 +275,11 @@ function IntelligenceZones({
   return (
     <BICategoryFocusProvider>
       <div className="space-y-4">
+        <ShareDossierButton
+          clientId={clientId}
+          clientName={clientName}
+          ramoAtividade={ramoAtividade}
+        />
         <ClientHealthHero
           clientId={clientId}
           ramoAtividade={ramoAtividade}

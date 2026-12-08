@@ -33,7 +33,7 @@ const rotasPublicas = [
   '/login',
   '/reset-password',
   '/convite/:token',
-  '/verificacao',
+  '/verificacao/:id',
   '/sso/callback',
   '/colecao-publica/:token',
   '/approve/:token',

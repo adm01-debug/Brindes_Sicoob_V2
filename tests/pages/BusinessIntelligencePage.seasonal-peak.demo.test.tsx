@@ -50,7 +50,10 @@ vi.mock("@/components/bi/BITourGuide", () => ({ BITourGuide: () => null }));
 vi.mock("@/components/bi/BIBriefingMode", () => ({ BIBriefingMode: () => null }));
 vi.mock("@/components/bi/BIAiCopilot", () => ({ BIAiCopilot: () => null }));
 vi.mock("@/components/bi/ExecutiveSummaryButton", () => ({ ExecutiveSummaryButton: () => null }));
+vi.mock("@/components/bi/ExportDossierButton", () => ({ ExportDossierButton: () => null }));
 vi.mock("@/components/bi/ClientSelector", () => ({ ClientSelector: () => null }));
+vi.mock("@/components/bi/ShareDossierButton", () => ({ ShareDossierButton: () => null }));
+vi.mock("@/components/bi/ExportDossierButton", () => ({ ExportDossierButton: () => null }));
 vi.mock("@/components/seo/PageSEO", () => ({ PageSEO: () => null }));
 
 import BusinessIntelligencePage from "@/pages/BusinessIntelligencePage";

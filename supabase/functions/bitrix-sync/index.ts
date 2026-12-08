@@ -5,6 +5,8 @@ import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from "../_shared/external-fetch.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import { getCredential } from "../_shared/credentials.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const BitrixSyncSchema = z.object({
   action: z.enum([
@@ -15,6 +17,31 @@ const BitrixSyncSchema = z.object({
   ]),
   data: z.record(z.unknown()).optional(),
 });
+
+/** Campos aceitos na criação/atualização de deal. */
+const DealInputSchema = z.object({
+  bitrix_id: z.string().min(1).optional(),
+  title: z.string().min(1),
+  company_id: z.string().min(1).optional(),
+  opportunity: z.number().nonnegative().optional(),
+  currency: z.string().length(3).optional(),
+  stage_id: z.string().min(1).optional(),
+  closedate: z.string().optional(),
+  /** Comentário livre de CRM (COMMENTS). */
+  comments: z.string().optional(),
+});
+
+/** Traduz o payload da UI para o formato que a REST API do Bitrix24 espera. */
+function toBitrixDealFields(input: z.infer<typeof DealInputSchema>): Record<string, string> {
+  const fields: Record<string, string> = { TITLE: input.title };
+  if (input.company_id) fields.COMPANY_ID = input.company_id;
+  if (input.opportunity !== undefined) fields.OPPORTUNITY = String(input.opportunity);
+  if (input.currency) fields.CURRENCY_ID = input.currency;
+  if (input.stage_id) fields.STAGE_ID = input.stage_id;
+  if (input.closedate) fields.CLOSEDATE = input.closedate;
+  if (input.comments) fields.COMMENTS = input.comments;
+  return fields;
+}
 
 // Initialize Supabase client for database operations
 function getSupabaseClient() {
@@ -35,13 +62,23 @@ Deno.serve(async (req) => {
   log.info('request_start');
 
   try {
-    const auth = await authorize(req, { requireRole: 'supervisor', enforceServerSide: true });
-    if (!auth.ok) {
-      log.warn('auth_failed', { reason: 'insufficient_privileges' });
-      return log.respond(auth.response);
+    // EDG-10: o cron (dispatch_bitrix_sync_full) chama sync_full sem usuario.
+    if (req.headers.get('x-sicoob-internal-secret')) {
+      const denied = await requireInternalService(req);
+      if (denied) {
+        log.warn('auth_failed', { reason: 'invalid_internal_secret' });
+        return log.respond(denied);
+      }
+    } else {
+      const auth = await authorize(req, { requireRole: 'supervisor', enforceServerSide: true });
+      if (!auth.ok) {
+        log.warn('auth_failed', { reason: 'insufficient_privileges' });
+        return log.respond(auth.response);
+      }
     }
 
-    const bitrixWebhookUrl = Deno.env.get('BITRIX24_WEBHOOK_URL');
+    // Credencial salva pela tela de conexões tem precedência; env é fallback.
+    const bitrixWebhookUrl = await getCredential('BITRIX24_WEBHOOK_URL', getSupabaseClient());
 
     if (!bitrixWebhookUrl) {
       return new Response(
@@ -553,6 +590,127 @@ Deno.serve(async (req) => {
         break;
       }
 
+      case 'create_deal': {
+        // EDG-10: cria o negócio no Bitrix24 e grava o espelho em bitrix_deals.
+        const title = stringField('title')?.trim();
+        if (!title) {
+          return new Response(
+            JSON.stringify({ error: 'title é obrigatório para create_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const fields: Record<string, unknown> = {
+          TITLE: title,
+          OPPORTUNITY: numField('value', 0),
+          CURRENCY_ID: stringField('currency') || 'BRL',
+        };
+        const companyId = stringField('companyId');
+        if (companyId) fields.COMPANY_ID = companyId;
+        const stage = stringField('stage');
+        if (stage) fields.STAGE_ID = stage;
+        const closeDate = stringField('closeDate');
+        if (closeDate) fields.CLOSEDATE = closeDate;
+
+        const created = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/crm.deal.add`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+        if (!created.ok) {
+          throw new Error(`Bitrix24 create deal error: ${created.status}`);
+        }
+        const createdData = await created.json();
+        if (createdData.error) {
+          throw new Error(`Bitrix24 create deal error: ${createdData.error_description || createdData.error}`);
+        }
+
+        const bitrixId = String(createdData.result);
+        const now = new Date().toISOString();
+        const supabase = getSupabaseClient();
+        const { error: mirrorError } = await supabase.from('bitrix_deals').upsert({
+          bitrix_id: bitrixId,
+          title,
+          value: numField('value', 0),
+          currency: fields.CURRENCY_ID,
+          stage: stage || null,
+          close_date: closeDate || null,
+          bitrix_client_id: companyId || null,
+          created_at_bitrix: now,
+          synced_at: now,
+        }, { onConflict: 'bitrix_id' });
+        if (mirrorError) {
+          log.warn('create_deal_mirror_failed', { bitrixId, error: mirrorError.message });
+        }
+
+        result = { id: bitrixId, mirrored: !mirrorError };
+        break;
+      }
+
+      case 'update_deal': {
+        // EDG-10: altera o negócio no Bitrix24 e sincroniza o espelho local.
+        const bitrixId = stringField('id')?.trim();
+        if (!bitrixId) {
+          return new Response(
+            JSON.stringify({ error: 'id é obrigatório para update_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const fields: Record<string, unknown> = {};
+        const title = stringField('title')?.trim();
+        if (title) fields.TITLE = title;
+        if (typeof data?.value === 'number') fields.OPPORTUNITY = data.value;
+        const currency = stringField('currency');
+        if (currency) fields.CURRENCY_ID = currency;
+        const stage = stringField('stage');
+        if (stage) fields.STAGE_ID = stage;
+        const closeDate = stringField('closeDate');
+        if (closeDate) fields.CLOSEDATE = closeDate;
+        const companyId = stringField('companyId');
+        if (companyId) fields.COMPANY_ID = companyId;
+
+        if (Object.keys(fields).length === 0) {
+          return new Response(
+            JSON.stringify({ error: 'Nenhum campo para atualizar em update_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const updated = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/crm.deal.update`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: bitrixId, fields }),
+        });
+        if (!updated.ok) {
+          throw new Error(`Bitrix24 update deal error: ${updated.status}`);
+        }
+        const updatedData = await updated.json();
+        if (updatedData.error) {
+          throw new Error(`Bitrix24 update deal error: ${updatedData.error_description || updatedData.error}`);
+        }
+
+        const supabase = getSupabaseClient();
+        const mirror: Record<string, unknown> = { synced_at: new Date().toISOString() };
+        if (title) mirror.title = title;
+        if (typeof data?.value === 'number') mirror.value = data.value;
+        if (currency) mirror.currency = currency;
+        if (stage) mirror.stage = stage;
+        if (closeDate) mirror.close_date = closeDate;
+        if (companyId) mirror.bitrix_client_id = companyId;
+
+        const { error: mirrorError } = await supabase
+          .from('bitrix_deals')
+          .update(mirror)
+          .eq('bitrix_id', bitrixId);
+        if (mirrorError) {
+          log.warn('update_deal_mirror_failed', { bitrixId, error: mirrorError.message });
+        }
+
+        result = { id: bitrixId, updated: true, mirrored: !mirrorError };
+        break;
+      }
+
       case 'get_sync_logs': {
         // Get sync history
         const supabase = getSupabaseClient();
@@ -568,6 +726,71 @@ Deno.serve(async (req) => {
         }
 
         result = { logs };
+        break;
+      }
+
+      case 'create_deal':
+      case 'update_deal': {
+        const dealParsed = DealInputSchema.safeParse(data ?? {});
+        if (!dealParsed.success) {
+          return new Response(
+            JSON.stringify({ error: 'Invalid deal', details: dealParsed.error.flatten().fieldErrors }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+        const dealInput = dealParsed.data;
+        if (action === 'update_deal' && !dealInput.bitrix_id) {
+          return new Response(
+            JSON.stringify({ error: 'bitrix_id é obrigatório para update_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const method = action === 'create_deal' ? 'crm.deal.add' : 'crm.deal.update';
+        const payload = action === 'create_deal'
+          ? { fields: toBitrixDealFields(dealInput) }
+          : { id: dealInput.bitrix_id, fields: toBitrixDealFields(dealInput) };
+
+        const dealResponse = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/${method}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!dealResponse.ok) {
+          throw new Error(`Bitrix24 ${method} error: ${dealResponse.status}`);
+        }
+
+        const dealData = await dealResponse.json();
+        if (dealData.error) {
+          return new Response(
+            JSON.stringify({ error: dealData.error_description || dealData.error }),
+            { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const dealId = String(action === 'create_deal' ? dealData.result : dealInput.bitrix_id);
+
+        // Mantém a cópia local coerente com o portal sem esperar o próximo sync_full.
+        const { error: storeError } = await getSupabaseClient()
+          .from('bitrix_deals')
+          .upsert({
+            bitrix_id: dealId,
+            bitrix_client_id: dealInput.company_id ?? '',
+            title: dealInput.title,
+            value: dealInput.opportunity ?? 0,
+            currency: dealInput.currency ?? 'BRL',
+            stage: dealInput.stage_id ?? null,
+            close_date: dealInput.closedate ?? null,
+            synced_at: new Date().toISOString(),
+          }, { onConflict: 'bitrix_id' });
+
+        if (storeError) {
+          // O deal já existe no portal: falhar aqui não deve esconder isso de quem chamou.
+          log.warn('deal_local_store_failed', { dealId, error: storeError.message });
+        }
+
+        result = { dealId, action, syncedToLocal: !storeError };
         break;
       }
 

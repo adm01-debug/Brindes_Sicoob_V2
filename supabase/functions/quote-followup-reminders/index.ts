@@ -2,6 +2,11 @@
  * quote-followup-reminders
  * Cria notificações para vendedores cujos orçamentos enviados há ≥2 dias
  * ainda não foram visualizados pelo cliente. Idempotente por dia (não duplica).
+ *
+ * EDG-25: a versão anterior gravava `is_sent: true` em `follow_up_reminders` e
+ * não avisava ninguém - o vendedor ficava sem lembrete nenhum. Agora cada
+ * lembrete vira linha em `workspace_notifications` (o mesmo sino que o app lê)
+ * e só é marcado como enviado o que realmente foi gravado.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
@@ -71,26 +76,59 @@ Deno.serve(async (req) => {
       .gte("created_at", todayStart.toISOString());
     const existingSet = new Set((existing || []).map((e) => e.quote_id));
 
-    const toInsert = candidates
-      .filter((c) => !existingSet.has(c.id) && c.seller_id)
-      .map((c) => ({
+    const pendentes = candidates.filter((c) => !existingSet.has(c.id) && c.seller_id);
+
+    let inserted = 0;
+    for (const c of pendentes) {
+      const titulo = `Orçamento ${c.quote_number} sem visualização`;
+      const mensagem = `Cliente ${c.client_name || "?"} ainda não abriu o link. Considere enviar follow-up.`;
+      const agora = new Date().toISOString();
+
+      // 4a) o lembrete precisa existir onde o vendedor enxerga (o sino do app).
+      const { error: notifErr } = await supabase.from("workspace_notifications").insert({
+        user_id: c.seller_id!,
+        title: titulo,
+        message: mensagem,
+        type: "warning",
+        category: "follow_up",
+        action_url: `/orcamentos/${c.id}`,
+        metadata: { quote_id: c.id, reminder_type: "no_view", source: "quote-followup-reminders" },
+        is_read: false,
+      });
+      if (notifErr) {
+        // Sem o aviso gravado não marcamos como enviado: a próxima execução tenta de novo.
+        console.error("quote-followup-reminders: falha ao notificar", c.id, notifErr.message);
+        continue;
+      }
+
+      // 4b) push para quem estiver com o app fechado. Best-effort: a linha
+      // in-app acima já garante que o vendedor vê o lembrete no sino.
+      const { error: pushErr } = await supabase.rpc("enqueue_notification_push", {
+        _user_id: c.seller_id!,
+        _title: titulo,
+        _message: mensagem,
+        _type: "warning",
+        _category: "follow_up",
+        _action_url: `/orcamentos/${c.id}`,
+        _metadata: { quote_id: c.id, reminder_type: "no_view" },
+      });
+      if (pushErr) console.error("quote-followup-reminders: push nao enfileirado", c.id, pushErr.message);
+
+      const { error: remErr } = await supabase.from("follow_up_reminders").insert({
         quote_id: c.id,
         seller_id: c.seller_id!,
         reminder_type: "no_view",
-        scheduled_for: new Date().toISOString(),
-        title: `Orçamento ${c.quote_number} sem visualização`,
-        notes: `Cliente ${c.client_name || "—"} ainda não abriu o link. Considere enviar follow-up.`,
+        scheduled_for: agora,
+        title: titulo,
+        notes: mensagem,
         is_sent: true,
-        sent_at: new Date().toISOString(),
-      }));
-
-    let inserted = 0;
-    if (toInsert.length > 0) {
-      const { error: insErr, count } = await supabase
-        .from("follow_up_reminders")
-        .insert(toInsert, { count: "exact" });
-      if (insErr) throw insErr;
-      inserted = count ?? toInsert.length;
+        sent_at: agora,
+      });
+      if (remErr) {
+        console.error("quote-followup-reminders: lembrete nao registrado", c.id, remErr.message);
+        continue;
+      }
+      inserted += 1;
     }
 
     return new Response(

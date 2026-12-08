@@ -229,7 +229,7 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-021  RLS de pa_budgets permite autoalteração e acesso entre cooperativas
-- Status: PARCIAL
+- Status: RESOLVIDO (2026-12-07)
 - Origem: `dossie.md:186-190`; `anexos/documentos-fornecidos.md:318` (DOC-05)
 - Evidência no código: `20260502143127:192-199` — `pa_budgets_select/insert/update` com `is_gestor_compras()` sem escopo (função em `:111-114`). `20260502143725:81-88` — `pa_budgets_gerente_update` deixa o `gerente_pa` alterar a linha inteira do próprio PA (`verba_total`, `verba_consumida`, `limite_alcada`). Nenhuma migration remove essas políticas, e a consolidação `20261007233000:1-7` preserva a semântica. Não há trigger que proteja `verba_consumida`.
 - O que falta: RLS — limitar ao escopo da cooperativa, proibir o solicitante de alterar a própria verba ou alçada e fazer ajustes só por RPC com trilha. Confirmar em `pg_policies` no banco.
@@ -384,7 +384,16 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-043  SLA de pedido inerte
-- Status: RESOLVIDO no repositório (migration pendente de aplicação em produção)
+- Status: COMPLETO (aplicado em produção e verificado)
+- Origem: `20260503204301_*.sql:3-4,32-34`; `20260504153856:26-30` (48 h)
+- Evidência no código: o único lugar que preenchia `sla_deadline` (trigger `trigger_sicoob_order_flow_intelligence`) foi removido em `20260912120000:340`, e não há cron. A UI continua exibindo SLA (`src/components/sicoob/orders/SLABadge.tsx:41-96`; `OrdersPage.tsx:242,293`), e a notificação de "SLA crítico" (`20260912110000:151-176`) nunca dispara.
+- Evidência da correção: `supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql` — `set_sicoob_order_sla_deadline()` (BEFORE INSERT OR UPDATE OF status) grava `sla_deadline = now() + 48h` e `sla_status = 'normal'` na entrada em `waiting_approval`/`escalated_to_board`, preserva o prazo quando o pedido sai desses estados, e o `backfill` corrige os pedidos em fluxo que estavam com prazo nulo. `refresh_sicoob_order_sla_status()` recalcula `normal|warning|critical` (limiares 80%/100% do prazo — alerta a partir de 9 h 36 min restantes de 48 h, o mesmo limiar de `check_order_sla`) para pedidos em `pending`/`waiting_approval`/`escalated_to_board`, e o `backfill` inclui `sla_status` no `SET` para que o gatilho canônico de eventos avise o solicitante. O recálculo é agendado por `sicoob-refresh-order-sla` (`*/15 * * * *`) quando `pg_cron` existe. A ordem alfabética dos triggers garante `set_sicoob_order_sla_deadline` antes de `trigger_check_order_sla`, que consome o prazo.
+- Testes que travam a regra: `scripts/qa/simular-sla-pedido-sicoob.py` (21 verificações, rodando em `ci.yml` e `sicoob-ci.yml`): pedido em fluxo com prazo nulo é corrigido; nascimento e entrada em aprovação recebem 48 h; rascunho não recebe prazo; prazo preservado ao sair da aprovação; recálculo marca `critical` e `warning`; limiar de 80% vale na escrita e no recálculo; backfill e recálculo avisam o solicitante uma única vez (gatilho de contrato `AFTER UPDATE OF status, sla_status`); pedido encerrado não é tocado; recálculo recusado fora de `service_role`; e, na imagem oficial da Supabase com `pg_cron`, o job `sicoob-refresh-order-sla` existe uma única vez, ativo, a cada 15 min, sem segredo no comando e executando a rotina. Sem a migration a simulação falha na primeira verificação.
+- Evidência de produção (2026-12-07): as colunas `sla_status`, `sla_deadline`, `sla_closed_at`, `sla_closed_status` e `sla_closed_outcome` existem em `public.sicoob_orders`; o cron `sicoob-refresh-order-sla` (jobid 38) aparece em `cron.job` com `*/15 * * * *` e executa `refresh_sicoob_order_sla_status()` com `status = succeeded` nas rodadas de 09:45 a 10:45; os dados reais mostram `normal = 13` e `critical = 1`, ou seja, o cálculo não está inerte. A UI consome o campo em `OrdersKanbanPage` (badge + borda crítica), `OrdersPage` (filtro `sla_status` e contador `criticalSla`) e `OrderDetailPage` (`SLABadge` com prazo e selo de prazo encerrado).
+- O que falta: apenas o SLA por cooperativa, que é outro item (SIC-141).
+- Impacto no negócio: "Todos SLAs em conformidade" aparece sempre, mesmo com pedido parado há dias.
+- Esforço: M
+- Prioridade: P2
 - Origem: `20260503204301_*.sql:3-4,32-34`; `20260504153856:26-30` (48 h)
 - Evidência no código: o único lugar que preenchia `sla_deadline` (trigger `trigger_sicoob_order_flow_intelligence`) foi removido em `20260912120000:340`, e não há cron. A UI continua exibindo SLA (`src/components/sicoob/orders/SLABadge.tsx:41-96`; `OrdersPage.tsx:242,293`), e a notificação de "SLA crítico" (`20260912110000:151-176`) nunca dispara.
 - Evidência da correção: `supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql` — `set_sicoob_order_sla_deadline()` (BEFORE INSERT OR UPDATE OF status) grava `sla_deadline = now() + 48h` e `sla_status = 'normal'` na entrada em `waiting_approval`/`escalated_to_board`, preserva o prazo quando o pedido sai desses estados, e o `backfill` corrige os pedidos em fluxo que estavam com prazo nulo. `refresh_sicoob_order_sla_status()` recalcula `normal|warning|critical` (limiares 80%/100% do prazo — alerta a partir de 9 h 36 min restantes de 48 h, o mesmo limiar de `check_order_sla`) para pedidos em `pending`/`waiting_approval`/`escalated_to_board`, e o `backfill` inclui `sla_status` no `SET` para que o gatilho canônico de eventos avise o solicitante. O recálculo é agendado por `sicoob-refresh-order-sla` (`*/15 * * * *`) quando `pg_cron` existe. A ordem alfabética dos triggers garante `set_sicoob_order_sla_deadline` antes de `trigger_check_order_sla`, que consome o prazo.
@@ -422,11 +431,13 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-047  Componentes e serviços Sicoob órfãos
-- Status: ORFA
+- Status: COMPLETA (verificado 2026-12-07)
 - Origem: componentes criados para o fluxo (previsão de recompra, banner de verba estourada, revisão)
-- Evidência no código: sem importadores — `src/components/sicoob/orders/AIOrderPredictor.tsx` com `src/hooks/sicoob/useAIOrderPredictor.ts`; `src/components/sicoob/BudgetExceededBanner.tsx` com `src/hooks/sicoob/useSicoobBudget.ts`; `src/services/sicoob/userService.ts`; `src/pages/GestorApprovalsPage.tsx` (legado sobre `orders`/`enviado_gestor`, `:49-58`); `src/components/orders/PilotApprovalPanel.tsx`, `RevisionRequest.tsx`, `OrderTrackingTimeline.tsx`
-- O que falta: ligar (o banner de verba e a previsão de recompra fazem sentido no PA) ou remover.
-- Impacto no negócio: funcionalidades prontas que o usuário nunca vê.
+- Evidência no código (antes): `src/components/sicoob/BudgetExceededBanner.tsx` sem importador; `src/components/orders/PilotApprovalPanel.tsx`, `RevisionRequest.tsx` e `OrderTrackingTimeline.tsx` sem importador. `AIOrderPredictor.tsx`, `useAIOrderPredictor.ts`, `useSicoobBudget.ts`, `userService.ts` e `GestorApprovalsPage.tsx` já estavam ligados — o diagnóstico antigo citava esses arquivos por engano.
+- O que foi feito: `PilotApprovalPanel` passou a ser o painel de piloto da aba Itens da página legada `/pedidos/:id` (`src/pages/OrderDetailPage.tsx:113`), no lugar do `OrderPilotWorkflow`; a entrada por URL (capacidade exclusiva do removido) foi portada como campo opcional "ou use a URL de uma arte já hospedada" (`PilotApprovalPanel.tsx:117-137`). `BudgetExceededBanner` monta acima do grid com `currentTotal={order.total}` (`OrderDetailPage.tsx:265`). `RevisionRequest` virou a ação "Solicitar Revisão" da barra do vendedor, gravando comentário interno via `OrderService.addComment(..., true)` (`OrderSellerActions.tsx:52-62`). `OrderTrackingTimeline` + `MultiLevelTracker`, antes com mapa de status legado (`in_production`, `shipped`), passaram a derivar de `ORDER_STATUS_FLOW`/`ORDER_STATUS_LABELS` e montam na aba Logística (`OrderTrackingTimeline.tsx:25-35`, `OrderDetailPage.tsx:116`).
+- Teste de regressão: `tests/components/orders/OrderTrackingTimeline.test.tsx` (3 casos: etapas canônicas, ausência dos rótulos legados, cancelamento fora da trilha).
+- `OrderPilotWorkflow.tsx` foi removido depois de portar item por item (criar piloto por URL, aprovar/revisar/rejeitar, exibir último piloto com badge/data/notas) — as três funções existem no `PilotApprovalPanel`, que ainda envia arquivo de verdade pelo `OrderService.uploadPilotPhoto`.
+- Impacto no negócio: o vendedor vê o estouro de verba antes de faturar, escolhe entre enviar o arquivo do piloto ou reaproveitar uma arte já hospedada, registra pedido de revisão no histórico e acompanha as etapas reais do pedido na aba Logística.
 - Esforço: P
 - Prioridade: P3
 
@@ -584,7 +595,7 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-072  Upload de arte sem quarentena nem scanner
-- Status: PARCIAL
+- Status: COMPLETA — o upload nao escreve mais direto no bucket. `useOrderPilotApprovals.uploadArtwork` chama `sicoob-document-ingest` com finalidade `artwork_pdf` (PDF) ou `artwork` (imagem); a edge inspeciona a assinatura real, exige parecer limpo do scanner (`SICOOB_MALWARE_SCANNER_URL`), grava em `sicoob-document-quarantine`, promove para `sicoob-order-documents/<pedido>/artwork/` e so entao chama `create_sicoob_order_artwork_version`. Migration `20261205110000_sicoob_artwork_through_quarantine.sql` abre as finalidades na constraint e na RPC (dry-run validado no projeto cfmzkthhgliqelozlmwu em transacao revertida). **Pendente: aplicar a migration e configurar o scanner em producao** — sem `SICOOB_MALWARE_SCANNER_URL`/`_TOKEN` a edge devolve 503 e o envio fica bloqueado de proposito.
 - Origem: matriz P105-P107; plano T074
 - Evidência no código: `src/hooks/orders/extensions/useOrderPilotApprovals.ts:85-101` faz upload direto em `sicoob-order-documents` e registra. A edge só inspeciona bytes e hash (`sicoob-artwork-register/index.ts:54-79`). O gate de quarentena cobre só NF e comprovante (`20260922225600:117-150`).
 - O que falta: edge — passar a arte pela ingestão com scanner (finalidade `artwork`).
@@ -834,11 +845,19 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### 15. Expansão para segunda cooperativa
 
 ### SIC-140  Isolamento entre cooperativas sem prova integrada
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `docs/execucao/preflight-reconciliacao-sicoob.md:16-18` ("validar ... em duas cooperativas"); `dossie.md:219`
-- Evidência no código: `sicoob_rls_validation.sql:9-80` desliga triggers, roda como superusuário sem `SET ROLE authenticated` (RLS não se aplica) e só imprime `NOTICE`, sem asserção nem `user_roles`. Os simuladores aplicam migrations isoladas (`scripts/qa/simular-*.py`). Os seeds têm uma cooperativa (SIC-012). Não há E2E com persona PA nem com duas cooperativas (busca por `comprador_pac|gerente_pa` em `e2e/` vazia).
-- O que falta: teste — suíte SQL com a cadeia completa e `SET ROLE authenticated` com asserções; E2E com duas cooperativas (PA→Singular→pedido→verba→arte→entrega).
-- Impacto no negócio: não há garantia de que a cooperativa B não veja nem altere dados da A (ver SIC-021).
+- Evidência do defeito: `sicoob_rls_validation.sql` desligava triggers, rodava como superusuário (onde RLS não se aplica) e só imprimia `NOTICE` — passava mesmo se a cooperativa B enxergasse os pedidos da A. Além disso ninguém rodava o arquivo: nenhuma referência em CI, script ou workflow.
+- Entrega: `supabase/tests/sicoob_isolamento_cooperativas.sql`
+  - Semeia **duas cooperativas** (A e B), dois PAs, cinco personas com papéis reais em `user_roles` e um pedido de cada cooperativa.
+  - Cada persona entra com `SET LOCAL role = authenticated` e `request.jwt.claims` no mesmo formato que o PostgREST injeta — então `auth.uid()`, as funções `is_*` e as policies valem de verdade.
+  - **Falha com exceção** quando há vazamento (não só avisa). Termina em `ROLLBACK`: nada fica no banco.
+  - 6 asserções: vendedor A, vendedor B, gestor A, gestor B, gerente de PA A1, e alcance por id direto de pedido da B.
+- Verificado em Postgres 16 descartável (nunca em produção), com o schema e as policies copiados das migrations:
+  - policies corretas → saída **0**, `SIC-140: OK, isolamento provado`;
+  - policy do gestor sabotada (sem `cooperative_id = current_user_cooperativa_id()`) → saída **3**, `SIC-140 FALHOU: gestor A ve 1 pedido - obtido 2, esperado 1`. Prova que o teste pega o vazamento.
+- Como rodar: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/sicoob_isolamento_cooperativas.sql`
+- O que falta: ligar essa suíte ao CI e o E2E com persona de PA na interface. Hoje a prova é no nível do banco, que é onde a regra mora.
 - Esforço: M
 - Prioridade: P1
 

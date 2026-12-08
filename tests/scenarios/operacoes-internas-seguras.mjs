@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(path, 'utf8');
+const readDiretorio = (path) => readdirSync(path);
 
 test('operações internas validam o segredo antes de criar cliente privilegiado', () => {
   for (const name of ['send-notification', 'process-batch-export', 'monthly-health-report', 'connections-auto-test']) {
@@ -154,4 +155,46 @@ test('correções P0 isolam documentos, corrigem a sincronização e reservam ex
   assert.doesNotMatch(worker, /getPublicUrl/);
   assert.match(worker, /application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet/);
   assert.match(worker, /application\/pdf/);
+});
+
+test('toda funcao chamada por cron com segredo interno dispensa JWT no gateway', () => {
+  // O gateway do Supabase aplica `verify_jwt = true` por padrao. Um
+  // `net.http_post` de cron manda `x-sicoob-internal-secret`, nao `Authorization`,
+  // entao o handler nunca e alcancado: o gateway responde 401
+  // `UNAUTHORIZED_NO_AUTH_HEADER`. Foi o que aconteceu com
+  // `dispatch-notification-queue` -- 72 respostas 401 em 6h, uma a cada 5 min.
+  const config = read('supabase/config.toml');
+  const blocos = new Map();
+  for (const bloco of config.split(/^\[/m)) {
+    const cabecalho = bloco.split('\n')[0];
+    if (cabecalho.startsWith('functions.')) {
+      const nome = cabecalho.replace('functions.', '').replace(']', '').trim();
+      blocos.set(nome, bloco);
+    }
+  }
+
+  const despachantes = [];
+  // Descobre pelo codigo quais funcoes validam o segredo interno.
+  const migracoes = readDiretorio('supabase/migrations').filter((f) => f.endsWith('.sql'));
+  for (const arquivo of migracoes) {
+    const sql = read(`supabase/migrations/${arquivo}`);
+    for (const [, rota] of sql.matchAll(/\/functions\/v1\/([a-z0-9-]+)/g)) {
+      if (!sql.includes('x-sicoob-internal-secret')) continue;
+      despachantes.push(rota);
+    }
+  }
+
+  assert.ok(despachantes.length > 0, 'deve haver ao menos um despachante de cron no repositorio');
+  for (const rota of new Set(despachantes)) {
+    const bloco = blocos.get(rota);
+    assert.ok(
+      bloco !== undefined,
+      `${rota} e chamada por cron com segredo interno e precisa de bloco [functions.${rota}] no config.toml`,
+    );
+    assert.match(
+      bloco,
+      /verify_jwt\s*=\s*false/,
+      `${rota} e chamada por cron sem Authorization; sem verify_jwt = false o gateway recusa com 401`,
+    );
+  }
 });

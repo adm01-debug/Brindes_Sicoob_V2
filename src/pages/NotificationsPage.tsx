@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 import { NotificationPreferences } from "@/components/settings/NotificationPreferences";
 import { OrderEventAlerts } from "@/components/settings/OrderEventAlerts";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { SystemAlertsSection } from "@/components/notifications/SystemAlertsSection";
 
 export default function NotificationsPage() {
   const { notifications, markAsRead, markAllAsRead, isLoading } = useNotifications();
@@ -92,6 +93,8 @@ export default function NotificationsPage() {
             ))
           )}
         </div>
+
+        <SystemAlertsSection />
       </div>
     </>
   );

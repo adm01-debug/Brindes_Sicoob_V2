@@ -5,9 +5,11 @@
  */
 import { useState, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from '@/components/seo/PageSEO';
-import { useProducts, type Product } from '@/hooks/useProducts';
+import { useProducts, mapPromobrindToProduct, type Product } from '@/hooks/useProducts';
+import type { PromobrindProduct } from '@/lib/external-db/product-types';
 import { useProductMatch, type MatchFilters, type MatchResult } from '@/hooks/useProductMatch';
 import { MOCK_MATCH_PRODUCTS } from '@/data/mock-match-products';
 import { isDemoMode } from './trends/is-demo-mode';
@@ -25,6 +27,42 @@ import { Search, Target, Package, Zap, Sparkles } from 'lucide-react';
 /** Sem catalogo real e sem modo demo nao ha o que mostrar: a tela explica o motivo. */
 function semCatalogoParaMostrar(dbProducts: Product[], demo: boolean): boolean {
   return !demo && dbProducts.length === 0;
+}
+
+/** Os mesmos produtos que vieram da pagina de catalogo, sem repetir id. */
+function mergeCatalogo(...listas: Product[][]): Product[] {
+  const porId = new Map<string, Product>();
+  for (const lista of listas) for (const produto of lista) if (!porId.has(produto.id)) porId.set(produto.id, produto);
+  return [...porId.values()];
+}
+
+/**
+ * Candidatos do match para o produto escolhido. A busca geral da pagina para em
+ * 500 itens (o catalogo tem mais de 6.100), entao produto de outra faixa
+ * alfabetica nunca entrava no calculo. Aqui os produtos da mesma categoria sao
+ * buscados na origem, que e onde estao os identicos e os similares.
+ */
+function useCandidatosDaCategoria(produto: Product | null) {
+  const categoria =
+    (produto as (Product & { main_category_id?: string | null }) | null)?.main_category_id ??
+    produto?.category_id ??
+    null;
+  return useQuery({
+    queryKey: ['match-candidatos-categoria', categoria],
+    enabled: Boolean(categoria),
+    staleTime: 10 * 60 * 1000,
+    gcTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    queryFn: async () => {
+      if (!categoria) return [] as Product[];
+      const { fetchPromobrindProducts } = await import('@/lib/external-db');
+      const crus = await fetchPromobrindProducts({
+        filters: { main_category_id: categoria },
+        limit: 1000,
+      });
+      return (crus as unknown as PromobrindProduct[]).map(mapPromobrindToProduct);
+    },
+  });
 }
 
 /** Catalogo real quando ha; ficticio so em modo demo; nada em caso de falha. */
@@ -107,13 +145,22 @@ export default function ProductMatchPage() {
     isError,
     error,
     refetch,
-  } = useProducts({ limit: 500 });
+  } = useProducts();
   // O catalogo ficticio agora exige ?demo=1, como em src/pages/trends/is-demo-mode.ts.
   // Antes o fallback era incondicional: catalogo externo fora do ar ou vazio e a tela
   // mostrava 96 produtos inventados, com preco e SKU plausiveis, como se fossem o
   // catalogo real — indistinguivel de dado verdadeiro para quem vende.
   const demo = isDemoMode();
-  const allProducts = useMemo(() => escolherProdutos(dbProducts, demo), [dbProducts, demo]);
+  const baseProducts = useMemo(() => escolherProdutos(dbProducts, demo), [dbProducts, demo]);
+  const candidatosDaCategoria = useCandidatosDaCategoria(selectedProduct);
+  // Em demo o catalogo e ficticio de proposito: misturar com a origem seria pior.
+  const allProducts = useMemo(
+    () =>
+      demo
+        ? baseProducts
+        : mergeCatalogo(baseProducts, candidatosDaCategoria.data ?? []),
+    [demo, baseProducts, candidatosDaCategoria.data],
+  );
   const { matches } = useProductMatch(selectedProduct, allProducts, filters);
 
   const categories = useMemo(() => {
