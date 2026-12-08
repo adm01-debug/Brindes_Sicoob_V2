@@ -12369,7 +12369,7 @@
    "modulo": "pages",
    "arquivos": 70,
    "testes": 0,
-   "linhas": 20886,
+   "linhas": 20995,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
@@ -13438,6 +13438,7 @@
     "/admin/video-variantes",
     "/admin/workflows",
     "/dev/challenge-examples",
+    "/minhas-skins",
     "/sicoob/qa/preflight"
    ],
    "rotas_http": [],

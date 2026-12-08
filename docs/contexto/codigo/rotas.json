@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 161,
+  "urls": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
@@ -5005,13 +5005,20 @@
     "useCmsConfig",
     "useContext",
     "useEffect",
+    "useEnrollmentClose",
+    "useEnrollmentState",
     "useMemo",
+    "useMfaEnrollment",
     "useMutation",
+    "useNavigate",
+    "useQuery",
     "useRef",
+    "useStartEnrollment",
     "useState",
     "useSyncExternalStore",
     "useUserProfile",
-    "useUserRoles"
+    "useUserRoles",
+    "useVerifyEnrollment"
    ],
    "hooks_locais": [
     "useAuth",
@@ -5037,9 +5044,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
+    "dialog",
     "manager"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 42
   },
   {
    "protegida": false,
@@ -8454,6 +8463,47 @@
    "arquivos_puxados": 123
   },
   {
+   "protegida": false,
+   "wrappers": [
+    "RouteSuspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/minhas-skins",
+   "componente": "AdminTemasPage",
+   "arquivo": "src/pages/admin/AdminTemasPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useCallback",
+    "useCmsConfig",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useState",
+    "useSyncExternalStore",
+    "useTheme"
+   ],
+   "hooks_locais": [
+    "useCmsConfig",
+    "useTheme"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "radio",
+    "radiogroup"
+   ],
+   "arquivos_puxados": 16
+  },
+  {
    "protegida": true,
    "wrappers": [],
    "pai": null,
@@ -11021,13 +11071,20 @@
     "useCmsConfig",
     "useContext",
     "useEffect",
+    "useEnrollmentClose",
+    "useEnrollmentState",
     "useMemo",
+    "useMfaEnrollment",
     "useMutation",
+    "useNavigate",
+    "useQuery",
     "useRef",
+    "useStartEnrollment",
     "useState",
     "useSyncExternalStore",
     "useUserProfile",
-    "useUserRoles"
+    "useUserRoles",
+    "useVerifyEnrollment"
    ],
    "hooks_locais": [
     "useAuth",
@@ -11053,9 +11110,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
+    "dialog",
     "manager"
    ],
-   "arquivos_puxados": 40
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,

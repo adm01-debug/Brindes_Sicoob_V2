@@ -10692,6 +10692,7 @@
    "src/services/magic-up/magicUpPublicShareService.ts"
   ],
   "src/pages/MeuPerfilPage.tsx": [
+   "src/components/security/MfaEnrollmentDialog.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/avatar.tsx",
    "src/components/ui/badge.tsx",

@@ -175,7 +175,7 @@
     "App"
    ],
    "export_default": "App",
-   "linhas": 211,
+   "linhas": 215,
    "dominio": null,
    "hooks_locais": [
     "useGlobalErrorCatcher",
@@ -14250,7 +14250,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -18073,7 +18073,7 @@
     "MeuPerfilPage"
    ],
    "export_default": "MeuPerfilPage",
-   "linhas": 382,
+   "linhas": 491,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth"

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccfcda8a59` · branch `main` · 2026-12-08 00:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d0bce08d87` · branch `main` · 2026-12-08 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -343,7 +343,7 @@
 | status | valor `saved` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `offline` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/quotes/QuoteAutoSave.tsx` |
 | status | valor `Pendente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/search/GlobalSearch.tsx` |
-| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaChallengeDialog.tsx`<br>`compara:src/components/security/TwoFactorSetup.tsx`<br>`compara:src/hooks/use2FA.ts`<br>`compara:src/services/authService.ts` |
+| status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaChallengeDialog.tsx`<br>`compara:src/components/security/TwoFactorSetup.tsx`<br>`compara:src/hooks/use2FA.ts`<br>`compara:src/pages/MeuPerfilPage.tsx` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaEnrollmentDialog.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtimeSync.ts` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |

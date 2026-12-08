@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ccfcda8a5916f106af2960c9839000ac46311350",
+  "commit": "d0bce08d87804807ae562fa12f7a6383c1279ec9",
   "branch": "main",
-  "data_commit": "2026-12-07T20:38:45-03:00",
+  "data_commit": "2026-12-07T20:55:38-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d0bce08",
+    "data": "2026-12-07",
+    "assunto": "fix(skins): qualquer usuario autenticado troca a propria skin (#728)"
+   },
+   {
+    "sha": "b8eb2b4",
+    "data": "2026-12-07",
+    "assunto": "feat(perfil): usuario comum ativa e desativa o proprio segundo fator (ADM-21) (#729)"
+   },
    {
     "sha": "ccfcda8",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "8f3a82d",
     "data": "2026-12-07",
     "assunto": "test(pla-t075): cobre o portao antimalware do document-ingest (EICAR e falha fechada) (#691)"
-   },
-   {
-    "sha": "f8d4b1a",
-    "data": "2026-12-07",
-    "assunto": "fix(healthcheck): auth deixa de ser healthy fixo e passa a ser medido (#709)"
-   },
-   {
-    "sha": "1ed215a",
-    "data": "2026-12-07",
-    "assunto": "feat(telemetria): niveis de servico passam a ser medidos, nao apenas declarados (DOC-33) (#740)"
    }
   ],
-  "arquivos_mudados_7d": 946,
+  "arquivos_mudados_7d": 948,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 107
+    "mudancas": 106
    },
    {
     "pasta": "src/components/products",
@@ -215,22 +215,22 @@
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
    {
@@ -246,10 +246,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
@@ -262,11 +258,19 @@
     "mudancas": 9
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
     "mudancas": 8
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/App.tsx",
     "mudancas": 8
    },
    {
@@ -278,14 +282,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/servicos.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/App.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    }
   ],
@@ -314,10 +314,10 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5680,
-  "arquivos_codigo": 3498,
-  "linhas_codigo": 548573,
-  "rotas": 161,
+  "arquivos_total": 5681,
+  "arquivos_codigo": 3499,
+  "linhas_codigo": 548767,
+  "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
@@ -328,7 +328,7 @@
   "tabelas": 308,
   "migrations": 692,
   "cron_jobs": 44,
-  "testes": 1118,
+  "testes": 1119,
   "workflows": 20,
   "scripts": 134,
   "docs_md": 969
@@ -808,7 +808,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 211
+   "linhas": 215
   },
   "src/AuthEntry.tsx": {
    "arquivos": 1,
@@ -848,7 +848,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54724
+   "linhas": 54833
   },
   "src/routes": {
    "arquivos": 9,
@@ -983,8 +983,8 @@
    "linhas": 1030
   },
   "tests/pages": {
-   "arquivos": 45,
-   "linhas": 4658
+   "arquivos": 46,
+   "linhas": 4739
   },
   "tests/pdf": {
    "arquivos": 1,

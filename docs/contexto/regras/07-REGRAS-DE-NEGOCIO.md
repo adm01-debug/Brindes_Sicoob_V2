@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ccfcda8a59` · branch `main` · 2026-12-08 00:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d0bce08d87` · branch `main` · 2026-12-08 00:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5919,7 +5919,7 @@ _nenhum item encontrado_
 | Erro ao adicionar localização | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao associar técnica | `src/components/admin/hooks/useGroupPersonalization.ts` |
 | Erro ao atualizar componente | `src/components/admin/hooks/useGroupPersonalization.ts` |
-| … +1111 linhas — lista completa em `context.json` | |
+| … +1112 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6030,7 +6030,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7906 testes em 905 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7910 testes em 906 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6334,7 +6334,7 @@ _nenhum item encontrado_
 | `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
 | `tests/hooks/useErrorHandler.test.ts` | 8 | useErrorHandler · handleError shows toast with error message · handleError uses custom message when provided · handleError suppresses toast when silent … |
 | `tests/hooks/useFavoriteQuickAdd.test.tsx` | 8 | useFavoriteQuickAdd · reflete a inclusão local antes de a gravação remota terminar · serializa duas alterações rápidas e preserva a intenção mais recente · mantém removido quando inclusão e remoção rápidas falham no banco … |
-| … +605 linhas — lista completa em `context.json` | | |
+| … +606 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

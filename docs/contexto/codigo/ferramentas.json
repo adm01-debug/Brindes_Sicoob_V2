@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3248)",
+   "TypeScript (3249)",
    "Markdown (969)",
    "SQL (757)",
    "JSON (300)",
@@ -2146,7 +2146,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 84
+    "ocorrencias": 85
    },
    {
     "papel": "status",
@@ -2487,6 +2487,7 @@
    "/login",
    "/loja-demo",
    "/magic-up-publico/:token",
+   "/minhas-skins",
    "/proposta/:token",
    "/public/colecao/:token",
    "/public/comparativo/:token",
