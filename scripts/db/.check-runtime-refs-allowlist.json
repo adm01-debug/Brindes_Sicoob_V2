@@ -37,6 +37,8 @@
     "industry_recommendations": "tabela criada na migration 20261130130000_adm39_industry_recommendations.sql (ADM-39, PR #521) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
     "industry_recommendation_products": "idem industry_recommendations: mesma migration e mesma pendência de aplicação (PR #521)",
     "espelho_fornecedores": "tabela criada na migration 20261203010000_espelho_de_cadastros_externos.sql (PR #767) - ainda nao aplicada ao Supabase remoto (DDL em producao); retirar apos aplicar e atualizar o inventario",
-    "espelho_transportadoras": "idem espelho_fornecedores: mesma migration e mesma pendencia de aplicacao (PR #767)"
+    "espelho_transportadoras": "idem espelho_fornecedores: mesma migration e mesma pendencia de aplicacao (PR #767)",
+    "coupon_redemptions": "tabela criada na migration 20261205140000_historico_de_uso_de_cupom.sql (ADM-18, PR #701) - ainda nao aplicada ao Supabase remoto (DDL em producao); retirar apos aplicar e atualizar o inventario",
+    "redeem_coupon": "RPC criada pela mesma migration 20261205140000_historico_de_uso_de_cupom.sql (PR #701) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar e atualizar o inventario"
     }
 }
