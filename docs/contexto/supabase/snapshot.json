@@ -52290,9 +52290,13 @@
             {
               "file": "supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.save_quote_atomic"
@@ -53881,9 +53885,13 @@
             {
               "file": "supabase/migrations/20261126160000_sicoob_escopo_gerente_papeis_reais.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.duplicate_order_atomic",
@@ -54978,6 +54986,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/process-queue/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/000_notification_functions_replay_guard.sql",
               "hits": 1
             },
@@ -55006,7 +55018,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [
             "8:cleanup-old-notifications"
           ],
@@ -56592,9 +56604,13 @@
             {
               "file": "supabase/migrations/20260923111000_schedule_secure_export_worker.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "23:process-export-queue"
           ],
@@ -59326,7 +59342,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public.can_manage_quote_scope",
@@ -59701,9 +59717,13 @@
             {
               "file": "supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [
@@ -61459,6 +61479,10 @@
               "hits": 5
             },
             {
+              "file": "supabase/migrations/20261130130500_adm39_policies_em_subconsulta_c44.sql",
+              "hits": 5
+            },
+            {
               "file": "supabase/migrations/20261201234000_fecha_bucket_personalizacao_secundario.sql",
               "hits": 1
             },
@@ -61469,13 +61493,9 @@
             {
               "file": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
               "hits": 5
-            },
-            {
-              "file": "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 30,
+          "code_total_files": 31,
           "cron": [],
           "db": [
             "public.can_manage_connections",
@@ -63500,11 +63520,15 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -65636,9 +65660,13 @@
             {
               "file": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.consume_quote_price_attestation",
