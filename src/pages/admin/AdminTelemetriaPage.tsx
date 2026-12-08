@@ -101,6 +101,12 @@ const PlatformFailureAlertBanner = lazy(() =>
     default: m.PlatformFailureAlertBanner,
   })),
 );
+const ServiceLevelsCard = lazy(() =>
+  import('@/components/admin/telemetry/ServiceLevelsCard').then((m) => ({
+    default: m.ServiceLevelsCard,
+  })),
+);
+
 const AppHealthDashboard = lazy(() =>
   import('@/components/admin/telemetry/AppHealthDashboard').then((m) => ({
     default: m.AppHealthDashboard,
@@ -303,6 +309,11 @@ export default function AdminTelemetriaPage() {
         {/* Saúde da Aplicação — KPIs 4xx/5xx por rota, webhooks, latência por edge fn + lookup por request-id */}
         <Suspense fallback={<CardSkeleton height={520} label="Carregando saúde da aplicação" />}>
           <AppHealthDashboard />
+        </Suspense>
+
+        {/* SLIs medidos (DOC-33): p75 real de LCP/INP/CLS/TTFB dos navegadores contra a meta do SLO.md */}
+        <Suspense fallback={<CardSkeleton height={260} label="Carregando n?veis de servi?o" />}>
+          <ServiceLevelsCard />
         </Suspense>
 
         {/* Guardrail automático: interrompe regressões antes que afetem usuários */}
