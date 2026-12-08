@@ -126,11 +126,12 @@ function BIActions({
         clientName={clientName}
         ramoAtividade={ramoAtividade}
       />
-      {/* ADM-36: o dossiê em PDF existia inteiro e nunca era montado. */}
       <ExportDossierButton clientId={clientId} />
-      {/* DOC-11: a edge assinava o token e a página pública sabia lê-lo, mas
-          ninguém fazia o POST — o link do dossiê nunca saía. */}
-      <ShareDossierButton clientId={clientId} clientName={clientName} ramoAtividade={ramoAtividade} />
+      <ShareDossierButton
+        clientId={clientId}
+        clientName={clientName}
+        ramoAtividade={ramoAtividade}
+      />
     </div>
   );
 }

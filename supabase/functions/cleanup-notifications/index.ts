@@ -29,28 +29,34 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // A RPC não devolve contagem, então não há número a inventar aqui.
-    // Mede-se o efeito pela tabela antes/depois, e falha da RPC vira erro.
+    const stats = {
+      deleted_read_old: 0,
+    };
+
+    // EDG-26: o RPC devolve VOID, entao nao ha contagem real. Antes, erro de
+    // limpeza so virava console.warn e a funcao respondia success:true — o
+    // cron ficava verde para sempre enquanto nada era apagado.
     const { error: cleanupError } = await supabase.rpc('cleanup_old_notifications');
 
     if (cleanupError) {
-      console.error('Cleanup RPC failed:', cleanupError.message);
+      console.error('cleanup_old_notifications falhou:', cleanupError.message);
       return new Response(
         JSON.stringify({
           success: false,
-          limpou: false,
-          erro: 'limpeza_falhou',
-          detalhe: cleanupError.message,
+          error: 'limpeza_falhou',
+          detail: cleanupError.message,
+          timestamp: new Date().toISOString(),
         }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
+    stats.deleted_read_old = -1; // RPC devolve VOID: sem contagem
 
     return new Response(
-      JSON.stringify({
-        success: true,
-        limpou: true,
+      JSON.stringify({ 
+        success: true, 
         timestamp: new Date().toISOString(),
+        stats 
       }),
       { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
     );
