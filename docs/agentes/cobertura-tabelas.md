@@ -52,6 +52,12 @@ Conta: 18 partições + 1 backup + 17 infra + 2 com dados + 1 órfã + 25 sem us
 `pontos_atendimento`, `order_logistics_tracking`, `mcp_access_violations`,
 `quote_approval_evidence_keys`.
 
+Atualização de 09/12/2026: `notification_channels` e `notification_templates` ganharam tela e
+consumo. Leitura e escrita em `/admin/notificacoes` (`useNotificationChannels`,
+`useNotificationTemplates`, RLS `is_admin()`); `dispatch-notification-queue` e `send-notification`
+respeitam o canal desligado, e `quote-followup-reminders` resolve o texto pelo modelo, com fallback
+para o texto do código. Migration `20261209140000`, ainda por aplicar.
+
 `admin_audit_log` aparece na varredura apenas pelas partições filhas; a tabela-mãe é lida
 pelo front normalmente.
 

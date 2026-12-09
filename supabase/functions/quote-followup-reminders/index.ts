@@ -11,6 +11,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { resolverTextoNotificacao, type ClienteModelos } from "../_shared/notification-template.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -80,8 +81,13 @@ Deno.serve(async (req) => {
 
     let inserted = 0;
     for (const c of pendentes) {
-      const titulo = `Orçamento ${c.quote_number} sem visualização`;
-      const mensagem = `Cliente ${c.client_name || "?"} ainda não abriu o link. Considere enviar follow-up.`;
+      // Texto do modelo editado em /admin/notificacoes; sem modelo (ou modelo
+      // inválido) sai o padrão do código, idêntico ao texto anterior.
+      const { title: titulo, message: mensagem } = await resolverTextoNotificacao(
+        supabase as unknown as ClienteModelos,
+        { system: "orcamentos", event_type: "followup_sem_visualizacao", channel: "app" },
+        { numero_orcamento: c.quote_number, cliente: c.client_name || "?" },
+      );
       const agora = new Date().toISOString();
 
       // 4a) o lembrete precisa existir onde o vendedor enxerga (o sino do app).

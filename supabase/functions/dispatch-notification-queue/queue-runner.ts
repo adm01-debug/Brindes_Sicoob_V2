@@ -19,6 +19,8 @@ export interface RunnerDeps {
   marcarAgendada: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   marcarDigest: (id: string, status: "sent" | "failed", erro?: string) => Promise<void>;
   logar: (entrada: Record<string, unknown>) => Promise<void>;
+  /** Kill switch global (`notification_channels`). Ausente = canal ativo. */
+  canalAtivo?: (canal: "email") => Promise<boolean>;
   resendKey: string | undefined;
   fetcher?: typeof fetch;
   agora?: Date;
@@ -58,6 +60,8 @@ async function entregar(
   }
 
   if (!canais.includes("email")) return { status: "skipped", motivo: "email desabilitado" };
+  // O sino acima segue entregue; só o e-mail respeita o canal desligado pelo admin.
+  if (deps.canalAtivo && !(await deps.canalAtivo("email"))) return { status: "skipped", motivo: "canal_desativado" };
   const email = await deps.buscarEmail(userId);
   return enviarEmailNotificacoes(deps.resendKey, email, assunto, notificacoes, idempotencyKey, deps.fetcher);
 }

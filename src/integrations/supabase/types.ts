@@ -5255,6 +5255,8 @@ export type Database = {
           message_template: string
           system: string
           title_template: string
+          updated_at: string
+          updated_by: string | null
           variables: string[] | null
         }
         Insert: {
@@ -5266,6 +5268,8 @@ export type Database = {
           message_template: string
           system: string
           title_template: string
+          updated_at?: string
+          updated_by?: string | null
           variables?: string[] | null
         }
         Update: {
@@ -5277,6 +5281,8 @@ export type Database = {
           message_template?: string
           system?: string
           title_template?: string
+          updated_at?: string
+          updated_by?: string | null
           variables?: string[] | null
         }
         Relationships: []

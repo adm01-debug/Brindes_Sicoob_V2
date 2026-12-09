@@ -105,9 +105,30 @@ src/
 10. ✅ **Digest Diário** - Resumo via email
 11. ✅ **Prioridades** - 0=baixa, 1=normal, 2=alta, 3=urgente
 12. ✅ **Actions** - Botões de ação em notificações
-13. ✅ **Templates** - Sistema de templates reutilizáveis
+13. ✅ **Templates** - Modelos editáveis em `/admin/notificacoes` (ver "Canais e modelos"); hoje 1 evento consome modelo
 14. ✅ **Webhooks OUT** - Disparar para URLs externas
 15. ✅ **Realtime Updates** - Instant sync via Supabase
+
+---
+
+## 🧩 CANAIS E MODELOS (Hub, 09/12/2026)
+
+Tela: `/admin/notificacoes` (admin/dev/supervisor; abas Canais e Modelos). Migration
+`20261209140000_hub_notificacoes_canais_e_modelos.sql`.
+
+- **Canais** (`notification_channels`): kill switch global por canal. Linha ausente = ativo. Só
+  `email` (Resend) e `push` (Web Push) têm entrega; `whatsapp` e `sms` só podem existir desligados
+  (CHECK). Desligado, o `dispatch-notification-queue` não envia o e-mail e registra
+  `skipped/canal_desativado` em `notification_logs`; o `send-notification` não dispara o push. O sino
+  do app nunca é desligado. Decisão efetiva = canal ativo AND preferência do usuário AND fora do
+  Não Perturbe. `config` é só configuração não secreta (CHECK recusa chave de credencial) e o
+  navegador nunca a lê; segredo fica em `/admin/conexoes` ou `supabase secrets`.
+- **Modelos** (`notification_templates`): texto por sistema/evento/canal com variáveis `{{nome}}`.
+  O catálogo de eventos fica no código (`supabase/functions/_shared/notification-template.ts`,
+  espelhado em `src/lib/notification-template-render.ts`); evento só entra lá junto com o produtor que
+  chama `resolverTextoNotificacao`. Hoje: `orcamentos/followup_sem_visualizacao` (canal `app`, produtor
+  `quote-followup-reminders`). Modelo ausente, inválido ou com variável sem valor => texto padrão do
+  código; a notificação nunca deixa de sair.
 
 ---
 

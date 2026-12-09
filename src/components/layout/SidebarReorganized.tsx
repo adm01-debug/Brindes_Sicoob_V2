@@ -277,6 +277,7 @@ export const navGroups: NavGroup[] = [
         href: '/admin/sicoob/notificacoes',
         adminOnly: true,
       },
+      { icon: Bell, label: 'Hub de notificações', href: '/admin/notificacoes', adminOnly: true },
       {
         icon: FolderOpen,
         label: 'Cadastros',
