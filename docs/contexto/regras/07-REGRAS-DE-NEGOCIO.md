@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71b9f74bc6` · branch `main` · 2026-12-09 02:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3081620b1c` · branch `main` · 2026-12-09 02:39 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1193,7 +1193,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `add_position` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `type` | `agent` | compara, escreve | `src/components/workflows/WorkflowCanvas.tsx`<br>`src/components/workflows/WorkflowEditDialog.tsx`<br>`src/services/AiWorkflowRunner.ts` |
 | `type` | `apparel` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>`supabase/functions/process-batch-export/index.ts`<br>… +1 |
+| `type` | `array` | escreve | `src/components/admin/products/bulk-import/StepUpload.tsx`<br>`src/hooks/useBulkImportFile.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/market-intelligence-insights/index.ts`<br>… +2 |
 | `type` | `asset` | escreve | `vite.config.ts` |
 | `type` | `auth_error` | escreve | `tests/p0/_mocks.ts` |
 | `type` | `bag` | escreve | `supabase/functions/generate-ad-image/index.ts` |
@@ -1236,6 +1236,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `json_object` | escreve | `supabase/functions/ai-recommendations/index.ts` |
 | `type` | `kit` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `last-units` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
+| `type` | `list` | escreve | `src/hooks/useProductRegistration.ts` |
 | `type` | `low_stock` | compara, escreve | `src/components/inventory/StockAlertDialogs.tsx`<br>`src/hooks/stock/stockAlerts.ts` |
 | `type` | `main` | compara | `src/lib/external-db/products.ts` |
 | `type` | `mcp` | compara, escreve | `src/components/admin/connections/SecretField.tsx`<br>`supabase/functions/_shared/connection-test-runner.ts` |
@@ -1249,7 +1250,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `new-arrival` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `normal` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `notebook` | escreve | `supabase/functions/generate-ad-image/index.ts` |
-| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>… +2 |
+| `type` | `number` | compara, escreve | `src/components/admin/categories/CategoriesManager.tsx`<br>`src/components/admin/common/ImportExportManager.tsx`<br>`src/components/admin/products/ProductFormFullscreen.tsx`<br>`src/components/admin/products/SupplierFiscalInfo.tsx`<br>`src/hooks/useProductRegistration.ts`<br>… +4 |
 | `type` | `object` | compara, escreve | `src/lib/telemetry/bridgeCallMetrics.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/generate-product-seo/index.ts`<br>`supabase/functions/kit-ai-builder/index.ts`<br>`supabase/functions/kit-identity-suggest/index.ts`<br>… +5 |
 | `type` | `on-sale` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
 | `type` | `opaque` | compara | `public/sw.js` |
@@ -1297,7 +1298,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `tag` | escreve | `tests/a11y/axe-helper.ts` |
 | `type` | `tech` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `technique_upgrade` | escreve | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
-| `type` | `text` | escreve | `src/components/admin/InlineEditField.tsx`<br>`supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>`supabase/functions/magic-up-score/index.ts`<br>… +2 |
+| `type` | `text` | escreve | `src/components/admin/InlineEditField.tsx`<br>`src/hooks/useProductRegistration.ts`<br>`supabase/functions/analyze-logo-colors/index.ts`<br>`supabase/functions/generate-ad-image/index.ts`<br>`supabase/functions/generate-mockup/index.ts`<br>… +3 |
 | `type` | `textile` | escreve | `supabase/functions/generate-ad-image/index.ts` |
 | `type` | `toggle_active` | compara, escreve | `src/components/admin/products/useProductVariants.ts`<br>`src/components/products/VariantGridMatrix.tsx` |
 | `type` | `tool` | compara | `src/components/workflows/WorkflowCanvas.tsx`<br>`supabase/functions/ai-workflow-step/index.ts` |
@@ -1454,8 +1455,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `short` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
 | `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
 | `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
-| `status` | `stale` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
-| … +133 linhas — lista completa em `context.json` | | | |
+| … +135 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1514,6 +1514,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SearchResultType | product \| client \| quote \| order \| collection \| kit \| mockup \| art_file \| cart_template \| reminder \| conversation \| magic_up \| category \| component \| media | `src/components/search/useGlobalSearch.ts` |
 | StatVariant | default \| success \| warning \| danger \| info \| orange | `src/components/ui/StatCard.tsx` |
 | Theme | light \| dark \| auto | `src/contexts/ThemeContext.tsx` |
+| ImportMode | template \| custom | `src/hooks/useBulkImportFile.ts` |
+| ImportStep | upload \| mapping \| preview \| importing \| results | `src/hooks/useBulkImportFile.ts` |
 | CatalogMarketingCategory | publico_alvo \| endomarketing \| tema_sicoob | `src/hooks/useCatalogMarketing.ts` |
 | ConnectionType | supabase \| bitrix24 \| n8n \| mcp \| webhook_outbound | `src/hooks/useConnectionTester.ts` |
 | ErrorKind | timeout \| network \| dns \| http \| auth \| config \| unknown | `src/hooks/useConnectionTester.ts` |
@@ -1677,6 +1679,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **forgotPasswordSchema** (`src/components/auth/ForgotPasswordForm.tsx`, z.object):
   ```ts
   { email: z.string().email('Email inválido'), }
+  ```
+- **productFormSchema** (`src/components/product-registration/productFormTypes.ts`, z.object):
+  ```ts
+  { name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"), sku: z.string().min(2, "SKU deve ter pelo menos 2 caracteres"), price: z.number().min(0.01, "Preço deve ser maior que zero"), supplier_id: z.string().min(1, "Selecione um fornecedor"), category_id: z.string().min(1, "Selecione uma categoria"), images: z.array(z.object({ url: z.string().url("URL inválida"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum(["main", "gallery", "detail", "mockup"]).optional(), })).min(1, "Adicione pelo menos uma imagem"), colors: z.array(z.string()).min(1, "Selecione pelo menos uma cor"), materials: z.array(z.string()).min(1, "Selecione pelo menos um material"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …
   ```
 - **loginSchema** (`src/lib/validations/authSchema.ts`, z.object):
   ```ts
@@ -3329,6 +3335,14 @@ _nenhum item encontrado_
 - **toPricePoints(rows: ReadonlyArray<{ recorded_at: string; price: number | string | null }> | null)** — `src/hooks/useProductPriceHistory.ts`
   ```
   return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }), price: Number(row.price ?? 0), }));
+  ```
+- **validateIdentity(row: BulkImportRow, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
+  ```
+  if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');
+  ```
+- **parsePrice(value: string | number, errors: string[])** — `src/hooks/useProductRegistrationImport.ts`
+  ```
+  const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;
   ```
 - **applySeoResult(data: SeoAIResult, setValue: UseFormSetValue<ProductFormData>,)** — `src/hooks/useProductSeoAI.ts`
   ```
@@ -5937,7 +5951,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1120 linhas — lista completa em `context.json` | |
+| … +1128 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6048,7 +6062,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8088 testes em 939 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8091 testes em 940 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6352,7 +6366,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/digest-notificacoes.test.ts` | 8 | geracao de digest de notificacoes · a edge cria digests via RPC em vez de descartar o agrupamento · nao cria resumo quando o usuario nao tem novidade na janela · nao empilha resumos pendentes do mesmo usuario … |
 | `tests/edge-functions/fila-notificacoes-agendadas.test.ts` | 8 | fila de notificacoes agendadas (F-057) · aceita a linha que send-notification grava · recusa linha sem lease: sem token nao ha como confirmar sem risco de entrega dupla · recusa payload sem titulo ou mensagem em vez de entregar vazio … |
 | `tests/hooks/useClientHealthScore.reliable-data.test.ts` | 8 | score de saúde com fonte comprovada · não trata o score sentinela desconhecido como um zero real · não fabrica score, potencial ou recomendação quando a amostra é insuficiente · não publica score global com amostra setorial insuficiente, mesmo havendo recência do cliente … |
-| … +639 linhas — lista completa em `context.json` | | |
+| … +640 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

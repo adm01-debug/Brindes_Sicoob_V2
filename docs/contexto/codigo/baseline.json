@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
+  "commit": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
   "branch": "main",
-  "data_commit": "2026-12-08T22:48:11-03:00",
+  "data_commit": "2026-12-08T23:29:09-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3081620",
+    "data": "2026-12-08",
+    "assunto": "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)"
+   },
    {
     "sha": "71b9f74",
     "data": "2026-12-08",
@@ -126,22 +131,17 @@
     "sha": "a0cd839",
     "data": "2026-12-08",
     "assunto": "infra(deploy): pipeline de entrega com dry-run, publicador unico e smoke (QA-40) (#681)"
-   },
-   {
-    "sha": "7df68c1",
-    "data": "2026-12-08",
-    "assunto": "fix(db): corrige policies da ADM-39 para a guarda c44 e destrava o APLICAR (#614)"
    }
   ],
-  "arquivos_mudados_7d": 858,
+  "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 363
+    "mudancas": 366
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 146
+    "mudancas": 147
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/bi",
-    "mudancas": 37
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -238,11 +238,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 9
    },
    {
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 8
    },
    {
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5736,
-  "arquivos_codigo": 3542,
-  "linhas_codigo": 553351,
-  "rotas": 162,
+  "arquivos_total": 5754,
+  "arquivos_codigo": 3559,
+  "linhas_codigo": 555911,
+  "rotas": 163,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 124,
-  "modulos": 148,
-  "componentes": 1219,
-  "hooks": 419,
+  "modulos": 149,
+  "componentes": 1229,
+  "hooks": 422,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 699,
   "cron_jobs": 44,
-  "testes": 1152,
+  "testes": 1154,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 973
+  "docs_md": 974
  },
  "por_pasta": {
   "docs/execucao": {
@@ -383,8 +383,8 @@
    "linhas": 783
   },
   "e2e/flows": {
-   "arquivos": 41,
-   "linhas": 5432
+   "arquivos": 42,
+   "linhas": 5476
   },
   "e2e/global-setup.ts": {
    "arquivos": 1,
@@ -395,8 +395,8 @@
    "linhas": 20
   },
   "e2e/helpers": {
-   "arquivos": 10,
-   "linhas": 2094
+   "arquivos": 11,
+   "linhas": 2201
   },
   "e2e/login.spec.ts": {
    "arquivos": 1,
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1175,
-   "linhas": 175701
+   "arquivos": 1186,
+   "linhas": 177404
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 335,
-   "linhas": 51906
+   "arquivos": 338,
+   "linhas": 52495
   },
   "src/integrations": {
    "arquivos": 3,
@@ -844,19 +844,19 @@
   },
   "src/lib": {
    "arquivos": 176,
-   "linhas": 23825
+   "linhas": 23826
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 205,
-   "linhas": 55082
+   "arquivos": 206,
+   "linhas": 55194
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 592
+   "linhas": 596
   },
   "src/services": {
    "arquivos": 33,
@@ -1219,11 +1219,11 @@
  ],
  "qualidade": {
   "any": 519,
-  "console_log": 527,
+  "console_log": 528,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 80
+  "arquivos_acima_500_linhas": 81
  },
  "todos": [
   {
@@ -1494,21 +1494,7 @@
    "src/components/admin/connections/BitrixSyncPanel.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
-   "src/components/admin/products/CategoryCascadeSelector.tsx",
-   "src/components/admin/products/HorizontalStepper.tsx",
-   "src/components/admin/products/ProductPreviewPanel.tsx",
-   "src/components/admin/products/sections/ProductClassificationSection.tsx",
-   "src/components/admin/products/sections/ProductDimensionsSection.tsx",
-   "src/components/admin/products/sections/ProductEngravingSection.tsx",
-   "src/components/admin/products/sections/ProductFiscalSection.tsx",
-   "src/components/admin/products/sections/ProductFlagsSection.tsx",
-   "src/components/admin/products/sections/ProductInfoSection.tsx",
-   "src/components/admin/products/sections/ProductMarketingTextsSection.tsx",
-   "src/components/admin/products/sections/ProductMediaSection.tsx",
-   "src/components/admin/products/sections/ProductPackagingSection.tsx",
-   "src/components/admin/products/sections/ProductPriceSection.tsx",
-   "src/components/admin/products/sections/ProductSeoSection.tsx",
-   "src/components/admin/products/sections/ProductSupplierSection.tsx",
+   "src/components/admin/products/CategorySelect.tsx",
    "src/components/cart/BundleSuggestionCard.tsx",
    "src/components/common/GlassElements.tsx",
    "src/components/common/GlobalMotionOverlay.tsx",
@@ -1603,7 +1589,7 @@
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 14,
+  "ciclos_de_import": 15,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:103"
   ]

@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (139)"
+   "src/pages (140)"
   ],
   "componentes": [
-   "src/components (1039)",
-   "src/pages (167)",
+   "src/components (1048)",
+   "src/pages (168)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (307)",
+   "src/hooks (310)",
    "src/components (68)",
    "src/pages (24)"
   ],
@@ -22,7 +22,7 @@
   ],
   "testes": [
    "tests/ (875)",
-   "e2e/ (155)",
+   "e2e/ (157)",
    "outro (61)"
   ],
   "edge_functions": "supabase/functions",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1219)"
+  ".tsx (1229)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)",
    "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)",
    "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)",
    "docs: instruções dos agentes apontam para a equipe Vercel nova",
-   "chore(migrations): remove arquivo duplicado da vers?o 20261201210000",
-   "chore(db): registra no runner as 5 migrations que nunca foram aplic?veis"
+   "chore(migrations): remove arquivo duplicado da vers?o 20261201210000"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

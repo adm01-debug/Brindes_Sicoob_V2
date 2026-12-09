@@ -1416,6 +1416,14 @@
    "src/hooks/useExternalCategoriesQuery.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/products/CategorySelect.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/popover.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/hooks/useExternalCategoriesQuery.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/admin/products/HorizontalStepper.tsx": [
    "src/components/admin/products/ProductFormSchema.ts",
    "src/lib/utils.ts"
@@ -1460,11 +1468,48 @@
    "src/lib/external-db/index.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/products/ProductFormFullscreen.tsx": [
+   "src/components/admin/products/HorizontalStepper.tsx",
+   "src/components/admin/products/ProductFormSchema.ts",
+   "src/components/admin/products/ProductFormStepContent.tsx",
+   "src/components/admin/products/ProductPreviewPanel.tsx",
+   "src/components/admin/products/hooks/useProductFormDraft.ts",
+   "src/components/admin/products/hooks/useSkuValidation.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useProductSeoAI.ts"
+  ],
   "src/components/admin/products/ProductFormHelpers.tsx": [
    "src/components/admin/products/ProductFormSchema.ts",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/admin/products/ProductFormStepContent.tsx": [
+   "src/components/admin/products/CategoryCascadeSelector.tsx",
+   "src/components/admin/products/ProductFormHelpers.tsx",
+   "src/components/admin/products/ProductFormSchema.ts",
+   "src/components/admin/products/kit-components/ProductKitComponentsSection.tsx",
+   "src/components/admin/products/sections/ProductClassificationSection.tsx",
+   "src/components/admin/products/sections/ProductDimensionsSection.tsx",
+   "src/components/admin/products/sections/ProductEngravingSection.tsx",
+   "src/components/admin/products/sections/ProductFiscalSection.tsx",
+   "src/components/admin/products/sections/ProductFlagsSection.tsx",
+   "src/components/admin/products/sections/ProductInfoSection.tsx",
+   "src/components/admin/products/sections/ProductMarketingTextsSection.tsx",
+   "src/components/admin/products/sections/ProductMediaSection.tsx",
+   "src/components/admin/products/sections/ProductPackagingSection.tsx",
+   "src/components/admin/products/sections/ProductPriceSection.tsx",
+   "src/components/admin/products/sections/ProductSeoSection.tsx",
+   "src/components/admin/products/sections/ProductSupplierSection.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/tooltip.tsx",
+   "src/lib/lazyWithRetry.ts",
    "src/lib/utils.ts"
   ],
   "src/components/admin/products/ProductMarketingSection.tsx": [
@@ -5944,6 +5989,65 @@
   "src/components/pricing/simulator/upsell/upsell-engine.ts": [
    "src/components/pricing/simulator/types.ts"
   ],
+  "src/components/product-registration/BulkImportPanel.tsx": [
+   "src/components/product-registration/BulkImportSteps.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useBulkImportFile.ts",
+   "src/hooks/useProductRegistration.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/product-registration/BulkImportSteps.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useProductRegistration.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/product-registration/ProductRegistrationForm.tsx": [
+   "src/components/product-registration/productFormTypes.ts",
+   "src/components/product-registration/sections/BasicDataSection.tsx",
+   "src/components/product-registration/sections/DetailsSection.tsx",
+   "src/components/product-registration/sections/MediaAttributesSection.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/form.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useProductRegistration.ts"
+  ],
+  "src/components/product-registration/index.ts": [
+   "src/components/product-registration/BulkImportPanel.tsx",
+   "src/components/product-registration/ProductRegistrationForm.tsx"
+  ],
+  "src/components/product-registration/sections/BasicDataSection.tsx": [
+   "src/components/product-registration/productFormTypes.ts",
+   "src/components/ui/FormSection.tsx",
+   "src/components/ui/form.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx"
+  ],
+  "src/components/product-registration/sections/DetailsSection.tsx": [
+   "src/components/product-registration/productFormTypes.ts",
+   "src/components/ui/FormSection.tsx",
+   "src/components/ui/form.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx"
+  ],
+  "src/components/product-registration/sections/MediaAttributesSection.tsx": [
+   "src/components/product-registration/productFormTypes.ts",
+   "src/components/ui/FormSection.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/products/BulkActionBar.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -8868,6 +8972,9 @@
   "src/hooks/useBridgeStatusBanner.ts": [
    "src/lib/external-db/bridge-status-events.ts"
   ],
+  "src/hooks/useBulkImportFile.ts": [
+   "src/hooks/useProductRegistration.ts"
+  ],
   "src/hooks/useCMS.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
@@ -9418,6 +9525,15 @@
    "src/hooks/useProductInsights.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/external-db/index.ts"
+  ],
+  "src/hooks/useProductRegistration.ts": [
+   "src/hooks/admin/useAuditLog.ts",
+   "src/hooks/useExternalDatabase.ts",
+   "src/hooks/useProductRegistrationImport.ts"
+  ],
+  "src/hooks/useProductRegistrationImport.ts": [
+   "src/hooks/useExternalDatabase.ts",
+   "src/hooks/useProductRegistration.ts"
   ],
   "src/hooks/useProductSeoAI.ts": [
    "src/components/admin/products/ProductFormSchema.ts",
@@ -10966,6 +11082,15 @@
    "src/pages/product-match/ProductSearchPanel.tsx",
    "src/pages/trends/is-demo-mode.ts"
   ],
+  "src/pages/ProductRegistrationPage.tsx": [
+   "src/components/admin/products/ProductFormFullscreen.tsx",
+   "src/components/admin/products/ProductFormSchema.ts",
+   "src/components/product-registration/BulkImportPanel.tsx",
+   "src/components/product-registration/ProductRegistrationForm.tsx",
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/useProductRegistration.ts"
+  ],
   "src/pages/PublicCollectionPage.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
@@ -11374,6 +11499,7 @@
    "src/components/admin/ramos-segmentos-manager/index.tsx",
    "src/components/admin/suppliers-manager/index.ts",
    "src/components/seo/PageSEO.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/lib/lazyWithRetry.ts",
@@ -12608,6 +12734,7 @@
    "src/lib/lazyWithRetry.ts",
    "src/lib/router-utils.ts",
    "src/pages/PermissionsPage.tsx",
+   "src/pages/ProductRegistrationPage.tsx",
    "src/pages/RolePermissionsPage.tsx",
    "src/pages/RolesPage.tsx",
    "src/pages/admin/AdminAuditPage.tsx",

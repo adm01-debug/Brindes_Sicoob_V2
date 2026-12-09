@@ -3155,8 +3155,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "usado_por_modulos": [
+    "components/admin",
     "components/catalog",
     "components/layout",
     "components/quote",
@@ -4513,7 +4514,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 180,
+   "linhas": 181,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5769,7 +5770,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 560,
+   "usado_por": 565,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -5808,6 +5809,7 @@
     "components/personalization",
     "components/presentation",
     "components/pricing",
+    "components/product-registration",
     "components/products",
     "components/quote",
     "components/quotes",

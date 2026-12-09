@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 419,
+ "total": 422,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -581,8 +581,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/products/ProductFormFullscreen.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -600,8 +602,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/products/ProductFormFullscreen.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {
@@ -1677,8 +1681,11 @@
     "useId"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/product-registration/ProductRegistrationForm.tsx",
+    "src/components/product-registration/sections/BasicDataSection.tsx",
+    "src/components/product-registration/sections/DetailsSection.tsx",
     "src/components/ui/index.ts"
    ],
    "coberto_por_testes": 0
@@ -2182,11 +2189,12 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/audit/AuditHistory.tsx",
     "src/hooks/bi/useIndustryRecommendationMutations.ts",
-    "src/hooks/index.ts"
+    "src/hooks/index.ts",
+    "src/hooks/useProductRegistration.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -4522,6 +4530,27 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useBulkImportFile.ts",
+   "hooks_exportados": [
+    "useBulkImportFile"
+   ],
+   "linhas": 161,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/product-registration/BulkImportPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useBulkSelection.ts",
    "hooks_exportados": [
     "useBulkSelection"
@@ -5901,9 +5930,10 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/admin/products/CategoryCascadeSelector.tsx",
+    "src/components/admin/products/CategorySelect.tsx",
     "src/components/catalog/CatalogActiveFilters.tsx",
     "src/components/filters/ExternalCategoryFilter.tsx",
     "src/components/products/SimilarProducts.tsx",
@@ -5979,10 +6009,12 @@
     "useCrmCompanies"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
     "src/hooks/useAdvancedFilters.ts",
+    "src/hooks/useProductRegistration.ts",
+    "src/hooks/useProductRegistrationImport.ts",
     "src/hooks/useSuppliers.ts",
     "src/pages/ExternalDatabaseTest.tsx",
     "src/pages/advanced-price-search/useAdvancedPriceSearch.ts"
@@ -7731,6 +7763,62 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useProductRegistration.ts",
+   "hooks_exportados": [
+    "useProductRegistration"
+   ],
+   "linhas": 252,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuditLog",
+    "useCallback",
+    "useExternalCategories",
+    "useExternalProductImages",
+    "useExternalProducts",
+    "useExternalSupplierColors",
+    "useExternalSupplierMaterials",
+    "useExternalSuppliers",
+    "useExternalTags",
+    "useExternalTechniques",
+    "useProductImport",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/product-registration/BulkImportPanel.tsx",
+    "src/components/product-registration/BulkImportSteps.tsx",
+    "src/components/product-registration/ProductRegistrationForm.tsx",
+    "src/hooks/useBulkImportFile.ts",
+    "src/hooks/useProductRegistrationImport.ts",
+    "src/pages/ProductRegistrationPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useProductRegistrationImport.ts",
+   "hooks_exportados": [
+    "useProductImport"
+   ],
+   "linhas": 176,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/hooks/useProductRegistration.ts"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useProducts.ts",
    "hooks_exportados": [
     "useProduct",
@@ -7871,8 +7959,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/admin/products/ProductFormFullscreen.tsx"
+   ],
    "coberto_por_testes": 0
   },
   {

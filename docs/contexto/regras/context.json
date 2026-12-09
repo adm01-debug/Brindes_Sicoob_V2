@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
+  "sha": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 02:03 UTC",
-  "files_total": 5740,
-  "code_files": 4285,
-  "code_lines": 626886
+  "generated_at": "2026-12-09 02:39 UTC",
+  "files_total": 5758,
+  "code_files": 4302,
+  "code_lines": 629446
  },
  "version": "1.3.2",
- "facts_hash": "4ac7d6e7057e478b",
+ "facts_hash": "e27c80d481559b22",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1669,
-   ".tsx": 1614,
+   ".ts": 1676,
+   ".tsx": 1624,
    ".sql": 764,
    ".mjs": 169,
    ".py": 76,
@@ -62000,6 +62000,27 @@
    },
    {
     "path": "",
+    "file": "src/pages/ProductRegistrationPage.tsx",
+    "component": "ProductRegistrationPage",
+    "tables_transitive": [
+     "audit_log",
+     "cms_config",
+     "profiles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "external-db-bridge",
+     "generate-product-seo",
+     "log-login-attempt",
+     "system-healthcheck"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 93
+   },
+   {
+    "path": "",
     "file": "src/pages/PublicCollectionPage.tsx",
     "component": "PublicCollectionPage",
     "tables_transitive": [],
@@ -66689,6 +66710,13 @@
     "file": "src/routes/config/admin.ts"
    },
    {
+    "path": "/admin/cadastros/produtos/novo",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/campanhas",
     "component": "lazyWithRetry",
     "guard": "",
@@ -68320,7 +68348,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1408,
+  "components_count": 1419,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69121,6 +69149,10 @@
    {
     "name": "useBridgeStatusBanner",
     "file": "src/hooks/useBridgeStatusBanner.ts"
+   },
+   {
+    "name": "useBulkImportFile",
+    "file": "src/hooks/useBulkImportFile.ts"
    },
    {
     "name": "useBulkSelection",
@@ -70019,6 +70051,14 @@
     "file": "src/hooks/useProductRecommendations.ts"
    },
    {
+    "name": "useProductRegistration",
+    "file": "src/hooks/useProductRegistration.ts"
+   },
+   {
+    "name": "useProductImport",
+    "file": "src/hooks/useProductRegistrationImport.ts"
+   },
+   {
     "name": "useProductSeoAI",
     "file": "src/hooks/useProductSeoAI.ts"
    },
@@ -70908,8 +70948,8 @@
   },
   {
    "module": "e2e",
-   "files": 155,
-   "lines": 12489,
+   "files": 157,
+   "lines": 12640,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -70921,6 +70961,7 @@
     "test-user.ts: getTestUserEmail, getTestUserPassword, getTestPrefix, e2eScope, e2eName, isE2eName",
     "_mocks.ts: mockEdgeFunctionFailure, mockExternalDbOffline, mockCrmBridgeOffline, mockBitrixWebhookFail, mockAllEdgeFunctions5xx, mockSessionExpired",
     "auth.ts: LoginCreds, Role, loginViaUI, loginAs, logout, expectAuthenticated",
+    "catalog-fixture.ts: installCatalogFixture",
     "cleanup-client.ts: CleanupResponse, CleanupConfig, loadCleanupConfig, RetryPolicy, loadRetryPolicy, PurgeOpts",
     "crm-company-fixture.ts: CrmCompany, SeededCart, fetchFirstCrmCompany, ensureSeededCart",
     "e2e-resources.ts: assertE2eName, fillResourceNameField, createE2eQuote, createE2eCollection, createE2eFavoriteList, createE2eCartTemplate",
@@ -71019,6 +71060,7 @@
     "e2e/flows/26-complete-flow.spec.ts",
     "e2e/flows/27-aprovacao-orcamento.spec.ts",
     "e2e/flows/cart-lifecycle.spec.ts",
+    "e2e/flows/pwa-performance.spec.ts",
     "e2e/flows/pwa-resilience.spec.ts",
     "e2e/flows/p0/01-auth-recovery.spec.ts",
     "e2e/flows/p0/02-catalog-degraded.spec.ts",
@@ -71030,12 +71072,11 @@
     "e2e/flows/p0/08-password-recovery.spec.ts",
     "e2e/flows/p0/_mocks.ts",
     "e2e/helpers/auth.ts",
+    "e2e/helpers/catalog-fixture.ts",
     "e2e/helpers/cleanup-client.ts",
     "e2e/helpers/crm-company-fixture.ts",
     "e2e/helpers/e2e-resources.ts",
-    "e2e/helpers/evidence.ts",
-    "e2e/helpers/favorites.ts",
-    "e2e/helpers/forms.ts"
+    "e2e/helpers/evidence.ts"
    ]
   },
   {
@@ -71294,8 +71335,8 @@
   },
   {
    "module": "src/components",
-   "files": 1175,
-   "lines": 175701,
+   "files": 1186,
+   "lines": 177404,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71641,8 +71682,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 335,
-   "lines": 51906,
+   "files": 338,
+   "lines": 52495,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -71761,6 +71802,7 @@
     "useAutoSave.ts: descartarRascunho, useAutoSave",
     "useBlogPosts.ts: BlogPost, BLOG_POSTS_KEY, SaveBlogPostInput, gerarSlug, mensagemDeFalhaNoPost, useBlogPosts",
     "useBridgeStatusBanner.ts: useBridgeStatusBanner",
+    "useBulkImportFile.ts: ImportMode, ImportStep, ParsedData, useBulkImportFile",
     "useBulkSelection.ts: useBulkSelection",
     "useCMS.ts: CMSBanner, CMSSection, useCMS",
     "useCatalogFiltering.ts: useCatalogFiltering",
@@ -71789,16 +71831,15 @@
     "useComparisonSync.ts: useComparisonSync",
     "useComparisonWeights.ts: ComparisonWeights, DEFAULT_WEIGHTS, useComparisonWeights",
     "useConnectionTestDetails.ts: TestDetails, useConnectionTestDetails",
-    "useConnectionTestHistory.ts: TestHistoryItem, useConnectionTestHistory",
-    "useConnectionTester.ts: ConnectionType, ErrorKind, TestResult, useConnectionTester"
+    "useConnectionTestHistory.ts: TestHistoryItem, useConnectionTestHistory"
    ],
    "docs": [
     "useAIRecommendations.ts: useAIRecommendations — Hook para consumir a edge function ai-recommendations. Recebe perfil de cliente + lista de produtos e retorna recomendações rankeadas por IA. Features: - AbortController para cancelamento de requisições em andamento - Retry com backoff exponencial (até 2 tentativas em erros 5x …",
     "useAdminKitTemplates.ts: Admin Kit Templates Hook CRUD para a tabela kit_templates (admin only).",
     "useAiUsage.ts: Hook for AI usage tracking data. Users see their own usage; admins see all users.",
+    "useBulkImportFile.ts: useBulkImportFile — Encapsulates file parsing, column mapping, and data transformation for the BulkImportPanel component.",
     "useBulkSelection.ts: src/hooks/useBulkSelection.ts",
-    "useCatalogFiltering.ts: useCatalogFiltering — Filtering and sorting logic extracted from useCatalogState",
-    "useCatalogRealStats.ts: useCatalogRealStats — Fetches real aggregate counts from the external DB. Uses individual queries (not batch) because batch doesn't support countMode."
+    "useCatalogFiltering.ts: useCatalogFiltering — Filtering and sorting logic extracted from useCatalogState"
    ],
    "deps": [
     "@elevenlabs/react",
@@ -71807,6 +71848,7 @@
     "date-fns",
     "fuse.js",
     "lucide-react",
+    "papaparse",
     "react",
     "react-hook-form",
     "react-router-dom",
@@ -71838,6 +71880,7 @@
     "src/hooks/useAutoSave.ts",
     "src/hooks/useBlogPosts.ts",
     "src/hooks/useBridgeStatusBanner.ts",
+    "src/hooks/useBulkImportFile.ts",
     "src/hooks/useBulkSelection.ts",
     "src/hooks/useCMS.ts",
     "src/hooks/useCatalogFiltering.ts",
@@ -71904,8 +71947,7 @@
     "src/hooks/useFavoritesGlobalShortcuts.ts",
     "src/hooks/useFavoritesUrlIntent.ts",
     "src/hooks/useFreightTable.ts",
-    "src/hooks/useGenericFuzzySearch.ts",
-    "src/hooks/useGeoBlocking.ts"
+    "src/hooks/useGenericFuzzySearch.ts"
    ]
   },
   {
@@ -71936,7 +71978,7 @@
   {
    "module": "src/lib",
    "files": 176,
-   "lines": 23825,
+   "lines": 23826,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72104,8 +72146,8 @@
   },
   {
    "module": "src/pages",
-   "files": 205,
-   "lines": 55082,
+   "files": 206,
+   "lines": 55194,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72299,6 +72341,7 @@
     "src/pages/PriceSimulatorPage.tsx",
     "src/pages/ProductDetail.tsx",
     "src/pages/ProductMatchPage.tsx",
+    "src/pages/ProductRegistrationPage.tsx",
     "src/pages/PublicCollectionPage.tsx",
     "src/pages/PublicComparisonPage.tsx",
     "src/pages/PublicDossierPage.tsx",
@@ -72333,14 +72376,13 @@
     "src/pages/admin/AdminCampanhasPage.tsx",
     "src/pages/admin/AdminCategoriesPage.tsx",
     "src/pages/admin/AdminCentraisPage.tsx",
-    "src/pages/admin/AdminConexoesPage.tsx",
-    "src/pages/admin/AdminCooperativasPage.tsx"
+    "src/pages/admin/AdminConexoesPage.tsx"
    ]
   },
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 592,
+   "lines": 596,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -80145,6 +80187,14 @@
     "chain": []
    },
    {
+    "file": "src/components/product-registration/productFormTypes.ts",
+    "name": "productFormSchema",
+    "kind": "object",
+    "body": "{ name: z.string().min(3, \"Nome deve ter pelo menos 3 caracteres\"), sku: z.string().min(2, \"SKU deve ter pelo menos 2 caracteres\"), price: z.number().min(0.01, \"Preço deve ser maior que zero\"), supplier_id: z.string().min(1, \"Selecione um fornecedor\"), category_id: z.string().min(1, \"Selecione uma categoria\"), images: z.array(z.object({ url: z.string().url(\"URL inválida\"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum([\"main\", \"gallery\", \"detail\", \"mockup\"]).optional(), })).min(1, \"Adicione pelo menos uma imagem\"), colors: z.array(z.string()).min(1, \"Selecione pelo menos uma cor\"), materials: z.array(z.string()).min(1, \"Selecione pelo menos um material\"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "src/lib/validations/authSchema.ts",
     "name": "loginSchema",
     "kind": "object",
@@ -81575,6 +81625,16 @@
     "file": "src/contexts/ThemeContext.tsx",
     "name": "Theme",
     "values": "light | dark | auto"
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "name": "ImportMode",
+    "values": "template | custom"
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "name": "ImportStep",
+    "values": "upload | mapping | preview | importing | results"
    },
    {
     "file": "src/hooks/useCatalogMarketing.ts",
@@ -84638,6 +84698,14 @@
     "msg": "Erro ao registrar piloto: "
    },
    {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "msg": ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
+   },
+   {
+    "file": "src/components/product-registration/sections/MediaAttributesSection.tsx",
+    "msg": "URL inválida"
+   },
+   {
     "file": "src/components/products/ProductPersonalizationRules.tsx",
     "msg": "Erro ao exportar ${format === "
    },
@@ -85038,6 +85106,22 @@
     "msg": "Not authenticated"
    },
    {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "msg": "Arquivo vazio ou sem dados"
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "msg": "Erro ao ler CSV: ${error.message}"
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "msg": "Formato não suportado. Use CSV ou XLSX."
+   },
+   {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "msg": "Planilha vazia ou sem abas"
+   },
+   {
     "file": "src/hooks/useCatalogMarketing.ts",
     "msg": "Classificações de marketing excederam ${MAX_PAGES * PAGE_SIZE} vínculos"
    },
@@ -85392,6 +85476,14 @@
    {
     "file": "src/hooks/useProductFreshnessOverride.ts",
     "msg": "Validade inválida — use 30, 60 ou 90 dias."
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "msg": "Falha ao criar produto"
+   },
+   {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "msg": "${progress.failed} produto(s) falharam na importação"
    },
    {
     "file": "src/hooks/useProductSeoAI.ts",
@@ -107099,6 +107191,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/admin/products/ProductFormFullscreen.tsx",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
     "file": "src/components/admin/products/SupplierFiscalInfo.tsx",
     "field": "type",
     "value": "number",
@@ -108887,6 +108985,42 @@
     "kind": "escreve"
    },
    {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "upload",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "upload",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "mapping",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "preview",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "importing",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/product-registration/BulkImportPanel.tsx",
+    "field": "step",
+    "value": "results",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/products/BulkActionBar.tsx",
     "field": "type",
     "value": "spring",
@@ -110663,6 +110797,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useBulkImportFile.ts",
+    "field": "type",
+    "value": "array",
+    "kind": "escreve"
+   },
+   {
     "file": "src/hooks/useClientOrdersHistory.ts",
     "field": "status",
     "value": "cancelado",
@@ -111278,6 +111418,132 @@
     "file": "src/hooks/useProductIntelligenceBadges.ts",
     "field": "type",
     "value": "last-units",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "list",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "list",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "list",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useProductRegistration.ts",
+    "field": "type",
+    "value": "number",
     "kind": "escreve"
    },
    {
@@ -112850,6 +113116,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -119989,6 +120261,18 @@
     "body": "return (rows ?? []).map((row) => ({ date: new Date(row.recorded_at).toLocaleDateString(\"pt-BR\", { day: \"2-digit\", month: \"2-digit\" }), price: Number(row.price ?? 0), }));"
    },
    {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "name": "validateIdentity",
+    "params": "row: BulkImportRow, errors: string[]",
+    "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
+   },
+   {
+    "file": "src/hooks/useProductRegistrationImport.ts",
+    "name": "parsePrice",
+    "params": "value: string | number, errors: string[]",
+    "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
+   },
+   {
     "file": "src/hooks/useProductSeoAI.ts",
     "name": "applySeoResult",
     "params": "data: SeoAIResult, setValue: UseFormSetValue<ProductFormData>,",
@@ -125343,6 +125627,18 @@
    {
     "file": "e2e/flows/cart-lifecycle.spec.ts",
     "name": "complete seller cart lifecycle: create, add, update, remove"
+   },
+   {
+    "file": "e2e/flows/pwa-performance.spec.ts",
+    "name": "PWA Performance & Resilience"
+   },
+   {
+    "file": "e2e/flows/pwa-performance.spec.ts",
+    "name": "Service Worker registrado atende navegação offline"
+   },
+   {
+    "file": "e2e/flows/pwa-performance.spec.ts",
+    "name": "Core Web Vitals Budget Check"
    },
    {
     "file": "e2e/flows/pwa-resilience.spec.ts",
@@ -178075,6 +178371,7 @@
      ],
      "text": [
       "escreve:src/components/admin/InlineEditField.tsx",
+      "escreve:src/hooks/useProductRegistration.ts",
       "escreve:supabase/functions/analyze-logo-colors/index.ts",
       "escreve:supabase/functions/generate-ad-image/index.ts",
       "escreve:supabase/functions/generate-mockup/index.ts",
@@ -178087,6 +178384,8 @@
       "compara:src/components/admin/products/SupplierFiscalInfo.tsx",
       "compara:src/lib/telemetry/bridgeCallMetrics.ts",
       "escreve:src/components/admin/categories/CategoriesManager.tsx",
+      "escreve:src/components/admin/products/ProductFormFullscreen.tsx",
+      "escreve:src/hooks/useProductRegistration.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/mcp-server/index.ts",
       "escreve:supabase/functions/voice-agent/systemPrompt.ts"
@@ -178179,6 +178478,7 @@
      ],
      "array": [
       "escreve:src/components/admin/products/bulk-import/StepUpload.tsx",
+      "escreve:src/hooks/useBulkImportFile.ts",
       "escreve:supabase/functions/comparison-ai-advisor/index.ts",
       "escreve:supabase/functions/kit-ai-builder/index.ts",
       "escreve:supabase/functions/market-intelligence-insights/index.ts",
@@ -178484,6 +178784,9 @@
      ],
      "last-units": [
       "escreve:src/hooks/useProductIntelligenceBadges.ts"
+     ],
+     "list": [
+      "escreve:src/hooks/useProductRegistration.ts"
      ],
      "quote_comment": [
       "escreve:src/hooks/useQuoteComments.ts"
@@ -180056,19 +180359,23 @@
     },
     "step": {
      "mapping": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "complete": [
       "compara:src/components/admin/products/BulkImportDialog.tsx"
      ],
      "upload": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "preview": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "importing": [
-      "compara:src/components/admin/products/BulkImportDialog.tsx"
+      "compara:src/components/admin/products/BulkImportDialog.tsx",
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "loading": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
@@ -180078,6 +180385,9 @@
      ],
      "otp": [
       "compara:src/components/auth/StepUpAuthDialog.tsx"
+     ],
+     "results": [
+      "compara:src/components/product-registration/BulkImportPanel.tsx"
      ],
      "intro": [
       "compara:src/components/security/MfaEnrollmentDialog.tsx"
@@ -199296,6 +199606,19 @@
     "complete seller cart lifecycle: create, add, update, remove"
    ]
   },
+  "e2e/flows/pwa-performance.spec.ts": {
+   "path": "e2e/flows/pwa-performance.spec.ts",
+   "lines": 44,
+   "is_test": true,
+   "temporal": [
+    "setTimeout(() => resolve(5000), 5000);"
+   ],
+   "tests": [
+    "PWA Performance & Resilience",
+    "Service Worker registrado atende navegação offline",
+    "Core Web Vitals Budget Check"
+   ]
+  },
   "e2e/flows/pwa-resilience.spec.ts": {
    "path": "e2e/flows/pwa-resilience.spec.ts",
    "lines": 47,
@@ -199569,6 +199892,13 @@
     "timeout: 8_000,",
     "{ timeout: 10_000, message: 'aguardando gate MFA ou conteúdo administrativo' },",
     "{ timeout: 10_000, message: `aguardando restauração da sessão ${role}` },"
+   ]
+  },
+  "e2e/helpers/catalog-fixture.ts": {
+   "path": "e2e/helpers/catalog-fixture.ts",
+   "lines": 107,
+   "exports": [
+    "function installCatalogFixture"
    ]
   },
   "e2e/helpers/cleanup-client.ts": {
@@ -208847,6 +209177,13 @@
    ],
    "doc": "CategoryCascadeSelector — Seleção de categoria com cascata de 2+ níveis, breadcrumb persistente e navegação em árvore via dialog."
   },
+  "src/components/admin/products/CategorySelect.tsx": {
+   "path": "src/components/admin/products/CategorySelect.tsx",
+   "lines": 245,
+   "exports": [
+    "function CategorySelect"
+   ]
+  },
   "src/components/admin/products/HorizontalStepper.tsx": {
    "path": "src/components/admin/products/HorizontalStepper.tsx",
    "lines": 202,
@@ -208912,6 +209249,21 @@
     }
    ]
   },
+  "src/components/admin/products/ProductFormFullscreen.tsx": {
+   "path": "src/components/admin/products/ProductFormFullscreen.tsx",
+   "lines": 617,
+   "exports": [
+    "function ProductFormFullscreen"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "ProductFormFullscreen — Stepper horizontal com preview lateral Refatorado: conteúdo das etapas em ProductFormStepContent.tsx"
+  },
   "src/components/admin/products/ProductFormHelpers.tsx": {
    "path": "src/components/admin/products/ProductFormHelpers.tsx",
    "lines": 120,
@@ -208952,6 +209304,14 @@
    "rule_comments": [
     "Expirações dos flags (null = sem limite)"
    ]
+  },
+  "src/components/admin/products/ProductFormStepContent.tsx": {
+   "path": "src/components/admin/products/ProductFormStepContent.tsx",
+   "lines": 179,
+   "exports": [
+    "function ProductFormStepContent"
+   ],
+   "doc": "ProductFormStepContent — Renderiza o conteúdo de cada etapa do formulário"
   },
   "src/components/admin/products/ProductMarketingSection.tsx": {
    "path": "src/components/admin/products/ProductMarketingSection.tsx",
@@ -219986,6 +220346,118 @@
     "/** Limiar: só sugere próxima faixa se faltar ≤30% da quantidade atual */"
    ]
   },
+  "src/components/product-registration/BulkImportPanel.tsx": {
+   "path": "src/components/product-registration/BulkImportPanel.tsx",
+   "lines": 155,
+   "exports": [
+    "function BulkImportPanel"
+   ],
+   "errors": [
+    ";\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from "
+   ],
+   "status_values": [
+    {
+     "field": "step",
+     "value": "upload",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "upload",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "mapping",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "preview",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "importing",
+     "kind": "compara"
+    },
+    {
+     "field": "step",
+     "value": "results",
+     "kind": "compara"
+    }
+   ],
+   "doc": "BulkImportPanel — Refactored to use useBulkImportFile hook. UI-only: delegates file parsing/mapping logic to the hook."
+  },
+  "src/components/product-registration/BulkImportSteps.tsx": {
+   "path": "src/components/product-registration/BulkImportSteps.tsx",
+   "lines": 172,
+   "exports": [
+    "function MappingStep",
+    "function PreviewStep",
+    "function ImportingStep",
+    "function ResultsStep"
+   ],
+   "doc": "Import step components extracted from BulkImportPanel"
+  },
+  "src/components/product-registration/ProductRegistrationForm.tsx": {
+   "path": "src/components/product-registration/ProductRegistrationForm.tsx",
+   "lines": 70,
+   "exports": [
+    "function ProductRegistrationForm"
+   ],
+   "doc": "ProductRegistrationForm — Orchestrator (refactored) Sections extracted to ./sections/"
+  },
+  "src/components/product-registration/index.ts": {
+   "path": "src/components/product-registration/index.ts",
+   "lines": 3
+  },
+  "src/components/product-registration/productFormTypes.ts": {
+   "path": "src/components/product-registration/productFormTypes.ts",
+   "lines": 49,
+   "exports": [
+    "const productFormSchema",
+    "type ProductFormSchema",
+    "interface ReferenceDataState"
+   ],
+   "zod": [
+    {
+     "name": "productFormSchema",
+     "kind": "object",
+     "body": "{ name: z.string().min(3, \"Nome deve ter pelo menos 3 caracteres\"), sku: z.string().min(2, \"SKU deve ter pelo menos 2 caracteres\"), price: z.number().min(0.01, \"Preço deve ser maior que zero\"), supplier_id: z.string().min(1, \"Selecione um fornecedor\"), category_id: z.string().min(1, \"Selecione uma categoria\"), images: z.array(z.object({ url: z.string().url(\"URL inválida\"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum([\"main\", \"gallery\", \"detail\", \"mockup\"]).optional(), })).min(1, \"Adicione pelo menos uma imagem\"), colors: z.array(z.string()).min(1, \"Selecione pelo menos uma cor\"), materials: z.array(z.string()).min(1, \"Selecione pelo menos um material\"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "doc": "Shared types for product registration form"
+  },
+  "src/components/product-registration/sections/BasicDataSection.tsx": {
+   "path": "src/components/product-registration/sections/BasicDataSection.tsx",
+   "lines": 69,
+   "exports": [
+    "function BasicDataSection"
+   ],
+   "doc": "BasicDataSection — Dados básicos + Fornecedor/Categoria do formulário de registro"
+  },
+  "src/components/product-registration/sections/DetailsSection.tsx": {
+   "path": "src/components/product-registration/sections/DetailsSection.tsx",
+   "lines": 69,
+   "exports": [
+    "function DetailsSection"
+   ],
+   "doc": "DetailsSection — Descrição, Dimensões, Estoque"
+  },
+  "src/components/product-registration/sections/MediaAttributesSection.tsx": {
+   "path": "src/components/product-registration/sections/MediaAttributesSection.tsx",
+   "lines": 75,
+   "exports": [
+    "function MediaAttributesSection"
+   ],
+   "errors": [
+    "URL inválida"
+   ],
+   "doc": "MediaAttributesSection — Imagens, Cores, Materiais, Técnicas"
+  },
   "src/components/products/BulkActionBar.tsx": {
    "path": "src/components/products/BulkActionBar.tsx",
    "lines": 132,
@@ -226737,6 +227209,43 @@
     "useBridgeStatusBanner"
    ]
   },
+  "src/hooks/useBulkImportFile.ts": {
+   "path": "src/hooks/useBulkImportFile.ts",
+   "lines": 161,
+   "exports": [
+    "type ImportMode",
+    "type ImportStep",
+    "interface ParsedData",
+    "function useBulkImportFile"
+   ],
+   "errors": [
+    "Arquivo vazio ou sem dados",
+    "Erro ao ler CSV: ${error.message}",
+    "Formato não suportado. Use CSV ou XLSX.",
+    "Planilha vazia ou sem abas"
+   ],
+   "enums": [
+    {
+     "name": "ImportMode",
+     "values": "template | custom"
+    },
+    {
+     "name": "ImportStep",
+     "values": "upload | mapping | preview | importing | results"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "array",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "useBulkImportFile — Encapsulates file parsing, column mapping, and data transformation for the BulkImportPanel component.",
+   "hooks": [
+    "useBulkImportFile"
+   ]
+  },
   "src/hooks/useBulkSelection.ts": {
    "path": "src/hooks/useBulkSelection.ts",
    "lines": 50,
@@ -231610,6 +232119,158 @@
    ],
    "pagination": [
     "20"
+   ]
+  },
+  "src/hooks/useProductRegistration.ts": {
+   "path": "src/hooks/useProductRegistration.ts",
+   "lines": 252,
+   "exports": [
+    "interface ProductFormData",
+    "interface ProductImageInput",
+    "interface BulkImportRow",
+    "interface ImportValidationResult",
+    "interface ColumnMapping",
+    "function useProductRegistration",
+    "const PRODUCT_FIELDS"
+   ],
+   "errors": [
+    "Falha ao criar produto"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "list",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "list",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "list",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "number",
+     "kind": "escreve"
+    }
+   ],
+   "hooks": [
+    "useProductRegistration"
+   ]
+  },
+  "src/hooks/useProductRegistrationImport.ts": {
+   "path": "src/hooks/useProductRegistrationImport.ts",
+   "lines": 176,
+   "exports": [
+    "function useProductImport"
+   ],
+   "errors": [
+    "${progress.failed} produto(s) falharam na importação"
+   ],
+   "doc": "Import-related logic extracted from useProductRegistration",
+   "hooks": [
+    "useProductImport"
+   ],
+   "calc_fns": [
+    {
+     "name": "validateIdentity",
+     "params": "row: BulkImportRow, errors: string[]",
+     "body": "if (!row.name?.trim()) errors.push('Nome é obrigatório'); if (!row.sku?.trim()) errors.push('SKU é obrigatório');"
+    },
+    {
+     "name": "parsePrice",
+     "params": "value: string | number, errors: string[]",
+     "body": "const price = typeof value === 'string' ? parseFloat(value) : value; if (isNaN(price) || price <= 0) errors.push('Preço deve ser um número maior que zero'); return price;"
+    }
    ]
   },
   "src/hooks/useProductSeoAI.ts": {
@@ -242049,7 +242710,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 180,
+   "lines": 181,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -242202,6 +242863,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -244227,6 +244893,14 @@
     "staleTime: 10 * 60 * 1000,"
    ]
   },
+  "src/pages/ProductRegistrationPage.tsx": {
+   "path": "src/pages/ProductRegistrationPage.tsx",
+   "lines": 101,
+   "exports": [
+    "function ProductRegistrationPage"
+   ],
+   "doc": "ProductRegistrationPage — cadastro de produtos do catalogo mestre. Tres modos: formulario rapido, formulario completo (todas as secoes do catalogo) e importacao em massa. O modo completo envia o payload integral para o banco externo."
+  },
   "src/pages/PublicCollectionPage.tsx": {
    "path": "src/pages/PublicCollectionPage.tsx",
    "lines": 397,
@@ -245143,7 +245817,7 @@
   },
   "src/pages/admin/AdminCadastrosPage.tsx": {
    "path": "src/pages/admin/AdminCadastrosPage.tsx",
-   "lines": 105,
+   "lines": 116,
    "exports": [
     "function AdminCadastrosPage"
    ]
@@ -249385,7 +250059,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 122,
+   "lines": 126,
    "exports": [
     "const adminRoutes"
    ],
@@ -249410,6 +250084,12 @@
     },
     {
      "path": "/admin/cadastros",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/cadastros/produtos/novo",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -285348,10 +286028,40 @@
   }
  },
  "git": {
-  "sha": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
+  "sha": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3081620",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)",
+    "files": [
+     "docs/RECUPERACAO/lote-arquivos-soltos.md",
+     "docs/ROUTES.md",
+     "e2e/flows/pwa-performance.spec.ts",
+     "e2e/helpers/catalog-fixture.ts",
+     "src/components/admin/products/CategorySelect.tsx",
+     "src/components/admin/products/ProductFormFullscreen.tsx",
+     "src/components/admin/products/ProductFormStepContent.tsx",
+     "src/components/product-registration/BulkImportPanel.tsx",
+     "src/components/product-registration/BulkImportSteps.tsx",
+     "src/components/product-registration/ProductRegistrationForm.tsx",
+     "src/components/product-registration/index.ts",
+     "src/components/product-registration/productFormTypes.ts",
+     "src/components/product-registration/sections/BasicDataSection.tsx",
+     "src/components/product-registration/sections/DetailsSection.tsx",
+     "src/components/product-registration/sections/MediaAttributesSection.tsx",
+     "src/hooks/useBulkImportFile.ts",
+     "src/hooks/useProductRegistration.ts",
+     "src/hooks/useProductRegistrationImport.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/ProductRegistrationPage.tsx",
+     "src/pages/admin/AdminCadastrosPage.tsx",
+     "src/routes/config/admin.ts"
+    ]
+   },
    {
     "sha": "71b9f74",
     "date": "2026-12-08",
@@ -285725,26 +286435,16 @@
      "tests/components/bi/ShareDossierButton.test.tsx",
      "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx"
     ]
-   },
-   {
-    "sha": "c08a5e7",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    7
+    6
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    5
+    4
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
@@ -285767,55 +286467,55 @@
     2
    ],
    [
-    "docs/RECUPERACAO/anexo-testes-orfaos.md",
+    "docs/RECUPERACAO/lote-arquivos-soltos.md",
     1
    ],
    [
-    "e2e/helpers/cleanup-client.ts",
+    "docs/ROUTES.md",
     1
    ],
    [
-    "e2e/validate-supabase-target.mjs",
+    "e2e/flows/pwa-performance.spec.ts",
     1
    ],
    [
-    "scripts/healthcheck.mjs",
+    "e2e/helpers/catalog-fixture.ts",
     1
    ],
    [
-    "src/components/ai/AIMockupAssistant.tsx",
+    "src/components/admin/products/CategorySelect.tsx",
     1
    ],
    [
-    "src/components/common/BackButton.tsx",
+    "src/components/admin/products/ProductFormFullscreen.tsx",
     1
    ],
    [
-    "src/components/orders/FinancialPanel.tsx",
+    "src/components/admin/products/ProductFormStepContent.tsx",
     1
    ],
    [
-    "src/components/pricing/calculator/QuantityComparisonTable.tsx",
+    "src/components/product-registration/BulkImportPanel.tsx",
     1
    ],
    [
-    "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "src/components/product-registration/BulkImportSteps.tsx",
     1
    ],
    [
-    "src/components/ui/dialog.tsx",
+    "src/components/product-registration/ProductRegistrationForm.tsx",
     1
    ],
    [
-    "src/components/ui/sheet.tsx",
+    "src/components/product-registration/index.ts",
     1
    ],
    [
-    "src/hooks/bi/useClientCategoryAffinity.ts",
+    "src/components/product-registration/productFormTypes.ts",
     1
    ],
    [
-    "src/hooks/quote/useQuoteInitialization.ts",
+    "src/components/product-registration/sections/BasicDataSection.tsx",
     1
    ]
   ]

@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3288)",
-   "Markdown (973)",
+   "TypeScript (3305)",
+   "Markdown (974)",
    "SQL (764)",
    "JSON (300)",
    "JavaScript (181)",
@@ -1292,7 +1292,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 175
+   "linhas": 176
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1415,7 +1415,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 15
+   "arquivos_md": 16
   },
   {
    "pasta": "docs/pesquisa",
@@ -1695,6 +1695,10 @@
     "arquivos": 4
    },
    {
+    "host": "exemplo.com",
+    "arquivos": 3
+   },
+   {
     "host": "imagedelivery.net",
     "arquivos": 3
    },
@@ -1716,10 +1720,6 @@
    },
    {
     "host": "catalogo.example",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.com",
     "arquivos": 2
    },
    {
@@ -2268,12 +2268,12 @@
     "ocorrencias": 11
    },
    {
-    "papel": "img",
+    "papel": "combobox",
     "ocorrencias": 7
    },
    {
-    "papel": "combobox",
-    "ocorrencias": 6
+    "papel": "img",
+    "ocorrencias": 7
    },
    {
     "papel": "progressbar",
@@ -2316,6 +2316,10 @@
     "ocorrencias": 5
    },
    {
+    "papel": "switch",
+    "ocorrencias": 5
+   },
+   {
     "papel": "alertdialog",
     "ocorrencias": 4
    },
@@ -2333,10 +2337,6 @@
    },
    {
     "papel": "public",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "switch",
     "ocorrencias": 4
    },
    {
@@ -2542,6 +2542,7 @@
    "/*",
    "/*",
    "/403",
+   "/admin/cadastros/produtos/novo",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",

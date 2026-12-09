@@ -5,10 +5,10 @@
   "vitest",
   "playwright"
  ],
- "total": 1152,
+ "total": 1154,
  "por_tipo": {
   "contrato": 14,
-  "e2e": 164,
+  "e2e": 166,
   "pytest": 2,
   "qa": 51,
   "unit": 920
@@ -20,7 +20,7 @@
   },
   {
    "padrao": "e2e/",
-   "arquivos": 155
+   "arquivos": 157
   },
   {
    "padrao": "outro",
@@ -429,6 +429,13 @@
    "casos": 7
   },
   {
+   "arquivo": "e2e/flows/pwa-performance.spec.ts",
+   "tipo": "e2e",
+   "linhas": 44,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "e2e/flows/pwa-resilience.spec.ts",
    "tipo": "e2e",
    "linhas": 47,
@@ -455,6 +462,13 @@
    "linhas": 346,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "e2e/helpers/catalog-fixture.ts",
+   "tipo": "e2e",
+   "linhas": 107,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "e2e/helpers/cleanup-client.ts",
@@ -10904,6 +10918,7 @@
    "src/pages/PermissionsPage.tsx",
    "src/pages/PersonalizationSimulator.tsx",
    "src/pages/PriceSimulatorPage.tsx",
+   "src/pages/ProductRegistrationPage.tsx",
    "src/pages/PublicCollectionPage.tsx",
    "src/pages/PublicComparisonPage.tsx",
    "src/pages/PublicDossierPage.tsx",
@@ -11101,6 +11116,7 @@
    "src/hooks/useAdminKitTemplates.ts",
    "src/hooks/useAdvancedFilters.ts",
    "src/hooks/useAiUsage.ts",
+   "src/hooks/useBulkImportFile.ts",
    "src/hooks/useCatalogPrefetch.ts",
    "src/hooks/useCatalogState.ts",
    "src/hooks/useCategoriesTree.ts",
@@ -11157,6 +11173,8 @@
    "src/hooks/useProductFuzzySearch.ts",
    "src/hooks/useProductImages.ts",
    "src/hooks/useProductInsights.ts",
+   "src/hooks/useProductRegistration.ts",
+   "src/hooks/useProductRegistrationImport.ts",
    "src/hooks/useProductsByMaterial.ts",
    "src/hooks/useProductSeoAI.ts",
    "src/hooks/useProductSupplierSources.ts",
