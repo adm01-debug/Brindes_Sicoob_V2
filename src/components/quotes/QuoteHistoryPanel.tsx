@@ -29,23 +29,29 @@ const actionIcons: Record<string, ReactNode> = {
   sync_pdf_error: <AlertTriangle className="h-4 w-4" />,
   sync_success: <CheckCircle className="h-4 w-4" />,
   sync_error: <XCircle className="h-4 w-4" />,
+  crm_sync_success: <CheckCircle className="h-4 w-4" />,
+  crm_sync_error: <XCircle className="h-4 w-4" />,
 };
 
 const PRIMARY_ACTION_COLOR = "bg-primary/10 text-primary border-primary/20";
+
+const DESTRUCTIVE_ACTION_COLOR = "bg-destructive/10 text-destructive border-destructive/20";
 
 const actionColors: Record<string, string> = {
   created: PRIMARY_ACTION_COLOR,
   updated: PRIMARY_ACTION_COLOR,
   status_changed: "bg-warning/10 text-warning border-warning/20",
   item_added: PRIMARY_ACTION_COLOR,
-  item_removed: "bg-destructive/10 text-destructive border-destructive/20",
+  item_removed: DESTRUCTIVE_ACTION_COLOR,
   item_updated: "bg-primary/15 text-primary/80 border-primary/25",
   // Sync events
   sync_started: "bg-primary/10 text-primary/70 border-primary/20",
   sync_pdf_ok: "bg-primary/10 text-primary/60 border-primary/15",
   sync_pdf_error: "bg-warning/10 text-warning border-warning/20",
   sync_success: "bg-primary/10 text-primary border-primary/30",
-  sync_error: "bg-destructive/10 text-destructive border-destructive/20",
+  sync_error: DESTRUCTIVE_ACTION_COLOR,
+  crm_sync_success: "bg-success/10 text-success border-success/30",
+  crm_sync_error: DESTRUCTIVE_ACTION_COLOR,
 };
 
 function displayMetadataValue(value: Json | undefined): string | undefined {

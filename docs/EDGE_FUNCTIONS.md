@@ -53,7 +53,7 @@
 | `send-notification` | JWT | Restrita | Zod | Não | Dispara notificação workspace |
 | `send-scheduled-reports` | Service | Restrita | N/A | Não | Job pg_cron `scheduled-reports-worker` (*/10) — envia os relatórios vencidos |
 | `send-transactional-email` | JWT | Restrita | Zod | RateLimiter | Email transacional |
-| `sync-quote-bitrix` | JWT | Restrita | Zod | Não | Sync orçamento → Bitrix |
+| `sync-quote-bitrix` | JWT | Restrita | Zod | Não | Botão "Sincronizar com CRM" do orçamento (`/orcamentos/:id`) → n8n/Bitrix24; só orçamento enviado/aprovado; responsável por `seller_bitrix_map`; POST assinado com HMAC se `N8N_QUOTE_WEBHOOK_SECRET`; sem fila nem cron (reenvio manual) |
 | `tests` | Service | Restrita | N/A | Não | Smoke tests |
 | `trends-insights` | JWT | Restrita | Zod | DB (ai) | Insights de tendências do mercado |
 | `validate-access` | JWT | Restrita | Zod | DB | Valida permissões de feature/recurso |

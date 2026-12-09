@@ -1,4 +1,4 @@
-import { Download, Loader2, MessageCircle, Send, Share2 } from "lucide-react";
+import { Download, Loader2, MessageCircle, RefreshCw, Send, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface QuoteMobileActionBarProps {
@@ -8,9 +8,20 @@ interface QuoteMobileActionBarProps {
   onSync?: () => void;
   isGeneratingPDF: boolean;
   isSyncing?: boolean;
+  /** Presente só quando a sincronização com o CRM está disponível para o orçamento. */
+  onSyncCrm?: () => void;
+  isSyncingCrm?: boolean;
 }
 
-export function QuoteMobileActionBar({ onDownloadPDF, onWhatsApp, onShare, onSync, isGeneratingPDF, isSyncing }: QuoteMobileActionBarProps) {
+function CrmSyncButton({ onClick, isSyncing }: { onClick: () => void; isSyncing?: boolean }) {
+  return (
+    <Button variant="outline" size="sm" onClick={onClick} disabled={isSyncing} aria-label="Sincronizar com CRM" className="gap-2 shrink-0">
+      {isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+    </Button>
+  );
+}
+
+export function QuoteMobileActionBar({ onDownloadPDF, onWhatsApp, onShare, onSync, isGeneratingPDF, isSyncing, onSyncCrm, isSyncingCrm }: QuoteMobileActionBarProps) {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-background/95 backdrop-blur-md border-t px-4 py-3 flex items-center gap-2 print:hidden">
       <Button
@@ -41,6 +52,7 @@ export function QuoteMobileActionBar({ onDownloadPDF, onWhatsApp, onShare, onSyn
           {isSyncing ? "..." : "Enviar"}
         </Button>
       )}
+      {onSyncCrm && <CrmSyncButton onClick={onSyncCrm} isSyncing={isSyncingCrm} />}
       <Button
         size="sm"
         onClick={onDownloadPDF}

@@ -541,8 +541,12 @@ const TARGETS = [
     sha256: "a5569906a4472d66dfdc00751b1eb1f60ca686b74cd1a24ecc6a9b9e08f0cc27",
   },
   {
-    file: "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-    sha256: "a4dde9b6f21c2f307172e875c1675a218b9ec3e68f06ff1ce1becfe47b52f059",
+    file: "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
+    sha256: "d9692502a4cd9ad753adbad2c893bb46853d697b74d9bc9a52d740091f4718a7",
+  },
+  {
+    file: "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+    sha256: "2b0bf3ff80edec1b7f0f84b94af889b1b812eb5ab0a001223403a38b6d36d10d",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
