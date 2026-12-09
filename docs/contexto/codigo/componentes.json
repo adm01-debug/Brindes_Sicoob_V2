@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1231,
+ "total": 1233,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -4073,6 +4073,22 @@
    "dominio": "components/admin",
    "hooks_locais": [
     "useProductsListingLatencyAlert"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+   "exports": [
+    "QaBlockMonitorCard"
+   ],
+   "export_default": null,
+   "linhas": 198,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useQaBlockMonitor"
    ],
    "tabelas": [],
    "edges": [],
@@ -15390,6 +15406,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+   "exports": [
+    "ScenarioComparePanel",
+    "WizardScenario",
+    "WizardScenarioInput"
+   ],
+   "export_default": null,
+   "linhas": 149,
+   "dominio": "components/simulator",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/simulator/wizard/SimulatorErrorBoundary.tsx",
    "exports": [
     "SimulatorErrorBoundary"
@@ -15409,9 +15441,11 @@
     "StepComparison"
    ],
    "export_default": null,
-   "linhas": 135,
+   "linhas": 145,
    "dominio": "components/simulator",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useScenarioComparison"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -15654,7 +15688,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 540,
+   "usado_por": 542,
    "orfao": false
   },
   {
@@ -15689,7 +15723,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 676,
+   "usado_por": 678,
    "orfao": false
   },
   {
@@ -15723,7 +15757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 423,
+   "usado_por": 425,
    "orfao": false
   },
   {
@@ -16303,7 +16337,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 177,
+   "usado_por": 178,
    "orfao": false
   },
   {
@@ -17223,7 +17257,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 666,
+   "linhas": 676,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useErrorCounters",

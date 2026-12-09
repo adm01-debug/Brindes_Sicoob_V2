@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
+  "commit": "50f911ebdf555507abf1e7f15d50a4f8bc25a18a",
   "branch": "main",
-  "data_commit": "2026-12-09T02:46:29-03:00",
+  "data_commit": "2026-12-09T03:18:17-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "50f911e",
+    "data": "2026-12-09",
+    "assunto": "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)"
+   },
+   {
+    "sha": "ddfa2bb",
+    "data": "2026-12-09",
+    "assunto": "feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)"
+   },
    {
     "sha": "8b2c6d5",
     "data": "2026-12-09",
@@ -121,27 +131,17 @@
     "sha": "8261e85",
     "data": "2026-12-08",
     "assunto": "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)"
-   },
-   {
-    "sha": "edd2afb",
-    "data": "2026-12-08",
-    "assunto": "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)"
-   },
-   {
-    "sha": "9b1cf75",
-    "data": "2026-12-08",
-    "assunto": "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)"
    }
   ],
-  "arquivos_mudados_7d": 888,
+  "arquivos_mudados_7d": 903,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 368
+    "mudancas": 369
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 150
+    "mudancas": 151
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 97
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -238,15 +238,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 10
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 10
    },
    {
@@ -270,11 +270,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5786,
-  "arquivos_codigo": 3577,
-  "linhas_codigo": 558587,
+  "arquivos_total": 5796,
+  "arquivos_codigo": 3586,
+  "linhas_codigo": 559665,
   "rotas": 165,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 125,
   "modulos": 149,
-  "componentes": 1231,
-  "hooks": 424,
+  "componentes": 1233,
+  "hooks": 426,
   "edge_functions": 113,
-  "tabelas": 308,
-  "migrations": 711,
+  "tabelas": 309,
+  "migrations": 712,
   "cron_jobs": 44,
-  "testes": 1165,
+  "testes": 1169,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4298
+   "linhas": 4302
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1187,
-   "linhas": 177571
+   "arquivos": 1189,
+   "linhas": 177930
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,12 +835,12 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 340,
-   "linhas": 52700
+   "arquivos": 341,
+   "linhas": 52750
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14103
+   "linhas": 14130
   },
   "src/lib": {
    "arquivos": 176,
@@ -851,8 +851,8 @@
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 208,
-   "linhas": 55946
+   "arquivos": 209,
+   "linhas": 56016
   },
   "src/routes": {
    "arquivos": 9,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 255,
-   "linhas": 43856
+   "arquivos": 256,
+   "linhas": 44061
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 234,
-   "linhas": 36370
+   "arquivos": 236,
+   "linhas": 36528
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 40,
-   "linhas": 3169
+   "arquivos": 41,
+   "linhas": 3322
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 196,
-   "linhas": 21576
+   "arquivos": 197,
+   "linhas": 21624
   },
   "tests/integration": {
    "arquivos": 4,
@@ -996,7 +996,7 @@
   },
   "tests/pages": {
    "arquivos": 47,
-   "linhas": 4864
+   "linhas": 4865
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1012,7 +1012,7 @@
   },
   "tests/rls": {
    "arquivos": 7,
-   "linhas": 855
+   "linhas": 858
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1020,11 +1020,11 @@
   },
   "tests/scenarios": {
    "arquivos": 43,
-   "linhas": 4248
+   "linhas": 4247
   },
   "tests/scripts": {
    "arquivos": 48,
-   "linhas": 5008
+   "linhas": 5009
   },
   "tests/search": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 13992
+   "linhas": 14019
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2107
+   "linhas": 2111
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
@@ -1380,7 +1380,6 @@
    "mcp-server",
    "migration-health-check",
    "product-webhook",
-   "qa-block-monitor",
    "quote-price-attestation",
    "quote-public-view",
    "rate-limit-check",

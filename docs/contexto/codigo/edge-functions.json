@@ -27,6 +27,7 @@
   "process-batch-export",
   "process-queue",
   "process-scheduled-reports",
+  "qa-block-monitor",
   "quote-approval",
   "quote-followup-reminders",
   "quote-sync",
@@ -2668,25 +2669,40 @@
   {
    "nome": "qa-block-monitor",
    "entrada": "supabase/functions/qa-block-monitor/index.ts",
-   "arquivos": 1,
-   "linhas": 14,
-   "verify_jwt": true,
-   "metodos": [],
-   "tabelas": [],
+   "arquivos": 2,
+   "linhas": 219,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS"
+   ],
+   "tabelas": [
+    "qa_block_monitor_runs",
+    "query_telemetry",
+    "user_roles",
+    "workspace_notifications"
+   ],
    "rpcs": [],
-   "env": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authorize.ts",
+    "cors.ts",
+    "internal-service-auth.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/pages/admin/telemetry/useQaBlockMonitor.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "quote-approval",

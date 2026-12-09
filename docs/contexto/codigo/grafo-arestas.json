@@ -2534,6 +2534,13 @@
    "src/lib/utils.ts",
    "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts"
   ],
+  "src/components/admin/telemetry/QaBlockMonitorCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/pages/admin/telemetry/useQaBlockMonitor.ts"
+  ],
   "src/components/admin/telemetry/RegressionGuardrailBanner.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -7997,14 +8004,22 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/simulator/wizard/ScenarioComparePanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/format.ts"
+  ],
   "src/components/simulator/wizard/SimulatorErrorBoundary.tsx": [
    "src/components/ui/button.tsx"
   ],
   "src/components/simulator/wizard/StepComparison.tsx": [
    "src/components/simulator/wizard/ComparisonCard.tsx",
    "src/components/simulator/wizard/ConfirmedSummary.tsx",
+   "src/components/simulator/wizard/ScenarioComparePanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/hooks/simulator/useScenarioComparison.ts",
    "src/hooks/simulator/useSimulatorWizard.ts",
    "src/lib/format.ts",
    "src/types/domain/simulator-wizard.ts"
@@ -8071,6 +8086,7 @@
    "src/components/simulator/wizard/ProductColorGrid.tsx",
    "src/components/simulator/wizard/QuantityRangeComparison.tsx",
    "src/components/simulator/wizard/RemovePersonalizationDialog.tsx",
+   "src/components/simulator/wizard/ScenarioComparePanel.tsx",
    "src/components/simulator/wizard/SimulatorErrorBoundary.tsx",
    "src/components/simulator/wizard/StepComparison.tsx",
    "src/components/simulator/wizard/StepLocation.tsx",
@@ -8861,6 +8877,10 @@
    "src/lib/external-rpc.ts",
    "src/lib/personalization/adapters/index.ts",
    "src/types/domain/simulator-wizard.ts"
+  ],
+  "src/hooks/simulator/useScenarioComparison.ts": [
+   "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+   "src/hooks/simulator/useSimulatorWizard.ts"
   ],
   "src/hooks/simulator/useSimulatorWizard.ts": [
    "src/hooks/simulator/useUndoRedo.ts",
@@ -11815,6 +11835,7 @@
    "src/components/admin/telemetry/PlatformFailureAlertBanner.tsx",
    "src/components/admin/telemetry/PlatformFailureCards.tsx",
    "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
+   "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
    "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
    "src/components/admin/telemetry/ResolveProductsSelectComparisonCard.tsx",
    "src/components/admin/telemetry/ServiceLevelsCard.tsx",
@@ -12197,6 +12218,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/pages/admin/telemetry/useQaBlockMonitor.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/admin/telemetry/useRegressionGuardrail.ts": [
@@ -13668,8 +13692,12 @@
    "supabase/functions/send-scheduled-reports/report-eligibility.ts"
   ],
   "supabase/functions/qa-block-monitor/index.ts": [
+   "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/request-id.ts",
-   "supabase/functions/_shared/structured-logger.ts"
+   "supabase/functions/_shared/structured-logger.ts",
+   "supabase/functions/qa-block-monitor/verificacoes.ts"
   ],
   "supabase/functions/quote-approval/index.ts": [
    "supabase/functions/_shared/cors.ts",

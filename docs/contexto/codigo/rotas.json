@@ -6,7 +6,7 @@
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 125,
-  "lazy": 84
+  "lazy": 85
  },
  "urls": [
   {
@@ -3539,12 +3539,14 @@
     "useErrorCounters",
     "useHighLimitTelemetry",
     "useMemo",
+    "useMutation",
     "useOptimizationMetrics",
     "useOptimizationQueue",
     "useOptimizationRuns",
     "usePlatformFailureAlert",
     "usePlatformFailureMetrics",
     "useProductsListingLatencyAlert",
+    "useQaBlockMonitor",
     "useQuery",
     "useQueryClient",
     "useRef",
@@ -3566,6 +3568,7 @@
     "usePlatformFailureAlert",
     "usePlatformFailureMetrics",
     "useProductsListingLatencyAlert",
+    "useQaBlockMonitor",
     "useRegressionGuardrail",
     "useResolveProductsSelectComparison",
     "useServiceLevels",
@@ -3575,6 +3578,7 @@
     "cms_config",
     "optimization_queue",
     "optimization_queue_runs",
+    "qa_block_monitor_runs",
     "query_telemetry",
     "telemetry_events"
    ],
@@ -3592,7 +3596,8 @@
    ],
    "edges": [
     "external-db-bridge",
-    "get-app-logs"
+    "get-app-logs",
+    "qa-block-monitor"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3600,7 +3605,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -13313,6 +13318,7 @@
     "useQueryClient",
     "useReducer",
     "useRef",
+    "useScenarioComparison",
     "useScreenDirtyState",
     "useSimulatorWizard",
     "useState",
@@ -13333,6 +13339,7 @@
     "useExternalProductsList",
     "useLivePricePreview",
     "useProductPrintAreasV2",
+    "useScenarioComparison",
     "useScreenDirtyState",
     "useSimulatorWizard",
     "useUndoableReducer",
@@ -13355,7 +13362,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -15396,6 +15403,7 @@
   "ProductMediaSection": "src/components/admin/products/sections/ProductMediaSection.tsx",
   "ProductsListingLatencyAlert": "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
   "ProductsManager": "src/components/admin/ProductsManager.tsx",
+  "QaBlockMonitorCard": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
   "QuickQuoteFAB": "src/components/quote/QuickQuoteFAB.tsx",
   "RamosSegmentosManager": "src/components/admin/ramos-segmentos-manager/index.tsx",
   "RegressionGuardrailBanner": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",

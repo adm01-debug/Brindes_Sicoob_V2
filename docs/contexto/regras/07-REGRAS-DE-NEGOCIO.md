@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b2c6d533b` · branch `main` · 2026-12-09 06:17 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50f911ebdf` · branch `main` · 2026-12-09 06:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +617 linhas — lista completa em `context.json` | | | | | | |
+| … +618 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_location_techniques` | `is_active` | default true |
 | `product_group_location_techniques` | `created_at` | default now() |
 | `product_group_location_techniques` | `(tabela)` | UNIQUE (group_location_id, technique_id) |
-| … +2028 linhas — lista completa em `context.json` | | |
+| … +2033 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1173,12 +1173,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `DUPLICATE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `EDIT_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
+| `type` | `ERROR_SPIKE` | escreve | `supabase/functions/qa-block-monitor/verificacoes.ts` |
 | `type` | `INSERT` | compara, escreve | `supabase/functions/sicoob-approval-notifications/index.ts`<br>`tests/scenarios/notificacoes-aprovacao.mjs` |
 | `type` | `RECALC_PERSONALIZATION_PRICING` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_ALL_PERSONALIZATIONS` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `RESET_WIZARD` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
+| `type` | `RLS_VIOLATION` | compara, escreve | `supabase/functions/qa-block-monitor/index.ts`<br>`supabase/functions/qa-block-monitor/verificacoes.ts` |
 | `type` | `SELECT_COMPARISON` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SELECT_LOCATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SELECT_PRODUCT` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
@@ -1190,6 +1192,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `SET_STEP` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `SKIP_WAITING` | compara, escreve | `public/sw.js`<br>`src/lib/sw-register.ts` |
 | `type` | `START_NEW_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
+| `type` | `TELEMETRY_OFFLINE` | compara, escreve | `supabase/functions/qa-block-monitor/verificacoes.ts` |
 | `type` | `UPDATE_PERSONALIZATION` | compara, escreve | `src/hooks/simulator/useWizardPricing.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `UPDATE_SPECS` | compara, escreve | `src/hooks/simulator/useSimulatorWizard.ts`<br>`src/hooks/simulator/wizardReducer.ts`<br>`src/types/domain/simulator-wizard.ts` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1229,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `duplicate` | compara, escreve | `src/components/cart/CartUtilComponents.tsx`<br>`src/pages/seller-carts/useSellerCartsPage.ts` |
 | `type` | `email` | compara, escreve | `src/components/admin/common/ImportExportManager.tsx`<br>`src/pages/admin/AdminNewsletterPage.tsx` |
 | `type` | `emergente` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
-| `type` | `error` | compara, escreve | `src/components/a11y/AriaLive.tsx`<br>`src/components/admin/connections/useIncidentTimeline72h.ts`<br>`src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/debug/APIInspector.tsx`<br>`src/components/dev/DiagnosticOverlay.tsx`<br>… +3 |
+| `type` | `error` | compara, escreve | `src/components/a11y/AriaLive.tsx`<br>`src/components/admin/connections/useIncidentTimeline72h.ts`<br>`src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/debug/APIInspector.tsx`<br>`src/components/dev/DiagnosticOverlay.tsx`<br>… +4 |
 | `type` | `event` | compara | `src/lib/diagnostics.ts` |
 | `type` | `excel` | compara, escreve | `src/pages/OrdersPage.tsx` |
 | `type` | `featured` | escreve | `src/hooks/useProductIntelligenceBadges.ts` |
@@ -1321,7 +1324,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `unknown` | escreve | `src/lib/telemetry/webVitals.ts` |
 | `type` | `update_stock` | compara | `src/components/admin/products/useProductVariants.ts` |
 | `type` | `view` | escreve | `src/hooks/useProductInsights.ts` |
-| `type` | `warning` | compara, escreve | `src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/orders/SmartAlertsPanel.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/useDiscountApproval.ts`<br>`src/lib/access/log-access-denied.ts`<br>… +3 |
+| `type` | `warning` | compara, escreve | `src/components/admin/connections/useRecentIncidents.ts`<br>`src/components/orders/SmartAlertsPanel.tsx`<br>`src/hooks/bi/useSmartAlerts.ts`<br>`src/hooks/useDiscountApproval.ts`<br>`src/lib/access/log-access-denied.ts`<br>… +4 |
 | `type` | `webhook_outbound` | compara | `supabase/functions/_shared/connection-test-runner.ts` |
 | `type` | `weekly` | compara | `src/hooks/useSalesGoals.ts` |
 | `type` | `window` | escreve | `public/sw.js` |
@@ -1334,7 +1337,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `authenticated` | escreve | `src/lib/rbac/route-matrix.ts` |
 | `role` | `comprador_pac` | compara | `src/lib/auth/auth-utils.ts` |
 | `role` | `comprador_singular` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
-| `role` | `dev` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +6 |
+| `role` | `dev` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +7 |
 | `role` | `gerente_pa` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_compras` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_pa` | escreve | `src/services/sicoob/userService.ts` |
@@ -1460,10 +1463,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
 | `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +11 |
-| `status` | `short` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
-| `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +3 |
-| `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
-| … +135 linhas — lista completa em `context.json` | | | |
+| … +138 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1617,6 +1617,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ErrorKindFilter | all \| timeout \| postgrest_error \| validation \| network \| rate_limit \| auth \| unknown | `src/pages/admin/telemetry/useHighLimitTelemetry.ts` |
 | AlertLevel | ok \| breach_503 \| breach_cold_start \| breach_both | `src/pages/admin/telemetry/usePlatformFailureAlert.ts` |
 | LatencyAlertSeverity | ok \| warning \| critical | `src/pages/admin/telemetry/useProductsListingLatencyAlert.ts` |
+| QaBlockType | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
+| QA_BLOCK_RUNS_KEY | 'qa-block-monitor-runs' | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
 | GuardrailStatus | ok \| warning \| regression \| insufficient_data \| error | `src/pages/admin/telemetry/useRegressionGuardrail.ts` |
 | ComparisonWindow | 24h \| 7d \| 30d | `src/pages/admin/telemetry/useResolveProductsSelectComparison.ts` |
 | SeverityFilter | all \| slow \| very_slow \| error | `src/pages/admin/telemetry/useTelemetryData.ts` |
@@ -1669,6 +1671,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | InsertResultShape | rows \| empty-array \| null \| generic-string-error \| single-object \| primitive \| unknown | `supabase/functions/crm-db-bridge/index.ts` |
 | NotificationChannel | app \| email \| whatsapp | `supabase/functions/dispatch-notification-queue/notification-channels.ts` |
 | HealthStatus | Healthy \| Degraded \| Critical | `supabase/functions/monthly-health-report/report-data.ts` |
+| TipoBloco | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `supabase/functions/qa-block-monitor/verificacoes.ts` |
 | SCHEDULED_REPORT_TYPES | "sales", "quotes", "clients", "products", "orders", | `supabase/functions/send-scheduled-reports/report-types.ts` |
 | DocumentPurpose | invoice_pdf \| invoice_xml \| delivery_proof \| artwork \| artwork_pdf | `supabase/functions/sicoob-document-ingest/inspection.ts` |
 | RegistrationState | not_attempted \| confirmed \| rejected \| unknown | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
@@ -3174,6 +3177,10 @@ _nenhum item encontrado_
 - **calculatePersonalizationPrice(pers: Personalization, quantity: number)** — `src/components/simulator/wizard/QuantityRangeComparison.tsx`
   ```
   try { const rpcParams: Record<string, unknown> = { p_area_id: pers.technique.id, p_quantidade: quantity, p_num_cores: pers.specs.colors, }; if (pers.specs.width > 0 && pers.specs.height > 0) { rpcParams.p_largura_cm = pers.specs.width; rpcParams.p_altura_cm = pers.specs.height; } const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', rpcParams ); if (!result?.success) return { persId: pers.id, unitPrice: 0, totalPrice: 0 }; const flat = adaptPriceRespon …
+  ```
+- **PriceDelta({ scenarioA, scenarioB }: { scenarioA: WizardScenario; scenarioB: WizardScenario })** — `src/components/simulator/wizard/ScenarioComparePanel.tsx`
+  ```
+  const priceDiff = scenarioB.grandTotal - scenarioA.grandTotal; const daysDiff = scenarioB.maxDays - scenarioA.maxDays; const priceDiffPercent = scenarioA.grandTotal > 0 ? (priceDiff / scenarioA.grandTotal) * 100 : 0; const priceLabel = priceDiff === 0 ? "Mesmo total" : `${priceDiff > 0 ? "+" : ""}${formatCurrency(priceDiff)} (${priceDiffPercent.toFixed(1)}%)`; const daysLabel = daysDiff === 0 ? "Mesmo prazo" : `${daysDiff > 0 ? "+" : ""}${daysDiff} dias`; return ( <div className="self-center tex …
   ```
 - **PricePreview({ estimate, loading, areaExceeded }: PricePreviewProps)** — `src/components/simulator/wizard/StepSpecs.tsx`
   ```
@@ -5215,7 +5222,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +295 linhas — lista completa em `context.json` | | |
+| … +302 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5521,7 +5528,7 @@ _nenhum item encontrado_
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| … +134 linhas — lista completa em `context.json` | |
+| … +137 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5652,6 +5659,7 @@ _nenhum item encontrado_
 | 2000 | `supabase/functions/market-intelligence-insights/index.ts` |
 | 0 | `supabase/functions/migration-health-check/index.ts` |
 | 1 | `supabase/functions/process-scheduled-reports/index.ts` |
+| 1 | `supabase/functions/qa-block-monitor/index.ts` |
 | 500 | `supabase/functions/quote-followup-reminders/index.ts` |
 | 1 | `supabase/functions/rls-integration-tests/index.ts` |
 | 1 | `supabase/functions/seasonal-peak-reminders/index.ts` |
@@ -5970,7 +5978,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1138 linhas — lista completa em `context.json` | |
+| … +1145 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6081,7 +6089,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8191 testes em 950 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8231 testes em 954 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6137,6 +6145,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.copyAssertions.test.tsx` | 22 | PriceFreshnessBadge — cópia pt-BR exata por variant · variant=inline (PDP / Quick View) · fresh:  · aging:  … |
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 22 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/e2e/ui-components.test.tsx` | 22 | E2E UI — Button Variants · renders  · default variant renders · E2E UI — Button Sizes … |
+| `tests/edge-functions/qa-block-monitor.test.ts` | 22 | qa-block-monitor — regras de bloqueio · sem erro, sem RLS e com telemetria recente não há bloco · erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE · qualquer violação de RLS vira RLS_VIOLATION com a contagem … |
 | `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura e escrita do CRM · não dá leitura genérica a vendedor nem a agente · restringe escrita a dev e admin · nega tudo para quem não tem papel … |
 | `tests/hooks/useSearch.test.ts` | 22 | useSearch · Histórico · isola o histórico por escopo de usuário e cooperativa · adiciona termo ao histórico … |
 | `tests/hooks/useSimulatorWizard.test.ts` | 22 | WIZARD_STEPS · has exactly 4 steps in correct order · getStepIndex · returns correct indices … |
@@ -6335,6 +6344,7 @@ _nenhum item encontrado_
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
+| `tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx` | 9 | QaBlockMonitorCard · mostra skeleton enquanto carrega · falha de leitura aparece como alerta e permite tentar de novo · sem histórico mostra o estado vazio … |
 | `tests/components/admin/telemetry/UsageEventsPanel.test.tsx` | 9 | UsageEventsPanel · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi registrado quando a consulta volta vazia · avisa quando carrega … |
 | `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
@@ -6383,9 +6393,7 @@ _nenhum item encontrado_
 | `tests/components/ScheduledReportsManager.test.tsx` | 8 | ScheduledReportsManager · Enviar agora chama sendNow com o id da linha · nunca enviado mostra o selo correspondente; com envio mostra a data · agendamento pausado desabilita o botão … |
 | `tests/components/admin/connections/ZoneCommandPalette.test.tsx` | 8 | useZoneCommandPalette · não captura Ctrl+K, reservado à barra global de comandos · ignora o atalho quando o foco está num <input> · ZoneCommandPalette — interação … |
 | `tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx` | 8 | OptimizationRunsPanel · mostra o aviso de histórico vazio quando nenhuma rodada foi registrada · falha de leitura aparece como alerta com a mensagem do banco · o botão de tentar de novo refaz a consulta … |
-| `tests/components/novelties/NoveltyCards.test.tsx` | 8 | NoveltyGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
-| `tests/components/products/ProductCardImage.private-storage.test.tsx` | 8 | imagem privada do catálogo · assina a referência durável e não gera srcSet sem autorização · mantém uma imagem pública sem pedir assinatura · não trata rota de storage de outro domínio como imagem privada … |
-| … +650 linhas — lista completa em `context.json` | | |
+| … +654 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6531,6 +6539,7 @@ _nenhum item encontrado_
 | `publish(` | `src/pages/admin/sicoob/tabs/ApprovalPolicyTab.tsx` |
 | `slack.com` | `src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx` |
 | `enqueue(` | `src/pages/admin/telemetry/useOptimizationQueue.ts` |
+| `invoke(` | `src/pages/admin/telemetry/useQaBlockMonitor.ts` |
 | `invoke(` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
 | `notifyQuoteCreated` | `src/pages/kit-builder/useKitBuilderQuote.ts` |
 | `invoke(` | `src/services/AiWorkflowRunner.ts` |
@@ -6790,6 +6799,7 @@ _nenhum item encontrado_
 | ciclomática do formulário sob o limite. | `src/components/sicoob/orders/utils/amount.ts` |
 | (${formatCurrency(wizard.totals.grandTotalPerUnit)}/un)\n⏱️ Prazo: ${wizard.totals.maxDays > 0 ? `~${wizard.totals.maxDays} dias úteis` : 'A consultar'}`; | `src/components/simulator/wizard/ConfirmedSummary.tsx` |
 | Row 2: Location (only if single group) + Specs */} | `src/components/simulator/wizard/PersonalizationSummary.tsx` |
+| estado de cenários e comparação de preço/prazo, mas o `SimuladorWizard` | `src/components/simulator/wizard/ScenarioComparePanel.tsx` |
 | * Mostra apenas o ícone (modo compacto, ex.: sidebar colapsada). */ | `src/components/ui/RoleBadge.tsx` |
 | de habilitar rolagem: `h-full` não resolve quando o pai tem apenas | `src/components/ui/scroll-area.tsx` |
 | Sessão encerrada por expiração/token também não pode levar os contadores | `src/contexts/AuthContext.tsx` |
@@ -6890,5 +6900,4 @@ _nenhum item encontrado_
 | * Teto por página do contrato fechado do CRM (limit > 100 volta 403). */ | `src/hooks/useSimulation.ts` |
 | A pergunta já foi feita aqui; o portão global (\`GlobalExitGuard\`) não pode | `src/hooks/useSmartNavigation.ts` |
 | recente apenas uma vez, senão cada listener navegaria um passo atrás. | `src/hooks/useSmartNavigation.ts` |
-| Se não há variação, criar opções de 1 até o máximo | `src/hooks/useTechniquePricing.ts` |
-| … +505 linhas — lista completa em `context.json` | |
+| … +507 linhas — lista completa em `context.json` | |

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 711,
+ "migrations": 712,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -28274,6 +28274,89 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "qa_block_monitor_runs": {
+   "colunas": {
+    "blocks": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "blocks_count": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ran_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "trigger": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "triggered_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "qa_block_monitor_runs_select_telemetry",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_qa_block_monitor_runs_ran_at",
+     "colunas": "ran_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261209110000_qa_block_monitor_runs.sql",
+   "colunas_types": {
+    "blocks": "Json",
+    "blocks_count": "number",
+    "id": "string",
+    "ran_at": "string",
+    "trigger": "string",
+    "triggered_by": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "qa-block-monitor"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "qa_release_evidences": {
    "colunas": {
     "created_at": {
@@ -29095,7 +29178,8 @@
    "usada_no_front": 6,
    "usada_em_edges": [
     "_shared",
-    "get-app-logs"
+    "get-app-logs",
+    "qa-block-monitor"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -41834,6 +41918,7 @@
     "monthly-health-report",
     "ownership-repair",
     "process-scheduled-reports",
+    "qa-block-monitor",
     "rls-integration-tests",
     "seasonal-peak-reminders",
     "secrets-manager",
@@ -43065,6 +43150,7 @@
     "error-monitor",
     "favorites-watcher",
     "process-batch-export",
+    "qa-block-monitor",
     "quote-followup-reminders",
     "seasonal-peak-reminders",
     "send-notification"

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3322)",
+   "TypeScript (3331)",
    "Markdown (976)",
-   "SQL (776)",
+   "SQL (777)",
    "JSON (300)",
    "JavaScript (182)",
    "Python (76)",
@@ -2189,6 +2189,7 @@
    "process-batch-export",
    "process-queue",
    "process-scheduled-reports",
+   "qa-block-monitor",
    "quote-approval",
    "quote-followup-reminders",
    "quote-sync",
@@ -2214,7 +2215,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 88
+    "ocorrencias": 89
    },
    {
     "papel": "status",
@@ -2222,7 +2223,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 47
+    "ocorrencias": 48
    },
    {
     "papel": "supervisor",

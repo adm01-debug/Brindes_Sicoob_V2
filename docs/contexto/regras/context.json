@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
+  "sha": "50f911ebdf555507abf1e7f15d50a4f8bc25a18a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 06:17 UTC",
-  "files_total": 5790,
-  "code_files": 4332,
-  "code_lines": 634114
+  "generated_at": "2026-12-09 06:59 UTC",
+  "files_total": 5800,
+  "code_files": 4342,
+  "code_lines": 635258
  },
  "version": "1.3.2",
- "facts_hash": "c29c0c50220cf0b3",
+ "facts_hash": "b34f54b38979426f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1686,
-   ".tsx": 1631,
-   ".sql": 776,
+   ".ts": 1690,
+   ".tsx": 1636,
+   ".sql": 777,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -423,6 +423,7 @@
     "crm-db-bridge",
     "sincronizar-cadastros-externos",
     "error-monitor",
+    "qa-block-monitor",
     "bitrix-sync",
     "migrate-helper",
     "sicoob-approval-notifications",
@@ -24298,6 +24299,56 @@
     "comment": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
     "origin": "migration"
    },
+   "qa_block_monitor_runs": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     },
+     {
+      "name": "ran_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     },
+     {
+      "name": "trigger",
+      "type": "text NOT NULL CHECK (trigger IN ('cron', 'manual'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     },
+     {
+      "name": "triggered_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     },
+     {
+      "name": "blocks",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(blocks) = 'array')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     },
+     {
+      "name": "blocks_count",
+      "type": "integer NOT NULL DEFAULT 0 CHECK (blocks_count >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+    "comment": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry().",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -36307,6 +36358,16 @@
     "using": "public.can_view_telemetry()",
     "check": "",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "name": "qa_block_monitor_runs_select_telemetry",
+    "table": "qa_block_monitor_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_view_telemetry(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
    }
   ],
   "triggers": [
@@ -50785,6 +50846,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "name": "idx_qa_block_monitor_runs_ran_at",
+    "table": "qa_block_monitor_runs",
+    "columns": "ran_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
    }
   ],
   "cron_jobs": [
@@ -51628,6 +51697,7 @@
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+   "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -51924,7 +51994,8 @@
    "webauthn_challenges": "enabled",
    "audit_evidence": "enabled",
    "health_probe_runs": "enabled",
-   "monthly_health_reports": "enabled"
+   "monthly_health_reports": "enabled",
+   "qa_block_monitor_runs": "enabled"
   },
   "grants": [
    {
@@ -60254,6 +60325,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
    }
   ],
   "raises": [
@@ -61299,7 +61410,8 @@
    "column:quotes.tax_note": "PLB-10: ressalva livre do vendedor sobre a tributação da proposta.",
    "table:ai_workflows": "ADM-31: definicao persistida dos fluxos do canvas \"Workflows IA\". A execucao e feita por execute_ai_workflow().",
    "table:audit_evidence": "PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel.",
-   "table:health_probe_runs": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos."
+   "table:health_probe_runs": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
+   "table:qa_block_monitor_runs": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry()."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63041,7 +63153,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 112
+    "deps_count": 114
    },
    {
     "path": "",
@@ -65931,18 +66043,32 @@
     "name": "qa-block-monitor",
     "file": "supabase/functions/qa-block-monitor/index.ts",
     "methods": [
-     "POST?"
+     "OPTIONS"
     ],
-    "auth": "n/d",
-    "tables": [],
-    "env": [],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "qa_block_monitor_runs",
+     "query_telemetry",
+     "user_roles",
+     "workspace_notifications"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [],
+    "errors": [
+     "dedupe_query_failed: ${recentesError.message}",
+     "devs_query_failed: ${devsError.message}",
+     "notification_insert_failed: ${avisoError.message}",
+     "run_insert_failed: ${runError.message}",
+     "telemetry_query_failed: ${falha.message}"
+    ],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": false
+    "idempotency": true
    },
    {
     "name": "quote-approval",
@@ -68918,7 +69044,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1422,
+  "components_count": 1426,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69599,6 +69725,10 @@
    {
     "name": "useLivePricePreview",
     "file": "src/hooks/simulator/useLivePricePreview.ts"
+   },
+   {
+    "name": "useScenarioComparison",
+    "file": "src/hooks/simulator/useScenarioComparison.ts"
    },
    {
     "name": "useSimulatorWizard",
@@ -71125,6 +71255,10 @@
     "file": "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts"
    },
    {
+    "name": "useQaBlockMonitor",
+    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts"
+   },
+   {
     "name": "useRegressionGuardrail",
     "file": "src/pages/admin/telemetry/useRegressionGuardrail.ts"
    },
@@ -71675,7 +71809,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45696,
+   "lines": 45700,
    "tables": [
     "a",
     "admin_audit_log",
@@ -71913,8 +72047,8 @@
   },
   {
    "module": "src/components",
-   "files": 1187,
-   "lines": 177571,
+   "files": 1189,
+   "lines": 177930,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72260,8 +72394,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 340,
-   "lines": 52700,
+   "files": 341,
+   "lines": 52750,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72532,7 +72666,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14103,
+   "lines": 14130,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -72725,8 +72859,8 @@
   },
   {
    "module": "src/pages",
-   "files": 208,
-   "lines": 55946,
+   "files": 209,
+   "lines": 56016,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72764,6 +72898,7 @@
     "product_categories",
     "product_views",
     "profiles",
+    "qa_block_monitor_runs",
     "qa_release_evidences",
     "qa_releases",
     "qa_run_steps",
@@ -73394,8 +73529,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 255,
-   "lines": 43856,
+   "files": 256,
+   "lines": 44061,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73472,6 +73607,7 @@
     "products",
     "profiles",
     "push_subscriptions",
+    "qa_block_monitor_runs",
     "qa_run_steps",
     "qa_runs",
     "query_telemetry",
@@ -73659,8 +73795,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 711,
-   "lines": 67474,
+   "files": 712,
+   "lines": 67540,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73777,8 +73913,8 @@
   },
   {
    "module": "tests",
-   "files": 909,
-   "lines": 111881,
+   "files": 913,
+   "lines": 112244,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73788,6 +73924,7 @@
     "login_attempts",
     "orders",
     "products",
+    "qa_block_monitor_runs",
     "quotes",
     "user_known_devices",
     "user_roles",
@@ -75741,6 +75878,21 @@
      "supabase/functions/send-notification/index.ts"
     ]
    },
+   "qa_block_monitor_runs": {
+    "select": [
+     "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+     "supabase/functions/qa-block-monitor/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/qa-block-monitor/index.ts"
+    ],
+    "delete": [
+     "supabase/functions/qa-block-monitor/index.ts"
+    ],
+    "ref": [
+     "tests/edge-functions/qa-block-monitor.test.ts"
+    ]
+   },
    "qa_release_evidences": {
     "select": [
      "src/pages/admin/qa/ReleaseEvidencesPage.tsx"
@@ -75795,7 +75947,8 @@
      "src/pages/admin/telemetry/useProductsListingLatencyAlert.ts",
      "src/pages/admin/telemetry/useResolveProductsSelectComparison.ts",
      "src/pages/admin/telemetry/useTelemetryData.ts",
-     "supabase/functions/get-app-logs/index.ts"
+     "supabase/functions/get-app-logs/index.ts",
+     "supabase/functions/qa-block-monitor/index.ts"
     ],
     "delete": [
      "src/pages/admin/telemetry/useTelemetryData.ts"
@@ -76525,6 +76678,7 @@
      "supabase/functions/monthly-health-report/index.ts",
      "supabase/functions/ownership-repair/index.ts",
      "supabase/functions/process-scheduled-reports/index.ts",
+     "supabase/functions/qa-block-monitor/index.ts",
      "supabase/functions/rls-integration-tests/index.ts",
      "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/secrets-manager/index.ts",
@@ -76619,6 +76773,7 @@
      "supabase/functions/collections-watcher/index.ts",
      "supabase/functions/connections-health-check/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
+     "supabase/functions/qa-block-monitor/index.ts",
      "supabase/functions/seasonal-peak-reminders/index.ts",
      "supabase/functions/send-notification/index.ts",
      "tests/integration/discountApprovalFlow.test.ts"
@@ -76641,6 +76796,7 @@
      "supabase/functions/error-monitor/index.ts",
      "supabase/functions/favorites-watcher/index.ts",
      "supabase/functions/process-batch-export/index.ts",
+     "supabase/functions/qa-block-monitor/index.ts",
      "supabase/functions/quote-followup-reminders/index.ts",
      "supabase/functions/send-notification/index.ts"
     ],
@@ -77664,6 +77820,13 @@
     "p256dh",
     "user_id"
    ],
+   "qa_block_monitor_runs": [
+    "blocks",
+    "blocks_count",
+    "id",
+    "ran_at",
+    "trigger"
+   ],
    "qa_release_evidences": [
     "release_id"
    ],
@@ -77682,6 +77845,7 @@
     "duration_ms",
     "error_kind",
     "id",
+    "is_rls_violation",
     "operation",
     "query_limit",
     "record_count",
@@ -78974,6 +79138,7 @@
     "supabase/functions/process-batch-export/index.ts",
     "supabase/functions/process-queue/index.ts",
     "supabase/functions/process-scheduled-reports/index.ts",
+    "supabase/functions/qa-block-monitor/index.ts",
     "supabase/functions/quote-approval/index.ts",
     "supabase/functions/quote-followup-reminders/index.ts",
     "supabase/functions/quote-price-attestation/handler.ts",
@@ -79064,6 +79229,7 @@
     "supabase/functions/process-batch-export/index.ts",
     "supabase/functions/process-queue/index.ts",
     "supabase/functions/process-scheduled-reports/index.ts",
+    "supabase/functions/qa-block-monitor/index.ts",
     "supabase/functions/quote-approval/index.ts",
     "supabase/functions/quote-followup-reminders/index.ts",
     "supabase/functions/quote-price-attestation/contract.ts",
@@ -80006,6 +80172,9 @@
    ],
    "process-scheduled-reports": [
     "src/hooks/useScheduledReports.ts"
+   ],
+   "qa-block-monitor": [
+    "src/pages/admin/telemetry/useQaBlockMonitor.ts"
    ],
    "quote-approval": [
     "src/hooks/useQuoteApprovalToken.ts",
@@ -82700,6 +82869,16 @@
     "values": "ok | warning | critical"
    },
    {
+    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+    "name": "QaBlockType",
+    "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
+   },
+   {
+    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+    "name": "QA_BLOCK_RUNS_KEY",
+    "values": "'qa-block-monitor-runs'"
+   },
+   {
     "file": "src/pages/admin/telemetry/useRegressionGuardrail.ts",
     "name": "GuardrailStatus",
     "values": "ok | warning | regression | insufficient_data | error"
@@ -82958,6 +83137,11 @@
     "file": "supabase/functions/monthly-health-report/report-data.ts",
     "name": "HealthStatus",
     "values": "Healthy | Degraded | Critical"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "TipoBloco",
+    "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/report-types.ts",
@@ -84749,6 +84933,14 @@
    {
     "file": "src/components/admin/telemetry/ProductsListingLatencyAlert.tsx",
     "msg": "]>;\n\nfunction deltaTone(hasBaseline: boolean, delta: number): "
+   },
+   {
+    "file": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+    "msg": "\n      className="
+   },
+   {
+    "file": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+    "msg": "Verificação concluída: ${resultado.blocks.length} bloqueio(s) encontrado(s)."
    },
    {
     "file": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
@@ -88175,6 +88367,26 @@
     "msg": "scheduled_report_owner_missing"
    },
    {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "msg": "dedupe_query_failed: ${recentesError.message}"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "msg": "devs_query_failed: ${devsError.message}"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "msg": "notification_insert_failed: ${avisoError.message}"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "msg": "run_insert_failed: ${runError.message}"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "msg": "telemetry_query_failed: ${falha.message}"
+   },
+   {
     "file": "supabase/functions/quote-price-attestation/contract.ts",
     "msg": "${label} indisponível no catálogo."
    },
@@ -89953,6 +90165,10 @@
    {
     "file": "src/components/simulator/wizard/PersonalizationSummary.tsx",
     "text": "Row 2: Location (only if single group) + Specs */}"
+   },
+   {
+    "file": "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+    "text": "estado de cenários e comparação de preço/prazo, mas o `SimuladorWizard`"
    },
    {
     "file": "src/components/ui/RoleBadge.tsx",
@@ -92049,6 +92265,10 @@
    {
     "file": "supabase/functions/product-webhook/index.ts",
     "text": "O catálogo canônico é externo e somente de leitura neste portal."
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "text": "* Mesmo limite do error-monitor (QA-62): o aviso de erro nao e duplicado aqui. */"
    },
    {
     "file": "supabase/functions/quote-sync/index.ts",
@@ -103556,6 +103776,31 @@
     "rule": "default now()"
    },
    {
+    "table": "qa_block_monitor_runs",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "qa_block_monitor_runs",
+    "column": "ran_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "qa_block_monitor_runs",
+    "column": "trigger",
+    "rule": "obrigatório; CHECK trigger IN ('cron', 'manual')"
+   },
+   {
+    "table": "qa_block_monitor_runs",
+    "column": "blocks",
+    "rule": "default '[]'::jsonb; CHECK jsonb_typeof(blocks) = 'array'"
+   },
+   {
+    "table": "qa_block_monitor_runs",
+    "column": "blocks_count",
+    "rule": "default 0; CHECK blocks_count >= 0"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -106303,6 +106548,11 @@
     "value": "10"
    },
    {
+    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+    "name": "HISTORICO_MAX",
+    "value": "20"
+   },
+   {
     "file": "src/pages/admin/telemetry/useUsageEvents.ts",
     "name": "LIMITE_DE_LINHAS",
     "value": "1000"
@@ -106801,6 +107051,36 @@
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "name": "MAX_BODY_BYTES",
     "value": "4096"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "name": "FONTE_AVISO",
+    "value": "\"qa-block-monitor\""
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "JANELA_ERROS_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "TELEMETRIA_OFFLINE_MS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "LIMITE_ERROS_NA_JANELA",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "DEDUPE_ALERTA_MS",
+    "value": "60"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "name": "RETENCAO_HISTORICO_DIAS",
+    "value": "30"
    },
    {
     "file": "supabase/functions/seasonal-peak-reminders/index.ts",
@@ -118249,6 +118529,66 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "field": "type",
+    "value": "RLS_VIOLATION",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "field": "role",
+    "value": "dev",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "ERROR_SPIKE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "RLS_VIOLATION",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "TELEMETRY_OFFLINE",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "RLS_VIOLATION",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "TELEMETRY_OFFLINE",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "field": "type",
+    "value": "RLS_VIOLATION",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/quote-followup-reminders/index.ts",
     "field": "type",
     "value": "warning",
@@ -120739,6 +121079,12 @@
     "name": "calculatePersonalizationPrice",
     "params": "pers: Personalization, quantity: number",
     "body": "try { const rpcParams: Record<string, unknown> = { p_area_id: pers.technique.id, p_quantidade: quantity, p_num_cores: pers.specs.colors, }; if (pers.specs.width > 0 && pers.specs.height > 0) { rpcParams.p_largura_cm = pers.specs.width; rpcParams.p_altura_cm = pers.specs.height; } const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', rpcParams ); if (!result?.success) return { persId: pers.id, unitPrice: 0, totalPrice: 0 }; const flat = adaptPriceRespon …"
+   },
+   {
+    "file": "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+    "name": "PriceDelta",
+    "params": "{ scenarioA, scenarioB }: { scenarioA: WizardScenario; scenarioB: WizardScenario }",
+    "body": "const priceDiff = scenarioB.grandTotal - scenarioA.grandTotal; const daysDiff = scenarioB.maxDays - scenarioA.maxDays; const priceDiffPercent = scenarioA.grandTotal > 0 ? (priceDiff / scenarioA.grandTotal) * 100 : 0; const priceLabel = priceDiff === 0 ? \"Mesmo total\" : `${priceDiff > 0 ? \"+\" : \"\"}${formatCurrency(priceDiff)} (${priceDiffPercent.toFixed(1)}%)`; const daysLabel = daysDiff === 0 ? \"Mesmo prazo\" : `${daysDiff > 0 ? \"+\" : \"\"}${daysDiff} dias`; return ( <div className=\"self-center tex …"
    },
    {
     "file": "src/components/simulator/wizard/StepSpecs.tsx",
@@ -124337,6 +124683,18 @@
    {
     "file": "supabase/functions/market-intelligence-insights/index.ts",
     "line": "const startPrev = new Date(now.getTime() - 2 * days * 24 * 60 * 60 * 1000);"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "line": "export const DEDUPE_ALERTA_MS = 60 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "line": "export const JANELA_ERROS_MS = 5 * 60 * 1000;"
+   },
+   {
+    "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
+    "line": "export const TELEMETRIA_OFFLINE_MS = 10 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/quote-followup-reminders/index.ts",
@@ -134007,6 +134365,42 @@
     "name": "o botão Atualizar refaz a consulta"
    },
    {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "QaBlockMonitorCard"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "mostra skeleton enquanto carrega"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "falha de leitura aparece como alerta e permite tentar de novo"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "sem histórico mostra o estado vazio"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "última verificação limpa mostra "
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "última verificação com bloco lista o tipo e a mensagem"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "o botão Verificar agora dispara a verificação"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "o botão fica desabilitado enquanto a verificação roda"
+   },
+   {
+    "file": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+    "name": "resultado do disparo vira toast conforme os blocos"
+   },
+   {
     "file": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
     "name": "UsageEventsPanel"
    },
@@ -137603,6 +137997,26 @@
     "name": "não inventa decisão quando a consulta de arte falha"
    },
    {
+    "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "name": "ScenarioComparePanel"
+   },
+   {
+    "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "name": "libera o salvamento quando existe configuração atual"
+   },
+   {
+    "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "name": "bloqueia o salvamento sem configuração atual"
+   },
+   {
+    "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "name": "mostra a economia do cenário mais barato"
+   },
+   {
+    "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "name": "limpa o cenário pelo botão do slot"
+   },
+   {
     "file": "tests/components/simulator/TechniqueCard.test.tsx",
     "name": "TechniqueCard"
    },
@@ -139173,6 +139587,94 @@
    {
     "file": "tests/edge-functions/public-health-and-bi-share.test.ts",
     "name": "compara a assinatura do token sem sair no primeiro byte diferente (VAR-224)"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "qa-block-monitor — regras de bloqueio"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "sem erro, sem RLS e com telemetria recente não há bloco"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "qualquer violação de RLS vira RLS_VIOLATION com a contagem"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "telemetria parada só bloqueia depois de 10 minutos"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "tabela de telemetria vazia conta como telemetria parada"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "o caso real de produção (última linha em 04/12) acusa TELEMETRY_OFFLINE"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "vários problemas ao mesmo tempo geram um bloco de cada tipo"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "qa-block-monitor — avisos"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "ERROR_SPIKE nunca gera aviso (o error-monitor já avisa)"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "TELEMETRY_OFFLINE não repete dentro da janela de dedupe"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "RLS_VIOLATION avisa sempre, mesmo já avisado na última hora"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "o texto do aviso traz só tipo e contagem, sem dado de cliente"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "qa-block-monitor — contrato do handler"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "não filtra severity = critical (valor que nenhuma escrita produz)"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "cron entra por credencial interna e humano exige papel dev"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "persiste cada verificação e só avisa no cron"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "falha de leitura ou gravação vira 500, nunca "
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "qa-block-monitor — migration da tabela de histórico"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "liga RLS, nega anon e deixa a escrita só para service_role"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "leitura pelo helper semântico, nunca has_role cru"
+   },
+   {
+    "file": "tests/edge-functions/qa-block-monitor.test.ts",
+    "name": "não agenda cron (publicar e agendar é decisão do dono)"
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
@@ -143633,6 +144135,22 @@
    {
     "file": "tests/hooks/useSalesGoals.test.tsx",
     "name": "should return sales goals state and functions"
+   },
+   {
+    "file": "tests/hooks/useScenarioComparison.test.tsx",
+    "name": "useScenarioComparison"
+   },
+   {
+    "file": "tests/hooks/useScenarioComparison.test.tsx",
+    "name": "deriva o cenário atual do wizard"
+   },
+   {
+    "file": "tests/hooks/useScenarioComparison.test.tsx",
+    "name": "não oferece cenário sem personalização confirmada"
+   },
+   {
+    "file": "tests/hooks/useScenarioComparison.test.tsx",
+    "name": "salva e limpa os cenários A e B"
    },
    {
     "file": "tests/hooks/useScroll.test.ts",
@@ -158763,6 +159281,10 @@
     "call": "enqueue("
    },
    {
+    "file": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/pages/kit-builder/useKitBuilderQuote.ts",
     "call": "invoke("
    },
@@ -168153,6 +168675,16 @@
     "using": "public.can_view_telemetry()",
     "check": "",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "name": "qa_block_monitor_runs_select_telemetry",
+    "table": "qa_block_monitor_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_view_telemetry(auth.uid())",
+    "check": "",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
    }
   ],
   "db_triggers": [
@@ -178554,6 +179086,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/qa-block-monitor/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/quote-followup-reminders/index.ts",
     "limit": "500"
    },
@@ -179620,7 +180156,8 @@
       "compara:src/components/dev/DiagnosticOverlay.tsx",
       "compara:src/lib/diagnostics.ts",
       "escreve:src/lib/auth/auth-debug.ts",
-      "escreve:supabase/functions/connections-health-check/index.ts"
+      "escreve:supabase/functions/connections-health-check/index.ts",
+      "escreve:supabase/functions/qa-block-monitor/verificacoes.ts"
      ],
      "text": [
       "escreve:src/components/admin/InlineEditField.tsx",
@@ -179720,6 +180257,7 @@
       "escreve:src/lib/access/log-access-denied.ts",
       "escreve:supabase/functions/connections-health-check/health-core.ts",
       "escreve:supabase/functions/connections-health-check/index.ts",
+      "escreve:supabase/functions/qa-block-monitor/verificacoes.ts",
       "escreve:supabase/functions/quote-followup-reminders/index.ts"
      ],
      "toggle_active": [
@@ -180313,6 +180851,18 @@
      "textile": [
       "escreve:supabase/functions/generate-ad-image/index.ts"
      ],
+     "RLS_VIOLATION": [
+      "compara:supabase/functions/qa-block-monitor/index.ts",
+      "compara:supabase/functions/qa-block-monitor/verificacoes.ts",
+      "escreve:supabase/functions/qa-block-monitor/verificacoes.ts"
+     ],
+     "ERROR_SPIKE": [
+      "escreve:supabase/functions/qa-block-monitor/verificacoes.ts"
+     ],
+     "TELEMETRY_OFFLINE": [
+      "compara:supabase/functions/qa-block-monitor/verificacoes.ts",
+      "escreve:supabase/functions/qa-block-monitor/verificacoes.ts"
+     ],
      "INSERT": [
       "compara:supabase/functions/sicoob-approval-notifications/index.ts",
       "escreve:tests/scenarios/notificacoes-aprovacao.mjs"
@@ -180405,7 +180955,8 @@
       "compara:supabase/functions/secrets-manager/index.ts",
       "compara:supabase/functions/send-transactional-email/index.ts",
       "escreve:src/components/admin/users/AccessManagement.tsx",
-      "escreve:src/lib/rbac/route-matrix.ts"
+      "escreve:src/lib/rbac/route-matrix.ts",
+      "filtra:supabase/functions/qa-block-monitor/index.ts"
      ],
      "user": [
       "compara:src/components/ai/AIChat.tsx",
@@ -184855,6 +185406,15 @@
      "public: auth.uid() = user_id"
     ]
    },
+   "qa_block_monitor_runs": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.can_view_telemetry(auth.uid())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "qa_release_evidences": {
     "rls": "enabled",
     "SELECT": [
@@ -186489,6 +187049,7 @@
    "supabase/functions/process-queue/index.ts",
    "supabase/functions/process-scheduled-reports/index.ts",
    "supabase/functions/process-scheduled-reports/manual-send.ts",
+   "supabase/functions/qa-block-monitor/index.ts",
    "supabase/functions/quote-approval/index.ts",
    "supabase/functions/quote-followup-reminders/index.ts",
    "supabase/functions/quote-price-attestation/handler.ts",
@@ -186693,6 +187254,7 @@
    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+   "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -186703,10 +187265,12 @@
    "tests/edge-functions/digest-notificacoes.test.ts",
    "tests/edge-functions/process-scheduled-reports-manual.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
+   "tests/edge-functions/qa-block-monitor.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
+   "tests/rls/telemetry-logs-connections-access.test.ts",
    "tests/rls/test_suites_runs.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tests/scenarios/contract-guard-postgres.scenario.mjs",
@@ -187146,6 +187710,7 @@
    "crm-db-bridge",
    "sincronizar-cadastros-externos",
    "error-monitor",
+   "qa-block-monitor",
    "bitrix-sync",
    "migrate-helper",
    "sicoob-approval-notifications",
@@ -195506,6 +196071,46 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "qa_block_monitor_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
    }
   ],
   "guards": [
@@ -196968,6 +197573,7 @@
     "updated_at"
    ],
    "health_probe_runs": [],
+   "qa_block_monitor_runs": [],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -199426,7 +200032,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "284/309 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "284/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -204246,7 +204852,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2107,
+   "lines": 2111,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -213866,6 +214472,18 @@
    "errors": [
     "]>;\n\nfunction deltaTone(hasBaseline: boolean, delta: number): "
    ]
+  },
+  "src/components/admin/telemetry/QaBlockMonitorCard.tsx": {
+   "path": "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+   "lines": 198,
+   "exports": [
+    "function QaBlockMonitorCard"
+   ],
+   "errors": [
+    "\n      className=",
+    "Verificação concluída: ${resultado.blocks.length} bloqueio(s) encontrado(s)."
+   ],
+   "doc": "QaBlockMonitorCard -------------------------------------------------------------- \"Bloqueios de QA\": resultado do vigia `qa-block-monitor` (picos de erro, violações de RLS e telemetria parada) com histórico das últimas verificações (`qa_block_monitor_runs`) e o botão \"Verificar agora\"."
   },
   "src/components/admin/telemetry/RegressionGuardrailBanner.tsx": {
    "path": "src/components/admin/telemetry/RegressionGuardrailBanner.tsx",
@@ -227276,6 +227894,26 @@
     "function RemovePersonalizationDialog"
    ]
   },
+  "src/components/simulator/wizard/ScenarioComparePanel.tsx": {
+   "path": "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+   "lines": 149,
+   "exports": [
+    "interface WizardScenario",
+    "type WizardScenarioInput",
+    "function ScenarioComparePanel"
+   ],
+   "rule_comments": [
+    "estado de cenários e comparação de preço/prazo, mas o `SimuladorWizard`"
+   ],
+   "doc": "FE-121 — comparação de cenários A x B do simulador. O simulador antigo (`components/simulator/ScenarioComparison.tsx`) tinha estado de cenários e comparação de preço/prazo, mas o `SimuladorWizard` nunca montou esse painel: o hook `useSimulation` expunha `scenarioA`, `scenarioB`, `saveAsScenario` e ` …",
+   "calc_fns": [
+    {
+     "name": "PriceDelta",
+     "params": "{ scenarioA, scenarioB }: { scenarioA: WizardScenario; scenarioB: WizardScenario }",
+     "body": "const priceDiff = scenarioB.grandTotal - scenarioA.grandTotal; const daysDiff = scenarioB.maxDays - scenarioA.maxDays; const priceDiffPercent = scenarioA.grandTotal > 0 ? (priceDiff / scenarioA.grandTotal) * 100 : 0; const priceLabel = priceDiff === 0 ? \"Mesmo total\" : `${priceDiff > 0 ? \"+\" : \"\"}${formatCurrency(priceDiff)} (${priceDiffPercent.toFixed(1)}%)`; const daysLabel = daysDiff === 0 ? \"Mesmo prazo\" : `${daysDiff > 0 ? \"+\" : \"\"}${daysDiff} dias`; return ( <div className=\"self-center tex …"
+    }
+   ]
+  },
   "src/components/simulator/wizard/SimulatorErrorBoundary.tsx": {
    "path": "src/components/simulator/wizard/SimulatorErrorBoundary.tsx",
    "lines": 96,
@@ -227285,7 +227923,7 @@
   },
   "src/components/simulator/wizard/StepComparison.tsx": {
    "path": "src/components/simulator/wizard/StepComparison.tsx",
-   "lines": 135,
+   "lines": 145,
    "exports": [
     "function StepComparison"
    ],
@@ -227382,7 +228020,7 @@
   },
   "src/components/simulator/wizard/index.ts": {
    "path": "src/components/simulator/wizard/index.ts",
-   "lines": 18,
+   "lines": 20,
    "doc": "Simulator Wizard Components - Barrel export"
   },
   "src/components/system/BridgeStatusBanner.tsx": {
@@ -239632,6 +240270,18 @@
     "useLivePricePreview"
    ]
   },
+  "src/hooks/simulator/useScenarioComparison.ts": {
+   "path": "src/hooks/simulator/useScenarioComparison.ts",
+   "lines": 50,
+   "exports": [
+    "interface UseScenarioComparisonReturn",
+    "function useScenarioComparison"
+   ],
+   "doc": "FE-121 — estado dos cenários A x B do simulador. Fica num hook para o `StepComparison` só montar o painel: o modelo de cenário é do wizard (`totals`/`personalizations`), não do simulador antigo, cujo `useSimulation` guardava `scenarioA`/`scenarioB` sem consumidor.",
+   "hooks": [
+    "useScenarioComparison"
+   ]
+  },
   "src/hooks/simulator/useSimulatorWizard.ts": {
    "path": "src/hooks/simulator/useSimulatorWizard.ts",
    "lines": 205,
@@ -240459,7 +241109,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 13992,
+   "lines": 14019,
    "exports": [
     "type Json",
     "type Database",
@@ -248203,7 +248853,7 @@
   },
   "src/pages/admin/AdminTelemetriaPage.tsx": {
    "path": "src/pages/admin/AdminTelemetriaPage.tsx",
-   "lines": 666,
+   "lines": 676,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -249967,6 +250617,57 @@
    ],
    "pagination": [
     "2000"
+   ]
+  },
+  "src/pages/admin/telemetry/useQaBlockMonitor.ts": {
+   "path": "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+   "lines": 60,
+   "exports": [
+    "type QaBlockType",
+    "interface QaBlock",
+    "interface QaBlockMonitorRun",
+    "const QA_BLOCK_RUNS_KEY",
+    "function useQaBlockMonitor"
+   ],
+   "tables": [
+    {
+     "table": "qa_block_monitor_runs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "qa_block_monitor_runs": [
+     "blocks",
+     "blocks_count",
+     "id",
+     "ran_at",
+     "trigger"
+    ]
+   },
+   "invokes": [
+    "qa-block-monitor"
+   ],
+   "enums": [
+    {
+     "name": "QaBlockType",
+     "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
+    },
+    {
+     "name": "QA_BLOCK_RUNS_KEY",
+     "values": "'qa-block-monitor-runs'"
+    }
+   ],
+   "params": [
+    {
+     "name": "HISTORICO_MAX",
+     "value": "20"
+    }
+   ],
+   "hooks": [
+    "useQaBlockMonitor"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/pages/admin/telemetry/useRegressionGuardrail.ts": {
@@ -264132,7 +264833,190 @@
   },
   "supabase/functions/qa-block-monitor/index.ts": {
    "path": "supabase/functions/qa-block-monitor/index.ts",
-   "lines": 14
+   "lines": 128,
+   "tables": [
+    {
+     "table": "query_telemetry",
+     "op": "select"
+    },
+    {
+     "table": "query_telemetry",
+     "op": "select"
+    },
+    {
+     "table": "query_telemetry",
+     "op": "select"
+    },
+    {
+     "table": "qa_block_monitor_runs",
+     "op": "insert,select"
+    },
+    {
+     "table": "qa_block_monitor_runs",
+     "op": "delete"
+    },
+    {
+     "table": "workspace_notifications",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "workspace_notifications",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "query_telemetry": [
+     "created_at",
+     "id",
+     "is_rls_violation",
+     "severity"
+    ],
+    "qa_block_monitor_runs": [
+     "id",
+     "ran_at"
+    ],
+    "workspace_notifications": [
+     "created_at",
+     "metadata"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "dedupe_query_failed: ${recentesError.message}",
+    "devs_query_failed: ${devsError.message}",
+    "notification_insert_failed: ${avisoError.message}",
+    "run_insert_failed: ${runError.message}",
+    "telemetry_query_failed: ${falha.message}"
+   ],
+   "params": [
+    {
+     "name": "FONTE_AVISO",
+     "value": "\"qa-block-monitor\""
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "RLS_VIOLATION",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "dev",
+     "kind": "filtra"
+    }
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/qa-block-monitor/verificacoes.ts": {
+   "path": "supabase/functions/qa-block-monitor/verificacoes.ts",
+   "lines": 91,
+   "exports": [
+    "const JANELA_ERROS_MS",
+    "const TELEMETRIA_OFFLINE_MS",
+    "const LIMITE_ERROS_NA_JANELA",
+    "const DEDUPE_ALERTA_MS",
+    "const RETENCAO_HISTORICO_DIAS",
+    "type TipoBloco",
+    "interface Bloco",
+    "interface Medicoes",
+    "function avaliarBlocos",
+    "function blocosParaNotificar",
+    "function montarAviso"
+   ],
+   "enums": [
+    {
+     "name": "TipoBloco",
+     "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_ERROS_MS",
+     "value": "5"
+    },
+    {
+     "name": "TELEMETRIA_OFFLINE_MS",
+     "value": "10"
+    },
+    {
+     "name": "LIMITE_ERROS_NA_JANELA",
+     "value": "10"
+    },
+    {
+     "name": "DEDUPE_ALERTA_MS",
+     "value": "60"
+    },
+    {
+     "name": "RETENCAO_HISTORICO_DIAS",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "ERROR_SPIKE",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "RLS_VIOLATION",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "TELEMETRY_OFFLINE",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "RLS_VIOLATION",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "TELEMETRY_OFFLINE",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "RLS_VIOLATION",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Mesmo limite do error-monitor (QA-62): o aviso de erro nao e duplicado aqui. */"
+   ],
+   "doc": "Regras puras do qa-block-monitor (sem Deno, rede ou banco) para serem testadas pelo Vitest com o mesmo arquivo que a edge executa.",
+   "temporal": [
+    "export const DEDUPE_ALERTA_MS = 60 * 60 * 1000;",
+    "export const JANELA_ERROS_MS = 5 * 60 * 1000;",
+    "export const TELEMETRIA_OFFLINE_MS = 10 * 60 * 1000;"
+   ]
   },
   "supabase/functions/quote-approval/index.ts": {
    "path": "supabase/functions/quote-approval/index.ts",
@@ -271003,6 +271887,11 @@
    "lines": 90,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209110000_qa_block_monitor_runs.sql": {
+   "path": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+   "lines": 66,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -274282,6 +275171,26 @@
     "o botão Atualizar refaz a consulta"
    ]
   },
+  "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx": {
+   "path": "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "doc": "O card \"Bloqueios de QA\" precisa distinguir carregando, falha de leitura, nenhuma verificação e resultado com/sem bloqueios, e disparar a edge pelo botão.",
+   "tests": [
+    "QaBlockMonitorCard",
+    "mostra skeleton enquanto carrega",
+    "falha de leitura aparece como alerta e permite tentar de novo",
+    "sem histórico mostra o estado vazio",
+    "última verificação limpa mostra ",
+    "última verificação com bloco lista o tipo e a mensagem",
+    "o botão Verificar agora dispara a verificação",
+    "o botão fica desabilitado enquanto a verificação roda",
+    "resultado do disparo vira toast conforme os blocos"
+   ]
+  },
   "tests/components/admin/telemetry/UsageEventsPanel.test.tsx": {
    "path": "tests/components/admin/telemetry/UsageEventsPanel.test.tsx",
    "lines": 126,
@@ -276379,6 +277288,22 @@
     "não inventa decisão quando a consulta de arte falha"
    ]
   },
+  "tests/components/simulator/ScenarioComparePanel.test.tsx": {
+   "path": "tests/components/simulator/ScenarioComparePanel.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "mostrar a diferença de total/prazo, que era a funcionalidade do simulador"
+   ],
+   "doc": "FE-121: o painel de cenários A x B precisa salvar a configuração atual e mostrar a diferença de total/prazo, que era a funcionalidade do simulador antigo nunca ligada ao wizard.",
+   "tests": [
+    "ScenarioComparePanel",
+    "libera o salvamento quando existe configuração atual",
+    "bloqueia o salvamento sem configuração atual",
+    "mostra a economia do cenário mais barato",
+    "limpa o cenário pelo botão do slot"
+   ]
+  },
   "tests/components/simulator/TechniqueCard.test.tsx": {
    "path": "tests/components/simulator/TechniqueCard.test.tsx",
    "lines": 124,
@@ -277248,6 +278173,42 @@
     "health-check aceita preflight e recusa métodos que não são de leitura",
     "não usa a service role como fallback HMAC e falha fechada sem segredo próprio",
     "compara a assinatura do token sem sair no primeiro byte diferente (VAR-224)"
+   ],
+   "uses_service_role": true
+  },
+  "tests/edge-functions/qa-block-monitor.test.ts": {
+   "path": "tests/edge-functions/qa-block-monitor.test.ts",
+   "lines": 153,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "qa_block_monitor_runs",
+     "op": "ref"
+    }
+   ],
+   "tests": [
+    "qa-block-monitor — regras de bloqueio",
+    "sem erro, sem RLS e com telemetria recente não há bloco",
+    "erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE",
+    "qualquer violação de RLS vira RLS_VIOLATION com a contagem",
+    "telemetria parada só bloqueia depois de 10 minutos",
+    "tabela de telemetria vazia conta como telemetria parada",
+    "o caso real de produção (última linha em 04/12) acusa TELEMETRY_OFFLINE",
+    "vários problemas ao mesmo tempo geram um bloco de cada tipo",
+    "qa-block-monitor — avisos",
+    "ERROR_SPIKE nunca gera aviso (o error-monitor já avisa)",
+    "TELEMETRY_OFFLINE não repete dentro da janela de dedupe",
+    "RLS_VIOLATION avisa sempre, mesmo já avisado na última hora",
+    "o texto do aviso traz só tipo e contagem, sem dado de cliente",
+    "qa-block-monitor — contrato do handler",
+    "não filtra severity = critical (valor que nenhuma escrita produz)",
+    "cron entra por credencial interna e humano exige papel dev",
+    "persiste cada verificação e só avisa no cron",
+    "falha de leitura ou gravação vira 500, nunca ",
+    "qa-block-monitor — migration da tabela de histórico",
+    "liga RLS, nega anon e deixa a escrita só para service_role",
+    "leitura pelo helper semântico, nunca has_role cru",
+    "não agenda cron (publicar e agendar é decisão do dono)"
    ],
    "uses_service_role": true
   },
@@ -279761,6 +280722,18 @@
    "tests": [
     "useSalesGoals",
     "should return sales goals state and functions"
+   ]
+  },
+  "tests/hooks/useScenarioComparison.test.tsx": {
+   "path": "tests/hooks/useScenarioComparison.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "doc": "FE-121: o hook precisa derivar o cenário atual do wizard e guardar A/B.",
+   "tests": [
+    "useScenarioComparison",
+    "deriva o cenário atual do wizard",
+    "não oferece cenário sem personalização confirmada",
+    "salva e limpa os cenários A e B"
    ]
   },
   "tests/hooks/useScroll.test.ts": {
@@ -283494,7 +284467,7 @@
   },
   "tests/pages/AdminTelemetriaPage.test.tsx": {
    "path": "tests/pages/AdminTelemetriaPage.test.tsx",
-   "lines": 699,
+   "lines": 700,
    "is_test": true,
    "doc": "Comprehensive tests for AdminTelemetriaPage Covers: rendering, filters, stats, exports, cleanup, table display, edge cases",
    "temporal": [
@@ -284515,7 +285488,7 @@
   },
   "tests/rls/telemetry-logs-connections-access.test.ts": {
    "path": "tests/rls/telemetry-logs-connections-access.test.ts",
-   "lines": 234,
+   "lines": 237,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -284571,7 +285544,8 @@
     "toda policy de leitura (SELECT/ALL) é acessível por dev",
     "Matriz role × tabela (telemetria/logs/conexões)",
     "${role} → ${expected ? "
-   ]
+   ],
+   "uses_service_role": true
   },
   "tests/rls/test_suites_runs.test.ts": {
    "path": "tests/rls/test_suites_runs.test.ts",
@@ -284756,7 +285730,7 @@
   },
   "tests/scenarios/edge-runtime-contract.scenario.mjs": {
    "path": "tests/scenarios/edge-runtime-contract.scenario.mjs",
-   "lines": 75,
+   "lines": 74,
    "params": [
     {
      "name": "MANIFEST",
@@ -285894,7 +286868,7 @@
   },
   "tests/scripts/edge-runtime-contract.test.ts": {
    "path": "tests/scripts/edge-runtime-contract.test.ts",
-   "lines": 119,
+   "lines": 120,
    "is_test": true,
    "params": [
     {
@@ -288243,10 +289217,52 @@
   }
  },
  "git": {
-  "sha": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
+  "sha": "50f911ebdf555507abf1e7f15d50a4f8bc25a18a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "50f911e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+     "src/components/simulator/wizard/StepComparison.tsx",
+     "src/components/simulator/wizard/index.ts",
+     "src/hooks/simulator/useScenarioComparison.ts",
+     "tests/components/simulator/ScenarioComparePanel.test.tsx",
+     "tests/hooks/useScenarioComparison.test.tsx"
+    ]
+   },
+   {
+    "sha": "ddfa2bb",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)",
+    "files": [
+     ".edge-allowlist-baseline.json",
+     "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/AdminTelemetriaPage.tsx",
+     "src/pages/admin/telemetry/useQaBlockMonitor.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/qa-block-monitor/index.ts",
+     "supabase/functions/qa-block-monitor/verificacoes.ts",
+     "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+     "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
+     "tests/edge-functions/qa-block-monitor.test.ts",
+     "tests/pages/AdminTelemetriaPage.test.tsx",
+     "tests/rls/telemetry-logs-connections-access.test.ts",
+     "tests/scenarios/edge-runtime-contract.scenario.mjs",
+     "tests/scripts/edge-runtime-contract.test.ts"
+    ]
+   },
    {
     "sha": "8b2c6d5",
     "date": "2026-12-09",
@@ -288668,40 +289684,12 @@
     "files": [
      "tests/components/cart/CouponInput.test.tsx"
     ]
-   },
-   {
-    "sha": "6fa9493",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/admin/connections/Bitrix24Tab.tsx",
-     "src/components/admin/connections/BitrixSyncButton.tsx",
-     "supabase/functions/bitrix-sync/index.ts",
-     "tests/edge-functions/bitrix-sync-deal.test.ts"
-    ]
-   },
-   {
-    "sha": "afd1b37",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)",
-    "files": [
-     "src/components/security/ActiveSessionsCard.tsx",
-     "tests/components/security/active-sessions-card.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    6
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    4
+    7
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
@@ -288709,7 +289697,7 @@
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
-    3
+    4
    ],
    [
     "docs/ROUTES.md",
@@ -288728,6 +289716,14 @@
     3
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    3
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    2
+   ],
+   [
     "scripts/automation.config.json",
     2
    ],
@@ -288744,35 +289740,31 @@
     2
    ],
    [
-    "src/components/admin/qa/AuthIntegrityCard.tsx",
+    "src/components/simulator/wizard/ScenarioComparePanel.tsx",
     1
    ],
    [
-    "src/hooks/useAuthIntegrityCheck.ts",
+    "src/components/simulator/wizard/StepComparison.tsx",
     1
    ],
    [
-    "src/lib/qa-seed.ts",
+    "src/components/simulator/wizard/index.ts",
     1
    ],
    [
-    "src/pages/admin/qa/PreflightPage.tsx",
+    "src/hooks/simulator/useScenarioComparison.ts",
     1
    ],
    [
-    "src/services/authIntegrityService.ts",
+    "tests/components/simulator/ScenarioComparePanel.test.tsx",
     1
    ],
    [
-    "supabase/functions/auth-integrity-check/index.ts",
+    "tests/hooks/useScenarioComparison.test.tsx",
     1
    ],
    [
-    "tests/components/admin/AuthIntegrityCard.test.tsx",
-    1
-   ],
-   [
-    "tests/edge-functions/auth-integrity-check.test.ts",
+    ".edge-allowlist-baseline.json",
     1
    ]
   ]
