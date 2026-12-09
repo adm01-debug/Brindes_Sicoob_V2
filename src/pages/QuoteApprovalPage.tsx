@@ -40,7 +40,7 @@ export default function QuoteApprovalPage() {
 
   const isResponded = !!quote.responded_at || submitted;
 
-  const handleSign = async (sigData: { name: string; document: string; signatureDataUrl: string }) => {
+  const handleSign = async (sigData: { name: string; document: string; signatureDataUrl: string; notes: string | null }) => {
     if (!pendingResponse || isSubmitting) return;
     setIsSubmitting(true);
     try {
@@ -49,6 +49,9 @@ export default function QuoteApprovalPage() {
           action: "respond",
           token,
           status: pendingResponse,
+          // EDG-29: a observacao acompanha a decisao; a edge grava em
+          // `client_response_notes` e `quote_approval_tokens.response_notes`.
+          notes: sigData.notes,
           signer: sigData,
         },
       });
