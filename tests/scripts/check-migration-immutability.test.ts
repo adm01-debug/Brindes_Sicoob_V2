@@ -103,6 +103,41 @@ describe('check-migration-immutability', () => {
     expect(result.status, result.stderr).toBe(0);
   });
 
+  it('arquivar migration intacta em supabase/migrations_archive/ passa', () => {
+    const dir = repo();
+    mkdirSync(join(dir, 'supabase/migrations_archive/2026-12'), { recursive: true });
+    git(dir, 'mv', 'supabase/migrations/20260101000000_a.sql', 'supabase/migrations_archive/2026-12/20260101000000_a.sql');
+    commit(dir);
+    const result = run(dir);
+    expect(result.status, result.stderr).toBe(0);
+  });
+
+  it('mover migration para supabase/migrations_archive/ COM edição reprova', () => {
+    const dir = repo();
+    mkdirSync(join(dir, 'supabase/migrations_archive/2026-12'), { recursive: true });
+    git(dir, 'mv', 'supabase/migrations/20260101000000_a.sql', 'supabase/migrations_archive/2026-12/20260101000000_a.sql');
+    // Acrescenta (não substitui) para preservar similaridade suficiente e o git
+    // continuar pareando como rename (R<100) em vez de D+A desconectados — o
+    // conteúdo original somado à edição é o que prova que não é um rename limpo.
+    const path = join(dir, 'supabase/migrations_archive/2026-12/20260101000000_a.sql');
+    writeFileSync(path, 'select 1;\ndrop table x;\n');
+    commit(dir);
+    const result = run(dir);
+    // Pareado como rename<100% (reprovado por não ser 100%) ou, se o git não
+    // parear, aparece como D+A desconectados — a linha D também reprova.
+    expect(result.status, result.stderr).toBe(1);
+  });
+
+  it('mover migration para fora de supabase/migrations_archive/ reprova', () => {
+    const dir = repo();
+    mkdirSync(join(dir, 'outro-lugar'), { recursive: true });
+    git(dir, 'mv', 'supabase/migrations/20260101000000_a.sql', 'outro-lugar/20260101000000_a.sql');
+    commit(dir);
+    const result = run(dir);
+    expect(result.status, result.stderr).toBe(1);
+    expect(result.stderr).toContain('renomeado');
+  });
+
   it('GITHUB_EVENT_BEFORE zerado (SHA sem objeto) cai no próximo candidato em vez de quebrar', () => {
     const dir = repo();
     writeFileSync(join(dir, 'supabase/migrations/20260101000000_a.sql'), 'drop table x;\n');
