@@ -178,34 +178,19 @@ Deno.serve(async (req) => {
     if (promptTemplate) {
       // Replace template variables — todos os valores são coagidos para string
       // (productName/techniquePrompt são opcionais no schema; default '').
-      // Uma passada so, com funcao substituidora. A cadeia de `.replace`
-      // anterior tinha dois furos: (a) o valor inserido em {{productName}}
-      // continuava sendo varrido pelos 11 `.replace` seguintes, logo um nome de
-      // produto contendo "{{scaleInstruction}}" deixava de ser dado e virava
-      // marcador; (b) numa string de substituicao o motor interpreta $&, $` e
-      // $', que injetam trechos do proprio template, e nenhum dos dois helpers
-      // de prompt-safety escapa "$". Funcao substituidora nao interpreta $ e
-      // nao re-varre o que insere. Marcador desconhecido fica intacto, como
-      // antes (`?? marcador`, nao string vazia).
-      const valoresDoTemplate: Record<string, string> = {
-        productName: safeProductName,
-        techniquePrompt: safeTechniquePrompt,
-        positionX: String(positionX),
-        positionY: String(positionY),
-        horizontalPos,
-        verticalPos,
-        positionDesc,
-        sizeDesc,
-        logoWidthCm: String(logoWidthCm),
-        logoHeightCm: String(logoHeightCm),
-        scaleInstruction,
-        rotationInstruction,
-      };
-      prompt = promptTemplate.replace(
-        /\{\{(\w+)\}\}/g,
-        (marcador, chave: string) =>
-          Object.hasOwn(valoresDoTemplate, chave) ? valoresDoTemplate[chave] : marcador,
-      );
+      prompt = promptTemplate
+        .replace(/\{\{productName\}\}/g, safeProductName)
+        .replace(/\{\{techniquePrompt\}\}/g, safeTechniquePrompt)
+        .replace(/\{\{positionX\}\}/g, String(positionX))
+        .replace(/\{\{positionY\}\}/g, String(positionY))
+        .replace(/\{\{horizontalPos\}\}/g, horizontalPos)
+        .replace(/\{\{verticalPos\}\}/g, verticalPos)
+        .replace(/\{\{positionDesc\}\}/g, positionDesc)
+        .replace(/\{\{sizeDesc\}\}/g, sizeDesc)
+        .replace(/\{\{logoWidthCm\}\}/g, String(logoWidthCm))
+        .replace(/\{\{logoHeightCm\}\}/g, String(logoHeightCm))
+        .replace(/\{\{scaleInstruction\}\}/g, scaleInstruction)
+        .replace(/\{\{rotationInstruction\}\}/g, rotationInstruction);
     } else {
       // Fallback hardcoded prompt (legacy)
       prompt = `You are a professional product mockup generator. Apply the provided company logo onto the product image at the EXACT position specified.

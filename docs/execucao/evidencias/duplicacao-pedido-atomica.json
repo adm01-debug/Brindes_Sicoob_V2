@@ -1,6 +1,7 @@
 {
   "ambiente": "PostgreSQL 17 descartável, --network none; dados sintéticos",
   "migracao": "supabase/migrations/20260927200207_duplicate_order_atomic.sql",
+  "producao_verificada": false,
   "atomicidade": "falha injetada na cópia de item reverte cabeçalho, itens, logística, auditoria e chave",
   "idempotencia": "repetição e duas chamadas concorrentes retornam um único pedido",
   "totais": "subtotal e total são recalculados no servidor a partir dos itens",
@@ -21,8 +22,5 @@
     "indices_fk": "source_order_id e duplicated_order_id possuem índices próprios no banco canônico",
     "advisors": "zero alerta de desempenho relacionado; um aviso de SECURITY DEFINER autenticado é intencional, pois a RPC é a fronteira transacional, exige auth.uid, revalida escopo no servidor, fixa search_path e nega anon/PUBLIC",
     "limpeza": "zero pedidos, itens, chaves, eventos e usuários QA remanescentes"
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:44:43+00:00",
-  "origem": "postgres descartavel em conteiner (order-duplicate-atomic-c632d5cc2e)"
+  }
 }

@@ -40,29 +40,6 @@ export const requiredFunctions = [
   'detect-new-device',
   'kit-ai-builder',
   'kit-identity-suggest',
-  // As 10 edges de IA que a PR #580 endureceu contra injecao de prompt e que NAO
-  // tinham caminho de publicacao: o fix chegou a 6 de 16. Sem entrar aqui,
-  // correcao nelas fica no repositorio para sempre.
-  // NAO afirmo que servem codigo vulneravel hoje, e a versao anterior deste
-  // comentario afirmava: nao tenho como medir. O endpoint de versao da
-  // Management API responde `does not have the necessary privileges` para o
-  // token desta sessao, e a `verify-email` provou que funcao FORA da allowlist
-  // pode perfeitamente estar atualizada (invocada em 02/12 responde o 410 novo).
-  // O que esta allowlist corrige e a INCERTEZA: estar fora dela nao significa
-  // "servindo versao velha", significa "sem garantia de qual versao serve".
-  // Todas JA estao publicadas, logo o deploy as ATUALIZA em vez de criar e nao
-  // bate no teto do plano (402 entitlement_required, que derrubou o deploy de
-  // 01/12).
-  'ai-recommendations',
-  'analyze-logo-colors',
-  'generate-ad-image',
-  'generate-ad-prompt',
-  'generate-mockup',
-  'generate-product-seo',
-  'magic-up-score',
-  'market-intelligence-insights',
-  'semantic-search',
-  'voice-agent',
   // Trabalhador de pg_cron criado pela migration 20261130210000: despacha o que
   // o Não Perturbe e o resumo diário deixavam parado. Fora da allowlist, o job
   // chamaria uma função nunca publicada.
@@ -78,64 +55,7 @@ export const requiredFunctions = [
   // job de pg_cron (migration 20261201230000). Fora da allowlist, correcao
   // nelas nunca chegaria ao ar e o cron seguiria chamando a versao publicada.
   'quote-followup-reminders',
-  'seasonal-peak-reminders',
   'ownership-audit',
-  // Correcoes ja mescladas na `main` que nao chegavam ao ar por falta de
-  // allowlist: CORS por requisicao (PR #596, 9 destas 10) e rate limit antes da
-  // escrita de auditoria (PR #595, `secrets-manager` e as 3 `mcp-keys-*`). Todas
-  // respondem 200 ao ping em producao hoje, logo entrar aqui e atualizacao de
-  // versao, nao slot novo.
-  'block-ip-temporarily',
-  'force-global-logout',
-  'mcp-keys-issue',
-  'mcp-keys-revoke',
-  'mcp-keys-rotate',
-  'mcp-keys-update',
-  'ownership-repair',
-  'rls-matrix-export',
-  'secrets-manager',
-  'step-up-verify',
-  'admin-audit-hook',
-  'bi-share-dossier',
-  'bitrix-sync',
-  'categories-api',
-  'cleanup-notifications',
-  'cnpj-lookup',
-  'collections-public-react',
-  'commemorative-dates',
-  'comparisons-public-react',
-  'connection-tester',
-  'connections-hub-audit',
-  'dropbox-list',
-  'elevenlabs-scribe-token',
-  'elevenlabs-tts',
-  'external-connections-sync',
-  'external-db-inspect',
-  'favorites-public-react',
-  'full-op-diagnostics',
-  'github-credentials-test',
-  'github-fix-config',
-  'image-proxy',
-  'kit-public-view',
-  'log-login-attempt',
-  'manage-users',
-  'materials-api',
-  'mcp-server',
-  'migration-health-check',
-  'monthly-health-report',
-  'process-queue',
-  'process-scheduled-reports',
-  'quote-approval',
-  'rate-limit-check',
-  'rls-audit',
-  'rls-integration-tests',
-  'send-digest',
-  'sicoob-seed',
-  'sicoob-seed-qa',
-  'sync-quote-bitrix',
-  'system-healthcheck',
-  'validate-access',
-  'visual-search',
 ];
 
 function getFunctions(payload, label) {

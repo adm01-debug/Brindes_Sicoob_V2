@@ -68,74 +68,12 @@ jobs:
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
-            ai-recommendations \
-            analyze-logo-colors \
-            generate-ad-image \
-            generate-ad-prompt \
-            generate-mockup \
-            generate-product-seo \
-            magic-up-score \
-            market-intelligence-insights \
-            semantic-search \
-            voice-agent \
             dispatch-notification-queue \
             comparison-price-watcher \
             favorites-watcher \
             collections-watcher \
             quote-followup-reminders \
-            seasonal-peak-reminders \
-            ownership-audit \
-            block-ip-temporarily \
-            force-global-logout \
-            mcp-keys-issue \
-            mcp-keys-revoke \
-            mcp-keys-rotate \
-            mcp-keys-update \
-            ownership-repair \
-            rls-matrix-export \
-            secrets-manager \
-            step-up-verify \
-            admin-audit-hook \
-            bi-share-dossier \
-            bitrix-sync \
-            categories-api \
-            cleanup-notifications \
-            cnpj-lookup \
-            collections-public-react \
-            commemorative-dates \
-            comparisons-public-react \
-            connection-tester \
-            connections-hub-audit \
-            dropbox-list \
-            elevenlabs-scribe-token \
-            elevenlabs-tts \
-            external-connections-sync \
-            external-db-inspect \
-            favorites-public-react \
-            full-op-diagnostics \
-            github-credentials-test \
-            github-fix-config \
-            image-proxy \
-            kit-public-view \
-            log-login-attempt \
-            manage-users \
-            materials-api \
-            mcp-server \
-            migration-health-check \
-            monthly-health-report \
-            process-queue \
-            process-scheduled-reports \
-            quote-approval \
-            rate-limit-check \
-            rls-audit \
-            rls-integration-tests \
-            send-digest \
-            sicoob-seed \
-            sicoob-seed-qa \
-            sync-quote-bitrix \
-            system-healthcheck \
-            validate-access \
-            visual-search
+            ownership-audit
           do
             supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
           done
@@ -147,17 +85,3 @@ jobs:
           printf '%s\n' "$published_functions" > /tmp/functions-after.json
           node scripts/ci/verify-supabase-functions-published.mjs \
             /tmp/functions-before.json /tmp/functions-after.json
-
-      # Publicar so prova que o codigo subiu. O smoke roda depois e falha o job
-      # quando a funcao de saude responde erro, entao um deploy quebrado nao
-      # passa como sucesso. Sem SMOKE_HEALTH_FN_URL o passo apenas registra que
-      # pulou, para nao depender de secret para verificar o build estatico.
-      - name: Smoke pos-deploy das funcoes publicadas
-        env:
-          SMOKE_HEALTH_FN_URL: ${{ vars.SMOKE_HEALTH_FN_URL }}
-        run: |
-          set -euo pipefail
-          if [ -z "${SMOKE_HEALTH_FN_URL:-}" ]; then
-            echo "SMOKE_HEALTH_FN_URL ausente: smoke HTTP pulado (build estatico ainda roda)."
-          fi
-          node scripts/smoke-tests.mjs

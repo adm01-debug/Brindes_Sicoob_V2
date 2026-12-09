@@ -2,7 +2,6 @@
 """Valida os eventos transacionais de status Sicoob em PostgreSQL isolado e sem rede."""
 from pathlib import Path
 import json
-from evidencia import gravar as gravar_evidencia
 import subprocess
 import time
 import uuid
@@ -58,6 +57,7 @@ def scalar(response):
 result = {
     "ambiente": "PostgreSQL 16 descartável, --network none; somente dados sintéticos",
     "migracao": str(MIGRATION.relative_to(ROOT)),
+    "producao_verificada": False,
 }
 
 try:
@@ -206,7 +206,7 @@ try:
 
     result["resultado"] = "aprovado"
     evidence = ROOT / "docs/execucao/evidencias/eventos-status-sicoob.json"
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

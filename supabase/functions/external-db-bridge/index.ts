@@ -8,7 +8,6 @@ import {
 } from "../_shared/supabase-client-adapter.ts";
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { getCorsHeaders, handleCorsPreflightIfNeeded, restrictiveCorsHeaders } from "../_shared/cors.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { sanitizeIlikeValue } from "../_shared/pgrest-filter.ts";
 import {
   type Operation,
@@ -453,12 +452,6 @@ Deno.serve((req) => {
       corsHeaders = getCorsHeaders(req);
       const preflightResponse = handleCorsPreflightIfNeeded(req);
       if (preflightResponse) return preflightResponse;
-      // PLC-38: entrada publica com teto por IP (check_rate_limit). O ping fica
-      // de fora porque e o warm-up usado quando o banco esta indisponivel.
-      if ((req.headers.get("x-forwarded-for") ?? "") !== "") {
-        const limitado = await guardPublicEndpoint(req, "external-db-bridge", publicEndpointBudgets.generic);
-        if (limitado) return limitado;
-      }
     } catch (e) {
       console.error(`[external-db-bridge] CORS init failed: ${(e as Error).message}`);
     }

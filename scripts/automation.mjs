@@ -166,33 +166,6 @@ export function parseArgs(argv) {
   };
 }
 
-/**
- * O chamador referencia o helper?
- *
- * Em JS/TS o import carrega a extensao (`from '../lib/pid-lock.mjs'`), entao
- * procurar o nome do arquivo basta. Em Python nao: `from evidencia import
- * gravar` nunca escreve `evidencia.py`, e a checagem por nome de arquivo ficava
- * impossivel de satisfazer — um helper `.py` so passava se alguem escrevesse o
- * nome do arquivo num comentario, o que nao documenta nada.
- *
- * Para caller `.py` com helper `.py`, aceita tambem a forma real de import do
- * modulo, e so ela: mencao solta ao nome nao conta, e modulo de nome parecido
- * nao passa. Para qualquer outra combinacao o comportamento e o de antes.
- *
- * Fica neste arquivo de proposito: `install()` copia SO `automation.mjs` para
- * `.tools/repo-automation/runtime/`, entao mover isto para um modulo separado
- * quebra os hooks com ERR_MODULE_NOT_FOUND.
- */
-export function chamaHelper(textoDoCaller, caller, helperGlob) {
-  const arquivo = helperGlob.split('/').at(-1);
-  if (textoDoCaller.includes(arquivo)) return true;
-  if (!caller.endsWith('.py') || !arquivo.endsWith('.py')) return false;
-  const modulo = arquivo.slice(0, -'.py'.length).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(
-    `^[ \\t]*(?:from[ \\t]+\\.*${modulo}[ \\t]+import[ \\t]|import[ \\t]+${modulo}(?:[ \\t]|$|\\.))`,
-    'm',
-  ).test(textoDoCaller);
-}
 export function validateConfig(c) {
   onlyKeys(
     c,
@@ -545,7 +518,7 @@ async function doctor(ctx, staticOnly) {
         if (
           !c.registrations.some((x) => x.id !== r.id && x.files.some((g) => matches(caller, g))) ||
           !path ||
-          !r.files.some((g) => chamaHelper(readFileSync(path, 'utf8'), caller, g))
+          !r.files.some((g) => readFileSync(path, 'utf8').includes(g.split('/').at(-1)))
         )
           issues.push(`helper sem caller encadeado: ${r.id}/${caller}`);
       }

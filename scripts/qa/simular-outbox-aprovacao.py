@@ -4,7 +4,6 @@ from pathlib import Path
 import json
 import subprocess
 import uuid
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -164,7 +163,7 @@ try:
     result={'ambiente':'PostgreSQL 16 descartável sem rede','remoto_validado':False,'cenarios':checks}
     evidence=ROOT/'docs/execucao/evidencias/notificacoes-duraveis-20260922/simulacao.json'
     evidence.parent.mkdir(parents=True,exist_ok=True)
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
 finally:
     command(['docker','rm','-f',CONTAINER],check=False)

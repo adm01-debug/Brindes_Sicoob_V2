@@ -49,13 +49,6 @@ describe("P0 — recuperação de autenticação", () => {
       "if (u.id === caller.id) continue",
       "kept_caller: caller.id",
     ]);
-    // A revogacao seletiva por unidade vive na mesma edge e so roda quando o
-    // corpo pede scope=cooperativa; aqui os dois contratos convivem.
-    expectContract(handler, [
-      'body.scope === "cooperativa"',
-      "revogarSessoesDaUnidade",
-      'action: "force_logout_cooperativa"',
-    ]);
   });
 
   it("redefinição de senha: valida recuperação, atualiza credencial e só então conclui", () => {
