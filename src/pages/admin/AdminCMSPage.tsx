@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Layout, Image, Settings, Globe, Plus, Pencil, Trash2, Palette, Eye, Type, Link as LinkIcon, Newspaper } from "lucide-react";
+import { Layout, Image, Settings, Globe, Plus, Pencil, Trash2, Palette, Eye, Type, Link as LinkIcon } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -18,7 +18,6 @@ import { AdminDataTable, type Column } from "@/components/admin/common/AdminData
 import { logAdminAction } from "@/utils/adminAudit";
 import type { Tables } from "@/integrations/supabase/types";
 import { askConfirm } from '@/stores/useConfirmDialogStore';
-import { BlogPostsTab } from '@/components/admin/cms/BlogPostsTab';
 // XLSX will be loaded dynamically when needed
 
 export default function AdminCMSPage() {
@@ -39,7 +38,6 @@ export default function AdminCMSPage() {
         <Tabs defaultValue="banners" className="space-y-4">
           <TabsList>
             <TabsTrigger value="banners" className="gap-2"><Image className="h-4 w-4" /> Banners</TabsTrigger>
-            <TabsTrigger value="blog" className="gap-2"><Newspaper className="h-4 w-4" /> Blog</TabsTrigger>
             <TabsTrigger value="sections" className="gap-2"><Layout className="h-4 w-4" /> Seções</TabsTrigger>
             <TabsTrigger value="seo" className="gap-2"><Globe className="h-4 w-4" /> SEO</TabsTrigger>
             <TabsTrigger value="visual" className="gap-2"><Settings className="h-4 w-4" /> Visual</TabsTrigger>
@@ -47,10 +45,6 @@ export default function AdminCMSPage() {
 
           <TabsContent value="banners">
             <BannersTab />
-          </TabsContent>
-
-          <TabsContent value="blog">
-            <BlogPostsTab />
           </TabsContent>
 
           <TabsContent value="sections">

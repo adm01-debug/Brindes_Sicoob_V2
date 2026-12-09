@@ -166,12 +166,17 @@ const {
 } = useProducts();
 ```
 
-### useGamification() — REMOVIDO
+### useGamification()
+Sistema de pontos e conquistas.
 
-Este hook e a tabela `achievements` **nunca existiram** no repo nem no banco. Gamificacao e loja de
-recompensas nao fazem parte do produto no estado atual (ver DOC-22 em
-`docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv`). A secao ficou aqui apenas
-para quem procura o nome antigo: nao ha API a consumir.
+```typescript
+const {
+  userStats,        // { points, level, rank }
+  achievements,     // Achievement[]
+  addPoints,        // (points: number, reason: string) => void
+  unlockAchievement // (achievementId: string) => void
+} = useGamification();
+```
 
 ---
 
