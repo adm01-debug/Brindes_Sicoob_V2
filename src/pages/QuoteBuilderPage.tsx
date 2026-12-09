@@ -185,7 +185,7 @@ export default function QuoteBuilderPage() {
       <p className="text-sm text-muted-foreground max-w-sm" role="alert">{state.quoteLoadError}</p>
       <div className="flex flex-wrap justify-center gap-2">
         <Button variant="outline" onClick={() => state.navigate("/orcamentos/lista")}>Voltar para orçamentos</Button>
-        <Button onClick={() => window.location.reload()}>Tentar novamente</Button>
+        <Button onClick={() => state.recarregarOrcamento()}>Tentar novamente</Button>
       </div>
     </div>
   );

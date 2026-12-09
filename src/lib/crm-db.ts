@@ -28,10 +28,12 @@ export interface CrmQuery {
   id?: string;
   filters?: Record<string, unknown>;
   select?: string;
-  orderBy?: string | { column: string; ascending?: boolean };
+  orderBy?: string | { column: string; ascending?: boolean } | Array<string | { column: string; ascending?: boolean }>;
   limit?: number;
   offset?: number;
-  search?: { column: string; term: string };
+  search?: { column?: string; columns?: string[]; term: string };
+  count?: "exact";
+  head?: boolean;
   relations?: string;
   data?: Record<string, unknown> | Record<string, unknown>[];
   returning?: string;
@@ -238,9 +240,20 @@ function throwFinalCrmError(error: unknown, message: string, requestId: string):
 // ============================================
 
 /**
+ * Soft-degrade so vale para leitura quando o bridge nao esta configurado e o
+ * chamador nao pediu modo estrito (indicador nao pode degradar para vazio).
+ */
+function shouldSoftDegrade(msg: string, query: CrmQuery, estrito: boolean | undefined): boolean {
+  return !estrito && isReadOperation(query) && isUnconfiguredMessage(msg);
+}
+
+/**
  * Invoca o crm-db-bridge para acessar dados do CRM externo (com retry automático)
  */
-export async function invokeCrmDb<T>(query: CrmQuery): Promise<CrmResponse<T>> {
+export async function invokeCrmDb<T>(
+  query: CrmQuery,
+  opcoes?: { estrito?: boolean },
+): Promise<CrmResponse<T>> {
   const startedAt = performance.now();
   const reqBytes = estimatePayloadBytes(query);
   const opLabel = query.operation || "invoke";
@@ -274,7 +287,9 @@ export async function invokeCrmDb<T>(query: CrmQuery): Promise<CrmResponse<T>> {
     // Soft-degrade: when the CRM bridge reports it isn't configured (placeholder
     // EXTERNAL_CRM_URL/keys), don't crash screens — return an empty result for
     // read operations so the UI keeps rendering. Writes still surface the error.
-    if (isUnconfiguredMessage(msg) && isReadOperation(query)) {
+    // `estrito`: leituras que alimentam indicador não podem degradar para vazio —
+    // "CRM não configurado" viraria "setor sem movimento" em cache por 10 min.
+    if (shouldSoftDegrade(msg, query, opcoes?.estrito)) {
       logger.warn(`[CRM-DB] CRM not configured — returning empty payload [req_id=${requestId}]`);
       record(false, null, msg);
       return { data: (query.id ? null : []) as unknown as T };
@@ -402,7 +417,7 @@ export async function fetchIndustryPeerIds(ramoAtividade: string): Promise<strin
         error instanceof Error ? error.message : String(error)
       }`,
     );
-    const companies = await selectCrm<{ id: string }>("companies", {
+    const companies = await selectCrmStrict<{ id: string }>("companies", {
       select: "id",
       filters: { ramo_atividade: ramo, deleted_at: null },
       limit: INDUSTRY_PEERS_FALLBACK_LIMIT,
@@ -449,6 +464,66 @@ export async function selectCrmById<T>(
 /**
  * Busca textual no CRM
  */
+/**
+ * SELECT paginado com contagem exata.
+ *
+ * Diferente de `selectCrm`, não engole a contagem ausente: telas que mostram
+ * "X de N registros" não podem apresentar um total inventado. O bridge
+ * (`crm-db-bridge`, operação `select`) já aceita `count: "exact"`, `head` e
+ * múltiplas ordenações; este wrapper apenas expõe o contrato no cliente.
+ */
+export async function selectCrmPage<T>(
+  table: string,
+  options: {
+    filters?: Record<string, unknown>;
+    select?: string;
+    orderBy?: CrmQuery["orderBy"];
+    limit?: number;
+    offset?: number;
+    search?: { column?: string; columns?: string[]; term: string };
+    count?: "exact";
+    head?: boolean;
+    relations?: string;
+  }
+): Promise<{ data: T[]; count: number }> {
+  const result = await invokeCrmDb<T[]>({
+    table,
+    operation: "select",
+    count: "exact",
+    ...options,
+  });
+  if (typeof result.count !== "number" || !Number.isFinite(result.count)) {
+    throw new Error("CRM DB: o bridge não devolveu contagem exata para a consulta paginada");
+  }
+  return { data: result.data || [], count: result.count };
+}
+
+/**
+ * SELECT que propaga indisponibilidade do CRM em vez de degradar para lista vazia.
+ */
+export async function selectCrmStrict<T>(
+  table: string,
+  options?: {
+    filters?: Record<string, unknown>;
+    select?: string;
+    orderBy?: CrmQuery["orderBy"];
+    limit?: number;
+    offset?: number;
+    search?: { column?: string; columns?: string[]; term: string };
+    relations?: string;
+  },
+): Promise<T[]> {
+  const result = await invokeCrmDb<T[]>(
+    {
+      table,
+      operation: "select",
+      ...options,
+    },
+    { estrito: true },
+  );
+  return result.data || [];
+}
+
 export async function searchCrm<T>(
   table: string,
   column: string,

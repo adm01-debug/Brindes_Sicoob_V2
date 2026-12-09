@@ -1,6 +1,6 @@
-import fetch from 'node-fetch';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Carrega .env local sem dependência de dotenv
 const envFile = resolve(process.cwd(), '.env');
@@ -13,42 +13,59 @@ if (existsSync(envFile)) {
   }
 }
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const anonKey = process.env.SUPABASE_ANON_KEY;
+const TIMEOUT_MS = 15_000;
 
-if (!supabaseUrl || !anonKey) {
-  console.error('❌ Erro: SUPABASE_URL ou SUPABASE_ANON_KEY não configurados no .env');
-  process.exit(1);
-}
+const defaultTimeoutSignal = (ms) => AbortSignal.timeout(ms);
 
-async function runHealthcheck() {
-  console.log('🔍 Iniciando Preflight Healthcheck (liveness)...');
+/**
+ * Sonda de liveness da edge `health-check` (GET, sem corpo).
+ *
+ * Falha fechado: qualquer resposta fora de `{ status: "ok" }`, JSON inválido
+ * ou erro de rede devolve `false` em vez de lançar — quem chama decide o
+ * exit code.
+ */
+export async function runHealthcheck({
+  supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL,
+  anonKey = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+  fetchImpl = globalThis.fetch,
+  logger = console,
+  makeTimeoutSignal = defaultTimeoutSignal,
+} = {}) {
+  const baseUrl = (supabaseUrl ?? '').trim().replace(/\/+$/, '');
+  const key = (anonKey ?? '').trim();
 
-  const url = `${supabaseUrl}/functions/v1/health-check`;
+  if (!baseUrl) {
+    logger.error('❌ Erro: SUPABASE_URL (ou VITE_SUPABASE_URL) não configurado no .env');
+    return false;
+  }
+
+  logger.log('🔍 Iniciando Preflight Healthcheck (liveness)...');
 
   try {
-    // health-check é agora uma sonda de liveness: GET, sem body
-    const response = await fetch(url, {
+    const response = await fetchImpl(`${baseUrl}/functions/v1/health-check`, {
       method: 'GET',
-      headers: {
-        'Authorization': `Bearer ${anonKey}`,
-      }
+      headers: key ? { apikey: key } : {},
+      signal: makeTimeoutSignal(TIMEOUT_MS),
     });
-
     const data = await response.json();
 
-    // Sonda de liveness responde { status: "ok" }
-    if (response.ok && data.status === 'ok') {
-      console.log('✅ Liveness check OK — Edge Function está ativa.');
-      process.exit(0);
-    } else {
-      console.error('❌ Liveness check falhou:', response.status, JSON.stringify(data));
-      process.exit(1);
+    if (response.ok && data?.status === 'ok') {
+      logger.log('✅ Liveness check OK — Edge Function está ativa.');
+      return true;
     }
+
+    logger.error('❌ Liveness check falhou:', response.status, JSON.stringify(data));
+    return false;
   } catch (error) {
-    console.error('❌ Erro ao conectar com a Edge Function de Healthcheck:', error.message);
-    process.exit(1);
+    logger.error('❌ Erro ao conectar com a Edge Function de Healthcheck:', error?.message ?? String(error));
+    return false;
   }
 }
 
-runHealthcheck();
+const invokedDirectly =
+  Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
+  const ok = await runHealthcheck();
+  process.exit(ok ? 0 : 1);
+}

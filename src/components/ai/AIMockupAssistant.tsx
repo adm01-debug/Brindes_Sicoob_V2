@@ -120,6 +120,9 @@ function AssistantChat({
   return (
     <div data-testid="assistant-chat-slot" className={cn("flex-1 min-h-0", minimized && "hidden")}>
       <AIChat
+        // Produto/técnica novos = contexto novo: manter a conversa anterior faria o
+        // assistente recomendar layout do mockup antigo.
+        key={buildAssistantContext(productName, techniqueName)}
         className="h-full rounded-none border-0"
         maxHeight="100%"
         assistantMode="layout"
