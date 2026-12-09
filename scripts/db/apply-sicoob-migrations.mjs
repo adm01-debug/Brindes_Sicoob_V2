@@ -512,6 +512,10 @@ const TARGETS = [
     file: "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
     sha256: "124ff443a5917f3566ce7ab021d666aeac64eb3f98091d201f2482525184af72",
   },
+  {
+    file: "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+    sha256: "e72d60408ca5e7d972081eeb2cee72d4d69745e6ba483594da73ec6bbcda4587",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1328,13 +1332,19 @@ async function validateContract(client, targets) {
     // policies de favoritos. A igualdade também transformava qualquer policy
     // `sicoob_merged` conforme acrescentada depois em cancelamento do lote.
     //
+    // 09/12/2026: o piso caiu de 222/164 para 221/163 porque 20261207390000 remove
+    // de propósito `sicoob_merged_ef57a9c715eba979_update` de pa_budgets (SIC-021:
+    // a OR legada deixava o gerente do PA alterar a própria verba). Era a única
+    // policy `sicoob_merged` removida pelo lote; o APLICAR 48230477525 cancelou
+    // exatamente nas cláusulas de piso (c45/c48).
+    //
     // O conteúdo de segurança continua garantido pelas checagens estruturais
     // abaixo (permissive, roles permitidos e cmd <> ALL); o piso garante que a
     // consolidação de 20261007233000 não foi desfeita.
-    && Number(result.consolidated_rls_policy_count) >= 222
+    && Number(result.consolidated_rls_policy_count) >= 221
     && Number(result.consolidated_rls_table_count) >= 63
     && Number(result.consolidated_rls_public_policy_count) >= 57
-    && Number(result.consolidated_rls_protected_policy_count) >= 164
+    && Number(result.consolidated_rls_protected_policy_count) >= 163
     && Number(result.invalid_consolidated_rls_policy_count) === 0
     && Number(result.anon_blocked_rls_dependency_count) === 0
     && Number(result.explicit_anon_policy_count) === 4
@@ -1662,7 +1672,7 @@ ${renderContractGuard(`
      OR (SELECT count(*)
        FROM pg_policies
        WHERE schemaname = 'public'
-         AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$') < 222
+         AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$') < 221
      OR (SELECT count(DISTINCT tablename)
        FROM pg_policies
        WHERE schemaname = 'public'
@@ -1676,7 +1686,7 @@ ${renderContractGuard(`
        FROM pg_policies
        WHERE schemaname = 'public'
          AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$'
-         AND roles = ARRAY['authenticated', 'service_role']::name[]) < 164
+         AND roles = ARRAY['authenticated', 'service_role']::name[]) < 163
      OR EXISTS (
        SELECT 1
        FROM pg_policies
