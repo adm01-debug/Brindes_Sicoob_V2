@@ -389,8 +389,8 @@ const TARGETS = [
     sha256: "b5d2fa44eb382c623baad5408397eacdc56b5b4f0bfb1957d5ef7dd062bee614",
   },
   {
-    file: "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-    sha256: "46e6b0084f3e6d99c806c490b10920cdcb6bca8c88b376c30801ee529c620477",
+    file: "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+    sha256: "2ed46f30ededccf9480b35825c57ccf1269475b08079be9aaf95b13f4d8509f8",
   },
   {
     file: "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
