@@ -528,6 +528,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
     sha256: "30ff0ca583cdb7179166069043e16007e712459f50d2936aa4bbb18a9a1b5cdf",
   },
+  {
+    file: "supabase/migrations/20261209133000_edg29_observacao_na_aprovacao_publica.sql",
+    sha256: "c5cd574b604f7c423c0e41dc23263282ccac3483c5870810f127ebfa5a1f754c",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
