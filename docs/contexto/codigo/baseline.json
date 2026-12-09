@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "192fb7aab846518483dadedfb5d12872dfcd87bf",
+  "commit": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
   "branch": "main",
-  "data_commit": "2026-12-09T02:39:20-03:00",
+  "data_commit": "2026-12-09T02:46:29-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8b2c6d5",
+    "data": "2026-12-09",
+    "assunto": "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)"
+   },
+   {
+    "sha": "a42374b",
+    "data": "2026-12-09",
+    "assunto": "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)"
+   },
    {
     "sha": "192fb7a",
     "data": "2026-12-09",
@@ -121,27 +131,17 @@
     "sha": "9b1cf75",
     "data": "2026-12-08",
     "assunto": "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)"
-   },
-   {
-    "sha": "09072dd",
-    "data": "2026-12-08",
-    "assunto": "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)"
-   },
-   {
-    "sha": "cac020d",
-    "data": "2026-12-08",
-    "assunto": "feat(cms): aba Portfólio no CMS e vitrine de cases na página inicial (#758)"
    }
   ],
-  "arquivos_mudados_7d": 873,
+  "arquivos_mudados_7d": 888,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 367
+    "mudancas": 368
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 149
+    "mudancas": 150
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
@@ -246,6 +246,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
@@ -263,10 +267,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5776,
-  "arquivos_codigo": 3567,
-  "linhas_codigo": 557385,
+  "arquivos_total": 5786,
+  "arquivos_codigo": 3577,
+  "linhas_codigo": 558587,
   "rotas": 165,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 125,
   "modulos": 149,
   "componentes": 1231,
-  "hooks": 423,
+  "hooks": 424,
   "edge_functions": 113,
   "tabelas": 308,
   "migrations": 711,
   "cron_jobs": 44,
-  "testes": 1158,
+  "testes": 1165,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1186,
-   "linhas": 177413
+   "arquivos": 1187,
+   "linhas": 177571
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 339,
-   "linhas": 52588
+   "arquivos": 340,
+   "linhas": 52700
   },
   "src/integrations": {
    "arquivos": 3,
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 176,
-   "linhas": 23828
+   "linhas": 23839
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -852,15 +852,15 @@
   },
   "src/pages": {
    "arquivos": 208,
-   "linhas": 55944
+   "linhas": 55946
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 604
   },
   "src/services": {
-   "arquivos": 33,
-   "linhas": 4927
+   "arquivos": 34,
+   "linhas": 5017
   },
   "src/stores": {
    "arquivos": 6,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 254,
-   "linhas": 43642
+   "arquivos": 255,
+   "linhas": 43856
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 232,
-   "linhas": 36190
+   "arquivos": 234,
+   "linhas": 36370
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 38,
-   "linhas": 2955
+   "arquivos": 40,
+   "linhas": 3169
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 195,
-   "linhas": 21420
+   "arquivos": 196,
+   "linhas": 21576
   },
   "tests/integration": {
    "arquivos": 4,
@@ -1020,7 +1020,7 @@
   },
   "tests/scenarios": {
    "arquivos": 43,
-   "linhas": 4242
+   "linhas": 4248
   },
   "tests/scripts": {
    "arquivos": 48,
@@ -1035,8 +1035,8 @@
    "linhas": 1598
   },
   "tests/services": {
-   "arquivos": 19,
-   "linhas": 2315
+   "arquivos": 20,
+   "linhas": 2374
   },
   "tests/settings": {
    "arquivos": 1,
@@ -1364,7 +1364,6 @@
   ],
   "edges_orfas": [
    "ai-recommendations",
-   "auth-integrity-check",
    "cleanup-novelties",
    "commemorative-dates",
    "e2e-auth-test",

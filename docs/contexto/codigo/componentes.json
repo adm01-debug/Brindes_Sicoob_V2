@@ -14017,7 +14017,7 @@
     "ScheduledReportsManager"
    ],
    "export_default": null,
-   "linhas": 188,
+   "linhas": 222,
    "dominio": "components/reports",
    "hooks_locais": [
     "useScheduledReports"

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192fb7aab8` · branch `main` · 2026-12-09 05:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b2c6d533b` · branch `main` · 2026-12-09 06:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 387 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 389 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -452,6 +452,7 @@
 - `supabase/functions/process-batch-export/index.ts`
 - `supabase/functions/process-queue/index.ts`
 - `supabase/functions/process-scheduled-reports/index.ts`
+- `supabase/functions/process-scheduled-reports/manual-send.ts`
 - `supabase/functions/quote-approval/index.ts`
 - `supabase/functions/quote-followup-reminders/index.ts`
 - `supabase/functions/quote-price-attestation/handler.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/sicoob-approval-notifications/index.ts`
 - `supabase/functions/sicoob-artwork-register/index.ts`
 - `supabase/functions/sicoob-document-ingest/index.ts`
-- `supabase/functions/sicoob-kit-quote/index.ts`
-- … +237 (lista completa em `context.json`)
+- … +239 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

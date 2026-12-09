@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3312)",
+   "TypeScript (3322)",
    "Markdown (976)",
    "SQL (776)",
    "JSON (300)",
@@ -1700,6 +1700,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "imagedelivery.net",
     "arquivos": 3
    },
@@ -1721,10 +1725,6 @@
    },
    {
     "host": "catalogo.example",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 2
    },
    {
@@ -2214,7 +2214,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 87
+    "ocorrencias": 88
    },
    {
     "papel": "status",
@@ -2222,7 +2222,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 46
+    "ocorrencias": 47
    },
    {
     "papel": "supervisor",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "192fb7aab846518483dadedfb5d12872dfcd87bf",
+  "sha": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 05:51 UTC",
-  "files_total": 5780,
-  "code_files": 4322,
-  "code_lines": 632912
+  "generated_at": "2026-12-09 06:17 UTC",
+  "files_total": 5790,
+  "code_files": 4332,
+  "code_lines": 634114
  },
  "version": "1.3.2",
- "facts_hash": "cb31105e3b368d0e",
+ "facts_hash": "c29c0c50220cf0b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1679,
-   ".tsx": 1628,
+   ".ts": 1686,
+   ".tsx": 1631,
    ".sql": 776,
    ".mjs": 170,
    ".py": 76,
@@ -61567,6 +61567,7 @@
     "invokes_transitive": [
      "crm-db-bridge",
      "log-login-attempt",
+     "process-scheduled-reports",
      "send-transactional-email",
      "sicoob-reorder"
     ],
@@ -64214,9 +64215,7 @@
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Emails array is required"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -65905,7 +65904,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Agendamento não encontrado para confirmar o envio."
+     "Agendamento nao encontrado para confirmar o envio."
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -68919,7 +68918,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1419,
+  "components_count": 1422,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69708,6 +69707,10 @@
    {
     "name": "useAllowedIPs",
     "file": "src/hooks/useAllowedIPs.ts"
+   },
+   {
+    "name": "useAuthIntegrityCheck",
+    "file": "src/hooks/useAuthIntegrityCheck.ts"
    },
    {
     "name": "useAutoSave",
@@ -71910,8 +71913,8 @@
   },
   {
    "module": "src/components",
-   "files": 1186,
-   "lines": 177413,
+   "files": 1187,
+   "lines": 177571,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72257,8 +72260,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 339,
-   "lines": 52588,
+   "files": 340,
+   "lines": 52700,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72375,6 +72378,7 @@
     "useAdvancedFilters.ts: useAdvancedFilters",
     "useAiUsage.ts: AiUsageLog, AiUsageQuota, QuotaStatus, useAiQuotaStatus, useAiUsageLogs, useAiQuotas",
     "useAllowedIPs.ts: useAllowedIPs",
+    "useAuthIntegrityCheck.ts: useAuthIntegrityCheck",
     "useAutoSave.ts: descartarRascunho, useAutoSave",
     "useBlogPosts.ts: BlogPost, BLOG_POSTS_KEY, SaveBlogPostInput, gerarSlug, mensagemDeFalhaNoPost, useBlogPosts",
     "useBridgeStatusBanner.ts: useBridgeStatusBanner",
@@ -72406,8 +72410,7 @@
     "useComparisonShortcuts.ts: useComparisonShortcuts",
     "useComparisonSync.ts: useComparisonSync",
     "useComparisonWeights.ts: ComparisonWeights, DEFAULT_WEIGHTS, useComparisonWeights",
-    "useConnectionTestDetails.ts: TestDetails, useConnectionTestDetails",
-    "useConnectionTestHistory.ts: TestHistoryItem, useConnectionTestHistory"
+    "useConnectionTestDetails.ts: TestDetails, useConnectionTestDetails"
    ],
    "docs": [
     "useAIRecommendations.ts: useAIRecommendations — Hook para consumir a edge function ai-recommendations. Recebe perfil de cliente + lista de produtos e retorna recomendações rankeadas por IA. Features: - AbortController para cancelamento de requisições em andamento - Retry com backoff exponencial (até 2 tentativas em erros 5x …",
@@ -72453,6 +72456,7 @@
     "src/hooks/useAdvancedFilters.ts",
     "src/hooks/useAiUsage.ts",
     "src/hooks/useAllowedIPs.ts",
+    "src/hooks/useAuthIntegrityCheck.ts",
     "src/hooks/useAutoSave.ts",
     "src/hooks/useBlogPosts.ts",
     "src/hooks/useBridgeStatusBanner.ts",
@@ -72522,8 +72526,7 @@
     "src/hooks/useFavorites.ts",
     "src/hooks/useFavoritesGlobalShortcuts.ts",
     "src/hooks/useFavoritesUrlIntent.ts",
-    "src/hooks/useFreightTable.ts",
-    "src/hooks/useGenericFuzzySearch.ts"
+    "src/hooks/useFreightTable.ts"
    ]
   },
   {
@@ -72554,7 +72557,7 @@
   {
    "module": "src/lib",
    "files": 176,
-   "lines": 23828,
+   "lines": 23839,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72600,7 +72603,7 @@
     "private-storage.ts: PrivateStorageBucket, PRIVATE_STORAGE_URL_TTL_SECONDS, clearPrivateStorageUrlCache, createPrivateStorageReference, parsePrivateStorageReference, isPrivateStorageUrl",
     "product-bounds-detector.ts: ProductBounds, detectProductBounds, clearBoundsCache",
     "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva",
-    "qa-seed.ts: QaSeedReport, runQaSeed",
+    "qa-seed.ts: QA_SEED_EMAILS, QaSeedReport, runQaSeed",
     "query-config.ts: CACHE_TIMES, GC_TIMES, QUERY_KEY_PREFIXES, createQueryClient, getStaleTimeForKey, getGcTimeForKey",
     "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel"
    ],
@@ -72723,7 +72726,7 @@
   {
    "module": "src/pages",
    "files": 208,
-   "lines": 55944,
+   "lines": 55946,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72992,8 +72995,8 @@
   },
   {
    "module": "src/services",
-   "files": 33,
-   "lines": 4927,
+   "files": 34,
+   "lines": 5017,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -73035,6 +73038,7 @@
     "AiWorkflowRunner.ts: WorkflowStepResult, WorkflowRunResult, aiWorkflowRunner",
     "OrderService.ts: ConvertQuoteToOrderParams, ConvertedOrder, OrderService",
     "QuoteService.ts: ROTA_ATESTADO_DE_PRECO, QuoteService",
+    "authIntegrityService.ts: AUTH_INTEGRITY_MAX_EMAILS, AUTH_INTEGRITY_MAX_EMAIL_LENGTH, AuthIntegrityVerdict, AuthIntegrityResult, AuthIntegrityInputError, normalizeEmails",
     "authService.ts: authService",
     "bitrixSyncService.ts: BitrixSyncLog, BitrixDealInput, invokeBitrixSync, runFullBitrixSync, fetchBitrixSyncLogs, createBitrixDeal",
     "materialService.ts: MaterialGroup, MaterialType, MaterialComplete, materialService",
@@ -73086,6 +73090,7 @@
     "src/services/AiWorkflowRunner.ts",
     "src/services/OrderService.ts",
     "src/services/QuoteService.ts",
+    "src/services/authIntegrityService.ts",
     "src/services/authService.ts",
     "src/services/bitrixSyncService.ts",
     "src/services/materialService.ts",
@@ -73389,8 +73394,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 254,
-   "lines": 43642,
+   "files": 255,
+   "lines": 43856,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73772,8 +73777,8 @@
   },
   {
    "module": "tests",
-   "files": 903,
-   "lines": 111266,
+   "files": 909,
+   "lines": 111881,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -79851,6 +79856,9 @@
    "analyze-logo-colors": [
     "src/hooks/useLogoColorAnalysis.ts"
    ],
+   "auth-integrity-check": [
+    "src/services/authIntegrityService.ts"
+   ],
    "bi-copilot": [
     "src/components/bi/BIAiCopilot.tsx"
    ],
@@ -79995,6 +80003,9 @@
    ],
    "ownership-repair": [
     "src/components/admin/OwnershipRepairDialog.tsx"
+   ],
+   "process-scheduled-reports": [
+    "src/hooks/useScheduledReports.ts"
    ],
    "quote-approval": [
     "src/hooks/useQuoteApprovalToken.ts",
@@ -82474,6 +82485,11 @@
     "values": "personalization-images | mockup-art-files | supplier-logos | product-videos"
    },
    {
+    "file": "src/lib/qa-seed.ts",
+    "name": "QA_SEED_EMAILS",
+    "values": "\"qa+gerente@sicoob.test\", \"qa+gestor@sicoob.test\", \"qa+vendedor@sicoob.test\", \"qa+admin@sicoob.test\","
+   },
+   {
     "file": "src/lib/roles.ts",
     "name": "AppRole",
     "values": "dev | gestor_compras | comprador_singular | gerente_pa | comprador_pac | agente | vendedor | supervisor"
@@ -84523,6 +84539,10 @@
     "msg": "URL ou ID do YouTube inválido"
    },
    {
+    "file": "src/components/admin/qa/AuthIntegrityCard.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/components/admin/ramos-segmentos-manager/mutations.ts",
     "msg": "Não foi possível salvar o ramo."
    },
@@ -85403,6 +85423,10 @@
     "msg": ">\n      <Card className="
    },
    {
+    "file": "src/components/reports/ScheduledReportsManager.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/search/VisualSearchButton.tsx",
     "msg": "Arquivo inválido"
    },
@@ -86244,6 +86268,10 @@
    },
    {
     "file": "src/hooks/useScheduledReports.ts",
+    "msg": "Agendamento pausado"
+   },
+   {
+    "file": "src/hooks/useScheduledReports.ts",
     "msg": "Erro ao agendar relatório"
    },
    {
@@ -86253,6 +86281,10 @@
    {
     "file": "src/hooks/useScheduledReports.ts",
     "msg": "Erro ao excluir relatório"
+   },
+   {
+    "file": "src/hooks/useScheduledReports.ts",
+    "msg": "Relatório não enviado"
    },
    {
     "file": "src/hooks/useScheduledReports.ts",
@@ -87659,6 +87691,18 @@
     "msg": "Singular não identificada para a consolidação."
    },
    {
+    "file": "src/services/authIntegrityService.ts",
+    "msg": "E-mail inválido: ${invalido.slice(0, 60)}"
+   },
+   {
+    "file": "src/services/authIntegrityService.ts",
+    "msg": "Informe ao menos um e-mail."
+   },
+   {
+    "file": "src/services/authIntegrityService.ts",
+    "msg": "Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação."
+   },
+   {
     "file": "src/services/bitrixSyncService.ts",
     "msg": "Informe o ID do negócio no Bitrix24."
    },
@@ -87951,10 +87995,6 @@
     "msg": "LOVABLE_API_KEY not configured"
    },
    {
-    "file": "supabase/functions/auth-integrity-check/index.ts",
-    "msg": "Emails array is required"
-   },
-   {
     "file": "supabase/functions/bi-share-dossier/index.ts",
     "msg": "BI_SHARE_SECRET is not configured"
    },
@@ -88128,7 +88168,7 @@
    },
    {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
-    "msg": "Agendamento não encontrado para confirmar o envio."
+    "msg": "Agendamento nao encontrado para confirmar o envio."
    },
    {
     "file": "supabase/functions/process-scheduled-reports/report-scope.ts",
@@ -89967,6 +90007,10 @@
     "text": "- Tratamento específico para 429 (rate limit) e 402 (créditos)"
    },
    {
+    "file": "src/hooks/useAuthIntegrityCheck.ts",
+    "text": "* Mutation do diagnóstico `auth-integrity-check` (somente leitura no servidor). */"
+   },
+   {
     "file": "src/hooks/useAutoSave.ts",
     "text": "descarte nao pode apagar o que outra aba gravou. Duas origens contam como"
    },
@@ -91263,6 +91307,10 @@
     "text": "do que o limite retornou, loga aviso explícito para orientar a"
    },
    {
+    "file": "src/services/authIntegrityService.ts",
+    "text": "* Erro de validação local: não chega a chamar a edge. */"
+   },
+   {
     "file": "src/services/sicoob/approvalPolicyService.ts",
     "text": "mudança de regra exige uma nova versão, e a anterior é apenas encerrada."
    },
@@ -91635,6 +91683,10 @@
     "text": "So MIME de imagem entra no data URL: o host externo nao pode rotular"
    },
    {
+    "file": "supabase/functions/auth-integrity-check/index.ts",
+    "text": "Validação de entrada = 400; falha da RPC/infra = 500 (catch abaixo)."
+   },
+   {
     "file": "supabase/functions/bi-copilot/index.ts",
     "text": "Rate limit: 20 req/min por usuário"
    },
@@ -91976,7 +92028,23 @@
    },
    {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
-    "text": "`limit` evita que a rodada do cron cresça sem teto quando muitos"
+    "text": "regra de elegibilidade do `send-scheduled-reports`."
+   },
+   {
+    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "text": "Manual não avança `next_run_at`: o clique não pode pular o próximo"
+   },
+   {
+    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "text": "Corpo mínimo ({ report_id }): leitura com teto, sem confiar no content-length."
+   },
+   {
+    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "text": "`limit` evita que a rodada cresça sem teto quando muitos agendamentos"
+   },
+   {
+    "file": "supabase/functions/process-scheduled-reports/manual-send.ts",
+    "text": "* Teto por agendamento: o envio manual nao pode virar spam na caixa do dono. */"
    },
    {
     "file": "supabase/functions/product-webhook/index.ts",
@@ -92293,6 +92361,10 @@
    {
     "file": "tests/scenarios/producao-publicada.mjs",
     "text": "'), 'vercel.json deve ter regra para /:path*');"
+   },
+   {
+    "file": "tests/scenarios/relatorios-agendados-cron.mjs",
+    "text": "worker de envio em vez de manter uma cópia da regra."
    },
    {
     "file": "tests/scenarios/relatorios-agendados-cron.mjs",
@@ -106316,6 +106388,16 @@
     "value": "'sicoob-kit-quote'"
    },
    {
+    "file": "src/services/authIntegrityService.ts",
+    "name": "AUTH_INTEGRITY_MAX_EMAILS",
+    "value": "20"
+   },
+   {
+    "file": "src/services/authIntegrityService.ts",
+    "name": "AUTH_INTEGRITY_MAX_EMAIL_LENGTH",
+    "value": "254"
+   },
+   {
     "file": "src/services/quoteConsolidationService.ts",
     "name": "CONSOLIDATION_CONVERTED_EVENT",
     "value": "'quote-consolidation:converted'"
@@ -106713,7 +106795,12 @@
    {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "name": "BATCH_LIMIT",
-    "value": "50"
+    "value": "20"
+   },
+   {
+    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "name": "MAX_BODY_BYTES",
+    "value": "4096"
    },
    {
     "file": "supabase/functions/seasonal-peak-reminders/index.ts",
@@ -112382,6 +112469,18 @@
     "field": "status",
     "value": "sent",
     "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useScheduledReports.ts",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useScheduledReports.ts",
+    "field": "status",
+    "value": "deactivated",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useSearch.ts",
@@ -118116,35 +118215,35 @@
    {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "field": "status",
-    "value": "deactivated",
+    "value": "error",
     "kind": "escreve"
    },
    {
     "file": "supabase/functions/process-scheduled-reports/index.ts",
     "field": "status",
     "value": "blocked",
-    "kind": "escreve"
+    "kind": "compara"
    },
    {
-    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "file": "supabase/functions/process-scheduled-reports/manual-send.ts",
     "field": "status",
-    "value": "skipped",
+    "value": "blocked",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "file": "supabase/functions/process-scheduled-reports/manual-send.ts",
     "field": "status",
     "value": "sent",
-    "kind": "escreve"
+    "kind": "compara"
    },
    {
-    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "file": "supabase/functions/process-scheduled-reports/manual-send.ts",
     "field": "status",
-    "value": "error",
-    "kind": "escreve"
+    "value": "deactivated",
+    "kind": "compara"
    },
    {
-    "file": "supabase/functions/process-scheduled-reports/index.ts",
+    "file": "supabase/functions/process-scheduled-reports/manual-send.ts",
     "field": "status",
     "value": "blocked",
     "kind": "compara"
@@ -121020,6 +121119,12 @@
     "body": "const currentValue = goal.current_value || 0; const currentQuotes = goal.current_quotes || 0; const currentConversions = goal.current_conversions || 0; const newValue = currentValue + increment.addValue; const newQuotes = currentQuotes + increment.addQuotes; const newConversions = currentConversions + increment.addConversions; const targetQuotes = goal.target_quotes ?? 0; const targetConversions = goal.target_conversions ?? 0; const isAchieved = newValue >= goal.target_value && targetWasReached( …"
    },
    {
+    "file": "src/hooks/useScheduledReports.ts",
+    "name": "applyTogglePatch",
+    "params": "report: ScheduledReport, patch: ReturnType<typeof buildTogglePatch>",
+    "body": "return { ...report, is_active: patch.is_active, ...(patch.email_to ? { email_to: patch.email_to } : {}), ...(patch.filters ? { filters: patch.filters } : {}), };"
+   },
+   {
     "file": "src/hooks/useSecretsManager.ts",
     "name": "shouldClearSecrets",
     "params": "error: SecretError",
@@ -122500,6 +122605,12 @@
     "name": "calculateDocumentTotals",
     "params": "quote: Partial<Quote>, items: QuoteItem[]",
     "body": "const discountType = quote.discount_percent ? 'percent' : 'amount'; const discountValue = quote.discount_percent || quote.discount_amount || 0; return calculateQuoteTotals( quote, items, quote.negotiation_markup_percent, discountType, discountValue, );"
+   },
+   {
+    "file": "src/services/authIntegrityService.ts",
+    "name": "validar",
+    "params": "emails: string[]",
+    "body": "if (emails.length === 0) throw new AuthIntegrityInputError(\"Informe ao menos um e-mail.\"); if (emails.length > AUTH_INTEGRITY_MAX_EMAILS) { throw new AuthIntegrityInputError(`Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação.`); } const invalido = emails.find((e) => e.length > AUTH_INTEGRITY_MAX_EMAIL_LENGTH || !EMAIL_RE.test(e)); if (invalido) throw new AuthIntegrityInputError(`E-mail inválido: ${invalido.slice(0, 60)}`);"
    },
    {
     "file": "src/services/sicoob/managerNotificationConfigService.ts",
@@ -132128,6 +132239,38 @@
     "name": "has aria-label on filter selects"
    },
    {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "ScheduledReportsManager"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "Enviar agora chama sendNow com o id da linha"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "nunca enviado mostra o selo correspondente; com envio mostra a data"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "agendamento pausado desabilita o botão"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "durante o envio mostra "
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "pausa automática mostra o motivo e permite reativar"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "pausa manual (sem motivo) não mostra alerta"
+   },
+   {
+    "file": "tests/components/ScheduledReportsManager.test.tsx",
+    "name": "estado de carga, vazio e erro"
+   },
+   {
     "file": "tests/components/SimilarKitsWidget.test.tsx",
     "name": "SimilarKitsWidget"
    },
@@ -133302,6 +133445,30 @@
    {
     "file": "tests/components/admin/AiQuotaManager.test.tsx",
     "name": "associa um nome acessível ao campo de limite de cada papel"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "AuthIntegrityCard"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "vem pré-preenchido com as contas do seed QA"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "vazio: avisa e não chama a edge"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "carregando: desabilita o botão enquanto a edge responde"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "mostra válido, inexistente e órfão com a dica de correção"
+   },
+   {
+    "file": "tests/components/admin/AuthIntegrityCard.test.tsx",
+    "name": "erro: mostra alerta e permite tentar de novo"
    },
    {
     "file": "tests/components/admin/BlogPostsTab.test.tsx",
@@ -138172,6 +138339,34 @@
     "name": "keeps rejecting non-string values and preserves an omitted context"
    },
    {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "auth-integrity-check (fonte)"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "exige papel dev e sessão aal2"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "está no manifesto como dev"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "limita a 20 e-mails de até 254 caracteres e recusa lista vazia"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "entrada inválida devolve 400 e falha de RPC devolve 500"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "só devolve o veredito: nunca user_id"
+   },
+   {
+    "file": "tests/edge-functions/auth-integrity-check.test.ts",
+    "name": "usa a RPC somente-leitura get_test_auth_integrity, não a de limpeza"
+   },
+   {
     "file": "tests/edge-functions/authorize-jwt-structure.test.ts",
     "name": "estrutura do JWT antes da validação remota"
    },
@@ -138878,6 +139073,82 @@
    {
     "file": "tests/edge-functions/parseAiResponse.test.ts",
     "name": "handles complex filter action"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "executeManualSend (Enviar agora)"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "dono envia o proprio agendamento: 200 e entrega acionada uma vez"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "agendamento de outro usuario: 404 e service_role nunca e acionado"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "id inexistente (RLS nao devolve linha) responde igual ao alheio"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "corpo invalido %j: 400 sem consultar o banco"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "agendamento pausado: 409, sem consumir o teto nem entregar"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "teto estourado: devolve a resposta 429 do limitador e nao entrega"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "sem provedor de e-mail: 503 com o codigo"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "elegibilidade reprovada: 200 com status deactivated e o motivo"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "falha na entrega: 500 erro_interno sem vazar detalhe"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "helpers do envio manual"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "duplo clique no mesmo minuto usa a mesma chave de idempotencia; minuto seguinte, outra"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "o envio manual atualiza last_sent_at e NAO toca next_run_at"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "parseManualSendReportId aceita so UUID"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "teto manual limita a 3 envios por 5 minutos por agendamento"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "index.ts da edge: ordem das barreiras"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "preflight responde antes do limitador, que agora vale para os demais metodos"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "caminho do usuario autentica (JWT) antes de qualquer service_role e nao cria cliente proprio"
+   },
+   {
+    "file": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+    "name": "lote por segredo interno continua exigindo o segredo antes do service_role"
    },
    {
     "file": "tests/edge-functions/product-webhook.test.ts",
@@ -144834,6 +145105,58 @@
    {
     "file": "tests/hooks/scheduled-reports/calculate-next-run.test.ts",
     "name": "semanal soma 7 dias"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "sendNow"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "invoca a edge com o report_id, avisa e recarrega a lista"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "marca a linha em envio enquanto a edge responde (loading) e libera ao terminar"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "erro HTTP da edge mostra a mensagem do codigo devolvido (429)"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "agendamento pausado pelo worker: avisa o motivo e recarrega"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "falha de rede cai na mensagem generica e libera o botao"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "carga da lista"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "erro na consulta expõe loadError e a nova tentativa limpa"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "describeSendNowFailure"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "%s / %s"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "pausa automática"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "traduz o motivo gravado pelo worker"
+   },
+   {
+    "file": "tests/hooks/scheduled-reports/send-now.test.ts",
+    "name": "reativar remove o motivo de filters; pausar mantém"
    },
    {
     "file": "tests/hooks/scheduled-reports/toggle-patch.test.ts",
@@ -154692,6 +155015,38 @@
     "name": "diagnóstico desativado não expõe nenhum metadado"
    },
    {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "authIntegrityService"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "normaliza: trim, minúsculas, dedupe e descarta vazios"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "parseEmailLines aceita quebra de linha, vírgula e ponto e vírgula"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "invoca a edge com os e-mails normalizados e devolve o veredito"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "recusa localmente lista vazia, mais de 20 e e-mail inválido, sem chamar a edge"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "propaga a mensagem do corpo do erro HTTP da edge"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "traduz 403 em mensagem de acesso negado (dev + aal2)"
+   },
+   {
+    "file": "tests/services/authIntegrityService.test.ts",
+    "name": "erro sem corpo legível cai na mensagem genérica; corpo { error } em 200 também falha"
+   },
+   {
     "file": "tests/services/improvements-validation.test.ts",
     "name": "QuoteService — Melhorias Recompra"
    },
@@ -158232,6 +158587,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/hooks/useScheduledReports.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/hooks/useSecretsManager.ts",
     "call": "invoke("
    },
@@ -158425,6 +158784,10 @@
    },
    {
     "file": "src/services/QuoteService.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/services/authIntegrityService.ts",
     "call": "invoke("
    },
    {
@@ -180496,7 +180859,6 @@
       "escreve:supabase/functions/dispatch-notification-queue/notification-email.ts",
       "escreve:supabase/functions/dispatch-notification-queue/queue-runner.ts",
       "escreve:supabase/functions/full-op-diagnostics/index.ts",
-      "escreve:supabase/functions/process-scheduled-reports/index.ts",
       "escreve:supabase/functions/send-notification/index.ts",
       "escreve:tests/scenarios/e2e-smoke-summary.scenario.mjs"
      ],
@@ -180557,9 +180919,10 @@
       "compara:src/pages/admin/qa/QARunDetailPage.tsx",
       "compara:src/pages/admin/telemetry/useOptimizationQueue.ts",
       "compara:supabase/functions/process-scheduled-reports/index.ts",
+      "compara:supabase/functions/process-scheduled-reports/manual-send.ts",
       "compara:supabase/functions/send-scheduled-reports/index.ts",
       "escreve:src/pages/admin/telemetry/useOptimizationQueue.ts",
-      "escreve:supabase/functions/process-scheduled-reports/index.ts",
+      "escreve:supabase/functions/process-scheduled-reports/manual-send.ts",
       "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts"
      ],
      "crit": [
@@ -180672,14 +181035,15 @@
       "compara:src/components/quotes/QuoteKanbanBoard.tsx",
       "compara:src/components/quotes/QuoteNextActionBanner.tsx",
       "compara:src/components/settings/NotificationOmnichannelPanel.tsx",
+      "compara:src/hooks/useScheduledReports.ts",
       "compara:src/pages/QuoteViewPage.tsx",
       "compara:src/pages/quote-view/QuoteBitrixSync.ts",
       "compara:src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
       "compara:supabase/functions/dispatch-notification-queue/index.ts",
       "compara:supabase/functions/expert-chat/index.ts",
+      "compara:supabase/functions/process-scheduled-reports/manual-send.ts",
       "escreve:src/pages/quote-view/QuoteBitrixSync.ts",
       "escreve:supabase/functions/dispatch-notification-queue/queue-runner.ts",
-      "escreve:supabase/functions/process-scheduled-reports/index.ts",
       "escreve:supabase/functions/send-scheduled-reports/report-delivery.ts",
       "filtra:src/hooks/useSalesHistory.ts",
       "filtra:supabase/functions/quote-followup-reminders/index.ts",
@@ -180874,6 +181238,11 @@
      "SUBSCRIBED": [
       "compara:src/hooks/useRealtimeSync.ts"
      ],
+     "deactivated": [
+      "compara:src/hooks/useScheduledReports.ts",
+      "compara:supabase/functions/process-scheduled-reports/manual-send.ts",
+      "escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts"
+     ],
      "novo": [
       "escreve:src/hooks/useSellerCarts.ts"
      ],
@@ -180988,10 +181357,6 @@
      ],
      "alert_sent": [
       "escreve:supabase/functions/error-monitor/index.ts"
-     ],
-     "deactivated": [
-      "escreve:supabase/functions/process-scheduled-reports/index.ts",
-      "escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts"
      ],
      "digested": [
       "escreve:supabase/functions/send-notification/index.ts"
@@ -186123,6 +186488,7 @@
    "supabase/functions/process-batch-export/index.ts",
    "supabase/functions/process-queue/index.ts",
    "supabase/functions/process-scheduled-reports/index.ts",
+   "supabase/functions/process-scheduled-reports/manual-send.ts",
    "supabase/functions/quote-approval/index.ts",
    "supabase/functions/quote-followup-reminders/index.ts",
    "supabase/functions/quote-price-attestation/handler.ts",
@@ -186335,6 +186701,7 @@
    "tests/edge-functions/credencial-placeholder.test.ts",
    "tests/edge-functions/creds-health-expandido.test.ts",
    "tests/edge-functions/digest-notificacoes.test.ts",
+   "tests/edge-functions/process-scheduled-reports-manual.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
@@ -197502,6 +197869,15 @@
    },
    {
     "kind": "status",
+    "msg": "valor `deactivated` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useScheduledReports.ts",
+     "compara:supabase/functions/process-scheduled-reports/manual-send.ts",
+     "escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useVoiceAgent.ts"
@@ -197585,14 +197961,6 @@
     "msg": "valor `alert_sent` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/error-monitor/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `deactivated` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/process-scheduled-reports/index.ts",
-     "escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts"
     ]
    },
    {
@@ -211764,6 +212132,16 @@
     "invoke("
    ]
   },
+  "src/components/admin/qa/AuthIntegrityCard.tsx": {
+   "path": "src/components/admin/qa/AuthIntegrityCard.tsx",
+   "lines": 124,
+   "exports": [
+    "function AuthIntegrityCard"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ]
+  },
   "src/components/admin/ramos-segmentos-manager/RamoCard.tsx": {
    "path": "src/components/admin/ramos-segmentos-manager/RamoCard.tsx",
    "lines": 117,
@@ -224695,9 +225073,12 @@
   },
   "src/components/reports/ScheduledReportsManager.tsx": {
    "path": "src/components/reports/ScheduledReportsManager.tsx",
-   "lines": 188,
+   "lines": 222,
    "exports": [
     "function ScheduledReportsManager"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/routing/GlobalExitGuard.tsx": {
@@ -228410,6 +228791,19 @@
    ],
    "hooks": [
     "useAllowedIPs"
+   ]
+  },
+  "src/hooks/useAuthIntegrityCheck.ts": {
+   "path": "src/hooks/useAuthIntegrityCheck.ts",
+   "lines": 8,
+   "exports": [
+    "function useAuthIntegrityCheck"
+   ],
+   "rule_comments": [
+    "* Mutation do diagnóstico `auth-integrity-check` (somente leitura no servidor). */"
+   ],
+   "hooks": [
+    "useAuthIntegrityCheck"
    ]
   },
   "src/hooks/useAutoSave.ts": {
@@ -235080,17 +235474,24 @@
   },
   "src/hooks/useScheduledReports.ts": {
    "path": "src/hooks/useScheduledReports.ts",
-   "lines": 229,
+   "lines": 333,
    "exports": [
     "type ReportFrequency",
     "type ReportType",
     "interface ScheduledReport",
     "interface CreateReportInput",
+    "const DEACTIVATED_REASON_LABELS",
+    "function getDeactivatedReason",
     "function buildTogglePatch",
+    "function describeSendNowFailure",
     "function useScheduledReports",
     "function calculateNextRun"
    ],
    "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    },
     {
      "table": "scheduled_reports",
      "op": "select"
@@ -235098,10 +235499,6 @@
     {
      "table": "scheduled_reports",
      "op": "insert"
-    },
-    {
-     "table": "profiles",
-     "op": "select"
     },
     {
      "table": "scheduled_reports",
@@ -235113,19 +235510,24 @@
     }
    ],
    "table_cols": {
-    "scheduled_reports": [
-     "id",
-     "user_id"
-    ],
     "profiles": [
      "email",
      "user_id"
+    ],
+    "scheduled_reports": [
+     "id",
+     "user_id"
     ]
    },
+   "invokes": [
+    "process-scheduled-reports"
+   ],
    "errors": [
+    "Agendamento pausado",
     "Erro ao agendar relatório",
     "Erro ao atualizar relatório",
     "Erro ao excluir relatório",
+    "Relatório não enviado",
     "Usuário não autenticado"
    ],
    "enums": [
@@ -235144,13 +235546,35 @@
      "value": "3"
     }
    ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "deactivated",
+     "kind": "compara"
+    }
+   ],
    "hooks": [
     "useScheduledReports"
+   ],
+   "calc_fns": [
+    {
+     "name": "applyTogglePatch",
+     "params": "report: ScheduledReport, patch: ReturnType<typeof buildTogglePatch>",
+     "body": "return { ...report, is_active: patch.is_active, ...(patch.email_to ? { email_to: patch.email_to } : {}), ...(patch.filters ? { filters: patch.filters } : {}), };"
+    }
    ],
    "temporal": [
     "const BRASILIA_OFFSET_MS = 3 * 60 * 60 * 1000;",
     "return new Date(now.getTime() + 24 * 60 * 60 * 1000);",
     "return new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/hooks/useScreenDirtyState.ts": {
@@ -241120,8 +241544,9 @@
   },
   "src/lib/qa-seed.ts": {
    "path": "src/lib/qa-seed.ts",
-   "lines": 60,
+   "lines": 71,
    "exports": [
+    "const QA_SEED_EMAILS",
     "interface QaSeedReport",
     "function runQaSeed"
    ],
@@ -241130,6 +241555,12 @@
    ],
    "errors": [
     "A Edge nao registrou uma execucao de seed (qa_runs)."
+   ],
+   "enums": [
+    {
+     "name": "QA_SEED_EMAILS",
+     "values": "\"qa+gerente@sicoob.test\", \"qa+gestor@sicoob.test\", \"qa+vendedor@sicoob.test\", \"qa+admin@sicoob.test\","
+    }
    ],
    "status_values": [
     {
@@ -248520,7 +248951,7 @@
   },
   "src/pages/admin/qa/PreflightPage.tsx": {
    "path": "src/pages/admin/qa/PreflightPage.tsx",
-   "lines": 260,
+   "lines": 262,
    "exports": [
     "function PreflightPage"
    ],
@@ -252793,6 +253224,51 @@
     "invoke("
    ]
   },
+  "src/services/authIntegrityService.ts": {
+   "path": "src/services/authIntegrityService.ts",
+   "lines": 90,
+   "exports": [
+    "const AUTH_INTEGRITY_MAX_EMAILS",
+    "const AUTH_INTEGRITY_MAX_EMAIL_LENGTH",
+    "interface AuthIntegrityVerdict",
+    "type AuthIntegrityResult",
+    "class AuthIntegrityInputError",
+    "function normalizeEmails",
+    "function parseEmailLines",
+    "function checkAuthIntegrity"
+   ],
+   "invokes": [
+    "auth-integrity-check"
+   ],
+   "errors": [
+    "E-mail inválido: ${invalido.slice(0, 60)}",
+    "Informe ao menos um e-mail.",
+    "Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação."
+   ],
+   "params": [
+    {
+     "name": "AUTH_INTEGRITY_MAX_EMAILS",
+     "value": "20"
+    },
+    {
+     "name": "AUTH_INTEGRITY_MAX_EMAIL_LENGTH",
+     "value": "254"
+    }
+   ],
+   "rule_comments": [
+    "* Erro de validação local: não chega a chamar a edge. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "validar",
+     "params": "emails: string[]",
+     "body": "if (emails.length === 0) throw new AuthIntegrityInputError(\"Informe ao menos um e-mail.\"); if (emails.length > AUTH_INTEGRITY_MAX_EMAILS) { throw new AuthIntegrityInputError(`Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação.`); } const invalido = emails.find((e) => e.length > AUTH_INTEGRITY_MAX_EMAIL_LENGTH || !EMAIL_RE.test(e)); if (invalido) throw new AuthIntegrityInputError(`E-mail inválido: ${invalido.slice(0, 60)}`);"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/services/authService.ts": {
    "path": "src/services/authService.ts",
    "lines": 33,
@@ -256600,7 +257076,7 @@
   },
   "supabase/functions/_shared/edge-authz-manifest.ts": {
    "path": "supabase/functions/_shared/edge-authz-manifest.ts",
-   "lines": 254,
+   "lines": 257,
    "exports": [
     "type AuthzCategory",
     "interface AuthzEntry",
@@ -257932,7 +258408,7 @@
   },
   "supabase/functions/auth-integrity-check/index.ts": {
    "path": "supabase/functions/auth-integrity-check/index.ts",
-   "lines": 65,
+   "lines": 77,
    "rpc": [
     "get_test_auth_integrity"
    ],
@@ -257940,8 +258416,8 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "errors": [
-    "Emails array is required"
+   "rule_comments": [
+    "Validação de entrada = 400; falha da RPC/infra = 500 (catch abaixo)."
    ],
    "uses_service_role": true
   },
@@ -263510,19 +263986,11 @@
   },
   "supabase/functions/process-scheduled-reports/index.ts": {
    "path": "supabase/functions/process-scheduled-reports/index.ts",
-   "lines": 160,
+   "lines": 272,
    "tables": [
-    {
-     "table": "scheduled_reports",
-     "op": "select"
-    },
     {
      "table": "user_roles",
      "op": "select"
-    },
-    {
-     "table": "scheduled_reports",
-     "op": "update"
     },
     {
      "table": "profiles",
@@ -263530,21 +263998,35 @@
     },
     {
      "table": "scheduled_reports",
+     "op": "update"
+    },
+    {
+     "table": "scheduled_reports",
      "op": "select,update"
+    },
+    {
+     "table": "scheduled_reports",
+     "op": "select"
+    },
+    {
+     "table": "scheduled_reports",
+     "op": "select"
     }
    ],
    "table_cols": {
-    "scheduled_reports": [
-     "id",
-     "is_active",
-     "next_run_at"
-    ],
     "user_roles": [
      "role",
      "user_id"
     ],
     "profiles": [
      "email",
+     "is_active",
+     "user_id"
+    ],
+    "scheduled_reports": [
+     "id",
+     "is_active",
+     "next_run_at",
      "user_id"
     ]
    },
@@ -263554,35 +264036,19 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "Agendamento não encontrado para confirmar o envio."
+    "Agendamento nao encontrado para confirmar o envio."
    ],
    "params": [
     {
      "name": "BATCH_LIMIT",
-     "value": "50"
+     "value": "20"
+    },
+    {
+     "name": "MAX_BODY_BYTES",
+     "value": "4096"
     }
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "deactivated",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "blocked",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "skipped",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "sent",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "error",
@@ -263595,11 +264061,54 @@
     }
    ],
    "rule_comments": [
-    "`limit` evita que a rodada do cron cresça sem teto quando muitos"
+    "regra de elegibilidade do `send-scheduled-reports`.",
+    "Manual não avança `next_run_at`: o clique não pode pular o próximo",
+    "Corpo mínimo ({ report_id }): leitura com teto, sem confiar no content-length.",
+    "`limit` evita que a rodada cresça sem teto quando muitos agendamentos"
    ],
    "pagination": [
     "1"
    ],
+   "uses_service_role": true
+  },
+  "supabase/functions/process-scheduled-reports/manual-send.ts": {
+   "path": "supabase/functions/process-scheduled-reports/manual-send.ts",
+   "lines": 87,
+   "exports": [
+    "const MANUAL_SEND_BUDGET",
+    "interface ManualSendReport",
+    "interface ManualSendDependencies",
+    "function buildManualIdempotencyScope",
+    "function buildManualSentPatch",
+    "function parseManualSendReportId",
+    "function executeManualSend"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "deactivated",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "blocked",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Teto por agendamento: o envio manual nao pode virar spam na caixa do dono. */"
+   ],
+   "doc": "\"Enviar agora\" de um relatorio agendado, isolado do Supabase para poder ser testado sem banco. O chamador e um usuario logado (JWT), nao o cron: a posse do agendamento precisa ser provada ANTES de qualquer acesso com service_role, senao um vendedor dispararia (e leria, pelo e-mail) o relatorio de ou …",
    "uses_service_role": true
   },
   "supabase/functions/process-scheduled-reports/report-scope.ts": {
@@ -272880,6 +273389,25 @@
     "has aria-label on filter selects"
    ]
   },
+  "tests/components/ScheduledReportsManager.test.tsx": {
+   "path": "tests/components/ScheduledReportsManager.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "ScheduledReportsManager",
+    "Enviar agora chama sendNow com o id da linha",
+    "nunca enviado mostra o selo correspondente; com envio mostra a data",
+    "agendamento pausado desabilita o botão",
+    "durante o envio mostra ",
+    "pausa automática mostra o motivo e permite reativar",
+    "pausa manual (sem motivo) não mostra alerta",
+    "estado de carga, vazio e erro"
+   ]
+  },
   "tests/components/SimilarKitsWidget.test.tsx": {
    "path": "tests/components/SimilarKitsWidget.test.tsx",
    "lines": 69,
@@ -273425,6 +273953,19 @@
    "tests": [
     "gestão de quotas de IA",
     "associa um nome acessível ao campo de limite de cada papel"
+   ]
+  },
+  "tests/components/admin/AuthIntegrityCard.test.tsx": {
+   "path": "tests/components/admin/AuthIntegrityCard.test.tsx",
+   "lines": 77,
+   "is_test": true,
+   "tests": [
+    "AuthIntegrityCard",
+    "vem pré-preenchido com as contas do seed QA",
+    "vazio: avisa e não chama a edge",
+    "carregando: desabilita o botão enquanto a edge responde",
+    "mostra válido, inexistente e órfão com a dica de correção",
+    "erro: mostra alerta e permite tentar de novo"
    ]
   },
   "tests/components/admin/BlogPostsTab.test.tsx": {
@@ -276216,6 +276757,25 @@
     "keeps rejecting non-string values and preserves an omitted context"
    ]
   },
+  "tests/edge-functions/auth-integrity-check.test.ts": {
+   "path": "tests/edge-functions/auth-integrity-check.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "* Contrato (por fonte) da edge `auth-integrity-check`: só dev com aal2, limite de 20 e-mails,",
+    "o catch genérico (falha da RPC) não pode mais responder 400"
+   ],
+   "doc": "Contrato (por fonte) da edge `auth-integrity-check`: só dev com aal2, limite de 20 e-mails, 400 para entrada inválida e 500 para falha da RPC, sem vazar user_id.",
+   "tests": [
+    "auth-integrity-check (fonte)",
+    "exige papel dev e sessão aal2",
+    "está no manifesto como dev",
+    "limita a 20 e-mails de até 254 caracteres e recusa lista vazia",
+    "entrada inválida devolve 400 e falha de RPC devolve 500",
+    "só devolve o veredito: nunca user_id",
+    "usa a RPC somente-leitura get_test_auth_integrity, não a de limpeza"
+   ]
+  },
   "tests/edge-functions/authorize-jwt-structure.test.ts": {
    "path": "tests/edge-functions/authorize-jwt-structure.test.ts",
    "lines": 29,
@@ -276636,6 +277196,39 @@
     "validates missing action field",
     "handles complex filter action"
    ]
+  },
+  "tests/edge-functions/process-scheduled-reports-manual.test.ts": {
+   "path": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+   "lines": 166,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DONO",
+     "value": "'user-dono'"
+    }
+   ],
+   "tests": [
+    "executeManualSend (Enviar agora)",
+    "dono envia o proprio agendamento: 200 e entrega acionada uma vez",
+    "agendamento de outro usuario: 404 e service_role nunca e acionado",
+    "id inexistente (RLS nao devolve linha) responde igual ao alheio",
+    "corpo invalido %j: 400 sem consultar o banco",
+    "agendamento pausado: 409, sem consumir o teto nem entregar",
+    "teto estourado: devolve a resposta 429 do limitador e nao entrega",
+    "sem provedor de e-mail: 503 com o codigo",
+    "elegibilidade reprovada: 200 com status deactivated e o motivo",
+    "falha na entrega: 500 erro_interno sem vazar detalhe",
+    "helpers do envio manual",
+    "duplo clique no mesmo minuto usa a mesma chave de idempotencia; minuto seguinte, outra",
+    "o envio manual atualiza last_sent_at e NAO toca next_run_at",
+    "parseManualSendReportId aceita so UUID",
+    "teto manual limita a 3 envios por 5 minutos por agendamento",
+    "index.ts da edge: ordem das barreiras",
+    "preflight responde antes do limitador, que agora vale para os demais metodos",
+    "caminho do usuario autentica (JWT) antes de qualquer service_role e nao cria cliente proprio",
+    "lote por segredo interno continua exigindo o segredo antes do service_role"
+   ],
+   "uses_service_role": true
   },
   "tests/edge-functions/product-webhook.test.ts": {
    "path": "tests/edge-functions/product-webhook.test.ts",
@@ -280086,6 +280679,38 @@
     "calculateNextRun diário e semanal",
     "diário soma 24h",
     "semanal soma 7 dias"
+   ]
+  },
+  "tests/hooks/scheduled-reports/send-now.test.ts": {
+   "path": "tests/hooks/scheduled-reports/send-now.test.ts",
+   "lines": 156,
+   "is_test": true,
+   "errors": [
+    "rate_limit_exceeded"
+   ],
+   "params": [
+    {
+     "name": "NOW",
+     "value": "'2026-12-09T12:00:00.000Z'"
+    }
+   ],
+   "tests": [
+    "sendNow",
+    "invoca a edge com o report_id, avisa e recarrega a lista",
+    "marca a linha em envio enquanto a edge responde (loading) e libera ao terminar",
+    "erro HTTP da edge mostra a mensagem do codigo devolvido (429)",
+    "agendamento pausado pelo worker: avisa o motivo e recarrega",
+    "falha de rede cai na mensagem generica e libera o botao",
+    "carga da lista",
+    "erro na consulta expõe loadError e a nova tentativa limpa",
+    "describeSendNowFailure",
+    "%s / %s",
+    "pausa automática",
+    "traduz o motivo gravado pelo worker",
+    "reativar remove o motivo de filters; pausar mantém"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "tests/hooks/scheduled-reports/toggle-patch.test.ts": {
@@ -284437,8 +285062,9 @@
   },
   "tests/scenarios/relatorios-agendados-cron.mjs": {
    "path": "tests/scenarios/relatorios-agendados-cron.mjs",
-   "lines": 157,
+   "lines": 163,
    "rule_comments": [
+    "worker de envio em vez de manter uma cópia da regra.",
     "formulário sob o limite do gate de lint; as regras continuam as mesmas."
    ],
    "uses_service_role": true
@@ -286147,6 +286773,21 @@
     "diagnóstico desativado não expõe nenhum metadado"
    ]
   },
+  "tests/services/authIntegrityService.test.ts": {
+   "path": "tests/services/authIntegrityService.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "authIntegrityService",
+    "normaliza: trim, minúsculas, dedupe e descarta vazios",
+    "parseEmailLines aceita quebra de linha, vírgula e ponto e vírgula",
+    "invoca a edge com os e-mails normalizados e devolve o veredito",
+    "recusa localmente lista vazia, mais de 20 e e-mail inválido, sem chamar a edge",
+    "propaga a mensagem do corpo do erro HTTP da edge",
+    "traduz 403 em mensagem de acesso negado (dev + aal2)",
+    "erro sem corpo legível cai na mensagem genérica; corpo { error } em 200 também falha"
+   ]
+  },
   "tests/services/improvements-validation.test.ts": {
    "path": "tests/services/improvements-validation.test.ts",
    "lines": 92,
@@ -287602,10 +288243,47 @@
   }
  },
  "git": {
-  "sha": "192fb7aab846518483dadedfb5d12872dfcd87bf",
+  "sha": "8b2c6d533bb2e7380ab9e57cb5c2d6d73fae3086",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "8b2c6d5",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)",
+    "files": [
+     "src/components/admin/qa/AuthIntegrityCard.tsx",
+     "src/hooks/useAuthIntegrityCheck.ts",
+     "src/lib/qa-seed.ts",
+     "src/pages/admin/qa/PreflightPage.tsx",
+     "src/services/authIntegrityService.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/auth-integrity-check/index.ts",
+     "tests/components/admin/AuthIntegrityCard.test.tsx",
+     "tests/edge-functions/auth-integrity-check.test.ts",
+     "tests/services/authIntegrityService.test.ts"
+    ]
+   },
+   {
+    "sha": "a42374b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)",
+    "files": [
+     "docs/EDGE_FUNCTIONS.md",
+     "docs/pendencias/EDG-24-relat-rios-agendados-ui-cria-ningu-m-envia.md",
+     "src/components/reports/ScheduledReportsManager.tsx",
+     "src/hooks/useScheduledReports.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/process-scheduled-reports/index.ts",
+     "supabase/functions/process-scheduled-reports/manual-send.ts",
+     "tests/components/ScheduledReportsManager.test.tsx",
+     "tests/edge-functions/process-scheduled-reports-manual.test.ts",
+     "tests/hooks/scheduled-reports/send-now.test.ts",
+     "tests/scenarios/relatorios-agendados-cron.mjs"
+    ]
+   },
    {
     "sha": "192fb7a",
     "date": "2026-12-09",
@@ -288014,25 +288692,6 @@
      "src/components/security/ActiveSessionsCard.tsx",
      "tests/components/security/active-sessions-card.test.tsx"
     ]
-   },
-   {
-    "sha": "be479d1",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)",
-    "files": [
-     "supabase/functions/process-queue/index.ts"
-    ]
-   },
-   {
-    "sha": "aa59b3d",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)",
-    "files": [
-     "src/pages/ProductMatchPage.tsx",
-     "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -288047,6 +288706,10 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     4
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    3
    ],
    [
     "docs/ROUTES.md",
@@ -288081,39 +288744,35 @@
     2
    ],
    [
-    "supabase/functions/process-queue/index.ts",
-    2
-   ],
-   [
-    "docs/agentes/cobertura-tabelas.md",
+    "src/components/admin/qa/AuthIntegrityCard.tsx",
     1
    ],
    [
-    "scripts/lib/test-suite-run-recorder.mjs",
+    "src/hooks/useAuthIntegrityCheck.ts",
     1
    ],
    [
-    "scripts/load-test.mjs",
+    "src/lib/qa-seed.ts",
     1
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
+    "src/pages/admin/qa/PreflightPage.tsx",
     1
    ],
    [
-    "src/hooks/useTestSuiteRuns.ts",
+    "src/services/authIntegrityService.ts",
     1
    ],
    [
-    "src/pages/admin/AdminTestSuitesPage.tsx",
+    "supabase/functions/auth-integrity-check/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+    "tests/components/admin/AuthIntegrityCard.test.tsx",
     1
    ],
    [
-    "tests/hooks/useTestSuiteRuns.test.tsx",
+    "tests/edge-functions/auth-integrity-check.test.ts",
     1
    ]
   ]

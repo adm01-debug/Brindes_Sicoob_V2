@@ -246,7 +246,7 @@
    "nome": "auth-integrity-check",
    "entrada": "supabase/functions/auth-integrity-check/index.ts",
    "arquivos": 1,
-   "linhas": 65,
+   "linhas": 77,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -268,11 +268,13 @@
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/services/authIntegrityService.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "bi-copilot",
@@ -2605,8 +2607,8 @@
   {
    "nome": "process-scheduled-reports",
    "entrada": "supabase/functions/process-scheduled-reports/index.ts",
-   "arquivos": 2,
-   "linhas": 172,
+   "arquivos": 3,
+   "linhas": 371,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2627,12 +2629,17 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authorize.ts",
+    "cors.ts",
     "internal-service-auth.ts",
     "public-endpoint-guard.ts",
+    "read-limited-body.ts",
     "scheduled-report-data.ts",
     "scheduled-report-email.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/hooks/useScheduledReports.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

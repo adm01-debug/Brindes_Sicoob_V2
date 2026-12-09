@@ -8965,6 +8965,9 @@
    "src/lib/diagnostics.ts",
    "src/lib/error-reporter.ts"
   ],
+  "src/hooks/useAuthIntegrityCheck.ts": [
+   "src/services/authIntegrityService.ts"
+  ],
   "src/hooks/useAutoSave.ts": [
    "src/lib/telemetry/structuredLogger.ts"
   ],
@@ -12951,6 +12954,10 @@
    "src/lib/supabase-untyped.ts",
    "src/types/users.ts"
   ],
+  "src/services/authIntegrityService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/telemetry/structuredLogger.ts"
+  ],
   "src/services/authService.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -13645,11 +13652,20 @@
    "supabase/functions/send-transactional-email/deliver.ts"
   ],
   "supabase/functions/process-scheduled-reports/index.ts": [
+   "supabase/functions/_shared/authorize.ts",
+   "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
+   "supabase/functions/_shared/read-limited-body.ts",
    "supabase/functions/_shared/scheduled-report-data.ts",
    "supabase/functions/_shared/scheduled-report-email.ts",
+   "supabase/functions/process-scheduled-reports/manual-send.ts",
+   "supabase/functions/send-scheduled-reports/report-delivery.ts",
+   "supabase/functions/send-scheduled-reports/report-eligibility.ts",
    "supabase/functions/send-scheduled-reports/report-types.ts"
+  ],
+  "supabase/functions/process-scheduled-reports/manual-send.ts": [
+   "supabase/functions/send-scheduled-reports/report-eligibility.ts"
   ],
   "supabase/functions/qa-block-monitor/index.ts": [
    "supabase/functions/_shared/request-id.ts",

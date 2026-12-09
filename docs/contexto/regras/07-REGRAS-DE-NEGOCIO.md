@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192fb7aab8` · branch `main` · 2026-12-09 05:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b2c6d533b` · branch `main` · 2026-12-09 06:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1362,7 +1362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
 | `status` | `atencao` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
-| `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/send-scheduled-reports/index.ts`<br>… +1 |
+| `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>… +2 |
 | `status` | `bom` | compara, escreve | `src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/common/StatusTimeline.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>… +6 |
@@ -1379,7 +1379,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `crit` | compara | `src/components/admin/telemetry/PlatformFailureCards.tsx` |
 | `status` | `critical` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/sicoob/orders/SLABadge.tsx`<br>`src/pages/sicoob/orders/OrdersKanbanPage.tsx`<br>`src/types/stock.ts` |
 | `status` | `current` | compara | `src/components/mockup/GeneratingOverlay.tsx`<br>`src/components/orders/MultiLevelTracker.tsx`<br>`src/components/sicoob/orders/LogisticsCommandCenter.tsx` |
-| `status` | `deactivated` | escreve | `supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/send-scheduled-reports/report-eligibility.ts` |
+| `status` | `deactivated` | compara, escreve | `src/hooks/useScheduledReports.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>`supabase/functions/send-scheduled-reports/report-eligibility.ts` |
 | `status` | `degraded` | compara | `src/components/admin/telemetry/AppHealthDashboard.tsx`<br>`src/lib/external-db/invoke.ts` |
 | `status` | `delivered` | compara, escreve | `src/components/common/StatusTimeline.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/pages/sicoob/LogisticsReportPage.tsx`<br>`src/services/sicoob/logisticsReportService.ts`<br>`supabase/functions/semantic-search/index.ts` |
 | `status` | `denied` | compara, escreve, filtra | `src/components/admin/security/keys/audit/McpAuditRow.tsx`<br>`src/components/admin/security/keys/audit/useStepUpAttempts.ts`<br>`supabase/functions/mcp-keys-issue/index.ts`<br>`supabase/functions/mcp-keys-revoke/index.ts`<br>`supabase/functions/mcp-keys-rotate/index.ts`<br>… +3 |
@@ -1459,9 +1459,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `scope_mismatch` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
-| `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +10 |
+| `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +11 |
 | `status` | `short` | compara, escreve | `src/components/admin/connections/MaskedSuffixBadge.tsx`<br>`src/lib/masked-suffix.ts` |
-| `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
+| `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +3 |
 | `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
 | … +135 linhas — lista completa em `context.json` | | | |
 
@@ -1574,6 +1574,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BadgeRenderSource | cache \| network | `src/lib/notifications-metrics.ts` |
 | OrderStatus | rascunho \| enviado_gestor \| aprovado_gestor \| enviado_vendedor \| em_producao \| em_separacao \| em_transporte \| entregue \| concluido \| cancelado | `src/lib/order-status-config.ts` |
 | PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos | `src/lib/private-storage.ts` |
+| QA_SEED_EMAILS | "qa+gerente@sicoob.test", "qa+gestor@sicoob.test", "qa+vendedor@sicoob.test", "qa+admin@sicoob.test", | `src/lib/qa-seed.ts` |
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
 | SicoobFulfillmentStatus | in_production \| in_separation \| in_transit \| delivered \| completed \| cancelled | `src/lib/sicoob-status-config.ts` |
 | UntypedTable | product_component_locations \| product_component_location_techniques \| product_group_components \| product_group_locations \| product_group_location_techniques \| password_reset_requests \| roles | `src/lib/supabase-untyped.ts` |
@@ -3426,6 +3427,10 @@ _nenhum item encontrado_
   ```
   const currentValue = goal.current_value || 0; const currentQuotes = goal.current_quotes || 0; const currentConversions = goal.current_conversions || 0; const newValue = currentValue + increment.addValue; const newQuotes = currentQuotes + increment.addQuotes; const newConversions = currentConversions + increment.addConversions; const targetQuotes = goal.target_quotes ?? 0; const targetConversions = goal.target_conversions ?? 0; const isAchieved = newValue >= goal.target_value && targetWasReached( …
   ```
+- **applyTogglePatch(report: ScheduledReport, patch: ReturnType<typeof buildTogglePatch>)** — `src/hooks/useScheduledReports.ts`
+  ```
+  return { ...report, is_active: patch.is_active, ...(patch.email_to ? { email_to: patch.email_to } : {}), ...(patch.filters ? { filters: patch.filters } : {}), };
+  ```
 - **shouldClearSecrets(error: SecretError)** — `src/hooks/useSecretsManager.ts`
   ```
   return ["unauthenticated", "forbidden", "permission_denied"].includes(error.code);
@@ -4414,6 +4419,10 @@ _nenhum item encontrado_
   ```
   const discountType = quote.discount_percent ? 'percent' : 'amount'; const discountValue = quote.discount_percent || quote.discount_amount || 0; return calculateQuoteTotals( quote, items, quote.negotiation_markup_percent, discountType, discountValue, );
   ```
+- **validar(emails: string[])** — `src/services/authIntegrityService.ts`
+  ```
+  if (emails.length === 0) throw new AuthIntegrityInputError("Informe ao menos um e-mail."); if (emails.length > AUTH_INTEGRITY_MAX_EMAILS) { throw new AuthIntegrityInputError(`Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação.`); } const invalido = emails.find((e) => e.length > AUTH_INTEGRITY_MAX_EMAIL_LENGTH || !EMAIL_RE.test(e)); if (invalido) throw new AuthIntegrityInputError(`E-mail inválido: ${invalido.slice(0, 60)}`);
+  ```
 - **validateSlackWebhookUrl(value: string | null | undefined)** — `src/services/sicoob/managerNotificationConfigService.ts`
   ```
   const url = normalizeSlackWebhookUrl(value); if (!url) return null; if (!url.startsWith(SLACK_WEBHOOK_PREFIX)) { return `O endereço precisa começar com ${SLACK_WEBHOOK_PREFIX}`; } return null;
@@ -5206,7 +5215,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +292 linhas — lista completa em `context.json` | | |
+| … +295 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5961,7 +5970,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1132 linhas — lista completa em `context.json` | |
+| … +1138 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6072,7 +6081,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8130 testes em 944 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8191 testes em 950 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6151,6 +6160,7 @@ _nenhum item encontrado_
 | `tests/types/quote-types.test.ts` | 20 | QuoteHistoryEntry shape · has all required fields · allows nullable fields · metadata defaults to empty object … |
 | `tests/components/ReplenishmentToolbar.test.tsx` | 19 | ReplenishmentToolbar · renders title and count badge · shows loading state when isLoading with zero total · shows filtered/total when hasActiveFilters … |
 | `tests/components/products/ProductCard.test.tsx` | 19 | ProductCard · renders product name and price · renders with favorite state · calls onClick when clicked … |
+| `tests/edge-functions/process-scheduled-reports-manual.test.ts` | 19 | executeManualSend (Enviar agora) · dono envia o proprio agendamento: 200 e entrega acionada uma vez · agendamento de outro usuario: 404 e service_role nunca e acionado · id inexistente (RLS nao devolve linha) responde igual ao alheio … |
 | `tests/edge-functions/voice-agent.test.ts` | 19 | Voice Agent Response Contract · action types · should have valid action enum values · response structure … |
 | `tests/hooks/useQuoteBuilderState.saidaAposSalvar.test.ts` | 19 | saída depois de salvar o orçamento · libera a saída para o detalhe quando o formulário não mudou durante o salvamento · não libera a saída quando o formulário mudou durante o salvamento · mantém a mesma regra quando a transição de status não foi confirmada … |
 | `tests/lib/query-config.test.ts` | 19 | CACHE_TIMES · should have increasing cache durations · getStaleTimeForKey · should return TECNICAS time for tecnicas keys … |
@@ -6217,6 +6227,7 @@ _nenhum item encontrado_
 | `tests/hooks/useAutoSave.test.tsx` | 13 | useAutoSave · persiste apenas no namespace informado, preservando rascunhos simultâneos · grava o rascunho pendente quando a persistência é desligada · grava a volta ao valor inicial quando ela acontece durante o envio … |
 | `tests/hooks/useConnectionTester.test.tsx` | 13 | webhook_outbound · useConnectionTester · Timeout: preserva error_kind, timeout_ms, latency e dispara toast  · Network error: kind preservado e toast  … |
 | `tests/hooks/useProductMatch-gaps.test.ts` | 13 | FIX 1: useSupplierComparison — price zero guard · should not produce Infinity when base product price is 0 · FIX 2: name similarity edge cases · should NOT match empty-named products as complementary … |
+| `tests/hooks/scheduled-reports/send-now.test.ts` | 13 | sendNow · invoca a edge com o report_id, avisa e recarrega a lista · marca a linha em envio enquanto a edge responde (loading) e libera ao terminar · erro HTTP da edge mostra a mensagem do codigo devolvido (429) … |
 | `tests/lib/ai-error-copy.test.ts` | 13 | detectAiErrorCode · lê o 402 do context do FunctionsHttpError · lê o 429 do context do FunctionsHttpError · reconhece o código no corpo devolvido pela função … |
 | `tests/lib/bridge.test.ts` | 13 | invokeBridge · retorna o data da resposta em sucesso · permite operação batch sem table · invokeExternalDb … |
 | `tests/lib/push-subscription.test.ts` | 13 | pushSubscriptions · reporta navegador sem suporte quando PushManager não existe · não inscreve quando a permissão foi negada · cria a inscrição e persiste com a chave natural (user_id, endpoint) … |
@@ -6369,14 +6380,12 @@ _nenhum item encontrado_
 | `tests/components/NotificationDrawer-debounce-config.test.tsx` | 8 | NotificationDrawer — configurable prefetch debounce delay · exports a sane default constant (200ms) · uses the default 200ms when prop is omitted · fires faster with a shorter custom delay (50ms) … |
 | `tests/components/PriceFreshnessBadge.limit-suffix.test.tsx` | 8 | PriceFreshnessBadge — sufixo (limite Yd) · inline: mostra  · inline: NÃO mostra  · inline: NÃO mostra  … |
 | `tests/components/ProtectedRoute.test.tsx` | 8 | ProtectedRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · renders children when user is authenticated … |
+| `tests/components/ScheduledReportsManager.test.tsx` | 8 | ScheduledReportsManager · Enviar agora chama sendNow com o id da linha · nunca enviado mostra o selo correspondente; com envio mostra a data · agendamento pausado desabilita o botão … |
 | `tests/components/admin/connections/ZoneCommandPalette.test.tsx` | 8 | useZoneCommandPalette · não captura Ctrl+K, reservado à barra global de comandos · ignora o atalho quando o foco está num <input> · ZoneCommandPalette — interação … |
 | `tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx` | 8 | OptimizationRunsPanel · mostra o aviso de histórico vazio quando nenhuma rodada foi registrada · falha de leitura aparece como alerta com a mensagem do banco · o botão de tentar de novo refaz a consulta … |
 | `tests/components/novelties/NoveltyCards.test.tsx` | 8 | NoveltyGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
 | `tests/components/products/ProductCardImage.private-storage.test.tsx` | 8 | imagem privada do catálogo · assina a referência durável e não gera srcSet sem autorização · mantém uma imagem pública sem pedir assinatura · não trata rota de storage de outro domínio como imagem privada … |
-| `tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx` | 8 | LimitIncreaseApprovalsCard · lista o pedido pendente com PA, solicitante e motivo · mostra o estado vazio quando não há pedidos pendentes · desabilita as duas decisões quando o banco nega autoridade … |
-| `tests/e2e/cleanup-name-filter-guard.test.ts` | 8 | cleanup E2E escopado pelo prefixo de nome · nasce com o filtro de nome ligado, sem precisar de configuração · honra o prefixo customizado do rodízio de testes · recusa prefixo amplo, que purgaria dados fora do namespace E2E … |
-| `tests/edge-functions/digest-notificacoes.test.ts` | 8 | geracao de digest de notificacoes · a edge cria digests via RPC em vez de descartar o agrupamento · nao cria resumo quando o usuario nao tem novidade na janela · nao empilha resumos pendentes do mesmo usuario … |
-| … +644 linhas — lista completa em `context.json` | | |
+| … +650 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6478,6 +6487,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useProductsByCategory.ts` |
 | `invoke(` | `src/hooks/useProdutoRamoAtividade.ts` |
 | `invoke(` | `src/hooks/useQuoteApprovalToken.ts` |
+| `invoke(` | `src/hooks/useScheduledReports.ts` |
 | `invoke(` | `src/hooks/useSecretsManager.ts` |
 | `notifyApprovalRequested` | `src/hooks/useSicoobApprovals.ts` |
 | `invoke(` | `src/hooks/useStepUpAuth.ts` |
@@ -6527,6 +6537,7 @@ _nenhum item encontrado_
 | `notifyStatusChange` | `src/services/OrderService.ts` |
 | `notifying` | `src/services/OrderService.ts` |
 | `invoke(` | `src/services/QuoteService.ts` |
+| `invoke(` | `src/services/authIntegrityService.ts` |
 | `invoke(` | `src/services/bitrixSyncService.ts` |
 | `invoke(` | `src/services/admin/UserService.ts` |
 | `publish(` | `src/services/sicoob/approvalPolicyService.ts` |
@@ -6792,6 +6803,7 @@ _nenhum item encontrado_
 | A organização e sua permissão vêm da mesma leitura de memberships. | `src/contexts/OrganizationContext.tsx` |
 | limite ficariam fora do cache (validade "unknown" no fechamento), então a | `src/contexts/ProductsContext.tsx` |
 | - Tratamento específico para 429 (rate limit) e 402 (créditos) | `src/hooks/useAIRecommendations.ts` |
+| * Mutation do diagnóstico `auth-integrity-check` (somente leitura no servidor). */ | `src/hooks/useAuthIntegrityCheck.ts` |
 | descarte nao pode apagar o que outra aba gravou. Duas origens contam como | `src/hooks/useAutoSave.ts` |
 | ⚠️ REGRA DE NEGÓCIO — NÃO ALTERAR — Ordem técnica Portal Sicoob | `src/hooks/useCatalogFiltering.ts` |
 | * Prefetch do catálogo SOMENTE após autenticação (#6). | `src/hooks/useCatalogPrefetch.ts` |
@@ -6879,5 +6891,4 @@ _nenhum item encontrado_
 | A pergunta já foi feita aqui; o portão global (\`GlobalExitGuard\`) não pode | `src/hooks/useSmartNavigation.ts` |
 | recente apenas uma vez, senão cada listener navegaria um passo atrás. | `src/hooks/useSmartNavigation.ts` |
 | Se não há variação, criar opções de 1 até o máximo | `src/hooks/useTechniquePricing.ts` |
-| Substitui useState quando o estado deve persistir no histórico/URL. | `src/hooks/useUrlState.ts` |
-| … +497 linhas — lista completa em `context.json` | |
+| … +505 linhas — lista completa em `context.json` | |

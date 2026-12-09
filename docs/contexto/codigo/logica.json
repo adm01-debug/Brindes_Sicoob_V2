@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 268,
+ "total": 269,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
   "lib": 176,
   "python": 12,
-  "services": 33,
+  "services": 34,
   "stores": 6,
   "utils": 34
  },
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 446,
+   "usado_por": 447,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -4344,11 +4344,12 @@
    "arquivo": "src/lib/qa-seed.ts",
    "camada": "lib",
    "exports": [
+    "QA_SEED_EMAILS",
     "QaSeedReport",
     "runQaSeed"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 71,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -4361,7 +4362,7 @@
    "papeis": [],
    "usado_por": 0,
    "usado_por_modulos": [],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": true
   },
   {
@@ -5568,7 +5569,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 44,
+   "usado_por": 45,
    "usado_por_modulos": [
     "components/admin",
     "components/common",
@@ -5581,7 +5582,8 @@
     "pages",
     "pages/admin",
     "pages/quotes",
-    "pages/sicoob"
+    "pages/sicoob",
+    "services"
    ],
    "coberto_por_testes": 3,
    "orfao": false
@@ -6149,6 +6151,38 @@
     "components/workflows"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/authIntegrityService.ts",
+   "camada": "services",
+   "exports": [
+    "AUTH_INTEGRITY_MAX_EMAILS",
+    "AUTH_INTEGRITY_MAX_EMAIL_LENGTH",
+    "AuthIntegrityInputError",
+    "AuthIntegrityResult",
+    "AuthIntegrityVerdict",
+    "checkAuthIntegrity",
+    "normalizeEmails",
+    "parseEmailLines"
+   ],
+   "export_default": null,
+   "linhas": 90,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "auth-integrity-check"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

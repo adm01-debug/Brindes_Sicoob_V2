@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192fb7aab8` · branch `main` · 2026-12-09 05:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8b2c6d533b` · branch `main` · 2026-12-09 06:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `video_variant_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +213 linhas — lista completa em `context.json` | | | |
+| … +214 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -346,6 +346,7 @@
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaChallengeDialog.tsx`<br>`compara:src/components/security/TwoFactorSetup.tsx`<br>`compara:src/hooks/use2FA.ts`<br>`compara:src/pages/MeuPerfilPage.tsx` |
 | status | valor `unverified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MfaEnrollmentDialog.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealtimeSync.ts` |
+| status | valor `deactivated` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useScheduledReports.ts`<br>`compara:supabase/functions/process-scheduled-reports/manual-send.ts`<br>`escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `disconnected` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useVoiceAgent.ts` |
 | status | valor `string` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/lib/cloud-status.ts`<br>`compara:src/lib/quote-status-config.ts`<br>`compara:supabase/functions/process-batch-export/index.ts`<br>`compara:supabase/functions/send-transactional-email/index.ts` |
@@ -358,7 +359,6 @@
 | status | valor `in_progress` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/bitrix-sync/index.ts` |
 | status | valor `scope_mismatch` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/e2e-cleanup/index.ts` |
 | status | valor `alert_sent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/error-monitor/index.ts` |
-| status | valor `deactivated` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/process-scheduled-reports/index.ts`<br>`escreve:supabase/functions/send-scheduled-reports/report-eligibility.ts` |
 | status | valor `digested` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/send-notification/index.ts` |
 | status | valor `local_sem_ledger` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |
 | status | valor `nome_divergente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |

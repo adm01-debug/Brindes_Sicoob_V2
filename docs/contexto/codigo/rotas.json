@@ -5628,6 +5628,7 @@
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "process-scheduled-reports",
     "send-transactional-email",
     "sicoob-reorder",
     "system-healthcheck"
@@ -5636,6 +5637,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "dev",
     "dialog",
     "manager",

@@ -11,19 +11,19 @@
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (311)",
+   "src/hooks (312)",
    "src/components (68)",
    "src/pages (24)"
   ],
   "servicos_logica": [
    "src/lib (176)",
-   "src/utils (34)",
-   "src/services (33)"
+   "src/services (34)",
+   "src/utils (34)"
   ],
   "testes": [
-   "tests/ (879)",
+   "tests/ (885)",
    "e2e/ (157)",
-   "outro (61)"
+   "outro (62)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)",
+   "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)",
    "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)",
    "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)",
-   "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)",
-   "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
-   "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)"
+   "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

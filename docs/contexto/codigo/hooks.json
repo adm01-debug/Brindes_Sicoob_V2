@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 423,
+ "total": 424,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -4457,6 +4457,24 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useAuthIntegrityCheck.ts",
+   "hooks_exportados": [
+    "useAuthIntegrityCheck"
+   ],
+   "linhas": 8,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAutoSave.ts",
    "hooks_exportados": [
     "useAutoSave"
@@ -8836,14 +8854,16 @@
    "hooks_exportados": [
     "useScheduledReports"
    ],
-   "linhas": 229,
+   "linhas": 333,
    "dominio": "hooks",
    "tabelas": [
     "profiles",
     "scheduled_reports"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "process-scheduled-reports"
+   ],
    "hooks_internos": [
     "useAuth",
     "useCallback",
@@ -8855,7 +8875,7 @@
    "usado_por_arquivos": [
     "src/components/reports/ScheduledReportsManager.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useScreenDirtyState.ts",

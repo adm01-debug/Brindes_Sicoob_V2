@@ -171,7 +171,7 @@
   {
    "modulo": "components/admin",
    "arquivos": 320,
-   "testes": 0,
+   "testes": 1,
    "linhas": 55399,
    "itens_menu": [],
    "telas": [],
@@ -6349,7 +6349,7 @@
    "modulo": "components/reports",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 188,
+   "linhas": 222,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6365,7 +6365,8 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt"
+    "log-login-attempt",
+    "process-scheduled-reports"
    ],
    "tabelas": [
     "profiles",
@@ -6389,6 +6390,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "dialog",
     "manager"
    ],
@@ -7690,9 +7692,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 225,
+   "arquivos": 226,
    "testes": 0,
-   "linhas": 38241,
+   "linhas": 38353,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7716,6 +7718,7 @@
     "useAuditLog",
     "useAuth",
     "useAuthAAL",
+    "useAuthIntegrityCheck",
     "useAvailableCatalogSizes",
     "useBlogPosts",
     "useBridgeStatusBanner",
@@ -8110,6 +8113,7 @@
     "useAiUsageStats",
     "useUpdateQuota",
     "useAllowedIPs",
+    "useAuthIntegrityCheck",
     "useAutoSave",
     "useBlogPosts",
     "useBridgeStatusBanner",
@@ -8472,6 +8476,7 @@
    "edges": [
     "ai-workflow-step",
     "analyze-logo-colors",
+    "auth-integrity-check",
     "categories-api",
     "connection-tester",
     "crm-db-bridge",
@@ -8485,6 +8490,7 @@
     "generate-product-seo",
     "kit-identity-suggest",
     "log-login-attempt",
+    "process-scheduled-reports",
     "quote-approval",
     "secrets-manager",
     "secure-upload",
@@ -8705,6 +8711,7 @@
      "generate-product-seo",
      "kit-identity-suggest",
      "log-login-attempt",
+     "process-scheduled-reports",
      "quote-approval",
      "secrets-manager",
      "send-transactional-email",
@@ -10890,7 +10897,7 @@
    "modulo": "lib",
    "arquivos": 64,
    "testes": 0,
-   "linhas": 8883,
+   "linhas": 8894,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12475,7 +12482,8 @@
     "pages",
     "pages/admin",
     "pages/quotes",
-    "pages/sicoob"
+    "pages/sicoob",
+    "services"
    ],
    "depende_de_modulos": [
     "lib"
@@ -13116,6 +13124,7 @@
     "kit-public-view",
     "log-login-attempt",
     "market-intelligence-insights",
+    "process-scheduled-reports",
     "quote-approval",
     "secure-upload",
     "semantic-search",
@@ -16794,9 +16803,9 @@
   },
   {
    "modulo": "services",
-   "arquivos": 9,
+   "arquivos": 10,
    "testes": 0,
-   "linhas": 2034,
+   "linhas": 2124,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -16812,6 +16821,7 @@
    "hooks_definidos": [],
    "edges": [
     "ai-workflow-step",
+    "auth-integrity-check",
     "bitrix-sync",
     "crm-db-bridge",
     "external-db-bridge",
@@ -16874,6 +16884,7 @@
    "diretos": {
     "edges": [
      "ai-workflow-step",
+     "auth-integrity-check",
      "bitrix-sync",
      "sicoob-reorder"
     ],
@@ -16932,6 +16943,7 @@
     "integrations/supabase",
     "lib",
     "lib/auth",
+    "lib/telemetry",
     "services/infrastructure",
     "services/sicoob",
     "types"
