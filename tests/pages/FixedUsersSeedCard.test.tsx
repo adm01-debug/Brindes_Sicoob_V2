@@ -53,17 +53,15 @@ describe('FixedUsersSeedCard', () => {
     mocks.runFixedUsersSeed.mockResolvedValue({
       recreated: ['pa@teste.com'],
       updated: [],
-      orphans_removed: ['velho@teste.com'],
       failures: [],
     });
     renderizar();
     fireEvent.click(screen.getByRole('button', { name: /Recriar usuários de teste fixos/ }));
-    expect(screen.getByText(/redefine a senha deles e remove contas órfãs/)).toBeInTheDocument();
+    expect(screen.getByText(/nenhuma conta é apagada/)).toBeInTheDocument();
     expect(mocks.runFixedUsersSeed).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Recriar' }));
     expect(await screen.findByText('Último seed fixo')).toBeInTheDocument();
     expect(screen.getByText('pa@teste.com')).toBeInTheDocument();
-    expect(screen.getByText('velho@teste.com')).toBeInTheDocument();
     expect(mocks.toast.success).toHaveBeenCalled();
   });
 
