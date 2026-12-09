@@ -364,20 +364,20 @@
 - Prioridade: P2
 
 ### DB-33  Seed e provisionamento de cenários QA fictícios
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260503213627_e07b8683-…sql:49-62`
-- Evidência: `provision_qa_accounts()` devolve `{'status':'ready'}` fixo e `seed_qa_scenario(scenario_name)` devolve `{'status':'success'}` fixo, sem gravar nada. `seed_qa_scenario` é chamada pela tela de Preflight (`src/lib/qa-seed.ts:20`, importada em `src/pages/admin/qa/PreflightPage.tsx:19`).
-- O que falta: implementar o seed real (ou chamar a Edge `sicoob-seed-qa`) ou remover o botão.
-- Impacto no negócio: a equipe de QA vê "cenário criado com sucesso" quando nada foi criado, e os testes rodam sobre dados inexistentes.
+- Evidência: `supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql` redefiniu `seed_qa_scenario` e `provision_qa_accounts` para levantar `feature_not_supported` com HINT apontando a Edge `sicoob-seed-qa`, que grava de verdade em `qa_runs`/`qa_run_steps`. O cliente `src/lib/qa-seed.ts` já chama a Edge (importado em `src/pages/admin/qa/PreflightPage.tsx:19`), então a tela deixou de anunciar "cenário criado" sobre base vazia. `EXECUTE` revogado de `PUBLIC, anon, authenticated`.
+- O que faltava (agora atendido): o seed real existe e é o caminho chamado pela tela; as RPCs fictícias não podem mais mentir.
+- Impacto no negócio: QA não roda mais sobre dados inexistentes acreditando que o cenário foi criado.
 - Esforço: P
 - Prioridade: P3
 
 ### DB-34  Processador de exportação v3 marca job concluído sem gerar arquivo
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql:724-765` (`process_export_queue_v3`)
-- Evidência: a função percorre `export_jobs` pendentes, grava `audit_log` e define `status = 'completed'` (`:759`) sem produzir arquivo. Não tem chamador nem cron; o worker real é `dispatch_sicoob_export_worker` → Edge `process-batch-export` (`20260923111000_schedule_secure_export_worker.sql:78`). Continua `EXECUTE`-ável no banco vivo.
-- O que falta: remover a função (ou revogar `EXECUTE`).
-- Impacto no negócio: se alguém a chamar por engano, os pedidos de exportação aparecem como prontos e o arquivo nunca existe.
+- Evidência: `supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql` revogou `EXECUTE` de `PUBLIC`, `anon`, `authenticated` e `service_role`, com `COMMENT` marcando a função como `DEPRECATED (DB-34)`. O caminho real continua sendo `dispatch_sicoob_export_worker` → Edge `process-batch-export`, que sobe o arquivo no bucket `exports` e preenche `file_path` antes de concluir (`20260923111000_schedule_secure_export_worker.sql:78`).
+- O que faltava (agora atendido): impedir que alguém chame a v3 por engano e marque exportação como pronta sem arquivo.
+- Impacto no negócio: pedido de exportação não pode mais aparecer concluído sem o arquivo existir.
 - Esforço: P
 - Prioridade: P3
 
