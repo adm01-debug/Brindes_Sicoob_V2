@@ -54,7 +54,7 @@ Não versionar valores, tokens, senhas, URL com credenciais ou screenshots que o
 | `INTERNAL_FUNCTION_SECRET` | `send-notification`, `process-batch-export`, `monthly-health-report` e `connections-auto-test`; autentica chamadas de cron/Edge antes de criar cliente service role | **configurar nas Edge Functions antes de publicar** |
 | `WEBHOOK_DISPATCHER_SECRET` | `webhook-dispatcher`; segredo interno dedicado para disparos operacionais e retries | **configurar na Edge Function e no Vault antes de publicar a migration** |
 | `VIRUSTOTAL_API_KEY` | scan de upload | **preencher** |
-| `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — escopo mínimo necessário** |
+| `GITHUB_PAT` | `github-credentials-test`, `github-fix-config` | **preencher — fine-grained PAT com Contents e Pull requests (read & write); `github-fix-config` prefere o `GITHUB_TOKEN` de `/admin/conexoes`** |
 | `LOVABLE_API_KEY` | integração Lovable | **preencher** |
 | `N8N_PRODUCT_WEBHOOK_SECRET` / `N8N_QUOTE_WEBHOOK_URL` | integração n8n | **preencher** |
 | `SALESPRO_WEBHOOK_URL` | integração SalesPro | **preencher** |

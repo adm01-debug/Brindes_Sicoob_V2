@@ -35,7 +35,7 @@
 | `generate-mockup-nanobanana` | JWT | Restrita | Zod | DB (ai) | Stub 410 legado — consolidado em `generate-mockup` (source-only, EDG-04) |
 | `generate-product-seo` | JWT | Restrita | Zod | DB (ai) | Gera meta description SEO |
 | `get-visitor-info` | Public | Restrita | N/A | RPC check_rate_limit (30/min por IP, via `runBotProtection`) | IP/cidade/país do visitante; consumido por `src/lib/visitorInfo.ts` (login, geo-bloqueio, IPs permitidos) |
-| `github-fix-config` | JWT | Restrita | N/A | Não | Tool dev — corrige tsconfig via API GitHub |
+| `github-fix-config` | JWT | Restrita | N/A | Não | Tool dev (dev + aal2) — `check` confere tsconfig.node.json/build:dev; `open_pr` abre PR de correção em branch nova (nunca na padrão). Botões em /admin/conexoes |
 | `health-check` | Public | Restrita | N/A | Não | Liveness probe |
 | `image-proxy` | Public | Restrita | URL allowlist | RateLimiter | Proxy anti-hotlink p/ imagens externas |
 | `kit-public-view` | Public | Restrita | Zod (token) | RateLimiter | Visualização pública de kit |

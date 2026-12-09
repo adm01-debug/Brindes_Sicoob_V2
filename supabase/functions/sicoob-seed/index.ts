@@ -2,11 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-request-id",
-};
+import { getCorsHeaders } from "../_shared/cors.ts";
 
 const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
 const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -54,26 +50,6 @@ const TEST_USERS_CONFIG = [
   }
 ];
 
-async function cleanupOrphans(log: any) {
-  log.info("detecting_orphans", { method: "rpc" });
-  
-  const testIds = TEST_USERS_CONFIG.map(u => u.id);
-  
-  const { data: cleaned, error: rpcError } = await supabase.rpc("cleanup_test_auth_orphans", {
-    test_ids: testIds
-  });
-
-  if (rpcError) {
-    log.error("cleanup_failed", { err: rpcError });
-    throw rpcError;
-  }
-
-  const removed = (cleaned || []).map((c: any) => c.email || c.deleted_id);
-  log.info("cleanup_done", { removed_count: removed.length });
-  
-  return { removed };
-}
-
 async function ensureTestUser(
   user: (typeof TEST_USERS_CONFIG)[number],
   stats: any,
@@ -82,38 +58,47 @@ async function ensureTestUser(
 ) {
   log.debug("ensuring_user", { email: user.email });
 
-  const { data: created, error: createError } = await supabase.auth.admin.createUser({
-    id: user.id,
-    email: user.email,
-    password,
-    email_confirm: true,
-    user_metadata: { full_name: user.full_name },
-  });
+  // Conta já existente nunca é apagada: só tem a senha redefinida (updateUserById).
+  const { data: existente } = await supabase.auth.admin.getUserById(user.id);
+  let jaExiste = !!existente?.user;
 
-  if (createError) {
-    if (createError.message.includes("already registered") || createError.message.includes("duplicate")) {
-       const { error: updateError } = await supabase.auth.admin.updateUserById(user.id, {
-         password,
-         email_confirm: true,
-         user_metadata: { full_name: user.full_name },
-       });
-       if (updateError) {
-         stats.failures.push({ email: user.email, error: updateError.message });
-         log.error("user_update_failed", { email: user.email, err: updateError });
-         throw updateError;
-       }
-       stats.updated.push(user.email);
-    } else {
+  if (!jaExiste) {
+    const { error: createError } = await supabase.auth.admin.createUser({
+      id: user.id,
+      email: user.email,
+      password,
+      email_confirm: true,
+      user_metadata: { full_name: user.full_name },
+    });
+    if (!createError) {
+      stats.recreated.push(user.email);
+      return;
+    }
+    // Corrida: a conta apareceu entre a consulta e a criação.
+    jaExiste = createError.message.includes("already registered") || createError.message.includes("duplicate");
+    if (!jaExiste) {
       stats.failures.push({ email: user.email, error: createError.message });
       log.error("user_create_failed", { email: user.email, err: createError });
       throw createError;
     }
-  } else {
-    stats.recreated.push(user.email);
   }
+
+  const { error: updateError } = await supabase.auth.admin.updateUserById(user.id, {
+    password,
+    email_confirm: true,
+    user_metadata: { full_name: user.full_name },
+  });
+  if (updateError) {
+    stats.failures.push({ email: user.email, error: updateError.message });
+    log.error("user_update_failed", { email: user.email, err: updateError });
+    throw updateError;
+  }
+  stats.updated.push(user.email);
 }
 
 Deno.serve(async (req) => {
+  // O botão de /admin/qa/preflight chama esta edge do navegador: CORS por origem.
+  const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
   }
@@ -122,7 +107,7 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: "sicoob-seed", requestId, req });
   log.info("seed_start");
 
-  const auth = await authorize(req, { requireRole: "dev", enforceServerSide: true });
+  const auth = await authorize(req, { requireRole: "dev", enforceServerSide: true, requireAal2: true });
   if (!auth.ok) return log.respond(auth.response);
   if (!TEST_PASSWORD) {
     return log.respond(new Response(JSON.stringify({ error: "test_password_not_configured" }), {
@@ -132,17 +117,12 @@ Deno.serve(async (req) => {
   }
 
   const stats = {
-    orphans_removed: [] as string[],
     recreated: [] as string[],
     updated: [] as string[],
     failures: [] as any[]
   };
 
   try {
-    // 0. Auto-correção: Limpar órfãos
-    const cleanupReport = await cleanupOrphans(log);
-    stats.orphans_removed = cleanupReport.removed;
-
     // 1. Criar/Atualizar Central e Singular (a Central vive em sicoob_centrais)
     const { error: errorCentral } = await supabase
       .from("sicoob_centrais")
@@ -212,12 +192,16 @@ Deno.serve(async (req) => {
     if (budgetError) throw budgetError;
 
     // Registrar log de auditoria
-    await supabase.from("admin_audit_log").insert({
+    // admin_audit_log exige user_id e resource_type; sem eles (e com uma coluna
+    // que a tabela não tem) o insert falhava em silêncio e nada era auditado.
+    const { error: auditError } = await supabase.from("admin_audit_log").insert({
+      user_id: auth.user.id,
       action: "sicoob_seed_operation",
+      resource_type: "system_seed",
       details: stats,
       ip_address: req.headers.get("x-real-ip") || "127.0.0.1",
-      entity_type: "system_seed"
     });
+    if (auditError) log.error("audit_failed", { err: auditError });
 
     log.info("seed_success", { stats });
 
@@ -232,7 +216,6 @@ Deno.serve(async (req) => {
   } catch (err) {
     log.error("seed_failed", { err });
     const partialReport = {
-      orphans_removed: stats.orphans_removed,
       updated: stats.updated,
       recreated: stats.recreated,
       failures: stats.failures.map(({ email }) => ({ email, error: "operation_failed" })),

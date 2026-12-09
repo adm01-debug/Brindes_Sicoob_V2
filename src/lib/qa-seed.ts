@@ -68,3 +68,69 @@ export async function runQaSeed(scenario?: string): Promise<QaSeedReport> {
     throw err;
   }
 }
+
+/**
+ * Seed da topologia FIXA de teste Sicoob (Central > Singular > PA + um usuário
+ * por nível), pela Edge `sicoob-seed`. Diferente de `sicoob-seed-qa` (usuários
+ * qa+*@sicoob.test e cenários em qa_runs): esta cria usuários de ids fixos
+ * (ou redefine a senha se já existirem, sem apagar contas). Exige papel `dev` e aal2.
+ */
+export interface FixedSeedReport {
+  recreated: string[];
+  updated: string[];
+  failures: { email: string; error: string }[];
+}
+
+interface CorpoFixedSeed {
+  error?: string;
+  report?: Partial<FixedSeedReport>;
+  partial_report?: Partial<FixedSeedReport>;
+}
+
+function relatorioFixo(bruto: Partial<FixedSeedReport> | undefined): FixedSeedReport {
+  return {
+    recreated: bruto?.recreated ?? [],
+    updated: bruto?.updated ?? [],
+    failures: bruto?.failures ?? [],
+  };
+}
+
+async function corpoDoErro(error: unknown): Promise<CorpoFixedSeed | null> {
+  const contexto = (error as { context?: Response } | null)?.context;
+  if (!contexto || typeof contexto.json !== "function") return null;
+  try {
+    return (await contexto.json()) as CorpoFixedSeed;
+  } catch {
+    return null;
+  }
+}
+
+function mensagemFixa(corpo: CorpoFixedSeed): string {
+  if (corpo.error === "test_password_not_configured") {
+    return "Senha dos usuários de teste não configurada (SICOOB_TEST_USER_PASSWORD).";
+  }
+  if (corpo.error === "seed_failed") {
+    const parcial = relatorioFixo(corpo.partial_report);
+    return `O seed fixo falhou (${parcial.failures.length} falha(s); ${parcial.recreated.length} recriado(s), ${parcial.updated.length} atualizado(s) antes de parar).`;
+  }
+  return corpo.error ?? "Falha ao executar o seed fixo.";
+}
+
+export async function runFixedUsersSeed(): Promise<FixedSeedReport> {
+  log.info("fixed_started");
+  try {
+    const { data, error } = await supabase.functions.invoke("sicoob-seed", { body: {} });
+    if (error) {
+      const corpo = await corpoDoErro(error);
+      throw new Error(corpo ? mensagemFixa(corpo) : error.message);
+    }
+    const corpo = (data ?? {}) as CorpoFixedSeed;
+    if (corpo.error || !corpo.report) throw new Error(mensagemFixa(corpo));
+    const relatorio = relatorioFixo(corpo.report);
+    log.info("fixed_finished", { recreated: relatorio.recreated.length, updated: relatorio.updated.length });
+    return relatorio;
+  } catch (err) {
+    log.error("fixed_failed", { err });
+    throw err;
+  }
+}
