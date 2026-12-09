@@ -3,6 +3,8 @@
 // with backoff and logs each attempt to webhook_deliveries.
 // Called publicly from DB triggers (no JWT) — but only acts on events
 // declared in outbound_webhooks rows that the admin created.
+// Also delivers the same events to the active destinations of `webhook_configs`
+// (painel Notificações em /admin/conexoes), logging each attempt in webhook_logs.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { crypto } from "https://deno.land/std@0.224.0/crypto/mod.ts";
 import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
@@ -23,6 +25,15 @@ import {
   decideBreaker,
   resolveRetryPolicy,
 } from "./dispatch-policy.ts";
+import {
+  COLUNAS_DESTINO,
+  despacharParaDestinos,
+  entregarParaDestino,
+  type DestinoNotificacao,
+  type EntregaDeps,
+  type LeituraDeDestinos,
+  type RegistroDeEntrega,
+} from "./notification-configs.ts";
 
 /**
  * EDG-16: resolve o segredo no banco primeiro e entrega a decisao ao contrato.
@@ -49,6 +60,8 @@ const BodySchema = z.object({
   // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log
   test_mode: z.boolean().optional(),
   test_webhook_id: z.string().uuid().optional(),
+  // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker.
+  test_config_id: z.string().uuid().optional(),
 });
 
 // Circuit breaker: ver dispatch-policy.ts (CIRCUIT_BREAKER_THRESHOLD).
@@ -69,6 +82,51 @@ async function payloadHash(payload: string): Promise<string> {
   return encodeHex(new Uint8Array(hash));
 }
 
+// deno-lint-ignore no-explicit-any
+function criarEntregaDeNotificacao(supabase: any): { deps: EntregaDeps; leitura: LeituraDeDestinos } {
+  const deps: EntregaDeps = {
+    banco: {
+      async gravarLog(linha) {
+        const { error } = await supabase.from("webhook_logs").insert(linha);
+        if (error) throw new Error(error.message);
+      },
+      async registrarEntrega(id, sucesso, limite) {
+        const { data, error } = await supabase.rpc("registrar_entrega_webhook_config", {
+          p_id: id,
+          p_sucesso: sucesso,
+          p_limite: limite,
+        });
+        if (error) {
+          console.error("[webhook-dispatcher] falha ao registrar entrega em webhook_configs", error.message);
+          return null;
+        }
+        return (data ?? null) as RegistroDeEntrega | null;
+      },
+    },
+    async enviar(url, init) {
+      const res = await fetchExternal(url, init);
+      const limitado = await readLimitedBody(res.body, MAX_RESPONSE_BODY_BYTES);
+      return { status: res.status, ok: res.ok, texto: decodeLimitedBody(limitado) };
+    },
+    resolverAssinatura: resolverSegredoDeAssinatura,
+    assinar: hmacSign,
+    esperar: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    agora: () => new Date(),
+  };
+  const leitura: LeituraDeDestinos = {
+    async ativosDoEvento(evento) {
+      const { data, error } = await supabase
+        .from("webhook_configs")
+        .select(COLUNAS_DESTINO)
+        .eq("is_active", true)
+        .contains("events", [evento]);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as DestinoNotificacao[];
+    },
+  };
+  return { deps, leitura };
+}
+
 Deno.serve(async (req) => {
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
@@ -84,6 +142,9 @@ Deno.serve(async (req) => {
   const limitado = await guardPublicEndpoint(req, "webhook-dispatcher", publicEndpointBudgets.webhook);
   if (limitado) return limitado;
 
+  // Entrega aos destinos de notificação em curso: o `finally` aguarda mesmo no caminho de erro,
+  // para a tarefa não ficar órfã quando o runtime encerra a requisição.
+  let destinosEmCurso: Promise<unknown[]> = Promise.resolve([]);
   try {
     const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) {
@@ -98,6 +159,7 @@ Deno.serve(async (req) => {
       retry_after_attempt,
       test_mode,
       test_webhook_id,
+      test_config_id,
     } = parsed.data;
 
     const modeError = validateWebhookDispatchModes(parsed.data);
@@ -121,6 +183,38 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
+
+    // Test mode for a webhook_configs destination: single-shot, signed, logged in
+    // webhook_logs; does not touch counters nor the breaker.
+    if (test_mode && test_config_id) {
+      if (test_webhook_id) {
+        return new Response(JSON.stringify({ error: "test_webhook_id e test_config_id são exclusivos" }), {
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const { data: destino, error: destinoErr } = await supabase
+        .from("webhook_configs")
+        .select(COLUNAS_DESTINO)
+        .eq("id", test_config_id)
+        .maybeSingle();
+      if (destinoErr || !destino) {
+        return new Response(JSON.stringify({ error: "Destino não encontrado" }), {
+          status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const { deps } = criarEntregaDeNotificacao(supabase);
+      const inicio = Date.now();
+      const resultado = await entregarParaDestino(deps, destino as DestinoNotificacao, event, payload, { teste: true });
+      return new Response(JSON.stringify({
+        ok: true,
+        test_mode: true,
+        config_id: test_config_id,
+        status_code: resultado.status_code,
+        latency_ms: Date.now() - inicio,
+        success: resultado.status === "success",
+        ...(resultado.error ? { error: resultado.error } : {}),
+      }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
 
     // Test mode (Onda 13 #9): single-shot, no retries, no DB write, no breaker
     if (test_mode) {
@@ -206,6 +300,14 @@ Deno.serve(async (req) => {
       replayHookId = orig.webhook_id;
     }
 
+    // Destinos de notificação (webhook_configs): só no despacho normal. Replay e
+    // retentativa por SQL são específicos de um outbound_webhooks. Roda em paralelo
+    // aos outbound_webhooks e nunca rejeita (falha vira resultado "failed").
+    if (!replayHookId && !target_webhook_id) {
+      const { deps, leitura } = criarEntregaDeNotificacao(supabase);
+      destinosEmCurso = despacharParaDestinos(deps, leitura, event, payload);
+    }
+
     let hooksQuery = supabase
       .from("outbound_webhooks")
       .select("*")
@@ -221,7 +323,7 @@ Deno.serve(async (req) => {
     if (error) throw error;
 
     if (!hooks || hooks.length === 0) {
-      return new Response(JSON.stringify({ ok: true, dispatched: 0 }), {
+      return new Response(JSON.stringify({ ok: true, dispatched: 0, destinos_notificacao: await destinosEmCurso }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -333,7 +435,12 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ ok: true, dispatched: hooks.length, results }), {
+    return new Response(JSON.stringify({
+      ok: true,
+      dispatched: hooks.length,
+      results,
+      destinos_notificacao: await destinosEmCurso,
+    }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
@@ -341,5 +448,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: msg }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
+  } finally {
+    await destinosEmCurso.catch(() => undefined);
   }
 });

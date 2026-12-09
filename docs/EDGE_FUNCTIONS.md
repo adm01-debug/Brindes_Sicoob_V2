@@ -61,7 +61,7 @@
 | `visual-search` | JWT | Restrita | Zod | DB (ai) | Busca visual por similaridade |
 | `voice-agent` | JWT | Restrita | Zod | DB (ai) | Agente de voz multimodal |
 | `webauthn` | JWT | Restrita | N/A | DB | Passkeys: emite desafio de uso ?nico e verifica assinatura (registro e login) |
-| `webhook-dispatcher` | Segredo interno dedicado (teste/replay: supervisor) | Restrita | Zod | Não | Despacha webhooks para terceiros |
+| `webhook-dispatcher` | Segredo interno dedicado (teste/replay: supervisor) | Restrita | Zod | Não | Despacha webhooks para terceiros: `outbound_webhooks` (log em `webhook_deliveries`) e destinos de notificação `webhook_configs` (log em `webhook_logs`; teste com `test_mode` + `test_config_id`) |
 
 ## Helpers compartilhados
 

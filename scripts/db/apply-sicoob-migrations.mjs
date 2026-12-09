@@ -532,6 +532,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
     sha256: "54d8b3f4056555a6dfc0222bc4832afcda1c98c9f209e51d4476f6dfdcbc8136",
   },
+  {
+    file: "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    sha256: "662da93edccbab704f413e8f54e265eef4f31031efe82e37beb58b353b99e23f",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
@@ -1004,7 +1008,7 @@ async function validateContract(client, targets) {
             'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
             'order_duplicate_requests', 'quote_approval_evidence_keys',
             'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
-            'sicoob_approval_worker_dispatches', 'webhook_configs'
+            'sicoob_approval_worker_dispatches'
           ])
           AND policyname = 'deny_non_service_role'
           AND permissive = 'RESTRICTIVE'
@@ -1326,7 +1330,7 @@ async function validateContract(client, targets) {
     && result.save_atomic_security_safe && result.save_atomic_authenticated_execute
     && !result.save_atomic_anon_execute && !result.save_atomic_public_execute
     && !result.foreign_execute_granted
-    && Number(result.internal_deny_policy_count) === 9
+    && Number(result.internal_deny_policy_count) === 8
     && Number(result.obsolete_cron_count) === 0
     && result.archive_function_removed
     && result.trim_trigger_safe
@@ -1590,13 +1594,13 @@ ${renderContractGuard(`
              'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
              'order_duplicate_requests', 'quote_approval_evidence_keys',
              'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
-             'sicoob_approval_worker_dispatches', 'webhook_configs'
+             'sicoob_approval_worker_dispatches'
            ])
            AND policyname = 'deny_non_service_role'
            AND permissive = 'RESTRICTIVE'
            AND roles = ARRAY['public']::name[]
            AND cmd = 'ALL'
-           AND qual = 'false') <> 9
+           AND qual = 'false') <> 8
      OR EXISTS (
        SELECT 1 FROM cron.job
        WHERE jobname IN ('archive-old-admin-audit-logs', 'trim-connection-test-history')

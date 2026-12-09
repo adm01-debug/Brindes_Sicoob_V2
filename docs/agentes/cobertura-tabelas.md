@@ -33,6 +33,13 @@ Sobram 46 tabelas. Destas:
   `registrar_test_suite_run` (service_role), chamada por `scripts/load-test.mjs` com
   `LOAD_TEST_RECORD=1`. Migration `20261209100000`, ainda por aplicar. Fuzzing e simulação de
   webhook continuam sem escritor.
+  Atualização de 09/12/2026: `webhook_configs` e `webhook_logs` ganharam tela e escritor. Painel
+  "Notificações" em `/admin/conexoes` > Webhooks (`NotificationWebhooksPanel`, `useNotificationWebhooks`);
+  RLS `can_view_connections()` (leitura) e `can_manage_connections()` (escrita), segredo só por
+  `secret_ref`, coluna legada `secret` sem acesso pela API; quem grava `webhook_logs` e os contadores é o
+  `webhook-dispatcher` (service_role), que passou a entregar os eventos aos destinos ativos. Migration
+  `20261209150000`, ainda por aplicar (tira `webhook_configs` da lista de tabelas deny-all do aplicador, 9 -> 8).
+  `process-queue` (edge) segue sem cron: a fila é entregue por `dispatch-notification-queue`.
 - **2 têm dados e nenhuma tela:** `mcp_access_violations` (2.060 linhas) e
   `quote_approval_evidence_keys` (1). O evento acontece e não há superfície para olhar.
 - **1 é órfã de verdade:** `push_subscriptions` (ver abaixo).
