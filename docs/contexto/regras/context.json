@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9787145dbf023e657f8d808ddda1678feb336750",
+  "sha": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 13:57 UTC",
-  "files_total": 5880,
-  "code_files": 4422,
-  "code_lines": 645482
+  "generated_at": "2026-12-09 14:07 UTC",
+  "files_total": 5881,
+  "code_files": 4423,
+  "code_lines": 645528
  },
  "version": "1.3.2",
- "facts_hash": "67bdc5125c2fbb9d",
+ "facts_hash": "fd8a07f07e7e828c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1734,
    ".tsx": 1662,
-   ".sql": 787,
+   ".sql": 788,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -24167,47 +24167,47 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      },
      {
       "name": "user_id",
       "type": "uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE",
       "fk": "users.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      },
      {
       "name": "challenge",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      },
      {
       "name": "kind",
-      "type": "text NOT NULL CHECK (kind IN ('registration', 'authentication'))",
+      "type": "text NOT NULL CHECK (kind = ANY (ARRAY['registration'::text, 'authentication'::text]))",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      },
      {
       "name": "expires_at",
-      "type": "timestamptz NOT NULL DEFAULT now() + interval '5 minutes'",
+      "type": "timestamptz NOT NULL DEFAULT (now() + interval '5 minutes')",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      },
      {
       "name": "created_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql"
+      "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20261207160000_passkeys_webauthn.sql",
-    "comment": "",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+    "comment": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated.",
     "origin": "migration"
    },
    "audit_evidence": {
@@ -36612,6 +36612,16 @@
     "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "name": "deny_non_service_role",
+    "table": "webauthn_challenges",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
    }
   ],
   "triggers": [
@@ -51247,6 +51257,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "name": "idx_webauthn_challenges_user",
+    "table": "webauthn_challenges",
+    "columns": "user_id, kind, expires_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
    }
   ],
   "cron_jobs": [
@@ -52101,6 +52119,7 @@
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+   "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -61385,6 +61404,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
    }
   ],
   "raises": [
@@ -62454,7 +62489,8 @@
    "table:seller_bitrix_map": "EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.",
    "table:singulares": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pa_singularidades": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
-   "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar."
+   "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
+   "table:webauthn_challenges": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -72989,7 +73025,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45732,
+   "lines": 45736,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74990,8 +75026,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 722,
-   "lines": 68888,
+   "files": 723,
+   "lines": 68930,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -105468,12 +105504,12 @@
    {
     "table": "webauthn_challenges",
     "column": "kind",
-    "rule": "obrigatório; CHECK kind IN ('registration', 'authentication')"
+    "rule": "obrigatório; CHECK kind = ANY (ARRAY['registration'::text, 'authentication'::text])"
    },
    {
     "table": "webauthn_challenges",
     "column": "expires_at",
-    "rule": "default now()"
+    "rule": "default (now()"
    },
    {
     "table": "webauthn_challenges",
@@ -127377,6 +127413,10 @@
    {
     "file": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
     "line": "WHERE received_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+    "line": "expires_at timestamptz NOT NULL DEFAULT (now() + interval '5 minutes'),"
    },
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
@@ -172749,6 +172789,16 @@
     "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "name": "deny_non_service_role",
+    "table": "webauthn_challenges",
+    "cmd": "ALL",
+    "roles": "PUBLIC",
+    "mode": "restrictive",
+    "using": "false",
+    "check": "",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
    }
   ],
   "db_triggers": [
@@ -191012,10 +191062,18 @@
    },
    "webauthn_challenges": {
     "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "SELECT": [
+     "PUBLIC: false"
+    ],
+    "INSERT": [
+     "PUBLIC: false"
+    ],
+    "UPDATE": [
+     "PUBLIC: false"
+    ],
+    "DELETE": [
+     "PUBLIC: false"
+    ]
    },
    "webhook_configs": {
     "rls": "enabled",
@@ -191176,11 +191234,6 @@
     "files": [
      "src/components/sicoob/HierarchyPath.tsx"
     ]
-   },
-   {
-    "table": "webauthn_challenges",
-    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
-    "files": []
    }
   ],
   "service_role_files": [
@@ -191532,6 +191585,7 @@
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+   "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -201012,6 +201066,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
    }
   ],
   "guards": [
@@ -204225,11 +204295,6 @@
     ]
    },
    {
-    "kind": "rls",
-    "msg": "`webauthn_challenges`: RLS ligado sem nenhuma política → só service_role acessa",
-    "where": []
-   },
-   {
     "kind": "edge",
     "msg": "edge function `dashboard-edge` invocada mas não existe em supabase/functions/",
     "where": [
@@ -204976,7 +205041,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "279/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
+   "278/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -209796,7 +209861,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2143,
+   "lines": 2147,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -278207,6 +278272,14 @@
    "lines": 14,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209240000_webauthn_challenges_rls.sql": {
+   "path": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+   "lines": 42,
+   "temporal": [
+    "expires_at timestamptz NOT NULL DEFAULT (now() + interval '5 minutes'),"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -296346,10 +296419,20 @@
   }
  },
  "git": {
-  "sha": "9787145dbf023e657f8d808ddda1678feb336750",
+  "sha": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "77b5e42",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+    ]
+   },
    {
     "sha": "9787145",
     "date": "2026-12-09",
@@ -296857,21 +296940,12 @@
      "tests/rls/test_suites_runs.test.ts",
      "tests/scripts/test-suite-run-recorder.test.ts"
     ]
-   },
-   {
-    "sha": "38aca55",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)",
-    "files": [
-     "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    12
+    13
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
@@ -296946,7 +297020,7 @@
     2
    ],
    [
-    "src/components/cart/CartApprovalThresholdNotice.tsx",
+    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
     1
    ]
   ]

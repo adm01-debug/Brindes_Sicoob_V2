@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9787145dbf023e657f8d808ddda1678feb336750` (2026-12-09T13:48:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `77b5e42bc69a99edf5275fa97c8063f466bb5da4` (2026-12-09T10:48:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3401), Markdown (976), SQL (787), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3401), Markdown (976), SQL (788), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5880 |
+| arquivos_total | 5881 |
 | arquivos_codigo | 3656 |
-| linhas_codigo | 568541 |
+| linhas_codigo | 568545 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 433 |
 | edge_functions | 113 |
 | tabelas | 310 |
-| migrations | 722 |
+| migrations | 723 |
 | cron_jobs | 44 |
 | testes | 1207 |
 | workflows | 21 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41094 nós · 69506 arestas · 2984 comunidades · grafo do commit `9787145d`
-- comunidades maiores: ref_components (460), ref_lib (351), ref_hooks (288), @tanstack/react-query (285), @testing-library/react (263), ref_integrations (244), react (233), ref_node_fs (225), expert-chat/index.ts (216), getCorsHeaders (214), ref_contexts (191), framer-motion (189)
+- 41098 nós · 69510 arestas · 3034 comunidades · grafo do commit `77b5e42b`
+- comunidades maiores: ref_lib (622), ref_integrations (561), ref_components (542), lucide-react (338), react (330), ref_node_fs (270), framer-motion (255), react-router-dom (230), expert-chat/index.ts (206), ref_pages (203), ref_node_assert (181), ref_stores (174)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -771,6 +771,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `77b5e42` fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)
 - 2026-12-09 `9787145` feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)
 - 2026-12-09 `8f1c764` docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)
 - 2026-12-09 `7c85c4b` ci(deploy): uma edge que falha não aborta a publicação das demais (#818)
@@ -785,7 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `df8a346` fix(banco): policy dos legados sem função na condição (guarda c50) (#819)
 - 2026-12-09 `e76d866` fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)
 - 2026-12-09 `2643b9b` feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)
-- 2026-12-09 `3d76426` docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

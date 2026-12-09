@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 722,
+ "migrations": 723,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -42395,7 +42395,7 @@
      "tipo": "timestamptz",
      "nn": true,
      "pk": false,
-     "default": "now() + interval '5 minutes'",
+     "default": "(now() + interval '5 minutes')",
      "ref": null
     },
     "id": {
@@ -42421,7 +42421,14 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "deny_non_service_role",
+     "comando": "all",
+     "para": "PUBLIC",
+     "tipo": "restrictive"
+    }
+   ],
    "indices": [
     {
      "nome": "idx_webauthn_challenges_user",

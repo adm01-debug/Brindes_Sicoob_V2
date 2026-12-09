@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9787145dbf023e657f8d808ddda1678feb336750",
+  "commit": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
   "branch": "main",
-  "data_commit": "2026-12-09T13:48:01Z",
+  "data_commit": "2026-12-09T10:48:59-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "77b5e42",
+    "data": "2026-12-09",
+    "assunto": "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)"
+   },
    {
     "sha": "9787145",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "c1eda33",
     "data": "2026-12-09",
     "assunto": "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)"
-   },
-   {
-    "sha": "50f911e",
-    "data": "2026-12-09",
-    "assunto": "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)"
    }
   ],
-  "arquivos_mudados_7d": 1014,
+  "arquivos_mudados_7d": 1015,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 147
+    "mudancas": 146
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5880,
+  "arquivos_total": 5881,
   "arquivos_codigo": 3656,
-  "linhas_codigo": 568541,
+  "linhas_codigo": 568545,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 433,
   "edge_functions": 113,
   "tabelas": 310,
-  "migrations": 722,
+  "migrations": 723,
   "cron_jobs": 44,
   "testes": 1207,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4334
+   "linhas": 4338
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2143
+   "linhas": 2147
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

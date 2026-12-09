@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)",
    "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)",
    "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)",
    "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)",
-   "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)",
-   "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)"
+   "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
