@@ -1,16 +1,19 @@
 # DB-32 — Checks de hardening dependem de job inexistente e de MFA "assumido"
 
 - Origem: Segurança/RBAC (Banco e migrations)
-- Status auditoria: STUB/MOCK | Prioridade: P2 | Esforco: P
-- Impacto no negocio: o painel de segurança mostra falha permanente, o que gera alarme diário a admins e acostuma a ignorar alertas, e ao mesmo tempo dá ponto de MFA sem conferir.
+- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. Migration `20261207190000_corrigir_checks_hardening_db32.sql` passou a consultar o job
+real (`cron.job.jobname = 'cleanup-security-logs'`, não o `'cleanup-security-logs-daily'` que nunca
+existiu) e a medir MFA de verdade por fatores verificados em `auth.mfa_factors` para admin/dev, em vez do
+ponto fixo assumido. `20261207370000_db32_hardening_sem_regredir_notificacao.sql` preserva a correção.
 
 ## O que falta (auditoria)
 
-alinhar o nome do job (ou consultar pelo comando) e medir MFA de verdade (por exemplo, fatores verificados de admin/dev em `auth.mfa_factors`).
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +38,4 @@ alinhar o nome do job (ou consultar pelo comando) e medir MFA de verdade (por ex
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: correção já está em `main` desde 07/12/2026.

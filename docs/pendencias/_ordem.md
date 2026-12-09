@@ -59,7 +59,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 53 | EDG-20 | P1 | STUB/MOCK | E-mail transacional responde 501 |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
 | 55 | EDG-32 | P1 | ORFA | `verify-email` confirma e-mail de qualquer conta pelo UUID |
-| 56 | EDG-41 | P1 | ORFA | 13 rotinas "de cron" sem agendamento |
+| 56 | EDG-41 | P2 | PARCIAL | 13 rotinas "de cron" sem agendamento |
 | 57 | FE-002 | P1 | PRONTO | "Monte seu Kit" leva a rota inexistente `/kit-builder` |
 | 58 | FE-003 | P1 | PRONTO | Links para `/catalogo` (rota inexistente) |
 | 59 | FE-005 | P1 | ORFA | `/admin/cadastros` aponta para a página errada; submenu e "novo produto" quebrad |
@@ -216,7 +216,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
-| 213 | DB-32 | P2 | STUB/MOCK | Checks de hardening dependem de job inexistente e de MFA "assumido" |
+| 213 | DB-32 | P2 | RESOLVIDO | Checks de hardening dependem de job inexistente e de MFA "assumido" |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | ORFA | Flow em "modo CRM" (análise do cliente) inalcançável |
@@ -529,7 +529,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 523 | DB-33 | P3 | STUB/MOCK | Seed e provisionamento de cenários QA fictícios |
 | 524 | DB-34 | P3 | STUB/MOCK | Processador de exportação v3 marca job concluído sem gerar arquivo |
 | 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
-| 526 | DB-37 | P3 | NAO_INICIADA | Expurgo do cache de insights de IA |
+| 526 | DB-37 | P3 | RESOLVIDO | Expurgo do cache de insights de IA |
 | 527 | DB-38 | P3 | PARCIAL | Monitoramento de entrega de webhooks com alerta |
 | 528 | DB-39 | P3 | NAO_INICIADA | Blog e portfólio (CMS) sem tela |
 | 529 | DB-42 | P3 | BLOQUEADA_EXTERNA | Decisões de arquitetura pendentes sobre objetos de schema |

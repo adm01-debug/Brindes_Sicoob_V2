@@ -1,16 +1,20 @@
 # DB-37 — Expurgo do cache de insights de IA
 
 - Origem: IA (Banco e migrations)
-- Status auditoria: NAO_INICIADA | Prioridade: P3 | Esforco: P
-- Impacto no negocio: baixo; a tabela cresce indefinidamente e o documento promete uma rotina inexistente.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum, após a migration abaixo aplicada em produção.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. `public.ai_insights_cache` (migration `20260418131950`) já tinha `expires_at` e índice sobre
+a coluna; faltava o job. Migration `20261209260000_expurgo_cache_insights_ia.sql` agenda
+`expurgo-cache-insights-ia` (03:41 UTC diário, `DELETE ... WHERE expires_at < now()`), mesmo padrão de
+`20261127190000_prune_cron_job_run_details.sql`. Entrada na allowlist de aplicação
+(`scripts/db/apply-sicoob-migrations.mjs`) no mesmo PR.
 
 ## O que falta (auditoria)
 
-função de expurgo e job.
+aplicar a migration em produção (dispatch `APLICAR` depois do merge).
 
 ## Camadas afetadas
 
@@ -35,3 +39,5 @@ função de expurgo e job.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026 (código/migration); falta só a aplicação em produção via
+  `apply-sicoob-migrations.yml`.
