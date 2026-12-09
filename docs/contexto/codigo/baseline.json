@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
+  "commit": "878f18daff9226607852582b087eaedafe252231",
   "branch": "main",
-  "data_commit": "2026-12-08T23:29:09-03:00",
+  "data_commit": "2026-12-09T00:03:28-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "878f18d",
+    "data": "2026-12-09",
+    "assunto": "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)"
+   },
    {
     "sha": "3081620",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "30260da",
     "data": "2026-12-08",
     "assunto": "docs(edges): EDG-55 medido - excedente de vagas caiu de 6 para 3 (#762)"
-   },
-   {
-    "sha": "a0cd839",
-    "data": "2026-12-08",
-    "assunto": "infra(deploy): pipeline de entrega com dry-run, publicador unico e smoke (QA-40) (#681)"
    }
   ],
-  "arquivos_mudados_7d": 865,
+  "arquivos_mudados_7d": 854,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
@@ -258,10 +258,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -272,6 +268,10 @@
    {
     "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
+    "mudancas": 7
    },
    {
     "arquivo": "src/App.tsx",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5754,
+  "arquivos_total": 5755,
   "arquivos_codigo": 3559,
   "linhas_codigo": 555911,
   "rotas": 163,
@@ -326,7 +326,7 @@
   "hooks": 422,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 699,
+  "migrations": 700,
   "cron_jobs": 44,
   "testes": 1154,
   "workflows": 21,
@@ -1415,8 +1415,7 @@
    "admin_audit_log_y2026_m12",
    "admin_audit_log_y2027_m01",
    "admin_audit_log_y2027_m02",
-   "admin_audit_log_y2027_m03",
-   "monthly_health_reports"
+   "admin_audit_log_y2027_m03"
   ],
   "tabelas_usadas_sem_definicao": [
    "avatars",

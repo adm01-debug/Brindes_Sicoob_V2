@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3081620b1c` · branch `main` · 2026-12-09 02:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `878f18daff` · branch `main` · 2026-12-09 03:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -462,7 +462,6 @@
 | rls | `espelho_colaboradores`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `espelho_fornecedores`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa |  |
-| rls | `monthly_health_reports`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/components/admin/connections/MonthlyHealthReportHistory.tsx` |
 | rls | `scheduled_notifications`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/hooks/useNotificationOmnichannel.ts` |
 | rls | `sicoob_budget_audit`: acessada do front (1 arquivo(s)) sem RLS (não encontrado) | `src/services/sicoob/budgetService.ts` |
 | rls | `sincronizacoes_execucoes`: RLS ligado sem nenhuma política → só service_role acessa |  |

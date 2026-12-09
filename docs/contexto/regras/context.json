@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
+  "sha": "878f18daff9226607852582b087eaedafe252231",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 02:39 UTC",
-  "files_total": 5758,
-  "code_files": 4302,
-  "code_lines": 629446
+  "generated_at": "2026-12-09 03:31 UTC",
+  "files_total": 5759,
+  "code_files": 4303,
+  "code_lines": 629620
  },
  "version": "1.3.2",
- "facts_hash": "e27c80d481559b22",
+ "facts_hash": "b5a3608b5f42ef9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1676,
    ".tsx": 1624,
-   ".sql": 764,
+   ".sql": 765,
    ".mjs": 169,
    ".py": 76,
    ".cjs": 7,
@@ -23856,63 +23856,63 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "period",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "status",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "metrics",
       "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "recipients",
       "type": "text[] NOT NULL DEFAULT '{}'::text[]",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "generated_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "sent_at",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "provider_message_id",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      },
      {
       "name": "created_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
+      "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
      }
     ],
     "constraints": [
@@ -23920,7 +23920,7 @@
      "CONSTRAINT monthly_health_reports_status_check CHECK (status IN ('Healthy', 'Degraded', 'Critical'))",
      "CONSTRAINT monthly_health_reports_period_unique UNIQUE (period)"
     ],
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
     "comment": "DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue.",
     "origin": "migration"
    },
@@ -36188,16 +36188,6 @@
     "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    },
    {
-    "name": "monthly_health_reports_admin_read",
-    "table": "monthly_health_reports",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
     "name": "ai_workflows_leitura_propria",
     "table": "ai_workflows",
     "cmd": "SELECT",
@@ -36306,6 +36296,16 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql"
+   },
+   {
+    "name": "monthly_health_reports_admin_read",
+    "table": "monthly_health_reports",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
    }
   ],
   "triggers": [
@@ -44623,7 +44623,7 @@
     "args": "",
     "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
@@ -50699,6 +50699,14 @@
     "unique": false,
     "where": "WHERE consolidation_id IS NOT NULL",
     "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
+   },
+   {
+    "name": "idx_monthly_health_reports_period_desc",
+    "table": "monthly_health_reports",
+    "columns": "period DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
    }
   ],
   "cron_jobs": [
@@ -51530,6 +51538,7 @@
    "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
    "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+   "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -51825,7 +51834,8 @@
    "coupon_redemptions": "enabled",
    "webauthn_challenges": "enabled",
    "audit_evidence": "enabled",
-   "health_probe_runs": "enabled"
+   "health_probe_runs": "enabled",
+   "monthly_health_reports": "enabled"
   },
   "grants": [
    {
@@ -59739,6 +59749,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
    }
   ],
   "raises": [
@@ -73078,8 +73152,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 699,
-   "lines": 65482,
+   "files": 700,
+   "lines": 65656,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -166857,16 +166931,6 @@
     "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
    },
    {
-    "name": "monthly_health_reports_admin_read",
-    "table": "monthly_health_reports",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'admin')",
-    "check": "",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql"
-   },
-   {
     "name": "ai_workflows_leitura_propria",
     "table": "ai_workflows",
     "cmd": "SELECT",
@@ -166975,6 +167039,16 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql"
+   },
+   {
+    "name": "monthly_health_reports_admin_read",
+    "table": "monthly_health_reports",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
    }
   ],
   "db_triggers": [
@@ -175292,7 +175366,7 @@
     "args": "",
     "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Relatorio mensal de saude nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || ' …",
@@ -182500,7 +182574,7 @@
     ]
    },
    "monthly_health_reports": {
-    "rls": "não encontrado",
+    "rls": "enabled",
     "SELECT": [
      "authenticated: public.has_role(auth.uid(), 'admin')"
     ],
@@ -185069,13 +185143,6 @@
     "files": []
    },
    {
-    "table": "monthly_health_reports",
-    "issue": "acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
-    "files": [
-     "src/components/admin/connections/MonthlyHealthReportHistory.tsx"
-    ]
-   },
-   {
     "table": "scheduled_notifications",
     "issue": "front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários",
     "files": [
@@ -185437,6 +185504,7 @@
    "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
    "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+   "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -193829,6 +193897,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "monthly_health_reports",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_monthly_health_report",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
    }
   ],
   "guards": [
@@ -196976,13 +197108,6 @@
     "kind": "rls",
     "msg": "`espelho_transportadoras`: RLS ligado sem nenhuma política → só service_role acessa",
     "where": []
-   },
-   {
-    "kind": "rls",
-    "msg": "`monthly_health_reports`: acessada do front (1 arquivo(s)) sem RLS (não encontrado)",
-    "where": [
-     "src/components/admin/connections/MonthlyHealthReportHistory.tsx"
-    ]
    },
    {
     "kind": "rls",
@@ -269003,6 +269128,11 @@
    "lines": 148,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql": {
+   "path": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+   "lines": 174,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -286028,10 +286158,22 @@
   }
  },
  "git": {
-  "sha": "3081620b1c5f0dccad5deb7a6ab1482d3d55ed1b",
+  "sha": "878f18daff9226607852582b087eaedafe252231",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "878f18d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)",
+    "files": [
+     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+    ]
+   },
    {
     "sha": "3081620",
     "date": "2026-12-08",
@@ -286422,33 +286564,24 @@
     "author": "adm01-debug",
     "subject": "docs(lacunas): DOC-27, EDG-22 e EDG-46 medidos na main (#710)",
     "files": []
-   },
-   {
-    "sha": "4df4304",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/bi/ShareDossierButton.tsx",
-     "src/pages/BusinessIntelligencePage.tsx",
-     "tests/components/bi/ShareDossierButton.test.tsx",
-     "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
+    5
+   ],
+   [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    4
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     4
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
+    "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
+    2
    ],
    [
     ".github/workflows/e2e.yml",
@@ -286463,8 +286596,12 @@
     2
    ],
    [
-    "src/pages/BusinessIntelligencePage.tsx",
-    2
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    1
+   ],
+   [
+    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+    1
    ],
    [
     "docs/RECUPERACAO/lote-arquivos-soltos.md",
@@ -286508,14 +286645,6 @@
    ],
    [
     "src/components/product-registration/index.ts",
-    1
-   ],
-   [
-    "src/components/product-registration/productFormTypes.ts",
-    1
-   ],
-   [
-    "src/components/product-registration/sections/BasicDataSection.tsx",
     1
    ]
   ]

@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (3305)",
    "Markdown (974)",
-   "SQL (764)",
+   "SQL (765)",
    "JSON (300)",
    "JavaScript (181)",
    "Python (76)",
@@ -2683,8 +2683,7 @@
    "admin_audit_log_y2026_m12",
    "admin_audit_log_y2027_m01",
    "admin_audit_log_y2027_m02",
-   "admin_audit_log_y2027_m03",
-   "monthly_health_reports"
+   "admin_audit_log_y2027_m03"
   ]
  },
  "feature_flags": {

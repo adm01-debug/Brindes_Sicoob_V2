@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)",
    "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)",
    "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)",
    "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)",
-   "docs: instruções dos agentes apontam para a equipe Vercel nova",
-   "chore(migrations): remove arquivo duplicado da vers?o 20261201210000"
+   "docs: instruções dos agentes apontam para a equipe Vercel nova"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
