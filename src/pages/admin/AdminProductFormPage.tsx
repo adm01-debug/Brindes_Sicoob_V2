@@ -10,15 +10,24 @@ import { invokeExternalDbSingle, fetchPromobrindProductById, getProductImageUrl,
 import { useAuditLog } from '@/hooks/admin/useAuditLog';
 import { toast } from 'sonner';
 import { type ProductFormData } from '@/components/admin/products/ProductFormSchema';
-import { Loader2, ArrowLeft, History, Pencil, Copy, FileDown } from 'lucide-react';
+import { Loader2, ArrowLeft, History, Pencil, Copy, FileDown, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { PageSEO } from "@/components/seo/PageSEO";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 // Lazy load heavy sub-components
 const ProductFormFullscreen = lazyWithRetry(() => import('@/components/admin/products/ProductFormFullscreen').then(m => ({ default: m.ProductFormFullscreen })));
 const AuditHistory = lazyWithRetry(() => import('@/components/audit/AuditHistory').then(m => ({ default: m.AuditHistory })));
+
+/**
+ * EDG-05 / PLC-47: o contrato do catálogo mestre é somente leitura
+ * (`_shared/external-db-config.ts` mantém `PERMISSIONS.products = ['select']`).
+ * Os produtos são mantidos no Promo Gifts V4 e chegam aqui por sincronização,
+ * então esta tela é de consulta — salvar aqui sempre terminava em 403.
+ */
+const CATALOG_READ_ONLY = true;
 
 type EditableProduct = PromobrindProduct & Partial<Omit<ProductFormData, keyof PromobrindProduct>> & {
   videos?: string[] | null;
@@ -284,6 +293,7 @@ interface ProductPageContentProps {
   product: EditableProduct | null;
   duplicateProduct: EditableProduct | null;
   onSubmit: (data: ProductFormData, images: string[]) => Promise<void>;
+  readOnly?: boolean;
   isSaving: boolean;
   navigate: Navigate;
 }
@@ -304,6 +314,7 @@ function ProductPageContent(props: ProductPageContentProps) {
       productImages={source ? productImages(source) : []}
       productId={props.isEdit ? props.id : undefined}
       onSubmit={props.onSubmit}
+      readOnly={props.readOnly}
       onCancel={() => props.navigate('/admin/cadastros')}
       isSaving={props.isSaving}
       isEdit={props.isEdit}
@@ -366,6 +377,10 @@ export default function AdminProductFormPage() {
   }, [id, isEdit, navigate]);
 
   const handleFormSubmit = async (data: ProductFormData, images: string[]) => {
+    if (CATALOG_READ_ONLY) {
+      toast.error('Catálogo somente leitura: o produto é mantido no Promo Gifts V4.');
+      return;
+    }
     setIsSaving(true);
     try {
       const duplicate = await duplicateSkuProduct(data, isEdit, product);
@@ -409,7 +424,19 @@ export default function AdminProductFormPage() {
 
         {/* Content */}
         <Suspense fallback={<div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}>
+          {CATALOG_READ_ONLY && (
+            <Alert data-testid="catalog-read-only-alert">
+              <Lock className="h-4 w-4" />
+              <AlertTitle>Catálogo somente leitura</AlertTitle>
+              <AlertDescription>
+                Os produtos deste catálogo são mantidos no Promo Gifts V4 e chegam aqui pela
+                sincronização. Alterações devem ser feitas na origem; esta tela serve para consulta,
+                histórico de alterações, duplicar para orçamento e exportar.
+              </AlertDescription>
+            </Alert>
+          )}
           <ProductPageContent activeTab={activeTab} isEdit={isEdit} id={id} product={product}
+            readOnly={CATALOG_READ_ONLY}
             duplicateProduct={duplicateProduct} onSubmit={handleFormSubmit} isSaving={isSaving} navigate={navigate} />
         </Suspense>
       </div>

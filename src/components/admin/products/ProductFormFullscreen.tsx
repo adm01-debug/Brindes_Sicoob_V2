@@ -30,6 +30,8 @@ interface ProductFormFullscreenProps {
   onCancel: () => void;
   isSaving: boolean;
   isEdit: boolean;
+  /** EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */
+  readOnly?: boolean;
 }
 
 interface SaveProductButtonProps {
@@ -37,6 +39,7 @@ interface SaveProductButtonProps {
   isDuplicate: boolean;
   isEdit: boolean;
   expandedLabel?: boolean;
+  readOnly?: boolean;
 }
 
 interface StepperBarProps extends SaveProductButtonProps {
@@ -189,14 +192,26 @@ function getStepErrors(errorFields: string[]): number[] {
   ));
 }
 
-function SaveProductButton({ isSaving, isDuplicate, isEdit, expandedLabel = false }: SaveProductButtonProps) {
-  const label = expandedLabel
-    ? (isEdit ? 'Salvar produto' : 'Criar produto')
-    : (isEdit ? 'Salvar' : 'Criar');
+const READ_ONLY_HINT = 'O catálogo é mantido no Promo Gifts V4; alterações entram por sincronização.';
+
+export function saveLabel(isEdit: boolean, expandedLabel: boolean, readOnly: boolean): string {
+  if (readOnly) return 'Somente leitura';
+  if (expandedLabel) return isEdit ? 'Salvar produto' : 'Criar produto';
+  return isEdit ? 'Salvar' : 'Criar';
+}
+
+function SaveProductButton({ isSaving, isDuplicate, isEdit, expandedLabel = false, readOnly = false }: SaveProductButtonProps) {
+  const label = saveLabel(isEdit, expandedLabel, readOnly);
   const iconClassName = expandedLabel ? 'h-4 w-4' : 'h-3.5 w-3.5';
 
   return (
-    <Button type="submit" size="sm" disabled={isSaving || isDuplicate} className="gap-2 font-semibold shadow-sm">
+    <Button
+      type="submit"
+      size="sm"
+      disabled={isSaving || isDuplicate || readOnly}
+      title={readOnly ? READ_ONLY_HINT : undefined}
+      className="gap-2 font-semibold shadow-sm"
+    >
       {isSaving ? <Loader2 className={`${iconClassName} animate-spin`} /> : <Save className={iconClassName} />}
       {label}
     </Button>
@@ -386,6 +401,7 @@ export function ProductFormFullscreen({
   onCancel,
   isSaving,
   isEdit,
+  readOnly = false,
 }: ProductFormFullscreenProps) {
   const [images, setImages] = useState<string[]>(initialImages);
   const [skuManuallyEdited, setSkuManuallyEdited] = useState(isEdit);
@@ -534,6 +550,7 @@ export function ProductFormFullscreen({
         isSaving={isSaving}
         isDuplicate={isDuplicateSku}
         isEdit={isEdit}
+        readOnly={readOnly}
       />
 
       <div className="flex gap-6">
@@ -583,6 +600,7 @@ export function ProductFormFullscreen({
             isSaving={isSaving}
             isDuplicate={isDuplicateSku}
             isEdit={isEdit}
+            readOnly={readOnly}
           />
         </div>
 
@@ -610,6 +628,7 @@ export function ProductFormFullscreen({
         isSaving={isSaving}
         isDuplicate={isDuplicateSku}
         isEdit={isEdit}
+        readOnly={readOnly}
       />
     </form>
   );
