@@ -347,6 +347,7 @@ export const navGroups: NavGroup[] = [
           { icon: FlaskConical, label: 'Laboratório de QA', href: '/admin/qa/laboratorio', devOnly: true },
           { icon: Palette, label: 'Cores do design system', href: '/admin/design-system/colors' },
           { icon: ClipboardCheck, label: 'Saúde dos testes', href: '/admin/saude-testes' },
+          { icon: FlaskConical, label: 'Execuções de testes', href: '/admin/qualidade/suites' },
         ],
       },
       { icon: ShieldAlert, label: 'QA Pré-flight', href: '/admin/qa/preflight', devOnly: true },

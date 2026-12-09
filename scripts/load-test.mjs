@@ -1,7 +1,11 @@
 /**
  * Load and Stress Testing Script
  * Measures latency and stability under high concurrency.
+ *
+ * Opcional: com LOAD_TEST_RECORD=1 e SUPABASE_SERVICE_ROLE_KEY, grava o resultado em
+ * test_suites_runs (tela /admin/qualidade/suites). Sem a variável, nada muda.
  */
+import { recordTestSuiteRun, resolveGitSha } from './lib/test-suite-run-recorder.mjs';
 
 if (!process.env.VITE_SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
   console.error('❌ VITE_SUPABASE_URL e SUPABASE_ANON_KEY são obrigatórios. Configure no .env antes de rodar o load test.');
@@ -72,6 +76,29 @@ async function runLoadTest() {
   if (results.latencies.length === 0) violacoes.push('nenhuma resposta foi medida (todas as requisições falharam antes do fetch)');
   if (p95 > MAX_P95_MS) violacoes.push(`p95 ${p95}ms acima de ${MAX_P95_MS}ms`);
   if (errorRate > MAX_ERROR_RATE) violacoes.push(`taxa de erro ${errorRate.toFixed(2)}% acima de ${MAX_ERROR_RATE}%`);
+
+  await recordTestSuiteRun({
+    testType: 'load-test',
+    results: {
+      success: results.success,
+      failed: results.failed,
+      total: totalRequests,
+      p95_ms: p95,
+      avg_ms: Number(avg.toFixed(2)),
+      error_rate: Number(errorRate.toFixed(2)),
+      requests_per_sec: Number((totalRequests / (totalTime / 1000)).toFixed(2)),
+      total_time_ms: totalTime,
+      passed: violacoes.length === 0,
+      violations: violacoes,
+      limits: { max_p95_ms: MAX_P95_MS, max_error_rate: MAX_ERROR_RATE },
+    },
+    metadata: {
+      git_sha: resolveGitSha(),
+      target: TARGET_URL,
+      concurrency: CONCURRENCY,
+      total_requests: TOTAL_REQUESTS,
+    },
+  });
 
   if (violacoes.length > 0) {
     console.error(`\n❌ Load test reprovado: ${violacoes.join(' · ')}`);

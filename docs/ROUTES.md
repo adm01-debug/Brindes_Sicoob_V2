@@ -13,6 +13,7 @@
 | `/admin/cadastros/produtos/:id` | `@/pages/admin/AdminProductFormPage` |
 | `/admin/categories` | `@/pages/admin/AdminCategoriesPage` |
 | `/admin/qualidade-catalogo` | `@/pages/admin/AdminQualidadeCatalogoPage` |
+| `/admin/qualidade/suites` | `@/pages/admin/AdminTestSuitesPage` |
 | `/admin/centrais` | `@/pages/admin/AdminCentraisPage` |
 | `/admin/singulares` | `@/pages/admin/AdminSingularesPage` |
 | `/admin/pas` | `@/pages/admin/AdminPAsPage` |

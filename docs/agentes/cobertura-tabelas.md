@@ -28,6 +28,11 @@ Sobram 46 tabelas. Destas:
   `step_up_tokens`, `step_up_challenges`, `step_up_audit_log`, `quote_consolidations`,
   `sicoob_approval_deliveries`, `sicoob_approval_delivery_archive`,
   `sicoob_delivery_receipt_events`, `sicoob_invitation_events`, `admin_config_audit`.
+  Atualização de 09/12/2026: `test_suites_runs` ganhou tela e escritor. Leitura em
+  `/admin/qualidade/suites` (`useTestSuiteRuns`, RLS `can_view_telemetry()`); escrita só pela RPC
+  `registrar_test_suite_run` (service_role), chamada por `scripts/load-test.mjs` com
+  `LOAD_TEST_RECORD=1`. Migration `20261209100000`, ainda por aplicar. Fuzzing e simulação de
+  webhook continuam sem escritor.
 - **2 têm dados e nenhuma tela:** `mcp_access_violations` (2.060 linhas) e
   `quote_approval_evidence_keys` (1). O evento acontece e não há superfície para olhar.
 - **1 é órfã de verdade:** `push_subscriptions` (ver abaixo).
