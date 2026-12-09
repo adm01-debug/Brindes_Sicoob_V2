@@ -1,7 +1,7 @@
 /**
  * RLS — legados de singulares (`singulares`, `pa_singularidades`, `pontos_atendimento`)
  *
- * Contrato da migration `20261209200000_reconciliacao_estrutura_legada.sql`:
+ * Contrato da migration `20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql`:
  *   - leitura das duas tabelas com policy aberta (`... OR (true AND true)`) passa a ser
  *     só de supervisor ou acima, para authenticated; anon e PUBLIC sem acesso nenhum;
  *   - a RPC `reconciliar_estrutura_legada` é somente leitura e recusa quem não é supervisor;
@@ -11,23 +11,24 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-const SQL = readFileSync('supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql', 'utf8');
+const SQL = readFileSync('supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql', 'utf8');
 const SQL_SEM_COMENTARIO = SQL.replace(/^--.*$/gm, '');
 const TABELAS = ['singulares', 'pa_singularidades', 'pontos_atendimento'];
 
 describe('policies das tabelas legadas', () => {
-  it('remove as duas policies de SELECT abertas a anon', () => {
-    expect(SQL_SEM_COMENTARIO).toMatch(/DROP POLICY IF EXISTS "sicoob_merged_22fc7a23606ab25d_select" ON public\.pa_singularidades/);
-    expect(SQL_SEM_COMENTARIO).toMatch(/DROP POLICY IF EXISTS "sicoob_merged_accc35cdfa70dbbe_select" ON public\.pontos_atendimento/);
+  it('reescreve no lugar as duas policies de SELECT abertas a anon (sem DROP: a guarda exige 221 sicoob_merged_*)', () => {
+    expect(SQL_SEM_COMENTARIO).toMatch(/ALTER POLICY "sicoob_merged_22fc7a23606ab25d_select" ON public\.pa_singularidades/);
+    expect(SQL_SEM_COMENTARIO).toMatch(/ALTER POLICY "sicoob_merged_accc35cdfa70dbbe_select" ON public\.pontos_atendimento/);
+    expect(SQL_SEM_COMENTARIO).not.toMatch(/DROP POLICY/i);
+    expect(SQL_SEM_COMENTARIO).not.toMatch(/CREATE POLICY/i);
   });
 
-  it('cria só duas policies, ambas SELECT para authenticated com helper semântico e auth.uid() embrulhado', () => {
-    const policies = SQL_SEM_COMENTARIO.match(/CREATE POLICY[\s\S]*?;/g) ?? [];
-    expect(policies).toHaveLength(2);
-    for (const p of policies) {
-      expect(p).toMatch(/FOR SELECT/);
-      expect(p).toMatch(/TO authenticated/);
+  it('a nova condição é só supervisor ou acima, com helper semântico e auth.uid() embrulhado', () => {
+    const alteradas = SQL_SEM_COMENTARIO.match(/ALTER POLICY[\s\S]*?;/g) ?? [];
+    expect(alteradas).toHaveLength(2);
+    for (const p of alteradas) {
       expect(p).toMatch(/USING \(public\.is_supervisor_or_above\(\(SELECT auth\.uid\(\)\)\)\)/);
+      expect(p).not.toMatch(/\bTO\b/); // mantém os roles originais: o piso de policies public da guarda não cai
     }
   });
 

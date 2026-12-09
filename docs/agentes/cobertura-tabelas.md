@@ -45,7 +45,7 @@ Sobram 46 tabelas. Destas:
   `reconciliar_estrutura_legada`, supervisor ou acima). Compara as três com `cooperativas` e
   `postos_atendimento` por código e mostra linhas, FKs de entrada e views. Medido em produção: as três
   têm 0 linhas, sem FK de entrada vinda de outra tabela. Nada é gravado, alterado ou apagado; a
-  migration `20261209200000`, ainda por aplicar, também fecha a leitura anônima de
+  migration `20261209210000` (a `20261209200000` foi recusada pela guarda de contrato por derrubar policies `sicoob_merged_*` e saiu do aplicador), ainda por aplicar, também fecha a leitura anônima de
   `pa_singularidades` e `pontos_atendimento`. Remover as tabelas continua decisão do dono
   (`docs/execucao/decisoes_pendentes.md` seção 8).
 - **2 têm dados e nenhuma tela:** `mcp_access_violations` (2.060 linhas) e
