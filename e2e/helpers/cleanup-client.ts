@@ -76,8 +76,8 @@ export function loadCleanupConfig(): CleanupConfig | null {
   const noNameFilter = process.env.E2E_CLEANUP_NO_NAME_FILTER === "1";
   const explicitPrefix = process.env.E2E_TEST_PREFIX?.trim();
   // Prefixo amplo (ex.: "%", "") purgaria dados fora do namespace E2E:
-  // só aceitamos um rótulo fechado em colchetes.
-  if (explicitPrefix && !/^\[[^\]]{1,40}\]$/.test(explicitPrefix)) {
+  // só aceitamos um rótulo fechado em colchetes (com sufixo opcional, sem curinga %).
+  if (explicitPrefix && !/^\[[^\]]{1,40}\][^%]{0,60}$/.test(explicitPrefix)) {
     throw new Error(
       "E2E_TEST_PREFIX deve ser um prefixo específico entre colchetes (ex.: [E2E]).",
     );

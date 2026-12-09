@@ -7,8 +7,11 @@ import { categoryTrend } from "@/hooks/bi/useClientCategoryAffinity";
 
 describe("categoryTrend", () => {
   it("nao afirma estabilidade quando nao ha janela anterior", () => {
-    expect(categoryTrend(null, 0, 500)).toBe("up");
-    expect(categoryTrend(null, 0, 0)).toBe("stable");
+    // RPC agregado, sem janela anterior: não se afirma tendência (null), nem "stable".
+    expect(categoryTrend(null, 0, 500)).toBeNull();
+    expect(categoryTrend(null, 0, 0)).toBeNull();
+    expect(categoryTrend(0, 0, 0)).toBeNull();
+    expect(categoryTrend(100, 0, 500)).toBe("up");
   });
 
   it("mantem os limiares de 15% quando ha base", () => {
