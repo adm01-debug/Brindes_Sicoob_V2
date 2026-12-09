@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1",
+  "sha": "192fb7aab846518483dadedfb5d12872dfcd87bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 05:26 UTC",
-  "files_total": 5772,
-  "code_files": 4314,
-  "code_lines": 631888
+  "generated_at": "2026-12-09 05:51 UTC",
+  "files_total": 5780,
+  "code_files": 4322,
+  "code_lines": 632912
  },
  "version": "1.3.2",
- "facts_hash": "bc8d684cf3946076",
+ "facts_hash": "cb31105e3b368d0e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,10 +407,10 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1676,
-   ".tsx": 1625,
-   ".sql": 775,
-   ".mjs": 169,
+   ".ts": 1679,
+   ".tsx": 1628,
+   ".sql": 776,
+   ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
    ".js": 6
@@ -34749,16 +34749,6 @@
     "src": "supabase/migrations/20260529192614_d5a5681b-e318-4850-9f2d-b6596a0d0625.sql"
    },
    {
-    "name": "Admins can manage test results",
-    "table": "test_suites_runs",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )",
-    "check": "",
-    "src": "supabase/migrations/20260529193319_9305cf9b-52cf-477a-9ce2-8281a1450de9.sql"
-   },
-   {
     "name": "Central administra políticas de aprovação Sicoob",
     "table": "sicoob_approval_policies",
     "cmd": "ALL",
@@ -36307,6 +36297,16 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "Telemetry viewers can read test suite runs",
+    "table": "test_suites_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_view_telemetry()",
+    "check": "",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    }
   ],
   "triggers": [
@@ -45094,6 +45094,26 @@
      "optimization_queue"
     ]
    },
+   "registrar_test_suite_run": {
+    "args": "p_test_type text, p_results jsonb, p_metadata jsonb DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_texto text; BEGIN IF p_test_type IS NULL OR p_test_type NOT IN ('webhook-sim', 'load-test', 'fuzzing') THEN RAISE EXCEPTION 'test_type invalido: %', COALESCE(p_test_type, '<nulo>') USING ERRCODE = '22023'; END IF; IF p_results IS NULL OR jsonb_typeof(p_results) <> 'object' THEN RAISE EXCEPTION 'results deve ser um objeto JSON' USING ERRCODE = '22023'; END IF; IF p_metadata IS NOT NULL AND jsonb_typeof(p_metadata) <> 'object' THEN RAISE EXCEPTION 'metadata deve ser um objeto JSON' USING ERRCODE = '22023'; END IF; v_texto := p_results::text || COALESCE(p_metadata::text, ''); IF length(v_texto) > 65536 THEN RAISE EXCEPTION 'payload acima de 64 KB' USING ERRCODE = '22023'; E …",
+    "raises": [
+     "test_type invalido: %",
+     "results deve ser um objeto JSON",
+     "metadata deve ser um objeto JSON",
+     "payload acima de 64 KB",
+     "payload com credencial recusado"
+    ],
+    "tables": [
+     "test_suites_runs",
+     "v_id"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -50757,6 +50777,14 @@
     "unique": false,
     "where": "WHERE status IN ('scheduled', 'failed')",
     "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "name": "idx_test_suites_runs_tipo_executado",
+    "table": "test_suites_runs",
+    "columns": "test_type, executed_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    }
   ],
   "cron_jobs": [
@@ -51599,6 +51627,7 @@
    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+   "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -60153,6 +60182,78 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    }
   ],
   "raises": [
@@ -61060,6 +61161,31 @@
     "function": "dispatch_sicoob_quote_consolidation",
     "msg": "Nenhum orçamento pôde ser convertido em pedido.",
     "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "test_type invalido: %",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "results deve ser um objeto JSON",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "metadata deve ser um objeto JSON",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "payload acima de 64 KB",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "payload com credencial recusado",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    },
    {
     "function": "assume_igual",
@@ -63066,6 +63192,18 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 1
+   },
+   {
+    "path": "",
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "component": "AdminTestSuitesPage.test",
+    "tables_transitive": [
+     "cms_config",
+     "test_suites_runs"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [],
+    "deps_count": 16
    },
    {
     "path": "",
@@ -67332,6 +67470,13 @@
     "file": "src/routes/config/admin.ts"
    },
    {
+    "path": "/admin/qualidade/suites",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/rate-limit",
     "component": "lazyWithRetry",
     "guard": "",
@@ -70873,6 +71018,10 @@
     "file": "src/hooks/useTemplateSnapshot.ts"
    },
    {
+    "name": "useTestSuiteRuns",
+    "file": "src/hooks/useTestSuiteRuns.ts"
+   },
+   {
     "name": "useUndoStack",
     "file": "src/hooks/useUndoStack.ts"
    },
@@ -71522,8 +71671,8 @@
   },
   {
    "module": "scripts",
-   "files": 196,
-   "lines": 45599,
+   "files": 197,
+   "lines": 45696,
    "tables": [
     "a",
     "admin_audit_log",
@@ -71762,7 +71911,7 @@
   {
    "module": "src/components",
    "files": 1186,
-   "lines": 177412,
+   "lines": 177413,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72108,8 +72257,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 338,
-   "lines": 52495,
+   "files": 339,
+   "lines": 52588,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72208,6 +72357,7 @@
     "simulator_wizard_drafts",
     "system_settings",
     "telemetry_events",
+    "test_suites_runs",
     "user_comparisons",
     "user_known_devices",
     "user_onboarding",
@@ -72404,7 +72554,7 @@
   {
    "module": "src/lib",
    "files": 176,
-   "lines": 23827,
+   "lines": 23828,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72572,8 +72722,8 @@
   },
   {
    "module": "src/pages",
-   "files": 207,
-   "lines": 55613,
+   "files": 208,
+   "lines": 55944,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -72808,7 +72958,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 600,
+   "lines": 604,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -73504,8 +73654,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 710,
-   "lines": 67384,
+   "files": 711,
+   "lines": 67474,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73622,8 +73772,8 @@
   },
   {
    "module": "tests",
-   "files": 899,
-   "lines": 110859,
+   "files": 903,
+   "lines": 111266,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76264,6 +76414,11 @@
      "supabase/functions/monthly-health-report/report-data.ts"
     ]
    },
+   "test_suites_runs": {
+    "select": [
+     "src/hooks/useTestSuiteRuns.ts"
+    ]
+   },
    "tools_runtime": {
     "select": [
      "scripts/ai-context/gerar.unit.mjs"
@@ -77959,6 +78114,13 @@
    "telemetry_query_performance": [
     "created_at",
     "severity"
+   ],
+   "test_suites_runs": [
+    "executed_at",
+    "id",
+    "metadata",
+    "results",
+    "test_type"
    ],
    "user_comparisons": [
     "client_name",
@@ -80483,7 +80645,6 @@
    "sync_jobs",
    "t_ids",
    "template_versions",
-   "test_suites_runs",
    "two_factor_secrets",
    "user_2fa_settings",
    "user_allowed_ips",
@@ -82171,6 +82332,16 @@
     "file": "src/hooks/useTechniqueRecommendations.ts",
     "name": "SortOption",
     "values": "recommended | price_asc | price_desc | time_asc | time_desc | popularity"
+   },
+   {
+    "file": "src/hooks/useTestSuiteRuns.ts",
+    "name": "TestSuitePeriod",
+    "values": "7d | 30d | 90d | all"
+   },
+   {
+    "file": "src/hooks/useTestSuiteRuns.ts",
+    "name": "TEST_SUITE_TYPES",
+    "values": "\"load-test\", \"fuzzing\", \"webhook-sim\""
    },
    {
     "file": "src/hooks/useTransactionalEmail.ts",
@@ -87058,6 +87229,14 @@
    {
     "file": "src/pages/admin/AdminSingularesPage.tsx",
     "msg": "Nome e código são obrigatórios"
+   },
+   {
+    "file": "src/pages/admin/AdminTestSuitesPage.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/AdminTestSuitesPage.tsx",
+    "msg": ">\n      <AlertTitle>Não foi possível carregar as execuções</AlertTitle>\n      <AlertDescription className="
    },
    {
     "file": "src/pages/admin/AdminVerbasPage.tsx",
@@ -105997,6 +106176,11 @@
     "value": "'Nada para exportar ainda.'"
    },
    {
+    "file": "src/pages/admin/AdminTestSuitesPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
+   },
+   {
     "file": "src/pages/admin/RlsDenialsAdminPage.tsx",
     "name": "ALERT_THRESHOLD_24H",
     "value": "10"
@@ -113709,6 +113893,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -123672,6 +123862,10 @@
    {
     "file": "src/hooks/useSupplierSalesRanking.ts",
     "line": "staleTime: 10 * 60 * 1000, // 10 min cache"
+   },
+   {
+    "file": "src/hooks/useTestSuiteRuns.ts",
+    "line": "const desde = new Date(Date.now() - PERIOD_DAYS[period] * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "src/hooks/useVariantStock.ts",
@@ -143654,6 +143848,38 @@
     "name": "criar template novo continua nascendo ativo e com categoria padrão"
    },
    {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "useTestSuiteRuns"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "lê test_suites_runs paginado, da execução mais recente para a mais antiga"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "aplica filtro de tipo e de período"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "lista vazia devolve uma página e zero execuções"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "summarizeTestSuiteRun"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "extrai veredito, p95, taxa de erro e commit do teste de carga"
+   },
+   {
+    "file": "tests/hooks/useTestSuiteRuns.test.tsx",
+    "name": "tipos sem esses campos voltam nulos"
+   },
+   {
     "file": "tests/hooks/useTransactionalEmail.test.ts",
     "name": "confirmação de email transacional"
    },
@@ -150746,6 +150972,30 @@
     "name": "defaults to "
    },
    {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "AdminTestSuitesPage"
+   },
+   {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "mostra o carregamento"
+   },
+   {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "mostra o erro e permite tentar de novo"
+   },
+   {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "mostra o estado vazio com o comando para gravar a primeira execução"
+   },
+   {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "lista execuções com veredito, p95, taxa de erro e commit, e abre o detalhe"
+   },
+   {
+    "file": "tests/pages/AdminTestSuitesPage.test.tsx",
+    "name": "consulta a primeira página, sem filtro, ao abrir"
+   },
+   {
     "file": "tests/pages/AdminVideoVariantsPage.test.tsx",
     "name": "AdminVideoVariantsPage"
    },
@@ -152004,6 +152254,58 @@
    {
     "file": "tests/rls/telemetry-logs-connections-access.test.ts",
     "name": "${role} → ${expected ? "
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "policies de test_suites_runs"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "RLS segue ligada"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "remove a policy antiga ALL/public sem WITH CHECK"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "cria uma única policy, de SELECT, para authenticated, com helper semântico"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "nunca usa has_role cru nem checagem direta de papel"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "authenticated só recebe SELECT; anon e PUBLIC ficam sem nada"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "RPC registrar_test_suite_run"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "é SECURITY DEFINER com search_path fixo"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "EXECUTE só para service_role"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "aceita só os três tipos de suíte e recusa credencial no payload"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "matriz de leitura por papel"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "%s lê test_suites_runs somente se enxerga telemetria"
+   },
+   {
+    "file": "tests/rls/test_suites_runs.test.ts",
+    "name": "vendedor (agente) e anon não leem nem gravam"
    },
    {
     "file": "tests/routes/app-router-parity.test.tsx",
@@ -153904,6 +154206,46 @@
    {
     "file": "tests/scripts/supabase-js-version-spread.test.ts",
     "name": "o módulo compartilhado fala uma versão só"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "recordTestSuiteRun"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "sem chave service_role avisa e não grava"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "chama a RPC registrar_test_suite_run com a chave só nos headers"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "HTTP de erro e falha de rede viram aviso e nunca lançam"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "resolveGitSha"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "prefere GITHUB_SHA, cai para git e devolve null se falhar"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "scripts/load-test.mjs"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "grava antes de definir o código de saída, para que a gravação nunca o altere"
+   },
+   {
+    "file": "tests/scripts/test-suite-run-recorder.test.ts",
+    "name": "não lê a chave service_role fora do gravador"
    },
    {
     "file": "tests/scripts/tscheck-files.test.ts",
@@ -165890,16 +166232,6 @@
     "src": "supabase/migrations/20260529192614_d5a5681b-e318-4850-9f2d-b6596a0d0625.sql"
    },
    {
-    "name": "Admins can manage test results",
-    "table": "test_suites_runs",
-    "cmd": "ALL",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )",
-    "check": "",
-    "src": "supabase/migrations/20260529193319_9305cf9b-52cf-477a-9ce2-8281a1450de9.sql"
-   },
-   {
     "name": "Central administra políticas de aprovação Sicoob",
     "table": "sicoob_approval_policies",
     "cmd": "ALL",
@@ -167448,6 +167780,16 @@
     "using": "false",
     "check": "false",
     "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "Telemetry viewers can read test suite runs",
+    "table": "test_suites_runs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_view_telemetry()",
+    "check": "",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    }
   ],
   "db_triggers": [
@@ -176235,6 +176577,26 @@
      "optimization_queue"
     ]
    },
+   "registrar_test_suite_run": {
+    "args": "p_test_type text, p_results jsonb, p_metadata jsonb DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; v_texto text; BEGIN IF p_test_type IS NULL OR p_test_type NOT IN ('webhook-sim', 'load-test', 'fuzzing') THEN RAISE EXCEPTION 'test_type invalido: %', COALESCE(p_test_type, '<nulo>') USING ERRCODE = '22023'; END IF; IF p_results IS NULL OR jsonb_typeof(p_results) <> 'object' THEN RAISE EXCEPTION 'results deve ser um objeto JSON' USING ERRCODE = '22023'; END IF; IF p_metadata IS NOT NULL AND jsonb_typeof(p_metadata) <> 'object' THEN RAISE EXCEPTION 'metadata deve ser um objeto JSON' USING ERRCODE = '22023'; END IF; v_texto := p_results::text || COALESCE(p_metadata::text, ''); IF length(v_texto) > 65536 THEN RAISE EXCEPTION 'payload acima de 64 KB' USING ERRCODE = '22023'; E …",
+    "raises": [
+     "test_type invalido: %",
+     "results deve ser um objeto JSON",
+     "metadata deve ser um objeto JSON",
+     "payload acima de 64 KB",
+     "payload com credencial recusado"
+    ],
+    "tables": [
+     "test_suites_runs",
+     "v_id"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -177259,6 +177621,31 @@
     "function": "dispatch_sicoob_quote_consolidation",
     "msg": "Nenhum orçamento pôde ser convertido em pedido.",
     "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "test_type invalido: %",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "results deve ser um objeto JSON",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "metadata deve ser um objeto JSON",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "payload acima de 64 KB",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "registrar_test_suite_run",
+    "msg": "payload com credencial recusado",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    },
    {
     "function": "assume_igual",
@@ -181173,6 +181560,7 @@
    "can_manage_quotes",
    "can_view_all_sales",
    "can_view_audit_logs",
+   "can_view_telemetry",
    "current_user_cooperativa_id",
    "current_user_pa_id",
    "get_user_cooperative_id",
@@ -185211,17 +185599,11 @@
    "test_suites_runs": {
     "rls": "enabled",
     "SELECT": [
-     "public: auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )"
+     "authenticated: public.can_view_telemetry()"
     ],
-    "INSERT": [
-     "public: auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )"
-    ],
-    "UPDATE": [
-     "public: auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )"
-    ],
-    "DELETE": [
-     "public: auth.jwt() ->> 'role' = 'service_role' OR EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND role = 'admin' )"
-    ]
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "two_factor_secrets": {
     "rls": "enabled",
@@ -185633,6 +186015,8 @@
    "scripts/generate-audit-dossier.mjs",
    "scripts/generate-enterprise-report.mjs",
    "scripts/inventario/gerar-banco.mjs",
+   "scripts/lib/test-suite-run-recorder.mjs",
+   "scripts/load-test.mjs",
    "scripts/qa/simular-acl-efetiva.py",
    "scripts/qa/simular-agendamento-outbox.py",
    "scripts/qa/simular-aprovacao-publica.py",
@@ -185675,6 +186059,7 @@
    "src/components/admin/connections/secretWhitelist.ts",
    "src/components/admin/security/DatabaseIntegrityCard.tsx",
    "src/components/admin/users/RoleAuditLogPanel.tsx",
+   "src/lib/rbac/route-matrix.ts",
    "src/lib/sensitive-masking.ts",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
    "supabase/cron/cron-config.sql",
@@ -185941,6 +186326,7 @@
    "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+   "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -185954,6 +186340,7 @@
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
+   "tests/rls/test_suites_runs.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tests/scenarios/contract-guard-postgres.scenario.mjs",
    "tests/scenarios/core-rls-audit.scenario.mjs",
@@ -185990,6 +186377,7 @@
    "tests/scripts/e2e-target.test.ts",
    "tests/scripts/e2e-workflow-preflight.test.ts",
    "tests/scripts/gates-hardening.test.ts",
+   "tests/scripts/test-suite-run-recorder.test.ts",
    "tests/security/edge-authz-bypass.test.ts",
    "tests/unit/e2e-cleanup-client.test.ts"
   ],
@@ -186290,6 +186678,7 @@
    "register_quote_price_attestation",
    "register_sicoob_clean_document",
    "registrar_ajuste_verba_pa",
+   "registrar_test_suite_run",
    "reject_sicoob_order",
    "reject_sicoob_order_without_approval",
    "reorder_sicoob_order_as_quote",
@@ -194678,6 +195067,78 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "test_suites_runs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_test_suite_run",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    }
   ],
   "guards": [
@@ -202429,7 +202890,7 @@
   },
   "scripts/load-test.mjs": {
    "path": "scripts/load-test.mjs",
-   "lines": 85,
+   "lines": 112,
    "env": [
     "LOAD_TEST_CONCURRENCY",
     "LOAD_TEST_MAX_ERROR_RATE",
@@ -202438,10 +202899,11 @@
     "SUPABASE_ANON_KEY",
     "VITE_SUPABASE_URL"
    ],
-   "doc": "Load and Stress Testing Script Measures latency and stability under high concurrency.",
+   "doc": "Load and Stress Testing Script Measures latency and stability under high concurrency. Opcional: com LOAD_TEST_RECORD=1 e SUPABASE_SERVICE_ROLE_KEY, grava o resultado em test_suites_runs (tela /admin/qualidade/suites). Sem a variável, nada muda.",
    "percents": [
     "? sortedLatencies[Math.min(sortedLatencies.length - 1, Math.floor(sortedLatencies.length * 0.95))]"
-   ]
+   ],
+   "uses_service_role": true
   },
   "scripts/md-to-pdf-stub.mjs": {
    "path": "scripts/md-to-pdf-stub.mjs",
@@ -203416,7 +203878,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2103,
+   "lines": 2107,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -204142,6 +204604,19 @@
     "function normalizeSpecPath"
    ],
    "doc": "Leitura fiel do JSON do reporter do Playwright, compartilhada por e2e-feature-summary e e2e-smoke-summary. Sem dependências: só lógica pura sobre o objeto já parseado."
+  },
+  "scripts/lib/test-suite-run-recorder.mjs": {
+   "path": "scripts/lib/test-suite-run-recorder.mjs",
+   "lines": 66,
+   "exports": [
+    "function resolveGitSha",
+    "function recordTestSuiteRun"
+   ],
+   "rule_comments": [
+    "Sem prazo, um Supabase que aceita a conexão e não responde seguraria o teste de carga até o timeout do runner."
+   ],
+   "doc": "Grava a execução de uma suíte não funcional em `public.test_suites_runs` pela RPC `registrar_test_suite_run` (EXECUTE só service_role). Opt-in: sem `LOAD_TEST_RECORD=1` não faz nada e o script chamador se comporta como sempre. Nunca lança nem altera o código de saída: falha de gravação vira aviso. A …",
+   "uses_service_role": true
   },
   "scripts/maintenance/lib.mjs": {
    "path": "scripts/maintenance/lib.mjs",
@@ -218652,7 +219127,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 784,
+   "lines": 785,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -235612,6 +236087,52 @@
     "useTemplateSnapshot"
    ]
   },
+  "src/hooks/useTestSuiteRuns.ts": {
+   "path": "src/hooks/useTestSuiteRuns.ts",
+   "lines": 93,
+   "exports": [
+    "const TEST_SUITE_TYPES",
+    "type TestSuiteType",
+    "const TEST_SUITE_TYPE_LABELS",
+    "type TestSuitePeriod",
+    "interface TestSuiteRun",
+    "interface TestSuiteRunSummary",
+    "function summarizeTestSuiteRun",
+    "function useTestSuiteRuns"
+   ],
+   "tables": [
+    {
+     "table": "test_suites_runs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "test_suites_runs": [
+     "executed_at",
+     "id",
+     "metadata",
+     "results",
+     "test_type"
+    ]
+   },
+   "enums": [
+    {
+     "name": "TestSuitePeriod",
+     "values": "7d | 30d | 90d | all"
+    },
+    {
+     "name": "TEST_SUITE_TYPES",
+     "values": "\"load-test\", \"fuzzing\", \"webhook-sim\""
+    }
+   ],
+   "doc": "useTestSuiteRuns — histórico das execuções de suítes não funcionais (teste de carga, fuzzing, simulação de webhook) gravadas em `test_suites_runs`. Leitura só para quem enxerga telemetria (RLS); a escrita é pela RPC `registrar_test_suite_run`, nunca do navegador.",
+   "hooks": [
+    "useTestSuiteRuns"
+   ],
+   "temporal": [
+    "const desde = new Date(Date.now() - PERIOD_DAYS[period] * 24 * 60 * 60 * 1000).toISOString();"
+   ]
+  },
   "src/hooks/useTransactionalEmail.ts": {
    "path": "src/hooks/useTransactionalEmail.ts",
    "lines": 47,
@@ -243552,7 +244073,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 182,
+   "lines": 183,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -243894,6 +244415,11 @@
     },
     {
      "field": "role",
+     "value": "admin",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
      "value": "dev",
      "kind": "escreve"
     },
@@ -244036,7 +244562,8 @@
     "- role:     papel mínimo necessário, na nomenclatura do app.",
     "* Validação leve de consistência: rotas dev SEMPRE devem exigir AAL2"
    ],
-   "doc": "SSOT auditável da matriz de acesso por rota. Esta tabela é a fonte única para a página /admin/rbac-rotas. Atualize SEMPRE que adicionar/remover uma rota técnica ou trocar guard. Convenções: - guard: componente real usado no roteador (App.tsx). - role: papel mínimo necessário, na nomenclatura do app. …"
+   "doc": "SSOT auditável da matriz de acesso por rota. Esta tabela é a fonte única para a página /admin/rbac-rotas. Atualize SEMPRE que adicionar/remover uma rota técnica ou trocar guard. Convenções: - guard: componente real usado no roteador (App.tsx). - role: papel mínimo necessário, na nomenclatura do app. …",
+   "uses_service_role": true
   },
   "src/lib/security/circuit-breaker.ts": {
    "path": "src/lib/security/circuit-breaker.ts",
@@ -247266,6 +247793,23 @@
     "custom={2.5 + i * 0.05}",
     "custom={3 + i * 0.05}",
     "transition: { delay: i * 0.08, duration: 0.4, ease: 'easeOut' },"
+   ]
+  },
+  "src/pages/admin/AdminTestSuitesPage.tsx": {
+   "path": "src/pages/admin/AdminTestSuitesPage.tsx",
+   "lines": 331,
+   "exports": [
+    "function AdminTestSuitesPage"
+   ],
+   "errors": [
+    ";\nimport { Badge } from ",
+    ">\n      <AlertTitle>Não foi possível carregar as execuções</AlertTitle>\n      <AlertDescription className="
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
+    }
    ]
   },
   "src/pages/admin/AdminUsuariosPage.tsx": {
@@ -250923,7 +251467,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 130,
+   "lines": 134,
    "exports": [
     "const adminRoutes"
    ],
@@ -250972,6 +251516,12 @@
     },
     {
      "path": "/admin/qualidade-catalogo",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/qualidade/suites",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -269939,6 +270489,11 @@
    "path": "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
    "lines": 64
   },
+  "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql": {
+   "path": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+   "lines": 90,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -278870,6 +279425,21 @@
     "criar template novo continua nascendo ativo e com categoria padrão"
    ]
   },
+  "tests/hooks/useTestSuiteRuns.test.tsx": {
+   "path": "tests/hooks/useTestSuiteRuns.test.tsx",
+   "lines": 94,
+   "is_test": true,
+   "tests": [
+    "useTestSuiteRuns",
+    "lê test_suites_runs paginado, da execução mais recente para a mais antiga",
+    "aplica filtro de tipo e de período",
+    "propaga o erro do banco",
+    "lista vazia devolve uma página e zero execuções",
+    "summarizeTestSuiteRun",
+    "extrai veredito, p95, taxa de erro e commit do teste de carga",
+    "tipos sem esses campos voltam nulos"
+   ]
+  },
   "tests/hooks/useTransactionalEmail.test.ts": {
    "path": "tests/hooks/useTransactionalEmail.test.ts",
    "lines": 32,
@@ -282364,6 +282934,19 @@
     "defaults to "
    ]
   },
+  "tests/pages/AdminTestSuitesPage.test.tsx": {
+   "path": "tests/pages/AdminTestSuitesPage.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "AdminTestSuitesPage",
+    "mostra o carregamento",
+    "mostra o erro e permite tentar de novo",
+    "mostra o estado vazio com o comando para gravar a primeira execução",
+    "lista execuções com veredito, p95, taxa de erro e commit, e abre o detalhe",
+    "consulta a primeira página, sem filtro, ao abrir"
+   ]
+  },
   "tests/pages/AdminVideoVariantsPage.test.tsx": {
    "path": "tests/pages/AdminVideoVariantsPage.test.tsx",
    "lines": 46,
@@ -283364,6 +283947,37 @@
     "Matriz role × tabela (telemetria/logs/conexões)",
     "${role} → ${expected ? "
    ]
+  },
+  "tests/rls/test_suites_runs.test.ts": {
+   "path": "tests/rls/test_suites_runs.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "role_checks": [
+    "admin"
+   ],
+   "calc_fns": [
+    {
+     "name": "canViewTelemetry",
+     "params": "r: Role",
+     "body": "['dev', 'supervisor', 'admin', 'manager'].includes(r);"
+    }
+   ],
+   "tests": [
+    "policies de test_suites_runs",
+    "RLS segue ligada",
+    "remove a policy antiga ALL/public sem WITH CHECK",
+    "cria uma única policy, de SELECT, para authenticated, com helper semântico",
+    "nunca usa has_role cru nem checagem direta de papel",
+    "authenticated só recebe SELECT; anon e PUBLIC ficam sem nada",
+    "RPC registrar_test_suite_run",
+    "é SECURITY DEFINER com search_path fixo",
+    "EXECUTE só para service_role",
+    "aceita só os três tipos de suíte e recusa credencial no payload",
+    "matriz de leitura por papel",
+    "%s lê test_suites_runs somente se enxerga telemetria",
+    "vendedor (agente) e anon não leem nem gravam"
+   ],
+   "uses_service_role": true
   },
   "tests/routes/app-router-parity.test.tsx": {
    "path": "tests/routes/app-router-parity.test.tsx",
@@ -285114,6 +285728,27 @@
     "as versões antigas não ganham adeptos: função nova nasce moderna",
     "o módulo compartilhado fala uma versão só"
    ]
+  },
+  "tests/scripts/test-suite-run-recorder.test.ts": {
+   "path": "tests/scripts/test-suite-run-recorder.test.ts",
+   "lines": 115,
+   "is_test": true,
+   "errors": [
+    "sem git"
+   ],
+   "tests": [
+    "recordTestSuiteRun",
+    "sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede",
+    "sem chave service_role avisa e não grava",
+    "chama a RPC registrar_test_suite_run com a chave só nos headers",
+    "HTTP de erro e falha de rede viram aviso e nunca lançam",
+    "resolveGitSha",
+    "prefere GITHUB_SHA, cai para git e devolve null se falhar",
+    "scripts/load-test.mjs",
+    "grava antes de definir o código de saída, para que a gravação nunca o altere",
+    "não lê a chave service_role fora do gravador"
+   ],
+   "uses_service_role": true
   },
   "tests/scripts/tscheck-files.test.ts": {
    "path": "tests/scripts/tscheck-files.test.ts",
@@ -286967,10 +287602,43 @@
   }
  },
  "git": {
-  "sha": "d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1",
+  "sha": "192fb7aab846518483dadedfb5d12872dfcd87bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "192fb7a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)",
+    "files": [
+     "docs/ROUTES.md",
+     "docs/agentes/cobertura-tabelas.md",
+     "scripts/automation.config.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/lib/test-suite-run-recorder.mjs",
+     "scripts/load-test.mjs",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/hooks/useTestSuiteRuns.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminTestSuitesPage.tsx",
+     "src/routes/config/admin.ts",
+     "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+     "tests/hooks/useTestSuiteRuns.test.tsx",
+     "tests/pages/AdminTestSuitesPage.test.tsx",
+     "tests/rls/test_suites_runs.test.ts",
+     "tests/scripts/test-suite-run-recorder.test.ts"
+    ]
+   },
+   {
+    "sha": "38aca55",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)",
+    "files": [
+     "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md"
+    ]
+   },
    {
     "sha": "d9d3119",
     "date": "2026-12-09",
@@ -287365,54 +288033,43 @@
      "src/pages/ProductMatchPage.tsx",
      "tests/pages/ProductMatchPage.catalogo-indisponivel.test.tsx"
     ]
-   },
-   {
-    "sha": "baf0339",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)",
-    "files": [
-     "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql"
-    ]
-   },
-   {
-    "sha": "8f3aa09",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(adr): ADR 0008 de soft-delete aceita com estado verificado no banco (DOC-44) (#732)",
-    "files": [
-     "docs/adr/0008-unified-soft-delete-policy.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    5
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    5
+    6
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     4
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    4
+   ],
+   [
+    "docs/ROUTES.md",
+    3
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    3
+   ],
+   [
+    "src/routes/config/admin.ts",
+    3
+   ],
+   [
     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
     3
    ],
    [
-    "docs/ROUTES.md",
+    "scripts/automation.config.json",
     2
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    2
-   ],
-   [
-    "src/routes/config/admin.ts",
+    "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md",
     2
    ],
    [
@@ -287428,43 +288085,35 @@
     2
    ],
    [
-    "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+    "docs/agentes/cobertura-tabelas.md",
     1
    ],
    [
-    "scripts/qa/simular-alcada-superior-sicoob.py",
+    "scripts/lib/test-suite-run-recorder.mjs",
     1
    ],
    [
-    "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "scripts/load-test.mjs",
     1
    ],
    [
-    "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+    "src/components/layout/SidebarReorganized.tsx",
     1
    ],
    [
-    "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+    "src/hooks/useTestSuiteRuns.ts",
     1
    ],
    [
-    "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    "src/pages/admin/AdminTestSuitesPage.tsx",
     1
    ],
    [
-    "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
     1
    ],
    [
-    "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+    "tests/hooks/useTestSuiteRuns.test.tsx",
     1
    ]
   ]

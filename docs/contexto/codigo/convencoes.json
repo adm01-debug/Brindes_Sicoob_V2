@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (141)"
+   "src/pages (142)"
   ],
   "componentes": [
    "src/components (1048)",
-   "src/pages (169)",
+   "src/pages (170)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (310)",
+   "src/hooks (311)",
    "src/components (68)",
    "src/pages (24)"
   ],
@@ -21,7 +21,7 @@
    "src/services (33)"
   ],
   "testes": [
-   "tests/ (875)",
+   "tests/ (879)",
    "e2e/ (157)",
    "outro (61)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1230)"
+  ".tsx (1231)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)",
+   "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)",
    "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)",
    "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
-   "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)",
-   "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida",
-   "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)"
+   "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

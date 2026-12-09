@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1230,
+ "total": 1231,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9194,7 +9194,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 784,
+   "linhas": 785,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14583,7 +14583,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "orfao": false
   },
   {
@@ -15623,7 +15623,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -15654,7 +15654,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 539,
+   "usado_por": 540,
    "orfao": false
   },
   {
@@ -15689,7 +15689,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 675,
+   "usado_por": 676,
    "orfao": false
   },
   {
@@ -15723,7 +15723,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 422,
+   "usado_por": 423,
    "orfao": false
   },
   {
@@ -16213,7 +16213,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -16250,7 +16250,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -16303,7 +16303,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -16412,7 +16412,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 83,
+   "usado_por": 84,
    "orfao": false
   },
   {
@@ -17244,6 +17244,22 @@
    "dominio": "pages/admin",
    "hooks_locais": [
     "useTheme"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminTestSuitesPage.tsx",
+   "exports": [
+    "AdminTestSuitesPage"
+   ],
+   "export_default": "AdminTestSuitesPage",
+   "linhas": 331,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useTestSuiteRuns"
    ],
    "tabelas": [],
    "edges": [],

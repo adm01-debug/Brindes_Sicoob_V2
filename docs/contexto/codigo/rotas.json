@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 164,
+  "urls": 165,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 124,
+  "itens_menu": 125,
   "lazy": 84
  },
  "urls": [
@@ -2680,6 +2680,43 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 28
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/qualidade/suites",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminTestSuitesPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useQuery",
+    "useState",
+    "useSyncExternalStore",
+    "useTestSuiteRuns"
+   ],
+   "hooks_locais": [
+    "useCmsConfig",
+    "useTestSuiteRuns"
+   ],
+   "tabelas": [
+    "cms_config",
+    "test_suites_runs"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -14532,6 +14569,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/qa/ReleaseEvidencesPage.tsx"
+  },
+  {
+   "rotulo": "Execuções de testes",
+   "destino": "/admin/qualidade/suites",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminTestSuitesPage.tsx"
   },
   {
    "rotulo": "Favoritos",

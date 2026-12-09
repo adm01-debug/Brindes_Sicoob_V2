@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 710,
+ "migrations": 711,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -435,6 +435,7 @@
   "register_quote_price_attestation",
   "register_sicoob_clean_document",
   "registrar_ajuste_verba_pa",
+  "registrar_test_suite_run",
   "reject_sicoob_invitation_event_mutation",
   "reject_sicoob_order",
   "reject_sicoob_order_without_approval",
@@ -40618,13 +40619,19 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can manage test results",
-     "comando": "all",
-     "para": "public",
+     "nome": "Telemetry viewers can read test suite runs",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "idx_test_suites_runs_tipo_executado",
+     "colunas": "test_type, executed_at DESC",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20260529193319_9305cf9b-52cf-477a-9ce2-8281a1450de9.sql",
    "colunas_types": {
@@ -40638,11 +40645,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "two_factor_secrets": {
    "colunas": {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 138,
+ "total": 139,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -520,7 +520,7 @@
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
    "descricao": "* Aplica somente migrations explicitamente autorizadas no banco de construção.",
-   "linhas": 2103,
+   "linhas": 2107,
    "env": [
     "GITHUB_ACTIONS",
     "GITHUB_REF",
@@ -1048,9 +1048,18 @@
    "orfao": false
   },
   {
+   "arquivo": "scripts/lib/test-suite-run-recorder.mjs",
+   "descricao": "* Grava a execução de uma suíte não funcional em `public.test_suites_runs`",
+   "linhas": 66,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
    "arquivo": "scripts/load-test.mjs",
    "descricao": "* Load and Stress Testing Script",
-   "linhas": 85,
+   "linhas": 112,
    "env": [
     "LOAD_TEST_CONCURRENCY",
     "LOAD_TEST_MAX_ERROR_RATE",

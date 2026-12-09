@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d9d3119dfc` · branch `main` · 2026-12-09 05:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192fb7aab8` · branch `main` · 2026-12-09 05:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1030,6 +1030,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dispatch_sicoob_quote_consolidation` | A consolidação não possui orçamentos. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
 | `dispatch_sicoob_quote_consolidation` | Orçamento sem vendedor responsável. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
 | `dispatch_sicoob_quote_consolidation` | Nenhum orçamento pôde ser convertido em pedido. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `registrar_test_suite_run` | test_type invalido: % | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | results deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | metadata deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | payload acima de 64 KB | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `registrar_test_suite_run` | payload com credencial recusado | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1541,6 +1546,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | StepUpAction | promote_dev \| demote_dev \| mcp_full_issue \| mcp_full_escalate \| mcp_key_revoke \| mcp_key_rotate \| secret_rotation \| secret_revoke | `src/hooks/useStepUpAuth.ts` |
 | IntelligenceFlag | hot-product \| stockout-risk \| stagnant \| negotiation-opportunity \| frequent-restock \| class-a | `src/hooks/useStockHistory.ts` |
 | SortOption | recommended \| price_asc \| price_desc \| time_asc \| time_desc \| popularity | `src/hooks/useTechniqueRecommendations.ts` |
+| TestSuitePeriod | 7d \| 30d \| 90d \| all | `src/hooks/useTestSuiteRuns.ts` |
+| TEST_SUITE_TYPES | "load-test", "fuzzing", "webhook-sim" | `src/hooks/useTestSuiteRuns.ts` |
 | EmailEventType | quote_sent \| quote_approved \| quote_rejected \| order_created \| sicoob_order_status_change \| sicoob_order_approval_request | `src/hooks/useTransactionalEmail.ts` |
 | AdminModule | users \| products \| categories \| newsletter \| cms \| telemetry \| security \| campaigns \| budgets | `src/hooks/admin/useAdminPermissions.ts` |
 | AuditAction | INSERT \| UPDATE \| DELETE | `src/hooks/admin/useAuditLog.ts` |
@@ -5199,7 +5206,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +291 linhas — lista completa em `context.json` | | |
+| … +292 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5422,6 +5429,7 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useSupplierFiscalData.ts` |
 | `staleTime: 60 * 60 * 1000, // 1h cache — supplier names rarely change` | `src/hooks/useSupplierNames.ts` |
 | `staleTime: 10 * 60 * 1000, // 10 min cache` | `src/hooks/useSupplierSalesRanking.ts` |
+| `const desde = new Date(Date.now() - PERIOD_DAYS[period] * 24 * 60 * 60 * 1000).toISOString();` | `src/hooks/useTestSuiteRuns.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useVariantStock.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useVariantStock.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useVariantSupplierSources.ts` |
@@ -5504,8 +5512,7 @@ _nenhum item encontrado_
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +133 linhas — lista completa em `context.json` | |
+| … +134 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5954,7 +5961,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1130 linhas — lista completa em `context.json` | |
+| … +1132 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6065,7 +6072,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8093 testes em 940 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8130 testes em 944 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6215,6 +6222,7 @@ _nenhum item encontrado_
 | `tests/lib/push-subscription.test.ts` | 13 | pushSubscriptions · reporta navegador sem suporte quando PushManager não existe · não inscreve quando a permissão foi negada · cria a inscrição e persiste com a chave natural (user_id, endpoint) … |
 | `tests/lib/tax-situation.test.ts` | 13 | parseTaxList · quebra por virgula, ponto e virgula e quebra de linha · descarta item vazio para a proposta nao ganhar virgula solta · remove repeticao sem diferenciar maiuscula de minuscula … |
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
+| `tests/rls/test_suites_runs.test.ts` | 13 | policies de test_suites_runs · RLS segue ligada · remove a policy antiga ALL/public sem WITH CHECK · cria uma única policy, de SELECT, para authenticated, com helper semântico … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
 | `tests/unit/lib/system/dev-gate/DevInfraGate.test.ts` | 13 | parseGateFlag · identifica valores verdadeiros · identifica valores falsos · retorna  … |
 | `tests/utils/colorSorting.test.ts` | 13 | colorSorting · sortByColorGroup · sorts by color group order (preto first, cinza last) · sorts dark before light within same group … |
@@ -6300,6 +6308,7 @@ _nenhum item encontrado_
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
+| `tests/scripts/test-suite-run-recorder.test.ts` | 10 | recordTestSuiteRun · sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede · sem chave service_role avisa e não grava · chama a RPC registrar_test_suite_run com a chave só nos headers … |
 | `tests/scripts/verifier-arguments.test.ts` | 10 | check-price-freshness-coverage — tolerância · COVERAGE_TOLERANCE_PP=%j é recusado (exit 2) · valor válido passa da validação (falha depois, por falta do coverage-summary) · check-edge-functions-health — --timeout … |
 | `tests/scripts/verify-supabase-functions-published.test.ts` | 10 | verifyPublishedFunctions · aceita função inalterada quando o deploy informa que não havia mudanças · aceita função recém-publicada com versão maior · rejeita função ausente na lista atual … |
 | `tests/security/portal-access-policy.test.ts` | 10 | política de acesso privilegiado do portal · falha fechado quando o usuário não possui papel · avalia todos os papéis sem permitir que vendedor amplie o acesso · nega CRM e clientId para vendedor … |
@@ -6367,9 +6376,7 @@ _nenhum item encontrado_
 | `tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx` | 8 | LimitIncreaseApprovalsCard · lista o pedido pendente com PA, solicitante e motivo · mostra o estado vazio quando não há pedidos pendentes · desabilita as duas decisões quando o banco nega autoridade … |
 | `tests/e2e/cleanup-name-filter-guard.test.ts` | 8 | cleanup E2E escopado pelo prefixo de nome · nasce com o filtro de nome ligado, sem precisar de configuração · honra o prefixo customizado do rodízio de testes · recusa prefixo amplo, que purgaria dados fora do namespace E2E … |
 | `tests/edge-functions/digest-notificacoes.test.ts` | 8 | geracao de digest de notificacoes · a edge cria digests via RPC em vez de descartar o agrupamento · nao cria resumo quando o usuario nao tem novidade na janela · nao empilha resumos pendentes do mesmo usuario … |
-| `tests/edge-functions/fila-notificacoes-agendadas.test.ts` | 8 | fila de notificacoes agendadas (F-057) · aceita a linha que send-notification grava · recusa linha sem lease: sem token nao ha como confirmar sem risco de entrega dupla · recusa payload sem titulo ou mensagem em vez de entregar vazio … |
-| `tests/hooks/useClientHealthScore.reliable-data.test.ts` | 8 | score de saúde com fonte comprovada · não trata o score sentinela desconhecido como um zero real · não fabrica score, potencial ou recomendação quando a amostra é insuficiente · não publica score global com amostra setorial insuficiente, mesmo havendo recência do cliente … |
-| … +640 linhas — lista completa em `context.json` | | |
+| … +644 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

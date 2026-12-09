@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1154,
+ "total": 1158,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 51,
-  "unit": 920
+  "unit": 924
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 875
+   "arquivos": 879
   },
   {
    "padrao": "e2e/",
@@ -6722,6 +6722,15 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/hooks/useTestSuiteRuns.test.tsx",
+   "tipo": "unit",
+   "linhas": 94,
+   "testa": [
+    "src/hooks/useTestSuiteRuns.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/hooks/useTransactionalEmail.test.ts",
    "tipo": "unit",
    "linhas": 32,
@@ -8032,6 +8041,16 @@
    "casos": 47
   },
   {
+   "arquivo": "tests/pages/AdminTestSuitesPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 107,
+   "testa": [
+    "src/hooks/useTestSuiteRuns.ts",
+    "src/pages/admin/AdminTestSuitesPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/pages/AdminVideoVariantsPage.test.tsx",
    "tipo": "unit",
    "linhas": 46,
@@ -8508,6 +8527,13 @@
    "linhas": 234,
    "testa": [],
    "casos": 15
+  },
+  {
+   "arquivo": "tests/rls/test_suites_runs.test.ts",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [],
+   "casos": 10
   },
   {
    "arquivo": "tests/routes/app-router-parity.test.tsx",
@@ -9240,6 +9266,15 @@
    "linhas": 113,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/scripts/test-suite-run-recorder.test.ts",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "scripts/lib/test-suite-run-recorder.mjs"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "tests/scripts/tscheck-files.test.ts",
@@ -10194,6 +10229,7 @@
   "scripts/lib/npm-audit-policy.mjs": 1,
   "scripts/lib/pid-lock.mjs": 1,
   "scripts/lib/playwright-report.mjs": 1,
+  "scripts/lib/test-suite-run-recorder.mjs": 1,
   "scripts/maintenance/lib.mjs": 1,
   "scripts/maintenance/run.mjs": 1,
   "scripts/release/build-version.mjs": 1,
@@ -10597,6 +10633,7 @@
   "src/hooks/useSupplierComparison.ts": 2,
   "src/hooks/useTechniquePricing.ts": 1,
   "src/hooks/useTemplateSnapshot.ts": 1,
+  "src/hooks/useTestSuiteRuns.ts": 2,
   "src/hooks/useTransactionalEmail.ts": 1,
   "src/hooks/useUnsavedChangesGuard.ts": 1,
   "src/hooks/useUrlState.ts": 1,
@@ -10736,6 +10773,7 @@
   "src/pages/admin/AdminLoginAttemptsPage.tsx": 1,
   "src/pages/admin/AdminNewsletterPage.tsx": 1,
   "src/pages/admin/AdminTelemetriaPage.tsx": 1,
+  "src/pages/admin/AdminTestSuitesPage.tsx": 1,
   "src/pages/admin/AdminVerbasPage.tsx": 1,
   "src/pages/admin/AdminVideoVariantsPage.tsx": 1,
   "src/pages/admin/RLSAuditPage.tsx": 1,

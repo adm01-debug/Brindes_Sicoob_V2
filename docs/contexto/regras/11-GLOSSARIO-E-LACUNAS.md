@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d9d3119dfc` · branch `main` · 2026-12-09 05:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `192fb7aab8` · branch `main` · 2026-12-09 05:51 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `video_variant_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +211 linhas — lista completa em `context.json` | | | |
+| … +213 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

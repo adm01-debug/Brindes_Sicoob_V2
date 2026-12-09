@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3306)",
+   "TypeScript (3312)",
    "Markdown (976)",
-   "SQL (775)",
+   "SQL (776)",
    "JSON (300)",
-   "JavaScript (181)",
+   "JavaScript (182)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 177
+   "linhas": 178
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1728,6 +1728,10 @@
     "arquivos": 2
    },
    {
+    "host": "exemplo.supabase.co",
+    "arquivos": 2
+   },
+   {
     "host": "fonts.googleapis.com",
     "arquivos": 2
    },
@@ -1925,10 +1929,6 @@
    },
    {
     "host": "example.test",
-    "arquivos": 1
-   },
-   {
-    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {
@@ -2214,11 +2214,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 86
+    "ocorrencias": 87
    },
    {
     "papel": "status",
-    "ocorrencias": 61
+    "ocorrencias": 62
    },
    {
     "papel": "dev",
@@ -2545,6 +2545,7 @@
    "/403",
    "/admin/cadastros/produtos/:id",
    "/admin/cadastros/produtos/novo",
+   "/admin/qualidade/suites",
    "/approve/:token",
    "/colecao-publica/:token",
    "/comparar-publica/:token",
