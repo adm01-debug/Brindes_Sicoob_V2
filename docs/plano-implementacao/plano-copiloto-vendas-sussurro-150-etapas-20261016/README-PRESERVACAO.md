@@ -23,6 +23,25 @@ o vazio.
 Nenhuma linha daqui está ligada ao sistema: não há rota, hook em uso, edge publicada nem
 tabela criada. Implementar exige decisão do dono sobre a integração de mensageria.
 
+## Decisão pendente: qual é a fonte das conversas
+
+O gargalo não é o motor: é escolher de onde as mensagens do cliente entram. O canal de entrada
+já existe e já está publicado — `webhook-inbound` (allowlist de `deploy-sicoob-functions.yml:64`)
+valida HMAC, aplica teto por IP e grava o evento em `public.inbound_webhook_events`. O que falta
+é o transformador evento → `copilot_messages` e a escolha de quem envia o webhook.
+
+| opção | o que exige | esforço |
+|---|---|---|
+| A. WhatsApp por provedor (Evolution API ou outro) | endpoint em `inbound_webhook_endpoints` com slug próprio, HMAC do provedor e transformador que resolve telefone → cliente e grava `copilot_conversations`/`copilot_messages` | 1 edge nova + 1 migration de ligação; sem UI nova |
+| B. Conversas digitadas pelo vendedor no painel | CRUD de conversa/mensagem no front sobre as mesmas tabelas; dispensa provedor e HMAC | 1 tela + 1 migration |
+| C. E-mail/inbox | provedor de e-mail com webhook e parser de thread | maior, depende de provedor |
+| D. Manter parado | nada muda; o motor continua preservado sem custo | zero |
+
+Enquanto a escolha não existir, nenhuma das três edges (`copilot-analyze`, `copilot-suggest`,
+`copilot-quote-context`) pode ser publicada: todas exigem `conversation_id` de uma conversa que
+ninguém cria, então seriam endpoints que só devolvem erro. O bloqueio de publicação é
+intencional, não esquecimento.
+
 ## O que está preservado aqui
 
 | caminho | origem | o que é |
