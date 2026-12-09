@@ -45,6 +45,11 @@ Sobram 46 tabelas. Destas:
 - **1 é órfã de verdade:** `push_subscriptions` (ver abaixo).
 - **As demais 25** têm migration e código de backend mas **0 linhas** em produção: são
   funcionalidades construídas e nunca usadas.
+  Atualização de 09/12/2026: `component_media` ganhou escritor e leitor. A galeria do componente
+  de kit (`ComponentMediaManager`, aba de componentes do produto no admin) chamava a tabela
+  inexistente `kit_component_media` via `external-db-bridge`; passou a usar `public.component_media`
+  e o bucket privado `component-media` direto (upload, capa, exclusão, URL assinada). Migration
+  `20261209160000` (1 capa por componente, grants, RPC `set_component_media_cover`), ainda por aplicar.
 
 Conta: 18 partições + 1 backup + 17 infra + 2 com dados + 1 órfã + 25 sem uso = **64**.
 

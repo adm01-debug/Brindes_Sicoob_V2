@@ -536,6 +536,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
     sha256: "662da93edccbab704f413e8f54e265eef4f31031efe82e37beb58b353b99e23f",
   },
+  {
+    file: "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+    sha256: "a5569906a4472d66dfdc00751b1eb1f60ca686b74cd1a24ecc6a9b9e08f0cc27",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
