@@ -18,31 +18,6 @@ const BitrixSyncSchema = z.object({
   data: z.record(z.unknown()).optional(),
 });
 
-/** Campos aceitos na criação/atualização de deal. */
-const DealInputSchema = z.object({
-  bitrix_id: z.string().min(1).optional(),
-  title: z.string().min(1),
-  company_id: z.string().min(1).optional(),
-  opportunity: z.number().nonnegative().optional(),
-  currency: z.string().length(3).optional(),
-  stage_id: z.string().min(1).optional(),
-  closedate: z.string().optional(),
-  /** Comentário livre de CRM (COMMENTS). */
-  comments: z.string().optional(),
-});
-
-/** Traduz o payload da UI para o formato que a REST API do Bitrix24 espera. */
-function toBitrixDealFields(input: z.infer<typeof DealInputSchema>): Record<string, string> {
-  const fields: Record<string, string> = { TITLE: input.title };
-  if (input.company_id) fields.COMPANY_ID = input.company_id;
-  if (input.opportunity !== undefined) fields.OPPORTUNITY = String(input.opportunity);
-  if (input.currency) fields.CURRENCY_ID = input.currency;
-  if (input.stage_id) fields.STAGE_ID = input.stage_id;
-  if (input.closedate) fields.CLOSEDATE = input.closedate;
-  if (input.comments) fields.COMMENTS = input.comments;
-  return fields;
-}
-
 // Initialize Supabase client for database operations
 function getSupabaseClient() {
   const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -104,6 +79,21 @@ Deno.serve(async (req) => {
     const stringField = (key: string): string | undefined => {
       const v = data?.[key];
       return typeof v === "string" ? v : undefined;
+    };
+    // Valores que o Bitrix24 aceitaria em silêncio (valor negativo, moeda fora do padrão ISO de 3
+    // letras) viram 400 aqui, antes de gravar no portal e no espelho local.
+    const invalidDealValues = (): Response | null => {
+      const value = data?.value;
+      if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
+        return new Response(JSON.stringify({ error: 'value deve ser um número maior ou igual a zero' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
+      const currency = data?.currency;
+      if (currency !== undefined && !(typeof currency === 'string' && /^[A-Za-z]{3}$/.test(currency))) {
+        return new Response(JSON.stringify({ error: 'currency deve ter 3 letras (ex.: BRL)' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
+      return null;
     };
 
     let result;
@@ -600,11 +590,16 @@ Deno.serve(async (req) => {
           );
         }
 
+        const invalid = invalidDealValues();
+        if (invalid) return invalid;
+
         const fields: Record<string, unknown> = {
           TITLE: title,
           OPPORTUNITY: numField('value', 0),
           CURRENCY_ID: stringField('currency') || 'BRL',
         };
+        const comments = stringField('comments')?.trim();
+        if (comments) fields.COMMENTS = comments;
         const companyId = stringField('companyId');
         if (companyId) fields.COMPANY_ID = companyId;
         const stage = stringField('stage');
@@ -657,9 +652,14 @@ Deno.serve(async (req) => {
           );
         }
 
+        const invalid = invalidDealValues();
+        if (invalid) return invalid;
+
         const fields: Record<string, unknown> = {};
         const title = stringField('title')?.trim();
         if (title) fields.TITLE = title;
+        const comments = stringField('comments')?.trim();
+        if (comments) fields.COMMENTS = comments;
         if (typeof data?.value === 'number') fields.OPPORTUNITY = data.value;
         const currency = stringField('currency');
         if (currency) fields.CURRENCY_ID = currency;
@@ -726,71 +726,6 @@ Deno.serve(async (req) => {
         }
 
         result = { logs };
-        break;
-      }
-
-      case 'create_deal':
-      case 'update_deal': {
-        const dealParsed = DealInputSchema.safeParse(data ?? {});
-        if (!dealParsed.success) {
-          return new Response(
-            JSON.stringify({ error: 'Invalid deal', details: dealParsed.error.flatten().fieldErrors }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-          );
-        }
-        const dealInput = dealParsed.data;
-        if (action === 'update_deal' && !dealInput.bitrix_id) {
-          return new Response(
-            JSON.stringify({ error: 'bitrix_id é obrigatório para update_deal' }),
-            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-          );
-        }
-
-        const method = action === 'create_deal' ? 'crm.deal.add' : 'crm.deal.update';
-        const payload = action === 'create_deal'
-          ? { fields: toBitrixDealFields(dealInput) }
-          : { id: dealInput.bitrix_id, fields: toBitrixDealFields(dealInput) };
-
-        const dealResponse = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/${method}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-
-        if (!dealResponse.ok) {
-          throw new Error(`Bitrix24 ${method} error: ${dealResponse.status}`);
-        }
-
-        const dealData = await dealResponse.json();
-        if (dealData.error) {
-          return new Response(
-            JSON.stringify({ error: dealData.error_description || dealData.error }),
-            { status: 502, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-          );
-        }
-
-        const dealId = String(action === 'create_deal' ? dealData.result : dealInput.bitrix_id);
-
-        // Mantém a cópia local coerente com o portal sem esperar o próximo sync_full.
-        const { error: storeError } = await getSupabaseClient()
-          .from('bitrix_deals')
-          .upsert({
-            bitrix_id: dealId,
-            bitrix_client_id: dealInput.company_id ?? '',
-            title: dealInput.title,
-            value: dealInput.opportunity ?? 0,
-            currency: dealInput.currency ?? 'BRL',
-            stage: dealInput.stage_id ?? null,
-            close_date: dealInput.closedate ?? null,
-            synced_at: new Date().toISOString(),
-          }, { onConflict: 'bitrix_id' });
-
-        if (storeError) {
-          // O deal já existe no portal: falhar aqui não deve esconder isso de quem chamou.
-          log.warn('deal_local_store_failed', { dealId, error: storeError.message });
-        }
-
-        result = { dealId, action, syncedToLocal: !storeError };
         break;
       }
 
