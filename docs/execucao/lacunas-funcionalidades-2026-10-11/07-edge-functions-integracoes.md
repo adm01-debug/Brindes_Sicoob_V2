@@ -45,7 +45,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 3 | `analyze-logo-colors` | Extrai paleta de logo (IA) | src/hooks/useLogoColorAnalysis.ts:63 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Depende do gateway Lovable (EDG-01). |
 | 4 | `auth-integrity-check` | Valida usuários de teste | `QuickTestLogin` foi **removido** (não existe em `src/`); diagnóstico publicado via `.github/workflows/deploy-sicoob-functions.yml:56` | — | DIAGNOSTICO | EDG-31 (veredito 07/12). |
 | 5 | `bi-copilot` | "Pergunte ao BI" com IA | src/components/bi/BIAiCopilot.tsx:53 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
-| 6 | `bi-share-dossier` | Link público de dossiê BI | src/pages/PublicDossierPage.tsx:42 (só GET) | BI_SHARE_SECRET | PARCIAL | POST (criar link) sem chamador; segredo cai para service role (EDG-38). |
+| 6 | `bi-share-dossier` | Link público de dossiê BI | src/pages/PublicDossierPage.tsx:42 (só GET) | BI_SHARE_SECRET | PARCIAL | Botão `ShareDossierButton` (BI) chama o POST; falta só definir `BI_SHARE_SECRET` no Supabase (sem ele a função falha fechado, 503) (EDG-38). |
 | 7 | `bitrix-sync` | Lê/sincroniza empresas e deals Bitrix | nenhum (só rótulo em Breadcrumbs.tsx:54) | BITRIX24_WEBHOOK_URL | ORFA | create_deal/update_deal não implementados (EDG-10). |
 | 8 | `block-ip-temporarily` | Bloqueia IP temporariamente | src/components/admin/security/BlockIpButton.tsx:36 | — | OK | Bloqueio só vale para funções com bot-protection. |
 | 9 | `categories-api` | Categorias do catálogo externo | src/hooks/useProductsByCategory.ts:27,138 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Credencial só via env (EDG-06). |
@@ -289,11 +289,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Esforço: P
 - Prioridade: P3
 ### EDG-09  Diagnóstico `creds_health` não expandido
-- Status: PARCIAL
-- Origem: `_shared/credentials.ts:254-255` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
-- Evidência no código: `buildCredentialsHealth` só é usado em `crm-db-bridge/index.ts:198,847`.
-- O que falta: expor `?op=creds_health` em `expert-chat` e `external-db-bridge` (as outras duas citadas viraram órfã/410).
-- Impacto no negócio: diagnóstico de credencial do chat e do catálogo continua manual.
+- Status: COMPLETA — as três funções ativas expõem o snapshot.
+- Origem: `_shared/credentials.ts` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
+- O que foi feito: `?op=creds_health` em `expert-chat/index.ts` (CRM do chat + `LOVABLE_API_KEY`, exige sessão porque revela quais integrações existem) e em `external-db-bridge/index.ts` (`EXTERNAL_PROMOBRIND_URL`/`_SERVICE_ROLE_KEY`, antes do rate limit por IP porque é o que se chama quando a consulta falha por credencial). `crm-db-bridge` já tinha.
+- O que ficou de fora e por quê: `quote-sync` e `quote-public-view` citados no comentário original estão órfãs/410 (EDG-08); não faz sentido instrumentar função inerte.
+- Segurança: o snapshot devolve presença, origem (`env`/`db`), alias e os 4 últimos caracteres — nunca o valor.
+- Regressão coberta: `tests/edge-functions/creds-health-expandido.test.ts` (2 testes).
+- Impacto no negócio: quando o chat ou o catálogo param por credencial, dá para apontar qual falta em um comando.
 - Esforço: P
 - Prioridade: P3
 

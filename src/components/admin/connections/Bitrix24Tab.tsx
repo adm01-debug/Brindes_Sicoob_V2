@@ -18,6 +18,7 @@ import { TestProgressIndicator, type TestProgressPhase } from "./TestProgressInd
 import { RetestCooldownSelector } from "./RetestCooldownSelector";
 import { BitrixSyncButton } from "./BitrixSyncButton";
 import { SellerBitrixMapPanel } from "./SellerBitrixMapPanel";
+import { BitrixSyncPanel } from "./BitrixSyncPanel";
 
 function connectionStatus(configured: boolean, last: LastTestInfo | null): "active" | "error" | "unconfigured" {
   if (!configured) return "unconfigured";
@@ -99,5 +100,5 @@ export function Bitrix24Tab() {
     setPhase(r.ok ? "completed" : "failed");
   };
 
-  return <div className="space-y-4"><BitrixCard status={status} wh={wh} get={get} list={list} issues={preflightIssues} isTesting={isTesting} canTest={canTest} credsOk={credsOk} credsLooksValid={credsLooksValid} onTest={onTest} timelineOpen={timelineOpen} setTimelineOpen={setTimelineOpen} phase={phase} setPhase={setPhase} last={last} setDetailsDialogOpen={setDetailsDialogOpen} historyKey={historyKey} pendingStartedAt={pendingStartedAt} detailsDialogOpen={detailsDialogOpen} /><SellerBitrixMapPanel /></div>;
+  return <div className="space-y-4"><BitrixCard status={status} wh={wh} get={get} list={list} issues={preflightIssues} isTesting={isTesting} canTest={canTest} credsOk={credsOk} credsLooksValid={credsLooksValid} onTest={onTest} timelineOpen={timelineOpen} setTimelineOpen={setTimelineOpen} phase={phase} setPhase={setPhase} last={last} setDetailsDialogOpen={setDetailsDialogOpen} historyKey={historyKey} pendingStartedAt={pendingStartedAt} detailsDialogOpen={detailsDialogOpen} /><BitrixSyncPanel /><SellerBitrixMapPanel /></div>;
 }

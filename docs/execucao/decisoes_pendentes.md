@@ -69,3 +69,17 @@ O relatório de execução lista grupos/componentes/locais de personalização,
 `user_passkeys`, `color_nuances` e dois usos de `products` em mockups. Não basta
 criar tabelas vazias para aprovar o verificador: autenticação exige validação
 no servidor, e mockups precisam preservar as referências externas sem violar FKs.
+
+## 14. O cupom entra na conta da alçada de aprovação do carrinho?
+**Pergunta:** quando o cooperado aplica um cupom, a barra de alçada do carrinho deve medir o
+total **com desconto** ou o subtotal dos itens?
+**Hoje (`main`):** o rodapé do carrinho (`CartHeaderButton.tsx`) mostra "Total com desconto", mas
+`CartApprovalThresholdNotice` mede a alçada pelo subtotal dos itens, sem o cupom.
+**Origem:** a branch `claude/feat-adm18-historico-de-cupom-261205-1537` (PR #701, fechada) mudava o
+antigo `MiniCart` para medir `subtotal − desconto`. O resto da PR (histórico de resgates, RPC
+atômica, painel) já está na `main` por implementação mais nova; só esta regra não foi levada, porque
+muda quem precisa de aprovação e a decisão é de negócio, não de código.
+**Se "mede com desconto":** passar `appliedCoupon.discountAmount` a `CartApprovalThresholdNotice` e
+conferir que o servidor (`OrderDetailPage`/RPC de alçada) usa o mesmo total, senão a tela promete o que
+a aprovação nega.
+**Se "mede sem desconto":** manter como está e fechar o item.

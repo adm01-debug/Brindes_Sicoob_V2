@@ -59,6 +59,8 @@ type SupabaseLike = {
 export interface BuildInput {
   supabase: SupabaseLike;
   reference?: Date;
+  /** Instante real da geracao; padrao = `reference` (testes). */
+  generatedAt?: Date;
   scanLimit?: number;
 }
 
@@ -105,6 +107,18 @@ async function slaTotals(
   return { total: rows.length, met: rows.filter((r) => r.sla_status === "met").length };
 }
 
+/**
+ * Data de referencia do ciclo disparado pelo cron.
+ *
+ * O cron roda no dia 1o as 07:10 UTC (`10 7 1 * *`): nesse instante o "mes
+ * corrente" acabou de comecar e esta vazio. O relatorio do ciclo e o do mes que
+ * terminou, entao a referencia e o ultimo dia do mes anterior. A consulta manual
+ * continua olhando o mes corrente (acumulado ate agora).
+ */
+export function cycleReferenceDate(now: Date): Date {
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0, 12));
+}
+
 /** Monta o relatorio do mes de `reference` (mes corrente por padrao). */
 export async function buildMonthlyHealthReport(input: BuildInput): Promise<MonthlyHealthReport> {
   const reference = input.reference ?? new Date();
@@ -121,7 +135,7 @@ export async function buildMonthlyHealthReport(input: BuildInput): Promise<Month
     period_start: start.toISOString(),
     period_end: end.toISOString(),
     status: classifyStatus(telemetry.errors),
-    generated_at: reference.toISOString(),
+    generated_at: (input.generatedAt ?? reference).toISOString(),
     metrics: {
       total_errors: telemetry.errors,
       total_slow_queries: telemetry.slow,
