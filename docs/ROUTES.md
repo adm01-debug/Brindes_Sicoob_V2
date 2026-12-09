@@ -9,6 +9,7 @@
 | `/admin/sicoob/notificacoes` | `@/pages/admin/sicoob/SicoobApprovalReconciliationPage` |
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
+| `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |
 | `/admin/categories` | `@/pages/admin/AdminCategoriesPage` |
 | `/admin/qualidade-catalogo` | `@/pages/admin/AdminQualidadeCatalogoPage` |
 | `/admin/centrais` | `@/pages/admin/AdminCentraisPage` |
