@@ -30,30 +30,6 @@
 
 export const JANELA_LINHA_RECENTE_SEGUNDOS = 120;
 
-/**
- * Marca que a linha foi gravada pela PRÓPRIA edge, e não por um emissor de
- * negócio. O trigger `trg_workspace_notification_push` ignora linha marcada,
- * então o ciclo trigger → push → INSERT → trigger fica impossível por
- * construção, sem depender da janela de tempo acima.
- *
- * Por que a janela não basta: `enqueue_notification_push()` entrega por
- * `net.http_post`, que é assíncrono. Se a fila do `pg_net` atrasar mais que
- * JANELA_LINHA_RECENTE_SEGUNDOS, a edge não acha a linha do trigger, grava
- * outra e o laço reinicia — e a fila atrasa justamente quando há enxurrada,
- * ou seja, no pior momento.
- */
-export const CHAVE_ECO_DO_PUSH = "push_echo";
-
-/** Devolve o metadata do payload com a marca de eco, preservando o resto. */
-export function metadataComEcoDoPush(metadata: unknown): Record<string, unknown> {
-  const base =
-    metadata && typeof metadata === "object" && !Array.isArray(metadata)
-      ? { ...(metadata as Record<string, unknown>) }
-      : {};
-  base[CHAVE_ECO_DO_PUSH] = true;
-  return base;
-}
-
 export const TITULO_MAX = 500;
 export const MENSAGEM_MAX = 5000;
 

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildApiInventory } from './import-api-inventory.mjs';
 
-export const PROJECT_REF = 'cfmzkthhgliqelozlmwu';
+const PROJECT_REF = 'cfmzkthhgliqelozlmwu';
 const PROJECT_HOST = `${PROJECT_REF}.supabase.co`;
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CACHE_PATH = join(ROOT, 'scripts', 'db', '.inventory-cache.json');
@@ -57,7 +57,7 @@ export function compareInventorySnapshots(expected, live) {
   return differences;
 }
 
-export async function collectLiveInventory(fetchImpl = globalThis.fetch) {
+async function collectLiveInventory(fetchImpl = globalThis.fetch) {
   const configuredUrl = process.env.VITE_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!configuredUrl || !serviceRoleKey) {
