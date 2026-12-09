@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { runQaSeed } from '@/lib/qa-seed';
+import { AuthIntegrityCard } from '@/components/admin/qa/AuthIntegrityCard';
 
 import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 interface PreflightData {
@@ -253,6 +254,7 @@ export default function PreflightPage() {
       />
       <PreflightCards data={data} />
       <LastCheck timestamp={data?.timestamp} />
+      <AuthIntegrityCard />
       <QaRunsCard />
     </div>
   );

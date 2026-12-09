@@ -4,6 +4,17 @@ import { createClientLogger } from "@/lib/telemetry/structuredLogger";
 const log = createClientLogger("qa-seed");
 
 /**
+ * Contas que o seed QA cria (espelha `QA_USERS` em `sicoob-seed-qa/index.ts`).
+ * Pré-preenche o diagnóstico de integridade de login do Pré-flight.
+ */
+export const QA_SEED_EMAILS = [
+  "qa+gerente@sicoob.test",
+  "qa+gestor@sicoob.test",
+  "qa+vendedor@sicoob.test",
+  "qa+admin@sicoob.test",
+] as const;
+
+/**
  * Seed QA de cenarios Sicoob.
  *
  * DB-33: antes chamava `seed_qa_scenario`, que devolvia `{status:'success'}`
