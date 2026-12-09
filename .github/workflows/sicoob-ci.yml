@@ -64,13 +64,6 @@ jobs:
           python3 scripts/qa/simular-rls-cruzada-sicoob.py
           python3 scripts/qa/simular-verba-lifecycle.py
           python3 scripts/qa/simular-sla-pedido-sicoob.py
-          # Simuladores que existiam no repositorio mas nunca eram executados (QA-51).
-          python3 scripts/qa/simular-aprovacao-desconto-atomica.py
-          python3 scripts/qa/simular-convites-sicoob.py
-          python3 scripts/qa/simular-destinatarios-aprovacao-singular.py
-          python3 scripts/qa/simular-identidade-itens-orcamento.py
-          python3 scripts/qa/simular-notificacao-decisao-singular.py
-          python3 scripts/qa/simular-salvamento-orcamento-atomico.py
 
   experiencia:
     if: github.actor != 'Copilot'

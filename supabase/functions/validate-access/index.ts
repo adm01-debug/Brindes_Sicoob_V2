@@ -104,51 +104,89 @@ Deno.serve(async (req: Request) => {
       reason: "ok",
     };
 
-    // ============ VERIFICACAO DE IP E CIDADE (regra no servidor) ============
-    // A decisao mora em public.verificar_acesso_por_ip; a edge so coleta os
-    // dados e registra o bloqueio. Quando a regra esta ativa, a falha de
-    // geolocalizacao bloqueia (fail-closed) em vez de liberar.
-    if (settings.ip_whitelist_enabled || settings.city_whitelist_enabled) {
-      const geo = settings.city_whitelist_enabled ? await getGeoInfo(clientIp) : null;
+    // ============ VERIFICAÇÃO DE IP ============
+    if (settings.ip_whitelist_enabled) {
+      const { data: allowedIps } = await supabaseAdmin
+        .from("ip_whitelist")
+        .select("ip_address, label")
+        .eq("is_active", true);
 
-      const { data: decisao, error: decisaoError } = await supabaseAdmin.rpc(
-        "verificar_acesso_por_ip",
-        {
-          _ip: clientIp,
-          _cidade: geo?.city ?? null,
-          _uf: geo?.region ?? null,
-          _pais: geo?.country ?? null,
-          _geo_indisponivel: settings.city_whitelist_enabled && geo === null,
-        },
-      );
+      const ipList = (allowedIps || []).map((r) => r.ip_address);
 
-      if (decisaoError) {
-        console.error("Erro ao verificar acesso por IP:", decisaoError.message);
-        results.allowed = false;
-        results.reason = "verificacao_indisponivel";
-        results.details = { error: decisaoError.message };
-      } else {
-        const veredito = (decisao ?? {}) as { allowed?: boolean; reason?: string };
-        if (veredito.allowed === false) {
+      if (ipList.length > 0 && !ipList.includes(clientIp)) {
+        // Verificar se o IP faz match parcial (ex: range /24)
+        const isAllowed = ipList.some((allowedIp) => {
+          if (allowedIp.includes("/")) {
+            // CIDR check simplificado (apenas /24 e /16)
+            const [base, bits] = allowedIp.split("/");
+            const baseParts = base.split(".");
+            const ipParts = clientIp.split(".");
+            const cidr = parseInt(bits);
+            if (cidr === 24) return baseParts.slice(0, 3).join(".") === ipParts.slice(0, 3).join(".");
+            if (cidr === 16) return baseParts.slice(0, 2).join(".") === ipParts.slice(0, 2).join(".");
+          }
+          return allowedIp === clientIp;
+        });
+
+        if (!isAllowed) {
           results.allowed = false;
-          results.reason = veredito.reason || "acesso_bloqueado";
-          results.details = {
-            detected_ip: clientIp,
-            detected_city: geo?.city ?? null,
-            detected_state: geo?.region ?? null,
-            detected_country: geo?.country ?? null,
-          };
+          results.reason = "ip_not_whitelisted";
 
+          // Logar tentativa bloqueada
           await supabaseAdmin.from("access_blocked_log").insert({
             user_id: userId,
             email: userEmail,
             ip_address: clientIp,
-            city: geo?.city ?? null,
-            state: geo?.region ?? null,
-            country: geo?.country ?? null,
-            block_reason: results.reason,
+            block_reason: "ip_not_whitelisted",
             user_agent: userAgent,
           });
+        }
+      }
+    }
+
+    // ============ VERIFICAÇÃO DE CIDADE ============
+    if (settings.city_whitelist_enabled && results.allowed) {
+      // Buscar geolocalização do IP
+      const geo = await getGeoInfo(clientIp);
+
+      if (geo) {
+        const { data: allowedCities } = await supabaseAdmin
+          .from("city_whitelist")
+          .select("city_name, state, country_code")
+          .eq("is_active", true);
+
+        const cityList = allowedCities || [];
+
+        if (cityList.length > 0) {
+          // Match por cidade (case insensitive) + estado opcional
+          const isAllowed = cityList.some((c) => {
+            const cityMatch = c.city_name.toLowerCase() === geo.city.toLowerCase();
+            const stateMatch = !c.state || c.state.toLowerCase() === geo.region.toLowerCase();
+            const countryMatch = c.country_code.toLowerCase() === geo.country.toLowerCase();
+            return cityMatch && stateMatch && countryMatch;
+          });
+
+          if (!isAllowed) {
+            results.allowed = false;
+            results.reason = "city_not_whitelisted";
+            results.details = {
+              detected_city: geo.city,
+              detected_state: geo.region,
+              detected_country: geo.country,
+            };
+
+            // Logar tentativa bloqueada
+            await supabaseAdmin.from("access_blocked_log").insert({
+              user_id: userId,
+              email: userEmail,
+              ip_address: clientIp,
+              city: geo.city,
+              state: geo.region,
+              country: geo.country,
+              block_reason: "city_not_whitelisted",
+              user_agent: userAgent,
+            });
+          }
         }
       }
     }
@@ -183,7 +221,7 @@ Deno.serve(async (req: Request) => {
   } catch (error) {
     console.error("Erro na validação de acesso:", error);
     return new Response(
-      JSON.stringify({ error: "Erro interno", allowed: false, reason: "erro_interno" }),
+      JSON.stringify({ error: "Erro interno", allowed: true }),
       { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
     );
   }

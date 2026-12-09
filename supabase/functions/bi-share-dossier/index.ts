@@ -118,34 +118,6 @@ Deno.serve(async (req) => {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-
-      // ?seasonality=1: o visitante não tem sessão, então `get_client_seasonality`
-      // (que filtra por auth.uid()) devolvia zero linhas e o heatmap do dossiê
-      // aparecia como "Amostra insuficiente". O token prova o acesso ao cliente.
-      if (url.searchParams.get("seasonality") === "1") {
-        const requested = url.searchParams.get("clientId");
-        if (requested && requested !== payload.clientId) {
-          return new Response(JSON.stringify({ valid: false, error: "client mismatch" }), {
-            status: 403,
-            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-          });
-        }
-        const admin = createClient(
-          Deno.env.get("SUPABASE_URL")!,
-          Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-          { auth: { persistSession: false } },
-        );
-        const { data: rows, error: rowsError } = await admin.rpc("get_client_seasonality_para_lembrete", {
-          _client_id: payload.clientId,
-          _months: 24,
-        });
-        if (rowsError) throw rowsError;
-        return new Response(JSON.stringify({ valid: true, payload, rows: rows ?? [] }), {
-          status: 200,
-          headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-        });
-      }
-
       return new Response(JSON.stringify({ valid: true, payload }), {
         status: 200,
         headers: { ...corsHeaders, "Content-Type": "application/json" },

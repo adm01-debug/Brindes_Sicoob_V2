@@ -1,13 +1,13 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
 /**
- * comparison-price-watcher (C6 #7) Ã¢â‚¬â€ Cron diÃƒÂ¡rio.
+ * comparison-price-watcher (C6 #7) — Cron diário.
  *
- * 1. Alimenta `price_history` com o preÃƒÂ§o de venda atual lido do catÃƒÂ¡logo
- *    externo (o portal nÃƒÂ£o tem tabela `products`): ÃƒÂ© o que faz a sÃƒÂ©rie de
- *    preÃƒÂ§o e o comparador terem dado real.
+ * 1. Alimenta `price_history` com o preço de venda atual lido do catálogo
+ *    externo (o portal não tem tabela `products`): é o que faz a série de
+ *    preço e o comparador terem dado real.
  * 2. Cruza `user_comparisons` com `price_history`; queda > 5% em 7d vira
- *    notificaÃƒÂ§ÃƒÂ£o em `workspace_notifications`.
+ *    notificação em `workspace_notifications`.
  */
 import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
@@ -18,17 +18,12 @@ import {
   jaNotificado,
   montarNotificacao,
 } from "../_shared/comparison-price-watcher-contract.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const THRESHOLD_PCT = 5;
 const LOOKBACK_DAYS = 7;
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "comparison-price-watcher", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "metodo_nao_permitido" }), {
       status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -70,8 +65,8 @@ Deno.serve(async (req) => {
     }
     stats.products = productSet.size;
 
-    // 1. Alimenta a sÃƒÂ©rie de preÃƒÂ§o com o valor de hoje. Um ponto por produto
-    // por dia: rodar o cron duas vezes nÃƒÂ£o duplica a sÃƒÂ©rie.
+    // 1. Alimenta a série de preço com o valor de hoje. Um ponto por produto
+    // por dia: rodar o cron duas vezes não duplica a série.
     const catalog = await getReadOnlyCatalogClient();
     if (catalog && productSet.size > 0) {
       const { data: catalogProducts, error: catErr } = await catalog
@@ -80,7 +75,7 @@ Deno.serve(async (req) => {
         .in("id", Array.from(productSet));
 
       if (catErr) {
-        console.warn("[comparison-price-watcher] falha ao ler catÃƒÂ¡logo:", catErr.message);
+        console.warn("[comparison-price-watcher] falha ao ler catálogo:", catErr.message);
       } else {
         const inicioDoDia = new Date();
         inicioDoDia.setUTCHours(0, 0, 0, 0);
@@ -113,7 +108,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Tenta ler price_history; se nÃƒÂ£o existir, encerra graciosamente
+    // Tenta ler price_history; se não existir, encerra graciosamente
     const { data: history, error: histErr } = await supabase
       .from("price_history" as any)
       .select("product_id, price, recorded_at")
@@ -122,7 +117,7 @@ Deno.serve(async (req) => {
       .order("recorded_at", { ascending: false });
 
     if (histErr) {
-      return new Response(JSON.stringify({ ok: true, stats, note: "price_history indisponÃƒÂ­vel" }), {
+      return new Response(JSON.stringify({ ok: true, stats, note: "price_history indisponível" }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -136,13 +131,13 @@ Deno.serve(async (req) => {
       else byProduct.set(h.product_id, { oldest: price, newest: cur.newest });
     }
 
-    // Uma linha por usuÃƒÂ¡rio, agregando as quedas Ã¢â‚¬â€ e nÃƒÂ£o uma por produto.
-    // Antes daqui saÃƒÂ­a um insert por (usuÃƒÂ¡rio Ãƒâ€” produto) sem nenhum dedupe:
-    // como a janela de avaliaÃƒÂ§ÃƒÂ£o ÃƒÂ© de LOOKBACK_DAYS, cada execuÃƒÂ§ÃƒÂ£o diÃƒÂ¡ria
-    // recalculava a MESMA queda e inseria notificaÃƒÂ§ÃƒÂ£o nova, com o trigger de
-    // push disparando em cada uma. TrÃƒÂªs produtos em queda viravam 21 linhas no
-    // sino para um ÃƒÂºnico evento. `favorites-watcher` e `collections-watcher` jÃƒÂ¡
-    // agregavam e jÃƒÂ¡ tinham `alreadyNotified`; esta ficou de fora.
+    // Uma linha por usuário, agregando as quedas — e não uma por produto.
+    // Antes daqui saía um insert por (usuário × produto) sem nenhum dedupe:
+    // como a janela de avaliação é de LOOKBACK_DAYS, cada execução diária
+    // recalculava a MESMA queda e inseria notificação nova, com o trigger de
+    // push disparando em cada uma. Três produtos em queda viravam 21 linhas no
+    // sino para um único evento. `favorites-watcher` e `collections-watcher` já
+    // agregavam e já tinham `alreadyNotified`; esta ficou de fora.
     const comQuedas: Array<{ pid: string; pct: number; usuarios: Iterable<string> }> = [];
     for (const [pid, { oldest, newest }] of byProduct) {
       if (!oldest || !newest) continue;

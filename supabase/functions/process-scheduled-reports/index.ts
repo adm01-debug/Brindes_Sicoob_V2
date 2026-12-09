@@ -6,7 +6,6 @@ import {
 } from "../_shared/scheduled-report-email.ts";
 import { generateScheduledReportHtml } from "../_shared/scheduled-report-data.ts";
 import { calculateNextRun, getAnchorDay } from "../send-scheduled-reports/report-types.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,10 +16,6 @@ const BATCH_LIMIT = 50;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "process-scheduled-reports", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response("ok", { headers: corsHeaders });
   }
   if (req.method !== "POST") {

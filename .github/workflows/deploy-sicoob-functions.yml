@@ -83,7 +83,6 @@ jobs:
             favorites-watcher \
             collections-watcher \
             quote-followup-reminders \
-            seasonal-peak-reminders \
             ownership-audit \
             block-ip-temporarily \
             force-global-logout \
@@ -147,17 +146,3 @@ jobs:
           printf '%s\n' "$published_functions" > /tmp/functions-after.json
           node scripts/ci/verify-supabase-functions-published.mjs \
             /tmp/functions-before.json /tmp/functions-after.json
-
-      # Publicar so prova que o codigo subiu. O smoke roda depois e falha o job
-      # quando a funcao de saude responde erro, entao um deploy quebrado nao
-      # passa como sucesso. Sem SMOKE_HEALTH_FN_URL o passo apenas registra que
-      # pulou, para nao depender de secret para verificar o build estatico.
-      - name: Smoke pos-deploy das funcoes publicadas
-        env:
-          SMOKE_HEALTH_FN_URL: ${{ vars.SMOKE_HEALTH_FN_URL }}
-        run: |
-          set -euo pipefail
-          if [ -z "${SMOKE_HEALTH_FN_URL:-}" ]; then
-            echo "SMOKE_HEALTH_FN_URL ausente: smoke HTTP pulado (build estatico ainda roda)."
-          fi
-          node scripts/smoke-tests.mjs

@@ -4,28 +4,6 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-const compartilhados = {};
-function requireCompartilhado(modulo) {
-  if (compartilhados[modulo]) return compartilhados[modulo];
-  if (modulo === 'structured-logger') return { withStructuredLogging: (_fn, callback) => callback };
-  const contexto = {
-    exports: {}, Response, URL, AbortSignal, Request, console,
-    Deno: { env: { get: () => undefined } },
-    require: (caminho) => {
-      const nome = String(caminho);
-      if (nome.startsWith('npm:@supabase/supabase-js')) {
-        return { createClient: () => ({ rpc: async () => ({ data: { allowed: true, retry_after_seconds: 0 }, error: null }) }) };
-      }
-      if (!nome.startsWith('.')) throw new Error(`Dependência inesperada: ${nome}`);
-      return requireCompartilhado(nome.slice(nome.lastIndexOf('/') + 1).replace(/\.ts$/, ''));
-    },
-  };
-  contexto.module = { exports: contexto.exports };
-  vm.runInNewContext(ts.transpileModule(readFileSync(`supabase/functions/_shared/${modulo}.ts`, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, contexto);
-  compartilhados[modulo] = contexto.exports;
-  return contexto.exports;
-}
-
 function carregar({ segredo = 'segredo-sintetico', settings = [], erro = null, statusEntrega = 200, emailConfigurado = false, falhaConfirmacao = false, falhaRede = false, ackInvalido = false, amount = 25, contratoInvalido = false, eventKind = undefined, estadoInicial = [] } = {}) {
   let handler, clientes = 0;
   const envios = [];
@@ -34,7 +12,6 @@ function carregar({ segredo = 'segredo-sintetico', settings = [], erro = null, s
   const codigo = ts.transpileModule(fonte, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
   const registros = { sicoob_approval_requests: { requester_id: 'ator-real', amount_at_request: 25, request_reason: 'motivo-real' }, profiles: { pa_id: 'pa-real', full_name: 'Nome real' }, pa_notification_settings: settings };
   const cliente = { rpc: async (name,args) => {
-    if (name === 'check_rate_limit') return { data: { allowed: true, retry_after_seconds: 0 }, error: null };
     if (erro) return { data: null, error: erro };
     if (name === 'enqueue_sicoob_approval_notifications') {
       for (const [index, setting] of settings.entries()) {
@@ -67,7 +44,6 @@ function carregar({ segredo = 'segredo-sintetico', settings = [], erro = null, s
     const consulta = { select: () => consulta, eq: () => consulta, single: () => consulta, maybeSingle: () => consulta, then: resolve => resolve({ data: registros[tabela], error: erro }) };
     return consulta;
   } };
-  let emGuard = false;
   const contexto = {
     exports: {}, Response, URL, AbortSignal,
     Deno: { env: { get: name => ({ SUPABASE_SERVICE_ROLE_KEY: 'service-role-sintetica', SICOOB_APPROVAL_WORKER_SECRET: segredo, SUPABASE_URL: 'https://simulacao.invalid', PUBLIC_APP_URL: 'https://simulacao.invalid', RESEND_API_KEY: emailConfigurado ? 'chave-sintetica' : undefined, NOTIFICATION_FROM_EMAIL: emailConfigurado ? 'portal@example.invalid' : undefined })[name] } },
@@ -80,27 +56,12 @@ function carregar({ segredo = 'segredo-sintetico', settings = [], erro = null, s
     },
     require: name => {
       if (name.includes('http/server')) return { serve: fn => { handler = fn; } };
-      if (name.includes('supabase-js')) {
-        if (emGuard) return { createClient: () => ({ rpc: async () => ({ data: { allowed: true, retry_after_seconds: 0 }, error: null }) }) };
-        return { createClient: () => { clientes++; return cliente; } };
-      }
+      if (name.includes('supabase-js')) return { createClient: () => { clientes++; return cliente; } };
       if (name.includes('structured-logger')) return { withStructuredLogging: (_fn, callback) => callback };
-      if (typeof name === 'string' && name.startsWith('./')) return requireCompartilhado(name.slice(2).replace(/\.ts$/, ''));
-      if (typeof name === 'string' && name.startsWith('../_shared/public-endpoint-guard')) {
-        emGuard = true;
-        try {
-          const modulo = vm.createContext({ ...contexto, exports: {}, module: { exports: {} } });
-          vm.runInContext(ts.transpileModule(readFileSync('supabase/functions/_shared/public-endpoint-guard.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, modulo);
-          return modulo.exports;
-        } finally { emGuard = false; }
-      }
       if (name.includes('approval-delivery')) {
         const module = { ...contexto, exports: {} };
         vm.runInNewContext(ts.transpileModule(readFileSync('supabase/functions/_shared/approval-delivery.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, module);
         return module.exports;
-      }
-      if (typeof name === 'string' && name.startsWith('../_shared/')) {
-        return requireCompartilhado(name.slice(name.lastIndexOf('/') + 1).replace(/\.ts$/, ''));
       }
       throw new Error(`Dependência inesperada: ${name}`);
     },
