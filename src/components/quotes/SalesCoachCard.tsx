@@ -71,20 +71,15 @@ export function SalesCoachCard(props: Props) {
     faltamLetrasBrinde: letrasFaltantesNoOrcamento(props.dados),
   });
 
+  if (!roteiro) return null;
+
   return (
     <div className="rounded-2xl border border-border/50 bg-card p-4 space-y-3">
       <h3 className="font-display font-semibold text-sm flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-primary" />
         Roteiro de objeção
       </h3>
-      {roteiro ? (
-        <Roteiro roteiro={roteiro} disabled={props.disabled} />
-      ) : (
-        <p className="text-xs text-muted-foreground">
-          Nenhuma objeção prevista para este orçamento: desconto dentro do teto, preço confirmado e
-          dados do cliente completos.
-        </p>
-      )}
+      <Roteiro roteiro={roteiro} disabled={props.disabled} />
     </div>
   );
 }
