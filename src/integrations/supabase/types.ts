@@ -9409,6 +9409,30 @@ export type Database = {
         }
         Relationships: []
       }
+      seller_bitrix_map: {
+        Row: {
+          ativo: boolean
+          bitrix_seller_id: number
+          email: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          ativo?: boolean
+          bitrix_seller_id: number
+          email: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          bitrix_seller_id?: number
+          email?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       seller_cart_items: {
         Row: {
           cart_id: string
