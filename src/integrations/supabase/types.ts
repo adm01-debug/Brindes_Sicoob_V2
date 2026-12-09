@@ -13704,6 +13704,7 @@ export type Database = {
       submit_signed_quote_response: {
         Args: {
           _response: string
+          _response_notes: string
           _signature_data_url: string
           _signer_document: string
           _signer_ip: string
