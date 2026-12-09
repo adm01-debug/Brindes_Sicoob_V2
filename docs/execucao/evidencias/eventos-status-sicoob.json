@@ -1,6 +1,7 @@
 {
   "ambiente": "PostgreSQL 16 descartável, --network none; somente dados sintéticos",
   "migracao": "supabase/migrations/20260912110000_sicoob_order_status_events.sql",
+  "producao_verificada": false,
   "transicao_comum": {
     "historico": "gravado com ator, estado anterior, estado novo e comentário",
     "destinatarios": "gerente do PA e supervisor; o ator não recebe aviso redundante"
@@ -16,8 +17,5 @@
   },
   "falha_de_notificacao": "a falha reverteu status e histórico; não há alteração parcial",
   "autenticacao": "RPC recusou chamada sem identidade autenticada",
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:43:21+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-eventos-status-247ddbefa9)"
+  "resultado": "aprovado"
 }

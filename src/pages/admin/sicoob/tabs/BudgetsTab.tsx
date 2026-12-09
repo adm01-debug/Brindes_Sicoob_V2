@@ -27,7 +27,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Plus, Filter, AlertCircle, ShieldAlert, Lock, Unlock } from "lucide-react";
+import { Plus, Filter, AlertCircle, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useAuth } from "@/contexts/AuthContext";
@@ -78,40 +78,6 @@ export function calcularTotais(b: {
     saldo: normalizarResiduo(alocado - reservado - comprometido - consumido),
     percentual: alocado > 0 ? ((consumido + reservado + comprometido) / alocado) * 100 : 0,
   };
-}
-
-function SeloDeCompetencia({
-  fechadaEm,
-  pendente,
-  podeAlternar,
-  aoAlternar,
-}: {
-  fechadaEm: string | null;
-  pendente: boolean;
-  podeAlternar: boolean;
-  aoAlternar: () => void;
-}) {
-  const fechada = fechadaEm !== null;
-  const rotulo = fechada
-    ? `Fechada em ${new Date(fechadaEm).toLocaleDateString("pt-BR")}`
-    : "Aberta para lançamentos";
-  return (
-    <div className="flex items-center gap-2">
-      <span className={fechada ? "text-xs font-medium" : "text-xs text-muted-foreground"}>{rotulo}</span>
-      {podeAlternar && (
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-7 px-2"
-          disabled={pendente}
-          title={fechada ? "Reabrir competência" : "Fechar competência"}
-          onClick={aoAlternar}
-        >
-          {fechada ? <Unlock className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
-        </Button>
-      )}
-    </div>
-  );
 }
 
 export const BudgetsTab = () => {
@@ -175,33 +141,6 @@ export const BudgetsTab = () => {
       queryClient.invalidateQueries({ queryKey: cooperativaCeilingQueryKey() });
       toast.success("Verba definida com sucesso");
       setIsCreateOpen(false);
-    },
-    onError: (error: unknown) => {
-      toast.error(`Erro: ${getErrorMessage(error)}`);
-    },
-  });
-
-  // Fechar/reabrir competencia. O banco recusa lancamento de verba em competencia
-  // fechada (tg_pa_budget_entries_competencia_aberta), entao a virada de mes
-  // depende deste controle para travar a competencia anterior.
-  const competenciaMutation = useMutation({
-    mutationFn: async (pedido: { paId: string; ano: number; mes: number; fechar: boolean }) => {
-      const { data, error } = await supabase.rpc("pa_budget_close_competence", {
-        p_pa_id: pedido.paId,
-        p_ano: pedido.ano,
-        p_mes: pedido.mes,
-        p_fechar: pedido.fechar,
-      });
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: (_data, pedido) => {
-      queryClient.invalidateQueries({ queryKey: ["pa_budgets"] });
-      toast.success(
-        pedido.fechar
-          ? `Competencia ${String(pedido.mes).padStart(2, "0")}/${pedido.ano} fechada`
-          : `Competencia ${String(pedido.mes).padStart(2, "0")}/${pedido.ano} reaberta`,
-      );
     },
     onError: (error: unknown) => {
       toast.error(`Erro: ${getErrorMessage(error)}`);
@@ -382,19 +321,18 @@ export const BudgetsTab = () => {
               <TableHead>Reservado / comprometido</TableHead>
               <TableHead>Saldo</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Competência</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {budgetsLoading ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
+                <TableCell colSpan={7} className="text-center py-8">
                   Carregando...
                 </TableCell>
               </TableRow>
             ) : budgets?.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
+                <TableCell colSpan={7} className="text-center py-8">
                   Nenhuma verba definida.
                 </TableCell>
               </TableRow>
@@ -438,21 +376,6 @@ export const BudgetsTab = () => {
                           style={{ width: `${Math.min(percentage, 100)}%` }}
                         />
                       </div>
-                    </TableCell>
-                    <TableCell>
-                      <SeloDeCompetencia
-                        fechadaEm={b.fechada_em ?? null}
-                        pendente={competenciaMutation.isPending}
-                        podeAlternar={isSupervisorOrAbove}
-                        aoAlternar={() =>
-                          competenciaMutation.mutate({
-                            paId: b.pa_id,
-                            ano: b.ano,
-                            mes: b.mes,
-                            fechar: !b.fechada_em,
-                          })
-                        }
-                      />
                     </TableCell>
                   </TableRow>
                 );

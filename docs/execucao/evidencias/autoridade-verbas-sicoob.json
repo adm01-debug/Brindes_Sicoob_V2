@@ -21,8 +21,5 @@
   "verba_cooperativa_isolada": true,
   "identidade_verba_cooperativa_imutavel": true,
   "exclusao_direta_de_verba_bloqueada": true,
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:05+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verbas-87db3dfa4a)"
+  "resultado": "aprovado"
 }

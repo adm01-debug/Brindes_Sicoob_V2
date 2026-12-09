@@ -35,25 +35,21 @@ export const BASELINE_BY_FILE = {
   "tests/rls/no-empty-rls-policies.test.ts": 1,
   "tests/rls/personas.test.ts": 1,
   "tests/security/edge-authz-bypass.test.ts": 1,
-  // `critical-tables-rls.test.ts` mede o estado real contra `pg_policies` (antes
-  // era espelho em memória com `expect(true).toBe(true)`) e, sem
-  // `SUPABASE_ACCESS_TOKEN`/`SUPABASE_DB_URL`, não tem como medir: `ctx.skip()`
-  // com motivo é o resultado honesto. Com credencial, os 8 executam de verdade.
-  "tests/rls/critical-tables-rls.test.ts": 8,
   // Cenários P0 de E2E (`e2e/flows/p0`). Esta raiz ficou FORA do gate até
   // 18/11/2026: eram 23 cenários críticos que podiam ser trocados ou
   // multiplicados sem ninguém ver. Os números abaixo CONGELAM a dívida que já
   // existia — não a autorizam. 01 a 05 são esqueletos aguardando a UX de
   // degradação correspondente; 06 e 07 são suites que só rodam com credenciais
-  // E2E. 01 e 08 já foram destravados (auth sem returnTo inventado e link de
-  // "esqueci a senha" que existe na UI) e por isso não aparecem mais abaixo.
+  // E2E; 08 espera o link de "esqueci a senha" aparecer na interface.
   // A catraca só aperta: ao destravar um cenário, baixe o número aqui.
+  "e2e/flows/p0/01-auth-recovery.spec.ts": 3,
   "e2e/flows/p0/02-catalog-degraded.spec.ts": 3,
   "e2e/flows/p0/03-quote-blocked.spec.ts": 2,
   "e2e/flows/p0/04-checkout-blocked.spec.ts": 3,
   "e2e/flows/p0/05-admin-down.spec.ts": 4,
   "e2e/flows/p0/06-auth-lifecycle.spec.ts": 4,
   "e2e/flows/p0/07-rls-enforcement.spec.ts": 2,
+  "e2e/flows/p0/08-password-recovery.spec.ts": 1,
 };
 export const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/;
 export const skipPattern =

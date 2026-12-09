@@ -305,10 +305,6 @@ const TARGETS = [
     sha256: "254ceb6ab2909c2fcbe98134e91d09b80bb4bbe4f6d49452f3eb996954a2b2aa",
   },
   {
-    file: "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
-    sha256: "87ade78ea96ccad685acb45e3271b5924c70e2818b5d4df0f6b5ac48180edc1d",
-  },
-  {
     file: "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
@@ -355,26 +351,6 @@ const TARGETS = [
     // nunca seriam criados, em silencio.
     file: "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
     sha256: "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
-  },
-  {
-    file: "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
-    sha256: "e772bda292407aa15ae4f4167a6070fb889220b3382ec90b6239d6d6a3b47125",
-  },
-  {
-    file: "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
-    sha256: "f5eaba1092acdd0defec35b06285c984b339930bb38adf568f9325abf44b5bdd",
-  },
-  {
-    file: "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
-    sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
-  },
-  {
-    file: "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-    sha256: "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
-  },
-  {
-    file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

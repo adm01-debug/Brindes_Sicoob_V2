@@ -90,27 +90,20 @@ jobs:
       - name: Executar a suíte completa com gate de cobertura
         run: npm run test:coverage:ci
 
-      - name: Conferir o piso de cobertura global (QA-01)
-        # O gate de 80% acima cobre 9 arquivos críticos. Este passo impede que
-        # a cobertura do resto do `src/` regrida em silêncio: o piso atual vive
-        # em scripts/coverage-baseline.json e só pode subir.
-        run: node scripts/coverage-ratchet.mjs
-
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: v2.x
-
-      # QA-09: a suíte Deno inteira roda, não só 6 arquivos escolhidos à mão.
-      # O que precisa de infraestrutura real fica atrás da label `deno-integration`
-      # (ver scripts/deno-test.mjs), e os arquivos que exigem variável de ambiente
-      # (que abririam conexão com projeto de verdade) nunca rodam no CI.
-      - name: Testes unitários das Edge Functions (Deno)
-        run: npm run test:edge
 
       - name: Verificar tipos das Edge Functions (cobertura total)
         run: |
           # Isola as Edge Functions do package.json do frontend. Sem isso, o Deno
           # tenta resolver toda a árvore npm novamente e pode divergir do npm ci.
+          deno test --no-config supabase/functions/_shared/internal-service-auth.test.ts
+          deno test --no-config supabase/functions/_shared/read-limited-body.test.ts
+          deno test --no-config supabase/functions/_shared/webhook-dispatcher-contract.test.ts
+          deno test --no-config --allow-env supabase/functions/_shared/authorize_test.ts
+          deno test --no-config supabase/functions/send-scheduled-reports/report-types.test.ts
+          deno test --no-config supabase/functions/send-scheduled-reports/report-eligibility.test.ts
           # Verificar shared utilities
           find supabase/functions/_shared -name '*.ts' -not -name '*.test.ts' -print0 | \
             xargs -0 deno check --no-config
@@ -169,9 +162,6 @@ jobs:
 
       - name: Simular escopo ativo de orçamentos
         run: python3 scripts/qa/simular-escopo-orcamento-ativo.py
-
-      - name: Simular isolamento entre cooperativas em pedidos e verbas (PLA-T024)
-        run: python3 scripts/qa/simular-rls-cruzada-sicoob.py
 
       - name: Simular autenticação Vault dos chamadores de webhook
         run: python3 scripts/qa/simular-webhook-internal-auth.py

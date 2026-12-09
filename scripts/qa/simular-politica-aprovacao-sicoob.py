@@ -5,7 +5,6 @@ import json
 import subprocess
 import time
 import uuid
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 
@@ -76,6 +75,7 @@ def scalar(response):
 result = {
     "ambiente": "PostgreSQL 16 descartável, --network none; somente dados sintéticos",
     "migracoes": [str(migration.relative_to(ROOT)) for migration in MIGRATIONS],
+    "producao_verificada": False,
 }
 
 try:
@@ -412,7 +412,7 @@ try:
 
     result["resultado"] = "aprovado"
     evidence = ROOT / "docs/execucao/evidencias/politica-aprovacao-sicoob.json"
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

@@ -1,10 +1,11 @@
 /**
  * EmpiricalRecommendations — Zona 4: curadoria do especialista por ramo.
  */
+import { useMemo } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Lightbulb } from "lucide-react";
-import { useIndustryRecommendations } from "@/hooks/bi/useIndustryRecommendations";
+import { resolveIndustryRecommendation } from "@/lib/bi/industryRecommendations";
 import { BIProductCard } from "./BIProductCard";
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export function EmpiricalRecommendations({ ramoAtividade, clientId }: Props) {
-  const { recommendation: rec, usandoFallback } = useIndustryRecommendations(ramoAtividade);
+  const rec = useMemo(() => resolveIndustryRecommendation(ramoAtividade), [ramoAtividade]);
 
   return (
     <Card className="border-[1.5px] border-amber-500/30 bg-gradient-to-br from-amber-50/30 to-transparent dark:from-amber-950/10">
@@ -28,11 +29,6 @@ export function EmpiricalRecommendations({ ramoAtividade, clientId }: Props) {
               <Badge variant="outline" className="text-[10px] border-amber-500/50 text-amber-700 dark:text-amber-300">
                 Curadoria · {rec.ramo}
               </Badge>
-              {usandoFallback && (
-                <Badge variant="outline" className="text-[10px]" title="O banco não respondeu; exibindo a curadoria padrão do sistema">
-                  Padrão do sistema
-                </Badge>
-              )}
             </div>
             <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{rec.rationale}</p>
             {rec.categories.length > 0 && (

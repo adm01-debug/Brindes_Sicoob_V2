@@ -9,6 +9,7 @@
     "supabase/migrations/20260927203000_sicoob_approval_delegations.sql",
     "supabase/migrations/20260927204500_sicoob_delegated_authority_indicator.sql"
   ],
+  "producao_verificada": false,
   "concessao": "prazo, competências, escopo e autoridade do delegante validados no servidor",
   "integridade": "sobreposição e ciclo recíproco foram bloqueados",
   "decisao_delegada": "ator real, delegante, origem da autoridade e pedido aprovado ficaram correlacionados",
@@ -42,8 +43,5 @@
     "build_modulos": 5800,
     "placeholders_de_backend_ausentes": true,
     "referencia_do_projeto_canonico_presente": true
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:10+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-delegacao-aprovacao-43bae84238)"
+  }
 }

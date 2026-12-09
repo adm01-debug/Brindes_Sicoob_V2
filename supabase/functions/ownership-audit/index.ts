@@ -10,17 +10,12 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { castRpcResult } from "../_shared/supabase-client-adapter.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   const json = criarJson(corsHeaders);
   if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
-
-  // PLC-38: sonda de liveness com teto alto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "ownership-audit", publicEndpointBudgets.probe);
-  if (limitado) return limitado;
   if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
   const denied = await requireInternalService(req);
   if (denied) return denied;

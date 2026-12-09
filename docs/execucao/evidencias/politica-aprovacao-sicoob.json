@@ -7,6 +7,7 @@
     "supabase/migrations/20260912140000_sicoob_approval_confirmation_followup.sql",
     "supabase/migrations/20260912160000_sicoob_approval_policy_snapshot.sql"
   ],
+  "producao_verificada": false,
   "dentro_da_alcada": "preparação formal, confirmação do gestor e débito único validados; confirmação iniciada em pending registra as duas etapas na mesma transação",
   "acesso_rpc": "as RPCs novas são executáveis por authenticated e indisponíveis para anon",
   "solicitacao_formal": "alçada é derivada do orçamento do PA; política específica prevalece, sua fotografia é imutável e valor/itens permanecem congelados após confirmação e em transferências",
@@ -14,8 +15,5 @@
   "cancelamento": "solicitação pendente encerrada atomicamente e reabertura direta bloqueada",
   "impedimentos": "autoaprovação e vínculo inativo foram recusados no servidor",
   "escalacao": "a mesma solicitação é elevada sem duplicação; somente Central ativa decide",
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:47+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-politica-aprovacao-9ac692711f)"
+  "resultado": "aprovado"
 }

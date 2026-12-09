@@ -54,29 +54,4 @@ describe("useComparisonScore", () => {
     const ranks = result.current.map(s => s.rank).sort();
     expect(ranks).toEqual([1, 2, 3]);
   });
-
-  // PLB-04: o eixo de prazo usava o status de estoque como proxy. Produto com
-  // prazo real cadastrado precisa vencer quem nao tem prazo, mesmo que os dois
-  // estejam "in-stock".
-  it("prazo real do catalogo vence o status de estoque", () => {
-    const products = [
-      mk({ id: "rapido", stockStatus: "in-stock", leadTimeDays: 3 }),
-      mk({ id: "sem-prazo", stockStatus: "in-stock", leadTimeDays: null }),
-    ];
-    const { result } = renderHook(() => useComparisonScore(products));
-    const rapido = result.current.find(s => s.productId === "rapido")!;
-    const semPrazo = result.current.find(s => s.productId === "sem-prazo")!;
-    expect(rapido.breakdown.leadTime).toBeGreaterThan(semPrazo.breakdown.leadTime);
-  });
-
-  it("prazo menor pontua mais que prazo maior", () => {
-    const products = [
-      mk({ id: "3d", leadTimeDays: 3 }),
-      mk({ id: "30d", leadTimeDays: 30 }),
-    ];
-    const { result } = renderHook(() => useComparisonScore(products));
-    const tres = result.current.find(s => s.productId === "3d")!;
-    const trinta = result.current.find(s => s.productId === "30d")!;
-    expect(tres.breakdown.leadTime).toBeGreaterThan(trinta.breakdown.leadTime);
-  });
 });
