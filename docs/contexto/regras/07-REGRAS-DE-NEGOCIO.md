@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13034b1cd4` · branch `main` · 2026-12-09 11:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76be16a170` · branch `main` · 2026-12-09 11:58 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6176,7 +6176,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8629 testes em 986 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8640 testes em 989 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6480,7 +6480,7 @@ _nenhum item encontrado_
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
 | `tests/rls/critical-tables-rls.test.ts` | 9 | RLS: invariantes lidos do banco real · as tabelas criticas existem e estao com RLS habilitado · nenhuma policy abre a tabela para anon · toda policy com role public exige identidade autenticada no check/usando … |
 | `tests/rls/personas.test.ts` | 9 | cannot SELECT quotes · cannot SELECT user_roles · cannot SELECT login_attempts · logs in … |
-| … +686 linhas — lista completa em `context.json` | | |
+| … +689 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

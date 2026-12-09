@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1202,
+ "total": 1205,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 966
+  "unit": 969
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 921
+   "arquivos": 924
   },
   {
    "padrao": "e2e/",
@@ -2068,11 +2068,11 @@
   {
    "arquivo": "supabase/functions/monthly-health-report/report-data.test.ts",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 127,
    "testa": [
     "supabase/functions/monthly-health-report/report-data.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/seasonal-peak-reminders/index.test.ts",
@@ -4919,6 +4919,13 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/edge-functions/error-monitor-contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/edge-functions/expert-chat-message-schema.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -5015,6 +5022,15 @@
     "supabase/functions/migration-health-check/contract.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/monthly-health-report/report-data.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/notification-loop-guard.test.ts",
@@ -8425,6 +8441,13 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts",
+   "tipo": "unit",
+   "linhas": 11,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
    "tipo": "unit",
    "linhas": 130,
@@ -11350,7 +11373,7 @@
   "supabase/functions/github-fix-config/verificacoes.ts": 1,
   "supabase/functions/health-check/contract.ts": 1,
   "supabase/functions/migration-health-check/contract.ts": 1,
-  "supabase/functions/monthly-health-report/report-data.ts": 1,
+  "supabase/functions/monthly-health-report/report-data.ts": 2,
   "supabase/functions/process-queue/contract.ts": 1,
   "supabase/functions/process-scheduled-reports/manual-send.ts": 1,
   "supabase/functions/process-scheduled-reports/report-scope.ts": 1,

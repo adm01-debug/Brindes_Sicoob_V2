@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13034b1cd42af77f6963c9144f26d0d95bfe65f7",
+  "sha": "76be16a170aa2025c01465e50f02e1b50de410ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 11:41 UTC",
-  "files_total": 5873,
-  "code_files": 4415,
-  "code_lines": 645051
+  "generated_at": "2026-12-09 11:58 UTC",
+  "files_total": 5876,
+  "code_files": 4418,
+  "code_lines": 645150
  },
  "version": "1.3.2",
- "facts_hash": "d60dbb7d1f130f6f",
+ "facts_hash": "0454a0c43a6fa7f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1730,
+   ".ts": 1733,
    ".tsx": 1659,
    ".sql": 787,
    ".mjs": 170,
@@ -74046,7 +74046,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56879,
+   "lines": 56874,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74719,7 +74719,7 @@
   {
    "module": "supabase/functions",
    "files": 263,
-   "lines": 45308,
+   "lines": 45347,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -75108,8 +75108,8 @@
   },
   {
    "module": "tests",
-   "files": 945,
-   "lines": 116129,
+   "files": 948,
+   "lines": 116194,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -130386,6 +130386,10 @@
     "name": "chave de idempotencia do Resend e presa ao periodo"
    },
    {
+    "file": "supabase/functions/monthly-health-report/report-data.test.ts",
+    "name": "cycleReferenceDate: o cron do dia 1o fecha o mes anterior"
+   },
+   {
     "file": "supabase/functions/seasonal-peak-reminders/index.test.ts",
     "name": "amostra curta não vira pico"
    },
@@ -141478,6 +141482,18 @@
     "name": "o despacho diario le URL e segredo do Vault em vez de fixar credencial"
    },
    {
+    "file": "tests/edge-functions/error-monitor-contrato.test.ts",
+    "name": "error-monitor: alerta aos administradores"
+   },
+   {
+    "file": "tests/edge-functions/error-monitor-contrato.test.ts",
+    "name": "grava o texto na coluna "
+   },
+   {
+    "file": "tests/edge-functions/error-monitor-contrato.test.ts",
+    "name": "não ignora a falha do insert (antes o erro sumia e ninguém era avisado)"
+   },
+   {
     "file": "tests/edge-functions/expert-chat-message-schema.test.ts",
     "name": "contrato das mensagens do cliente no expert-chat"
    },
@@ -141972,6 +141988,26 @@
    {
     "file": "tests/edge-functions/migration-health-check.test.ts",
     "name": "recusa erro RPC, tabela indisponível, resposta vazia e RLS desligado"
+   },
+   {
+    "file": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+    "name": "monthly-health-report"
+   },
+   {
+    "file": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+    "name": "o ciclo do cron (dia 1o, 07:10 UTC) fecha o mês anterior, inclusive na virada de ano"
+   },
+   {
+    "file": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+    "name": "só o cron usa o mês anterior; a consulta manual segue no mês corrente"
+   },
+   {
+    "file": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+    "name": "o teto por IP (PLC-38) roda no POST, não dentro do ramo OPTIONS"
+   },
+   {
+    "file": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+    "name": "destinatários admin: profiles é consultado por user_id (id do perfil ≠ id do auth.users)"
    },
    {
     "file": "tests/edge-functions/notification-loop-guard.test.ts",
@@ -155304,6 +155340,14 @@
    {
     "file": "tests/pages/BusinessIntelligencePage.seasonal-peak.demo.test.tsx",
     "name": "sazonalidade real passa isMock: false"
+   },
+   {
+    "file": "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts",
+    "name": "BusinessIntelligencePage: botão de compartilhar dossiê"
+   },
+   {
+    "file": "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts",
+    "name": "aparece uma única vez (cabeçalho, ao lado de exportar); antes havia outra cópia dentro das zonas de inteligência"
    },
    {
     "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
@@ -251933,7 +251977,7 @@
   },
   "src/pages/BusinessIntelligencePage.tsx": {
    "path": "src/pages/BusinessIntelligencePage.tsx",
-   "lines": 499,
+   "lines": 494,
    "exports": [
     "function BusinessIntelligencePage"
    ],
@@ -266948,7 +266992,7 @@
   },
   "supabase/functions/error-monitor/index.ts": {
    "path": "supabase/functions/error-monitor/index.ts",
-   "lines": 94,
+   "lines": 102,
    "tables": [
     {
      "table": "telemetry_query_performance",
@@ -270194,7 +270238,7 @@
   },
   "supabase/functions/monthly-health-report/index.ts": {
    "path": "supabase/functions/monthly-health-report/index.ts",
-   "lines": 172,
+   "lines": 181,
    "tables": [
     {
      "table": "user_roles",
@@ -270211,8 +270255,7 @@
      "user_id"
     ],
     "profiles": [
-     "email",
-     "id"
+     "email"
     ]
    },
    "env": [
@@ -270232,7 +270275,7 @@
   },
   "supabase/functions/monthly-health-report/report-data.test.ts": {
    "path": "supabase/functions/monthly-health-report/report-data.test.ts",
-   "lines": 119,
+   "lines": 127,
    "is_test": true,
    "rule_comments": [
     "* Builder mínimo do client: devolve linhas por tabela, filtra pelo range. */"
@@ -270243,12 +270286,13 @@
     "buildMonthlyHealthReport separa erros, lentas e SLA do mes",
     "buildMonthlyHealthReport ignora linhas de outro mes",
     "renderMonthlyHealthHtml escapa dado do banco e trata mes sem pedido",
-    "chave de idempotencia do Resend e presa ao periodo"
+    "chave de idempotencia do Resend e presa ao periodo",
+    "cycleReferenceDate: o cron do dia 1o fecha o mes anterior"
    ]
   },
   "supabase/functions/monthly-health-report/report-data.ts": {
    "path": "supabase/functions/monthly-health-report/report-data.ts",
-   "lines": 227,
+   "lines": 241,
    "exports": [
     "type HealthStatus",
     "const SCAN_LIMIT",
@@ -270257,6 +270301,7 @@
     "interface MonthlyHealthMetrics",
     "interface MonthlyHealthReport",
     "interface BuildInput",
+    "function cycleReferenceDate",
     "function buildMonthlyHealthReport",
     "function renderMonthlyHealthHtml",
     "interface PersistInput",
@@ -284159,6 +284204,16 @@
    ],
    "uses_service_role": true
   },
+  "tests/edge-functions/error-monitor-contrato.test.ts": {
+   "path": "tests/edge-functions/error-monitor-contrato.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "error-monitor: alerta aos administradores",
+    "grava o texto na coluna ",
+    "não ignora a falha do insert (antes o erro sumia e ninguém era avisado)"
+   ]
+  },
   "tests/edge-functions/expert-chat-message-schema.test.ts": {
    "path": "tests/edge-functions/expert-chat-message-schema.test.ts",
    "lines": 38,
@@ -284410,6 +284465,18 @@
     "health-check de reconciliação",
     "aceita apenas o conjunto completo validado",
     "recusa erro RPC, tabela indisponível, resposta vazia e RLS desligado"
+   ]
+  },
+  "tests/edge-functions/monthly-health-report-contrato.test.ts": {
+   "path": "tests/edge-functions/monthly-health-report-contrato.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "tests": [
+    "monthly-health-report",
+    "o ciclo do cron (dia 1o, 07:10 UTC) fecha o mês anterior, inclusive na virada de ano",
+    "só o cron usa o mês anterior; a consulta manual segue no mês corrente",
+    "o teto por IP (PLC-38) roda no POST, não dentro do ramo OPTIONS",
+    "destinatários admin: profiles é consultado por user_id (id do perfil ≠ id do auth.users)"
    ]
   },
   "tests/edge-functions/notification-loop-guard.test.ts": {
@@ -291293,6 +291360,15 @@
     "sazonalidade real passa isMock: false"
    ]
   },
+  "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts": {
+   "path": "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts",
+   "lines": 11,
+   "is_test": true,
+   "tests": [
+    "BusinessIntelligencePage: botão de compartilhar dossiê",
+    "aparece uma única vez (cabeçalho, ao lado de exportar); antes havia outra cópia dentro das zonas de inteligência"
+   ]
+  },
   "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx": {
    "path": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
    "lines": 130,
@@ -296120,10 +296196,43 @@
   }
  },
  "git": {
-  "sha": "13034b1cd42af77f6963c9144f26d0d95bfe65f7",
+  "sha": "76be16a170aa2025c01465e50f02e1b50de410ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "76be16a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "src/pages/BusinessIntelligencePage.tsx",
+     "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts"
+    ]
+   },
+   {
+    "sha": "189e508",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)",
+    "files": [
+     "supabase/functions/monthly-health-report/index.ts",
+     "supabase/functions/monthly-health-report/report-data.test.ts",
+     "supabase/functions/monthly-health-report/report-data.ts",
+     "tests/edge-functions/monthly-health-report-contrato.test.ts"
+    ]
+   },
+   {
+    "sha": "b2d0f0d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)",
+    "files": [
+     "supabase/functions/error-monitor/index.ts",
+     "tests/edge-functions/error-monitor-contrato.test.ts"
+    ]
+   },
    {
     "sha": "13034b1",
     "date": "2026-12-09",
@@ -296618,70 +296727,15 @@
      "src/routes/config/admin.ts",
      "tests/components/admin/ProductsManager.test.tsx"
     ]
-   },
-   {
-    "sha": "5ac1117",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "ci: roda o simulador do teto de alçada superior no CI",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "878f18d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)",
-    "files": [
-     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
-    ]
-   },
-   {
-    "sha": "3081620",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)",
-    "files": [
-     "docs/RECUPERACAO/lote-arquivos-soltos.md",
-     "docs/ROUTES.md",
-     "e2e/flows/pwa-performance.spec.ts",
-     "e2e/helpers/catalog-fixture.ts",
-     "src/components/admin/products/CategorySelect.tsx",
-     "src/components/admin/products/ProductFormFullscreen.tsx",
-     "src/components/admin/products/ProductFormStepContent.tsx",
-     "src/components/product-registration/BulkImportPanel.tsx",
-     "src/components/product-registration/BulkImportSteps.tsx",
-     "src/components/product-registration/ProductRegistrationForm.tsx",
-     "src/components/product-registration/index.ts",
-     "src/components/product-registration/productFormTypes.ts",
-     "src/components/product-registration/sections/BasicDataSection.tsx",
-     "src/components/product-registration/sections/DetailsSection.tsx",
-     "src/components/product-registration/sections/MediaAttributesSection.tsx",
-     "src/hooks/useBulkImportFile.ts",
-     "src/hooks/useProductRegistration.ts",
-     "src/hooks/useProductRegistrationImport.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/ProductRegistrationPage.tsx",
-     "src/pages/admin/AdminCadastrosPage.tsx",
-     "src/routes/config/admin.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    15
+    14
    ],
    [
     "src/integrations/supabase/types.ts",
-    7
-   ],
-   [
-    "scripts/db/.check-runtime-refs-allowlist.json",
     7
    ],
    [
@@ -296697,16 +296751,20 @@
     6
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     6
    ],
    [
-    "docs/ROUTES.md",
+    "src/lib/rbac/route-matrix.ts",
     5
    ],
    [
+    "docs/ROUTES.md",
+    4
+   ],
+   [
     "src/routes/config/admin.ts",
-    5
+    4
    ],
    [
     "docs/execucao/decisoes_pendentes.md",
@@ -296725,6 +296783,10 @@
     3
    ],
    [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    2
+   ],
+   [
     "src/lib/qa-seed.ts",
     2
    ],
@@ -296738,10 +296800,6 @@
    ],
    [
     "tests/rls/telemetry-logs-connections-access.test.ts",
-    2
-   ],
-   [
-    "src/components/admin/products/ProductFormFullscreen.tsx",
     2
    ],
    [

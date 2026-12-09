@@ -1171,7 +1171,7 @@
    "nome": "error-monitor",
    "entrada": "supabase/functions/error-monitor/index.ts",
    "arquivos": 1,
-   "linhas": 94,
+   "linhas": 102,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2425,7 +2425,7 @@
    "nome": "monthly-health-report",
    "entrada": "supabase/functions/monthly-health-report/index.ts",
    "arquivos": 2,
-   "linhas": 399,
+   "linhas": 422,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (921)",
+   "tests/ (924)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)",
+   "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)",
+   "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)",
    "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)",
-   "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)",
-   "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)",
-   "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)",
-   "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)"
+   "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

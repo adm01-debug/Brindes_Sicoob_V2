@@ -18051,7 +18051,7 @@
     "BusinessIntelligencePage"
    ],
    "export_default": "BusinessIntelligencePage",
-   "linhas": 499,
+   "linhas": 494,
    "dominio": "pages",
    "hooks_locais": [
     "useBICategoryFocus",

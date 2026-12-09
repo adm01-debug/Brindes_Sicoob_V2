@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13034b1cd42af77f6963c9144f26d0d95bfe65f7",
+  "commit": "76be16a170aa2025c01465e50f02e1b50de410ee",
   "branch": "main",
-  "data_commit": "2026-12-09T11:25:58Z",
+  "data_commit": "2026-12-09T11:37:58Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "76be16a",
+    "data": "2026-12-09",
+    "assunto": "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)"
+   },
+   {
+    "sha": "189e508",
+    "data": "2026-12-09",
+    "assunto": "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)"
+   },
+   {
+    "sha": "b2d0f0d",
+    "data": "2026-12-09",
+    "assunto": "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)"
+   },
    {
     "sha": "13034b1",
     "data": "2026-12-09",
@@ -116,32 +131,17 @@
     "sha": "38aca55",
     "data": "2026-12-09",
     "assunto": "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)"
-   },
-   {
-    "sha": "d9d3119",
-    "data": "2026-12-09",
-    "assunto": "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)"
-   },
-   {
-    "sha": "1a58118",
-    "data": "2026-12-09",
-    "assunto": "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)"
-   },
-   {
-    "sha": "95dd7f2",
-    "data": "2026-12-09",
-    "assunto": "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)"
    }
   ],
-  "arquivos_mudados_7d": 1016,
+  "arquivos_mudados_7d": 1019,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 379
+    "mudancas": 378
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 149
+    "mudancas": 148
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 119
+    "mudancas": 120
    },
    {
     "pasta": "src/components/quotes",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/sicoob",
@@ -206,6 +206,10 @@
     "mudancas": 33
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 15
    },
@@ -214,15 +218,7 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 13
    },
    {
@@ -236,6 +232,10 @@
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5873,
-  "arquivos_codigo": 3649,
-  "linhas_codigo": 568110,
+  "arquivos_total": 5876,
+  "arquivos_codigo": 3652,
+  "linhas_codigo": 568209,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 310,
   "migrations": 722,
   "cron_jobs": 44,
-  "testes": 1202,
+  "testes": 1205,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 216,
-   "linhas": 56879
+   "linhas": 56874
   },
   "src/routes": {
    "arquivos": 9,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 263,
-   "linhas": 45308
+   "linhas": 45347
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 48,
-   "linhas": 4420
+   "arquivos": 50,
+   "linhas": 4474
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -995,8 +995,8 @@
    "linhas": 1081
   },
   "tests/pages": {
-   "arquivos": 50,
-   "linhas": 5301
+   "arquivos": 51,
+   "linhas": 5312
   },
   "tests/pdf": {
    "arquivos": 1,
