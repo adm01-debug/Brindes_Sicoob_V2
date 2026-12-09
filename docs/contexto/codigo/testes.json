@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1190,
+ "total": 1193,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 954
+  "unit": 957
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 909
+   "arquivos": 912
   },
   {
    "padrao": "e2e/",
@@ -2469,6 +2469,15 @@
     "src/components/admin/CouponRedemptionsPanel.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/components/admin/kit-components-media.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/components/admin/products/kit-components/ComponentMediaManager.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "tests/components/admin/MaskedSuffixBadge.test.tsx",
@@ -7328,6 +7337,15 @@
    "casos": 11
   },
   {
+   "arquivo": "tests/lib/component-media-api.test.ts",
+   "tipo": "unit",
+   "linhas": 211,
+   "testa": [
+    "src/components/admin/products/kit-components/api.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "tests/lib/connection-error-copy.test.ts",
    "tipo": "unit",
    "linhas": 85,
@@ -8755,6 +8773,13 @@
    "linhas": 20,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/rls/component-media.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [],
+   "casos": 8
   },
   {
    "arquivo": "tests/rls/critical-tables-rls.test.ts",
@@ -10580,6 +10605,8 @@
   "src/components/admin/connections/useZoneCollapse.ts": 1,
   "src/components/admin/products/ProductFormFullscreen.tsx": 1,
   "src/components/admin/products/ProductFormSchema.ts": 2,
+  "src/components/admin/products/kit-components/ComponentMediaManager.tsx": 1,
+  "src/components/admin/products/kit-components/api.ts": 1,
   "src/components/admin/ramos-segmentos-manager/index.tsx": 1,
   "src/components/admin/security/DatabaseIntegrityCard.tsx": 1,
   "src/components/admin/security/keys/audit/FullScopeGrantsPanel.tsx": 1,

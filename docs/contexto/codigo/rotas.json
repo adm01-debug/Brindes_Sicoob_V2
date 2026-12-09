@@ -1112,12 +1112,14 @@
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "cms_config",
+    "component_media",
     "profiles",
     "user_roles",
     "video_variant_links"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "get_sicoob_access_state",
+    "set_component_media_cover"
    ],
    "edges": [
     "cnpj-lookup",
@@ -1142,7 +1144,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 187
+   "arquivos_puxados": 188
   },
   {
    "protegida": false,
@@ -1293,12 +1295,14 @@
     "catalog_marketing_terms",
     "catalog_product_marketing",
     "cms_config",
+    "component_media",
     "profiles",
     "user_roles",
     "video_variant_links"
    ],
    "rpcs": [
-    "get_sicoob_access_state"
+    "get_sicoob_access_state",
+    "set_component_media_cover"
    ],
    "edges": [
     "cnpj-lookup",
@@ -1324,7 +1328,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 197
+   "arquivos_puxados": 198
   },
   {
    "protegida": true,

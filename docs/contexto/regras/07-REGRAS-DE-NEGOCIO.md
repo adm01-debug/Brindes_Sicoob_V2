@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1985ec0dd` · branch `main` · 2026-12-09 08:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f19c4694e` · branch `main` · 2026-12-09 08:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -847,6 +847,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_notification_templates_before_write | BEFORE INSERT OR UPDATE | `notification_templates` | `notification_templates_before_write` |  |
 | trg_webhook_configs_limite | BEFORE INSERT | `webhook_configs` | `webhook_configs_limite_de_destinos` |  |
 | trg_webhook_configs_updated_at | BEFORE UPDATE | `webhook_configs` | `update_updated_at_column` |  |
+| trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1039,6 +1040,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_test_suite_run` | payload acima de 64 KB | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `registrar_test_suite_run` | payload com credencial recusado | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql` |
+| `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
+| `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1582,7 +1585,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FetchSource | initial \| polling \| prefetch \| mutation | `src/lib/notifications-metrics.ts` |
 | BadgeRenderSource | cache \| network | `src/lib/notifications-metrics.ts` |
 | OrderStatus | rascunho \| enviado_gestor \| aprovado_gestor \| enviado_vendedor \| em_producao \| em_separacao \| em_transporte \| entregue \| concluido \| cancelado | `src/lib/order-status-config.ts` |
-| PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos | `src/lib/private-storage.ts` |
+| PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos \| component-media | `src/lib/private-storage.ts` |
 | QA_SEED_EMAILS | "qa+gerente@sicoob.test", "qa+gestor@sicoob.test", "qa+vendedor@sicoob.test", "qa+admin@sicoob.test", | `src/lib/qa-seed.ts` |
 | RateLimitCheckEndpoint | login \| approval | `src/lib/rateLimitCheck.ts` |
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
@@ -2364,6 +2367,10 @@ _nenhum item encontrado_
 - **applyAltText(template: string)** — `src/components/admin/products/image-gallery/ImageBulkToolbar.tsx`
   ```
   bulkUpdateAltText(template); setAltTemplate('');
+  ```
+- **validateComponentMediaFile(file: File)** — `src/components/admin/products/kit-components/api.ts`
+  ```
+  const result = await validateFile(file, { maxSizeMb: COMPONENT_MEDIA_MAX_MB, allowedExtensions: COMPONENT_MEDIA_EXTENSIONS, allowedMimeTypes: COMPONENT_MEDIA_MIME_TYPES, }); return result.valid ? null : (result.error ?? 'Arquivo inválido');
   ```
 - **validateNewSupplier(name: string, cnpj: string, pixKeys: PixKey[])** — `src/components/admin/products/new-supplier/useNewSupplierForm.ts`
   ```
@@ -5027,6 +5034,8 @@ _nenhum item encontrado_
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/image-gallery/useProductImageGallery.ts` |
 | `FILE_EXTENSION_SEPARATOR` | `'.'` | `src/components/admin/products/image-gallery/useProductImageGallery.ts` |
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/kit-components/api.ts` |
+| `COMPONENT_MEDIA_BUCKET` | `'component-media'` | `src/components/admin/products/kit-components/api.ts` |
+| `COMPONENT_MEDIA_MAX_MB` | `5` | `src/components/admin/products/kit-components/api.ts` |
 | `DESTRUCTIVE_BORDER` | `'border-destructive'` | `src/components/admin/products/sections/ProductInfoSection.tsx` |
 | `EXTERNAL_DB_BRIDGE` | `'external-db-bridge'` | `src/components/admin/products/sections/engraving/useEngravingWizard.ts` |
 | `MAX_FILE_SIZE` | `100` | `src/components/admin/products/video-gallery/types.ts` |
@@ -5279,9 +5288,7 @@ _nenhum item encontrado_
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
-| `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
-| `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +327 linhas — lista completa em `context.json` | | |
+| … +329 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5328,7 +5335,7 @@ _nenhum item encontrado_
 | `if (Date.now() - draft.savedAt > 24 * 60 * 60 * 1000) { localStorage.removeItem(draftKey); return; }` | `src/components/admin/products/hooks/useProductFormDraft.ts` |
 | `staleTime: 2 * 60 * 1000,` | `src/components/admin/products/image-gallery/useProductImageGallery.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/admin/products/image-gallery/useProductImageGallery.ts` |
-| `const { data: media = [], isLoading } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), enabled: enabled …` | `src/components/admin/products/kit-components/ComponentMediaManager.tsx` |
+| `const { data: media = [], isLoading, error, refetch } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), …` | `src/components/admin/products/kit-components/ComponentMediaManager.tsx` |
 | `gcTime: 15 * 60 * 1000,` | `src/components/admin/products/kit-components/PrintAreasManager.tsx` |
 | `staleTime: 5 * 60 * 1000,` | `src/components/admin/products/kit-components/PrintAreasManager.tsx` |
 | `gcTime: 15 * 60 * 1000,` | `src/components/admin/products/kit-components/ProductKitComponentsSection.tsx` |
@@ -5607,6 +5614,7 @@ _nenhum item encontrado_
 | 1 | `src/components/admin/connections/usePulseBarStatus.ts` |
 | 15 | `src/components/admin/connections/useRecentIncidents.ts` |
 | 20 | `src/components/admin/connections/useRecentIncidents.ts` |
+| 100 | `src/components/admin/products/kit-components/api.ts` |
 | 1000 | `src/components/admin/security/AnomalyCards.tsx` |
 | 20 | `src/components/admin/security/AutoDefenseTab.tsx` |
 | 1 | `src/components/admin/security/DatabaseIntegrityCard.tsx` |
@@ -6038,7 +6046,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1161 linhas — lista completa em `context.json` | |
+| … +1168 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6149,7 +6157,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8505 testes em 974 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8543 testes em 977 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6223,6 +6231,7 @@ _nenhum item encontrado_
 | `tests/scripts/check-smoke-tags.test.ts` | 21 | check-smoke-tags — teste FORA de describe @smoke precisa ser acusado · solto · geral · @smoke ok … |
 | `supabase/functions/_shared/credentials.test.ts` | 20 | resolveCredential: integration_credentials preenchida → has_value=true, source= · resolveCredential: linha ausente + env canônica presente → source= · resolveCredential: alias legado (EXTERNAL_SUPABASE_URL) → resolve com source= · resolveCredential: nada configurado → source= … |
 | `supabase/functions/external-db-bridge/applyFiltersAndSwap.integration.test.ts` | 20 | applyFilters: nunca chama .select() (filtro vazio) · applyFilters: nunca chama .select() (filtros simples eq) · applyFilters: nunca chama .select() (operadores PostgREST string) · applyFilters: nunca chama .select() (sufixos _gte/_lte/_isnull/_notnull) … |
+| `tests/lib/component-media-api.test.ts` | 20 | fetchComponentMedia · lê de component_media filtrando por component_id e ordenando por sort_order, sem external-db-bridge · propaga o erro do banco · validateComponentMediaFile … |
 | `tests/lib/external-db-invoke.test.ts` | 20 | extractFunctionErrorMessage · returns message from Error instance · returns generic message for non-Error · extracts detailed message from Response context … |
 | `tests/lib/navigation-dirty-registry.test.ts` | 20 | registro de trabalho não salvo por rota · rota que nao declarou nada continua sem estado — a regra antiga vale · tela limpa declara que nao ha o que perder · tela com trabalho pendente declara sujo … |
 | `tests/lib/private-storage.test.ts` | 20 | resolvePrivateStorageUrlSafe e cache de assinaturas · devolve null em vez de rejeitar quando o objeto nao pode ser assinado · nao derruba as imagens validas do mesmo lote · compartilha a mesma requisicao entre resolucoes simultaneas do mesmo objeto … |
@@ -6401,6 +6410,7 @@ _nenhum item encontrado_
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
+| `tests/rls/component-media.test.ts` | 10 | migration de component_media · mantém a RLS ligada e não mexe nas policies existentes · garante 1 capa por componente e capa só de imagem · revoga tudo de PUBLIC e anon; authenticated só DML … |
 | `tests/scripts/test-suite-run-recorder.test.ts` | 10 | recordTestSuiteRun · sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede · sem chave service_role avisa e não grava · chama a RPC registrar_test_suite_run com a chave só nos headers … |
 | `tests/scripts/verifier-arguments.test.ts` | 10 | check-price-freshness-coverage — tolerância · COVERAGE_TOLERANCE_PP=%j é recusado (exit 2) · valor válido passa da validação (falha depois, por falta do coverage-summary) · check-edge-functions-health — --timeout … |
 | `tests/scripts/verify-supabase-functions-published.test.ts` | 10 | verifyPublishedFunctions · aceita função inalterada quando o deploy informa que não havia mudanças · aceita função recém-publicada com versão maior · rejeita função ausente na lista atual … |
@@ -6451,9 +6461,7 @@ _nenhum item encontrado_
 | `tests/stores/useComparisonStore.test.ts` | 9 | useComparisonStore — variant selection · stores variant when adding to compare · persists variant to localStorage · retrieves variant via getCompareVariant … |
 | `tests/stores/useFavoritesStore.test.ts` | 9 | useFavoritesStore — variant selection · stores variant info when adding favorite · persists variant info to localStorage · retrieves variant info via getFavoriteVariant … |
 | `tests/utils/format.test.ts` | 9 | formatCurrency · formats zero · formats a positive value · formats a negative value … |
-| `e2e/auth.spec.ts` | 8 | Auth — Login Flow · renderiza form de login completo · erro de validação para email vazio · erro de validação para email inválido … |
-| `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
-| … +674 linhas — lista completa em `context.json` | | |
+| … +677 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6721,6 +6729,7 @@ _nenhum item encontrado_
 | * EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */ | `src/components/admin/products/ProductFormFullscreen.tsx` |
 | Expirações dos flags (null = sem limite) | `src/components/admin/products/ProductFormSchema.ts` |
 | * useProductsManager — Business logic hook for ProductsManager. | `src/components/admin/products/useProductsManager.ts` |
+| // O catálogo externo é somente leitura e não tem tabela de mídia de componente; | `src/components/admin/products/kit-components/api.ts` |
 | 1024 * 1024) return 'Máximo 2MB'; | `src/components/admin/products/new-supplier/useNewSupplierForm.ts` |
 | * useEngravingWizard — Business logic for the engraving wizard | `src/components/admin/products/sections/engraving/useEngravingWizard.ts` |
 | Concentra o payload e evita repetir a mesma regra nos dois diálogos. | `src/components/admin/ramos-segmentos-manager/mutations.ts` |
@@ -6963,5 +6972,4 @@ _nenhum item encontrado_
 | Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
 | * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
 | Fetch own limit (for sellers) | `src/hooks/useSellerDiscountLimits.ts` |
-| Set/update limit for a seller | `src/hooks/useSellerDiscountLimits.ts` |
-| … +529 linhas — lista completa em `context.json` | |
+| … +530 linhas — lista completa em `context.json` | |

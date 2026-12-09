@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 715,
+ "migrations": 716,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -469,6 +469,7 @@
   "seed_discount_test_users",
   "seed_qa_scenario",
   "send_notification",
+  "set_component_media_cover",
   "set_connection_failure_window_minutes",
   "set_connections_auto_test_interval",
   "set_custom_kit_pinned",
@@ -743,6 +744,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "company_contacts",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_component_media_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "component_media",
    "funcao": "update_updated_at_column"
   },
   {
@@ -8912,7 +8920,18 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "component_media_uma_capa_por_componente",
+     "colunas": "component_id",
+     "unico": true
+    },
+    {
+     "nome": "idx_component_media_componente_ordem",
+     "colunas": "component_id, sort_order, created_at",
+     "unico": false
+    }
+   ],
    "fks": [],
    "criada_em": "20260325152410_9454cf25-f255-46f5-8756-000d4bfb17ef.sql",
    "colunas_types": {
@@ -8931,11 +8950,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_component_media_updated_at"
+   ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "connection_test_history": {
    "colunas": {
@@ -44086,6 +44107,11 @@
    "nome": "search_products_semantic",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "set_component_media_cover",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "set_connection_failure_window_minutes",

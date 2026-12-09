@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3375)",
+   "TypeScript (3378)",
    "Markdown (976)",
-   "SQL (780)",
+   "SQL (781)",
    "JSON (300)",
    "JavaScript (182)",
    "Python (76)",
@@ -1653,7 +1653,7 @@
    },
    {
     "host": "cfmzkthhgliqelozlmwu.supabase.co",
-    "arquivos": 10
+    "arquivos": 11
    },
    {
     "host": "api.resend.com",
@@ -2219,7 +2219,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 91
+    "ocorrencias": 92
    },
    {
     "papel": "status",
@@ -2346,6 +2346,10 @@
     "ocorrencias": 4
    },
    {
+    "papel": "anon",
+    "ocorrencias": 3
+   },
+   {
     "papel": "main",
     "ocorrencias": 3
    },
@@ -2363,10 +2367,6 @@
    },
    {
     "papel": "all",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "anon",
     "ocorrencias": 2
    },
    {

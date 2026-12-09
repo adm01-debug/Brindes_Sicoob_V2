@@ -1769,8 +1769,13 @@
   ],
   "src/components/admin/products/kit-components/ComponentMediaManager.tsx": [
    "src/components/admin/products/kit-components/api.ts",
+   "src/components/common/PrivateStorageImage.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/collapsible.tsx",
+   "src/components/ui/progress.tsx",
+   "src/lib/private-storage.ts",
    "src/lib/utils.ts"
   ],
   "src/components/admin/products/kit-components/PrintAreaForm.tsx": [
@@ -1811,7 +1816,9 @@
   ],
   "src/components/admin/products/kit-components/api.ts": [
    "src/components/admin/products/kit-components/types.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/private-storage.ts",
+   "src/lib/security/file-validation.ts"
   ],
   "src/components/admin/products/kit-components/index.ts": [
    "src/components/admin/products/kit-components/ProductKitComponentsSection.tsx"

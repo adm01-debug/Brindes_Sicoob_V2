@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1985ec0dd201589b33437c37271988678b88381",
+  "commit": "0f19c4694ea8b585790fa825d2e8a205520c6c73",
   "branch": "main",
-  "data_commit": "2026-12-09T08:11:07Z",
+  "data_commit": "2026-12-09T08:38:12Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0f19c46",
+    "data": "2026-12-09",
+    "assunto": "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)"
+   },
    {
     "sha": "e1985ec",
     "data": "2026-12-09",
@@ -126,22 +131,17 @@
     "sha": "1cfd451",
     "data": "2026-12-08",
     "assunto": "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)"
-   },
-   {
-    "sha": "deae81b",
-    "data": "2026-12-08",
-    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova"
    }
   ],
-  "arquivos_mudados_7d": 977,
+  "arquivos_mudados_7d": 984,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 375
+    "mudancas": 377
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 157
+    "mudancas": 156
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "pasta": "src/components/quotes",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 68
+    "mudancas": 67
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -238,15 +238,15 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 10
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5847,
-  "arquivos_codigo": 3630,
-  "linhas_codigo": 565906,
+  "arquivos_total": 5851,
+  "arquivos_codigo": 3633,
+  "linhas_codigo": 566483,
   "rotas": 166,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 430,
   "edge_functions": 113,
   "tabelas": 309,
-  "migrations": 715,
+  "migrations": 716,
   "cron_jobs": 44,
-  "testes": 1190,
+  "testes": 1193,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4314
+   "linhas": 4318
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1192,
-   "linhas": 178786
+   "linhas": 178953
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,11 +840,11 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14154
+   "linhas": 14158
   },
   "src/lib": {
    "arquivos": 181,
-   "linhas": 24355
+   "linhas": 24357
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 239,
-   "linhas": 36914
+   "arquivos": 240,
+   "linhas": 37027
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -975,8 +975,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 107,
-   "linhas": 11641
+   "arquivos": 108,
+   "linhas": 11852
   },
   "tests/load": {
    "arquivos": 1,
@@ -1011,8 +1011,8 @@
    "linhas": 61
   },
   "tests/rls": {
-   "arquivos": 9,
-   "linhas": 1141
+   "arquivos": 10,
+   "linhas": 1217
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14043
+   "linhas": 14047
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2123
+   "linhas": 2127
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

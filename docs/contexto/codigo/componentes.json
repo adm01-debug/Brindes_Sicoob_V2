@@ -2536,7 +2536,7 @@
     "ComponentMediaManager"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 234,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -6033,7 +6033,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -15693,7 +15693,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -15775,7 +15775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 684,
+   "usado_por": 685,
    "orfao": false
   },
   {
@@ -16232,7 +16232,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 27,
+   "usado_por": 28,
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e1985ec0dd201589b33437c37271988678b88381",
+  "sha": "0f19c4694ea8b585790fa825d2e8a205520c6c73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 08:36 UTC",
-  "files_total": 5847,
-  "code_files": 4389,
-  "code_lines": 641980
+  "generated_at": "2026-12-09 08:42 UTC",
+  "files_total": 5851,
+  "code_files": 4393,
+  "code_lines": 642662
  },
  "version": "1.3.2",
- "facts_hash": "5eff842a3017d8e6",
+ "facts_hash": "c24ab540e1eac106",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1718,
-   ".tsx": 1652,
-   ".sql": 780,
+   ".ts": 1720,
+   ".tsx": 1653,
+   ".sql": 781,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -38527,6 +38527,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "trg_component_media_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "component_media",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    }
   ],
   "functions": {
@@ -45385,6 +45394,22 @@
      "webhook_configs"
     ]
    },
+   "set_component_media_cover": {
+    "args": "p_component_id text, p_media_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_component_id IS NULL OR p_media_id IS NULL THEN RAISE EXCEPTION 'componente e midia sao obrigatorios' USING ERRCODE = '22023'; END IF; UPDATE public.component_media SET is_cover = false WHERE component_id = p_component_id AND is_cover IS TRUE AND id <> p_media_id; UPDATE public.component_media SET is_cover = true WHERE id = p_media_id AND component_id = p_component_id AND media_type = 'image'; IF NOT FOUND THEN RAISE EXCEPTION 'midia de imagem nao encontrada neste componente' USING ERRCODE = 'P0002'; END IF; END;",
+    "raises": [
+     "componente e midia sao obrigatorios",
+     "midia de imagem nao encontrada neste componente"
+    ],
+    "tables": [
+     "component_media"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -51072,6 +51097,22 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "component_media_uma_capa_por_componente",
+    "table": "component_media",
+    "columns": "component_id",
+    "unique": true,
+    "where": "WHERE is_cover",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "name": "idx_component_media_componente_ordem",
+    "table": "component_media",
+    "columns": "component_id, sort_order, created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    }
   ],
   "cron_jobs": [
@@ -51919,6 +51960,7 @@
    "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+   "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -60802,6 +60844,78 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    }
   ],
   "raises": [
@@ -61739,6 +61853,16 @@
     "function": "webhook_configs_limite_de_destinos",
     "msg": "limite de 30 destinos de notificação atingido",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "function": "set_component_media_cover",
+    "msg": "componente e midia sao obrigatorios",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "function": "set_component_media_cover",
+    "msg": "midia de imagem nao encontrada neste componente",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    },
    {
     "function": "assume_igual",
@@ -69545,7 +69669,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1432,
+  "components_count": 1433,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -72358,7 +72482,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45712,
+   "lines": 45716,
    "tables": [
     "a",
     "admin_audit_log",
@@ -72597,7 +72721,7 @@
   {
    "module": "src/components",
    "files": 1192,
-   "lines": 178786,
+   "lines": 178953,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72606,6 +72730,7 @@
     "bot_detection_log",
     "catalog_product_marketing",
     "collections",
+    "component_media",
     "connection_test_history",
     "cooperativas",
     "coupon_redemptions",
@@ -73219,7 +73344,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14154,
+   "lines": 14158,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -73244,7 +73369,7 @@
   {
    "module": "src/lib",
    "files": 181,
-   "lines": 24355,
+   "lines": 24357,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -74353,8 +74478,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 715,
-   "lines": 68021,
+   "files": 716,
+   "lines": 68126,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74471,8 +74596,8 @@
   },
   {
    "module": "tests",
-   "files": 933,
-   "lines": 114926,
+   "files": 936,
+   "lines": 115326,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75040,6 +75165,17 @@
     ],
     "upsert": [
      "supabase/functions/comparisons-public-react/index.ts"
+    ]
+   },
+   "component_media": {
+    "select": [
+     "src/components/admin/products/kit-components/api.ts"
+    ],
+    "insert": [
+     "src/components/admin/products/kit-components/api.ts"
+    ],
+    "delete": [
+     "src/components/admin/products/kit-components/api.ts"
     ]
    },
    "connection_test_history": {
@@ -77647,6 +77783,10 @@
     "comparison_id",
     "emoji",
     "item_index"
+   ],
+   "component_media": [
+    "component_id",
+    "id"
    ],
    "connection_test_history": [
     "attempts",
@@ -80605,6 +80745,9 @@
    "seed_discount_test_users": [
     "tests/integration/discountApprovalFlow.test.ts"
    ],
+   "set_component_media_cover": [
+    "src/components/admin/products/kit-components/api.ts"
+   ],
    "set_connection_failure_window_minutes": [
     "src/components/admin/connections/FailureWindowCard.tsx"
    ],
@@ -81019,6 +81162,10 @@
     "count": 1
    },
    {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "count": 1
+   },
+   {
     "file": "src/components/mockup/ArtFileUpload.tsx",
     "count": 1
    },
@@ -81092,6 +81239,10 @@
    },
    {
     "file": "supabase/functions/sicoob-artwork-register/index.ts",
+    "count": 1
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
     "count": 1
    },
    {
@@ -81420,7 +81571,6 @@
    "color_variations",
    "company_addresses",
    "company_contacts",
-   "component_media",
    "entity_versions",
    "feature_flags",
    "future_stock_entries",
@@ -83350,7 +83500,7 @@
    {
     "file": "src/lib/private-storage.ts",
     "name": "PrivateStorageBucket",
-    "values": "personalization-images | mockup-art-files | supplier-logos | product-videos"
+    "values": "personalization-images | mockup-art-files | supplier-logos | product-videos | component-media"
    },
    {
     "file": "src/lib/qa-seed.ts",
@@ -85403,8 +85553,36 @@
     "msg": "Nome do componente é obrigatório"
    },
    {
+    "file": "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
+    "msg": "Não foi possível abrir o vídeo"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
+    "msg": "sem URL"
+   },
+   {
     "file": "src/components/admin/products/kit-components/PrintAreaForm.tsx",
     "msg": "Nome do local é obrigatório"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "msg": "${file.name}: ${validationError}"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "msg": "Erro ao registrar "
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "msg": "Erro no upload de "
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "msg": "Mídia removida, mas o arquivo não saiu do armazenamento: ${removeError.message}"
    },
    {
     "file": "src/components/admin/products/new-supplier/useNewSupplierForm.ts",
@@ -90385,6 +90563,10 @@
    {
     "file": "src/components/admin/products/useProductsManager.ts",
     "text": "* useProductsManager — Business logic hook for ProductsManager."
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "text": "// O catálogo externo é somente leitura e não tem tabela de mídia de componente;"
    },
    {
     "file": "src/components/admin/products/new-supplier/useNewSupplierForm.ts",
@@ -105457,6 +105639,16 @@
     "file": "src/components/admin/products/kit-components/api.ts",
     "name": "EXTERNAL_DB_BRIDGE",
     "value": "'external-db-bridge'"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "name": "COMPONENT_MEDIA_BUCKET",
+    "value": "'component-media'"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "name": "COMPONENT_MEDIA_MAX_MB",
+    "value": "5"
    },
    {
     "file": "src/components/admin/products/sections/ProductInfoSection.tsx",
@@ -121063,6 +121255,12 @@
     "body": "bulkUpdateAltText(template); setAltTemplate('');"
    },
    {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "name": "validateComponentMediaFile",
+    "params": "file: File",
+    "body": "const result = await validateFile(file, { maxSizeMb: COMPONENT_MEDIA_MAX_MB, allowedExtensions: COMPONENT_MEDIA_EXTENSIONS, allowedMimeTypes: COMPONENT_MEDIA_MIME_TYPES, }); return result.valid ? null : (result.error ?? 'Arquivo inválido');"
+   },
+   {
     "file": "src/components/admin/products/new-supplier/useNewSupplierForm.ts",
     "name": "validateNewSupplier",
     "params": "name: string, cnpj: string, pixKeys: PixKey[]",
@@ -124908,7 +125106,7 @@
    },
    {
     "file": "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
-    "line": "const { data: media = [], isLoading } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), enabled: enabled …"
+    "line": "const { data: media = [], isLoading, error, refetch } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), …"
    },
    {
     "file": "src/components/admin/products/kit-components/PrintAreasManager.tsx",
@@ -135413,6 +135611,38 @@
    {
     "file": "tests/components/admin/SecretField.test.tsx",
     "name": "mensagem do banner identifica EXATAMENTE o caractere faltante (mensagem específica do fluxo)"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "ComponentMediaManager"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "mostra o estado vazio"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "mostra o estado de erro e tenta de novo"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "lista imagens e vídeos com a capa marcada"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "envia os arquivos escolhidos, em sequência, com a próxima ordem"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "mostra o erro por arquivo sem derrubar os demais"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "define a capa pela RPC atômica"
+   },
+   {
+    "file": "tests/components/admin/kit-components-media.test.tsx",
+    "name": "só exclui depois da confirmação"
    },
    {
     "file": "tests/components/admin/pluralization.test.tsx",
@@ -148347,6 +148577,86 @@
     "name": "returns true for null hex"
    },
    {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "fetchComponentMedia"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "lê de component_media filtrando por component_id e ordenando por sort_order, sem external-db-bridge"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "validateComponentMediaFile"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "aceita imagem válida de até 5 MB"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "recusa tipo inválido"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "recusa arquivo acima de 5 MB (limite do bucket)"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "recusa conteúdo que não bate com a extensão"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "uploadComponentMedia"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "envia ao bucket privado e grava a linha com a referência privada, não URL pública"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "não toca no storage nem no banco quando a validação falha"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "remove o objeto do bucket se a linha não puder ser gravada"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "não grava linha se o upload falhar"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "setComponentMediaCover"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "troca a capa pela RPC atômica"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "propaga o erro da RPC"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "deleteComponentMedia"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "apaga a linha e depois o objeto do bucket"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "não mexe no storage se a linha não pôde ser apagada"
+   },
+   {
+    "file": "tests/lib/component-media-api.test.ts",
+    "name": "avisa quando a linha saiu mas o arquivo ficou no bucket"
+   },
+   {
     "file": "tests/lib/connection-error-copy.test.ts",
     "name": "getErrorCopy"
    },
@@ -155097,6 +155407,46 @@
    {
     "file": "tests/pwa/offline-fallback.test.ts",
     "name": "mantem o fallback identificavel pelos testes do service worker"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "migration de component_media"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "mantém a RLS ligada e não mexe nas policies existentes"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "garante 1 capa por componente e capa só de imagem"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "revoga tudo de PUBLIC e anon; authenticated só DML"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "a RPC de capa é SECURITY INVOKER, sem EXECUTE para anon/PUBLIC"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "desfaz a capa antiga antes de marcar a nova (índice único é checado por linha)"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "nunca usa has_role cru nem auth.uid() sem SELECT"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "matriz de acesso a component_media (espelho das policies de produção)"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "%s: leitura e escrita"
+   },
+   {
+    "file": "tests/rls/component-media.test.ts",
+    "name": "vendedor (agente) só lê; anon nada"
    },
    {
     "file": "tests/rls/critical-tables-rls.test.ts",
@@ -173195,6 +173545,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "trg_component_media_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "component_media",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    }
   ],
   "db_functions": {
@@ -180053,6 +180412,22 @@
      "webhook_configs"
     ]
    },
+   "set_component_media_cover": {
+    "args": "p_component_id text, p_media_id uuid",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF p_component_id IS NULL OR p_media_id IS NULL THEN RAISE EXCEPTION 'componente e midia sao obrigatorios' USING ERRCODE = '22023'; END IF; UPDATE public.component_media SET is_cover = false WHERE component_id = p_component_id AND is_cover IS TRUE AND id <> p_media_id; UPDATE public.component_media SET is_cover = true WHERE id = p_media_id AND component_id = p_component_id AND media_type = 'image'; IF NOT FOUND THEN RAISE EXCEPTION 'midia de imagem nao encontrada neste componente' USING ERRCODE = 'P0002'; END IF; END;",
+    "raises": [
+     "componente e midia sao obrigatorios",
+     "midia de imagem nao encontrada neste componente"
+    ],
+    "tables": [
+     "component_media"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -181109,6 +181484,16 @@
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    },
    {
+    "function": "set_component_media_cover",
+    "msg": "componente e midia sao obrigatorios",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "function": "set_component_media_cover",
+    "msg": "midia de imagem nao encontrada neste componente",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -181206,6 +181591,10 @@
    {
     "file": "src/components/admin/connections/useRecentIncidents.ts",
     "limit": "20"
+   },
+   {
+    "file": "src/components/admin/products/kit-components/api.ts",
+    "limit": "100"
    },
    {
     "file": "src/components/admin/security/AnomalyCards.tsx",
@@ -189866,6 +190255,7 @@
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+   "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -198941,6 +199331,78 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "component_media",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "set_component_media_cover",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    }
   ],
   "guards": [
@@ -202407,6 +202869,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "src/components/admin/products/kit-components/api.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "src/components/mockup/ArtFileUpload.tsx"
     ]
    },
@@ -202534,6 +203003,13 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/sicoob-artwork-register/index.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "tests/lib/component-media-api.test.ts"
     ]
    },
    {
@@ -207699,7 +208175,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2123,
+   "lines": 2127,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -215076,13 +215552,18 @@
   },
   "src/components/admin/products/kit-components/ComponentMediaManager.tsx": {
    "path": "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
-   "lines": 120,
+   "lines": 234,
    "exports": [
     "function ComponentMediaManager"
    ],
-   "doc": "ComponentMediaManager — Mini gallery per kit component Uses external-db-bridge (kit_component_media table) — no local storage",
+   "errors": [
+    " className=",
+    "Não foi possível abrir o vídeo",
+    "sem URL"
+   ],
+   "doc": "ComponentMediaManager — Mini galeria de mídia por componente de kit Tabela `component_media` + bucket privado `component-media` (banco Sicoob).",
    "temporal": [
-    "const { data: media = [], isLoading } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), enabled: enabled …"
+    "const { data: media = [], isLoading, error, refetch } = useQuery({ queryKey: ['component-media', componentId], queryFn: () => fetchComponentMedia(componentId), …"
    ]
   },
   "src/components/admin/products/kit-components/PrintAreaForm.tsx": {
@@ -215127,7 +215608,7 @@
   },
   "src/components/admin/products/kit-components/api.ts": {
    "path": "src/components/admin/products/kit-components/api.ts",
-   "lines": 138,
+   "lines": 191,
    "exports": [
     "function fetchKitComponents",
     "function createComponent",
@@ -215137,21 +215618,78 @@
     "function createPrintArea",
     "function updatePrintArea",
     "function deletePrintArea",
+    "const COMPONENT_MEDIA_BUCKET",
+    "const COMPONENT_MEDIA_MAX_MB",
+    "const COMPONENT_MEDIA_EXTENSIONS",
+    "const COMPONENT_MEDIA_MIME_TYPES",
     "interface ComponentMedia",
+    "function componentMediaTypeOf",
+    "function validateComponentMediaFile",
     "function fetchComponentMedia",
-    "function createComponentMedia",
-    "function updateComponentMedia",
+    "function uploadComponentMedia",
+    "function setComponentMediaCover",
     "function deleteComponentMedia"
+   ],
+   "tables": [
+    {
+     "table": "component_media",
+     "op": "select"
+    },
+    {
+     "table": "component_media",
+     "op": "insert"
+    },
+    {
+     "table": "component_media",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "component_media": [
+     "component_id",
+     "id"
+    ]
+   },
+   "dyn_from": 1,
+   "rpc": [
+    "set_component_media_cover"
+   ],
+   "errors": [
+    "${file.name}: ${validationError}",
+    "Erro ao registrar ",
+    "Erro no upload de ",
+    "Mídia removida, mas o arquivo não saiu do armazenamento: ${removeError.message}"
    ],
    "params": [
     {
      "name": "EXTERNAL_DB_BRIDGE",
      "value": "'external-db-bridge'"
+    },
+    {
+     "name": "COMPONENT_MEDIA_BUCKET",
+     "value": "'component-media'"
+    },
+    {
+     "name": "COMPONENT_MEDIA_MAX_MB",
+     "value": "5"
     }
    ],
+   "rule_comments": [
+    "// O catálogo externo é somente leitura e não tem tabela de mídia de componente;"
+   ],
    "doc": "API helpers for kit components and print areas",
+   "calc_fns": [
+    {
+     "name": "validateComponentMediaFile",
+     "params": "file: File",
+     "body": "const result = await validateFile(file, { maxSizeMb: COMPONENT_MEDIA_MAX_MB, allowedExtensions: COMPONENT_MEDIA_EXTENSIONS, allowedMimeTypes: COMPONENT_MEDIA_MIME_TYPES, }); return result.valid ? null : (result.error ?? 'Arquivo inválido');"
+    }
+   ],
    "side_effects": [
     "invoke("
+   ],
+   "pagination": [
+    "100"
    ]
   },
   "src/components/admin/products/kit-components/index.ts": {
@@ -244228,7 +244766,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14043,
+   "lines": 14047,
    "exports": [
     "type Json",
     "type Database",
@@ -245365,7 +245903,7 @@
   },
   "src/lib/private-storage.ts": {
    "path": "src/lib/private-storage.ts",
-   "lines": 189,
+   "lines": 191,
    "exports": [
     "type PrivateStorageBucket",
     "const PRIVATE_STORAGE_URL_TTL_SECONDS",
@@ -245386,7 +245924,7 @@
    "enums": [
     {
      "name": "PrivateStorageBucket",
-     "values": "personalization-images | mockup-art-files | supplier-logos | product-videos"
+     "values": "personalization-images | mockup-art-files | supplier-logos | product-videos | component-media"
     }
    ],
    "params": [
@@ -275758,6 +276296,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql": {
+   "path": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+   "lines": 105,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -278882,6 +279425,24 @@
     "modo rotate: status com has_value → botão Rotacionar abre input, e Salvar com 3 chars NÃO chama rotateSecret",
     "transição curto → válido → curto: API só seria chamada na janela válida (validamos que não é chamada nas curtas)",
     "mensagem do banner identifica EXATAMENTE o caractere faltante (mensagem específica do fluxo)"
+   ]
+  },
+  "tests/components/admin/kit-components-media.test.tsx": {
+   "path": "tests/components/admin/kit-components-media.test.tsx",
+   "lines": 113,
+   "is_test": true,
+   "errors": [
+    ")).textContent).toContain("
+   ],
+   "tests": [
+    "ComponentMediaManager",
+    "mostra o estado vazio",
+    "mostra o estado de erro e tenta de novo",
+    "lista imagens e vídeos com a capa marcada",
+    "envia os arquivos escolhidos, em sequência, com a próxima ordem",
+    "mostra o erro por arquivo sem derrubar os demais",
+    "define a capa pela RPC atômica",
+    "só exclui depois da confirmação"
    ]
   },
   "tests/components/admin/pluralization.test.tsx": {
@@ -286267,6 +286828,38 @@
     "returns true for null hex"
    ]
   },
+  "tests/lib/component-media-api.test.ts": {
+   "path": "tests/lib/component-media-api.test.ts",
+   "lines": 211,
+   "is_test": true,
+   "dyn_from": 1,
+   "doc": "api.ts de mídia do componente de kit: usa a tabela local `component_media` e o bucket privado `component-media`, nunca o external-db-bridge (que devolvia \"Tabela não mapeada\" para `kit_component_media`).",
+   "tests": [
+    "fetchComponentMedia",
+    "lê de component_media filtrando por component_id e ordenando por sort_order, sem external-db-bridge",
+    "propaga o erro do banco",
+    "validateComponentMediaFile",
+    "aceita imagem válida de até 5 MB",
+    "recusa tipo inválido",
+    "recusa arquivo acima de 5 MB (limite do bucket)",
+    "recusa conteúdo que não bate com a extensão",
+    "uploadComponentMedia",
+    "envia ao bucket privado e grava a linha com a referência privada, não URL pública",
+    "não toca no storage nem no banco quando a validação falha",
+    "remove o objeto do bucket se a linha não puder ser gravada",
+    "não grava linha se o upload falhar",
+    "setComponentMediaCover",
+    "troca a capa pela RPC atômica",
+    "propaga o erro da RPC",
+    "deleteComponentMedia",
+    "apaga a linha e depois o objeto do bucket",
+    "não mexe no storage se a linha não pôde ser apagada",
+    "avisa quando a linha saiu mas o arquivo ficou no bucket"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "tests/lib/connection-error-copy.test.ts": {
    "path": "tests/lib/connection-error-copy.test.ts",
    "lines": 85,
@@ -289525,6 +290118,41 @@
     "pagina offline do service worker",
     "oferece as duas saidas: tentar de novo e voltar para a lista de orcamentos",
     "mantem o fallback identificavel pelos testes do service worker"
+   ]
+  },
+  "tests/rls/component-media.test.ts": {
+   "path": "tests/rls/component-media.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "role_checks": [
+    "anon"
+   ],
+   "rule_comments": [
+    "- no máximo 1 capa por componente (índice único parcial) e capa só de imagem;"
+   ],
+   "calc_fns": [
+    {
+     "name": "canSelect",
+     "params": "r: Role",
+     "body": "r !== 'anon';"
+    },
+    {
+     "name": "canWrite",
+     "params": "r: Role",
+     "body": "isAdmin(r);"
+    }
+   ],
+   "tests": [
+    "migration de component_media",
+    "mantém a RLS ligada e não mexe nas policies existentes",
+    "garante 1 capa por componente e capa só de imagem",
+    "revoga tudo de PUBLIC e anon; authenticated só DML",
+    "a RPC de capa é SECURITY INVOKER, sem EXECUTE para anon/PUBLIC",
+    "desfaz a capa antiga antes de marcar a nova (índice único é checado por linha)",
+    "nunca usa has_role cru nem auth.uid() sem SELECT",
+    "matriz de acesso a component_media (espelho das policies de produção)",
+    "%s: leitura e escrita",
+    "vendedor (agente) só lê; anon nada"
    ]
   },
   "tests/rls/critical-tables-rls.test.ts": {
@@ -293554,10 +294182,29 @@
   }
  },
  "git": {
-  "sha": "e1985ec0dd201589b33437c37271988678b88381",
+  "sha": "0f19c4694ea8b585790fa825d2e8a205520c6c73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0f19c46",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)",
+    "files": [
+     "docs/agentes/cobertura-tabelas.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
+     "src/components/admin/products/kit-components/api.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/private-storage.ts",
+     "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+     "tests/components/admin/kit-components-media.test.tsx",
+     "tests/lib/component-media-api.test.ts",
+     "tests/rls/component-media.test.ts"
+    ]
+   },
    {
     "sha": "e1985ec",
     "date": "2026-12-09",
@@ -294077,22 +294724,12 @@
      "docs/RECUPERACAO/auditoria-descartes-2026-12-08.md",
      "docs/RECUPERACAO/branches-locais-arquivadas-2026-12-08.md"
     ]
-   },
-   {
-    "sha": "54199f4",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)",
-    "files": [
-     "supabase/functions/_shared/connection-test-runner.test.ts",
-     "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    10
+    11
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -294101,6 +294738,14 @@
    [
     "src/lib/rbac/route-matrix.ts",
     5
+   ],
+   [
+    "docs/agentes/cobertura-tabelas.md",
+    4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
    ],
    [
     "docs/EDGE_FUNCTIONS.md",
@@ -294115,11 +294760,7 @@
     4
    ],
    [
-    "docs/agentes/cobertura-tabelas.md",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
+    "scripts/db/.check-runtime-refs-allowlist.json",
     3
    ],
    [
@@ -294159,15 +294800,11 @@
     2
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    2
-   ],
-   [
     "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md",
     2
    ],
    [
-    "SICOOB_TESTING.md",
+    "src/components/admin/products/kit-components/ComponentMediaManager.tsx",
     1
    ]
   ]
