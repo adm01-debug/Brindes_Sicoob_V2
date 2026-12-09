@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a58118b014db7501a9a078f68b97d4cceefa958",
+  "commit": "d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1",
   "branch": "main",
-  "data_commit": "2026-12-09T01:42:11-03:00",
+  "data_commit": "2026-12-09T02:16:14-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d9d3119",
+    "data": "2026-12-09",
+    "assunto": "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)"
+   },
    {
     "sha": "1a58118",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "6fa9493",
     "data": "2026-12-08",
     "assunto": "feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)"
-   },
-   {
-    "sha": "afd1b37",
-    "data": "2026-12-08",
-    "assunto": "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)"
    }
   ],
-  "arquivos_mudados_7d": 866,
+  "arquivos_mudados_7d": 865,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -176,12 +176,12 @@
     "mudancas": 51
    },
    {
-    "pasta": "src/components/orders",
+    "pasta": "src/pages/sicoob",
     "mudancas": 51
    },
    {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 51
+    "pasta": "src/components/orders",
+    "mudancas": 49
    },
    {
     "pasta": "src/components/kit-builder",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "mudancas": 41
    },
    {
     "pasta": "src/components/bi",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5767,
+  "arquivos_total": 5768,
   "arquivos_codigo": 3560,
-  "linhas_codigo": 556441,
+  "linhas_codigo": 556451,
   "rotas": 164,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 422,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 709,
+  "migrations": 710,
   "cron_jobs": 44,
   "testes": 1154,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4284
+   "linhas": 4294
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2093
+   "linhas": 2103
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

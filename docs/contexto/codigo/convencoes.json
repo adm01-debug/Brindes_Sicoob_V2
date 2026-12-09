@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)",
    "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
    "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)",
    "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida",
-   "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)",
-   "ci: roda o simulador do teto de alçada superior no CI"
+   "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

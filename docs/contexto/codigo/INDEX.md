@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a58118b014db7501a9a078f68b97d4cceefa958` (2026-12-09T01:42:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1` (2026-12-09T02:16:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3306), Markdown (976), SQL (774), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3306), Markdown (976), SQL (775), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5767 |
+| arquivos_total | 5768 |
 | arquivos_codigo | 3560 |
-| linhas_codigo | 556441 |
+| linhas_codigo | 556451 |
 | rotas | 164 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 422 |
 | edge_functions | 113 |
 | tabelas | 308 |
-| migrations | 709 |
+| migrations | 710 |
 | cron_jobs | 44 |
 | testes | 1154 |
 | workflows | 21 |
@@ -518,14 +518,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 40357 nós · 68118 arestas · 2912 comunidades · grafo do commit `1a58118b`
+- 40358 nós · 68118 arestas · 2913 comunidades · grafo do commit `d9d3119d`
 - comunidades maiores: ref_lib (632), ref_components (535), react (448), ref_integrations (410), ref_node_fs (253), react-router-dom (204), framer-motion (200), sonner (194), date-fns (191), ref_services (187), ref_contexts (184), cors.ts (183)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (73)
-- scripts/db/apply-sicoob-migrations.mjs (26)
+- scripts/db/apply-sicoob-migrations.mjs (27)
 - package.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - scripts/automation.config.json (13)
@@ -768,6 +768,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `d9d3119` fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)
 - 2026-12-09 `1a58118` fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)
 - 2026-12-09 `95dd7f2` fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)
 - 2026-12-09 `31d9123` docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida
@@ -782,7 +783,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `9804310` chore(db): registra no runner as 5 migrations que nunca foram aplic?veis
 - 2026-12-08 `e3725c7` fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)
 - 2026-12-08 `2ac60ef` chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)
-- 2026-12-08 `54199f4` fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

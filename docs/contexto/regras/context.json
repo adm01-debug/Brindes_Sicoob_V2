@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a58118b014db7501a9a078f68b97d4cceefa958",
+  "sha": "d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 04:53 UTC",
-  "files_total": 5771,
-  "code_files": 4313,
-  "code_lines": 631814
+  "generated_at": "2026-12-09 05:26 UTC",
+  "files_total": 5772,
+  "code_files": 4314,
+  "code_lines": 631888
  },
  "version": "1.3.2",
- "facts_hash": "13eaff922fa0d1a2",
+ "facts_hash": "bc8d684cf3946076",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1676,
    ".tsx": 1625,
-   ".sql": 774,
+   ".sql": 775,
    ".mjs": 169,
    ".py": 76,
    ".cjs": 7,
@@ -51598,6 +51598,7 @@
    "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+   "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -71522,7 +71523,7 @@
   {
    "module": "scripts",
    "files": 196,
-   "lines": 45589,
+   "lines": 45599,
    "tables": [
     "a",
     "admin_audit_log",
@@ -73503,8 +73504,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 709,
-   "lines": 67320,
+   "files": 710,
+   "lines": 67384,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -203415,7 +203416,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2093,
+   "lines": 2103,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -269934,6 +269935,10 @@
    "lines": 161,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql": {
+   "path": "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+   "lines": 64
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -286962,10 +286967,20 @@
   }
  },
  "git": {
-  "sha": "1a58118b014db7501a9a078f68b97d4cceefa958",
+  "sha": "d9d3119dfca6ef5bd89a58061d3b29f5d7a7f2d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d9d3119",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql"
+    ]
+   },
    {
     "sha": "1a58118",
     "date": "2026-12-09",
@@ -287369,29 +287384,19 @@
      "docs/adr/0008-unified-soft-delete-policy.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "30260da",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs(edges): EDG-55 medido - excedente de vagas caiu de 6 para 3 (#762)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    6
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "scripts/db/apply-sicoob-migrations.mjs",
     5
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    5
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     4
    ],
    [
@@ -287421,6 +287426,10 @@
    [
     "supabase/functions/process-queue/index.ts",
     2
+   ],
+   [
+    "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+    1
    ],
    [
     "scripts/qa/simular-alcada-superior-sicoob.py",
@@ -287456,10 +287465,6 @@
    ],
    [
     "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
     1
    ]
   ]
