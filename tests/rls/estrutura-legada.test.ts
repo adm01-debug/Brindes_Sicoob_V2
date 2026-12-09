@@ -1,7 +1,7 @@
 /**
  * RLS — legados de singulares (`singulares`, `pa_singularidades`, `pontos_atendimento`)
  *
- * Contrato da migration `20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql`:
+ * Contrato da migration `20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql`:
  *   - leitura das duas tabelas com policy aberta (`... OR (true AND true)`) passa a ser
  *     só de supervisor ou acima, para authenticated; anon e PUBLIC sem acesso nenhum;
  *   - a RPC `reconciliar_estrutura_legada` é somente leitura e recusa quem não é supervisor;
@@ -11,7 +11,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-const SQL = readFileSync('supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql', 'utf8');
+const SQL = readFileSync('supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql', 'utf8');
 const SQL_SEM_COMENTARIO = SQL.replace(/^--.*$/gm, '');
 const TABELAS = ['singulares', 'pa_singularidades', 'pontos_atendimento'];
 
@@ -23,11 +23,16 @@ describe('policies das tabelas legadas', () => {
     expect(SQL_SEM_COMENTARIO).not.toMatch(/CREATE POLICY/i);
   });
 
-  it('a nova condição é só supervisor ou acima, com helper semântico e auth.uid() embrulhado', () => {
-    const alteradas = SQL_SEM_COMENTARIO.match(/ALTER POLICY[\s\S]*?;/g) ?? [];
+  it('a nova condição é só supervisor ou acima, sem função (c50) e com auth.uid() embrulhado', () => {
+    const alteradas = SQL_SEM_COMENTARIO.match(/ALTER POLICY[\s\S]*?\)\);/g) ?? [];
     expect(alteradas).toHaveLength(2);
     for (const p of alteradas) {
-      expect(p).toMatch(/USING \(public\.is_supervisor_or_above\(\(SELECT auth\.uid\(\)\)\)\)/);
+      expect(p).toMatch(/user_roles\.user_id = \(SELECT auth\.uid\(\)\)/);
+      for (const papel of ['dev', 'supervisor', 'admin', 'manager']) {
+        expect(p).toContain(`'${papel}'::public.app_role`);
+      }
+      // policy com role public não pode depender de função sem EXECUTE para anon (guarda c50)
+      expect(p).not.toMatch(/is_supervisor_or_above|has_role\s*\(/);
       expect(p).not.toMatch(/\bTO\b/); // mantém os roles originais: o piso de policies public da guarda não cai
     }
   });
