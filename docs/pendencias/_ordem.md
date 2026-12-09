@@ -27,7 +27,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 21 | ADM-01 | P1 | ORFA | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
-| 24 | ADM-19 | P1 | ORFA | Feature flags do sistema sem efeito |
+| 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
 | 25 | ADM-27 | P1 | ORFA | Preferências de notificação (canais, Não Perturbe, resumo) não são aplicadas |
 | 26 | ADM-35 | P1 | STUB/MOCK | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P1 | PARCIAL | "Criar orçamento com sugestões" perde cliente e itens |
