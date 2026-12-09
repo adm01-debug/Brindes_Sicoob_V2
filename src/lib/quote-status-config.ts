@@ -88,6 +88,20 @@ export const QUOTE_STATUS_CONFIG: Record<string, QuoteStatusConfig> = {
     badgeVariant: "secondary",
     badgeClassName: "bg-muted text-muted-foreground border-muted",
   },
+  revision: {
+    label: "Em revisão",
+    color: "hsl(var(--warning))",
+    badgeVariant: "outline",
+    badgeClassName: "bg-warning/15 text-warning border-warning/40",
+    icon: "rotate-ccw",
+  },
+  viewed: {
+    label: "Visualizado",
+    color: "hsl(var(--info))",
+    badgeVariant: "outline",
+    badgeClassName: "bg-info/10 text-info border-info/30",
+    icon: "eye",
+  },
 };
 
 const EDITABLE_QUOTE_STATUSES = new Set([

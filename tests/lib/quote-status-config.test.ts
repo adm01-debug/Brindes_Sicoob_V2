@@ -1,5 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { canBulkMarkQuotesPending, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset } from "@/lib/quote-status-config";
+import {
+  QUOTE_STATUS_CONFIG,
+  canBulkMarkQuotesPending,
+  isQuoteCommerciallyEditable,
+  quoteStatusRequiresDraftReset,
+} from "@/lib/quote-status-config";
+
+// Espelha o enum public.quote_status e a união de Quote["status"].
+const QUOTE_STATUSES = [
+  "draft", "pending", "sent", "approved", "rejected", "expired", "revision",
+  "viewed", "converted", "pending_approval", "pending_singular_approval",
+  "approved_singular", "rejected_singular",
+] as const;
+
+describe("QUOTE_STATUS_CONFIG", () => {
+  it.each(QUOTE_STATUSES)("rotula o estado %s", (status) => {
+    const config = QUOTE_STATUS_CONFIG[status];
+    expect(config, `status ${status} sem configuração`).toBeDefined();
+    expect(config.label.length).toBeGreaterThan(0);
+    expect(config.badgeClassName.length).toBeGreaterThan(0);
+  });
+});
 
 describe("isQuoteCommerciallyEditable", () => {
   it.each(["draft", "revision", "rejected", "rejected_singular"])(
