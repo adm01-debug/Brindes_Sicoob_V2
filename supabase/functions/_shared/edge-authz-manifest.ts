@@ -82,7 +82,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     runtime: "source-only",
   },
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
-  "auth-integrity-check": { category: "dev", rationale: "Diagnóstico restrito à administração técnica" },
+  "auth-integrity-check": { category: "dev", rationale: "Diagnóstico de login de contas de teste (Pré-flight QA); dev + aal2, só leitura" },
   "rate-limit-check": { category: "public", rationale: "Rate-limit consult anonymous" },
   "commemorative-dates": { category: "public", rationale: "Calendário público" },
   "categories-api": { category: "public", rationale: "Catálogo de categorias público" },

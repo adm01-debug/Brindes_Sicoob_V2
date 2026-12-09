@@ -14,11 +14,23 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: "auth-integrity-check", requestId, req });
 
   try {
-    const actor = await authorize(req, { requireRole: "dev" });
+    const actor = await authorize(req, { requireRole: "dev", requireAal2: true });
     if (!actor.ok) return actor.response;
-    const { emails } = await req.json();
-    if (!Array.isArray(emails) || emails.length > 20 || !emails.every(email => typeof email === "string" && email.length <= 254)) {
-      throw new Error("Emails array is required");
+
+    // Validação de entrada = 400; falha da RPC/infra = 500 (catch abaixo).
+    const body = await req.json().catch(() => null);
+    const emails = body?.emails;
+    if (
+      !Array.isArray(emails) ||
+      emails.length === 0 ||
+      emails.length > 20 ||
+      !emails.every((email) => typeof email === "string" && email.length > 0 && email.length <= 254)
+    ) {
+      log.warn("invalid_input", { emails_count: Array.isArray(emails) ? emails.length : null });
+      return log.respond(new Response(
+        JSON.stringify({ error: "Informe de 1 a 20 e-mails (até 254 caracteres cada)." }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 400 },
+      ));
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
@@ -38,7 +50,7 @@ Deno.serve(async (req) => {
 
     const results: Record<string, { isValid: boolean; reason?: string }> = {};
 
-    integrityData.forEach((row: any) => {
+    (integrityData ?? []).forEach((row: any) => {
       if (!row.exists_in_users) {
         results[row.email] = { isValid: false, reason: "Inexistente" };
       } else if (!row.has_identities) {
@@ -59,7 +71,7 @@ Deno.serve(async (req) => {
     log.error("check_failed", { err: message });
     return log.respond(new Response(JSON.stringify({ error: "Falha no diagnóstico de autenticação" }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 400,
+      status: 500,
     }));
   }
 });
