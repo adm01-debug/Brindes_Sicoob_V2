@@ -58,7 +58,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 16 | `comparison-ai-advisor` | Conselheiro IA de comparação | src/components/compare/AIComparisonAdvisor.tsx:57 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
 | 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
 | 18 | `comparisons-public-react` | Reações em comparação pública | src/pages/PublicComparisonPage.tsx:244 | — | OK | CORS `*` inline. |
-| 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" é fingido (EDG-48). |
+| 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" real desde o EDG-48 (RESOLVIDA 2026-12-09). |
 | 20 | `connections-auto-test` | Auto-teste periódico de conectores | cron `connections-auto-test` (migr. 20260923140000:122) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | Cron confirmado ativo em 28/09. |
 | 21 | `connections-health-check` | Incidentes de conectores p/ admins | nenhum (sem cron; UI useRecentIncidents.ts:6 espera) | INTERNAL_FUNCTION_SECRET | ORFA | EDG-41. |
 | 22 | `connections-hub-audit` | Auditoria do hub de conexões | src/components/admin/connections/IntegrationsHealthCard.tsx:251 | — | STUB/MOCK | Checagem de funções fixa ok=true; executa RPCs de cron (EDG-47). |
@@ -668,11 +668,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-48  Teste de conexão "MCP" fingido
-- Status: STUB/MOCK
+- Status: RESOLVIDA (2026-12-09) — o teste agora fala com o `mcp-server`.
 - Origem: aba MCP de `/admin/conexoes`.
-- Evidência no código: `_shared/connection-test-runner.ts:210-215` só conta chaves não revogadas e devolve `ok: true` sem chamar o `mcp-server`.
-- O que falta: chamada `ping` real ao `mcp-server` com chave de teste.
-- Impacto no negócio: conexão MCP aparece "ok" mesmo se o servidor estiver fora.
+- O que era: `_shared/connection-test-runner.ts` contava chaves não revogadas em `mcp_api_keys` e devolvia `ok: true`, sem chamar nada.
+- O que foi feito: `pingMcp()` (`_shared/connection-test-runner.ts:228`) faz `POST /functions/v1/mcp-server` com o handshake MCP (`initialize` + `tools/list`) e só devolve `ok: true` quando o servidor responde; 401 vira falha nomeada. Regressão em `tests/edge-functions/connection-test-mcp-real.test.ts`.
+- Por que service role no probe: `mcp-server` não tem entrada em `supabase/config.toml`, então o gateway exige JWT Supabase; com `Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY` o 401 vem do próprio servidor em vez do gateway, e o `x-mcp-key` continua validado dentro do servidor.
+- Origem do texto: recuperado da branch `claude/fix-edg48-ping-mcp-real-261206-1940`, que não podia ser mergeada inteira.
+- Impacto no negócio: painel de conexões deixa de mostrar MCP verde com servidor fora.
 - Esforço: P
 - Prioridade: P3
 
