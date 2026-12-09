@@ -227,7 +227,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "secrets-manager": { category: "dev", rationale: "is_dev() inline check", enforcedBy: "custom" },
   "connection-tester": { category: "dev", rationale: "is_dev() inline check", enforcedBy: "custom" },
   "github-credentials-test": { category: "dev", rationale: "is_dev() inline check", enforcedBy: "custom" },
-  "github-fix-config": { category: "dev", rationale: "Escreve no repo via PAT — dev only", enforcedBy: "shared-authorize" },
+  "github-fix-config": { category: "dev", rationale: "Confere config do repo e abre PR de correção via PAT (botões em /admin/conexoes); dev + aal2, nunca escreve na branch padrão", enforcedBy: "shared-authorize" },
   "external-db-inspect": { category: "dev", rationale: "Inspeção de metadados do catálogo restrita a dev", enforcedBy: "shared-authorize" },
   "rls-audit": { category: "dev", rationale: "Auditoria via usuário dev ou service_role com alvo administrativo explícito", enforcedBy: "shared-authorize" },
   "rls-integration-tests": { category: "dev", rationale: "Testes RLS — dev/cron only", enforcedBy: "custom" },
@@ -241,7 +241,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "e2e-auth-test": { category: "dev", rationale: "Teste de fluxo auth preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
   "get-app-logs": { category: "dev", rationale: "Acesso a logs estruturados via console dev", enforcedBy: "shared-authorize" },
   "qa-block-monitor": { category: "dev", rationale: "Vigia de bloqueios de QA (erros, RLS, telemetria parada): cron usa x-sicoob-internal-secret, humano exige dev (botão Verificar agora em /admin/telemetria); fora da allowlist de deploy até o dono publicar", enforcedBy: "shared-authorize" },
-  "sicoob-seed": { category: "dev", rationale: "Seed do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
+  "sicoob-seed": { category: "dev", rationale: "Seed da topologia fixa de teste Sicoob (botão em /admin/qa/preflight); exige dev + aal2 e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-qa": { category: "dev", rationale: "Seed QA do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
 

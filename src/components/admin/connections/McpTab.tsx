@@ -15,6 +15,7 @@ import { useConnectionTester } from "@/hooks/useConnectionTester";
 import { SecretField } from "./SecretField";
 import { useSecretsManager } from "@/hooks/useSecretsManager";
 import { GitHubCredentialsTester } from "./GitHubCredentialsTester";
+import { GitHubConfigDriftPanel } from "./GitHubConfigDriftPanel";
 import { IssueMcpKeyForm } from "./IssueMcpKeyForm";
 import { McpAccessViolationsPanel } from "./McpAccessViolationsPanel";
 import { isFullAccess } from "@/lib/mcp/scopes";
@@ -169,7 +170,7 @@ export function McpTab() {
             status={getSecret("GITHUB_TOKEN")}
             onSaved={list}
             connectionId="mcp"
-            helperText="Fine-grained PAT com permissões: Contents (read & write), Metadata (read). Gere em github.com/settings/tokens?type=beta"
+            helperText="Fine-grained PAT com permissões: Contents (read & write), Pull requests (read & write), Metadata (read). Gere em github.com/settings/tokens?type=beta"
           />
           <SecretField
             label="Repositório (owner/repo)"
@@ -188,6 +189,7 @@ export function McpTab() {
             helperText="Recomendado: mcp-edits/main (evita commits diretos em main). Aceita qualquer branch existente."
           />
           <GitHubCredentialsTester />
+          <GitHubConfigDriftPanel />
         </CardContent>
       </Card>
 
