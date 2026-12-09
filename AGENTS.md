@@ -147,7 +147,8 @@ divergiu da realidade → corrija no mesmo PR do fix. Responda sempre em PT-BR.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 - Vite + React + TS (`src/`), Supabase (`supabase/functions/` com 115 funções, das quais 102 sobem por
-  `deploy-sicoob-functions.yml`, `supabase/migrations/` com 724 arquivos, 136 na allowlist de aplicação),
+  `deploy-sicoob-functions.yml`, `supabase/migrations/` com 716 arquivos ativos, 137 na allowlist de
+  aplicação — 14 superadas arquivadas em `supabase/migrations_archive/2026-12/`),
   Vitest (`tests/`), Playwright (`e2e/`), **npm** (`npm ci`; não há `bun.lock` — está no `.gitignore`),
   Node 24. Contagens medidas por `npm run release:manifesto` → `docs/execucao/manifesto-ambientes.json`.
 - `npx vitest run <caminho>`; `node scripts/tscheck-files.mjs <arquivos>` (ou `npm run typecheck`);
