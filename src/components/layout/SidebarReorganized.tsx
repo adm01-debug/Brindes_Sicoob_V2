@@ -303,6 +303,7 @@ export const navGroups: NavGroup[] = [
           { icon: Globe, label: 'Centrais', href: '/admin/centrais' },
           { icon: Landmark, label: 'Singulares', href: '/admin/singulares' },
           { icon: Building, label: 'Postos de Atendimento', href: '/admin/pas' },
+          { icon: GitCompare, label: 'Estrutura legada', href: '/admin/estrutura-legada' },
           { icon: Users, label: 'Parceiros', href: '/admin/cooperativas' },
         ],
       },

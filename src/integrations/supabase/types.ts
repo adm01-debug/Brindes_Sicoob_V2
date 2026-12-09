@@ -13184,6 +13184,7 @@ export type Database = {
         }
         Returns: string
       }
+      reconciliar_estrutura_legada: { Args: never; Returns: Json }
       record_dev_route_telemetry: {
         Args: {
           _blocked_path: string

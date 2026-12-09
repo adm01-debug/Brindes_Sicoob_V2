@@ -38,8 +38,16 @@ Sobram 46 tabelas. Destas:
   RLS `can_view_connections()` (leitura) e `can_manage_connections()` (escrita), segredo só por
   `secret_ref`, coluna legada `secret` sem acesso pela API; quem grava `webhook_logs` e os contadores é o
   `webhook-dispatcher` (service_role), que passou a entregar os eventos aos destinos ativos. Migration
-  `20261209150000`, ainda por aplicar (tira `webhook_configs` da lista de tabelas deny-all do aplicador, 9 -> 8).
+  `20261209150000`, aplicada em 09/12/2026 (tira `webhook_configs` da lista de tabelas deny-all do aplicador, 9 -> 8).
   `process-queue` (edge) segue sem cron: a fila é entregue por `dispatch-notification-queue`.
+- **`pontos_atendimento` (e as irmãs legadas `singulares` e `pa_singularidades`)** ganhou painel de
+  leitura em 09/12/2026: `/admin/estrutura-legada` (`useEstruturaLegada`, RPC
+  `reconciliar_estrutura_legada`, supervisor ou acima). Compara as três com `cooperativas` e
+  `postos_atendimento` por código e mostra linhas, FKs de entrada e views. Medido em produção: as três
+  têm 0 linhas, sem FK de entrada vinda de outra tabela. Nada é gravado, alterado ou apagado; a
+  migration `20261209200000`, ainda por aplicar, também fecha a leitura anônima de
+  `pa_singularidades` e `pontos_atendimento`. Remover as tabelas continua decisão do dono
+  (`docs/execucao/decisoes_pendentes.md` seção 8).
 - **2 têm dados e nenhuma tela:** `mcp_access_violations` (2.060 linhas) e
   `quote_approval_evidence_keys` (1). O evento acontece e não há superfície para olhar.
 - **1 é órfã de verdade:** `push_subscriptions` (ver abaixo).
