@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8238efb7e4b68d39d9ddc4b1cf0f6f53296d6020",
+  "commit": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
   "branch": "main",
-  "data_commit": "2026-12-09T01:08:26-03:00",
+  "data_commit": "2026-12-09T01:15:06-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "95dd7f2",
+    "data": "2026-12-09",
+    "assunto": "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)"
+   },
+   {
+    "sha": "31d9123",
+    "data": "2026-12-09",
+    "assunto": "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida"
+   },
    {
     "sha": "8238efb",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "be479d1",
     "data": "2026-12-08",
     "assunto": "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)"
-   },
-   {
-    "sha": "aa59b3d",
-    "data": "2026-12-08",
-    "assunto": "fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)"
-   },
-   {
-    "sha": "baf0339",
-    "data": "2026-12-08",
-    "assunto": "fix(sic026): aplica a alcada do PA no servidor ao enviar orcamento para aprovacao (#688)"
    }
   ],
-  "arquivos_mudados_7d": 856,
+  "arquivos_mudados_7d": 857,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 133
+    "mudancas": 134
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "pasta": "src/components/products",
@@ -192,7 +192,7 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/bi",
+    "pasta": "src/components/common",
     "mudancas": 36
    }
   ],
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/RECUPERACAO/anexo-testes-orfaos.md",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5758,
   "arquivos_codigo": 3560,
-  "linhas_codigo": 556356,
+  "linhas_codigo": 556382,
   "rotas": 164,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 43626
+   "linhas": 43642
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -952,7 +952,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 38,
-   "linhas": 2945
+   "linhas": 2955
   },
   "tests/fixtures": {
    "arquivos": 1,

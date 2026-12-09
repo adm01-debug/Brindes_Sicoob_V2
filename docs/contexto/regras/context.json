@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8238efb7e4b68d39d9ddc4b1cf0f6f53296d6020",
+  "sha": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 04:15 UTC",
+  "generated_at": "2026-12-09 04:41 UTC",
   "files_total": 5762,
   "code_files": 4304,
-  "code_lines": 630065
+  "code_lines": 630091
  },
  "version": "1.3.2",
- "facts_hash": "e51974f2a5c034c0",
+ "facts_hash": "c0c957e3abdb73fe",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -72895,7 +72895,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 43626,
+   "lines": 43642,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73278,7 +73278,7 @@
   {
    "module": "tests",
    "files": 899,
-   "lines": 110848,
+   "lines": 110858,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -138342,6 +138342,10 @@
    {
     "file": "tests/edge-functions/public-health-and-bi-share.test.ts",
     "name": "não usa a service role como fallback HMAC e falha fechada sem segredo próprio"
+   },
+   {
+    "file": "tests/edge-functions/public-health-and-bi-share.test.ts",
+    "name": "compara a assinatura do token sem sair no primeiro byte diferente (VAR-224)"
    },
    {
     "file": "tests/edge-functions/quote-price-attestation.test.ts",
@@ -256765,10 +256769,11 @@
   },
   "supabase/functions/bi-share-dossier/contract.ts": {
    "path": "supabase/functions/bi-share-dossier/contract.ts",
-   "lines": 16,
+   "lines": 32,
    "exports": [
     "function resolveBiShareSecret",
-    "function createBiShareUnavailableResponse"
+    "function createBiShareUnavailableResponse",
+    "function constantTimeEqual"
    ],
    "doc": "A assinatura pública usa exclusivamente um segredo próprio, separado da service role.",
    "uses_service_role": true
@@ -275339,13 +275344,14 @@
   },
   "tests/edge-functions/public-health-and-bi-share.test.ts": {
    "path": "tests/edge-functions/public-health-and-bi-share.test.ts",
-   "lines": 38,
+   "lines": 48,
    "is_test": true,
    "tests": [
     "contratos das Edge Functions públicas",
     "health-check responde liveness sem depender de serviços internos",
     "health-check aceita preflight e recusa métodos que não são de leitura",
-    "não usa a service role como fallback HMAC e falha fechada sem segredo próprio"
+    "não usa a service role como fallback HMAC e falha fechada sem segredo próprio",
+    "compara a assinatura do token sem sair no primeiro byte diferente (VAR-224)"
    ],
    "uses_service_role": true
   },
@@ -286212,10 +286218,31 @@
   }
  },
  "git": {
-  "sha": "8238efb7e4b68d39d9ddc4b1cf0f6f53296d6020",
+  "sha": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "95dd7f2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)",
+    "files": [
+     "supabase/functions/bi-share-dossier/contract.ts",
+     "supabase/functions/bi-share-dossier/index.ts",
+     "tests/edge-functions/public-health-and-bi-share.test.ts"
+    ]
+   },
+   {
+    "sha": "31d9123",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida",
+    "files": [
+     "docs/RECUPERACAO/cobertura-refs.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md"
+    ]
+   },
    {
     "sha": "8238efb",
     "date": "2026-12-09",
@@ -286607,25 +286634,6 @@
      "tests/deploy/contrato-publicacao.test.ts",
      "tests/security/sicoob-seed-authz.test.ts"
     ]
-   },
-   {
-    "sha": "7df68c1",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(db): corrige policies da ADM-39 para a guarda c44 e destrava o APLICAR (#614)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261130130500_adm39_policies_em_subconsulta_c44.sql"
-    ]
-   },
-   {
-    "sha": "b0cef7e",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): falha na limpeza de notificacoes deixa de responder sucesso (EDG-26) (#715)",
-    "files": [
-     "supabase/functions/cleanup-notifications/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -286634,12 +286642,12 @@
     6
    ],
    [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    4
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    5
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    4
+    "scripts/db/apply-sicoob-migrations.mjs",
+    3
    ],
    [
     "docs/ROUTES.md",
@@ -286666,12 +286674,24 @@
     2
    ],
    [
-    "supabase/functions/cleanup-notifications/index.ts",
+    "supabase/functions/process-queue/index.ts",
     2
    ],
    [
-    "supabase/functions/process-queue/index.ts",
-    2
+    "supabase/functions/bi-share-dossier/contract.ts",
+    1
+   ],
+   [
+    "supabase/functions/bi-share-dossier/index.ts",
+    1
+   ],
+   [
+    "tests/edge-functions/public-health-and-bi-share.test.ts",
+    1
+   ],
+   [
+    "docs/RECUPERACAO/cobertura-refs.md",
+    1
    ],
    [
     "docs/RECUPERACAO/orfaos-refs-arquivadas.md",
@@ -286695,18 +286715,6 @@
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    1
-   ],
-   [
-    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
-    1
-   ],
-   [
-    "docs/RECUPERACAO/lote-arquivos-soltos.md",
-    1
-   ],
-   [
-    "e2e/flows/pwa-performance.spec.ts",
     1
    ]
   ]

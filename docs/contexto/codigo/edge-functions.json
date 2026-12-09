@@ -310,7 +310,7 @@
    "nome": "bi-share-dossier",
    "entrada": "supabase/functions/bi-share-dossier/index.ts",
    "arquivos": 2,
-   "linhas": 248,
+   "linhas": 264,
    "verify_jwt": true,
    "metodos": [
     "GET",

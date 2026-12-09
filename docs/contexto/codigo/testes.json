@@ -4894,12 +4894,12 @@
   {
    "arquivo": "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tipo": "unit",
-   "linhas": 38,
+   "linhas": 48,
    "testa": [
     "supabase/functions/bi-share-dossier/contract.ts",
     "supabase/functions/health-check/contract.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/quote-price-attestation.test.ts",
