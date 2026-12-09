@@ -63,3 +63,15 @@ somente leitura devolve `mutation:false` com 30 alvos pendentes autorizados.
 Dispatch de `.github/workflows/apply-sicoob-migrations.yml` na `main` com
 `confirmar=APLICAR`. A aplicacao e atomica: se qualquer um dos 30 alvos falhar,
 nada e gravado.
+
+## Falha do primeiro `APLICAR` (run 48198530459, 09/12/2026) e correção
+
+O runner é atômico: o run falhou em `Aplicar allowlist com ledger atômico` com
+`42601: syntax error at or near "ROWLEVEL"` e **nada foi gravado** (ledger segue em 195
+versões, máx. `20261202013000`, conferido por consulta depois do run).
+Causa: `20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql:41` escreve
+`ENABLE ROWLEVEL SECURITY`. Medido com `pglast.parse_sql` nos 113 alvos da allowlist: é o
+único erro de sintaxe real (o outro é BOM em `20261117092000`, já aplicada).
+Migration mesclada é imutável, então o conteúdo foi republicado como
+`20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql` (corpo idêntico, só o typo
+corrigido) e a entrada da allowlist foi trocada no mesmo lugar.
