@@ -2,12 +2,14 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { useGeoBlocking } from '@/hooks/useGeoBlocking';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { resetVisitorInfoCache } from '@/lib/visitorInfo';
 import { vi, describe, it, expect, beforeEach, type Mock } from 'vitest';
 
 // Mock Supabase
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(),
+    functions: { invoke: vi.fn() },
   },
 }));
 
@@ -16,19 +18,31 @@ vi.mock('@/contexts/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 
-// Mock fetch for geo location
-globalThis.fetch = vi.fn();
 
 describe('useGeoBlocking', () => {
   const mockUser = { id: 'user-123' };
-  const mockGeo = { country_code: 'BR', country_name: 'Brazil' };
+  const mockGeo = { ip: '1.2.3.4', city: 'Sao Paulo', country_code: 'BR' };
 
   beforeEach(() => {
     vi.clearAllMocks();
     (useAuth as unknown as Mock).mockReturnValue({ user: mockUser });
-    (globalThis.fetch as Mock).mockResolvedValue({
-      json: () => Promise.resolve(mockGeo),
-    } as Response);
+    resetVisitorInfoCache();
+    (supabase.functions.invoke as unknown as Mock).mockResolvedValue({ data: mockGeo, error: null });
+  });
+
+  it('marca falha (sem país) quando a edge get-visitor-info não responde', async () => {
+    (supabase.functions.invoke as unknown as Mock).mockResolvedValue({ data: null, error: { message: 'boom' } });
+    (supabase.from as unknown as Mock).mockImplementation(() => ({
+      select: vi.fn().mockReturnValue({
+        order: vi.fn().mockResolvedValue({ data: [], error: null }),
+        limit: vi.fn().mockReturnValue({ single: vi.fn().mockResolvedValue({ data: null, error: null }) }),
+      }),
+    }));
+
+    const { result } = renderHook(() => useGeoBlocking());
+
+    await waitFor(() => expect(result.current.currentCountryFailed).toBe(true));
+    expect(result.current.currentCountry).toBeNull();
   });
 
   it('should fetch countries and settings on mount', async () => {
@@ -67,7 +81,7 @@ describe('useGeoBlocking', () => {
 
     expect(result.current.countries).toEqual(mockCountries);
     expect(result.current.isEnabled).toBe(true);
-    expect(result.current.currentCountry).toEqual({ code: 'BR', name: 'Brazil' });
+    expect(result.current.currentCountry).toEqual({ code: 'BR', name: 'Brasil' });
   });
 
   it('should add a country correctly', async () => {

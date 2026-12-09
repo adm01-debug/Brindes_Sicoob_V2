@@ -34,4 +34,4 @@ aplicar a regra no servidor (hook de Auth, ou verificação em RLS/edge na emiss
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL (09/12/2026): a decisão já mora no servidor (`verificar_acesso_por_ip`, migration 20261204142300, aplicada). O front deixou de obter o IP por api.ipify.org/ipapi.co (bloqueados pela CSP, o que fazia o login liberar sem consultar o servidor): usa a edge `get-visitor-info` (`src/lib/visitorInfo.ts`) e o `validate-access` é chamado mesmo sem IP, sem receber IP do cliente. Pendente: publicar `get-visitor-info` (404 em produção até o dispatch `PUBLICAR`) e fazer `validate-access` ignorar `body.ip`.
