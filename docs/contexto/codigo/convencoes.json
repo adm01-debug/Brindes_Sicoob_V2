@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)",
-   "chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)",
-   "fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)",
-   "fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)",
-   "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)"
+   "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)",
+   "docs: instruções dos agentes apontam para a equipe Vercel nova",
+   "chore(migrations): remove arquivo duplicado da vers?o 20261201210000",
+   "chore(db): registra no runner as 5 migrations que nunca foram aplic?veis",
+   "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e3725c71f5eea5de4187543b487487700b004156",
+  "commit": "1cfd451a2b91351d611de7abfd17a4782e5951da",
   "branch": "main",
-  "data_commit": "2026-12-08T13:16:44-03:00",
+  "data_commit": "2026-12-08T21:43:04-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1cfd451",
+    "data": "2026-12-08",
+    "assunto": "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)"
+   },
+   {
+    "sha": "deae81b",
+    "data": "2026-12-08",
+    "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova"
+   },
+   {
+    "sha": "959701f",
+    "data": "2026-12-08",
+    "assunto": "chore(migrations): remove arquivo duplicado da vers?o 20261201210000"
+   },
+   {
+    "sha": "9804310",
+    "data": "2026-12-08",
+    "assunto": "chore(db): registra no runner as 5 migrations que nunca foram aplic?veis"
+   },
    {
     "sha": "e3725c7",
     "data": "2026-12-08",
@@ -111,29 +131,9 @@
     "sha": "b0cef7e",
     "data": "2026-12-08",
     "assunto": "fix(edge): falha na limpeza de notificacoes deixa de responder sucesso (EDG-26) (#715)"
-   },
-   {
-    "sha": "ddd8ff8",
-    "data": "2026-12-08",
-    "assunto": "fix(orcamento): servidor deriva e confere o custo da personalizacao (PLA-T037) (#639)"
-   },
-   {
-    "sha": "47afa0a",
-    "data": "2026-12-08",
-    "assunto": "docs(lacunas): DOC-27, EDG-22 e EDG-46 medidos na main (#710)"
-   },
-   {
-    "sha": "4df4304",
-    "data": "2026-12-08",
-    "assunto": "feat(bi): dossie em PDF e link publico do dossie voltam a ter botao na tela (#727)"
-   },
-   {
-    "sha": "c08a5e7",
-    "data": "2026-12-08",
-    "assunto": "docs(edges): EDG-08 medido - funcoes inertes ja estao fora do ar (#761)"
    }
   ],
-  "arquivos_mudados_7d": 996,
+  "arquivos_mudados_7d": 842,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5710,
+  "arquivos_total": 5713,
   "arquivos_codigo": 3519,
-  "linhas_codigo": 550714,
+  "linhas_codigo": 550806,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 419,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 697,
+  "migrations": 699,
   "cron_jobs": 44,
   "testes": 1129,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 972
+  "docs_md": 973
  },
  "por_pasta": {
   "docs/execucao": {
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4152
+   "linhas": 4244
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1121,12 +1121,12 @@
    "linhas": 2197
   },
   {
-   "arquivo": "supabase/functions/external-db-bridge/index.ts",
-   "linhas": 1980
+   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
+   "linhas": 2053
   },
   {
-   "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 1961
+   "arquivo": "supabase/functions/external-db-bridge/index.ts",
+   "linhas": 1980
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",

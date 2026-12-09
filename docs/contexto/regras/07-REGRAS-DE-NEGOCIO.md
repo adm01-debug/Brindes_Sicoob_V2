@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e3725c71f5` · branch `main` · 2026-12-08 16:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cfd451a2b` · branch `main` · 2026-12-09 00:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1011,7 +1011,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `register_sicoob_clean_document` | Tipo detectado, finalidade e caminho final divergem. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
 | `register_sicoob_clean_document` | Os objetos de quarentena e promoção não correspondem à evidência. | `supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql` |
 | `desativar_ausentes_espelho` | tabela de espelho desconhecida: % | `supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql` |
-| `enqueue_optimization` | forbidden | `supabase/migrations/20261207000000_executor_fila_otimizacoes.sql` |
 | `record_ai_workflow_run` | status invalido: % | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
 | `record_ai_workflow_run` | sem permissao para registrar execucao deste workflow | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
 | `finish_scheduled_notification` | Resultado de entrega invalido. | `supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql` |
@@ -1027,6 +1026,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql` |
 | `assert_pa_budget_value_authority` | Verba e alçada do posto só podem ser definidas pelo gestor de compras da própria cooperativa. | `supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql` |
 | `assert_aal2_for_privileged_write` | MFA obrigatorio: conceder papel ou alterar credencial tecnica exige segundo fator (aal2) | `supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql` |
+| `enqueue_optimization` | forbidden | `supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e3725c71f5eea5de4187543b487487700b004156` (2026-12-08T13:16:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1cfd451a2b91351d611de7abfd17a4782e5951da` (2026-12-08T21:43:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3265), Markdown (972), SQL (762), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3265), Markdown (973), SQL (764), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5710 |
+| arquivos_total | 5713 |
 | arquivos_codigo | 3519 |
-| linhas_codigo | 550714 |
+| linhas_codigo | 550806 |
 | rotas | 162 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 419 |
 | edge_functions | 113 |
 | tabelas | 308 |
-| migrations | 697 |
+| migrations | 699 |
 | cron_jobs | 44 |
 | testes | 1129 |
 | workflows | 21 |
 | scripts | 138 |
-| docs_md | 972 |
+| docs_md | 973 |
 
 ## Onde ficam as coisas
 - telas: src/pages (139)
@@ -515,8 +515,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 39960 nós · 67271 arestas · 2914 comunidades · grafo do commit `e3725c71`
-- comunidades maiores: ref_lib (919), ref_integrations (558), react (420), ref_components (265), lucide-react (263), ref_node_fs (229), getCorsHeaders (225), react-router-dom (213), framer-motion (197), date-fns (188), ref_pages (169), ref_stores (160)
+- 39971 nós · 67280 arestas · 2900 comunidades · grafo do commit `1cfd451a`
+- comunidades maiores: ref_lib (706), ref_components (467), ref_integrations (375), @tanstack/react-query (365), ref_hooks (254), react (224), ref_node_fs (215), framer-motion (205), react-router-dom (205), getCorsHeaders (200), ref_contexts (199), date-fns (186)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -761,10 +761,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (102 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (54 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (136 linhas)
-- subpastas de docs/: docs/pendencias (685), docs/execucao (95), docs/plano-implementacao (24), docs/RECUPERACAO (14), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
+- subpastas de docs/: docs/pendencias (685), docs/execucao (95), docs/plano-implementacao (24), docs/RECUPERACAO (15), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-08 `1cfd451` chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)
+- 2026-12-08 `deae81b` docs: instruções dos agentes apontam para a equipe Vercel nova
+- 2026-12-08 `959701f` chore(migrations): remove arquivo duplicado da vers?o 20261201210000
+- 2026-12-08 `9804310` chore(db): registra no runner as 5 migrations que nunca foram aplic?veis
 - 2026-12-08 `e3725c7` fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)
 - 2026-12-08 `2ac60ef` chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)
 - 2026-12-08 `54199f4` fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)
@@ -776,10 +780,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `09072dd` feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)
 - 2026-12-08 `cac020d` feat(cms): aba Portfólio no CMS e vitrine de cases na página inicial (#758)
 - 2026-12-08 `b12553b` test(adm18): garante que o desconto do cupom chega ao carrinho (#779)
-- 2026-12-08 `6fa9493` feat(bitrix): sincronizacao passa a existir de fato (EDG-10) (#763)
-- 2026-12-08 `afd1b37` feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)
-- 2026-12-08 `be479d1` fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)
-- 2026-12-08 `aa59b3d` fix(match): comparacao usa catalogo inteiro em vez de so os 500 primeiros (FE-132) (#720)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
