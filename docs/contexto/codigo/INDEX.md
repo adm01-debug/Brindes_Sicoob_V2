@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2643b9b4f89dc6d8e1d5961aace7f87ca196efce` (2026-12-09T08:59:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e76d86695f81b478cb858d8bfe4bbec42ac8467d` (2026-12-09T09:30:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3384), Markdown (976), SQL (782), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3384), Markdown (976), SQL (783), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5858 |
+| arquivos_total | 5859 |
 | arquivos_codigo | 3639 |
-| linhas_codigo | 567130 |
+| linhas_codigo | 567131 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 431 |
 | edge_functions | 113 |
 | tabelas | 309 |
-| migrations | 717 |
+| migrations | 718 |
 | cron_jobs | 44 |
 | testes | 1197 |
 | workflows | 21 |
@@ -521,14 +521,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41004 nós · 69334 arestas · 2911 comunidades · grafo do commit `2643b9b4`
-- comunidades maiores: ref_lib (716), ref_components (504), lucide-react (278), @tanstack/react-query (266), ref_node_fs (259), sonner (245), react (235), framer-motion (230), cors.ts (227), ref_contexts (226), ref_integrations (222), react-router-dom (216)
+- 41006 nós · 69335 arestas · 2966 comunidades · grafo do commit `e76d8669`
+- comunidades maiores: ref_components (498), ref_lib (449), @tanstack/react-query (320), ref_hooks (293), lucide-react (263), ref_node_fs (260), sonner (238), getCorsHeaders (236), react (233), ref_integrations (230), ref_pages (221), react-router-dom (213)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (66)
-- scripts/db/apply-sicoob-migrations.mjs (30)
+- scripts/db/apply-sicoob-migrations.mjs (31)
 - package.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - supabase/functions/_shared/edge-authz-manifest.ts (14)
@@ -771,6 +771,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `e76d866` fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)
 - 2026-12-09 `2643b9b` feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)
 - 2026-12-09 `3d76426` docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)
 - 2026-12-09 `0f19c46` feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)
@@ -785,7 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `50f911e` feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)
 - 2026-12-09 `ddfa2bb` feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)
 - 2026-12-09 `8b2c6d5` feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)
-- 2026-12-09 `a42374b` feat(relatorios): liga o "Enviar agora" dos relatórios agendados à edge process-scheduled-reports (#801)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
