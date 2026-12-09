@@ -28,7 +28,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P1 | ORFA | Preferências de notificação (canais, Não Perturbe, resumo) não são aplicadas |
+| 25 | ADM-27 | P2 | PARCIAL | Preferências de notificação: WhatsApp e e-mail interno ainda sem canal |
 | 26 | ADM-35 | P1 | STUB/MOCK | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P1 | PARCIAL | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
@@ -255,7 +255,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | NAO_INICIADA | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
-| 252 | EDG-22 | P2 | STUB/MOCK | Digest de notificações configurável na UI, mas nunca enviado |
+| 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | NAO_INICIADA | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P2 | PARCIAL | Lembrete de follow-up marca "enviado" sem enviar |
