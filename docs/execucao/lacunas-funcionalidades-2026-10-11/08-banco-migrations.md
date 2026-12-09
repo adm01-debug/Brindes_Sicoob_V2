@@ -355,11 +355,11 @@
 - Prioridade: P2
 
 ### DB-32  Checks de hardening dependem de job inexistente e de MFA "assumido"
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260419120255_fabedf0c-…sql:44,84` (`check_hardening_status`); `20261008010000_fix_plpgsql_lint_failures.sql:630,670-677` (`notify_hardening_regression`) e `:1571,1610-1616` (`snapshot_hardening_status`)
-- Evidência: as três funções exigem `cron.job` com `jobname = 'cleanup-security-logs-daily'`, mas o job foi agendado como `'cleanup-security-logs'` (`20260916120000_admin_audit_log_operations.sql:94`) e nenhuma migration usa o nome esperado. As três somam 1 ponto fixo: "MFA enforced em app — assumido sempre true" (`:675`, `:1615`). O card (`src/components/admin/security/HardeningHealthCard.tsx:62`), o snapshot diário (`snapshot-hardening-daily`) e o alerta diário aos admins (`hardening-regression-check-daily`) usam essas funções.
-- O que falta: alinhar o nome do job (ou consultar pelo comando) e medir MFA de verdade (por exemplo, fatores verificados de admin/dev em `auth.mfa_factors`).
-- Impacto no negócio: o painel de segurança mostra falha permanente, o que gera alarme diário a admins e acostuma a ignorar alertas, e ao mesmo tempo dá ponto de MFA sem conferir.
+- Evidência: as três funções foram redefinidas em `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql`, a versão vigente. O check do cron passou a consultar `jobname = 'cleanup-security-logs'` (`:72`, `:143`), o nome realmente agendado em `20260916120000_admin_audit_log_operations.sql:94`, e o ponto de MFA deixou de ser fixo: passa a exigir ao menos um fator verificado em `auth.mfa_factors` para admin/dev ativo (`:75-82`, `:150-156`), falhando quando não há nenhum. A `notify_hardening_regression` foi reposta a partir do corpo vivo (`20261201125000`), preservando `category='security'`, `action_url='/admin/seguranca-acesso'` e a chave de dedupe. Aplicada em produção pelo run `48342346760` de `apply-sicoob-migrations.yml` (09/12 15:55, success), que lista `20261207370000` no preflight e confirma o ledger remoto.
+- O que faltava (agora atendido): alinhar o nome do job e medir MFA de verdade em vez de assumir `true`.
+- Impacto no negócio: o painel `/admin/seguranca` deixa de acusar falha permanente e o alerta diário a admins deixa de disparar por um job que nunca existiu; o ponto de MFA agora reflete a realidade.
 - Esforço: P
 - Prioridade: P2
 
