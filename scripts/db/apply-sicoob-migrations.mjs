@@ -471,6 +471,45 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
     sha256: "8797ceabab301ebe68e21e09ed80b5afec89332a4761d126dad8dc4e454ffc8d",
+  },  {
+    file: "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+    sha256: "8c604e9eae859905ffde5a6344f46121b8d319f1daeae94a430a954ab2e37b9e",
+  },
+  {
+    file: "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
+    sha256: "4465e0a15aa8236c0f625cfde27e5ba9114ee45c889bfe4adaf31269be968e9a",
+  },
+  {
+    file: "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+    sha256: "587bcc6edeca2947badea9793a04b4304151c4420e99995440a3bc93d17b809c",
+  },
+  {
+    file: "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
+    sha256: "84238a0b359d668ef8da08717868ffd3a6aba64d6db556ce36e360d2b3ee400b",
+  },
+  {
+    file: "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
+    sha256: "a6eda41efd53cc38471f3d1a4973602bf55ccfab24924e86bc28c5562c67c14b",
+  },
+  {
+    file: "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
+    sha256: "b9fb54766f32ae185c904a58cb7ce33f391af363972007d38433148d9222b8b1",
+  },
+  {
+    file: "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
+    sha256: "a0c920e04fad9c35e3cc14203aff4d39110422f826a80d773ec280a3b7ee2a62",
+  },
+  {
+    file: "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+    sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
+  },
+  {
+    file: "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+    sha256: "0e6bde6b323e490e6c1b6e846fd2718707364b43ceaa7b7b4a8653b3eafb4815",
+  },
+  {
+    file: "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    sha256: "e0005d0dc3860461d538455e68796467d8ed1f5313a7e24726f6ba0f807858e0",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

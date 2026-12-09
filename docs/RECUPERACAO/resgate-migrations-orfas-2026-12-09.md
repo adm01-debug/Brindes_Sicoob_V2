@@ -75,3 +75,34 @@ Causa: `20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql:41` escrev
 Migration mesclada é imutável, então o conteúdo foi republicado como
 `20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql` (corpo idêntico, só o typo
 corrigido) e a entrada da allowlist foi trocada no mesmo lugar.
+
+## Lote 2 — migrations repetíveis registradas no runner (09/12/2026)
+
+Medição read-only em produção (ledger parou em `20261202013000`) mostrou que as 9 migrations abaixo
+são idempotentes/repetíveis e ainda não estavam no runner; entram agora, em ordem de versão, no
+mesmo apply atômico:
+
+| Versão | Tema |
+|---|---|
+| `20261203030000` | DB-20 relatório de performance com EXPLAIN real |
+| `20261203040000` | PLB-10 tributos declarados na proposta |
+| `20261204143000` | coerência de custos da personalização |
+| `20261205110000` | artwork Sicoob via quarentena |
+| `20261207180000` | desativa export queue v3 (substitui a `20261206050000`) |
+| `20261207200000` | desativa seed QA fictício (DB-33) |
+| `20261207220000` | cálculo de status de saúde de segurança (DB-28) |
+| `20261207280000` | QA-63 alerta de webhooks |
+| `20261207290000` | EXTAUD-1001 alçada de desconto com reais e padrão |
+
+**Decisões:**
+
+- `20261206050000_revoga_process_export_queue_v3` **não** é registrada: conflita com a
+  `20261207180000` (que troca o corpo por `RAISE EXCEPTION`, revoga PUBLIC/anon/authenticated e
+  comenta a função). A `20261207180000` é a versão final; a antiga fica como histórico.
+- `20261207190000_corrigir_checks_hardening_db32` **não** é registrada: o `check_hardening_status` e o
+  `snapshot_hardening_status` dela estão corretos (job real `cleanup-security-logs`, MFA medido em
+  `auth.mfa_factors`), mas o `notify_hardening_regression` regride o corpo vivo
+  (`20261201125000`): perde `category='security'`, `action_url`, título/tipo do alerta, o campo
+  `failures` do retorno e a chave de dedupe. Como migration mesclada é imutável, foi republicada
+  como `20261207370000_db32_hardening_sem_regredir_notificacao.sql` — mesmos dois checks corrigidos,
+  mas com `notify_hardening_regression` derivado do corpo vivo, trocando só o nome do job e a medição de MFA.
