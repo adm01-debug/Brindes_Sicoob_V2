@@ -31,7 +31,7 @@ Sobram 46 tabelas. Destas:
   Atualização de 09/12/2026: `test_suites_runs` ganhou tela e escritor. Leitura em
   `/admin/qualidade/suites` (`useTestSuiteRuns`, RLS `can_view_telemetry()`); escrita só pela RPC
   `registrar_test_suite_run` (service_role), chamada por `scripts/load-test.mjs` com
-  `LOAD_TEST_RECORD=1`. Migration `20261209100000`, ainda por aplicar. Fuzzing e simulação de
+  `LOAD_TEST_RECORD=1`. Migration `20261209100000`, aplicada em 09/12/2026. Fuzzing e simulação de
   webhook continuam sem escritor.
   Atualização de 09/12/2026: `webhook_configs` e `webhook_logs` ganharam tela e escritor. Painel
   "Notificações" em `/admin/conexoes` > Webhooks (`NotificationWebhooksPanel`, `useNotificationWebhooks`);
@@ -45,7 +45,7 @@ Sobram 46 tabelas. Destas:
   `reconciliar_estrutura_legada`, supervisor ou acima). Compara as três com `cooperativas` e
   `postos_atendimento` por código e mostra linhas, FKs de entrada e views. Medido em produção: as três
   têm 0 linhas, sem FK de entrada vinda de outra tabela. Nada é gravado, alterado ou apagado; a
-  migration `20261209220000` (a `200000` e a `210000` foram recusadas pela guarda de contrato — c45/c47 por derrubar policies `sicoob_merged_*`, c50 por policy public dependente de função sem EXECUTE para anon — e saíram do aplicador), ainda por aplicar, também fecha a leitura anônima de
+  migration `20261209220000` (aplicada em 09/12/2026; a `200000` e a `210000` foram recusadas pela guarda de contrato — c45/c47 por derrubar policies `sicoob_merged_*`, c50 por policy public dependente de função sem EXECUTE para anon — e saíram do aplicador), também fecha a leitura anônima de
   `pa_singularidades` e `pontos_atendimento`. Remover as tabelas continua decisão do dono
   (`docs/execucao/decisoes_pendentes.md` seção 8).
 - **2 têm dados e nenhuma tela:** `mcp_access_violations` (2.060 linhas) e
@@ -57,7 +57,7 @@ Sobram 46 tabelas. Destas:
   de kit (`ComponentMediaManager`, aba de componentes do produto no admin) chamava a tabela
   inexistente `kit_component_media` via `external-db-bridge`; passou a usar `public.component_media`
   e o bucket privado `component-media` direto (upload, capa, exclusão, URL assinada). Migration
-  `20261209160000` (1 capa por componente, grants, RPC `set_component_media_cover`), ainda por aplicar.
+  `20261209160000` (1 capa por componente, grants, RPC `set_component_media_cover`), aplicada em 09/12/2026.
 
 Conta: 18 partições + 1 backup + 17 infra + 2 com dados + 1 órfã + 25 sem uso = **64**.
 
@@ -76,7 +76,7 @@ Atualização de 09/12/2026: `notification_channels` e `notification_templates` 
 consumo. Leitura e escrita em `/admin/notificacoes` (`useNotificationChannels`,
 `useNotificationTemplates`, RLS `is_admin()`); `dispatch-notification-queue` e `send-notification`
 respeitam o canal desligado, e `quote-followup-reminders` resolve o texto pelo modelo, com fallback
-para o texto do código. Migration `20261209140000`, ainda por aplicar.
+para o texto do código. Migration `20261209140000`, aplicada em 09/12/2026.
 
 `admin_audit_log` aparece na varredura apenas pelas partições filhas; a tabela-mãe é lida
 pelo front normalmente.
