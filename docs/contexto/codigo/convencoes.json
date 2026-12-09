@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (920)",
+   "tests/ (921)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)",
    "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)",
    "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)",
    "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)",
-   "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)",
-   "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)"
+   "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

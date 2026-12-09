@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5154b0a9fc95a10b702ba5d434e0dd1f8618fa3e",
+  "sha": "13034b1cd42af77f6963c9144f26d0d95bfe65f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 11:07 UTC",
-  "files_total": 5871,
-  "code_files": 4413,
-  "code_lines": 645005
+  "generated_at": "2026-12-09 11:41 UTC",
+  "files_total": 5873,
+  "code_files": 4415,
+  "code_lines": 645051
  },
  "version": "1.3.2",
- "facts_hash": "2f46e703cb47c849",
+ "facts_hash": "d60dbb7d1f130f6f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1729,
+   ".ts": 1730,
    ".tsx": 1659,
-   ".sql": 786,
+   ".sql": 787,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -52100,6 +52100,7 @@
    "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
+   "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -61368,6 +61369,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "redeem_coupon",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "redeem_coupon",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
    }
   ],
   "raises": [
@@ -72972,7 +72989,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45728,
+   "lines": 45732,
    "tables": [
     "a",
     "admin_audit_log",
@@ -74973,8 +74990,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 721,
-   "lines": 68874,
+   "files": 722,
+   "lines": 68888,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -75091,8 +75108,8 @@
   },
   {
    "module": "tests",
-   "files": 944,
-   "lines": 116101,
+   "files": 945,
+   "lines": 116129,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -156573,6 +156590,22 @@
     "name": "reads bot_detection_log"
    },
    {
+    "file": "tests/rls/redeem-coupon-execute.test.ts",
+    "name": "EXECUTE de redeem_coupon"
+   },
+   {
+    "file": "tests/rls/redeem-coupon-execute.test.ts",
+    "name": "revoga de PUBLIC e anon"
+   },
+   {
+    "file": "tests/rls/redeem-coupon-execute.test.ts",
+    "name": "concede apenas a authenticated e service_role"
+   },
+   {
+    "file": "tests/rls/redeem-coupon-execute.test.ts",
+    "name": "não altera o corpo da função nem dado"
+   },
+   {
     "file": "tests/rls/seller-bitrix-map.test.ts",
     "name": "seller_bitrix_map: tabela e grants"
    },
@@ -191369,6 +191402,7 @@
    "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
+   "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -191387,6 +191421,7 @@
    "tests/rls/estrutura-legada.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
    "tests/rls/notification-channels-templates.test.ts",
+   "tests/rls/redeem-coupon-execute.test.ts",
    "tests/rls/seller-bitrix-map.test.ts",
    "tests/rls/telemetry-logs-connections-access.test.ts",
    "tests/rls/test_suites_runs.test.ts",
@@ -200832,6 +200867,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "redeem_coupon",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "redeem_coupon",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql"
    }
   ],
   "guards": [
@@ -209616,7 +209667,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2139,
+   "lines": 2143,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -277987,6 +278038,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql": {
+   "path": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+   "lines": 14,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -292232,6 +292288,28 @@
     "50"
    ]
   },
+  "tests/rls/redeem-coupon-execute.test.ts": {
+   "path": "tests/rls/redeem-coupon-execute.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ASSINATURA",
+     "value": "'public\\\\.redeem_coupon\\\\(text, numeric, uuid, uuid, text\\\\)'"
+    }
+   ],
+   "rule_comments": [
+    "* RLS — `redeem_coupon` não pode ser chamável por PUBLIC/anon."
+   ],
+   "doc": "RLS — `redeem_coupon` não pode ser chamável por PUBLIC/anon. `REVOKE ... FROM anon` (migration 20261207120000) não basta: o EXECUTE nasce em PUBLIC. A migration 20261209230000 revoga de PUBLIC e anon e concede só a authenticated e service_role.",
+   "tests": [
+    "EXECUTE de redeem_coupon",
+    "revoga de PUBLIC e anon",
+    "concede apenas a authenticated e service_role",
+    "não altera o corpo da função nem dado"
+   ],
+   "uses_service_role": true
+  },
   "tests/rls/seller-bitrix-map.test.ts": {
    "path": "tests/rls/seller-bitrix-map.test.ts",
    "lines": 82,
@@ -296042,10 +296120,21 @@
   }
  },
  "git": {
-  "sha": "5154b0a9fc95a10b702ba5d434e0dd1f8618fa3e",
+  "sha": "13034b1cd42af77f6963c9144f26d0d95bfe65f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "13034b1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+     "tests/rls/redeem-coupon-execute.test.ts"
+    ]
+   },
    {
     "sha": "5154b0a",
     "date": "2026-12-09",
@@ -296580,66 +296669,12 @@
      "src/pages/admin/AdminCadastrosPage.tsx",
      "src/routes/config/admin.ts"
     ]
-   },
-   {
-    "sha": "71b9f74",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)",
-    "files": [
-     ".github/workflows/e2e.yml",
-     "docs/RECUPERACAO/anexo-testes-orfaos.md",
-     "e2e/helpers/cleanup-client.ts",
-     "e2e/validate-supabase-target.mjs",
-     "scripts/healthcheck.mjs",
-     "src/components/ai/AIMockupAssistant.tsx",
-     "src/components/common/BackButton.tsx",
-     "src/components/orders/FinancialPanel.tsx",
-     "src/components/pricing/calculator/QuantityComparisonTable.tsx",
-     "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
-     "src/components/ui/dialog.tsx",
-     "src/components/ui/sheet.tsx",
-     "src/hooks/bi/useClientCategoryAffinity.ts",
-     "src/hooks/quote/useQuoteInitialization.ts",
-     "src/hooks/useCrmCompanies.ts",
-     "src/hooks/useExternalCategoriesQuery.ts",
-     "src/hooks/useQuoteBuilderState.ts",
-     "src/lib/crm-db.ts",
-     "src/pages/ClientsPage.tsx",
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/components/AIMockupAssistant.history.test.tsx",
-     "tests/components/BackButton.overlay-pointer.test.tsx",
-     "tests/components/FinancialPanel.test.tsx",
-     "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
-     "tests/components/favorites/FavoritesClientPicker.directory.test.tsx",
-     "tests/components/operational-data-truth.test.tsx",
-     "tests/components/pricing/QuantityComparisonTable.test.tsx",
-     "tests/e2e/cleanup-name-filter-guard.test.ts",
-     "tests/e2e/cleanup-target-guard.test.ts",
-     "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
-     "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
-     "tests/hooks/useClientBI.no-fallback.test.ts",
-     "tests/hooks/useCrmClientsPage.test.ts",
-     "tests/hooks/useCrmCompanies.pagination.test.ts",
-     "tests/hooks/useExternalCategoriesQuery.test.ts",
-     "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
-     "tests/hooks/useIndustryTrends.errors.test.ts",
-     "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
-     "tests/hooks/useQuoteInitialization.loading.test.tsx",
-     "tests/migrations/search-analytics-reconciliation.test.ts",
-     "tests/migrations/storage-acl-hardening.test.ts",
-     "tests/scripts/e2e-workflow-preflight.test.ts",
-     "tests/scripts/healthcheck.test.ts",
-     "tests/scripts/scheduled-edge-deploy-parity.test.ts",
-     "tests/scripts/scheduled-report-seller-scope.test.ts",
-     "tests/unit/e2e-cleanup-client.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    14
+    15
    ],
    [
     "src/integrations/supabase/types.ts",

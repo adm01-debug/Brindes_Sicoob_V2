@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1201,
+ "total": 1202,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 965
+  "unit": 966
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 920
+   "arquivos": 921
   },
   {
    "padrao": "e2e/",
@@ -8894,6 +8894,13 @@
    "linhas": 91,
    "testa": [],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/rls/redeem-coupon-execute.test.ts",
+   "tipo": "unit",
+   "linhas": 28,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "tests/rls/seller-bitrix-map.test.ts",
