@@ -40,6 +40,12 @@ verify_jwt = false
 [functions.error-monitor]
 verify_jwt = false
 
+# Vigia de bloqueios de QA: o cron, quando for agendado, chama com
+# `x-sicoob-internal-secret` e sem Authorization (mesmo padrao do error-monitor).
+# O handler valida segredo interno ou JWT de dev; sem isto o gateway devolveria 401.
+[functions.qa-block-monitor]
+verify_jwt = false
+
 # Cron interno do Bitrix tambem chama sem Authorization (segredo proprio).
 [functions.bitrix-sync]
 verify_jwt = false

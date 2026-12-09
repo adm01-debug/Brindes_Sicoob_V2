@@ -520,6 +520,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
     sha256: "6a6442390762e58769f67ae322027763816d8f905037d854d891ae17caf9eab1",
   },
+  {
+    file: "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+    sha256: "502a0f12f652c960a4b39be64df41649ee1b7b8e5bd1ff6bf3c01c4bbc9ef21d",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (

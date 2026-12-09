@@ -65,13 +65,14 @@ describe('contrato de runtime — manifesto real', () => {
     // As seis entradas inertes (410, despublicadas em 01/12) entraram com a
     // medição EDG-08/EDG-31: migraram de `deployed` para `source-only` no
     // manifesto, sem voltar ao runtime canônico.
+    // `qa-block-monitor` saiu da lista ao ter a lógica real restaurada (QA-62); ele
+    // segue fora da allowlist de publicação até o dono decidir publicá-lo.
     expect(somenteFonte).toEqual([
       'cleanup-novelties',
       'e2e-auth-test',
       'generate-mockup-nanobanana',
       'migrate-helper',
       'product-webhook',
-      'qa-block-monitor',
       'quote-public-view',
       'sicoob-seed-debug',
       'verify-email',

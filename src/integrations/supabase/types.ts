@@ -7955,6 +7955,33 @@ export type Database = {
         }
         Relationships: []
       }
+      qa_block_monitor_runs: {
+        Row: {
+          blocks: Json
+          blocks_count: number
+          id: string
+          ran_at: string
+          trigger: string
+          triggered_by: string | null
+        }
+        Insert: {
+          blocks?: Json
+          blocks_count?: number
+          id?: string
+          ran_at?: string
+          trigger: string
+          triggered_by?: string | null
+        }
+        Update: {
+          blocks?: Json
+          blocks_count?: number
+          id?: string
+          ran_at?: string
+          trigger?: string
+          triggered_by?: string | null
+        }
+        Relationships: []
+      }
       query_telemetry: {
         Row: {
           cache_hit: boolean

@@ -1,8 +1,10 @@
 {
-  "medidoEm": "2026-12-07T12:10:04.682Z",
+  "medidoEm": "2026-12-09T04:21:08.796Z",
   "comoRegerar": "node scripts/ci/check-edge-allowlist-coverage.mjs --atualizar",
   "porQue": "deploy-sicoob-functions.yml publica somente requiredFunctions; função fora dela nunca recebe correção em produção.",
-  "semCaminhoDePublicacao": [],
+  "semCaminhoDePublicacao": [
+    "qa-block-monitor"
+  ],
   "apenasE2ENaoPublicar": [
     "e2e-cleanup"
   ]

@@ -240,7 +240,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "mcp-keys-update": { category: "dev", rationale: "MCP keys — has_role(dev) inline", enforcedBy: "custom" },
   "e2e-auth-test": { category: "dev", rationale: "Teste de fluxo auth preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },
   "get-app-logs": { category: "dev", rationale: "Acesso a logs estruturados via console dev", enforcedBy: "shared-authorize" },
-  "qa-block-monitor": { category: "dev", rationale: "Monitor de bloqueios preservado como fonte local; retirado do runtime por capacidade", enforcedBy: "shared-authorize", runtime: "source-only" },
+  "qa-block-monitor": { category: "dev", rationale: "Vigia de bloqueios de QA (erros, RLS, telemetria parada): cron usa x-sicoob-internal-secret, humano exige dev (botão Verificar agora em /admin/telemetria); fora da allowlist de deploy até o dono publicar", enforcedBy: "shared-authorize" },
   "sicoob-seed": { category: "dev", rationale: "Seed do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-qa": { category: "dev", rationale: "Seed QA do módulo Sicoob; exige dev e senha injetada no ambiente", enforcedBy: "shared-authorize" },
   "sicoob-seed-debug": { category: "dev", rationale: "Diagnóstico sanitizado preservado como fonte local; não publicado no runtime canônico", enforcedBy: "shared-authorize", runtime: "source-only" },

@@ -66,7 +66,6 @@ test('as funções preservadas como fonte continuam declaradas e contadas', () =
     'generate-mockup-nanobanana',
     'migrate-helper',
     'product-webhook',
-    'qa-block-monitor',
     'quote-public-view',
     'sicoob-seed-debug',
     'verify-email',
