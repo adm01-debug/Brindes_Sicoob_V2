@@ -10,6 +10,7 @@
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
 | `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |
+| `/admin/cadastros/produtos/:id` | `@/pages/admin/AdminProductFormPage` |
 | `/admin/categories` | `@/pages/admin/AdminCategoriesPage` |
 | `/admin/qualidade-catalogo` | `@/pages/admin/AdminQualidadeCatalogoPage` |
 | `/admin/centrais` | `@/pages/admin/AdminCentraisPage` |
