@@ -142,8 +142,17 @@ jobs:
             ai-workflow-step \
             health-check
           do
-            supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"
+            # Uma função que falha (ex.: 402 do teto do plano ao CRIAR função nova)
+            # não pode abortar as demais: com `set -e` seco, o erro em `webauthn`
+            # deixou 62 funções já publicadas sem atualização em 09/12/2026.
+            if ! supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"; then
+              falhas="${falhas:-} ${function_name}"
+            fi
           done
+          if [ -n "${falhas:-}" ]; then
+            echo "::error::Falharam ao publicar:${falhas}"
+            exit 1
+          fi
 
       - name: Confirmar funções publicadas
         run: |
