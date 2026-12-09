@@ -1,4 +1,4 @@
-import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { createClient } from "npm:@supabase/supabase-js@2.119.0";
 import { getCorsHeaders } from '../_shared/cors.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 import { RATE_LIMIT_ENDPOINTS, interpretRpcResult, rateLimitClientIp, rpcArgs } from './contract.ts';
