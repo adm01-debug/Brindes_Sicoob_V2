@@ -1,28 +1,11 @@
-import { getCorsHeaders, handleCorsPreflightIfNeeded } from '../_shared/cors.ts';
+import { createClient } from "npm:@supabase/supabase-js@2.49.4";
+import { getCorsHeaders } from '../_shared/cors.ts';
 import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
+import { RATE_LIMIT_ENDPOINTS, interpretRpcResult, rateLimitClientIp, rpcArgs } from './contract.ts';
 
 const BodySchema = z.object({
-  endpoint: z.enum(['login', 'api', 'ai', 'approval']).default('api'),
+  endpoint: z.enum(RATE_LIMIT_ENDPOINTS).default('api'),
 }).partial();
-
-// Rate limit configuration
-const RATE_LIMITS: Record<string, { maxRequests: number; windowMs: number }> = {
-  login: { maxRequests: 5, windowMs: 60 * 1000 },
-  api: { maxRequests: 100, windowMs: 60 * 1000 },
-  ai: { maxRequests: 20, windowMs: 60 * 1000 },
-  approval: { maxRequests: 5, windowMs: 60 * 1000 },
-};
-
-// In-memory store (note: resets on function cold start)
-const requestCounts = new Map<string, { count: number; resetAt: number }>();
-
-function getClientIP(req: Request): string {
-  const forwarded = req.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.headers.get('x-real-ip') || 'anonymous';
-}
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
@@ -47,53 +30,48 @@ Deno.serve(async (req) => {
     }
 
     const endpoint = parsed.data.endpoint || 'api';
-    const clientIP = getClientIP(req);
-    const config = RATE_LIMITS[endpoint] || RATE_LIMITS.api;
-    
-    const key = `${endpoint}:${clientIP}`;
-    const now = Date.now();
-    
-    let record = requestCounts.get(key);
-    
-    // Reset if window expired
-    if (!record || now > record.resetAt) {
-      record = { count: 0, resetAt: now + config.windowMs };
-    }
-    
-    record.count++;
-    requestCounts.set(key, record);
-    
-    // Clean old entries periodically
-    if (Math.random() < 0.01) {
-      for (const [k, v] of requestCounts.entries()) {
-        if (now > v.resetAt) requestCounts.delete(k);
-      }
-    }
-    
-    const allowed = record.count <= config.maxRequests;
-    const remaining = Math.max(0, config.maxRequests - record.count);
-    const retryAfter = Math.ceil((record.resetAt - now) / 1000);
+    const clientIP = rateLimitClientIp(req.headers);
 
-    if (!allowed) {
+    // Contagem durável: RPC check_rate_limit (service_role), a mesma de runBotProtection.
+    const admin = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    );
+    const { data, error } = await admin.rpc('check_rate_limit', rpcArgs(endpoint, clientIP));
+    if (error) {
+      // Fail-open: falha do banco nunca pode travar login/aprovação.
+      console.error('Rate limit RPC error:', error.message);
+      return new Response(
+        JSON.stringify({ allowed: true, error: 'rate_limit_indisponivel' }),
+        { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    const decision = interpretRpcResult(data, endpoint, Date.now());
+    const rateHeaders = {
+      'X-RateLimit-Limit': decision.limit.toString(),
+      'X-RateLimit-Remaining': decision.remaining.toString(),
+      'X-RateLimit-Reset': decision.resetAtMs.toString(),
+    };
+
+    if (!decision.allowed) {
       console.log(`Rate limit exceeded for ${clientIP} on ${endpoint}`);
-      
+
       return new Response(
         JSON.stringify({
           allowed: false,
           error: 'Rate limit exceeded',
           remaining: 0,
-          retryAfter,
-          resetAt: new Date(record.resetAt).toISOString(),
+          retryAfter: decision.retryAfter,
+          resetAt: new Date(decision.resetAtMs).toISOString(),
         }),
         {
           status: 429,
           headers: {
             ...corsHeaders,
             'Content-Type': 'application/json',
-            'X-RateLimit-Limit': config.maxRequests.toString(),
-            'X-RateLimit-Remaining': '0',
-            'X-RateLimit-Reset': record.resetAt.toString(),
-            'Retry-After': retryAfter.toString(),
+            ...rateHeaders,
+            'Retry-After': decision.retryAfter.toString(),
           },
         }
       );
@@ -102,17 +80,15 @@ Deno.serve(async (req) => {
     return new Response(
       JSON.stringify({
         allowed: true,
-        remaining,
-        resetAt: new Date(record.resetAt).toISOString(),
+        remaining: decision.remaining,
+        resetAt: new Date(decision.resetAtMs).toISOString(),
       }),
       {
         status: 200,
         headers: {
           ...corsHeaders,
           'Content-Type': 'application/json',
-          'X-RateLimit-Limit': config.maxRequests.toString(),
-          'X-RateLimit-Remaining': remaining.toString(),
-          'X-RateLimit-Reset': record.resetAt.toString(),
+          ...rateHeaders,
         },
       }
     );

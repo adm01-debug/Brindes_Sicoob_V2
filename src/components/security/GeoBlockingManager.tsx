@@ -73,7 +73,21 @@ function GeoStatusBadge({ enabled }: { enabled: boolean }) {
   ) : null;
 }
 
-function CurrentLocation({ location }: { location?: { name: string; code: string } | null }) {
+function CurrentLocation({
+  location,
+  failed = false,
+}: {
+  location?: { name: string; code: string } | null;
+  failed?: boolean;
+}) {
+  if (!location && failed) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <MapPin className="h-4 w-4" />
+        Não foi possível detectar sua localização.
+      </div>
+    );
+  }
   if (!location) return null;
   return (
     <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -472,7 +486,7 @@ export function GeoBlockingManager() {
     <Card>
       <GeoHeader data={data} />
       <CardContent className="space-y-4">
-        <CurrentLocation location={data.currentCountry} />
+        <CurrentLocation location={data.currentCountry} failed={data.currentCountryFailed} />
         <GeoBlockingAlert enabled={data.isEnabled} />
         <CountriesTable data={data} />
         <AddCountryDialog data={data} />

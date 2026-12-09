@@ -11,7 +11,9 @@ const mocks = vi.hoisted(() => ({
   auth: { user: null, role: null, isLoading: false, rolesLoaded: true },
   session: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
   logLoginAttempt: vi.fn().mockResolvedValue(undefined),
+  checkRateLimit: vi.fn().mockResolvedValue({ allowed: true }),
 }));
+vi.mock('@/lib/rateLimitCheck', () => ({ checkRateLimit: mocks.checkRateLimit }));
 vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ ...mocks.auth, signIn: mocks.signIn, signOut: mocks.signOut }) }));
 vi.mock('@/hooks/use-toast', () => ({ useToast: () => ({ toast: mocks.toast }) }));
 vi.mock('@/hooks/useIPValidation', () => ({ useIPValidation: () => ({
@@ -40,6 +42,7 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.signIn.mockResolvedValue({ error: null });
   mocks.logLoginAttempt.mockResolvedValue(undefined);
+  mocks.checkRateLimit.mockResolvedValue({ allowed: true });
 });
 describe('Entrada institucional', () => {
   it('apresenta formulário acessível e remove contas de teste e provedores não configurados', () => {
@@ -79,6 +82,19 @@ describe('Entrada institucional', () => {
       'compras@cooperativa.example', null, false, 'Invalid login credentials',
     );
     expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ description: 'Email ou senha incorretos' }));
+    expect(screen.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
+  });
+  it('não chama o login quando o servidor devolve 429 e informa quanto esperar', async () => {
+    mocks.checkRateLimit.mockResolvedValue({ allowed: false, retryAfterSeconds: 42 });
+    const user = userEvent.setup(); renderizar();
+    await user.type(screen.getByLabelText('E-mail de trabalho'), 'compras@cooperativa.example');
+    await user.type(screen.getByLabelText('Senha', { exact: true }), 'senha-sintetica');
+    await user.click(screen.getByRole('button', { name: 'Entrar', exact: true }));
+    await waitFor(() => expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({
+      title: 'Muitas tentativas', description: 'Aguarde 42 s e tente novamente.',
+    })));
+    expect(mocks.checkRateLimit).toHaveBeenCalledWith('login');
+    expect(mocks.signIn).not.toHaveBeenCalled();
     expect(screen.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
   });
   it('permite abrir a recuperação de senha', async () => {

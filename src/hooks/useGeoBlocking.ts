@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { diagnostics } from '@/lib/diagnostics';
 import { reportError } from '@/lib/error-reporter';
+import { countryNameFromCode, fetchVisitorInfo } from '@/lib/visitorInfo';
 import { type Database } from '@/integrations/supabase/types';
 
 type AllowedCountry = Database['public']['Tables']['city_whitelist']['Row'];
@@ -20,18 +21,20 @@ export function useGeoBlocking() {
   const [settings, setSettings] = useState<GeoBlockingSettings>({ enabled: false, mode: 'whitelist' });
   const [isLoading, setIsLoading] = useState(true);
   const [currentCountry, setCurrentCountry] = useState<{ code: string; name: string } | null>(null);
+  const [currentCountryFailed, setCurrentCountryFailed] = useState(false);
 
   const fetchCurrentCountry = useCallback(async () => {
-    try {
-      const response = await fetch('https://ipapi.co/json/');
-      const data = await response.json();
-      setCurrentCountry({
-        code: data.country_code,
-        name: data.country_name,
-      });
-    } catch (error) {
-      console.error('Error fetching current country:', error);
+    // País resolvido no servidor (edge get-visitor-info): a CSP bloqueava o ipapi.co.
+    const visitor = await fetchVisitorInfo();
+    if (!visitor?.countryCode) {
+      setCurrentCountryFailed(true);
+      return;
     }
+    setCurrentCountryFailed(false);
+    setCurrentCountry({
+      code: visitor.countryCode,
+      name: countryNameFromCode(visitor.countryCode),
+    });
   }, []);
 
   const fetchData = useCallback(async () => {
@@ -166,6 +169,7 @@ export function useGeoBlocking() {
     settings,
     isLoading,
     currentCountry,
+    currentCountryFailed,
     isEnabled: settings.enabled,
     toggleEnabled,
     addCountry,
