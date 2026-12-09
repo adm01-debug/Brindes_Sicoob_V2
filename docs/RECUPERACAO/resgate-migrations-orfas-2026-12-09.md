@@ -106,3 +106,27 @@ mesmo apply atômico:
   `failures` do retorno e a chave de dedupe. Como migration mesclada é imutável, foi republicada
   como `20261207370000_db32_hardening_sem_regredir_notificacao.sql` — mesmos dois checks corrigidos,
   mas com `notify_hardening_regression` derivado do corpo vivo, trocando só o nome do job e a medição de MFA.
+
+## Preflight contra produção e republicações (09/12/2026)
+
+O primeiro `APLICAR` (run `48217938146`) falhou na `20261204231000` (`text = uuid`; republicada como
+`20261207380000`). Antes de re-despachar, um preflight somente-leitura conferiu as 40 migrations pendentes
+contra o schema real de produção e achou mais 7 problemas. Migration mesclada é imutável, então cada uma
+foi republicada com versão nova, **no mesmo lugar** da allowlist:
+
+| Original (sai da allowlist) | Nova | Problema medido |
+|---|---|---|
+| `20261202160000_verba_pa_…` | `20261207390000_sic021_verba_pa_trilha_por_trigger` | `salvar_verba_pa` é `SECURITY INVOKER` e `authenticated` não tem INSERT em `pa_budget_adjustments`: 42501 em toda criação/edição de verba. A trilha passa para trigger `SECURITY DEFINER`. |
+| `20261202170000_sicoob_alcada_superior_…` | `20261207400000_alcada_superior_sem_ramo_aberto_a_todos` | ramo `p_board_only` sem checar papel nem cooperativa: qualquer usuário ativo aprovava pedido escalado. Passa a exigir `gestor_compras`/`comprador_singular` da mesma cooperativa; simulador `simular-alcada-superior-sicoob.py` ganhou 2 casos negativos. |
+| `20261207140000_fila_notificacoes_agendadas` | `20261207410000_fila_notificacoes_retry_vira_failed` | `status='retry'` viola o CHECK novo (23514): retries nunca funcionavam. |
+| `20261207230000_fe092_…` | `20261207420000_fe092_teto_alcada_superior_com_virgula` | faltava vírgula entre `MESSAGE` e `HINT` (42601): abortaria o apply inteiro. |
+| `20261207290000_extaud1001_…` | `20261207430000_extaud1001_trigger_cobre_discount_amount` | o trigger vivo não observa `UPDATE OF discount_amount`: desconto em reais seguia sem alçada. |
+| `20261207350000_adm29_…` | `20261207440000_adm29_executor_da_fila_acl_do_enqueue` | `DROP` descarta a ACL e o default de `public` dá EXECUTE a `anon`. |
+
+**Fora do runner por ora:** `20261207270000_sic046_desdobrar_consolidacao_em_pedidos` — a FK viva de
+`sicoob_orders.consolidation_id` aponta para `order_consolidations`, não `quote_consolidations`; a função
+falharia com 23503 no primeiro pedido. Precisa de redesenho (coluna própria `quote_consolidation_id`), não de
+correção de uma linha. A RPC continua listada em `scripts/db/.check-runtime-refs-allowlist.json`.
+
+**Pendente de decisão do dono:** `apply_optimization_action` é chamada pelo navegador (`authenticated`)
+mas só `service_role` executa; e a policy de `audit_evidence` usa `has_role(…,'admin')`.

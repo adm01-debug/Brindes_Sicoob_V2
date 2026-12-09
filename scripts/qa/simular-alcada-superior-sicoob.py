@@ -13,7 +13,7 @@ FIXTURE = ROOT / "tests/scenarios/sql/sicoob-approval-policy-fixture.sql"
 MIGRATIONS = [
     ROOT / "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
     ROOT / "supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql",
-    ROOT / "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+    ROOT / "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
 ]
 
 COOP = "20000000-0000-0000-0000-000000000001"
@@ -21,6 +21,9 @@ PA = "30000000-0000-0000-0000-000000000001"
 GERENTE = "10000000-0000-0000-0000-000000000001"
 COMPRADOR = "10000000-0000-0000-0000-000000000002"
 OUTRO_PA = "10000000-0000-0000-0000-000000000003"
+OUTRO_COOP_GESTOR = "10000000-0000-0000-0000-000000000004"
+SEM_PAPEL = "10000000-0000-0000-0000-000000000005"
+OUTRA_COOP = "20000000-0000-0000-0000-000000000002"
 
 
 def command(args, **kw):
@@ -68,6 +71,17 @@ def main():
            GERENTE, COOP, PA, COMPRADOR, OUTRO_PA, COOP,
            GERENTE, COMPRADOR, OUTRO_PA))
 
+    # Atores extras do ramo board_only: gestor de OUTRA cooperativa e usuario ativo sem papel de compras.
+    sql("""
+      INSERT INTO auth.users(id) VALUES ('%s'),('%s');
+      INSERT INTO public.cooperativas(id, name, alcada_superior_threshold) VALUES ('%s', 'Coop B', 50000);
+      INSERT INTO public.profiles(user_id, cooperativa_id, pa_id, is_active) VALUES
+        ('%s', '%s', NULL, true),
+        ('%s', '%s', NULL, true);
+      INSERT INTO public.user_roles(user_id, role) VALUES ('%s', 'gestor_compras');
+    """ % (OUTRO_COOP_GESTOR, SEM_PAPEL, OUTRA_COOP,
+           OUTRO_COOP_GESTOR, OUTRA_COOP, SEM_PAPEL, COOP, OUTRO_COOP_GESTOR))
+
     def pedido(valor, status="waiting_approval", criador=COMPRADOR):
         oid = str(uuid.uuid4())
         sql("INSERT INTO public.sicoob_orders(id, cooperative_id, pa_id, created_by, status, total_amount) "
@@ -91,6 +105,10 @@ def main():
          pode(GERENTE, pedido(80000)) == 'f'),
         ("board_only acima do teto autoriza",
          pode(COMPRADOR, pedido(80000, 'escalated_to_board', GERENTE), True) == 't'),
+        ("board_only: gestor de compras de OUTRA cooperativa NAO autoriza",
+         pode(OUTRO_COOP_GESTOR, pedido(80000, 'escalated_to_board', GERENTE), True) == 'f'),
+        ("board_only: usuario ativo sem papel de compras NAO autoriza",
+         pode(SEM_PAPEL, pedido(80000, 'escalated_to_board', GERENTE), True) == 'f'),
         ("sem board_only acima do teto NAO autoriza",
          pode(COMPRADOR, pedido(80000, 'escalated_to_board', GERENTE)) == 'f'),
         ("valor igual ao teto autoriza",
