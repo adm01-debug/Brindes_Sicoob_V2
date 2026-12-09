@@ -70,16 +70,13 @@ O relatório de execução lista grupos/componentes/locais de personalização,
 criar tabelas vazias para aprovar o verificador: autenticação exige validação
 no servidor, e mockups precisam preservar as referências externas sem violar FKs.
 
-## 14. O cupom entra na conta da alçada de aprovação do carrinho?
-**Pergunta:** quando o cooperado aplica um cupom, a barra de alçada do carrinho deve medir o
-total **com desconto** ou o subtotal dos itens?
-**Hoje (`main`):** o rodapé do carrinho (`CartHeaderButton.tsx`) mostra "Total com desconto", mas
-`CartApprovalThresholdNotice` mede a alçada pelo subtotal dos itens, sem o cupom.
-**Origem:** a branch `claude/feat-adm18-historico-de-cupom-261205-1537` (PR #701, fechada) mudava o
-antigo `MiniCart` para medir `subtotal − desconto`. O resto da PR (histórico de resgates, RPC
-atômica, painel) já está na `main` por implementação mais nova; só esta regra não foi levada, porque
-muda quem precisa de aprovação e a decisão é de negócio, não de código.
-**Se "mede com desconto":** passar `appliedCoupon.discountAmount` a `CartApprovalThresholdNotice` e
-conferir que o servidor (`OrderDetailPage`/RPC de alçada) usa o mesmo total, senão a tela promete o que
-a aprovação nega.
-**Se "mede sem desconto":** manter como está e fechar o item.
+## 14. O cupom entra na conta da alçada de aprovação do carrinho? — DECIDIDO (09/12/2026): mede com desconto
+**Decisão do dono:** a barra de alçada do carrinho mede o total **com desconto** (`subtotal − cupom`).
+**Por quê é coerente:** o servidor já compara `NEW.total` com a alçada
+(`20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql`) e `quoteHelpers.ts` calcula
+`total = subtotal − discountAmount + frete`; a tela agora promete o mesmo que a aprovação aplica.
+**Implementado:** `CartHeaderButton.tsx` passa `appliedCoupon.discountAmount` a
+`CartApprovalThresholdNotice` (prop `discountAmount`); teste em
+`tests/components/cart/cart-approval-threshold-notice.test.tsx`.
+**Origem:** a branch `claude/feat-adm18-historico-de-cupom-261205-1537` (PR #701, fechada) já mudava o
+antigo `MiniCart` para medir `subtotal − desconto`; esta era a única regra dela que faltava.

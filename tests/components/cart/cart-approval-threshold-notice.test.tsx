@@ -24,11 +24,11 @@ function thenable(table: string) {
   return builder;
 }
 
-function renderNotice(items: Array<{ product_price: number; quantity: number }>) {
+function renderNotice(items: Array<{ product_price: number; quantity: number }>, discountAmount?: number) {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <QueryClientProvider client={queryClient}>
-      <CartApprovalThresholdNotice items={items} />
+      <CartApprovalThresholdNotice items={items} discountAmount={discountAmount} />
     </QueryClientProvider>,
   );
 }
@@ -78,6 +78,28 @@ describe("CartApprovalThresholdNotice", () => {
     mocks.budgets = [{ ano: 2026, mes: 11, limite_alcada: 100 }];
 
     renderNotice([{ product_price: 300, quantity: 1 }]);
+
+    expect(await screen.findByText(/Este carrinho excede a alçada/)).toBeTruthy();
+    vi.useRealTimers();
+  });
+
+  it("mede a alçada pelo total com cupom, como o servidor (total = subtotal - desconto)", async () => {
+    freezeTime();
+    mocks.budgets = [{ ano: 2026, mes: 11, limite_alcada: 200 }];
+
+    // Bruto R$ 300 > R$ 200, mas com cupom de R$ 150 o pedido fecha em R$ 150.
+    renderNotice([{ product_price: 300, quantity: 1 }], 150);
+
+    await screen.findByTestId("cart-approval-threshold");
+    expect(screen.queryByText(/Este carrinho excede a alçada/)).toBeNull();
+    vi.useRealTimers();
+  });
+
+  it("continua acusando excesso quando, mesmo com cupom, o total passa da alçada", async () => {
+    freezeTime();
+    mocks.budgets = [{ ano: 2026, mes: 11, limite_alcada: 100 }];
+
+    renderNotice([{ product_price: 300, quantity: 1 }], 50);
 
     expect(await screen.findByText(/Este carrinho excede a alçada/)).toBeTruthy();
     vi.useRealTimers();
