@@ -9,6 +9,7 @@ import {
   metadataComEcoDoPush,
 } from "../_shared/notification-loop-guard.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { canalAtivo } from "../_shared/notification-channel-catalog.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
@@ -72,8 +73,17 @@ Deno.serve(async (req) => {
 
     // 2. Respeitar DND (Não Perturbe)
     if (prefs.dnd_enabled) {
+      // Hora de Brasilia: o runtime roda em UTC, e `getHours()` aqui deslocava
+      // a janela de silencio em 3 horas.
       const now = new Date();
-      const currentTime = now.getHours() * 100 + now.getMinutes();
+      const horaLocal = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "America/Sao_Paulo",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23",
+      }).formatToParts(now);
+      const lerParte = (tipo: string) => Number(horaLocal.find((p) => p.type === tipo)?.value ?? 0);
+      const currentTime = lerParte("hour") * 100 + lerParte("minute");
       const [startH, startM] = (prefs.dnd_start || '22:00').split(':').map(Number);
       const [endH, endM] = (prefs.dnd_end || '08:00').split(':').map(Number);
       const startTime = startH * 100 + startM;
@@ -88,9 +98,10 @@ Deno.serve(async (req) => {
 
       if (isDnd) {
         // Se estiver em DND, agendar para o fim do DND
-        const scheduledTime = new Date();
-        scheduledTime.setHours(endH, endM, 0, 0);
-        if (scheduledTime < now) scheduledTime.setDate(scheduledTime.getDate() + 1);
+        const minutosAteOFim =
+          (((endH * 60 + endM) - (lerParte("hour") * 60 + lerParte("minute"))) + 1440) % 1440;
+        const scheduledTime = new Date(now.getTime() + minutosAteOFim * 60 * 1000);
+        scheduledTime.setSeconds(0, 0);
         
         return await scheduleNotification(supabase, payload, scheduledTime.toISOString(), corsHeaders);
       }
@@ -201,6 +212,12 @@ async function enviarParaDispositivos(supabase: any, payload: any, notificationI
   const inicio = Date.now();
   const duracao = () => Date.now() - inicio;
 
+  // Kill switch global do canal push (notification_channels); a linha em
+  // workspace_notifications já existe e o sino segue funcionando.
+  if (!(await canalAtivo(supabase, 'push'))) {
+    return { status: 'skipped', enviados: 0, removidos: 0, motivo: 'canal_desativado', duracaoMs: duracao() };
+  }
+
   const publicKey = Deno.env.get('VAPID_PUBLIC_KEY') ?? '';
   const privateKey = Deno.env.get('VAPID_PRIVATE_KEY') ?? '';
   if (!publicKey || !privateKey) {
@@ -284,9 +301,22 @@ async function scheduleNotification(supabase: any, payload: any, scheduledFor: s
 
 async function addToDigest(supabase: any, payload: any, frequency: string, corsHeaders: any) {
   // Buscar digest pendente ou criar um novo
-  const scheduledTime = new Date();
-  scheduledTime.setHours(8, 0, 0, 0); // Sempre às 8 da manhã
-  if (scheduledTime < new Date()) scheduledTime.setDate(scheduledTime.getDate() + 1);
+  // Sempre as 8 da manha de Brasilia (o runtime roda em UTC).
+  const agora = new Date();
+  const partes = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/Sao_Paulo",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(agora);
+  const ler = (tipo: string) => Number(partes.find((p) => p.type === tipo)?.value ?? 0);
+  const minutosAteOito = (8 * 60 - (ler("hour") * 60 + ler("minute")) + 1440) % 1440;
+  const scheduledTime = new Date(agora.getTime() + minutosAteOito * 60 * 1000);
+  scheduledTime.setSeconds(0, 0);
+  // Ao meio-dia local o proximo resumo e amanha; sem o `|| 1440` um pedido
+  // feito 08:00 em ponto acertava hoje (no passado) e virava amanha por engano,
+  // mas um feito 08:01 ia para hoje.
+  if (minutosAteOito === 0) scheduledTime.setDate(scheduledTime.getDate() + 1);
 
   const { data: existingDigest } = await supabase
     .from('notification_digests')

@@ -16,6 +16,7 @@ import { InboundEventsPanel } from "./InboundEventsPanel";
 import { EventsMultiSelect } from "./EventsMultiSelect";
 import { WebhookPlaygroundPanel } from "./WebhookPlaygroundPanel";
 import { ConnectionTestHistoryPanel } from "./ConnectionTestHistoryPanel";
+import { NotificationWebhooksPanel } from "./NotificationWebhooksPanel";
 
 interface OutboundHook {
   id: string; name: string; url: string; events: string[]; active: boolean;
@@ -146,6 +147,7 @@ export function WebhooksTab() {
       <TabsList>
         <TabsTrigger value="outbound">Saída</TabsTrigger>
         <TabsTrigger value="inbound">Entrada</TabsTrigger>
+        <TabsTrigger value="notifications">Notificações</TabsTrigger>
         <TabsTrigger value="events">Eventos recebidos</TabsTrigger>
         <TabsTrigger value="failed">Entregas falhas</TabsTrigger>
       </TabsList>
@@ -245,6 +247,10 @@ export function WebhooksTab() {
             )}
           </CardContent>
         </Card>
+      </TabsContent>
+
+      <TabsContent value="notifications" className="space-y-4">
+        <NotificationWebhooksPanel />
       </TabsContent>
 
       <TabsContent value="events" className="space-y-4">

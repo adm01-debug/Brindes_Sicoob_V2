@@ -1,18 +1,22 @@
 /**
  * useAllowedIPs — testes funcionais.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from "vitest";
 import "../components/render-helpers";
 import { act, waitFor } from "@testing-library/react";
 import { renderHookWithProviders } from "./_helpers/render-hook-providers";
 import { mockFromOnce, resetSupabaseMocks } from "./_helpers/mock-supabase-builder";
+import { supabase } from "@/integrations/supabase/client";
+import { resetVisitorInfoCache } from "@/lib/visitorInfo";
 import { useAllowedIPs } from "@/hooks/useAllowedIPs";
 
 beforeEach(() => {
   resetSupabaseMocks();
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
-    json: () => Promise.resolve({ ip: "9.9.9.9" }),
-  }));
+  resetVisitorInfoCache();
+  (supabase.functions.invoke as unknown as Mock).mockResolvedValue({
+    data: { ip: "9.9.9.9", city: null, country_code: null },
+    error: null,
+  });
 });
 
 afterEach(() => {
@@ -62,7 +66,7 @@ describe("useAllowedIPs", () => {
     expect(r!.error).toContain("já está cadastrado");
   });
 
-  it("currentIP é populado pelo ipify", async () => {
+  it("currentIP é populado pela edge get-visitor-info", async () => {
     mockFromOnce({ data: [], error: null });
     const { result } = renderHookWithProviders(() => useAllowedIPs());
     await waitFor(() => expect(result.current.currentIP).toBe("9.9.9.9"));

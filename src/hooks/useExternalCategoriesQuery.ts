@@ -61,7 +61,7 @@ async function fetchExternalCategories(): Promise<ExternalCategory[]> {
 /**
  * Hook principal - usa React Query para cache persistente
  */
-export function useExternalCategoriesQuery() {
+export function useExternalCategoriesQuery(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: EXTERNAL_CATEGORIES_QUERY_KEY,
     queryFn: fetchExternalCategories,
@@ -69,6 +69,7 @@ export function useExternalCategoriesQuery() {
     gcTime: GC_TIMES.TECNICAS, // 30 minutos no garbage collector
     refetchOnWindowFocus: false,
     refetchOnMount: false,
+    enabled: options?.enabled ?? true,
   });
 }
 
@@ -76,8 +77,8 @@ export function useExternalCategoriesQuery() {
  * Hook auxiliar para buscar uma categoria por ID
  */
 export function useCategoryById(categoryId: string | undefined) {
-  const { data: categories = [] } = useExternalCategoriesQuery();
-  
+  const { data: categories = [] } = useExternalCategoriesQuery({ enabled: !!categoryId });
+
   if (!categoryId) return null;
   return categories.find(cat => cat.id === categoryId) || null;
 }
@@ -86,7 +87,8 @@ export function useCategoryById(categoryId: string | undefined) {
  * Hook auxiliar para buscar categorias por IDs
  */
 export function useCategoriesByIds(categoryIds: string[]) {
-  const { data: categories = [] } = useExternalCategoriesQuery();
+  // Sem IDs selecionados não há o que exibir: o bridge não é consultado.
+  const { data: categories = [] } = useExternalCategoriesQuery({ enabled: categoryIds.length > 0 });
   
   if (!categoryIds.length) return [];
   return categories.filter(cat => categoryIds.includes(cat.id));

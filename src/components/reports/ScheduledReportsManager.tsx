@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { CalendarClock, Plus, Trash2, Mail, Clock, FileBarChart } from 'lucide-react';
+import { CalendarClock, Plus, Trash2, Mail, Clock, FileBarChart, Send, Loader2, AlertTriangle } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,13 +14,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import {
   useScheduledReports,
+  getDeactivatedReason,
   type ReportFrequency,
   type ReportType,
   type CreateReportInput,
 } from '@/hooks/useScheduledReports';
 
 export function ScheduledReportsManager() {
-  const { reports, isLoading, createReport, toggleActive, deleteReport, FREQUENCY_LABELS, REPORT_TYPE_LABELS } = useScheduledReports();
+  const { reports, isLoading, loadError, fetchReports, sendingId, createReport, toggleActive, sendNow, deleteReport, FREQUENCY_LABELS, REPORT_TYPE_LABELS } = useScheduledReports();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState<CreateReportInput>({
     report_type: 'sales',
@@ -119,6 +120,14 @@ export function ScheduledReportsManager() {
           <div className="space-y-3">
             {[1, 2].map(i => <div key={i} className="h-16 bg-muted rounded animate-pulse" />)}
           </div>
+        ) : loadError ? (
+          <div role="alert" className="text-center py-8 text-muted-foreground">
+            <AlertTriangle className="h-8 w-8 mx-auto mb-2 text-destructive opacity-70" />
+            <p className="text-sm">Não foi possível carregar os relatórios agendados</p>
+            <Button variant="outline" size="sm" className="mt-3" onClick={() => fetchReports()}>
+              Tentar de novo
+            </Button>
+          </div>
         ) : reports.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <FileBarChart className="h-8 w-8 mx-auto mb-2 opacity-50" />
@@ -127,7 +136,9 @@ export function ScheduledReportsManager() {
           </div>
         ) : (
           <div className="space-y-3">
-            {reports.map(report => (
+            {reports.map(report => {
+              const pausedReason = report.is_active ? null : getDeactivatedReason(report.filters);
+              return (
               <div key={report.id} className="flex items-center gap-3 p-3 rounded-lg border bg-card">
                 <Switch
                   checked={report.is_active}
@@ -139,6 +150,11 @@ export function ScheduledReportsManager() {
                     <Badge variant={report.is_active ? 'default' : 'secondary'} className="text-[10px]">
                       {report.is_active ? 'Ativo' : 'Pausado'}
                     </Badge>
+                    <Badge variant="outline" className="text-[10px] font-normal">
+                      {report.last_sent_at
+                        ? `Último envio: ${format(new Date(report.last_sent_at), "dd/MM HH:mm", { locale: ptBR })}`
+                        : 'Nunca enviado'}
+                    </Badge>
                   </div>
                   <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
                     <span className="flex items-center gap-1">
@@ -149,16 +165,33 @@ export function ScheduledReportsManager() {
                       <Clock className="h-2.5 w-2.5" />
                       {FREQUENCY_LABELS[report.frequency as ReportFrequency]}
                     </span>
-                    {report.last_sent_at && (
-                      <span>
-                        Último: {format(new Date(report.last_sent_at), "dd/MM HH:mm", { locale: ptBR })}
-                      </span>
-                    )}
                     <span>
                       Próximo: {format(new Date(report.next_run_at), "dd/MM HH:mm", { locale: ptBR })}
                     </span>
                   </div>
+                  {pausedReason && (
+                    <div role="alert" className="flex items-center gap-2 mt-2 text-xs text-destructive">
+                      <AlertTriangle className="h-3 w-3 shrink-0" />
+                      <span>Pausado: {pausedReason}.</span>
+                      <Button variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => toggleActive(report.id, true)}>
+                        Reativar
+                      </Button>
+                    </div>
+                  )}
                 </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="gap-1 h-7 text-xs"
+                  disabled={!report.is_active || sendingId !== null}
+                  onClick={() => sendNow(report.id)}
+                  aria-label={`Enviar agora: ${report.report_name}`}
+                >
+                  {sendingId === report.id
+                    ? <Loader2 className="h-3 w-3 animate-spin" />
+                    : <Send className="h-3 w-3" />}
+                  {sendingId === report.id ? 'Enviando...' : 'Enviar agora'}
+                </Button>
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-destructive" aria-label="Excluir"><Trash2 className="h-3.5 w-3.5" />
@@ -178,7 +211,8 @@ export function ScheduledReportsManager() {
                   </AlertDialogContent>
                 </AlertDialog>
               </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </CardContent>

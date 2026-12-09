@@ -6,7 +6,18 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+Conferido em 09/12/2026 (produção, somente leitura): `process-queue` não tem cron
+(`cron.job` sem comando que a cite); a fila agendada é entregue por
+`dispatch-notification-queue` (cron `notification-queue-dispatch`, `*/5 * * * *`, último disparo
+09/12 05:30 UTC); as RPCs de lease `claim_scheduled_notification` e `finish_scheduled_notification`
+já existem em produção; `scheduled_notifications` está vazia.
+
+Papel decidido: `process-queue` fica como utilitário manual (limpeza de lidas + contagem de pendentes),
+sem cron. Ligá-la como segundo consumidor da fila duplicaria a entrega com o `dispatch-notification-queue`,
+que lê `status='scheduled'` sem reservar a linha. Manifesto e `docs/EDGE_FUNCTIONS.md` corrigidos para
+dizer isso; `tests/edge-functions/process-queue-papel.test.ts` impede agendá-la sem decisão do dono.
+Continua em aberto (decisão do dono): adotar o lease no `dispatch-notification-queue` e só então
+reaproveitar ou remover as funções de entrega não usadas em `process-queue/index.ts` e `contract.ts`.
 
 ## O que falta (auditoria)
 

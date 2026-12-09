@@ -3,6 +3,8 @@
 // with backoff and logs each attempt to webhook_deliveries.
 // Called publicly from DB triggers (no JWT) — but only acts on events
 // declared in outbound_webhooks rows that the admin created.
+// Also delivers the same events to the active destinations of `webhook_configs`
+// (painel Notificações em /admin/conexoes), logging each attempt in webhook_logs.
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { crypto } from "https://deno.land/std@0.224.0/crypto/mod.ts";
 import { encodeHex } from "https://deno.land/std@0.224.0/encoding/hex.ts";
@@ -15,6 +17,23 @@ import { fetchExternal } from "../_shared/external-fetch.ts";
 import { decodeLimitedBody, readLimitedBody } from "../_shared/read-limited-body.ts";
 import { decidirAssinatura, validateWebhookDispatchModes } from "../_shared/webhook-dispatcher-contract.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
+import {
+  backoffDelayMs,
+  breakerReason,
+  buildDeliveryBody,
+  buildDeliveryHeaders,
+  decideBreaker,
+  resolveRetryPolicy,
+} from "./dispatch-policy.ts";
+import {
+  COLUNAS_DESTINO,
+  despacharParaDestinos,
+  entregarParaDestino,
+  type DestinoNotificacao,
+  type EntregaDeps,
+  type LeituraDeDestinos,
+  type RegistroDeEntrega,
+} from "./notification-configs.ts";
 
 /**
  * EDG-16: resolve o segredo no banco primeiro e entrega a decisao ao contrato.
@@ -41,10 +60,11 @@ const BodySchema = z.object({
   // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log
   test_mode: z.boolean().optional(),
   test_webhook_id: z.string().uuid().optional(),
+  // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker.
+  test_config_id: z.string().uuid().optional(),
 });
 
-// Circuit breaker: 5 falhas consecutivas → desativa o webhook
-const CIRCUIT_BREAKER_THRESHOLD = 5;
+// Circuit breaker: ver dispatch-policy.ts (CIRCUIT_BREAKER_THRESHOLD).
 const MAX_RESPONSE_BODY_BYTES = 16_384;
 
 async function hmacSign(payload: string, secret: string): Promise<string> {
@@ -62,6 +82,51 @@ async function payloadHash(payload: string): Promise<string> {
   return encodeHex(new Uint8Array(hash));
 }
 
+// deno-lint-ignore no-explicit-any
+function criarEntregaDeNotificacao(supabase: any): { deps: EntregaDeps; leitura: LeituraDeDestinos } {
+  const deps: EntregaDeps = {
+    banco: {
+      async gravarLog(linha) {
+        const { error } = await supabase.from("webhook_logs").insert(linha);
+        if (error) throw new Error(error.message);
+      },
+      async registrarEntrega(id, sucesso, limite) {
+        const { data, error } = await supabase.rpc("registrar_entrega_webhook_config", {
+          p_id: id,
+          p_sucesso: sucesso,
+          p_limite: limite,
+        });
+        if (error) {
+          console.error("[webhook-dispatcher] falha ao registrar entrega em webhook_configs", error.message);
+          return null;
+        }
+        return (data ?? null) as RegistroDeEntrega | null;
+      },
+    },
+    async enviar(url, init) {
+      const res = await fetchExternal(url, init);
+      const limitado = await readLimitedBody(res.body, MAX_RESPONSE_BODY_BYTES);
+      return { status: res.status, ok: res.ok, texto: decodeLimitedBody(limitado) };
+    },
+    resolverAssinatura: resolverSegredoDeAssinatura,
+    assinar: hmacSign,
+    esperar: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    agora: () => new Date(),
+  };
+  const leitura: LeituraDeDestinos = {
+    async ativosDoEvento(evento) {
+      const { data, error } = await supabase
+        .from("webhook_configs")
+        .select(COLUNAS_DESTINO)
+        .eq("is_active", true)
+        .contains("events", [evento]);
+      if (error) throw new Error(error.message);
+      return (data ?? []) as DestinoNotificacao[];
+    },
+  };
+  return { deps, leitura };
+}
+
 Deno.serve(async (req) => {
   const preflight = handleCorsPreflightIfNeeded(req);
   if (preflight) return preflight;
@@ -77,6 +142,9 @@ Deno.serve(async (req) => {
   const limitado = await guardPublicEndpoint(req, "webhook-dispatcher", publicEndpointBudgets.webhook);
   if (limitado) return limitado;
 
+  // Entrega aos destinos de notificação em curso: o `finally` aguarda mesmo no caminho de erro,
+  // para a tarefa não ficar órfã quando o runtime encerra a requisição.
+  let destinosEmCurso: Promise<unknown[]> = Promise.resolve([]);
   try {
     const parsed = BodySchema.safeParse(await req.json().catch(() => ({})));
     if (!parsed.success) {
@@ -91,6 +159,7 @@ Deno.serve(async (req) => {
       retry_after_attempt,
       test_mode,
       test_webhook_id,
+      test_config_id,
     } = parsed.data;
 
     const modeError = validateWebhookDispatchModes(parsed.data);
@@ -115,6 +184,38 @@ Deno.serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
     );
 
+    // Test mode for a webhook_configs destination: single-shot, signed, logged in
+    // webhook_logs; does not touch counters nor the breaker.
+    if (test_mode && test_config_id) {
+      if (test_webhook_id) {
+        return new Response(JSON.stringify({ error: "test_webhook_id e test_config_id são exclusivos" }), {
+          status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const { data: destino, error: destinoErr } = await supabase
+        .from("webhook_configs")
+        .select(COLUNAS_DESTINO)
+        .eq("id", test_config_id)
+        .maybeSingle();
+      if (destinoErr || !destino) {
+        return new Response(JSON.stringify({ error: "Destino não encontrado" }), {
+          status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
+      const { deps } = criarEntregaDeNotificacao(supabase);
+      const inicio = Date.now();
+      const resultado = await entregarParaDestino(deps, destino as DestinoNotificacao, event, payload, { teste: true });
+      return new Response(JSON.stringify({
+        ok: true,
+        test_mode: true,
+        config_id: test_config_id,
+        status_code: resultado.status_code,
+        latency_ms: Date.now() - inicio,
+        success: resultado.status === "success",
+        ...(resultado.error ? { error: resultado.error } : {}),
+      }), { headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    }
+
     // Test mode (Onda 13 #9): single-shot, no retries, no DB write, no breaker
     if (test_mode) {
       if (!test_webhook_id) {
@@ -132,19 +233,17 @@ Deno.serve(async (req) => {
           status: 404, headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
       }
-      const bodyJson = JSON.stringify({
+      const bodyJson = buildDeliveryBody({
         event,
+        payload,
         timestamp: new Date().toISOString(),
-        test: true,
-        data: payload ?? null,
+        testMode: true,
       });
-      const headers: Record<string, string> = {
-        "Content-Type": "application/json",
-        "User-Agent": "PromoGifts-Webhooks/1.0 (test)",
-        "X-Event": event,
-        "X-Webhook-Id": hook.id,
-        "X-Test-Mode": "1",
-      };
+      const headers: Record<string, string> = buildDeliveryHeaders({
+        event,
+        webhookId: hook.id,
+        testMode: true,
+      });
       const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
       if (assinatura.erro) {
         return new Response(JSON.stringify({
@@ -201,6 +300,14 @@ Deno.serve(async (req) => {
       replayHookId = orig.webhook_id;
     }
 
+    // Destinos de notificação (webhook_configs): só no despacho normal. Replay e
+    // retentativa por SQL são específicos de um outbound_webhooks. Roda em paralelo
+    // aos outbound_webhooks e nunca rejeita (falha vira resultado "failed").
+    if (!replayHookId && !target_webhook_id) {
+      const { deps, leitura } = criarEntregaDeNotificacao(supabase);
+      destinosEmCurso = despacharParaDestinos(deps, leitura, event, payload);
+    }
+
     let hooksQuery = supabase
       .from("outbound_webhooks")
       .select("*")
@@ -216,36 +323,33 @@ Deno.serve(async (req) => {
     if (error) throw error;
 
     if (!hooks || hooks.length === 0) {
-      return new Response(JSON.stringify({ ok: true, dispatched: 0 }), {
+      return new Response(JSON.stringify({ ok: true, dispatched: 0, destinos_notificacao: await destinosEmCurso }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    const bodyJson = JSON.stringify({
+    const bodyJson = buildDeliveryBody({
       event,
+      payload,
       timestamp: new Date().toISOString(),
-      data: payload ?? null,
     });
     const phash = await payloadHash(bodyJson);
     const results: Array<Record<string, unknown>> = [];
 
     for (const hook of hooks) {
-      const policy = hook.retry_policy ?? { max_attempts: 3, backoff_seconds: [5, 30, 120] };
-      const max = Math.max(1, Math.min(5, Number(policy.max_attempts ?? 3)));
-      const backoff = Array.isArray(policy.backoff_seconds) ? policy.backoff_seconds : [5, 30, 120];
+      const policy = resolveRetryPolicy(hook.retry_policy);
+      const max = policy.attempts;
       let success = false;
       let attempt = retry_after_attempt ?? 0;
 
       while (attempt < max && !success) {
         attempt++;
         try {
-          const headers: Record<string, string> = {
-            "Content-Type": "application/json",
-            "User-Agent": "PromoGifts-Webhooks/1.0",
-            "X-Event": event,
-            "X-Webhook-Id": hook.id,
-            "X-Delivery-Attempt": String(attempt),
-          };
+          const headers: Record<string, string> = buildDeliveryHeaders({
+            event,
+            webhookId: hook.id,
+            attempt,
+          });
           const assinatura = await resolverSegredoDeAssinatura(hook.secret_ref);
           if (assinatura.erro) {
             // Tentar de novo nao faz o segredo aparecer: registra e encerra as
@@ -261,7 +365,6 @@ Deno.serve(async (req) => {
           if (assinatura.segredo) {
             headers["X-Signature-256"] = "sha256=" + await hmacSign(bodyJson, assinatura.segredo);
           }
-
           const res = await fetchExternal(hook.url, { method: "POST", headers, body: bodyJson });
           const responseBody = await readLimitedBody(res.body, MAX_RESPONSE_BODY_BYTES);
           const decodedResponse = decodeLimitedBody(responseBody);
@@ -289,8 +392,7 @@ Deno.serve(async (req) => {
             }).eq("id", hook.id);
             results.push({ webhook_id: hook.id, status: "success", attempt });
           } else if (attempt < max) {
-            const delay = (backoff[attempt - 1] ?? backoff[backoff.length - 1] ?? 30) * 1000;
-            await new Promise((r) => setTimeout(r, delay));
+            await new Promise((r) => setTimeout(r, backoffDelayMs(policy, attempt)));
           }
         } catch (err) {
           const msg = err instanceof Error ? err.message : "Erro desconhecido";
@@ -300,15 +402,19 @@ Deno.serve(async (req) => {
             attempt, success: false, error_message: msg,
           });
           if (attempt < max) {
-            const delay = (backoff[attempt - 1] ?? 30) * 1000;
-            await new Promise((r) => setTimeout(r, delay));
+            await new Promise((r) => setTimeout(r, backoffDelayMs(policy, attempt)));
           }
         }
       }
 
       if (!success) {
-        const newConsecutive = (hook.consecutive_failures ?? 0) + 1;
-        const shouldAutoDisable = !replayHookId && newConsecutive >= CIRCUIT_BREAKER_THRESHOLD && hook.active;
+        const breaker = decideBreaker({
+          active: Boolean(hook.active),
+          consecutiveFailures: hook.consecutive_failures,
+          isReplay: Boolean(replayHookId),
+        });
+        const newConsecutive = breaker.consecutiveFailures;
+        const shouldAutoDisable = breaker.autoDisable;
         const updatePayload: Record<string, unknown> = {
           total_failure: (hook.total_failure ?? 0) + 1,
           consecutive_failures: newConsecutive,
@@ -316,7 +422,7 @@ Deno.serve(async (req) => {
         if (shouldAutoDisable) {
           updatePayload.active = false;
           updatePayload.auto_disabled_at = new Date().toISOString();
-          updatePayload.auto_disabled_reason = `${newConsecutive} falhas consecutivas (circuit breaker)`;
+          updatePayload.auto_disabled_reason = breakerReason(newConsecutive);
         }
         await supabase.from("outbound_webhooks").update(updatePayload).eq("id", hook.id);
         results.push({
@@ -329,7 +435,12 @@ Deno.serve(async (req) => {
       }
     }
 
-    return new Response(JSON.stringify({ ok: true, dispatched: hooks.length, results }), {
+    return new Response(JSON.stringify({
+      ok: true,
+      dispatched: hooks.length,
+      results,
+      destinos_notificacao: await destinosEmCurso,
+    }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (err) {
@@ -337,5 +448,7 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: msg }), {
       status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
+  } finally {
+    await destinosEmCurso.catch(() => undefined);
   }
 });

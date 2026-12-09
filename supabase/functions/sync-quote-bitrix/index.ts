@@ -7,24 +7,27 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { resolveCredential } from "../_shared/credentials.ts";
 
-// Mapping: seller email → Bitrix24 numeric seller_id
-const SELLER_EMAIL_MAP: Record<string, number> = {
-  "comercial01@promobrindes.com.br": 8,
-  "henrique.silva@promobrindes.com.br": 10,
-  "comercial03@promobrindes.com.br": 16,
-  "comercial04@promobrindes.com.br": 5174,
-  "comercial06@promobrindes.com.br": 5176,
-  "comercial05@promobrindes.com.br": 5180,
-  "comercial07@promobrindes.com.br": 16558,
-};
+import {
+  CRM_SYNC_RATE_LIMIT,
+  isQuoteEligibleForCrmSync,
+  resolveSellerId,
+  signWebhookBody,
+  type SellerBitrixRow,
+} from "./sync-rules.ts";
 
 const SyncQuoteBitrixSchema = z.object({
   quoteId: z.string().uuid(),
   pdfPath: z.string().max(600).optional(),
 });
 
+// Consulta barata para a UI decidir se mostra o botão: não toca no CRM nem no n8n.
+const StatusProbeSchema = z.object({ action: z.literal("status") });
+
+// A mensagem de um SyncQuoteError é curada em PT-BR (sem segredo) e vai ao usuário.
+type AuthorizedAdmin = Parameters<typeof recordCrmHistory>[0];
+
 class SyncQuoteError extends Error {
-  constructor(message: string, readonly status = 400) {
+  constructor(message: string, readonly status = 400, readonly code = "sync_rejected") {
     super(message);
   }
 }
@@ -32,6 +35,7 @@ class SyncQuoteError extends Error {
 type StoredQuote = {
   id: string;
   seller_id: string;
+  status: string;
   quote_number: string;
   client_name: string | null;
   client_company: string | null;
@@ -92,13 +96,30 @@ async function recordSuccessfulSync(
   if (error) throw new Error(error.message || "Falha ao registrar a sincronização com Bitrix.");
 }
 
+// Trilha do orçamento (aba de histórico). Só service_role insere em quote_history;
+// falha ao gravar a trilha não pode derrubar nem mascarar o resultado da sincronização.
+async function recordCrmHistory(
+  admin: { from: (table: string) => { insert: (row: Record<string, unknown>) => PromiseLike<{ error: { message?: string } | null }> } },
+  log: { warn: (event: string, data?: Record<string, unknown>) => void },
+  entry: { quoteId: string; userId: string; action: "crm_sync_success" | "crm_sync_error"; description: string; metadata?: Record<string, unknown> },
+) {
+  const { error } = await admin.from("quote_history").insert({
+    quote_id: entry.quoteId,
+    user_id: entry.userId,
+    action: entry.action,
+    description: entry.description,
+    metadata: { channel: "crm_bitrix", ...entry.metadata },
+  });
+  if (error) log.warn("quote_history_insert_failed", { message: error.message });
+}
+
 /**
  * Resolve os IDs externos a partir dos vínculos persistidos no orçamento.
  * IDs recebidos do navegador nunca são aceitos como destino no Bitrix.
  */
 async function resolveBitrixTargets(quote: StoredQuote, items: StoredQuoteItem[]) {
   if (!quote.client_id) {
-    throw new SyncQuoteError("O orçamento não possui cliente vinculado ao CRM.", 409);
+    throw new SyncQuoteError("O orçamento não possui cliente vinculado ao CRM.", 409, "client_not_linked");
   }
 
   const [crmUrl, crmServiceKey, crmAnonKey, catalogUrl, catalogServiceKey] = await Promise.all([
@@ -110,7 +131,7 @@ async function resolveBitrixTargets(quote: StoredQuote, items: StoredQuoteItem[]
   ]);
   const crmKey = crmServiceKey.value ?? crmAnonKey.value;
   if (!crmUrl.value || !crmKey || !catalogUrl.value || !catalogServiceKey.value) {
-    throw new SyncQuoteError("As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24.", 503);
+    throw new SyncQuoteError("As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24.", 503, "integration_not_configured");
   }
 
   const crm = createClient(crmUrl.value, crmKey, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -122,12 +143,12 @@ async function resolveBitrixTargets(quote: StoredQuote, items: StoredQuoteItem[]
   if (companyError) throw companyError;
   const companyId = Number((company as BitrixCompany | null)?.bitrix_company_id);
   if (!Number.isSafeInteger(companyId) || companyId <= 0) {
-    throw new SyncQuoteError("O cliente vinculado ao orçamento não possui ID válido no Bitrix24.", 409);
+    throw new SyncQuoteError("O cliente vinculado ao orçamento não possui ID válido no Bitrix24.", 409, "client_without_bitrix_id");
   }
 
   const variantIds = [...new Set(items.map((item) => item.source_variant_id).filter((id): id is string => !!id))];
   if (!variantIds.length) {
-    throw new SyncQuoteError("Os itens do orçamento não possuem vínculo persistido com variantes do catálogo.", 409);
+    throw new SyncQuoteError("Os itens do orçamento não possuem vínculo persistido com variantes do catálogo.", 409, "items_without_variant");
   }
   const catalog = createClient(catalogUrl.value, catalogServiceKey.value, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: variants, error: variantsError } = await catalog
@@ -167,6 +188,9 @@ Deno.serve(async (req) => {
 
   log.info("request_start");
 
+  // Contexto para gravar a trilha do orçamento também quando a sincronização falha.
+  let historyContext: { admin: AuthorizedAdmin; quoteId: string; userId: string } | null = null;
+
   try {
     let rawBody: unknown;
     try { 
@@ -175,6 +199,15 @@ Deno.serve(async (req) => {
       log.warn("invalid_json_body");
       return log.respond(new Response(JSON.stringify({ error: "Invalid request body" }), {
         status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }));
+    }
+
+    if (StatusProbeSchema.safeParse(rawBody).success) {
+      const probe = await authorize(req, { requireRole: "agente", enforceServerSide: true });
+      if (!probe.ok) return log.respond(probe.response);
+      const url = await resolveCredential("N8N_QUOTE_WEBHOOK_URL");
+      return log.respond(new Response(JSON.stringify({ success: true, enabled: !!url.value }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       }));
     }
 
@@ -196,7 +229,7 @@ Deno.serve(async (req) => {
 
     const { data: quoteRow, error: quoteError } = await auth.supabaseUser
       .from("quotes")
-      .select("id, seller_id, quote_number, client_name, client_company, client_id, discount_percent, internal_notes, shipping_type, shipping_cost")
+      .select("id, seller_id, status, quote_number, client_name, client_company, client_id, discount_percent, internal_notes, shipping_type, shipping_cost")
       .eq("id", quoteId)
       .maybeSingle();
     if (quoteError) throw quoteError;
@@ -210,6 +243,35 @@ Deno.serve(async (req) => {
       return log.respond(new Response(JSON.stringify({ success: false, error: "Você não possui acesso a este orçamento." }), {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       }));
+    }
+
+    historyContext = { admin: auth.supabaseAdmin as unknown as AuthorizedAdmin, quoteId: quote.id, userId: auth.user.id };
+
+    if (!isQuoteEligibleForCrmSync(quote.status)) {
+      throw new SyncQuoteError("Só é possível sincronizar com o CRM um orçamento já enviado ao cliente ou aprovado.", 409, "quote_status_not_eligible");
+    }
+
+    // Falha cedo e sem tocar no CRM: sem URL do n8n a integração está desligada.
+    const webhook = await resolveCredential("N8N_QUOTE_WEBHOOK_URL");
+    const webhookUrl = webhook.value;
+    if (!webhookUrl) {
+      log.error("missing_webhook_url_secret");
+      throw new SyncQuoteError("A sincronização com o CRM não está configurada.", 503, "integration_not_configured");
+    }
+
+    const { data: limit, error: limitError } = await auth.supabaseAdmin.rpc("check_rate_limit", {
+      _identifier: `quote:${quote.id}`,
+      _endpoint: "sync-quote-bitrix",
+      _max_requests: CRM_SYNC_RATE_LIMIT.maxRequests,
+      _window_seconds: CRM_SYNC_RATE_LIMIT.windowSeconds,
+      _block_duration_seconds: CRM_SYNC_RATE_LIMIT.windowSeconds,
+    });
+    const verdict = limit as { allowed?: unknown } | null;
+    if (limitError || !verdict || typeof verdict.allowed !== "boolean") {
+      throw new SyncQuoteError("Não foi possível conferir o limite de sincronizações. Tente novamente.", 503, "rate_limit_unavailable");
+    }
+    if (!verdict.allowed) {
+      throw new SyncQuoteError("Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.", 429, "rate_limited");
     }
 
     const { data: itemRows, error: itemError } = await auth.supabaseUser
@@ -241,16 +303,22 @@ Deno.serve(async (req) => {
     const { companyId, productIds } = await resolveBitrixTargets(quote, items);
     const pdf = buildTrustedPdfUrl(quote.id, pdfPath);
 
-    // ── 1. Validate secrets ──────────────────────────────────────────────
-    const webhookUrl = Deno.env.get("N8N_QUOTE_WEBHOOK_URL");
-    if (!webhookUrl) {
-      log.error("missing_webhook_url_secret");
-      throw new Error("N8N_QUOTE_WEBHOOK_URL não configurado nos secrets");
+    // ── 2. Resolve seller_id (vínculo vendedor ↔ Bitrix em public.seller_bitrix_map) ──
+    // O responsável é o DONO do orçamento (quote.seller_id), não quem clicou: supervisor e dev
+    // também sincronizam orçamento de agente. Falha ao ler o mapa ou o dono não aborta:
+    // sincroniza sem responsável (a tabela só existe depois do APLICAR da migration 20261209180000).
+    let sellerId: number | undefined;
+    const { data: sellerRows, error: sellerError } = await auth.supabaseAdmin
+      .from("seller_bitrix_map")
+      .select("email, bitrix_seller_id, ativo");
+    if (sellerError) {
+      log.warn("seller_map_read_failed", { message: sellerError.message });
+    } else {
+      const { data: ownerData, error: ownerError } = await auth.supabaseAdmin.auth.admin.getUserById(quote.seller_id);
+      if (ownerError) log.warn("quote_owner_lookup_failed", { message: ownerError.message });
+      sellerId = resolveSellerId((sellerRows ?? []) as SellerBitrixRow[], ownerData?.user?.email);
     }
-
-    // ── 2. Resolve seller_id ─────────────────────────────────────────────────
-    const sellerId = auth.user.email ? SELLER_EMAIL_MAP[auth.user.email] : undefined;
-    if (auth.user.email && sellerId === undefined) {
+    if (sellerId === undefined) {
       log.warn("seller_not_found_in_map");
     }
 
@@ -276,7 +344,7 @@ Deno.serve(async (req) => {
     }
     if (itemsValidos.length === 0) {
       log.warn("no_valid_items_to_sync");
-      throw new Error("Nenhum produto da proposta possui ID no Bitrix24 (bitrix_product_id nulo em todos os itens). Aguarde a importação do catálogo.");
+      throw new SyncQuoteError("Nenhum produto do orçamento possui ID no Bitrix24. Aguarde a importação do catálogo.", 409, "items_without_bitrix_id");
     }
 
     const products = itemsValidos.map((item: any) => {
@@ -375,7 +443,7 @@ Deno.serve(async (req) => {
 
     if (products.length === 0) {
       log.warn("all_items_rejected");
-      throw new Error("Todos os itens foram rejeitados por dados inválidos (offer_id ou quantity). Verifique os dados dos produtos.");
+      throw new SyncQuoteError("Todos os itens foram rejeitados por dados inválidos (produto ou quantidade). Verifique o orçamento.", 409, "items_invalid");
     }
 
     // ── 6. Assemble final payload ────────────────────────────────────────────
@@ -449,10 +517,22 @@ Deno.serve(async (req) => {
     });
 
     // ── 8. Call n8n webhook ──────────────────────────────────────────────────
+    // Assinatura HMAC (X-Timestamp + X-Signature) quando o segredo estiver configurado;
+    // o n8n precisa validá-la para a proteção valer (decisão e segredo do dono).
+    const requestBody = JSON.stringify(payload);
+    const requestHeaders: Record<string, string> = { "Content-Type": "application/json" };
+    const webhookSecret = await resolveCredential("N8N_QUOTE_WEBHOOK_SECRET");
+    if (webhookSecret.value) {
+      const timestamp = String(Math.floor(Date.now() / 1000));
+      requestHeaders["X-Timestamp"] = timestamp;
+      requestHeaders["X-Signature"] = await signWebhookBody(webhookSecret.value, timestamp, requestBody);
+    } else {
+      log.warn("webhook_unsigned_secret_missing");
+    }
     const response = await fetchWithBreaker("bitrix", webhookUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
+      headers: requestHeaders,
+      body: requestBody,
     });
 
     let result: unknown;
@@ -469,25 +549,48 @@ Deno.serve(async (req) => {
     if (!response.ok) {
       const errMsg = (result as any)?.error || (result as any)?.raw || `HTTP ${response.status}`;
       log.error("n8n_failed", { error: errMsg, status: response.status });
-      throw new Error(errMsg);
+      throw new SyncQuoteError("O CRM recusou a sincronização. Tente novamente em instantes.", 502, "crm_rejected");
     }
 
     await recordSuccessfulSync(auth.supabaseAdmin, quote.id, result as BitrixResult | undefined);
+    await recordCrmHistory(auth.supabaseAdmin as unknown as AuthorizedAdmin, log, {
+      quoteId: quote.id,
+      userId: auth.user.id,
+      action: "crm_sync_success",
+      description: "Orçamento sincronizado com o CRM (Bitrix24)",
+      metadata: { products_count: products.length, signed: !!webhookSecret.value, seller_mapped: sellerId !== undefined },
+    });
 
     return log.respond(new Response(JSON.stringify({ success: true, result }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     }));
 
   } catch (error: unknown) {
+    const failureDescription = error instanceof CircuitOpenError
+      ? "CRM temporariamente indisponível (circuito aberto)"
+      : error instanceof SyncQuoteError ? error.message : "Erro interno ao sincronizar com o CRM";
+    // Rejeição por regra (status, limite, integração desligada) não é falha de envio: não polui a trilha.
+    const worthHistory = error instanceof CircuitOpenError ||
+      !(error instanceof SyncQuoteError) ||
+      ["crm_rejected", "client_without_bitrix_id", "items_without_bitrix_id", "items_invalid"].includes(error.code);
+    if (historyContext && worthHistory) {
+      await recordCrmHistory(historyContext.admin, log, {
+        quoteId: historyContext.quoteId,
+        userId: historyContext.userId,
+        action: "crm_sync_error",
+        description: failureDescription,
+      });
+    }
     if (error instanceof CircuitOpenError) {
       log.warn("circuit_breaker_open");
       return log.respond(circuitOpenResponse(error, corsHeaders));
     }
     const status = error instanceof SyncQuoteError ? error.status : 500;
-    log.error("request_failed", { err: error });
-    const publicMessage = status < 500 ? "Não foi possível sincronizar este orçamento." : "Erro interno ao sincronizar o orçamento.";
+    const code = error instanceof SyncQuoteError ? error.code : "internal_error";
+    log.error("request_failed", { err: error, code });
+    const publicMessage = error instanceof SyncQuoteError ? error.message : "Erro interno ao sincronizar o orçamento.";
     return log.respond(new Response(
-      JSON.stringify({ success: false, error: publicMessage }),
+      JSON.stringify({ success: false, error: publicMessage, code }),
       { status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
     ));
   }

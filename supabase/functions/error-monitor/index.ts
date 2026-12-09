@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.42.7"
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,7 +18,11 @@ Deno.serve(async (req) => {
   const log = createStructuredLogger({ fn: "error-monitor", requestId, req });
   log.info("monitor_start");
 
-  const auth = await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
+  // QA-62: o cron entra por credencial interna; humanos seguem exigindo supervisor.
+  const recusa = await requireInternalService(req);
+  const auth = recusa === null
+    ? { ok: true as const, user: { id: "cron" }, role: null }
+    : await authorize(req, { requireRole: "supervisor", enforceServerSide: true });
   if (!auth.ok) return log.respond(auth.response);
 
   try {
@@ -52,18 +57,26 @@ Deno.serve(async (req) => {
         .eq('role', 'admin');
 
       if (admins) {
+        let sent = 0;
         for (const admin of admins) {
-          await supabaseClient
+          // A coluna do texto é `message` (não existe `content`): com o nome errado o
+          // insert falhava em silêncio e nenhum admin recebia o alerta.
+          const { error: insertError } = await supabaseClient
             .from('workspace_notifications')
             .insert({
               user_id: admin.user_id,
               title: '🚨 Alerta de Erro Crítico',
-              content: `Detectamos ${currentCount} erros nos últimos 5 minutos. Verifique o dashboard de telemetria imediatamente.`,
+              message: `Detectamos ${currentCount} erros nos últimos 5 minutos. Verifique o dashboard de telemetria imediatamente.`,
               type: 'system',
               metadata: { errorCount: currentCount, period: '5m' }
             });
+          if (insertError) {
+            log.error("alert_insert_failed", { err: insertError.message });
+          } else {
+            sent += 1;
+          }
         }
-        log.info("alerts_sent", { admin_count: admins.length });
+        log.info("alerts_sent", { admin_count: admins.length, delivered: sent });
       }
       
       return log.respond(new Response(JSON.stringify({ status: 'alert_sent', errorCount: currentCount }), {

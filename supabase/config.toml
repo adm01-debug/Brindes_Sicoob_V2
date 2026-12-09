@@ -34,6 +34,22 @@ verify_jwt = true
 [functions.sincronizar-cadastros-externos]
 verify_jwt = false
 
+# QA-62: o cron `sicoob-error-monitor` chama a funcao com
+# `x-sicoob-internal-secret` e sem Authorization; com o padrao `verify_jwt = true`
+# o gateway respondia 401 e o monitor nunca lia a telemetria.
+[functions.error-monitor]
+verify_jwt = false
+
+# Vigia de bloqueios de QA: o cron, quando for agendado, chama com
+# `x-sicoob-internal-secret` e sem Authorization (mesmo padrao do error-monitor).
+# O handler valida segredo interno ou JWT de dev; sem isto o gateway devolveria 401.
+[functions.qa-block-monitor]
+verify_jwt = false
+
+# Cron interno do Bitrix tambem chama sem Authorization (segredo proprio).
+[functions.bitrix-sync]
+verify_jwt = false
+
 [functions.migrate-helper]
 verify_jwt = false
 
@@ -157,4 +173,9 @@ verify_jwt = false
 verify_jwt = false
 
 [functions.kit-identity-suggest]
+verify_jwt = false
+
+# Imagem do Magic Up compartilhada por link (PLC-52): a rota e publica por
+# share_token, validado dentro do handler — nao ha JWT para o gateway exigir.
+[functions.magic-up-public-share]
 verify_jwt = false

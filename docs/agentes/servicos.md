@@ -5,7 +5,7 @@ Ler quando for confirmar um deploy, mexer em env var de hospedagem, domínio, CS
 ## Deploy do front — Vercel é o publicador oficial (decidido em 08/11/2026)
 
 Havia dois publicadores declarados para a mesma branch sem decisão registrada; o dono decidiu:
-**Vercel** (projeto `brindes-sicoob-v2`, team `juca1`) é o publicador oficial da `main`. Merge em
+**Vercel** (projeto `brindes-sicoob-v2`, team `tipromos-projects`) é o publicador oficial da `main`. Merge em
 `main` = deploy automático em produção, **sem esperar o CI** — confirme os checks antes de mergear
 (risco real e já registrado: "50 merges com CI vermelha já foram para produção").
 
@@ -83,7 +83,7 @@ dela (previews antigos, por exemplo).
 | **CRM Supabase externo** | `supabase/functions/crm-db-bridge/`, `src/lib/crm-db.ts` | `CRM_SUPABASE_URL`, `CRM_SUPABASE_SERVICE_KEY`, `CRM_SUPABASE_ANON_KEY` |
 | **Catálogo externo (Promobrind)** | `supabase/functions/external-db-bridge/`, `external-db-inspect/`, `_shared/external-product-contract.ts`, `src/lib/external-db/` | `VITE_EXTERNAL_DB_URL` + credenciais via `_shared/credentials.ts`. **Somente leitura imposta em código** |
 | **Resend** (e-mail) | `send-transactional-email/`, `process-scheduled-reports/`, `_shared/approval-delivery.ts` | `RESEND_API_KEY`, `NOTIFICATION_FROM_EMAIL`, `PUBLIC_APP_URL` |
-| **n8n / SalesPro** | `quote-sync/`, `sync-quote-bitrix/` | `N8N_QUOTE_WEBHOOK_URL`, `SALESPRO_WEBHOOK_URL`, `QUOTE_SYNC_API_KEY` |
+| **n8n / SalesPro** | `quote-sync/`, `sync-quote-bitrix/` | `N8N_QUOTE_WEBHOOK_URL` e `N8N_QUOTE_WEBHOOK_SECRET` (HMAC do POST de `sync-quote-bitrix`, lidos por `resolveCredential`), `SALESPRO_WEBHOOK_URL`, `QUOTE_SYNC_API_KEY` |
 | **CNPJa** (consulta de CNPJ) | `supabase/functions/cnpj-lookup/` | `CNPJA_API_KEY`; host `api.cnpja.com` liberado na CSP |
 | **VirusTotal** | `supabase/functions/secure-upload/` | `VIRUSTOTAL_API_KEY` |
 | **Scanner de malware Sicoob** | `sicoob-document-ingest/` (`inspection.ts`, `scanner.ts`) | `SICOOB_MALWARE_SCANNER_URL`, `SICOOB_MALWARE_SCANNER_TOKEN` |

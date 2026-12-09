@@ -11,6 +11,7 @@ import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { processarFila, type Agendada, type Digest, type RunnerDeps } from "./queue-runner.ts";
 import type { NotificationPreferences } from "./notification-channels.ts";
+import { canalAtivo, type ClienteCanais } from "../_shared/notification-channel-catalog.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,6 +51,7 @@ Deno.serve(async (req: Request) => {
 
   const deps: RunnerDeps = {
     resendKey: Deno.env.get("RESEND_API_KEY"),
+    canalAtivo: (canal) => canalAtivo(supabase as unknown as ClienteCanais, canal),
     buscarVencidas: async (limite) => {
       const { data, error } = await supabase
         .from("scheduled_notifications")

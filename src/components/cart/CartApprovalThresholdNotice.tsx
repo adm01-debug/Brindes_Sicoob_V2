@@ -134,7 +134,11 @@ function NoticeAlerts({ copy }: { copy: NoticeCopy }) {
  * verba visivel pode nao ser a do mes do carrinho: o comprador precisa saber se
  * a competencia corrente tem alcada aprovada antes de gerar o orcamento.
  */
-export function CartApprovalThresholdNotice({ items }: { items: CartThresholdItem[] }) {
+export function CartApprovalThresholdNotice({ items, discountAmount = 0 }: {
+  items: CartThresholdItem[];
+  /** Cupom aplicado: a alçada do servidor (`quotes.total`) já é medida depois do desconto. */
+  discountAmount?: number;
+}) {
   const {
     paThreshold,
     hasVisiblePaBudget,
@@ -156,7 +160,7 @@ export function CartApprovalThresholdNotice({ items }: { items: CartThresholdIte
     requestedCompetenceLabel,
     futurePaBudgetLabel,
     hasRequestedMonthRow: competenceLabel !== null && !isCarryOver,
-    over: needsApproval(subtotal),
+    over: needsApproval(Math.max(0, subtotal - Math.max(0, discountAmount))),
   });
 
   return (

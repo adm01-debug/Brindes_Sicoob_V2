@@ -38,7 +38,7 @@ de nomes não comprova as regras financeiras.
 Decisões de arquitetura já registradas na Etapa 26 original (`docs/execucao/evidencias/sicoob_referencias_runtime_20260916.md`), continuam pendentes.
 
 ## 8. Candidatos a remoção (baixo risco, mas ainda é decisão de alguém aprovar)
-- Família `pontos_atendimento`/`singulares`/`pa_singularidades` (0 linhas, nome quase-duplicado de `postos_atendimento`/`cooperativas`, que são as usadas)
+- Família `pontos_atendimento`/`singulares`/`pa_singularidades` (0 linhas, nome quase-duplicado de `postos_atendimento`/`cooperativas`, que são as usadas). Em 09/12/2026 ganhou o painel de leitura `/admin/estrutura-legada` (RPC `reconciliar_estrutura_legada`, migration `20261209220000`) que mostra linhas, dependentes e divergências; o DROP segue pendente do dono, com backup `_backup_<tabela>_AAAAMMDD` antes.
 - `blog_posts` (0 linhas, zero rota)
 - Buckets `order-documents`, `component-media` (0 objetos armazenados)
 - **Evidência:** `docs/execucao/evidencias/etapa22_pontos_atendimento_20260917.md`, `etapa23_blog_posts_20260917.md`, `etapa28_buckets_orfaos_20260917.md`
@@ -69,3 +69,14 @@ O relatório de execução lista grupos/componentes/locais de personalização,
 `user_passkeys`, `color_nuances` e dois usos de `products` em mockups. Não basta
 criar tabelas vazias para aprovar o verificador: autenticação exige validação
 no servidor, e mockups precisam preservar as referências externas sem violar FKs.
+
+## 14. O cupom entra na conta da alçada de aprovação do carrinho? — DECIDIDO (09/12/2026): mede com desconto
+**Decisão do dono:** a barra de alçada do carrinho mede o total **com desconto** (`subtotal − cupom`).
+**Por quê é coerente:** o servidor já compara `NEW.total` com a alçada
+(`20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql`) e `quoteHelpers.ts` calcula
+`total = subtotal − discountAmount + frete`; a tela agora promete o mesmo que a aprovação aplica.
+**Implementado:** `CartHeaderButton.tsx` passa `appliedCoupon.discountAmount` a
+`CartApprovalThresholdNotice` (prop `discountAmount`); teste em
+`tests/components/cart/cart-approval-threshold-notice.test.tsx`.
+**Origem:** a branch `claude/feat-adm18-historico-de-cupom-261205-1537` (PR #701, fechada) já mudava o
+antigo `MiniCart` para medir `subtotal − desconto`; esta era a única regra dela que faltava.

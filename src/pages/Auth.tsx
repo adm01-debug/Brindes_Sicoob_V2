@@ -10,6 +10,7 @@ import {
 
 import { Eye, EyeOff, Loader2, Mail, Lock, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { AuthBrandingPanel } from './auth/AuthBranding';
+import { GoogleLoginButton } from '@/components/auth/GoogleLoginButton';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -19,6 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth, type AppRole } from '@/contexts/AuthContext';
 import { useIPValidation } from '@/hooks/useIPValidation';
 import { supabase } from '@/integrations/supabase/client';
+import { checkRateLimit } from '@/lib/rateLimitCheck';
 import {
   validateLoginCredentials,
   type LoginCredentials,
@@ -396,6 +398,7 @@ function LoginForm({
         </Button>
       </div>
       <LoginSubmitButton isSubmitting={isSubmitting} authLoading={authLoading} />
+      <GoogleLoginButton />
       {import.meta.env.DEV && (
         <div className="border-t border-border pt-5 text-center">
           <p className="mb-3 text-xs leading-relaxed text-muted-foreground">
@@ -564,6 +567,18 @@ export default function Auth() {
     setIpBlocked(false);
 
     try {
+      // Limite de tentativas por IP (rate-limit-check, contagem no servidor).
+      // Fail-open: só um 429 explícito interrompe o login.
+      const limit = await checkRateLimit('login');
+      if (!limit.allowed) {
+        toast({
+          variant: 'destructive',
+          title: 'Muitas tentativas',
+          description: `Aguarde ${limit.retryAfterSeconds} s e tente novamente.`,
+        });
+        return;
+      }
+
       const { error } = await signIn(data.email, data.password);
 
       if (error) {

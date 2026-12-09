@@ -42,7 +42,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -70,6 +70,19 @@ jobs:
 
       - name: Bloquear referências de runtime sem objeto correspondente no banco
         run: node scripts/db/check-runtime-refs.mjs
+
+      - name: Falhar quando o mapa de rotas estiver desatualizado
+        # docs/ROUTES.md se diz "gerado automaticamente", mas o gerador nunca rodava
+        # no CI: o documento listava rotas que não existem e omitia ~40 reais (DOC-50).
+        run: npm run check:routes-map
+
+      - name: Gates estáticos que existiam mas nunca rodavam (QA-49)
+        # Ambos os scripts estavam no repositório sem nenhuma referência em
+        # package.json ou workflow, então nunca protegiam nada. Verificados com
+        # exit 0 contra a árvore atual em 2026-12-03.
+        run: |
+          npm run check:search-imports
+          npm run check:sicoob-colors
 
       - name: Verificar dependências e autorização das Edge Functions
         run: |
@@ -137,6 +150,9 @@ jobs:
       - name: Simular ACL padrão, sobrecargas e herança de papéis
         run: python3 scripts/qa/simular-acl-efetiva.py
 
+      - name: Simular teto de alçada superior na aprovação Sicoob
+        run: python3 scripts/qa/simular-alcada-superior-sicoob.py
+
       - name: Verificar adoção de logging nas Edge Functions
         run: node scripts/check-edge-structured-logging.mjs
 
@@ -196,3 +212,35 @@ jobs:
             echo 'Um ativo com produtos fictícios foi incluído no artefato de produção.' >&2
             exit 1
           fi
+
+  # QA-07: o gate "Strict ref-warning" era documentado em
+  # docs/testing/STRICT_REF_WARNING_GATE.md mas não existia no CI, e o setup que
+  # o alimenta não estava no `setupFiles` do Vitest. Job separado para rodar em
+  # paralelo com `qualidade` (o mesmo comando lá dentro dobraria o tempo do job).
+  strict-ref:
+    if: github.actor != 'Copilot'
+    name: Gate de ref warnings do React
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências reproduzíveis
+        run: npm ci --no-audit --no-fund
+
+      - name: Strict ref-warning gate
+        run: npm run test:strict-ref
+
+      - name: Upload console snapshot
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: console-snapshot-${{ github.run_id }}
+          path: coverage/console-snapshot.json
+          retention-days: 14
+          if-no-files-found: warn

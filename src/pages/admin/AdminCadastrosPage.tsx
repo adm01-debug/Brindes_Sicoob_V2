@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Package, Palette, FolderOpen, Truck } from "lucide-react";
+import { Package, Palette, FolderOpen, Truck, Network, Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Button } from "@/components/ui/button";
 import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
 const ProductsManager = lazyWithRetry(() =>
@@ -16,6 +17,9 @@ const SuppliersManager = lazyWithRetry(() =>
 const EngravingRegistrationContent = lazyWithRetry(() =>
   import("@/pages/EngravingRegistrationPage").then(m => ({ default: m.EngravingRegistrationContent }))
 );
+const RamosSegmentosManager = lazyWithRetry(() =>
+  import("@/components/admin/ramos-segmentos-manager").then(m => ({ default: m.RamosSegmentosManager }))
+);
 
 function TabFallback() {
   return (
@@ -26,7 +30,7 @@ function TabFallback() {
   );
 }
 
-const VALID_TABS = ["products", "suppliers", "personalizacao"] as const;
+const VALID_TABS = ["products", "suppliers", "personalizacao", "ramos"] as const;
 
 export default function AdminCadastrosPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -41,14 +45,24 @@ export default function AdminCadastrosPage() {
     <>
       <PageSEO title="Cadastros" description="Consulte o catálogo e configure técnicas de personalização." path="/admin/cadastros" noIndex />
       <div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in">
-        <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-primary/10">
-            <FolderOpen className="h-8 w-8 text-primary" />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-xl bg-primary/10">
+              <FolderOpen className="h-8 w-8 text-primary" />
+            </div>
+            <div>
+              <h1 className="font-display text-3xl font-bold tracking-tight">Cadastros</h1>
+              <p className="text-muted-foreground">Consulte produtos e fornecedores do catálogo mestre e configure a personalização</p>
+            </div>
           </div>
-          <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight">Cadastros</h1>
-            <p className="text-muted-foreground">Consulte produtos e fornecedores do catálogo mestre e configure a personalização</p>
-          </div>
+          {activeTab === "products" && (
+            <Button asChild className="gap-2">
+              <Link to="/admin/cadastros/produtos/novo">
+                <Plus className="h-4 w-4" />
+                Cadastrar produto
+              </Link>
+            </Button>
+          )}
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
@@ -64,6 +78,10 @@ export default function AdminCadastrosPage() {
             <TabsTrigger value="personalizacao" className="gap-2">
               <Palette className="h-4 w-4" />
               Personalização
+            </TabsTrigger>
+            <TabsTrigger value="ramos" className="gap-2">
+              <Network className="h-4 w-4" />
+              Ramos e segmentos
             </TabsTrigger>
           </TabsList>
 
@@ -82,6 +100,12 @@ export default function AdminCadastrosPage() {
           <TabsContent value="personalizacao">
             <Suspense fallback={<TabFallback />}>
               <EngravingRegistrationContent />
+            </Suspense>
+          </TabsContent>
+
+          <TabsContent value="ramos">
+            <Suspense fallback={<TabFallback />}>
+              <RamosSegmentosManager />
             </Suspense>
           </TabsContent>
         </Tabs>

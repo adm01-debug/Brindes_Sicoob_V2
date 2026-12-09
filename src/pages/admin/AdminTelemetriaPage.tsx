@@ -45,6 +45,7 @@ import {
 } from './telemetry/TelemetrySkeletons';
 import { InstrumentationToggleButton } from '@/components/admin/telemetry/InstrumentationToggleButton';
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 // ============================================================================
 // CODE-SPLIT: cada card pesado entra como chunk próprio.
 // O shell + KPIs renderizam imediatamente no FCP; cada card aparece ao vivo
@@ -100,6 +101,12 @@ const PlatformFailureAlertBanner = lazy(() =>
     default: m.PlatformFailureAlertBanner,
   })),
 );
+const ServiceLevelsCard = lazy(() =>
+  import('@/components/admin/telemetry/ServiceLevelsCard').then((m) => ({
+    default: m.ServiceLevelsCard,
+  })),
+);
+
 const AppHealthDashboard = lazy(() =>
   import('@/components/admin/telemetry/AppHealthDashboard').then((m) => ({
     default: m.AppHealthDashboard,
@@ -128,6 +135,11 @@ const ColdVsWarmCrmCard = lazy(() =>
 const BreakerStatusCard = lazy(() =>
   import('@/components/admin/telemetry/BreakerStatusCard').then((m) => ({
     default: m.BreakerStatusCard,
+  })),
+);
+const QaBlockMonitorCard = lazy(() =>
+  import('@/components/admin/telemetry/QaBlockMonitorCard').then((m) => ({
+    default: m.QaBlockMonitorCard,
   })),
 );
 const EdgeFunctionLogsPanel = lazy(() =>
@@ -228,6 +240,8 @@ function ErrorCounterCard({
 }
 
 export default function AdminTelemetriaPage() {
+  const log = createClientLogger('admin.admintelemetriapage');
+  log.debug('admin.admintelemetriapage.view');
   const {
     rows,
     isLoading,
@@ -300,6 +314,11 @@ export default function AdminTelemetriaPage() {
         {/* Saúde da Aplicação — KPIs 4xx/5xx por rota, webhooks, latência por edge fn + lookup por request-id */}
         <Suspense fallback={<CardSkeleton height={520} label="Carregando saúde da aplicação" />}>
           <AppHealthDashboard />
+        </Suspense>
+
+        {/* SLIs medidos (DOC-33): p75 real de LCP/INP/CLS/TTFB dos navegadores contra a meta do SLO.md */}
+        <Suspense fallback={<CardSkeleton height={260} label="Carregando n?veis de servi?o" />}>
+          <ServiceLevelsCard />
         </Suspense>
 
         {/* Guardrail automático: interrompe regressões antes que afetem usuários */}
@@ -379,6 +398,11 @@ export default function AdminTelemetriaPage() {
         {/* Estado do circuit-breaker do crm-db-bridge (poll ?op=breaker_status) */}
         <Suspense fallback={<CardSkeleton height={200} label="Carregando estado do breaker" />}>
           <BreakerStatusCard />
+        </Suspense>
+
+        {/* Vigia de bloqueios de QA (qa-block-monitor): erros, RLS e telemetria parada */}
+        <Suspense fallback={<CardSkeleton height={200} label="Carregando bloqueios de QA" />}>
+          <QaBlockMonitorCard />
         </Suspense>
 
         {/* Métricas das otimizações Onda 2 (cache hit rate + retries evitados) */}

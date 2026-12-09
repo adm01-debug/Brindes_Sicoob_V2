@@ -14,4 +14,6 @@ export { RemovePersonalizationDialog } from './RemovePersonalizationDialog';
 export { WizardContextBar } from './WizardContextBar';
 export { SimulatorErrorBoundary } from './SimulatorErrorBoundary';
 export { QuantityRangeComparison } from './QuantityRangeComparison';
+export { ScenarioComparePanel } from './ScenarioComparePanel';
+export type { WizardScenario, WizardScenarioInput } from './ScenarioComparePanel';
 export { WizardMockupPreview } from './WizardMockupPreview';

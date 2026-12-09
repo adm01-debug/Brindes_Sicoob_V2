@@ -15,6 +15,10 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/sicoob/SicoobApprovalReconciliationPage')),
   }),
   defineRoute({
+    path: '/admin/notificacoes',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminNotificacoesPage')),
+  }),
+  defineRoute({
     path: '/admin/usuarios',
     component: lazyWithRetry(() => import('@/pages/admin/AdminUsuariosPage')),
   }),
@@ -23,12 +27,24 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/AdminCadastrosPage')),
   }),
   defineRoute({
+    path: '/admin/cadastros/produtos/novo',
+    component: lazyWithRetry(() => import('@/pages/ProductRegistrationPage')),
+  }),
+  defineRoute({
+    path: '/admin/cadastros/produtos/:id',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminProductFormPage')),
+  }),
+  defineRoute({
     path: '/admin/categories',
     component: lazyWithRetry(() => import('@/pages/admin/AdminCategoriesPage')),
   }),
   defineRoute({
     path: '/admin/qualidade-catalogo',
     component: lazyWithRetry(() => import('@/pages/admin/AdminQualidadeCatalogoPage')),
+  }),
+  defineRoute({
+    path: '/admin/qualidade/suites',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminTestSuitesPage')),
   }),
   defineRoute({
     path: '/admin/centrais',
@@ -41,6 +57,10 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/pas',
     component: lazyWithRetry(() => import('@/pages/admin/AdminPAsPage')),
+  }),
+  defineRoute({
+    path: '/admin/estrutura-legada',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminEstruturaLegadaPage')),
   }),
   defineRoute({
     path: '/admin/cooperativas',
@@ -109,5 +129,13 @@ export const adminRoutes = [
   defineRoute({
     path: '/admin/qa/run/:id',
     component: lazyWithRetry(() => import('@/pages/admin/qa/QARunDetailPage')),
+  }),
+  defineRoute({
+    path: '/admin/auditoria/enterprise',
+    component: lazyWithRetry(() => import('@/pages/admin/AuditEnterprisePage')),
+  }),
+  defineRoute({
+    path: '/dev/challenge-examples',
+    component: lazyWithRetry(() => import('@/pages/admin/DevChallengeExamplesPage')),
   }),
 ] as const;

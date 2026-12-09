@@ -1,14 +1,23 @@
 import { useEffect, useRef, useState, type Ref, type RefObject } from "react";
 import { motion } from "framer-motion";
-import { Bot, Sparkles, X } from "lucide-react";
+import { Bot, Check, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { AIChat } from "./AIChat";
 
+interface AssistantTechnique {
+  id: string;
+  name: string;
+}
+
 interface AIMockupAssistantProps {
   productName?: string;
   techniqueName?: string;
+  /** Técnicas que o mockup em edição aceita — base para o botão de aplicar sugestão. */
+  techniques?: readonly AssistantTechnique[];
+  /** Aplica no mockup a técnica que a IA acabou de sugerir. */
+  onApplyTechnique?: (techniqueId: string) => void;
   className?: string;
 }
 
@@ -100,20 +109,26 @@ function AssistantChat({
   techniqueName,
   minimized,
   inputRef,
+  onAssistantReply,
 }: {
   productName?: string;
   techniqueName?: string;
   minimized: boolean;
   inputRef: RefObject<HTMLTextAreaElement>;
+  onAssistantReply?: (content: string) => void;
 }) {
   return (
     <div data-testid="assistant-chat-slot" className={cn("flex-1 min-h-0", minimized && "hidden")}>
       <AIChat
+        // Produto/técnica novos = contexto novo: manter a conversa anterior faria o
+        // assistente recomendar layout do mockup antigo.
+        key={buildAssistantContext(productName, techniqueName)}
         className="h-full rounded-none border-0"
         maxHeight="100%"
         assistantMode="layout"
         assistantContext={buildAssistantContext(productName, techniqueName)}
         inputRef={inputRef}
+        onAssistantReply={onAssistantReply}
         greeting="Olá! Sou o Matheus, seu expert em layouts. Posso ajudar com posicionamento, técnicas e sugestões para este mockup."
         placeholder="Pergunte sobre o mockup..."
       />
@@ -130,15 +145,54 @@ function buildAssistantContext(productName?: string, techniqueName?: string) {
   return context.slice(0, 500);
 }
 
+function normalizeLabel(valor: string) {
+  return valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+/**
+ * Técnicas que a IA citou na resposta. O modo `layout` responde em texto livre
+ * (não emite marcador como o modo `sales`), então a sugestão é reconhecida
+ * comparando o texto com as técnicas que o mockup aceita. Nomes com menos de
+ * quatro letras ficam de fora: casariam com palavra comum do texto.
+ */
+function mentionsTechnique(normalizedContent: string, tecnica: AssistantTechnique): boolean {
+  const nome = tecnica.name?.trim() ?? "";
+  return nome.length >= 4 && normalizedContent.includes(normalizeLabel(nome));
+}
+
+export function findMentionedTechniques(
+  content: string,
+  techniques: readonly AssistantTechnique[] = [],
+  limit = 3,
+): AssistantTechnique[] {
+  if (!content) return [];
+  const alvo = normalizeLabel(content);
+  const encontradas: AssistantTechnique[] = [];
+  for (const tecnica of techniques) {
+    if (!mentionsTechnique(alvo, tecnica)) continue;
+    if (encontradas.some((item) => item.id === tecnica.id)) continue;
+    encontradas.push(tecnica);
+    if (encontradas.length >= limit) break;
+  }
+  return encontradas;
+}
+
 /**
  * Assistente de layouts do gerador de mockup. A conversa é atendida pela IA
  * real (`AIChat` -> edge function `expert-chat`); o componente não responde
  * nada por conta própria.
  */
-export function AIMockupAssistant({ productName, techniqueName, className }: AIMockupAssistantProps) {
+export function AIMockupAssistant({
+  productName,
+  techniqueName,
+  techniques,
+  onApplyTechnique,
+  className,
+}: AIMockupAssistantProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
+  const [sugestoes, setSugestoes] = useState<AssistantTechnique[]>([]);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const chatInputRef = useRef<HTMLTextAreaElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -171,6 +225,15 @@ export function AIMockupAssistant({ productName, techniqueName, className }: AIM
     setIsMinimized(false);
   };
 
+  const handleAssistantReply = (content: string) => {
+    setSugestoes(onApplyTechnique ? findMentionedTechniques(content, techniques) : []);
+  };
+
+  const applySuggestion = (tecnica: AssistantTechnique) => {
+    onApplyTechnique?.(tecnica.id);
+    setSugestoes((atuais) => atuais.filter((item) => item.id !== tecnica.id));
+  };
+
   return (
     <>
       {!isOpen && (
@@ -200,7 +263,27 @@ export function AIMockupAssistant({ productName, techniqueName, className }: AIM
             techniqueName={techniqueName}
             minimized={isMinimized}
             inputRef={chatInputRef}
+            onAssistantReply={handleAssistantReply}
           />
+          {!isMinimized && sugestoes.length > 0 && (
+            <div className="border-t bg-primary/5 px-3 py-2">
+              <p className="text-[11px] text-muted-foreground mb-1">Aplicar no mockup:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {sugestoes.map((tecnica) => (
+                  <Button
+                    key={tecnica.id}
+                    size="sm"
+                    variant="secondary"
+                    className="h-7 gap-1 rounded-full text-xs"
+                    onClick={() => applySuggestion(tecnica)}
+                  >
+                    <Check className="h-3 w-3" />
+                    {tecnica.name}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
         </motion.div>
       )}
     </>

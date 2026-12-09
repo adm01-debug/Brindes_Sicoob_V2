@@ -17,6 +17,7 @@ import { useOptionalSellerCartContext } from "@/contexts/SellerCartContext";
 import { CartCompanyPicker } from "./CartCompanyPicker";
 import { CartPaBudgetBalance } from "./CartPaBudgetBalance";
 import { CartApprovalThresholdNotice } from "./CartApprovalThresholdNotice";
+import { CouponInput, type AppliedCouponInfo } from "./CouponInput";
 import { cn } from "@/lib/utils";
 import { useState, useEffect, type MouseEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,7 +25,8 @@ import type { SellerCart, SellerCartItem } from "@/hooks/useSellerCarts";
 
 /**
  * Tetos de altura do painel de orçamentos. O painel é limitado ao espaço
- * realmente disponível na janela (variável publicada pelo Radix Popover) e o
+ * realmente disponível na janela (`calc(100dvh-4.5rem)`, o equivalente ao
+ * espaço abaixo do gatilho) e o
  * miolo é uma coluna flex: o cabeçalho e o rodapé (verba + alçada + subtotal +
  * CTA) não encolhem, e a lista cede altura para eles. Antes o teto ficava na
  * própria lista, descontando um valor fixo de rodapé: quando o rodapé crescia
@@ -32,9 +34,22 @@ import type { SellerCart, SellerCartItem } from "@/hooks/useSellerCarts";
  * altura disponível e o `overflow-hidden` do painel cortava "Gerar Orçamento".
  * Os tetos abaixo somam o teto da lista ao cabeçalho/rodapé para preservar o
  * mesmo tamanho total de antes.
+ *
+ * A variável `--radix-popover-content-available-height` era usada aqui, mas ela
+ * é publicada uma vez, quando o popover abre: se a janela diminuir depois
+ * (rotação, redimensionar, teclado virtual) o teto ficava congelado no valor
+ * antigo e o `overflow-hidden` voltava a cortar "Gerar Orçamento". `100dvh`
+ * acompanha a janela em tempo real.
  */
-const CART_PANEL_MAX_HEIGHT_WITH_FOOTER = "max-h-[min(calc(440px+15.5rem),var(--radix-popover-content-available-height))]";
-const CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER = "max-h-[min(calc(440px+4.5rem),var(--radix-popover-content-available-height))]";
+const CART_PANEL_MAX_HEIGHT_WITH_FOOTER = "max-h-[min(calc(440px+15.5rem),calc(100dvh-4.5rem))]";
+const CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER = "max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]";
+/**
+ * Teto do bloco auxiliar do rodapé (verba, alçada, cupom). `min-h-0` +
+ * `overflow-y-auto` deixam a lista ceder altura para ele primeiro; o teto em
+ * `dvh` garante que subtotal e "Gerar Orçamento" continuem cabendo quando a
+ * janela é baixa demais para verba + alçada + cupom ao mesmo tempo.
+ */
+const CART_AUX_HEIGHT_CLASS = "min-h-0 max-h-[min(16rem,calc(100dvh-14rem))] overflow-y-auto";
 /**
  * O viewport do ScrollArea precisa de altura definida para rolar de fato. Com
  * `h-full` (height: 100%) o Chrome não resolve a porcentagem contra a altura
@@ -128,6 +143,7 @@ function CartHeaderButtonConteudo() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const [showPicker, setShowPicker] = useState(false);
+  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCouponInfo | null>(null);
 
   // Listen for FAB "open cart" event
   useEffect(() => {
@@ -292,11 +308,15 @@ function CartHeaderButtonConteudo() {
                       (sum, item) => sum + item.product_price * item.quantity,
                       0
                     );
+                    // O rodapé inteiro cabe quando há espaço; em janela baixa a
+                    // lista cede altura para ele (o auxiliar tem teto e rola), então
+                    // "Gerar Orçamento" nunca é recortado.
                     return (
                       <div className="shrink-0 border-t border-border/40">
-                      <div className="p-3 space-y-2">
+                      <div className={cn(CART_AUX_HEIGHT_CLASS, "p-3 space-y-2")}>
                         <CartPaBudgetBalance />
-                        <CartApprovalThresholdNotice items={activeCart.items} />
+                        <CartApprovalThresholdNotice items={activeCart.items} discountAmount={appliedCoupon?.discountAmount ?? 0} />
+                        <CouponInput purchaseAmount={subtotal} onApplied={setAppliedCoupon} />
                       </div>
                       <div className="px-3 pb-3 space-y-2">
                         {/* Subtotal */}
@@ -308,6 +328,22 @@ function CartHeaderButtonConteudo() {
                             {formatCurrency(subtotal)}
                           </span>
                         </div>
+                        {appliedCoupon && appliedCoupon.discountAmount > 0 && (
+                          <>
+                            <div className="flex items-center justify-between px-1">
+                              <span className="text-xs text-muted-foreground">Cupom {appliedCoupon.code}</span>
+                              <span className="text-xs font-semibold text-primary tabular-nums">
+                                − {formatCurrency(appliedCoupon.discountAmount)}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between px-1 border-t border-border/40 pt-1.5">
+                              <span className="text-xs font-semibold text-foreground">Total com desconto</span>
+                              <span className="text-sm font-bold text-foreground tabular-nums">
+                                {formatCurrency(Math.max(0, subtotal - appliedCoupon.discountAmount))}
+                              </span>
+                            </div>
+                          </>
+                        )}
                         <Button
                           data-testid="cart-checkout-cta"
                           className="w-full gap-2 text-xs h-10 rounded-lg font-semibold bg-primary hover:bg-primary/90 text-primary-foreground"
@@ -321,6 +357,8 @@ function CartHeaderButtonConteudo() {
                                 companyId: activeCart.company_id,
                                 companyName: activeCart.company_name,
                                 companyLocation: activeCart.company_location,
+                                couponCode: appliedCoupon?.code ?? null,
+                                discountAmount: appliedCoupon?.discountAmount ?? 0,
                                 items: activeCart.items.map(i => ({
                                   product_id: i.product_id,
                                   product_name: i.product_name,

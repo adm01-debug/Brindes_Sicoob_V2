@@ -68,6 +68,7 @@ vi.mock('@/components/admin/telemetry/BridgesLiveCard', () => ({ BridgesLiveCard
 vi.mock('@/components/admin/telemetry/BridgeAlertsCard', () => ({ BridgeAlertsCard: () => null }));
 vi.mock('@/components/admin/telemetry/ColdVsWarmCrmCard', () => ({ ColdVsWarmCrmCard: () => null }));
 vi.mock('@/components/admin/telemetry/BreakerStatusCard', () => ({ BreakerStatusCard: () => null }));
+vi.mock('@/components/admin/telemetry/QaBlockMonitorCard', () => ({ QaBlockMonitorCard: () => null }));
 vi.mock('@/components/admin/telemetry/EdgeFunctionLogsPanel', () => ({ EdgeFunctionLogsPanel: () => null }));
 vi.mock('@/components/admin/telemetry/AppLogsTable', () => ({ AppLogsTable: () => null }));
 vi.mock('@/components/admin/telemetry/InstrumentationToggleButton', () => ({ InstrumentationToggleButton: () => null }));

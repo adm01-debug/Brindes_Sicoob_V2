@@ -38,6 +38,10 @@ export interface CleanupConfig {
   token: string;
   userEmail?: string;
   adminEmail?: string;
+  /** Personas de leitura/gestão do RBAC: os specs criam dados com elas. */
+  viewerEmail?: string;
+  managerEmail?: string;
+  devEmail?: string;
   dryRun: boolean;
   /** "explicit" exige que sellerId resolvido bata com o user_id resolvido por email. */
   sellerScope?: "self" | "explicit";
@@ -57,6 +61,9 @@ export function loadCleanupConfig(): CleanupConfig | null {
   const token = process.env.E2E_CLEANUP_TOKEN || "";
   const userEmail = process.env.E2E_USER_EMAIL || "";
   const adminEmail = process.env.E2E_ADMIN_EMAIL || "";
+  const viewerEmail = process.env.E2E_VIEWER_EMAIL || "";
+  const managerEmail = process.env.E2E_MANAGER_EMAIL || "";
+  const devEmail = process.env.E2E_DEV_EMAIL || "";
   // A limpeza automática é somente simulada por padrão. Escrita exige opt-in
   // explícito e inequívoco: E2E_CLEANUP_DRY_RUN=0.
   const dryRun = process.env.E2E_CLEANUP_DRY_RUN !== "0";
@@ -68,6 +75,13 @@ export function loadCleanupConfig(): CleanupConfig | null {
   // usado por `e2eName(label)` para garantir paridade.
   const noNameFilter = process.env.E2E_CLEANUP_NO_NAME_FILTER === "1";
   const explicitPrefix = process.env.E2E_TEST_PREFIX?.trim();
+  // Prefixo amplo (ex.: "%", "") purgaria dados fora do namespace E2E:
+  // só aceitamos um rótulo fechado em colchetes.
+  if (explicitPrefix && !/^\[[^\]]{1,40}\]$/.test(explicitPrefix)) {
+    throw new Error(
+      "E2E_TEST_PREFIX deve ser um prefixo específico entre colchetes (ex.: [E2E]).",
+    );
+  }
   const nameFilterPrefix = noNameFilter
     ? null
     : explicitPrefix && explicitPrefix.length > 0
@@ -90,6 +104,9 @@ export function loadCleanupConfig(): CleanupConfig | null {
     token,
     userEmail,
     adminEmail,
+    viewerEmail,
+    managerEmail,
+    devEmail,
     dryRun,
     sellerScope,
     sellerId,
@@ -314,14 +331,36 @@ export async function purgeOne(
 }
 
 /**
- * Purga TODOS os usuários configurados (user + admin se distintos).
+ * Personas com identidade própria configurada — cada uma pode ter criado
+ * recursos E2E (o spec roda autenticado como a persona do papel). Purga
+ * todas, sem repetir e-mail (duas envs podem apontar para a mesma conta).
+ */
+function configuredPersonas(cfg: CleanupConfig): Array<[string, string]> {
+  const personas: Array<[string, string]> = [];
+  const seen = new Set<string>();
+  const push = (email: string | undefined, label: string) => {
+    if (!email) return;
+    const key = email.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    personas.push([email, label]);
+  };
+  push(cfg.userEmail, "E2E_USER_EMAIL");
+  push(cfg.adminEmail, "E2E_ADMIN_EMAIL");
+  push(cfg.viewerEmail, "E2E_VIEWER_EMAIL");
+  push(cfg.managerEmail, "E2E_MANAGER_EMAIL");
+  push(cfg.devEmail, "E2E_DEV_EMAIL");
+  return personas;
+}
+
+/**
+ * Purga TODAS as personas configuradas (user, admin, viewer, manager, dev).
  * Aceita `nameFilterPrefix` para escopar por spec — propaga para `purgeOne`.
  */
 export async function purgeAll(
   cfg: CleanupConfig,
   opts: PurgeOpts = {},
 ): Promise<void> {
-  const seen = new Set<string>();
   const failures: string[] = [];
 
   const purge = async (email: string, label: string) => {
@@ -335,17 +374,41 @@ export async function purgeAll(
     }
   };
 
-  if (cfg.userEmail) {
-    seen.add(cfg.userEmail.toLowerCase());
-    await purge(cfg.userEmail, "E2E_USER_EMAIL");
+  for (const [email, label] of configuredPersonas(cfg)) {
+    await purge(email, label);
   }
-  if (cfg.adminEmail && !seen.has(cfg.adminEmail.toLowerCase())) {
-    await purge(cfg.adminEmail, "E2E_ADMIN_EMAIL");
-  }
-  if (failures.length > 0) {
+
+  const failed = [...new Set(failures)];
+  if (failed.length > 0) {
     throw new Error(
-      `Limpeza E2E incompleta para ${[...new Set(failures)].join(", ")}; confira os avisos anteriores.`,
+      `limpeza não confirmada para ${failed.length} persona(s) (${failed.join(", ")}); confira os avisos anteriores.`,
     );
+  }
+}
+
+/**
+ * Purga as personas em cada prefixo relevante: o prefixo atual, o literal
+ * `[E2E]` e o namespace por spec `[E2E:`. Rodar só o prefixo atual deixa
+ * resíduo de rodadas anteriores (ou de specs escopados por `e2eScope`)
+ * quando `E2E_TEST_PREFIX` muda entre execuções.
+ *
+ * Nunca inclui prefixo amplo: `E2E_CLEANUP_NO_NAME_FILTER` não é honrado aqui.
+ */
+export async function purgeAllE2eTestData(
+  cfg: CleanupConfig,
+  opts: PurgeOpts = {},
+): Promise<void> {
+  const prefixes: string[] = [];
+  const add = (prefix: string | null | undefined) => {
+    if (!prefix || prefixes.includes(prefix)) return;
+    prefixes.push(prefix);
+  };
+  add(cfg.nameFilterPrefix);
+  add("[E2E]");
+  add("[E2E:");
+
+  for (const prefix of prefixes) {
+    await purgeAll(cfg, { ...opts, nameFilterPrefix: prefix });
   }
 }
 

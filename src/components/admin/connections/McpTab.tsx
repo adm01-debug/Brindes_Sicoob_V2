@@ -11,9 +11,11 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger,
 } from "@/components/ui/dialog";
 import { ConnectionTestHistoryPanel } from "./ConnectionTestHistoryPanel";
+import { useConnectionTester } from "@/hooks/useConnectionTester";
 import { SecretField } from "./SecretField";
 import { useSecretsManager } from "@/hooks/useSecretsManager";
 import { GitHubCredentialsTester } from "./GitHubCredentialsTester";
+import { GitHubConfigDriftPanel } from "./GitHubConfigDriftPanel";
 import { IssueMcpKeyForm } from "./IssueMcpKeyForm";
 import { McpAccessViolationsPanel } from "./McpAccessViolationsPanel";
 import { isFullAccess } from "@/lib/mcp/scopes";
@@ -49,6 +51,9 @@ export function McpTab() {
   const [keys, setKeys] = useState<McpKey[]>([]);
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
+  const { test, isTesting, lastResult } = useConnectionTester();
+  // Opcional: sem chave o teste valida so a publicacao do endpoint (401 esperado).
+  const [chaveTeste, setChaveTeste] = useState("");
 
   const getSecret = (n: string) => secrets.find((s) => s.name === n);
 
@@ -109,6 +114,36 @@ export function McpTab() {
               Autentique enviando o header <code className="bg-muted px-1 rounded">X-MCP-Key</code> com sua chave.
             </p>
           </div>
+          <div className="space-y-2">
+            <Label className="text-xs text-muted-foreground">
+              Chave MCP para o teste autenticado (opcional)
+            </Label>
+            <Input
+              type="password"
+              value={chaveTeste}
+              onChange={(e) => setChaveTeste(e.target.value)}
+              placeholder="mcp_..."
+              className="font-mono text-xs"
+              autoComplete="off"
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                size="sm"
+                disabled={isTesting}
+                onClick={() =>
+                  void test("mcp", { config: { url: MCP_URL, ...(chaveTeste ? { api_key: chaveTeste } : {}) } })}
+              >
+                {isTesting ? "Testando..." : "Testar servidor MCP"}
+              </Button>
+              <span className="text-xs text-muted-foreground">
+                {lastResult
+                  ? (lastResult.ok
+                    ? (lastResult.message ?? "Servidor MCP respondeu")
+                    : (lastResult.error ?? "Falha ao falar com o servidor MCP"))
+                  : "Sem chave, testa apenas se o endpoint est? publicado."}
+              </span>
+            </div>
+          </div>
           <ConnectionTestHistoryPanel type="mcp" label="Servidor MCP" />
         </CardContent>
       </Card>
@@ -135,7 +170,7 @@ export function McpTab() {
             status={getSecret("GITHUB_TOKEN")}
             onSaved={list}
             connectionId="mcp"
-            helperText="Fine-grained PAT com permissões: Contents (read & write), Metadata (read). Gere em github.com/settings/tokens?type=beta"
+            helperText="Fine-grained PAT com permissões: Contents (read & write), Pull requests (read & write), Metadata (read). Gere em github.com/settings/tokens?type=beta"
           />
           <SecretField
             label="Repositório (owner/repo)"
@@ -154,6 +189,7 @@ export function McpTab() {
             helperText="Recomendado: mcp-edits/main (evita commits diretos em main). Aceita qualquer branch existente."
           />
           <GitHubCredentialsTester />
+          <GitHubConfigDriftPanel />
         </CardContent>
       </Card>
 

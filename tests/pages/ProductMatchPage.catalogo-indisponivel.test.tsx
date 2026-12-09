@@ -9,6 +9,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const mocks = vi.hoisted(() => ({ useProducts: vi.fn() }));
 
@@ -30,10 +31,13 @@ function cenario({
   error = null as Error | null,
 }) {
   mocks.useProducts.mockReturnValue({ data, isLoading, isError, error, refetch: vi.fn() });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <MemoryRouter>
-      <ProductMatchPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={client}>
+      <MemoryRouter>
+        <ProductMatchPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 }
 
@@ -74,5 +78,21 @@ describe('ProductMatchPage: catálogo indisponível não vira catálogo fictíci
     expect(screen.queryByTestId('match-catalogo-vazio')).toBeNull();
     expect(screen.queryByTestId('match-catalogo-erro')).toBeNull();
     expect(screen.getByText(UM_PRODUTO_FICTICIO)).toBeTruthy();
+  });
+});
+
+describe('ProductMatchPage: compara contra o catalogo inteiro (FE-132)', () => {
+  beforeEach(() => {
+    cleanup();
+    mocks.useProducts.mockReset();
+    window.history.replaceState({}, '', '/match');
+  });
+
+  it('nao corta o catalogo em 500 produtos: produto fora dos primeiros 500 e comparavel', () => {
+    // Antes: `useProducts({ limit: 500 })`. Um produto que existe no catalogo mas
+    // fica depois do registro 500 simplesmente nao aparecia na comparacao, e o
+    // vendedor concluia que o item nao existia.
+    cenario({ data: [] });
+    expect(mocks.useProducts).toHaveBeenCalledWith();
   });
 });

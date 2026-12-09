@@ -32,7 +32,7 @@ import { getBreaker, circuitOpenResponse } from "../_shared/circuit-breaker.ts";
 import { retrySupabaseCall } from "../_shared/retry-backoff.ts";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { getOrCreateRequestId, REQUEST_ID_HEADER } from "../_shared/request-id.ts";
-import { resolveCredential } from "../_shared/credentials.ts";
+import { buildCredentialsHealth, resolveCredential } from "../_shared/credentials.ts";
 import { authorize, type AuthorizeResult } from "../_shared/authorize.ts";
 import { createReadOnlyCatalogFetch, isReadOnlyCatalogRequest } from "../_shared/external-read-only.ts";
 import { redactInternalCatalogFields } from "../_shared/catalog-redaction.ts";
@@ -461,6 +461,25 @@ Deno.serve((req) => {
       }
     } catch (e) {
       console.error(`[external-db-bridge] CORS init failed: ${(e as Error).message}`);
+    }
+
+    // EDG-09: diagnóstico de credencial do catálogo. Fica antes do rate limit
+    // por IP de propósito ? é o que se chama quando a consulta está falhando
+    // justamente por credencial salva errada. Não devolve valor, só presença,
+    // origem e os 4 últimos caracteres.
+    try {
+      if (new URL(req.url).searchParams.get("op") === "creds_health") {
+        const snapshot = await buildCredentialsHealth([
+          "EXTERNAL_PROMOBRIND_URL",
+          "EXTERNAL_PROMOBRIND_SERVICE_ROLE_KEY",
+        ]);
+        return new Response(JSON.stringify(snapshot), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+        });
+      }
+    } catch (e) {
+      console.error(`[external-db-bridge] [req_id=${requestId}] creds_health falhou: ${(e as Error).message}`);
     }
 
     const requestStartTime = performance.now();

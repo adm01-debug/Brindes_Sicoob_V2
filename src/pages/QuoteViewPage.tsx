@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useParams, useNavigate, type NavigateFunction } from "react-router-dom";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { ArrowLeft, Copy, CreditCard, Edit2, Eye, FileText, History, Loader2, Monitor, MoreHorizontal, Package, Printer, Send, Shield, ShieldCheck, Truck, Undo2 } from "lucide-react";
+import { ArrowLeft, Copy, CreditCard, Edit2, Eye, FileText, History, Loader2, Monitor, MoreHorizontal, Package, Printer, RefreshCw, Send, Shield, ShieldCheck, Truck, Undo2 } from "lucide-react";
 // import { MainLayout } from "@/components/layout/MainLayout";
 import { PageSEO } from "@/components/seo/PageSEO";
 import { ProposalHtmlTemplate, formatPaymentTerms, formatDeliveryTime } from "@/components/pdf/ProposalHtmlTemplate";
@@ -42,6 +42,7 @@ import { registrarAcessoOrcamento } from "@/hooks/useQuoteAccessLog";
 import { updateQuoteStatusAtomically } from "@/services/quoteStatusTransition";
 import type { Quote, QuoteItem } from "@/hooks/quotes/useQuotes";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 const statusConfig = Object.fromEntries(
   Object.entries(QUOTE_STATUS_CONFIG).map(([k, v]) => [k, { label: v.label, variant: v.badgeVariant }])
 ) as Record<string, { label: string; variant: "default" | "secondary" | "destructive" | "outline" }>;
@@ -92,13 +93,13 @@ function QuotePrimaryActions({ state, quote, quoteId }: { state: QuoteViewState;
     state.setQuote((current) => current ? { ...current, status: newStatus as Quote["status"], approved_pdf_url: pdfUrl } : current);
     state.fetchQuote(quoteId);
   };
-  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{state.isSyncing ? "Enviando..." : "Enviar ao cliente"}</Button></div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
+  return <><div className="hidden md:flex items-center gap-2"><QuoteConvertToOrder quoteId={quoteId} status={quote.status} onConverted={() => refreshQuote(state, quoteId)} /><Button onClick={state.handleSyncBitrix} disabled={state.isSyncing} className="gap-2 bg-primary hover:bg-primary/90 text-primary-foreground">{state.isSyncing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}{state.isSyncing ? "Enviando..." : "Enviar ao cliente"}</Button>{state.canSyncCrm && <Button variant="outline" onClick={state.handleSyncCrm} disabled={state.isSyncingCrm} className="gap-2">{state.isSyncingCrm ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{state.isSyncingCrm ? "Sincronizando..." : "Sincronizar com CRM"}</Button>}</div><PdfGenerationDialog proposalData={state.proposalData} quoteId={quoteId} quoteNumber={quote.quote_number} quoteStatus={quote.status} clientPhone={quote.client_phone} approvalLink={state.approvalLink} onWhatsApp={state.handleWhatsAppShare} onShareLink={state.handleShareLink} onStatusUpdate={updateStatus} trigger={<Button className="gap-2"><Eye className="h-4 w-4" /> Preview Proposta</Button>} /></>;
 }
 
 function QuoteHeader({ state, quote, quoteId, navigate }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction }) {
   const status = statusConfig[quote.status] ?? { label: quote.status, variant: "outline" as const };
   const createdAt = quote.created_at ? format(new Date(quote.created_at), "dd 'de' MMMM 'de' yyyy", { locale: ptBR }) : "-";
-  return <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden"><div className="flex items-center gap-4"><Button variant="ghost" size="icon" aria-label="Voltar" onClick={() => navigate("/orcamentos")}><ArrowLeft className="h-5 w-5" /></Button><div><div className="flex items-center gap-3"><h1 className="font-display text-2xl font-bold">Orçamento {quote.quote_number}</h1><Badge variant={status.variant}>{status.label}</Badge></div><p className="text-muted-foreground">Criado em {createdAt}</p></div></div><div className="flex items-center gap-2"><Button variant="outline" className="hidden md:flex gap-2" onClick={() => window.print()}><Printer className="h-4 w-4" />Imprimir</Button><ReopenExpiredQuoteButton quoteId={quoteId} status={quote.status} isLatestVersion={quote.is_latest_version} onReopened={() => state.setQuote((current) => current ? { ...current, status: "draft" } : current)} /><QuotePrimaryActions state={state} quote={quote} quoteId={quoteId} /><QuoteMoreActions state={state} quote={quote} quoteId={quoteId} navigate={navigate} /></div></div>;
+  return <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 print:hidden"><div className="flex items-center gap-4"><Button variant="ghost" size="icon" aria-label="Voltar" onClick={() => navigate("/orcamentos")}><ArrowLeft className="h-5 w-5" /></Button><div><div className="flex items-center gap-3"><h1 className="font-display text-2xl font-bold">Orçamento {quote.quote_number}</h1><Badge variant={status.variant}>{status.label}</Badge>{quote.synced_to_bitrix && <Badge variant="outline" className="gap-1" title="Orçamento já enviado ao CRM"><RefreshCw className="h-3 w-3" />CRM{quote.bitrix_quote_id ? ` #${quote.bitrix_quote_id}` : ""}</Badge>}</div><p className="text-muted-foreground">Criado em {createdAt}</p></div></div><div className="flex items-center gap-2"><Button variant="outline" className="hidden md:flex gap-2" onClick={() => window.print()}><Printer className="h-4 w-4" />Imprimir</Button><ReopenExpiredQuoteButton quoteId={quoteId} status={quote.status} isLatestVersion={quote.is_latest_version} onReopened={() => state.setQuote((current) => current ? { ...current, status: "draft" } : current)} /><QuotePrimaryActions state={state} quote={quote} quoteId={quoteId} /><QuoteMoreActions state={state} quote={quote} quoteId={quoteId} navigate={navigate} /></div></div>;
 }
 
 function QuoteStatusSection({ state, quote, quoteId }: { state: QuoteViewState; quote: Quote; quoteId: string }) {
@@ -156,10 +157,12 @@ function QuotePresentation({ state, quote }: { state: QuoteViewState; quote: Quo
 }
 
 function LoadedQuote({ state, quote, quoteId, navigate, approval }: { state: QuoteViewState; quote: Quote; quoteId: string; navigate: NavigateFunction; approval: DiscountApprovalRequest | null }) {
-  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={state.handleSyncBitrix} isSyncing={state.isSyncing} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
+  return <><PageSEO title={`Orçamento ${quote.quote_number}`} description={`Visualização do orçamento ${quote.quote_number}`} path={`/orcamentos/${quoteId}`} noIndex /><div className="w-full max-w-[1920px] mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-3 sm:py-4 space-y-3 sm:space-y-4 pb-24 md:pb-6 animate-fade-in print:py-0 print:max-w-none print:px-0"><QuoteHeader state={state} quote={quote} quoteId={quoteId} navigate={navigate} /><QuoteStatusSection state={state} quote={quote} quoteId={quoteId} /><QuoteApprovalSection state={state} quote={quote} quoteId={quoteId} approval={approval} /><QuoteContent state={state} quote={quote} /><QuoteRelatedContent state={state} quote={quote} quoteId={quoteId} /></div><QuoteMobileActionBar onDownloadPDF={state.handleDownloadPDF} onWhatsApp={state.handleWhatsAppShare} onSync={state.handleSyncBitrix} isSyncing={state.isSyncing} onSyncCrm={state.canSyncCrm ? state.handleSyncCrm : undefined} isSyncingCrm={state.isSyncingCrm} onShare={state.handleShareLink} isGeneratingPDF={state.isGeneratingPDF} /><QuotePresentation state={state} quote={quote} /></>;
 }
 
 export default function QuoteViewPage() {
+  const log = createClientLogger('quotes.view');
+  log.debug('quotes.view.view');
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { getApprovalStatus } = useDiscountApproval();

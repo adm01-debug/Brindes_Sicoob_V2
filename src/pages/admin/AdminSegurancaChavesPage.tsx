@@ -12,7 +12,10 @@ import { FullScopeGrantsPanel } from "@/components/admin/security/keys/audit/Ful
 import { FullOpDiagnosticsPanel } from "@/components/admin/security/keys/diagnostics/FullOpDiagnosticsPanel";
 import { RlsAuditPanel } from "@/components/admin/security/RlsAuditPanel";
 
+import { createClientLogger } from '@/lib/telemetry/structuredLogger';
 export default function AdminSegurancaChavesPage() {
+  const log = createClientLogger('admin.adminsegurancachavespage');
+  log.debug('admin.adminsegurancachavespage.view');
   return (
     <>
       <PageSEO

@@ -9,6 +9,7 @@ import { useQuoteUrlPrefill } from "./useQuoteUrlPrefill";
 import { logger } from "@/lib/logger";
 import type { Product } from "@/types/quote-builder";
 import { loadQuoteProductsByIds } from "@/hooks/quote/useQuoteProductSearch";
+import { formatTaxList } from "@/lib/taxSituation";
 
 export const QUOTE_LOAD_FAILED =
   "Não foi possível carregar este orçamento. Verifique a conexão e tente novamente.";
@@ -18,6 +19,8 @@ export const QUOTE_LOAD_NOT_FOUND =
 interface InitParams {
   isEditMode: boolean;
   quoteId?: string;
+  /** Incrementado pelo botão "Tentar novamente": refaz a busca do orçamento. */
+  reloadKey?: number;
   fetchQuote: (id: string) => Promise<Quote | null>;
   locationState: unknown;
   searchParams: URLSearchParams;
@@ -40,6 +43,8 @@ interface InitParams {
     setPaymentTerms: (v: string) => void;
     setShippingType: (v: string) => void;
     setShippingCost: (v: number) => void;
+    setTaxesIncluded: (v: string) => void;
+    setTaxesPending: (v: string) => void;
     setDeliveryMode: (v: "prazo" | "data") => void;
     setDeliveryDate: (v: Date | undefined) => void;
     setDeliveryTime: (v: string) => void;
@@ -174,7 +179,9 @@ function applyQuoteIdentity(quote: Quote, setters: QuoteSetters): void {
   setters.setClientId(fallback(quote.client_id, ""));
   // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a
   // coluna). Preencher com client_id criava contato inválido que passava a
-  // validação. O contato fica vazio até seleção real no formulário.
+  // validação. O contato fica vazio até seleção real no formulário — inclusive
+  // ao abrir outro orçamento na mesma montagem, sem herdar o contato anterior.
+  setters.setContactId("");
   setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd")));
   setters.setNotes(fallback(quote.notes, ""));
   setters.setInternalNotes(fallback(quote.internal_notes, ""));
@@ -220,6 +227,8 @@ function applyQuoteConditions(quote: Quote, setters: QuoteSetters): void {
   if (quote.payment_terms) setters.setPaymentTerms(quote.payment_terms);
   if (quote.shipping_type) setters.setShippingType(quote.shipping_type);
   if (quote.shipping_cost) setters.setShippingCost(quote.shipping_cost);
+  setters.setTaxesIncluded(formatTaxList(quote.taxes_included));
+  setters.setTaxesPending(formatTaxList(quote.taxes_pending));
   if (quote.items) setters.setItems(quote.items);
   if (quote.tags) setters.setTags(quote.tags);
 }
@@ -304,7 +313,7 @@ function mapCollectionItem(item: CollectionImportItem, getProductCost?: (id: str
   };
 }
 
-export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locationState, searchParams, setters }: InitParams) {
+export function useQuoteInitialization({ isEditMode, quoteId, reloadKey = 0, fetchQuote, locationState, searchParams, setters }: InitParams) {
   const productsContext = useProductsContextSafe();
   const getProductById = productsContext?.getProductById;
   const getProductCost = useCallback(
@@ -345,7 +354,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
     }).finally(() => {
       setters.setLoadingQuote(false);
     });
-  }, [fetchQuote, isEditMode, quoteId, setters, getProductCost, getProductById]);
+  }, [fetchQuote, isEditMode, quoteId, reloadKey, setters, getProductCost, getProductById]);
 
   // 2. Pre-fill from simulator
   useEffect(() => {
@@ -367,7 +376,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
 
   // 3. Pre-fill from cart
   useEffect(() => {
-    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; items?: CartImportItem[] } | null;
+    const state = locationState as { fromCart?: boolean; companyId?: string; companyName?: string; couponCode?: string | null; discountAmount?: number; items?: CartImportItem[] } | null;
     if (!state?.fromCart || !state.items?.length) return;
     if (state.companyId) setters.setClientId(state.companyId);
     const cartItems: QuoteItem[] = state.items.map((i) => ({
@@ -377,7 +386,12 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
       color_hex: i.color_hex || undefined, personalizations: [],
     }));
     setters.setItems(cartItems);
-    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho`);
+    if (typeof state.discountAmount === 'number' && state.discountAmount > 0) {
+      setters.setDiscountType('amount');
+      setters.setDiscountValue(state.discountAmount);
+    }
+    const cupom = state.couponCode ? ` · cupom ${state.couponCode} aplicado` : '';
+    toast.success(`${cartItems.length} item(ns) importado(s) do carrinho${cupom}`);
     window.history.replaceState({}, document.title);
   }, [locationState, setters, getProductCost]);
 

@@ -74,10 +74,13 @@ serve(withStructuredLogging("quote-approval", async (req) => {
       return json({ error: "A assinatura do responsável é obrigatória." }, 400);
     }
     const userAgent = (req.headers.get("user-agent")?.trim() || "unknown").slice(0, 512);
+    // EDG-29: a observacao do cliente vai junto da resposta. Antes ela era
+    // validada e descartada, e o cliente recusava sem poder dizer o motivo.
     const result = await supabase.rpc('submit_signed_quote_response', {
       _token: token, _response: status, _signer_name: signer.name,
       _signer_document: signer.document, _signature_data_url: signer.signatureDataUrl,
       _signer_ip: origin, _signer_user_agent: userAgent,
+      _response_notes: typeof notes === 'string' ? notes : '',
     });
     if (result.error) return json({ error: "Não foi possível registrar a resposta." }, result.error.code === '22023' ? 400 : 503);
     if (result.data !== true) return json({ error: "Link expirado, revogado ou já respondido." }, 409);

@@ -24,7 +24,9 @@ interface RlsAuditRow {
 interface SecurityHealth {
   last_check: string;
   rls_health: number;
+  /** DB-28: calculado pelo banco (UNKNOWN/STALE/SECURE/DEGRADED/AT_RISK). */
   system_status: string;
+  rls_audited_at?: string | null;
   recent_admin_changes: number;
 }
 
@@ -146,14 +148,34 @@ export function resumoAcl(achados: SecDefinerFinding[], falhou: boolean): Resumo
 }
 
 /**
- * `check_security_health()` devolve `system_status` fixo em 'SECURE'. O status
- * exibido e recalculado a partir dos achados reais das auditorias.
+ * `check_security_health()` devolvia `system_status` fixo em 'SECURE'; desde a
+ * migration `20261207220000_..._db28` o banco calcula o status do score e da
+ * idade da ultima auditoria. Quando a funcao ainda devolve o literal antigo,
+ * caimos no recálculo pelos achados reais.
  */
 export function resumoHealth(health: SecurityHealth | null, temAchado: boolean): Resumo {
   if (!health) return { ok: false, detail: "Sem leitura de saúde" };
   const alteracoes = numeroOuZero(health.recent_admin_changes);
   if (temAchado) return { ok: false, detail: `Achados de integridade abertos — ${alteracoes} alteração(ões) de admin nas últimas 24h` };
+  const calculado = health.system_status;
+  if (calculado === "STALE") {
+    return { ok: false, detail: `Última auditoria de RLS desatualizada${descreverAuditoria(health.rls_audited_at)} — status desconhecido` };
+  }
+  if (calculado === "AT_RISK" || calculado === "DEGRADED") {
+    return { ok: false, detail: `Score de RLS em ${health.rls_health.toFixed(2)}% — abaixo do esperado` };
+  }
+  if (calculado === "UNKNOWN") {
+    return { ok: false, detail: "Nenhuma auditoria de RLS registrada — sistema não verificado" };
+  }
   return { ok: true, detail: `Sem achados — ${alteracoes} alteração(ões) de admin nas últimas 24h` };
+}
+
+function descreverAuditoria(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return "";
+  const dias = Math.floor((Date.now() - data.getTime()) / 86_400_000);
+  return dias > 0 ? ` (há ${dias} dia(s))` : "";
 }
 
 /** Tabelas particionadas contam em `tables_total` mas o pai pode nao ter sido verificado. */

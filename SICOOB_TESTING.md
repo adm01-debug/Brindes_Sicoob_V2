@@ -32,5 +32,8 @@ Os papéis seguem o enum `app_role` (hierarquia: dev > gestor_compras > comprado
 
 ## Como Recriar o Ambiente
 
-Para resetar ou criar os usuários, envie uma requisição POST para a Edge Function:
-`POST /functions/v1/sicoob-seed` (Requer Service Role Key).
+Para resetar ou criar os usuários, use o botão **Recriar usuários de teste fixos** em `/admin/qa/preflight`
+(papel dev + segundo fator). Ele chama a Edge Function `sicoob-seed` com a sessão do dev — não é preciso
+Service Role Key — e exige a senha `SICOOB_TEST_USER_PASSWORD` configurada na edge (sem ela responde 503).
+O seed cria os usuários fixos que não existem e redefine a senha dos que já existem (nenhuma conta é apagada); cada execução fica em
+`admin_audit_log` (`sicoob_seed_operation`).

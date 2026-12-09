@@ -309,6 +309,10 @@ const TARGETS = [
     sha256: "87ade78ea96ccad685acb45e3271b5924c70e2818b5d4df0f6b5ac48180edc1d",
   },
   {
+    file: "supabase/migrations/20261130130500_adm39_policies_em_subconsulta_c44.sql",
+    sha256: "6b5fcefa08753c0176d96d65ee5a8c4a9da435037a95b5c57f4ea28cf54ffa9c",
+  },
+  {
     file: "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
     sha256: "9867470906c3adfe271c70583d006bd351f96d64df657cbf08314f98e0c2c695",
   },
@@ -369,12 +373,196 @@ const TARGETS = [
     sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
   },
   {
-    file: "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-    sha256: "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
+    file: "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+    sha256: "f375caaaa5655072f1550167667375f4357647edd6ec1a994f04ba91815c4319",
   },
   {
-    file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
+    file: "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    sha256: "5438fe898657bf72e316fb010512e66d80cd3ffdbbee06b27f8c7e0863f5f79b",
+  },
+  {
+    file: "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+    sha256: "a9379fc391a7bc10e592034f33eabcb49d77451d7a85a6517bf92943299d9a39",
+  },
+  {
+    file: "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+    sha256: "b5d2fa44eb382c623baad5408397eacdc56b5b4f0bfb1957d5ef7dd062bee614",
+  },
+  {
+    file: "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+    sha256: "2ed46f30ededccf9480b35825c57ccf1269475b08079be9aaf95b13f4d8509f8",
+  },
+  {
+    file: "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
+    sha256: "6fd479ae2ff68ee7d47de19247b235409294c2bddb32da134a8bde676171f1f9",
+  },
+  {
+    file: "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+    sha256: "0b2309376190507d947057f3625d4890a060043e336cf4ab23dc34356cd77e68",
+  },
+  {
+    file: "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+    sha256: "46a5a2bf03c48959c2b592b39760d7c0f74962f2dcdaf58591cc4d1e284d0319",
+  },
+  {
+    file: "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+    sha256: "577792189bc54919cfd0d0635104acc5402e75ea8d6da94c4ab62760e39eabfe",
+  },
+  {
+    file: "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
+    sha256: "71b043d0f9f480c8435f66dd6ad5cdc411748b8278b073e3fa7f48a34003ef33",
+  },
+  {
+    file: "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
+    sha256: "8aca839ea4fcf89a1423c27fba5372591c3d7e70a4326550234df54b9c849c58",
+  },
+  {
+    file: "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
+    sha256: "96440f901a7435852aa644e98a4f5b02f05394cc0c616e0a0d8c98fd72fe79c2",
+  },
+  {
+    file: "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
+    sha256: "c14e10f950d9274df355a3444368e7e446f02f935aa016104bb590cb17f448e8",
+  },
+  {
+    file: "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+    sha256: "5cc6ff827750e6c1152231c19069beae8602a9dff5ffdfa25ac9d726781a63a3",
+  },
+  {
+    file: "supabase/migrations/20261207160000_passkeys_webauthn.sql",
+    sha256: "67c3bdd42a2b5060177b9d6bd55c61a7edcec59944de074e4fad240319a3a9c4",
+  },
+  {
+    file: "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
+    sha256: "db133222fe3520cf773a474f3aec29257a3c9281d6bf55679c5ee518a2455475",
+  },
+  {
+    file: "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+    sha256: "09c60db81424dcba327c95a0d04bf903eb513e8cb294c2bf6fd7f8fcac22c92c",
+  },
+  {
+    file: "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
+    sha256: "a0b43ac37325531e256ddf9ad5f92909d56418f18fa649fa2c0ba597832786f4",
+  },
+  {
+    file: "supabase/migrations/20261207250000_plax02_evidencias_de_auditoria.sql",
+    sha256: "cf510d9e19ddc1a825abd8ba1eb926cc28cdf88599bbcfb9fca775c309eddf67",
+  },
+  {
+    file: "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
+    sha256: "305b15be009d458dda580ae21bae725320ba494657072816728d8239177f40d8",
+  },
+  {
+    file: "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
+    sha256: "35f8fcd83e92d87595ab2594dcdfa9a2e3e889189f8b8c1f595ca5cd94d2a81e",
+  },
+  {
+    file: "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
+    sha256: "c465887808240ab5eb759a3bc71c5427021a771a74d3fe287b83bb49a2102fcc",
+  },
+  {
+    file: "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
+    sha256: "d1b9a6b56883653f4ecc4ce6b8cb49bc37be863f5a5774f0f5d1ea48bf6850b1",
+  },
+  {
+    file: "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+    sha256: "b5df2ef4c8e36e41979aa94d5fb97a117fad50b3d89ae4dc9751830a56c9b111",
+  },
+  {
+    file: "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+    sha256: "8c604e9eae859905ffde5a6344f46121b8d319f1daeae94a430a954ab2e37b9e",
+  },
+  {
+    file: "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
+    sha256: "4465e0a15aa8236c0f625cfde27e5ba9114ee45c889bfe4adaf31269be968e9a",
+  },
+  {
+    file: "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+    sha256: "587bcc6edeca2947badea9793a04b4304151c4420e99995440a3bc93d17b809c",
+  },
+  {
+    file: "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
+    sha256: "84238a0b359d668ef8da08717868ffd3a6aba64d6db556ce36e360d2b3ee400b",
+  },
+  {
+    file: "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
+    sha256: "a6eda41efd53cc38471f3d1a4973602bf55ccfab24924e86bc28c5562c67c14b",
+  },
+  {
+    file: "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
+    sha256: "b9fb54766f32ae185c904a58cb7ce33f391af363972007d38433148d9222b8b1",
+  },
+  {
+    file: "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
+    sha256: "a0c920e04fad9c35e3cc14203aff4d39110422f826a80d773ec280a3b7ee2a62",
+  },
+  {
+    file: "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+    sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
+  },
+  {
+    file: "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+    sha256: "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
+  },
+  {
+    file: "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    sha256: "e0005d0dc3860461d538455e68796467d8ed1f5313a7e24726f6ba0f807858e0",
+  },
+  {
+    file: "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+    sha256: "124ff443a5917f3566ce7ab021d666aeac64eb3f98091d201f2482525184af72",
+  },
+  {
+    file: "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+    sha256: "e72d60408ca5e7d972081eeb2cee72d4d69745e6ba483594da73ec6bbcda4587",
+  },
+  {
+    file: "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+    sha256: "6a6442390762e58769f67ae322027763816d8f905037d854d891ae17caf9eab1",
+  },
+  {
+    file: "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+    sha256: "502a0f12f652c960a4b39be64df41649ee1b7b8e5bd1ff6bf3c01c4bbc9ef21d",
+  },
+  {
+    file: "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
+    sha256: "30ff0ca583cdb7179166069043e16007e712459f50d2936aa4bbb18a9a1b5cdf",
+  },
+  {
+    file: "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+    sha256: "54d8b3f4056555a6dfc0222bc4832afcda1c98c9f209e51d4476f6dfdcbc8136",
+  },
+  {
+    file: "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    sha256: "662da93edccbab704f413e8f54e265eef4f31031efe82e37beb58b353b99e23f",
+  },
+  {
+    file: "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+    sha256: "a5569906a4472d66dfdc00751b1eb1f60ca686b74cd1a24ecc6a9b9e08f0cc27",
+  },
+  {
+    file: "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
+    sha256: "d9692502a4cd9ad753adbad2c893bb46853d697b74d9bc9a52d740091f4718a7",
+  },
+  {
+    file: "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+    sha256: "2b0bf3ff80edec1b7f0f84b94af889b1b812eb5ab0a001223403a38b6d36d10d",
+  },
+  {
+    file: "supabase/migrations/20261209133000_edg29_observacao_na_aprovacao_publica.sql",
+    sha256: "5c5a0eb158ccf291e4f172badc24850759d0cce99023b31d497468df3bf955f1",
+  },
+  {
+    file: "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+    sha256: "241a7672f3a8715f0c9bb5fd7d96b181f4d33949b81f9a27d8059c2f417dac45",
+  },
+  {
+    file: "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+    sha256: "c057b1263635336512c361563d57dbbf51066d7b59288be4cafbc34d32729e2f",
+  },
+  {
+    file: "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+    sha256: "3e92f2503b31fab3033de3ff8c73600247bb9dd76f897cc622e4d4605ffda283",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
@@ -848,7 +1036,7 @@ async function validateContract(client, targets) {
             'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
             'order_duplicate_requests', 'quote_approval_evidence_keys',
             'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
-            'sicoob_approval_worker_dispatches', 'webhook_configs'
+            'sicoob_approval_worker_dispatches'
           ])
           AND policyname = 'deny_non_service_role'
           AND permissive = 'RESTRICTIVE'
@@ -1170,7 +1358,7 @@ async function validateContract(client, targets) {
     && result.save_atomic_security_safe && result.save_atomic_authenticated_execute
     && !result.save_atomic_anon_execute && !result.save_atomic_public_execute
     && !result.foreign_execute_granted
-    && Number(result.internal_deny_policy_count) === 9
+    && Number(result.internal_deny_policy_count) === 8
     && Number(result.obsolete_cron_count) === 0
     && result.archive_function_removed
     && result.trim_trigger_safe
@@ -1192,13 +1380,19 @@ async function validateContract(client, targets) {
     // policies de favoritos. A igualdade também transformava qualquer policy
     // `sicoob_merged` conforme acrescentada depois em cancelamento do lote.
     //
+    // 09/12/2026: o piso caiu de 222/164 para 221/163 porque 20261207390000 remove
+    // de propósito `sicoob_merged_ef57a9c715eba979_update` de pa_budgets (SIC-021:
+    // a OR legada deixava o gerente do PA alterar a própria verba). Era a única
+    // policy `sicoob_merged` removida pelo lote; o APLICAR 48230477525 cancelou
+    // exatamente nas cláusulas de piso (c45/c48).
+    //
     // O conteúdo de segurança continua garantido pelas checagens estruturais
     // abaixo (permissive, roles permitidos e cmd <> ALL); o piso garante que a
     // consolidação de 20261007233000 não foi desfeita.
-    && Number(result.consolidated_rls_policy_count) >= 222
+    && Number(result.consolidated_rls_policy_count) >= 221
     && Number(result.consolidated_rls_table_count) >= 63
     && Number(result.consolidated_rls_public_policy_count) >= 57
-    && Number(result.consolidated_rls_protected_policy_count) >= 164
+    && Number(result.consolidated_rls_protected_policy_count) >= 163
     && Number(result.invalid_consolidated_rls_policy_count) === 0
     && Number(result.anon_blocked_rls_dependency_count) === 0
     && Number(result.explicit_anon_policy_count) === 4
@@ -1428,13 +1622,13 @@ ${renderContractGuard(`
              'bitrix_clients', 'bitrix_deals', 'bitrix_sync_logs',
              'order_duplicate_requests', 'quote_approval_evidence_keys',
              'sicoob_approval_deliveries', 'sicoob_approval_delivery_archive',
-             'sicoob_approval_worker_dispatches', 'webhook_configs'
+             'sicoob_approval_worker_dispatches'
            ])
            AND policyname = 'deny_non_service_role'
            AND permissive = 'RESTRICTIVE'
            AND roles = ARRAY['public']::name[]
            AND cmd = 'ALL'
-           AND qual = 'false') <> 9
+           AND qual = 'false') <> 8
      OR EXISTS (
        SELECT 1 FROM cron.job
        WHERE jobname IN ('archive-old-admin-audit-logs', 'trim-connection-test-history')
@@ -1526,7 +1720,7 @@ ${renderContractGuard(`
      OR (SELECT count(*)
        FROM pg_policies
        WHERE schemaname = 'public'
-         AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$') < 222
+         AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$') < 221
      OR (SELECT count(DISTINCT tablename)
        FROM pg_policies
        WHERE schemaname = 'public'
@@ -1540,7 +1734,7 @@ ${renderContractGuard(`
        FROM pg_policies
        WHERE schemaname = 'public'
          AND policyname ~ '^sicoob_merged_[0-9a-f]{16}_(select|insert|update|delete)$'
-         AND roles = ARRAY['authenticated', 'service_role']::name[]) < 164
+         AND roles = ARRAY['authenticated', 'service_role']::name[]) < 163
      OR EXISTS (
        SELECT 1
        FROM pg_policies

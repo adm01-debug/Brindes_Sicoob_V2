@@ -7,11 +7,18 @@
 |------|------------|
 | `/admin/sicoob` | `@/pages/admin/sicoob/SicoobManagementPage` |
 | `/admin/sicoob/notificacoes` | `@/pages/admin/sicoob/SicoobApprovalReconciliationPage` |
+| `/admin/notificacoes` | `@/pages/admin/AdminNotificacoesPage` |
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
+| `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |
+| `/admin/cadastros/produtos/:id` | `@/pages/admin/AdminProductFormPage` |
 | `/admin/categories` | `@/pages/admin/AdminCategoriesPage` |
+| `/admin/qualidade-catalogo` | `@/pages/admin/AdminQualidadeCatalogoPage` |
+| `/admin/qualidade/suites` | `@/pages/admin/AdminTestSuitesPage` |
+| `/admin/centrais` | `@/pages/admin/AdminCentraisPage` |
 | `/admin/singulares` | `@/pages/admin/AdminSingularesPage` |
 | `/admin/pas` | `@/pages/admin/AdminPAsPage` |
+| `/admin/estrutura-legada` | `@/pages/admin/AdminEstruturaLegadaPage` |
 | `/admin/cooperativas` | `@/pages/admin/AdminCooperativasPage` |
 | `/admin/cms` | `@/pages/admin/AdminCMSPage` |
 | `/admin/newsletter` | `@/pages/admin/AdminNewsletterPage` |
@@ -23,6 +30,14 @@
 | `/admin/role-permissoes` | `@/pages/RolePermissionsPage` |
 | `/admin/video-variantes` | `@/pages/admin/AdminVideoVariantsPage` |
 | `/admin/kit-templates` | `@/pages/admin/KitTemplatesAdminPage` |
+| `/admin/usuarios/promover` | `@/pages/admin/AdminPromoverUsuarioPage` |
+| `/admin/auditoria` | `@/pages/admin/AdminAuditPage` |
+| `/admin/business` | `@/pages/admin/AdminBusinessDashboardPage` |
+| `/admin/kit-templates/metricas` | `@/pages/admin/KitTemplatesMetricsPage` |
+| `/admin/auditoria/evidencias` | `@/pages/admin/AuditEvidenceDashboard` |
+| `/admin/qa/run/:id` | `@/pages/admin/qa/QARunDetailPage` |
+| `/admin/auditoria/enterprise` | `@/pages/admin/AuditEnterprisePage` |
+| `/dev/challenge-examples` | `@/pages/admin/DevChallengeExamplesPage` |
 
 ## 📂 Seção: DEV
 | Rota | Componente |
@@ -40,6 +55,7 @@
 | `/admin/workflows` | `@/pages/admin/AdminWorkflowsPage` |
 | `/admin/rbac-rotas` | `@/pages/admin/AdminRbacRoutesPage` |
 | `/admin/qa/preflight` | `@/pages/admin/qa/PreflightPage` |
+| `/admin/qa/laboratorio` | `@/pages/QAPage` |
 | `/admin/qa/release-evidences` | `@/pages/admin/qa/ReleaseEvidencesPage` |
 | `/admin/seguranca/rls` | `@/pages/admin/RLSAuditPage` |
 | `/admin/seguranca/chaves` | `@/pages/admin/AdminSegurancaChavesPage` |
@@ -55,6 +71,7 @@
 ## 📂 Seção: PRODUCTS
 | Rota | Componente |
 |------|------------|
+| `/loja` | `@/pages/sicoob/StorePage` |
 | `/produtos` | `@/pages/FiltersPage` |
 | `/produto/:id` | `@/pages/ProductDetail` |
 | `/novidades` | `@/pages/NoveltiesPage` |
@@ -81,7 +98,7 @@
 | `/login` | `@/pages/Auth` |
 | `/reset-password` | `@/pages/ResetPassword` |
 | `/convite/:token` | `@/pages/sicoob/SicoobInvitationAcceptPage` |
-| `/verificacao` | `@/pages/VerificationPage` |
+| `/verificacao/:id` | `@/pages/VerificationPage` |
 | `/sso/callback` | `@/pages/SSOCallbackPage` |
 | `/colecao-publica/:token` | `@/pages/PublicCollectionPage` |
 | `/approve/:token` | `@/pages/QuoteApprovalPage` |
@@ -90,6 +107,7 @@
 | `/comparar-publica/:token` | `@/pages/PublicComparisonPage` |
 | `/dossie/:token` | `@/pages/PublicDossierPage` |
 | `/lista-publica/:token` | `@/pages/PublicFavoriteListPage` |
+| `/magic-up-publico/:token` | `@/pages/MagicUpPublicSharePage` |
 | `/public/colecao/:token` | `@/pages/PublicCollectionPage` |
 | `/public/orcamento/:token/aprovacao` | `@/pages/QuoteApprovalPage` |
 | `/public/kit/:token` | `@/pages/PublicKitViewPage` |
@@ -106,6 +124,7 @@
 | `/orcamentos/kanban` | `@/pages/QuotesKanbanPage` |
 | `/orcamentos/templates` | `@/pages/QuoteTemplatesPage` |
 | `/orcamentos/novo` | `@/pages/QuoteBuilderPage` |
+| `/orcamentos/historico-aprovacoes` | `@/pages/quotes/QuoteApprovalHistoryPage` |
 | `/meus-orcamentos` | `@/pages/MeusOrcamentos` |
 | `/orcamentos/:id` | `@/pages/QuoteViewPage` |
 | `/orcamentos/:id/editar` | `@/pages/QuoteBuilderPage` |
@@ -117,6 +136,7 @@
 ## 📂 Seção: SICOOB-RBAC
 | Rota | Componente |
 |------|------------|
+| `/gestor/centros-custo` | `@/pages/sicoob/admin/CostCentersPage` |
 | `/pa/verba` | `@/pages/sicoob/PAWalletPage` |
 | `/dashboard-pa` | `@/pages/sicoob/PADashboardPage` |
 | `/gestor/compras` | `@/pages/GestorCompras` |
@@ -125,6 +145,9 @@
 | `/gestor/convites` | `@/pages/sicoob/SicoobInvitationsPage` |
 | `/gestor/aprovacoes` | `@/pages/sicoob/GestorApprovalsPage` |
 | `/gestor/delegacoes` | `@/pages/sicoob/GestorDelegationsPage` |
+| `/gestor/verbas` | `@/pages/sicoob/GestorBudgetsPage` |
+| `/gestor/metas` | `@/pages/sicoob/GestorMetasPage` |
+| `/gestor/alertas` | `@/pages/sicoob/GestorAlertsPage` |
 | `/gestor/auditoria` | `@/pages/sicoob/GestorAuditPage` |
 | `/vendedor/dashboard` | `@/pages/sicoob/vendedor/SellerDashboardPage` |
 | `/relatorios/sicoob` | `@/pages/sicoob/reports/SicoobReportsPage` |
@@ -152,3 +175,5 @@
 | `/simulador` | `@/pages/SimuladorWizard` |
 | `/simulador-precos` | `@/pages/PriceSimulatorPage` |
 | `/busca-preco` | `@/pages/AdvancedPriceSearchPage` |
+| `/simulador-personalizacao` | `@/pages/PersonalizationSimulator` |
+| `/busca-avancada` | `@/pages/AdvancedSearchPage` |

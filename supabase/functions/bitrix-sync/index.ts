@@ -5,6 +5,8 @@ import { z } from "npm:zod@3.23.8";
 import { fetchWithBreaker, CircuitOpenError, circuitOpenResponse } from "../_shared/external-fetch.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
+import { getCredential } from "../_shared/credentials.ts";
+import { requireInternalService } from "../_shared/internal-service-auth.ts";
 
 const BitrixSyncSchema = z.object({
   action: z.enum([
@@ -35,13 +37,23 @@ Deno.serve(async (req) => {
   log.info('request_start');
 
   try {
-    const auth = await authorize(req, { requireRole: 'supervisor', enforceServerSide: true });
-    if (!auth.ok) {
-      log.warn('auth_failed', { reason: 'insufficient_privileges' });
-      return log.respond(auth.response);
+    // EDG-10: o cron (dispatch_bitrix_sync_full) chama sync_full sem usuario.
+    if (req.headers.get('x-sicoob-internal-secret')) {
+      const denied = await requireInternalService(req);
+      if (denied) {
+        log.warn('auth_failed', { reason: 'invalid_internal_secret' });
+        return log.respond(denied);
+      }
+    } else {
+      const auth = await authorize(req, { requireRole: 'supervisor', enforceServerSide: true });
+      if (!auth.ok) {
+        log.warn('auth_failed', { reason: 'insufficient_privileges' });
+        return log.respond(auth.response);
+      }
     }
 
-    const bitrixWebhookUrl = Deno.env.get('BITRIX24_WEBHOOK_URL');
+    // Credencial salva pela tela de conexões tem precedência; env é fallback.
+    const bitrixWebhookUrl = await getCredential('BITRIX24_WEBHOOK_URL', getSupabaseClient());
 
     if (!bitrixWebhookUrl) {
       return new Response(
@@ -67,6 +79,21 @@ Deno.serve(async (req) => {
     const stringField = (key: string): string | undefined => {
       const v = data?.[key];
       return typeof v === "string" ? v : undefined;
+    };
+    // Valores que o Bitrix24 aceitaria em silêncio (valor negativo, moeda fora do padrão ISO de 3
+    // letras) viram 400 aqui, antes de gravar no portal e no espelho local.
+    const invalidDealValues = (): Response | null => {
+      const value = data?.value;
+      if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
+        return new Response(JSON.stringify({ error: 'value deve ser um número maior ou igual a zero' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
+      const currency = data?.currency;
+      if (currency !== undefined && !(typeof currency === 'string' && /^[A-Za-z]{3}$/.test(currency))) {
+        return new Response(JSON.stringify({ error: 'currency deve ter 3 letras (ex.: BRL)' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
+      }
+      return null;
     };
 
     let result;
@@ -550,6 +577,137 @@ Deno.serve(async (req) => {
           })) || [],
           total: count || 0,
         };
+        break;
+      }
+
+      case 'create_deal': {
+        // EDG-10: cria o negócio no Bitrix24 e grava o espelho em bitrix_deals.
+        const title = stringField('title')?.trim();
+        if (!title) {
+          return new Response(
+            JSON.stringify({ error: 'title é obrigatório para create_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const invalid = invalidDealValues();
+        if (invalid) return invalid;
+
+        const fields: Record<string, unknown> = {
+          TITLE: title,
+          OPPORTUNITY: numField('value', 0),
+          CURRENCY_ID: stringField('currency') || 'BRL',
+        };
+        const comments = stringField('comments')?.trim();
+        if (comments) fields.COMMENTS = comments;
+        const companyId = stringField('companyId');
+        if (companyId) fields.COMPANY_ID = companyId;
+        const stage = stringField('stage');
+        if (stage) fields.STAGE_ID = stage;
+        const closeDate = stringField('closeDate');
+        if (closeDate) fields.CLOSEDATE = closeDate;
+
+        const created = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/crm.deal.add`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fields }),
+        });
+        if (!created.ok) {
+          throw new Error(`Bitrix24 create deal error: ${created.status}`);
+        }
+        const createdData = await created.json();
+        if (createdData.error) {
+          throw new Error(`Bitrix24 create deal error: ${createdData.error_description || createdData.error}`);
+        }
+
+        const bitrixId = String(createdData.result);
+        const now = new Date().toISOString();
+        const supabase = getSupabaseClient();
+        const { error: mirrorError } = await supabase.from('bitrix_deals').upsert({
+          bitrix_id: bitrixId,
+          title,
+          value: numField('value', 0),
+          currency: fields.CURRENCY_ID,
+          stage: stage || null,
+          close_date: closeDate || null,
+          bitrix_client_id: companyId || null,
+          created_at_bitrix: now,
+          synced_at: now,
+        }, { onConflict: 'bitrix_id' });
+        if (mirrorError) {
+          log.warn('create_deal_mirror_failed', { bitrixId, error: mirrorError.message });
+        }
+
+        result = { id: bitrixId, mirrored: !mirrorError };
+        break;
+      }
+
+      case 'update_deal': {
+        // EDG-10: altera o negócio no Bitrix24 e sincroniza o espelho local.
+        const bitrixId = stringField('id')?.trim();
+        if (!bitrixId) {
+          return new Response(
+            JSON.stringify({ error: 'id é obrigatório para update_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const invalid = invalidDealValues();
+        if (invalid) return invalid;
+
+        const fields: Record<string, unknown> = {};
+        const title = stringField('title')?.trim();
+        if (title) fields.TITLE = title;
+        const comments = stringField('comments')?.trim();
+        if (comments) fields.COMMENTS = comments;
+        if (typeof data?.value === 'number') fields.OPPORTUNITY = data.value;
+        const currency = stringField('currency');
+        if (currency) fields.CURRENCY_ID = currency;
+        const stage = stringField('stage');
+        if (stage) fields.STAGE_ID = stage;
+        const closeDate = stringField('closeDate');
+        if (closeDate) fields.CLOSEDATE = closeDate;
+        const companyId = stringField('companyId');
+        if (companyId) fields.COMPANY_ID = companyId;
+
+        if (Object.keys(fields).length === 0) {
+          return new Response(
+            JSON.stringify({ error: 'Nenhum campo para atualizar em update_deal' }),
+            { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+          );
+        }
+
+        const updated = await fetchWithBreaker("bitrix", `${bitrixWebhookUrl}/crm.deal.update`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: bitrixId, fields }),
+        });
+        if (!updated.ok) {
+          throw new Error(`Bitrix24 update deal error: ${updated.status}`);
+        }
+        const updatedData = await updated.json();
+        if (updatedData.error) {
+          throw new Error(`Bitrix24 update deal error: ${updatedData.error_description || updatedData.error}`);
+        }
+
+        const supabase = getSupabaseClient();
+        const mirror: Record<string, unknown> = { synced_at: new Date().toISOString() };
+        if (title) mirror.title = title;
+        if (typeof data?.value === 'number') mirror.value = data.value;
+        if (currency) mirror.currency = currency;
+        if (stage) mirror.stage = stage;
+        if (closeDate) mirror.close_date = closeDate;
+        if (companyId) mirror.bitrix_client_id = companyId;
+
+        const { error: mirrorError } = await supabase
+          .from('bitrix_deals')
+          .update(mirror)
+          .eq('bitrix_id', bitrixId);
+        if (mirrorError) {
+          log.warn('update_deal_mirror_failed', { bitrixId, error: mirrorError.message });
+        }
+
+        result = { id: bitrixId, updated: true, mirrored: !mirrorError };
         break;
       }
 

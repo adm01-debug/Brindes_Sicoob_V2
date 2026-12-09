@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { fetchProducts, productsState } = vi.hoisted(() => ({
@@ -53,7 +54,7 @@ describe('consulta administrativa de produtos', () => {
   });
 
   it('não oferece mutações quando o catálogo mestre está em modo somente leitura', () => {
-    render(<ProductsManager />);
+    render(<MemoryRouter><ProductsManager /></MemoryRouter>);
 
     expect(screen.getByText('Consulta de Produtos')).toBeInTheDocument();
     expect(screen.getByText(/modo somente leitura/i)).toBeInTheDocument();
@@ -69,12 +70,24 @@ describe('consulta administrativa de produtos', () => {
       stock: 12, is_active: true, is_featured: false, is_new: false, is_kit: false,
     }];
 
-    render(<ProductsManager />);
+    render(<MemoryRouter><ProductsManager /></MemoryRouter>);
     fireEvent.click(screen.getByRole('button', { name: 'Classificar marketing de Caneca Sicoob' }));
 
     expect(screen.getByRole('dialog', { name: 'Curadoria de marketing' })).toBeInTheDocument();
     expect(screen.getByText('Taxonomia local de produto-1')).toBeInTheDocument();
     expect(screen.getByText(/não alteram o catálogo mestre/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /novo produto/i })).not.toBeInTheDocument();
+  });
+
+  it('leva o produto para a pagina de edicao do catalogo mestre', () => {
+    productsState.products = [{
+      id: 'produto-1', sku: 'SIC-001', name: 'Caneca Sicoob', images: [], price: 42,
+      stock: 12, is_active: true, is_featured: false, is_new: false, is_kit: false,
+    }];
+
+    render(<MemoryRouter><ProductsManager /></MemoryRouter>);
+
+    const editar = screen.getByRole('link', { name: 'Editar Caneca Sicoob' });
+    expect(editar).toHaveAttribute('href', '/admin/cadastros/produtos/produto-1');
   });
 });

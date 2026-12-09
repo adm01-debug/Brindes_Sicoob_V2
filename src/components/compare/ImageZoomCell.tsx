@@ -8,9 +8,10 @@ interface Props {
   alt: string;
   className?: string;
   zoomLevel?: number;
+  onClick?: () => void;
 }
 
-export function ImageZoomCell({ src, alt, className = "", zoomLevel = 2 }: Props) {
+export function ImageZoomCell({ src, alt, className = "", zoomLevel = 2, onClick }: Props) {
   const [show, setShow] = useState(false);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const ref = useRef<HTMLDivElement>(null);
@@ -30,6 +31,7 @@ export function ImageZoomCell({ src, alt, className = "", zoomLevel = 2 }: Props
       onMouseEnter={() => setShow(true)}
       onMouseLeave={() => setShow(false)}
       onMouseMove={onMove}
+      onClick={onClick}
     >
       <img src={src} alt={alt} loading="lazy" className="w-full h-full object-contain" />
       {show && (

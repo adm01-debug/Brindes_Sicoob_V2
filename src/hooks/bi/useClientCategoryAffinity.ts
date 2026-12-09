@@ -38,8 +38,11 @@ export interface CategoryAggregate {
   revenuePrevious: number;
   /** Variação % entre janela recente e anterior (null se sem dados anteriores) */
   deltaPct: number | null;
-  /** Tendência categórica baseada em deltaPct (limiar ±15%) */
-  trend: "up" | "down" | "stable";
+  /**
+   * Tendência categórica baseada em deltaPct (limiar ±15%).
+   * null = o RPC é agregado, sem janela temporal: não se afirma tendência.
+   */
+  trend: "up" | "down" | "stable" | null;
   /** Top produtos REAIS dessa categoria (até 5) */
   topProducts: Array<{
     productId: string | null;
@@ -51,9 +54,17 @@ export interface CategoryAggregate {
   }>;
 }
 
+export type ClientCategoryDataStatus = "available" | "insufficient" | "unavailable";
+
 export interface ClientCategoryAffinityResult {
   isMock: boolean;
   realProductsCount: number;
+  /**
+   * "available" = há categoria com atividade real medida;
+   * "insufficient" = o RPC respondeu, mas sem atividade (não se inventa afinidade);
+   * "unavailable" = a consulta falhou; a tela não pode exibir ausência de histórico.
+   */
+  dataStatus: ClientCategoryDataStatus;
   /** Categorias ordenadas por receita desc */
   categories: CategoryAggregate[];
   /** Categoria favorita (top 1) — null se nenhuma */
@@ -89,6 +100,7 @@ function buildDemoResult(): ClientCategoryAffinityResult {
   return {
     isMock: true,
     realProductsCount: 0,
+    dataStatus: "available",
     categories,
     favorite: categories[0] ?? null,
   };
@@ -158,8 +170,11 @@ function categoryDelta(category: CategoryAggregate) {
   return category.revenueRecent > 0 ? 100 : null;
 }
 
-function categoryTrend(delta: number | null): CategoryAggregate["trend"] {
-  if (delta === null) return "stable";
+export function categoryTrend(delta: number | null, previous: number, recent: number): CategoryAggregate["trend"] {
+  // Sem base de comparacao nao se afirma tendencia: a categoria nao tem historico
+  // anterior suficiente (ex.: cliente novo). "stable" mentiria nesse caso.
+  if (delta === null) return null;
+  if (previous === 0) return recent > 0 ? "up" : null;
   if (delta > 15) return "up";
   if (delta < -15) return "down";
   return "stable";
@@ -175,7 +190,7 @@ function finalizeCategories(byCategory: Map<string, CategoryAggregate>) {
         ...category,
         revenueSharePct: (category.totalRevenue / totalRevenue) * 100,
         deltaPct,
-        trend: categoryTrend(deltaPct),
+        trend: categoryTrend(deltaPct, category.revenuePrevious, category.revenueRecent),
         topProducts: category.topProducts.sort((a, b) => b.revenue - a.revenue).slice(0, 5),
       };
     })
@@ -204,19 +219,33 @@ export function useClientCategoryAffinity(clientId?: string) {
   const result = useMemo<ClientCategoryAffinityResult>(() => {
     if (demo) return buildDemoResult();
     const rows = query.data ?? [];
-    if (rows.length === 0) {
-      return { isMock: false, realProductsCount: 0, categories: [], favorite: null };
+    // Linha zerada não é atividade: promover a "categoria favorita" seria inventar afinidade.
+    const activeRows = rows.filter(
+      (row) =>
+        (Number(row.occurrences) || 0) > 0 ||
+        (Number(row.total_quantity) || 0) > 0 ||
+        (Number(row.total_revenue) || 0) > 0,
+    );
+    if (activeRows.length === 0) {
+      return {
+        isMock: false,
+        realProductsCount: 0,
+        dataStatus: query.isError ? "unavailable" : "insufficient",
+        categories: [],
+        favorite: null,
+      };
     }
 
-    const categories = finalizeCategories(aggregateCategories(rows));
+    const categories = finalizeCategories(aggregateCategories(activeRows));
 
     return {
       isMock: false,
-      realProductsCount: rows.length,
+      realProductsCount: activeRows.length,
+      dataStatus: query.isError ? "unavailable" : "available",
       categories,
       favorite: categories[0] ?? null,
     };
-  }, [demo, query.data]);
+  }, [demo, query.data, query.isError]);
 
   return {
     ...result,

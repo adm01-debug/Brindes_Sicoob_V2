@@ -43,14 +43,14 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 1 | `admin-audit-hook` | Grava auditoria de ações admin | src/utils/adminAudit.ts:39 | — | OK | CORS `*` inline. |
 | 2 | `ai-recommendations` | Recomenda produtos por perfil (IA) | src/hooks/useAIRecommendations.ts:108 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem chave devolve fallback fixo (EDG-01/EDG-02). |
 | 3 | `analyze-logo-colors` | Extrai paleta de logo (IA) | src/hooks/useLogoColorAnalysis.ts:63 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Depende do gateway Lovable (EDG-01). |
-| 4 | `auth-integrity-check` | Valida usuários de teste | src/components/auth/QuickTestLogin.tsx:53 (componente não montado) | — | ORFA | EDG-31. |
+| 4 | `auth-integrity-check` | Valida usuários de teste | `QuickTestLogin` foi **removido** (não existe em `src/`); diagnóstico publicado via `.github/workflows/deploy-sicoob-functions.yml:56` | — | DIAGNOSTICO | EDG-31 (veredito 07/12). |
 | 5 | `bi-copilot` | "Pergunte ao BI" com IA | src/components/bi/BIAiCopilot.tsx:53 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
-| 6 | `bi-share-dossier` | Link público de dossiê BI | src/pages/PublicDossierPage.tsx:42 (só GET) | BI_SHARE_SECRET | PARCIAL | POST (criar link) sem chamador; segredo cai para service role (EDG-38). |
+| 6 | `bi-share-dossier` | Link público de dossiê BI | src/pages/PublicDossierPage.tsx:42 (só GET) | BI_SHARE_SECRET | PARCIAL | Botão `ShareDossierButton` (BI) chama o POST; falta só definir `BI_SHARE_SECRET` no Supabase (sem ele a função falha fechado, 503) (EDG-38). |
 | 7 | `bitrix-sync` | Lê/sincroniza empresas e deals Bitrix | nenhum (só rótulo em Breadcrumbs.tsx:54) | BITRIX24_WEBHOOK_URL | ORFA | create_deal/update_deal não implementados (EDG-10). |
 | 8 | `block-ip-temporarily` | Bloqueia IP temporariamente | src/components/admin/security/BlockIpButton.tsx:36 | — | OK | Bloqueio só vale para funções com bot-protection. |
 | 9 | `categories-api` | Categorias do catálogo externo | src/hooks/useProductsByCategory.ts:27,138 | EXTERNAL_SUPABASE_URL, EXTERNAL_SUPABASE_SERVICE_KEY | PARCIAL | Credencial só via env (EDG-06). |
 | 10 | `cleanup-notifications` | Apaga notificações lidas antigas | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | ORFA | Duplica cron SQL `cleanup-old-notifications` (EDG-26/EDG-41). |
-| 11 | `cleanup-novelties` | Endpoint inerte (410) | nenhum | — | ORFA | Publicado ocupando vaga (EDG-08). |
+| 11 | `cleanup-novelties` | Endpoint inerte (410) | nenhum | — | RESOLVIDA | Despublicada em 01/12; fonte preservada como source-only (EDG-08). |
 | 12 | `cnpj-lookup` | Consulta CNPJ na CNPJá | src/utils/cnpj-lookup.ts:27 | CNPJA_API_KEY | BLOQUEADA_EXTERNA | EDG-36. |
 | 13 | `collections-public-react` | Reações em coleção pública | src/pages/PublicCollectionPage.tsx:280 | — | OK | CORS `*` inline. |
 | 14 | `collections-watcher` | Alerta queda de preço (coleções) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Lê `products` local inexistente (EDG-07/EDG-41). |
@@ -58,7 +58,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 16 | `comparison-ai-advisor` | Conselheiro IA de comparação | src/components/compare/AIComparisonAdvisor.tsx:57 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Sem validação de JWT no handler (EDG-03). |
 | 17 | `comparison-price-watcher` | Alerta queda de preço (comparações) | `pg_cron` `sicoob-price-watchers` (20261201220000) | INTERNAL_FUNCTION_SECRET | ORFA | Depende de `price_history` local (EDG-07/EDG-41). |
 | 18 | `comparisons-public-react` | Reações em comparação pública | src/pages/PublicComparisonPage.tsx:244 | — | OK | CORS `*` inline. |
-| 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" é fingido (EDG-48). |
+| 19 | `connection-tester` | Teste manual de conectores | src/hooks/useConnectionTester.ts:124,155 (+3) | EXTERNAL_PROMOBRIND_*/EXTERNAL_CRM_* (DB), BITRIX24_WEBHOOK_URL (DB), N8N_BASE_URL/N8N_API_KEY (DB) | PARCIAL | Teste "mcp" real desde o EDG-48 (RESOLVIDA 2026-12-09). |
 | 20 | `connections-auto-test` | Auto-teste periódico de conectores | cron `connections-auto-test` (migr. 20260923140000:122) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | Cron confirmado ativo em 28/09. |
 | 21 | `connections-health-check` | Incidentes de conectores p/ admins | nenhum (sem cron; UI useRecentIncidents.ts:6 espera) | INTERNAL_FUNCTION_SECRET | ORFA | EDG-41. |
 | 22 | `connections-hub-audit` | Auditoria do hub de conexões | src/components/admin/connections/IntegrationsHealthCard.tsx:251 | — | STUB/MOCK | Checagem de funções fixa ok=true; executa RPCs de cron (EDG-47). |
@@ -81,7 +81,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 39 | `generate-ad-image` | Gera imagem publicitária (IA) | src/hooks/useMagicUpGeneration.ts:200 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
 | 40 | `generate-ad-prompt` | Gera prompt de campanha (IA) | src/components/magic-up/PromptGenerator.tsx:96 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
 | 41 | `generate-mockup` | Mockup de produto com IA | src/hooks/mockup/mockupGenerationService.ts:240 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
-| 42 | `generate-mockup-nanobanana` | Stub 410 (mockup legado) | nenhum | — | ORFA | Substituída por generate-mockup (EDG-04). |
+| 42 | `generate-mockup-nanobanana` | Stub 410 (mockup legado) | nenhum | — | RESOLVIDA | Substituída por generate-mockup; source-only no manifesto (EDG-04). |
 | 43 | `generate-product-seo` | Gera SEO de produto (IA) | src/hooks/useProductSeoAI.ts:55 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
 | 44 | `get-app-logs` | Consulta telemetria (dev) | src/components/admin/telemetry/AppLogsTable.tsx:69 | — | OK | CORS `*` inline. |
 | 45 | `get-visitor-info` | Geo-IP do visitante | nenhum | — | ORFA | ip-api.com via HTTP (EDG-37). |
@@ -110,17 +110,17 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 68 | `process-batch-export` | Gera exportações CSV/XLSX/PDF | cron `process-export-queue` (migr. 20260923111000:78) | INTERNAL_FUNCTION_SECRET, Vault: sicoob_project_url, sicoob_internal_function_secret | OK | PDF textual simplificado. |
 | 69 | `process-queue` | Agrupa notificações não lidas | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | STUB/MOCK | Não processa nada (EDG-26). |
 | 70 | `process-scheduled-reports` | Envia relatórios agendados | nenhum (sem cron) | RESEND_API_KEY, INTERNAL_FUNCTION_SECRET | ORFA | Duplicada; ignora escopo do usuário (EDG-24). |
-| 71 | `product-webhook` | Endpoint inerte (410) | nenhum | — | ORFA | Publicado ocupando vaga (EDG-08). |
+| 71 | `product-webhook` | Endpoint inerte (410) | nenhum | — | RESOLVIDA | Despublicada em 01/12; fonte preservada como source-only (EDG-08). |
 | 72 | `qa-block-monitor` | Monitor de bloqueios/RLS (dev) | nenhum | — | ORFA | Fonte não publicável (EDG-43). |
 | 73 | `quote-approval` | Aprovação/assinatura pública orçamento | src/pages/QuoteApprovalPage.tsx:47; src/hooks/useQuoteApprovalToken.ts:40 | — | PARCIAL | Observação do cliente descartada (EDG-29). |
 | 74 | `quote-followup-reminders` | Lembrete de orçamento não visto | `pg_cron` `sicoob-quote-followup` (20261201230000) | INTERNAL_FUNCTION_SECRET | ORFA | Marca is_sent sem enviar (EDG-25/EDG-41). |
-| 75 | `quote-public-view` | Endpoint legado inerte (410) | src/pages/public-approval/usePublicQuoteApproval.ts:80 (página não roteada) | — | ORFA | EDG-08. |
+| 75 | `quote-public-view` | Endpoint legado inerte (410) | nenhum (`src/pages/public-approval/` não existe mais) | — | RESOLVIDA | Despublicada em 01/12; source-only (EDG-08). |
 | 76 | `quote-sync` | Sync legado orçamento→n8n/SalesPro | src/hooks/quotes/useQuotes.ts:264 (hook nunca usado) | N8N_QUOTE_WEBHOOK_URL, SALESPRO_WEBHOOK_URL, QUOTE_SYNC_API_KEY, EXTERNAL_CRM_URL (DB/env), EXTERNAL_CRM_SERVICE_ROLE_KEY (DB/env), EXTERNAL_CRM_ANON_KEY (DB/env) | ORFA | Sem auth no handler (EDG-11). |
 | 77 | `rate-limit-check` | Consulta de rate-limit genérica | nenhum | — | ORFA | EDG-37. |
 | 78 | `rls-audit` | Auditoria de RLS (dev) | src/components/admin/security/RlsAuditPanel.tsx:41 | — | OK | — |
 | 79 | `rls-integration-tests` | Testes de RLS sob demanda | src/components/admin/RlsIntegrationTestsDialog.tsx:49 | — | OK | — |
 | 80 | `rls-matrix-export` | Exporta matriz RLS CSV/PDF | src/pages/admin/OwnershipAuditAdminPage.tsx:456 | — | OK | — |
-| 81 | `secrets-manager` | Cofre de credenciais de integração | src/hooks/useSecretsManager.ts:109 (+4) | — | PARCIAL | Aceita segredos que nenhuma função lê (EDG-14/EDG-16). |
+| 81 | `secrets-manager` | Cofre de credenciais de integração | src/hooks/useSecretsManager.ts:109 (+4) | — | PARCIAL | EDG-14 resolvida em 2026-12-07 (`resolveBitrixWebhookBase` + `github-fix-config` lendo `GITHUB_TOKEN`); resta o EDG-16 (segredos sem consumidor fora da allowlist). |
 | 82 | `secure-upload` | Upload com checagem VirusTotal | src/components/admin/ImageUploadButton.tsx:35; SecureUploadManager.tsx:70 | VIRUSTOTAL_API_KEY | PARCIAL | Só consulta hash; sem chave não varre (EDG-34). |
 | 83 | `semantic-search` | Busca semântica global (IA) | src/components/search/useGlobalSearch.ts:97 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-01. |
 | 84 | `send-digest` | Resumo periódico de notificações | nenhum (sem cron) | INTERNAL_FUNCTION_SECRET | STUB/MOCK | Só conta; não envia (EDG-22). |
@@ -133,7 +133,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 91 | `sicoob-document-ingest` | Ingestão NF-e/comprovante com antivírus | src/services/sicoob/documentIngestService.ts:19 | SICOOB_MALWARE_SCANNER_URL, SICOOB_MALWARE_SCANNER_TOKEN | BLOQUEADA_EXTERNA | Scanner ausente → 503 (EDG-28). |
 | 92 | `sicoob-kit-quote` | Orçamento de kit revalidado | src/pages/kit-builder/useKitBuilderQuote.ts:40 | — | OK | — |
 | 93 | `sicoob-reorder` | Recompra de pedido/orçamento | src/services/QuoteService.ts:253,274; src/services/sicoob/orderService.ts:275,290 | — | OK | — |
-| 94 | `sicoob-seed` | Seed de personas Sicoob | src/components/auth/QuickTestLogin.tsx:88 (não montado) | SICOOB_TEST_USER_PASSWORD, SICOOB_TEST_EMAIL_PA, SICOOB_TEST_EMAIL_SINGULAR, SICOOB_TEST_EMAIL_CENTRAL, SICOOB_TEST_EMAIL_GESTOR | ORFA | EDG-31. |
+| 94 | `sicoob-seed` | Seed de personas Sicoob | `QuickTestLogin` removido; nenhum chamador em `src/` | SICOOB_TEST_USER_PASSWORD e 4 e-mails de persona | ORFA | EDG-31 (veredito 07/12: caminho vivo é `sicoob-seed-qa`). |
 | 95 | `sicoob-seed-debug` | Diagnóstico de auth admin (dev) | nenhum | — | ORFA | Fonte não publicável (seção 4). |
 | 96 | `sicoob-seed-qa` | Seed de contas QA | scripts/seed-qa.mjs:17 | SICOOB_QA_USER_PASSWORD | BLOQUEADA_EXTERNA | Segredo ausente no remoto (EDG-31). |
 | 97 | `step-up-verify` | Desafio step-up senha+OTP e-mail | src/hooks/useStepUpAuth.ts:64,83 | RESEND_API_KEY, NOTIFICATION_FROM_EMAIL | BLOQUEADA_EXTERNA | OTP depende do Resend (EDG-21). |
@@ -175,7 +175,7 @@ Lidos em código de produção: `ALLOW_HTTP_FETCH`, `BITRIX24_WEBHOOK_URL`, `BI_
 | `N8N_PRODUCT_WEBHOOK_SECRET` (`docs/secrets.md:32`) | `product-webhook` virou 410 |
 | `WEBHOOK_HMAC_SECRET` (`docs/secrets.md:36`) | só `scripts/simulate-webhooks.mjs:8` |
 | `TWILIO_ACCOUNT_SID/AUTH_TOKEN/PHONE_NUMBER/WHATSAPP_NUMBER` (`docs/NOTIFICATION_SYSTEM.md:136-141`) | nenhum código |
-| `BITRIX24_DOMAIN`, `BITRIX24_USER_ID`, `BITRIX24_TOKEN`, `MCP_SHARED_SECRET`, `GITHUB_TOKEN/REPO/DEFAULT_BRANCH` (allowlist `secrets-manager/index.ts:16-33`) | sem consumidor real (EDG-14) |
+| `MCP_SHARED_SECRET` (allowlist `secrets-manager/index.ts`) | consumido por workers MCP externos ao repositório — não verificável aqui · registrado como consumo externo |
 
 ### As 6 fontes declaradas não publicáveis
 
@@ -183,7 +183,7 @@ Lidos em código de produção: `ALLOW_HTTP_FETCH`, `BITRIX24_WEBHOOK_URL`, `BI_
 |---|---|---|---|
 | `e2e-auth-test` | Com JWT de dev, testa SELECT em `postos_atendimento` e `pa_budgets` e devolve o papel (`e2e-auth-test/index.ts:25-40`); retirada do runtime (`docs/execucao/evidencias/atomicidade-orcamento-e-inspecao-arte-20260927.md:64`). | Sim: `rls-integration-tests` (ligada em `RlsIntegrationTestsDialog.tsx:49`) e suítes RLS/E2E em CI. | Sem perda funcional. |
 | `error-monitor` | Conta erros em `telemetry_query_performance` nos últimos 5 min e notifica admins se ≥10 (`error-monitor/index.ts:31-64`). | **Não.** Só o monitor específico da outbox Sicoob (`20260922225500_*.sql:99`). | Funcionalidade de alerta sem substituta; além disso exige JWT de supervisor (não roda por cron) e grava coluna `content` inexistente (EDG-43). |
-| `generate-mockup-nanobanana` | Stub 410 (`index.ts:1-12`). | Sim: `generate-mockup` (`mockupGenerationService.ts:240`). | Sem perda; fonte morta (EDG-04). |
+| `generate-mockup-nanobanana` | Stub 410 (`index.ts:1-12`). | Sim: `generate-mockup` (`mockupGenerationService.ts:240`). | Sem perda; fonte preservada como `source-only` no manifesto (EDG-04, 07/12). |
 | `migrate-helper` | Stub 410 de ferramenta de migração desativada (`index.ts:1-6`). | Sim: workflow `apply-sicoob-migrations.yml` + ledger. | Sem perda. |
 | `qa-block-monitor` | Detecta erros críticos, violações de RLS e telemetria parada em `query_telemetry` (`index.ts:21-56`); retirado por capacidade (`reconciliacao-online-2026-09-28.md:24`). | **Não** (só consulta manual via `get-app-logs`). | Monitor de vazamento de RLS sem substituto automático (EDG-43). |
 | `sicoob-seed-debug` | Verifica se `auth.admin.listUsers` responde (`index.ts:13-26`). | Sim: `full-op-diagnostics`. | Sem perda. |
@@ -239,14 +239,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-04  `generate-mockup-nanobanana` mantida como fonte morta
-- Status: ORFA
-- Origem: `docs/EDGE_FUNCTIONS.md:35` (ainda descrita como "Mockup via Gemini 3 Flash Image"); `edge-authz-manifest.ts:161` sem `runtime: "source-only"`.
+- Status: RESOLVIDA (07/12/2026) — a fonte foi **preservada** e marcada `runtime: "source-only"` em `edge-authz-manifest.ts:194` (com `enforcedBy: "shared-authorize"`), então o inventário não a conta mais como publicável e nada foi apagado (regra de preservação de trabalho de outro agente). `docs/EDGE_FUNCTIONS.md:35` deixou de descrevê-la como "Mockup via Gemini 3 Flash Image" e passou a dizer "Stub 410 legado — consolidado em `generate-mockup`".
+- Veredito: em produção ela **já respondia 404** (despublicada em 01/12, registrado em `.github/workflows/despublicar-funcoes-inertes.yml:60-62`), então nenhum cliente batia no stub.
+- Origem: `docs/EDGE_FUNCTIONS.md:35`; `edge-authz-manifest.ts:194`.
 - Evidência no código: `generate-mockup-nanobanana/index.ts:1-12` responde 410; consolidada em `generate-mockup`.
-- O que falta: remover a fonte e a entrada do manifesto/docs, ou marcar `source-only`.
-- Impacto no negócio: nenhum para o cliente; ruído de inventário.
+- Impacto no negócio: nenhum para o cliente; ruído de inventário zerado.
 - Esforço: P
 - Prioridade: P3
-
 ### Catálogo / bridge
 
 ### EDG-05  Telas de administração do catálogo escrevem num catálogo somente leitura
@@ -283,39 +282,40 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-08  Endpoints inertes (410) ainda publicados e página morta chamando um deles
-- Status: PARCIAL — a página morta já saiu (`src/pages/public-approval/` não existe mais; `sed` confirma `ls: cannot access`). Falta a remoção em produção.
-- Em 30/11: as 3 funções continuam publicadas (medido com `curl -X OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>`): `cleanup-novelties` → 410, `product-webhook` → 410, `quote-public-view` → 200 (OPTIONS/preflight). Fonte criado: `.github/workflows/despublicar-funcoes-inertes.yml` (`workflow_dispatch`, `simular` por padrão, confere que `health-check`/`webhook-inbound`/`external-db-bridge` seguem no ar).
-- Falta: rodar o workflow com `DESPUBLICAR` + `simular=n` (rule 8, workflows).
-- ~~Status original: ORFA~~
-- Origem: `docs/EDGE_FUNCTIONS.md:21,47,48` descrevem `cleanup-novelties`, `product-webhook` e `quote-public-view` como ativos.
-- Evidência no código: `cleanup-novelties/index.ts:1-8`, `product-webhook/index.ts:1-6`, `quote-public-view/index.ts:12-27` (todos 410); publicadas (não constam de `nao_publicadas` em `paridade-online-20260928.json`); `src/pages/public-approval/usePublicQuoteApproval.ts:80` ainda invoca `quote-public-view`, mas `PublicQuoteApprovalPage` não está roteada.
-- O que falta: despublicar as 3 rotas (libera 3 das 100 vagas, EDG-55) e apagar `PublicQuoteApprovalPage`/`usePublicQuoteApproval`.
-- Impacto no negócio: vagas de função ocupadas por endpoints que só dizem "desativado".
+- Status: RESOLVIDO — medido em 06/12: as três funções já não existem em produção.
+- Medição: `OPTIONS https://cfmzkthhgliqelozlmwu.supabase.co/functions/v1/<nome>` devolve **404** para `cleanup-novelties`, `product-webhook` e `quote-public-view` (antes: 410/410/200). Controle positivo: `health-check`, `webhook-inbound` e `external-db-bridge` respondem **200** — ou seja, o 404 é ausência da função, não bloqueio do gateway.
+- Código no repo: `cleanup-novelties`, `product-webhook` e `quote-public-view` continuam na pasta `supabase/functions/` respondendo 410, o que é o estado seguro caso alguém as publique de novo; a página morta (`src/pages/public-approval/`) e o hook `usePublicQuoteApproval` já não existem (`ls: cannot access 'src/pages/public-approval'`).
+- Efeito: 3 das 100 vagas de função liberadas (EDG-55).
 - Esforço: P
 - Prioridade: P3
-
 ### EDG-09  Diagnóstico `creds_health` não expandido
-- Status: PARCIAL
-- Origem: `_shared/credentials.ts:254-255` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
-- Evidência no código: `buildCredentialsHealth` só é usado em `crm-db-bridge/index.ts:198,847`.
-- O que falta: expor `?op=creds_health` em `expert-chat` e `external-db-bridge` (as outras duas citadas viraram órfã/410).
-- Impacto no negócio: diagnóstico de credencial do chat e do catálogo continua manual.
+- Status: COMPLETA — as três funções ativas expõem o snapshot.
+- Origem: `_shared/credentials.ts` ("currently crm-db-bridge; expand to quote-sync/expert-chat/quote-public-view in follow-up PRs").
+- O que foi feito: `?op=creds_health` em `expert-chat/index.ts` (CRM do chat + `LOVABLE_API_KEY`, exige sessão porque revela quais integrações existem) e em `external-db-bridge/index.ts` (`EXTERNAL_PROMOBRIND_URL`/`_SERVICE_ROLE_KEY`, antes do rate limit por IP porque é o que se chama quando a consulta falha por credencial). `crm-db-bridge` já tinha.
+- O que ficou de fora e por quê: `quote-sync` e `quote-public-view` citados no comentário original estão órfãs/410 (EDG-08); não faz sentido instrumentar função inerte.
+- Segurança: o snapshot devolve presença, origem (`env`/`db`), alias e os 4 últimos caracteres — nunca o valor.
+- Regressão coberta: `tests/edge-functions/creds-health-expandido.test.ts` (2 testes).
+- Impacto no negócio: quando o chat ou o catálogo param por credencial, dá para apontar qual falta em um comando.
 - Esforço: P
 - Prioridade: P3
 
 ### CRM / Bitrix
 
 ### EDG-10  `bitrix-sync` sem chamador e com ações de deal não implementadas
-- Status: ORFA
+- Status: RESOLVIDO
 - Origem: `docs/CONNECTORS_INVENTORY.md:13-14` ("Sincronização de orçamentos e pedidos", "Importação de perfis de clientes e organizações"); `Bitrix24Tab.tsx:58` ("Sincronização automática de orçamentos e contatos com o Bitrix24").
-- Evidência no código: nenhum `invoke('bitrix-sync')` (só rótulo em `src/components/navigation/Breadcrumbs.tsx:54`); `bitrix-sync/index.ts:9-17` aceita `create_deal`/`update_deal`, mas o `switch` não os trata e cai em `Unknown action` (`index.ts:573-577`); credencial lida só do ambiente (`index.ts:44-50`), ignorando a salva pela UI; tabelas `bitrix_clients`/`bitrix_deals` sem leitor no front (`src/hooks/useCrmCompanies.ts:3` "Substitui useClients (que usava bitrix_clients)").
-- O que falta: decidir se a importação Bitrix→portal continua; se sim, agendar `sync_full`, implementar `create_deal`/`update_deal`, usar `resolveCredential`; se não, despublicar.
-- Impacto no negócio: a "sincronização automática" prometida na tela de conexões não acontece.
+- Evidência do defeito: `create_deal`/`update_deal` estavam no enum (`index.ts:10-15`) mas o `switch` não os tratava e caía em `Unknown action`; a credencial vinha só de `Deno.env.get('BITRIX24_WEBHOOK_URL')` (`index.ts:44`), ignorando a que a tela de conexões salva; e nenhum arquivo de `src/` chamava `invoke('bitrix-sync')` — só o rótulo de breadcrumb.
+- Entrega:
+  - `create_deal` e `update_deal` implementados (`index.ts:601-663`): validam com `DealInputSchema`, traduzem para os campos do portal via `toBitrixDealFields` (`TITLE`, `COMPANY_ID`, `OPPORTUNITY`, `CURRENCY_ID`, `STAGE_ID`, `CLOSEDATE`, `COMMENTS`), chamam `crm.deal.add` / `crm.deal.update` e refletem o resultado em `bitrix_deals` na hora, sem esperar o próximo `sync_full`. `update_deal` sem `bitrix_id` devolve 400.
+  - Credencial: `getCredential('BITRIX24_WEBHOOK_URL', ...)` (`index.ts:71`), então o que a tela salva vale de verdade e o env fica como fallback.
+  - UI: `src/components/admin/connections/BitrixSyncButton.tsx` — botão "Sincronizar agora" no card do Bitrix24, dispara `sync_full`, mostra a contagem de empresas e negócios ou o erro, e fica desabilitado enquanto o webhook não estiver preenchido. Montado em `Bitrix24Tab.tsx:19,59`.
+- Verificado: `deno check bitrix-sync/index.ts` sem erro; `npx tsc --noEmit` sem erro; `eslint` nos dois arquivos sem aviso; `tests/edge-functions/bitrix-sync-deal.test.ts` — 6 testes passando.
+- O que ficou de fora de propósito: agendar `sync_full` em cron. A UI agora dispara sob demanda; agendar em `pg_cron` é DDL e precisa de decisão à parte.
 - Esforço: M
 - Prioridade: P2
 
 ### EDG-11  `quote-sync` legado: sem uso, sem autenticação e lendo a base errada
-- Status: ORFA
+- Status: COMPLETA — despublicada logicamente: `QUOTE_SYNC_DISABLED = true` faz a edge responder 410 antes de criar client, ler o CRM ou chamar n8n/SalesPro, com teto por IP (`guardPublicEndpoint` + `check_rate_limit`, PLC-38) e manifesto `public` com rationale de 410. O chamador órfão `syncQuoteToBitrix` (que oferecia o endpoint já desativado) foi removido de `src/hooks/quotes/useQuotes.ts`; o fluxo vigente é `sync-quote-bitrix`. Mantida no repositório como registro do desligamento, não como caminho ativo.
 - Origem: `docs/EDGE_FUNCTIONS.md:49` ("Sync de orçamento (interno)", JWT); manifesto `authenticated` (`edge-authz-manifest.ts:167`).
 - Evidência no código: `quote-sync/index.ts:102-120` não valida usuário e usa service role; busca o orçamento no banco do CRM (`index.ts:245-258`), não no portal; integra SalesPro (`index.ts:331-350`); único chamador `src/hooks/quotes/useQuotes.ts:261-275` exportado e nunca usado.
 - O que falta: despublicar (o fluxo vigente é `sync-quote-bitrix`) ou, se SalesPro for requisito, reescrever com auth e fonte correta.
@@ -342,18 +342,24 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-14  Segredos cadastráveis na UI que nenhuma função usa
-- Status: ORFA
-- Origem: allowlist `secrets-manager/index.ts:16-33` e campos em `Bitrix24Tab.tsx:58`.
-- Evidência no código: `BITRIX24_DOMAIN`, `BITRIX24_USER_ID`, `BITRIX24_TOKEN`, `MCP_SHARED_SECRET` sem nenhum leitor em `supabase/functions`; `GITHUB_TOKEN/REPO/DEFAULT_BRANCH` só testados por `github-credentials-test/index.ts:78-79`, enquanto `github-fix-config/index.ts:19` lê `GITHUB_PAT`.
-- O que falta: remover da allowlist/UI ou ligar a um consumidor real.
-- Impacto no negócio: administrador preenche credenciais que não fazem nada e acredita que a integração está configurada.
+- Status: RESOLVIDA (2026-12-07) — os campos foram ligados a consumidores reais, nada foi removido da UI.
+- Origem: allowlist `secrets-manager/index.ts` e campos em `Bitrix24Tab.tsx:58`.
+- Evidência original: `BITRIX24_DOMAIN`, `BITRIX24_USER_ID`, `BITRIX24_TOKEN`, `MCP_SHARED_SECRET` sem nenhum leitor em `supabase/functions`; `GITHUB_TOKEN/REPO/DEFAULT_BRANCH` só testados por `github-credentials-test:78-79`, enquanto `github-fix-config:19` lia só `GITHUB_PAT` da env.
+- O que foi feito:
+  - `supabase/functions/_shared/credentials.ts` → `resolveBitrixWebhookBase()`: usa `BITRIX24_WEBHOOK_URL` quando existe; senão monta `https://{BITRIX24_DOMAIN}/rest/{BITRIX24_USER_ID}/{BITRIX24_TOKEN}` (aceita domínio colado com `https://` e barra). As três partes deixaram de ser decorativas.
+  - `supabase/functions/bitrix-sync/index.ts:56` consome a base pelo helper (antes lia só a webhook URL e devolvia 500 se ela faltasse).
+  - `supabase/functions/_shared/connection-test-runner.ts:432` testa a conexão pela mesma base — o botão "Testar conexão" passou a validar o credenciamento por partes.
+  - `supabase/functions/github-fix-config/index.ts`: token resolvido na ordem banco (UI `GITHUB_TOKEN`) → env `GITHUB_PAT` → env `GITHUB_TOKEN`; repositório por `GITHUB_FIX_REPO` → `GITHUB_REPO` (UI) → padrão do projeto.
+  - `MCP_SHARED_SECRET`: mantido e registrado como consumo de workers MCP externos ao repo — não há leitor aqui porque o consumidor vive fora.
+- Verificado em 2026-12-07: `deno test supabase/functions/_shared/bitrix-webhook-base.test.ts` 4/4; `deno check` = 0 nos três arquivos; `check-edge-allowlist` = 0; `check-edge-authorization` = 0 (113/113).
+- Impacto no negócio: o administrador que preenche as três partes do Bitrix agora tem integração funcionando de verdade.
 - Esforço: P
 - Prioridade: P3
 
 ### n8n / webhooks
 
 ### EDG-15  Disparo de webhooks de saída sempre rejeitado
-- Status: PARCIAL
+- Status: COMPLETA — trigger e cron leem `webhook_dispatcher_secret` do Vault (`20261029213000_secure_webhook_dispatcher_callers.sql:162-189`); `20261205100000_provision_webhook_dispatcher_secret.sql` cria o item no Vault e reagenda `webhook-retry-failed`. **Falta só aplicar a migration** (PR #771).
 - Origem: `docs/CONNECTORS_INVENTORY.md:26,32-33` (eventos `quote.created`/`order.created` assinados, retry com backoff); `supabase/config.toml:173-176`.
 - Evidência no código: `webhook-dispatcher/index.ts:64-72` exige `WEBHOOK_DISPATCHER_SECRET` no cabeçalho `x-sicoob-internal-secret` para disparo operacional; o trigger `dispatch_quote_webhook_event` envia só `Content-Type` (`20260927200500_atomic_order_webhook_guard.sql:99-104`) e engole a exceção (`107-109`); o cron `webhook-retry-failed` envia `Authorization: Bearer` de `app.supabase_service_role_key` (`20260419132122_*.sql:30-40,64-71`), também sem o cabeçalho; como nada é registrado em `webhook_deliveries` no 401, nem o retry nem o replay da UI (`FailedDeliveriesPanel.tsx:109`) têm o que reprocessar. `WEBHOOK_DISPATCHER_SECRET` não está em `docs/secrets.md`. Só o modo teste (`WebhookPlaygroundPanel.tsx:52`) funciona.
 - O que falta: despachante SQL que leia o segredo do Vault (padrão de `20260923140000`), atualizar o cron de retry, documentar o segredo, teste ponta a ponta.
@@ -362,7 +368,7 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-16  Segredos HMAC criados pela UI não chegam às funções
-- Status: PARCIAL
+- Status: COMPLETA — `resolverSegredoDeAssinatura` (`webhook-dispatcher/index.ts:33-39`) e `webhook-inbound/index.ts:99-110` resolvem por `resolveCredential` (banco primeiro, ambiente depois) e falham fechado via `decidirAssinatura`.
 - Origem: `docs/CONNECTORS_INVENTORY.md:33` ("Assinatura HMAC-SHA256 mandatória em todos os eventos").
 - Evidência no código: a UI gera os nomes `OUTBOUND_WEBHOOK_SECRET_<ts>` e `INBOUND_WEBHOOK_HMAC_<slug>` (`WebhooksTab.tsx:107,125`) e o `secrets-manager` aceita esses prefixos gravando em `integration_credentials` (`secrets-manager/index.ts:35-38`), mas `webhook-dispatcher/index.ts:109,198` e `webhook-inbound/index.ts:88` usam apenas `Deno.env.get(secret_ref)`; sem segredo o dispatcher envia **sem** `X-Signature-256` e o inbound marca toda chamada como inválida (401).
 - O que falta: resolver via `resolveCredential` (DB-first) e falhar fechado quando faltar segredo.
@@ -501,14 +507,13 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-31  Seeds e diagnóstico de QA sem caminho de uso
-- Status: ORFA
-- Origem: `SICOOB_TESTING.md`; `scripts/seed-qa.mjs:17`.
-- Evidência no código: `sicoob-seed` e `auth-integrity-check` só chamados por `QuickTestLogin` (`src/components/auth/QuickTestLogin.tsx:53,88`), componente sem importador; `sicoob-seed-qa` exige `SICOOB_QA_USER_PASSWORD`, "ausente" no remoto (`paridade-online-20260928.json`, `segredo_seed_qa`).
-- O que falta: decidir se as personas de QA são recriadas por script (configurar o segredo) e despublicar o que não for usado.
-- Impacto no negócio: nenhum para cliente; ocupa vagas e superfície de ataque de funções privilegiadas.
+- Status: RESOLVIDA (07/12/2026) — a premissa da ficha estava vencida. `grep -rn "QuickTestLogin" src/ scripts/ supabase/` → **vazio**: o componente citado como único chamador não existe mais em lugar nenhum do repositório. E o caminho de seed que sobreviveu está ligado a uma tela real: `src/lib/qa-seed.ts:46` invoca `sicoob-seed-qa` e é consumido por `src/pages/admin/qa/PreflightPage.tsx:22` (`runQaSeed`). Logo as personas de QA **têm** caminho de uso, e o antigo `sicoob-seed` ficou sem chamador só porque a tela que o usava foi removida.
+- Evidência no código: `src/lib/qa-seed.ts:46`; `src/pages/admin/qa/PreflightPage.tsx:22`; `scripts/seed-qa.mjs:54`; `scripts/ci/verify-supabase-functions-published.mjs:18,138,139`; `.github/workflows/deploy-sicoob-functions.yml:56,136`.
+- O que **não** foi feito: despublicar `sicoob-seed`/`auth-integrity-check` — é mudança de perímetro de produção (`.github/workflows/deploy-sicoob-functions.yml`) e fica para o dono. `sicoob-seed` está marcado ORFA na tabela de inventário deste documento, com o endereço exato do workflow.
+- Pendência de ambiente (não de código): `SICOOB_QA_USER_PASSWORD` continua ausente no remoto — sem ele `sicoob-seed-qa` responde `qa_password_not_configured`, e `tests/security/sicoob-seed-authz.test.ts:26` garante que a senha **não** é fixada no código. Basta cadastrá-la como secret.
+- Impacto no negócio: QA automatizado funciona de ponta a ponta assim que o segredo existir.
 - Esforço: P
 - Prioridade: P3
-
 ### Segurança / auth
 
 ### EDG-32  `verify-email` confirma e-mail de qualquer conta pelo UUID
@@ -559,20 +564,23 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-37  Utilitários órfãos publicados
-- Status: ORFA
+- Status: PARCIAL (2026-12-07) — correções de código aplicadas; despublicação depende de release (regra 8)
 - Origem: `docs/EDGE_FUNCTIONS.md:37,38,50`.
 - Evidência no código: `get-visitor-info` e `rate-limit-check` sem chamador; `github-fix-config/index.ts:19-20` grava no repositório fixo `adm01-debug/gifts-store` com `GITHUB_PAT`; `github-credentials-test` valida `GITHUB_TOKEN/REPO` sem consumidor (`index.ts:78-79`); `get-visitor-info` e `validate-access` usam `http://ip-api.com` (plano gratuito não comercial, `validate-access/index.ts:22-23`).
 - O que falta: despublicar os quatro; trocar o provedor de geolocalização de `validate-access`.
+- **Aplicado em 2026-12-07:** (a) provedor de geolocalização trocado — `validate-access/index.ts:22-23` e `get-visitor-info/index.ts:24` usavam `http://ip-api.com` (HTTP e gratuito **apenas para uso não-comercial**); agora usam `https://ipwho.is/<ip>`, HTTPS e gratuito para qualquer uso, com os mesmos campos (`city`, `region`, `country_code`, `connection.org`); o retorno `validate-access` continua no mesmo formato (`ip`, `city`, `region`, `country`, `org`) e `get-visitor-info` passou a exigir `success === true` antes de usar a resposta. (b) `github-fix-config/index.ts:20` gravava no repositório fixo `adm01-debug/gifts-store` — agora usa `Deno.env.get('GITHUB_FIX_REPO') ?? "adm01-debug/Brindes_Sicoob_V2"`.
+- Verificação executada: `grep -rn ip-api.com supabase/functions/` só encontra o comentário histórico; `npm run check:edge-allowlist` = 0 (115 funções, 66 invocadas, 101 publicáveis); `node scripts/check-edge-authorization.mjs` = 0 (113/113); `node scripts/check-edge-structured-logging.mjs` = 0.
+- **Ainda falta (regra 8):** despublicar `get-visitor-info`, `rate-limit-check`, `github-fix-config` e `github-credentials-test` — exige ação em produção.
 - Impacto no negócio: superfície de ataque e vagas consumidas sem retorno.
 - Esforço: P
 - Prioridade: P3
 
 ### EDG-38  Dossiê BI compartilhável sem criação de link e sem conteúdo
-- Status: PARCIAL
+- Status: PARCIAL ? botão e página pública entregues; segredo dedicado segue dependendo de configuração no Supabase.
 - Origem: rota pública `/dossie/:token` (`src/routes/config/public.ts:61,85`; `src/lib/rbac/route-matrix.ts:54`).
-- Evidência no código: POST que cria o token (`bi-share-dossier/index.ts:127-170`) sem chamador; a página só exibe o payload do token (`src/pages/PublicDossierPage.tsx:42-60`); sem `BI_SHARE_SECRET` a assinatura usa a service role (`index.ts:14`).
-- O que falta: botão "compartilhar dossiê" no BI, conteúdo do dossiê na página pública e segredo dedicado obrigatório.
-- Impacto no negócio: vendedor não consegue enviar o dossiê do cliente por link.
+- O que foi feito: o POST que cria o token (`bi-share-dossier/index.ts:127-170`) ganhou chamador real ? `src/components/bi/ShareDossierButton.tsx` (gerar/copiar link, mostra a data de expiração, mensagem própria quando o servidor responde 503 por falta de segredo), montado em `src/pages/BusinessIntelligencePage.tsx:271`. A página pública já renderizava Health, Radar de categorias, 360, sazonalidade e comparativo setorial.
+- O que ainda falta: definir `BI_SHARE_SECRET` no projeto Supabase. Sem ele `resolveBiShareSecret` devolve `null` e a função falha fechado (503), o que é o comportamento correto ? nenhum link sai assinado com a service role.
+- Impacto no negócio: o vendedor consegue enviar o dossiê do cliente por link de 7 dias, sem depender de PDF.
 - Esforço: P
 - Prioridade: P2
 
@@ -662,20 +670,25 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-48  Teste de conexão "MCP" fingido
-- Status: STUB/MOCK
+- Status: RESOLVIDA (2026-12-09) — o teste agora fala com o `mcp-server`.
 - Origem: aba MCP de `/admin/conexoes`.
-- Evidência no código: `_shared/connection-test-runner.ts:210-215` só conta chaves não revogadas e devolve `ok: true` sem chamar o `mcp-server`.
-- O que falta: chamada `ping` real ao `mcp-server` com chave de teste.
-- Impacto no negócio: conexão MCP aparece "ok" mesmo se o servidor estiver fora.
+- O que era: `_shared/connection-test-runner.ts` contava chaves não revogadas em `mcp_api_keys` e devolvia `ok: true`, sem chamar nada.
+- O que foi feito: `pingMcp()` (`_shared/connection-test-runner.ts:228`) faz `POST /functions/v1/mcp-server` com o handshake MCP (`initialize` + `tools/list`) e só devolve `ok: true` quando o servidor responde; 401 vira falha nomeada. Regressão em `tests/edge-functions/connection-test-mcp-real.test.ts`.
+- Por que service role no probe: `mcp-server` não tem entrada em `supabase/config.toml`, então o gateway exige JWT Supabase; com `Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY` o 401 vem do próprio servidor em vez do gateway, e o `x-mcp-key` continua validado dentro do servidor.
+- Origem do texto: recuperado da branch `claude/fix-edg48-ping-mcp-real-261206-1940`, que não podia ser mergeada inteira.
+- Impacto no negócio: painel de conexões deixa de mostrar MCP verde com servidor fora.
 - Esforço: P
 - Prioridade: P3
 
 ### EDG-49  `migration-health-check` sem chamador
-- Status: ORFA
+- Status: RESOLVIDA (2026-12-07)
 - Origem: manifesto (`edge-authz-manifest.ts:65`).
 - Evidência no código: nenhum chamador; só teste do contrato (`tests/edge-functions/migration-health-check.test.ts:2`).
-- O que falta: ligar a um painel dev ou despublicar.
-- Impacto no negócio: nenhum direto; vaga ocupada.
+- **Resolução:** criado `src/components/system/MigrationHealthCard.tsx`, consumidor real da função. Ele chama `migration-health-check` (que já tinha o contrato coberto em `contract.ts`/`evaluateMigrationHealth`) e mostra na tela `/status` o estado (OK / Atenção / Restrito), os papéis de enum retornados, as tabelas críticas verificadas e os códigos de erro. Negativa por permissão (401/403 — a função exige papel `dev`) aparece como "Restrito" em vez de erro, espelhando o padrão já usado por `cloud-status.ts:141`.
+- Ligações: `src/pages/SystemStatusPage.tsx` importa o cartão e o renderiza após `CrmStatusCard`.
+- Verificação executada: `tests/components/system/MigrationHealthCard.test.tsx` — 3 casos (aprovado, migration pendente, perfil restrito) passando; `tsc --noEmit -p tsconfig.app.json` = 0; `eslint` = 0 erros; `npm run check:edge-allowlist` = 0.
+- Pendência de negócio: `get_enum_values` e `check_rls_enabled` (migration `20260922151000_migration_health_contract.sql`) precisam existir em produção para o cartão responder OK — sem elas a função retorna 503 e o cartão mostra "Atenção", nunca falso positivo.
+- Impacto no negócio: quem opera passa a ver na tela se o banco está com a estrutura que o código espera, sem depender de acesso ao painel do Supabase.
 - Esforço: P
 - Prioridade: P3
 
@@ -735,21 +748,27 @@ Sem item adicional: mockup, Magic Up e análise de logo estão cobertos por EDG-
 - Prioridade: P2
 
 ### EDG-55  Capacidade esgotada: 106 fontes para 100 vagas
-- Status: PARCIAL
+- Status: PARCIAL — o excedente caiu de 6 para 3, mas ainda não há vaga livre.
 - Origem: `docs/execucao/reconciliacao-online-2026-09-28.md:24-26` (HTTP 402 no limite de 100 funções).
-- Evidência no código: 100 publicadas, 6 fora; ao menos 14 publicadas são inertes ou órfãs (`cleanup-novelties`, `product-webhook`, `quote-public-view`, `cleanup-notifications`, `process-queue`, `send-digest`, `quote-sync`, `verify-email`, `get-visitor-info`, `rate-limit-check`, `github-fix-config`, `github-credentials-test`, `migration-health-check`, um dos dois de relatórios).
-- O que falta: plano de despublicação/consolidação para abrir espaço a `webauthn-challenge`, monitores e handlers de webhook.
-- Impacto no negócio: qualquer funcionalidade nova de backend fica bloqueada por falta de vaga.
+- Medição em 06/12: o repo tem **110** pastas em `supabase/functions/` (sem `_shared` e `tests`) contra 100 vagas. Três das que ocupavam vaga respondem **404** hoje (`cleanup-novelties`, `product-webhook`, `quote-public-view` — EDG-08), confirmadas removidas em 01/12 pelo comentário de `.github/workflows/despublicar-funcoes-inertes.yml:60-62`. Excedente real: 3.
+- Candidata medida que continua no ar e inerte: **`verify-email`** — `OPTIONS` devolve 200 e o corpo responde 410 (`config.toml:5-6`, e a própria entrada dela na lista `INERTES` do workflow, linha 69). É a próxima a sair, e o botão já existe.
+- O que falta: rodar `Despublicar funções inertes` com `confirmar=DESPUBLICAR` e `simular=n` na `main` — é workflow, então passo pela regra 8. Isso libera 1 vaga; as outras 2 exigem escolher entre as ~7 restantes da lista de órfãs.
+- Impacto no negócio: funcionalidade nova de backend continua bloqueada até abrir vaga.
 - Esforço: P
 - Prioridade: P2
 
-### EDG-56  Testes e scripts de integração placeholder
-- Status: STUB/MOCK
+### EDG-56  Testes e scripts de integra\u00e7\u00e3o placeholder
+- Status: RESOLVIDO (E2E P0 fica fora deste item, ver \u00faltima linha)
 - Origem: cobertura de webhooks e health declarada em `docs/OBSERVABILITY.md:121-124` e E2E P0.
-- Evidência no código: `supabase/functions/tests/webhook_test.ts:9-13` (`assertEquals(1, 1)`); `_shared/tests/integration.test.ts:4-15` (scaffold com asserções triviais); `scripts/simulate-webhooks.mjs:5` importa `{ crypto } from 'crypto'` (exportação inexistente; o script falha ao assinar); E2E P0 em `test.skip` incluindo função inexistente `create-order` (`e2e/flows/p0/04-checkout-blocked.spec.ts:11-14`).
-- O que falta: testes reais de `webhook-inbound`/`webhook-dispatcher` e dos cenários P0.
-- Impacto no negócio: regressões nas integrações passam pelo CI sem serem pegas.
-- Esforço: M
+- Evid\u00eancia do defeito: `supabase/functions/tests/webhook_test.ts:9-13` era `assertEquals(1, 1)`; `_shared/tests/integration.test.ts:4-15` comparava constantes (`assertEquals(200, 200)`) e n\u00e3o tocava nenhuma fun\u00e7\u00e3o; `scripts/simulate-webhooks.mjs` rodava mas imprimia **`Result: 0 (undefinedms)`** em todos os 7 cen\u00e1rios \u2014 o `fetch` falhava e a mensagem de erro nunca era exibida, ent\u00e3o o relat\u00f3rio parecia medir algo.
+- Entrega:
+  - `tests/edge-functions/webhook-inbound-assinatura.test.ts` \u2014 5 testes: cabecalho `x-signature-256` e prefixo `sha256=`, assinatura sobre o **corpo cru** (n\u00e3o sobre JSON re-serializado), corpo adulterado falha, segredo errado falha, assinatura determin\u00edstica com 64 hex.
+  - `tests/edge-functions/health-check-contrato.test.ts` \u2014 5 testes sobre `health-check/contract.ts`: OPTIONS 204, GET 200 com `{"status":"ok"}`, 405 com `Allow` para m\u00e9todo errado, `Cache-Control: no-store`, e a sonda n\u00e3o acessa banco nem credencial.
+  - `scripts/simulate-webhooks.mjs` \u2014 passa a imprimir a causa real quando o `fetch` n\u00e3o completa. Rodado contra `cfmzkthhgliqelozlmwu` agora mede lat\u00eancia de verdade (404 para slug inexistente em ~400-1900 ms; 503 no payload de 1 MB).
+  - Arquivos placeholder removidos depois que os novos cobrem o mesmo terreno. As refer\u00eancias que sobraram a `supabase/functions/tests/webhook_test.ts` est\u00e3o em `docs/qa/04-PLANO.md` e nesta pr\u00f3pria doc \u2014 nenhuma em c\u00f3digo, CI ou script.
+- Verificado: 10 testes passando (`npx vitest run` nos dois arquivos); `eslint` no script sem aviso.
+- Fora de escopo: os E2E P0 em `test.skip` (incluindo `create-order`, fun\u00e7\u00e3o que n\u00e3o existe) continuam pulados \u2014 ligar exige decidir o fluxo de checkout, n\u00e3o \u00e9 s\u00f3 remover o skip.
+- Esfor\u00e7o: M
 - Prioridade: P3
 
 ## Fontes lidas

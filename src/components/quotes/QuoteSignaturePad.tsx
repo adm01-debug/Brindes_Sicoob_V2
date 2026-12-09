@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Eraser, PenLine, ShieldCheck, Info } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,8 @@ interface QuoteSignaturePadProps {
     name: string; 
     document: string; 
     signatureDataUrl: string;
+    /** EDG-29: observacao opcional do cliente (vai no body da edge). */
+    notes: string | null;
     metadata: {
       ip?: string;
       userAgent: string;
@@ -39,6 +42,7 @@ function useSignature(onSign: QuoteSignaturePadProps["onSign"]) {
   const [hasSignature, setHasSignature] = useState(false);
   const [name, setName] = useState("");
   const [document, setDocument] = useState("");
+  const [notes, setNotes] = useState("");
   const clear = () => {
     sigCanvas.current?.clear();
     setHasSignature(false);
@@ -50,9 +54,11 @@ function useSignature(onSign: QuoteSignaturePadProps["onSign"]) {
     if (!validDocument(document)) return void toast.error("Documento (CPF/CNPJ) inválido.");
     const dataUrl = sigCanvas.current?.getTrimmedCanvas().toDataURL("image/png");
     if (dataUrl) onSign({ name: name.trim(), document: document.replace(/\D/g, ""), signatureDataUrl: dataUrl,
+      notes: notes.trim() ? notes.trim() : null,
       metadata: { userAgent: navigator.userAgent, timestamp: new Date().toISOString() } });
   };
-  return { sigCanvas, hasSignature, setHasSignature, name, setName, document, handleDocumentChange, clear, submit };
+  return { sigCanvas, hasSignature, setHasSignature, name, setName, document, handleDocumentChange,
+    notes, setNotes, clear, submit };
 }
 
 type SignatureState = ReturnType<typeof useSignature>;
@@ -65,6 +71,12 @@ function SignerFields({ signature, disabled }: { signature: SignatureState; disa
   </div><div className="space-y-2"><Label htmlFor="sig-doc" className="text-sm font-semibold">CPF ou CNPJ</Label>
     <Input id="sig-doc" placeholder="000.000.000-00" value={signature.document}
       onChange={signature.handleDocumentChange} disabled={disabled} className="bg-background" />
+  </div><div className="space-y-2 sm:col-span-2">
+    <Label htmlFor="sig-notes" className="text-sm font-semibold">Observação (opcional)</Label>
+    <Textarea id="sig-notes" placeholder="Quer explicar a sua decisão? Este texto fica registrado no orçamento."
+      value={signature.notes} maxLength={2000} rows={3}
+      onChange={(event) => signature.setNotes(event.target.value)} disabled={disabled} className="bg-background" />
+    <p className="text-[11px] text-muted-foreground">Até 2.000 caracteres. O vendedor vê este texto na resposta.</p>
   </div></div>;
 }
 

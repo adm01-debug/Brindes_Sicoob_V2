@@ -3,6 +3,7 @@ export interface WebhookDispatchModes {
   retry_after_attempt?: number;
   replay_delivery_id?: string;
   test_mode?: boolean;
+  test_config_id?: string;
 }
 
 /** Valida combinações antes da autorização e do despacho de efeitos externos. */
@@ -17,6 +18,9 @@ export function validateWebhookDispatchModes(input: WebhookDispatchModes): strin
     (input.test_mode && input.replay_delivery_id)
   ) {
     return "Retry, teste e replay são modos exclusivos";
+  }
+  if (input.test_config_id !== undefined && !input.test_mode) {
+    return "test_config_id exige test_mode";
   }
   return null;
 }

@@ -541,6 +541,36 @@ export async function getCredential(
   return value;
 }
 
+/**
+ * EDG-14: base REST do Bitrix24.
+ *
+ * A tela de conexões oferece duas formas de credenciar o Bitrix: a "Webhook URL
+ * completa" (`https://host/rest/1/token/`) ou as três partes separadas
+ * (`BITRIX24_DOMAIN` + `BITRIX24_USER_ID` + `BITRIX24_TOKEN`). Até 2026-12-07 só
+ * a primeira tinha leitor — o administrador podia preencher as três partes e
+ * nada acontecia. Aqui as duas formas convergem para a mesma base, então toda
+ * chamada `.../crm.*` funciona nas duas.
+ */
+export async function resolveBitrixWebhookBase(
+  serviceClient?: SupabaseClient | null,
+): Promise<string | null> {
+  const webhook = await getCredential("BITRIX24_WEBHOOK_URL", serviceClient);
+  if (webhook) return webhook.replace(/\/+$/, "");
+
+  const [dominio, userId, token] = await Promise.all([
+    getCredential("BITRIX24_DOMAIN", serviceClient),
+    getCredential("BITRIX24_USER_ID", serviceClient),
+    getCredential("BITRIX24_TOKEN", serviceClient),
+  ]);
+
+  const host = (dominio ?? "").replace(/^https?:\/\//i, "").replace(/\/+$/, "").trim();
+  const id = (userId ?? "").trim();
+  const segredo = (token ?? "").trim();
+  if (!host || !id || !segredo) return null;
+
+  return `https://${host}/rest/${id}/${segredo}`;
+}
+
 /** Resolve many credentials in parallel. */
 export async function resolveCredentials(
   names: string[],

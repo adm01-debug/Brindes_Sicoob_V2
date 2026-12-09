@@ -1,0 +1,66 @@
+# Compara o fonte REALMENTE publicado de cada Edge Function com o fonte do repo.
+# Existe porque uma função alterada direto no painel do Supabase passava despercebida:
+# o script de auditoria é diagnóstico e sempre saía 0 (ver PLC-06 em
+# docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md).
+# Produção é lida, nunca escrita.
+name: Edge published drift
+
+on:
+  schedule:
+    - cron: '0 5 * * *' # diário, 05:00 UTC, antes do ledger drift das 06:00
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: edge-published-drift
+  cancel-in-progress: false
+
+jobs:
+  drift-check:
+    # O job usa token de gestão Supabase; dispatch só executa código da main.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: construction
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci --no-audit --no-fund
+
+      - name: Verificar secret obrigatório
+        run: |
+          if [ -z "${{ secrets.SUPABASE_ACCESS_TOKEN }}" ]; then
+            echo "::error::Secret SUPABASE_ACCESS_TOKEN não configurado."
+            exit 1
+          fi
+
+      - name: Testar o gate da deriva
+        run: node --test scripts/ci/edge-published-drift-gate.unit.mjs
+
+      - name: Baixar e comparar o fonte publicado
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: node scripts/check-edge-published-source.mjs --json edge-published-drift.json
+
+      - name: Aplicar a catraca
+        if: always()
+        run: node scripts/ci/edge-published-drift-gate.mjs --json edge-published-drift.json --resumo
+
+      - name: Guardar o relatório
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: edge-published-drift
+          path: edge-published-drift.json
+          if-no-files-found: warn
+          retention-days: 7
