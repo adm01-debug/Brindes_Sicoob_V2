@@ -373,12 +373,12 @@ const TARGETS = [
     sha256: "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
   },
   {
-    file: "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-    sha256: "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
+    file: "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+    sha256: "f375caaaa5655072f1550167667375f4357647edd6ec1a994f04ba91815c4319",
   },
   {
-    file: "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    sha256: "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
+    file: "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    sha256: "5438fe898657bf72e316fb010512e66d80cd3ffdbbee06b27f8c7e0863f5f79b",
   },
   {
     file: "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
@@ -389,8 +389,8 @@ const TARGETS = [
     sha256: "b5d2fa44eb382c623baad5408397eacdc56b5b4f0bfb1957d5ef7dd062bee614",
   },
   {
-    file: "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
-    sha256: "46e6b0084f3e6d99c806c490b10920cdcb6bca8c88b376c30801ee529c620477",
+    file: "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+    sha256: "2ed46f30ededccf9480b35825c57ccf1269475b08079be9aaf95b13f4d8509f8",
   },
   {
     file: "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
@@ -425,8 +425,8 @@ const TARGETS = [
     sha256: "c14e10f950d9274df355a3444368e7e446f02f935aa016104bb590cb17f448e8",
   },
   {
-    file: "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
-    sha256: "2290f87849f9bb151bf3c3cfcc1f69ba43615d943093989aec56ee3b4f48d918",
+    file: "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+    sha256: "5cc6ff827750e6c1152231c19069beae8602a9dff5ffdfa25ac9d726781a63a3",
   },
   {
     file: "supabase/migrations/20261207160000_passkeys_webauthn.sql",
@@ -437,8 +437,8 @@ const TARGETS = [
     sha256: "db133222fe3520cf773a474f3aec29257a3c9281d6bf55679c5ee518a2455475",
   },
   {
-    file: "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
-    sha256: "e4c847cc8af131ba8edb42afb809c4a0c2c3ce43a7f3457b1c931779a5d56623",
+    file: "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+    sha256: "09c60db81424dcba327c95a0d04bf903eb513e8cb294c2bf6fd7f8fcac22c92c",
   },
   {
     file: "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
@@ -453,10 +453,6 @@ const TARGETS = [
     sha256: "305b15be009d458dda580ae21bae725320ba494657072816728d8239177f40d8",
   },
   {
-    file: "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
-    sha256: "9aeed921cfd06b5c2ffeb3c3c7ecc7987e94134328edb0dc48a859f066f78170",
-  },
-  {
     file: "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
     sha256: "35f8fcd83e92d87595ab2594dcdfa9a2e3e889189f8b8c1f595ca5cd94d2a81e",
   },
@@ -469,8 +465,52 @@ const TARGETS = [
     sha256: "d1b9a6b56883653f4ecc4ce6b8cb49bc37be863f5a5774f0f5d1ea48bf6850b1",
   },
   {
-    file: "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
-    sha256: "8797ceabab301ebe68e21e09ed80b5afec89332a4761d126dad8dc4e454ffc8d",
+    file: "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+    sha256: "b5df2ef4c8e36e41979aa94d5fb97a117fad50b3d89ae4dc9751830a56c9b111",
+  },
+  {
+    file: "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+    sha256: "8c604e9eae859905ffde5a6344f46121b8d319f1daeae94a430a954ab2e37b9e",
+  },
+  {
+    file: "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
+    sha256: "4465e0a15aa8236c0f625cfde27e5ba9114ee45c889bfe4adaf31269be968e9a",
+  },
+  {
+    file: "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+    sha256: "587bcc6edeca2947badea9793a04b4304151c4420e99995440a3bc93d17b809c",
+  },
+  {
+    file: "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
+    sha256: "84238a0b359d668ef8da08717868ffd3a6aba64d6db556ce36e360d2b3ee400b",
+  },
+  {
+    file: "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
+    sha256: "a6eda41efd53cc38471f3d1a4973602bf55ccfab24924e86bc28c5562c67c14b",
+  },
+  {
+    file: "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
+    sha256: "b9fb54766f32ae185c904a58cb7ce33f391af363972007d38433148d9222b8b1",
+  },
+  {
+    file: "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
+    sha256: "a0c920e04fad9c35e3cc14203aff4d39110422f826a80d773ec280a3b7ee2a62",
+  },
+  {
+    file: "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+    sha256: "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
+  },
+  {
+    file: "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+    sha256: "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
+  },
+  {
+    file: "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    sha256: "e0005d0dc3860461d538455e68796467d8ed1f5313a7e24726f6ba0f807858e0",
+  },
+  {
+    file: "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+    sha256: "124ff443a5917f3566ce7ab021d666aeac64eb3f98091d201f2482525184af72",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
