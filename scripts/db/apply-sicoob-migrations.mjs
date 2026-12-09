@@ -552,6 +552,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209133000_edg29_observacao_na_aprovacao_publica.sql",
     sha256: "5c5a0eb158ccf291e4f172badc24850759d0cce99023b31d497468df3bf955f1",
   },
+  {
+    file: "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+    sha256: "241a7672f3a8715f0c9bb5fd7d96b181f4d33949b81f9a27d8059c2f417dac45",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
