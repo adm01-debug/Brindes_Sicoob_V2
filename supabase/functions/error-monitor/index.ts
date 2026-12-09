@@ -57,18 +57,26 @@ Deno.serve(async (req) => {
         .eq('role', 'admin');
 
       if (admins) {
+        let sent = 0;
         for (const admin of admins) {
-          await supabaseClient
+          // A coluna do texto é `message` (não existe `content`): com o nome errado o
+          // insert falhava em silêncio e nenhum admin recebia o alerta.
+          const { error: insertError } = await supabaseClient
             .from('workspace_notifications')
             .insert({
               user_id: admin.user_id,
               title: '🚨 Alerta de Erro Crítico',
-              content: `Detectamos ${currentCount} erros nos últimos 5 minutos. Verifique o dashboard de telemetria imediatamente.`,
+              message: `Detectamos ${currentCount} erros nos últimos 5 minutos. Verifique o dashboard de telemetria imediatamente.`,
               type: 'system',
               metadata: { errorCount: currentCount, period: '5m' }
             });
+          if (insertError) {
+            log.error("alert_insert_failed", { err: insertError.message });
+          } else {
+            sent += 1;
+          }
         }
-        log.info("alerts_sent", { admin_count: admins.length });
+        log.info("alerts_sent", { admin_count: admins.length, delivered: sent });
       }
       
       return log.respond(new Response(JSON.stringify({ status: 'alert_sent', errorCount: currentCount }), {
