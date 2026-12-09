@@ -556,6 +556,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
     sha256: "241a7672f3a8715f0c9bb5fd7d96b181f4d33949b81f9a27d8059c2f417dac45",
   },
+  {
+    file: "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+    sha256: "c057b1263635336512c361563d57dbbf51066d7b59288be4cafbc34d32729e2f",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
