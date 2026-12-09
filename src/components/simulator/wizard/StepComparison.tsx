@@ -3,7 +3,7 @@
  * Refatorado: ComparisonCard e ConfirmedSummary extraídos
  */
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -17,6 +17,8 @@ import type { UseSimulatorWizardReturn } from '@/hooks/simulator/useSimulatorWiz
 import type { TechniqueComparisonResult } from '@/types/domain/simulator-wizard';
 import { ComparisonCard } from './ComparisonCard';
 import { ConfirmedSummary } from './ConfirmedSummary';
+import { ScenarioComparePanel } from './ScenarioComparePanel';
+import { useScenarioComparison } from '@/hooks/simulator/useScenarioComparison';
 
 interface StepComparisonProps {
   wizard: UseSimulatorWizardReturn;
@@ -79,8 +81,17 @@ async function copyComparisonResult(wizard: UseSimulatorWizardReturn) {
   toast.success("Copiado!");
 }
 
-function ConfirmedComparison({ wizard, onGenerateQuote }: { wizard: UseSimulatorWizardReturn; onGenerateQuote: () => void }) {
-  return <div className="max-w-5xl mx-auto space-y-8"><ConfirmedSummary wizard={wizard} onAddAnother={() => wizard.startNewPersonalization()} onGenerateQuote={onGenerateQuote} onCopy={() => copyComparisonResult(wizard)} /></div>;
+function ConfirmedComparison({ wizard, onGenerateQuote, extra }: { wizard: UseSimulatorWizardReturn; onGenerateQuote: () => void; extra?: ReactNode }) {
+  return <div className="max-w-5xl mx-auto space-y-8"><ConfirmedSummary wizard={wizard} onAddAnother={() => wizard.startNewPersonalization()} onGenerateQuote={onGenerateQuote} onCopy={() => copyComparisonResult(wizard)} />{extra}</div>;
+}
+
+function goToQuote(navigate: ReturnType<typeof useNavigate>, wizard: UseSimulatorWizardReturn) {
+  const simulationData = {
+    product: wizard.selectedProduct, quantity: wizard.quantity,
+    personalizations: wizard.personalizations, totals: wizard.totals,
+  };
+  navigate('/orcamentos/novo', { state: { fromSimulator: true, simulationData } });
+  toast.success('Redirecionando para o orçamento...');
 }
 
 function EmptyComparison({ onBack }: { onBack: () => void }) {
@@ -93,19 +104,16 @@ export function StepComparison({ wizard }: StepComparisonProps) {
   const availableResults = comparisonResults.filter(r => r.isAvailable);
   const unavailableResults = comparisonResults.filter(r => !r.isAvailable);
   const selection = useComparisonSelection(wizard, availableResults);
+  const { scenarioA, scenarioB, currentScenario, saveAsScenario, clearScenario } = useScenarioComparison(wizard);
+  const scenarioPanel = (
+    <ScenarioComparePanel scenarioA={scenarioA} scenarioB={scenarioB} current={currentScenario} onSave={saveAsScenario} onClear={clearScenario} />
+  );
 
-  const handleGenerateQuote = () => {
-    const quoteData = {
-      product: wizard.selectedProduct, quantity: wizard.quantity,
-      personalizations: wizard.personalizations, totals: wizard.totals,
-    };
-    navigate('/orcamentos/novo', { state: { fromSimulator: true, simulationData: quoteData } });
-    toast.success('Redirecionando para o orçamento...');
-  };
+  const handleGenerateQuote = () => goToQuote(navigate, wizard);
 
   const hasPersonalizations = wizard.personalizations.length > 0;
 
-  if (hasPersonalizations && comparisonResults.length === 0) return <ConfirmedComparison wizard={wizard} onGenerateQuote={handleGenerateQuote} />;
+  if (hasPersonalizations && comparisonResults.length === 0) return <ConfirmedComparison wizard={wizard} onGenerateQuote={handleGenerateQuote} extra={scenarioPanel} />;
   if (comparisonResults.length === 0) return <EmptyComparison onBack={() => wizard.setStep("specs")} />;
 
   return (
@@ -122,6 +130,8 @@ export function StepComparison({ wizard }: StepComparisonProps) {
       <AnimatePresence>
         <SelectionBar selectedIds={selection.selectedIds} results={availableResults} onConfirm={selection.confirm} />
       </AnimatePresence>
+
+      {hasPersonalizations ? scenarioPanel : null}
 
       {/* Navigation */}
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex justify-between pt-6">
