@@ -352,7 +352,7 @@
    "nome": "bitrix-sync",
    "entrada": "supabase/functions/bitrix-sync/index.ts",
    "arquivos": 1,
-   "linhas": 878,
+   "linhas": 813,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"

@@ -6,7 +6,7 @@
    "src/pages (144)"
   ],
   "componentes": [
-   "src/components (1054)",
+   "src/components (1055)",
    "src/pages (176)",
    "src/contexts (10)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (924)",
+   "tests/ (926)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1243)"
+  ".tsx (1244)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)",
+   "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)",
    "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)",
    "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)",
-   "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)",
-   "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)",
-   "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)"
+   "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

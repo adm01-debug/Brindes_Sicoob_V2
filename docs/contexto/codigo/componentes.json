@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1243,
- "orfaos": 39,
+ "total": 1244,
+ "orfaos": 38,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -514,12 +514,26 @@
     "Bitrix24Tab"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 105,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTester",
     "useSecretsManager"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/BitrixDealDialog.tsx",
+   "exports": [
+    "BitrixDealDialog"
+   ],
+   "export_default": null,
+   "linhas": 124,
+   "dominio": "components/admin",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -547,13 +561,13 @@
     "BitrixSyncPanel"
    ],
    "export_default": null,
-   "linhas": 73,
+   "linhas": 99,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/admin/connections/BridgeProductsPreviewPanel.tsx",
@@ -15791,7 +15805,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 687,
+   "usado_por": 688,
    "orfao": false
   },
   {
@@ -15938,7 +15952,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 151,
+   "usado_por": 152,
    "orfao": false
   },
   {
@@ -16106,7 +16120,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 291,
+   "usado_por": 292,
    "orfao": false
   },
   {
@@ -16134,7 +16148,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 169,
    "orfao": false
   },
   {
@@ -16546,7 +16560,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {

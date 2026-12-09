@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `76be16a170aa2025c01465e50f02e1b50de410ee` (2026-12-09T11:37:58Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41b80639ab2459ba6631cd92b5d72a6922137707` (2026-12-09T12:35:05Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3397), Markdown (976), SQL (787), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3401), Markdown (976), SQL (787), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5876 |
-| arquivos_codigo | 3652 |
-| linhas_codigo | 568209 |
+| arquivos_total | 5880 |
+| arquivos_codigo | 3656 |
+| linhas_codigo | 568515 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 127 |
 | modulos | 149 |
-| componentes | 1243 |
+| componentes | 1244 |
 | hooks | 433 |
 | edge_functions | 113 |
 | tabelas | 310 |
 | migrations | 722 |
 | cron_jobs | 44 |
-| testes | 1205 |
+| testes | 1207 |
 | workflows | 21 |
 | scripts | 139 |
 | docs_md | 976 |
 
 ## Onde ficam as coisas
 - telas: src/pages (144)
-- componentes: src/components (1054), src/pages (176), src/contexts (10)
+- componentes: src/components (1055), src/pages (176), src/contexts (10)
 - hooks: src/hooks (320), src/components (68), src/pages (25)
 - servicos_logica: src/lib (181), src/services (35), src/utils (34)
-- testes: tests/ (924), e2e/ (157), outro (63)
+- testes: tests/ (926), e2e/ (157), outro (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/db (11), scripts/rules (10)
@@ -70,7 +70,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
 | components/a11y | 0 | 0 | 5 | 4 | 0 | 0 |
-| components/admin | 0 | 0 | 325 | 158 | 26 | 70 |
+| components/admin | 0 | 0 | 327 | 158 | 26 | 70 |
 | components/auth | 0 | 0 | 5 | 11 | 4 | 4 |
 | components/bi | 0 | 0 | 24 | 26 | 5 | 5 |
 | components/cart | 0 | 0 | 17 | 10 | 3 | 10 |
@@ -513,7 +513,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 16 — ex.: avatars, categories_tree_visual, contacts
 - tabelas_com_drift_migration_vs_types: 40 — ex.: admin_settings, art_file_attachments, audit_log
 - rpcs_sem_definicao: 10 — ex.: fn_get_customization_price, fn_get_product_customization_options, get_active_commemorative_dates
-- componentes_orfaos: 39 — ex.: src/components/admin/connections/BitrixSyncPanel.tsx, src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx
+- componentes_orfaos: 38 — ex.: src/components/admin/ProductPersonalizationManager.tsx, src/components/admin/products/BulkImportDialog.tsx, src/components/admin/products/CategorySelect.tsx
 - componentes_com_nome_duplicado: 40 — ex.: BreadcrumbItem, BulkAction, CardSkeleton
 - scripts_orfaos: 0
 - env_usadas_nao_declaradas: 13 — ex.: BASE_URL, DEV, MODE
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41074 nós · 69456 arestas · 3002 comunidades · grafo do commit `76be16a1`
-- comunidades maiores: ref_components (511), ref_lib (436), @tanstack/react-query (383), ref_hooks (343), lucide-react (337), ref_integrations (323), ref_node_fs (261), react (255), ref_pages (225), sonner (216), framer-motion (215), getCorsHeaders (201)
+- 41093 nós · 69505 arestas · 3074 comunidades · grafo do commit `41b80639`
+- comunidades maiores: @testing-library/react (344), react (335), ref_lib (333), ref_hooks (312), @tanstack/react-query (297), ref_components (258), ref_node_fs (250), render-helpers.tsx (197), ref_npm_supabase (183), ref_pages (182), ai-usage.ts (177), getCorsHeaders (166)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -540,8 +540,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/deploy-sicoob-functions.yml (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - .github/workflows/ci.yml (9)
+- docs/agentes/cobertura-tabelas.md (9)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
-- src/components/layout/SidebarReorganized.tsx (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -771,6 +771,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `41b8063` feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)
+- 2026-12-09 `ca772cc` docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)
 - 2026-12-09 `76be16a` fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)
 - 2026-12-09 `189e508` fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)
 - 2026-12-09 `b2d0f0d` fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)
@@ -784,8 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `0f19c46` feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)
 - 2026-12-09 `e1985ec` feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)
 - 2026-12-09 `10bb02d` feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)
-- 2026-12-09 `2163e8d` feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)
-- 2026-12-09 `4c55e28` feat(notificacoes): liga o hub de canais e modelos de notificação (#808)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

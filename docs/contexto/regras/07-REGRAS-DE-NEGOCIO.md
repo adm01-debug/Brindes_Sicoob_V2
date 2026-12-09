@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `76be16a170` · branch `main` · 2026-12-09 11:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41b80639ab` · branch `main` · 2026-12-09 13:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1490,6 +1490,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FieldSourceKind | integration_credentials \| external_connections \| ambos (sync trigger) | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
 | SeverityFilter | all \| P0 \| P1 \| P2 | `src/components/admin/connections/SeverityFilterContext.tsx` |
 | TestProgressPhase | idle \| running \| completed \| failed | `src/components/admin/connections/TestProgressIndicator.tsx` |
+| BitrixDealMode | create \| update | `src/components/admin/connections/bitrixDealForm.ts` |
 | ConnectionStatus | active \| error \| unconfigured | `src/components/admin/connections/connectionStatus.ts` |
 | TargetZone | health \| operation | `src/components/admin/connections/incidentZoneMapping.ts` |
 | SecretErrorCategory | permission \| validation \| whitelist \| network \| timeout \| rate_limit \| conflict \| server \| unknown | `src/components/admin/connections/secretErrors.ts` |
@@ -1818,10 +1819,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { action: z.enum([ 'get_companies', 'get_company', 'search_companies', 'get_deals', 'get_deal_products', 'sync_full', 'get_stored_clients', 'get_stored_deals', 'create_deal', 'update_deal', 'get_sync_logs', ]), data: z.record(z.unknown()).optional(), }
   ```
-- **DealInputSchema** (`supabase/functions/bitrix-sync/index.ts`, z.object):
-  ```ts
-  { bitrix_id: z.string().min(1).optional(), title: z.string().min(1), company_id: z.string().min(1).optional(), opportunity: z.number().nonnegative().optional(), currency: z.string().length(3).optional(), stage_id: z.string().min(1).optional(), closedate: z.string().optional(), /** Comentário livre de CRM (COMMENTS). */ comments: z.string().optional(), }
-  ```
 - **CategoriesRequestSchema** (`supabase/functions/categories-api/index.ts`, z.object):
   ```ts
   { action: z.enum(['tree', 'all', 'descendants', 'products_by_categories']), categoryIds: z.array(z.string().uuid()).max(200).optional(), includeDescendants: z.boolean().optional(), }
@@ -2093,6 +2090,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Campo | Restrições | Arquivo |
 |---|---|---|
 | `sort_order` | type=number | `src/components/admin/categories/CategoriesManager.tsx` |
+| `bx-deal-currency` | max | `src/components/admin/connections/BitrixDealDialog.tsx` |
+| `bx-deal-close` | type=date | `src/components/admin/connections/BitrixDealDialog.tsx` |
 | `bridge-products-min-price` | min, type=number, min=0, step=0.01, min | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | `bridge-products-max-price` | max, type=number, min=0, step=0.01, max | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | `bridge-products-min-stock` | min, type=number, min=0, step=1, min | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
@@ -4723,6 +4722,10 @@ _nenhum item encontrado_
   ```
   const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return "target_webhook_id e retry_after_attempt devem ser informados juntos"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return "Retry, teste e replay são modos exclusivos"; } if (input.test_config_id !== undefined && !input.test_mode) { return "te …
   ```
+- **invalidDealValues()** — `supabase/functions/bitrix-sync/index.ts`
+  ```
+  const value = data?.value; if (value !== undefined && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) { return new Response(JSON.stringify({ error: 'value deve ser um número maior ou igual a zero' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }); } const currency = data?.currency; if (currency !== undefined && !(typeof currency === 'string' && /^[A-Za-z]{3}$/.test(currency))) { return new Response(JSON.stringify({ error: 'currency deve te …
+  ```
 - **applyFilters(query: any, filters: Record<string, unknown>)** — `supabase/functions/crm-db-bridge/index.ts`
   ```
   for (const [key, value] of Object.entries(filters)) { if (value === null) { query = query.is(key, null); } else if (typeof value === "object" && value !== null) { const f = value as Record<string, unknown>; if ("in" in f) query = query.in(key, f.in as unknown[]); if ("ilike" in f) query = query.ilike(key, f.ilike as string); if ("eq" in f) query = query.eq(key, f.eq); if ("neq" in f) query = query.neq(key, f.neq as string); if ("gt" in f) query = query.gt(key, f.gt as string); if ("gte" in f) qu …
@@ -6065,7 +6068,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1180 linhas — lista completa em `context.json` | |
+| … +1179 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6176,7 +6179,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8640 testes em 989 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8655 testes em 991 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6449,6 +6452,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
 | `tests/components/SellerBitrixMapPanel.test.tsx` | 9 | parseSellerBitrixInput · normaliza e-mail e ID válidos · recusa %s / %s · SellerBitrixMapPanel … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
+| `tests/components/admin/connections/BitrixDealDialog.test.tsx` | 9 | buildDealInput (EDG-10) · criar exige título e converte valor em formato brasileiro · atualizar exige ID e ao menos um campo além da moeda padrão vazia · recusa valor negativo e moeda fora do padrão … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
 | `tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx` | 9 | QaBlockMonitorCard · mostra skeleton enquanto carrega · falha de leitura aparece como alerta e permite tentar de novo · sem histórico mostra o estado vazio … |
@@ -6479,8 +6483,7 @@ _nenhum item encontrado_
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
 | `tests/rls/critical-tables-rls.test.ts` | 9 | RLS: invariantes lidos do banco real · as tabelas criticas existem e estao com RLS habilitado · nenhuma policy abre a tabela para anon · toda policy com role public exige identidade autenticada no check/usando … |
-| `tests/rls/personas.test.ts` | 9 | cannot SELECT quotes · cannot SELECT user_roles · cannot SELECT login_attempts · logs in … |
-| … +689 linhas — lista completa em `context.json` | | |
+| … +691 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6708,6 +6711,7 @@ _nenhum item encontrado_
 | * Visível apenas para devs. Em ambiente saudável, renderiza um banner | `src/components/admin/DevAccessAuditAlert.tsx` |
 | 🛡️ Camada de Segurança V2.0: Validação de integridade e tipo real | `src/components/admin/ImageUploadButton.tsx` |
 | * Consulta paginada do catálogo mestre, com modo somente leitura. | `src/components/admin/ProductsManager.tsx` |
+| * EDG-10 — cria ou atualiza um negócio no Bitrix24 (e no espelho local) pela edge bitrix-sync. */ | `src/components/admin/connections/BitrixDealDialog.tsx` |
 | ativos/inativos, faixa de preço e estoque mínimo, com paginação server-side | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | (limit/offset) e contagem exata para revisar o catálogo externo sem precisar | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | * Erro do hook ao listar segredos (sem permissão / sessão expirada / rede). */ | `src/components/admin/connections/CardSourceDiagnostic.tsx` |
@@ -6991,5 +6995,4 @@ _nenhum item encontrado_
 | que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
 | Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
-| * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
-| … +537 linhas — lista completa em `context.json` | |
+| … +538 linhas — lista completa em `context.json` | |

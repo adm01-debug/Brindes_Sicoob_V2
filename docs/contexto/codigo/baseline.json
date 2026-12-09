@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "76be16a170aa2025c01465e50f02e1b50de410ee",
+  "commit": "41b80639ab2459ba6631cd92b5d72a6922137707",
   "branch": "main",
-  "data_commit": "2026-12-09T11:37:58Z",
+  "data_commit": "2026-12-09T12:35:05Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "41b8063",
+    "data": "2026-12-09",
+    "assunto": "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)"
+   },
+   {
+    "sha": "ca772cc",
+    "data": "2026-12-09",
+    "assunto": "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)"
+   },
    {
     "sha": "76be16a",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "a42374b",
     "data": "2026-12-09",
     "assunto": "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)"
-   },
-   {
-    "sha": "192fb7a",
-    "data": "2026-12-09",
-    "assunto": "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)"
-   },
-   {
-    "sha": "38aca55",
-    "data": "2026-12-09",
-    "assunto": "docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)"
    }
   ],
-  "arquivos_mudados_7d": 1019,
+  "arquivos_mudados_7d": 1011,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 378
+    "mudancas": 382
    },
    {
     "pasta": "src/pages/admin",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 9
    },
@@ -270,10 +274,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 7
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5876,
-  "arquivos_codigo": 3652,
-  "linhas_codigo": 568209,
+  "arquivos_total": 5880,
+  "arquivos_codigo": 3656,
+  "linhas_codigo": 568515,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 127,
   "modulos": 149,
-  "componentes": 1243,
+  "componentes": 1244,
   "hooks": 433,
   "edge_functions": 113,
   "tabelas": 310,
   "migrations": 722,
   "cron_jobs": 44,
-  "testes": 1205,
+  "testes": 1207,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1193,
-   "linhas": 179082
+   "arquivos": 1195,
+   "linhas": 179302
   },
   "src/constants": {
    "arquivos": 3,
@@ -860,7 +860,7 @@
   },
   "src/services": {
    "arquivos": 35,
-   "linhas": 5075
+   "linhas": 5077
   },
   "src/stores": {
    "arquivos": 6,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 263,
-   "linhas": 45347
+   "linhas": 45282
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 241,
-   "linhas": 37112
+   "arquivos": 243,
+   "linhas": 37253
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -952,7 +952,7 @@
   },
   "tests/edge-functions": {
    "arquivos": 50,
-   "linhas": 4474
+   "linhas": 4482
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -1173,12 +1173,12 @@
    "linhas": 913
   },
   {
-   "arquivo": "supabase/functions/bitrix-sync/index.ts",
-   "linhas": 878
-  },
-  {
    "arquivo": "src/data/mockData.ts",
    "linhas": 825
+  },
+  {
+   "arquivo": "supabase/functions/bitrix-sync/index.ts",
+   "linhas": 813
   },
   {
    "arquivo": "scripts/maintenance/lib.mjs",
@@ -1483,7 +1483,6 @@
    "get_variants_for_commemorative_date"
   ],
   "componentes_orfaos": [
-   "src/components/admin/connections/BitrixSyncPanel.tsx",
    "src/components/admin/ProductPersonalizationManager.tsx",
    "src/components/admin/products/BulkImportDialog.tsx",
    "src/components/admin/products/CategorySelect.tsx",
