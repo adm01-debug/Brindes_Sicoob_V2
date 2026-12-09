@@ -42,7 +42,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 36 | DOC-02 | P1 | STUB/MOCK | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
-| 39 | DOC-24 | P1 | ORFA | Aviso visual de preço estimado no simulador |
+| 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | STUB/MOCK | Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", |
 | 41 | DOC-28 | P1 | STUB/MOCK | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
 | 42 | DOC-29 | P1 | ORFA | Funções de rotina declaradas como "pg_cron" sem agendamento |
@@ -54,8 +54,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 48 | EDG-03 | P1 | PARCIAL | Funções de IA "authenticated" sem validação de JWT no handler |
 | 49 | EDG-05 | P1 | PARCIAL | Telas de administração do catálogo escrevem num catálogo somente leitura |
 | 50 | EDG-12 | P1 | PARCIAL | `sync-quote-bitrix`: fluxo ativo, porém incompleto |
-| 51 | EDG-15 | P1 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
-| 52 | EDG-16 | P1 | PARCIAL | Segredos HMAC criados pela UI não chegam às funções |
+| 51 | EDG-15 | P2 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
+| 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P1 | STUB/MOCK | E-mail transacional responde 501 |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
 | 55 | EDG-32 | P1 | ORFA | `verify-email` confirma e-mail de qualquer conta pelo UUID |
@@ -173,7 +173,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 167 | SIC-071 | P1 | NAO_INICIADA | Aprovação de arte sem papel de marketing/marca separado da despesa |
 | 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
-| 170 | SIC-111 | P1 | PARCIAL | Link do e-mail/Slack de alçada leva para /admin/sicoob |
+| 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
 | 172 | SIC-140 | P1 | STUB/MOCK | Isolamento entre cooperativas sem prova integrada |
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
