@@ -42,7 +42,7 @@
 | `log-login-attempt` | Public | Restrita | Zod | DB | Loga tentativas de login (brute-force) |
 | `manage-users` | JWT (admin) | Restrita | Zod | Não | CRUD de usuários (admin only) |
 | `materials-api` | JWT | Restrita | Zod | Não | CRUD de materiais do catálogo |
-| `process-queue` | Service | Restrita | N/A | Não | Job pg_cron — processa fila genérica |
+| `process-queue` | Service | Restrita | N/A | Não | Sem cron (medido 09/12/2026): só limpa notificações lidas e conta `scheduled_notifications` pendentes. Quem entrega a fila é `dispatch-notification-queue` (cron `notification-queue-dispatch`, 5 min) |
 | `process-scheduled-reports` | JWT (dono) / Service | Restrita | Manual (`report_id`) | RPC `check_rate_limit` | "Enviar agora" por id (JWT do dono do agendamento); com segredo interno roda o lote dos vencidos. Sem cron: o job `scheduled-reports-worker` chama `send-scheduled-reports` |
 | `product-webhook` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-public-view` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
