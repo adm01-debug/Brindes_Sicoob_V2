@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1cfd451a2b91351d611de7abfd17a4782e5951da",
+  "sha": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 00:57 UTC",
-  "files_total": 5717,
-  "code_files": 4262,
-  "code_lines": 624341
+  "generated_at": "2026-12-09 02:03 UTC",
+  "files_total": 5740,
+  "code_files": 4285,
+  "code_lines": 626886
  },
  "version": "1.3.2",
- "facts_hash": "e2b512cb944b8cc1",
+ "facts_hash": "4ac7d6e7057e478b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1656,
-   ".tsx": 1604,
+   ".ts": 1669,
+   ".tsx": 1614,
    ".sql": 764,
    ".mjs": 169,
    ".py": 76,
@@ -67683,6 +67683,13 @@
     "file": "src/routes/config/tools.ts"
    },
    {
+    "path": "/mockup-generator",
+    "component": "LocationProbe",
+    "guard": "",
+    "roles": [],
+    "file": "tests/components/operational-data-truth.test.tsx"
+   },
+   {
     "path": "/mockups/historico",
     "component": "lazyWithRetry",
     "guard": "",
@@ -67912,6 +67919,13 @@
     "guard": "",
     "roles": [],
     "file": "src/routes/config/products.ts"
+   },
+   {
+    "path": "/produto/:id",
+    "component": "ProductCategoryBadges",
+    "guard": "",
+    "roles": [],
+    "file": "tests/components/operational-data-truth.test.tsx"
    },
    {
     "path": "/produtos",
@@ -68306,7 +68320,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1401,
+  "components_count": 1408,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -69330,6 +69344,14 @@
    },
    {
     "name": "useCrmCompanies",
+    "file": "src/hooks/useCrmCompanies.ts"
+   },
+   {
+    "name": "useCrmClientsPage",
+    "file": "src/hooks/useCrmCompanies.ts"
+   },
+   {
+    "name": "useAllCrmCompanies",
     "file": "src/hooks/useCrmCompanies.ts"
    },
    {
@@ -70887,7 +70909,7 @@
   {
    "module": "e2e",
    "files": 155,
-   "lines": 12406,
+   "lines": 12489,
    "tables": [],
    "exports": [
     "global-setup.ts: globalSetup, async",
@@ -70923,6 +70945,7 @@
    "deps": [
     "@playwright/test",
     "node:assert",
+    "node:child_process",
     "node:fs",
     "node:path",
     "node:test",
@@ -71033,7 +71056,7 @@
   {
    "module": "scripts",
    "files": 196,
-   "lines": 45515,
+   "lines": 45531,
    "tables": [
     "a",
     "admin_audit_log",
@@ -71070,6 +71093,7 @@
     "generate-audit-dossier.mjs: OUT_NAME, buildDossier",
     "generate-enterprise-report.mjs: OUT_NAME, getStats, buildReport",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
+    "healthcheck.mjs: runHealthcheck",
     "validate-audit-links.mjs: extractLinks, resolveTargets",
     "gerar.unit.mjs: AppRoutes, useContacts, R",
     "colors-map.mjs: FAMILIES, hasHardcodedColor, mapClass, convertColors",
@@ -71094,8 +71118,7 @@
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, STATUS_FALHA, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo",
     "gerar-rotas.mjs: MAX_SALTOS_FEATURE, resolverImport, extrairImports, extrairChamadas, fechoDaTela, lerGruposDeRotas",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
-    "audit-evidence.mjs: DECLARED, AUDIT_INVENTORY, AUDIT_MODULES, AUDIT_STATUSES, verifyEvidence, lastCommitInfo",
-    "cli.mjs: EXIT_OK, EXIT_FAIL, EXIT_USAGE, isGithubActions, annotate, createLogger"
+    "audit-evidence.mjs: DECLARED, AUDIT_INVENTORY, AUDIT_MODULES, AUDIT_STATUSES, verifyEvidence, lastCommitInfo"
    ],
    "docs": [
     "audit-export.mjs: !/usr/bin/env node",
@@ -71124,13 +71147,13 @@
     "lodash",
     "marked",
     "module",
-    "node-fetch",
     "node:assert",
     "node:child_process",
     "node:crypto",
     "node:events",
     "node:fs",
-    "node:module"
+    "node:module",
+    "node:os"
    ],
    "imports_modules": [
     "(raiz)",
@@ -71272,7 +71295,7 @@
   {
    "module": "src/components",
    "files": 1175,
-   "lines": 175595,
+   "lines": 175701,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -71619,7 +71642,7 @@
   {
    "module": "src/hooks",
    "files": 335,
-   "lines": 51695,
+   "lines": 51906,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -71913,7 +71936,7 @@
   {
    "module": "src/lib",
    "files": 176,
-   "lines": 23750,
+   "lines": 23825,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72082,7 +72105,7 @@
   {
    "module": "src/pages",
    "files": 205,
-   "lines": 54851,
+   "lines": 55082,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -73131,8 +73154,8 @@
   },
   {
    "module": "tests",
-   "files": 876,
-   "lines": 109012,
+   "files": 899,
+   "lines": 110835,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -73253,8 +73276,10 @@
     "tests/admin/skeleton-snapshots.test.tsx",
     "tests/bi/copilot-declara-dado-simulado.test.ts",
     "tests/bi/seasonal-peak-nao-notifica-mock.test.ts",
+    "tests/components/AIMockupAssistant.history.test.tsx",
     "tests/components/AdminConexoesAccess.test.tsx",
     "tests/components/AdminRoute.test.tsx",
+    "tests/components/BackButton.overlay-pointer.test.tsx",
     "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx",
     "tests/components/BridgeStatusBanner.test.tsx",
     "tests/components/BudgetFormDialog.immutable-period.test.tsx",
@@ -73270,6 +73295,7 @@
     "tests/components/DevRoute.test.tsx",
     "tests/components/EnhancedErrorBoundary.test.tsx",
     "tests/components/ErrorBoundary.test.tsx",
+    "tests/components/FinancialPanel.test.tsx",
     "tests/components/GlobalConfirmDialog.test.tsx",
     "tests/components/GlobalExitGuard.test.tsx",
     "tests/components/KitComposition.test.tsx",
@@ -73284,6 +73310,7 @@
     "tests/components/NotificationDrawer-trigger-fetch-counters.test.tsx",
     "tests/components/NotificationDrawer-trigger-to-fetch-timing.test.tsx",
     "tests/components/NotificationDrawer-unmount-cleanup.test.tsx",
+    "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
     "tests/components/PageSEO.test.tsx",
     "tests/components/PriceFreshnessBadge.a11y.test.tsx",
     "tests/components/PriceFreshnessBadge.catalog-visibility.test.tsx",
@@ -73293,11 +73320,7 @@
     "tests/components/PriceFreshnessBadge.copyAssertions.test.tsx",
     "tests/components/PriceFreshnessBadge.invalid-dates.test.tsx",
     "tests/components/PriceFreshnessBadge.labels-parity.test.tsx",
-    "tests/components/PriceFreshnessBadge.limit-suffix.test.tsx",
-    "tests/components/PriceFreshnessBadge.nullDate.test.tsx",
-    "tests/components/PriceFreshnessBadge.propsTransition.test.tsx",
-    "tests/components/PriceFreshnessBadge.quickViewAlwaysShow.test.tsx",
-    "tests/components/PriceFreshnessBadge.test.tsx"
+    "tests/components/PriceFreshnessBadge.limit-suffix.test.tsx"
    ]
   }
  ],
@@ -77744,6 +77767,7 @@
    "E2E_DEV_EMAIL": [
     "e2e/fixtures/auth.setup.ts",
     "e2e/helpers/auth.ts",
+    "e2e/helpers/cleanup-client.ts",
     "e2e/routes/_shared.ts",
     "playwright.config.ts",
     "scripts/seed-qa.mjs"
@@ -77765,6 +77789,7 @@
    "E2E_MANAGER_EMAIL": [
     "e2e/fixtures/auth.setup.ts",
     "e2e/helpers/auth.ts",
+    "e2e/helpers/cleanup-client.ts",
     "e2e/routes/_shared.ts",
     "playwright.config.ts"
    ],
@@ -77864,6 +77889,9 @@
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
     "e2e/helpers/crm-company-fixture.ts",
     "playwright.config.ts"
+   ],
+   "E2E_VIEWER_EMAIL": [
+    "e2e/helpers/cleanup-client.ts"
    ],
    "ELEVENLABS_API_KEY": [
     "supabase/functions/elevenlabs-scribe-token/index.ts",
@@ -78023,6 +78051,7 @@
     "scripts/graphify-local.unit.mjs",
     "scripts/rules/rotina.mjs",
     "tests/scenarios/quality-gates.mjs",
+    "tests/scripts/healthcheck.test.ts",
     "tests/scripts/tscheck-files.test.ts",
     "tests/scripts/verifier-arguments.test.ts"
    ],
@@ -78512,6 +78541,7 @@
     "src/components/auth/GoogleLoginButton.tsx"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
+    "e2e/validate-supabase-target.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/hooks/bi/useClientSeasonality.ts",
     "src/pages/PublicCollectionPage.tsx",
@@ -78524,6 +78554,7 @@
     "e2e/editor-permissions.spec.ts",
     "e2e/flows/20-all-features-smoke.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
+    "scripts/healthcheck.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/components/bi/ShareDossierButton.tsx",
     "src/integrations/supabase/client.ts",
@@ -78544,6 +78575,7 @@
     "e2e/editor-permissions.spec.ts",
     "e2e/flows/20-all-features-smoke.spec.ts",
     "e2e/flows/p0/07-rls-enforcement.spec.ts",
+    "e2e/validate-supabase-target.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/check-edge-functions-health.mjs",
     "scripts/check-security-definer-acl.mjs",
@@ -78553,6 +78585,7 @@
     "scripts/enterprise-dossier-builder.mjs",
     "scripts/generate-audit-dossier.mjs",
     "scripts/generate-enterprise-report.mjs",
+    "scripts/healthcheck.mjs",
     "scripts/load-test.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/scan-rls-security.mjs",
@@ -81569,6 +81602,11 @@
     "values": "any | 5m | 1h | 24h | 7d | never"
    },
    {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "name": "CrmClientsSortMode",
+    "values": "name | created | city | volume | lastOrder"
+   },
+   {
     "file": "src/hooks/useDevAccessAudit.ts",
     "name": "DEV_EXPECTED_TABLES",
     "values": "\"admin_audit_log\", \"ai_usage_logs\", \"ai_usage_quotas\", \"bot_detection_log\", \"external_connections_sync_log\", \"integration_credentials\", \"inbound_webhook_endpoints\", \"inbound_webhook_events\", \"ip_access_control\","
@@ -81667,6 +81705,11 @@
     "file": "src/hooks/admin/useAuditLog.ts",
     "name": "AuditEntityType",
     "values": "products | product_variants | product_images | product_videos | quotes | quote_items | orders | order_items | suppliers | categories | material_types | color_variations | companies | company_contacts | industry_recommendations"
+   },
+   {
+    "file": "src/hooks/bi/useClientCategoryAffinity.ts",
+    "name": "ClientCategoryDataStatus",
+    "values": "available | insufficient | unavailable"
    },
    {
     "file": "src/hooks/bi/useClientHealthScore.ts",
@@ -82316,7 +82359,11 @@
    },
    {
     "file": "e2e/helpers/cleanup-client.ts",
-    "msg": "Limpeza E2E incompleta para ${[...new Set(failures)].join("
+    "msg": "E2E_TEST_PREFIX deve ser um prefixo específico entre colchetes (ex.: [E2E])."
+   },
+   {
+    "file": "e2e/helpers/cleanup-client.ts",
+    "msg": "limpeza não confirmada para ${failed.length} persona(s) (${failed.join("
    },
    {
     "file": "e2e/helpers/crm-company-fixture.ts",
@@ -85051,6 +85098,14 @@
     "msg": "Erro ao testar conexão"
    },
    {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "msg": "A base de empresas excede 10.000 registros; refine o filtro para não exportar um total parcial."
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "msg": "CRM DB: o bridge não devolveu contagem exata para a consulta paginada"
+   },
+   {
     "file": "src/hooks/useCustomKitPersistence.ts",
     "msg": "Erro ao alterar destaque"
    },
@@ -86053,6 +86108,10 @@
    {
     "file": "src/lib/crm-db.ts",
     "msg": "CRM DB: max retries exceeded"
+   },
+   {
+    "file": "src/lib/crm-db.ts",
+    "msg": "CRM DB: o bridge não devolveu contagem exata para a consulta paginada"
    },
    {
     "file": "src/lib/crm-db.ts",
@@ -88703,6 +88762,10 @@
     "text": "Recents — também filtrados por permissão (recente pode ter sido"
    },
    {
+    "file": "src/components/common/BackButton.tsx",
+    "text": "clique seguinte do mesmo gesto não pode navegar (o usuário só queria fechar)."
+   },
+   {
     "file": "src/components/common/IntelligenceBadges.tsx",
     "text": "Sem selo algum o erro não pode sumir: parte das consultas pode ter falhado com a"
    },
@@ -89119,6 +89182,10 @@
     "text": "Mesma regra das policies de escrita de cooperativa_budgets: papel estrito"
    },
    {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "text": "Verba zerada é limite esgotado, não ausência de cadastro (migration"
+   },
+   {
     "file": "src/components/sicoob/orders/OrderCostCenterAllocation.tsx",
     "text": "Status que ja comprometem verba: o rateio nao pode ficar defasado neles,"
    },
@@ -89261,6 +89328,14 @@
    {
     "file": "src/hooks/useCrmCompanies.ts",
     "text": "libera apenas para dev, supervisor, admin e manager."
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "text": "* Antes a tela pedia `limit: 200` sem paginação: a lista truncava em 200"
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "text": "empresas e os indicadores contavam apenas essas 200. Aqui a varredura vira"
    },
    {
     "file": "src/hooks/useCrmCompanies.ts",
@@ -89595,6 +89670,10 @@
     "text": "* Falha de consulta nunca deve ser serializada como um cliente sem compras. */"
    },
    {
+    "file": "src/hooks/bi/useClientCategoryAffinity.ts",
+    "text": "\"unavailable\" = a consulta falhou; a tela não pode exibir ausência de histórico."
+   },
+   {
     "file": "src/hooks/bi/useClientHealthScore.ts",
     "text": "* Retorna null quando o score é apenas o valor sentinela de dados insuficientes. */"
    },
@@ -89652,7 +89731,7 @@
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
-    "text": "validação. O contato fica vazio até seleção real no formulário."
+    "text": "validação. O contato fica vazio até seleção real no formulário — inclusive"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
@@ -89740,7 +89819,15 @@
    },
    {
     "file": "src/lib/crm-db.ts",
+    "text": "chamador nao pediu modo estrito (indicador nao pode degradar para vazio)."
+   },
+   {
+    "file": "src/lib/crm-db.ts",
     "text": "e a projecao e somente o id — nenhum nome, CNPJ, e-mail ou telefone."
+   },
+   {
+    "file": "src/lib/crm-db.ts",
+    "text": "múltiplas ordenações; este wrapper apenas expõe o contrato no cliente."
    },
    {
     "file": "src/lib/date-utils.ts",
@@ -103490,6 +103577,11 @@
     "value": "6"
    },
    {
+    "file": "src/components/common/BackButton.tsx",
+    "name": "OVERLAY_SELECTOR",
+    "value": "'[data-navigation-overlay=\""
+   },
+   {
     "file": "src/components/common/EnhancedSpotlight.tsx",
     "name": "OPEN_SPOTLIGHT_EVENT",
     "value": "\"sicoob:enhanced-spotlight:open\""
@@ -104383,6 +104475,21 @@
     "file": "src/hooks/useCrmCompanies.ts",
     "name": "DIRECTORY_CAP",
     "value": "200"
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "name": "CRM_CLIENTS_PAGE_SIZE",
+    "value": "100"
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "name": "ALL_COMPANIES_PAGE",
+    "value": "1000"
+   },
+   {
+    "file": "src/hooks/useCrmCompanies.ts",
+    "name": "ALL_COMPANIES_CAP",
+    "value": "10"
    },
    {
     "file": "src/hooks/useExternalSimulator.ts",
@@ -109874,6 +109981,60 @@
    {
     "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
     "field": "state",
+    "value": "over",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "available",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "consumed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "over",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "available",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "consumed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "available",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "consumed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "zero",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
     "value": "unavailable",
     "kind": "compara"
    },
@@ -109893,6 +110054,18 @@
     "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
     "field": "state",
     "value": "over",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "zero",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+    "field": "state",
+    "value": "zero",
     "kind": "compara"
    },
    {
@@ -120125,7 +120298,7 @@
     "file": "src/hooks/quote/useQuoteInitialization.ts",
     "name": "applyQuoteIdentity",
     "params": "quote: Quote, setters: QuoteSetters",
-    "body": "setters.setClientId(fallback(quote.client_id, \"\")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário. setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), \"yyyy-MM-dd\"))); setters.setNotes(fallback(quote.notes, \"\")); setters.setInternalNotes(fallback(quote.internal_notes, \"\")); setters.setQuoteNumbe …"
+    "body": "setters.setClientId(fallback(quote.client_id, \"\")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário — inclusive // ao abrir outro orçamento na mesma montagem, sem herdar o contato anterior. setters.setContactId(\"\"); setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), \"yyyy-MM-dd\"))); setters.setNo …"
    },
    {
     "file": "src/hooks/quote/useQuoteInitialization.ts",
@@ -120270,6 +120443,12 @@
     "name": "invalidateCloudStatus",
     "params": "",
     "body": "cached = null; // Troca de sessão pode elevar o papel do usuário: a sonda volta a ser tentada. healthFunctionForbiddenFor = null;"
+   },
+   {
+    "file": "src/lib/crm-db.ts",
+    "name": "shouldSoftDegrade",
+    "params": "msg: string, query: CrmQuery, estrito: boolean | undefined",
+    "body": "return !estrito && isReadOperation(query) && isUnconfiguredMessage(msg);"
    },
    {
     "file": "src/lib/external-db-prewarm.ts",
@@ -123781,7 +123960,11 @@
    },
    {
     "file": "src/components/pricing/calculator/QuantityComparisonTable.tsx",
-    "line": "if (colors > 1 && techMeta?.priceByColor) modifiedUnitPrice *= (1 + (colors - 1) * 0.1);"
+    "line": "* um acrescimo de 10% por cor apresentaria preco que a fabrica nao pratica."
+   },
+   {
+    "file": "src/components/pricing/calculator/QuantityComparisonTable.tsx",
+    "line": "if (colors > 1) modifiedUnitPrice *= 1 + (colors - 1) * 0.1;"
    },
    {
     "file": "src/components/pricing/simulator/upsell/upsell-engine.ts",
@@ -129038,6 +129221,18 @@
     "name": "dado real nunca e marcado como mock e cliente demo sempre e"
    },
    {
+    "file": "tests/components/AIMockupAssistant.history.test.tsx",
+    "name": "AIMockupAssistant"
+   },
+   {
+    "file": "tests/components/AIMockupAssistant.history.test.tsx",
+    "name": "preserva a conversa ao fechar e reabrir o painel"
+   },
+   {
+    "file": "tests/components/AIMockupAssistant.history.test.tsx",
+    "name": "reinicia a conversa quando o produto ou a técnica muda"
+   },
+   {
     "file": "tests/components/AdminConexoesAccess.test.tsx",
     "name": "Acesso a /admin/conexoes"
    },
@@ -129108,6 +129303,14 @@
    {
     "file": "tests/components/AdminRoute.test.tsx",
     "name": "blocks admin in AAL1 even with MFA enrolled (challenge gate)"
+   },
+   {
+    "file": "tests/components/BackButton.overlay-pointer.test.tsx",
+    "name": "BackButton com overlay aberto"
+   },
+   {
+    "file": "tests/components/BackButton.overlay-pointer.test.tsx",
+    "name": "consome pointerdown/click ao fechar o overlay e navega só no clique seguinte"
    },
    {
     "file": "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx",
@@ -129428,6 +129631,14 @@
    {
     "file": "tests/components/ErrorBoundary.test.tsx",
     "name": "attempts recovery when "
+   },
+   {
+    "file": "tests/components/FinancialPanel.test.tsx",
+    "name": "FinancialPanel"
+   },
+   {
+    "file": "tests/components/FinancialPanel.test.tsx",
+    "name": "não inventa margem quando o pedido não contém custo dos itens"
    },
    {
     "file": "tests/components/GlobalConfirmDialog.test.tsx",
@@ -129888,6 +130099,18 @@
    {
     "file": "tests/components/NotificationDrawer-unmount-cleanup.test.tsx",
     "name": "does not warn about state updates on unmounted component after late timer flush"
+   },
+   {
+    "file": "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
+    "name": "OrderBudgetIntelligence sem verba configurada"
+   },
+   {
+    "file": "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
+    "name": "não mostra percentual ou viabilidade financeira quando a verba é zero"
+   },
+   {
+    "file": "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
+    "name": "identifica o consumo excedente usando a verba informada"
    },
    {
     "file": "tests/components/PageSEO.test.tsx",
@@ -131966,6 +132189,46 @@
     "name": "sobrevive a ida e volta sem perder medidas"
    },
    {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "integridade de dados nas ferramentas comerciais"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "mostra ausência de movimentações sem gerar inteligência de mercado fictícia"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "mantém o Match vazio quando o catálogo oficial não possui produtos"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "expõe falha do catálogo sem substituir a resposta por produtos fictícios"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "nomeia filtros ativos com a categoria real do catálogo"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "liga o assistente de mockup à IA real do portal"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "preserva a conversa ao minimizar e reabrir o assistente"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "calcula os indicadores de clientes apenas com registros reais do CRM"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "oculta indicadores incompletos quando o CRM está indisponível"
+   },
+   {
+    "file": "tests/components/operational-data-truth.test.tsx",
+    "name": "abre o gerador de mockup com o produto pré-selecionado por URL"
+   },
+   {
     "file": "tests/components/product-price-card-trust.test.tsx",
     "name": "ProductPriceCard alimenta os selos com o produto"
    },
@@ -133374,6 +133637,14 @@
     "name": "sem suporte no navegador o erro é dito na hora"
    },
    {
+    "file": "tests/components/favorites/FavoritesClientPicker.directory.test.tsx",
+    "name": "FavoritesClientPicker via diretório autorizado"
+   },
+   {
+    "file": "tests/components/favorites/FavoritesClientPicker.directory.test.tsx",
+    "name": "busca e seleciona empresa pelo diretório fechado, sem consultas genéricas ao CRM"
+   },
+   {
     "file": "tests/components/favorites/FavoritesSortBar.chip.test.tsx",
     "name": "FavoritesSortBar — chip de quedas"
    },
@@ -134548,6 +134819,18 @@
    {
     "file": "tests/components/pricing/ProductPriceSimulator.preco-indisponivel.test.tsx",
     "name": "mantém a simulação normal quando o preço é válido"
+   },
+   {
+    "file": "tests/components/pricing/QuantityComparisonTable.test.tsx",
+    "name": "QuantityComparisonTable: total combinado"
+   },
+   {
+    "file": "tests/components/pricing/QuantityComparisonTable.test.tsx",
+    "name": "soma o produto uma vez e inclui personalização, setup e manuseio de cada técnica"
+   },
+   {
+    "file": "tests/components/pricing/QuantityComparisonTable.test.tsx",
+    "name": "não apresenta total combinado parcial se uma técnica não tiver configuração de preço suportada"
    },
    {
     "file": "tests/components/pricing/QuantityPriceCalculator.test.tsx",
@@ -136604,6 +136887,10 @@
    {
     "file": "tests/e2e/cleanup-name-filter-guard.test.ts",
     "name": "honra o prefixo customizado do rodízio de testes"
+   },
+   {
+    "file": "tests/e2e/cleanup-name-filter-guard.test.ts",
+    "name": "recusa prefixo amplo, que purgaria dados fora do namespace E2E"
    },
    {
     "file": "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -138994,6 +139281,22 @@
     "name": "mantém a receita interna e sinaliza o erro quando o mercado falha"
    },
    {
+    "file": "tests/hooks/useClientBI.no-fallback.test.ts",
+    "name": "useClientBI — ausência de fallback sintético"
+   },
+   {
+    "file": "tests/hooks/useClientBI.no-fallback.test.ts",
+    "name": "retorna estado vazio quando não há histórico, sem popular números de demonstração"
+   },
+   {
+    "file": "tests/hooks/useClientBI.no-fallback.test.ts",
+    "name": "preserva o estado de erro sem convertê-lo em um cliente fictício"
+   },
+   {
+    "file": "tests/hooks/useClientBI.no-fallback.test.ts",
+    "name": "usa os totais recebidos e não inventa categorias sem relação confirmada"
+   },
+   {
     "file": "tests/hooks/useClientBI.real-data.test.tsx",
     "name": "useClientBI com dados confiáveis"
    },
@@ -139452,6 +139755,38 @@
    {
     "file": "tests/hooks/useCooperativeIdentity.test.tsx",
     "name": "resolve o rótulo do tema de catálogo quando a cooperativa tem um"
+   },
+   {
+    "file": "tests/hooks/useCrmClientsPage.test.ts",
+    "name": "useCrmClientsPage"
+   },
+   {
+    "file": "tests/hooks/useCrmClientsPage.test.ts",
+    "name": "carrega uma página ordenada e obtém contagens exatas, sem varrer a tabela"
+   },
+   {
+    "file": "tests/hooks/useCrmClientsPage.test.ts",
+    "name": "falha de forma explícita quando o bridge não fornece contagem exata"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.pagination.test.ts",
+    "name": "useAllCrmCompanies"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.pagination.test.ts",
+    "name": "percorre todas as páginas e mantém uma ordenação estável"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.pagination.test.ts",
+    "name": "falha explicitamente se a base exceder o limite seguro, sem retornar total parcial"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.pagination.test.ts",
+    "name": "aceita exatamente %i registros sem ultrapassar o limite"
+   },
+   {
+    "file": "tests/hooks/useCrmCompanies.pagination.test.ts",
+    "name": "rejeita %i registros ao detectar o 10.001º"
    },
    {
     "file": "tests/hooks/useCrmCompanies.test.ts",
@@ -140018,6 +140353,18 @@
     "name": "initializes with empty conversations"
    },
    {
+    "file": "tests/hooks/useExternalCategoriesQuery.test.ts",
+    "name": "useCategoriesByIds"
+   },
+   {
+    "file": "tests/hooks/useExternalCategoriesQuery.test.ts",
+    "name": "não consulta o bridge quando não há categorias selecionadas"
+   },
+   {
+    "file": "tests/hooks/useExternalCategoriesQuery.test.ts",
+    "name": "filtra somente as categorias selecionadas e habilita a consulta"
+   },
+   {
     "file": "tests/hooks/useExternalVariantStock.private-storage.test.tsx",
     "name": "useExternalVariantStock"
    },
@@ -140376,6 +140723,34 @@
    {
     "file": "tests/hooks/useIPValidation.test.ts",
     "name": "logLoginAttempt invoca a edge function correta"
+   },
+   {
+    "file": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
+    "name": "useIndustryCategoryTrends — integridade da amostra do setor"
+   },
+   {
+    "file": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
+    "name": "propaga indisponibilidade do CRM e da RPC"
+   },
+   {
+    "file": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
+    "name": "preserva setor legitimamente vazio sem consultar a RPC"
+   },
+   {
+    "file": "tests/hooks/useIndustryTrends.errors.test.ts",
+    "name": "useIndustryTrends — integridade da amostra real"
+   },
+   {
+    "file": "tests/hooks/useIndustryTrends.errors.test.ts",
+    "name": "rejeita falhas de CRM e RPC em vez de classificá-las como amostra vazia"
+   },
+   {
+    "file": "tests/hooks/useIndustryTrends.errors.test.ts",
+    "name": "preserva mercado legitimamente vazio sem consultar a RPC"
+   },
+   {
+    "file": "tests/hooks/useIndustryTrends.errors.test.ts",
+    "name": "separa a chave de cache da demonstração da chave operacional"
    },
    {
     "file": "tests/hooks/useIntelligenceExport.test.tsx",
@@ -140992,6 +141367,22 @@
    {
     "file": "tests/hooks/useProductIntelligenceBadges.market-data.test.tsx",
     "name": "inteligência presente mantém o aviso de dado já medido mesmo com falha"
+   },
+   {
+    "file": "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+    "name": "useProductIntelligenceBadges — sem inteligência sintética"
+   },
+   {
+    "file": "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+    "name": "não anuncia best-seller, popularidade ou risco quando as views estão vazias"
+   },
+   {
+    "file": "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+    "name": "preserva apenas os indicadores de catálogo explicitamente recebidos"
+   },
+   {
+    "file": "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+    "name": "deriva selos de mercado somente de métricas reais recebidas"
    },
    {
     "file": "tests/hooks/useProductIntelligenceBadges.test.ts",
@@ -141676,6 +142067,18 @@
    {
     "file": "tests/hooks/useQuoteHistory.test.ts",
     "name": "logStatusChanged usa labels traduzidas e chama a RPC"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.loading.test.tsx",
+    "name": "carregamento inicial do orçamento"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.loading.test.tsx",
+    "name": "encerra o loading, apresenta erro e permite uma nova tentativa"
+   },
+   {
+    "file": "tests/hooks/useQuoteInitialization.loading.test.tsx",
+    "name": "não usa o identificador da empresa como identificador do contato"
    },
    {
     "file": "tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx",
@@ -143110,12 +143513,32 @@
     "name": "falha de consulta e estado proprio, nao cliente sem compras"
    },
    {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+    "name": "useClientCategoryAffinity"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+    "name": "does not promote rows with zero activity to favorite categories"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+    "name": "does not infer temporal trends from an aggregate RPC response"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+    "name": "expõe indisponibilidade quando a RPC falha"
+   },
+   {
     "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
     "name": "categoryTrend"
    },
    {
     "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
-    "name": "nao afirma estabilidade quando nao ha janela anterior"
+    "name": "nao afirma tendencia quando nao ha janela anterior"
+   },
+   {
+    "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+    "name": "com base zero mas janela anterior medida, receita nova e alta"
    },
    {
     "file": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
@@ -148882,6 +149305,78 @@
     "name": "continua aceitando os valores válidos da meta"
    },
    {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "migration de reconciliação da telemetria de busca"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "preserva e converte as colunas legadas pelo padrão expand/contract"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "normaliza inserts legados sem confiar na autoria enviada pelo cliente"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "mantém RLS canônica e inclui asserts de pós-condição na migration transitória"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "certifica trigger, função, policies e ACL em migration forward-only"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "exige hash de origem e executor allowlisted no aplicador das migrations"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "vincula escrita ao usuário autenticado e separa leitura própria e gerencial"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "remove privilégios herdados e mantém somente leitura e inserção autenticadas"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "consolida a leitura própria e gerencial em uma única policy permissiva"
+   },
+   {
+    "file": "tests/migrations/search-analytics-reconciliation.test.ts",
+    "name": "indexa os dois cursores globais e os dois cursores por proprietário"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "hardening de Storage e ACL pública"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "revisa explicitamente apenas as assinaturas públicas por token"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "remove policies amplas e iguala DELETE ao escopo de SELECT"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "autoriza a quarentena pelo RBAC canônico sem e-mail ou JWT"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "agenda o health-check apenas com Vault válido e restringe RPCs operacionais"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "expõe evidência dos dois crons de webhook e quatro triggers esperados"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "mantém a migration no aplicador allowlisted sob o nome renumerado"
+   },
+   {
+    "file": "tests/migrations/storage-acl-hardening.test.ts",
+    "name": "fecha buckets públicos e falha fechado no guard de exposição"
+   },
+   {
     "file": "tests/observability/structured-logger.test.ts",
     "name": "structuredLogger (client)"
    },
@@ -151942,6 +152437,34 @@
     "name": "falha fechado quando falta %s"
    },
    {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "preflight do workflow E2E"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "permite apenas a configuração completa com URL e ref coincidentes"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "bloqueia %s antes de chamadas remotas"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "bloqueia o projeto canônico escondido atrás de um ref de homologação"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "recusa URL que não corresponde ao ref informado"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "falha fechado quando falta %s"
+   },
+   {
+    "file": "tests/scripts/e2e-workflow-preflight.test.ts",
+    "name": "recusa rodar com cleanup em simulação"
+   },
+   {
     "file": "tests/scripts/edge-authenticated-gate.test.ts",
     "name": "gate 4c — authenticated exige autenticação efetiva no handler"
    },
@@ -152100,6 +152623,38 @@
    {
     "file": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
     "name": "a migration nao deixa MFA fixo em lugar nenhum"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "preflight do health-check público"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "executa o CLI com .env, sem chave e retorna exit code 0 em liveness válido"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "usa GET e aceita somente status ok"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "consulta liveness sem exigir nem enviar chave"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "aplica timeout de 15 segundos e falha fechado quando o sinal aborta"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "aceita os nomes VITE_ documentados no ambiente de implantação"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "falha fechado para resposta HTTP %i ou contrato antigo"
+   },
+   {
+    "file": "tests/scripts/healthcheck.test.ts",
+    "name": "falha fechado para credenciais ausentes, JSON inválido e erro de rede"
    },
    {
     "file": "tests/scripts/inventario-gerar-repo.test.ts",
@@ -152536,6 +153091,22 @@
    {
     "file": "tests/scripts/rules-strip-sql-comments.test.ts",
     "name": "caso do revisor: literal "
+   },
+   {
+    "file": "tests/scripts/scheduled-edge-deploy-parity.test.ts",
+    "name": "paridade entre os workers cron Sicoob e o workflow de publicação"
+   },
+   {
+    "file": "tests/scripts/scheduled-edge-deploy-parity.test.ts",
+    "name": "inclui cada Edge Function chamada por workers cron nas listas de deploy e confirmação"
+   },
+   {
+    "file": "tests/scripts/scheduled-report-seller-scope.test.ts",
+    "name": "escopo de relatórios agendados"
+   },
+   {
+    "file": "tests/scripts/scheduled-report-seller-scope.test.ts",
+    "name": "filtra %s pelo proprietário do agendamento"
    },
    {
     "file": "tests/scripts/seed-qa-real-db33.test.ts",
@@ -154264,6 +154835,38 @@
    {
     "file": "tests/unit/database-integrity-card.test.ts",
     "name": "auditoria vencida nao mascara achado real de RLS"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "limpeza E2E de homologação"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "escopa nome por spec e reconhece o prefixo literal e o namespace por spec"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "purga cada persona configurada exatamente uma vez"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "não purga duas vezes a persona duplicada entre envs"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "falha a purga se qualquer persona for recusada pelo cleanup"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "falha quando a limpeza responde em modo dry-run ou com erros parciais"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "limpa prefixo customizado, prefixo atual e formato legado sem usar padrão amplo"
+   },
+   {
+    "file": "tests/unit/e2e-cleanup-client.test.ts",
+    "name": "recusa prefixo de cleanup amplo ou fora do namespace E2E"
    },
    {
     "file": "tests/unit/fuzzing.test.ts",
@@ -179336,15 +179939,24 @@
       "escreve:src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
       "escreve:src/pages/sicoob/orders/OrderDetailPage.tsx"
      ],
+     "over": [
+      "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+     ],
+     "available": [
+      "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+     ],
+     "consumed": [
+      "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+     ],
+     "zero": [
+      "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+     ],
      "unavailable": [
       "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
      ],
      "unconfigured": [
       "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx"
-     ],
-     "over": [
-      "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
      ],
      "success": [
       "escreve:src/components/sicoob/orders/OrderProductionReadiness.tsx"
@@ -184525,6 +185137,7 @@
    "tests/edge-functions/digest-notificacoes.test.ts",
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+   "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
@@ -184561,8 +185174,10 @@
    "tests/scripts/e2e-cleanup.test.ts",
    "tests/scripts/e2e-destination-guards.test.ts",
    "tests/scripts/e2e-target.test.ts",
+   "tests/scripts/e2e-workflow-preflight.test.ts",
    "tests/scripts/gates-hardening.test.ts",
-   "tests/security/edge-authz-bypass.test.ts"
+   "tests/security/edge-authz-bypass.test.ts",
+   "tests/unit/e2e-cleanup-client.test.ts"
   ],
   "security_definer_fns": [
    "_can_act_on_behalf_of_others",
@@ -195432,6 +196047,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `consumed` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `zero` para `state` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/components/ui/sidebar.tsx"
@@ -197783,19 +198412,21 @@
   },
   "e2e/validate-supabase-target.mjs": {
    "path": "e2e/validate-supabase-target.mjs",
-   "lines": 35,
+   "lines": 55,
    "exports": [
     "function validateSupabaseTarget"
    ],
    "env": [
     "E2E_SUPABASE_PROJECT_ID",
-    "E2E_SUPABASE_URL"
+    "E2E_SUPABASE_URL",
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_URL"
    ],
    "calc_fns": [
     {
      "name": "validateSupabaseTarget",
      "params": "urlValue, projectId",
-     "body": "if (!urlValue || !projectId) return \"missing_target\"; if (CANONICAL_PROJECT_IDS.has(projectId)) return \"canonical_project\"; try { const target = new URL(urlValue); if (target.protocol !== \"https:\" || target.hostname !== `${projectId}.supabase.co`) { return \"project_ref_mismatch\"; } } catch { return \"invalid_url\"; } return null;"
+     "body": "if (!urlValue || !projectId) return \"missing_target\"; try { const target = new URL(urlValue); const hostProjectId = target.hostname.match(/^([a-z0-9-]+)\\.supabase\\.co$/)?.[1]; if (target.protocol !== \"https:\" || !hostProjectId || hostProjectId !== projectId) { return \"project_ref_mismatch\"; } } catch { return \"invalid_url\"; } // Ref e URL podem apontar para produção juntos: a URL é a segunda trava. if (isCanonical(projectId, urlValue)) return \"canonical_project\"; return null;"
     }
    ]
   },
@@ -198942,7 +199573,7 @@
   },
   "e2e/helpers/cleanup-client.ts": {
    "path": "e2e/helpers/cleanup-client.ts",
-   "lines": 368,
+   "lines": 431,
    "exports": [
     "type CleanupResponse",
     "interface CleanupConfig",
@@ -198952,6 +199583,7 @@
     "interface PurgeOpts",
     "function purgeOne",
     "function purgeAll",
+    "function purgeAllE2eTestData",
     "function logSkipReason"
    ],
    "env": [
@@ -198963,15 +199595,19 @@
     "E2E_CLEANUP_SELLER_ID",
     "E2E_CLEANUP_SELLER_SCOPE",
     "E2E_CLEANUP_TOKEN",
+    "E2E_DEV_EMAIL",
+    "E2E_MANAGER_EMAIL",
     "E2E_SUPABASE_PROJECT_ID",
     "E2E_SUPABASE_PUBLISHABLE_KEY",
     "E2E_SUPABASE_SERVICE_ROLE_KEY",
     "E2E_SUPABASE_URL",
     "E2E_TEST_PREFIX",
-    "E2E_USER_EMAIL"
+    "E2E_USER_EMAIL",
+    "E2E_VIEWER_EMAIL"
    ],
    "errors": [
-    "Limpeza E2E incompleta para ${[...new Set(failures)].join("
+    "E2E_TEST_PREFIX deve ser um prefixo específico entre colchetes (ex.: [E2E]).",
+    "limpeza não confirmada para ${failed.length} persona(s) (${failed.join("
    ],
    "params": [
     {
@@ -200602,10 +201238,21 @@
   },
   "scripts/healthcheck.mjs": {
    "path": "scripts/healthcheck.mjs",
-   "lines": 55,
+   "lines": 71,
+   "exports": [
+    "function runHealthcheck"
+   ],
    "env": [
     "SUPABASE_ANON_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TIMEOUT_MS",
+     "value": "15"
+    }
    ]
   },
   "scripts/load-test.mjs": {
@@ -211618,7 +212265,7 @@
   },
   "src/components/ai/AIMockupAssistant.tsx": {
    "path": "src/components/ai/AIMockupAssistant.tsx",
-   "lines": 289,
+   "lines": 292,
    "exports": [
     "function findMentionedTechniques",
     "function AIMockupAssistant"
@@ -213055,9 +213702,18 @@
   },
   "src/components/common/BackButton.tsx": {
    "path": "src/components/common/BackButton.tsx",
-   "lines": 125,
+   "lines": 144,
    "exports": [
     "const BackButton"
+   ],
+   "params": [
+    {
+     "name": "OVERLAY_SELECTOR",
+     "value": "'[data-navigation-overlay=\""
+    }
+   ],
+   "rule_comments": [
+    "clique seguinte do mesmo gesto não pode navegar (o usuário só queria fechar)."
    ]
   },
   "src/components/common/BulkActionsBar.tsx": {
@@ -218191,7 +218847,7 @@
   },
   "src/components/orders/FinancialPanel.tsx": {
    "path": "src/components/orders/FinancialPanel.tsx",
-   "lines": 46,
+   "lines": 47,
    "exports": [
     "function FinancialPanel"
    ]
@@ -218992,13 +219648,14 @@
   },
   "src/components/pricing/calculator/QuantityComparisonTable.tsx": {
    "path": "src/components/pricing/calculator/QuantityComparisonTable.tsx",
-   "lines": 115,
+   "lines": 178,
    "exports": [
     "function QuantityComparisonTable"
    ],
    "doc": "QuantityComparisonTable — Compare prices across quantities and techniques.",
    "percents": [
-    "if (colors > 1 && techMeta?.priceByColor) modifiedUnitPrice *= (1 + (colors - 1) * 0.1);"
+    "* um acrescimo de 10% por cor apresentaria preco que a fabrica nao pratica.",
+    "if (colors > 1) modifiedUnitPrice *= 1 + (colors - 1) * 0.1;"
    ]
   },
   "src/components/pricing/calculator/TechniqueConfigCard.tsx": {
@@ -223707,7 +224364,7 @@
   },
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": {
    "path": "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
-   "lines": 233,
+   "lines": 252,
    "exports": [
     "function OrderBudgetIntelligence"
    ],
@@ -223721,6 +224378,51 @@
      "field": "state",
      "value": "loading",
      "kind": "escreve"
+    },
+    {
+     "field": "state",
+     "value": "over",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "available",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "consumed",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "over",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "available",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "consumed",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "available",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "consumed",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "zero",
+     "kind": "compara"
     },
     {
      "field": "state",
@@ -223744,9 +224446,22 @@
     },
     {
      "field": "state",
+     "value": "zero",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
+     "value": "zero",
+     "kind": "compara"
+    },
+    {
+     "field": "state",
      "value": "over",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "Verba zerada é limite esgotado, não ausência de cadastro (migration"
    ]
   },
   "src/components/sicoob/orders/OrderCommentsTab.tsx": {
@@ -224851,7 +225566,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 141
+   "lines": 142
   },
   "src/components/ui/drawer.tsx": {
    "path": "src/components/ui/drawer.tsx",
@@ -227585,15 +228300,32 @@
   },
   "src/hooks/useCrmCompanies.ts": {
    "path": "src/hooks/useCrmCompanies.ts",
-   "lines": 244,
+   "lines": 417,
    "exports": [
     "function useCrmCompanies",
+    "const CRM_CLIENTS_PAGE_SIZE",
+    "type CrmClientsSortMode",
+    "interface CrmClientsPageResult",
+    "function useCrmClientsPage",
+    "const ALL_COMPANIES_CAP",
+    "function fetchAllCrmCompanies",
+    "function useAllCrmCompanies",
     "function useCrmCompany",
     "function useCrmCompaniesLegacy",
     "function useCrmCompanyLegacy",
     "interface CrmSelectorResult",
     "function useCrmCompanySelector",
     "function useCrmCustomer"
+   ],
+   "errors": [
+    "A base de empresas excede 10.000 registros; refine o filtro para não exportar um total parcial.",
+    "CRM DB: o bridge não devolveu contagem exata para a consulta paginada"
+   ],
+   "enums": [
+    {
+     "name": "CrmClientsSortMode",
+     "values": "name | created | city | volume | lastOrder"
+    }
    ],
    "params": [
     {
@@ -227603,15 +228335,31 @@
     {
      "name": "DIRECTORY_CAP",
      "value": "200"
+    },
+    {
+     "name": "CRM_CLIENTS_PAGE_SIZE",
+     "value": "100"
+    },
+    {
+     "name": "ALL_COMPANIES_PAGE",
+     "value": "1000"
+    },
+    {
+     "name": "ALL_COMPANIES_CAP",
+     "value": "10"
     }
    ],
    "rule_comments": [
     "libera apenas para dev, supervisor, admin e manager.",
+    "* Antes a tela pedia `limit: 200` sem paginação: a lista truncava em 200",
+    "empresas e os indicadores contavam apenas essas 200. Aqui a varredura vira",
     "Retorna apenas campos essenciais para performance"
    ],
    "doc": "Hook para acessar empresas/clientes do CRM externo Substitui useClients (que usava bitrix_clients)",
    "hooks": [
     "useCrmCompanies",
+    "useCrmClientsPage",
+    "useAllCrmCompanies",
     "useCrmCompany",
     "useCrmCompaniesLegacy",
     "useCrmCompanyLegacy",
@@ -228176,7 +228924,7 @@
   },
   "src/hooks/useExternalCategoriesQuery.ts": {
    "path": "src/hooks/useExternalCategoriesQuery.ts",
-   "lines": 94,
+   "lines": 96,
    "exports": [
     "interface ExternalCategory",
     "const EXTERNAL_CATEGORIES_QUERY_KEY",
@@ -231347,7 +232095,7 @@
   },
   "src/hooks/useQuoteBuilderState.ts": {
    "path": "src/hooks/useQuoteBuilderState.ts",
-   "lines": 1190,
+   "lines": 1195,
    "exports": [
     "function validateBudgetForSubmission",
     "function applyQuoteTransition",
@@ -234167,16 +234915,26 @@
   },
   "src/hooks/bi/useClientCategoryAffinity.ts": {
    "path": "src/hooks/bi/useClientCategoryAffinity.ts",
-   "lines": 231,
+   "lines": 258,
    "exports": [
     "interface ClientTopProductRow",
     "interface CategoryAggregate",
+    "type ClientCategoryDataStatus",
     "interface ClientCategoryAffinityResult",
     "function categoryTrend",
     "function useClientCategoryAffinity"
    ],
    "rpc": [
     "get_client_top_products"
+   ],
+   "enums": [
+    {
+     "name": "ClientCategoryDataStatus",
+     "values": "available | insufficient | unavailable"
+    }
+   ],
+   "rule_comments": [
+    "\"unavailable\" = a consulta falhou; a tela não pode exibir ausência de histórico."
    ],
    "doc": "useClientCategoryAffinity — agrega histórico do cliente por CATEGORIA. Reaproveita o RPC `get_client_top_products` (já usado em useClientAffinity) e dobra o resultado por categoria via `categoryResolver`. Quando vazio, preserva a ausência de histórico sem fabricar afinidade: o conjunto simulado é só …",
    "hooks": [
@@ -235728,7 +236486,7 @@
   },
   "src/hooks/quote/useQuoteInitialization.ts": {
    "path": "src/hooks/quote/useQuoteInitialization.ts",
-   "lines": 470,
+   "lines": 474,
    "exports": [
     "const QUOTE_LOAD_FAILED",
     "const QUOTE_LOAD_NOT_FOUND",
@@ -235754,7 +236512,7 @@
     }
    ],
    "rule_comments": [
-    "validação. O contato fica vazio até seleção real no formulário.",
+    "validação. O contato fica vazio até seleção real no formulário — inclusive",
     "colunas). Rehidrata do catálogo (SSOT) para o badge/validação de"
    ],
    "hooks": [
@@ -235769,7 +236527,7 @@
     {
      "name": "applyQuoteIdentity",
      "params": "quote: Quote, setters: QuoteSetters",
-     "body": "setters.setClientId(fallback(quote.client_id, \"\")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário. setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), \"yyyy-MM-dd\"))); setters.setNotes(fallback(quote.notes, \"\")); setters.setInternalNotes(fallback(quote.internal_notes, \"\")); setters.setQuoteNumbe …"
+     "body": "setters.setClientId(fallback(quote.client_id, \"\")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário — inclusive // ao abrir outro orçamento na mesma montagem, sem herdar o contato anterior. setters.setContactId(\"\"); setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), \"yyyy-MM-dd\"))); setters.setNo …"
     },
     {
      "name": "applyQuoteClient",
@@ -237553,7 +238311,7 @@
   },
   "src/lib/crm-db.ts": {
    "path": "src/lib/crm-db.ts",
-   "lines": 553,
+   "lines": 628,
    "exports": [
     "interface CrmQuery",
     "interface CrmResponse",
@@ -237570,6 +238328,8 @@
     "function fetchIndustryPeerIds",
     "function fetchQuoteDirectoryContacts",
     "function selectCrmById",
+    "function selectCrmPage",
+    "function selectCrmStrict",
     "function searchCrm",
     "function insertCrm",
     "function updateCrm",
@@ -237579,6 +238339,7 @@
    ],
    "errors": [
     "CRM DB: max retries exceeded",
+    "CRM DB: o bridge não devolveu contagem exata para a consulta paginada",
     "CRM batch error: ${error.message}",
     "CRM query error: ${message}"
    ],
@@ -237601,9 +238362,18 @@
     }
    ],
    "rule_comments": [
-    "e a projecao e somente o id — nenhum nome, CNPJ, e-mail ou telefone."
+    "chamador nao pediu modo estrito (indicador nao pode degradar para vazio).",
+    "e a projecao e somente o id — nenhum nome, CNPJ, e-mail ou telefone.",
+    "múltiplas ordenações; este wrapper apenas expõe o contrato no cliente."
    ],
    "doc": "CRM Database Access Layer Acessa o banco externo CRM (pgxfvjmuubtbowutlide) via Edge Function crm-db-bridge. Substitui completamente o acesso a bitrix_clients.",
+   "calc_fns": [
+    {
+     "name": "shouldSoftDegrade",
+     "params": "msg: string, query: CrmQuery, estrito: boolean | undefined",
+     "body": "return !estrito && isReadOperation(query) && isUnconfiguredMessage(msg);"
+    }
+   ],
    "side_effects": [
     "invoke("
    ]
@@ -242603,7 +243373,7 @@
   },
   "src/pages/ClientsPage.tsx": {
    "path": "src/pages/ClientsPage.tsx",
-   "lines": 294,
+   "lines": 525,
    "exports": [
     "function ClientsPage"
    ],
@@ -268697,6 +269467,22 @@
     "dado real nunca e marcado como mock e cliente demo sempre e"
    ]
   },
+  "tests/components/AIMockupAssistant.history.test.tsx": {
+   "path": "tests/components/AIMockupAssistant.history.test.tsx",
+   "lines": 97,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MENSAGEM_ASSISTENTE",
+     "value": "\"Recomendo centralizar a marca.\""
+    }
+   ],
+   "tests": [
+    "AIMockupAssistant",
+    "preserva a conversa ao fechar e reabrir o painel",
+    "reinicia a conversa quando o produto ou a técnica muda"
+   ]
+  },
   "tests/components/AdminConexoesAccess.test.tsx": {
    "path": "tests/components/AdminConexoesAccess.test.tsx",
    "lines": 165,
@@ -268777,6 +269563,15 @@
     "renders children when manager has MFA and AAL2",
     "blocks admin without MFA (shows enrollment gate)",
     "blocks admin in AAL1 even with MFA enrolled (challenge gate)"
+   ]
+  },
+  "tests/components/BackButton.overlay-pointer.test.tsx": {
+   "path": "tests/components/BackButton.overlay-pointer.test.tsx",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "BackButton com overlay aberto",
+    "consome pointerdown/click ao fechar o overlay e navega só no clique seguinte"
    ]
   },
   "tests/components/BridgeMetricsOverlay-ProdGate.test.tsx": {
@@ -269050,6 +269845,15 @@
     "attempts recovery when "
    ]
   },
+  "tests/components/FinancialPanel.test.tsx": {
+   "path": "tests/components/FinancialPanel.test.tsx",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "FinancialPanel",
+    "não inventa margem quando o pedido não contém custo dos itens"
+   ]
+  },
   "tests/components/GlobalConfirmDialog.test.tsx": {
    "path": "tests/components/GlobalConfirmDialog.test.tsx",
    "lines": 146,
@@ -269313,6 +270117,16 @@
     "calls clearTimeout on the pending timer during unmount",
     "does not fire prefetch after a burst of events when unmounted mid-window",
     "does not warn about state updates on unmounted component after late timer flush"
+   ]
+  },
+  "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx": {
+   "path": "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
+   "lines": 40,
+   "is_test": true,
+   "tests": [
+    "OrderBudgetIntelligence sem verba configurada",
+    "não mostra percentual ou viabilidade financeira quando a verba é zero",
+    "identifica o consumo excedente usando a verba informada"
    ]
   },
   "tests/components/PageSEO.test.tsx": {
@@ -270315,6 +271129,37 @@
     "sobrevive a ida e volta sem perder medidas"
    ]
   },
+  "tests/components/operational-data-truth.test.tsx": {
+   "path": "tests/components/operational-data-truth.test.tsx",
+   "lines": 212,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/produto/:id",
+     "component": "ProductCategoryBadges",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/mockup-generator",
+     "component": "LocationProbe",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "tests": [
+    "integridade de dados nas ferramentas comerciais",
+    "mostra ausência de movimentações sem gerar inteligência de mercado fictícia",
+    "mantém o Match vazio quando o catálogo oficial não possui produtos",
+    "expõe falha do catálogo sem substituir a resposta por produtos fictícios",
+    "nomeia filtros ativos com a categoria real do catálogo",
+    "liga o assistente de mockup à IA real do portal",
+    "preserva a conversa ao minimizar e reabrir o assistente",
+    "calcula os indicadores de clientes apenas com registros reais do CRM",
+    "oculta indicadores incompletos quando o CRM está indisponível",
+    "abre o gerador de mockup com o produto pré-selecionado por URL"
+   ]
+  },
   "tests/components/product-price-card-trust.test.tsx": {
    "path": "tests/components/product-price-card-trust.test.tsx",
    "lines": 46,
@@ -271274,6 +272119,15 @@
     "sem suporte no navegador o erro é dito na hora"
    ]
   },
+  "tests/components/favorites/FavoritesClientPicker.directory.test.tsx": {
+   "path": "tests/components/favorites/FavoritesClientPicker.directory.test.tsx",
+   "lines": 61,
+   "is_test": true,
+   "tests": [
+    "FavoritesClientPicker via diretório autorizado",
+    "busca e seleciona empresa pelo diretório fechado, sem consultas genéricas ao CRM"
+   ]
+  },
   "tests/components/favorites/FavoritesSortBar.chip.test.tsx": {
    "path": "tests/components/favorites/FavoritesSortBar.chip.test.tsx",
    "lines": 39,
@@ -271991,6 +272845,16 @@
     "bloqueia também a seleção de cor quando o produto tem variantes",
     "libera a seleção de cor com preço válido em produto com variantes",
     "mantém a simulação normal quando o preço é válido"
+   ]
+  },
+  "tests/components/pricing/QuantityComparisonTable.test.tsx": {
+   "path": "tests/components/pricing/QuantityComparisonTable.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "QuantityComparisonTable: total combinado",
+    "soma o produto uma vez e inclui personalização, setup e manuseio de cada técnica",
+    "não apresenta total combinado parcial se uma técnica não tiver configuração de preço suportada"
    ]
   },
   "tests/components/pricing/QuantityPriceCalculator.test.tsx": {
@@ -273027,7 +273891,7 @@
   },
   "tests/e2e/cleanup-name-filter-guard.test.ts": {
    "path": "tests/e2e/cleanup-name-filter-guard.test.ts",
-   "lines": 125,
+   "lines": 130,
    "is_test": true,
    "rule_comments": [
     "* Regra travada (recuperada da PR #176, fechada sem merge — o teste órfão era"
@@ -273036,6 +273900,7 @@
     "cleanup E2E escopado pelo prefixo de nome",
     "nasce com o filtro de nome ligado, sem precisar de configuração",
     "honra o prefixo customizado do rodízio de testes",
+    "recusa prefixo amplo, que purgaria dados fora do namespace E2E",
     "manda o prefixo em TODA requisição de purge, persona por persona",
     "escopa por spec sem sair do namespace E2E",
     "purga cada persona exatamente uma vez, mesmo com e-mails repetidos",
@@ -274393,6 +275258,17 @@
     "mantém a receita interna e sinaliza o erro quando o mercado falha"
    ]
   },
+  "tests/hooks/useClientBI.no-fallback.test.ts": {
+   "path": "tests/hooks/useClientBI.no-fallback.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "useClientBI — ausência de fallback sintético",
+    "retorna estado vazio quando não há histórico, sem popular números de demonstração",
+    "preserva o estado de erro sem convertê-lo em um cliente fictício",
+    "usa os totais recebidos e não inventa categorias sem relação confirmada"
+   ]
+  },
   "tests/hooks/useClientBI.real-data.test.tsx": {
    "path": "tests/hooks/useClientBI.real-data.test.tsx",
    "lines": 127,
@@ -274655,6 +275531,31 @@
     "não consulta nada quando o usuário não tem cooperativa",
     "devolve nome, código e localidade da cooperativa do usuário",
     "resolve o rótulo do tema de catálogo quando a cooperativa tem um"
+   ]
+  },
+  "tests/hooks/useCrmClientsPage.test.ts": {
+   "path": "tests/hooks/useCrmClientsPage.test.ts",
+   "lines": 69,
+   "is_test": true,
+   "errors": [
+    "React Query não recebeu opções de consulta"
+   ],
+   "tests": [
+    "useCrmClientsPage",
+    "carrega uma página ordenada e obtém contagens exatas, sem varrer a tabela",
+    "falha de forma explícita quando o bridge não fornece contagem exata"
+   ]
+  },
+  "tests/hooks/useCrmCompanies.pagination.test.ts": {
+   "path": "tests/hooks/useCrmCompanies.pagination.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "useAllCrmCompanies",
+    "percorre todas as páginas e mantém uma ordenação estável",
+    "falha explicitamente se a base exceder o limite seguro, sem retornar total parcial",
+    "aceita exatamente %i registros sem ultrapassar o limite",
+    "rejeita %i registros ao detectar o 10.001º"
    ]
   },
   "tests/hooks/useCrmCompanies.test.ts": {
@@ -274961,6 +275862,16 @@
     "initializes with empty conversations"
    ]
   },
+  "tests/hooks/useExternalCategoriesQuery.test.ts": {
+   "path": "tests/hooks/useExternalCategoriesQuery.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "tests": [
+    "useCategoriesByIds",
+    "não consulta o bridge quando não há categorias selecionadas",
+    "filtra somente as categorias selecionadas e habilita a consulta"
+   ]
+  },
   "tests/hooks/useExternalVariantStock.private-storage.test.tsx": {
    "path": "tests/hooks/useExternalVariantStock.private-storage.test.tsx",
    "lines": 78,
@@ -275137,6 +276048,30 @@
     "fail-closed quando edge function dá erro",
     "retorna mensagem específica para city_not_whitelisted",
     "logLoginAttempt invoca a edge function correta"
+   ]
+  },
+  "tests/hooks/useIndustryCategoryTrends.errors.test.tsx": {
+   "path": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "useIndustryCategoryTrends — integridade da amostra do setor",
+    "propaga indisponibilidade do CRM e da RPC",
+    "preserva setor legitimamente vazio sem consultar a RPC"
+   ]
+  },
+  "tests/hooks/useIndustryTrends.errors.test.ts": {
+   "path": "tests/hooks/useIndustryTrends.errors.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "rule_comments": [
+    "Amostra setorial exige o mínimo de empresas do ramo antes de consultar a RPC."
+   ],
+   "tests": [
+    "useIndustryTrends — integridade da amostra real",
+    "rejeita falhas de CRM e RPC em vez de classificá-las como amostra vazia",
+    "preserva mercado legitimamente vazio sem consultar a RPC",
+    "separa a chave de cache da demonstração da chave operacional"
    ]
   },
   "tests/hooks/useIntelligenceExport.test.tsx": {
@@ -275503,6 +276438,17 @@
     "inteligência presente mantém o aviso de dado já medido mesmo com falha"
    ]
   },
+  "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts": {
+   "path": "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "useProductIntelligenceBadges — sem inteligência sintética",
+    "não anuncia best-seller, popularidade ou risco quando as views estão vazias",
+    "preserva apenas os indicadores de catálogo explicitamente recebidos",
+    "deriva selos de mercado somente de métricas reais recebidas"
+   ]
+  },
   "tests/hooks/useProductIntelligenceBadges.test.ts": {
    "path": "tests/hooks/useProductIntelligenceBadges.test.ts",
    "lines": 55,
@@ -275802,6 +276748,16 @@
     "fetchHistory devolve [] em erro sem crashar",
     "addHistoryEntry retorna true em sucesso",
     "logStatusChanged usa labels traduzidas e chama a RPC"
+   ]
+  },
+  "tests/hooks/useQuoteInitialization.loading.test.tsx": {
+   "path": "tests/hooks/useQuoteInitialization.loading.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "carregamento inicial do orçamento",
+    "encerra o loading, apresenta erro e permite uma nova tentativa",
+    "não usa o identificador da empresa como identificador do contato"
    ]
   },
   "tests/hooks/useQuoteInitialization.suggestions.integration.test.tsx": {
@@ -276711,14 +277667,26 @@
     "falha de consulta e estado proprio, nao cliente sem compras"
    ]
   },
+  "tests/hooks/bi/useClientCategoryAffinity.test.tsx": {
+   "path": "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "useClientCategoryAffinity",
+    "does not promote rows with zero activity to favorite categories",
+    "does not infer temporal trends from an aggregate RPC response",
+    "expõe indisponibilidade quando a RPC falha"
+   ]
+  },
   "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts": {
    "path": "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
-   "lines": 19,
+   "lines": 24,
    "is_test": true,
    "doc": "Regressao ADM-40: categoria sem base de comparacao era rotulada \"estavel\". Sem receita na janela anterior, \"estavel\" e afirmacao sem dado.",
    "tests": [
     "categoryTrend",
-    "nao afirma estabilidade quando nao ha janela anterior",
+    "nao afirma tendencia quando nao ha janela anterior",
+    "com base zero mas janela anterior medida, receita nova e alta",
     "mantem os limiares de 15% quando ha base"
    ]
   },
@@ -279392,6 +280360,39 @@
     "http_req_failed: ['rate<0.01'], // Error rate below 1%"
    ]
   },
+  "tests/migrations/search-analytics-reconciliation.test.ts": {
+   "path": "tests/migrations/search-analytics-reconciliation.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "migration de reconciliação da telemetria de busca",
+    "preserva e converte as colunas legadas pelo padrão expand/contract",
+    "normaliza inserts legados sem confiar na autoria enviada pelo cliente",
+    "mantém RLS canônica e inclui asserts de pós-condição na migration transitória",
+    "certifica trigger, função, policies e ACL em migration forward-only",
+    "exige hash de origem e executor allowlisted no aplicador das migrations",
+    "vincula escrita ao usuário autenticado e separa leitura própria e gerencial",
+    "remove privilégios herdados e mantém somente leitura e inserção autenticadas",
+    "consolida a leitura própria e gerencial em uma única policy permissiva",
+    "indexa os dois cursores globais e os dois cursores por proprietário"
+   ]
+  },
+  "tests/migrations/storage-acl-hardening.test.ts": {
+   "path": "tests/migrations/storage-acl-hardening.test.ts",
+   "lines": 79,
+   "is_test": true,
+   "tests": [
+    "hardening de Storage e ACL pública",
+    "revisa explicitamente apenas as assinaturas públicas por token",
+    "remove policies amplas e iguala DELETE ao escopo de SELECT",
+    "autoriza a quarentena pelo RBAC canônico sem e-mail ou JWT",
+    "agenda o health-check apenas com Vault válido e restringe RPCs operacionais",
+    "expõe evidência dos dois crons de webhook e quatro triggers esperados",
+    "mantém a migration no aplicador allowlisted sob o nome renumerado",
+    "fecha buckets públicos e falha fechado no guard de exposição"
+   ],
+   "uses_service_role": true
+  },
   "tests/observability/structured-logger.test.ts": {
    "path": "tests/observability/structured-logger.test.ts",
    "lines": 65,
@@ -281998,6 +282999,25 @@
    ],
    "uses_service_role": true
   },
+  "tests/scripts/e2e-workflow-preflight.test.ts": {
+   "path": "tests/scripts/e2e-workflow-preflight.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "errors": [
+    "Passo de validação de destino não encontrado no workflow.",
+    "Preflight do E2E não encontrado no workflow."
+   ],
+   "tests": [
+    "preflight do workflow E2E",
+    "permite apenas a configuração completa com URL e ref coincidentes",
+    "bloqueia %s antes de chamadas remotas",
+    "bloqueia o projeto canônico escondido atrás de um ref de homologação",
+    "recusa URL que não corresponde ao ref informado",
+    "falha fechado quando falta %s",
+    "recusa rodar com cleanup em simulação"
+   ],
+   "uses_service_role": true
+  },
   "tests/scripts/edge-authenticated-gate.test.ts": {
    "path": "tests/scripts/edge-authenticated-gate.test.ts",
    "lines": 54,
@@ -282134,6 +283154,28 @@
    ],
    "side_effects": [
     "notify_hardening_regression"
+   ]
+  },
+  "tests/scripts/healthcheck.test.ts": {
+   "path": "tests/scripts/healthcheck.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "env": [
+    "PATH"
+   ],
+   "errors": [
+    "JSON inválido",
+    "Servidor local sem porta TCP"
+   ],
+   "tests": [
+    "preflight do health-check público",
+    "executa o CLI com .env, sem chave e retorna exit code 0 em liveness válido",
+    "usa GET e aceita somente status ok",
+    "consulta liveness sem exigir nem enviar chave",
+    "aplica timeout de 15 segundos e falha fechado quando o sinal aborta",
+    "aceita os nomes VITE_ documentados no ambiente de implantação",
+    "falha fechado para resposta HTTP %i ou contrato antigo",
+    "falha fechado para credenciais ausentes, JSON inválido e erro de rede"
    ]
   },
   "tests/scripts/inventario-gerar-repo.test.ts": {
@@ -282385,6 +283427,27 @@
     "preserva identificador entre aspas e remove comentário dentro do corpo $$ (recursivo)",
     "$1 e identificadores com $ não abrem dollar-quote",
     "caso do revisor: literal "
+   ]
+  },
+  "tests/scripts/scheduled-edge-deploy-parity.test.ts": {
+   "path": "tests/scripts/scheduled-edge-deploy-parity.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "paridade entre os workers cron Sicoob e o workflow de publicação",
+    "inclui cada Edge Function chamada por workers cron nas listas de deploy e confirmação"
+   ]
+  },
+  "tests/scripts/scheduled-report-seller-scope.test.ts": {
+   "path": "tests/scripts/scheduled-report-seller-scope.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "rule_comments": [
+    "?)\\\\.limit\\\\(SCAN_LIMIT\\\\)`),"
+   ],
+   "tests": [
+    "escopo de relatórios agendados",
+    "filtra %s pelo proprietário do agendamento"
    ]
   },
   "tests/scripts/seed-qa-real-db33.test.ts": {
@@ -283477,6 +284540,22 @@
     "auditoria vencida nao mascara achado real de RLS"
    ]
   },
+  "tests/unit/e2e-cleanup-client.test.ts": {
+   "path": "tests/unit/e2e-cleanup-client.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "limpeza E2E de homologação",
+    "escopa nome por spec e reconhece o prefixo literal e o namespace por spec",
+    "purga cada persona configurada exatamente uma vez",
+    "não purga duas vezes a persona duplicada entre envs",
+    "falha a purga se qualquer persona for recusada pelo cleanup",
+    "falha quando a limpeza responde em modo dry-run ou com erros parciais",
+    "limpa prefixo customizado, prefixo atual e formato legado sem usar padrão amplo",
+    "recusa prefixo de cleanup amplo ou fora do namespace E2E"
+   ],
+   "uses_service_role": true
+  },
   "tests/unit/fuzzing.test.ts": {
    "path": "tests/unit/fuzzing.test.ts",
    "lines": 109,
@@ -284269,10 +285348,64 @@
   }
  },
  "git": {
-  "sha": "1cfd451a2b91351d611de7abfd17a4782e5951da",
+  "sha": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "71b9f74",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)",
+    "files": [
+     ".github/workflows/e2e.yml",
+     "docs/RECUPERACAO/anexo-testes-orfaos.md",
+     "e2e/helpers/cleanup-client.ts",
+     "e2e/validate-supabase-target.mjs",
+     "scripts/healthcheck.mjs",
+     "src/components/ai/AIMockupAssistant.tsx",
+     "src/components/common/BackButton.tsx",
+     "src/components/orders/FinancialPanel.tsx",
+     "src/components/pricing/calculator/QuantityComparisonTable.tsx",
+     "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
+     "src/components/ui/dialog.tsx",
+     "src/components/ui/sheet.tsx",
+     "src/hooks/bi/useClientCategoryAffinity.ts",
+     "src/hooks/quote/useQuoteInitialization.ts",
+     "src/hooks/useCrmCompanies.ts",
+     "src/hooks/useExternalCategoriesQuery.ts",
+     "src/hooks/useQuoteBuilderState.ts",
+     "src/lib/crm-db.ts",
+     "src/pages/ClientsPage.tsx",
+     "src/pages/QuoteBuilderPage.tsx",
+     "tests/components/AIMockupAssistant.history.test.tsx",
+     "tests/components/BackButton.overlay-pointer.test.tsx",
+     "tests/components/FinancialPanel.test.tsx",
+     "tests/components/OrderBudgetIntelligence.no-fallback.test.tsx",
+     "tests/components/favorites/FavoritesClientPicker.directory.test.tsx",
+     "tests/components/operational-data-truth.test.tsx",
+     "tests/components/pricing/QuantityComparisonTable.test.tsx",
+     "tests/e2e/cleanup-name-filter-guard.test.ts",
+     "tests/e2e/cleanup-target-guard.test.ts",
+     "tests/hooks/bi/useClientCategoryAffinity.test.tsx",
+     "tests/hooks/bi/useClientCategoryAffinity.trend.test.ts",
+     "tests/hooks/useClientBI.no-fallback.test.ts",
+     "tests/hooks/useCrmClientsPage.test.ts",
+     "tests/hooks/useCrmCompanies.pagination.test.ts",
+     "tests/hooks/useExternalCategoriesQuery.test.ts",
+     "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
+     "tests/hooks/useIndustryTrends.errors.test.ts",
+     "tests/hooks/useProductIntelligenceBadges.no-fallback.test.ts",
+     "tests/hooks/useQuoteInitialization.loading.test.tsx",
+     "tests/migrations/search-analytics-reconciliation.test.ts",
+     "tests/migrations/storage-acl-hardening.test.ts",
+     "tests/scripts/e2e-workflow-preflight.test.ts",
+     "tests/scripts/healthcheck.test.ts",
+     "tests/scripts/scheduled-edge-deploy-parity.test.ts",
+     "tests/scripts/scheduled-report-seller-scope.test.ts",
+     "tests/unit/e2e-cleanup-client.test.ts"
+    ]
+   },
    {
     "sha": "1cfd451",
     "date": "2026-12-08",
@@ -284602,13 +285735,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "7a68e68",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(indice): EDG-48, EDG-26, FE-171 e ADM-29 fechadas; SIC-115 parcial (SIC-115) (#719)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -284625,6 +285751,10 @@
     3
    ],
    [
+    ".github/workflows/e2e.yml",
+    2
+   ],
+   [
     "supabase/functions/cleanup-notifications/index.ts",
     2
    ],
@@ -284637,59 +285767,55 @@
     2
    ],
    [
-    "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
+    "docs/RECUPERACAO/anexo-testes-orfaos.md",
     1
    ],
    [
-    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
+    "e2e/helpers/cleanup-client.ts",
     1
    ],
    [
-    "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    "e2e/validate-supabase-target.mjs",
     1
    ],
    [
-    "docs/agentes/servicos.md",
+    "scripts/healthcheck.mjs",
     1
    ],
    [
-    "scripts/db/migration-ledger-baseline.json",
+    "src/components/ai/AIMockupAssistant.tsx",
     1
    ],
    [
-    "supabase/functions/expert-chat/index.ts",
+    "src/components/common/BackButton.tsx",
     1
    ],
    [
-    "supabase/functions/external-db-bridge/index.ts",
+    "src/components/orders/FinancialPanel.tsx",
     1
    ],
    [
-    "tests/edge-functions/creds-health-expandido.test.ts",
+    "src/components/pricing/calculator/QuantityComparisonTable.tsx",
     1
    ],
    [
-    "docs/RECUPERACAO/auditoria-descartes-2026-12-08.md",
+    "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
     1
    ],
    [
-    "docs/RECUPERACAO/branches-locais-arquivadas-2026-12-08.md",
+    "src/components/ui/dialog.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/connection-test-runner.test.ts",
+    "src/components/ui/sheet.tsx",
     1
    ],
    [
-    "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+    "src/hooks/bi/useClientCategoryAffinity.ts",
     1
    ],
    [
-    "supabase/functions/_shared/connection-test-runner.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
+    "src/hooks/quote/useQuoteInitialization.ts",
     1
    ]
   ]

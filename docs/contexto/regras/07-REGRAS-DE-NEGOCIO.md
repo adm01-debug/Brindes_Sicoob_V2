@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cfd451a2b` · branch `main` · 2026-12-09 00:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71b9f74bc6` · branch `main` · 2026-12-09 02:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1455,7 +1455,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `skipped` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/dispatch-notification-queue/notification-email.ts`<br>`supabase/functions/dispatch-notification-queue/queue-runner.ts`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>… +4 |
 | `status` | `slow` | compara | `supabase/functions/_shared/external-db-telemetry.ts` |
 | `status` | `stale` | compara | `src/components/products/PriceFreshnessBadge.tsx`<br>`src/utils/price-freshness.ts` |
-| … +130 linhas — lista completa em `context.json` | | | |
+| … +133 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1519,6 +1519,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ErrorKind | timeout \| network \| dns \| http \| auth \| config \| unknown | `src/hooks/useConnectionTester.ts` |
 | OverviewStatusFilter | all \| ok \| fail | `src/hooks/useConnectionsOverviewFilters.ts` |
 | OverviewWindowFilter | any \| 5m \| 1h \| 24h \| 7d \| never | `src/hooks/useConnectionsOverviewFilters.ts` |
+| CrmClientsSortMode | name \| created \| city \| volume \| lastOrder | `src/hooks/useCrmCompanies.ts` |
 | DEV_EXPECTED_TABLES | "admin_audit_log", "ai_usage_logs", "ai_usage_quotas", "bot_detection_log", "external_connections_sync_log", "integration_credentials", "inbound_webhook_endpoints", "inbound_webhook_events", "ip_access_control", | `src/hooks/useDevAccessAudit.ts` |
 | EXTERNAL_CATEGORIES_QUERY_KEY | 'external-categories' | `src/hooks/useExternalCategoriesQuery.ts` |
 | FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
@@ -1539,6 +1540,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AdminModule | users \| products \| categories \| newsletter \| cms \| telemetry \| security \| campaigns \| budgets | `src/hooks/admin/useAdminPermissions.ts` |
 | AuditAction | INSERT \| UPDATE \| DELETE | `src/hooks/admin/useAuditLog.ts` |
 | AuditEntityType | products \| product_variants \| product_images \| product_videos \| quotes \| quote_items \| orders \| order_items \| suppliers \| categories \| material_types \| color_variations \| companies \| company_contacts \| industry_recommendations | `src/hooks/admin/useAuditLog.ts` |
+| ClientCategoryDataStatus | available \| insufficient \| unavailable | `src/hooks/bi/useClientCategoryAffinity.ts` |
 | HealthTier | healthy \| attention \| risk \| unknown | `src/hooks/bi/useClientHealthScore.ts` |
 | ComparisonClassification | above \| on_par \| below \| no_data | `src/hooks/bi/useClientVsIndustry.ts` |
 | SmartAlertSeverity | high \| medium \| low | `src/hooks/bi/useSmartAlerts.ts` |
@@ -3534,7 +3536,7 @@ _nenhum item encontrado_
   ```
 - **applyQuoteIdentity(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
-  setters.setClientId(fallback(quote.client_id, "")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário. setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd"))); setters.setNotes(fallback(quote.notes, "")); setters.setInternalNotes(fallback(quote.internal_notes, "")); setters.setQuoteNumbe …
+  setters.setClientId(fallback(quote.client_id, "")); // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a // coluna). Preencher com client_id criava contato inválido que passava a // validação. O contato fica vazio até seleção real no formulário — inclusive // ao abrir outro orçamento na mesma montagem, sem herdar o contato anterior. setters.setContactId(""); setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd"))); setters.setNo …
   ```
 - **applyQuoteClient(quote: Quote, setters: QuoteSetters)** — `src/hooks/quote/useQuoteInitialization.ts`
   ```
@@ -3631,6 +3633,10 @@ _nenhum item encontrado_
 - **invalidateCloudStatus()** — `src/lib/cloud-status.ts`
   ```
   cached = null; // Troca de sessão pode elevar o papel do usuário: a sonda volta a ser tentada. healthFunctionForbiddenFor = null;
+  ```
+- **shouldSoftDegrade(msg: string, query: CrmQuery, estrito: boolean | undefined)** — `src/lib/crm-db.ts`
+  ```
+  return !estrito && isReadOperation(query) && isUnconfiguredMessage(msg);
   ```
 - **cooldownIsActive(force: boolean, timestamp: number)** — `src/lib/external-db-prewarm.ts`
   ```
@@ -4757,7 +4763,8 @@ _nenhum item encontrado_
 | `delay: i * 0.2` | `src/components/loading/LoadingOverlay.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/mobile/SmartMobileNav.tsx` |
 | `transition={{ delay: index * 0.05 }}` | `src/components/navigation/DynamicBreadcrumbs.tsx` |
-| `if (colors > 1 && techMeta?.priceByColor) modifiedUnitPrice *= (1 + (colors - 1) * 0.1);` | `src/components/pricing/calculator/QuantityComparisonTable.tsx` |
+| `* um acrescimo de 10% por cor apresentaria preco que a fabrica nao pratica.` | `src/components/pricing/calculator/QuantityComparisonTable.tsx` |
+| `if (colors > 1) modifiedUnitPrice *= 1 + (colors - 1) * 0.1;` | `src/components/pricing/calculator/QuantityComparisonTable.tsx` |
 | `/** Limiar alto: se faltar ≤15%, prioridade alta */` | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `/** Limiar: só sugere próxima faixa se faltar ≤30% da quantidade atual */` | `src/components/pricing/simulator/upsell/upsell-engine.ts` |
 | `transition: { delay: i * 0.04, type: "spring", stiffness: 500, damping: 30 },` | `src/components/products/BulkActionBar.tsx` |
@@ -4943,6 +4950,7 @@ _nenhum item encontrado_
 | `CART_PANEL_MAX_HEIGHT_WITHOUT_FOOTER` | `"max-h-[min(calc(440px+4.5rem),calc(100dvh-4.5rem))]"` | `src/components/cart/CartHeaderButton.tsx` |
 | `PAGE_SIZE` | `100` | `src/components/cart/cart-company-options.ts` |
 | `LIMITE` | `6` | `src/components/cms/PortfolioShowcase.tsx` |
+| `OVERLAY_SELECTOR` | `'[data-navigation-overlay="` | `src/components/common/BackButton.tsx` |
 | `OPEN_SPOTLIGHT_EVENT` | `"sicoob:enhanced-spotlight:open"` | `src/components/common/EnhancedSpotlight.tsx` |
 | `GLASS_BORDER` | `"border border-white/20 dark:border-white/10"` | `src/components/common/GlassElements.tsx` |
 | `PULSE_ANIMATION` | `'animate-pulse'` | `src/components/common/IntelligenceBadges.tsx` |
@@ -5122,6 +5130,9 @@ _nenhum item encontrado_
 | `GO_TO_CATALOG_SUGGESTION` | `'ir para catálogo'` | `src/hooks/useContextualSuggestions.ts` |
 | `DIRECTORY_PAGE` | `100` | `src/hooks/useCrmCompanies.ts` |
 | `DIRECTORY_CAP` | `200` | `src/hooks/useCrmCompanies.ts` |
+| `CRM_CLIENTS_PAGE_SIZE` | `100` | `src/hooks/useCrmCompanies.ts` |
+| `ALL_COMPANIES_PAGE` | `1000` | `src/hooks/useCrmCompanies.ts` |
+| `ALL_COMPANIES_CAP` | `10` | `src/hooks/useCrmCompanies.ts` |
 | `PRODUCT_IMAGE_SELECT` | `'product_id, url_cdn, image_type, is_primary, display_order'` | `src/hooks/useExternalSimulator.ts` |
 | `PRODUCT_IMAGES_WARNING` | `'Não foi possível buscar imagens da tabela product_images:'` | `src/hooks/useExternalSimulator.ts` |
 | `VARIANT_IMAGE_BUCKET` | `'personalization-images'` | `src/hooks/useExternalVariantStock.ts` |
@@ -5171,11 +5182,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| `FREQUENT_LIMIT` | `6` | `src/hooks/useVoiceCommandHistory.ts` |
-| `CACHE_TTL_MS` | `60` | `src/hooks/useWorkspaceNotifications.tsx` |
-| `PREFETCH_MIN_INTERVAL_MS` | `5` | `src/hooks/useWorkspaceNotifications.tsx` |
-| `DAY_MS` | `86400000` | `src/hooks/bi/useClientBI.ts` |
-| … +287 linhas — lista completa em `context.json` | | |
+| … +291 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5641,7 +5648,8 @@ _nenhum item encontrado_
 | Não foi possível resolver o user_id do usuário de teste — confirme que o storageState autenticado foi carregado e que a página está na origin do app. | `e2e/fixtures/test-user.ts` |
 | A conta E2E administrativa não possui um fator TOTP verificado. | `e2e/helpers/auth.ts` |
 | E2E_${role.toUpperCase()}_TOTP_SECRET ausente para elevar a sessão a AAL2. | `e2e/helpers/auth.ts` |
-| Limpeza E2E incompleta para ${[...new Set(failures)].join( | `e2e/helpers/cleanup-client.ts` |
+| E2E_TEST_PREFIX deve ser um prefixo específico entre colchetes (ex.: [E2E]). | `e2e/helpers/cleanup-client.ts` |
+| limpeza não confirmada para ${failed.length} persona(s) (${failed.join( | `e2e/helpers/cleanup-client.ts` |
 | [crm-company-fixture] CRM respondeu HTTP ${response.status} ao listar empresas. | `e2e/helpers/crm-company-fixture.ts` |
 | [crm-company-fixture] E2E_ALLOWED_PROJECT_ID não confere com o projeto de QA — criação de carrinho bloqueada. | `e2e/helpers/crm-company-fixture.ts` |
 | [crm-company-fixture] credenciais E2E ou destino QA ausentes. | `e2e/helpers/crm-company-fixture.ts` |
@@ -5929,8 +5937,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| Preencha nome, URL e ao menos um evento | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1116 linhas — lista completa em `context.json` | |
+| … +1120 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6041,7 +6048,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (7983 testes em 916 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8088 testes em 939 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6249,6 +6256,7 @@ _nenhum item encontrado_
 | `tests/a11y/onda5-a11y.test.tsx` | 10 | Onda 5 — auditoria automatizada axe-core (WCAG 2.1 AA) · MagicUpVariationComparator · não viola regras WCAG com 3 variações (button-name, aria-*, nested-interactive) · não viola WCAG quando uma variação está ativa e outra é vencedora (aria-pressed/aria-current) … |
 | `tests/admin/admin-route-contract.test.ts` | 10 | contrato das rotas administrativas · não publica o formulário de escrita do catálogo mestre somente leitura · publica a rota para a qual a gestão de usuários aponta · mantém a página de temas no mesmo grupo das rotas compartilhadas … |
 | `tests/components/AdminConexoesAccess.test.tsx` | 10 | Acesso a /admin/conexoes · redireciona para /login quando não há sessão · exibe bloqueio técnico para vendedor · exibe bloqueio técnico para supervisor … |
+| `tests/components/operational-data-truth.test.tsx` | 10 | integridade de dados nas ferramentas comerciais · mostra ausência de movimentações sem gerar inteligência de mercado fictícia · mantém o Match vazio quando o catálogo oficial não possui produtos · expõe falha do catálogo sem substituir a resposta por produtos fictícios … |
 | `tests/components/supplier-trust-badges.test.tsx` | 10 | DynamicTrustBadges com dado do catálogo · mostra o prazo real quando o produto tem lead time · não mostra selo nenhum quando o catálogo não tem prazo · não inventa fornecedor verificado nem avaliação … |
 | `tests/components/admin/PortfolioItemsTab.test.tsx` | 10 | PortfolioItemsTab · mostra o estado vazio quando não há case cadastrado · falha de leitura aparece como alerta com a mensagem do banco, não como lista vazia · o botão de tentar de novo refaz a consulta … |
 | `tests/components/admin/SecretField.a11y.test.tsx` | 10 | SecretField — banner de sufixo inválido (a11y) · expõe role= · é programaticamente focável (tabIndex=-1) para que screen readers/ações possam direcionar foco · expõe estilo de foco visível (focus-visible:ring-2 + ring-destructive) para conformidade com WCAG 2.4.7 … |
@@ -6272,6 +6280,7 @@ _nenhum item encontrado_
 | `tests/lib/personalization/rpc-contracts.test.ts` | 10 | PRICE_CONTRACT · aceita payload PT canônico · resolve aliases EN · detecta campo obrigatório faltando … |
 | `tests/lib/sicoob/managerNotificationConfigService.test.ts` | 10 | normalizeSlackWebhookUrl · devolve null para vazio, só espaços e nulo · remove espaços em volta de um endereço válido · validateSlackWebhookUrl … |
 | `tests/lib/sicoob/sla-cycle.test.ts` | 10 | getSlaCycleStartedAt · usa o início da escalada atual, sem reaproveitar o ciclo anterior · usa a transição mais recente para aprovação pendente · com o status repetido, usa a transição mais recente — não a primeira da lista … |
+| `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
 | `tests/scripts/verifier-arguments.test.ts` | 10 | check-price-freshness-coverage — tolerância · COVERAGE_TOLERANCE_PP=%j é recusado (exit 2) · valor válido passa da validação (falha depois, por falta do coverage-summary) · check-edge-functions-health — --timeout … |
@@ -6339,13 +6348,11 @@ _nenhum item encontrado_
 | `tests/components/novelties/NoveltyCards.test.tsx` | 8 | NoveltyGridCard — label changes (PR) · renders  · does NOT render the old  · renders the ProductSparkline for the product … |
 | `tests/components/products/ProductCardImage.private-storage.test.tsx` | 8 | imagem privada do catálogo · assina a referência durável e não gera srcSet sem autorização · mantém uma imagem pública sem pedir assinatura · não trata rota de storage de outro domínio como imagem privada … |
 | `tests/components/sicoob/LimitIncreaseApprovalsCard.test.tsx` | 8 | LimitIncreaseApprovalsCard · lista o pedido pendente com PA, solicitante e motivo · mostra o estado vazio quando não há pedidos pendentes · desabilita as duas decisões quando o banco nega autoridade … |
+| `tests/e2e/cleanup-name-filter-guard.test.ts` | 8 | cleanup E2E escopado pelo prefixo de nome · nasce com o filtro de nome ligado, sem precisar de configuração · honra o prefixo customizado do rodízio de testes · recusa prefixo amplo, que purgaria dados fora do namespace E2E … |
 | `tests/edge-functions/digest-notificacoes.test.ts` | 8 | geracao de digest de notificacoes · a edge cria digests via RPC em vez de descartar o agrupamento · nao cria resumo quando o usuario nao tem novidade na janela · nao empilha resumos pendentes do mesmo usuario … |
 | `tests/edge-functions/fila-notificacoes-agendadas.test.ts` | 8 | fila de notificacoes agendadas (F-057) · aceita a linha que send-notification grava · recusa linha sem lease: sem token nao ha como confirmar sem risco de entrega dupla · recusa payload sem titulo ou mensagem em vez de entregar vazio … |
 | `tests/hooks/useClientHealthScore.reliable-data.test.ts` | 8 | score de saúde com fonte comprovada · não trata o score sentinela desconhecido como um zero real · não fabrica score, potencial ou recomendação quando a amostra é insuficiente · não publica score global com amostra setorial insuficiente, mesmo havendo recência do cliente … |
-| `tests/hooks/useClientsComparison.availability.test.tsx` | 8 | useSingleClientComparisonRow — disponibilidade por fonte · descarta afinidade em cache após falha e usa histórico confiável como fallback · isola falhas de categoria e usa a afinidade confiável como fallback do topo · propaga CRM indisponível para métricas dependentes do ramo e permite retry … |
-| `tests/hooks/useComparisonScore.test.ts` | 8 | useComparisonScore · retorna [] para lista vazia · produto mais barato com mais estoque vence · score total entre 0 e 100 … |
-| `tests/hooks/useDebounce.test.ts` | 8 | useDebounce · should return initial value immediately · should debounce value changes · should reset timer on rapid value changes … |
-| … +616 linhas — lista completa em `context.json` | | |
+| … +639 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6634,6 +6641,7 @@ _nenhum item encontrado_
 | Uma imagem remota inválida não deve interromper a exportação dos demais produtos. | `src/components/collections/ExportCollectionButton.tsx` |
 | * Ctrl/Cmd+K não pode roubar o foco de quem está digitando: em campo de | `src/components/command/GlobalCommandBar.tsx` |
 | Recents — também filtrados por permissão (recente pode ter sido | `src/components/command/GlobalCommandBar.tsx` |
+| clique seguinte do mesmo gesto não pode navegar (o usuário só queria fechar). | `src/components/common/BackButton.tsx` |
 | Sem selo algum o erro não pode sumir: parte das consultas pode ter falhado com a | `src/components/common/IntelligenceBadges.tsx` |
 | permissão. Ações puramente locais (toggle de tema, abrir help) podem | `src/components/common/spotlight/SpotlightItems.ts` |
 | Admin (visível apenas a admin/dev — filtrado em runtime) | `src/components/common/spotlight/SpotlightItems.ts` |
@@ -6738,6 +6746,7 @@ _nenhum item encontrado_
 | ").eq("user_id", userId).order("created_at", { ascending: false }).limit(20), | `src/components/security/useSecurityData.ts` |
 | ").eq("user_id", userId).eq("type", "security").order("created_at", { ascending: false }).limit(10), | `src/components/security/useSecurityData.ts` |
 | Mesma regra das policies de escrita de cooperativa_budgets: papel estrito | `src/components/sicoob/CooperativaCeilingCard.tsx` |
+| Verba zerada é limite esgotado, não ausência de cadastro (migration | `src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
 | Status que ja comprometem verba: o rateio nao pode ficar defasado neles, | `src/components/sicoob/orders/OrderCostCenterAllocation.tsx` |
 | 1024 * 1024) { toast.error("O comprovante deve ter no máximo 5 MB."); return; } | `src/components/sicoob/orders/OrderLogisticsTab.tsx` |
 | Separar a decisão do componente mantém a regra testável e a complexidade | `src/components/sicoob/orders/utils/amount.ts` |
@@ -6774,6 +6783,8 @@ _nenhum item encontrado_
 | PLB-04: prazo real do catalogo (`leadTimeDays`), nao o status de estoque. | `src/hooks/useComparisonScore.ts` |
 | Produto sem prazo cadastrado cai no valor alto para perder a comparacao. | `src/hooks/useComparisonScore.ts` |
 | libera apenas para dev, supervisor, admin e manager. | `src/hooks/useCrmCompanies.ts` |
+| * Antes a tela pedia `limit: 200` sem paginação: a lista truncava em 200 | `src/hooks/useCrmCompanies.ts` |
+| empresas e os indicadores contavam apenas essas 200. Aqui a varredura vira | `src/hooks/useCrmCompanies.ts` |
 | Retorna apenas campos essenciais para performance | `src/hooks/useCrmCompanies.ts` |
 | * Fixa/desfixa kit em destaque (apenas 1 por usuário). */ | `src/hooks/useCustomKitPersistence.ts` |
 | If dimensions are required but not provided, don't calculate | `src/hooks/useCustomizationPrice.ts` |
@@ -6843,8 +6854,4 @@ _nenhum item encontrado_
 | recente apenas uma vez, senão cada listener navegaria um passo atrás. | `src/hooks/useSmartNavigation.ts` |
 | Se não há variação, criar opções de 1 até o máximo | `src/hooks/useTechniquePricing.ts` |
 | Substitui useState quando o estado deve persistir no histórico/URL. | `src/hooks/useUrlState.ts` |
-| === useScribe MUST be called unconditionally === | `src/hooks/useVoiceAgent.ts` |
-| === Request microphone permission explicitly === | `src/hooks/useVoiceAgent.ts` |
-| Stop all tracks immediately — we just needed permission | `src/hooks/useVoiceAgent.ts` |
-| 1. Request microphone permission first | `src/hooks/useVoiceAgent.ts` |
-| … +489 linhas — lista completa em `context.json` | |
+| … +496 linhas — lista completa em `context.json` | |

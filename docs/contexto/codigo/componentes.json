@@ -4306,7 +4306,7 @@
     "AIMockupAssistant"
    ],
    "export_default": null,
-   "linhas": 289,
+   "linhas": 292,
    "dominio": "components/ai",
    "hooks_locais": [],
    "tabelas": [],
@@ -5617,7 +5617,7 @@
     "BackButton"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 144,
    "dominio": "components/common",
    "hooks_locais": [
     "useSmartNavigation"
@@ -10470,7 +10470,7 @@
     "FinancialPanel"
    ],
    "export_default": null,
-   "linhas": 46,
+   "linhas": 47,
    "dominio": "components/orders",
    "hooks_locais": [],
    "tabelas": [],
@@ -11097,7 +11097,7 @@
     "QuantityComparisonTable"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 178,
    "dominio": "components/pricing",
    "hooks_locais": [
     "useCustomizationPricing"
@@ -14808,7 +14808,7 @@
     "OrderBudgetIntelligence"
    ],
    "export_default": null,
-   "linhas": 233,
+   "linhas": 252,
    "dominio": "components/sicoob",
    "hooks_locais": [],
    "tabelas": [],
@@ -15691,7 +15691,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 142,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -17732,11 +17732,11 @@
     "ClientsPage"
    ],
    "export_default": "ClientsPage",
-   "linhas": 294,
+   "linhas": 525,
    "dominio": "pages",
    "hooks_locais": [
     "useClientsPortfolioKpis",
-    "useCrmCompanies"
+    "useCrmClientsPage"
    ],
    "tabelas": [],
    "edges": [],

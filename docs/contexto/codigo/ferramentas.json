@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3265)",
+   "TypeScript (3288)",
    "Markdown (973)",
    "SQL (764)",
    "JSON (300)",
@@ -1651,11 +1651,11 @@
     "arquivos": 14
    },
    {
-    "host": "api.resend.com",
-    "arquivos": 8
+    "host": "cfmzkthhgliqelozlmwu.supabase.co",
+    "arquivos": 9
    },
    {
-    "host": "cfmzkthhgliqelozlmwu.supabase.co",
+    "host": "api.resend.com",
     "arquivos": 8
    },
    {
@@ -1919,6 +1919,10 @@
     "arquivos": 1
    },
    {
+    "host": "example.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "example.test",
     "arquivos": 1
    },
@@ -2031,6 +2035,10 @@
     "arquivos": 1
    },
    {
+    "host": "outro-ref.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "pgxfvjmuubtbowutlide.supabase.co",
     "arquivos": 1
    },
@@ -2079,6 +2087,10 @@
     "arquivos": 1
    },
    {
+    "host": "staging-project.supabase.co",
+    "arquivos": 1
+   },
+   {
     "host": "stream.test",
     "arquivos": 1
    },
@@ -2091,11 +2103,19 @@
     "arquivos": 1
    },
    {
+    "host": "supabase.test",
+    "arquivos": 1
+   },
+   {
     "host": "test.com",
     "arquivos": 1
    },
    {
     "host": "vid.com",
+    "arquivos": 1
+   },
+   {
+    "host": "vite-example.supabase.co",
     "arquivos": 1
    },
    {
@@ -2213,7 +2233,7 @@
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 26
+    "ocorrencias": 27
    },
    {
     "papel": "admin",

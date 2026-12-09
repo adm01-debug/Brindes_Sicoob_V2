@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1cfd451a2b91351d611de7abfd17a4782e5951da",
+  "commit": "71b9f74bc60060116a8f7d74e887331aa93ea4aa",
   "branch": "main",
-  "data_commit": "2026-12-08T21:43:04-03:00",
+  "data_commit": "2026-12-08T22:48:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "71b9f74",
+    "data": "2026-12-08",
+    "assunto": "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)"
+   },
    {
     "sha": "1cfd451",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "7df68c1",
     "data": "2026-12-08",
     "assunto": "fix(db): corrige policies da ADM-39 para a guarda c44 e destrava o APLICAR (#614)"
-   },
-   {
-    "sha": "b0cef7e",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): falha na limpeza de notificacoes deixa de responder sucesso (EDG-26) (#715)"
    }
   ],
-  "arquivos_mudados_7d": 842,
+  "arquivos_mudados_7d": 858,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -169,10 +169,14 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "pasta": "src/components/mockup",
+    "mudancas": 51
+   },
+   {
+    "pasta": "src/components/orders",
     "mudancas": 51
    },
    {
@@ -180,16 +184,12 @@
     "mudancas": 51
    },
    {
-    "pasta": "src/components/orders",
-    "mudancas": 50
-   },
-   {
     "pasta": "src/components/kit-builder",
     "mudancas": 46
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/bi",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5713,
-  "arquivos_codigo": 3519,
-  "linhas_codigo": 550806,
+  "arquivos_total": 5736,
+  "arquivos_codigo": 3542,
+  "linhas_codigo": 553351,
   "rotas": 162,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 308,
   "migrations": 699,
   "cron_jobs": 44,
-  "testes": 1129,
+  "testes": 1152,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 973
@@ -396,7 +396,7 @@
   },
   "e2e/helpers": {
    "arquivos": 10,
-   "linhas": 2031
+   "linhas": 2094
   },
   "e2e/login.spec.ts": {
    "arquivos": 1,
@@ -452,7 +452,7 @@
   },
   "e2e/validate-supabase-target.mjs": {
    "arquivos": 1,
-   "linhas": 35
+   "linhas": 55
   },
   "e2e/validate-supabase-target.test.mjs": {
    "arquivos": 1,
@@ -688,7 +688,7 @@
   },
   "scripts/healthcheck.mjs": {
    "arquivos": 1,
-   "linhas": 55
+   "linhas": 71
   },
   "scripts/inventario": {
    "arquivos": 6,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1175,
-   "linhas": 175595
+   "linhas": 175701
   },
   "src/constants": {
    "arquivos": 3,
@@ -836,7 +836,7 @@
   },
   "src/hooks": {
    "arquivos": 335,
-   "linhas": 51695
+   "linhas": 51906
   },
   "src/integrations": {
    "arquivos": 3,
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 176,
-   "linhas": 23750
+   "linhas": 23825
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 205,
-   "linhas": 54851
+   "linhas": 55082
   },
   "src/routes": {
    "arquivos": 9,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 225,
-   "linhas": 35592
+   "arquivos": 232,
+   "linhas": 36177
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -944,7 +944,7 @@
   },
   "tests/e2e": {
    "arquivos": 8,
-   "linhas": 1064
+   "linhas": 1069
   },
   "tests/e2e-nav-helper.test.ts": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 185,
-   "linhas": 20740
+   "arquivos": 194,
+   "linhas": 21326
   },
   "tests/integration": {
    "arquivos": 4,
@@ -981,6 +981,10 @@
   "tests/load": {
    "arquivos": 1,
    "linhas": 41
+  },
+  "tests/migrations": {
+   "arquivos": 2,
+   "linhas": 203
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1019,8 +1023,8 @@
    "linhas": 4242
   },
   "tests/scripts": {
-   "arquivos": 43,
-   "linhas": 4573
+   "arquivos": 47,
+   "linhas": 4892
   },
   "tests/search": {
    "arquivos": 1,
@@ -1091,8 +1095,8 @@
    "linhas": 160
   },
   "tests/unit": {
-   "arquivos": 17,
-   "linhas": 1553
+   "arquivos": 18,
+   "linhas": 1678
   },
   "tests/utils": {
    "arquivos": 20,
@@ -1142,7 +1146,7 @@
   },
   {
    "arquivo": "src/hooks/useQuoteBuilderState.ts",
-   "linhas": 1190
+   "linhas": 1195
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -1215,11 +1219,11 @@
  ],
  "qualidade": {
   "any": 519,
-  "console_log": 529,
+  "console_log": 527,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 79
+  "arquivos_acima_500_linhas": 80
  },
  "todos": [
   {

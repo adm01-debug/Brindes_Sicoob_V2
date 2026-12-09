@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1cfd451a2b` · branch `main` · 2026-12-09 00:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71b9f74bc6` · branch `main` · 2026-12-09 02:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
 | `video_variant_links` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| … +207 linhas — lista completa em `context.json` | | | |
+| … +209 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -369,6 +369,8 @@
 | status | valor `exact` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/cart/CartApprovalThresholdNotice.tsx` |
 | status | valor `carry-over` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/cart/CartApprovalThresholdNotice.tsx` |
 | status | valor `over` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
+| status | valor `consumed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
+| status | valor `zero` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
 | status | valor `closed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/voice/feedbackSounds.ts` |

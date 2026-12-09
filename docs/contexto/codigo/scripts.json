@@ -901,10 +901,12 @@
   {
    "arquivo": "scripts/healthcheck.mjs",
    "descricao": "Carrega .env local sem dependência de dotenv",
-   "linhas": 55,
+   "linhas": 71,
    "env": [
     "SUPABASE_ANON_KEY",
-    "SUPABASE_URL"
+    "SUPABASE_URL",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "npm_scripts": [
     "healthcheck"
