@@ -63,12 +63,12 @@ def main():
         VALUES ('%s', '%s', 'PA A');
       INSERT INTO public.profiles(user_id, cooperativa_id, pa_id, is_active) VALUES
         ('%s', '%s', '%s', true),
-        ('%s', NULL, NULL, true),
+        ('%s', '%s', NULL, true),
         ('%s', '%s', gen_random_uuid(), true);
       INSERT INTO public.user_roles(user_id, role) VALUES
         ('%s', 'gerente_pa'), ('%s', 'gestor_compras'), ('%s', 'gerente_pa');
     """ % (GERENTE, COMPRADOR, OUTRO_PA, COOP, PA, COOP,
-           GERENTE, COOP, PA, COMPRADOR, OUTRO_PA, COOP,
+           GERENTE, COOP, PA, COMPRADOR, COOP, OUTRO_PA, COOP,
            GERENTE, COMPRADOR, OUTRO_PA))
 
     # Atores extras do ramo board_only: gestor de OUTRA cooperativa e usuario ativo sem papel de compras.

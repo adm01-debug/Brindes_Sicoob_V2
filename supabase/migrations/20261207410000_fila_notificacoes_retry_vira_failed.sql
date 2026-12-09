@@ -112,6 +112,11 @@ BEGIN
             THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer)
           ELSE scheduled_for
         END,
+        -- 'failed' e definitivo: esgota as tentativas para o claim nao reenviar.
+        retry_count = CASE
+          WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_count, 0), 5)
+          ELSE retry_count
+        END,
         error_code = p_error_code,
         error_message = CASE WHEN p_outcome = 'sent' THEN NULL ELSE error_message END,
         provider_response = p_provider_response,

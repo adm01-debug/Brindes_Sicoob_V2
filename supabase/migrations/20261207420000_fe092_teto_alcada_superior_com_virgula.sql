@@ -40,8 +40,10 @@ AS $$
   );
 $$;
 
-REVOKE ALL ON FUNCTION public.sicoob_order_exceeds_board_ceiling(public.sicoob_orders) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.sicoob_order_exceeds_board_ceiling(public.sicoob_orders) TO authenticated, service_role;
+-- So as funcoes SECURITY DEFINER da propria cadeia a usam; fechada ao navegador
+-- para nao permitir descobrir o teto de outra cooperativa por tentativa.
+REVOKE ALL ON FUNCTION public.sicoob_order_exceeds_board_ceiling(public.sicoob_orders) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.sicoob_order_exceeds_board_ceiling(public.sicoob_orders) TO service_role;
 
 COMMENT ON FUNCTION public.sicoob_order_exceeds_board_ceiling(public.sicoob_orders) IS
   'FE-092: true quando o pedido supera cooperativas.alcada_superior_threshold (decisao da Diretoria).';
@@ -96,31 +98,25 @@ BEGIN
     v_reason := 'Envio automatico para a Diretoria por teto de alcada.';
   END IF;
 
+  -- Fluxo oficial, sem UPDATE direto de status (o guard de transicao exige a
+  -- operacao 'request'): pending abre a solicitacao de nivel PA e passa a
+  -- waiting_approval; em seguida a escalacao leva a solicitacao a Diretoria.
   IF v_order.status = 'pending' THEN
-    PERFORM set_config(
-      'app.sicoob_order_status_comment',
-      'Enviado automaticamente à Diretoria: valor acima do teto da cooperativa.',
-      true
-    );
-    UPDATE public.sicoob_orders
-       SET status = 'waiting_approval',
-           updated_at = now()
-     WHERE id = v_order.id;
-    v_order.status := 'waiting_approval';
-  END IF;
-
-  SELECT id INTO v_request_id
-    FROM public.sicoob_approval_requests
-   WHERE order_id = v_order.id
-     AND status = 'pending'
-   ORDER BY created_at DESC
-   LIMIT 1
-   FOR UPDATE;
-
-  IF v_request_id IS NULL THEN
     v_request_id := public.request_sicoob_order_approval(
-      v_order.id, 'waiting_approval', v_reason, 0, false
+      v_order.id, 'pending', v_reason, 0, false
     );
+  ELSE
+    SELECT id INTO v_request_id
+      FROM public.sicoob_approval_requests
+     WHERE order_id = v_order.id
+       AND status = 'pending'
+     ORDER BY created_at DESC
+     LIMIT 1
+     FOR UPDATE;
+    IF v_request_id IS NULL THEN
+      RAISE EXCEPTION USING ERRCODE = '23514',
+        MESSAGE = 'Pedido em aprovação sem solicitação pendente para escalar.';
+    END IF;
   END IF;
 
   PERFORM public.request_sicoob_order_approval(
@@ -131,7 +127,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.escalate_sicoob_order_above_board_ceiling(uuid, text, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.escalate_sicoob_order_above_board_ceiling(uuid, text, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.escalate_sicoob_order_above_board_ceiling(uuid, text, text) TO authenticated;
 
 COMMENT ON FUNCTION public.escalate_sicoob_order_above_board_ceiling(uuid, text, text) IS

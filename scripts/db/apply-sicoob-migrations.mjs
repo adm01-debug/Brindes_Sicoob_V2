@@ -426,7 +426,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
-    sha256: "d289d3fe831c675b40f8afb4c936088d84793e0ca0a63f931c312fd5c0555420",
+    sha256: "5cc6ff827750e6c1152231c19069beae8602a9dff5ffdfa25ac9d726781a63a3",
   },
   {
     file: "supabase/migrations/20261207160000_passkeys_webauthn.sql",
@@ -438,7 +438,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
-    sha256: "43d3b657314fa33d1519359158c5124c1338f534345e110be4a679b715202c46",
+    sha256: "09c60db81424dcba327c95a0d04bf903eb513e8cb294c2bf6fd7f8fcac22c92c",
   },
   {
     file: "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
@@ -466,7 +466,7 @@ const TARGETS = [
   },
   {
     file: "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
-    sha256: "7169df7615a558955f55d8f3af679e59da7a39d1942bc96dcdf4ecbc712dc010",
+    sha256: "b5df2ef4c8e36e41979aa94d5fb97a117fad50b3d89ae4dc9751830a56c9b111",
   },
   {
     file: "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
@@ -507,6 +507,10 @@ const TARGETS = [
   {
     file: "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     sha256: "e0005d0dc3860461d538455e68796467d8ed1f5313a7e24726f6ba0f807858e0",
+  },
+  {
+    file: "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+    sha256: "124ff443a5917f3566ce7ab021d666aeac64eb3f98091d201f2482525184af72",
   },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(

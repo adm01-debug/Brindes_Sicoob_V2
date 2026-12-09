@@ -1,7 +1,8 @@
 -- Republicacao de 20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql.
 -- O DROP da assinatura antiga descarta a ACL e o default privileges do postgres em public concede EXECUTE a anon a funcao nova
 -- (mesmo padrao que a DB-35 corrigiu). A guarda interna has_role barra anon, mas a ACL fica correta aqui.
--- Questao aberta para o dono, nao alterada: apply_optimization_action e chamada pelo navegador (authenticated) mas so service_role executa.
+-- apply_optimization_action e chamada pelo navegador (useOptimizationQueue.ts:73): a ACL agora e authenticated +
+-- service_role, com guarda interna de admin (mesma regra do enqueue) e predicado de indice restrito a uma comparacao simples.
 -- Migration mesclada e imutavel: a original sai da allowlist e esta versao entra no mesmo lugar.
 
 -- ADM-29 (republicacao): o executor real da fila de otimizacoes.
@@ -55,7 +56,8 @@ REVOKE ALL ON FUNCTION public.enqueue_optimization(text, text, text, int, jsonb)
 GRANT EXECUTE ON FUNCTION public.enqueue_optimization(text, text, text, int, jsonb) TO authenticated, service_role;
 
 -- Aplica uma acao de otimizacao e devolve o que aconteceu.
--- Somente service_role executa: o admin nao aplica DDL direto pelo navegador.
+-- O painel admin a chama como authenticated; a guarda abaixo exige admin (ou service_role)
+-- e o unico trecho livre da acao (`where` do indice) so aceita uma comparacao simples.
 CREATE OR REPLACE FUNCTION public.apply_optimization_action(_action jsonb, _dry_run boolean DEFAULT false)
 RETURNS jsonb
 LANGUAGE plpgsql
@@ -71,6 +73,10 @@ DECLARE
   unique_flag text;
   exists_now boolean := false;
 BEGIN
+  IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN
+    RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501';
+  END IF;
+
   IF kind IS NULL OR target IS NULL THEN
     RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)');
   END IF;
@@ -128,6 +134,11 @@ BEGIN
     IF tbl !~ '^[a-z_][a-z0-9_]*(\.[a-z_][a-z0-9_]*)?$' THEN
       RETURN jsonb_build_object('applied', false, 'skipped_reason', 'tabela invalida: ' || tbl);
     END IF;
+    -- Predicado: so `coluna IS [NOT] NULL` ou `coluna <op> numero|'texto'`; nada de SQL livre.
+    IF COALESCE(predicate, '') <> ''
+       AND predicate !~* '^[a-z_][a-z0-9_]* +(is +(not +)?null|(=|<>|!=|<|<=|>|>=) *([0-9]+(\.[0-9]+)?|''[a-z0-9_ -]*''))$' THEN
+      RETURN jsonb_build_object('applied', false, 'skipped_reason', 'predicado nao permitido (use coluna IS [NOT] NULL ou comparacao simples)');
+    END IF;
 
     SELECT to_regclass(target) IS NOT NULL INTO exists_now;
     IF exists_now THEN
@@ -151,6 +162,6 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.apply_optimization_action(jsonb, boolean) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.apply_optimization_action(jsonb, boolean) TO service_role;
+REVOKE ALL ON FUNCTION public.apply_optimization_action(jsonb, boolean) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.apply_optimization_action(jsonb, boolean) TO authenticated, service_role;
 

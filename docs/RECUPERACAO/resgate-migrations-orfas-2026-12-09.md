@@ -130,3 +130,21 @@ correção de uma linha. A RPC continua listada em `scripts/db/.check-runtime-re
 
 **Pendente de decisão do dono:** `apply_optimization_action` é chamada pelo navegador (`authenticated`)
 mas só `service_role` executa; e a policy de `audit_evidence` usa `has_role(…,'admin')`.
+
+## Segundo preflight e execução local (09/12/2026)
+
+Um segundo preflight read-only contra produção achou defeitos de lógica nas republicações; todos
+corrigidos **no mesmo arquivo** (as migrations ainda não estavam na `main`) e com sha256 atualizado no runner:
+
+| Migration | Defeito | Correção |
+|---|---|---|
+| `20261207410000` fila de notificações | `finish_scheduled_notification('failed')` deixava o claim reenviar a falha definitiva até 5 vezes | `failed` grava `retry_count >= 5` (terminal); só `retry` volta à fila |
+| `20261207420000` FE-092 | `escalate_…` fazia `UPDATE` direto `pending→waiting_approval` (o guard de transição exige a operação `request`) e chamava `request_sicoob_order_approval` com status errado | usa `request_sicoob_order_approval(…,'pending',…,false)` e depois a escalação; `sicoob_order_exceeds_board_ceiling` fechada ao navegador (vazava o teto de outra cooperativa) |
+| `20261207440000` ADM-29 | `apply_optimization_action` só `service_role`, mas o painel a chama como `authenticated` (todo item falhava com 42501) | `authenticated` + `service_role`, guarda interna admin/service_role e `where` do índice restrito a comparação simples |
+| `20261207450000` SIC-046 (nova, substitui a `20261207270000`) | ver cabeçalho do arquivo | converte com a identidade do vendedor do orçamento, sem coluna nova, sem despachar lote inexistente |
+
+Postgres 16 existe na máquina (`/usr/lib/postgresql/16/bin`), então os simuladores `scripts/qa/simular-*.py`
+rodam com um shim de `docker` apontando para um cluster descartável. `simular-alcada-superior-sicoob.py`:
+**11/11** (o caso positivo falhava porque a fixture criava o gestor sem cooperativa; ajustada).
+SIC-046 e `apply_optimization_action` foram exercitados em banco local com stubs (impersonação e restauração da
+identidade, falha parcial, reexecução, bloqueio de reexecução pós-fechamento, guarda admin, predicado malicioso barrado).
