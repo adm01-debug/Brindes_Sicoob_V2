@@ -49,6 +49,7 @@
         "apply_optimization_action": "RPC criada na migration 20261207000000_executor_fila_otimizacoes.sql (DOC-33) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
         "dispatch_sicoob_quote_consolidation": "RPC criada na migration 20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql (SIC-046) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
         "escalate_sicoob_order_above_board_ceiling": "RPC criada na migration 20261207230000_fe092_teto_alcada_superior.sql (FE-092) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
-        "set_component_media_cover": "RPC criada na migration 20261209160000_component_media_capa_unica_e_indices.sql (galeria de midia do componente de kit) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar"
+        "set_component_media_cover": "RPC criada na migration 20261209160000_component_media_capa_unica_e_indices.sql (galeria de midia do componente de kit) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
+        "reconciliar_estrutura_legada": "RPC criada na migration 20261209200000_reconciliacao_estrutura_legada.sql - ainda nao aplicada ao Supabase remoto; retirar apos aplicar"
     }
 }

@@ -38,7 +38,7 @@ de nomes não comprova as regras financeiras.
 Decisões de arquitetura já registradas na Etapa 26 original (`docs/execucao/evidencias/sicoob_referencias_runtime_20260916.md`), continuam pendentes.
 
 ## 8. Candidatos a remoção (baixo risco, mas ainda é decisão de alguém aprovar)
-- Família `pontos_atendimento`/`singulares`/`pa_singularidades` (0 linhas, nome quase-duplicado de `postos_atendimento`/`cooperativas`, que são as usadas)
+- Família `pontos_atendimento`/`singulares`/`pa_singularidades` (0 linhas, nome quase-duplicado de `postos_atendimento`/`cooperativas`, que são as usadas). Em 09/12/2026 ganhou o painel de leitura `/admin/estrutura-legada` (RPC `reconciliar_estrutura_legada`, migration `20261209200000`) que mostra linhas, dependentes e divergências; o DROP segue pendente do dono, com backup `_backup_<tabela>_AAAAMMDD` antes.
 - `blog_posts` (0 linhas, zero rota)
 - Buckets `order-documents`, `component-media` (0 objetos armazenados)
 - **Evidência:** `docs/execucao/evidencias/etapa22_pontos_atendimento_20260917.md`, `etapa23_blog_posts_20260917.md`, `etapa28_buckets_orfaos_20260917.md`
