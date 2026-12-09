@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `878f18daff` · branch `main` · 2026-12-09 03:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8238efb7e4` · branch `main` · 2026-12-09 04:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5951,7 +5951,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1128 linhas — lista completa em `context.json` | |
+| … +1130 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6062,7 +6062,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8091 testes em 940 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8092 testes em 940 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

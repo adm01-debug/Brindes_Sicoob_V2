@@ -11670,6 +11670,18 @@
    "src/lib/telemetry/structuredLogger.ts",
    "src/lib/utils.ts"
   ],
+  "src/pages/admin/AdminProductFormPage.tsx": [
+   "src/components/admin/products/ProductFormFullscreen.tsx",
+   "src/components/admin/products/ProductFormSchema.ts",
+   "src/components/audit/AuditHistory.tsx",
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/hooks/admin/useAuditLog.ts",
+   "src/lib/external-db/index.ts",
+   "src/lib/lazyWithRetry.ts",
+   "src/utils/productPdfExport.ts"
+  ],
   "src/pages/admin/AdminPromoverUsuarioPage.tsx": [
    "src/components/admin/users/PromotionDialog.tsx",
    "src/components/admin/users/types.tsx",
@@ -12747,6 +12759,7 @@
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
+   "src/pages/admin/AdminProductFormPage.tsx",
    "src/pages/admin/AdminPromoverUsuarioPage.tsx",
    "src/pages/admin/AdminQualidadeCatalogoPage.tsx",
    "src/pages/admin/AdminSingularesPage.tsx",

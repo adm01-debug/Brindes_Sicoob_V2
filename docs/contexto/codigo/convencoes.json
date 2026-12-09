@@ -3,11 +3,11 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (140)"
+   "src/pages (141)"
   ],
   "componentes": [
    "src/components (1048)",
-   "src/pages (168)",
+   "src/pages (169)",
    "src/contexts (10)"
   ],
   "hooks": [
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1229)"
+  ".tsx (1230)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)",
+   "ci: roda o simulador do teto de alçada superior no CI",
    "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)",
    "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)",
-   "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)",
-   "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)",
-   "docs: instruções dos agentes apontam para a equipe Vercel nova"
+   "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

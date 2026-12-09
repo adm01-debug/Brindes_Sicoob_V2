@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1229,
+ "total": 1230,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -2664,7 +2664,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3103,7 +3103,7 @@
     "ProductsManager"
    ],
    "export_default": null,
-   "linhas": 228,
+   "linhas": 236,
    "dominio": "components/admin",
    "hooks_locais": [
     "useProductsManager"
@@ -4404,7 +4404,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -14583,7 +14583,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "orfao": false
   },
   {
@@ -15689,7 +15689,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 674,
+   "usado_por": 675,
    "orfao": false
   },
   {
@@ -16429,7 +16429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -17051,6 +17051,22 @@
    "tabelas": [
     "telemetry_events"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/AdminProductFormPage.tsx",
+   "exports": [
+    "AdminProductFormPage"
+   ],
+   "export_default": "AdminProductFormPage",
+   "linhas": 419,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useAuditLog"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

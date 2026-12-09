@@ -2189,12 +2189,13 @@
     "useAuth"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/audit/AuditHistory.tsx",
     "src/hooks/bi/useIndustryRecommendationMutations.ts",
     "src/hooks/index.ts",
-    "src/hooks/useProductRegistration.ts"
+    "src/hooks/useProductRegistration.ts",
+    "src/pages/admin/AdminProductFormPage.tsx"
    ],
    "coberto_por_testes": 0
   },

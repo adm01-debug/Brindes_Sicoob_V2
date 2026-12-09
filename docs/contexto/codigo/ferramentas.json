@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3305)",
-   "Markdown (974)",
+   "TypeScript (3306)",
+   "Markdown (976)",
    "SQL (765)",
    "JSON (300)",
    "JavaScript (181)",
@@ -358,6 +358,7 @@
     "scripts/db/check-runtime-refs.mjs",
     "scripts/qa/simular-acl-efetiva.py",
     "scripts/qa/simular-agendamento-outbox.py",
+    "scripts/qa/simular-alcada-superior-sicoob.py",
     "scripts/qa/simular-aprovacao-publica.py",
     "scripts/qa/simular-autoridade-verbas-sicoob.py",
     "scripts/qa/simular-consolidacao-orcamentos.py",
@@ -1292,7 +1293,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 176
+   "linhas": 177
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -1415,7 +1416,7 @@
   },
   {
    "pasta": "docs/RECUPERACAO",
-   "arquivos_md": 16
+   "arquivos_md": 18
   },
   {
    "pasta": "docs/pesquisa",
@@ -2542,6 +2543,7 @@
    "/*",
    "/*",
    "/403",
+   "/admin/cadastros/produtos/:id",
    "/admin/cadastros/produtos/novo",
    "/approve/:token",
    "/colecao-publica/:token",
