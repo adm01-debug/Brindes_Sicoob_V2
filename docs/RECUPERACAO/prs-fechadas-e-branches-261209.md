@@ -24,7 +24,7 @@ implementação (mais nova) faz o mesmo. Só isso explica descartar a PR.
 | Substituída por implementação superior | #701, #656 | ver abaixo |
 | Já resolvida por outro artefato | #392, #547 | ver abaixo |
 | Sonda temporária de CI | #741 (`zz-sonda-check.yml`) | arquivo de diagnóstico, nunca foi produto |
-| Aberta aguardando o dono (regra 8) | #789 (`20261207360000_doc34_...`) | viva, não é descarte |
+| Mergeada durante a auditoria | #789 (`20261207360000_doc34_...`) | entrou na `main` em `878f18daf` |
 
 ### #701 — histórico de uso de cupom (ADM-18)
 
@@ -79,7 +79,7 @@ conteúdo preservado em `refs/remotes/origin-arquivo/*` e `refs/tags/arquivo/*`)
 | Branch | Arquivos novos | Situação |
 |---|---|---|
 | `claude/feat-adm18-historico-de-cupom-261205-1537` | `CouponUsageHistory.tsx`, `useCouponRedemptions.ts`, migration `20261205140000` | substituída (#701 acima) |
-| `claude/fix-doc34-republica-rls-261209-0230` | migration `20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql` | PR #789 aberta — DDL, aguarda o dono |
+| `claude/fix-doc34-republica-rls-261209-0230` | migration `20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql` | PR #789 mergeada (`878f18daf`); a migration está na `main` |
 | `copilot/feat-edicao-produto-catalogo-261209-0245` | `AdminProductFormPage.tsx`, este doc | PR #792 — trabalho desta sessão |
 
 As outras 20 branches não têm nenhum arquivo novo ausente na `main`.
