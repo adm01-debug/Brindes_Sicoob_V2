@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1233,
+ "total": 1238,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -9210,7 +9210,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 785,
+   "linhas": 786,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14599,7 +14599,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "orfao": false
   },
   {
@@ -15657,7 +15657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 47,
    "orfao": false
   },
   {
@@ -15688,7 +15688,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 542,
+   "usado_por": 544,
    "orfao": false
   },
   {
@@ -15723,7 +15723,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 678,
+   "usado_por": 681,
    "orfao": false
   },
   {
@@ -15757,7 +15757,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 425,
+   "usado_por": 427,
    "orfao": false
   },
   {
@@ -15870,7 +15870,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 148,
+   "usado_por": 149,
    "orfao": false
   },
   {
@@ -16038,7 +16038,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 288,
+   "usado_por": 289,
    "orfao": false
   },
   {
@@ -16066,7 +16066,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 166,
+   "usado_por": 167,
    "orfao": false
   },
   {
@@ -16337,7 +16337,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 178,
+   "usado_por": 180,
    "orfao": false
   },
   {
@@ -16425,7 +16425,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -16463,7 +16463,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -16478,7 +16478,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 67,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -17057,6 +17057,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin/AdminNotificacoesPage.tsx",
+   "exports": [
+    "AdminNotificacoesPage"
+   ],
+   "export_default": "AdminNotificacoesPage",
+   "linhas": 29,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/AdminPAsPage.tsx",
    "exports": [
     "AdminPAsPage"
@@ -17542,6 +17556,72 @@
     "kit_share_tokens",
     "kit_templates"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/notificacoes/CanaisTab.tsx",
+   "exports": [
+    "CanaisTab"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useNotificationChannels",
+    "useSalvarCanal"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/notificacoes/EditorDialog.tsx",
+   "exports": [
+    "Edicao",
+    "EditorDialog",
+    "ROTULO_CANAL"
+   ],
+   "export_default": null,
+   "linhas": 197,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useRemoverModelo",
+    "useSalvarModelo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/notificacoes/EstadoDeErro.tsx",
+   "exports": [
+    "EstadoDeErro"
+   ],
+   "export_default": null,
+   "linhas": 17,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/notificacoes/ModelosTab.tsx",
+   "exports": [
+    "ModelosTab"
+   ],
+   "export_default": null,
+   "linhas": 119,
+   "dominio": "pages/admin",
+   "hooks_locais": [
+    "useNotificationTemplates"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

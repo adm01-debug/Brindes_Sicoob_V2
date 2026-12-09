@@ -3,25 +3,25 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (142)"
+   "src/pages (143)"
   ],
   "componentes": [
    "src/components (1050)",
-   "src/pages (170)",
+   "src/pages (175)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (313)",
+   "src/hooks (315)",
    "src/components (68)",
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (176)",
+   "src/lib (178)",
    "src/services (34)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (891)",
+   "tests/ (896)",
    "e2e/ (157)",
    "outro (62)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (48%)",
+  "servicos": "kebab-case (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1233)"
+  ".tsx (1238)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
    "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
    "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
    "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)",
-   "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)",
-   "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)"
+   "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

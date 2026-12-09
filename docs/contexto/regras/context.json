@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0a81a3648e815b0602bfbbba8b0a69545eeec6db",
+  "sha": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 07:20 UTC",
-  "files_total": 5803,
-  "code_files": 4345,
-  "code_lines": 635398
+  "generated_at": "2026-12-09 07:49 UTC",
+  "files_total": 5820,
+  "code_files": 4362,
+  "code_lines": 637502
  },
  "version": "1.3.2",
- "facts_hash": "12d6e40cbff19b3e",
+ "facts_hash": "c1a7f3bc844b1dec",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1691,
-   ".tsx": 1637,
-   ".sql": 778,
+   ".ts": 1700,
+   ".tsx": 1644,
+   ".sql": 779,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -611,13 +611,30 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/003_notification_templates.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+     },
+     {
+      "name": "updated_by",
+      "type": "uuid REFERENCES auth.users (id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
      }
     ],
     "constraints": [
-     "CONSTRAINT unique_template UNIQUE (system, event_type, channel)"
+     "CONSTRAINT unique_template UNIQUE (system, event_type, channel)",
+     "constraint notification_templates_channel_check CHECK (channel IN ('app', 'email', 'whatsapp', 'push', 'sms'))",
+     "constraint notification_templates_chave_check CHECK (system ~ '^[a-z][a-z0-9_]{1,63}$' AND event_type ~ '^[a-z][a-z0-9_]{1,63}$')",
+     "constraint notification_templates_tamanho_check CHECK ( char_length(title_template) BETWEEN 1 AND 500 AND char_length(message_template) BETWEEN 1 AND 5000 )"
     ],
     "src": "supabase/migrations/003_notification_templates.sql",
-    "comment": "",
+    "comment": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin().",
     "origin": "migration"
    },
    "webhook_configs": {
@@ -19809,9 +19826,14 @@
       "src": "supabase/migrations/20260504210817_51f845c9-9fdc-4ed2-892a-4a1bd1607dff.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint notification_channels_name_check CHECK (name IN ('email', 'push', 'whatsapp', 'sms'))",
+     "constraint notification_channels_provider_check CHECK ( (name = 'email' AND provider_name = 'resend') OR (name = 'push' AND provider_name = 'webpush') OR (name = 'whatsapp' AND provider_name = 'whatsapp_cloud') OR (name = 'sms' AND provider_name = 'twilio') )",
+     "constraint notification_channels_so_com_entrega_check CHECK (name IN ('email', 'push') OR is_active IS NOT TRUE)",
+     "constraint notification_channels_config_check CHECK ( jsonb_typeof(config) = 'object' AND config::text !~* '\"[a-z0-9_-]*(apikey|api[_-]?key|authorization|password|secret|token|bearer|cookie|service[_-]?role|webhook)[a-z0-9_-]*\"\\s*:' AND config::text !~ 'eyJ[A-Za-z0-9_-]{10,}[.][A-Za-z0-9_-]{10,}' )"
+    ],
     "src": "supabase/migrations/20260504210817_51f845c9-9fdc-4ed2-892a-4a1bd1607dff.sql",
-    "comment": "",
+    "comment": "Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).",
     "origin": "migration"
    },
    "notification_digests": {
@@ -34830,16 +34852,6 @@
     "src": "supabase/migrations/20260912200000_sicoob_kit_quote_atomic.sql"
    },
    {
-    "name": "admin_read_notification_templates",
-    "table": "notification_templates",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))",
-    "check": "",
-    "src": "supabase/migrations/20260916100000_security_hardening.sql"
-   },
-   {
     "name": "admin_read_webhook_logs",
     "table": "webhook_logs",
     "cmd": "SELECT",
@@ -36368,6 +36380,56 @@
     "using": "public.can_view_telemetry(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "name": "sicoob_merged_3fcf5acd83273d07_select",
+    "table": "notification_channels",
+    "cmd": "SELECT",
+    "roles": "authenticated, service_role",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins leem modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins criam modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins editam modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "public.is_admin((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins removem modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "triggers": [
@@ -38359,6 +38421,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
+   },
+   {
+    "name": "trg_notification_templates_before_write",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "notification_templates",
+    "function": "notification_templates_before_write",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "functions": {
@@ -45175,6 +45246,17 @@
      "v_id"
     ]
    },
+   "notification_templates_before_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); NEW.updated_by := (SELECT auth.uid()); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -51699,6 +51781,7 @@
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
+   "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -60366,6 +60449,102 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates_before_write",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates_before_write",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "raises": [
@@ -61412,7 +61591,9 @@
    "table:ai_workflows": "ADM-31: definicao persistida dos fluxos do canvas \"Workflows IA\". A execucao e feita por execute_ai_workflow().",
    "table:audit_evidence": "PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel.",
    "table:health_probe_runs": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
-   "table:qa_block_monitor_runs": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry()."
+   "table:qa_block_monitor_runs": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry().",
+   "table:notification_channels": "Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).",
+   "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin()."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63300,6 +63481,34 @@
    },
    {
     "path": "",
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "component": "AdminNotificacoesPage.test",
+    "tables_transitive": [
+     "cms_config",
+     "discount_approval_requests",
+     "notification_channels",
+     "notification_templates",
+     "organization_members",
+     "organizations",
+     "product_sync_logs",
+     "profiles",
+     "quotes",
+     "role_permissions",
+     "system_settings",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "create_organization_with_owner",
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 70
+   },
+   {
+    "path": "",
     "file": "tests/pages/AdminTelemetriaPage.test.tsx",
     "component": "AdminTelemetriaPage.test",
     "tables_transitive": [],
@@ -64847,6 +65056,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "notification_channels",
      "notification_digests",
      "notification_logs",
      "notification_preferences",
@@ -66100,6 +66310,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "follow_up_reminders",
+     "notification_templates",
      "quote_approval_tokens",
      "quotes",
      "workspace_notifications"
@@ -66416,6 +66627,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "notification_channels",
      "notification_digests",
      "notification_logs",
      "notification_preferences",
@@ -67527,6 +67739,13 @@
    },
    {
     "path": "/admin/newsletter",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
+    "path": "/admin/notificacoes",
     "component": "lazyWithRetry",
     "guard": "",
     "roles": [],
@@ -70604,8 +70823,28 @@
     "file": "src/hooks/useMonthlySalesGoal.ts"
    },
    {
+    "name": "useNotificationChannels",
+    "file": "src/hooks/useNotificationChannels.ts"
+   },
+   {
+    "name": "useSalvarCanal",
+    "file": "src/hooks/useNotificationChannels.ts"
+   },
+   {
     "name": "useNotificationOmnichannel",
     "file": "src/hooks/useNotificationOmnichannel.ts"
+   },
+   {
+    "name": "useNotificationTemplates",
+    "file": "src/hooks/useNotificationTemplates.ts"
+   },
+   {
+    "name": "useSalvarModelo",
+    "file": "src/hooks/useNotificationTemplates.ts"
+   },
+   {
+    "name": "useRemoverModelo",
+    "file": "src/hooks/useNotificationTemplates.ts"
    },
    {
     "name": "useNotifications",
@@ -71810,7 +72049,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45704,
+   "lines": 45708,
    "tables": [
     "a",
     "admin_audit_log",
@@ -72049,7 +72288,7 @@
   {
    "module": "src/components",
    "files": 1189,
-   "lines": 177950,
+   "lines": 177951,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72395,8 +72634,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 341,
-   "lines": 52751,
+   "files": 343,
+   "lines": 52902,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72446,9 +72685,11 @@
     "magic_up_reactions",
     "mockup_drafts",
     "mockup_templates",
+    "notification_channels",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
+    "notification_templates",
     "notifications",
     "order_audit_events",
     "order_items",
@@ -72667,7 +72908,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14130,
+   "lines": 14136,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -72691,8 +72932,8 @@
   },
   {
    "module": "src/lib",
-   "files": 176,
-   "lines": 23839,
+   "files": 178,
+   "lines": 24065,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72731,6 +72972,8 @@
     "logger.ts: logger",
     "masked-suffix.ts: normalizeMaskedSuffix, formatMaskedSuffix, MaskedSuffixStatus, MaskedSuffixDiagnosis, diagnoseMaskedSuffix, resolveDisplaySuffix",
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
+    "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
+    "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
     "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
     "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
     "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay",
@@ -72738,9 +72981,7 @@
     "private-storage.ts: PrivateStorageBucket, PRIVATE_STORAGE_URL_TTL_SECONDS, clearPrivateStorageUrlCache, createPrivateStorageReference, parsePrivateStorageReference, isPrivateStorageUrl",
     "product-bounds-detector.ts: ProductBounds, detectProductBounds, clearBoundsCache",
     "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva",
-    "qa-seed.ts: QA_SEED_EMAILS, QaSeedReport, runQaSeed",
-    "query-config.ts: CACHE_TIMES, GC_TIMES, QUERY_KEY_PREFIXES, createQueryClient, getStaleTimeForKey, getGcTimeForKey",
-    "quote-status-config.ts: QuoteStatusConfig, QUOTE_STATUS_CONFIG, isQuoteCommerciallyEditable, quoteStatusRequiresDraftReset, canBulkMarkQuotesPending, getQuoteStatusLabel"
+    "qa-seed.ts: QA_SEED_EMAILS, QaSeedReport, runQaSeed"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -72807,6 +73048,8 @@
     "src/lib/logger.ts",
     "src/lib/masked-suffix.ts",
     "src/lib/mockup-storage.ts",
+    "src/lib/notification-channel-catalog.ts",
+    "src/lib/notification-template-render.ts",
     "src/lib/notifications-metrics.ts",
     "src/lib/order-status-config.ts",
     "src/lib/overlay.ts",
@@ -72853,15 +73096,13 @@
     "src/lib/auth/safe-internal-path.ts",
     "src/lib/auth/sensitive-browser-data.ts",
     "src/lib/auth/sso-errors.ts",
-    "src/lib/auth/step-up-error.ts",
-    "src/lib/auth/visibility-scope.ts",
-    "src/lib/bi/categoryResolver.ts"
+    "src/lib/auth/step-up-error.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 209,
-   "lines": 56043,
+   "files": 214,
+   "lines": 56502,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -73097,7 +73338,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 604,
+   "lines": 608,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -73530,8 +73771,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 256,
-   "lines": 44061,
+   "files": 258,
+   "lines": 44368,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73586,9 +73827,11 @@
     "mockup_prompt_configs",
     "monthly_health_reports",
     "mv_material_group_stats",
+    "notification_channels",
     "notification_digests",
     "notification_logs",
     "notification_preferences",
+    "notification_templates",
     "order_items",
     "orders",
     "organization_members",
@@ -73681,14 +73924,14 @@
     "mcp-scopes.ts: KNOWN_SCOPES, McpScope, FULL_SCOPE, isFullAccess, areScopesValid, FULL_SCOPE_MAX_TTL_MS",
     "mcp-violations.ts: McpViolationReason, RecordMcpViolationInput, recordMcpViolation, mapViolationReason",
     "mfa.ts: MfaCheck, jwtPayload, checkAal2, bearerToken",
+    "notification-channel-catalog.ts: CanalCatalogo, LinhaCanal, ClienteCanais, CACHE_CANAIS_MS, canalAtivoNoCatalogo, limparCacheDeCanais",
     "notification-loop-guard.ts: JANELA_LINHA_RECENTE_SEGUNDOS, CHAVE_ECO_DO_PUSH, metadataComEcoDoPush, TITULO_MAX, MENSAGEM_MAX, PayloadNotificacao",
+    "notification-template.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
     "pgrest-filter.ts: sanitizeIlikeValue",
     "pii-redaction.ts: redactPotentialPii",
     "portal-access-policy.ts: CrmAccessRequest, PortalMembershipProfile, canReadCrm, canWriteCrm, isQuoteDirectoryRequest, canAccessCrmRequest",
     "prompt-safety.ts: escapePromptDataBlock, escapePromptField",
-    "public-endpoint-guard.ts: PublicEndpointBudget, callerIdentifier, guardPublicEndpoint, publicEndpointBudgets",
-    "rate-limiter.ts: RateLimiter, rateLimiters, applyRateLimit",
-    "read-limited-body.ts: LimitedBody, readLimitedBody, decodeLimitedBody"
+    "public-endpoint-guard.ts: PublicEndpointBudget, callerIdentifier, guardPublicEndpoint, publicEndpointBudgets"
    ],
    "docs": [
     "ai-usage.ts: AI Usage Tracking Helper Tracks AI consumption per user with quota checking and cost estimation.",
@@ -73755,7 +73998,9 @@
     "supabase/functions/_shared/mcp-scopes.ts",
     "supabase/functions/_shared/mcp-violations.ts",
     "supabase/functions/_shared/mfa.ts",
+    "supabase/functions/_shared/notification-channel-catalog.ts",
     "supabase/functions/_shared/notification-loop-guard.ts",
+    "supabase/functions/_shared/notification-template.ts",
     "supabase/functions/_shared/pgrest-filter.test.ts",
     "supabase/functions/_shared/pgrest-filter.ts",
     "supabase/functions/_shared/pii-redaction.test.ts",
@@ -73789,15 +74034,13 @@
     "supabase/functions/auth-integrity-check/index.ts",
     "supabase/functions/bi-copilot/index.ts",
     "supabase/functions/bi-share-dossier/contract.ts",
-    "supabase/functions/bi-share-dossier/index.ts",
-    "supabase/functions/bitrix-sync/index.ts",
-    "supabase/functions/block-ip-temporarily/index.ts"
+    "supabase/functions/bi-share-dossier/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 713,
-   "lines": 67571,
+   "files": 714,
+   "lines": 67731,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73914,8 +74157,8 @@
   },
   {
    "module": "tests",
-   "files": 915,
-   "lines": 112301,
+   "files": 920,
+   "lines": 113087,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75285,6 +75528,15 @@
      "src/pages/admin/AdminNewsletterPage.tsx"
     ]
    },
+   "notification_channels": {
+    "select": [
+     "src/hooks/useNotificationChannels.ts",
+     "supabase/functions/_shared/notification-channel-catalog.ts"
+    ],
+    "upsert": [
+     "src/hooks/useNotificationChannels.ts"
+    ]
+   },
    "notification_digests": {
     "select": [
      "src/hooks/useNotificationOmnichannel.ts",
@@ -75320,6 +75572,18 @@
     ],
     "update": [
      "src/hooks/infrastructure/useNotificationPreferences.ts"
+    ]
+   },
+   "notification_templates": {
+    "select": [
+     "src/hooks/useNotificationTemplates.ts",
+     "supabase/functions/_shared/notification-template.ts"
+    ],
+    "ref": [
+     "src/hooks/useNotificationTemplates.ts"
+    ],
+    "delete": [
+     "src/hooks/useNotificationTemplates.ts"
     ]
    },
    "notifications": {
@@ -77512,6 +77776,12 @@
    "newsletter_subscribers": [
     "id"
    ],
+   "notification_channels": [
+    "id",
+    "is_active",
+    "name",
+    "provider_name"
+   ],
    "notification_digests": [
     "content_data",
     "id",
@@ -77533,6 +77803,15 @@
     "push_enabled",
     "user_id",
     "whatsapp_enabled"
+   ],
+   "notification_templates": [
+    "channel",
+    "event_type",
+    "id",
+    "message_template",
+    "system",
+    "title_template",
+    "updated_at"
    ],
    "notifications": [
     "category",
@@ -80782,8 +81061,6 @@
    "logistics_tracking",
    "manager_notification_config",
    "mcp_full_grantors",
-   "notification_channels",
-   "notification_templates",
    "optimization_logs",
    "optimization_queue",
    "optimization_queue_runs",
@@ -82018,6 +82295,16 @@
     "rules": "type=number, step=0.01"
    },
    {
+    "file": "src/pages/admin/notificacoes/EditorDialog.tsx",
+    "field": "modelo-titulo",
+    "rules": "max"
+   },
+   {
+    "file": "src/pages/admin/notificacoes/EditorDialog.tsx",
+    "field": "modelo-mensagem",
+    "rules": "max"
+   },
+   {
     "file": "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
     "field": "evidence-upload",
     "rules": "disabled=uploading"
@@ -82630,6 +82917,16 @@
     "values": "valid | missing | short"
    },
    {
+    "file": "src/lib/notification-channel-catalog.ts",
+    "name": "NomeCanal",
+    "values": "email | push | whatsapp | sms"
+   },
+   {
+    "file": "src/lib/notification-template-render.ts",
+    "name": "CanalModelo",
+    "values": "app | email | whatsapp | push | sms"
+   },
+   {
     "file": "src/lib/notifications-metrics.ts",
     "name": "TriggerSource",
     "values": "hover | focus | drawer-open"
@@ -83113,6 +83410,16 @@
     "file": "supabase/functions/_shared/mcp-violations.ts",
     "name": "McpViolationReason",
     "values": "missing_jwt | invalid_jwt | not_admin | stepup_missing | stepup_invalid | stepup_consume_failed | rate_limited | validation_failed | unauthorized_direct_write | other"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-channel-catalog.ts",
+    "name": "CanalCatalogo",
+    "values": "email | push | whatsapp | sms"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "CanalModelo",
+    "values": "app | email | whatsapp | push | sms"
    },
    {
     "file": "supabase/functions/_shared/structured-logger.ts",
@@ -87536,6 +87843,22 @@
     "msg": "Erro ao atualizar quota"
    },
    {
+    "file": "src/pages/admin/notificacoes/CanaisTab.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/notificacoes/EditorDialog.tsx",
+    "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/pages/admin/notificacoes/EstadoDeErro.tsx",
+    "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/pages/admin/notificacoes/ModelosTab.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/pages/admin/qa/PreflightPage.tsx",
     "msg": "Falha ao executar seed"
    },
@@ -88126,6 +88449,10 @@
    {
     "file": "supabase/functions/_shared/external-read-only.ts",
     "msg": "CATALOG_READ_ONLY: acesso externo fora do contrato de consulta"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "msg": "evento de notificacao fora do catalogo: ${chave.system}/${chave.event_type}"
    },
    {
     "file": "supabase/functions/_shared/read-limited-body.ts",
@@ -90440,6 +90767,10 @@
     "text": "* Máximo de cores suportadas pela técnica nessa área */"
    },
    {
+    "file": "src/hooks/useNotificationTemplates.ts",
+    "text": "* CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis"
+   },
+   {
     "file": "src/hooks/useNoveltiesSelectionMode.ts",
     "text": "* Converte NoveltyWithDetails para Product (mínimo necessário para o BulkVariantWizard)"
    },
@@ -90858,6 +91189,14 @@
    {
     "file": "src/lib/masked-suffix.ts",
     "text": "e fornece uma mensagem orientando o que o usuário deve fazer."
+   },
+   {
+    "file": "src/lib/notification-channel-catalog.ts",
+    "text": "não entra aqui: é sempre entregue e não pode ser desativado."
+   },
+   {
+    "file": "src/lib/notification-template-render.ts",
+    "text": "catálogo de eventos, validação ao salvar e pré-visualização."
    },
    {
     "file": "src/lib/overlay.ts",
@@ -92718,8 +93057,33 @@
    },
    {
     "table": "notification_templates",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "notification_templates",
+    "column": "updated_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "notification_templates",
     "column": "(tabela)",
     "rule": "CONSTRAINT unique_template UNIQUE (system, event_type, channel)"
+   },
+   {
+    "table": "notification_templates",
+    "column": "(tabela)",
+    "rule": "constraint notification_templates_channel_check CHECK (channel IN ('app', 'email', 'whatsapp', 'push', 'sms'))"
+   },
+   {
+    "table": "notification_templates",
+    "column": "(tabela)",
+    "rule": "constraint notification_templates_chave_check CHECK (system ~ '^[a-z][a-z0-9_]{1,63}$' AND event_type ~ '^[a-z][a-z0-9_]{1,63}$')"
+   },
+   {
+    "table": "notification_templates",
+    "column": "(tabela)",
+    "rule": "constraint notification_templates_tamanho_check CHECK ( char_length(title_template) BETWEEN 1 AND 500 AND char_length(message_template) BETWEEN 1 AND 5000 )"
    },
    {
     "table": "webhook_configs",
@@ -101407,6 +101771,26 @@
     "rule": "default now()"
    },
    {
+    "table": "notification_channels",
+    "column": "(tabela)",
+    "rule": "constraint notification_channels_name_check CHECK (name IN ('email', 'push', 'whatsapp', 'sms'))"
+   },
+   {
+    "table": "notification_channels",
+    "column": "(tabela)",
+    "rule": "constraint notification_channels_provider_check CHECK ( (name = 'email' AND provider_name = 'resend') OR (name = 'push' AND provider_name = 'webpush') OR (name = 'whatsapp' AND provider_name = 'whatsapp_cloud') OR (name = 'sms' AND provider_name = 'twilio') )"
+   },
+   {
+    "table": "notification_channels",
+    "column": "(tabela)",
+    "rule": "constraint notification_channels_so_com_entrega_check CHECK (name IN ('email', 'push') OR is_active IS NOT TRUE)"
+   },
+   {
+    "table": "notification_channels",
+    "column": "(tabela)",
+    "rule": "constraint notification_channels_config_check CHECK ( jsonb_typeof(config) = 'object' AND config::text !~* '\"[a-z0-9_-]*(apikey|api[_-]?key|authorization|password|secret|token|bearer|cookie|service[_-]?role|webhook)[a-z0-9_-]*\"\\s*:' AND config::text !~ 'eyJ[A-Za-z0-9_-]{10,}[.][A-Za-z0-9_-]{10,}' )"
+   },
+   {
     "table": "notification_digests",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -106069,6 +106453,16 @@
     "value": "'SP'"
    },
    {
+    "file": "src/lib/notification-template-render.ts",
+    "name": "LIMITE_TITULO",
+    "value": "500"
+   },
+   {
+    "file": "src/lib/notification-template-render.ts",
+    "name": "LIMITE_MENSAGEM",
+    "value": "5000"
+   },
+   {
     "file": "src/lib/notifications-metrics.ts",
     "name": "TRIGGER_TO_FETCH_HISTORY",
     "value": "20"
@@ -106814,6 +107208,11 @@
     "value": "20"
    },
    {
+    "file": "supabase/functions/_shared/notification-channel-catalog.ts",
+    "name": "CACHE_CANAIS_MS",
+    "value": "60"
+   },
+   {
     "file": "supabase/functions/_shared/notification-loop-guard.ts",
     "name": "JANELA_LINHA_RECENTE_SEGUNDOS",
     "value": "120"
@@ -106832,6 +107231,21 @@
     "file": "supabase/functions/_shared/notification-loop-guard.ts",
     "name": "MENSAGEM_MAX",
     "value": "5000"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "LIMITE_TITULO",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "LIMITE_MENSAGEM",
+    "value": "5000"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "CACHE_MODELOS_MS",
+    "value": "60"
    },
    {
     "file": "supabase/functions/_shared/request-id.ts",
@@ -114376,6 +114790,12 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
+    "value": "admin",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
     "value": "dev",
     "kind": "escreve"
    },
@@ -117286,6 +117706,12 @@
    {
     "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
     "field": "status",
+    "value": "skipped",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+    "field": "status",
     "value": "error",
     "kind": "compara"
    },
@@ -118829,6 +119255,12 @@
     "file": "supabase/functions/semantic-search/index.ts",
     "field": "type",
     "value": "mixed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/send-notification/index.ts",
+    "field": "status",
+    "value": "skipped",
     "kind": "escreve"
    },
    {
@@ -121300,6 +121732,12 @@
     "body": ""
    },
    {
+    "file": "src/hooks/useNotificationTemplates.ts",
+    "name": "validarModelo",
+    "params": "form: FormularioModelo",
+    "body": "const evento = encontrarEvento(form.system, form.event_type); if (!evento) return [\"Evento fora do catálogo\"]; if (!evento.canais.includes(form.channel)) return [\"Canal sem suporte para este evento\"]; const permitidas = evento.variaveis.map((v) => v.nome); return [ ...validarTexto(form.title_template, permitidas, LIMITE_TITULO, \"Título\"), ...validarTexto(form.message_template, permitidas, LIMITE_MENSAGEM, \"Mensagem\"), ];"
+   },
+   {
     "file": "src/hooks/useNovelties.ts",
     "name": "calcDaysRemaining",
     "params": "createdAt: string",
@@ -121898,6 +122336,24 @@
     "name": "generateKitOgImage",
     "params": "input: KitOgInput",
     "body": "if (typeof document === \"undefined\") return null; try { const canvas = document.createElement(\"canvas\"); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext(\"2d\"); if (!ctx) return null; const color = kitColor(input.color); // Background gradient diagonal const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, color); grad.addColorStop(1, shade(color, -30)); ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630); // Subtle dark overlay for text contrast ctx. …"
+   },
+   {
+    "file": "src/lib/notification-channel-catalog.ts",
+    "name": "validarCanal",
+    "params": "name: string, ativo: boolean",
+    "body": "const canal = encontrarCanal(name); if (!canal) return `Canal desconhecido: ${name}`; if (ativo && !canal.entregaImplementada) { return `${canal.rotulo} não tem entrega implementada e não pode ser ativado`; } return null;"
+   },
+   {
+    "file": "src/lib/notification-template-render.ts",
+    "name": "variaveisDoTexto",
+    "params": "texto: string",
+    "body": "const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;"
+   },
+   {
+    "file": "src/lib/notification-template-render.ts",
+    "name": "validarTexto",
+    "params": "texto: string, permitidas: readonly string[], limite: number, campo: string,",
+    "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
    },
    {
     "file": "src/lib/product-bounds-detector.ts",
@@ -123260,6 +123716,18 @@
     "name": "mapPriceTableRowToLegacyShape",
     "params": "row: Record<string, unknown>",
     "body": "return { ...row, id: row.id, table_code: row.table_code, table_code_option: row.table_code, table_fullcode: row.table_code, customization_type_name: row.tecnica_codigo, tecnica_codigo: row.tecnica_codigo, max_colors: row.max_colors, max_area_width_cm: row.max_area_width_cm, max_area_height_cm: row.max_area_height_cm, price_by_color: row.price_by_color ?? false, price_by_area: row.price_by_area ?? false, setup_price: row.setup_price ?? 0, handling_price: 0, is_active: row.is_active ?? true, min_q …"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "variaveisDoTexto",
+    "params": "texto: string",
+    "body": "const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;"
+   },
+   {
+    "file": "supabase/functions/_shared/notification-template.ts",
+    "name": "validarTexto",
+    "params": "texto: string, permitidas: readonly string[], limite: number, campo: string,",
+    "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
    },
    {
     "file": "supabase/functions/_shared/portal-access-policy.ts",
@@ -139190,6 +139658,74 @@
     "name": "a sonda nao acessa banco nem credencial externa"
    },
    {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "catálogo de canais"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "linha ausente = ativo; só is_active=false desliga; NULL conta como ativo"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "lê só name e is_active (config nunca sai do banco) e usa cache de 60 s"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "dispatch-notification-queue com o kill switch"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "canal e-mail desativado: não envia, registra skipped/canal_desativado e o sino segue"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "canal ativo ou sem a dependência: comportamento anterior preservado"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "preferência do usuário continua valendo antes do kill switch"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "resolverTextoNotificacao"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "sem modelo cadastrado, devolve o texto padrão idêntico ao do código antigo"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "com modelo válido, renderiza o texto do admin"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "modelo de outro evento ou canal não é usado"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "modelo quebrado (variável desconhecida) cai no padrão e nunca impede a notificação"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "erro de leitura ou exceção do client cai no padrão"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "cliente sem nome vira "
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "canal sem suporte no evento usa o padrão sem consultar a tabela"
+   },
+   {
+    "file": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+    "name": "evento fora do catálogo é erro de programação e lança"
+   },
+   {
     "file": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
     "name": "o mecanismo: cadeia de .replace reexpande e interpreta $"
    },
@@ -142988,6 +143524,54 @@
    {
     "file": "tests/hooks/useMonthlySalesGoal.test.ts",
     "name": "mantem o padrao separado do valor configurado"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "canais"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "lê só id, name, provider_name e is_active: config nunca vai ao navegador"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "propaga o erro de leitura"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "desligar o e-mail faz upsert por name com o provedor do catálogo"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "recusa ativar canal sem entrega implementada, sem tocar no banco"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "erro do banco ao salvar vira rejeição"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "modelos"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "valida evento, canal, variáveis e tamanho antes de gravar"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "lista os modelos ordenados"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "salva por upsert na chave (system, event_type, channel) com as variáveis do evento"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "modelo inválido não chega ao banco"
+   },
+   {
+    "file": "tests/hooks/useNotificationHub.test.tsx",
+    "name": "restaurar o padrão apaga a linha pelo id"
    },
    {
     "file": "tests/hooks/useOnboarding.test.tsx",
@@ -151622,6 +152206,66 @@
     "name": "renders status filter dropdown"
    },
    {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "integração da rota"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "rota registrada, guarda de admin na matriz e entrada única no menu"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "aba Canais"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "carregando"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "erro com nova tentativa"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "vazio: avisa que os canais seguem ativos e mostra os quatro cartões"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "desligar o e-mail salva e avisa com toast"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "erro ao salvar mostra a mensagem"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "canal desativado aparece como desativado"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "aba Modelos"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "carregando e erro"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "vazio: o evento aparece com o texto padrão do código"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "editor mostra a pré-visualização com dados de exemplo e salva o modelo"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "variável desconhecida bloqueia o salvar e lista o erro"
+   },
+   {
+    "file": "tests/pages/AdminNotificacoesPage.test.tsx",
+    "name": "modelo salvo: edita com o texto salvo e restaura o padrão só após confirmar"
+   },
+   {
     "file": "tests/pages/AdminTelemetriaPage.test.tsx",
     "name": "AdminTelemetriaPage - Rendering"
    },
@@ -153024,6 +153668,78 @@
    {
     "file": "tests/rls/no-empty-rls-policies.test.ts",
     "name": "returns an empty list of offending tables"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "policies"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "RLS ligada nas duas tabelas"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "o SELECT de canais deixa de ser "
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "modelos: uma policy por comando, todas por is_admin(), só authenticated"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "a policy antiga de modelos (user_roles direto) sai"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "nunca usa has_role cru, checagem direta de papel nem auth.* fora de SELECT"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "grants"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "anon e PUBLIC sem nada; authenticated só com o que a tela usa"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "a função do trigger não fica executável por anon/PUBLIC"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "CHECKs de notification_channels"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "o SQL contém as quatro regras e a regex espelhada é a mesma"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "rejeita chaves com nome de credencial e valor com cara de JWT"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "aceita configuração não secreta"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "whatsapp e sms só existem desligados (não há entrega implementada)"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "CHECKs de notification_templates"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "canal, formato de chave e limites iguais aos do NotificationSchema (500 / 5000)"
+   },
+   {
+    "file": "tests/rls/notification-channels-templates.test.ts",
+    "name": "updated_at/updated_by preenchidos por trigger, com auth.uid() em subselect"
    },
    {
     "file": "tests/rls/personas.test.ts",
@@ -156960,6 +157676,58 @@
    {
     "file": "tests/unit/fuzzing.test.ts",
     "name": "aplica defaults de estoque e unidade quando ausentes"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "render e validação (%s)"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "substitui variáveis declaradas, com ou sem espaços nas chaves"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "variável desconhecida ou sem valor invalida o texto inteiro (cai no padrão)"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "chave solta ou mal formada invalida o texto"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "o valor entra como texto: "
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "trunca no limite e não devolve texto vazio"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "não escapa HTML (o e-mail escapa na montagem do HTML)"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "valida: obrigatório, tamanho, chave solta e variável desconhecida"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "lista variáveis sem repetir"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "o texto padrão renderiza com os valores e usa "
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "paridade tela x edge"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "o catálogo de eventos e os limites são idênticos"
+   },
+   {
+    "file": "tests/unit/notification-template-parity.test.ts",
+    "name": "o texto padrão de cada evento usa só variáveis que o próprio evento declara"
    },
    {
     "file": "tests/unit/order-financials.test.ts",
@@ -167200,16 +167968,6 @@
     "src": "supabase/migrations/20260912200000_sicoob_kit_quote_atomic.sql"
    },
    {
-    "name": "admin_read_notification_templates",
-    "table": "notification_templates",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))",
-    "check": "",
-    "src": "supabase/migrations/20260916100000_security_hardening.sql"
-   },
-   {
     "name": "admin_read_webhook_logs",
     "table": "webhook_logs",
     "cmd": "SELECT",
@@ -168738,6 +169496,56 @@
     "using": "public.can_view_telemetry(auth.uid())",
     "check": "",
     "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "name": "sicoob_merged_3fcf5acd83273d07_select",
+    "table": "notification_channels",
+    "cmd": "SELECT",
+    "roles": "authenticated, service_role",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins leem modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins criam modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.is_admin((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins editam modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "public.is_admin((SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "Admins removem modelos de notificacao",
+    "table": "notification_templates",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "db_triggers": [
@@ -170729,6 +171537,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
+   },
+   {
+    "name": "trg_notification_templates_before_write",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "notification_templates",
+    "function": "notification_templates_before_write",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "db_functions": {
@@ -177544,6 +178361,17 @@
      "test_suites_runs",
      "v_id"
     ]
+   },
+   "notification_templates_before_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); NEW.updated_by := (SELECT auth.uid()); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
    },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
@@ -184389,7 +185217,8 @@
     "rls": "enabled",
     "SELECT": [
      "authenticated: public.is_admin(auth.uid())",
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated, service_role: public.is_admin((SELECT auth.uid()))"
     ],
     "INSERT": [
      "authenticated: public.is_admin(auth.uid())"
@@ -184437,11 +185266,17 @@
    "notification_templates": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))"
+     "authenticated: public.is_admin((SELECT auth.uid()))"
     ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
+    "INSERT": [
+     "authenticated: public.is_admin((SELECT auth.uid()))"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin((SELECT auth.uid()))"
+    ],
+    "DELETE": [
+     "authenticated: public.is_admin((SELECT auth.uid()))"
+    ]
    },
    "notifications": {
     "rls": "enabled",
@@ -187308,6 +188143,7 @@
    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+   "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -187323,6 +188159,7 @@
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
+   "tests/rls/notification-channels-templates.test.ts",
    "tests/rls/telemetry-logs-connections-access.test.ts",
    "tests/rls/test_suites_runs.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
@@ -196164,6 +197001,102 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "notification_channels",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates_before_write",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates_before_write",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "notification_templates",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
    }
   ],
   "guards": [
@@ -196667,7 +197600,9 @@
   "audit": {
    "notification_preferences": [],
    "notification_templates": [
-    "created_at"
+    "created_at",
+    "updated_at",
+    "updated_by"
    ],
    "webhook_configs": [
     "created_at"
@@ -200085,7 +201020,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "284/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …",
+   "282/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -204905,7 +205840,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2115,
+   "lines": 2119,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -220180,7 +221115,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 785,
+   "lines": 786,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -233667,6 +234602,38 @@
     "useMonthlySalesGoal"
    ]
   },
+  "src/hooks/useNotificationChannels.ts": {
+   "path": "src/hooks/useNotificationChannels.ts",
+   "lines": 51,
+   "exports": [
+    "interface CanalSalvo",
+    "function useNotificationChannels",
+    "function useSalvarCanal"
+   ],
+   "tables": [
+    {
+     "table": "notification_channels",
+     "op": "select"
+    },
+    {
+     "table": "notification_channels",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "notification_channels": [
+     "id",
+     "is_active",
+     "name",
+     "provider_name"
+    ]
+   },
+   "doc": "useNotificationChannels — liga/desliga canais de entrega (`notification_channels`). Só `name`, `provider_name` e `is_active` trafegam: a coluna `config` nunca é lida pelo navegador (o banco também a proíbe de guardar segredo). Linha ausente = canal ativo (as edges tratam assim), então desligar cria …",
+   "hooks": [
+    "useNotificationChannels",
+    "useSalvarCanal"
+   ]
+  },
   "src/hooks/useNotificationOmnichannel.ts": {
    "path": "src/hooks/useNotificationOmnichannel.ts",
    "lines": 77,
@@ -233715,6 +234682,59 @@
    ],
    "pagination": [
     "50"
+   ]
+  },
+  "src/hooks/useNotificationTemplates.ts": {
+   "path": "src/hooks/useNotificationTemplates.ts",
+   "lines": 100,
+   "exports": [
+    "interface ModeloSalvoUi",
+    "interface FormularioModelo",
+    "function validarModelo",
+    "function useNotificationTemplates",
+    "function useSalvarModelo",
+    "function useRemoverModelo"
+   ],
+   "tables": [
+    {
+     "table": "notification_templates",
+     "op": "select"
+    },
+    {
+     "table": "notification_templates",
+     "op": "ref"
+    },
+    {
+     "table": "notification_templates",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "notification_templates": [
+     "channel",
+     "event_type",
+     "id",
+     "message_template",
+     "system",
+     "title_template",
+     "updated_at"
+    ]
+   },
+   "rule_comments": [
+    "* CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis"
+   ],
+   "doc": "useNotificationTemplates — modelos de texto das notificações (`notification_templates`). CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis permitidas pelo evento, limites de tamanho, evento/canal do catálogo) roda aqui antes de gravar, com as mesmas funções puras da edge. S …",
+   "hooks": [
+    "useNotificationTemplates",
+    "useSalvarModelo",
+    "useRemoverModelo"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarModelo",
+     "params": "form: FormularioModelo",
+     "body": "const evento = encontrarEvento(form.system, form.event_type); if (!evento) return [\"Evento fora do catálogo\"]; if (!evento.canais.includes(form.channel)) return [\"Canal sem suporte para este evento\"]; const permitidas = evento.variaveis.map((v) => v.nome); return [ ...validarTexto(form.title_template, permitidas, LIMITE_TITULO, \"Título\"), ...validarTexto(form.message_template, permitidas, LIMITE_MENSAGEM, \"Mensagem\"), ];"
+    }
    ]
   },
   "src/hooks/useNotifications.ts": {
@@ -241166,7 +242186,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14019,
+   "lines": 14025,
    "exports": [
     "type Json",
     "type Database",
@@ -242039,6 +243059,86 @@
    "doc": "Mockup Storage Utilities Handles uploading logos and mockup assets to the storage bucket instead of storing base64 in the database.",
    "temporal": [
     "setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);"
+   ]
+  },
+  "src/lib/notification-channel-catalog.ts": {
+   "path": "src/lib/notification-channel-catalog.ts",
+   "lines": 68,
+   "exports": [
+    "type NomeCanal",
+    "interface CanalCatalogoUi",
+    "const CANAIS_CATALOGO",
+    "function encontrarCanal",
+    "function validarCanal"
+   ],
+   "enums": [
+    {
+     "name": "NomeCanal",
+     "values": "email | push | whatsapp | sms"
+    }
+   ],
+   "rule_comments": [
+    "não entra aqui: é sempre entregue e não pode ser desativado."
+   ],
+   "doc": "Catálogo dos canais de entrega mostrados em `/admin/notificacoes`. Espelha as CHECKs de `notification_channels` (migration 20261209140000): `name` e `provider_name` fixos e `whatsapp`/`sms` só desligados. O sino do app não entra aqui: é sempre entregue e não pode ser desativado.",
+   "calc_fns": [
+    {
+     "name": "validarCanal",
+     "params": "name: string, ativo: boolean",
+     "body": "const canal = encontrarCanal(name); if (!canal) return `Canal desconhecido: ${name}`; if (ativo && !canal.entregaImplementada) { return `${canal.rotulo} não tem entrega implementada e não pode ser ativado`; } return null;"
+    }
+   ]
+  },
+  "src/lib/notification-template-render.ts": {
+   "path": "src/lib/notification-template-render.ts",
+   "lines": 157,
+   "exports": [
+    "type CanalModelo",
+    "interface VariavelEvento",
+    "interface EventoNotificacao",
+    "const EVENTOS_NOTIFICACAO",
+    "const LIMITE_TITULO",
+    "const LIMITE_MENSAGEM",
+    "function encontrarEvento",
+    "function variaveisDoTexto",
+    "function validarTexto",
+    "function renderizarTexto",
+    "interface ModeloSalvo",
+    "interface TextoNotificacao",
+    "function renderizarModelo",
+    "function textoPadrao"
+   ],
+   "enums": [
+    {
+     "name": "CanalModelo",
+     "values": "app | email | whatsapp | push | sms"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_TITULO",
+     "value": "500"
+    },
+    {
+     "name": "LIMITE_MENSAGEM",
+     "value": "5000"
+    }
+   ],
+   "rule_comments": [
+    "catálogo de eventos, validação ao salvar e pré-visualização."
+   ],
+   "doc": "Modelos de notificação — lado da tela do admin (`/admin/notificacoes`): catálogo de eventos, validação ao salvar e pré-visualização. Espelho de `supabase/functions/_shared/notification-template.ts` (que também lê a tabela e resolve o texto na edge). As funções puras são idênticas e `tests/unit/notif …",
+   "calc_fns": [
+    {
+     "name": "variaveisDoTexto",
+     "params": "texto: string",
+     "body": "const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;"
+    },
+    {
+     "name": "validarTexto",
+     "params": "texto: string, permitidas: readonly string[], limite: number, campo: string,",
+     "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
+    }
    ]
   },
   "src/lib/notifications-metrics.ts": {
@@ -245211,7 +246311,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 183,
+   "lines": 184,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -245489,6 +246589,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -248579,6 +249684,13 @@
     }
    ]
   },
+  "src/pages/admin/AdminNotificacoesPage.tsx": {
+   "path": "src/pages/admin/AdminNotificacoesPage.tsx",
+   "lines": 29,
+   "exports": [
+    "function AdminNotificacoesPage"
+   ]
+  },
   "src/pages/admin/AdminPAsPage.tsx": {
    "path": "src/pages/admin/AdminPAsPage.tsx",
    "lines": 282,
@@ -249660,6 +250772,58 @@
    ],
    "pagination": [
     "2000"
+   ]
+  },
+  "src/pages/admin/notificacoes/CanaisTab.tsx": {
+   "path": "src/pages/admin/notificacoes/CanaisTab.tsx",
+   "lines": 97,
+   "exports": [
+    "function CanaisTab"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ]
+  },
+  "src/pages/admin/notificacoes/EditorDialog.tsx": {
+   "path": "src/pages/admin/notificacoes/EditorDialog.tsx",
+   "lines": 197,
+   "exports": [
+    "const ROTULO_CANAL",
+    "interface Edicao",
+    "function EditorDialog"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "modelo-titulo",
+     "rules": "max"
+    },
+    {
+     "field": "modelo-mensagem",
+     "rules": "max"
+    }
+   ]
+  },
+  "src/pages/admin/notificacoes/EstadoDeErro.tsx": {
+   "path": "src/pages/admin/notificacoes/EstadoDeErro.tsx",
+   "lines": 17,
+   "exports": [
+    "function EstadoDeErro"
+   ],
+   "errors": [
+    ";\nimport { Button } from "
+   ]
+  },
+  "src/pages/admin/notificacoes/ModelosTab.tsx": {
+   "path": "src/pages/admin/notificacoes/ModelosTab.tsx",
+   "lines": 119,
+   "exports": [
+    "function ModelosTab"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
    ]
   },
   "src/pages/admin/qa/PreflightPage.tsx": {
@@ -252662,7 +253826,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 134,
+   "lines": 138,
    "exports": [
     "const adminRoutes"
    ],
@@ -252675,6 +253839,12 @@
     },
     {
      "path": "/admin/sicoob/notificacoes",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/notificacoes",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -258308,6 +259478,44 @@
    "doc": "supabase/functions/_shared/mfa.ts -------------------------------------------------------------- EXT-AUD10-03 — segundo fator nas edges privilegiadas. Antes deste modulo, o MFA existia so na interface: nenhuma edge nem policy exigia `aal2`. Um token de senha vazado criava admin (manage-users) ou tro …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/notification-channel-catalog.ts": {
+   "path": "supabase/functions/_shared/notification-channel-catalog.ts",
+   "lines": 68,
+   "exports": [
+    "type CanalCatalogo",
+    "interface LinhaCanal",
+    "interface ClienteCanais",
+    "const CACHE_CANAIS_MS",
+    "function canalAtivoNoCatalogo",
+    "function limparCacheDeCanais",
+    "function carregarCatalogoDeCanais",
+    "function canalAtivo"
+   ],
+   "tables": [
+    {
+     "table": "notification_channels",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "notification_channels": [
+     "is_active",
+     "name"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CanalCatalogo",
+     "values": "email | push | whatsapp | sms"
+    }
+   ],
+   "params": [
+    {
+     "name": "CACHE_CANAIS_MS",
+     "value": "60"
+    }
+   ]
+  },
   "supabase/functions/_shared/notification-loop-guard.ts": {
    "path": "supabase/functions/_shared/notification-loop-guard.ts",
    "lines": 103,
@@ -258343,6 +259551,80 @@
    "rule_comments": [
     "negócio. O trigger `trg_workspace_notification_push` ignora linha marcada,",
     "edge; aqui fica a regra de correspondência, que é a parte sujeita a erro."
+   ]
+  },
+  "supabase/functions/_shared/notification-template.ts": {
+   "path": "supabase/functions/_shared/notification-template.ts",
+   "lines": 220,
+   "exports": [
+    "type CanalModelo",
+    "interface VariavelEvento",
+    "interface EventoNotificacao",
+    "const EVENTOS_NOTIFICACAO",
+    "const LIMITE_TITULO",
+    "const LIMITE_MENSAGEM",
+    "const CACHE_MODELOS_MS",
+    "function encontrarEvento",
+    "function variaveisDoTexto",
+    "function validarTexto",
+    "function renderizarTexto",
+    "interface ModeloSalvo",
+    "interface TextoNotificacao",
+    "function renderizarModelo",
+    "function textoPadrao",
+    "interface ClienteModelos",
+    "function limparCacheDeModelos",
+    "function resolverTextoNotificacao"
+   ],
+   "tables": [
+    {
+     "table": "notification_templates",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "notification_templates": [
+     "channel",
+     "event_type",
+     "message_template",
+     "system",
+     "title_template"
+    ]
+   },
+   "errors": [
+    "evento de notificacao fora do catalogo: ${chave.system}/${chave.event_type}"
+   ],
+   "enums": [
+    {
+     "name": "CanalModelo",
+     "values": "app | email | whatsapp | push | sms"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_TITULO",
+     "value": "500"
+    },
+    {
+     "name": "LIMITE_MENSAGEM",
+     "value": "5000"
+    },
+    {
+     "name": "CACHE_MODELOS_MS",
+     "value": "60"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "variaveisDoTexto",
+     "params": "texto: string",
+     "body": "const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;"
+    },
+    {
+     "name": "validarTexto",
+     "params": "texto: string, permitidas: readonly string[], limite: number, campo: string,",
+     "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
+    }
    ]
   },
   "supabase/functions/_shared/pgrest-filter.test.ts": {
@@ -260806,7 +262088,7 @@
   },
   "supabase/functions/dispatch-notification-queue/index.ts": {
    "path": "supabase/functions/dispatch-notification-queue/index.ts",
-   "lines": 131,
+   "lines": 133,
    "tables": [
     {
      "table": "scheduled_notifications",
@@ -261031,7 +262313,7 @@
   },
   "supabase/functions/dispatch-notification-queue/queue-runner.ts": {
    "path": "supabase/functions/dispatch-notification-queue/queue-runner.ts",
-   "lines": 104,
+   "lines": 108,
    "exports": [
     "interface RunnerDeps",
     "interface Agendada",
@@ -261059,6 +262341,11 @@
     {
      "field": "status",
      "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "skipped",
      "kind": "escreve"
     },
     {
@@ -265097,7 +266384,7 @@
   },
   "supabase/functions/quote-followup-reminders/index.ts": {
    "path": "supabase/functions/quote-followup-reminders/index.ts",
-   "lines": 146,
+   "lines": 152,
    "tables": [
     {
      "table": "quotes",
@@ -266104,7 +267391,7 @@
   },
   "supabase/functions/send-notification/index.ts": {
    "path": "supabase/functions/send-notification/index.ts",
-   "lines": 341,
+   "lines": 348,
    "tables": [
     {
      "table": "notification_preferences",
@@ -266190,6 +267477,11 @@
     }
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "skipped",
+     "kind": "escreve"
+    },
     {
      "field": "status",
      "value": "skipped",
@@ -271958,6 +273250,11 @@
   "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql": {
    "path": "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
    "lines": 31
+  },
+  "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql": {
+   "path": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+   "lines": 160,
+   "uses_service_role": true
   },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
@@ -278036,6 +279333,31 @@
     "a sonda nao acessa banco nem credencial externa"
    ]
   },
+  "tests/edge-functions/hub-notificacoes-edge.test.ts": {
+   "path": "tests/edge-functions/hub-notificacoes-edge.test.ts",
+   "lines": 200,
+   "is_test": true,
+   "doc": "Hub de notificações nas edges: kill switch de canal (`notification_channels`) e resolução de modelo (`notification_templates`), ambos com fallback.",
+   "tests": [
+    "catálogo de canais",
+    "linha ausente = ativo; só is_active=false desliga; NULL conta como ativo",
+    "lê só name e is_active (config nunca sai do banco) e usa cache de 60 s",
+    "catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado",
+    "dispatch-notification-queue com o kill switch",
+    "canal e-mail desativado: não envia, registra skipped/canal_desativado e o sino segue",
+    "canal ativo ou sem a dependência: comportamento anterior preservado",
+    "preferência do usuário continua valendo antes do kill switch",
+    "resolverTextoNotificacao",
+    "sem modelo cadastrado, devolve o texto padrão idêntico ao do código antigo",
+    "com modelo válido, renderiza o texto do admin",
+    "modelo de outro evento ou canal não é usado",
+    "modelo quebrado (variável desconhecida) cai no padrão e nunca impede a notificação",
+    "erro de leitura ou exceção do client cai no padrão",
+    "cliente sem nome vira ",
+    "canal sem suporte no evento usa o padrão sem consultar a tabela",
+    "evento fora do catálogo é erro de programação e lança"
+   ]
+  },
   "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts": {
    "path": "tests/edge-functions/injecao-prompt-cerca-e-template.test.ts",
    "lines": 159,
@@ -280108,6 +281430,25 @@
     "le a meta gravada em admin_settings",
     "descarta valores inutilizaveis e deixa o padrao entrar",
     "mantem o padrao separado do valor configurado"
+   ]
+  },
+  "tests/hooks/useNotificationHub.test.tsx": {
+   "path": "tests/hooks/useNotificationHub.test.tsx",
+   "lines": 151,
+   "is_test": true,
+   "tests": [
+    "canais",
+    "lê só id, name, provider_name e is_active: config nunca vai ao navegador",
+    "propaga o erro de leitura",
+    "desligar o e-mail faz upsert por name com o provedor do catálogo",
+    "recusa ativar canal sem entrega implementada, sem tocar no banco",
+    "erro do banco ao salvar vira rejeição",
+    "modelos",
+    "valida evento, canal, variáveis e tamanho antes de gravar",
+    "lista os modelos ordenados",
+    "salva por upsert na chave (system, event_type, channel) com as variáveis do evento",
+    "modelo inválido não chega ao banco",
+    "restaurar o padrão apaga a linha pelo id"
    ]
   },
   "tests/hooks/useOnboarding.test.tsx": {
@@ -284542,6 +285883,28 @@
     "renders status filter dropdown"
    ]
   },
+  "tests/pages/AdminNotificacoesPage.test.tsx": {
+   "path": "tests/pages/AdminNotificacoesPage.test.tsx",
+   "lines": 211,
+   "is_test": true,
+   "tests": [
+    "integração da rota",
+    "rota registrada, guarda de admin na matriz e entrada única no menu",
+    "aba Canais",
+    "carregando",
+    "erro com nova tentativa",
+    "vazio: avisa que os canais seguem ativos e mostra os quatro cartões",
+    "desligar o e-mail salva e avisa com toast",
+    "erro ao salvar mostra a mensagem",
+    "canal desativado aparece como desativado",
+    "aba Modelos",
+    "carregando e erro",
+    "vazio: o evento aparece com o texto padrão do código",
+    "editor mostra a pré-visualização com dados de exemplo e salva o modelo",
+    "variável desconhecida bloqueia o salvar e lista o erro",
+    "modelo salvo: edita com o texto salvo e restaura o padrão só após confirmar"
+   ]
+  },
   "tests/pages/AdminTelemetriaPage.test.tsx": {
    "path": "tests/pages/AdminTelemetriaPage.test.tsx",
    "lines": 700,
@@ -285503,6 +286866,35 @@
    ],
    "tests": [
     "returns an empty list of offending tables"
+   ],
+   "uses_service_role": true
+  },
+  "tests/rls/notification-channels-templates.test.ts": {
+   "path": "tests/rls/notification-channels-templates.test.ts",
+   "lines": 136,
+   "is_test": true,
+   "role_checks": [
+    "admin"
+   ],
+   "tests": [
+    "policies",
+    "RLS ligada nas duas tabelas",
+    "o SELECT de canais deixa de ser ",
+    "modelos: uma policy por comando, todas por is_admin(), só authenticated",
+    "a policy antiga de modelos (user_roles direto) sai",
+    "nunca usa has_role cru, checagem direta de papel nem auth.* fora de SELECT",
+    "grants",
+    "anon e PUBLIC sem nada; authenticated só com o que a tela usa",
+    "a função do trigger não fica executável por anon/PUBLIC",
+    "CHECKs de notification_channels",
+    "o SQL contém as quatro regras e a regex espelhada é a mesma",
+    "rejeita chaves com nome de credencial e valor com cara de JWT",
+    "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abc",
+    "aceita configuração não secreta",
+    "whatsapp e sms só existem desligados (não há entrega implementada)",
+    "CHECKs de notification_templates",
+    "canal, formato de chave e limites iguais aos do NotificationSchema (500 / 5000)",
+    "updated_at/updated_by preenchidos por trigger, com auth.uid() em subselect"
    ],
    "uses_service_role": true
   },
@@ -288551,6 +289943,27 @@
     "aplica defaults de estoque e unidade quando ausentes"
    ]
   },
+  "tests/unit/notification-template-parity.test.ts": {
+   "path": "tests/unit/notification-template-parity.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "doc": "Modelos de notificação: a tela (`src/lib/notification-template-render.ts`) e a edge (`supabase/functions/_shared/notification-template.ts`) têm cópias das mesmas funções puras. Os mesmos casos rodam nas duas; se divergirem, falha.",
+   "tests": [
+    "render e validação (%s)",
+    "substitui variáveis declaradas, com ou sem espaços nas chaves",
+    "variável desconhecida ou sem valor invalida o texto inteiro (cai no padrão)",
+    "chave solta ou mal formada invalida o texto",
+    "o valor entra como texto: ",
+    "trunca no limite e não devolve texto vazio",
+    "não escapa HTML (o e-mail escapa na montagem do HTML)",
+    "valida: obrigatório, tamanho, chave solta e variável desconhecida",
+    "lista variáveis sem repetir",
+    "o texto padrão renderiza com os valores e usa ",
+    "paridade tela x edge",
+    "o catálogo de eventos e os limites são idênticos",
+    "o texto padrão de cada evento usa só variáveis que o próprio evento declara"
+   ]
+  },
   "tests/unit/order-financials.test.ts": {
    "path": "tests/unit/order-financials.test.ts",
    "lines": 21,
@@ -289310,10 +290723,47 @@
   }
  },
  "git": {
-  "sha": "0a81a3648e815b0602bfbbba8b0a69545eeec6db",
+  "sha": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "4c55e28",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
+    "files": [
+     "docs/NOTIFICATION_SYSTEM.md",
+     "docs/ROUTES.md",
+     "docs/agentes/cobertura-tabelas.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/hooks/useNotificationChannels.ts",
+     "src/hooks/useNotificationTemplates.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/notification-channel-catalog.ts",
+     "src/lib/notification-template-render.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminNotificacoesPage.tsx",
+     "src/pages/admin/notificacoes/CanaisTab.tsx",
+     "src/pages/admin/notificacoes/EditorDialog.tsx",
+     "src/pages/admin/notificacoes/EstadoDeErro.tsx",
+     "src/pages/admin/notificacoes/ModelosTab.tsx",
+     "src/routes/config/admin.ts",
+     "supabase/functions/_shared/notification-channel-catalog.ts",
+     "supabase/functions/_shared/notification-template.ts",
+     "supabase/functions/dispatch-notification-queue/index.ts",
+     "supabase/functions/dispatch-notification-queue/queue-runner.ts",
+     "supabase/functions/quote-followup-reminders/index.ts",
+     "supabase/functions/send-notification/index.ts",
+     "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+     "tests/edge-functions/hub-notificacoes-edge.test.ts",
+     "tests/hooks/useNotificationHub.test.tsx",
+     "tests/pages/AdminNotificacoesPage.test.tsx",
+     "tests/rls/notification-channels-templates.test.ts",
+     "tests/unit/notification-template-parity.test.ts"
+    ]
+   },
    {
     "sha": "0a81a36",
     "date": "2026-12-09",
@@ -289766,24 +291216,23 @@
      "supabase/functions/error-monitor/index.ts",
      "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
     ]
-   },
-   {
-    "sha": "edd2afb",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(ci): registra os scripts do pipeline de entrega no contrato de automacao (#780)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    8
+    9
    ],
    [
     "src/lib/rbac/route-matrix.ts",
+    5
+   ],
+   [
+    "docs/ROUTES.md",
+    4
+   ],
+   [
+    "src/routes/config/admin.ts",
     4
    ],
    [
@@ -289795,16 +291244,20 @@
     3
    ],
    [
-    "docs/ROUTES.md",
-    3
-   ],
-   [
-    "src/routes/config/admin.ts",
-    3
-   ],
-   [
     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
     3
+   ],
+   [
+    "docs/agentes/cobertura-tabelas.md",
+    2
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/components/admin/products/ProductFormFullscreen.tsx",
@@ -289816,10 +291269,6 @@
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
@@ -289835,27 +291284,19 @@
     2
    ],
    [
-    "index.html",
+    "docs/NOTIFICATION_SYSTEM.md",
     1
    ],
    [
-    "public/icon-192.png",
+    "src/hooks/useNotificationChannels.ts",
     1
    ],
    [
-    "public/icon-512.png",
+    "src/hooks/useNotificationTemplates.ts",
     1
    ],
    [
-    "public/icon-maskable-192.png",
-    1
-   ],
-   [
-    "public/icon-maskable-512.png",
-    1
-   ],
-   [
-    "public/manifest.json",
+    "src/lib/notification-channel-catalog.ts",
     1
    ]
   ]

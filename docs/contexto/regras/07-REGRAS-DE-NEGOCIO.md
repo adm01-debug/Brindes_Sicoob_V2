@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a81a3648e` · branch `main` · 2026-12-09 07:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c55e28c00` · branch `main` · 2026-12-09 07:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +618 linhas — lista completa em `context.json` | | | | | | |
+| … +622 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -336,7 +336,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notification_templates` | `message_template` | obrigatório |
 | `notification_templates` | `default_priority` | default 1 |
 | `notification_templates` | `created_at` | default NOW() |
+| `notification_templates` | `updated_at` | default now() |
+| `notification_templates` | `updated_by` | FK → users.id ON DELETE SET NULL |
 | `notification_templates` | `(tabela)` | CONSTRAINT unique_template UNIQUE (system, event_type, channel) |
+| `notification_templates` | `(tabela)` | constraint notification_templates_channel_check CHECK (channel IN ('app', 'email', 'whatsapp', 'push', 'sms')) |
+| `notification_templates` | `(tabela)` | constraint notification_templates_chave_check CHECK (system ~ '^[a-z][a-z0-9_]{1,63}$' AND event_type ~ '^[a-z][a-z0-9_]{1,63}$') |
+| `notification_templates` | `(tabela)` | constraint notification_templates_tamanho_check CHECK ( char_length(title_template) BETWEEN 1 AND 500 AND char_length(message_template) BETWEEN 1 AND 5000 ) |
 | `webhook_configs` | `id` | PK; default gen_random_uuid() |
 | `webhook_configs` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `webhook_configs` | `system` | obrigatório |
@@ -612,12 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_location_techniques` | `group_location_id` | obrigatório; FK → product_group_locations.id ON DELETE CASCADE |
 | `product_group_location_techniques` | `technique_id` | obrigatório |
 | `product_group_location_techniques` | `technique_code` | obrigatório |
-| `product_group_location_techniques` | `max_colors` | CHECK max_colors IS NULL OR max_colors > 0 |
-| `product_group_location_techniques` | `is_default` | default false |
-| `product_group_location_techniques` | `is_active` | default true |
-| `product_group_location_techniques` | `created_at` | default now() |
-| `product_group_location_techniques` | `(tabela)` | UNIQUE (group_location_id, technique_id) |
-| … +2033 linhas — lista completa em `context.json` | | |
+| … +2042 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -844,6 +844,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_registrar_ajuste_verba_pa_ins | AFTER INSERT | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
 | trg_registrar_ajuste_verba_pa_upd | AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
 | trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
+| trg_notification_templates_before_write | BEFORE INSERT OR UPDATE | `notification_templates` | `notification_templates_before_write` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1569,6 +1570,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FeatureFlag | mfa \| ai_recommendations \| presentation_mode \| voice_commands \| magic_up \| e2e_tests \| advanced_analytics \| custom_kits_v2 \| canary_release | `src/lib/feature-flags.ts` |
 | FreightMethod | sedex \| pac \| transportadora | `src/lib/freight-estimate.ts` |
 | MaskedSuffixStatus | valid \| missing \| short | `src/lib/masked-suffix.ts` |
+| NomeCanal | email \| push \| whatsapp \| sms | `src/lib/notification-channel-catalog.ts` |
+| CanalModelo | app \| email \| whatsapp \| push \| sms | `src/lib/notification-template-render.ts` |
 | TriggerSource | hover \| focus \| drawer-open | `src/lib/notifications-metrics.ts` |
 | FetchSource | initial \| polling \| prefetch \| mutation | `src/lib/notifications-metrics.ts` |
 | BadgeRenderSource | cache \| network | `src/lib/notifications-metrics.ts` |
@@ -1666,6 +1669,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EXTERNAL_PRODUCT_CORE_COLUMNS | 'id', 'name', 'sku', 'sale_price', 'primary_image_url', 'is_active', 'stock_quantity', 'min_quantity', | `supabase/functions/_shared/external-product-contract.ts` |
 | KNOWN_SCOPES | "quotes:read", "orders:read", "crm:read", "products:read", "code:read", "code:write", "*", | `supabase/functions/_shared/mcp-scopes.ts` |
 | McpViolationReason | missing_jwt \| invalid_jwt \| not_admin \| stepup_missing \| stepup_invalid \| stepup_consume_failed \| rate_limited \| validation_failed \| unauthorized_direct_write \| other | `supabase/functions/_shared/mcp-violations.ts` |
+| CanalCatalogo | email \| push \| whatsapp \| sms | `supabase/functions/_shared/notification-channel-catalog.ts` |
+| CanalModelo | app \| email \| whatsapp \| push \| sms | `supabase/functions/_shared/notification-template.ts` |
 | LogLevel | debug \| info \| warn \| error | `supabase/functions/_shared/structured-logger.ts` |
 | AUTO_TESTABLE_CONNECTION_STATUSES | "active", "degraded", "error", | `supabase/functions/connections-auto-test/index.ts` |
 | InsertResultShape | rows \| empty-array \| null \| generic-string-error \| single-object \| primitive \| unknown | `supabase/functions/crm-db-bridge/index.ts` |
@@ -2127,6 +2132,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `alcada` | type=number | `src/pages/admin/AdminSingularesPage.tsx` |
 | `email` | type=email | `src/pages/admin/AdminSingularesPage.tsx` |
 | `tpl-price` | type=number, step=0.01 | `src/pages/admin/KitTemplatesAdminPage.tsx` |
+| `modelo-titulo` | max | `src/pages/admin/notificacoes/EditorDialog.tsx` |
+| `modelo-mensagem` | max | `src/pages/admin/notificacoes/EditorDialog.tsx` |
 | `evidence-upload` | disabled=uploading | `src/pages/admin/qa/ReleaseEvidencesPage.tsx` |
 | `delegation-start` | type=datetime-local | `src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx` |
 | `delegation-end` | type=datetime-local | `src/pages/admin/sicoob/tabs/ApprovalDelegationsTab.tsx` |
@@ -3310,6 +3317,10 @@ _nenhum item encontrado_
   ```
   
   ```
+- **validarModelo(form: FormularioModelo)** — `src/hooks/useNotificationTemplates.ts`
+  ```
+  const evento = encontrarEvento(form.system, form.event_type); if (!evento) return ["Evento fora do catálogo"]; if (!evento.canais.includes(form.channel)) return ["Canal sem suporte para este evento"]; const permitidas = evento.variaveis.map((v) => v.nome); return [ ...validarTexto(form.title_template, permitidas, LIMITE_TITULO, "Título"), ...validarTexto(form.message_template, permitidas, LIMITE_MENSAGEM, "Mensagem"), ];
+  ```
 - **calcDaysRemaining(createdAt: string)** — `src/hooks/useNovelties.ts`
   ```
   const created = new Date(createdAt).getTime(); const now = Date.now(); const elapsed = Math.floor((now - created) / (1000 * 60 * 60 * 24)); return Math.max(0, NOVELTY_WINDOW_DAYS - elapsed);
@@ -3709,6 +3720,18 @@ _nenhum item encontrado_
 - **generateKitOgImage(input: KitOgInput)** — `src/lib/kit-og-image.ts`
   ```
   if (typeof document === "undefined") return null; try { const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630; const ctx = canvas.getContext("2d"); if (!ctx) return null; const color = kitColor(input.color); // Background gradient diagonal const grad = ctx.createLinearGradient(0, 0, 1200, 630); grad.addColorStop(0, color); grad.addColorStop(1, shade(color, -30)); ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630); // Subtle dark overlay for text contrast ctx. …
+  ```
+- **validarCanal(name: string, ativo: boolean)** — `src/lib/notification-channel-catalog.ts`
+  ```
+  const canal = encontrarCanal(name); if (!canal) return `Canal desconhecido: ${name}`; if (ativo && !canal.entregaImplementada) { return `${canal.rotulo} não tem entrega implementada e não pode ser ativado`; } return null;
+  ```
+- **variaveisDoTexto(texto: string)** — `src/lib/notification-template-render.ts`
+  ```
+  const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;
+  ```
+- **validarTexto(texto: string, permitidas: readonly string[], limite: number, campo: string,)** — `src/lib/notification-template-render.ts`
+  ```
+  const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem "{{" ou "}}" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;
   ```
 - **scanPixelBounds({ data, width, height, whiteThreshold, alphaThreshold }: { data: Uint8ClampedArray; width: number; height: number; white)** — `src/lib/product-bounds-detector.ts`
   ```
@@ -4618,6 +4641,14 @@ _nenhum item encontrado_
   ```
   return { ...row, id: row.id, table_code: row.table_code, table_code_option: row.table_code, table_fullcode: row.table_code, customization_type_name: row.tecnica_codigo, tecnica_codigo: row.tecnica_codigo, max_colors: row.max_colors, max_area_width_cm: row.max_area_width_cm, max_area_height_cm: row.max_area_height_cm, price_by_color: row.price_by_color ?? false, price_by_area: row.price_by_area ?? false, setup_price: row.setup_price ?? 0, handling_price: 0, is_active: row.is_active ?? true, min_q …
   ```
+- **variaveisDoTexto(texto: string)** — `supabase/functions/_shared/notification-template.ts`
+  ```
+  const nomes: string[] = []; for (const m of texto.matchAll(PLACEHOLDER)) { if (m[1] && !nomes.includes(m[1])) nomes.push(m[1]); } return nomes;
+  ```
+- **validarTexto(texto: string, permitidas: readonly string[], limite: number, campo: string,)** — `supabase/functions/_shared/notification-template.ts`
+  ```
+  const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem "{{" ou "}}" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;
+  ```
 - **canReadCrm(userRoles: readonly string[])** — `supabase/functions/_shared/portal-access-policy.ts`
   ```
   return hasAllowedRole(userRoles, CRM_READ_ROLES);
@@ -5222,7 +5253,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +302 linhas — lista completa em `context.json` | | |
+| … +308 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5978,7 +6009,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1148 linhas — lista completa em `context.json` | |
+| … +1153 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6089,7 +6120,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8239 testes em 956 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8314 testes em 961 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6181,6 +6212,7 @@ _nenhum item encontrado_
 | `tests/lib/system-features.test.ts` | 18 | catálogo de feature flags (ADM-19) · só expõe flags que têm efeito real no app · reconhece as chaves do catálogo e rejeita o resto · resolveFeatureState … |
 | `tests/lib/personalization/adapters/price-response.adapter.test.ts` | 18 | detectPriceSchema · detecta v5.9 nested · detecta v6.x flat · detecta v7-new … |
 | `tests/p0/rls-data-integrity.test.ts` | 18 | P0 — RLS e integridade · quotes: timestamps de criação externos são definidos pelo servidor · PostgREST: separa o timeout do cache do limite por requisição · user_roles: mantém gate executável contra autoelevação … |
+| `tests/rls/notification-channels-templates.test.ts` | 18 | policies · RLS ligada nas duas tabelas · o SELECT de canais deixa de ser  · modelos: uma policy por comando, todas por is_admin(), só authenticated … |
 | `tests/utils/imageProxy.test.ts` | 18 | imageProxy · getProxiedImageUrl · retorna null para url null · retorna null para url undefined … |
 | `tests/utils/masks.test.ts` | 18 | maskCnpj · formats a complete CNPJ · formats partial input progressively · strips non-digit characters … |
 | `tests/admin/route-guards-ref-warning.test.tsx` | 17 | Route guards — React ref warning guard · AdminRoute (loading) — sem warning de ref · AdminRoute (sem user → Navigate /login) — sem warning de ref · AdminRoute (admin com MFA OK → Outlet) — sem warning de ref … |
@@ -6188,6 +6220,7 @@ _nenhum item encontrado_
 | `tests/components/GlobalExitGuard.test.tsx` | 17 | aviso global de saída · segura a navegação quando a tela declarou trabalho pendente · não descarta quando a navegação mantém a tela montada (só muda a query) · tela limpa sai sem ser interrogada … |
 | `tests/components/PriceFreshnessBadge.invalid-dates.test.tsx` | 17 | PriceFreshnessBadge — datas ausentes/inválidas · variant inline (PDP, sempre renderiza) · mostra  · mostra  … |
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
+| `tests/edge-functions/hub-notificacoes-edge.test.ts` | 17 | catálogo de canais · linha ausente = ativo; só is_active=false desliga; NULL conta como ativo · lê só name e is_active (config nunca sai do banco) e usa cache de 60 s · catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado … |
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
@@ -6212,6 +6245,7 @@ _nenhum item encontrado_
 | `tests/lib/connection-error-copy.test.ts` | 15 | getErrorCopy · timeout sem timeout_ms — hint genérica · timeout com timeout_ms — hint contém o valor · network … |
 | `tests/lib/format-extended.test.ts` | 15 | formatCurrency · formats zero · formats integer · formats cents … |
 | `tests/lib/purchasing-sla.test.ts` | 15 | métricas canônicas da gestão de compras · calcula pendências, SLA e totais a partir dos pedidos visíveis · fila recém-criada e nenhuma aprovação não viram 100% · não apresenta agregado parcial quando a consulta trunca … |
+| `tests/pages/AdminNotificacoesPage.test.tsx` | 15 | integração da rota · rota registrada, guarda de admin na matriz e entrada única no menu · aba Canais · carregando … |
 | `tests/scripts/check-critical-test-skip-budget.test.ts` | 15 | findSkips — formas de desligar um teste · x %s · evaluate — orçamento por arquivo · aceita exatamente o orçamento … |
 | `tests/scripts/manifesto-ambientes.test.ts` | 15 | manifesto de ambientes (PLA-T001) · lê o projeto canônico da fonte, não de valor digitado · não confunde alvo proibido de E2E com projeto somente leitura · usa a allowlist real do verificador de CI e distingue do que existe no repo … |
 | `tests/unit/budget-entries-dialog.test.ts` | 15 | totalDoLivro · soma so o estado pedido · livro vazio soma zero em vez de quebrar · lancamentosSemPedido … |
@@ -6244,6 +6278,7 @@ _nenhum item encontrado_
 | `tests/pages/Auth.test.ts` | 13 | Auth - Login Schema Validation · rejects empty email · rejects invalid email · rejects short password … |
 | `tests/rls/test_suites_runs.test.ts` | 13 | policies de test_suites_runs · RLS segue ligada · remove a policy antiga ALL/public sem WITH CHECK · cria uma única policy, de SELECT, para authenticated, com helper semântico … |
 | `tests/scripts/rules-checkers-detalhe.test.ts` | 13 | rules/checkers — detalhe por ocorrência · mantém as linhas com arquivo e tabela, não só o cabeçalho · corrigir uma violação e introduzir outra aparece como 1 novo + 1 resolvido · remove cor ANSI e limita o volume … |
+| `tests/unit/notification-template-parity.test.ts` | 13 | render e validação (%s) · substitui variáveis declaradas, com ou sem espaços nas chaves · variável desconhecida ou sem valor invalida o texto inteiro (cai no padrão) · chave solta ou mal formada invalida o texto … |
 | `tests/unit/lib/system/dev-gate/DevInfraGate.test.ts` | 13 | parseGateFlag · identifica valores verdadeiros · identifica valores falsos · retorna  … |
 | `tests/utils/colorSorting.test.ts` | 13 | colorSorting · sortByColorGroup · sorts by color group order (preto first, cinza last) · sorts dark before light within same group … |
 | `e2e/flows/20-all-features-smoke.spec.ts` | 12 | @smoke Funcionalidades principais (gate de CI) · 00 · Sessão autenticada carregada · ${num} · ${label} · 99 · Cobertura smoke ↔ catálogo está sincronizada … |
@@ -6260,6 +6295,7 @@ _nenhum item encontrado_
 | `tests/edge-functions/cors-por-requisicao.test.ts` | 12 | $nome: cabeçalho de CORS por requisição · não tem mais  · não reatribui a variável compartilhada · declara os cabeçalhos com  … |
 | `tests/edge-functions/sicoob-kit-quote-catalog.test.ts` | 12 | catálogo servidor da conversão de kit · exige contagem exata para impedir validação sobre resposta truncada · usa nome, SKU e preço vigentes da variante · agrega duas linhas da mesma variante antes de validar o saldo … |
 | `tests/hooks/quoteHelpers.priceConfirmed.test.ts` | 12 | quoteHelpers — persistência do price_confirmed_at (save) · inclui price_confirmed_at no payload quando o vendedor confirmou · envia null quando o vendedor ainda NÃO confirmou · normaliza undefined → null (defensivo contra serialização) … |
+| `tests/hooks/useNotificationHub.test.tsx` | 12 | canais · lê só id, name, provider_name e is_active: config nunca vai ao navegador · propaga o erro de leitura · desligar o e-mail faz upsert por name com o provedor do catálogo … |
 | `tests/lib/cloud-status.test.ts` | 12 | cloud-status · returns healthy when all 3 signals pass with low latency · treats a protected REST root (401) as reachable · treats a REST 5xx as unreachable … |
 | `tests/lib/error-kind-inference.test.ts` | 12 | inferErrorKind · retorna null para sucesso · respeita errorKind já gravado pelo backend (passa direto) · classifica timeout via mensagem … |
 | `tests/lib/external-db-tables.test.ts` | 12 | External DB Tables constants · contains core product tables · contains corrected table names (not phantoms) · does NOT contain phantom tables that were fully removed … |
@@ -6388,12 +6424,7 @@ _nenhum item encontrado_
 | `tests/components/AdminRoute.test.tsx` | 8 | AdminRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · redirects to / when user cannot manage (vendedor) … |
 | `tests/components/LastTestLine.test.tsx` | 8 | LastTestLine · Sucesso: mostra  · Nunca verificado quando info é null · Timeout com timeout_ms exibe título, hint com  … |
 | `tests/components/NotificationDrawer-debounce-config.test.tsx` | 8 | NotificationDrawer — configurable prefetch debounce delay · exports a sane default constant (200ms) · uses the default 200ms when prop is omitted · fires faster with a shorter custom delay (50ms) … |
-| `tests/components/PriceFreshnessBadge.limit-suffix.test.tsx` | 8 | PriceFreshnessBadge — sufixo (limite Yd) · inline: mostra  · inline: NÃO mostra  · inline: NÃO mostra  … |
-| `tests/components/ProtectedRoute.test.tsx` | 8 | ProtectedRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · renders children when user is authenticated … |
-| `tests/components/ScheduledReportsManager.test.tsx` | 8 | ScheduledReportsManager · Enviar agora chama sendNow com o id da linha · nunca enviado mostra o selo correspondente; com envio mostra a data · agendamento pausado desabilita o botão … |
-| `tests/components/admin/connections/ZoneCommandPalette.test.tsx` | 8 | useZoneCommandPalette · não captura Ctrl+K, reservado à barra global de comandos · ignora o atalho quando o foco está num <input> · ZoneCommandPalette — interação … |
-| `tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx` | 8 | OptimizationRunsPanel · mostra o aviso de histórico vazio quando nenhuma rodada foi registrada · falha de leitura aparece como alerta com a mensagem do banco · o botão de tentar de novo refaz a consulta … |
-| … +656 linhas — lista completa em `context.json` | | |
+| … +661 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6864,6 +6895,7 @@ _nenhum item encontrado_
 | * useMockupGenerator — Core business logic hook for MockupGenerator page | `src/hooks/useMockupGenerator.ts` |
 | 1024 * 1024) { toast.error("A imagem deve ter no máximo 5MB"); return; } | `src/hooks/useMockupGenerator.ts` |
 | * Máximo de cores suportadas pela técnica nessa área */ | `src/hooks/useMockupTechniques.ts` |
+| * CRUD direto na tabela; a RLS libera só `is_admin()`. A validação (variáveis | `src/hooks/useNotificationTemplates.ts` |
 | * Converte NoveltyWithDetails para Product (mínimo necessário para o BulkVariantWizard) | `src/hooks/useNoveltiesSelectionMode.ts` |
 | abrisse /instalar depois montava outra instância, sem o evento, e via apenas | `src/hooks/usePWAInstall.ts` |
 | na importação; as instâncias do hook apenas se inscrevem no que já foi | `src/hooks/usePWAInstall.ts` |
@@ -6899,5 +6931,4 @@ _nenhum item encontrado_
 | Delete limit | `src/hooks/useSellerDiscountLimits.ts` |
 | 2. Validar permissão por role | `src/hooks/useSicoobApprovals.ts` |
 | * Teto por página do contrato fechado do CRM (limit > 100 volta 403). */ | `src/hooks/useSimulation.ts` |
-| A pergunta já foi feita aqui; o portão global (\`GlobalExitGuard\`) não pode | `src/hooks/useSmartNavigation.ts` |
-| … +509 linhas — lista completa em `context.json` | |
+| … +512 linhas — lista completa em `context.json` | |

@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 269,
+ "total": 271,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 176,
+  "lib": 178,
   "python": 12,
   "services": 34,
   "stores": 6,
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 448,
+   "usado_por": 450,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14019,
+   "linhas": 14025,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3428,6 +3428,71 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/notification-channel-catalog.ts",
+   "camada": "lib",
+   "exports": [
+    "CANAIS_CATALOGO",
+    "CanalCatalogoUi",
+    "NomeCanal",
+    "encontrarCanal",
+    "validarCanal"
+   ],
+   "export_default": null,
+   "linhas": 68,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/notification-template-render.ts",
+   "camada": "lib",
+   "exports": [
+    "CanalModelo",
+    "EVENTOS_NOTIFICACAO",
+    "EventoNotificacao",
+    "LIMITE_MENSAGEM",
+    "LIMITE_TITULO",
+    "ModeloSalvo",
+    "TextoNotificacao",
+    "VariavelEvento",
+    "encontrarEvento",
+    "renderizarModelo",
+    "renderizarTexto",
+    "textoPadrao",
+    "validarTexto",
+    "variaveisDoTexto"
+   ],
+   "export_default": null,
+   "linhas": 157,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks",
+    "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/notifications-metrics.ts",
    "camada": "lib",
    "exports": [
@@ -4516,7 +4581,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 184,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4534,7 +4599,7 @@
    "usado_por_modulos": [
     "pages/admin"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

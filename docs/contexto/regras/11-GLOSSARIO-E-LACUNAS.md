@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a81a3648e` · branch `main` · 2026-12-09 07:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c55e28c00` · branch `main` · 2026-12-09 07:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -142,11 +142,11 @@
 | `mockup_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `monthly_health_reports` | DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue. | 9 colunas | migration |
 | `newsletter_subscribers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `notification_channels` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `notification_channels` | Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK). | 6 colunas | migration |
 | `notification_digests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `notification_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `notification_preferences` | Preferências privadas de entrega e agrupamento de notificações de cada usuário. | 11 colunas | migration |
-| `notification_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `notification_templates` | Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin(). | 11 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `optimization_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `optimization_queue` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -307,7 +307,7 @@
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
-| … +218 linhas — lista completa em `context.json` | | | |
+| … +222 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -633,7 +633,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 284/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `notification_templates`, `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients` …
+- 282/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

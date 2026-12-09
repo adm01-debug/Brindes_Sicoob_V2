@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 713,
+ "migrations": 714,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -371,6 +371,7 @@
   "normalizar_ip",
   "normalize_quote_parent_root",
   "normalize_search_analytics_insert",
+  "notification_templates_before_write",
   "notify_approval_status_change",
   "notify_discount_approval_request",
   "notify_hardening_regression",
@@ -1049,6 +1050,13 @@
    "evento": "update",
    "tabela": "newsletter_subscribers",
    "funcao": "handle_updated_at"
+  },
+  {
+   "nome": "trg_notification_templates_before_write",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "notification_templates",
+   "funcao": "notification_templates_before_write"
   },
   {
    "nome": "trigger_update_notification_updated_at",
@@ -18556,6 +18564,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_merged_3fcf5acd83273d07_select",
+     "comando": "select",
+     "para": "authenticated, service_role",
+     "tipo": "permissive"
     }
    ],
    "indices": [],
@@ -18573,11 +18587,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "notification_digests": {
    "colunas": {
@@ -19088,6 +19104,20 @@
      "default": null,
      "ref": null
     },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
     "variables": {
      "tipo": "text[]",
      "nn": false,
@@ -19099,14 +19129,34 @@
    "rls": true,
    "policies": [
     {
-     "nome": "admin_read_notification_templates",
+     "nome": "Admins criam modelos de notificacao",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins editam modelos de notificacao",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins leem modelos de notificacao",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Admins removem modelos de notificacao",
+     "comando": "delete",
      "para": "authenticated",
      "tipo": "permissive"
     }
    ],
    "indices": [],
-   "fks": [],
+   "fks": [
+    "updated_by->auth"
+   ],
    "criada_em": "003_notification_templates.sql",
    "colunas_types": {
     "channel": "string",
@@ -19117,17 +19167,23 @@
     "message_template": "string",
     "system": "string",
     "title_template": "string",
+    "updated_at": "string",
+    "updated_by": "string | null",
     "variables": "string[] | null"
    },
    "drift": {
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "_shared"
+   ],
+   "triggers": [
+    "trg_notification_templates_before_write"
+   ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "notifications": {
    "colunas": {

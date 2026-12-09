@@ -84,7 +84,9 @@
   "supabase/functions/_shared/mcp-scopes.ts",
   "supabase/functions/_shared/mcp-violations.ts",
   "supabase/functions/_shared/mfa.ts",
+  "supabase/functions/_shared/notification-channel-catalog.ts",
   "supabase/functions/_shared/notification-loop-guard.ts",
+  "supabase/functions/_shared/notification-template.ts",
   "supabase/functions/_shared/pgrest-filter.test.ts",
   "supabase/functions/_shared/pgrest-filter.ts",
   "supabase/functions/_shared/pii-redaction.test.ts",
@@ -970,7 +972,7 @@
    "nome": "dispatch-notification-queue",
    "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
    "arquivos": 4,
-   "linhas": 431,
+   "linhas": 437,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -996,6 +998,7 @@
    ],
    "usa_shared": [
     "internal-service-auth.ts",
+    "notification-channel-catalog.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -2744,7 +2747,7 @@
    "nome": "quote-followup-reminders",
    "entrada": "supabase/functions/quote-followup-reminders/index.ts",
    "arquivos": 1,
-   "linhas": 146,
+   "linhas": 152,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -2768,6 +2771,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "internal-service-auth.ts",
+    "notification-template.ts",
     "public-endpoint-guard.ts"
    ],
    "chamada_pelo_front": [],
@@ -3194,7 +3198,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 1,
-   "linhas": 341,
+   "linhas": 348,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3222,6 +3226,7 @@
    "usa_shared": [
     "cors.ts",
     "internal-service-auth.ts",
+    "notification-channel-catalog.ts",
     "notification-loop-guard.ts",
     "public-endpoint-guard.ts",
     "web-push.ts"

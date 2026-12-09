@@ -9455,9 +9455,17 @@
   "src/hooks/useMonthlySalesGoal.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useNotificationChannels.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/notification-channel-catalog.ts"
+  ],
   "src/hooks/useNotificationOmnichannel.ts": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useNotificationTemplates.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/notification-template-render.ts"
   ],
   "src/hooks/useNotifications.ts": [
    "src/hooks/usePushNotifications.tsx",
@@ -11672,6 +11680,12 @@
    "src/stores/useConfirmDialogStore.ts",
    "src/utils/adminAudit.ts"
   ],
+  "src/pages/admin/AdminNotificacoesPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/pages/admin/notificacoes/CanaisTab.tsx",
+   "src/pages/admin/notificacoes/ModelosTab.tsx"
+  ],
   "src/pages/admin/AdminPAsPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -12085,6 +12099,41 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/pages/admin/notificacoes/CanaisTab.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useNotificationChannels.ts",
+   "src/lib/notification-channel-catalog.ts",
+   "src/pages/admin/notificacoes/EstadoDeErro.tsx"
+  ],
+  "src/pages/admin/notificacoes/EditorDialog.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useNotificationTemplates.ts",
+   "src/lib/notification-template-render.ts"
+  ],
+  "src/pages/admin/notificacoes/EstadoDeErro.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx"
+  ],
+  "src/pages/admin/notificacoes/ModelosTab.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useNotificationTemplates.ts",
+   "src/lib/notification-template-render.ts",
+   "src/pages/admin/notificacoes/EditorDialog.tsx",
+   "src/pages/admin/notificacoes/EstadoDeErro.tsx"
   ],
   "src/pages/admin/sicoob/SicoobApprovalReconciliationPage.tsx": [
    "src/components/seo/PageSEO.tsx",
@@ -12805,6 +12854,7 @@
    "src/pages/admin/AdminCentraisPage.tsx",
    "src/pages/admin/AdminCooperativasPage.tsx",
    "src/pages/admin/AdminNewsletterPage.tsx",
+   "src/pages/admin/AdminNotificacoesPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",
    "src/pages/admin/AdminProductFormPage.tsx",
    "src/pages/admin/AdminPromoverUsuarioPage.tsx",
@@ -13381,6 +13431,7 @@
   ],
   "supabase/functions/dispatch-notification-queue/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/notification-channel-catalog.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
@@ -13707,6 +13758,7 @@
   ],
   "supabase/functions/quote-followup-reminders/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/notification-template.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts"
   ],
   "supabase/functions/quote-price-attestation/handler.ts": [
@@ -13789,6 +13841,7 @@
   "supabase/functions/send-notification/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/notification-channel-catalog.ts",
    "supabase/functions/_shared/notification-loop-guard.ts",
    "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/web-push.ts"

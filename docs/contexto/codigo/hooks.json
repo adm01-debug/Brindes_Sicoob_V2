@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 426,
+ "total": 428,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -7249,6 +7249,31 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useNotificationChannels.ts",
+   "hooks_exportados": [
+    "useNotificationChannels",
+    "useSalvarCanal"
+   ],
+   "linhas": 51,
+   "dominio": "hooks",
+   "tabelas": [
+    "notification_channels"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/admin/notificacoes/CanaisTab.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useNotificationOmnichannel.ts",
    "hooks_exportados": [
     "useNotificationOmnichannel"
@@ -7297,6 +7322,33 @@
     "src/pages/NotificationsPage.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useNotificationTemplates.ts",
+   "hooks_exportados": [
+    "useNotificationTemplates",
+    "useRemoverModelo",
+    "useSalvarModelo"
+   ],
+   "linhas": 100,
+   "dominio": "hooks",
+   "tabelas": [
+    "notification_templates"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/admin/notificacoes/EditorDialog.tsx",
+    "src/pages/admin/notificacoes/ModelosTab.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useNovelties.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a81a3648e815b0602bfbbba8b0a69545eeec6db",
+  "commit": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
   "branch": "main",
-  "data_commit": "2026-12-09T04:02:51-03:00",
+  "data_commit": "2026-12-09T04:32:06-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c55e28",
+    "data": "2026-12-09",
+    "assunto": "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)"
+   },
    {
     "sha": "0a81a36",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "e3725c7",
     "data": "2026-12-08",
     "assunto": "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)"
-   },
-   {
-    "sha": "2ac60ef",
-    "data": "2026-12-08",
-    "assunto": "chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)"
    }
   ],
-  "arquivos_mudados_7d": 913,
+  "arquivos_mudados_7d": 933,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 150
+    "mudancas": 155
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 128
+    "mudancas": 125
    },
    {
     "pasta": "src/components/quotes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 36
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "package.json",
@@ -218,23 +218,19 @@
     "mudancas": 14
    },
    {
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 12
-   },
-   {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 11
    },
    {
@@ -246,7 +242,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 9
    },
    {
@@ -262,19 +270,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 7
    },
    {
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/ROUTES.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/servicos.md",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5803,
-  "arquivos_codigo": 3588,
-  "linhas_codigo": 559774,
-  "rotas": 165,
+  "arquivos_total": 5820,
+  "arquivos_codigo": 3604,
+  "linhas_codigo": 561718,
+  "rotas": 166,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 125,
+  "itens_menu": 126,
   "modulos": 149,
-  "componentes": 1233,
-  "hooks": 426,
+  "componentes": 1238,
+  "hooks": 428,
   "edge_functions": 113,
   "tabelas": 309,
-  "migrations": 713,
+  "migrations": 714,
   "cron_jobs": 44,
-  "testes": 1171,
+  "testes": 1176,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4306
+   "linhas": 4310
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1189,
-   "linhas": 177950
+   "linhas": 177951
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,28 +835,28 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 341,
-   "linhas": 52751
+   "arquivos": 343,
+   "linhas": 52902
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14130
+   "linhas": 14136
   },
   "src/lib": {
-   "arquivos": 176,
-   "linhas": 23839
+   "arquivos": 178,
+   "linhas": 24065
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 209,
-   "linhas": 56043
+   "arquivos": 214,
+   "linhas": 56502
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 604
+   "linhas": 608
   },
   "src/services": {
    "arquivos": 34,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 256,
-   "linhas": 44061
+   "arquivos": 258,
+   "linhas": 44368
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 41,
-   "linhas": 3322
+   "arquivos": 42,
+   "linhas": 3522
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 197,
-   "linhas": 21624
+   "arquivos": 198,
+   "linhas": 21775
   },
   "tests/integration": {
    "arquivos": 4,
@@ -995,8 +995,8 @@
    "linhas": 1081
   },
   "tests/pages": {
-   "arquivos": 47,
-   "linhas": 4865
+   "arquivos": 48,
+   "linhas": 5076
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1011,8 +1011,8 @@
    "linhas": 61
   },
   "tests/rls": {
-   "arquivos": 7,
-   "linhas": 858
+   "arquivos": 8,
+   "linhas": 994
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1095,8 +1095,8 @@
    "linhas": 160
   },
   "tests/unit": {
-   "arquivos": 18,
-   "linhas": 1678
+   "arquivos": 19,
+   "linhas": 1766
   },
   "tests/utils": {
    "arquivos": 20,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14019
+   "linhas": 14025
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2115
+   "linhas": 2119
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
@@ -1194,7 +1194,7 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 785
+   "linhas": 786
   },
   {
    "arquivo": "src/pages/sicoob/SicoobInvitationsPage.tsx",

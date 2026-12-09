@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3333)",
+   "TypeScript (3349)",
    "Markdown (976)",
-   "SQL (778)",
+   "SQL (779)",
    "JSON (300)",
    "JavaScript (182)",
    "Python (76)",
@@ -1243,7 +1243,7 @@
   {
    "arquivo": "docs/NOTIFICATION_SYSTEM.md",
    "titulo": "🔔 SISTEMA UNIFICADO DE NOTIFICAÇÕES",
-   "linhas": 319
+   "linhas": 340
   },
   {
    "arquivo": "docs/OBSERVABILITY.md",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 178
+   "linhas": 179
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -2546,6 +2546,7 @@
    "/403",
    "/admin/cadastros/produtos/:id",
    "/admin/cadastros/produtos/novo",
+   "/admin/notificacoes",
    "/admin/qualidade/suites",
    "/approve/:token",
    "/colecao-publica/:token",
