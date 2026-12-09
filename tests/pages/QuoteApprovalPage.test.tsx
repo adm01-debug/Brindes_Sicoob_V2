@@ -13,7 +13,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { functions: { invo
 vi.mock('sonner', () => ({ toast: { success: mocks.success, error: mocks.error } }));
 vi.mock('@/components/seo/PageSEO', () => ({ PageSEO: () => null }));
 vi.mock('@/components/quotes/QuoteApprovalCard', () => ({ QuoteApprovalCard: ({ onApprove, status }: { onApprove: () => void; status: string }) => <><span>{status}</span><button onClick={onApprove}>Aprovar</button></> }));
-vi.mock('@/components/quotes/QuoteSignaturePad', () => ({ QuoteSignaturePad: ({ onSign, isSubmitting }: { onSign: (value: unknown) => void; isSubmitting: boolean }) => <button disabled={isSubmitting} onClick={() => onSign({ name: 'Pessoa', document: '12345678901', signatureDataUrl: 'data:image/png;base64,sintetico' })}>Confirmar</button> }));
+vi.mock('@/components/quotes/QuoteSignaturePad', () => ({ QuoteSignaturePad: ({ onSign, isSubmitting }: { onSign: (value: unknown) => void; isSubmitting: boolean }) => <button disabled={isSubmitting} onClick={() => onSign({ name: 'Pessoa', document: '12345678901', signatureDataUrl: 'data:image/png;base64,sintetico', notes: 'Preciso de prazo maior' })}>Confirmar</button> }));
 import QuoteApprovalPage from '@/pages/QuoteApprovalPage';
 
 beforeEach(() => {
@@ -54,7 +54,7 @@ describe('confirmação pública de orçamento', () => {
     fireEvent.click(screen.getByText('Confirmar'));
     expect(screen.getByText('Confirmar')).toBeDisabled();
     expect(mocks.success).not.toHaveBeenCalled();
-    expect(mocks.invoke).toHaveBeenCalledWith('quote-approval', { body: expect.objectContaining({ action: 'respond', status: 'approved', signer: expect.objectContaining({ signatureDataUrl: 'data:image/png;base64,sintetico' }) }) });
+    expect(mocks.invoke).toHaveBeenCalledWith('quote-approval', { body: expect.objectContaining({ action: 'respond', status: 'approved', notes: 'Preciso de prazo maior', signer: expect.objectContaining({ signatureDataUrl: 'data:image/png;base64,sintetico' }) }) });
     conclude({ data: { success: true } as unknown as boolean, error: null });
     await waitFor(() => expect(mocks.success).toHaveBeenCalledOnce());
     expect(screen.queryByText('Confirmar')).not.toBeInTheDocument();

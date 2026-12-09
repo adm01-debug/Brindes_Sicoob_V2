@@ -548,6 +548,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
     sha256: "2b0bf3ff80edec1b7f0f84b94af889b1b812eb5ab0a001223403a38b6d36d10d",
   },
+  {
+    file: "supabase/migrations/20261209133000_edg29_observacao_na_aprovacao_publica.sql",
+    sha256: "5c5a0eb158ccf291e4f172badc24850759d0cce99023b31d497468df3bf955f1",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
