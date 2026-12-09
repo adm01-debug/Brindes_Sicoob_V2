@@ -5,7 +5,7 @@ Ler quando for confirmar um deploy, mexer em env var de hospedagem, domínio, CS
 ## Deploy do front — Vercel é o publicador oficial (decidido em 08/11/2026)
 
 Havia dois publicadores declarados para a mesma branch sem decisão registrada; o dono decidiu:
-**Vercel** (projeto `brindes-sicoob-v2`, team `tipromos-projects`) é o publicador oficial da `main`. Merge em
+**Vercel** (projeto `brindes-sicoob-v2`, team `promo-brindes-2027`) é o publicador oficial da `main`. Merge em
 `main` = deploy automático em produção, **sem esperar o CI** — confirme os checks antes de mergear
 (risco real e já registrado: "50 merges com CI vermelha já foram para produção").
 
