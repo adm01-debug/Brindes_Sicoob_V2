@@ -2,7 +2,6 @@ import { withStructuredLogging } from "../_shared/structured-logger.ts";
 import { deliverApprovalNotification, type ApprovalDelivery } from "../_shared/approval-delivery.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.119.0";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,10 +27,6 @@ function isApprovalDelivery(value: unknown): value is ApprovalDelivery {
 
 serve(withStructuredLogging("sicoob-approval-notifications", async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-
-  // PLC-38: entrada de webhook de terceiro com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "sicoob-approval-notifications", publicEndpointBudgets.webhook);
-  if (limitado) return limitado;
   const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
     status, headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
   });

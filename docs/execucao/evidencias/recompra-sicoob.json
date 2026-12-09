@@ -54,14 +54,5 @@
     "recompra_de_orcamento": "orçamento aprovado foi usado apenas como referência; nova proposta recebeu preço vigente e a origem histórica permaneceu imutável",
     "rollback": "falha forçada no item não deixou cabeçalho nem registro idempotente órfão",
     "resultado": "aprovado"
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:44:52+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-recompra-ce0dd54455)",
-  "verificacao_anterior": {
-    "producao_verificada": true,
-    "gravada_em": "desconhecida",
-    "sha": "desconhecido",
-    "por_que_aqui": "Afirmação de uma execução anterior, preservada para não perder a informação. NÃO foi reverificada por esta execução."
   }
 }

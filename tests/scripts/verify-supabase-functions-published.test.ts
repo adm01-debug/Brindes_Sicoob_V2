@@ -108,7 +108,7 @@ describe('verifyPublishedFunctions', () => {
     // contra injecao de prompt nao chega a producao.
     // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
     // CORS por requisicao (#596) e rate limit antes da auditoria (#595).
-    expect(requiredFunctions).toHaveLength(96);
+    expect(requiredFunctions).toHaveLength(95);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',

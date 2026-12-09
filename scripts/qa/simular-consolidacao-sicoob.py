@@ -7,7 +7,6 @@ import json
 import subprocess
 import time
 import uuid
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -79,6 +78,7 @@ result = {
         str(MIGRATION.relative_to(ROOT)),
         str(CONCURRENCY_MIGRATION.relative_to(ROOT)),
     ],
+    "producao_verificada": False,
 }
 if EVIDENCE.exists():
     previous_result = json.loads(EVIDENCE.read_text())
@@ -304,7 +304,7 @@ try:
     result["recebimento"] = "retry idempotente não duplicou quantidades; parciais acumulados por destino; excesso e ator externo recusados; divergência manteve os pedidos em logística; avaria preservada em evento imutável"
 
     result["resultado"] = "aprovado"
-    EVIDENCE = gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    EVIDENCE.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

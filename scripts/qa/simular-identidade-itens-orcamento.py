@@ -6,7 +6,6 @@ import subprocess
 import time
 import uuid
 
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -129,6 +128,7 @@ def item_rows(quote_id):
 result = {
     "ambiente": "PostgreSQL 17 descartável, --network none; dados sintéticos",
     "migracoes": [str(m.relative_to(ROOT)) for m in MIGRATIONS],
+    "producao_verificada": False,
 }
 
 try:
@@ -278,7 +278,7 @@ try:
         "resultado": "aprovado",
     })
     evidence = ROOT / "docs/execucao/evidencias/identidade-itens-orcamento.json"
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

@@ -2,7 +2,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.42.7"
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : "erro_desconhecido";
 
@@ -13,10 +12,6 @@ const corsHeaders = {
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "monthly-health-report", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response(null, { headers: corsHeaders })
   }
   if (req.method !== 'POST') {

@@ -2,6 +2,7 @@
   "ambiente": "PostgreSQL 17 descartável, --network none; dados sintéticos",
   "migracao": "supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql",
   "migracao_gate": "supabase/migrations/20261117092000_quote_price_attestation_gate.sql",
+  "producao_verificada": false,
   "acl": "anon sem EXECUTE; authenticated autorizado e sujeito a RLS",
   "atomicidade": "falha após cabeçalho e primeiro item reverte criação e atualização integralmente",
   "concorrencia": "row_version obsoleto recusado sem alterar itens ou histórico",
@@ -9,8 +10,5 @@
   "governanca": "escopo organizacional e edição de orçamento enviado recusados",
   "integracao_gate": "save_quote_atomic preserva SECURITY INVOKER/RLS; toque direto ou GUC forjado não altera updated_at",
   "atestado_preco": "register somente service_role; fluxo atestado grava e consome; reuso/hash/expiração e save sem atestado recusados; idempotente atestado grava uma vez e replay devolve o mesmo orçamento",
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:44:48+00:00",
-  "origem": "postgres descartavel em conteiner (quote-atomic-save-df276bbc14)"
+  "resultado": "aprovado"
 }

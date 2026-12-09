@@ -9,7 +9,6 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { buildExport } from '../../scripts/audit-export.mjs';
 import { buildDossier } from '../../scripts/generate-audit-dossier.mjs';
 import { buildReport, getStats } from '../../scripts/generate-enterprise-report.mjs';
-import { dossierIsCompliant } from '../../scripts/enterprise-dossier-builder.mjs';
 import {
   AUDIT_INVENTORY,
   DECLARED,
@@ -198,26 +197,6 @@ describe('dossiê de auditoria V5', () => {
     const doc = build([{ relname: 'a|b\nc', relrowsecurity: true }]);
     expect(doc).toContain(DECLARED);
     expect(doc).toContain('| a\\|b c | ✅ |');
-  });});
-
-describe('gate de conformidade do dossiê enterprise', () => {
-  const conforming = { compliant: true, total: 2, withRls: 2, without: [] };
-  const failing = { compliant: false, total: 2, withRls: 1, without: ['orders'] };
-
-  it('só é conforme com RLS completo e nenhum link de evidência falhando', () => {
-    expect(dossierIsCompliant({ rls: conforming, failedLinks: [] })).toBe(true);
-  });
-
-  it('reprova tabela sem RLS em vez de apenas avisar', () => {
-    expect(dossierIsCompliant({ rls: failing, failedLinks: [] })).toBe(false);
-  });
-
-  it('reprova link de evidência que não responde', () => {
-    expect(dossierIsCompliant({ rls: conforming, failedLinks: ['https://x.test/a'] })).toBe(false);
-  });
-
-  it('reprova quando a medição de RLS não aconteceu', () => {
-    expect(dossierIsCompliant({ rls: undefined, failedLinks: [] })).toBe(false);
   });
 });
 

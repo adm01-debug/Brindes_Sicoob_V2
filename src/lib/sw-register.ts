@@ -4,7 +4,7 @@ import { logger } from '@/lib/logger';
 
 /**
  * Registra Service Worker para PWA
- *
+ * 
  * Deve ser chamado no main.tsx após setupLocale()
  */
 export async function registerServiceWorker(): Promise<void> {
@@ -42,6 +42,7 @@ export async function registerServiceWorker(): Promise<void> {
       });
 
       logger.log('✅ Service Worker configurado sem auto-reload');
+
     } catch (error) {
       logger.error('❌ Falha ao registrar Service Worker:', error);
     }
@@ -67,27 +68,7 @@ export async function unregisterServiceWorker(): Promise<void> {
  * Verifica se app está instalado como PWA
  */
 export function isPWA(): boolean {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
-  );
+  return window.matchMedia('(display-mode: standalone)').matches ||
+         window.navigator.standalone === true;
 }
 
-/**
- * Solicita permissão para notificações (para futura implementação)
- */
-export async function requestNotificationPermission(): Promise<NotificationPermission> {
-  if (!('Notification' in window)) {
-    logger.warn('⚠️ Notificações não suportadas');
-    return 'denied';
-  }
-
-  if (Notification.permission === 'granted') {
-    return 'granted';
-  }
-
-  if (Notification.permission !== 'denied') {
-    return await Notification.requestPermission();
-  }
-
-  return Notification.permission;
-}

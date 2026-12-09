@@ -33,8 +33,7 @@ dela (previews antigos, por exemplo).
   são recusados com 422). Publique a **edge primeiro** e só então o front: na ordem inversa, o front
   novo em produção chama a versão antiga da função durante a janela de deploy e todo envio falha.
 - **Edge functions:** `.github/workflows/deploy-sicoob-functions.yml`, só `workflow_dispatch`, input
-  `PUBLICAR`, environment `construction`, allowlist de **34 funções** (medida em 02/12/2026 no laço
-  `for function_name in` do próprio workflow, que é a lista viva; cresceu a partir das 15 originais + os 6 workers
+  `PUBLICAR`, environment `construction`, allowlist de **28 funções** (as 15 anteriores + os 6 workers
   de `pg_cron`: `webhook-dispatcher`, `connections-auto-test`, `sicoob-approval-notifications`,
   `process-batch-export`, `send-scheduled-reports`, `connections-health-check`, mais o recebedor de
   webhook externo `webhook-inbound`, `send-notification`, `trends-insights` e, desde 28/11/2026, `quote-sync` (410), `detect-new-device`,

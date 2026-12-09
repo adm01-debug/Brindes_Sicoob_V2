@@ -31,29 +31,11 @@ npm run build
 `npm run typecheck` e `npm run lint` executam os verificadores diretos; os
 comandos `*:baseline` comparam os resultados com os baselines versionados.
 
-## Suíte Deno (Edge Functions)
-
-```bash
-npm run test:edge              # unitários (é o que o CI roda)
-npm run test:edge:integration  # inclui *.e2e.test.ts e *.integration.test.ts
-```
-
-`scripts/deno-test.mjs` percorre `supabase/functions` inteiro. Ficam de fora do CI:
-os arquivos de integração (a menos que `--integracao` seja passado), os testes que
-leem credencial de ambiente real e as sondas das funções publicadas
-(`external-db-bridge/singleton|performance|lightweightSelect`, `crm-db-bridge/ping|diag|breaker_status|creds_health`).
-
 ## Playwright (navegador)
 
 Os testes Playwright estão em `e2e/` (`playwright.config.ts`, `testDir: ./e2e`).
-
-`tests/e2e/` **não** é uma suíte end-to-end. Ele guarda apenas testes Vitest que
-importam código real e travam um contrato: credenciais de persona
-(`user-credentials`), o cliente de limpeza de dados E2E (`cleanup-*`) e as
-catracas de banners, badges e componentes de navegação. Os antigos arquivos
-`admin-module`, `quotes-flow`, `products-catalog` e afins descreviam máquinas de
-estado e rotas que não existem no código e foram removidos em 04/12/2026
-(QA-02) — o que é comportamento de navegador de verdade se prova em `e2e/`.
+O diretório `tests/e2e/`, quando existente, contém testes Vitest; não é a suíte
+Playwright.
 
 ```bash
 npm run test:e2e          # exclui tags @smoke e @header-sticky

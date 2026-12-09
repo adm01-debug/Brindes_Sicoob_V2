@@ -30,49 +30,6 @@ function criarJsonRes(corsHeaders: Record<string, string>) {
   };
 }
 
-
-
-/**
- * Revogacao seletiva: derruba apenas quem pertence a uma unidade (cooperativa).
- * O caminho global continua sendo o padrao; este ramo so roda com
- * `scope: "cooperativa"` e passa pela mesma checagem de perfil privilegiado.
- */
-async function revogarSessoesDaUnidade(
-  supabaseAdmin: any,
-  callerId: string,
-  cooperativaId: string,
-  req: Request,
-  jsonRes: (body: unknown, status?: number) => Response,
-) {
-  const { data: membros, error: membrosError } = await supabaseAdmin
-    .from("profiles")
-    .select("user_id")
-    .eq("cooperativa_id", cooperativaId);
-  if (membrosError) return jsonRes({ error: membrosError.message }, 500);
-
-  const alvos = ((membros ?? []) as Array<{ user_id: string }>).map((m) => m.user_id);
-  if (alvos.length === 0) {
-    return jsonRes({ error: "Nenhum usuario vinculado a esta cooperativa" }, 400);
-  }
-
-  let revogados = 0;
-  let falhas = 0;
-  for (const membroId of alvos) {
-    if (membroId === callerId) continue;
-    const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(membroId, "global");
-    if (signOutErr) falhas++;
-    else revogados++;
-  }
-
-  await registrarAuditoriaSeletiva(supabaseAdmin, req, callerId, cooperativaId, {
-    alvos: alvos.length,
-    revogados,
-    falhas,
-  });
-
-  return jsonRes({ success: true, scope: "cooperativa", cooperativa_id: cooperativaId, signed_out: revogados, errors: falhas });
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: getCorsHeaders(req) });
@@ -114,26 +71,15 @@ Deno.serve(async (req) => {
     }
 
     // Parse confirmation
-    let body: { confirm?: string; scope?: string; cooperativa_id?: string } = {};
+    let body: { confirm?: string } = {};
     try {
       body = await req.json();
     } catch {
       return jsonRes({ error: "Body inválido" }, 400);
     }
 
-    if (body.scope === "cooperativa") {
-      if (body.confirm !== "FORCE_LOGOUT_COOPERATIVA") {
-        return jsonRes({ error: "Confirmacao invalida. Envie {\"confirm\": \"FORCE_LOGOUT_COOPERATIVA\"}" }, 400);
-      }
-      const cooperativaId = (body.cooperativa_id ?? "").trim();
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(cooperativaId)) {
-        return jsonRes({ error: "Informe uma cooperativa valida" }, 400);
-      }
-      return revogarSessoesDaUnidade(supabaseAdmin, caller.id, cooperativaId, req, jsonRes);
-    }
-
     if (body.confirm !== "FORCE_LOGOUT_ALL") {
-      return jsonRes({ error: 'Confirmacao invalida. Envie {"confirm": "FORCE_LOGOUT_ALL"}' }, 400);
+      return jsonRes({ error: 'Confirmação inválida. Envie {"confirm": "FORCE_LOGOUT_ALL"}' }, 400);
     }
 
     // List all users and sign them out (exclude caller to keep current admin session)
@@ -154,14 +100,18 @@ Deno.serve(async (req) => {
       for (const u of users) {
         if (u.id === caller.id) continue;
         const { error: signOutErr } = await supabaseAdmin.auth.admin.signOut(u.id, "global");
-        if (signOutErr) errors++;
-        else totalSignedOut++;
+        if (signOutErr) {
+          errors++;
+        } else {
+          totalSignedOut++;
+        }
       }
 
       if (users.length < perPage) break;
       page++;
     }
 
+    // Log to audit
     await supabaseAdmin.from("admin_audit_log").insert({
       user_id: caller.id,
       action: "force_global_logout",
@@ -177,27 +127,3 @@ Deno.serve(async (req) => {
     return jsonRes({ error: msg }, 500);
   }
 });
-
-/** Grava o evento de revogacao por unidade sem competir com o contrato do caminho global. */
-async function registrarAuditoriaSeletiva(
-  supabaseAdmin: any,
-  req: Request,
-  callerId: string,
-  cooperativaId: string,
-  resumo: { alvos: number; revogados: number; falhas: number },
-) {
-  await supabaseAdmin.from("admin_audit_log").insert({
-    user_id: callerId,
-    action: "force_logout_cooperativa",
-    resource_type: "auth",
-    details: {
-      cooperativa_id: cooperativaId,
-      alvos: resumo.alvos,
-      revogados: resumo.revogados,
-      errors: resumo.falhas,
-      kept_caller: callerId,
-    },
-    ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null,
-    user_agent: req.headers.get("user-agent") || null,
-  });
-}

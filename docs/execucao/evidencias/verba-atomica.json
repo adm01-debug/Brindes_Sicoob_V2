@@ -2,6 +2,7 @@
   "ambiente": "PostgreSQL 17.6 descartável, --network none; somente dados sintéticos",
   "migracao": "supabase/migrations/20260911143000_sicoob_order_budget_atomicity.sql",
   "migracao_conciliacao": "supabase/migrations/20261126130000_fix_sicoob_budget_audit_consuming_statuses.sql",
+  "producao_verificada": false,
   "idempotencia": {
     "apos_confirmar_e_avancar": "100.00",
     "apos_cancelar": "0.00",
@@ -32,8 +33,5 @@
     "discrepancia": "0.00",
     "estados_debitados_sem_divergencia": "in_production, in_separation, in_transit, delivered"
   },
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:40:12+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-verba-atomica-9ebbb2e434)"
+  "resultado": "aprovado"
 }

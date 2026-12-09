@@ -2,7 +2,6 @@
 """Prova atomicidade, idempotência, autorização e recálculo da duplicação de pedido."""
 from pathlib import Path
 import json
-from evidencia import gravar as gravar_evidencia
 import re
 import subprocess
 import time
@@ -68,6 +67,7 @@ def duplicate(source, key, actor=ACTOR, *, check=True):
 result = {
     "ambiente": "PostgreSQL 17 descartável, --network none; dados sintéticos",
     "migracao": str(MIGRATION.relative_to(ROOT)),
+    "producao_verificada": False,
 }
 
 try:
@@ -203,17 +203,13 @@ try:
     evidence = ROOT / "docs/execucao/evidencias/duplicacao-pedido-atomica.json"
     if evidence.exists():
         previous = json.loads(evidence.read_text())
-        # A verificação canônica é informação de uma execução anterior e é
-        # preservada — mas sem afirmar produção: quem a fez foi aquele run, não
-        # este, que roda no contêiner descartável acima. Quem lê precisa saber
-        # o que foi provado agora. A procedência fica datada em
-        # `verificacao_canonica`, que já traz projeto, versões e resultado.
         if previous.get("verificacao_canonica"):
+            result["producao_verificada"] = previous.get("producao_verificada", False)
             result["banco_canonico_de_construcao_verificado"] = previous.get(
                 "banco_canonico_de_construcao_verificado", False
             )
             result["verificacao_canonica"] = previous["verificacao_canonica"]
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

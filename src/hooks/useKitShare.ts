@@ -3,7 +3,6 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
-import { CUSTOM_KIT_STATUS, type CustomKitStatus } from "@/lib/kit-builder/status";
 
 const KIT_SHARE_TOKENS_QUERY_KEY = "kit-share-tokens";
 const KIT_SHARE_SUMMARY_QUERY_KEY = "kit-share-summary";
@@ -60,22 +59,10 @@ export function useKitShare() {
 
       if (error) throw error;
 
-      // Ciclo de vida do kit: a partir do primeiro link ele deixa de ser
-      // "pronto" e passa a "compartilhado". Arquivado continua arquivado.
-      // Falha aqui nao pode derrubar o link ja gerado.
-      const { error: statusError } = await supabase
-        .from("custom_kits")
-        .update({ status: CUSTOM_KIT_STATUS.SHARED as CustomKitStatus })
-        .eq("id", kitId)
-        .eq("user_id", user.id)
-        .eq("status", CUSTOM_KIT_STATUS.READY);
-      if (statusError) console.error("Falha ao marcar o kit como compartilhado:", statusError);
-
       const link = `${window.location.origin}/kit/${(data as Record<string, string>).token}`;
       toast.success("Link de apresentação gerado!");
       qc.invalidateQueries({ queryKey: [KIT_SHARE_TOKENS_QUERY_KEY, kitId] });
       qc.invalidateQueries({ queryKey: [KIT_SHARE_SUMMARY_QUERY_KEY] });
-      qc.invalidateQueries({ queryKey: ["custom-kits"] });
       return link;
     } catch (err) {
       console.error("Error generating share link:", err);
