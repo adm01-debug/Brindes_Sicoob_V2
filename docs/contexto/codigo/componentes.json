@@ -2655,7 +2655,7 @@
     "ProductFormFullscreen"
    ],
    "export_default": null,
-   "linhas": 617,
+   "linhas": 636,
    "dominio": "components/admin",
    "hooks_locais": [
     "useProductFormDraft",
@@ -5960,7 +5960,7 @@
     "PersistentBreadcrumbs"
    ],
    "export_default": null,
-   "linhas": 219,
+   "linhas": 220,
    "dominio": "components/common",
    "hooks_locais": [
     "useAuth"
@@ -15657,7 +15657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -17095,7 +17095,7 @@
     "AdminProductFormPage"
    ],
    "export_default": "AdminProductFormPage",
-   "linhas": 419,
+   "linhas": 446,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuditLog"

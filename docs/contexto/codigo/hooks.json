@@ -5547,7 +5547,7 @@
    "hooks_exportados": [
     "useCurrentSection"
    ],
-   "linhas": 53,
+   "linhas": 54,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

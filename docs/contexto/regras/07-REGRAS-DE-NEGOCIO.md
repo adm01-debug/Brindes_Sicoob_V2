@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `50f911ebdf` · branch `main` · 2026-12-09 06:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0a81a3648e` · branch `main` · 2026-12-09 07:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5978,7 +5978,7 @@ _nenhum item encontrado_
 | Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
 | Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1145 linhas — lista completa em `context.json` | |
+| … +1148 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6089,7 +6089,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8231 testes em 954 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8239 testes em 956 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6393,7 +6393,7 @@ _nenhum item encontrado_
 | `tests/components/ScheduledReportsManager.test.tsx` | 8 | ScheduledReportsManager · Enviar agora chama sendNow com o id da linha · nunca enviado mostra o selo correspondente; com envio mostra a data · agendamento pausado desabilita o botão … |
 | `tests/components/admin/connections/ZoneCommandPalette.test.tsx` | 8 | useZoneCommandPalette · não captura Ctrl+K, reservado à barra global de comandos · ignora o atalho quando o foco está num <input> · ZoneCommandPalette — interação … |
 | `tests/components/admin/telemetry/OptimizationRunsPanel.test.tsx` | 8 | OptimizationRunsPanel · mostra o aviso de histórico vazio quando nenhuma rodada foi registrada · falha de leitura aparece como alerta com a mensagem do banco · o botão de tentar de novo refaz a consulta … |
-| … +654 linhas — lista completa em `context.json` | | |
+| … +656 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6653,6 +6653,7 @@ _nenhum item encontrado_
 | Expira contexto antigo | `src/components/admin/connections/useFocusContext.ts` |
 | * Apenas leitura inicial (sem reagir). Útil para restauração one-shot no mount. */ | `src/components/admin/connections/useFocusContext.ts` |
 | - Mudança de P0→P1 (downgrade) — apenas escalations geram toast | `src/components/admin/connections/useSeverityChangeNotifier.ts` |
+| * EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */ | `src/components/admin/products/ProductFormFullscreen.tsx` |
 | Expirações dos flags (null = sem limite) | `src/components/admin/products/ProductFormSchema.ts` |
 | * useProductsManager — Business logic hook for ProductsManager. | `src/components/admin/products/useProductsManager.ts` |
 | 1024 * 1024) return 'Máximo 2MB'; | `src/components/admin/products/new-supplier/useNewSupplierForm.ts` |
@@ -6899,5 +6900,4 @@ _nenhum item encontrado_
 | 2. Validar permissão por role | `src/hooks/useSicoobApprovals.ts` |
 | * Teto por página do contrato fechado do CRM (limit > 100 volta 403). */ | `src/hooks/useSimulation.ts` |
 | A pergunta já foi feita aqui; o portão global (\`GlobalExitGuard\`) não pode | `src/hooks/useSmartNavigation.ts` |
-| recente apenas uma vez, senão cada listener navegaria um passo atrás. | `src/hooks/useSmartNavigation.ts` |
-| … +507 linhas — lista completa em `context.json` | |
+| … +509 linhas — lista completa em `context.json` | |

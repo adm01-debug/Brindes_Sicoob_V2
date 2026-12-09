@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1169,
+ "total": 1171,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 52,
-  "unit": 934
+  "unit": 936
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 889
+   "arquivos": 891
   },
   {
    "padrao": "e2e/",
@@ -2466,6 +2466,15 @@
     "src/hooks/usePortfolioItems.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+   "tipo": "unit",
+   "linhas": 16,
+   "testa": [
+    "src/components/admin/products/ProductFormFullscreen.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "tests/components/admin/ProductsManager.test.tsx",
@@ -8568,6 +8577,13 @@
    "casos": 119
   },
   {
+   "arquivo": "tests/pwa/manifest-instalavel.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/pwa/offline-fallback.test.ts",
    "tipo": "unit",
    "linhas": 20,
@@ -10370,6 +10386,7 @@
   "src/components/admin/connections/secretValidators.ts": 2,
   "src/components/admin/connections/useFocusContext.ts": 1,
   "src/components/admin/connections/useZoneCollapse.ts": 1,
+  "src/components/admin/products/ProductFormFullscreen.tsx": 1,
   "src/components/admin/products/ProductFormSchema.ts": 2,
   "src/components/admin/ramos-segmentos-manager/index.tsx": 1,
   "src/components/admin/security/DatabaseIntegrityCard.tsx": 1,

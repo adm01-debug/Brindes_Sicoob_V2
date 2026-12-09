@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "50f911ebdf555507abf1e7f15d50a4f8bc25a18a",
+  "sha": "0a81a3648e815b0602bfbbba8b0a69545eeec6db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 06:59 UTC",
-  "files_total": 5800,
-  "code_files": 4342,
-  "code_lines": 635258
+  "generated_at": "2026-12-09 07:20 UTC",
+  "files_total": 5803,
+  "code_files": 4345,
+  "code_lines": 635398
  },
  "version": "1.3.2",
- "facts_hash": "b34f54b38979426f",
+ "facts_hash": "12d6e40cbff19b3e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1690,
-   ".tsx": 1636,
-   ".sql": 777,
+   ".ts": 1691,
+   ".tsx": 1637,
+   ".sql": 778,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -51698,6 +51698,7 @@
    "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+   "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -69044,7 +69045,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1426,
+  "components_count": 1427,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -71809,7 +71810,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45700,
+   "lines": 45704,
    "tables": [
     "a",
     "admin_audit_log",
@@ -72048,7 +72049,7 @@
   {
    "module": "src/components",
    "files": 1189,
-   "lines": 177930,
+   "lines": 177950,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72395,7 +72396,7 @@
   {
    "module": "src/hooks",
    "files": 341,
-   "lines": 52750,
+   "lines": 52751,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72860,7 +72861,7 @@
   {
    "module": "src/pages",
    "files": 209,
-   "lines": 56016,
+   "lines": 56043,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -73795,8 +73796,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 712,
-   "lines": 67540,
+   "files": 713,
+   "lines": 67571,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73913,8 +73914,8 @@
   },
   {
    "module": "tests",
-   "files": 913,
-   "lines": 112244,
+   "files": 915,
+   "lines": 112301,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -87408,6 +87409,18 @@
    },
    {
     "file": "src/pages/admin/AdminProductFormPage.tsx",
+    "msg": ";\n\n// Lazy load heavy sub-components\nconst ProductFormFullscreen = lazyWithRetry(() => import("
+   },
+   {
+    "file": "src/pages/admin/AdminProductFormPage.tsx",
+    "msg": ">\n              <Lock className="
+   },
+   {
+    "file": "src/pages/admin/AdminProductFormPage.tsx",
+    "msg": "Catálogo somente leitura: o produto é mantido no Promo Gifts V4."
+   },
+   {
+    "file": "src/pages/admin/AdminProductFormPage.tsx",
     "msg": "Erro ao carregar produto"
    },
    {
@@ -89583,6 +89596,10 @@
     "text": "- Mudança de P0→P1 (downgrade) — apenas escalations geram toast"
    },
    {
+    "file": "src/components/admin/products/ProductFormFullscreen.tsx",
+    "text": "* EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */"
+   },
+   {
     "file": "src/components/admin/products/ProductFormSchema.ts",
     "text": "Expirações dos flags (null = sem limite)"
    },
@@ -91301,6 +91318,10 @@
    {
     "file": "src/pages/admin/AdminConexoesPage.tsx",
     "text": "Intencionalmente roda apenas uma vez no mount."
+   },
+   {
+    "file": "src/pages/admin/AdminProductFormPage.tsx",
+    "text": "* EDG-05 / PLC-47: o contrato do catálogo mestre é somente leitura"
    },
    {
     "file": "src/pages/admin/AdminPromoverUsuarioPage.tsx",
@@ -133969,6 +133990,18 @@
     "name": "não apaga quando a confirmação é negada"
    },
    {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "ProductFormFullscreen — rótulo do botão de salvar (EDG-05/PLC-47)"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "bloqueia o salvamento deixando explícito que é somente leitura"
+   },
+   {
+    "file": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+    "name": "mantém os rótulos originais quando o catálogo aceita escrita"
+   },
+   {
     "file": "tests/components/admin/ProductsManager.test.tsx",
     "name": "consulta administrativa de produtos"
    },
@@ -152891,6 +152924,26 @@
    {
     "file": "tests/pdf/plb31-rodape-verificacao.test.ts",
     "name": "o dialogo entrega a versao ao template"
+   },
+   {
+    "file": "tests/pwa/manifest-instalavel.test.ts",
+    "name": "PWA instalavel"
+   },
+   {
+    "file": "tests/pwa/manifest-instalavel.test.ts",
+    "name": "linka o manifest no HTML"
+   },
+   {
+    "file": "tests/pwa/manifest-instalavel.test.ts",
+    "name": "declara icone raster de 192 e 512 px (Chrome ignora SVG em manifest)"
+   },
+   {
+    "file": "tests/pwa/manifest-instalavel.test.ts",
+    "name": "todo icone do manifest existe em public/"
+   },
+   {
+    "file": "tests/pwa/manifest-instalavel.test.ts",
+    "name": "o service worker tem handler de fetch"
    },
    {
     "file": "tests/pwa/offline-fallback.test.ts",
@@ -204852,7 +204905,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2111,
+   "lines": 2115,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -211542,8 +211595,9 @@
   },
   "src/components/admin/products/ProductFormFullscreen.tsx": {
    "path": "src/components/admin/products/ProductFormFullscreen.tsx",
-   "lines": 617,
+   "lines": 636,
    "exports": [
+    "function saveLabel",
     "function ProductFormFullscreen"
    ],
    "status_values": [
@@ -211552,6 +211606,9 @@
      "value": "number",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "* EDG-05/PLC-47: o catálogo mestre é somente leitura; os botões de salvar ficam bloqueados. */"
    ],
    "doc": "ProductFormFullscreen — Stepper horizontal com preview lateral Refatorado: conteúdo das etapas em ProductFormStepContent.tsx"
   },
@@ -216615,7 +216672,7 @@
   },
   "src/components/common/PersistentBreadcrumbs.tsx": {
    "path": "src/components/common/PersistentBreadcrumbs.tsx",
-   "lines": 219,
+   "lines": 220,
    "exports": [
     "const PersistentBreadcrumbs"
    ],
@@ -220028,12 +220085,12 @@
     "function Header"
    ],
    "navigates": [
-    "/admin/temas",
     "/ajuda",
     "/comparar",
     "/favoritos",
     "/instalar",
     "/login",
+    "/minhas-skins",
     "/perfil",
     "/seguranca"
    ],
@@ -231242,7 +231299,7 @@
   },
   "src/hooks/useCurrentSection.ts": {
    "path": "src/hooks/useCurrentSection.ts",
-   "lines": 53,
+   "lines": 54,
    "exports": [
     "function useCurrentSection"
    ],
@@ -248599,7 +248656,7 @@
   },
   "src/pages/admin/AdminProductFormPage.tsx": {
    "path": "src/pages/admin/AdminProductFormPage.tsx",
-   "lines": 419,
+   "lines": 446,
    "exports": [
     "function AdminProductFormPage"
    ],
@@ -248609,8 +248666,14 @@
     "/admin/cadastros/produtos/novo"
    ],
    "errors": [
+    ";\n\n// Lazy load heavy sub-components\nconst ProductFormFullscreen = lazyWithRetry(() => import(",
+    ">\n              <Lock className=",
+    "Catálogo somente leitura: o produto é mantido no Promo Gifts V4.",
     "Erro ao carregar produto",
     "Produto não encontrado"
+   ],
+   "rule_comments": [
+    "* EDG-05 / PLC-47: o contrato do catálogo mestre é somente leitura"
    ],
    "doc": "AdminProductFormPage — Página full-screen para criar/editar produtos Substitui o Dialog modal por uma experiência imersiva com sidebar de navegação"
   },
@@ -271892,6 +271955,10 @@
    "lines": 66,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql": {
+   "path": "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
+   "lines": 31
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -274930,6 +274997,16 @@
     "editar envia o id do case junto dos campos",
     "excluir pede confirmação antes de apagar",
     "não apaga quando a confirmação é negada"
+   ]
+  },
+  "tests/components/admin/ProductFormFullscreen.readonly.test.tsx": {
+   "path": "tests/components/admin/ProductFormFullscreen.readonly.test.tsx",
+   "lines": 16,
+   "is_test": true,
+   "tests": [
+    "ProductFormFullscreen — rótulo do botão de salvar (EDG-05/PLC-47)",
+    "bloqueia o salvamento deixando explícito que é somente leitura",
+    "mantém os rótulos originais quando o catálogo aceita escrita"
    ]
   },
   "tests/components/admin/ProductsManager.test.tsx": {
@@ -285264,6 +285341,22 @@
     "o dialogo entrega a versao ao template"
    ]
   },
+  "tests/pwa/manifest-instalavel.test.ts": {
+   "path": "tests/pwa/manifest-instalavel.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "navigates": [
+    "/manifest.json"
+   ],
+   "doc": "-*- coding: utf-8 -*-",
+   "tests": [
+    "PWA instalavel",
+    "linka o manifest no HTML",
+    "declara icone raster de 192 e 512 px (Chrome ignora SVG em manifest)",
+    "todo icone do manifest existe em public/",
+    "o service worker tem handler de fetch"
+   ]
+  },
   "tests/pwa/offline-fallback.test.ts": {
    "path": "tests/pwa/offline-fallback.test.ts",
    "lines": 20,
@@ -289217,10 +289310,59 @@
   }
  },
  "git": {
-  "sha": "50f911ebdf555507abf1e7f15d50a4f8bc25a18a",
+  "sha": "0a81a3648e815b0602bfbbba8b0a69545eeec6db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0a81a36",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
+    "files": [
+     "index.html",
+     "public/icon-192.png",
+     "public/icon-512.png",
+     "public/icon-maskable-192.png",
+     "public/icon-maskable-512.png",
+     "public/manifest.json",
+     "src/components/common/PersistentBreadcrumbs.tsx",
+     "src/components/layout/Header.tsx",
+     "src/hooks/useCurrentSection.ts",
+     "tests/pwa/manifest-instalavel.test.ts"
+    ]
+   },
+   {
+    "sha": "1362844",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
+    "files": [
+     "src/components/admin/products/ProductFormFullscreen.tsx",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminProductFormPage.tsx",
+     "tests/components/admin/ProductFormFullscreen.readonly.test.tsx"
+    ]
+   },
+   {
+    "sha": "dc7bab2",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "c1eda33",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql"
+    ]
+   },
    {
     "sha": "50f911e",
     "date": "2026-12-09",
@@ -289633,66 +289775,15 @@
     "files": [
      "scripts/automation.config.json"
     ]
-   },
-   {
-    "sha": "9b1cf75",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(qa): testes de webhook e health deixam de ser placeholder (EDG-56) (#764)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "scripts/simulate-webhooks.mjs",
-     "supabase/functions/_shared/tests/integration.test.ts",
-     "supabase/functions/tests/webhook_test.ts",
-     "tests/edge-functions/health-check-contrato.test.ts",
-     "tests/edge-functions/webhook-inbound-assinatura.test.ts"
-    ]
-   },
-   {
-    "sha": "09072dd",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(bi): botao de compartilhar dossie gera link assinado de 7 dias (EDG-38) (#743)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/pages/BusinessIntelligencePage.tsx"
-    ]
-   },
-   {
-    "sha": "cac020d",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(cms): aba Portfólio no CMS e vitrine de cases na página inicial (#758)",
-    "files": [
-     "src/components/admin/cms/PortfolioItemFormDialog.tsx",
-     "src/components/admin/cms/PortfolioItemsTab.tsx",
-     "src/components/cms/PortfolioShowcase.tsx",
-     "src/hooks/usePortfolioItems.ts",
-     "src/pages/Index.tsx",
-     "src/pages/admin/AdminCMSPage.tsx",
-     "tests/components/admin/PortfolioItemsTab.test.tsx",
-     "tests/components/cms/PortfolioShowcase.test.tsx"
-    ]
-   },
-   {
-    "sha": "b12553b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "test(adm18): garante que o desconto do cupom chega ao carrinho (#779)",
-    "files": [
-     "tests/components/cart/CouponInput.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    7
+    8
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "src/lib/rbac/route-matrix.ts",
     4
    ],
    [
@@ -289700,11 +289791,11 @@
     4
    ],
    [
-    "docs/ROUTES.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     3
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "docs/ROUTES.md",
     3
    ],
    [
@@ -289716,8 +289807,12 @@
     3
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    3
+    "src/components/admin/products/ProductFormFullscreen.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/AdminProductFormPage.tsx",
+    2
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
@@ -289740,31 +289835,27 @@
     2
    ],
    [
-    "src/components/simulator/wizard/ScenarioComparePanel.tsx",
+    "index.html",
     1
    ],
    [
-    "src/components/simulator/wizard/StepComparison.tsx",
+    "public/icon-192.png",
     1
    ],
    [
-    "src/components/simulator/wizard/index.ts",
+    "public/icon-512.png",
     1
    ],
    [
-    "src/hooks/simulator/useScenarioComparison.ts",
+    "public/icon-maskable-192.png",
     1
    ],
    [
-    "tests/components/simulator/ScenarioComparePanel.test.tsx",
+    "public/icon-maskable-512.png",
     1
    ],
    [
-    "tests/hooks/useScenarioComparison.test.tsx",
-    1
-   ],
-   [
-    ".edge-allowlist-baseline.json",
+    "public/manifest.json",
     1
    ]
   ]

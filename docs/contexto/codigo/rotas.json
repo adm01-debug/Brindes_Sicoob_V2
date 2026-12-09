@@ -1132,6 +1132,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "combobox",
     "dialog",
     "img",
@@ -1141,7 +1142,7 @@
     "tab",
     "tablist"
    ],
-   "arquivos_puxados": 186
+   "arquivos_puxados": 187
   },
   {
    "protegida": false,

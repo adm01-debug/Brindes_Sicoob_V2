@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (889)",
+   "tests/ (891)",
    "e2e/ (157)",
    "outro (62)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)",
-   "feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)",
-   "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)",
-   "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)",
-   "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)"
+   "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
+   "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
+   "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)",
+   "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)",
+   "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

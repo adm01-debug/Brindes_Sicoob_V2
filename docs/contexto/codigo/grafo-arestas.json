@@ -11705,6 +11705,7 @@
    "src/components/admin/products/ProductFormSchema.ts",
    "src/components/audit/AuditHistory.tsx",
    "src/components/seo/PageSEO.tsx",
+   "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/admin/useAuditLog.ts",
