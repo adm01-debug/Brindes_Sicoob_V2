@@ -572,6 +572,9 @@ export function useQuoteBuilderState() {
   const [templateApplied, setTemplateApplied] = useState<string | null>(null);
   const [loadingQuote, setLoadingQuote] = useState(isEditMode);
   const [quoteLoadError, setQuoteLoadError] = useState<string | null>(null);
+  // Incrementado por "Tentar novamente" na tela de erro de carga: reexecuta a
+  // busca do orçamento sem recarregar a página inteira.
+  const [quoteReloadKey, setQuoteReloadKey] = useState(0);
   const [expandedItems, setExpandedItems] = useState<Set<number>>(new Set());
   const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
   const [selectedItemIndexes, setSelectedItemIndexes] = useState<Set<number>>(new Set());
@@ -634,6 +637,7 @@ export function useQuoteBuilderState() {
     isEditMode,
     quoteId,
     fetchQuote,
+    reloadKey: quoteReloadKey,
     locationState: location.state,
     searchParams,
     setters: initializationSetters,
@@ -1097,6 +1101,7 @@ export function useQuoteBuilderState() {
 
   return {
     navigate, quoteId, isEditMode, loadingQuote, quoteLoadError, hasUnsavedData, user, draftScopeId,
+    recarregarOrcamento: () => setQuoteReloadKey((chave) => chave + 1),
     /** O formulário bate com o que o servidor confirmou no último salvamento. */
     salvoNoServidor: baselineSalvo !== null && !hasUnsavedData,
     clientId, setClientId, contactId, setContactId,

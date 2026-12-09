@@ -2,6 +2,38 @@
 
 Medição de 25/11/2026 sobre `origin/main` em `8747cf212`.
 
+## Status da recuperacao (09/12/2026)
+
+Lote `comportamento-divergente` fechado no worktree `ux32` (branch
+`copilot/chore-resgata-telas-divergentes-261209-0130`).
+
+Validacao executada:
+
+- `vitest run` dos 71 paths listados neste anexo: **42 arquivos de teste, 100% verdes**;
+- `tsc --noEmit -p tsconfig.app.json`: exit 0;
+- `npm run lint:baseline`: 0 erro novo de ESLint nos 15 arquivos de aplicacao alterados;
+- `actionlint .github/workflows/e2e.yml`: limpo.
+
+O que virou codigo (nao existia na `main` antes deste lote):
+
+| Area | Entrega |
+| --- | --- |
+| CRM / clientes | `CrmQuery` com `orderBy` array, `search.columns`, `count`/`head`; `invokeCrmDb(..., { estrito })` para nao degradar indicador para vazio; paginacao real em `useCrmClientsPage`; `ClientsPage` com KPIs exatos, exportacao da base inteira e estados de indisponibilidade |
+| BI | `useClientCategoryAffinity` com `dataStatus`/`trend` nulo e `activeRows`; `useIndustryTrends`/`useIndustryCategoryTrends` exigindo 3 empresas |
+| Orcamento | `QuantityComparisonTable` recusa tecnica sem preco por cor e separa total combinado; `OrderBudgetIntelligence`/`FinancialPanel` mostram "custos dos itens nao disponiveis" em vez de zero; `quoteReloadKey` recarrega o orcamento |
+| UX | `BackButton` fecha overlay no `pointerdown`; `dialog`/`sheet` marcam `data-navigation-overlay`; `AIMockupAssistant` reinicia a conversa quando o contexto muda |
+| E2E / scripts | `cleanup-client` purga as 5 personas e recusa prefixo amplo; `healthcheck.mjs` exporta `runHealthcheck` e falha fechado; `validate-supabase-target.mjs` bloqueia Sicoob e catalogo por ref **e** hostname; workflow `e2e-authenticated` exige as `VITE_SUPABASE_*` |
+
+Pendencias reais registradas:
+
+- O aplicador `scripts/db/apply-sicoob-migrations.mjs` **nao** tem guards dedicados de search analytics
+  (`search_normalizer_trigger_safe`, `search_policy_dependencies_safe`, `search_direct_acl_safe`).
+  O resgate das 5 migrations dessa frente esta na PR #787; o assert de guard atomico virou assert de
+  hash + executor allowlisted (o que o aplicador realmente garante hoje).
+- `tests/scenarios/sql/search-analytics-legacy-compatibility-fixture.sql`,
+  `scripts/qa/simular-search-analytics-legado.py` e `scripts/qa/simular-storage-acl-hardening.py`
+  nunca existiram em nenhuma ref: nao sao recuperaveis (ver `capacidades.md`, PERDA REAL 4).
+
 ## Como foi medido
 
 Para cada uma das 133 branches locais (todas exceto `main`):

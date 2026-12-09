@@ -19,6 +19,8 @@ export const QUOTE_LOAD_NOT_FOUND =
 interface InitParams {
   isEditMode: boolean;
   quoteId?: string;
+  /** Incrementado pelo botão "Tentar novamente": refaz a busca do orçamento. */
+  reloadKey?: number;
   fetchQuote: (id: string) => Promise<Quote | null>;
   locationState: unknown;
   searchParams: URLSearchParams;
@@ -177,7 +179,9 @@ function applyQuoteIdentity(quote: Quote, setters: QuoteSetters): void {
   setters.setClientId(fallback(quote.client_id, ""));
   // Contato não é fabricado: quotes não persistia contact_id (a tabela não tem a
   // coluna). Preencher com client_id criava contato inválido que passava a
-  // validação. O contato fica vazio até seleção real no formulário.
+  // validação. O contato fica vazio até seleção real no formulário — inclusive
+  // ao abrir outro orçamento na mesma montagem, sem herdar o contato anterior.
+  setters.setContactId("");
   setters.setValidUntil(fallback(quote.valid_until, format(addDays(new Date(), 30), "yyyy-MM-dd")));
   setters.setNotes(fallback(quote.notes, ""));
   setters.setInternalNotes(fallback(quote.internal_notes, ""));
@@ -309,7 +313,7 @@ function mapCollectionItem(item: CollectionImportItem, getProductCost?: (id: str
   };
 }
 
-export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locationState, searchParams, setters }: InitParams) {
+export function useQuoteInitialization({ isEditMode, quoteId, reloadKey = 0, fetchQuote, locationState, searchParams, setters }: InitParams) {
   const productsContext = useProductsContextSafe();
   const getProductById = productsContext?.getProductById;
   const getProductCost = useCallback(
@@ -350,7 +354,7 @@ export function useQuoteInitialization({ isEditMode, quoteId, fetchQuote, locati
     }).finally(() => {
       setters.setLoadingQuote(false);
     });
-  }, [fetchQuote, isEditMode, quoteId, setters, getProductCost, getProductById]);
+  }, [fetchQuote, isEditMode, quoteId, reloadKey, setters, getProductCost, getProductById]);
 
   // 2. Pre-fill from simulator
   useEffect(() => {

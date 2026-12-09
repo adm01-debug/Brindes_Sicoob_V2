@@ -78,6 +78,6 @@ describe("cleanup Playwright protegido por allowlist de QA", () => {
         },
         { retryPolicy: { attempts: 1, baseDelayMs: 1, maxDelayMs: 1, requestTimeoutMs: 500 } },
       ),
-    ).rejects.toThrow("Limpeza E2E incompleta para E2E_USER_EMAIL");
+    ).rejects.toThrow("limpeza não confirmada para 1 persona(s) (E2E_USER_EMAIL)");
   });
 });
