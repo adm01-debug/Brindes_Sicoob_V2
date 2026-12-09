@@ -70,8 +70,13 @@ describe("cleanup E2E escopado pelo prefixo de nome", () => {
   });
 
   it("honra o prefixo customizado do rodízio de testes", () => {
-    stubEnv({ E2E_TEST_PREFIX: "[E2E] rodada-42" });
-    expect(loadCleanupConfig()?.nameFilterPrefix).toBe("[E2E] rodada-42");
+    stubEnv({ E2E_TEST_PREFIX: "[QA-RODADA-42]" });
+    expect(loadCleanupConfig()?.nameFilterPrefix).toBe("[QA-RODADA-42]");
+  });
+
+  it("recusa prefixo amplo, que purgaria dados fora do namespace E2E", () => {
+    stubEnv({ E2E_TEST_PREFIX: "%" });
+    expect(() => loadCleanupConfig()).toThrow(/entre colchetes/);
   });
 
   it("manda o prefixo em TODA requisição de purge, persona por persona", async () => {
