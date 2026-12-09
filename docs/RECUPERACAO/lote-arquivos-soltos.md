@@ -61,3 +61,27 @@ Por isso o payload integral é repassado ao banco externo em vez de ser reduzido
 
 - `ProductFormHelpers.tsx` na `main` referencia seções de formulário que este lote não trouxe; avaliar remoção ou port.
 - `video_url` do formulário não tem destino: decidir entre migrar para `videos` jsonb ou remover o campo da UI.
+
+## Varredura de `scripts/` nas refs arquivadas (53 arquivos ausentes na `main`)
+
+Comparação de `git ls-tree -r <ref> -- scripts` em todas as refs `origin-arquivo/*` e `arquivo/*`
+contra `origin/main`: 53 caminhos aparecem só nas refs arquivadas. Nenhum deles é referenciado pelo
+`package.json` ou por `.github/workflows/*` da `main` (checado por nome de arquivo). São infra
+histórica substituída:
+
+- `backup.sh`, `restore.sh`, `clean.sh`, `setup.sh`, `deploy.sh`, `docker-dev.sh`, `init-db.sh`,
+  `migrate.sh`, `db-migrate.sh`, `db-seed.sh`, `seed.sh`, `build-all.sh`, `update-*-deps.sh`,
+  `lint-fix.sh`, `pre-commit.sh`, `analyze-bundle.sh`, `check-bundle-size.sh`, `release.sh`,
+  `health-check.sh` — scripts de template Lovable/Docker, substituídos por `scripts/*.mjs` da `main`.
+- `scripts/ci/{lint-ratchet,typecheck-ratchet}.mjs` + baselines + testes — a `main` usa
+  `scripts/check-eslint-baseline.mjs` (baseline contra `origin/main`), abordagem mais nova.
+- `scripts/ci/validate-e2e-supabase-target.mjs` e `scripts/qa/validate-e2e-*.mjs` — a `main` tem
+  `scripts/validate-e2e-target.mjs`.
+- `scripts/qa/simular-*.py` (12 simulações manuais) — temas cobertos por testes automatizados na `main`
+  (`quota`: 9 arquivos, `realtime`: 74, `search_analytics`: 4); `storage_acl`, `views_notifications` e
+  `access_log` não têm simulador nem teste, mas são verificações de RLS/policy executadas por SQL
+  direto, não código de produto.
+- `scripts/revisao/pendencias-2026-09-12.cenarios.tsx` — anotação de revisão datada, sem consumidor.
+
+Nenhum script funcional de produto foi perdido nesta varredura: os 53 são ferramentas de
+desenvolvimento/infra de versões anteriores.
