@@ -5068,7 +5068,7 @@
     "CartThresholdItem"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 185,
    "dominio": "components/cart",
    "hooks_locais": [
     "useApprovalThreshold"

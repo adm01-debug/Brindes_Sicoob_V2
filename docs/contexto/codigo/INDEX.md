@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41b80639ab2459ba6631cd92b5d72a6922137707` (2026-12-09T12:35:05Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9787145dbf023e657f8d808ddda1678feb336750` (2026-12-09T13:48:01Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5880 |
 | arquivos_codigo | 3656 |
-| linhas_codigo | 568515 |
+| linhas_codigo | 568541 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41093 nós · 69505 arestas · 3074 comunidades · grafo do commit `41b80639`
-- comunidades maiores: @testing-library/react (344), react (335), ref_lib (333), ref_hooks (312), @tanstack/react-query (297), ref_components (258), ref_node_fs (250), render-helpers.tsx (197), ref_npm_supabase (183), ref_pages (182), ai-usage.ts (177), getCorsHeaders (166)
+- 41094 nós · 69506 arestas · 2984 comunidades · grafo do commit `9787145d`
+- comunidades maiores: ref_components (460), ref_lib (351), ref_hooks (288), @tanstack/react-query (285), @testing-library/react (263), ref_integrations (244), react (233), ref_node_fs (225), expert-chat/index.ts (216), getCorsHeaders (214), ref_contexts (191), framer-motion (189)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -536,8 +536,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/lib/rbac/route-matrix.ts (13)
 - src/routes/config/admin.ts (13)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
+- .github/workflows/deploy-sicoob-functions.yml (11)
 - src/integrations/supabase/types.ts (11)
-- .github/workflows/deploy-sicoob-functions.yml (10)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - .github/workflows/ci.yml (9)
 - docs/agentes/cobertura-tabelas.md (9)
@@ -771,6 +771,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `9787145` feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)
+- 2026-12-09 `8f1c764` docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)
+- 2026-12-09 `7c85c4b` ci(deploy): uma edge que falha não aborta a publicação das demais (#818)
 - 2026-12-09 `41b8063` feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)
 - 2026-12-09 `ca772cc` docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)
 - 2026-12-09 `76be16a` fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)
@@ -783,9 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `e76d866` fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)
 - 2026-12-09 `2643b9b` feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)
 - 2026-12-09 `3d76426` docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)
-- 2026-12-09 `0f19c46` feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)
-- 2026-12-09 `e1985ec` feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)
-- 2026-12-09 `10bb02d` feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)",
+   "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)",
+   "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)",
    "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)",
-   "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)",
-   "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)",
-   "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)",
-   "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)"
+   "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

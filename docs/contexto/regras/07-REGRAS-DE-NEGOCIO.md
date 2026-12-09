@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41b80639ab` · branch `main` · 2026-12-09 13:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9787145dbf` · branch `main` · 2026-12-09 13:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6179,7 +6179,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8655 testes em 991 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8657 testes em 991 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6381,6 +6381,7 @@ _nenhum item encontrado_
 | `tests/admin/route-ref-checker.test.ts` | 11 | route-ref checker — estado atual do projeto · passa no projeto real (zero violações) · route-ref checker — detecta padrões problemáticos · regra 1: detecta forwardRef em route guard … |
 | `tests/components/PriceFreshnessBadge.nullDate.test.tsx` | 11 | PriceFreshnessBadge — priceUpdatedAt null/undefined · hosts compactos sem alwaysShow → SEMPRE ocultos · ${host.name} (${host.variant}) · priceUpdatedAt=null não renderiza · ${host.name} (${host.variant}) · priceUpdatedAt=undefined não renderiza … |
 | `tests/components/PriceFreshnessBadge.test.tsx` | 11 | PriceFreshnessBadge · renders inline variant with full label for fresh status · does NOT render compact variant when status is fresh · renders compact variant when status is aging … |
+| `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 11 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/magic-up/MagicUpFeedbackPanel.test.tsx` | 11 | MagicUpFeedbackPanel · pede uma geração antes de aceitar comentário · mostra a falha de leitura como alerta, não como  · diz que não há comentário quando a consulta volta vazia … |
 | `tests/components/mockup/MockupTemplatesMenu.test.tsx` | 11 | aplicarTemplateNasAreas · troca só a geometria e preserva nome, logo e limites oficiais da área · mantém rotação e escala da área quando o template não traz esses valores · não cria nem apaga área quando o template tem quantidade diferente … |
 | `tests/edge-functions/kit-quote-rota-atestado.test.ts` | 11 | rota do atesto de preço dentro de sicoob-kit-quote · o front chama a função que realmente hospeda o atesto · o handler do atesto é exportado, para poder ser servido dos dois lugares · o módulo importado pela hospedeira NÃO sobe servidor … |
@@ -6457,7 +6458,6 @@ _nenhum item encontrado_
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
 | `tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx` | 9 | QaBlockMonitorCard · mostra skeleton enquanto carrega · falha de leitura aparece como alerta e permite tentar de novo · sem histórico mostra o estado vazio … |
 | `tests/components/admin/telemetry/UsageEventsPanel.test.tsx` | 9 | UsageEventsPanel · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi registrado quando a consulta volta vazia · avisa quando carrega … |
-| `tests/components/cart/cart-approval-threshold-notice.test.tsx` | 9 | CartApprovalThresholdNotice · avisa que o mês do carrinho não tem alçada, sem prometer aprovação · não avisa herança quando o mês corrente tem limite aprovado · bloqueia a mensagem de aprovação quando o carrinho excede a alçada … |
 | `tests/components/cart/cart-company-picker-dialog.error.test.tsx` | 9 | CartCompanyPickerDialog — erro no diretório · mostra erro + Tentar novamente quando o fetch falha, e recupera no retry · não inventa vazio no erro (a mensagem de vazio é exclusiva do sucesso) · picker inline: erro mostra Tentar novamente em vez de vazio … |
 | `tests/components/command/GlobalCommandBar.test.tsx` | 9 | GlobalCommandBar · exports GlobalCommandBar component · exports useCommandBar hook · abre a barra global com Ctrl+K … |
 | `tests/components/products/ProductSparkline.labels.test.tsx` | 9 | ProductSparkline — origem dos dados · renders the sparkline SVG when real data is available · does NOT show old  · identifica as saídas de estoque na grade de métricas … |
@@ -6779,6 +6779,7 @@ _nenhum item encontrado_
 | Clipboard bloqueado (http, permissao): o link fica visivel no toast. | `src/components/bi/ShareDossierButton.tsx` |
 | * Verba cadastrada apenas em competencia futura. O mes do carrinho continua sem | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o | `src/components/cart/CartApprovalThresholdNotice.tsx` |
+| * Cupom aplicado: a alçada do servidor (`quotes.total`) já é medida depois do desconto. */ | `src/components/cart/CartApprovalThresholdNotice.tsx` |
 | * Consome o cupom de verdade (ADM-18). A validacao local nao incrementa nada: | `src/components/cart/CouponInput.tsx` |
 | o limite so passa a valer quando a RPC grava o resgate e o `usage_count`. | `src/components/cart/CouponInput.tsx` |
 | `limit > 100` (supabase/functions/_shared/portal-access-policy.ts:99), e essa | `src/components/cart/cart-company-options.ts` |
@@ -6994,5 +6995,4 @@ _nenhum item encontrado_
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
 | que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
-| Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
-| … +538 linhas — lista completa em `context.json` | |
+| … +539 linhas — lista completa em `context.json` | |

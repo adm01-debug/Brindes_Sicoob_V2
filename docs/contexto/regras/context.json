@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "41b80639ab2459ba6631cd92b5d72a6922137707",
+  "sha": "9787145dbf023e657f8d808ddda1678feb336750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 13:18 UTC",
+  "generated_at": "2026-12-09 13:57 UTC",
   "files_total": 5880,
   "code_files": 4422,
-  "code_lines": 645456
+  "code_lines": 645482
  },
  "version": "1.3.2",
- "facts_hash": "75ae3d7bc33cdeed",
+ "facts_hash": "67bdc5125c2fbb9d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -73228,7 +73228,7 @@
   {
    "module": "src/components",
    "files": 1195,
-   "lines": 179302,
+   "lines": 179306,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -75109,7 +75109,7 @@
   {
    "module": "tests",
    "files": 950,
-   "lines": 116343,
+   "lines": 116365,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91287,6 +91287,10 @@
    {
     "file": "src/components/cart/CartApprovalThresholdNotice.tsx",
     "text": "alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o"
+   },
+   {
+    "file": "src/components/cart/CartApprovalThresholdNotice.tsx",
+    "text": "* Cupom aplicado: a alçada do servidor (`quotes.total`) já é medida depois do desconto. */"
    },
    {
     "file": "src/components/cart/CouponInput.tsx",
@@ -137365,6 +137369,14 @@
    {
     "file": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
     "name": "bloqueia a mensagem de aprovação quando o carrinho excede a alçada"
+   },
+   {
+    "file": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
+    "name": "mede a alçada pelo total com cupom, como o servidor (total = subtotal - desconto)"
+   },
+   {
+    "file": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
+    "name": "continua acusando excesso quando, mesmo com cupom, o total passa da alçada"
    },
    {
     "file": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
@@ -220717,7 +220729,7 @@
   },
   "src/components/cart/CartApprovalThresholdNotice.tsx": {
    "path": "src/components/cart/CartApprovalThresholdNotice.tsx",
-   "lines": 181,
+   "lines": 185,
    "exports": [
     "interface CartThresholdItem",
     "function CartApprovalThresholdNotice"
@@ -220736,7 +220748,8 @@
    ],
    "rule_comments": [
     "* Verba cadastrada apenas em competencia futura. O mes do carrinho continua sem",
-    "alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o"
+    "alcada, mas a tela nao pode se calar: sem este aviso o comprador so descobre o",
+    "* Cupom aplicado: a alçada do servidor (`quotes.total`) já é medida depois do desconto. */"
    ]
   },
   "src/components/cart/CartCompanyPicker.tsx": {
@@ -282001,13 +282014,15 @@
   },
   "tests/components/cart/cart-approval-threshold-notice.test.tsx": {
    "path": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
-   "lines": 156,
+   "lines": 178,
    "is_test": true,
    "tests": [
     "CartApprovalThresholdNotice",
     "avisa que o mês do carrinho não tem alçada, sem prometer aprovação",
     "não avisa herança quando o mês corrente tem limite aprovado",
     "bloqueia a mensagem de aprovação quando o carrinho excede a alçada",
+    "mede a alçada pelo total com cupom, como o servidor (total = subtotal - desconto)",
+    "continua acusando excesso quando, mesmo com cupom, o total passa da alçada",
     "mostra alçada de R$ 0 como limite real, e não como limite ausente",
     "acusa o mês sem limite preenchido em vez de mostrar o valor herdado",
     "avisa que a verba visível é só do mês seguinte, sem se calar",
@@ -296331,10 +296346,40 @@
   }
  },
  "git": {
-  "sha": "41b80639ab2459ba6631cd92b5d72a6922137707",
+  "sha": "9787145dbf023e657f8d808ddda1678feb336750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9787145",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)",
+    "files": [
+     "docs/execucao/decisoes_pendentes.md",
+     "src/components/cart/CartApprovalThresholdNotice.tsx",
+     "src/components/cart/CartHeaderButton.tsx",
+     "tests/components/cart/cart-approval-threshold-notice.test.tsx"
+    ]
+   },
+   {
+    "sha": "8f1c764",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)",
+    "files": [
+     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md"
+    ]
+   },
+   {
+    "sha": "7c85c4b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml"
+    ]
+   },
    {
     "sha": "41b8063",
     "date": "2026-12-09",
@@ -296821,54 +296866,12 @@
     "files": [
      "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md"
     ]
-   },
-   {
-    "sha": "d9d3119",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(db): ajusta a guarda do lote 2 (piso das policies e initplan) para o APLICAR passar (#798)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql"
-    ]
-   },
-   {
-    "sha": "1a58118",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
-    "files": [
-     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/qa/simular-alcada-superior-sicoob.py",
-     "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
-     "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
-     "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
-     "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
-     "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
-     "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
-     "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
-     "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
-     "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
-     "tests/scripts/hardening-db32-cron-e-mfa.test.ts"
-    ]
-   },
-   {
-    "sha": "95dd7f2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)",
-    "files": [
-     "supabase/functions/bi-share-dossier/contract.ts",
-     "supabase/functions/bi-share-dossier/index.ts",
-     "tests/edge-functions/public-health-and-bi-share.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    14
+    12
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
@@ -296892,7 +296895,7 @@
    ],
    [
     "docs/execucao/decisoes_pendentes.md",
-    4
+    5
    ],
    [
     "src/lib/rbac/route-matrix.ts",
@@ -296943,7 +296946,7 @@
     2
    ],
    [
-    "src/components/admin/connections/BitrixDealDialog.tsx",
+    "src/components/cart/CartApprovalThresholdNotice.tsx",
     1
    ]
   ]

@@ -2946,11 +2946,11 @@
   {
    "arquivo": "tests/components/cart/cart-approval-threshold-notice.test.tsx",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 178,
    "testa": [
     "src/components/cart/CartApprovalThresholdNotice.tsx"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "tests/components/cart/cart-company-options.test.ts",

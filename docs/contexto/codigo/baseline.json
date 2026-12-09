@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41b80639ab2459ba6631cd92b5d72a6922137707",
+  "commit": "9787145dbf023e657f8d808ddda1678feb336750",
   "branch": "main",
-  "data_commit": "2026-12-09T12:35:05Z",
+  "data_commit": "2026-12-09T13:48:01Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9787145",
+    "data": "2026-12-09",
+    "assunto": "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)"
+   },
+   {
+    "sha": "8f1c764",
+    "data": "2026-12-09",
+    "assunto": "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)"
+   },
+   {
+    "sha": "7c85c4b",
+    "data": "2026-12-09",
+    "assunto": "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)"
+   },
    {
     "sha": "41b8063",
     "data": "2026-12-09",
@@ -116,32 +131,17 @@
     "sha": "50f911e",
     "data": "2026-12-09",
     "assunto": "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)"
-   },
-   {
-    "sha": "ddfa2bb",
-    "data": "2026-12-09",
-    "assunto": "feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)"
-   },
-   {
-    "sha": "8b2c6d5",
-    "data": "2026-12-09",
-    "assunto": "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)"
-   },
-   {
-    "sha": "a42374b",
-    "data": "2026-12-09",
-    "assunto": "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)"
    }
   ],
-  "arquivos_mudados_7d": 1011,
+  "arquivos_mudados_7d": 1014,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 382
+    "mudancas": 381
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 148
+    "mudancas": 147
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 10
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5880,
   "arquivos_codigo": 3656,
-  "linhas_codigo": 568515,
+  "linhas_codigo": 568541,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1195,
-   "linhas": 179302
+   "linhas": 179306
   },
   "src/constants": {
    "arquivos": 3,
@@ -924,7 +924,7 @@
   },
   "tests/components": {
    "arquivos": 243,
-   "linhas": 37253
+   "linhas": 37275
   },
   "tests/contexts": {
    "arquivos": 3,
