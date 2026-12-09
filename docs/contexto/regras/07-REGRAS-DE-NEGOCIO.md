@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a56a9c34a4` · branch `main` · 2026-12-09 16:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fd1c18993` · branch `main` · 2026-12-09 19:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1617,6 +1617,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PriceSchemaVersion | v5.9-nested \| v6.x-flat \| v7-new \| unknown | `src/lib/personalization/adapters/schema-detection.ts` |
 | RouteRole | public \| authenticated \| admin \| dev \| gestor_compras \| gerente_pa \| vendedor | `src/lib/rbac/route-matrix.ts` |
 | RouteGuard | public \| ProtectedRoute \| AdminRoute \| DevRoute | `src/lib/rbac/route-matrix.ts` |
+| CategoriaDePlay | descoberta \| ancoragem \| urgencia \| fechamento \| relacionamento \| objection | `src/lib/sales/roteiro-de-objecao.ts` |
+| LetraBrinde | B \| R \| I \| N \| D \| E | `src/lib/sales/roteiro-de-objecao.ts` |
 | RlsOperation | SELECT \| INSERT \| UPDATE \| DELETE | `src/lib/security/rls-denial-logger.ts` |
 | InvitationField | email \| cooperative \| role \| pa \| expiry | `src/lib/sicoob/invitationForm.ts` |
 | PaBudgetState | loading \| unavailable \| unconfigured \| configured | `src/lib/sicoob/paBudgetState.ts` |
@@ -5431,6 +5433,7 @@ _nenhum item encontrado_
 | `try { await navigator.clipboard.writeText(link); setCopied(true); toast.success("Link copiado!"); setTimeout(() => setCopied(false), 2000); }` | `src/components/quotes/QuoteApprovalLinkCard.tsx` |
 | `setTimeout(() => setStatus('idle'), 2000);` | `src/components/quotes/QuoteAutoSave.tsx` |
 | `const isStale = quote.updated_at ? Date.now() - new Date(quote.updated_at).getTime() > 7 * 24 * 60 * 60 * 1000 : false;` | `src/components/quotes/QuoteKanbanBoard.tsx` |
+| `setTimeout(() => setCopiado(false), 2000);` | `src/components/quotes/SalesCoachCard.tsx` |
 | `const { data: companies, isLoading: loadingCompanies } = useQuery<CompanyOption[]>({ queryKey: ["quote-companies-selector"], queryFn: fetchCompanies, staleTime: …` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `const { data: serverResults, isLoading: loadingSearch } = useQuery<CompanyOption[]>({ queryKey: ["quote-companies-search", debouncedSearch], queryFn: () => sear …` | `src/components/quotes/company-contact/CompanySearchDropdown.tsx` |
 | `const timer = setTimeout(() => setTimedOut(true), 10000);` | `src/components/search/VoiceSearchOverlay.tsx` |
@@ -5615,8 +5618,7 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| … +143 linhas — lista completa em `context.json` | |
+| … +144 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6068,7 +6070,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1179 linhas — lista completa em `context.json` | |
+| … +1181 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6179,7 +6181,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8657 testes em 991 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8667 testes em 992 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6432,6 +6434,7 @@ _nenhum item encontrado_
 | `tests/lib/web-push.test.ts` | 10 | web-push · monta o cabecalho VAPID com assinatura verificavel · cifra a carga de forma que o navegador consiga decifrar · o navegador decifra mesmo sem saber que a chave veio do nosso codigo … |
 | `tests/lib/auth/apply-seller-scope.test.ts` | 10 | applySellerScope · aplica .eq( · permite trocar a coluna do filtro (ex.: user_id) · NÃO aplica filtro quando escopo é all (admin/dev) … |
 | `tests/lib/personalization/rpc-contracts.test.ts` | 10 | PRICE_CONTRACT · aceita payload PT canônico · resolve aliases EN · detecta campo obrigatório faltando … |
+| `tests/lib/sales/roteiro-de-objecao.test.ts` | 10 | roteiroDeObjecao · prioriza o desconto acima do teto e mostra o excedente · responde ao preço não confirmado com ancoragem de valor · usa a data de entrega como âncora de prazo … |
 | `tests/lib/sicoob/managerNotificationConfigService.test.ts` | 10 | normalizeSlackWebhookUrl · devolve null para vazio, só espaços e nulo · remove espaços em volta de um endereço válido · validateSlackWebhookUrl … |
 | `tests/lib/sicoob/sla-cycle.test.ts` | 10 | getSlaCycleStartedAt · usa o início da escalada atual, sem reaproveitar o ciclo anterior · usa a transição mais recente para aprovação pendente · com o status repetido, usa a transição mais recente — não a primeira da lista … |
 | `tests/migrations/search-analytics-reconciliation.test.ts` | 10 | migration de reconciliação da telemetria de busca · preserva e converte as colunas legadas pelo padrão expand/contract · normaliza inserts legados sem confiar na autoria enviada pelo cliente · mantém RLS canônica e inclui asserts de pós-condição na migration transitória … |
@@ -6482,8 +6485,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| `tests/rls/critical-tables-rls.test.ts` | 9 | RLS: invariantes lidos do banco real · as tabelas criticas existem e estao com RLS habilitado · nenhuma policy abre a tabela para anon · toda policy com role public exige identidade autenticada no check/usando … |
-| … +691 linhas — lista completa em `context.json` | | |
+| … +692 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6995,4 +6997,4 @@ _nenhum item encontrado_
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
 | que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
-| … +539 linhas — lista completa em `context.json` | |
+| … +541 linhas — lista completa em `context.json` | |

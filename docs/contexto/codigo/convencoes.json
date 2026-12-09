@@ -6,7 +6,7 @@
    "src/pages (144)"
   ],
   "componentes": [
-   "src/components (1055)",
+   "src/components (1056)",
    "src/pages (176)",
    "src/contexts (10)"
   ],
@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (181)",
+   "src/lib (182)",
    "src/services (35)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (926)",
+   "tests/ (927)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (48%)",
+  "servicos": "kebab-case (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1244)"
+  ".tsx (1245)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)",
-   "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)",
-   "chore(inventario): renova contrato da Data API [auto] (#830)",
-   "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)",
-   "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)"
+   "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)",
+   "docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)",
+   "ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)",
+   "ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)",
+   "docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

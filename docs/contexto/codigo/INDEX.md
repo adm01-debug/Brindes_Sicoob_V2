@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7` (2026-12-09T12:54:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fd1c18993bc381970390a3c5bcbfb285b432ca2` (2026-12-09T16:20:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3401), Markdown (976), SQL (789), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3404), Markdown (977), SQL (789), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5882 |
-| arquivos_codigo | 3656 |
-| linhas_codigo | 568549 |
+| arquivos_total | 5886 |
+| arquivos_codigo | 3659 |
+| linhas_codigo | 568901 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
 | itens_menu | 127 |
-| modulos | 149 |
-| componentes | 1244 |
+| modulos | 150 |
+| componentes | 1245 |
 | hooks | 433 |
 | edge_functions | 113 |
 | tabelas | 310 |
 | migrations | 724 |
 | cron_jobs | 44 |
-| testes | 1207 |
+| testes | 1208 |
 | workflows | 21 |
 | scripts | 139 |
-| docs_md | 976 |
+| docs_md | 977 |
 
 ## Onde ficam as coisas
 - telas: src/pages (144)
-- componentes: src/components (1055), src/pages (176), src/contexts (10)
+- componentes: src/components (1056), src/pages (176), src/contexts (10)
 - hooks: src/hooks (320), src/components (68), src/pages (25)
-- servicos_logica: src/lib (181), src/services (35), src/utils (34)
-- testes: tests/ (926), e2e/ (157), outro (63)
+- servicos_logica: src/lib (182), src/services (35), src/utils (34)
+- testes: tests/ (927), e2e/ (157), outro (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/db (11), scripts/rules (10)
 - docs: docs (68), (raiz) (11), .github (1)
-- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (48%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (93%)"}
+- nomenclatura: {"componentes":"PascalCase (96%)","hooks":"use + PascalCase","servicos":"kebab-case (49%)","edge_functions":"kebab-case (99%)","tabelas":"snake_case (93%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -98,7 +98,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/pricing | 0 | 0 | 23 | 32 | 2 | 0 |
 | components/product-registration | 0 | 0 | 8 | 34 | 4 | 3 |
 | components/products | 0 | 0 | 91 | 57 | 5 | 16 |
-| components/quotes | 0 | 0 | 72 | 34 | 7 | 29 |
+| components/quotes | 0 | 0 | 73 | 34 | 7 | 29 |
 | components/replenishments | 0 | 0 | 7 | 34 | 5 | 8 |
 | components/search | 0 | 0 | 27 | 55 | 7 | 4 |
 | components/security | 0 | 0 | 12 | 13 | 6 | 11 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41099 nós · 69510 arestas · 3035 comunidades · grafo do commit `a56a9c34`
-- comunidades maiores: ref_lib (622), ref_integrations (561), ref_components (542), lucide-react (338), react (330), ref_node_fs (270), framer-motion (255), react-router-dom (230), expert-chat/index.ts (206), ref_pages (203), ref_node_assert (181), ref_stores (174)
+- 41126 nós · 69548 arestas · 2937 comunidades · grafo do commit `3fd1c189`
+- comunidades maiores: ref_lib (1048), ref_components (499), ref_integrations (291), @tanstack/react-query (282), ref_node_fs (265), sonner (261), react (260), ref_contexts (248), react-router-dom (230), getCorsHeaders (227), framer-motion (227), date-fns (212)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -533,15 +533,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (15)
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
 - scripts/automation.config.json (13)
-- src/lib/rbac/route-matrix.ts (13)
-- src/routes/config/admin.ts (13)
+- .github/workflows/deploy-sicoob-functions.yml (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
-- .github/workflows/deploy-sicoob-functions.yml (11)
+- src/lib/rbac/route-matrix.ts (12)
 - src/integrations/supabase/types.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/agentes/cobertura-tabelas.md (9)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/components/layout/SidebarReorganized.tsx (9)
+- src/routes/config/admin.ts (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -767,10 +767,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/plano-melhorias-50-etapas.md` — Runbook de correções e melhorias — 50 etapas (102 linhas)
 - `docs/regras-orcamento.md` — Regras de preço e custo do orçamento (54 linhas)
 - `docs/secrets.md` — Inventário de segredos e variáveis de ambiente (136 linhas)
-- subpastas de docs/: docs/pendencias (685), docs/execucao (95), docs/plano-implementacao (24), docs/RECUPERACAO (18), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
+- subpastas de docs/: docs/pendencias (685), docs/execucao (96), docs/plano-implementacao (24), docs/RECUPERACAO (18), docs/pesquisa (11), docs/adr (10), docs/audits (10), docs/agentes (7), docs/qa (6), docs/RUNBOOKS (2), docs/architecture (2), docs/security (2), docs/testing (2), docs/externo (1)
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `3fd1c18` feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)
+- 2026-12-09 `11f00ae` docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)
+- 2026-12-09 `370a3ec` ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)
+- 2026-12-09 `7596d19` ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)
+- 2026-12-09 `a6b3bbe` docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)
 - 2026-12-09 `a56a9c3` fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)
 - 2026-12-09 `270ccbe` chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)
 - 2026-12-09 `dbd6bc4` chore(inventario): renova contrato da Data API [auto] (#830)
@@ -781,11 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `41b8063` feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)
 - 2026-12-09 `ca772cc` docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)
 - 2026-12-09 `76be16a` fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)
-- 2026-12-09 `189e508` fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)
-- 2026-12-09 `b2d0f0d` fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)
-- 2026-12-09 `13034b1` fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)
-- 2026-12-09 `5154b0a` fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)
-- 2026-12-09 `d2e676a` feat(bitrix): liga o botão "Sincronizar com CRM" do orçamento à edge sync-quote-bitrix (#815)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

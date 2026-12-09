@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
+  "sha": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 16:07 UTC",
-  "files_total": 5882,
-  "code_files": 4424,
-  "code_lines": 645583
+  "generated_at": "2026-12-09 19:34 UTC",
+  "files_total": 5886,
+  "code_files": 4427,
+  "code_lines": 645935
  },
  "version": "1.3.2",
- "facts_hash": "a6db1852dd4c9155",
+ "facts_hash": "7ffb9c297ac43aa2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1734,
-   ".tsx": 1662,
+   ".ts": 1736,
+   ".tsx": 1663,
    ".sql": 789,
    ".mjs": 170,
    ".py": 76,
@@ -63976,7 +63976,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 182
+    "deps_count": 184
    },
    {
     "path": "",
@@ -70265,7 +70265,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1439,
+  "components_count": 1440,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73328,8 +73328,8 @@
   },
   {
    "module": "src/components",
-   "files": 1195,
-   "lines": 179306,
+   "files": 1196,
+   "lines": 179391,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73977,8 +73977,8 @@
   },
   {
    "module": "src/lib",
-   "files": 181,
-   "lines": 24358,
+   "files": 182,
+   "lines": 24536,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -74147,7 +74147,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56874,
+   "lines": 56887,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75209,8 +75209,8 @@
   },
   {
    "module": "tests",
-   "files": 950,
-   "lines": 116365,
+   "files": 951,
+   "lines": 116441,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -84316,6 +84316,16 @@
     "values": "public | ProtectedRoute | AdminRoute | DevRoute"
    },
    {
+    "file": "src/lib/sales/roteiro-de-objecao.ts",
+    "name": "CategoriaDePlay",
+    "values": "descoberta | ancoragem | urgencia | fechamento | relacionamento | objection"
+   },
+   {
+    "file": "src/lib/sales/roteiro-de-objecao.ts",
+    "name": "LetraBrinde",
+    "values": "B | R | I | N | D | E"
+   },
+   {
     "file": "src/lib/security/rls-denial-logger.ts",
     "name": "RlsOperation",
     "values": "SELECT | INSERT | UPDATE | DELETE"
@@ -87214,6 +87224,10 @@
     "msg": "Não foi possível revalidar a recompra"
    },
    {
+    "file": "src/components/quotes/SalesCoachCard.tsx",
+    "msg": "Não foi possível copiar"
+   },
+   {
     "file": "src/components/quotes/SaveAsTemplateButton.tsx",
     "msg": "O nome do template é obrigatório"
    },
@@ -88712,6 +88726,10 @@
    {
     "file": "src/lib/personalization/services/pricing.service.ts",
     "msg": "Tabela de preço "
+   },
+   {
+    "file": "src/lib/sales/roteiro-de-objecao.ts",
+    "msg": "Play do copiloto não encontrada: ${id}"
    },
    {
     "file": "src/lib/security/circuit-breaker.ts",
@@ -92884,6 +92902,14 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "text": "* Validação leve de consistência: rotas dev SEMPRE devem exigir AAL2"
+   },
+   {
+    "file": "src/lib/sales/roteiro-de-objecao.ts",
+    "text": "* Limite de desconto que o próprio vendedor pode conceder; `null` quando não há teto. */"
+   },
+   {
+    "file": "src/lib/sales/roteiro-de-objecao.ts",
+    "text": "desconto acima do teto, preço de fornecedor não confirmado, prazo apertado, depois a descoberta"
    },
    {
     "file": "src/lib/security/file-validation.ts",
@@ -126204,6 +126230,10 @@
     "line": "const isStale = quote.updated_at ? Date.now() - new Date(quote.updated_at).getTime() > 7 * 24 * 60 * 60 * 1000 : false;"
    },
    {
+    "file": "src/components/quotes/SalesCoachCard.tsx",
+    "line": "setTimeout(() => setCopiado(false), 2000);"
+   },
+   {
     "file": "src/components/quotes/company-contact/CompanySearchDropdown.tsx",
     "line": "const { data: companies, isLoading: loadingCompanies } = useQuery<CompanyOption[]>({ queryKey: [\"quote-companies-selector\"], queryFn: fetchCompanies, staleTime: …"
    },
@@ -154438,6 +154468,46 @@
    {
     "file": "tests/lib/quotes/quote-draft-scope.test.ts",
     "name": "usa marcadores estaveis quando cooperativa ou PA estao ausentes"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "roteiroDeObjecao"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "prioriza o desconto acima do teto e mostra o excedente"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "responde ao preço não confirmado com ancoragem de valor"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "usa a data de entrega como âncora de prazo"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "cai na descoberta quando o orçamento está sem pendência mas falta uma letra"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "não inventa objeção quando não há nada a responder"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "letrasFaltantesNoOrcamento"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "acusa todas as letras num orçamento em branco"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "não acusa nada quando o orçamento está completo"
+   },
+   {
+    "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
+    "name": "acusa apenas o que o próprio orçamento prova que falta"
    },
    {
     "file": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
@@ -230791,6 +230861,19 @@
     }
    ]
   },
+  "src/components/quotes/SalesCoachCard.tsx": {
+   "path": "src/components/quotes/SalesCoachCard.tsx",
+   "lines": 85,
+   "exports": [
+    "function SalesCoachCard"
+   ],
+   "errors": [
+    "Não foi possível copiar"
+   ],
+   "temporal": [
+    "setTimeout(() => setCopiado(false), 2000);"
+   ]
+  },
   "src/components/quotes/SaveAsTemplateButton.tsx": {
    "path": "src/components/quotes/SaveAsTemplateButton.tsx",
    "lines": 107,
@@ -251489,6 +251572,39 @@
    "doc": "SSOT auditável da matriz de acesso por rota. Esta tabela é a fonte única para a página /admin/rbac-rotas. Atualize SEMPRE que adicionar/remover uma rota técnica ou trocar guard. Convenções: - guard: componente real usado no roteador (App.tsx). - role: papel mínimo necessário, na nomenclatura do app. …",
    "uses_service_role": true
   },
+  "src/lib/sales/roteiro-de-objecao.ts": {
+   "path": "src/lib/sales/roteiro-de-objecao.ts",
+   "lines": 178,
+   "exports": [
+    "type CategoriaDePlay",
+    "type LetraBrinde",
+    "interface Play",
+    "const PLAYS_DO_COPILOTO",
+    "interface CenarioDoOrcamento",
+    "interface RoteiroDeObjecao",
+    "function roteiroDeObjecao",
+    "interface DadosDoOrcamento",
+    "function letrasFaltantesNoOrcamento"
+   ],
+   "errors": [
+    "Play do copiloto não encontrada: ${id}"
+   ],
+   "enums": [
+    {
+     "name": "CategoriaDePlay",
+     "values": "descoberta | ancoragem | urgencia | fechamento | relacionamento | objection"
+    },
+    {
+     "name": "LetraBrinde",
+     "values": "B | R | I | N | D | E"
+    }
+   ],
+   "rule_comments": [
+    "* Limite de desconto que o próprio vendedor pode conceder; `null` quando não há teto. */",
+    "desconto acima do teto, preço de fornecedor não confirmado, prazo apertado, depois a descoberta"
+   ],
+   "doc": "Roteiro de resposta a objeção do cooperado. Fonte única das plays: Zapp_Web_V2, `src/data/copilot/winning-plays.ts` (CV-007/CV-042), que é espelho do que o RADAR analisa nas conversas de WhatsApp. O Sicoob não reconstrói o motor: só diz qual das plays da biblioteca cabe no momento deste orçamento."
+  },
   "src/lib/security/circuit-breaker.ts": {
    "path": "src/lib/security/circuit-breaker.ts",
    "lines": 102,
@@ -253423,7 +253539,7 @@
   },
   "src/pages/QuoteBuilderPage.tsx": {
    "path": "src/pages/QuoteBuilderPage.tsx",
-   "lines": 195,
+   "lines": 208,
    "exports": [
     "function QuoteBuilderDialogs",
     "function QuoteBuilderPage"
@@ -291090,6 +291206,23 @@
     "usa marcadores estaveis quando cooperativa ou PA estao ausentes"
    ]
   },
+  "tests/lib/sales/roteiro-de-objecao.test.ts": {
+   "path": "tests/lib/sales/roteiro-de-objecao.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "roteiroDeObjecao",
+    "prioriza o desconto acima do teto e mostra o excedente",
+    "responde ao preço não confirmado com ancoragem de valor",
+    "usa a data de entrega como âncora de prazo",
+    "cai na descoberta quando o orçamento está sem pendência mas falta uma letra",
+    "não inventa objeção quando não há nada a responder",
+    "letrasFaltantesNoOrcamento",
+    "acusa todas as letras num orçamento em branco",
+    "não acusa nada quando o orçamento está completo",
+    "acusa apenas o que o próprio orçamento prova que falta"
+   ]
+  },
   "tests/lib/sicoob/managerNotificationConfigService.test.ts": {
    "path": "tests/lib/sicoob/managerNotificationConfigService.test.ts",
    "lines": 53,
@@ -296554,10 +296687,59 @@
   }
  },
  "git": {
-  "sha": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
+  "sha": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3fd1c18",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)",
+    "files": [
+     "src/components/quotes/SalesCoachCard.tsx",
+     "src/lib/sales/roteiro-de-objecao.ts",
+     "src/pages/QuoteBuilderPage.tsx",
+     "tests/lib/sales/roteiro-de-objecao.test.ts"
+    ]
+   },
+   {
+    "sha": "11f00ae",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)",
+    "files": [
+     "docs/execucao/auditoria-zero-perda-2026-12-09.md",
+     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "370a3ec",
+    "date": "2026-12-09",
+    "author": "dependabot[bot]",
+    "subject": "ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)",
+    "files": [
+     ".github/workflows/codeql.yml"
+    ]
+   },
+   {
+    "sha": "7596d19",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)",
+    "files": [
+     ".github/workflows/deploy-sicoob-functions.yml"
+    ]
+   },
+   {
+    "sha": "a6b3bbe",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)",
+    "files": [
+     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md"
+    ]
+   },
    {
     "sha": "a56a9c3",
     "date": "2026-12-09",
@@ -296969,97 +297151,24 @@
      "src/hooks/useCurrentSection.ts",
      "tests/pwa/manifest-instalavel.test.ts"
     ]
-   },
-   {
-    "sha": "1362844",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
-    "files": [
-     "src/components/admin/products/ProductFormFullscreen.tsx",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminProductFormPage.tsx",
-     "tests/components/admin/ProductFormFullscreen.readonly.test.tsx"
-    ]
-   },
-   {
-    "sha": "dc7bab2",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "c1eda33",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql"
-    ]
-   },
-   {
-    "sha": "50f911e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(simulador): liga a comparação de cenários A x B no wizard (FE-121) (#803)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-     "src/components/simulator/wizard/ScenarioComparePanel.tsx",
-     "src/components/simulator/wizard/StepComparison.tsx",
-     "src/components/simulator/wizard/index.ts",
-     "src/hooks/simulator/useScenarioComparison.ts",
-     "tests/components/simulator/ScenarioComparePanel.test.tsx",
-     "tests/hooks/useScenarioComparison.test.tsx"
-    ]
-   },
-   {
-    "sha": "ddfa2bb",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(telemetria): religa o vigia de bloqueios de QA com card e historico (#800)",
-    "files": [
-     ".edge-allowlist-baseline.json",
-     "docs/pendencias/QA-62-error-monitor-n-o-publicado-nem-agendado-alerta-.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/admin/telemetry/QaBlockMonitorCard.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/AdminTelemetriaPage.tsx",
-     "src/pages/admin/telemetry/useQaBlockMonitor.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/qa-block-monitor/index.ts",
-     "supabase/functions/qa-block-monitor/verificacoes.ts",
-     "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
-     "tests/components/admin/telemetry/QaBlockMonitorCard.test.tsx",
-     "tests/edge-functions/qa-block-monitor.test.ts",
-     "tests/pages/AdminTelemetriaPage.test.tsx",
-     "tests/rls/telemetry-logs-connections-access.test.ts",
-     "tests/scenarios/edge-runtime-contract.scenario.mjs",
-     "tests/scripts/edge-runtime-contract.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    13
-   ],
-   [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    7
+    11
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
     7
    ],
    [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    6
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    7
+    6
    ],
    [
     "docs/execucao/decisoes_pendentes.md",
@@ -297071,15 +297180,19 @@
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
-    5
+    4
    ],
    [
     "tests/rls/estrutura-legada.test.ts",
     3
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    3
+    ".github/workflows/deploy-sicoob-functions.yml",
+    2
+   ],
+   [
+    "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-11-29/README.md",
@@ -297098,6 +297211,10 @@
     2
    ],
    [
+    "src/lib/rbac/route-matrix.ts",
+    2
+   ],
+   [
     "src/routes/config/admin.ts",
     2
    ],
@@ -297106,23 +297223,15 @@
     2
    ],
    [
-    "tests/rls/telemetry-logs-connections-access.test.ts",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    2
-   ],
-   [
-    "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+    "src/components/quotes/SalesCoachCard.tsx",
     1
    ],
    [
-    "scripts/db/.inventory-cache.json",
+    "src/lib/sales/roteiro-de-objecao.ts",
     1
    ],
    [
-    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+    "src/pages/QuoteBuilderPage.tsx",
     1
    ]
   ]

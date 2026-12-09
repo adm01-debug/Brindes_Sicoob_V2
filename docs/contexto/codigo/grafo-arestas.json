@@ -7229,6 +7229,11 @@
    "src/integrations/supabase/client.ts",
    "src/services/sicoob/orderService.ts"
   ],
+  "src/components/quotes/SalesCoachCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/lib/sales/roteiro-de-objecao.ts"
+  ],
   "src/components/quotes/SaveAsTemplateButton.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -11300,6 +11305,7 @@
    "src/components/quotes/QuoteProductSelector.tsx",
    "src/components/quotes/QuoteTemplateSelector.tsx",
    "src/components/quotes/ReorderCatalogValidityBanner.tsx",
+   "src/components/quotes/SalesCoachCard.tsx",
    "src/components/quotes/SaveAsTemplateButton.tsx",
    "src/components/quotes/TagManager.tsx",
    "src/components/quotes/builder/CommercialConditions.tsx",
@@ -11313,7 +11319,8 @@
    "src/hooks/useScreenDirtyState.ts",
    "src/hooks/useUnsavedChangesGuard.ts",
    "src/lib/telemetry/structuredLogger.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/utils/price-freshness.ts"
   ],
   "src/pages/QuoteTemplatesPage.tsx": [
    "src/components/quotes/AdminTemplatesManager.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1244,
+ "total": 1245,
  "orfaos": 38,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -13928,6 +13928,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/quotes/SalesCoachCard.tsx",
+   "exports": [
+    "SalesCoachCard"
+   ],
+   "export_default": null,
+   "linhas": 85,
+   "dominio": "components/quotes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/quotes/SaveAsTemplateButton.tsx",
    "exports": [
     "SaveAsTemplateButton"
@@ -15770,7 +15784,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 548,
+   "usado_por": 549,
    "orfao": false
   },
   {
@@ -15805,7 +15819,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 688,
+   "usado_por": 689,
    "orfao": false
   },
   {
@@ -19086,7 +19100,7 @@
     "QuoteBuilderPage"
    ],
    "export_default": "QuoteBuilderPage",
-   "linhas": 195,
+   "linhas": 208,
    "dominio": "pages",
    "hooks_locais": [
     "useDescartarRascunhoAoDesmontar",

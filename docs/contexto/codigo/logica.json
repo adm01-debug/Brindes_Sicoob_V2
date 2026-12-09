@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 275,
+ "total": 276,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 181,
+  "lib": 182,
   "python": 12,
   "services": 35,
   "stores": 6,
@@ -4785,6 +4785,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/sales/roteiro-de-objecao.ts",
+   "camada": "lib",
+   "exports": [
+    "CategoriaDePlay",
+    "CenarioDoOrcamento",
+    "DadosDoOrcamento",
+    "LetraBrinde",
+    "PLAYS_DO_COPILOTO",
+    "Play",
+    "RoteiroDeObjecao",
+    "letrasFaltantesNoOrcamento",
+    "roteiroDeObjecao"
+   ],
+   "export_default": null,
+   "linhas": 178,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/quotes"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/security/circuit-breaker.ts",
    "camada": "lib",
    "exports": [
@@ -8080,11 +8111,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/products",
     "components/quotes",
     "hooks",
+    "pages",
     "pages/admin",
     "pages/product-detail"
    ],

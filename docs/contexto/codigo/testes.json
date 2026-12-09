@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1207,
+ "total": 1208,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 971
+  "unit": 972
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 926
+   "arquivos": 927
   },
   {
    "padrao": "e2e/",
@@ -8012,6 +8012,15 @@
    "casos": 2
   },
   {
+   "arquivo": "tests/lib/sales/roteiro-de-objecao.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/lib/sales/roteiro-de-objecao.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "tests/lib/secret-validators.test.ts",
    "tipo": "unit",
    "linhas": 57,
@@ -11202,6 +11211,7 @@
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/rateLimitCheck.ts": 1,
   "src/lib/rbac/route-matrix.ts": 4,
+  "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/sentry.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,
   "src/lib/sicoob/consolidation-intent.ts": 1,

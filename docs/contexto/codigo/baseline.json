@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
+  "commit": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
   "branch": "main",
-  "data_commit": "2026-12-09T12:54:46-03:00",
+  "data_commit": "2026-12-09T16:20:33-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3fd1c18",
+    "data": "2026-12-09",
+    "assunto": "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)"
+   },
+   {
+    "sha": "11f00ae",
+    "data": "2026-12-09",
+    "assunto": "docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)"
+   },
+   {
+    "sha": "370a3ec",
+    "data": "2026-12-09",
+    "assunto": "ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)"
+   },
+   {
+    "sha": "7596d19",
+    "data": "2026-12-09",
+    "assunto": "ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)"
+   },
+   {
+    "sha": "a6b3bbe",
+    "data": "2026-12-09",
+    "assunto": "docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)"
+   },
    {
     "sha": "a56a9c3",
     "data": "2026-12-09",
@@ -106,42 +131,17 @@
     "sha": "0f19c46",
     "data": "2026-12-09",
     "assunto": "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)"
-   },
-   {
-    "sha": "e1985ec",
-    "data": "2026-12-09",
-    "assunto": "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)"
-   },
-   {
-    "sha": "10bb02d",
-    "data": "2026-12-09",
-    "assunto": "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)"
-   },
-   {
-    "sha": "2163e8d",
-    "data": "2026-12-09",
-    "assunto": "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)"
-   },
-   {
-    "sha": "4c55e28",
-    "data": "2026-12-09",
-    "assunto": "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)"
-   },
-   {
-    "sha": "0a81a36",
-    "data": "2026-12-09",
-    "assunto": "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)"
    }
   ],
-  "arquivos_mudados_7d": 1015,
+  "arquivos_mudados_7d": 1013,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 381
+    "mudancas": 380
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 146
+    "mudancas": 145
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -222,20 +222,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 13
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 11
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -258,7 +254,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "tests/admin/admin-route-contract.test.ts",
+    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 9
    },
    {
@@ -282,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
@@ -296,16 +288,24 @@
    {
     "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/execucao/decisoes_pendentes.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5882,
-  "arquivos_codigo": 3656,
-  "linhas_codigo": 568549,
+  "arquivos_total": 5886,
+  "arquivos_codigo": 3659,
+  "linhas_codigo": 568901,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 127,
-  "modulos": 149,
-  "componentes": 1244,
+  "modulos": 150,
+  "componentes": 1245,
   "hooks": 433,
   "edge_functions": 113,
   "tabelas": 310,
   "migrations": 724,
   "cron_jobs": 44,
-  "testes": 1207,
+  "testes": 1208,
   "workflows": 21,
   "scripts": 139,
-  "docs_md": 976
+  "docs_md": 977
  },
  "por_pasta": {
   "docs/execucao": {
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1195,
-   "linhas": 179306
+   "arquivos": 1196,
+   "linhas": 179391
   },
   "src/constants": {
    "arquivos": 3,
@@ -843,8 +843,8 @@
    "linhas": 14184
   },
   "src/lib": {
-   "arquivos": 181,
-   "linhas": 24358
+   "arquivos": 182,
+   "linhas": 24536
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 216,
-   "linhas": 56874
+   "linhas": 56887
   },
   "src/routes": {
    "arquivos": 9,
@@ -975,8 +975,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 108,
-   "linhas": 11852
+   "arquivos": 109,
+   "linhas": 11928
   },
   "tests/load": {
    "arquivos": 1,

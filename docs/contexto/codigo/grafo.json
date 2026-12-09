@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2450,
- "arestas": 10090,
+ "nos": 2452,
+ "arestas": 10095,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 694
+   "importado_por": 695
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 552
+   "importado_por": 553
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -479,14 +479,14 @@
    "importado_por": 22
   },
   {
+   "modulo": "components/quotes",
+   "depende_de": 18,
+   "importado_por": 5
+  },
+  {
    "modulo": "pages/sicoob",
    "depende_de": 21,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/quotes",
-   "depende_de": 17,
-   "importado_por": 5
   },
   {
    "modulo": "components/sicoob",

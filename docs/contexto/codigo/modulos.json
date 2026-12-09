@@ -6024,13 +6024,13 @@
   },
   {
    "modulo": "components/quotes",
-   "arquivos": 72,
+   "arquivos": 73,
    "testes": 0,
-   "linhas": 9598,
+   "linhas": 9683,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 70,
+   "componentes": 71,
    "hooks_locais": [
     "useAIRecommendations",
     "useAuth",
@@ -6191,6 +6191,7 @@
     "hooks/quotes",
     "integrations/supabase",
     "lib",
+    "lib/sales",
     "services",
     "services/sicoob",
     "types",
@@ -12378,6 +12379,36 @@
    "pacotes_externos": []
   },
   {
+   "modulo": "lib/sales",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 178,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/quotes"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "lib/security",
    "arquivos": 4,
    "testes": 0,
@@ -12613,7 +12644,7 @@
    "modulo": "pages",
    "arquivos": 71,
    "testes": 0,
-   "linhas": 21346,
+   "linhas": 21359,
    "itens_menu": [
     "Análise de Tendências",
     "Busca Avançada",
