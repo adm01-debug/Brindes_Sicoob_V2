@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f19c4694ea8b585790fa825d2e8a205520c6c73",
+  "commit": "3d7642698de62fefd98d289428a982e6053ef247",
   "branch": "main",
-  "data_commit": "2026-12-09T08:38:12Z",
+  "data_commit": "2026-12-09T08:42:20Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d76426",
+    "data": "2026-12-09",
+    "assunto": "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)"
+   },
    {
     "sha": "0f19c46",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "71b9f74",
     "data": "2026-12-08",
     "assunto": "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)"
-   },
-   {
-    "sha": "1cfd451",
-    "data": "2026-12-08",
-    "assunto": "chore(db): registra no runner as migrations resgatadas da auditoria de descartes (#787)"
    }
   ],
-  "arquivos_mudados_7d": 984,
+  "arquivos_mudados_7d": 986,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 101
+    "mudancas": 102
    },
    {
     "pasta": "src/components/products",
@@ -218,15 +218,15 @@
     "mudancas": 14
    },
    {
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 14
+   },
+   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 13
    },
    {
     "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 13
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
@@ -287,10 +291,6 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5851,
-  "arquivos_codigo": 3633,
-  "linhas_codigo": 566483,
+  "arquivos_total": 5852,
+  "arquivos_codigo": 3634,
+  "linhas_codigo": 566519,
   "rotas": 166,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 309,
   "migrations": 716,
   "cron_jobs": 44,
-  "testes": 1193,
+  "testes": 1194,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 46,
-   "linhas": 4234
+   "arquivos": 47,
+   "linhas": 4270
   },
   "tests/fixtures": {
    "arquivos": 1,

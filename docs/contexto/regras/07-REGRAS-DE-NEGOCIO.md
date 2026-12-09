@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f19c4694e` · branch `main` · 2026-12-09 08:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d7642698d` · branch `main` · 2026-12-09 08:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6157,7 +6157,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8543 testes em 977 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8547 testes em 978 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6461,7 +6461,7 @@ _nenhum item encontrado_
 | `tests/stores/useComparisonStore.test.ts` | 9 | useComparisonStore — variant selection · stores variant when adding to compare · persists variant to localStorage · retrieves variant via getCompareVariant … |
 | `tests/stores/useFavoritesStore.test.ts` | 9 | useFavoritesStore — variant selection · stores variant info when adding favorite · persists variant info to localStorage · retrieves variant info via getFavoriteVariant … |
 | `tests/utils/format.test.ts` | 9 | formatCurrency · formats zero · formats a positive value · formats a negative value … |
-| … +677 linhas — lista completa em `context.json` | | |
+| … +678 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

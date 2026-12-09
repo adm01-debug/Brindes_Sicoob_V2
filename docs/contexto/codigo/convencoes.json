@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (912)",
+   "tests/ (913)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)",
    "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)",
    "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)",
    "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
-   "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
-   "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)"
+   "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

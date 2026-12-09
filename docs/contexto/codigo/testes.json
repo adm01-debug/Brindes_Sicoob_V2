@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1193,
+ "total": 1194,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 957
+  "unit": 958
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 912
+   "arquivos": 913
   },
   {
    "padrao": "e2e/",
@@ -5021,6 +5021,15 @@
    "linhas": 176,
    "testa": [],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/edge-functions/process-queue-papel.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/_shared/edge-authz-manifest.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "tests/edge-functions/process-scheduled-reports-manual.test.ts",
@@ -11226,7 +11235,7 @@
   "supabase/functions/_shared/cors.ts": 1,
   "supabase/functions/_shared/credential-placeholder.ts": 1,
   "supabase/functions/_shared/credentials.ts": 2,
-  "supabase/functions/_shared/edge-authz-manifest.ts": 1,
+  "supabase/functions/_shared/edge-authz-manifest.ts": 2,
   "supabase/functions/_shared/expert-chat-contract.ts": 1,
   "supabase/functions/_shared/external-db-aliases.ts": 2,
   "supabase/functions/_shared/external-db-config.ts": 2,

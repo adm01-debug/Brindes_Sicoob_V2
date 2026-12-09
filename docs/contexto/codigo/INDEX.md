@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0f19c4694ea8b585790fa825d2e8a205520c6c73` (2026-12-09T08:38:12Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d7642698de62fefd98d289428a982e6053ef247` (2026-12-09T08:42:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3378), Markdown (976), SQL (781), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3379), Markdown (976), SQL (781), JSON (300), JavaScript (182), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5851 |
-| arquivos_codigo | 3633 |
-| linhas_codigo | 566483 |
+| arquivos_total | 5852 |
+| arquivos_codigo | 3634 |
+| linhas_codigo | 566519 |
 | rotas | 166 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 309 |
 | migrations | 716 |
 | cron_jobs | 44 |
-| testes | 1193 |
+| testes | 1194 |
 | workflows | 21 |
 | scripts | 139 |
 | docs_md | 976 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (1053), src/pages (175), src/contexts (10)
 - hooks: src/hooks (317), src/components (68), src/pages (25)
 - servicos_logica: src/lib (181), src/services (34), src/utils (34)
-- testes: tests/ (912), e2e/ (157), outro (63)
+- testes: tests/ (913), e2e/ (157), outro (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/revisao (14), scripts/db (11), scripts/rules (10)
@@ -520,8 +520,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 40966 nós · 69268 arestas · 2995 comunidades · grafo do commit `0f19c469`
-- comunidades maiores: ref_lib (340), react (337), ref_hooks (310), ref_components (297), @testing-library/react (267), getCorsHeaders (247), ref_integrations (215), ref_node_fs (215), react-router-dom (212), @tanstack/react-query (206), expert-chat/index.ts (204), lucide-react (195)
+- 40967 nós · 69273 arestas · 2937 comunidades · grafo do commit `3d764269`
+- comunidades maiores: ref_lib (747), ref_components (713), lucide-react (294), @tanstack/react-query (287), getCorsHeaders (254), ref_node_fs (253), ref_integrations (248), sonner (235), framer-motion (230), react-router-dom (219), ref_pages (216), ref_contexts (204)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -531,9 +531,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - scripts/automation.config.json (14)
+- supabase/functions/_shared/edge-authz-manifest.ts (14)
 - src/lib/rbac/route-matrix.ts (13)
 - src/routes/config/admin.ts (13)
-- supabase/functions/_shared/edge-authz-manifest.ts (13)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
 - .github/workflows/ci.yml (11)
 - src/integrations/supabase/types.ts (11)
@@ -770,6 +770,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `3d76426` docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)
 - 2026-12-09 `0f19c46` feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)
 - 2026-12-09 `e1985ec` feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)
 - 2026-12-09 `10bb02d` feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)
@@ -784,7 +785,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `8b2c6d5` feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)
 - 2026-12-09 `a42374b` feat(relatorios): liga o "Enviar agora" dos relatórios agendados à edge process-scheduled-reports (#801)
 - 2026-12-09 `192fb7a` feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)
-- 2026-12-09 `38aca55` docs(recuperacao): varredura das branches locais ? 470 conferidas, zero trabalho perdido (#797)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
