@@ -150,6 +150,9 @@ jobs:
       - name: Simular ACL padrão, sobrecargas e herança de papéis
         run: python3 scripts/qa/simular-acl-efetiva.py
 
+      - name: Simular teto de alçada superior na aprovação Sicoob
+        run: python3 scripts/qa/simular-alcada-superior-sicoob.py
+
       - name: Verificar adoção de logging nas Edge Functions
         run: node scripts/check-edge-structured-logging.mjs
 
