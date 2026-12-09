@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e76d86695f81b478cb858d8bfe4bbec42ac8467d",
+  "commit": "df8a346a80d07a6baa885440343d77df3364a272",
   "branch": "main",
-  "data_commit": "2026-12-09T09:30:20Z",
+  "data_commit": "2026-12-09T09:50:44Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "df8a346",
+    "data": "2026-12-09",
+    "assunto": "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)"
+   },
    {
     "sha": "e76d866",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "5ac1117",
     "data": "2026-12-09",
     "assunto": "ci: roda o simulador do teto de alçada superior no CI"
-   },
-   {
-    "sha": "878f18d",
-    "data": "2026-12-09",
-    "assunto": "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)"
    }
   ],
-  "arquivos_mudados_7d": 994,
+  "arquivos_mudados_7d": 995,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 152
+    "mudancas": 151
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -266,6 +266,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 8
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "docs/ROUTES.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5859,
+  "arquivos_total": 5860,
   "arquivos_codigo": 3639,
-  "linhas_codigo": 567131,
+  "linhas_codigo": 567136,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 431,
   "edge_functions": 113,
   "tabelas": 309,
-  "migrations": 718,
+  "migrations": 719,
   "cron_jobs": 44,
   "testes": 1197,
   "workflows": 21,
@@ -1012,7 +1012,7 @@
   },
   "tests/rls": {
    "arquivos": 11,
-   "linhas": 1304
+   "linhas": 1309
   },
   "tests/routes": {
    "arquivos": 1,

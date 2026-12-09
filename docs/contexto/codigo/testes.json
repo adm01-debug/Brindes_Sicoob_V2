@@ -8840,7 +8840,7 @@
   {
    "arquivo": "tests/rls/estrutura-legada.test.ts",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 92,
    "testa": [],
    "casos": 9
   },

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e76d86695f` · branch `main` · 2026-12-09 09:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df8a346a80` · branch `main` · 2026-12-09 09:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1042,7 +1042,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql` |
 | `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
-| `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql` |
+| `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -6347,7 +6347,7 @@ _nenhum item encontrado_
 | `tests/lib/external-db-tables.test.ts` | 12 | External DB Tables constants · contains core product tables · contains corrected table names (not phantoms) · does NOT contain phantom tables that were fully removed … |
 | `tests/lib/notification-webhooks.test.ts` | 12 | destinoSchema · aceita um destino válido e normaliza o sistema para minúsculas · exige ao menos um evento, nome e sistema válidos · respeita as faixas do banco: repetições 0..10 e espera 10..3600 s … |
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
-| `tests/rls/estrutura-legada.test.ts` | 12 | policies das tabelas legadas · reescreve no lugar as duas policies de SELECT abertas a anon (sem DROP: a guarda exige 221 sicoob_merged_*) · a nova condição é só supervisor ou acima, com helper semântico e auth.uid() embrulhado · nunca usa has_role cru, papel direto nem USING (true) … |
+| `tests/rls/estrutura-legada.test.ts` | 12 | policies das tabelas legadas · reescreve no lugar as duas policies de SELECT abertas a anon (sem DROP: a guarda exige 221 sicoob_merged_*) · a nova condição é só supervisor ou acima, sem função (c50) e com auth.uid() embrulhado · nunca usa has_role cru, papel direto nem USING (true) … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
 | `e2e/routes/sicoob/fluxos-por-papel.spec.ts` | 11 | Portal Sicoob — verba por PA · agente PA ve a Gestao de Verba · agente PA nao entra na tela de gravacao de verba do gestor · admin ve a tela de gravacao de verba do gestor … |
@@ -6974,4 +6974,4 @@ _nenhum item encontrado_
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
 | Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
 | * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
-| … +533 linhas — lista completa em `context.json` | |
+| … +534 linhas — lista completa em `context.json` | |

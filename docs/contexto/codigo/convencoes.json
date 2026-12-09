@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)",
    "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)",
    "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)",
    "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)",
-   "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)",
-   "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)"
+   "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
