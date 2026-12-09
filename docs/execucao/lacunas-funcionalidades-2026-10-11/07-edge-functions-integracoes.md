@@ -25,7 +25,7 @@ Fatos estruturais:
 
 1. **EDG-28** — Envio de NF-e (PDF/XML) e comprovante de entrega dos pedidos Sicoob responde sempre 503: scanner antimalware obrigatório sem `SICOOB_MALWARE_SCANNER_URL`/`_TOKEN` (ausentes no remoto em 28/09).
 2. **EDG-20** — `send-transactional-email` devolve 501 "ainda não está implementado": nenhum e-mail ao cliente sobre orçamento enviado/aprovado/recusado, pedido criado ou mudança de status Sicoob.
-3. **EDG-15** — Webhooks de saída (`quote.created`, `order.created`…) nunca são entregues: o trigger chama `webhook-dispatcher` sem o segredo exigido e o cron de retry também não o envia.
+3. **EDG-15 (fechado em 09/12/2026)** — os webhooks de saída (`quote.created`, `order.created`…) eram sempre rejeitados porque o trigger e o cron de retry chamavam `webhook-dispatcher` sem o segredo exigido. Medido em produção no fechamento: o Vault tem `webhook_dispatcher_secret` (96 caracteres), o cron `webhook-retry-failed` está agendado (`*/10 * * * *`) e o secret de Edge `WEBHOOK_DISPATCHER_SECRET` recebeu o mesmo valor; o dispatcher respondeu **200** com o cabeçalho `x-sicoob-internal-secret` e **401** sem ele. Não há entrega porque `outbound_webhooks` está vazio — falta cadastrar ao menos um destino.
 4. **EDG-41** — 13 rotinas "de cron" sem agendamento: alertas de queda de preço, relatórios agendados, digest, follow-up, incidentes de conectores, auditoria de órfãos e relatório mensal nunca rodam.
 5. **EDG-05** — As telas de administração do catálogo (produtos, fornecedores, técnicas, imagens, vídeos, tags, materiais, kits) disparam ~81 escritas que o `external-db-bridge` recusa com `CATALOG_READ_ONLY`.
 6. **EDG-01** — Toda a IA (17 funções: chat especialista, mockup, Magic Up, busca semântica/visual, BI copilot, voz) depende de `LOVABLE_API_KEY` sem configuração confirmada no projeto canônico.
@@ -144,7 +144,7 @@ Legenda de status na matriz: `OK` = implementada e ligada, sem pendência encont
 | 102 | `verify-email` | Confirma e-mail por "token" | nenhum | — | ORFA | Token = UUID do usuário (EDG-32). |
 | 103 | `visual-search` | Busca por imagem (IA) | src/components/search/VisualSearchButton.tsx:63 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | Fallback lê `products` local (EDG-07). |
 | 104 | `voice-agent` | Comandos de voz com IA | src/hooks/voice/processTranscript.ts:17 | LOVABLE_API_KEY | BLOQUEADA_EXTERNA | EDG-51. |
-| 105 | `webhook-dispatcher` | Dispara webhooks de saída HMAC | trigger dispatch_quote_webhook_event (migr. 20260927200500:99); WebhookPlaygroundPanel.tsx:52; FailedDeliveriesPanel.tsx:109 | WEBHOOK_DISPATCHER_SECRET, secret_ref dinâmico (OUTBOUND_WEBHOOK_SECRET_*) | PARCIAL | Disparo real sempre rejeitado (EDG-15/EDG-16). |
+| 105 | `webhook-dispatcher` | Dispara webhooks de saída HMAC | trigger dispatch_quote_webhook_event (migr. 20260927200500:99); WebhookPlaygroundPanel.tsx:52; FailedDeliveriesPanel.tsx:109 | WEBHOOK_DISPATCHER_SECRET, secret_ref dinâmico (OUTBOUND_WEBHOOK_SECRET_*) | OK | Autentica pelo segredo do Vault; EDG-15 fechado em 09/12/2026 (200 com o cabeçalho, 401 sem). Sem destino em `outbound_webhooks`, não há o que entregar. |
 | 106 | `webhook-inbound` | Recebe webhooks de terceiros HMAC | terceiros (URL exibida em WebhooksTab.tsx:88) | hmac_secret_ref dinâmico (INBOUND_WEBHOOK_HMAC_*) | PARCIAL | Só registra; sem processamento (EDG-17). |
 
 ### Mapa de chamadas — síntese
