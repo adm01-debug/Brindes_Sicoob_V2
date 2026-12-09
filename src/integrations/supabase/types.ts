@@ -11688,6 +11688,9 @@ export type Database = {
       }
       webhook_configs: {
         Row: {
+          auto_disabled_at: string | null
+          auto_disabled_reason: string | null
+          consecutive_failures: number
           created_at: string | null
           events: string[]
           failed_calls: number | null
@@ -11698,12 +11701,17 @@ export type Database = {
           name: string
           retry_delay_seconds: number | null
           secret: string | null
+          secret_ref: string | null
           system: string
           total_calls: number | null
           url: string
+          updated_at: string
           user_id: string | null
         }
         Insert: {
+          auto_disabled_at?: string | null
+          auto_disabled_reason?: string | null
+          consecutive_failures?: number
           created_at?: string | null
           events: string[]
           failed_calls?: number | null
@@ -11714,12 +11722,17 @@ export type Database = {
           name: string
           retry_delay_seconds?: number | null
           secret?: string | null
+          secret_ref?: string | null
           system: string
           total_calls?: number | null
+          updated_at?: string
           url: string
           user_id?: string | null
         }
         Update: {
+          auto_disabled_at?: string | null
+          auto_disabled_reason?: string | null
+          consecutive_failures?: number
           created_at?: string | null
           events?: string[]
           failed_calls?: number | null
@@ -11730,9 +11743,11 @@ export type Database = {
           name?: string
           retry_delay_seconds?: number | null
           secret?: string | null
+          secret_ref?: string | null
           system?: string
           total_calls?: number | null
           url?: string
+          updated_at?: string
           user_id?: string | null
         }
         Relationships: []
@@ -11883,6 +11898,7 @@ export type Database = {
         Row: {
           attempt_number: number | null
           created_at: string | null
+          duration_ms: number | null
           event_type: string
           id: string
           payload: Json
@@ -11894,6 +11910,7 @@ export type Database = {
         Insert: {
           attempt_number?: number | null
           created_at?: string | null
+          duration_ms?: number | null
           event_type: string
           id?: string
           payload: Json
@@ -11905,6 +11922,7 @@ export type Database = {
         Update: {
           attempt_number?: number | null
           created_at?: string | null
+          duration_ms?: number | null
           event_type?: string
           id?: string
           payload?: Json

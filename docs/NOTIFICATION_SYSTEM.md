@@ -54,6 +54,15 @@ Sistema completo de notificações omnichannel implementado em **gifts-store** (
 └─────────────────────────────────────────────────────┘
 ```
 
+> **Atualização 09/12/2026 — Webhooks OUT.** `send-notification` nunca chamou `webhook_configs`.
+> O canal está ligado por outro caminho: o painel **Conexões externas > Webhooks > Notificações**
+> (`NotificationWebhooksPanel`) cadastra os destinos e o `webhook-dispatcher` entrega a eles, assinados
+> (`X-Signature-256`), os mesmos eventos dos `outbound_webhooks`, gravando uma linha de `webhook_logs` por
+> tentativa (retenção de 90 dias em `cleanup_webhook_logs`). Segredo por `secret_ref` (credencial
+> `OUTBOUND_WEBHOOK_SECRET_NOTIF_*`); a coluna `secret` é legada e sem acesso pela API. Destino é global:
+> quem gere conexões vê e administra todos; não há destino "por usuário". Retentativas ocorrem dentro da
+> mesma execução (espera ≤ 15 s, orçamento de 45 s); retry diferido por cron não existe.
+
 ---
 
 ## 📦 ARQUIVOS IMPLEMENTADOS

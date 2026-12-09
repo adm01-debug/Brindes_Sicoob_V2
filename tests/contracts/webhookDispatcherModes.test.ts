@@ -6,6 +6,7 @@ describe("validateWebhookDispatchModes", () => {
     ["despacho normal", {}],
     ["retry direcionado", { target_webhook_id: "hook-1", retry_after_attempt: 1 }],
     ["teste", { test_mode: true }],
+    ["teste de destino de notificação", { test_mode: true, test_config_id: "config-1" }],
     ["replay", { replay_delivery_id: "delivery-1" }],
   ])("aceita %s", (_mode, input) => {
     expect(validateWebhookDispatchModes(input)).toBeNull();
@@ -18,6 +19,10 @@ describe("validateWebhookDispatchModes", () => {
     expect(validateWebhookDispatchModes(input)).toBe(
       "target_webhook_id e retry_after_attempt devem ser informados juntos",
     );
+  });
+
+  it("rejeita test_config_id fora do modo de teste", () => {
+    expect(validateWebhookDispatchModes({ test_config_id: "config-1" })).toBe("test_config_id exige test_mode");
   });
 
   it.each([
