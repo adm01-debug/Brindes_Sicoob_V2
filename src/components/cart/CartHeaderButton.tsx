@@ -315,7 +315,7 @@ function CartHeaderButtonConteudo() {
                       <div className="shrink-0 border-t border-border/40">
                       <div className={cn(CART_AUX_HEIGHT_CLASS, "p-3 space-y-2")}>
                         <CartPaBudgetBalance />
-                        <CartApprovalThresholdNotice items={activeCart.items} />
+                        <CartApprovalThresholdNotice items={activeCart.items} discountAmount={appliedCoupon?.discountAmount ?? 0} />
                         <CouponInput purchaseAmount={subtotal} onApplied={setAppliedCoupon} />
                       </div>
                       <div className="px-3 pb-3 space-y-2">
