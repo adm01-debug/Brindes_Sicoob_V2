@@ -79,6 +79,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/usuarios/promover", label: "Promover usuário", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Step-up de segurança aplicado no diálogo." },
   { path: "/admin/cadastros", label: "Cadastros", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/cadastros/produtos/novo", label: "Cadastrar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Grava no catalogo mestre via external-db-bridge." },
+  { path: "/admin/cadastros/produtos/:id", label: "Editar produto", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Edicao, historico de auditoria, duplicar e exportar PDF do catalogo mestre." },
   { path: "/admin/newsletter", label: "Newsletter", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/campanhas", label: "Campanhas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/centrais", label: "Centrais", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "sicoob_centrais_admin_* (is_admin)", category: "admin" },
