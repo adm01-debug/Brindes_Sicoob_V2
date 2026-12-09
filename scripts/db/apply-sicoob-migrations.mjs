@@ -401,8 +401,8 @@ const TARGETS = [
     sha256: "0b2309376190507d947057f3625d4890a060043e336cf4ab23dc34356cd77e68",
   },
   {
-    file: "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
-    sha256: "50c7d8edcba7f1940fe8ab0fb06384b6b976d881eb56a40747391bc1a4373c26",
+    file: "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+    sha256: "46a5a2bf03c48959c2b592b39760d7c0f74962f2dcdaf58591cc4d1e284d0319",
   },
   {
     file: "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",

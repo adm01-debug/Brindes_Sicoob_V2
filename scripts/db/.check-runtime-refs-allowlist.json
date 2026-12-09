@@ -41,7 +41,7 @@
         "coupon_redemptions": "tabela criada na migration 20261207120000_cupom_resgate_atomico.sql (ADM-18) - ainda nao aplicada ao Supabase remoto (DDL em producao); retirar apos aplicar e atualizar o inventario",
         "redeem_coupon": "RPC criada na migration 20261207120000_cupom_resgate_atomico.sql (ADM-18) - mesma pendencia de aplicacao; retirar apos aplicar e atualizar o inventario",
         "health_probe_runs": "tabela criada na migration 20261207260000_edg45_monitor_de_disponibilidade.sql (EDG-45) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
-        "monthly_health_reports": "tabela criada na migration 20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql (DOC-34) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
+        "monthly_health_reports": "tabela criada na migration 20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql (DOC-34; a 20261203020000 tinha typo ROWLEVEL e nunca foi aplicavel) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
         "ai_workflows": "tabela criada na migration 20261207010000_workflows_ia_persistidos.sql (DOC-33) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
         "record_ai_workflow_run": "RPC criada na migration 20261207010000_workflows_ia_persistidos.sql (DOC-33) - mesma pendencia de aplicacao; retirar apos aplicar",
         "audit_evidence": "tabela criada na migration 20261207250000_plax02_evidencias_de_auditoria.sql (PLA-X02) - ainda nao aplicada ao Supabase remoto; retirar apos aplicar",
