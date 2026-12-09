@@ -28,24 +28,33 @@ tabela de vínculo vendedor↔Bitrix no banco, corrigir `color_name`, assinar o 
 
 ## Camadas afetadas
 
-- 
+- Edge `supabase/functions/sync-quote-bitrix/` (+ `sync-rules.ts`), manifesto de autorização.
+- Banco: tabela `public.seller_bitrix_map` (migration `20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql`).
+- Front: botão "Sincronizar com CRM" em `/orcamentos/:id` (`QuoteViewPage`, `QuoteMobileActionBar`),
+  `useQuoteCrmSync`, `services/quoteCrmSync.ts`; painel de vínculo em `/admin/conexoes` > Bitrix24.
 
 ## Regras de negocio
 
 - ver `docs/agentes/regras-dominio.md`
+- Só orçamento `sent`, `viewed`, `approved` ou `approved_singular` sincroniza; agente só o próprio.
+- Reenvio é seguro: o n8n cria ou atualiza pelo `quote_id` interno; teto de 5 envios por minuto por orçamento.
 
 ## Raio de impacto
 
-- 
+- Nenhum dado existente muda (`quotes` tem 0 linhas); a edge só grava `quote_history` e chama `record_quote_bitrix_sync`.
 
 ## Dependencias
 
-- 
+- `N8N_QUOTE_WEBHOOK_URL` (sem ela o botão não aparece), `N8N_QUOTE_WEBHOOK_SECRET` (assinatura),
+  migration aplicada (`APLICAR`), edge publicada (`PUBLICAR`) e o fluxo n8n validando `X-Signature`.
 
 ## Criterio de aceite
 
-- 
+- Vendedor novo ganha responsável cadastrando o vínculo no painel, sem deploy.
+- Falha do n8n aparece na trilha do orçamento (`sync_error`) e o botão permite reenviar.
 
 ## Estado final
 
-- NAO INICIADO
+- PARCIAL (09/12/2026): feitos o vínculo vendedor ↔ Bitrix no banco, a assinatura HMAC, o botão e a trilha.
+  `color_name` já estava correto. **Fila durável com worker e cron NAO feita** (decisão de custo/perímetro do dono):
+  falha do n8n vira erro na tela e `sync_error` na trilha, com reenvio manual.

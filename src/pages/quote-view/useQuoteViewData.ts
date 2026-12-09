@@ -13,6 +13,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useQuotes, type Quote } from '@/hooks/quotes/useQuotes';
 import { useAuth } from '@/contexts/AuthContext';
+import { useQuoteCrmSync } from '@/hooks/quotes/useQuoteCrmSync';
 import { useQuoteApproval } from '@/hooks/useQuoteApproval';
 import { registrarAcessoOrcamento } from '@/hooks/useQuoteAccessLog';
 import { fetchQuoteDirectoryCompanies, selectCrmById } from '@/lib/crm-db';
@@ -289,12 +290,20 @@ export function useQuoteViewData(id: string | undefined) {
     setQuote: loaded.setQuote,
     logQuoteHistory,
   });
+  const crmSync = useQuoteCrmSync({
+    quoteId: loaded.quote?.id,
+    status: loaded.quote?.status,
+    onSynced: () => {
+      if (id) void fetchQuote(id).then(loaded.setQuote);
+    },
+  });
   const [showPresentation, setShowPresentation] = useState(false);
   return {
     ...loaded,
     ...pdf,
     ...sharing,
     ...bitrix,
+    ...crmSync,
     showPresentation,
     setShowPresentation,
     proposalData,
