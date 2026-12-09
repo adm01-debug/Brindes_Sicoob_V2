@@ -20,6 +20,7 @@ const sectionMap: Record<string, string> = {
   "/configuracoes": "Configurações",
   "/admin": "Administração",
   "/admin/temas": "Skins",
+  "/minhas-skins": "Skins",
   "/seguranca": "Segurança",
 
   // SICOOB Section

@@ -38,6 +38,7 @@ const routeLabels: Record<string, string> = {
   "/seguranca": "Segurança",
   "/estoque": "Dashboard de Estoque",
   "/admin/temas": "Skins",
+  "/minhas-skins": "Skins",
   "/carrinhos": "Carrinhos",
   "/gestor/compras": "Gestor de Compras",
   "/gestor/aprovacoes": "Aprovações",
