@@ -30,4 +30,13 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 44 | sicoob-quote-followup | `20 6 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_quote_followup();` |
 | 45 | sicoob-ownership-audit | `50 6 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_ownership_audit();` |
 | 47 | webhook-retry-failed | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.retry_failed_webhook_deliveries();` |
-| 48 | sicoob-sincroniza-cadastros | `20 4 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sincronizacao_cadastros()` |
+| 62 | workspace-notification-alert-retention | `17 4 * * *` | sim | postgres | postgres | `SELECT public.cleanup_workspace_notification_alerts();` |
+| 63 | sicoob-sincroniza-cadastros | `20 4 * * *` | sim | postgres | postgres | `SELECT public.dispatch_sincronizacao_cadastros()` |
+| 64 | sicoob-seasonal-peak-reminders | `10 11 * * *` | sim | postgres | postgres | `SELECT public.dispatch_seasonal_peak_reminders();` |
+| 65 | sicoob-monthly-health-report | `10 7 1 * *` | sim | postgres | postgres | `SELECT public.dispatch_sicoob_monthly_health_report();` |
+| 67 | sicoob-error-monitor | `*/10 * * * *` | sim | postgres | postgres | `SELECT public.dispatch_error_monitor();` |
+| 68 | digest-notifications | `0 8 * * *` | sim | postgres | postgres | `SELECT public.dispatch_digest_notifications();` |
+| 69 | sicoob-bitrix-sync-full | `10 7 * * *` | sim | postgres | postgres | `SELECT public.dispatch_bitrix_sync_full();` |
+| 70 | sicoob-portal-health-probe | `*/5 * * * *` | sim | postgres | postgres | `SELECT public.probe_sicoob_portal_health();` |
+| 71 | sicoob-portal-health-collect | `2-59/5 * * * *` | sim | postgres | postgres | `SELECT public.collect_sicoob_portal_health();` |
+| 72 | sicoob-webhook-health | `*/15 * * * *` | sim | postgres | postgres | `SELECT public.check_webhook_delivery_health();` |

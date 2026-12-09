@@ -32,8 +32,10 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| component_media_capa_so_imagem | CHECK | `CHECK (is_cover IS NOT TRUE OR media_type = 'image'::text)` |  |  | sim |
 | component_media_media_type_check | CHECK | `CHECK (media_type = ANY (ARRAY['image'::text, 'video'::text]))` |  |  | sim |
 | component_media_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| component_media_url_nao_vazia | CHECK | `CHECK (btrim(url) <> ''::text)` |  |  | sim |
 
 
 ## Índices
@@ -41,6 +43,8 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | component_media_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX component_media_pkey ON public.component_media USING btree (id)` |
+| component_media_uma_capa_por_componente | btree | component_id | sim | sim | `is_cover` | `CREATE UNIQUE INDEX component_media_uma_capa_por_componente ON public.component_media USING btree (component_id) WHERE is_cover` |
+| idx_component_media_componente_ordem | btree | component_id, sort_order, created_at | não | sim |  | `CREATE INDEX idx_component_media_componente_ordem ON public.component_media USING btree (component_id, sort_order, created_at)` |
 
 
 ## Policies (RLS)
@@ -88,7 +92,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_component_media_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

@@ -29,6 +29,13 @@ BEGIN
 
   PERFORM public.assert_sicoob_approval_actor(v_actor_id, v_order.id, NULL, false);
 
+  -- FE-092: acima do teto da cooperativa a decisao e da Diretoria.
+  IF public.sicoob_order_exceeds_board_ceiling(v_order) THEN
+    RAISE EXCEPTION USING ERRCODE = '23514',
+      MESSAGE = 'Pedido acima do teto da Diretoria: envie para aprovação da alçada superior.',
+      HINT = 'Use escalate_sicoob_order_above_board_ceiling(p_order_id, p_expected_status).';
+  END IF;
+
   SELECT limite_alcada INTO v_limit
     FROM public.pa_budgets
    WHERE pa_id = v_order.pa_id

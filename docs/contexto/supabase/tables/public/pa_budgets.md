@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 10 |
+| policies | 9 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -64,6 +64,7 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
+| public.pa_budget_adjustments | pa_budget_adjustments_pa_budget_id_fkey | pa_budget_id | CASCADE |
 | public.pa_budget_entries | pa_budget_entries_pa_budget_id_fkey | pa_budget_id | CASCADE |
 
 
@@ -170,23 +171,18 @@
 | USING | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (EXISTS ( SELECT 1    FROM postos_atendimento pa   WHERE ((pa.id = pa_budgets.pa_id) AND (pa.cooperativa_id = current_user_cooperativa_id()) AND has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)))` |
 | WITH CHECK |  |
 
-### `sicoob_merged_ef57a9c715eba979_update`
-
-| campo | valor |
-|---|---|
-| comando | UPDATE |
-| tipo | PERMISSIVE |
-| roles | authenticated, service_role |
-| USING | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (EXISTS ( SELECT 1    FROM postos_atendimento pa   WHERE ((pa.id = pa_budgets.pa_id) AND (pa.cooperativa_id = current_user_cooperativa_id()) AND has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (is_gerente_pa() AND (pa_id = ( SELECT p.pa_id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR is_gestor_compras())))` |
-| WITH CHECK | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (EXISTS ( SELECT 1    FROM postos_atendimento pa   WHERE ((pa.id = pa_budgets.pa_id) AND (pa.cooperativa_id = current_user_cooperativa_id()) AND has_role(( SELECT auth.uid() AS uid), 'gestor_compras'::app_role))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (is_gerente_pa() AND (pa_id = ( SELECT p.pa_id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR is_gestor_compras())))` |
-
 
 ## Triggers
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_pa_budget_respects_cooperativa_ceiling | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_pa_budget_respects_cooperativa_ceiling |
+| trg_pa_budget_value_authority_del | BEFORE | DELETE | ROW | enabled | public.assert_pa_budget_value_authority |
+| trg_pa_budget_value_authority_ins | BEFORE | INSERT | ROW | enabled | public.assert_pa_budget_value_authority |
+| trg_pa_budget_value_authority_upd | BEFORE | UPDATE | ROW | enabled | public.assert_pa_budget_value_authority |
 | trg_pa_budgets_updated | BEFORE | UPDATE | ROW | enabled | public.tg_set_updated_at |
+| trg_registrar_ajuste_verba_pa_ins | AFTER | INSERT | ROW | enabled | public.registrar_ajuste_verba_pa |
+| trg_registrar_ajuste_verba_pa_upd | AFTER | UPDATE | ROW | enabled | public.registrar_ajuste_verba_pa |
 | trg_sync_pa_budget_planejada | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_sync_pa_budget_planejada |
 | update_pa_budgets_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

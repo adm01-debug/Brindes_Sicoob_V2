@@ -2,7 +2,7 @@ CREATE OR REPLACE FUNCTION public.check_hardening_status()
  RETURNS jsonb
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'extensions'
 AS $function$
 DECLARE
   _is_admin boolean;
@@ -10,6 +10,7 @@ DECLARE
   _sensitive_realtime int;
   _pg_trgm_in_extensions boolean;
   _cleanup_job_active boolean;
+  _mfa_enforced boolean;
 BEGIN
   SELECT EXISTS (
     SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin'
@@ -36,9 +37,19 @@ BEGIN
     WHERE e.extname = 'pg_trgm' AND n.nspname = 'extensions'
   ) INTO _pg_trgm_in_extensions;
 
+  -- Nome real do job (DB-32). O antigo 'cleanup-security-logs-daily' nunca existiu.
   SELECT EXISTS (
-    SELECT 1 FROM cron.job WHERE jobname = 'cleanup-security-logs-daily' AND active = true
+    SELECT 1 FROM cron.job WHERE jobname = 'cleanup-security-logs' AND active = true
   ) INTO _cleanup_job_active;
+
+  -- MFA medido, nao assumido: precisa de fator verificado em admin/dev ativo.
+  SELECT EXISTS (
+    SELECT 1
+    FROM auth.mfa_factors factor
+    JOIN public.user_roles role ON role.user_id = factor.user_id
+    WHERE factor.status = 'verified'
+      AND role.role IN ('admin', 'dev')
+  ) INTO _mfa_enforced;
 
   RETURN jsonb_build_object(
     'private_buckets_count', _private_buckets,
@@ -47,7 +58,7 @@ BEGIN
     'realtime_isolation_ok', _sensitive_realtime = 0,
     'pg_trgm_in_extensions', _pg_trgm_in_extensions,
     'cleanup_job_active', _cleanup_job_active,
-    'mfa_enforced_in_app', true,
+    'mfa_enforced_in_app', _mfa_enforced,
     'checked_at', now()
   );
 END;

@@ -38,7 +38,7 @@ BEGIN
     INSERT INTO public.workspace_notifications (user_id, title, message, type, category, action_url, metadata)
     SELECT ur.user_id,
            'Falhas na entrega de webhooks',
-           format('%s: %s de %s entregas falharam nos �ltimos 15 minutos (%s%%).',
+           format('%s: %s de %s entregas falharam nos últimos 15 minutos (%s%%).',
                   v_source, v_failures, v_total, v_rate),
            'error',
            'integrations',

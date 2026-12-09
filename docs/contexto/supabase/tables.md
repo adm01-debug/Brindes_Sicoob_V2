@@ -5,7 +5,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [private._backup_workspace_notifications_20261202](tables/private/backup_workspace_notifications_20261202.md) | table | sim | 0 | 11 | não |  |
-| [private.quote_price_attestations](tables/private/quote_price_attestations.md) | table | sim | 0 | 9 | não | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. |
+| [private.quote_price_attestations](tables/private/quote_price_attestations.md) | table | sim | 0 | 14 | não | Atestados transitórios e privados de preços validados pela Edge contra o catálogo autoritativo. |
 | [public._backup_custom_kits_pinned_20261118](tables/public/backup_custom_kits_pinned_20261118.md) | table | sim | 1 | 6 | não | Estado de is_pinned/last_used_at/updated_at dos kits fixados imediatamente antes de 20261118130400_pin_custom_kit_atomically. RLS habilitada sem policy: somente superusuario e o owner da tabela leem. |
 | [public.access_blocked_log](tables/public/access_blocked_log.md) | table | sim | 2 | 10 | não |  |
 | [public.access_security_settings](tables/public/access_security_settings.md) | table | sim | 1 | 8 | não |  |
@@ -34,7 +34,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.ai_usage_events](tables/public/ai_usage_events.md) | table | sim | 2 | 6 | não |  |
 | [public.ai_usage_logs](tables/public/ai_usage_logs.md) | table | sim | 3 | 13 | não |  |
 | [public.ai_usage_quotas](tables/public/ai_usage_quotas.md) | table | sim | 4 | 6 | não |  |
+| [public.ai_workflows](tables/public/ai_workflows.md) | table | sim | 4 | 11 | não | ADM-31: definicao persistida dos fluxos do canvas "Workflows IA". A execucao e feita por execute_ai_workflow(). |
 | [public.art_file_attachments](tables/public/art_file_attachments.md) | table | sim | 4 | 13 | não |  |
+| [public.audit_evidence](tables/public/audit_evidence.md) | table | sim | 2 | 13 | não | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. |
 | [public.audit_log](tables/public/audit_log.md) | table | sim | 2 | 10 | não |  |
 | [public.bitrix_clients](tables/public/bitrix_clients.md) | table | sim | 1 | 16 | não |  |
 | [public.bitrix_deals](tables/public/bitrix_deals.md) | table | sim | 1 | 11 | não |  |
@@ -62,6 +64,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cooperativas](tables/public/cooperativas.md) | table | sim | 4 | 15 | não |  |
 | [public.cooperativas_parceiras](tables/public/cooperativas_parceiras.md) | table | sim | 1 | 9 | não |  |
 | [public.cost_centers](tables/public/cost_centers.md) | table | sim | 2 | 8 | não |  |
+| [public.coupon_redemptions](tables/public/coupon_redemptions.md) | table | sim | 2 | 10 | não |  |
 | [public.coupons](tables/public/coupons.md) | table | sim | 1 | 13 | não |  |
 | [public.custom_kits](tables/public/custom_kits.md) | table | sim | 4 | 23 | sim |  |
 | [public.device_login_notifications](tables/public/device_login_notifications.md) | table | sim | 1 | 9 | sim |  |
@@ -85,8 +88,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.follow_up_reminders](tables/public/follow_up_reminders.md) | table | sim | 1 | 12 | não |  |
 | [public.generated_mockups](tables/public/generated_mockups.md) | table | sim | 1 | 20 | não |  |
 | [public.hardening_health_snapshots](tables/public/hardening_health_snapshots.md) | table | sim | 1 | 7 | não |  |
+| [public.health_probe_runs](tables/public/health_probe_runs.md) | table | sim | 1 | 7 | não | EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos. |
 | [public.inbound_webhook_endpoints](tables/public/inbound_webhook_endpoints.md) | table | sim | 1 | 14 | não |  |
 | [public.inbound_webhook_events](tables/public/inbound_webhook_events.md) | table | sim | 2 | 9 | não |  |
+| [public.industry_recommendation_products](tables/public/industry_recommendation_products.md) | table | sim | 2 | 9 | não |  |
+| [public.industry_recommendations](tables/public/industry_recommendations.md) | table | sim | 2 | 10 | não |  |
 | [public.integration_credentials](tables/public/integration_credentials.md) | table | sim | 4 | 9 | não |  |
 | [public.ip_access_control](tables/public/ip_access_control.md) | table | sim | 2 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 1 | 7 | não |  |
@@ -112,12 +118,13 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.mockup_prompt_configs](tables/public/mockup_prompt_configs.md) | table | sim | 1 | 10 | não |  |
 | [public.mockup_prompt_history](tables/public/mockup_prompt_history.md) | table | sim | 2 | 10 | não |  |
 | [public.mockup_templates](tables/public/mockup_templates.md) | table | sim | 4 | 14 | não |  |
+| [public.monthly_health_reports](tables/public/monthly_health_reports.md) | table | sim | 1 | 9 | não | DOC-34: um ciclo por mes do relatorio de saude enviado a gestao. `period` unico garante um e-mail por mes; `sent_at` nulo = gravado e nao entregue. |
 | [public.newsletter_subscribers](tables/public/newsletter_subscribers.md) | table | sim | 5 | 7 | não |  |
-| [public.notification_channels](tables/public/notification_channels.md) | table | sim | 4 | 6 | não |  |
+| [public.notification_channels](tables/public/notification_channels.md) | table | sim | 4 | 6 | não | Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK). |
 | [public.notification_digests](tables/public/notification_digests.md) | table | sim | 1 | 9 | não |  |
 | [public.notification_logs](tables/public/notification_logs.md) | table | sim | 1 | 8 | não |  |
 | [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 1 | 11 | não | Preferências privadas de entrega e agrupamento de notificações de cada usuário. |
-| [public.notification_templates](tables/public/notification_templates.md) | table | sim | 1 | 9 | não |  |
+| [public.notification_templates](tables/public/notification_templates.md) | table | sim | 4 | 11 | não | Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin(). |
 | [public.notifications](tables/public/notifications.md) | table | sim | 4 | 25 | sim |  |
 | [public.optimization_queue](tables/public/optimization_queue.md) | table | sim | 1 | 14 | não |  |
 | [public.optimization_queue_runs](tables/public/optimization_queue_runs.md) | table | sim | 1 | 8 | não |  |
@@ -141,16 +148,17 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.outbound_webhooks](tables/public/outbound_webhooks.md) | table | sim | 1 | 17 | não |  |
 | [public.ownership_audit_reports](tables/public/ownership_audit_reports.md) | table | sim | 3 | 11 | não |  |
 | [public.ownership_repair_logs](tables/public/ownership_repair_logs.md) | table | sim | 1 | 13 | não |  |
+| [public.pa_budget_adjustments](tables/public/pa_budget_adjustments.md) | table | sim | 2 | 11 | não |  |
 | [public.pa_budget_allocations](tables/public/pa_budget_allocations.md) | table | sim | 4 | 6 | não |  |
 | [public.pa_budget_entries](tables/public/pa_budget_entries.md) | table | sim | 2 | 13 | não |  |
-| [public.pa_budgets](tables/public/pa_budgets.md) | table | sim | 10 | 16 | não |  |
+| [public.pa_budgets](tables/public/pa_budgets.md) | table | sim | 9 | 16 | não |  |
 | [public.pa_category_thresholds](tables/public/pa_category_thresholds.md) | table | sim | 4 | 5 | não |  |
 | [public.pa_notification_settings](tables/public/pa_notification_settings.md) | table | sim | 6 | 7 | não |  |
-| [public.pa_singularidades](tables/public/pa_singularidades.md) | table | sim | 4 | 7 | não |  |
+| [public.pa_singularidades](tables/public/pa_singularidades.md) | table | sim | 4 | 7 | não | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 8 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 4 | 7 | não |  |
 | [public.personalization_simulations](tables/public/personalization_simulations.md) | table | sim | 4 | 12 | não |  |
-| [public.pontos_atendimento](tables/public/pontos_atendimento.md) | table | sim | 4 | 10 | não |  |
+| [public.pontos_atendimento](tables/public/pontos_atendimento.md) | table | sim | 4 | 10 | não | LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
 | [public.portfolio_items](tables/public/portfolio_items.md) | table | sim | 4 | 11 | não |  |
 | [public.postos_atendimento](tables/public/postos_atendimento.md) | table | sim | 4 | 11 | não |  |
 | [public.price_history](tables/public/price_history.md) | table | sim | 1 | 5 | não |  |
@@ -169,6 +177,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.profiles](tables/public/profiles.md) | table | sim | 3 | 20 | não |  |
 | [public.public_token_failures](tables/public/public_token_failures.md) | table | sim | 2 | 8 | não |  |
 | [public.push_subscriptions](tables/public/push_subscriptions.md) | table | sim | 1 | 10 | não |  |
+| [public.qa_block_monitor_runs](tables/public/qa_block_monitor_runs.md) | table | sim | 1 | 6 | não | QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry(). |
 | [public.qa_release_evidences](tables/public/qa_release_evidences.md) | table | sim | 4 | 8 | não |  |
 | [public.qa_releases](tables/public/qa_releases.md) | table | sim | 4 | 8 | não |  |
 | [public.qa_rls_audits](tables/public/qa_rls_audits.md) | table | sim | 1 | 8 | não |  |
@@ -185,7 +194,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.quote_items](tables/public/quote_items.md) | table | sim | 4 | 31 | não |  |
 | [public.quote_save_idempotency](tables/public/quote_save_idempotency.md) | table | sim | 2 | 5 | não |  |
 | [public.quote_templates](tables/public/quote_templates.md) | table | sim | 4 | 19 | não |  |
-| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 57 | sim |  |
+| [public.quotes](tables/public/quotes.md) | table | sim | 4 | 60 | sim |  |
 | [public.request_rate_limits](tables/public/request_rate_limits.md) | table | sim | 2 | 8 | não |  |
 | [public.rls_denial_log](tables/public/rls_denial_log.md) | table | sim | 4 | 16 | não |  |
 | [public.role_migration_batches](tables/public/role_migration_batches.md) | table | sim | 4 | 14 | não |  |
@@ -195,10 +204,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 11 | não |  |
 | [public.saved_trends_views](tables/public/saved_trends_views.md) | table | sim | 1 | 6 | não |  |
 | [public.scheduled_exports](tables/public/scheduled_exports.md) | table | sim | 1 | 11 | não |  |
-| [public.scheduled_notifications](tables/public/scheduled_notifications.md) | table | sim | 1 | 11 | não |  |
+| [public.scheduled_notifications](tables/public/scheduled_notifications.md) | table | sim | 1 | 16 | não |  |
 | [public.scheduled_reports](tables/public/scheduled_reports.md) | table | sim | 4 | 12 | não |  |
 | [public.search_analytics](tables/public/search_analytics.md) | table | sim | 2 | 8 | sim | Telemetria imutável de buscas: authenticated possui apenas SELECT/INSERT sujeitos à RLS. |
 | [public.secret_rotation_log](tables/public/secret_rotation_log.md) | table | sim | 2 | 8 | não |  |
+| [public.seller_bitrix_map](tables/public/seller_bitrix_map.md) | table | sim | 4 | 5 | não | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. |
 | [public.seller_cart_items](tables/public/seller_cart_items.md) | table | sim | 1 | 14 | não |  |
 | [public.seller_carts](tables/public/seller_carts.md) | table | sim | 1 | 10 | não |  |
 | [public.seller_discount_limits](tables/public/seller_discount_limits.md) | table | sim | 4 | 7 | não |  |
@@ -233,7 +243,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sicoob_temas](tables/public/sicoob_temas.md) | table | sim | 1 | 5 | não |  |
 | [public.simulator_wizard_drafts](tables/public/simulator_wizard_drafts.md) | table | sim | 4 | 9 | não |  |
 | [public.sincronizacoes_execucoes](tables/public/sincronizacoes_execucoes.md) | table | sim | 1 | 10 | não | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. |
-| [public.singulares](tables/public/singulares.md) | table | sim | 1 | 9 | não |  |
+| [public.singulares](tables/public/singulares.md) | table | sim | 1 | 9 | não | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. |
 | [public.step_up_audit_log](tables/public/step_up_audit_log.md) | table | sim | 1 | 11 | não |  |
 | [public.step_up_challenges](tables/public/step_up_challenges.md) | table | sim | 1 | 14 | não |  |
 | [public.step_up_tokens](tables/public/step_up_tokens.md) | table | sim | 1 | 10 | não |  |
@@ -244,13 +254,15 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_comparisons](tables/public/user_comparisons.md) | table | sim | 4 | 12 | não |  |
 | [public.user_known_devices](tables/public/user_known_devices.md) | table | sim | 1 | 13 | não |  |
 | [public.user_onboarding](tables/public/user_onboarding.md) | table | sim | 4 | 9 | não |  |
+| [public.user_passkeys](tables/public/user_passkeys.md) | table | sim | 2 | 9 | não |  |
 | [public.user_preferences](tables/public/user_preferences.md) | table | sim | 3 | 7 | não |  |
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 4 | 3 | não |  |
 | [public.video_variant_links](tables/public/video_variant_links.md) | table | sim | 4 | 8 | não |  |
 | [public.voice_command_logs](tables/public/voice_command_logs.md) | table | sim | 2 | 9 | não |  |
-| [public.webhook_configs](tables/public/webhook_configs.md) | table | sim | 1 | 14 | não |  |
+| [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 1 | 6 | não | Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated. |
+| [public.webhook_configs](tables/public/webhook_configs.md) | table | sim | 4 | 19 | não |  |
 | [public.webhook_deliveries](tables/public/webhook_deliveries.md) | table | sim | 2 | 11 | não |  |
 | [public.webhook_delivery_metrics](tables/public/webhook_delivery_metrics.md) | table | sim | 8 | 15 | não |  |
-| [public.webhook_logs](tables/public/webhook_logs.md) | table | sim | 1 | 9 | não |  |
+| [public.webhook_logs](tables/public/webhook_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.webhook_retry_claims](tables/public/webhook_retry_claims.md) | table | sim | 1 | 7 | não | Reserva durável de tentativas antes do enqueue assíncrono; não representa uma entrega nem participa das métricas de sucesso/falha. |
 | [public.workspace_notifications](tables/public/workspace_notifications.md) | table | sim | 4 | 10 | não |  |

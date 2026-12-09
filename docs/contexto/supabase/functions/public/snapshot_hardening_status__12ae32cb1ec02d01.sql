@@ -2,13 +2,14 @@ CREATE OR REPLACE FUNCTION public.snapshot_hardening_status()
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
- SET search_path TO 'public'
+ SET search_path TO 'public', 'extensions'
 AS $function$
 DECLARE
   _private_buckets int;
   _sensitive_realtime int;
   _pg_trgm_in_extensions boolean;
   _cleanup_job_active boolean;
+  _mfa_enforced boolean;
   _failures text[] := ARRAY[]::text[];
   _score int := 0;
   _max int := 5;
@@ -28,7 +29,7 @@ BEGIN
     AND schemaname = 'public'
     AND tablename IN ('discount_approval_requests','kit_variants','kit_comments');
   IF _sensitive_realtime = 0 THEN _score := _score + 1;
-  ELSE _failures := _failures || format('Tabelas sensíveis em realtime: %s', _sensitive_realtime); END IF;
+  ELSE _failures := _failures || format('Tabelas sensiveis em realtime: %s', _sensitive_realtime); END IF;
 
   SELECT EXISTS (
     SELECT 1 FROM pg_extension e
@@ -36,23 +37,30 @@ BEGIN
     WHERE e.extname = 'pg_trgm' AND n.nspname = 'extensions'
   ) INTO _pg_trgm_in_extensions;
   IF _pg_trgm_in_extensions THEN _score := _score + 1;
-  ELSE _failures := _failures || ARRAY['pg_trgm fora do schema extensions']; END IF;
+  ELSE _failures := _failures || 'pg_trgm fora do schema extensions'; END IF;
 
   SELECT EXISTS (
-    SELECT 1 FROM cron.job WHERE jobname = 'cleanup-security-logs-daily' AND active = true
+    SELECT 1 FROM cron.job WHERE jobname = 'cleanup-security-logs' AND active = true
   ) INTO _cleanup_job_active;
   IF _cleanup_job_active THEN _score := _score + 1;
-  ELSE _failures := _failures || ARRAY['Job cleanup-security-logs-daily inativo']; END IF;
+  ELSE _failures := _failures || 'Job cleanup-security-logs inativo'; END IF;
 
-  -- MFA enforced em app — assumido true (controlado em código)
-  _score := _score + 1;
+  SELECT EXISTS (
+    SELECT 1
+    FROM auth.mfa_factors factor
+    JOIN public.user_roles role ON role.user_id = factor.user_id
+    WHERE factor.status = 'verified'
+      AND role.role IN ('admin', 'dev')
+  ) INTO _mfa_enforced;
+  IF _mfa_enforced THEN _score := _score + 1;
+  ELSE _failures := _failures || 'Nenhum fator MFA verificado em admin/dev'; END IF;
 
   _details := jsonb_build_object(
     'private_buckets_count', _private_buckets,
     'sensitive_realtime_count', _sensitive_realtime,
     'pg_trgm_in_extensions', _pg_trgm_in_extensions,
     'cleanup_job_active', _cleanup_job_active,
-    'mfa_enforced_in_app', true
+    'mfa_enforced_in_app', _mfa_enforced
   );
 
   INSERT INTO public.hardening_health_snapshots (score, max_score, failures, details)

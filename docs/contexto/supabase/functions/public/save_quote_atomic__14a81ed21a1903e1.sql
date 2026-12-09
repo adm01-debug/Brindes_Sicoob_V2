@@ -87,8 +87,22 @@ BEGIN
       END IF;
       v_setup_cost := COALESCE(NULLIF(v_personalization ->> 'setup_cost', '')::numeric, 0);
       v_personalization_unit_cost := COALESCE(NULLIF(v_personalization ->> 'unit_cost', '')::numeric, 0);
-      v_personalization_total := COALESCE(NULLIF(v_personalization ->> 'total_cost', '')::numeric, 0);
       v_personalized_quantity := COALESCE(NULLIF(v_personalization ->> 'personalized_quantity', '')::integer, v_quantity);
+      -- PLA-T037: o total da personalização não é aceito como veio; é derivado
+      -- da tabela (setup + unitário x quantidade recebida).
+      v_personalization_total := COALESCE(
+        round(v_setup_cost + (v_personalization_unit_cost * v_personalized_quantity), 2),
+        0
+      );
+      -- A tela exibe o custo unit?rio arredondado a centavo (total / qtd); o
+      -- total enviado pode vir desse unit?rio arredondado, at? meio centavo por pe?a.
+      IF v_personalization ? 'total_cost'
+         AND (v_personalization ->> 'total_cost') <> ''
+         AND abs(COALESCE((v_personalization ->> 'total_cost')::numeric, 0) - v_personalization_total)
+             > GREATEST(0.01, 0.005 * v_personalized_quantity) THEN
+        RAISE EXCEPTION USING ERRCODE = '22023',
+          MESSAGE = format('O total da personalização do item %s não corresponde a setup + custo unitário x quantidade.', v_ordinal);
+      END IF;
       IF v_setup_cost < 0 OR v_personalization_unit_cost < 0 OR v_personalization_total < 0
          OR v_personalized_quantity <= 0
          OR COALESCE(NULLIF(v_personalization ->> 'colors_count', '')::integer, 1) <= 0
@@ -277,7 +291,9 @@ BEGIN
         NULLIF(v_item ->> 'product_sku', ''), NULLIF(v_item ->> 'product_image_url', ''),
         v_quantity, v_unit_price, v_unit_cost,
         round(v_quantity * v_unit_price + COALESCE((
-          SELECT sum(COALESCE(NULLIF(value ->> 'total_cost', '')::numeric, 0))
+          SELECT sum(round(COALESCE(NULLIF(value ->> 'setup_cost', '')::numeric, 0)
+            + COALESCE(NULLIF(value ->> 'unit_cost', '')::numeric, 0)
+              * COALESCE(NULLIF(value ->> 'personalized_quantity', '')::integer, v_quantity), 2))
           FROM jsonb_array_elements(COALESCE(v_item -> 'personalizations', '[]'::jsonb))
         ), 0), 2),
         NULLIF(v_item ->> 'color_name', ''), NULLIF(v_item ->> 'color_hex', ''),
@@ -297,7 +313,9 @@ BEGIN
         unit_price = v_unit_price,
         unit_cost = v_unit_cost,
         subtotal = round(v_quantity * v_unit_price + COALESCE((
-          SELECT sum(COALESCE(NULLIF(value ->> 'total_cost', '')::numeric, 0))
+          SELECT sum(round(COALESCE(NULLIF(value ->> 'setup_cost', '')::numeric, 0)
+            + COALESCE(NULLIF(value ->> 'unit_cost', '')::numeric, 0)
+              * COALESCE(NULLIF(value ->> 'personalized_quantity', '')::integer, v_quantity), 2))
           FROM jsonb_array_elements(COALESCE(v_item -> 'personalizations', '[]'::jsonb))
         ), 0), 2),
         color_name = NULLIF(v_item ->> 'color_name', ''),
@@ -357,7 +375,9 @@ BEGIN
         NULLIF(v_personalization ->> 'personalized_quantity', '')::integer,
         COALESCE(NULLIF(v_personalization ->> 'setup_cost', '')::numeric, 0),
         COALESCE(NULLIF(v_personalization ->> 'unit_cost', '')::numeric, 0),
-        COALESCE(NULLIF(v_personalization ->> 'total_cost', '')::numeric, 0),
+        round(COALESCE(NULLIF(v_personalization ->> 'setup_cost', '')::numeric, 0)
+          + COALESCE(NULLIF(v_personalization ->> 'unit_cost', '')::numeric, 0)
+            * COALESCE(NULLIF(v_personalization ->> 'personalized_quantity', '')::integer, v_quantity), 2),
         NULLIF(v_personalization ->> 'notes', '')
       );
     END LOOP;

@@ -6,6 +6,8 @@
 | public.access_blocked_log | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.access_security_settings | updated_by | auth.users | id | NO ACTION | NO ACTION |
 | public.admin_config_audit | changed_by | auth.users | id | NO ACTION | NO ACTION |
+| public.ai_workflows | owner_id | auth.users | id | CASCADE | NO ACTION |
+| public.audit_evidence | reviewed_by | auth.users | id | SET NULL | NO ACTION |
 | public.audit_log | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.bitrix_sync_logs | synced_by | auth.users | id | NO ACTION | NO ACTION |
 | public.blog_posts | author_id | auth.users | id | NO ACTION | NO ACTION |
@@ -23,6 +25,8 @@
 | public.cooperativas | central_id | public.sicoob_centrais | id | NO ACTION | NO ACTION |
 | public.cooperativas | sicoob_tema_id | public.sicoob_temas | id | NO ACTION | NO ACTION |
 | public.cost_centers | cooperativa_id | public.cooperativas | id | CASCADE | NO ACTION |
+| public.coupon_redemptions | coupon_id | public.coupons | id | CASCADE | NO ACTION |
+| public.coupon_redemptions | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.device_login_notifications | device_id | public.user_known_devices | id | CASCADE | NO ACTION |
 | public.discount_approval_requests | quote_id | public.quotes | id | CASCADE | NO ACTION |
 | public.expert_conversations | seller_id | auth.users | id | CASCADE | NO ACTION |
@@ -35,6 +39,7 @@
 | public.favorite_items | list_id | public.favorite_lists | id | CASCADE | NO ACTION |
 | public.follow_up_reminders | seller_id | auth.users | id | CASCADE | NO ACTION |
 | public.inbound_webhook_events | endpoint_id | public.inbound_webhook_endpoints | id | CASCADE | NO ACTION |
+| public.industry_recommendation_products | recommendation_id | public.industry_recommendations | id | CASCADE | NO ACTION |
 | public.ip_whitelist | created_by | auth.users | id | NO ACTION | NO ACTION |
 | public.kit_collaborators | kit_id | public.custom_kits | id | CASCADE | NO ACTION |
 | public.kit_comments | kit_id | public.custom_kits | id | CASCADE | NO ACTION |
@@ -58,6 +63,7 @@
 | public.notification_digests | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.notification_logs | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.notification_preferences | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.notification_templates | updated_by | auth.users | id | SET NULL | NO ACTION |
 | public.notifications | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.optimization_queue_runs | queue_id | public.optimization_queue | id | CASCADE | NO ACTION |
 | public.order_approval_history | approver_id | auth.users | id | NO ACTION | NO ACTION |
@@ -96,6 +102,9 @@
 | public.organization_members | organization_id | public.organizations | id | CASCADE | NO ACTION |
 | public.organization_members | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.ownership_repair_logs | report_id | public.ownership_audit_reports | id | SET NULL | NO ACTION |
+| public.pa_budget_adjustments | actor_id | auth.users | id | SET NULL | NO ACTION |
+| public.pa_budget_adjustments | pa_budget_id | public.pa_budgets | id | CASCADE | NO ACTION |
+| public.pa_budget_adjustments | pa_id | public.postos_atendimento | id | CASCADE | NO ACTION |
 | public.pa_budget_allocations | cost_center_id | public.cost_centers | id | RESTRICT | NO ACTION |
 | public.pa_budget_allocations | order_id | public.sicoob_orders | id | CASCADE | NO ACTION |
 | public.pa_budget_entries | actor_id | auth.users | id | SET NULL | NO ACTION |
@@ -231,7 +240,9 @@
 | public.telemetry_events | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.telemetry_logs | user_id | auth.users | id | NO ACTION | NO ACTION |
 | public.user_onboarding | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.user_passkeys | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_roles | user_id | auth.users | id | CASCADE | NO ACTION |
+| public.webauthn_challenges | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.webhook_configs | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.webhook_deliveries | webhook_id | public.outbound_webhooks | id | CASCADE | NO ACTION |
 | public.webhook_logs | webhook_id | public.webhook_configs | id | CASCADE | NO ACTION |

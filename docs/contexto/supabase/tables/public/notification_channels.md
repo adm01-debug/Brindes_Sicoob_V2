@@ -1,5 +1,7 @@
 # public.notification_channels
 
+> Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -28,8 +30,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| notification_channels_config_check | CHECK | `CHECK (jsonb_typeof(config) = 'object'::text AND config::text !~* '"[a-z0-9_-]*(apikey\|api[_-]?key\|authorization\|password\|secret\|token\|bearer\|cookie\|service[_-]?role\|webhook)[a-z0-9_-]*"\s*:'::text AND config::text !~ 'eyJ[A-Za-z0-9_-]{10,}[.][A-Za-z0-9_-]{10,}'::text)` |  |  | sim |
+| notification_channels_name_check | CHECK | `CHECK (name = ANY (ARRAY['email'::text, 'push'::text, 'whatsapp'::text, 'sms'::text]))` |  |  | sim |
 | notification_channels_name_key | UNIQUE | `UNIQUE (name)` |  |  | sim |
 | notification_channels_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| notification_channels_provider_check | CHECK | `CHECK (name = 'email'::text AND provider_name = 'resend'::text OR name = 'push'::text AND provider_name = 'webpush'::text OR name = 'whatsapp'::text AND provider_name = 'whatsapp_cloud'::text OR name = 'sms'::text AND provider_name = 'twilio'::text)` |  |  | sim |
+| notification_channels_so_com_entrega_check | CHECK | `CHECK ((name = ANY (ARRAY['email'::text, 'push'::text])) OR is_active IS NOT TRUE)` |  |  | sim |
 
 
 ## Índices
@@ -59,7 +65,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated, service_role |
-| USING | `((pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND is_admin(( SELECT auth.uid() AS uid))) OR (pg_has_role(CURRENT_USER, 'authenticated'::name, 'member'::text) AND true))` |
+| USING | `is_admin(( SELECT auth.uid() AS uid))` |
 | WITH CHECK |  |
 
 ### `sicoob_merged_745e5f5111ce2137_delete`

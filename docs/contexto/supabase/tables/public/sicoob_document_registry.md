@@ -42,12 +42,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| sicoob_document_registry_byte_size_check | CHECK | `CHECK (byte_size > 0 AND byte_size <= 10485760)` |  |  | sim |
+| sicoob_document_registry_byte_size_check | CHECK | `CHECK (byte_size > 0 AND byte_size <= 20971520)` |  |  | sim |
 | sicoob_document_registry_final_path_key | UNIQUE | `UNIQUE (final_path)` |  |  | sim |
-| sicoob_document_registry_linked_entity_check | CHECK | `CHECK (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text]))` |  |  | sim |
+| sicoob_document_registry_linked_entity_check | CHECK | `CHECK (linked_entity IS NULL OR (linked_entity = ANY (ARRAY['invoice'::text, 'shipment'::text, 'artwork'::text])))` |  |  | sim |
 | sicoob_document_registry_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (order_id) REFERENCES sicoob_orders(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | sicoob_document_registry_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| sicoob_document_registry_purpose_check | CHECK | `CHECK (purpose = ANY (ARRAY['invoice_pdf'::text, 'invoice_xml'::text, 'delivery_proof'::text]))` |  |  | sim |
+| sicoob_document_registry_purpose_check | CHECK | `CHECK (purpose = ANY (ARRAY['invoice_pdf'::text, 'invoice_xml'::text, 'delivery_proof'::text, 'artwork'::text, 'artwork_pdf'::text]))` |  |  | sim |
 | sicoob_document_registry_quarantine_path_key | UNIQUE | `UNIQUE (quarantine_path)` |  |  | sim |
 | sicoob_document_registry_scan_evidence_check | CHECK | `CHECK (jsonb_typeof(scan_evidence) = 'object'::text AND scan_evidence @> '{"clean": true}'::jsonb)` |  |  | sim |
 | sicoob_document_registry_scan_evidence_sha256_match | CHECK | `CHECK (NOT jsonb_typeof(scan_evidence -> 'sha256'::text) IS DISTINCT FROM 'string'::text AND NOT lower(scan_evidence ->> 'sha256'::text) IS DISTINCT FROM sha256) NOT VALID` |  |  | não |

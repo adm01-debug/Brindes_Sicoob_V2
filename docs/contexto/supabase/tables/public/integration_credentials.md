@@ -93,6 +93,7 @@
 |---|---|---|---|---|---|
 | sync_external_connections_on_credential_change | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trg_sync_external_connections |
 | trg_fill_integration_credential_metadata | BEFORE | INSERT OR UPDATE | ROW | enabled | public.fill_integration_credential_metadata |
+| trg_integration_credentials_require_aal2 | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.assert_aal2_for_privileged_write |
 
 
 ## Grants

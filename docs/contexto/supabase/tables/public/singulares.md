@@ -1,5 +1,7 @@
 # public.singulares
 
+> LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

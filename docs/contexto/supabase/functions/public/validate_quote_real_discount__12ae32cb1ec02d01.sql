@@ -5,9 +5,12 @@ CREATE OR REPLACE FUNCTION public.validate_quote_real_discount()
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
+  -- Mesmo valor de DEFAULT_LIMIT em src/pages/admin/SellerDiscountLimitsAdminPage.tsx.
+  c_default_limit constant numeric := 5;
   v_markup numeric := COALESCE(NEW.negotiation_markup_percent, 0);
   v_apparent_pct numeric := COALESCE(NEW.discount_percent, 0);
   v_presented numeric := COALESCE(NEW.subtotal, 0);
+  v_discount numeric;
   v_real_sub numeric;
   v_final numeric;
   v_real_pct numeric;
@@ -18,7 +21,12 @@ BEGIN
     THEN v_presented / (1 + v_markup / 100)
     ELSE v_presented
   END;
-  v_final := v_presented * (1 - v_apparent_pct / 100);
+  -- EXT-AUD10-01: desconto em reais também consome alçada.
+  v_discount := GREATEST(
+    COALESCE(NEW.discount_amount, 0),
+    ROUND(v_presented * v_apparent_pct / 100, 2)
+  );
+  v_final := v_presented - v_discount;
   v_real_pct := CASE WHEN v_real_sub > 0
     THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2)
     ELSE 0
@@ -43,7 +51,10 @@ BEGIN
       FROM public.seller_discount_limits
       WHERE user_id = NEW.seller_id;
 
-      IF v_max_allowed IS NOT NULL AND v_real_pct > v_max_allowed
+      -- EXT-AUD10-01: sem linha, o vendedor herda o padrão global (a tela diz 5%).
+      v_max_allowed := COALESCE(v_max_allowed, c_default_limit);
+
+      IF v_real_pct > v_max_allowed
          AND NOT EXISTS (
            SELECT 1
            FROM public.discount_approval_requests dar

@@ -73,6 +73,9 @@
 | 55 | `catalog_valid_until` | `timestamp with time zone` | sim |  |  | Validade da consulta ao catálogo usada na recompra; não representa reserva de estoque. |
 | 56 | `catalog_stock_is_reserved` | `boolean` | não | `false` |  | Sempre false: o catálogo mestre é somente consulta e não reserva estoque. |
 | 57 | `reorder_price_changed_items` | `integer` | não | `0` |  |  |
+| 58 | `taxes_included` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos já embutidos no total. Vazio = situação não declarada. |
+| 59 | `taxes_pending` | `text[]` | não | `'{}'::text[]` |  | PLB-10: tributos que só são calculados na emissão da nota fiscal. |
+| 60 | `tax_note` | `text` | sim |  |  | PLB-10: ressalva livre do vendedor sobre a tributação da proposta. |
 
 
 ## Constraints
@@ -93,6 +96,8 @@
 | quotes_reorder_source_order_id_fkey | FOREIGN KEY | `FOREIGN KEY (reorder_source_order_id) REFERENCES sicoob_orders(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | quotes_reorder_source_quote_id_fkey | FOREIGN KEY | `FOREIGN KEY (reorder_source_quote_id) REFERENCES quotes(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | quotes_singular_id_fkey | FOREIGN KEY | `FOREIGN KEY (singular_id) REFERENCES cooperativas(id)` | NO ACTION | NO ACTION | sim |
+| quotes_taxes_included_sem_vazio | CHECK | `CHECK (array_position(taxes_included, ''::text) IS NULL)` |  |  | sim |
+| quotes_taxes_pending_sem_vazio | CHECK | `CHECK (array_position(taxes_pending, ''::text) IS NULL)` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -195,6 +200,7 @@
 | trg_notify_singular_quote_decision | AFTER | UPDATE | ROW | enabled | public.notify_singular_quote_decision |
 | trg_notify_singular_quote_submission | AFTER | UPDATE | ROW | enabled | public.notify_singular_quote_submission |
 | trg_owner__quotes__seller_id | BEFORE | INSERT | ROW | enabled | public.enforce_seller_id_owner |
+| trg_quote_respects_pa_alcada | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_quote_respects_pa_alcada |
 | trg_quotes_row_version | BEFORE | UPDATE | ROW | enabled | public.handle_row_version |
 | trg_validate_quote_real_discount | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_quote_real_discount |
 | trg_validate_quote_status | BEFORE | INSERT OR UPDATE | ROW | enabled | public.validate_status_fields |

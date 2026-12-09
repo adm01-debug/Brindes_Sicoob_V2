@@ -5,6 +5,9 @@ CREATE OR REPLACE FUNCTION public.seed_qa_scenario(scenario_name text)
  SET search_path TO 'public'
 AS $function$
 BEGIN
-    RETURN jsonb_build_object('scenario', scenario_name, 'status', 'success', 'timestamp', now());
+  RAISE EXCEPTION
+    'seed_qa_scenario foi desativada (DB-33): use a Edge Function sicoob-seed-qa, que grava de verdade.'
+    USING ERRCODE = 'feature_not_supported',
+          HINT = 'supabase.functions.invoke("sicoob-seed-qa", { body: { scenario } })';
 END;
 $function$

@@ -201,10 +201,14 @@ Uso e tamanho em `stats.md`.
 | public.ai_usage_logs | idx_ai_usage_logs_user_month | btree | user_id, created_at | não | sim |  |
 | public.ai_usage_quotas | ai_usage_quotas_pkey | btree | id | sim | sim |  |
 | public.ai_usage_quotas | ai_usage_quotas_role_key | btree | role | sim | sim |  |
+| public.ai_workflows | ai_workflows_owner_idx | btree | owner_id, updated_at | não | sim |  |
+| public.ai_workflows | ai_workflows_pkey | btree | id | sim | sim |  |
 | public.art_file_attachments | art_file_attachments_pkey | btree | id | sim | sim |  |
 | public.art_file_attachments | idx_art_files_mockup | btree | mockup_id | não | sim |  |
 | public.art_file_attachments | idx_art_files_quote | btree | quote_id | não | sim |  |
 | public.art_file_attachments | idx_art_files_user | btree | user_id | não | sim |  |
+| public.audit_evidence | audit_evidence_pkey | btree | id | sim | sim |  |
+| public.audit_evidence | idx_audit_evidence_status_priority | btree | status, priority | não | sim |  |
 | public.audit_log | audit_log_pkey | btree | id | sim | sim |  |
 | public.audit_log | idx_audit_log_created_at | btree | created_at | não | sim |  |
 | public.audit_log | idx_audit_log_entity | btree | entity_type, entity_id | não | sim |  |
@@ -265,6 +269,8 @@ Uso e tamanho em `stats.md`.
 | public.comparison_reactions | idx_comparison_reactions_comp | btree | comparison_id, created_at | não | sim |  |
 | public.comparison_reactions | uq_comparison_reactions_anon | btree | comparison_id, item_index, emoji, anon_id | sim | sim |  |
 | public.component_media | component_media_pkey | btree | id | sim | sim |  |
+| public.component_media | component_media_uma_capa_por_componente | btree | component_id | sim | sim | `is_cover` |
+| public.component_media | idx_component_media_componente_ordem | btree | component_id, sort_order, created_at | não | sim |  |
 | public.connection_test_history | connection_test_history_pkey | btree | id | sim | sim |  |
 | public.connection_test_history | idx_connection_test_history_conn_time | btree | connection_id, tested_at | não | sim |  |
 | public.connection_test_history | idx_cth_triggered_by | btree | triggered_by | não | sim |  |
@@ -281,6 +287,9 @@ Uso e tamanho em `stats.md`.
 | public.cost_centers | cost_centers_coop_codigo_uk | btree | cooperativa_id, codigo | sim | sim |  |
 | public.cost_centers | cost_centers_pkey | btree | id | sim | sim |  |
 | public.cost_centers | idx_cost_centers_coop | btree | cooperativa_id | não | sim | `ativo` |
+| public.coupon_redemptions | coupon_redemptions_code_idx | btree | coupon_code, redeemed_at | não | sim |  |
+| public.coupon_redemptions | coupon_redemptions_coupon_idx | btree | coupon_id, redeemed_at | não | sim |  |
+| public.coupon_redemptions | coupon_redemptions_pkey | btree | id | sim | sim |  |
 | public.coupons | coupons_code_key | btree | code | sim | sim |  |
 | public.coupons | coupons_pkey | btree | id | sim | sim |  |
 | public.custom_kits | custom_kits_pkey | btree | id | sim | sim |  |
@@ -359,10 +368,17 @@ Uso e tamanho em `stats.md`.
 | public.generated_mockups | generated_mockups_pkey | btree | id | sim | sim |  |
 | public.hardening_health_snapshots | hardening_health_snapshots_pkey | btree | id | sim | sim |  |
 | public.hardening_health_snapshots | idx_hardening_snapshots_at | btree | snapshot_at | não | sim |  |
+| public.health_probe_runs | health_probe_runs_pkey | btree | id | sim | sim |  |
+| public.health_probe_runs | idx_health_probe_runs_probed_at | btree | probed_at | não | sim |  |
 | public.inbound_webhook_endpoints | inbound_webhook_endpoints_pkey | btree | id | sim | sim |  |
 | public.inbound_webhook_endpoints | inbound_webhook_endpoints_slug_key | btree | slug | sim | sim |  |
 | public.inbound_webhook_events | idx_inbound_events_endpoint_time | btree | endpoint_id, received_at | não | sim |  |
 | public.inbound_webhook_events | inbound_webhook_events_pkey | btree | id | sim | sim |  |
+| public.industry_recommendation_products | industry_recommendation_products_pkey | btree | id | sim | sim |  |
+| public.industry_recommendation_products | industry_recommendation_products_rec_idx | btree | recommendation_id, position | não | sim |  |
+| public.industry_recommendations | industry_recommendations_pkey | btree | id | sim | sim |  |
+| public.industry_recommendations | industry_recommendations_ramo_unico | btree | ramo | sim | sim |  |
+| public.industry_recommendations | industry_recommendations_um_fallback | btree | is_fallback | sim | sim | `is_fallback` |
 | public.integration_credentials | idx_integration_credentials_name | btree | secret_name | não | sim |  |
 | public.integration_credentials | integration_credentials_pkey | btree | id | sim | sim |  |
 | public.integration_credentials | integration_credentials_secret_name_key | btree | secret_name | sim | sim |  |
@@ -439,6 +455,9 @@ Uso e tamanho em `stats.md`.
 | public.mockup_templates | idx_mockup_templates_product | btree | product_id | não | sim |  |
 | public.mockup_templates | idx_mockup_templates_user | btree | user_id | não | sim |  |
 | public.mockup_templates | mockup_templates_pkey | btree | id | sim | sim |  |
+| public.monthly_health_reports | idx_monthly_health_reports_period_desc | btree | period | não | sim |  |
+| public.monthly_health_reports | monthly_health_reports_period_unique | btree | period | sim | sim |  |
+| public.monthly_health_reports | monthly_health_reports_pkey | btree | id | sim | sim |  |
 | public.newsletter_subscribers | newsletter_subscribers_email_key | btree | email | sim | sim |  |
 | public.newsletter_subscribers | newsletter_subscribers_pkey | btree | id | sim | sim |  |
 | public.notification_channels | notification_channels_name_key | btree | name | sim | sim |  |
@@ -538,6 +557,9 @@ Uso e tamanho em `stats.md`.
 | public.ownership_repair_logs | idx_ownership_repair_logs_created_at | btree | created_at | não | sim |  |
 | public.ownership_repair_logs | idx_ownership_repair_logs_report | btree | report_id | não | sim |  |
 | public.ownership_repair_logs | ownership_repair_logs_pkey | btree | id | sim | sim |  |
+| public.pa_budget_adjustments | idx_pba_budget | btree | pa_budget_id, created_at | não | sim |  |
+| public.pa_budget_adjustments | idx_pba_pa_competencia | btree | pa_id, ano, mes | não | sim |  |
+| public.pa_budget_adjustments | pa_budget_adjustments_pkey | btree | id | sim | sim |  |
 | public.pa_budget_allocations | idx_pba_cost_center | btree | cost_center_id | não | sim |  |
 | public.pa_budget_allocations | idx_pba_order | btree | order_id | não | sim |  |
 | public.pa_budget_allocations | pa_budget_allocations_order_cc_uk | btree | order_id, cost_center_id | sim | sim |  |
@@ -627,6 +649,8 @@ Uso e tamanho em `stats.md`.
 | public.push_subscriptions | idx_push_subscriptions_user | btree | user_id | não | sim |  |
 | public.push_subscriptions | push_subscriptions_pkey | btree | id | sim | sim |  |
 | public.push_subscriptions | unique_subscription | btree | user_id, endpoint | sim | sim |  |
+| public.qa_block_monitor_runs | idx_qa_block_monitor_runs_ran_at | btree | ran_at | não | sim |  |
+| public.qa_block_monitor_runs | qa_block_monitor_runs_pkey | btree | id | sim | sim |  |
 | public.qa_release_evidences | idx_fk_qa_release_evidences_release_id_fkey | btree | release_id | não | sim |  |
 | public.qa_release_evidences | idx_fk_qa_release_evidences_uploaded_by_fkey | btree | uploaded_by | não | sim |  |
 | public.qa_release_evidences | qa_release_evidences_pkey | btree | id | sim | sim |  |
@@ -723,6 +747,7 @@ Uso e tamanho em `stats.md`.
 | public.scheduled_exports | idx_fk_scheduled_exports_user_id_fkey | btree | user_id | não | sim |  |
 | public.scheduled_exports | scheduled_exports_pkey | btree | id | sim | sim |  |
 | public.scheduled_notifications | idx_fk_scheduled_notifications_user_id_fkey | btree | user_id | não | sim |  |
+| public.scheduled_notifications | idx_scheduled_notif_due | btree | scheduled_for, id | não | sim | `(status = ANY (ARRAY['scheduled'::text, 'failed'::text]))` |
 | public.scheduled_notifications | idx_scheduled_notif_status_time | btree | status, scheduled_for | não | sim |  |
 | public.scheduled_notifications | idx_scheduled_notifications_due | btree | scheduled_for | não | sim | `(status = 'scheduled'::text)` |
 | public.scheduled_notifications | scheduled_notifications_pkey | btree | id | sim | sim |  |
@@ -738,6 +763,7 @@ Uso e tamanho em `stats.md`.
 | public.secret_rotation_log | idx_secret_rotation_log_name_time | btree | secret_name, rotated_at | não | sim |  |
 | public.secret_rotation_log | idx_secret_rotation_log_secret_action | btree | secret_name, action_type, rotated_at | não | sim |  |
 | public.secret_rotation_log | secret_rotation_log_pkey | btree | id | sim | sim |  |
+| public.seller_bitrix_map | seller_bitrix_map_pkey | btree | email | sim | sim |  |
 | public.seller_cart_items | idx_seller_cart_items_cart_id | btree | cart_id | não | sim |  |
 | public.seller_cart_items | seller_cart_items_pkey | btree | id | sim | sim |  |
 | public.seller_carts | idx_seller_carts_seller_id | btree | seller_id | não | sim |  |
@@ -897,6 +923,7 @@ Uso e tamanho em `stats.md`.
 | public.telemetry_logs | idx_telemetry_logs_created_at | btree | created_at | não | sim |  |
 | public.telemetry_logs | idx_telemetry_logs_user_id | btree | user_id | não | sim |  |
 | public.telemetry_logs | telemetry_logs_pkey | btree | id | sim | sim |  |
+| public.test_suites_runs | idx_test_suites_runs_tipo_executado | btree | test_type, executed_at | não | sim |  |
 | public.test_suites_runs | test_suites_runs_pkey | btree | id | sim | sim |  |
 | public.user_comparisons | idx_user_comparisons_public | btree | is_public, share_expires_at | não | sim | `(is_public = true)` |
 | public.user_comparisons | idx_user_comparisons_token | btree | share_token | não | sim | `(share_token IS NOT NULL)` |
@@ -907,6 +934,9 @@ Uso e tamanho em `stats.md`.
 | public.user_known_devices | user_known_devices_user_id_device_fingerprint_key | btree | user_id, device_fingerprint | sim | sim |  |
 | public.user_onboarding | user_onboarding_pkey | btree | id | sim | sim |  |
 | public.user_onboarding | user_onboarding_user_id_key | btree | user_id | sim | sim |  |
+| public.user_passkeys | idx_user_passkeys_user_id | btree | user_id | não | sim |  |
+| public.user_passkeys | user_passkeys_credential_id_key | btree | credential_id | sim | sim |  |
+| public.user_passkeys | user_passkeys_pkey | btree | id | sim | sim |  |
 | public.user_preferences | user_preferences_pkey | btree | id | sim | sim |  |
 | public.user_preferences | user_preferences_user_id_key | btree | user_id | sim | sim |  |
 | public.user_roles | idx_user_roles_user_id | btree | user_id | não | sim |  |
@@ -916,6 +946,8 @@ Uso e tamanho em `stats.md`.
 | public.video_variant_links | video_variant_links_video_id_variant_id_key | btree | video_id, variant_id | sim | sim |  |
 | public.voice_command_logs | idx_voice_command_logs_user_created | btree | user_id, created_at | não | sim |  |
 | public.voice_command_logs | voice_command_logs_pkey | btree | id | sim | sim |  |
+| public.webauthn_challenges | idx_webauthn_challenges_user | btree | user_id, kind, expires_at | não | sim |  |
+| public.webauthn_challenges | webauthn_challenges_pkey | btree | id | sim | sim |  |
 | public.webhook_configs | idx_fk_webhook_configs_user_id_fkey | btree | user_id | não | sim |  |
 | public.webhook_configs | webhook_configs_pkey | btree | id | sim | sim |  |
 | public.webhook_deliveries | idx_webhook_deliveries_event_time | btree | event, delivered_at | não | sim |  |
@@ -926,6 +958,7 @@ Uso e tamanho em `stats.md`.
 | public.webhook_delivery_metrics | idx_webhook_metrics_request_id | btree | request_id | não | sim |  |
 | public.webhook_delivery_metrics | idx_webhook_metrics_source_status | btree | source, http_status, occurred_at | não | sim |  |
 | public.webhook_delivery_metrics | webhook_delivery_metrics_pkey | btree | id | sim | sim |  |
+| public.webhook_logs | idx_webhook_logs_created_at | btree | created_at | não | sim |  |
 | public.webhook_logs | idx_webhook_logs_webhook | btree | webhook_id, created_at | não | sim |  |
 | public.webhook_logs | webhook_logs_pkey | btree | id | sim | sim |  |
 | public.webhook_retry_claims | webhook_retry_claims_attempt_unique_idx | btree | webhook_id, event, attempt | sim | sim |  |

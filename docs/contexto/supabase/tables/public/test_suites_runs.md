@@ -34,19 +34,20 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_test_suites_runs_tipo_executado | btree | test_type, executed_at | não | sim |  | `CREATE INDEX idx_test_suites_runs_tipo_executado ON public.test_suites_runs USING btree (test_type, executed_at DESC)` |
 | test_suites_runs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX test_suites_runs_pkey ON public.test_suites_runs USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `Admins can manage test results`
+### `Telemetry viewers can read test suite runs`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(((( SELECT auth.jwt() AS jwt) ->> 'role'::text) = 'service_role'::text) OR (EXISTS ( SELECT 1    FROM profiles   WHERE ((profiles.id = ( SELECT auth.uid() AS uid)) AND (profiles.role = 'admin'::text)))))` |
+| roles | authenticated |
+| USING | `can_view_telemetry()` |
 | WITH CHECK |  |
 
 

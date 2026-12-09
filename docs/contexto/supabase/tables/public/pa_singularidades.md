@@ -1,5 +1,7 @@
 # public.pa_singularidades
 
+> LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |
@@ -59,7 +61,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((true AND (EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'dev'::app_role])))))) OR (true AND true))` |
+| USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['dev'::app_role, 'supervisor'::app_role, 'admin'::app_role, 'manager'::app_role])))))` |
 | WITH CHECK |  |
 
 ### `sicoob_merged_6e0b5897d7d3da98_insert`

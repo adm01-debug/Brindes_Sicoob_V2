@@ -90,6 +90,7 @@
 | trg_user_roles_audit_ins | AFTER | INSERT | ROW | enabled | public.audit_user_role_changes |
 | trg_user_roles_audit_upd | AFTER | UPDATE | ROW | enabled | public.audit_user_role_changes |
 | trg_user_roles_auto_revoke_mcp | AFTER | DELETE | ROW | enabled | public.trg_auto_revoke_mcp_on_role_loss |
+| trg_user_roles_require_aal2 | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.assert_aal2_for_privileged_write |
 | trig_audit_user_roles | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.fn_audit_config_change |
 
 

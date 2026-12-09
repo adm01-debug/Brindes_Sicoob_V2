@@ -5,6 +5,7 @@ CREATE OR REPLACE FUNCTION public.notify_hardening_regression()
  SET search_path TO 'pg_catalog', 'public'
 AS $function$
 DECLARE
+  mfa_enforced boolean;
   private_buckets integer;
   unsafe_realtime integer;
   pg_trgm_in_extensions boolean;
@@ -88,16 +89,27 @@ BEGIN
   SELECT EXISTS (
     SELECT 1
     FROM cron.job
-    WHERE jobname = 'cleanup-security-logs-daily'
+    WHERE jobname = 'cleanup-security-logs'
       AND active
   ) INTO cleanup_job_active;
   IF cleanup_job_active THEN
     score := score + 1;
   ELSE
-    failures := failures || ARRAY['Job cleanup-security-logs-daily inativo'];
+    failures := failures || ARRAY['Job cleanup-security-logs inativo'];
   END IF;
 
-  score := score + 1; -- MFA é verificada pelo gate do aplicativo.
+  SELECT EXISTS (
+    SELECT 1
+    FROM auth.mfa_factors factor
+    JOIN public.user_roles role ON role.user_id = factor.user_id
+    WHERE factor.status = 'verified'
+      AND role.role IN ('admin', 'dev')
+  ) INTO mfa_enforced;
+  IF mfa_enforced THEN
+    score := score + 1;
+  ELSE
+    failures := failures || ARRAY['Nenhum fator MFA verificado em admin/dev'];
+  END IF;
 
   IF score >= max_score THEN
     RETURN jsonb_build_object(

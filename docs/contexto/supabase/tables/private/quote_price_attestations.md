@@ -27,6 +27,11 @@
 | 7 | `consumed_at` | `timestamp with time zone` | sim |  |  |  |
 | 8 | `consumed_transaction_id` | `xid8` | sim |  |  |  |
 | 9 | `created_at` | `timestamp with time zone` | não | `clock_timestamp()` |  |  |
+| 10 | `attested_total` | `numeric(14,2)` | sim |  |  | SIC-053: total do orçamento no momento do atestado. Lastro de auditoria; a autoridade continua sendo payload_hash. |
+| 11 | `attested_subtotal` | `numeric(14,2)` | sim |  |  |  |
+| 12 | `attested_discount_amount` | `numeric(14,2)` | sim |  |  |  |
+| 13 | `attested_total_cost` | `numeric(14,2)` | sim |  |  |  |
+| 14 | `attested_item_count` | `integer` | sim |  |  |  |
 
 
 ## Constraints

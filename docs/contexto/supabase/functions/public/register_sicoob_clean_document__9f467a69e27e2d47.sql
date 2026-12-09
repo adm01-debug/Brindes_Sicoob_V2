@@ -12,11 +12,11 @@ BEGIN
      OR NOT public.sicoob_actor_can_manage_fulfillment(p_actor_id,p_order_id) THEN
     RAISE EXCEPTION 'Ator sem acesso ao pedido.' USING ERRCODE='42501';
   END IF;
-  IF p_purpose NOT IN ('invoice_pdf','invoice_xml','delivery_proof')
+  IF p_purpose NOT IN ('invoice_pdf','invoice_xml','delivery_proof','artwork','artwork_pdf')
      OR p_quarantine_path NOT LIKE p_actor_id::text||'/'||p_order_id::text||'/%'
      OR p_final_path NOT LIKE p_order_id::text||'/%'
      OR p_sha256 !~ '^[0-9a-f]{64}$'
-     OR p_byte_size < 1 OR p_byte_size > 10485760
+     OR p_byte_size < 1 OR p_byte_size > 20971520
      OR nullif(btrim(p_scanner_name),'') IS NULL
      OR jsonb_typeof(p_scan_evidence) IS DISTINCT FROM 'object'
      OR p_scan_evidence->>'clean' IS DISTINCT FROM 'true'
@@ -27,7 +27,9 @@ BEGIN
   END IF;
   IF (p_purpose='invoice_pdf' AND (p_detected_mime<>'application/pdf' OR p_final_path NOT LIKE p_order_id::text||'/invoices/%.pdf'))
      OR (p_purpose='invoice_xml' AND (p_detected_mime<>'application/xml' OR p_final_path NOT LIKE p_order_id::text||'/invoices/%.xml'))
-     OR (p_purpose='delivery_proof' AND (p_detected_mime NOT IN ('image/jpeg','image/png','image/webp') OR p_final_path NOT LIKE p_order_id::text||'/delivery/%')) THEN
+     OR (p_purpose='delivery_proof' AND (p_detected_mime NOT IN ('image/jpeg','image/png','image/webp') OR p_final_path NOT LIKE p_order_id::text||'/delivery/%'))
+     OR (p_purpose='artwork_pdf' AND (p_detected_mime<>'application/pdf' OR p_final_path NOT LIKE p_order_id::text||'/artwork/%.pdf'))
+     OR (p_purpose='artwork' AND (p_detected_mime NOT IN ('image/jpeg','image/png','image/webp') OR p_final_path NOT LIKE p_order_id::text||'/artwork/%')) THEN
     RAISE EXCEPTION 'Tipo detectado, finalidade e caminho final divergem.' USING ERRCODE='23514';
   END IF;
   IF NOT EXISTS (

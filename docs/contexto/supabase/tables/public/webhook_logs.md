@@ -25,6 +25,7 @@
 | 7 | `success` | `boolean` | sim |  |  |  |
 | 8 | `attempt_number` | `integer` | sim | `1` |  |  |
 | 9 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 10 | `duration_ms` | `integer` | sim |  |  |  |
 
 
 ## Constraints
@@ -39,20 +40,21 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_webhook_logs_created_at | btree | created_at | não | sim |  | `CREATE INDEX idx_webhook_logs_created_at ON public.webhook_logs USING btree (created_at)` |
 | idx_webhook_logs_webhook | btree | webhook_id, created_at | não | sim |  | `CREATE INDEX idx_webhook_logs_webhook ON public.webhook_logs USING btree (webhook_id, created_at DESC)` |
 | webhook_logs_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX webhook_logs_pkey ON public.webhook_logs USING btree (id)` |
 
 
 ## Policies (RLS)
 
-### `admin_read_webhook_logs`
+### `webhook_logs_select`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND ((ur.role)::text = ANY (ARRAY['admin'::text, 'dev'::text])))))` |
+| USING | `( SELECT can_view_connections() AS can_view_connections)` |
 | WITH CHECK |  |
 
 
