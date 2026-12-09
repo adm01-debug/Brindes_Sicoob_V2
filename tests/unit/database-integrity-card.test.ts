@@ -14,7 +14,7 @@ const saude = { last_check: '2026-11-27T11:35:40Z', rls_health: 0, system_status
 
 describe('resumoRls', () => {
   it('aprova quando todas as tabelas tem RLS e nenhuma e permissiva', () => {
-    const r = resumoRls(auditoria, AGORA);
+    const r = resumoRls(auditoria);
     expect(r.ok).toBe(true);
     expect(r.detail).toBe('243/243 tabelas com RLS — score 100.00%');
   });
@@ -26,7 +26,7 @@ describe('resumoRls', () => {
   });
 
   it('reprova quando so ha permissivas, sem nenhuma tabela sem RLS', () => {
-    expect(resumoRls({ ...auditoria, tables_permissive_rls: ['x'] }, AGORA).ok).toBe(false);
+    expect(resumoRls({ ...auditoria, tables_permissive_rls: ['x'] }).ok).toBe(false);
   });
 
   it('reprova, em vez de aprovar, quando nao existe auditoria registrada', () => {

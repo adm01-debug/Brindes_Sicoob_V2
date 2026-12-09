@@ -78,7 +78,6 @@ export const requiredFunctions = [
   // job de pg_cron (migration 20261201230000). Fora da allowlist, correcao
   // nelas nunca chegaria ao ar e o cron seguiria chamando a versao publicada.
   'quote-followup-reminders',
-  'seasonal-peak-reminders',
   'ownership-audit',
   // Correcoes ja mescladas na `main` que nao chegavam ao ar por falta de
   // allowlist: CORS por requisicao (PR #596, 9 destas 10) e rate limit antes da

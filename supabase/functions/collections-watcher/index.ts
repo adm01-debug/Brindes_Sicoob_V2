@@ -5,7 +5,6 @@ import { requireInternalService } from "../_shared/internal-service-auth.ts";
 import { createClient } from "npm:@supabase/supabase-js@2.95.0";
 import { castSupabaseClient } from "../_shared/supabase-client-adapter.ts";
 import { getReadOnlyCatalogClient, precoDoCatalogo } from "../_shared/catalog-client.ts";
-import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 
 const DEDUPE_WINDOW_HOURS = 24;
@@ -34,10 +33,6 @@ async function alreadyNotified(service: import("../_shared/supabase-client-adapt
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "collections-watcher", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "metodo_nao_permitido" }), {
       status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" },

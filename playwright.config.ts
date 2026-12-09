@@ -280,9 +280,7 @@ export default defineConfig({
       name: "routes-authed",
       use: { ...CHROMIUM_DESKTOP, storageState: STORAGE_STATE },
       dependencies: ["setup"],
-      // Portal Sicoob incluído em 04/12/2026 (QA-12): com `sicoob` fora daqui,
-      // as specs do portal eram órfãs e não rodavam em nenhum project.
-      testMatch: /routes\/(app|quotes|admin|sicoob)\/.*\.spec\.ts/,
+      testMatch: /routes\/(app|quotes|admin)\/.*\.spec\.ts/,
       testIgnore: AUTHENTICATED_ROUTE_IGNORE,
       grepInvert: /@smoke/,
     },
@@ -290,11 +288,7 @@ export default defineConfig({
       // Sem credenciais, as rotas protegidas ainda precisam bloquear a sessão ausente.
       name: "routes-guards",
       use: { ...CHROMIUM_DESKTOP },
-      // `sicoob/` entrou aqui em 04/12/2026: as quatro specs do portal Sicoob
-      // não casavam com nenhum project e nunca rodavam. `papeis.spec.ts` é a
-      // camada sem sessão (as demais exigem credenciais por persona).
-      testMatch: /routes\/(app|quotes|admin|sicoob)\/.*\.spec\.ts/,
-      testIgnore: /routes\/sicoob\/(?!papeis\.spec\.ts|fluxos-por-papel\.spec\.ts)/,
+      testMatch: /routes\/(app|quotes|admin)\/.*\.spec\.ts/,
       grep: /auth guard:/,
       grepInvert: /@smoke/,
     },

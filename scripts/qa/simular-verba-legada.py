@@ -2,7 +2,6 @@
 """Reproduz os gatilhos versionados em banco descartável, sem rede e sem dados reais."""
 from pathlib import Path
 import subprocess, json, uuid
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 container = 'sicoob-verba-' + uuid.uuid4().hex[:10]
 ROOT = Path(__file__).resolve().parents[2]
@@ -25,9 +24,9 @@ try:
     used = float(sql('SELECT verba_consumida FROM pa_budgets;'))
     sql("UPDATE sicoob_orders SET status='cancelled' WHERE id='00000000-0000-4000-8000-000000000002';")
     remaining = float(sql('SELECT verba_consumida FROM pa_budgets;'))
-    result={'ambiente':'PostgreSQL 17.6 descartável, --network none; somente dados sintéticos','fontes':[str(old.relative_to(ROOT)),str(second.relative_to(ROOT)),str(latest.relative_to(ROOT))],'pedido':100,'debito_esperado':100,'debito_observado':used,'consumido_apos_cancelamento_esperado':0,'consumido_apos_cancelamento_observado':remaining,'falha_reproduzida':used != 100 or remaining != 0}
+    result={'ambiente':'PostgreSQL 17.6 descartável, --network none; somente dados sintéticos','fontes':[str(old.relative_to(ROOT)),str(second.relative_to(ROOT)),str(latest.relative_to(ROOT))],'pedido':100,'debito_esperado':100,'debito_observado':used,'consumido_apos_cancelamento_esperado':0,'consumido_apos_cancelamento_observado':remaining,'falha_reproduzida':used != 100 or remaining != 0,'producao_verificada':False}
     assert result['falha_reproduzida'], 'A falha esperada não foi reproduzida; revisar diagnóstico'
-    gravar_evidencia(ROOT / "docs/execucao/evidencias/verba-legada.json", result, root=ROOT, origem=f"postgres descartavel em conteiner ({container})")
+    (ROOT/'docs/execucao/evidencias/verba-legada.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False))
 finally:
     subprocess.run(['docker','rm','-f',container],capture_output=True)

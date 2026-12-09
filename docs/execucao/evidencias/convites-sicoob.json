@@ -3,6 +3,7 @@
   "migration": "supabase/migrations/20260927220000_sicoob_institutional_invitations.sql",
   "migration_helper_papel": "supabase/migrations/20260927221000_sicoob_role_helper_target_validation.sql",
   "migration_conta_existente": "supabase/migrations/20260927221500_sicoob_invitation_existing_account.sql",
+  "producao_verificada": false,
   "autoridade": "autoelevação, outra cooperativa, papel sem PA e email sem conta recusados; supervisor concede somente papel operacional",
   "aceite": "email alheio recusado; dois aceites simultâneos criaram um único vínculo, papel mínimo e evento",
   "validade": "expiração, revogação e vínculo ativo conflitante recusados",
@@ -41,8 +42,5 @@
     "migration_existing_account_version": "20260927221500",
     "migration_existing_account_sha256": "98a94d38f516e2c52dde7661c00a1bf47f551c474adc1b8f65f8747d93751410",
     "smoke_missing_account": "email sem conta recusado no servidor; ROLLBACK confirmado"
-  },
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:43:17+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-invitations-ead92175cb)"
+  }
 }

@@ -53,20 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           # Só endpoints cujo index.ts responde 410 e não tem mais chamador no repositório.
-          # Medido em 02/12/2026 contra produção (cfmzkthhgliqelozlmwu):
-          #   verify-email .................. OPTIONS 200, corpo 410 -> publicada e inerte
-          #   migrate-helper ................ já 404 (nunca republicar)
-          #   generate-mockup-nanobanana .... já 404 (nunca republicar)
-          #   cleanup-novelties ............. já 404 (removida em 01/12)
-          #   product-webhook ............... já 404 (removida em 01/12)
-          #   quote-public-view ............. já 404 (removida em 01/12)
-          # Os três já removidos ficam na lista de propósito: o passo abaixo pula
-          # resposta inesperada, então a execução é idempotente e serve de
-          # conferência. Não acrescente nome aqui sem antes provar que o index.ts
-          # só responde 410 E que nenhum arquivo de src/, e2e/ ou supabase/functions/
-          # o invoca (manifesto de autorização e script de contrato não contam como
-          # chamador: são contabilidade).
-          INERTES="verify-email migrate-helper generate-mockup-nanobanana cleanup-novelties product-webhook quote-public-view"
+          INERTES="cleanup-novelties product-webhook quote-public-view"
           for fn in $INERTES; do
             codigo=$(curl -s -o /dev/null -w '%{http_code}' -X OPTIONS \
               "https://${SUPABASE_PROJECT_ID}.supabase.co/functions/v1/${fn}")

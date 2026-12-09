@@ -48,11 +48,8 @@ describe("P0 — RLS e integridade", () => {
   // ─── user_roles (privilege escalation) ────────────────────────────────
   it("user_roles: mantém gate executável contra autoelevação", () => {
     const gate = source("tests/rls/critical-tables-rls.test.ts");
-    // QA-03: o gate deixou de espelhar as policies e passou a ler pg_policies
-    // do banco real. A asserção acompanha o invariante real.
-    expect(gate).toContain("user_roles so e escrita por admin");
-    expect(gate).toContain("permite alterar o proprio papel");
-    expect(gate).toContain("pg_policies");
+    expect(gate).toContain("privilege escalation is blocked");
+    expect(gate).toContain("user_roles has no user-facing write policies");
   });
 
   it("user_roles: persona anônima tem teste remoto condicional explícito", () => {

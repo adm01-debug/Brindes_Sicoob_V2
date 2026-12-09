@@ -20,8 +20,5 @@
   "rpc_token_b_retorna_somente_reacoes_da_lista_b": true,
   "rpc_bloqueia_lista_expirada": true,
   "service_role_preserva_escrita_da_edge_function": true,
-  "resultado": "aprovado",
-  "sha": "5f06ccb835f47c82be991e2e7c9bd4d5c8ef992e",
-  "data": "2026-12-04T03:45:50+00:00",
-  "origem": "postgres descartavel em conteiner (sicoob-fav-rls-5effb4b974)"
+  "resultado": "aprovado"
 }

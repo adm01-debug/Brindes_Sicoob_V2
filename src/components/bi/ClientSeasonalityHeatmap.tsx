@@ -26,8 +26,6 @@ import { linearRegression } from "@/lib/forecast";
 interface Props {
   clientId: string;
   ramoAtividade: string | null;
-  /** Dossiê público: o token do link prova o acesso e fornece a série. */
-  shareToken?: string | null;
 }
 
 function intensityToBg(intensity: number): string {
@@ -153,8 +151,8 @@ function TopMonths({ data }: { data: SeasonalityData }) {
   return <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"><div><div className="font-semibold text-foreground mb-1">Top 3 meses do cliente</div><div className="flex flex-wrap gap-1.5">{data.topClientMonths.length === 0 && <span className="text-muted-foreground">—</span>}{data.topClientMonths.map((month) => <Badge key={month.month} variant="secondary" className="text-[10px]">{SEASONALITY_MONTH_LABELS_FULL[month.month - 1]} · {month.quotesCount}</Badge>)}</div></div><div><div className="font-semibold text-muted-foreground mb-1">Top 3 meses do setor</div><div className="flex flex-wrap gap-1.5">{data.topIndustryMonths.length === 0 && <span className="text-muted-foreground">—</span>}{data.topIndustryMonths.map((month) => <Badge key={month.month} variant="outline" className="text-[10px]">{SEASONALITY_MONTH_LABELS_FULL[month.month - 1]} · {month.avgQuotesPerCompany.toFixed(1)}</Badge>)}</div></div></div>;
 }
 
-export function ClientSeasonalityHeatmap({ clientId, ramoAtividade, shareToken }: Props) {
-  const seasonality = useClientSeasonality(clientId, ramoAtividade, shareToken);
+export function ClientSeasonalityHeatmap({ clientId, ramoAtividade }: Props) {
+  const seasonality = useClientSeasonality(clientId, ramoAtividade);
   const currentMonth = new Date().getMonth() + 1;
   const forecastSeries = useMemo(() => buildForecast(seasonality.client, currentMonth), [seasonality.client, currentMonth]);
   if (seasonality.isLoading) return <HeatmapSkeleton />;

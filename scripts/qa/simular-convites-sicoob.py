@@ -8,7 +8,6 @@ import subprocess
 import time
 import uuid
 
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -86,6 +85,7 @@ result = {
     "migration": str(MIGRATION.relative_to(ROOT)),
     "migration_helper_papel": str(ROLE_HELPER_MIGRATION.relative_to(ROOT)),
     "migration_conta_existente": str(ACCOUNT_MIGRATION.relative_to(ROOT)),
+    "producao_verificada": False,
 }
 
 try:
@@ -357,7 +357,7 @@ try:
     result["resultado"] = "aprovado"
     if canonical_evidence:
         result["banco_canonico_construcao"] = canonical_evidence
-    EVIDENCE = gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    EVIDENCE.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

@@ -512,13 +512,11 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 ### Segurança / auth
 
 ### EDG-32  `verify-email` confirma e-mail de qualquer conta pelo UUID
-- Status: PARCIAL — a brecha de segurança **não existe mais no código**; resta só despublicar o endpoint morto.
+- Status: ORFA
 - Origem: `docs/EDGE_FUNCTIONS.md:60` ("Verificação de email no signup"); manifesto público (`edge-authz-manifest.ts:67`).
-- ~~Status original: ORFA~~
-- ~~Evidência original: `verify-email/index.ts:34-45` trata o "token" como ID do usuário (`auth.admin.getUserById(token)`) e marca `email_confirm: true`.~~ **Essa evidência está vencida.** Medição de 02/12/2026: o arquivo inteiro tem 27 linhas e todo método que não é `OPTIONS` responde `410 endpoint_desativado` com a mensagem "Use o link de confirmação enviado pelo Supabase Auth". Não há `getUserById` nem `email_confirm` no arquivo. Então **ninguém consegue ativar conta por esse endpoint hoje** — o risco que a ficha descrevia foi fechado em algum commit anterior e a ficha não foi atualizada.
-- Medição em produção (02/12/2026): `OPTIONS /functions/v1/verify-email` responde 200 (publicada). Chamadores fora da própria pasta: só `supabase/functions/_shared/edge-authz-manifest.ts` e `scripts/check-edge-structured-logging.mjs` — contabilidade de contrato, não invocação. Nenhum arquivo de `src/` ou `e2e/` a chama.
-- O que falta: despublicar. Esta entrada foi acrescentada à lista `INERTES` de `.github/workflows/despublicar-funcoes-inertes.yml`; falta o despacho com `DESPUBLICAR` e `simular=n`, que é mudança de perímetro de produção e fica para o dono.
-- Por que ainda vale fazer: o projeto está no **teto de edge functions do plano** (deploy de 01/12 falhou com `402 entitlement_required / function.max_count`, run 46771480555) e sobraram 2 vagas. Despublicar `verify-email` libera a terceira. É a única função ainda publicada e comprovadamente inerte: `migrate-helper` e `generate-mockup-nanobanana` já respondem 404, e `cleanup-novelties`, `product-webhook` e `quote-public-view` foram removidas em 01/12.
+- Evidência no código: `verify-email/index.ts:34-45` trata o "token" como ID do usuário (`auth.admin.getUserById(token)`) e marca `email_confirm: true`; sem chamador no front.
+- O que falta: despublicar e remover; a confirmação nativa do Supabase Auth já cobre o caso.
+- Impacto no negócio: brecha que permite ativar contas sem posse do e-mail.
 - Esforço: P
 - Prioridade: P1
 

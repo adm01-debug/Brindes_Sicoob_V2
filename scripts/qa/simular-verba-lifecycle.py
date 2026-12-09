@@ -6,7 +6,6 @@ from decimal import Decimal
 import subprocess
 import time
 import uuid
-from evidencia import gravar as gravar_evidencia
 from postgres_ready import wait_for_postgres
 
 CONTAINER = "sicoob-verba-life-" + uuid.uuid4().hex[:10]
@@ -94,6 +93,7 @@ def must_fail(statement, needle):
 result = {
     "ambiente": "PostgreSQL 17.6 descartável, --network none; somente dados sintéticos",
     "migracao": str(MIGRATION.relative_to(ROOT)),
+    "producao_verificada": False,
 }
 
 try:
@@ -933,7 +933,7 @@ try:
     result["resultado"] = "aprovado"
     evidence = ROOT / "docs/execucao/evidencias/verba-lifecycle.json"
     evidence.parent.mkdir(parents=True, exist_ok=True)
-    evidence = gravar_evidencia(evidence, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
+    evidence.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 finally:
     command(["docker", "rm", "-f", CONTAINER], check=False)

@@ -11,11 +11,6 @@ import { selectExpertChatMessages } from "@/lib/assistant-message-window";
 import { readExpertStream } from "@/lib/assistant-stream";
 import { useExpertChatTts } from "./useExpertChatTts";
 import { useExpertConversations, type ExpertConversation } from "@/hooks/useExpertConversations";
-import { QuoteService } from "@/services/QuoteService";
-import {
-  esquecerChaveDeRascunho as esquecerChaveDeRascunhoDaMensagem,
-  lerOuCriarChaveDeRascunho as chaveDeRascunhoDaMensagem,
-} from "@/lib/quotes/expert-quote-draft-key";
 import {
   type FlowFilterState,
   type FlowFilterOptions,
@@ -30,22 +25,6 @@ export interface Message {
   content: string;
   timestamp?: number;
   isError?: boolean;
-}
-
-/**
- * Organizacao ativa do usuario no momento do salvamento. O painel do
- * assistente pode ser aberto fora do `OrganizationProvider`, entao a lista e
- * lida direto em vez de depender do contexto da tela.
- */
-async function orgDoUsuario(userId: string): Promise<string | null> {
-  const { data, error } = await supabase
-    .from("organization_members")
-    .select("organization_id")
-    .eq("user_id", userId)
-    .limit(1)
-    .maybeSingle();
-  if (error) return null;
-  return data?.organization_id ?? null;
 }
 
 const THINKING_MESSAGES = [
@@ -414,22 +393,13 @@ export function useExpertChat({
       setSavingQuoteId(msgId);
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) { toast.error("Faça login para salvar orçamentos"); return; }
-      // A chave fica presa à mensagem: repetir o clique ou reenviar depois de uma
-      // falha de rede devolve o mesmo rascunho em vez de criar um segundo.
-      const idempotencyKey = chaveDeRascunhoDaMensagem(msgId);
-      const quote = await QuoteService.create({
-        quote: {
-          client_id: clientId || undefined,
-          client_name: clientName || undefined,
-          notes: proposalContent.slice(0, 2000),
-          internal_notes: "Gerado pelo Flow - Assistente Pessoal",
-        },
-        items: [],
-        userId: user.id,
-        orgId: await orgDoUsuario(user.id),
-        idempotencyKey,
-      });
-      esquecerChaveDeRascunhoDaMensagem(msgId);
+      const { data: quote, error } = await supabase
+        // rls-allow: RLS aplica seller_id automaticamente
+        .from("quotes")
+        .insert({ seller_id: user.id, status: "draft", client_id: clientId || null, client_name: clientName || null, notes: proposalContent.slice(0, 2000), internal_notes: "Gerado pelo Flow - Assistente Pessoal" })
+        .select("id, quote_number")
+        .single();
+      if (error) throw error;
       toast.success(`Rascunho ${quote.quote_number} criado!`, { description: "Redirecionando para o editor…", duration: 2000 });
       setTimeout(() => { onClose(); navigate(`/orcamentos/novo?edit=${quote.id}`); }, 800);
     } catch (err) {

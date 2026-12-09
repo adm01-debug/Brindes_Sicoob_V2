@@ -1,6 +1,6 @@
 /**
  * ComparisonRadarChart — Radar visual de até 5 dimensões para múltiplos produtos.
- * Eixos: Preço (invertido), Estoque, Variedade de cores, Qtd mínima (invertido), Prazo de entrega.
+ * Eixos: Preço (invertido), Estoque, Variedade de cores, Qtd mínima (invertido), Lead time (invertido).
  */
 import { useMemo } from "react";
 import {
@@ -27,16 +27,14 @@ const COLORS = [
   "hsl(var(--destructive))",
 ];
 
-// PLB-04: eixo de prazo real do catalogo (leadTimeDays), em dias uteis.
-// Sem prazo cadastrado o produto pontua zero, nao uma media inventada.
-function prazoScore(dias: number | null | undefined): number {
-  const valor = Number(dias ?? 0);
-  if (!Number.isFinite(valor) || valor <= 0) return 0;
-  if (valor <= 3) return 100;
-  if (valor <= 7) return 80;
-  if (valor <= 15) return 60;
-  if (valor <= 30) return 40;
-  return 20;
+function leadTimeScore(status: string | undefined): number {
+  // Higher is better in radar (already inverted)
+  switch (status) {
+    case "in-stock": return 100;
+    case "low-stock": return 60;
+    case "out-of-stock": return 20;
+    default: return 50;
+  }
 }
 
 export function ComparisonRadarChart({ products, className }: ComparisonRadarChartProps) {
@@ -58,7 +56,7 @@ export function ComparisonRadarChart({ products, className }: ComparisonRadarCha
       { key: "Estoque", values: stocks.map(v => Math.round((v / maxStock) * 100)) },
       { key: "Cores", values: colorCounts.map(v => Math.round((v / maxColors) * 100)) },
       { key: "Qtd. mín", values: mins.map(v => Math.round((1 - (v - 1) / Math.max(1, maxMin - 1)) * 100)) },
-      { key: "Prazo", values: products.map(p => prazoScore(p.leadTimeDays)) },
+      { key: "Lead time", values: products.map(p => leadTimeScore(p.stockStatus)) },
     ];
 
     return axes.map(axis => {
