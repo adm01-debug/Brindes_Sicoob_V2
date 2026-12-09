@@ -13553,6 +13553,10 @@ export type Database = {
         }
         Returns: string
       }
+      set_component_media_cover: {
+        Args: { p_component_id: string; p_media_id: string }
+        Returns: undefined
+      }
       set_connection_failure_window_minutes: {
         Args: { minutes: number }
         Returns: number

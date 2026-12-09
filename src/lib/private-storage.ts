@@ -4,7 +4,8 @@ export type PrivateStorageBucket =
   | 'personalization-images'
   | 'mockup-art-files'
   | 'supplier-logos'
-  | 'product-videos';
+  | 'product-videos'
+  | 'component-media';
 
 // Mantém o mesmo contrato temporal já usado pelos anexos de arte. A assinatura
 // evita exposição pública; registros duráveis ainda devem manter o caminho para
@@ -17,6 +18,7 @@ const PRIVATE_STORAGE_BUCKETS: readonly PrivateStorageBucket[] = [
   'mockup-art-files',
   'supplier-logos',
   'product-videos',
+  'component-media',
 ];
 
 interface PrivateStorageLocation {
