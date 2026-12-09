@@ -1,0 +1,49 @@
+# Lote `soltos` (ref `origin-arquivo/soltos-20261130`) — triagem definitiva
+
+Origem: 94 arquivos sem commit na ref arquivada de 30/11/2026. Objetivo da triagem: recuperar
+o que era trabalho único e finalizar o que estava pela metade, sem duplicar mecanismos que a
+`main` já tem. Regra aplicada: só descartar com equivalente **superior** já na `main` (nome,
+escopo e consumidores conferidos um a um) ou sem nenhum consumidor possível.
+
+## Recuperados e finalizados (10 arquivos)
+
+| Arquivo | Estado ao recuperar | O que foi feito |
+|---|---|---|
+| `src/pages/ProductRegistrationPage.tsx` | página sem rota | rota `/admin/cadastros/produtos/novo` em `routes/config/admin.ts` + botão em `AdminCadastrosPage` (aba Produtos) |
+| `src/components/admin/products/ProductFormFullscreen.tsx` | shell do form de catálogo, sem consumidor; `tsc` quebrado | `Resolver<ProductFormData>`, imports `type ReactNode/FormEvent`; virou a aba "Catálogo completo" da página |
+| `src/components/admin/products/ProductFormStepContent.tsx` | idem | import `React` não usado removido |
+| `src/components/admin/products/CategorySelect.tsx` | usado pelo form | mantido |
+| `src/hooks/useProductRegistration.ts` | gravava só aliases legados (`price`/`stock`) | `buildProductPayload` com `sale_price`/`stock_quantity` canônicos + repasse do payload integral do catálogo |
+| `src/hooks/useProductRegistrationImport.ts` | importação em massa | mantido, ligado na aba "Importação em massa" |
+| `src/hooks/useBulkImportFile.ts` | leitura de planilha | mantido |
+| `src/components/product-registration/*` | form rápido + painel de importação | mantidos |
+| `e2e/helpers/catalog-fixture.ts` | fixture de catálogo | mantido |
+| `e2e/flows/pwa-performance.spec.ts` | spec de performance PWA | mantido |
+
+Verificação: `tsc --noEmit` **0 erros**, `npm run lint:baseline` **0 regressões**, `npm run build`
+verde (chunk `ProductRegistrationPage-*.js` gerado), `vitest tests/routes` 6/6.
+
+## Descartados com evidência (equivalente superior na `main`)
+
+| Grupo do lote | Equivalente na `main` | Decisão |
+|---|---|---|
+| `quotes/{QuoteCommentsSection,QuoteHistoryPanel,QuoteVersionHistory,QuoteApprovalNotes,QuoteSingularApprovalActions}` | mesmos componentes na `main` | descartado: duplicata sem alteração própria |
+| `quotes/QuoteManagerApprovalBanner` | não existe; papel `quote_manager` não existe no domínio | descartado: código para fluxo inexistente |
+| `auth/{PasskeyLogin,SocialLoginButtons}` | `GoogleLoginButton` + `security/PasskeyManager` + `hooks/useWebAuthn` | descartado: a `main` já cobre login social e passkey |
+| `auth/QuickTestLogin` | — | descartado: ferramenta de dev, não de produto |
+| `admin/{DiscountApprovalQueue,SellerDiscountLimitsPanel}` | `useDiscountApproval`, `useSellerDiscountLimits`, `SellerDiscountLimitsAdminPage`, `DiscountApprovalHeaderBadge` | descartado: telas já existem |
+| `AdminConexoesStatusPage` | `AdminConexoesPage` (health check, auto-teste, abas) | descartado: a versão da `main` é maior e mais completa |
+| `dashboard/{DraggableDashboard,index}` | 8 widgets + `WidgetFiltersBar` na `main` | descartado: dashboard atual é superior |
+| `inventory/*` | 12 componentes de inventário na `main` | descartado: duplicata |
+| `orders/OrderPilotWorkflow` | `sicoob/orders/OrderPilotApprovalsTab` + `useOrderPilotApprovals` | descartado: fluxo já integrado |
+| `lib/{audit-logger,admin-export-utils,storage-resilience,print-area-grouping,error-reporter-bootstrap,system/dev-infra-messages}` | `hooks/admin/useAuditLog`, `lib/error-reporter`, `lib/fetch-print-areas`, `lib/personalization/adapters/print-area.adapter` | descartado: sem consumidor no lote e equivalente na `main` |
+| `lib/navigation/*` + `components/routing/NavigationBlockerBridge` + `hooks/{useDirtyGuard,useNavigationGuardStore}` + `routes/app-router.tsx` | `lib/navigation/dirty-registry` + `components/routing/GlobalExitGuard` (com testes próprios) | **descartado: subsistema paralelo** de guarda de saída; manter os dois criaria duas verdades sobre estado "sujo" |
+| `kit-builder/persistence*` + `useKitPersistenceCoordinator` (+ teste) | `hooks/useCustomKitPersistence` usado por `KitBuilderPage`, `KitLibraryPage`, `KitPresentablePreview` | descartado: variante não adotada; teste adaptado ao coordinator antes de remover os asserts do store extinto |
+| `mockup/GenerateButton`, `cart/{MiniCart,CartCompanyDirectoryResults}`, `CategorySelect` raiz, `ConnectionErrorDetailsDialog` | — | descartado: nenhum consumidor |
+| `PublicQuoteApprovalPage` + `public-approval/*` | `QuoteApprovalPage` + `QuoteApprovalCard` + `QuoteSignaturePad` servindo `/approve/:token`, `/proposta/:token`, `/public/orcamento/:token/aprovacao` | descartado: dependeria de `PublicQuoteApprovalResponse`, tipo que não existe na `main`; rota pública já atendida |
+| `QuoteDetailPage` do lote | `QuoteViewPage` (histórico, versões, comentários) | descartado: duplicata com menos recursos |
+
+## Pendências que este lote revelou (não são deste escopo)
+
+- `ProductFormHelpers.tsx` na `main` referencia seções de formulário que este lote não trouxe; avaliar remoção ou port das seções.
+- Divergência de schema do catálogo: `ExternalProduct` declara ~33 campos, o formulário completo tem ~105. O payload integral é repassado ao banco externo; confirmar na Edge Function `external-db-write` quais colunas existem antes de promover campos novos na UI.
