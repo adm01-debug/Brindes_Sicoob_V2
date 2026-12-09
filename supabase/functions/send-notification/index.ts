@@ -9,6 +9,7 @@ import {
   metadataComEcoDoPush,
 } from "../_shared/notification-loop-guard.ts";
 import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
+import { canalAtivo } from "../_shared/notification-channel-catalog.ts";
 
 const NotificationSchema = z.object({
   user_id: z.string().uuid(),
@@ -210,6 +211,12 @@ async function sendImmediate(supabase: any, payload: any, corsHeaders: any) {
 async function enviarParaDispositivos(supabase: any, payload: any, notificationId: string) {
   const inicio = Date.now();
   const duracao = () => Date.now() - inicio;
+
+  // Kill switch global do canal push (notification_channels); a linha em
+  // workspace_notifications já existe e o sino segue funcionando.
+  if (!(await canalAtivo(supabase, 'push'))) {
+    return { status: 'skipped', enviados: 0, removidos: 0, motivo: 'canal_desativado', duracaoMs: duracao() };
+  }
 
   const publicKey = Deno.env.get('VAPID_PUBLIC_KEY') ?? '';
   const privateKey = Deno.env.get('VAPID_PRIVATE_KEY') ?? '';

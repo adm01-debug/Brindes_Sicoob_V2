@@ -15,6 +15,10 @@ export const adminRoutes = [
     component: lazyWithRetry(() => import('@/pages/admin/sicoob/SicoobApprovalReconciliationPage')),
   }),
   defineRoute({
+    path: '/admin/notificacoes',
+    component: lazyWithRetry(() => import('@/pages/admin/AdminNotificacoesPage')),
+  }),
+  defineRoute({
     path: '/admin/usuarios',
     component: lazyWithRetry(() => import('@/pages/admin/AdminUsuariosPage')),
   }),

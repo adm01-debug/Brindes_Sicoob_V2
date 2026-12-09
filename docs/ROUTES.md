@@ -7,6 +7,7 @@
 |------|------------|
 | `/admin/sicoob` | `@/pages/admin/sicoob/SicoobManagementPage` |
 | `/admin/sicoob/notificacoes` | `@/pages/admin/sicoob/SicoobApprovalReconciliationPage` |
+| `/admin/notificacoes` | `@/pages/admin/AdminNotificacoesPage` |
 | `/admin/usuarios` | `@/pages/admin/AdminUsuariosPage` |
 | `/admin/cadastros` | `@/pages/admin/AdminCadastrosPage` |
 | `/admin/cadastros/produtos/novo` | `@/pages/ProductRegistrationPage` |

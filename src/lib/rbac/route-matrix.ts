@@ -110,6 +110,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/verbas", label: "Verbas", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob", label: "Gestão SICOOB", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
   { path: "/admin/sicoob/notificacoes", label: "Notificações Sicoob", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_supervisor_or_above", category: "admin", notes: "Operação e reconciliação da outbox de aprovações." },
+  { path: "/admin/notificacoes", label: "Hub de notificações", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Canais de entrega (notification_channels) e modelos de texto (notification_templates); leitura e escrita só is_admin()." },
   { path: "/admin/design-system/colors", label: "Cores do design system", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Documentação dos tokens de cor; rota vive em App.tsx sob AdminRoute." },
   { path: "/admin/saude-testes", label: "Saúde dos testes", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Painel de cobertura e resultados; rota vive em App.tsx sob AdminRoute." },
 
