@@ -139,7 +139,7 @@ jobs:
         env:
           E2E_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.E2E_SUPABASE_SERVICE_ROLE_KEY }}
         run: |
-          if [[ -z "$E2E_USER_EMAIL" || -z "$E2E_USER_PASSWORD" || -z "$E2E_VIEWER_EMAIL" || -z "$E2E_VIEWER_PASSWORD" || -z "$E2E_MANAGER_EMAIL" || -z "$E2E_MANAGER_PASSWORD" || -z "$E2E_ADMIN_EMAIL" || -z "$E2E_ADMIN_PASSWORD" || -z "$E2E_ADMIN_TOTP_SECRET" || -z "$E2E_DEV_EMAIL" || -z "$E2E_DEV_PASSWORD" || -z "$E2E_DEV_TOTP_SECRET" || -z "$E2E_CLEANUP_TOKEN" || -z "$E2E_SUPABASE_URL" || -z "$E2E_SUPABASE_PUBLISHABLE_KEY" || -z "$E2E_SUPABASE_PROJECT_ID" || -z "$E2E_SUPABASE_SERVICE_ROLE_KEY" ]]; then
+          if [[ -z "$VITE_SUPABASE_URL" || -z "$VITE_SUPABASE_PROJECT_ID" || -z "$VITE_SUPABASE_PUBLISHABLE_KEY" || -z "$E2E_USER_EMAIL" || -z "$E2E_USER_PASSWORD" || -z "$E2E_VIEWER_EMAIL" || -z "$E2E_VIEWER_PASSWORD" || -z "$E2E_MANAGER_EMAIL" || -z "$E2E_MANAGER_PASSWORD" || -z "$E2E_ADMIN_EMAIL" || -z "$E2E_ADMIN_PASSWORD" || -z "$E2E_ADMIN_TOTP_SECRET" || -z "$E2E_DEV_EMAIL" || -z "$E2E_DEV_PASSWORD" || -z "$E2E_DEV_TOTP_SECRET" || -z "$E2E_CLEANUP_TOKEN" || -z "$E2E_SUPABASE_URL" || -z "$E2E_SUPABASE_PUBLISHABLE_KEY" || -z "$E2E_SUPABASE_PROJECT_ID" || -z "$E2E_SUPABASE_SERVICE_ROLE_KEY" ]]; then
             echo "::error title=Ambiente E2E de homologação incompleto::Configure secrets dedicados E2E para URL, projeto, chaves e contas de homologação. Nenhum teste remoto foi iniciado."
             exit 1
           fi

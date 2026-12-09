@@ -6,6 +6,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   selectCrm,
+  selectCrmPage,
   selectCrmById,
   searchCrm,
   fetchQuoteDirectoryCompanies,
@@ -120,6 +121,178 @@ export function useCrmCompanies(filters?: CrmCompanyFilters) {
         limit: 200,
       });
     },
+    staleTime: 10 * 60 * 1000,
+  });
+}
+
+/**
+ * Teto do recorte paginado da tela de clientes.
+ */
+export const CRM_CLIENTS_PAGE_SIZE = 100;
+
+export type CrmClientsSortMode = "name" | "created" | "city" | "volume" | "lastOrder";
+
+const CRM_CLIENTS_SELECT =
+  "id,razao_social,nome_fantasia,title,cnpj,cidade,estado,logo_url,is_customer,created_at";
+
+const CRM_CLIENTS_SEARCH_COLUMNS = ["title", "nome_fantasia", "razao_social", "cnpj", "cidade"];
+
+function clientSortOrder(sortMode: CrmClientsSortMode) {
+  const tieBreak = { column: "id", ascending: true as const };
+  if (sortMode === "created") return [{ column: "created_at", ascending: false as const }, tieBreak];
+  if (sortMode === "city") return [{ column: "cidade", ascending: true as const }, tieBreak];
+  // `volume` e `lastOrder` dependem do histórico de compras, que a projeção da
+  // empresa não traz: o servidor mantém ordem estável e a página refina depois.
+  if (sortMode === "volume" || sortMode === "lastOrder") {
+    return [{ column: "created_at", ascending: false as const }, tieBreak];
+  }
+  return [{ column: "razao_social", ascending: true as const }, tieBreak];
+}
+
+export interface CrmClientsPageResult {
+  clients: CrmCompany[];
+  filteredCount: number;
+  totalPages: number;
+  pageIndex: number;
+  kpis: {
+    totalCount: number;
+    newThisMonth: number;
+    withLocation: number;
+    withCnpj: number;
+  };
+}
+
+/**
+ * Página da base de clientes com contagens exatas.
+ *
+ * Antes a tela pedia `limit: 200` sem paginação: a lista truncava em 200
+ * empresas e os indicadores contavam apenas essas 200. Aqui a varredura vira
+ * uma página de 100 e cada número sai de um `count: "exact"` no bridge.
+ */
+export function useCrmClientsPage(options: {
+  pageIndex: number;
+  search: string;
+  sortMode: CrmClientsSortMode;
+  enabled?: boolean;
+}) {
+  const { pageIndex, search, sortMode, enabled = true } = options;
+  return useQuery<CrmClientsPageResult>({
+    queryKey: ["crm-clients-page", pageIndex, search, sortMode],
+    queryFn: async () => {
+      const term = search.trim();
+      const baseFilters = buildCompanyFilters({ is_customer: true });
+      const searchFilter = term
+        ? { search: { columns: CRM_CLIENTS_SEARCH_COLUMNS, term } }
+        : {};
+      const offset = pageIndex * CRM_CLIENTS_PAGE_SIZE;
+
+      const startOfMonth = new Date();
+      startOfMonth.setDate(1);
+      startOfMonth.setHours(0, 0, 0, 0);
+
+      // A contagem vem do bridge; sem ela a tela mostraria "1 de null registros".
+      const exigirContagem = (resultado: { count?: number }) => {
+        if (typeof resultado.count !== "number" || !Number.isFinite(resultado.count)) {
+          throw new Error("CRM DB: o bridge não devolveu contagem exata para a consulta paginada");
+        }
+        return resultado.count;
+      };
+
+      const [page, total, novos, comLocalizacao, comCnpj] = await Promise.all([
+        selectCrmPage<CrmCompany>("companies", {
+          select: CRM_CLIENTS_SELECT,
+          filters: baseFilters,
+          ...searchFilter,
+          orderBy: clientSortOrder(sortMode),
+          limit: CRM_CLIENTS_PAGE_SIZE,
+          offset,
+          count: "exact",
+        }),
+        selectCrmPage<CrmCompany>("companies", {
+          filters: baseFilters,
+          ...searchFilter,
+          head: true,
+          count: "exact",
+        }),
+        selectCrmPage<CrmCompany>("companies", {
+          filters: { ...baseFilters, created_at: { gte: startOfMonth.toISOString() } },
+          head: true,
+          count: "exact",
+        }),
+        selectCrmPage<CrmCompany>("companies", {
+          filters: { ...baseFilters, cidade: { not_null: true, neq: "" }, estado: { not_null: true, neq: "" } },
+          head: true,
+          count: "exact",
+        }),
+        selectCrmPage<CrmCompany>("companies", {
+          filters: { ...baseFilters, cnpj: { not_null: true, neq: "" } },
+          head: true,
+          count: "exact",
+        }),
+      ]);
+
+      const filteredCount = exigirContagem(page);
+      const totalCount = exigirContagem(total);
+
+      return {
+        clients: page.data,
+        filteredCount,
+        totalPages: Math.max(1, Math.ceil(filteredCount / CRM_CLIENTS_PAGE_SIZE)),
+        pageIndex,
+        kpis: {
+          totalCount,
+          newThisMonth: exigirContagem(novos),
+          withLocation: exigirContagem(comLocalizacao),
+          withCnpj: exigirContagem(comCnpj),
+        },
+      };
+    },
+    enabled,
+    staleTime: 60 * 1000,
+  });
+}
+
+/** Recorte por página do contrato de varredura completa. */
+const ALL_COMPANIES_PAGE = 1000;
+/** Teto de segurança: acima disto a leitura pode perder registros silenciosamente. */
+export const ALL_COMPANIES_CAP = 10_000;
+
+/**
+ * Varre a base inteira em páginas de 1.000 com ordenação estável por `id`.
+ *
+ * Falha explicitamente ao detectar o registro 10.001º: devolver um total
+ * parcial aqui viraria exportação/relatório incompleto sem aviso.
+ */
+export async function fetchAllCrmCompanies(filters?: CrmCompanyFilters): Promise<CrmCompany[]> {
+  const queryFilters = buildCompanyFilters(filters);
+  const rows: CrmCompany[] = [];
+  let offset = 0;
+  for (;;) {
+    const atCap = offset >= ALL_COMPANIES_CAP;
+    const page = await selectCrm<CrmCompany>("companies", {
+      filters: Object.keys(queryFilters).length > 0 ? queryFilters : undefined,
+      orderBy: { column: "id", ascending: true },
+      limit: atCap ? 1 : ALL_COMPANIES_PAGE,
+      offset,
+    });
+    if (atCap) {
+      if (page.length > 0) {
+        throw new Error(
+          `A base de empresas excede 10.000 registros; refine o filtro para não exportar um total parcial.`,
+        );
+      }
+      return rows;
+    }
+    rows.push(...page);
+    if (page.length < ALL_COMPANIES_PAGE) return rows;
+    offset += ALL_COMPANIES_PAGE;
+  }
+}
+
+export function useAllCrmCompanies(filters?: CrmCompanyFilters) {
+  return useQuery<CrmCompany[]>({
+    queryKey: ["crm-companies-all", filters],
+    queryFn: () => fetchAllCrmCompanies(filters),
     staleTime: 10 * 60 * 1000,
   });
 }

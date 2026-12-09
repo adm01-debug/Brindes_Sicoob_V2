@@ -51,6 +51,7 @@ const DialogContent = React.forwardRef<
       <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         ref={ref}
+        data-navigation-overlay="blocking"
         onCloseAutoFocus={() => {
           // Ensure scroll is restored after dialog closes
           requestAnimationFrame(() => {

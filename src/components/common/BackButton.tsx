@@ -1,4 +1,4 @@
-import { forwardRef, type ForwardedRef } from "react";
+import { forwardRef, useRef, type ForwardedRef } from "react";
 import { useLocation } from "react-router-dom";
 import { ArrowLeft, ChevronLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -74,6 +74,12 @@ function entranceAnimation(critical: boolean) {
   };
 }
 
+/**
+ * Overlay aberto que consome o primeiro clique: se ele fecha no pointerdown, o
+ * clique seguinte do mesmo gesto não pode navegar (o usuário só queria fechar).
+ */
+const OVERLAY_SELECTOR = '[data-navigation-overlay="blocking"]';
+
 interface BackButtonViewProps extends Required<Pick<BackButtonProps, "variant" | "size" | "showLabel" | "useChevron">> {
   buttonRef: ForwardedRef<HTMLButtonElement>;
   className?: string;
@@ -81,15 +87,16 @@ interface BackButtonViewProps extends Required<Pick<BackButtonProps, "variant" |
   parentLabel: string;
   criticalPath: boolean;
   onBack: () => void;
+  onPointerDown: () => void;
 }
 
-function BackButtonView({ buttonRef, className, variant, size, showLabel, useChevron, ariaLabel, parentLabel, criticalPath, onBack }: BackButtonViewProps) {
+function BackButtonView({ buttonRef, className, variant, size, showLabel, useChevron, ariaLabel, parentLabel, criticalPath, onBack, onPointerDown }: BackButtonViewProps) {
   const variantClass = variant === "ghost" && "text-muted-foreground hover:text-foreground hover:bg-muted/50";
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={entranceAnimation(criticalPath)} whileTap={{ scale: 0.97 }} transition={{ duration: 0.1 }}>
-          <Button ref={buttonRef} variant={variant} size={size} onClick={onBack} aria-label={ariaLabel} className={cn("gap-1.5 transition-all group shrink-0", variantClass, className)}>
+          <Button ref={buttonRef} variant={variant} size={size} onPointerDown={onPointerDown} onClick={onBack} aria-label={ariaLabel} className={cn("gap-1.5 transition-all group shrink-0", variantClass, className)}>
             <BackButtonContent useChevron={useChevron} showLabel={showLabel} parentLabel={parentLabel} />
           </Button>
         </motion.div>
@@ -112,6 +119,7 @@ export const BackButton = forwardRef<HTMLButtonElement, BackButtonProps>(
   function BackButton(props: BackButtonProps, ref) {
     const { goBack, previousItem, history } = useSmartNavigation();
     const location = useLocation();
+    const consumeClickRef = useRef(false);
     const canGoBack = history.length > 1 || location.pathname !== "/";
     const criticalPath = isCriticalPath(location.pathname);
     if (location.pathname === "/" || !canGoBack) return null;
@@ -119,6 +127,17 @@ export const BackButton = forwardRef<HTMLButtonElement, BackButtonProps>(
     const parentPath = previousItem?.pathname || "/";
     const parentLabel = getParentLabel(parentPath, previousItem?.title);
     const ariaLabel = `Voltar para ${parentLabel}`;
-    return <BackButtonView {...resolveBackButtonProps(props)} buttonRef={ref} className={props.className} ariaLabel={ariaLabel} parentLabel={parentLabel} criticalPath={criticalPath} onBack={() => goBack(props.fallbackPath)} />;
+    // O overlay já pode ter fechado no pointerdown; decidir ali preserva a intenção do gesto.
+    const handlePointerDown = () => {
+      consumeClickRef.current = document.querySelector(OVERLAY_SELECTOR) !== null;
+    };
+    const handleBack = () => {
+      if (consumeClickRef.current) {
+        consumeClickRef.current = false;
+        return;
+      }
+      goBack(props.fallbackPath);
+    };
+    return <BackButtonView {...resolveBackButtonProps(props)} buttonRef={ref} className={props.className} ariaLabel={ariaLabel} parentLabel={parentLabel} criticalPath={criticalPath} onBack={handleBack} onPointerDown={handlePointerDown} />;
   }
 );

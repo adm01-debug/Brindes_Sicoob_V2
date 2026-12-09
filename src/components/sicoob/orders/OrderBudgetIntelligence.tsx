@@ -21,60 +21,69 @@ interface OrderBudgetIntelligenceProps {
   orderStatus?: OrderStatus | null;
 }
 
-type BudgetState = "unconfigured" | "over" | "available" | "consumed" | "inactive";
+type BudgetState = "unconfigured" | "zero" | "over" | "available" | "consumed" | "inactive";
 const POSITIVE_BUDGET_CLASS = "text-sicoob-green";
 const MUTED_BUDGET_CLASS = "text-muted-foreground";
 
 const BUDGET_STATUS = {
   unconfigured: {
     badge: "Verba não configurada",
-    amountClass: MUTED_BUDGET_CLASS,
-    panelClass: "bg-muted/30 border-border/50",
-    Icon: AlertCircle,
-    iconClass: MUTED_BUDGET_CLASS,
     title: "Análise indisponível",
-    message: "A verba desta competência ainda não foi cadastrada. O sistema não presume um limite financeiro.",
+    message: "A verba desta competência ainda não foi cadastrada. O sistema não presume um limite financeiro e o impacto deste pedido não pode ser calculado sem verba mensal definida.",
+  },
+  // Verba zerada é limite esgotado, não ausência de cadastro (migration
+  // 20261122120000): o pedido estoura o saldo e a análise avisa disso.
+  zero: {
+    badge: "Dados da competência",
+    title: "Alerta de Limite Excedido",
+    message: "A verba desta competência está zerada: o valor do pedido excede o saldo. O impacto deste pedido não pode ser calculado sem verba mensal definida.",
   },
   over: {
-    badge: "Dados da competência",
-    amountClass: "text-destructive",
-    panelClass: "bg-destructive/5 border-destructive/20",
-    Icon: AlertCircle,
-    iconClass: "text-destructive",
+    badge: "Consumo acima do saldo",
     title: "Alerta de Limite Excedido",
     message: "O valor do pedido excede o saldo atual. Será necessária aprovação da Singular ou remanejamento.",
   },
   available: {
     badge: "Dados da competência",
-    amountClass: POSITIVE_BUDGET_CLASS,
-    panelClass: "bg-sicoob-green/5 border-sicoob-green/20",
-    Icon: CheckCircle2,
-    iconClass: POSITIVE_BUDGET_CLASS,
     title: "Viabilidade Confirmada",
     message: "Pedido dentro das diretrizes financeiras estabelecidas para este Ponto de Atendimento.",
   },
   consumed: {
     badge: "Consumo registrado",
-    amountClass: POSITIVE_BUDGET_CLASS,
-    panelClass: "bg-sicoob-green/5 border-sicoob-green/20",
-    Icon: CheckCircle2,
-    iconClass: POSITIVE_BUDGET_CLASS,
     title: "Pedido já contabilizado",
     message: "O consumo deste pedido já está refletido no saldo; ele não será descontado novamente.",
   },
   inactive: {
     badge: "Pedido encerrado",
-    amountClass: MUTED_BUDGET_CLASS,
-    panelClass: "bg-muted/30 border-border/50",
-    Icon: AlertCircle,
-    iconClass: MUTED_BUDGET_CLASS,
     title: "Pedido sem consumo previsto",
     message: "Pedidos rejeitados ou cancelados não reservam verba para este período.",
   },
 } as const;
 
+function budgetAmountClass(state: BudgetState): string {
+  if (state === "over") return "text-destructive";
+  if (state === "available" || state === "consumed") return POSITIVE_BUDGET_CLASS;
+  return MUTED_BUDGET_CLASS;
+}
+
+function budgetPanelClass(state: BudgetState): string {
+  if (state === "over") return "bg-destructive/5 border-destructive/20";
+  if (state === "available" || state === "consumed") return "bg-sicoob-green/5 border-sicoob-green/20";
+  return "bg-muted/30 border-border/50";
+}
+
+function budgetIcon(state: BudgetState) {
+  return state === "available" || state === "consumed" ? CheckCircle2 : AlertCircle;
+}
+
+function budgetTitle(state: BudgetState): string {
+  if (state === "zero") return "Alerta de Limite Excedido";
+  return BUDGET_STATUS[state].title;
+}
+
 function resolveBudgetState(allocatedBudget: number | null, isOverBudget: boolean, alreadyConsumed: boolean, hasNoBudgetImpact: boolean): BudgetState {
   if (allocatedBudget === null) return "unconfigured";
+  if (allocatedBudget === 0) return "zero";
   if (alreadyConsumed) return "consumed";
   if (hasNoBudgetImpact) return "inactive";
   if (isOverBudget) return "over";
@@ -150,9 +159,11 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
   const { percentageAfterOrder, impact } = getBudgetMetrics(configuredBudget, remainingBudget, orderTotal, orderStatus);
   const allocatedLabel = configuredBudget === null ? "—" : `R$ ${configuredBudget.toLocaleString('pt-BR')}`;
   const remainingLabel = configuredBudget !== null ? `R$ ${remainingBudget.toLocaleString('pt-BR')}` : "—";
-  const percentageLabel = configuredBudget !== null ? `${percentageAfterOrder.toFixed(1)}%` : "—";
+  const percentageLabel = configuredBudget === null || configuredBudget === 0
+    ? "Indisponível"
+    : `${percentageAfterOrder.toFixed(1)}%`;
   const impactLabel = getBudgetImpactLabel(configuredBudget, impact, orderStatus === "cancelled" || orderStatus === "rejected");
-  const StatusIcon = status.Icon;
+  const StatusIcon = budgetIcon(state);
 
   return (
     <>
@@ -163,7 +174,7 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
         </div>
         <div className="space-y-1 text-right">
           <p className="text-[10px] text-muted-foreground uppercase font-bold">Saldo Disponível</p>
-          <p className={cn("text-lg font-display font-bold", status.amountClass)}>{remainingLabel}</p>
+          <p className={cn("text-lg font-display font-bold", budgetAmountClass(state))}>{remainingLabel}</p>
         </div>
       </div>
       <div className="space-y-2">
@@ -174,10 +185,18 @@ function BudgetNumbers({ allocatedBudget, remainingBudget, orderTotal, state, or
         <Progress value={percentageAfterOrder} className="h-1.5" indicatorClassName={state === "over" ? "bg-destructive" : "bg-sicoob-green"} />
         <p className="text-[9px] text-muted-foreground italic">{impactLabel}</p>
       </div>
-      <div className={cn("p-3 rounded-lg flex items-start gap-3 border", status.panelClass)}>
-        <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", status.iconClass)} />
+      <div className={cn("p-3 rounded-lg flex items-start gap-3 border", budgetPanelClass(state))}>
+        <StatusIcon className={cn("h-4 w-4 mt-0.5 shrink-0", budgetAmountClass(state))} />
         <div className="space-y-1">
-          <p className="text-xs font-bold leading-none">{status.title}</p>
+          <p className="text-xs font-bold leading-none">{budgetTitle(state)}</p>
+          {state === "zero" && <p className="text-[10px] font-semibold text-foreground">Análise indisponível</p>}
+          {state === "zero" && (
+            <p className="text-[10px] font-semibold text-foreground">
+              <span>Verba indisponível</span>
+              <span aria-hidden="true"> · </span>
+              <span>Não configurada</span>
+            </p>
+          )}
           <p className="text-[10px] text-muted-foreground">{status.message}</p>
         </div>
       </div>

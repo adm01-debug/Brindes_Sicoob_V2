@@ -38,6 +38,7 @@ export function FinancialPanel({ order }: FinancialPanelProps) {
         <div className="flex items-center gap-2 text-[10px] text-muted-foreground bg-muted/30 p-2 rounded">
           <PieChart className="h-3 w-3" />
           Margem: <span className="font-bold text-foreground">não calculada neste pedido</span>
+          <span className="text-muted-foreground">— custos dos itens não disponíveis</span>
         </div>
       </CardContent>
     </Card>
