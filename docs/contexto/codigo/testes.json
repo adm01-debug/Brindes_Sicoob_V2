@@ -1254,7 +1254,7 @@
   {
    "arquivo": "scripts/qa/simular-alcada-superior-sicoob.py",
    "tipo": "qa",
-   "linhas": 118,
+   "linhas": 136,
    "testa": [],
    "casos": 0
   },
@@ -9080,7 +9080,7 @@
   {
    "arquivo": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
    "tipo": "unit",
-   "linhas": 59,
+   "linhas": 60,
    "testa": [],
    "casos": 3
   },

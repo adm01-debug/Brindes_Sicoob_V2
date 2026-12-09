@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
+  "commit": "1a58118b014db7501a9a078f68b97d4cceefa958",
   "branch": "main",
-  "data_commit": "2026-12-09T01:15:06-03:00",
+  "data_commit": "2026-12-09T01:42:11-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1a58118",
+    "data": "2026-12-09",
+    "assunto": "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)"
+   },
    {
     "sha": "95dd7f2",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "afd1b37",
     "data": "2026-12-08",
     "assunto": "feat(perfil): usuario encerra as outras sessoes e todas as sessoes (DOC-14) (#734)"
-   },
-   {
-    "sha": "be479d1",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): process-queue para de fingir entrega e de engolir erro de limpeza (EDG-26) (#716)"
    }
   ],
-  "arquivos_mudados_7d": 857,
+  "arquivos_mudados_7d": 866,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -192,8 +192,8 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/common",
-    "mudancas": 36
+    "pasta": "src/components/bi",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5758,
+  "arquivos_total": 5767,
   "arquivos_codigo": 3560,
-  "linhas_codigo": 556382,
+  "linhas_codigo": 556441,
   "rotas": 164,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 422,
   "edge_functions": 113,
   "tabelas": 308,
-  "migrations": 700,
+  "migrations": 709,
   "cron_jobs": 44,
   "testes": 1154,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4244
+   "linhas": 4284
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -720,7 +720,7 @@
   },
   "scripts/qa": {
    "arquivos": 47,
-   "linhas": 11618
+   "linhas": 11636
   },
   "scripts/regras_negocio": {
    "arquivos": 3,
@@ -1024,7 +1024,7 @@
   },
   "tests/scripts": {
    "arquivos": 47,
-   "linhas": 4892
+   "linhas": 4893
   },
   "tests/search": {
    "arquivos": 1,
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2053
+   "linhas": 2093
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

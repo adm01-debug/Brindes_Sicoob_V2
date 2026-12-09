@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `95dd7f28f5` · branch `main` · 2026-12-09 04:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a58118b01` · branch `main` · 2026-12-09 04:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_location_techniques` | `is_active` | default true |
 | `product_group_location_techniques` | `created_at` | default now() |
 | `product_group_location_techniques` | `(tabela)` | UNIQUE (group_location_id, technique_id) |
-| … +2027 linhas — lista completa em `context.json` | | |
+| … +2028 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -687,7 +687,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_log_mockup_prompt_change | BEFORE UPDATE | `mockup_prompt_configs` | `log_mockup_prompt_change` |  |
 | update_product_comp_loc_updated_at | BEFORE UPDATE | `product_component_locations` | `update_updated_at_column` |  |
 | update_saved_trends_views_updated_at | BEFORE UPDATE | `saved_trends_views` | `update_updated_at_column` |  |
-| trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
 | trg_orders_increment_version | BEFORE UPDATE | `orders` | `increment_row_version` |  |
 | update_kit_variants_updated_at | BEFORE UPDATE | `kit_variants` | `update_updated_at_column` |  |
 | update_kit_collab_updated_at | BEFORE UPDATE | `kit_collaborators` | `update_updated_at_column` |  |
@@ -842,6 +841,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_pa_budget_value_authority_del | BEFORE DELETE | `pa_budgets` | `assert_pa_budget_value_authority` |  |
 | trg_user_roles_require_aal2 | BEFORE INSERT OR UPDATE OR DELETE | `user_roles` | `assert_aal2_for_privileged_write` |  |
 | trg_integration_credentials_require_aal2 | BEFORE INSERT OR UPDATE OR DELETE | `integration_credentials` | `assert_aal2_for_privileged_write` |  |
+| trg_registrar_ajuste_verba_pa_ins | AFTER INSERT | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
+| trg_registrar_ajuste_verba_pa_upd | AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
+| trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -999,9 +1001,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tg_pa_transfer_respects_cooperativa_ceiling` | A transferencia de PA ultrapassa o teto da cooperativa de destino. | `supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql` |
 | `cleanup_workspace_notification_alerts` | p_manter_por_assunto tem de ser >= 1: a mais recente de cada assunto nunca e apagada | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
 | `cleanup_workspace_notification_alerts` | p_dias tem de ser >= 1 | `supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql` |
-| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
-| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
-| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql` |
 | `generate_sicoob_performance_report` | Somente admin ou dev pode gerar relatório de performance | `supabase/migrations/20261203030000_db20_performance_report_real_explain.sql` |
 | `generate_sicoob_performance_report` | Tabela pública inexistente: % | `supabase/migrations/20261203030000_db20_performance_report_real_explain.sql` |
 | `generate_sicoob_performance_report` | Nenhuma tabela pública encontrada para medir | `supabase/migrations/20261203030000_db20_performance_report_real_explain.sql` |
@@ -1013,20 +1012,24 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `desativar_ausentes_espelho` | tabela de espelho desconhecida: % | `supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql` |
 | `record_ai_workflow_run` | status invalido: % | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
 | `record_ai_workflow_run` | sem permissao para registrar execucao deste workflow | `supabase/migrations/20261207010000_workflows_ia_persistidos.sql` |
-| `finish_scheduled_notification` | Resultado de entrega invalido. | `supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql` |
-| `finish_scheduled_notification` | Codigo de erro invalido. | `supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql` |
 | `process_export_queue_v3` | process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export. | `supabase/migrations/20261207180000_desativar_export_queue_v3.sql` |
-| `check_hardening_status` | Admin only | `supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql` |
-| `dispatch_sicoob_quote_consolidation` | Usuário autenticado e consolidação são obrigatórios. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `dispatch_sicoob_quote_consolidation` | Consolidação não encontrada. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `dispatch_sicoob_quote_consolidation` | Usuário fora da alçada da Singular. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `dispatch_sicoob_quote_consolidation` | A consolidação já foi desdobrada ou encerrada. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `dispatch_sicoob_quote_consolidation` | A consolidação não possui orçamentos. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `dispatch_sicoob_quote_consolidation` | Nenhum orçamento pôde ser convertido em pedido. | `supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` |
-| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql` |
 | `assert_pa_budget_value_authority` | Verba e alçada do posto só podem ser definidas pelo gestor de compras da própria cooperativa. | `supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql` |
 | `assert_aal2_for_privileged_write` | MFA obrigatorio: conceder papel ou alterar credencial tecnica exige segundo fator (aal2) | `supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql` |
-| `enqueue_optimization` | forbidden | `supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql` |
+| `check_hardening_status` | Admin only | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
+| `salvar_verba_pa` | Informe o posto de atendimento da verba. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
+| `salvar_verba_pa` | Verba nao encontrada para este posto e competencia. | `supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql` |
+| `finish_scheduled_notification` | Resultado de entrega invalido. | `supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql` |
+| `finish_scheduled_notification` | Codigo de erro invalido. | `supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql` |
+| `validate_quote_real_discount` | Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente. | `supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql` |
+| `enqueue_optimization` | forbidden | `supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql` |
+| `apply_optimization_action` | forbidden | `supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql` |
+| `dispatch_sicoob_quote_consolidation` | Usuário autenticado e consolidação são obrigatórios. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | Consolidação não encontrada. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | Usuário fora da alçada da Singular. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | A consolidação já foi desdobrada ou encerrada. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | A consolidação não possui orçamentos. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | Orçamento sem vendedor responsável. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
+| `dispatch_sicoob_quote_consolidation` | Nenhum orçamento pôde ser convertido em pedido. | `supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -5502,7 +5505,7 @@ _nenhum item encontrado_
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
 | `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +131 linhas — lista completa em `context.json` | |
+| … +133 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -6558,6 +6561,8 @@ _nenhum item encontrado_
 | `notify` | `supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql` |
 | `notify_hardening_regression` | `supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql` |
 | `invoke(` | `supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql` |
+| `notify` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
+| `notify_hardening_regression` | `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql` |
 | `notify_hardening_regression` | `tests/scenarios/business-realtime-contract.scenario.mjs` |
 | `slack.com` | `tests/scenarios/notificacoes-aprovacao.mjs` |
 | `notify_approval_request` | `tests/scenarios/sql/sicoob-approval-policy-fixture.sql` |
@@ -6868,4 +6873,4 @@ _nenhum item encontrado_
 | recente apenas uma vez, senão cada listener navegaria um passo atrás. | `src/hooks/useSmartNavigation.ts` |
 | Se não há variação, criar opções de 1 até o máximo | `src/hooks/useTechniquePricing.ts` |
 | Substitui useState quando o estado deve persistir no histórico/URL. | `src/hooks/useUrlState.ts` |
-| … +496 linhas — lista completa em `context.json` | |
+| … +497 linhas — lista completa em `context.json` | |

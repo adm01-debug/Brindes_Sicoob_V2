@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95dd7f28f5e06d2ad70c3d4cbb494245fad774a1` (2026-12-09T01:15:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a58118b014db7501a9a078f68b97d4cceefa958` (2026-12-09T01:42:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (3306), Markdown (976), SQL (765), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
+- linguagens: TypeScript (3306), Markdown (976), SQL (774), JSON (300), JavaScript (181), Python (76), YAML (28), CSS (7)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5758 |
+| arquivos_total | 5767 |
 | arquivos_codigo | 3560 |
-| linhas_codigo | 556382 |
+| linhas_codigo | 556441 |
 | rotas | 164 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 422 |
 | edge_functions | 113 |
 | tabelas | 308 |
-| migrations | 700 |
+| migrations | 709 |
 | cron_jobs | 44 |
 | testes | 1154 |
 | workflows | 21 |
@@ -479,7 +479,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `sicoob-price-watchers` 40 5 * * * (20261201220000_agenda_watchers_de_preco.sql)
 - `sicoob-quote-followup` 20 6 * * * (20261202013000_agenda_followup_e_auditoria_de_dono.sql)
 - `sicoob-refresh-order-sla` */15 * * * * (20261126120000_sicoob_order_sla_lifecycle.sql)
-- `sicoob-seasonal-peak-reminders` 10 11 * * * (20261204231000_lembrete_sazonal_por_cron.sql)
+- `sicoob-seasonal-peak-reminders` 10 11 * * * (20261207380000_adm35_lembrete_sazonal_client_id_text.sql)
 - `sicoob-sincroniza-cadastros` 20 4 * * * (20261203010000_espelho_de_cadastros_externos.sql)
 - `sicoob-webhook-health` */15 * * * * (20261207280000_qa63_alerta_de_webhooks.sql)
 - `snapshot-hardening-daily` 5 4 * * * (20260419125044_030d3b11-a20a-4092-8fd3-f30da17ff7e8.sql)
@@ -518,14 +518,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 40294 nós · 68047 arestas · 2928 comunidades · grafo do commit `95dd7f28`
-- comunidades maiores: ref_hooks (328), ref_lib (316), react (308), ref_integrations (304), @testing-library/react (282), ref_components (278), ref_node_fs (240), expert-chat/index.ts (210), react-router-dom (200), getCorsHeaders (192), ref_pages (177), ref_npm_supabase (169)
+- 40357 nós · 68118 arestas · 2912 comunidades · grafo do commit `1a58118b`
+- comunidades maiores: ref_lib (632), ref_components (535), react (448), ref_integrations (410), ref_node_fs (253), react-router-dom (204), framer-motion (200), sonner (194), date-fns (191), ref_services (187), ref_contexts (184), cors.ts (183)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (73)
-- scripts/db/apply-sicoob-migrations.mjs (25)
+- scripts/db/apply-sicoob-migrations.mjs (26)
 - package.json (15)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (14)
 - scripts/automation.config.json (13)
@@ -768,6 +768,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `1a58118` fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)
 - 2026-12-09 `95dd7f2` fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)
 - 2026-12-09 `31d9123` docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida
 - 2026-12-09 `8238efb` feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)
@@ -782,7 +783,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `e3725c7` fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)
 - 2026-12-08 `2ac60ef` chore(docs): arquiva em tags as 501 branches que existiam so no disco (#785)
 - 2026-12-08 `54199f4` fix(edge): teste de conexao MCP bate no mcp-server de verdade (EDG-48) (#714)
-- 2026-12-08 `d0354d3` fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

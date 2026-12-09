@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
    "fix(seguranca): compara a assinatura do link público do BI sem curto-circuito (#796)",
    "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida",
    "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)",
-   "ci: roda o simulador do teto de alçada superior no CI",
-   "fix(db): republica a migration do relatório mensal sem o typo ROWLEVEL que travou o APLICAR (#789)"
+   "ci: roda o simulador do teto de alçada superior no CI"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

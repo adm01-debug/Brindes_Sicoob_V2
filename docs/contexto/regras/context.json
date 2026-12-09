@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
+  "sha": "1a58118b014db7501a9a078f68b97d4cceefa958",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 04:41 UTC",
-  "files_total": 5762,
-  "code_files": 4304,
-  "code_lines": 630091
+  "generated_at": "2026-12-09 04:53 UTC",
+  "files_total": 5771,
+  "code_files": 4313,
+  "code_lines": 631814
  },
  "version": "1.3.2",
- "facts_hash": "c0c957e3abdb73fe",
+ "facts_hash": "13eaff922fa0d1a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1676,
    ".tsx": 1625,
-   ".sql": 765,
+   ".sql": 774,
    ".mjs": 169,
    ".py": 76,
    ".cjs": 7,
@@ -20000,6 +20000,7 @@
      }
     ],
     "constraints": [
+     "constraint scheduled_notifications_status_check CHECK ( status IN ('scheduled', 'sending', 'sent', 'failed', 'uncertain', 'cancelled') )",
      "constraint scheduled_notifications_status_check CHECK ( status IN ('scheduled', 'sending', 'sent', 'failed', 'uncertain', 'cancelled') )"
     ],
     "src": "supabase/migrations/20260504210817_51f845c9-9fdc-4ed2-892a-4a1bd1607dff.sql",
@@ -23211,84 +23212,84 @@
       "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "pa_budget_id",
       "type": "UUID NOT NULL REFERENCES public.pa_budgets(id) ON DELETE CASCADE",
       "fk": "pa_budgets.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "pa_id",
       "type": "UUID NOT NULL REFERENCES public.postos_atendimento(id) ON DELETE CASCADE",
       "fk": "postos_atendimento.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "ano",
       "type": "INT NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "mes",
       "type": "INT NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "campo",
       "type": "TEXT NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "valor_anterior",
       "type": "NUMERIC(14,2)",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "valor_novo",
       "type": "NUMERIC(14,2)",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "actor_id",
       "type": "UUID REFERENCES auth.users(id) ON DELETE SET NULL",
       "fk": "users.id ON DELETE SET NULL",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "observacoes",
       "type": "TEXT",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      },
      {
       "name": "created_at",
       "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
+      "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
      }
     ],
     "constraints": [
      "CONSTRAINT pa_budget_adjustments_campo_valido CHECK ( campo IN ('verba_total', 'limite_alcada', 'observacoes', 'criacao') )",
      "CONSTRAINT pa_budget_adjustments_mudou CHECK ( campo <> 'criacao' OR valor_novo IS NOT NULL OR valor_anterior IS NULL )"
     ],
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -36168,26 +36169,6 @@
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
    },
    {
-    "name": "pa_budget_adjustments_select",
-    "table": "pa_budget_adjustments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
-    "check": "",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "name": "pa_budget_adjustments_anon_deny",
-    "table": "pa_budget_adjustments",
-    "cmd": "ALL",
-    "roles": "anon",
-    "mode": "permissive",
-    "using": "false",
-    "check": "false",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
     "name": "ai_workflows_leitura_propria",
     "table": "ai_workflows",
     "cmd": "SELECT",
@@ -36306,6 +36287,26 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_select",
+    "table": "pa_budget_adjustments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
+    "check": "",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_anon_deny",
+    "table": "pa_budget_adjustments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
    }
   ],
   "triggers": [
@@ -36884,15 +36885,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql"
-   },
-   {
-    "name": "trg_validate_quote_real_discount",
-    "when": "BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, NEGOTIATION_MARKUP_PERCENT, STATUS",
-    "table": "quotes",
-    "function": "validate_quote_real_discount",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260417002650_32b39205-15c0-414a-806d-a6559212727d.sql"
    },
    {
     "name": "trg_orders_increment_version",
@@ -38279,6 +38271,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql"
+   },
+   {
+    "name": "trg_registrar_ajuste_verba_pa_ins",
+    "when": "AFTER INSERT",
+    "table": "pa_budgets",
+    "function": "registrar_ajuste_verba_pa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "trg_registrar_ajuste_verba_pa_upd",
+    "when": "AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES",
+    "table": "pa_budgets",
+    "function": "registrar_ajuste_verba_pa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "trg_validate_quote_real_discount",
+    "when": "BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS",
+    "table": "quotes",
+    "function": "validate_quote_real_discount",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
    }
   ],
   "functions": {
@@ -39119,7 +39138,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_default_limit constant numeric := 5; v_markup numeric := COALESCE(NEW.negotiation_markup_percent, 0); v_apparent_pct numeric := COALESCE(NEW.discount_percent, 0); v_presented numeric := COALESCE(NEW.subtotal, 0); v_discount numeric; v_real_sub numeric; v_final numeric; v_real_pct numeric; v_max_allowed numeric; v_is_admin boolean; BEGIN v_real_sub := CASE WHEN v_markup > 0 THEN v_presented / (1 + v_markup / 100) ELSE v_presented END; v_discount := GREATEST( COALESCE(NEW.discount_amount, 0), ROUND(v_presented * v_apparent_pct / 100, 2) ); v_final := v_presented - v_discount; v_real_pct := CASE WHEN v_real_sub > 0 THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2) ELSE 0 END; …",
@@ -39290,7 +39309,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _is_admin boolean; _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; BEGIN SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' ) INTO _is_admin; IF NOT _is_admin THEN RAISE EXCEPTION 'Admin only'; END IF; SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename IN ('discount_approval_requests','kit_variants','k …",
@@ -39317,10 +39336,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE private_buckets integer; unsafe_realtime integer; pg_trgm_in_extensions boolean; cleanup_job_active boolean; mfa_enforced boolean; failures text[] := ARRAY[]::text[]; score integer := 0; max_score constant integer := 5; admin_record record; notified integer := 0; message_text text; realtime_tables constant text[] := ARRAY[ 'custom_kits', 'device_login_notifications', 'discount_approval_requests', 'kit_comments', 'login_attempts', 'notifications', 'orders', 'product_views', 'quotes', 'search_analytics', 'sicoob_orders' ]; BEGIN SELECT count(*) INTO private_buckets FROM storage.buckets WHERE id IN ('personalization-images', 'product-videos', 'supplier-logos', 'component-media') AND pub …",
+    "body": "DECLARE mfa_enforced boolean; private_buckets integer; unsafe_realtime integer; pg_trgm_in_extensions boolean; cleanup_job_active boolean; failures text[] := ARRAY[]::text[]; score integer := 0; max_score constant integer := 5; admin_record record; notified integer := 0; message_text text; realtime_tables constant text[] := ARRAY[ 'custom_kits', 'device_login_notifications', 'discount_approval_requests', 'kit_comments', 'login_attempts', 'notifications', 'orders', 'product_views', 'quotes', 'search_analytics', 'sicoob_orders' ]; BEGIN SELECT count(*) INTO private_buckets FROM storage.buckets WHERE id IN ('personalization-images', 'product-videos', 'supplier-logos', 'component-media') AND pub …",
     "raises": [],
     "tables": [
      "auth",
@@ -39341,7 +39360,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND table …",
@@ -41435,7 +41454,7 @@
     "args": "p_order_id uuid, p_expected_status text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_limit numeric; v_policy record; v_initial_status text; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Autenticação necessária.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status OR v_order.status NOT IN ('pending', 'waiting_approval') THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de confirmar.'; END IF; IF EXISTS (SELECT 1 FROM publi …",
@@ -44418,22 +44437,16 @@
     "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_verba_total numeric, p_limite_alcada numeric DEFAULT NULL, p_observacoes text DEFAULT NULL, p_budget_id uuid DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_budget_id uuid; v_antes public.pa_budgets%ROWTYPE; v_ator uuid := auth.uid(); BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, 'criacao', NULL, p_verba …",
+    "body": "DECLARE v_budget_id uuid; BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; PERFORM public._trava_pa_da_verba(p_pa_id); IF p_budget_id IS NULL THEN v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); ELSE UPDATE public.pa_budgets SET verba_total = p_verba_total, limite_alcada = p_limite_alcada, observacoes = p_observacoes WHERE id = p_budget_id AND pa_id = p_pa_id AND ano = p_ano AND mes = p_mes; IF NOT FOUND THEN RAISE EXCEPTION 'Verba nao encontrada para …",
     "raises": [
      "Informe o posto de atendimento da verba.",
-     "Verba nao encontrada para este posto e competencia.",
      "Verba nao encontrada para este posto e competencia."
     ],
     "tables": [
-     "p_limite_alcada",
-     "p_observacoes",
-     "p_verba_total",
-     "pa_budget_adjustments",
-     "pa_budgets",
-     "v_antes"
+     "pa_budgets"
     ]
    },
    "enqueue_notification_push": {
@@ -44586,24 +44599,6 @@
      "workspace_notifications"
     ]
    },
-   "sicoob_actor_can_approve": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "cooperativas",
-     "p_actor_id",
-     "profiles",
-     "sicoob_orders",
-     "user_roles"
-    ]
-   },
    "dispatch_sincronizacao_cadastros": {
     "args": "",
     "returns": "integer",
@@ -44680,10 +44675,10 @@
     ]
    },
    "get_client_seasonality_para_lembrete": {
-    "args": "_client_id uuid, _months integer DEFAULT 24",
+    "args": "_client_id text, _months integer DEFAULT 24",
     "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
@@ -44697,7 +44692,7 @@
     "args": "",
     "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
@@ -44759,11 +44754,13 @@
     "args": "_action jsonb, _dry_run boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_matviews WHERE matviewname = split_part(target, '.', 2) OR matviewname = target ) INTO exists_now; IF NOT exists_now THEN RETURN jsonb_build_object('applied', fa …",
-    "raises": [],
+    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
+    "raises": [
+     "forbidden"
+    ],
     "tables": [
      "exists_now",
      "jsonb_array_elements_text",
@@ -44818,7 +44815,7 @@
     "args": "",
     "returns": "SETOF public.scheduled_notifications",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
@@ -44833,10 +44830,10 @@
     "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL, p_provider_response jsonb DEFAULT NULL",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' AND COALESCE(retry_count, 0) >= 5 THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, error_code = p_error_code, error_message = …",
+    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
     "raises": [
      "Resultado de entrega invalido.",
      "Codigo de erro invalido."
@@ -44881,7 +44878,7 @@
     "args": "p_order public.sicoob_orders",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
@@ -44894,7 +44891,7 @@
     "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
@@ -44970,29 +44967,26 @@
     "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_previous_actor text; v_quote record; v_order record; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_linked integer; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidação não encontrada.' USING ERRCODE = 'P0002'; END IF; IF NOT public.sicoob_actor_can_manage_consolidation(v_actor, v_group.singular_id) THEN RAISE EXCEPTION 'U …",
+    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
     "raises": [
      "Usuário autenticado e consolidação são obrigatórios.",
      "Consolidação não encontrada.",
      "Usuário fora da alçada da Singular.",
      "A consolidação já foi desdobrada ou encerrada.",
      "A consolidação não possui orçamentos.",
+     "Orçamento sem vendedor responsável.",
      "Nenhum orçamento pôde ser convertido em pedido."
     ],
     "tables": [
      "convert_quote_to_sicoob_order",
-     "p_consolidation_id",
      "quote_consolidations",
      "quotes",
-     "sicoob_order_history",
-     "sicoob_orders",
      "v_expected",
      "v_group",
-     "v_linked",
-     "v_order"
+     "v_order_id"
     ]
    },
    "check_webhook_delivery_health": {
@@ -45052,11 +45046,43 @@
      "v_has_factor"
     ]
    },
+   "registrar_ajuste_verba_pa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ator uuid := auth.uid(); BEGIN IF TG_OP = 'INSERT' THEN INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (NEW.id, NEW.pa_id, NEW.ano, NEW.mes, 'criacao', NULL, NEW.verba_total, v_ator, NEW.observacoes); RETURN NEW; END IF; IF OLD.verba_total IS DISTINCT FROM NEW.verba_total THEN INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (NEW.id, NEW.pa_id, NEW.ano, NEW.mes, 'verba_total', OLD.verba_total, NEW.verba_total, v_ator, NEW.observacoes); END IF; IF OLD.limite_alcada IS DISTINCT FROM NEW.limite_alcada THEN I …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "pa_budget_adjustments"
+    ]
+   },
+   "sicoob_actor_can_approve": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cooperativas",
+     "p_actor_id",
+     "profiles",
+     "sicoob_orders",
+     "user_roles"
+    ]
+   },
    "enqueue_optimization": {
     "args": "_title text, _description text DEFAULT NULL, _category text DEFAULT 'performance', _priority int DEFAULT 100, _action jsonb DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE new_id uuid; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'forbidden'; END IF; INSERT INTO public.optimization_queue (title, description, category, priority, created_by, result) VALUES (_title, _description, COALESCE(_category, 'performance'), COALESCE(_priority, 100), auth.uid(), CASE WHEN _action IS NULL THEN NULL ELSE jsonb_build_object('action', _action) END) RETURNING id INTO new_id; RETURN new_id; END;",
@@ -50707,6 +50733,30 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "name": "idx_pba_budget",
+    "table": "pa_budget_adjustments",
+    "columns": "pa_budget_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "idx_pba_pa_competencia",
+    "table": "pa_budget_adjustments",
+    "columns": "pa_id, ano, mes",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "idx_scheduled_notif_due",
+    "table": "scheduled_notifications",
+    "columns": "scheduled_for, id",
+    "unique": false,
+    "where": "WHERE status IN ('scheduled', 'failed')",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
    }
   ],
   "cron_jobs": [
@@ -51539,6 +51589,15 @@
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
    "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+   "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+   "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+   "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+   "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+   "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+   "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+   "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+   "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+   "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -59813,6 +59872,286 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_hardening_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_hardening_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_ajuste_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scheduled_notifications",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "scheduled_notifications",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_scheduled_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_scheduled_notification",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "finish_scheduled_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "finish_scheduled_notification",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_exceeds_board_ceiling",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_order_exceeds_board_ceiling",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "escalate_sicoob_order_above_board_ceiling",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "escalate_sicoob_order_above_board_ceiling",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_optimization",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_optimization",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_optimization_action",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_optimization_action",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_consolidation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_quote_consolidation",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
    }
   ],
   "raises": [
@@ -60577,21 +60916,6 @@
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    },
    {
-    "function": "salvar_verba_pa",
-    "msg": "Informe o posto de atendimento da verba.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
     "function": "generate_sicoob_performance_report",
     "msg": "Somente admin ou dev pode gerar relatório de performance",
     "src": "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql"
@@ -60647,59 +60971,9 @@
     "src": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql"
    },
    {
-    "function": "finish_scheduled_notification",
-    "msg": "Resultado de entrega invalido.",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "function": "finish_scheduled_notification",
-    "msg": "Codigo de erro invalido.",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
     "function": "process_export_queue_v3",
     "msg": "process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export.",
     "src": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql"
-   },
-   {
-    "function": "check_hardening_status",
-    "msg": "Admin only",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Usuário autenticado e consolidação são obrigatórios.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Consolidação não encontrada.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Usuário fora da alçada da Singular.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "A consolidação já foi desdobrada ou encerrada.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "A consolidação não possui orçamentos.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Nenhum orçamento pôde ser convertido em pedido.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "validate_quote_real_discount",
-    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
-    "src": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql"
    },
    {
     "function": "assert_pa_budget_value_authority",
@@ -60712,9 +60986,79 @@
     "src": "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql"
    },
    {
+    "function": "check_hardening_status",
+    "msg": "Admin only",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Informe o posto de atendimento da verba.",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "function": "finish_scheduled_notification",
+    "msg": "Resultado de entrega invalido.",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "function": "finish_scheduled_notification",
+    "msg": "Codigo de erro invalido.",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "function": "validate_quote_real_discount",
+    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
+   },
+   {
     "function": "enqueue_optimization",
     "msg": "forbidden",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "function": "apply_optimization_action",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Usuário autenticado e consolidação são obrigatórios.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Consolidação não encontrada.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Usuário fora da alçada da Singular.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "A consolidação já foi desdobrada ou encerrada.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "A consolidação não possui orçamentos.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Orçamento sem vendedor responsável.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Nenhum orçamento pôde ser convertido em pedido.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
    },
    {
     "function": "assume_igual",
@@ -71178,7 +71522,7 @@
   {
    "module": "scripts",
    "files": 196,
-   "lines": 45531,
+   "lines": 45589,
    "tables": [
     "a",
     "admin_audit_log",
@@ -73159,8 +73503,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 700,
-   "lines": 65656,
+   "files": 709,
+   "lines": 67320,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73278,7 +73622,7 @@
   {
    "module": "tests",
    "files": 899,
-   "lines": 110858,
+   "lines": 110859,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91679,6 +92023,10 @@
     "text": "`authenticated` tem UPDATE apenas em verba_total, limite_alcada e"
    },
    {
+    "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    "text": "pedido ate o teto segue exatamente a regra anterior."
+   },
+   {
     "file": "tests/setup-ref-warning-capture.ts",
     "text": "`react-warning-guard` local: apenas a frase canônica do React causa"
    },
@@ -100639,6 +100987,11 @@
     "table": "scheduled_notifications",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "scheduled_notifications",
+    "column": "(tabela)",
+    "rule": "constraint scheduled_notifications_status_check CHECK ( status IN ('scheduled', 'sending', 'sent', 'failed', 'uncertain', 'cancelled') )"
    },
    {
     "table": "scheduled_notifications",
@@ -124142,6 +124495,14 @@
    {
     "file": "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
     "line": "v_janela interval := interval '15 minutes';"
+   },
+   {
+    "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "line": "AND created_at > now() - interval '20 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+    "line": "lease_expires_at = clock_timestamp() + interval '60 seconds',"
    },
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
@@ -157888,6 +158249,14 @@
     "call": "invoke("
    },
    {
+    "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "call": "notify"
+   },
+   {
+    "file": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+    "call": "notify_hardening_regression"
+   },
+   {
     "file": "tests/scenarios/business-realtime-contract.scenario.mjs",
     "call": "notify_hardening_regression"
    },
@@ -166940,26 +167309,6 @@
     "src": "supabase/migrations/20261202010000_fecha_bucket_qa_evidences.sql"
    },
    {
-    "name": "pa_budget_adjustments_select",
-    "table": "pa_budget_adjustments",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
-    "check": "",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "name": "pa_budget_adjustments_anon_deny",
-    "table": "pa_budget_adjustments",
-    "cmd": "ALL",
-    "roles": "anon",
-    "mode": "permissive",
-    "using": "false",
-    "check": "false",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
     "name": "ai_workflows_leitura_propria",
     "table": "ai_workflows",
     "cmd": "SELECT",
@@ -167078,6 +167427,26 @@
     "using": "public.has_role(auth.uid(), 'admin')",
     "check": "",
     "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_select",
+    "table": "pa_budget_adjustments",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.pa_budgets b WHERE b.id = pa_budget_adjustments.pa_budget_id )",
+    "check": "",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "pa_budget_adjustments_anon_deny",
+    "table": "pa_budget_adjustments",
+    "cmd": "ALL",
+    "roles": "anon",
+    "mode": "permissive",
+    "using": "false",
+    "check": "false",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
    }
   ],
   "db_triggers": [
@@ -167656,15 +168025,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260416232134_c5bae7ef-804a-4d27-81b4-73ce0154fdc8.sql"
-   },
-   {
-    "name": "trg_validate_quote_real_discount",
-    "when": "BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, NEGOTIATION_MARKUP_PERCENT, STATUS",
-    "table": "quotes",
-    "function": "validate_quote_real_discount",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260417002650_32b39205-15c0-414a-806d-a6559212727d.sql"
    },
    {
     "name": "trg_orders_increment_version",
@@ -169051,6 +169411,33 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql"
+   },
+   {
+    "name": "trg_registrar_ajuste_verba_pa_ins",
+    "when": "AFTER INSERT",
+    "table": "pa_budgets",
+    "function": "registrar_ajuste_verba_pa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "trg_registrar_ajuste_verba_pa_upd",
+    "when": "AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES",
+    "table": "pa_budgets",
+    "function": "registrar_ajuste_verba_pa",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "name": "trg_validate_quote_real_discount",
+    "when": "BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS",
+    "table": "quotes",
+    "function": "validate_quote_real_discount",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
    }
   ],
   "db_functions": {
@@ -169891,7 +170278,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_default_limit constant numeric := 5; v_markup numeric := COALESCE(NEW.negotiation_markup_percent, 0); v_apparent_pct numeric := COALESCE(NEW.discount_percent, 0); v_presented numeric := COALESCE(NEW.subtotal, 0); v_discount numeric; v_real_sub numeric; v_final numeric; v_real_pct numeric; v_max_allowed numeric; v_is_admin boolean; BEGIN v_real_sub := CASE WHEN v_markup > 0 THEN v_presented / (1 + v_markup / 100) ELSE v_presented END; v_discount := GREATEST( COALESCE(NEW.discount_amount, 0), ROUND(v_presented * v_apparent_pct / 100, 2) ); v_final := v_presented - v_discount; v_real_pct := CASE WHEN v_real_sub > 0 THEN ROUND(((v_real_sub - v_final) / v_real_sub) * 100, 2) ELSE 0 END; …",
@@ -170062,7 +170449,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _is_admin boolean; _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; BEGIN SELECT EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role = 'admin' ) INTO _is_admin; IF NOT _is_admin THEN RAISE EXCEPTION 'Admin only'; END IF; SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND tablename IN ('discount_approval_requests','kit_variants','k …",
@@ -170089,10 +170476,10 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE private_buckets integer; unsafe_realtime integer; pg_trgm_in_extensions boolean; cleanup_job_active boolean; mfa_enforced boolean; failures text[] := ARRAY[]::text[]; score integer := 0; max_score constant integer := 5; admin_record record; notified integer := 0; message_text text; realtime_tables constant text[] := ARRAY[ 'custom_kits', 'device_login_notifications', 'discount_approval_requests', 'kit_comments', 'login_attempts', 'notifications', 'orders', 'product_views', 'quotes', 'search_analytics', 'sicoob_orders' ]; BEGIN SELECT count(*) INTO private_buckets FROM storage.buckets WHERE id IN ('personalization-images', 'product-videos', 'supplier-logos', 'component-media') AND pub …",
+    "body": "DECLARE mfa_enforced boolean; private_buckets integer; unsafe_realtime integer; pg_trgm_in_extensions boolean; cleanup_job_active boolean; failures text[] := ARRAY[]::text[]; score integer := 0; max_score constant integer := 5; admin_record record; notified integer := 0; message_text text; realtime_tables constant text[] := ARRAY[ 'custom_kits', 'device_login_notifications', 'discount_approval_requests', 'kit_comments', 'login_attempts', 'notifications', 'orders', 'product_views', 'quotes', 'search_analytics', 'sicoob_orders' ]; BEGIN SELECT count(*) INTO private_buckets FROM storage.buckets WHERE id IN ('personalization-images', 'product-videos', 'supplier-logos', 'component-media') AND pub …",
     "raises": [],
     "tables": [
      "auth",
@@ -170113,7 +170500,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE _private_buckets int; _sensitive_realtime int; _pg_trgm_in_extensions boolean; _cleanup_job_active boolean; _mfa_enforced boolean; _failures text[] := ARRAY[]::text[]; _score int := 0; _max int := 5; _details jsonb; _snapshot_id uuid; BEGIN SELECT count(*) INTO _private_buckets FROM storage.buckets WHERE id IN ('personalization-images','product-videos','supplier-logos','component-media') AND public = false; IF _private_buckets = 4 THEN _score := _score + 1; ELSE _failures := _failures || format('Buckets privados: %s/4', _private_buckets); END IF; SELECT count(*) INTO _sensitive_realtime FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public' AND table …",
@@ -172207,7 +172594,7 @@
     "args": "p_order_id uuid, p_expected_status text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_limit numeric; v_policy record; v_initial_status text; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Autenticação necessária.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status OR v_order.status NOT IN ('pending', 'waiting_approval') THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de confirmar.'; END IF; IF EXISTS (SELECT 1 FROM publi …",
@@ -175190,22 +175577,16 @@
     "args": "p_pa_id uuid, p_ano integer, p_mes integer, p_verba_total numeric, p_limite_alcada numeric DEFAULT NULL, p_observacoes text DEFAULT NULL, p_budget_id uuid DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE v_budget_id uuid; v_antes public.pa_budgets%ROWTYPE; v_ator uuid := auth.uid(); BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; IF p_budget_id IS NULL THEN PERFORM public._trava_pa_da_verba(p_pa_id); v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, 'criacao', NULL, p_verba …",
+    "body": "DECLARE v_budget_id uuid; BEGIN IF p_pa_id IS NULL THEN RAISE EXCEPTION 'Informe o posto de atendimento da verba.' USING ERRCODE = '22023'; END IF; PERFORM public._trava_pa_da_verba(p_pa_id); IF p_budget_id IS NULL THEN v_budget_id := gen_random_uuid(); INSERT INTO public.pa_budgets (id, pa_id, ano, mes, verba_total, limite_alcada, observacoes) VALUES (v_budget_id, p_pa_id, p_ano, p_mes, p_verba_total, p_limite_alcada, p_observacoes); ELSE UPDATE public.pa_budgets SET verba_total = p_verba_total, limite_alcada = p_limite_alcada, observacoes = p_observacoes WHERE id = p_budget_id AND pa_id = p_pa_id AND ano = p_ano AND mes = p_mes; IF NOT FOUND THEN RAISE EXCEPTION 'Verba nao encontrada para …",
     "raises": [
      "Informe o posto de atendimento da verba.",
-     "Verba nao encontrada para este posto e competencia.",
      "Verba nao encontrada para este posto e competencia."
     ],
     "tables": [
-     "p_limite_alcada",
-     "p_observacoes",
-     "p_verba_total",
-     "pa_budget_adjustments",
-     "pa_budgets",
-     "v_antes"
+     "pa_budgets"
     ]
    },
    "enqueue_notification_push": {
@@ -175358,24 +175739,6 @@
      "workspace_notifications"
     ]
    },
-   "sicoob_actor_can_approve": {
-    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
-    "raises": [],
-    "tables": [
-     "LATERAL",
-     "cooperativas",
-     "p_actor_id",
-     "profiles",
-     "sicoob_orders",
-     "user_roles"
-    ]
-   },
    "dispatch_sincronizacao_cadastros": {
     "args": "",
     "returns": "integer",
@@ -175452,10 +175815,10 @@
     ]
    },
    "get_client_seasonality_para_lembrete": {
-    "args": "_client_id uuid, _months integer DEFAULT 24",
+    "args": "_client_id text, _months integer DEFAULT 24",
     "returns": "TABLE (\n  year integer,\n  month integer,\n  quotes_count integer,\n  total_revenue numeric,\n  avg_ticket numeric\n)",
     "lang": "sql",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXTRACT(YEAR FROM q.created_at)::integer AS year, EXTRACT(MONTH FROM q.created_at)::integer AS month, count(*)::integer AS quotes_count, COALESCE(sum(q.total), 0)::numeric AS total_revenue, COALESCE(avg(q.total), 0)::numeric AS avg_ticket FROM public.quotes q WHERE q.client_id = _client_id AND q.status IN ('sent', 'viewed', 'approved', 'converted', 'pending_approval') AND q.created_at >= now() - make_interval(months => GREATEST(1, LEAST(_months, 60))) GROUP BY 1, 2 ORDER BY 1, 2",
@@ -175469,7 +175832,7 @@
     "args": "",
     "returns": "bigint",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_project_url text; v_internal_secret text; v_request_id bigint; BEGIN SELECT decrypted_secret INTO v_project_url FROM vault.decrypted_secrets WHERE name = 'sicoob_project_url' ORDER BY updated_at DESC LIMIT 1; SELECT decrypted_secret INTO v_internal_secret FROM vault.decrypted_secrets WHERE name = 'sicoob_internal_function_secret' ORDER BY updated_at DESC LIMIT 1; v_project_url := rtrim(COALESCE(v_project_url, ''), '/'); IF v_project_url !~ '^https://[a-z0-9-]+[.]supabase[.]co$' OR length(COALESCE(v_internal_secret, '')) NOT BETWEEN 32 AND 512 THEN RAISE WARNING 'Lembrete sazonal nao configurado no Vault'; RETURN NULL; END IF; SELECT net.http_post( url := v_project_url || '/function …",
@@ -175531,11 +175894,13 @@
     "args": "_action jsonb, _dry_run boolean DEFAULT false",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_matviews WHERE matviewname = split_part(target, '.', 2) OR matviewname = target ) INTO exists_now; IF NOT exists_now THEN RETURN jsonb_build_object('applied', fa …",
-    "raises": [],
+    "body": "DECLARE kind text := _action->>'kind'; target text := _action->>'name'; tbl text; cols text; predicate text; unique_flag text; exists_now boolean := false; BEGIN IF NOT (public.has_role(auth.uid(), 'admin') OR COALESCE(auth.role(), '') = 'service_role') THEN RAISE EXCEPTION 'forbidden' USING ERRCODE = '42501'; END IF; IF kind IS NULL OR target IS NULL THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'acao incompleta (kind/name)'); END IF; IF target !~ '^[a-z_][a-z0-9_]*(\\.[a-z_][a-z0-9_]*)?$' THEN RETURN jsonb_build_object('applied', false, 'skipped_reason', 'nome invalido: ' || target); END IF; IF kind = 'refresh_materialized_view' THEN SELECT EXISTS ( SELECT 1 FROM pg_mat …",
+    "raises": [
+     "forbidden"
+    ],
     "tables": [
      "exists_now",
      "jsonb_array_elements_text",
@@ -175590,7 +175955,7 @@
     "args": "",
     "returns": "SETOF public.scheduled_notifications",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_id uuid; BEGIN UPDATE public.scheduled_notifications SET status = 'uncertain', error_code = 'lease_expirado', lease_token = NULL, lease_expires_at = NULL, updated_at = clock_timestamp() WHERE status = 'sending' AND lease_expires_at <= clock_timestamp(); SELECT id INTO v_id FROM public.scheduled_notifications WHERE status IN ('scheduled', 'failed') AND scheduled_for <= now() AND COALESCE(retry_count, 0) < 5 ORDER BY scheduled_for, id FOR UPDATE SKIP LOCKED LIMIT 1; IF v_id IS NULL THEN RETURN; END IF; RETURN QUERY UPDATE public.scheduled_notifications SET status = 'sending', retry_count = COALESCE(retry_count, 0) + 1, last_attempt = clock_timestamp(), lease_token = gen_random_uuid() …",
@@ -175605,10 +175970,10 @@
     "args": "p_id uuid, p_lease_token uuid, p_outcome text, p_error_code text DEFAULT NULL, p_provider_response jsonb DEFAULT NULL",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' AND COALESCE(retry_count, 0) >= 5 THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, error_code = p_error_code, error_message = …",
+    "body": "BEGIN IF p_outcome IS NULL OR p_outcome NOT IN ('sent', 'retry', 'uncertain', 'failed') THEN RAISE EXCEPTION 'Resultado de entrega invalido.' USING ERRCODE = '22023'; END IF; IF p_error_code IS NOT NULL AND p_error_code !~ '^[a-z0-9_]{1,80}$' THEN RAISE EXCEPTION 'Codigo de erro invalido.' USING ERRCODE = '22023'; END IF; UPDATE public.scheduled_notifications SET status = CASE WHEN p_outcome = 'retry' THEN 'failed' ELSE p_outcome END, scheduled_for = CASE WHEN p_outcome = 'retry' THEN now() + make_interval(secs => LEAST(900, 30 * power(2, GREATEST(COALESCE(retry_count, 1) - 1, 0)))::integer) ELSE scheduled_for END, retry_count = CASE WHEN p_outcome = 'failed' THEN GREATEST(COALESCE(retry_cou …",
     "raises": [
      "Resultado de entrega invalido.",
      "Codigo de erro invalido."
@@ -175653,7 +176018,7 @@
     "args": "p_order public.sicoob_orders",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT COALESCE( ( SELECT c.alcada_superior_threshold > 0 AND p_order.total_amount > c.alcada_superior_threshold FROM public.cooperativas c WHERE c.id = p_order.cooperative_id ), false );",
@@ -175666,7 +176031,7 @@
     "args": "p_order_id uuid, p_expected_status text, p_reason text DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_actor_id uuid := auth.uid(); v_order public.sicoob_orders%ROWTYPE; v_reason text; v_request_id uuid; BEGIN IF v_actor_id IS NULL THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Usuário não autenticado.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido não encontrado.'; END IF; IF v_order.status IS DISTINCT FROM p_expected_status THEN RAISE EXCEPTION USING ERRCODE = '40001', MESSAGE = 'O pedido mudou; atualize a página antes de continuar.'; END IF; IF NOT public.sicoob_order_exceeds_board_ceiling(v_order) THEN RAISE EXCEPTION USING ERRCODE = '23514', MESSAG …",
@@ -175742,29 +176107,26 @@
     "args": "p_consolidation_id uuid, p_dispatch boolean DEFAULT true",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_previous_actor text; v_quote record; v_order record; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_linked integer; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidação não encontrada.' USING ERRCODE = 'P0002'; END IF; IF NOT public.sicoob_actor_can_manage_consolidation(v_actor, v_group.singular_id) THEN RAISE EXCEPTION 'U …",
+    "body": "DECLARE v_actor uuid := auth.uid(); v_group public.quote_consolidations%ROWTYPE; v_prev_sub text := COALESCE(current_setting('request.jwt.claim.sub', true), ''); v_prev_claims text := COALESCE(current_setting('request.jwt.claims', true), ''); v_quote record; v_order_id uuid; v_order_number text; v_orders jsonb := '[]'::jsonb; v_failed jsonb := '[]'::jsonb; v_expected integer; v_reason text; BEGIN IF v_actor IS NULL OR p_consolidation_id IS NULL THEN RAISE EXCEPTION 'Usuário autenticado e consolidação são obrigatórios.' USING ERRCODE = '22023'; END IF; SELECT * INTO v_group FROM public.quote_consolidations WHERE id = p_consolidation_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Consolidaç …",
     "raises": [
      "Usuário autenticado e consolidação são obrigatórios.",
      "Consolidação não encontrada.",
      "Usuário fora da alçada da Singular.",
      "A consolidação já foi desdobrada ou encerrada.",
      "A consolidação não possui orçamentos.",
+     "Orçamento sem vendedor responsável.",
      "Nenhum orçamento pôde ser convertido em pedido."
     ],
     "tables": [
      "convert_quote_to_sicoob_order",
-     "p_consolidation_id",
      "quote_consolidations",
      "quotes",
-     "sicoob_order_history",
-     "sicoob_orders",
      "v_expected",
      "v_group",
-     "v_linked",
-     "v_order"
+     "v_order_id"
     ]
    },
    "check_webhook_delivery_health": {
@@ -175824,11 +176186,43 @@
      "v_has_factor"
     ]
    },
+   "registrar_ajuste_verba_pa": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ator uuid := auth.uid(); BEGIN IF TG_OP = 'INSERT' THEN INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (NEW.id, NEW.pa_id, NEW.ano, NEW.mes, 'criacao', NULL, NEW.verba_total, v_ator, NEW.observacoes); RETURN NEW; END IF; IF OLD.verba_total IS DISTINCT FROM NEW.verba_total THEN INSERT INTO public.pa_budget_adjustments (pa_budget_id, pa_id, ano, mes, campo, valor_anterior, valor_novo, actor_id, observacoes) VALUES (NEW.id, NEW.pa_id, NEW.ano, NEW.mes, 'verba_total', OLD.verba_total, NEW.verba_total, v_ator, NEW.observacoes); END IF; IF OLD.limite_alcada IS DISTINCT FROM NEW.limite_alcada THEN I …",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "pa_budget_adjustments"
+    ]
+   },
+   "sicoob_actor_can_approve": {
+    "args": "p_actor_id uuid, p_order_id uuid, p_board_only boolean DEFAULT false, p_ignore_upper_ceiling boolean DEFAULT false",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.sicoob_orders o CROSS JOIN LATERAL public.get_sicoob_order_approval_policy(o.id) policy LEFT JOIN public.cooperativas coop ON coop.id = o.cooperative_id WHERE o.id = p_order_id AND ( NOT policy.forbid_self_approval OR o.created_by IS DISTINCT FROM p_actor_id ) AND EXISTS ( SELECT 1 FROM public.profiles p WHERE (p.user_id = p_actor_id OR p.id = p_actor_id) AND ( NOT policy.require_active_membership OR (p.is_active IS TRUE AND p.deleted_at IS NULL) ) AND ( EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = p_actor_id AND ur.role::text IN ('admin', 'dev', 'supervisor') ) OR ( NOT ( COALESCE(o.total_amount, 0) > coop.alcada_superior_threshold AND …",
+    "raises": [],
+    "tables": [
+     "LATERAL",
+     "cooperativas",
+     "p_actor_id",
+     "profiles",
+     "sicoob_orders",
+     "user_roles"
+    ]
+   },
    "enqueue_optimization": {
     "args": "_title text, _description text DEFAULT NULL, _category text DEFAULT 'performance', _priority int DEFAULT 100, _action jsonb DEFAULT NULL",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE new_id uuid; BEGIN IF NOT public.has_role(auth.uid(), 'admin') THEN RAISE EXCEPTION 'forbidden'; END IF; INSERT INTO public.optimization_queue (title, description, category, priority, created_by, result) VALUES (_title, _description, COALESCE(_category, 'performance'), COALESCE(_priority, 100), auth.uid(), CASE WHEN _action IS NULL THEN NULL ELSE jsonb_build_object('action', _action) END) RETURNING id INTO new_id; RETURN new_id; END;",
@@ -176721,21 +177115,6 @@
     "src": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql"
    },
    {
-    "function": "salvar_verba_pa",
-    "msg": "Informe o posto de atendimento da verba.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
-    "function": "salvar_verba_pa",
-    "msg": "Verba nao encontrada para este posto e competencia.",
-    "src": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql"
-   },
-   {
     "function": "generate_sicoob_performance_report",
     "msg": "Somente admin ou dev pode gerar relatório de performance",
     "src": "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql"
@@ -176791,59 +177170,9 @@
     "src": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql"
    },
    {
-    "function": "finish_scheduled_notification",
-    "msg": "Resultado de entrega invalido.",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
-    "function": "finish_scheduled_notification",
-    "msg": "Codigo de erro invalido.",
-    "src": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql"
-   },
-   {
     "function": "process_export_queue_v3",
     "msg": "process_export_queue_v3 foi desativada (DB-34): nao gera arquivo. Use a edge process-batch-export.",
     "src": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql"
-   },
-   {
-    "function": "check_hardening_status",
-    "msg": "Admin only",
-    "src": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Usuário autenticado e consolidação são obrigatórios.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Consolidação não encontrada.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Usuário fora da alçada da Singular.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "A consolidação já foi desdobrada ou encerrada.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "A consolidação não possui orçamentos.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "dispatch_sicoob_quote_consolidation",
-    "msg": "Nenhum orçamento pôde ser convertido em pedido.",
-    "src": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql"
-   },
-   {
-    "function": "validate_quote_real_discount",
-    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
-    "src": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql"
    },
    {
     "function": "assert_pa_budget_value_authority",
@@ -176856,9 +177185,79 @@
     "src": "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql"
    },
    {
+    "function": "check_hardening_status",
+    "msg": "Admin only",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Informe o posto de atendimento da verba.",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "function": "salvar_verba_pa",
+    "msg": "Verba nao encontrada para este posto e competencia.",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "function": "finish_scheduled_notification",
+    "msg": "Resultado de entrega invalido.",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "function": "finish_scheduled_notification",
+    "msg": "Codigo de erro invalido.",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "function": "validate_quote_real_discount",
+    "msg": "Desconto real (%.2f%%) excede o limite do vendedor e não possui aprovação vigente.",
+    "src": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql"
+   },
+   {
     "function": "enqueue_optimization",
     "msg": "forbidden",
-    "src": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "function": "apply_optimization_action",
+    "msg": "forbidden",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Usuário autenticado e consolidação são obrigatórios.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Consolidação não encontrada.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Usuário fora da alçada da Singular.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "A consolidação já foi desdobrada ou encerrada.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "A consolidação não possui orçamentos.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Orçamento sem vendedor responsável.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "function": "dispatch_sicoob_quote_consolidation",
+    "msg": "Nenhum orçamento pôde ser convertido em pedido.",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
    },
    {
     "function": "assume_igual",
@@ -185534,6 +185933,13 @@
    "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
    "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
    "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+   "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+   "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+   "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+   "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+   "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+   "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+   "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -185882,6 +186288,7 @@
    "refund_sicoob_order_payment",
    "register_quote_price_attestation",
    "register_sicoob_clean_document",
+   "registrar_ajuste_verba_pa",
    "reject_sicoob_order",
    "reject_sicoob_order_without_approval",
    "reorder_sicoob_order_as_quote",
@@ -193990,6 +194397,286 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_hardening_status",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_hardening_status",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_client_seasonality_para_lembrete",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_seasonal_peak_reminders",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert",
+    "object": "pa_budget_adjustments",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_ajuste_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "salvar_verba_pa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_actor_can_approve",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scheduled_notifications",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "scheduled_notifications",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_scheduled_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_scheduled_notification",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "finish_scheduled_notification",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "finish_scheduled_notification",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_exceeds_board_ceiling",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_order_exceeds_board_ceiling",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "escalate_sicoob_order_above_board_ceiling",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "escalate_sicoob_order_above_board_ceiling",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "enqueue_optimization",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "enqueue_optimization",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "apply_optimization_action",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "apply_optimization_action",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "dispatch_sicoob_quote_consolidation",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "dispatch_sicoob_quote_consolidation",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql"
    }
   ],
   "guards": [
@@ -202728,7 +203415,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2053,
+   "lines": 2093,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -203644,7 +204331,7 @@
   },
   "scripts/qa/simular-alcada-superior-sicoob.py": {
    "path": "scripts/qa/simular-alcada-superior-sicoob.py",
-   "lines": 118,
+   "lines": 136,
    "exports": [
     "def command",
     "def sql",
@@ -269191,6 +269878,62 @@
    "lines": 174,
    "uses_service_role": true
   },
+  "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql": {
+   "path": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+   "lines": 354,
+   "temporal": [
+    "AND created_at > now() - interval '20 hours'"
+   ],
+   "side_effects": [
+    "notify",
+    "notify_hardening_regression"
+   ]
+  },
+  "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql": {
+   "path": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+   "lines": 166,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql": {
+   "path": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+   "lines": 190,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql": {
+   "path": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+   "lines": 144,
+   "rule_comments": [
+    "pedido ate o teto segue exatamente a regra anterior."
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql": {
+   "path": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+   "lines": 143,
+   "temporal": [
+    "lease_expires_at = clock_timestamp() + interval '60 seconds',"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql": {
+   "path": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+   "lines": 216,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql": {
+   "path": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+   "lines": 122
+  },
+  "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql": {
+   "path": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+   "lines": 168,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql": {
+   "path": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+   "lines": 161,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -284004,7 +284747,7 @@
   },
   "tests/scripts/hardening-db32-cron-e-mfa.test.ts": {
    "path": "tests/scripts/hardening-db32-cron-e-mfa.test.ts",
-   "lines": 59,
+   "lines": 60,
    "is_test": true,
    "errors": [
     "funcao ${nome} nao encontrada em nenhuma migration"
@@ -284012,7 +284755,7 @@
    "params": [
     {
      "name": "ARQUIVO_CORRECAO",
-     "value": "\"20261207190000_corrigir_checks_hardening_db32.sql\""
+     "value": "\"20261207370000_db32_hardening_sem_regredir_notificacao.sql\""
     }
    ],
    "doc": "DB-32: os checks de hardening exigiam o cron `cleanup-security-logs-daily` (que nunca existiu) e davam 1 ponto de \"MFA assumido true\" sem medir nada. Estes testes travam a correcao na ULTIMA migration que redefine as funcoes.",
@@ -284023,6 +284766,7 @@
     "a migration nao deixa MFA fixo em lugar nenhum"
    ],
    "side_effects": [
+    "notify",
     "notify_hardening_regression"
    ]
   },
@@ -286218,10 +286962,31 @@
   }
  },
  "git": {
-  "sha": "95dd7f28f5e06d2ad70c3d4cbb494245fad774a1",
+  "sha": "1a58118b014db7501a9a078f68b97d4cceefa958",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1a58118",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(db): registra o lote 2 de migrations resgatadas e republica o DB-32 sem regredir a notificação (#793)",
+    "files": [
+     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "scripts/qa/simular-alcada-superior-sicoob.py",
+     "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+     "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+     "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+     "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+     "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+     "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+     "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+     "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+     "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+     "tests/scripts/hardening-db32-cron-e-mfa.test.ts"
+    ]
+   },
    {
     "sha": "95dd7f2",
     "date": "2026-12-09",
@@ -286614,26 +287379,6 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "a0cd839",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "infra(deploy): pipeline de entrega com dry-run, publicador unico e smoke (QA-40) (#681)",
-    "files": [
-     ".github/workflows/pipeline-entrega.yml",
-     "docs/execucao/manifesto-ambientes.json",
-     "scripts/check-edge-authorization.mjs",
-     "scripts/deploy/contrato-publicacao.mjs",
-     "scripts/deploy/preflight-publicacao.mjs",
-     "scripts/deploy/publicar-funcoes.mjs",
-     "scripts/deploy/sonda-pos-deploy.mjs",
-     "supabase/functions/e2e-auth-test/index.ts",
-     "supabase/functions/qa-block-monitor/index.ts",
-     "supabase/functions/sicoob-seed-debug/index.ts",
-     "tests/deploy/contrato-publicacao.test.ts",
-     "tests/security/sicoob-seed-authz.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -286647,6 +287392,10 @@
    ],
    [
     "scripts/db/apply-sicoob-migrations.mjs",
+    4
+   ],
+   [
+    "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
     3
    ],
    [
@@ -286666,10 +287415,6 @@
     2
    ],
    [
-    "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
-    2
-   ],
-   [
     ".github/workflows/e2e.yml",
     2
    ],
@@ -286678,43 +287423,43 @@
     2
    ],
    [
-    "supabase/functions/bi-share-dossier/contract.ts",
+    "scripts/qa/simular-alcada-superior-sicoob.py",
     1
    ],
    [
-    "supabase/functions/bi-share-dossier/index.ts",
+    "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
     1
    ],
    [
-    "tests/edge-functions/public-health-and-bi-share.test.ts",
+    "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
     1
    ],
    [
-    "docs/RECUPERACAO/cobertura-refs.md",
+    "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
     1
    ],
    [
-    "docs/RECUPERACAO/orfaos-refs-arquivadas.md",
+    "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
     1
    ],
    [
-    "docs/RECUPERACAO/prs-fechadas-e-branches-261209.md",
+    "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     1
    ],
    [
-    "src/components/admin/ProductsManager.tsx",
+    "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
     1
    ],
    [
-    "src/pages/admin/AdminProductFormPage.tsx",
+    "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
     1
    ],
    [
-    "tests/components/admin/ProductsManager.test.tsx",
+    "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
     1
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
     1
    ]
   ]

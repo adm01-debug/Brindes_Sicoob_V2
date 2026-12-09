@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 700,
+ "migrations": 709,
  "seeds": [],
  "avisos": [
-  "57 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "pg_cron",
@@ -434,6 +434,7 @@
   "refund_sicoob_order_payment",
   "register_quote_price_attestation",
   "register_sicoob_clean_document",
+  "registrar_ajuste_verba_pa",
   "reject_sicoob_invitation_event_mutation",
   "reject_sicoob_order",
   "reject_sicoob_order_without_approval",
@@ -1229,6 +1230,13 @@
    "evento": "update",
    "tabela": "pa_budgets",
    "funcao": "tg_set_updated_at"
+  },
+  {
+   "nome": "trg_registrar_ajuste_verba_pa_ins",
+   "quando": "after",
+   "evento": "insert",
+   "tabela": "pa_budgets",
+   "funcao": "registrar_ajuste_verba_pa"
   },
   {
    "nome": "trg_sync_pa_budget_planejada",
@@ -2202,7 +2210,7 @@
   {
    "nome": "sicoob-seasonal-peak-reminders",
    "agenda": "10 11 * * *",
-   "migration": "20261204231000_lembrete_sazonal_por_cron.sql"
+   "migration": "20261207380000_adm35_lembrete_sazonal_client_id_text.sql"
   },
   {
    "nome": "sicoob-sincroniza-cadastros",
@@ -23957,6 +23965,7 @@
     "trg_pa_budget_value_authority_del",
     "trg_pa_budget_value_authority_ins",
     "trg_pa_budgets_updated",
+    "trg_registrar_ajuste_verba_pa_ins",
     "trg_sync_pa_budget_planejada",
     "update_pa_budgets_updated_at"
    ],
