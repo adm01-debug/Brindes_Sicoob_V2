@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 02:51 UTC
+
+- **functions** alterado (2): `public.enqueue_optimization(_title text, _description text, _category text, _priority integer)`, `public.has_role(_user_id uuid, _role app_role)`
+
 ## 2026-12-08 16:48 UTC
 
 - **functions** alterado (9): `public.append_quote_history_note(p_quote_id uuid, p_action text, p_description text, p_field_changed text, p_old_value text, p_new_value text, p_metadata jsonb)`, `public.can_view_all_sales(_user_id uuid)`, `public.cleanup_old_notifications()`, `public.dispatch_sicoob_export_worker()`, `public.get_user_org_ids(_user_id uuid)`, `public.guard_quote_governance_write()`, `public.is_supervisor_or_above(_user_id uuid)`, `public.process_export_queue_v3()`, `public.save_quote_atomic(p_quote jsonb, p_items jsonb, p_quote_id uuid, p_expected_row_version integer, p_history jsonb)`

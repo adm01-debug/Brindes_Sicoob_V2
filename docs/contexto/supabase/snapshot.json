@@ -57161,9 +57161,13 @@
             {
               "file": "src/pages/admin/telemetry/useOptimizationQueue.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -60258,7 +60262,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 180,
+          "code_total_files": 181,
           "cron": [],
           "db": [
             "public._can_act_on_behalf_of_others",
