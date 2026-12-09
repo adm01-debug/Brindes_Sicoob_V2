@@ -89,13 +89,19 @@ for (const worker of [
     );
     // O worker de envio delega a decisão para um módulo puro: o motivo precisa
     // continuar existindo em algum ponto do caminho percorrido pelo worker.
-    const decisionModule = `${worker.replace(/index\.ts$/, '')}report-eligibility.ts`;
+    // O executor "por id" (process-scheduled-reports) reaproveita o módulo do
+    // worker de envio em vez de manter uma cópia da regra.
+    const proprio = `${worker.replace(/index\.ts$/, '')}report-eligibility.ts`;
+    const compartilhado = 'supabase/functions/send-scheduled-reports/report-eligibility.ts';
+    const decisionModule = existsSync(proprio)
+      ? proprio
+      : source.includes('../send-scheduled-reports/report-eligibility.ts') ? compartilhado : proprio;
     if (existsSync(decisionModule)) {
       // Juntar os dois arquivos provava só o texto: sem importar e chamar o
       // módulo, o motivo existe mas não chega ao fluxo real do worker.
       assert.match(
         source,
-        /from "\.\/report-eligibility\.ts"/,
+        /from "(?:\.\/|\.\.\/send-scheduled-reports\/)report-eligibility\.ts"/,
         `${worker}: precisa importar o módulo de decisão`,
       );
       assert.match(

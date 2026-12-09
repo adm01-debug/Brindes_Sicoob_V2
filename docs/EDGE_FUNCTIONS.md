@@ -43,7 +43,7 @@
 | `manage-users` | JWT (admin) | Restrita | Zod | Não | CRUD de usuários (admin only) |
 | `materials-api` | JWT | Restrita | Zod | Não | CRUD de materiais do catálogo |
 | `process-queue` | Service | Restrita | N/A | Não | Job pg_cron — processa fila genérica |
-| `process-scheduled-reports` | Service | Restrita | N/A | Não | Job pg_cron — relatórios agendados |
+| `process-scheduled-reports` | JWT (dono) / Service | Restrita | Manual (`report_id`) | RPC `check_rate_limit` | "Enviar agora" por id (JWT do dono do agendamento); com segredo interno roda o lote dos vencidos. Sem cron: o job `scheduled-reports-worker` chama `send-scheduled-reports` |
 | `product-webhook` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-public-view` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-sync` | JWT | Restrita | Zod | Não | Sync de orçamento (interno) |
@@ -51,7 +51,7 @@
 | `semantic-search` | JWT | Restrita | Zod | DB (search) | Busca semântica via pg_trgm + IA |
 | `send-digest` | Service | Restrita | N/A | Não | Job pg_cron — digest diário |
 | `send-notification` | JWT | Restrita | Zod | Não | Dispara notificação workspace |
-| `send-scheduled-reports` | Service | Restrita | N/A | Não | Envia relatórios agendados |
+| `send-scheduled-reports` | Service | Restrita | N/A | Não | Job pg_cron `scheduled-reports-worker` (*/10) — envia os relatórios vencidos |
 | `send-transactional-email` | JWT | Restrita | Zod | RateLimiter | Email transacional |
 | `sync-quote-bitrix` | JWT | Restrita | Zod | Não | Sync orçamento → Bitrix |
 | `tests` | Service | Restrita | N/A | Não | Smoke tests |
