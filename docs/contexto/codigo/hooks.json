@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 428,
+ "total": 429,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -7347,6 +7347,39 @@
    "usado_por_arquivos": [
     "src/pages/admin/notificacoes/EditorDialog.tsx",
     "src/pages/admin/notificacoes/ModelosTab.tsx"
+   ],
+   "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useNotificationWebhooks.ts",
+   "hooks_exportados": [
+    "useCreateNotificationWebhook",
+    "useDeleteNotificationWebhook",
+    "useNotificationWebhookLogs",
+    "useNotificationWebhooks",
+    "useTestNotificationWebhook",
+    "useToggleNotificationWebhook"
+   ],
+   "linhas": 184,
+   "dominio": "hooks",
+   "tabelas": [
+    "webhook_configs",
+    "webhook_logs"
+   ],
+   "rpcs": [],
+   "edges": [
+    "webhook-dispatcher"
+   ],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+    "src/components/admin/connections/NotificationWebhooksPanel.tsx"
    ],
    "coberto_por_testes": 2
   },

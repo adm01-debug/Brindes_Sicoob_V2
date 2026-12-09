@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2163e8d9e6` · branch `main` · 2026-12-09 08:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10bb02d44f` · branch `main` · 2026-12-09 08:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +622 linhas — lista completa em `context.json` | | | | | | |
+| … +625 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -354,6 +354,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webhook_configs` | `total_calls` | default 0 |
 | `webhook_configs` | `failed_calls` | default 0 |
 | `webhook_configs` | `created_at` | default NOW() |
+| `webhook_configs` | `consecutive_failures` | default 0 |
+| `webhook_configs` | `updated_at` | default now() |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_url_https CHECK (url ~ '^https://[^[:space:]]+$' AND char_length(url) <= 2048) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_max_retries_faixa CHECK (max_retries BETWEEN 0 AND 10) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_retry_delay_faixa CHECK (retry_delay_seconds BETWEEN 10 AND 3600) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_events_nao_vazio CHECK (cardinality(events) BETWEEN 1 AND 100) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_nomes_validos CHECK (char_length(btrim(name)) BETWEEN 1 AND 120 AND char_length(btrim(system)) BETWEEN 1 AND 40) |
+| `webhook_configs` | `(tabela)` | constraint webhook_configs_secret_ref_formato CHECK (secret_ref IS NULL OR secret_ref ~ '^OUTBOUND_WEBHOOK_SECRET_[A-Z0-9_]{1,40}$') |
 | `webhook_logs` | `id` | PK; default gen_random_uuid() |
 | `webhook_logs` | `webhook_id` | FK → webhook_configs.id ON DELETE CASCADE |
 | `webhook_logs` | `event_type` | obrigatório |
@@ -609,15 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| `product_group_locations` | `(tabela)` | UNIQUE (group_component_id, location_code) |
-| `product_group_locations` | `(tabela)` | CHECK (max_width_cm IS NULL OR max_width_cm > 0) |
-| `product_group_locations` | `(tabela)` | CHECK (max_height_cm IS NULL OR max_height_cm > 0) |
-| `product_group_locations` | `(tabela)` | CHECK (max_area_cm2 IS NULL OR max_area_cm2 > 0) |
-| `product_group_location_techniques` | `id` | PK; default gen_random_uuid() |
-| `product_group_location_techniques` | `group_location_id` | obrigatório; FK → product_group_locations.id ON DELETE CASCADE |
-| `product_group_location_techniques` | `technique_id` | obrigatório |
-| `product_group_location_techniques` | `technique_code` | obrigatório |
-| … +2042 linhas — lista completa em `context.json` | | |
+| … +2050 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -845,6 +845,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_registrar_ajuste_verba_pa_upd | AFTER UPDATE OF VERBA_TOTAL, LIMITE_ALCADA, OBSERVACOES | `pa_budgets` | `registrar_ajuste_verba_pa` |  |
 | trg_validate_quote_real_discount | BEFORE INSERT OR UPDATE OF SUBTOTAL, DISCOUNT_PERCENT, DISCOUNT_AMOUNT, NEGOTIATION_MARKUP_PERCENT, STATUS | `quotes` | `validate_quote_real_discount` |  |
 | trg_notification_templates_before_write | BEFORE INSERT OR UPDATE | `notification_templates` | `notification_templates_before_write` |  |
+| trg_webhook_configs_limite | BEFORE INSERT | `webhook_configs` | `webhook_configs_limite_de_destinos` |  |
+| trg_webhook_configs_updated_at | BEFORE UPDATE | `webhook_configs` | `update_updated_at_column` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1036,6 +1038,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_test_suite_run` | metadata deve ser um objeto JSON | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `registrar_test_suite_run` | payload acima de 64 KB | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
 | `registrar_test_suite_run` | payload com credencial recusado | `supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql` |
+| `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1400,11 +1403,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
 | `status` | `fail` | compara, escreve | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts` |
-| `status` | `failed` | compara, escreve | `src/components/admin/CatalogQualityDashboard.tsx`<br>`src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/layout/sidebar/SidebarFooterHealth.tsx`<br>… +9 |
+| `status` | `failed` | compara, escreve | `src/components/admin/CatalogQualityDashboard.tsx`<br>`src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/layout/sidebar/SidebarFooterHealth.tsx`<br>… +10 |
 | `status` | `failure` | filtra | `src/pages/admin/RLSAuditPage.tsx` |
 | `status` | `forbidden` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `fresh` | compara | `src/components/products/PriceFreshnessBadge.tsx` |
-| `status` | `fulfilled` | compara | `src/components/admin/connections/CredentialsChangedBanner.tsx`<br>`src/components/admin/connections/GlobalRefreshFromDbButton.tsx`<br>`src/hooks/useCommercialIntelligence.ts`<br>`src/services/sicoob/orderService.ts` |
+| `status` | `fulfilled` | compara | `src/components/admin/connections/CredentialsChangedBanner.tsx`<br>`src/components/admin/connections/GlobalRefreshFromDbButton.tsx`<br>`src/hooks/useCommercialIntelligence.ts`<br>`src/services/sicoob/orderService.ts`<br>`supabase/functions/webhook-dispatcher/notification-configs.ts` |
 | `status` | `gap` | compara, escreve | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `healthy` | compara, escreve | `src/components/admin/telemetry/AppHealthDashboard.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/cloud-status.ts`<br>`src/lib/diagnostics.ts`<br>`supabase/functions/system-healthcheck/index.ts` |
 | `status` | `idle` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx` |
@@ -1534,6 +1537,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DEV_EXPECTED_TABLES | "admin_audit_log", "ai_usage_logs", "ai_usage_quotas", "bot_detection_log", "external_connections_sync_log", "integration_credentials", "inbound_webhook_endpoints", "inbound_webhook_events", "ip_access_control", | `src/hooks/useDevAccessAudit.ts` |
 | EXTERNAL_CATEGORIES_QUERY_KEY | 'external-categories' | `src/hooks/useExternalCategoriesQuery.ts` |
 | FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
+| NOTIFICATION_WEBHOOKS_KEY | "notification-webhooks" | `src/hooks/useNotificationWebhooks.ts` |
+| NOTIFICATION_WEBHOOK_LOGS_KEY | "notification-webhook-logs" | `src/hooks/useNotificationWebhooks.ts` |
 | ALLOWED_FRESHNESS_THRESHOLDS | 30, 60, 90 | `src/hooks/useProductFreshnessOverride.ts` |
 | EstadoInscricao | desconhecida \| ativa \| inativa \| falhou | `src/hooks/usePushNotifications.tsx` |
 | QuoteAccessAction | viewed \| pdf_downloaded \| approval_link_shared | `src/hooks/useQuoteAccessLog.ts` |
@@ -1705,6 +1710,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { name: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"), sku: z.string().min(2, "SKU deve ter pelo menos 2 caracteres"), price: z.number().min(0.01, "Preço deve ser maior que zero"), supplier_id: z.string().min(1, "Selecione um fornecedor"), category_id: z.string().min(1, "Selecione uma categoria"), images: z.array(z.object({ url: z.string().url("URL inválida"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum(["main", "gallery", "detail", "mockup"]).optional(), })).min(1, "Adicione pelo menos uma imagem"), colors: z.array(z.string()).min(1, "Selecione pelo menos uma cor"), materials: z.array(z.string()).min(1, "Selecione pelo menos um material"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …
   ```
+- **destinoSchema** (`src/lib/notification-webhooks.ts`, z.object):
+  ```ts
+  { name: z.string().trim().min(1, "Informe o nome").max(120, "Nome com até 120 caracteres"), system: z .string() .trim() .toLowerCase() .min(1, "Informe o sistema de destino") .max(40, "Sistema com até 40 caracteres") .regex(/^[a-z0-9][a-z0-9_-]*$/, "Use letras minúsculas, números, hífen ou _"), url: z .string() .trim() .max(2048, "URL com até 2048 caracteres") .superRefine((valor, ctx) => { let parsed: URL; try { parsed = new URL(valor); } catch { ctx.addIssue({ code: "custom", message: "URL inválida" }); return; } if (parsed.protocol !== "https:" || /\s/.test(valor)) { ctx.addIssue({ code: "custom", message: "A URL precisa começar com https://" }); } else if (hostEhLocalOuLiteralDeIp(parsed)) { ctx.addIssue({ code: "custom", message: "Use um endereço público (nada de localhost ou IP)" }); …
+  ```
+  - Regras cruzadas (refine): “URL inválida”
 - **loginSchema** (`src/lib/validations/authSchema.ts`, z.object):
   ```ts
   { email: z.string() .min(1, REQUIRED_EMAIL_MESSAGE) .email(INVALID_EMAIL_MESSAGE), password: z.string() .min(6, "Senha deve ter pelo menos 6 caracteres"), }
@@ -2057,7 +2067,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/webhook-dispatcher/index.ts`, z.object):
   ```ts
-  { event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), }
+  { event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -2076,6 +2086,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bridge-products-max-price` | max, type=number, min=0, step=0.01, max | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | `bridge-products-min-stock` | min, type=number, min=0, step=1, min | `src/components/admin/connections/BridgeProductsPreviewPanel.tsx` |
 | `mcp-key-expires` | type=datetime-local | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
+| `nw-retries` | type=number, max | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| `nw-delay` | type=number | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | `fId` | min=0, step=0.1 | `src/components/admin/products/sections/ProductDimensionsSection.tsx` |
 | `fId` | min=0, step=0.1 | `src/components/admin/products/sections/ProductDimensionsSection.tsx` |
 | `ipi_rate` | min=0, step=0.01 | `src/components/admin/products/sections/ProductFiscalSection.tsx` |
@@ -3735,6 +3747,10 @@ _nenhum item encontrado_
   ```
   const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem "{{" ou "}}" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;
   ```
+- **gerarSecretRef()** — `src/lib/notification-webhooks.ts`
+  ```
+  const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); return PREFIXO_SECRET_REF + Array.from(bytes, (b) => ALFABETO[b % ALFABETO.length]).join("");
+  ```
 - **scanPixelBounds({ data, width, height, whiteThreshold, alphaThreshold }: { data: Uint8ClampedArray; width: number; height: number; white)** — `src/lib/product-bounds-detector.ts`
   ```
   const bounds: PixelBounds = { minX: width, maxX: 0, minY: height, maxY: 0, productPixels: 0 }; for (let y = 0; y < height; y += 1) { for (let x = 0; x < width; x += 1) { if (!isProductPixel(data, (y * width + x) * 4, whiteThreshold, alphaThreshold)) continue; bounds.productPixels += 1; bounds.minX = Math.min(bounds.minX, x); bounds.maxX = Math.max(bounds.maxX, x); bounds.minY = Math.min(bounds.minY, y); bounds.maxY = Math.max(bounds.maxY, y); } } return bounds;
@@ -4681,7 +4697,7 @@ _nenhum item encontrado_
   ```
 - **validateWebhookDispatchModes(input: WebhookDispatchModes)** — `supabase/functions/_shared/webhook-dispatcher-contract.ts`
   ```
-  const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return "target_webhook_id e retry_after_attempt devem ser informados juntos"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return "Retry, teste e replay são modos exclusivos"; } return null;
+  const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return "target_webhook_id e retry_after_attempt devem ser informados juntos"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return "Retry, teste e replay são modos exclusivos"; } if (input.test_config_id !== undefined && !input.test_mode) { return "te …
   ```
 - **applyFilters(query: any, filters: Record<string, unknown>)** — `supabase/functions/crm-db-bridge/index.ts`
   ```
@@ -4975,6 +4991,7 @@ _nenhum item encontrado_
 | `DESTRUCTIVE_TEXT` | `"text-destructive"` | `src/components/admin/connections/KeysValidationTab.tsx` |
 | `AMBER_TEXT` | `"text-amber-600"` | `src/components/admin/connections/KeysValidationTab.tsx` |
 | `LIMITE` | `50` | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
+| `PAGE_SIZE` | `20` | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
 | `MAX_NOTES` | `200` | `src/components/admin/connections/RotateSecretConfirmDialog.tsx` |
 | `MAX_RECENT` | `8` | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | `SERVICE_ROLE_LABEL` | `"Service Role Key"` | `src/components/admin/connections/SupabaseConnectionsTab.tsx` |
@@ -5254,8 +5271,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +310 linhas — lista completa em `context.json` | | |
+| … +322 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5561,7 +5577,7 @@ _nenhum item encontrado_
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| … +137 linhas — lista completa em `context.json` | |
+| … +141 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5990,6 +6006,13 @@ _nenhum item encontrado_
 | Erro ao carregar violações de acesso | `src/components/admin/connections/McpAccessViolationsPanel.tsx` |
 | Erro ao carregar chaves | `src/components/admin/connections/McpTab.tsx` |
 | Erro ao revogar | `src/components/admin/connections/McpTab.tsx` |
+| >       <p className= | `src/components/admin/connections/NotificationWebhookLogsDialog.tsx` |
+| >         <p className= | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| Falha ao disparar o teste | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| Não foi possível alterar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| Não foi possível criar o destino | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| Não foi possível remover | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
+| Teste não entregue | `src/components/admin/connections/NotificationWebhooksPanel.tsx` |
 | Erro ao carregar relatórios | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Medição falhou | `src/components/admin/connections/PerformanceReportPanel.tsx` |
 | Falha ao atualizar cache | `src/components/admin/connections/RefreshFromDbButton.tsx` |
@@ -6004,14 +6027,7 @@ _nenhum item encontrado_
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar. | `src/components/admin/connections/SmokeTestChecklist.tsx` |
-| Selecione uma credencial para testar. | `src/components/admin/connections/SmokeTestChecklist.tsx` |
-| ${failed} de ${tested.length} conexões com falha | `src/components/admin/connections/TestAllConnectionsButton.tsx` |
-| Nenhuma conexão testável | `src/components/admin/connections/TestAllConnectionsButton.tsx` |
-| Destino respondeu com erro | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
-| Falha ao disparar | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
-| Selecione webhook e evento | `src/components/admin/connections/WebhookPlaygroundPanel.tsx` |
-| Preencha nome e sistema | `src/components/admin/connections/WebhooksTab.tsx` |
-| … +1153 linhas — lista completa em `context.json` | |
+| … +1161 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6122,7 +6138,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8355 testes em 965 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8452 testes em 970 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6164,6 +6180,7 @@ _nenhum item encontrado_
 | `tests/e2e/catalog-price-freshness-badge.test.tsx` | 27 | E2E Catálogo — visibilidade do PriceFreshnessBadge por host · Produto FRESH (5d, threshold 60d) — preço dentro do prazo · Card (icon-only) NÃO renderiza badge · EnhancedCard (icon-only) NÃO renderiza badge … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
+| `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
 | `tests/lib/crm-db-fixed.test.ts` | 24 | invokeCrmDb · returns data on success · throws on edge function error (non-retryable) · throws on query error in data … |
 | `tests/lib/query-config-extended.test.ts` | 24 | CACHE_TIMES constants · VERY_STABLE is 1 hour · STABLE is 30 min · TECNICAS is 15 min … |
 | `supabase/functions/external-db-bridge/callerSelectIsHeavy.test.ts` | 23 | extractBaseColumn: nome simples · extractBaseColumn: alias PostgREST  · extractBaseColumn: operadores JSON  · extractBaseColumn: alias + JSON op combinados … |
@@ -6186,7 +6203,9 @@ _nenhum item encontrado_
 | `tests/rls/telemetry-logs-connections-access.test.ts` | 22 | Helpers semânticos — alinhamento com gates primitivos · can_view_audit_logs(${r}) === is_dev(${r}) · can_view_telemetry(${r}) === is_supervisor_or_above(${r}) · can_view_connections(${r}) === is_supervisor_or_above(${r}) … |
 | `tests/utils/price-freshness.extreme-thresholds.test.ts` | 22 | getPriceFreshness — thresholds inválidos voltam ao default 60d · threshold $label → default 60d e classifica corretamente · getPriceFreshness — threshold = 1 dia (cotação volátil) · hoje (0d) ainda é fresh — vendedor não é alarmado no mesmo dia … |
 | `tests/components/PriceFreshnessBadge.a11y.test.tsx` | 21 | PriceFreshnessBadge — acessibilidade · aria-label rico por status · fresh: menciona  · aging: menciona  … |
+| `tests/components/admin/connections/NotificationWebhooksPanel.test.tsx` | 21 | NotificationWebhooksPanel: estados · carregando: mostra esqueleto, sem lista nem aviso de vazio · erro: mostra a mensagem e deixa tentar de novo · vazio: convida a cadastrar o primeiro destino … |
 | `tests/edge-functions/quote-price-attestation.test.ts` | 21 | atestação de preço do orçamento · limita o corpo da solicitação enquanto lê o stream · desembrulha RPCs diretas e envelopes de sucesso sem descartar o payload interno · aceita somente o preço vigente do produto e deriva custo conforme a regra do editor … |
+| `tests/hooks/useNotificationWebhooks.test.tsx` | 21 | colunas lidas · nunca pede a coluna legada  · useNotificationWebhooks · lê webhook_configs sem select * e do mais novo para o mais antigo … |
 | `tests/hooks/useProducts.test.ts` | 21 | findKnownHex · finds exact match · is case insensitive · handles accents (NFD normalization) … |
 | `tests/hooks/useTechniquePricing.test.ts` | 21 | filterMatchingTables · filters by table_code match · filters by fullcode match · filters case-insensitively … |
 | `tests/scripts/check-smoke-tags.test.ts` | 21 | check-smoke-tags — teste FORA de describe @smoke precisa ser acusado · solto · geral · @smoke ok … |
@@ -6215,6 +6234,7 @@ _nenhum item encontrado_
 | `tests/lib/personalization/adapters/price-response.adapter.test.ts` | 18 | detectPriceSchema · detecta v5.9 nested · detecta v6.x flat · detecta v7-new … |
 | `tests/p0/rls-data-integrity.test.ts` | 18 | P0 — RLS e integridade · quotes: timestamps de criação externos são definidos pelo servidor · PostgREST: separa o timeout do cache do limite por requisição · user_roles: mantém gate executável contra autoelevação … |
 | `tests/rls/notification-channels-templates.test.ts` | 18 | policies · RLS ligada nas duas tabelas · o SELECT de canais deixa de ser  · modelos: uma policy por comando, todas por is_admin(), só authenticated … |
+| `tests/rls/webhook-configs-logs.test.ts` | 18 | policies de webhook_configs · RLS segue ligada e a policy deny-all RESTRICTIVE sai · leitura por can_view_connections e escrita por can_manage_connections, só para authenticated · não existe acesso  … |
 | `tests/utils/imageProxy.test.ts` | 18 | imageProxy · getProxiedImageUrl · retorna null para url null · retorna null para url undefined … |
 | `tests/utils/masks.test.ts` | 18 | maskCnpj · formats a complete CNPJ · formats partial input progressively · strips non-digit characters … |
 | `tests/admin/route-guards-ref-warning.test.tsx` | 17 | Route guards — React ref warning guard · AdminRoute (loading) — sem warning de ref · AdminRoute (sem user → Navigate /login) — sem warning de ref · AdminRoute (admin com MFA OK → Outlet) — sem warning de ref … |
@@ -6302,6 +6322,7 @@ _nenhum item encontrado_
 | `tests/lib/cloud-status.test.ts` | 12 | cloud-status · returns healthy when all 3 signals pass with low latency · treats a protected REST root (401) as reachable · treats a REST 5xx as unreachable … |
 | `tests/lib/error-kind-inference.test.ts` | 12 | inferErrorKind · retorna null para sucesso · respeita errorKind já gravado pelo backend (passa direto) · classifica timeout via mensagem … |
 | `tests/lib/external-db-tables.test.ts` | 12 | External DB Tables constants · contains core product tables · contains corrected table names (not phantoms) · does NOT contain phantom tables that were fully removed … |
+| `tests/lib/notification-webhooks.test.ts` | 12 | destinoSchema · aceita um destino válido e normaliza o sistema para minúsculas · exige ao menos um evento, nome e sistema válidos · respeita as faixas do banco: repetições 0..10 e espera 10..3600 s … |
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
@@ -6421,12 +6442,7 @@ _nenhum item encontrado_
 | `e2e/auth.spec.ts` | 8 | Auth — Login Flow · renderiza form de login completo · erro de validação para email vazio · erro de validação para email inválido … |
 | `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
 | `e2e/flows/21-feature-matrix.spec.ts` | 8 | Cross-feature matrix · Catálogo → Produto → Favoritar → Lista de Favoritos · Produto → Comparar → Página de Comparação · Carrinho → Checkout → Confirm dialog renderiza … |
-| `supabase/functions/_shared/comparison-price-watcher-contract.test.ts` | 8 | agrega as quedas de um usuario numa unica notificacao · mensagem agregada cita a maior queda e o total · queda unica mantem o texto no singular · corpo da notificacao nao cresce sem limite … |
-| `supabase/functions/generate-ad-image/index.test.ts` | 8 | rejects empty body · rejects invalid productImageUrl · rejects empty scenePrompt · rejects when neither logoBase64 nor logoUrl provided … |
-| `tests/admin/reduced-app-navigation.test.tsx` | 8 | Reduced App integration — navegação não emite ref warning · monta na home e renderiza Outlet sem warning · navegação protected → admin → dev → protected sem warning · acesso direto a rota dev (deep link) não emite warning … |
-| `tests/admin/route-no-error-element.test.tsx` | 8 | Rotas admin/dev/protected — nenhum elemento renderizado usa  · auto-teste: o coletor consegue detectar  · home (/) — árvore limpa de errorElement · deep-link em todas as rotas relevantes — árvore limpa … |
-| `tests/components/AdminRoute.test.tsx` | 8 | AdminRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · redirects to / when user cannot manage (vendedor) … |
-| … +665 linhas — lista completa em `context.json` | | |
+| … +670 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6522,6 +6538,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useIPValidation.ts` |
 | `invoke(` | `src/hooks/useKitIdentitySuggestion.ts` |
 | `invoke(` | `src/hooks/useLogoColorAnalysis.ts` |
+| `invoke(` | `src/hooks/useNotificationWebhooks.ts` |
 | `invoke(` | `src/hooks/usePrintAreas.ts` |
 | `invoke(` | `src/hooks/useProductSeoAI.ts` |
 | `invoke(` | `src/hooks/useProductSupplierSources.ts` |
@@ -6935,4 +6952,4 @@ _nenhum item encontrado_
 | Set/update limit for a seller | `src/hooks/useSellerDiscountLimits.ts` |
 | Delete limit | `src/hooks/useSellerDiscountLimits.ts` |
 | 2. Validar permissão por role | `src/hooks/useSicoobApprovals.ts` |
-| … +522 linhas — lista completa em `context.json` | |
+| … +526 linhas — lista completa em `context.json` | |

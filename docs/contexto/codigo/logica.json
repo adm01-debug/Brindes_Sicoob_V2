@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 273,
+ "total": 274,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 180,
+  "lib": 181,
   "python": 12,
   "services": 34,
   "stores": 6,
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 452,
+   "usado_por": 453,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -752,7 +752,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 14025,
+   "linhas": 14043,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -3493,6 +3493,45 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/notification-webhooks.ts",
+   "camada": "lib",
+   "exports": [
+    "DESTINO_FORM_INICIAL",
+    "DestinoFormValues",
+    "ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS",
+    "MAX_DESTINOS",
+    "MAX_RETRIES_LIMITE",
+    "ORCAMENTO_DE_ESPERA_SEGUNDOS",
+    "PREFIXO_SECRET_REF",
+    "RETRY_DELAY_MAX_SEGUNDOS",
+    "RETRY_DELAY_MIN_SEGUNDOS",
+    "descreverTentativas",
+    "destinoSchema",
+    "gerarSecretRef",
+    "mascararUrl",
+    "rotuloDeStatus"
+   ],
+   "export_default": null,
+   "linhas": 117,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "zod"
+   ],
+   "zod_schemas": 1,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/admin",
+    "hooks"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/notifications-metrics.ts",
    "camada": "lib",
    "exports": [
@@ -6208,9 +6247,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/admin"
+    "components/admin",
+    "hooks"
    ],
    "coberto_por_testes": 0,
    "orfao": false

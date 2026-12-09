@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2163e8d9e6feb0fe4b58cb3bd410905b26d4aeed",
+  "sha": "10bb02d44f5e94833878a27af960771bdd3a9b46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 08:02 UTC",
-  "files_total": 5827,
-  "code_files": 4369,
-  "code_lines": 638066
+  "generated_at": "2026-12-09 08:22 UTC",
+  "files_total": 5838,
+  "code_files": 4380,
+  "code_lines": 640584
  },
  "version": "1.3.2",
- "facts_hash": "ab6d7f45a459ef7d",
+ "facts_hash": "8e7cc534533bf256",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1707,
-   ".tsx": 1644,
-   ".sql": 779,
+   ".ts": 1713,
+   ".tsx": 1648,
+   ".sql": 780,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -736,9 +736,51 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/003_notification_templates.sql"
+     },
+     {
+      "name": "secret_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+     },
+     {
+      "name": "consecutive_failures",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+     },
+     {
+      "name": "auto_disabled_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+     },
+     {
+      "name": "auto_disabled_reason",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint webhook_configs_url_https CHECK (url ~ '^https://[^[:space:]]+$' AND char_length(url) <= 2048)",
+     "constraint webhook_configs_max_retries_faixa CHECK (max_retries BETWEEN 0 AND 10)",
+     "constraint webhook_configs_retry_delay_faixa CHECK (retry_delay_seconds BETWEEN 10 AND 3600)",
+     "constraint webhook_configs_events_nao_vazio CHECK (cardinality(events) BETWEEN 1 AND 100)",
+     "constraint webhook_configs_nomes_validos CHECK (char_length(btrim(name)) BETWEEN 1 AND 120 AND char_length(btrim(system)) BETWEEN 1 AND 40)",
+     "constraint webhook_configs_secret_ref_formato CHECK (secret_ref IS NULL OR secret_ref ~ '^OUTBOUND_WEBHOOK_SECRET_[A-Z0-9_]{1,40}$')"
+    ],
     "src": "supabase/migrations/003_notification_templates.sql",
     "comment": "",
     "origin": "migration"
@@ -807,6 +849,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/003_notification_templates.sql"
+     },
+     {
+      "name": "duration_ms",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
      }
     ],
     "constraints": [],
@@ -34852,16 +34901,6 @@
     "src": "supabase/migrations/20260912200000_sicoob_kit_quote_atomic.sql"
    },
    {
-    "name": "admin_read_webhook_logs",
-    "table": "webhook_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))",
-    "check": "",
-    "src": "supabase/migrations/20260916100000_security_hardening.sql"
-   },
-   {
     "name": "admin_manage_access_security_settings",
     "table": "access_security_settings",
     "cmd": "ALL",
@@ -35534,16 +35573,6 @@
    {
     "name": "deny_non_service_role",
     "table": "sicoob_approval_worker_dispatches",
-    "cmd": "ALL",
-    "roles": "PUBLIC",
-    "mode": "restrictive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/migrations/20260928140600_rls_deny_all_internal_tables.sql"
-   },
-   {
-    "name": "deny_non_service_role",
-    "table": "webhook_configs",
     "cmd": "ALL",
     "roles": "PUBLIC",
     "mode": "restrictive",
@@ -36430,6 +36459,56 @@
     "using": "public.is_admin((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "webhook_configs_select",
+    "table": "webhook_configs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_view_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_insert",
+    "table": "webhook_configs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT public.can_manage_connections()) AND (user_id IS NULL OR user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_update",
+    "table": "webhook_configs",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_manage_connections())",
+    "check": "(SELECT public.can_manage_connections())",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_delete",
+    "table": "webhook_configs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_manage_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_logs_select",
+    "table": "webhook_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_view_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "triggers": [
@@ -38430,6 +38509,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "trg_webhook_configs_limite",
+    "when": "BEFORE INSERT",
+    "table": "webhook_configs",
+    "function": "webhook_configs_limite_de_destinos",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "trg_webhook_configs_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "webhook_configs",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "functions": {
@@ -39579,14 +39676,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261029213000_secure_webhook_dispatcher_callers.sql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted_outbound integer; v_deleted_inbound integer; v_deleted_retry_claims integer; BEGIN DELETE FROM public.webhook_deliveries WHERE delivered_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_outbound = ROW_COUNT; DELETE FROM public.inbound_webhook_events WHERE received_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_inbound = ROW_COUNT; DELETE FROM public.webhook_retry_claims WHERE claimed_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_retry_claims = ROW_COUNT; RETURN jsonb_build_object( 'ok', true, 'deleted_outbound', v_deleted_outbound, 'deleted_inbound', v_deleted_inbound, 'deleted_retry_claims', v_deleted_retry_claims, 'ran_at', now() ); END;",
+    "body": "DECLARE v_deleted_outbound integer; v_deleted_inbound integer; v_deleted_retry_claims integer; v_deleted_notification_logs integer; BEGIN DELETE FROM public.webhook_deliveries WHERE delivered_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_outbound = ROW_COUNT; DELETE FROM public.inbound_webhook_events WHERE received_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_inbound = ROW_COUNT; DELETE FROM public.webhook_retry_claims WHERE claimed_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_retry_claims = ROW_COUNT; DELETE FROM public.webhook_logs WHERE created_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_notification_logs = ROW_COUNT; RETURN jsonb_bu …",
     "raises": [],
     "tables": [
      "inbound_webhook_events",
      "webhook_deliveries",
+     "webhook_logs",
      "webhook_retry_claims"
     ]
    },
@@ -45256,6 +45354,36 @@
     "body": "BEGIN NEW.updated_at := now(); NEW.updated_by := (SELECT auth.uid()); RETURN NEW; END;",
     "raises": [],
     "tables": []
+   },
+   "webhook_configs_limite_de_destinos": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF (SELECT count(*) FROM public.webhook_configs) >= 30 THEN RAISE EXCEPTION 'limite de 30 destinos de notificação atingido' USING ERRCODE = '54000'; END IF; RETURN NEW; END;",
+    "raises": [
+     "limite de 30 destinos de notificação atingido"
+    ],
+    "tables": [
+     "webhook_configs"
+    ]
+   },
+   "registrar_entrega_webhook_config": {
+    "args": "p_id uuid, p_sucesso boolean, p_limite integer DEFAULT 5",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ativo boolean; v_falhas integer; v_desliga boolean; v_agora timestamptz := pg_catalog.now(); v_resultado jsonb; BEGIN SELECT c.is_active, c.consecutive_failures INTO v_ativo, v_falhas FROM public.webhook_configs c WHERE c.id = p_id FOR UPDATE; IF NOT FOUND THEN RETURN NULL; END IF; v_desliga := NOT p_sucesso AND COALESCE(v_ativo, false) AND (v_falhas + 1) >= p_limite; UPDATE public.webhook_configs c SET last_triggered_at = v_agora, total_calls = COALESCE(c.total_calls, 0) + 1, failed_calls = COALESCE(c.failed_calls, 0) + (CASE WHEN p_sucesso THEN 0 ELSE 1 END), consecutive_failures = CASE WHEN p_sucesso THEN 0 ELSE c.consecutive_failures + 1 END, is_active = CASE WHEN v_desliga THE …",
+    "raises": [],
+    "tables": [
+     "STRICT",
+     "v_ativo",
+     "webhook_configs"
+    ]
    },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
@@ -50936,6 +51064,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql"
+   },
+   {
+    "name": "idx_webhook_logs_created_at",
+    "table": "webhook_logs",
+    "columns": "created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "cron_jobs": [
@@ -51782,6 +51918,7 @@
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+   "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -60545,6 +60682,126 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs_limite_de_destinos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "delete",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_webhook_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_webhook_logs",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_entrega_webhook_config",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_entrega_webhook_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "raises": [
@@ -61479,6 +61736,11 @@
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
    },
    {
+    "function": "webhook_configs_limite_de_destinos",
+    "msg": "limite de 30 destinos de notificação atingido",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -61593,7 +61855,9 @@
    "table:health_probe_runs": "EDG-45: uma linha por verificacao de disponibilidade do portal. Alimentada por probe_sicoob_portal_health() a cada 5 minutos.",
    "table:qa_block_monitor_runs": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry().",
    "table:notification_channels": "Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).",
-   "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin()."
+   "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin().",
+   "column:webhook_configs.secret": "LEGADO, texto puro, sem leitura nem escrita pela API. Não usar: o segredo vive em integration_credentials e é referenciado por secret_ref.",
+   "column:webhook_configs.secret_ref": "Nome da credencial (OUTBOUND_WEBHOOK_SECRET_*) em integration_credentials/ambiente da edge usada para assinar a entrega (X-Signature-256)."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -67251,7 +67515,9 @@
      "integration_credentials",
      "outbound_webhooks",
      "user_roles",
-     "webhook_deliveries"
+     "webhook_configs",
+     "webhook_deliveries",
+     "webhook_logs"
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -69271,7 +69537,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1427,
+  "components_count": 1430,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -70854,6 +71120,30 @@
     "file": "src/hooks/useNotificationTemplates.ts"
    },
    {
+    "name": "useNotificationWebhooks",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
+    "name": "useCreateNotificationWebhook",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
+    "name": "useToggleNotificationWebhook",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
+    "name": "useDeleteNotificationWebhook",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
+    "name": "useTestNotificationWebhook",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
+    "name": "useNotificationWebhookLogs",
+    "file": "src/hooks/useNotificationWebhooks.ts"
+   },
+   {
     "name": "useNotifications",
     "file": "src/hooks/useNotifications.ts"
    },
@@ -72056,7 +72346,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45708,
+   "lines": 45712,
    "tables": [
     "a",
     "admin_audit_log",
@@ -72294,8 +72584,8 @@
   },
   {
    "module": "src/components",
-   "files": 1189,
-   "lines": 177965,
+   "files": 1191,
+   "lines": 178562,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72641,8 +72931,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 343,
-   "lines": 52895,
+   "files": 344,
+   "lines": 53079,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72751,6 +73041,8 @@
     "user_roles",
     "video_variant_links",
     "voice_command_logs",
+    "webhook_configs",
+    "webhook_logs",
     "workspace_notifications"
    ],
    "exports": [
@@ -72915,7 +73207,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14136,
+   "lines": 14154,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -72939,8 +73231,8 @@
   },
   {
    "module": "src/lib",
-   "files": 180,
-   "lines": 24172,
+   "files": 181,
+   "lines": 24289,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -72981,14 +73273,14 @@
     "mockup-storage.ts: uploadLogoToStorage, downloadImageFromUrl, downloadImageAsPdfFromUrl",
     "notification-channel-catalog.ts: NomeCanal, CanalCatalogoUi, CANAIS_CATALOGO, encontrarCanal, validarCanal",
     "notification-template-render.ts: CanalModelo, VariavelEvento, EventoNotificacao, EVENTOS_NOTIFICACAO, LIMITE_TITULO, LIMITE_MENSAGEM",
+    "notification-webhooks.ts: MAX_DESTINOS, MAX_RETRIES_LIMITE, RETRY_DELAY_MIN_SEGUNDOS, RETRY_DELAY_MAX_SEGUNDOS, ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS, ORCAMENTO_DE_ESPERA_SEGUNDOS",
     "notifications-metrics.ts: TriggerSource, FetchSource, BadgeRenderSource, BadgeRenderStat, TriggerToFetchTiming, BadgeRenderBudget",
     "order-status-config.ts: OrderStatus, OrderStatusConfig, ORDER_STATUS_CONFIG, getOrderStatusLabel",
     "overlay.ts: OPEN_OVERLAY_SELECTOR, hasOpenOverlay, isOverlayDismissEvent, dismissTopmostOverlay",
     "preview-auto-reload.ts: setupPreviewAutoReload",
     "private-storage.ts: PrivateStorageBucket, PRIVATE_STORAGE_URL_TTL_SECONDS, clearPrivateStorageUrlCache, createPrivateStorageReference, parsePrivateStorageReference, isPrivateStorageUrl",
     "product-bounds-detector.ts: ProductBounds, detectProductBounds, clearBoundsCache",
-    "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva",
-    "qa-seed.ts: QA_SEED_EMAILS, QaSeedReport, runQaSeed"
+    "push-subscription.ts: ResultadoInscricao, base64UrlParaBytes, pushSuportadoNoNavegador, inscreverPush, desinscreverPush, inscricaoAtiva"
    ],
    "docs": [
     "ai-error-copy.ts: ADM-51: as edge functions de IA respondem 402 (sem créditos) e 429 (rate limit). O `supabase-js` embrulha isso num erro genérico (\"non-2xx\"), então sem tradução o usuário vê só \"erro\" e tenta de novo sem entender a causa.",
@@ -73057,6 +73349,7 @@
     "src/lib/mockup-storage.ts",
     "src/lib/notification-channel-catalog.ts",
     "src/lib/notification-template-render.ts",
+    "src/lib/notification-webhooks.ts",
     "src/lib/notifications-metrics.ts",
     "src/lib/order-status-config.ts",
     "src/lib/overlay.ts",
@@ -73102,8 +73395,7 @@
     "src/lib/auth/auth-utils.ts",
     "src/lib/auth/invoke-full-scope.ts",
     "src/lib/auth/login-validation.ts",
-    "src/lib/auth/safe-internal-path.ts",
-    "src/lib/auth/sensitive-browser-data.ts"
+    "src/lib/auth/safe-internal-path.ts"
    ]
   },
   {
@@ -73779,8 +74071,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 259,
-   "lines": 44451,
+   "files": 260,
+   "lines": 44854,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73896,7 +74188,9 @@
     "user_roles",
     "v_commemorative_dates_with_colors",
     "webauthn_challenges",
+    "webhook_configs",
     "webhook_deliveries",
+    "webhook_logs",
     "workspace_notifications"
    ],
    "exports": [
@@ -74047,8 +74341,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 714,
-   "lines": 67731,
+   "files": 715,
+   "lines": 68021,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74165,8 +74459,8 @@
   },
   {
    "module": "tests",
-   "files": 924,
-   "lines": 113426,
+   "files": 929,
+   "lines": 114331,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -77025,6 +77319,21 @@
      "supabase/functions/webauthn/index.ts"
     ]
    },
+   "webhook_configs": {
+    "select": [
+     "src/hooks/useNotificationWebhooks.ts",
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ],
+    "insert": [
+     "src/hooks/useNotificationWebhooks.ts"
+    ],
+    "update": [
+     "src/hooks/useNotificationWebhooks.ts"
+    ],
+    "delete": [
+     "src/hooks/useNotificationWebhooks.ts"
+    ]
+   },
    "webhook_deliveries": {
     "select": [
      "src/components/admin/connections/FailedDeliveriesPanel.tsx",
@@ -77032,6 +77341,14 @@
      "src/components/admin/connections/useIncidentDetails.ts",
      "src/components/admin/connections/usePulseBarStatus.ts",
      "supabase/functions/webhook-dispatcher/index.ts"
+    ],
+    "insert": [
+     "supabase/functions/webhook-dispatcher/index.ts"
+    ]
+   },
+   "webhook_logs": {
+    "select": [
+     "src/hooks/useNotificationWebhooks.ts"
     ],
     "insert": [
      "supabase/functions/webhook-dispatcher/index.ts"
@@ -78641,6 +78958,11 @@
     "kind",
     "user_id"
    ],
+   "webhook_configs": [
+    "events",
+    "id",
+    "is_active"
+   ],
    "webhook_deliveries": [
     "attempt",
     "delivered_at",
@@ -78648,6 +78970,18 @@
     "event",
     "id",
     "payload",
+    "status_code",
+    "success",
+    "webhook_id"
+   ],
+   "webhook_logs": [
+    "attempt_number",
+    "created_at",
+    "duration_ms",
+    "event_type",
+    "id",
+    "payload",
+    "response_body",
     "status_code",
     "success",
     "webhook_id"
@@ -80197,6 +80531,9 @@
    "register_sicoob_clean_document": [
     "supabase/functions/sicoob-document-ingest/index.ts"
    ],
+   "registrar_entrega_webhook_config": [
+    "supabase/functions/webhook-dispatcher/index.ts"
+   ],
    "reject_sicoob_order": [
     "src/services/sicoob/approvalService.ts"
    ],
@@ -80550,7 +80887,8 @@
    ],
    "webhook-dispatcher": [
     "src/components/admin/connections/FailedDeliveriesPanel.tsx",
-    "src/components/admin/connections/WebhookPlaygroundPanel.tsx"
+    "src/components/admin/connections/WebhookPlaygroundPanel.tsx",
+    "src/hooks/useNotificationWebhooks.ts"
    ]
   },
   "storage": {
@@ -81119,9 +81457,7 @@
    "user_allowed_ips",
    "user_filter_presets",
    "user_rewards",
-   "webhook_configs",
    "webhook_delivery_metrics",
-   "webhook_logs",
    "webhook_retry_claims",
    "websocket_sessions"
   ],
@@ -81248,6 +81584,16 @@
     "kind": "object",
     "body": "{ name: z.string().min(3, \"Nome deve ter pelo menos 3 caracteres\"), sku: z.string().min(2, \"SKU deve ter pelo menos 2 caracteres\"), price: z.number().min(0.01, \"Preço deve ser maior que zero\"), supplier_id: z.string().min(1, \"Selecione um fornecedor\"), category_id: z.string().min(1, \"Selecione uma categoria\"), images: z.array(z.object({ url: z.string().url(\"URL inválida\"), alt_text: z.string().optional(), is_primary: z.boolean().optional(), image_type: z.enum([\"main\", \"gallery\", \"detail\", \"mockup\"]).optional(), })).min(1, \"Adicione pelo menos uma imagem\"), colors: z.array(z.string()).min(1, \"Selecione pelo menos uma cor\"), materials: z.array(z.string()).min(1, \"Selecione pelo menos um material\"), description: z.string().optional(), short_description: z.string().optional(), cost_price: z.nu …",
     "refines": [],
+    "chain": []
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "destinoSchema",
+    "kind": "object",
+    "body": "{ name: z.string().trim().min(1, \"Informe o nome\").max(120, \"Nome com até 120 caracteres\"), system: z .string() .trim() .toLowerCase() .min(1, \"Informe o sistema de destino\") .max(40, \"Sistema com até 40 caracteres\") .regex(/^[a-z0-9][a-z0-9_-]*$/, \"Use letras minúsculas, números, hífen ou _\"), url: z .string() .trim() .max(2048, \"URL com até 2048 caracteres\") .superRefine((valor, ctx) => { let parsed: URL; try { parsed = new URL(valor); } catch { ctx.addIssue({ code: \"custom\", message: \"URL inválida\" }); return; } if (parsed.protocol !== \"https:\" || /\\s/.test(valor)) { ctx.addIssue({ code: \"custom\", message: \"A URL precisa começar com https://\" }); } else if (hostEhLocalOuLiteralDeIp(parsed)) { ctx.addIssue({ code: \"custom\", message: \"Use um endereço público (nada de localhost ou IP)\" }); …",
+    "refines": [
+     "URL inválida"
+    ],
     "chain": []
    },
    {
@@ -81972,7 +82318,7 @@
     "file": "supabase/functions/webhook-dispatcher/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), }",
+    "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }",
     "refines": [],
     "chain": []
    }
@@ -82014,6 +82360,16 @@
     "file": "src/components/admin/connections/IssueMcpKeyForm.tsx",
     "field": "mcp-key-expires",
     "rules": "type=datetime-local"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "field": "nw-retries",
+    "rules": "type=number, max"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "field": "nw-delay",
+    "rules": "type=number"
    },
    {
     "file": "src/components/admin/products/sections/ProductDimensionsSection.tsx",
@@ -82746,6 +83102,16 @@
     "file": "src/hooks/useFreightTable.ts",
     "name": "FreightMethod",
     "values": "sedex | pac | transportadora"
+   },
+   {
+    "file": "src/hooks/useNotificationWebhooks.ts",
+    "name": "NOTIFICATION_WEBHOOKS_KEY",
+    "values": "\"notification-webhooks\""
+   },
+   {
+    "file": "src/hooks/useNotificationWebhooks.ts",
+    "name": "NOTIFICATION_WEBHOOK_LOGS_KEY",
+    "values": "\"notification-webhook-logs\""
    },
    {
     "file": "src/hooks/useProductFreshnessOverride.ts",
@@ -84614,6 +84980,34 @@
    {
     "file": "src/components/admin/connections/McpTab.tsx",
     "msg": "Erro ao revogar"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+    "msg": ">\n      <p className="
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": ">\n        <p className="
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": "Falha ao disparar o teste"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": "Não foi possível alterar o destino"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": "Não foi possível criar o destino"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": "Não foi possível remover"
+   },
+   {
+    "file": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+    "msg": "Teste não entregue"
    },
    {
     "file": "src/components/admin/connections/PerformanceReportPanel.tsx",
@@ -86598,6 +86992,10 @@
    {
     "file": "src/hooks/useMonthlySalesGoal.ts",
     "msg": "Não foi possível salvar a meta"
+   },
+   {
+    "file": "src/hooks/useNotificationWebhooks.ts",
+    "msg": "Sessão expirada. Entre novamente."
    },
    {
     "file": "src/hooks/usePasswordBreachCheck.tsx",
@@ -91224,6 +91622,10 @@
     "text": "catálogo de eventos, validação ao salvar e pré-visualização."
    },
    {
+    "file": "src/lib/notification-webhooks.ts",
+    "text": "função não pode ficar minutos aberta."
+   },
+   {
     "file": "src/lib/overlay.ts",
     "text": "Conteúdo em animação de fechamento já não deve segurar a navegação."
    },
@@ -92852,6 +93254,18 @@
     "text": "/admin/conexoes grava) antes do ambiente da edge. A regra de \"pode entregar?\""
    },
    {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "text": "assinatura HMAC (`X-Signature-256`), mesma regra de circuit breaker, mas com"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "text": "pode esperar minutos dentro de uma requisição. A espera cai para no máximo"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "text": "`RETRY_WAIT_BUDGET_MS`. A UI mostra esse limite."
+   },
+   {
     "file": "supabase/functions/webhook-inbound/inbound-policy.ts",
     "text": "* Regra fail-closed: sem segredo nao ha assinatura valida, e sem assinatura"
    },
@@ -93205,6 +93619,46 @@
     "table": "webhook_configs",
     "column": "created_at",
     "rule": "default NOW()"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "consecutive_failures",
+    "rule": "default 0"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_url_https CHECK (url ~ '^https://[^[:space:]]+$' AND char_length(url) <= 2048)"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_max_retries_faixa CHECK (max_retries BETWEEN 0 AND 10)"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_retry_delay_faixa CHECK (retry_delay_seconds BETWEEN 10 AND 3600)"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_events_nao_vazio CHECK (cardinality(events) BETWEEN 1 AND 100)"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_nomes_validos CHECK (char_length(btrim(name)) BETWEEN 1 AND 120 AND char_length(btrim(system)) BETWEEN 1 AND 40)"
+   },
+   {
+    "table": "webhook_configs",
+    "column": "(tabela)",
+    "rule": "constraint webhook_configs_secret_ref_formato CHECK (secret_ref IS NULL OR secret_ref ~ '^OUTBOUND_WEBHOOK_SECRET_[A-Z0-9_]{1,40}$')"
    },
    {
     "table": "webhook_logs",
@@ -104834,6 +105288,11 @@
     "value": "50"
    },
    {
+    "file": "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+    "name": "PAGE_SIZE",
+    "value": "20"
+   },
+   {
     "file": "src/components/admin/connections/RotateSecretConfirmDialog.tsx",
     "name": "MAX_NOTES",
     "value": "200"
@@ -106524,6 +106983,41 @@
     "value": "5000"
    },
    {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "MAX_DESTINOS",
+    "value": "30"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "MAX_RETRIES_LIMITE",
+    "value": "10"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "RETRY_DELAY_MIN_SEGUNDOS",
+    "value": "10"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "RETRY_DELAY_MAX_SEGUNDOS",
+    "value": "3600"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS",
+    "value": "15"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "ORCAMENTO_DE_ESPERA_SEGUNDOS",
+    "value": "45"
+   },
+   {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "ALFABETO",
+    "value": "\"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\""
+   },
+   {
     "file": "src/lib/notifications-metrics.ts",
     "name": "TRIGGER_TO_FETCH_HISTORY",
     "value": "20"
@@ -107697,6 +108191,26 @@
     "file": "supabase/functions/webhook-dispatcher/index.ts",
     "name": "MAX_RESPONSE_BODY_BYTES",
     "value": "16"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "name": "LOG_RESPONSE_MAX_CHARS",
+    "value": "2048"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "name": "LOG_PAYLOAD_MAX_CHARS",
+    "value": "16"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "name": "MAX_RETRY_WAIT_MS",
+    "value": "15"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "name": "RETRY_WAIT_BUDGET_MS",
+    "value": "45"
    },
    {
     "file": "supabase/functions/webhook-inbound/inbound-policy.ts",
@@ -119953,6 +120467,30 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/webhook-dispatcher/index.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "field": "status",
+    "value": "failed",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+    "field": "status",
+    "value": "fulfilled",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/migrations/20260109154430_b2728cb8-f45f-418c-932f-56d27e5e3a44.sql",
     "field": "status",
     "value": "expired",
@@ -122433,6 +122971,12 @@
     "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
    },
    {
+    "file": "src/lib/notification-webhooks.ts",
+    "name": "gerarSecretRef",
+    "params": "",
+    "body": "const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); return PREFIXO_SECRET_REF + Array.from(bytes, (b) => ALFABETO[b % ALFABETO.length]).join(\"\");"
+   },
+   {
     "file": "src/lib/product-bounds-detector.ts",
     "name": "scanPixelBounds",
     "params": "{ data, width, height, whiteThreshold, alphaThreshold }: { data: Uint8ClampedArray; width: number; height: number; white",
@@ -123852,7 +124396,7 @@
     "file": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
     "name": "validateWebhookDispatchModes",
     "params": "input: WebhookDispatchModes",
-    "body": "const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return \"target_webhook_id e retry_after_attempt devem ser informados juntos\"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return \"Retry, teste e replay são modos exclusivos\"; } return null;"
+    "body": "const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return \"target_webhook_id e retry_after_attempt devem ser informados juntos\"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return \"Retry, teste e replay são modos exclusivos\"; } if (input.test_config_id !== undefined && !input.test_mode) { return \"te …"
    },
    {
     "file": "supabase/functions/crm-db-bridge/index.ts",
@@ -125733,6 +126277,22 @@
    {
     "file": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
     "line": "lease_expires_at = clock_timestamp() + interval '60 seconds',"
+   },
+   {
+    "file": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "line": "WHERE claimed_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "line": "WHERE created_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "line": "WHERE delivered_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "line": "WHERE received_at < now() - interval '90 days';"
    },
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
@@ -134747,6 +135307,90 @@
     "name": "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    },
    {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "NotificationWebhooksPanel: estados"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "carregando: mostra esqueleto, sem lista nem aviso de vazio"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "erro: mostra a mensagem e deixa tentar de novo"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "vazio: convida a cadastrar o primeiro destino"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "no limite de 30 destinos o botão de novo fica desabilitado"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "NotificationWebhooksPanel: lista"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "mostra URL só pelo domínio e o nome do segredo, nunca valor de segredo"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "destino sem segredo avisa que não assina; auto-desativado mostra o motivo"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "o interruptor ativa/desativa pelo hook"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "Testar dispara o primeiro evento inscrito e avisa o resultado"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "Excluir pede confirmação antes de chamar o hook"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "Entregas abre o histórico do destino (estado vazio explicado)"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "NotificationWebhooksPanel: novo destino"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "formulário vazio mostra erros e não chama o hook"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "URL http é recusada no formulário"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "formulário válido envia os valores normalizados e avisa o nome do segredo"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "erro do banco vira aviso, sem fechar o formulário"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "NotificationWebhookLogsDialog (via painel)"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "lista tentativas e expande payload e resposta; filtro Falhas volta à página 1"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "expansão da linha é acessível por teclado: botão com aria-expanded, Enter abre e Espaço fecha"
+   },
+   {
+    "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+    "name": "carregando e erro do histórico"
+   },
+   {
     "file": "tests/components/admin/connections/ZoneCommandPalette.test.tsx",
     "name": "useZoneCommandPalette"
    },
@@ -138824,6 +139468,10 @@
    },
    {
     "file": "tests/contracts/webhookDispatcherModes.test.ts",
+    "name": "rejeita test_config_id fora do modo de teste"
+   },
+   {
+    "file": "tests/contracts/webhookDispatcherModes.test.ts",
     "name": "rejeita modos simultâneos: %s"
    },
    {
@@ -140813,6 +141461,102 @@
    {
     "file": "tests/edge-functions/voice-agent.test.ts",
     "name": "should accept valid sort value: ${sort}"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "planejarTentativas"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "3 repetições com 10 s cabem no orçamento de 45 s"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "zero repetições é uma tentativa só"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "valores nulos ou absurdos usam o padrão e nunca zeram as tentativas"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "truncamento para o log"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "resposta acima de 2 KB é cortada e marcada"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "payload pequeno vira objeto; acima do teto vira só o resumo"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "o select de destinos nunca pede a coluna legada secret"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "entregarParaDestino"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "entrega assinada: cabeçalho X-Signature-256, 1 log e entrega registrada como sucesso"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "sem secret_ref a entrega sai sem assinatura (escolha explícita)"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "repete após falha respeitando a espera e para no primeiro sucesso; 1 log por tentativa"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "falha em todas as tentativas conta como 1 falha do destino, não como N"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "circuit breaker: o despachante pede o limite ao banco e repassa a decisão devolvida"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "banco que não confirma o registro (null) não derruba a entrega nem inventa decisão"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "segredo declarado e ausente: não entrega, loga o motivo e conta como falha"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "teste: uma tentativa, grava o log e NÃO mexe em contador nem em breaker"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "falha ao gravar o log não derruba nem repete a entrega"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "resposta e payload entram truncados no log, não no envio"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "despacharParaDestinos"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "entrega a todos os destinos ativos inscritos no evento"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "erro ao ler os destinos devolve lista vazia sem propagar"
+   },
+   {
+    "file": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+    "name": "um destino que explode não derruba os outros"
    },
    {
     "file": "tests/edge-functions/webhook-inbound-assinatura.test.ts",
@@ -143765,6 +144509,90 @@
    {
     "file": "tests/hooks/useNotificationHub.test.tsx",
     "name": "restaurar o padrão apaga a linha pelo id"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "colunas lidas"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "nunca pede a coluna legada "
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useNotificationWebhooks"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "lê webhook_configs sem select * e do mais novo para o mais antigo"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "propaga o erro do banco"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useCreateNotificationWebhook"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "grava só colunas permitidas, com autoria e secret_ref gerado, sem enviar segredo"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "sem assinatura grava secret_ref nulo"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "sem sessão não toca no banco"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useToggleNotificationWebhook"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "reativar zera falhas seguidas e o motivo da auto-desativação"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "desativar só muda is_active"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useDeleteNotificationWebhook"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "remove pelo id"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useTestNotificationWebhook"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "chama o dispatcher em modo de teste do destino com payload de exemplo"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "propaga erro da edge"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "useNotificationWebhookLogs"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "não consulta sem destino escolhido"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "pagina por destino, mais recentes primeiro, e filtra falhas"
+   },
+   {
+    "file": "tests/hooks/useNotificationWebhooks.test.tsx",
+    "name": "sem filtro de falhas não filtra success"
    },
    {
     "file": "tests/hooks/useOnboarding.test.tsx",
@@ -149183,6 +150011,54 @@
     "name": "o logout limpa a fila junto com o registro"
    },
    {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "destinoSchema"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "aceita um destino válido e normaliza o sistema para minúsculas"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "exige ao menos um evento, nome e sistema válidos"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "respeita as faixas do banco: repetições 0..10 e espera 10..3600 s"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "gerarSecretRef"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "usa o prefixo aceito pela allowlist e o formato exigido pelo CHECK do banco"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "mascararUrl"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "esconde caminho e query, que costumam carregar token"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "descreverTentativas"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "reflete o que a edge aplica (espera ≤ 15 s, orçamento de 45 s)"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "rotuloDeStatus"
+   },
+   {
+    "file": "tests/lib/notification-webhooks.test.ts",
+    "name": "mostra HTTP quando há status e "
+   },
+   {
     "file": "tests/lib/notifications-metrics-budget.test.ts",
     "name": "notifications-metrics — badge budget hit/miss counters"
    },
@@ -154157,6 +155033,78 @@
    {
     "file": "tests/rls/test_suites_runs.test.ts",
     "name": "vendedor (agente) e anon não leem nem gravam"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "policies de webhook_configs"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "RLS segue ligada e a policy deny-all RESTRICTIVE sai"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "leitura por can_view_connections e escrita por can_manage_connections, só para authenticated"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "não existe acesso "
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "auth.uid() sempre embrulhado em SELECT e nunca has_role cru"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "segredo e privilégios de webhook_configs"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "REVOKE geral e GRANT por coluna sem a coluna legada "
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "total de chamadas, falhas e último disparo ficam fora do GRANT UPDATE (só a função do service_role grava)"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "limites no banco: https, tentativas, espera, eventos e formato do secret_ref"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "registrar_entrega_webhook_config (contadores e circuit breaker atômicos)"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "SECURITY DEFINER com search_path vazio e incrementos relativos à linha, não a um snapshot"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "EXECUTE só para service_role"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "webhook_logs e retenção"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "só leitura para authenticated, pelo helper semântico; escrita só service_role"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "cleanup_webhook_logs preserva os três DELETE anteriores e passa a limpar webhook_logs"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "aplicador de migrations"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "a migration está registrada na allowlist"
+   },
+   {
+    "file": "tests/rls/webhook-configs-logs.test.ts",
+    "name": "webhook_configs saiu da lista de tabelas deny-all e a contagem esperada caiu de 9 para 8"
    },
    {
     "file": "tests/routes/app-router-parity.test.tsx",
@@ -160140,6 +161088,10 @@
    },
    {
     "file": "src/hooks/useLogoColorAnalysis.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useNotificationWebhooks.ts",
     "call": "invoke("
    },
    {
@@ -168217,16 +169169,6 @@
     "src": "supabase/migrations/20260912200000_sicoob_kit_quote_atomic.sql"
    },
    {
-    "name": "admin_read_webhook_logs",
-    "table": "webhook_logs",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))",
-    "check": "",
-    "src": "supabase/migrations/20260916100000_security_hardening.sql"
-   },
-   {
     "name": "admin_manage_access_security_settings",
     "table": "access_security_settings",
     "cmd": "ALL",
@@ -168899,16 +169841,6 @@
    {
     "name": "deny_non_service_role",
     "table": "sicoob_approval_worker_dispatches",
-    "cmd": "ALL",
-    "roles": "PUBLIC",
-    "mode": "restrictive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/migrations/20260928140600_rls_deny_all_internal_tables.sql"
-   },
-   {
-    "name": "deny_non_service_role",
-    "table": "webhook_configs",
     "cmd": "ALL",
     "roles": "PUBLIC",
     "mode": "restrictive",
@@ -169795,6 +170727,56 @@
     "using": "public.is_admin((SELECT auth.uid()))",
     "check": "",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "webhook_configs_select",
+    "table": "webhook_configs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_view_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_insert",
+    "table": "webhook_configs",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "(SELECT public.can_manage_connections()) AND (user_id IS NULL OR user_id = (SELECT auth.uid()))",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_update",
+    "table": "webhook_configs",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_manage_connections())",
+    "check": "(SELECT public.can_manage_connections())",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_configs_delete",
+    "table": "webhook_configs",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_manage_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "webhook_logs_select",
+    "table": "webhook_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(SELECT public.can_view_connections())",
+    "check": "",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "db_triggers": [
@@ -171795,6 +172777,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "name": "trg_webhook_configs_limite",
+    "when": "BEFORE INSERT",
+    "table": "webhook_configs",
+    "function": "webhook_configs_limite_de_destinos",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "trg_webhook_configs_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "webhook_configs",
+    "function": "update_updated_at_column",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "db_functions": {
@@ -172944,14 +173944,15 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261029213000_secure_webhook_dispatcher_callers.sql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_deleted_outbound integer; v_deleted_inbound integer; v_deleted_retry_claims integer; BEGIN DELETE FROM public.webhook_deliveries WHERE delivered_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_outbound = ROW_COUNT; DELETE FROM public.inbound_webhook_events WHERE received_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_inbound = ROW_COUNT; DELETE FROM public.webhook_retry_claims WHERE claimed_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_retry_claims = ROW_COUNT; RETURN jsonb_build_object( 'ok', true, 'deleted_outbound', v_deleted_outbound, 'deleted_inbound', v_deleted_inbound, 'deleted_retry_claims', v_deleted_retry_claims, 'ran_at', now() ); END;",
+    "body": "DECLARE v_deleted_outbound integer; v_deleted_inbound integer; v_deleted_retry_claims integer; v_deleted_notification_logs integer; BEGIN DELETE FROM public.webhook_deliveries WHERE delivered_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_outbound = ROW_COUNT; DELETE FROM public.inbound_webhook_events WHERE received_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_inbound = ROW_COUNT; DELETE FROM public.webhook_retry_claims WHERE claimed_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_retry_claims = ROW_COUNT; DELETE FROM public.webhook_logs WHERE created_at < now() - interval '90 days'; GET DIAGNOSTICS v_deleted_notification_logs = ROW_COUNT; RETURN jsonb_bu …",
     "raises": [],
     "tables": [
      "inbound_webhook_events",
      "webhook_deliveries",
+     "webhook_logs",
      "webhook_retry_claims"
     ]
    },
@@ -178622,6 +179623,36 @@
     "raises": [],
     "tables": []
    },
+   "webhook_configs_limite_de_destinos": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN IF (SELECT count(*) FROM public.webhook_configs) >= 30 THEN RAISE EXCEPTION 'limite de 30 destinos de notificação atingido' USING ERRCODE = '54000'; END IF; RETURN NEW; END;",
+    "raises": [
+     "limite de 30 destinos de notificação atingido"
+    ],
+    "tables": [
+     "webhook_configs"
+    ]
+   },
+   "registrar_entrega_webhook_config": {
+    "args": "p_id uuid, p_sucesso boolean, p_limite integer DEFAULT 5",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_ativo boolean; v_falhas integer; v_desliga boolean; v_agora timestamptz := pg_catalog.now(); v_resultado jsonb; BEGIN SELECT c.is_active, c.consecutive_failures INTO v_ativo, v_falhas FROM public.webhook_configs c WHERE c.id = p_id FOR UPDATE; IF NOT FOUND THEN RETURN NULL; END IF; v_desliga := NOT p_sucesso AND COALESCE(v_ativo, false) AND (v_falhas + 1) >= p_limite; UPDATE public.webhook_configs c SET last_triggered_at = v_agora, total_calls = COALESCE(c.total_calls, 0) + 1, failed_calls = COALESCE(c.failed_calls, 0) + (CASE WHEN p_sucesso THEN 0 ELSE 1 END), consecutive_failures = CASE WHEN p_sucesso THEN 0 ELSE c.consecutive_failures + 1 END, is_active = CASE WHEN v_desliga THE …",
+    "raises": [],
+    "tables": [
+     "STRICT",
+     "v_ativo",
+     "webhook_configs"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -179671,6 +180702,11 @@
     "function": "registrar_test_suite_run",
     "msg": "payload com credencial recusado",
     "src": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql"
+   },
+   {
+    "function": "webhook_configs_limite_de_destinos",
+    "msg": "limite de 30 destinos de notificação atingido",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    },
    {
     "function": "assume_igual",
@@ -182204,7 +183240,8 @@
       "escreve:supabase/functions/process-batch-export/index.ts",
       "escreve:supabase/functions/send-notification/index.ts",
       "escreve:supabase/functions/sicoob-seed-qa/index.ts",
-      "escreve:supabase/functions/webhook-dispatcher/index.ts"
+      "escreve:supabase/functions/webhook-dispatcher/index.ts",
+      "escreve:supabase/functions/webhook-dispatcher/notification-configs.ts"
      ],
      "pending": [
       "compara:src/components/admin/DiscountManagementPanel.tsx",
@@ -182376,6 +183413,7 @@
       "compara:src/hooks/useAiUsage.ts",
       "compara:src/pages/admin/RLSAuditPage.tsx",
       "compara:src/pages/admin/ai-usage/AiTables.tsx",
+      "compara:supabase/functions/webhook-dispatcher/index.ts",
       "escreve:src/hooks/useWorkflowPersistence.ts",
       "escreve:src/lib/qa-seed.ts",
       "escreve:src/services/AiWorkflowRunner.ts",
@@ -182390,6 +183428,7 @@
       "escreve:supabase/functions/mcp-keys-update/index.ts",
       "escreve:supabase/functions/mcp-server/index.ts",
       "escreve:supabase/functions/webhook-dispatcher/index.ts",
+      "escreve:supabase/functions/webhook-dispatcher/notification-configs.ts",
       "filtra:src/pages/admin/RLSAuditPage.tsx"
      ],
      "error": [
@@ -182476,7 +183515,8 @@
       "compara:src/components/admin/connections/CredentialsChangedBanner.tsx",
       "compara:src/components/admin/connections/GlobalRefreshFromDbButton.tsx",
       "compara:src/hooks/useCommercialIntelligence.ts",
-      "compara:src/services/sicoob/orderService.ts"
+      "compara:src/services/sicoob/orderService.ts",
+      "compara:supabase/functions/webhook-dispatcher/notification-configs.ts"
      ],
      "unconfigured": [
       "compara:src/components/admin/connections/DataSourceDebugTab.tsx",
@@ -183605,10 +184645,12 @@
   "policy_fns": [
    "can_approve_discount",
    "can_manage",
+   "can_manage_connections",
    "can_manage_quote_scope",
    "can_manage_quotes",
    "can_view_all_sales",
    "can_view_audit_logs",
+   "can_view_connections",
    "can_view_telemetry",
    "current_user_cooperativa_id",
    "current_user_pa_id",
@@ -187894,16 +188936,16 @@
    "webhook_configs": {
     "rls": "enabled",
     "SELECT": [
-     "PUBLIC: false"
+     "authenticated: (SELECT public.can_view_connections())"
     ],
     "INSERT": [
-     "PUBLIC: false"
+     "authenticated: (SELECT public.can_manage_connections()) AND (user_id IS NULL OR user_id = (SELECT auth.uid()))"
     ],
     "UPDATE": [
-     "PUBLIC: false"
+     "authenticated: (SELECT public.can_manage_connections())"
     ],
     "DELETE": [
-     "PUBLIC: false"
+     "authenticated: (SELECT public.can_manage_connections())"
     ]
    },
    "webhook_deliveries": {
@@ -187939,7 +188981,7 @@
    "webhook_logs": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: EXISTS (SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role::text IN ('admin','dev'))"
+     "authenticated: (SELECT public.can_view_connections())"
     ],
     "INSERT": [],
     "UPDATE": [],
@@ -188124,6 +189166,7 @@
    "src/components/admin/connections/secretWhitelist.ts",
    "src/components/admin/security/DatabaseIntegrityCard.tsx",
    "src/components/admin/users/RoleAuditLogPanel.tsx",
+   "src/hooks/useNotificationWebhooks.ts",
    "src/lib/rbac/route-matrix.ts",
    "src/lib/sensitive-masking.ts",
    "src/pages/admin/OwnershipAuditAdminPage.tsx",
@@ -188397,6 +189440,7 @@
    "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
    "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+   "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -188415,6 +189459,7 @@
    "tests/rls/notification-channels-templates.test.ts",
    "tests/rls/telemetry-logs-connections-access.test.ts",
    "tests/rls/test_suites_runs.test.ts",
+   "tests/rls/webhook-configs-logs.test.ts",
    "tests/scenarios/access-log-marketing-acl.scenario.mjs",
    "tests/scenarios/contract-guard-postgres.scenario.mjs",
    "tests/scenarios/core-rls-audit.scenario.mjs",
@@ -188752,6 +189797,7 @@
    "register_quote_price_attestation",
    "register_sicoob_clean_document",
    "registrar_ajuste_verba_pa",
+   "registrar_entrega_webhook_config",
    "registrar_test_suite_run",
    "reject_sicoob_order",
    "reject_sicoob_order_without_approval",
@@ -197350,6 +198396,126 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs_limite_de_destinos",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "delete",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_configs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webhook_logs",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_webhook_logs",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_webhook_logs",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_entrega_webhook_config",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_entrega_webhook_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
    }
   ],
   "guards": [
@@ -197858,7 +199024,8 @@
     "updated_by"
    ],
    "webhook_configs": [
-    "created_at"
+    "created_at",
+    "updated_at"
    ],
    "webhook_logs": [
     "created_at"
@@ -206093,7 +207260,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2119,
+   "lines": 2123,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -211000,6 +212167,47 @@
     }
    ]
   },
+  "src/components/admin/connections/NotificationWebhookLogsDialog.tsx": {
+   "path": "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+   "lines": 197,
+   "exports": [
+    "function NotificationWebhookLogsDialog"
+   ],
+   "errors": [
+    ">\n      <p className="
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "20"
+    }
+   ]
+  },
+  "src/components/admin/connections/NotificationWebhooksPanel.tsx": {
+   "path": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+   "lines": 394,
+   "exports": [
+    "function NotificationWebhooksPanel"
+   ],
+   "errors": [
+    ">\n        <p className=",
+    "Falha ao disparar o teste",
+    "Não foi possível alterar o destino",
+    "Não foi possível criar o destino",
+    "Não foi possível remover",
+    "Teste não entregue"
+   ],
+   "html_constraints": [
+    {
+     "field": "nw-retries",
+     "rules": "type=number, max"
+    },
+    {
+     "field": "nw-delay",
+     "rules": "type=number"
+    }
+   ]
+  },
   "src/components/admin/connections/PerformanceReportPanel.tsx": {
    "path": "src/components/admin/connections/PerformanceReportPanel.tsx",
    "lines": 167,
@@ -211558,7 +212766,7 @@
   },
   "src/components/admin/connections/WebhooksTab.tsx": {
    "path": "src/components/admin/connections/WebhooksTab.tsx",
-   "lines": 260,
+   "lines": 266,
    "exports": [
     "function WebhooksTab"
    ],
@@ -234982,6 +236190,92 @@
     }
    ]
   },
+  "src/hooks/useNotificationWebhooks.ts": {
+   "path": "src/hooks/useNotificationWebhooks.ts",
+   "lines": 184,
+   "exports": [
+    "const COLUNAS_DESTINO",
+    "interface NotificationWebhook",
+    "interface NotificationWebhookLog",
+    "const NOTIFICATION_WEBHOOKS_KEY",
+    "const NOTIFICATION_WEBHOOK_LOGS_KEY",
+    "function useNotificationWebhooks",
+    "function useCreateNotificationWebhook",
+    "function useToggleNotificationWebhook",
+    "function useDeleteNotificationWebhook",
+    "interface ResultadoDoTeste",
+    "function useTestNotificationWebhook",
+    "function useNotificationWebhookLogs"
+   ],
+   "tables": [
+    {
+     "table": "webhook_configs",
+     "op": "select"
+    },
+    {
+     "table": "webhook_configs",
+     "op": "insert,select"
+    },
+    {
+     "table": "webhook_configs",
+     "op": "update"
+    },
+    {
+     "table": "webhook_configs",
+     "op": "delete"
+    },
+    {
+     "table": "webhook_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "webhook_configs": [
+     "id"
+    ],
+    "webhook_logs": [
+     "attempt_number",
+     "created_at",
+     "duration_ms",
+     "event_type",
+     "id",
+     "payload",
+     "response_body",
+     "status_code",
+     "success",
+     "webhook_id"
+    ]
+   },
+   "invokes": [
+    "webhook-dispatcher"
+   ],
+   "errors": [
+    "Sessão expirada. Entre novamente."
+   ],
+   "enums": [
+    {
+     "name": "NOTIFICATION_WEBHOOKS_KEY",
+     "values": "\"notification-webhooks\""
+    },
+    {
+     "name": "NOTIFICATION_WEBHOOK_LOGS_KEY",
+     "values": "\"notification-webhook-logs\""
+    }
+   ],
+   "doc": "Destinos de webhook de notificação (`webhook_configs`) e o histórico de entregas (`webhook_logs`), para /admin/conexoes > Webhooks > Notificações. Segredo: a coluna legada `secret` nunca é lida nem escrita (o banco nem concede o privilégio); o destino guarda só `secret_ref`, o nome da credencial usa …",
+   "hooks": [
+    "useNotificationWebhooks",
+    "useCreateNotificationWebhook",
+    "useToggleNotificationWebhook",
+    "useDeleteNotificationWebhook",
+    "useTestNotificationWebhook",
+    "useNotificationWebhookLogs"
+   ],
+   "side_effects": [
+    "invoke("
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
    "lines": 52,
@@ -242431,7 +243725,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14025,
+   "lines": 14043,
    "exports": [
     "type Json",
     "type Database",
@@ -243383,6 +244677,78 @@
      "name": "validarTexto",
      "params": "texto: string, permitidas: readonly string[], limite: number, campo: string,",
      "body": "const erros: string[] = []; if (!texto.trim()) erros.push(`${campo} é obrigatório`); if (texto.length > limite) erros.push(`${campo} passa de ${limite} caracteres`); if (temChaveSolta(texto)) erros.push(`${campo} tem \"{{\" ou \"}}\" fora do formato {{variavel}}`); for (const nome of variaveisDoTexto(texto)) { if (!permitidas.includes(nome)) erros.push(`${campo} usa a variável desconhecida {{${nome}}}`); } return erros;"
+    }
+   ]
+  },
+  "src/lib/notification-webhooks.ts": {
+   "path": "src/lib/notification-webhooks.ts",
+   "lines": 117,
+   "exports": [
+    "const MAX_DESTINOS",
+    "const MAX_RETRIES_LIMITE",
+    "const RETRY_DELAY_MIN_SEGUNDOS",
+    "const RETRY_DELAY_MAX_SEGUNDOS",
+    "const ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS",
+    "const ORCAMENTO_DE_ESPERA_SEGUNDOS",
+    "const PREFIXO_SECRET_REF",
+    "function gerarSecretRef",
+    "const destinoSchema",
+    "type DestinoFormValues",
+    "const DESTINO_FORM_INICIAL",
+    "function mascararUrl",
+    "function descreverTentativas",
+    "function rotuloDeStatus"
+   ],
+   "zod": [
+    {
+     "name": "destinoSchema",
+     "kind": "object",
+     "body": "{ name: z.string().trim().min(1, \"Informe o nome\").max(120, \"Nome com até 120 caracteres\"), system: z .string() .trim() .toLowerCase() .min(1, \"Informe o sistema de destino\") .max(40, \"Sistema com até 40 caracteres\") .regex(/^[a-z0-9][a-z0-9_-]*$/, \"Use letras minúsculas, números, hífen ou _\"), url: z .string() .trim() .max(2048, \"URL com até 2048 caracteres\") .superRefine((valor, ctx) => { let parsed: URL; try { parsed = new URL(valor); } catch { ctx.addIssue({ code: \"custom\", message: \"URL inválida\" }); return; } if (parsed.protocol !== \"https:\" || /\\s/.test(valor)) { ctx.addIssue({ code: \"custom\", message: \"A URL precisa começar com https://\" }); } else if (hostEhLocalOuLiteralDeIp(parsed)) { ctx.addIssue({ code: \"custom\", message: \"Use um endereço público (nada de localhost ou IP)\" }); …",
+     "refines": [
+      "URL inválida"
+     ],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_DESTINOS",
+     "value": "30"
+    },
+    {
+     "name": "MAX_RETRIES_LIMITE",
+     "value": "10"
+    },
+    {
+     "name": "RETRY_DELAY_MIN_SEGUNDOS",
+     "value": "10"
+    },
+    {
+     "name": "RETRY_DELAY_MAX_SEGUNDOS",
+     "value": "3600"
+    },
+    {
+     "name": "ESPERA_MAXIMA_ENTRE_TENTATIVAS_SEGUNDOS",
+     "value": "15"
+    },
+    {
+     "name": "ORCAMENTO_DE_ESPERA_SEGUNDOS",
+     "value": "45"
+    },
+    {
+     "name": "ALFABETO",
+     "value": "\"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\""
+    }
+   ],
+   "rule_comments": [
+    "função não pode ficar minutos aberta."
+   ],
+   "doc": "Regras do destino de notificação (`public.webhook_configs`), compartilhadas pelo painel de /admin/conexoes > Webhooks > Notificações. Os limites espelham os CHECK da migration `20261209150000_webhook_configs_destinos_de_notificacao.sql`; o banco é quem garante, o formulário só evita a viagem de ida …",
+   "calc_fns": [
+    {
+     "name": "gerarSecretRef",
+     "params": "",
+     "body": "const bytes = new Uint8Array(10); crypto.getRandomValues(bytes); return PREFIXO_SECRET_REF + Array.from(bytes, (b) => ALFABETO[b % ALFABETO.length]).join(\"\");"
     }
    ]
   },
@@ -260481,7 +261847,7 @@
   },
   "supabase/functions/_shared/webhook-dispatcher-contract.ts": {
    "path": "supabase/functions/_shared/webhook-dispatcher-contract.ts",
-   "lines": 63,
+   "lines": 67,
    "exports": [
     "interface WebhookDispatchModes",
     "function validateWebhookDispatchModes",
@@ -260497,7 +261863,7 @@
     {
      "name": "validateWebhookDispatchModes",
      "params": "input: WebhookDispatchModes",
-     "body": "const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return \"target_webhook_id e retry_after_attempt devem ser informados juntos\"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return \"Retry, teste e replay são modos exclusivos\"; } return null;"
+     "body": "const hasRetryTarget = input.target_webhook_id !== undefined; const hasRetryAttempt = input.retry_after_attempt !== undefined; if (hasRetryTarget !== hasRetryAttempt) { return \"target_webhook_id e retry_after_attempt devem ser informados juntos\"; } if ( (hasRetryTarget && (input.test_mode || input.replay_delivery_id)) || (input.test_mode && input.replay_delivery_id) ) { return \"Retry, teste e replay são modos exclusivos\"; } if (input.test_config_id !== undefined && !input.test_mode) { return \"te …"
     }
    ]
   },
@@ -270009,8 +271375,20 @@
   },
   "supabase/functions/webhook-dispatcher/index.ts": {
    "path": "supabase/functions/webhook-dispatcher/index.ts",
-   "lines": 346,
+   "lines": 455,
    "tables": [
+    {
+     "table": "webhook_logs",
+     "op": "insert"
+    },
+    {
+     "table": "webhook_configs",
+     "op": "select"
+    },
+    {
+     "table": "webhook_configs",
+     "op": "select"
+    },
     {
      "table": "outbound_webhooks",
      "op": "select"
@@ -270045,6 +271423,11 @@
     }
    ],
    "table_cols": {
+    "webhook_configs": [
+     "events",
+     "id",
+     "is_active"
+    ],
     "outbound_webhooks": [
      "events",
      "id",
@@ -270059,6 +271442,9 @@
      "webhook_id"
     ]
    },
+   "rpc": [
+    "registrar_entrega_webhook_config"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -270067,7 +271453,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), }",
+     "body": "{ event: z.string().min(1), payload: z.unknown().optional(), // Replay mode: re-deliver a single failed delivery by id replay_delivery_id: z.string().uuid().optional(), // Internal SQL retry: restrict redelivery to the webhook that failed and // continue its attempt counter instead of fanning out to every subscriber. target_webhook_id: z.string().uuid().optional(), retry_after_attempt: z.number().int().min(0).max(4).optional(), // Test mode (Onda 13 #9): dispatch to a specific webhook, no metrics, no breaker, no DB log test_mode: z.boolean().optional(), test_webhook_id: z.string().uuid().optional(), // Test mode for a `webhook_configs` destination: logs in webhook_logs, no counters/breaker. test_config_id: z.string().uuid().optional(), }",
      "refines": [],
      "chain": []
     }
@@ -270088,6 +271474,11 @@
      "field": "status",
      "value": "failed",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -270095,6 +271486,72 @@
    ],
    "doc": "webhook-dispatcher: dispatches an event to all active outbound_webhooks subscribed to that event. HMAC signs payload with webhook secret. Retries with backoff and logs each attempt to webhook_deliveries. Called publicly from DB triggers (no JWT) — but only acts on events declared in outbound_webhook …",
    "uses_service_role": true
+  },
+  "supabase/functions/webhook-dispatcher/notification-configs.ts": {
+   "path": "supabase/functions/webhook-dispatcher/notification-configs.ts",
+   "lines": 290,
+   "exports": [
+    "const LOG_RESPONSE_MAX_CHARS",
+    "const LOG_PAYLOAD_MAX_CHARS",
+    "const MAX_RETRY_WAIT_MS",
+    "const RETRY_WAIT_BUDGET_MS",
+    "interface DestinoNotificacao",
+    "const COLUNAS_DESTINO",
+    "interface PlanoDeTentativas",
+    "function planejarTentativas",
+    "function truncarResposta",
+    "function payloadParaLog",
+    "interface LinhaDeLog",
+    "interface RegistroDeEntrega",
+    "interface BancoNotificacao",
+    "interface RespostaExterna",
+    "interface EntregaDeps",
+    "interface ResultadoDestino",
+    "interface OpcoesDeEntrega",
+    "function entregarParaDestino",
+    "interface LeituraDeDestinos",
+    "function despacharParaDestinos"
+   ],
+   "params": [
+    {
+     "name": "LOG_RESPONSE_MAX_CHARS",
+     "value": "2048"
+    },
+    {
+     "name": "LOG_PAYLOAD_MAX_CHARS",
+     "value": "16"
+    },
+    {
+     "name": "MAX_RETRY_WAIT_MS",
+     "value": "15"
+    },
+    {
+     "name": "RETRY_WAIT_BUDGET_MS",
+     "value": "45"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "failed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "fulfilled",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "assinatura HMAC (`X-Signature-256`), mesma regra de circuit breaker, mas com",
+    "pode esperar minutos dentro de uma requisição. A espera cai para no máximo",
+    "`RETRY_WAIT_BUDGET_MS`. A UI mostra esse limite."
+   ]
   },
   "supabase/functions/webhook-inbound/inbound-policy.test.ts": {
    "path": "supabase/functions/webhook-inbound/inbound-policy.test.ts",
@@ -273601,6 +275058,17 @@
    "lines": 160,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql": {
+   "path": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+   "lines": 290,
+   "temporal": [
+    "WHERE claimed_at < now() - interval '90 days';",
+    "WHERE created_at < now() - interval '90 days';",
+    "WHERE delivered_at < now() - interval '90 days';",
+    "WHERE received_at < now() - interval '90 days';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -276776,6 +278244,38 @@
     "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    ]
   },
+  "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx": {
+   "path": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+   "lines": 248,
+   "is_test": true,
+   "errors": [
+    ")).some((el) => el.textContent?.includes(",
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "NotificationWebhooksPanel: estados",
+    "carregando: mostra esqueleto, sem lista nem aviso de vazio",
+    "erro: mostra a mensagem e deixa tentar de novo",
+    "vazio: convida a cadastrar o primeiro destino",
+    "no limite de 30 destinos o botão de novo fica desabilitado",
+    "NotificationWebhooksPanel: lista",
+    "mostra URL só pelo domínio e o nome do segredo, nunca valor de segredo",
+    "destino sem segredo avisa que não assina; auto-desativado mostra o motivo",
+    "o interruptor ativa/desativa pelo hook",
+    "Testar dispara o primeiro evento inscrito e avisa o resultado",
+    "Excluir pede confirmação antes de chamar o hook",
+    "Entregas abre o histórico do destino (estado vazio explicado)",
+    "NotificationWebhooksPanel: novo destino",
+    "formulário vazio mostra erros e não chama o hook",
+    "URL http é recusada no formulário",
+    "formulário válido envia os valores normalizados e avisa o nome do segredo",
+    "erro do banco vira aviso, sem fechar o formulário",
+    "NotificationWebhookLogsDialog (via painel)",
+    "lista tentativas e expande payload e resposta; filtro Falhas volta à página 1",
+    "expansão da linha é acessível por teclado: botão com aria-expanded, Enter abre e Espaço fecha",
+    "carregando e erro do histórico"
+   ]
+  },
   "tests/components/admin/connections/ZoneCommandPalette.test.tsx": {
    "path": "tests/components/admin/connections/ZoneCommandPalette.test.tsx",
    "lines": 129,
@@ -279175,12 +280675,13 @@
   },
   "tests/contracts/webhookDispatcherModes.test.ts": {
    "path": "tests/contracts/webhookDispatcherModes.test.ts",
-   "lines": 31,
+   "lines": 36,
    "is_test": true,
    "tests": [
     "validateWebhookDispatchModes",
     "aceita %s",
     "rejeita %s",
+    "rejeita test_config_id fora do modo de teste",
     "rejeita modos simultâneos: %s"
    ]
   },
@@ -280194,6 +281695,41 @@
     "should accept valid route: ${route}",
     "sortBy validation",
     "should accept valid sort value: ${sort}"
+   ]
+  },
+  "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts": {
+   "path": "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+   "lines": 248,
+   "is_test": true,
+   "errors": [
+    "faltou o item ${i}",
+    "vault fora"
+   ],
+   "tests": [
+    "planejarTentativas",
+    "3 repetições com 10 s cabem no orçamento de 45 s",
+    "espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s",
+    "zero repetições é uma tentativa só",
+    "valores nulos ou absurdos usam o padrão e nunca zeram as tentativas",
+    "truncamento para o log",
+    "resposta acima de 2 KB é cortada e marcada",
+    "payload pequeno vira objeto; acima do teto vira só o resumo",
+    "o select de destinos nunca pede a coluna legada secret",
+    "entregarParaDestino",
+    "entrega assinada: cabeçalho X-Signature-256, 1 log e entrega registrada como sucesso",
+    "sem secret_ref a entrega sai sem assinatura (escolha explícita)",
+    "repete após falha respeitando a espera e para no primeiro sucesso; 1 log por tentativa",
+    "falha em todas as tentativas conta como 1 falha do destino, não como N",
+    "circuit breaker: o despachante pede o limite ao banco e repassa a decisão devolvida",
+    "banco que não confirma o registro (null) não derruba a entrega nem inventa decisão",
+    "segredo declarado e ausente: não entrega, loga o motivo e conta como falha",
+    "teste: uma tentativa, grava o log e NÃO mexe em contador nem em breaker",
+    "falha ao gravar o log não derruba nem repete a entrega",
+    "resposta e payload entram truncados no log, não no envio",
+    "despacharParaDestinos",
+    "entrega a todos os destinos ativos inscritos no evento",
+    "erro ao ler os destinos devolve lista vazia sem propagar",
+    "um destino que explode não derruba os outros"
    ]
   },
   "tests/edge-functions/webhook-inbound-assinatura.test.ts": {
@@ -281844,6 +283380,37 @@
     "salva por upsert na chave (system, event_type, channel) com as variáveis do evento",
     "modelo inválido não chega ao banco",
     "restaurar o padrão apaga a linha pelo id"
+   ]
+  },
+  "tests/hooks/useNotificationWebhooks.test.tsx": {
+   "path": "tests/hooks/useNotificationWebhooks.test.tsx",
+   "lines": 177,
+   "is_test": true,
+   "tests": [
+    "colunas lidas",
+    "nunca pede a coluna legada ",
+    "useNotificationWebhooks",
+    "lê webhook_configs sem select * e do mais novo para o mais antigo",
+    "propaga o erro do banco",
+    "useCreateNotificationWebhook",
+    "grava só colunas permitidas, com autoria e secret_ref gerado, sem enviar segredo",
+    "sem assinatura grava secret_ref nulo",
+    "sem sessão não toca no banco",
+    "useToggleNotificationWebhook",
+    "reativar zera falhas seguidas e o motivo da auto-desativação",
+    "desativar só muda is_active",
+    "useDeleteNotificationWebhook",
+    "remove pelo id",
+    "useTestNotificationWebhook",
+    "chama o dispatcher em modo de teste do destino com payload de exemplo",
+    "propaga erro da edge",
+    "useNotificationWebhookLogs",
+    "não consulta sem destino escolhido",
+    "pagina por destino, mais recentes primeiro, e filtra falhas",
+    "sem filtro de falhas não filtra success"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "tests/hooks/useOnboarding.test.tsx": {
@@ -284734,6 +286301,25 @@
     "o logout limpa a fila junto com o registro"
    ]
   },
+  "tests/lib/notification-webhooks.test.ts": {
+   "path": "tests/lib/notification-webhooks.test.ts",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "destinoSchema",
+    "aceita um destino válido e normaliza o sistema para minúsculas",
+    "exige ao menos um evento, nome e sistema válidos",
+    "respeita as faixas do banco: repetições 0..10 e espera 10..3600 s",
+    "gerarSecretRef",
+    "usa o prefixo aceito pela allowlist e o formato exigido pelo CHECK do banco",
+    "mascararUrl",
+    "esconde caminho e query, que costumam carregar token",
+    "descreverTentativas",
+    "reflete o que a edge aplica (espera ≤ 15 s, orçamento de 45 s)",
+    "rotuloDeStatus",
+    "mostra HTTP quando há status e "
+   ]
+  },
   "tests/lib/notifications-metrics-budget.test.ts": {
    "path": "tests/lib/notifications-metrics-budget.test.ts",
    "lines": 195,
@@ -287397,7 +288983,7 @@
   },
   "tests/rls/telemetry-logs-connections-access.test.ts": {
    "path": "tests/rls/telemetry-logs-connections-access.test.ts",
-   "lines": 237,
+   "lines": 246,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -287484,6 +289070,36 @@
     "matriz de leitura por papel",
     "%s lê test_suites_runs somente se enxerga telemetria",
     "vendedor (agente) e anon não leem nem gravam"
+   ],
+   "uses_service_role": true
+  },
+  "tests/rls/webhook-configs-logs.test.ts": {
+   "path": "tests/rls/webhook-configs-logs.test.ts",
+   "lines": 138,
+   "is_test": true,
+   "doc": "RLS — webhook_configs e webhook_logs Contrato da migration `20261209150000_webhook_configs_destinos_de_notificacao.sql`. Leitura estrutural do SQL versionado (o comportamento real foi exercitado num Postgres 16 descartável na PR): impede que o arquivo regrida sem ninguém ver.",
+   "temporal": [
+    "expect(corpo).toMatch(new RegExp(`DELETE FROM public\\\\.${tabela}\\\\s+WHERE \\\\w+ < now\\\\(\\\\) - interval '90 days'`));"
+   ],
+   "tests": [
+    "policies de webhook_configs",
+    "RLS segue ligada e a policy deny-all RESTRICTIVE sai",
+    "leitura por can_view_connections e escrita por can_manage_connections, só para authenticated",
+    "não existe acesso ",
+    "auth.uid() sempre embrulhado em SELECT e nunca has_role cru",
+    "segredo e privilégios de webhook_configs",
+    "REVOKE geral e GRANT por coluna sem a coluna legada ",
+    "total de chamadas, falhas e último disparo ficam fora do GRANT UPDATE (só a função do service_role grava)",
+    "limites no banco: https, tentativas, espera, eventos e formato do secret_ref",
+    "registrar_entrega_webhook_config (contadores e circuit breaker atômicos)",
+    "SECURITY DEFINER com search_path vazio e incrementos relativos à linha, não a um snapshot",
+    "EXECUTE só para service_role",
+    "webhook_logs e retenção",
+    "só leitura para authenticated, pelo helper semântico; escrita só service_role",
+    "cleanup_webhook_logs preserva os três DELETE anteriores e passa a limpar webhook_logs",
+    "aplicador de migrations",
+    "a migration está registrada na allowlist",
+    "webhook_configs saiu da lista de tabelas deny-all e a contagem esperada caiu de 9 para 8"
    ],
    "uses_service_role": true
   },
@@ -291147,10 +292763,41 @@
   }
  },
  "git": {
-  "sha": "2163e8d9e6feb0fe4b58cb3bd410905b26d4aeed",
+  "sha": "10bb02d44f5e94833878a27af960771bdd3a9b46",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "10bb02d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
+    "files": [
+     "docs/EDGE_FUNCTIONS.md",
+     "docs/NOTIFICATION_SYSTEM.md",
+     "docs/agentes/cobertura-tabelas.md",
+     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
+     "docs/qa/04-PLANO.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+     "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+     "src/components/admin/connections/WebhooksTab.tsx",
+     "src/hooks/useNotificationWebhooks.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/notification-webhooks.ts",
+     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
+     "supabase/functions/webhook-dispatcher/index.ts",
+     "supabase/functions/webhook-dispatcher/notification-configs.ts",
+     "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+     "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
+     "tests/contracts/webhookDispatcherModes.test.ts",
+     "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
+     "tests/hooks/useNotificationWebhooks.test.tsx",
+     "tests/lib/notification-webhooks.test.ts",
+     "tests/rls/telemetry-logs-connections-access.test.ts",
+     "tests/rls/webhook-configs-logs.test.ts"
+    ]
+   },
    {
     "sha": "2163e8d",
     "date": "2026-12-09",
@@ -291635,36 +293282,12 @@
      "tests/edge-functions/cleanup-notifications-honesto.test.ts",
      "tests/edge-functions/connection-test-mcp-real.test.ts"
     ]
-   },
-   {
-    "sha": "a370dc3",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(ci): bump actions/setup-node from 7.1.0 to 7.2.0 (#778)",
-    "files": [
-     ".github/workflows/apply-sicoob-migrations.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/bundle-check.yml",
-     ".github/workflows/ci.yml",
-     ".github/workflows/codeql.yml",
-     ".github/workflows/contexto.yml",
-     ".github/workflows/db-performance-audit.yml",
-     ".github/workflows/e2e.yml",
-     ".github/workflows/edge-published-drift.yml",
-     ".github/workflows/inventario-estado-semanal.yml",
-     ".github/workflows/inventario-runtime-semanal.yml",
-     ".github/workflows/lighthouse.yml",
-     ".github/workflows/migration-ledger-drift.yml",
-     ".github/workflows/security-compliance.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/sicoob-ci.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    9
+    10
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
@@ -291683,6 +293306,18 @@
     4
    ],
    [
+    "docs/EDGE_FUNCTIONS.md",
+    3
+   ],
+   [
+    "docs/agentes/cobertura-tabelas.md",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     3
    ],
@@ -291691,19 +293326,15 @@
     3
    ],
    [
-    "docs/EDGE_FUNCTIONS.md",
+    "docs/NOTIFICATION_SYSTEM.md",
     2
    ],
    [
-    "docs/agentes/cobertura-tabelas.md",
+    "tests/rls/telemetry-logs-connections-access.test.ts",
     2
    ],
    [
     "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -291723,23 +293354,15 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    ".github/workflows/e2e.yml",
-    2
-   ],
-   [
-    "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
+    "docs/audits/AUDITORIA_10_10_2026-11-28.md",
     1
    ],
    [
-    "src/components/security/GeoBlockingManager.tsx",
+    "docs/qa/04-PLANO.md",
     1
    ],
    [
-    "src/hooks/useAllowedIPs.ts",
+    "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
     1
    ]
   ]

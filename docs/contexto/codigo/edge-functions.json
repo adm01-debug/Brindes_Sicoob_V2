@@ -4025,17 +4025,21 @@
   {
    "nome": "webhook-dispatcher",
    "entrada": "supabase/functions/webhook-dispatcher/index.ts",
-   "arquivos": 2,
-   "linhas": 473,
+   "arquivos": 3,
+   "linhas": 872,
    "verify_jwt": false,
    "metodos": [
     "POST"
    ],
    "tabelas": [
     "outbound_webhooks",
-    "webhook_deliveries"
+    "webhook_configs",
+    "webhook_deliveries",
+    "webhook_logs"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "registrar_entrega_webhook_config"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -4055,7 +4059,8 @@
    ],
    "chamada_pelo_front": [
     "src/components/admin/connections/FailedDeliveriesPanel.tsx",
-    "src/components/admin/connections/WebhookPlaygroundPanel.tsx"
+    "src/components/admin/connections/WebhookPlaygroundPanel.tsx",
+    "src/hooks/useNotificationWebhooks.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,

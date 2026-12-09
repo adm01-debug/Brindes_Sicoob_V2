@@ -6,22 +6,22 @@
    "src/pages (143)"
   ],
   "componentes": [
-   "src/components (1050)",
+   "src/components (1052)",
    "src/pages (175)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (315)",
+   "src/hooks (316)",
    "src/components (68)",
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (180)",
+   "src/lib (181)",
    "src/services (34)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (900)",
+   "tests/ (905)",
    "e2e/ (157)",
    "outro (62)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (48%)",
+  "servicos": "kebab-case (49%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1238)"
+  ".tsx (1240)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
    "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
    "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
    "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
-   "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
-   "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)"
+   "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

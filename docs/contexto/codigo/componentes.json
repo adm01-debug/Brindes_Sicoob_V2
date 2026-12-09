@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1238,
+ "total": 1240,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -902,7 +902,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -1348,6 +1348,42 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+   "exports": [
+    "NotificationWebhookLogsDialog"
+   ],
+   "export_default": null,
+   "linhas": 197,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useNotificationWebhookLogs"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/NotificationWebhooksPanel.tsx",
+   "exports": [
+    "NotificationWebhooksPanel"
+   ],
+   "export_default": null,
+   "linhas": 394,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useCreateNotificationWebhook",
+    "useDeleteNotificationWebhook",
+    "useNotificationWebhooks",
+    "useTestNotificationWebhook",
+    "useToggleNotificationWebhook"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/connections/PerformanceReportPanel.tsx",
    "exports": [
     "PerformanceReportPanel"
@@ -1688,7 +1724,7 @@
     "WebhooksTab"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 266,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -15641,7 +15677,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -15688,7 +15724,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 544,
+   "usado_por": 546,
    "orfao": false
   },
   {
@@ -15723,7 +15759,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 681,
+   "usado_por": 683,
    "orfao": false
   },
   {
@@ -15757,7 +15793,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 427,
+   "usado_por": 428,
    "orfao": false
   },
   {
@@ -15809,7 +15845,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 29,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -15870,7 +15906,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 149,
+   "usado_por": 151,
    "orfao": false
   },
   {
@@ -16038,7 +16074,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 289,
+   "usado_por": 290,
    "orfao": false
   },
   {
@@ -16066,7 +16102,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 167,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -16337,7 +16373,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 180,
+   "usado_por": 182,
    "orfao": false
   },
   {
@@ -16425,7 +16461,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 64,
+   "usado_por": 65,
    "orfao": false
   },
   {
@@ -16446,7 +16482,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "orfao": false
   },
   {

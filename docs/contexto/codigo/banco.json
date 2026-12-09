@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 714,
+ "migrations": 715,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -436,6 +436,7 @@
   "register_quote_price_attestation",
   "register_sicoob_clean_document",
   "registrar_ajuste_verba_pa",
+  "registrar_entrega_webhook_config",
   "registrar_test_suite_run",
   "reject_sicoob_invitation_event_mutation",
   "reject_sicoob_order",
@@ -551,7 +552,8 @@
   "validate_status_fields",
   "verificar_acesso_por_ip",
   "verify_quote_approval_signature",
-  "verify_step_up_otp"
+  "verify_step_up_otp",
+  "webhook_configs_limite_de_destinos"
  ],
  "triggers": [
   {
@@ -2023,6 +2025,20 @@
    "evento": "insert or update or delete",
    "tabela": "user_roles",
    "funcao": "fn_audit_config_change"
+  },
+  {
+   "nome": "trg_webhook_configs_limite",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "webhook_configs",
+   "funcao": "webhook_configs_limite_de_destinos"
+  },
+  {
+   "nome": "trg_webhook_configs_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "webhook_configs",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_workspace_notification_push",
@@ -42303,6 +42319,27 @@
   },
   "webhook_configs": {
    "colunas": {
+    "auto_disabled_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "auto_disabled_reason": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "consecutive_failures": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -42373,6 +42410,13 @@
      "default": null,
      "ref": null
     },
+    "secret_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "system": {
      "tipo": "text",
      "nn": true,
@@ -42385,6 +42429,13 @@
      "nn": false,
      "pk": false,
      "default": "0",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
      "ref": null
     },
     "url": {
@@ -42405,10 +42456,28 @@
    "rls": true,
    "policies": [
     {
-     "nome": "deny_non_service_role",
-     "comando": "all",
-     "para": "PUBLIC",
-     "tipo": "restrictive"
+     "nome": "webhook_configs_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "webhook_configs_insert",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "webhook_configs_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "webhook_configs_update",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -42423,6 +42492,9 @@
    ],
    "criada_em": "003_notification_templates.sql",
    "colunas_types": {
+    "auto_disabled_at": "string | null",
+    "auto_disabled_reason": "string | null",
+    "consecutive_failures": "number",
     "created_at": "string | null",
     "events": "string[]",
     "failed_calls": "number | null",
@@ -42433,8 +42505,10 @@
     "name": "string",
     "retry_delay_seconds": "number | null",
     "secret": "string | null",
+    "secret_ref": "string | null",
     "system": "string",
     "total_calls": "number | null",
+    "updated_at": "string",
     "url": "string",
     "user_id": "string | null"
    },
@@ -42442,11 +42516,16 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "webhook-dispatcher"
+   ],
+   "triggers": [
+    "trg_webhook_configs_limite",
+    "trg_webhook_configs_updated_at"
+   ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webhook_deliveries": {
    "colunas": {
@@ -42810,6 +42889,13 @@
      "default": "NOW()",
      "ref": null
     },
+    "duration_ms": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "event_type": {
      "tipo": "text",
      "nn": true,
@@ -42863,13 +42949,18 @@
    "rls": true,
    "policies": [
     {
-     "nome": "admin_read_webhook_logs",
+     "nome": "webhook_logs_select",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     }
    ],
    "indices": [
+    {
+     "nome": "idx_webhook_logs_created_at",
+     "colunas": "created_at",
+     "unico": false
+    },
     {
      "nome": "idx_webhook_logs_webhook",
      "colunas": "webhook_id, created_at DESC",
@@ -42883,6 +42974,7 @@
    "colunas_types": {
     "attempt_number": "number | null",
     "created_at": "string | null",
+    "duration_ms": "number | null",
     "event_type": "string",
     "id": "string",
     "payload": "Json",
@@ -42895,11 +42987,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "webhook-dispatcher"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "webhook_retry_claims": {
    "colunas": {
@@ -43909,6 +44003,11 @@
   },
   {
    "nome": "register_sicoob_clean_document",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_entrega_webhook_config",
    "definida": true,
    "usada_em": 1
   },

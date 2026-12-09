@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3356)",
+   "TypeScript (3366)",
    "Markdown (976)",
-   "SQL (779)",
+   "SQL (780)",
    "JSON (300)",
    "JavaScript (182)",
    "Python (76)",
@@ -1243,7 +1243,7 @@
   {
    "arquivo": "docs/NOTIFICATION_SYSTEM.md",
    "titulo": "🔔 SISTEMA UNIFICADO DE NOTIFICAÇÕES",
-   "linhas": 340
+   "linhas": 349
   },
   {
    "arquivo": "docs/OBSERVABILITY.md",
@@ -1684,6 +1684,10 @@
     "arquivos": 4
    },
    {
+    "host": "crm.exemplo.com",
+    "arquivos": 4
+   },
+   {
     "host": "doufsxqlfjyuvxuezpln.supabase.co",
     "arquivos": 4
    },
@@ -1964,6 +1968,10 @@
     "arquivos": 1
    },
    {
+    "host": "hooks.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "id-preview--fe8e4c8b-66f6-4a3b-bbec-0366e2d42e04.lovable.app",
     "arquivos": 1
    },
@@ -2207,7 +2215,7 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 89
+    "ocorrencias": 91
    },
    {
     "papel": "status",
