@@ -346,11 +346,11 @@
 - Prioridade: P3
 
 ### DB-31  Step-up para promover/rebaixar dev e rotacionar/revogar segredos
-- Status: PARCIAL
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260425203103_eec2662c-…sql:7` (enum `step_up_action` com `promote_dev`, `demote_dev`, `secret_rotation`, `secret_revoke`)
-- Evidência: esses 4 valores só aparecem na união de tipos (`src/hooks/useStepUpAuth.ts:8-15`, `supabase/functions/step-up-verify/index.ts:22`). Nenhum fluxo solicita step-up com eles; só `mcp_*` é usado (`McpTab.tsx:70`, `IssueMcpKeyForm.tsx:347`, `RotateMcpKeyDialog.tsx:53,64`). `supabase/functions/secrets-manager/index.ts` grava `secret_rotation_log` (`:346`) sem nenhuma verificação de step-up (grep `step` sem resultado relevante).
-- O que falta: exigir desafio MFA (step-up) na rotação/revogação de segredos e na promoção/rebaixamento de dev.
-- Impacto no negócio: uma sessão sequestrada de administrador pode trocar segredos de integração sem reautenticação.
+- Evidência: os dois fluxos de maior impacto agora exigem segundo fator. `supabase/functions/secrets-manager/index.ts:167-194` (marca `EXT-AUD10-03`) roda `checkAal2` de `supabase/functions/_shared/mfa.ts:53-73` antes de `set`/`rotate`/`revoke`: quem tem fator verificado e sessão `aal1` recebe `403 mfa_required` com auditoria de negação. `supabase/functions/manage-users/index.ts:123` faz a mesma checagem em toda a função e, no `promote_role`, ainda reautentica com senha (`:296-311`) antes de gravar. A semântica de `checkAal2` libera quem não tem fator cadastrado, para não travar operação de quem nunca configurou MFA.
+- O que faltava (agora atendido): desafio de segundo fator na rotação/revogação de segredo e na promoção/rebaixamento de dev. A enum `step_up_action` segue sem uso nos 4 valores, mas o efeito exigido pela lacuna está implementado por AAL2 na sessão.
+- Impacto no negócio: sessão de dev sequestrada não troca mais `service_role` nem promove conta a dev sem o segundo fator.
 - Esforço: P
 - Prioridade: P2
 
