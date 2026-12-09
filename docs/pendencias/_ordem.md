@@ -51,7 +51,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 45 | DOC-38 | P1 | BLOQUEADA_EXTERNA | Proteção da branch `main` |
 | 46 | DOC-42 | P1 | BLOQUEADA_EXTERNA | Pós-incidente `migrate-helper`: rotação de credenciais e revisão de logs |
 | 47 | EDG-01 | P1 | BLOQUEADA_EXTERNA | Gateway de IA Lovable sem credencial confirmada (17 funções) |
-| 48 | EDG-03 | P1 | PARCIAL | Funções de IA "authenticated" sem validação de JWT no handler |
+| 48 | EDG-03 | P3 | RESOLVIDO | Funções de IA "authenticated" sem validação de JWT no handler |
 | 49 | EDG-05 | P1 | PARCIAL | Telas de administração do catálogo escrevem num catálogo somente leitura |
 | 50 | EDG-12 | P1 | PARCIAL | `sync-quote-bitrix`: fluxo ativo, porém incompleto |
 | 51 | EDG-15 | P2 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
