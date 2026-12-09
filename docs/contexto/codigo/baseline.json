@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df8a346a80d07a6baa885440343d77df3364a272",
+  "commit": "d2e676a12ccb9c587007a050d6c34a81e04a29d3",
   "branch": "main",
-  "data_commit": "2026-12-09T09:50:44Z",
+  "data_commit": "2026-12-09T10:18:13Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d2e676a",
+    "data": "2026-12-09",
+    "assunto": "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)"
+   },
    {
     "sha": "df8a346",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "8238efb",
     "data": "2026-12-09",
     "assunto": "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)"
-   },
-   {
-    "sha": "5ac1117",
-    "data": "2026-12-09",
-    "assunto": "ci: roda o simulador do teto de alçada superior no CI"
    }
   ],
-  "arquivos_mudados_7d": 995,
+  "arquivos_mudados_7d": 1009,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 377
+    "mudancas": 379
    },
    {
     "pasta": "src/pages/admin",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 104
+    "mudancas": 106
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -210,11 +210,11 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 14
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 15
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     "mudancas": 14
    },
    {
@@ -235,11 +235,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "mudancas": 12
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -248,6 +244,10 @@
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
     "mudancas": 10
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
@@ -266,16 +266,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 8
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/ROUTES.md",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5860,
-  "arquivos_codigo": 3639,
-  "linhas_codigo": 567136,
+  "arquivos_total": 5870,
+  "arquivos_codigo": 3648,
+  "linhas_codigo": 568055,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 127,
   "modulos": 149,
-  "componentes": 1242,
-  "hooks": 431,
+  "componentes": 1243,
+  "hooks": 433,
   "edge_functions": 113,
-  "tabelas": 309,
-  "migrations": 719,
+  "tabelas": 310,
+  "migrations": 720,
   "cron_jobs": 44,
-  "testes": 1197,
+  "testes": 1201,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4322
+   "linhas": 4326
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1192,
-   "linhas": 178954
+   "arquivos": 1193,
+   "linhas": 179070
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,12 +835,12 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 346,
-   "linhas": 53237
+   "arquivos": 348,
+   "linhas": 53362
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14159
+   "linhas": 14183
   },
   "src/lib": {
    "arquivos": 181,
@@ -852,15 +852,15 @@
   },
   "src/pages": {
    "arquivos": 216,
-   "linhas": 56867
+   "linhas": 56876
   },
   "src/routes": {
    "arquivos": 9,
    "linhas": 612
   },
   "src/services": {
-   "arquivos": 34,
-   "linhas": 5017
+   "arquivos": 35,
+   "linhas": 5075
   },
   "src/stores": {
    "arquivos": 6,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 262,
-   "linhas": 45153
+   "arquivos": 263,
+   "linhas": 45305
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 240,
-   "linhas": 37027
+   "arquivos": 241,
+   "linhas": 37112
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 47,
-   "linhas": 4270
+   "arquivos": 48,
+   "linhas": 4420
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 200,
-   "linhas": 22097
+   "arquivos": 201,
+   "linhas": 22211
   },
   "tests/integration": {
    "arquivos": 4,
@@ -1011,8 +1011,8 @@
    "linhas": 61
   },
   "tests/rls": {
-   "arquivos": 11,
-   "linhas": 1309
+   "arquivos": 12,
+   "linhas": 1391
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14048
+   "linhas": 14072
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2131
+   "linhas": 2135
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
@@ -1223,7 +1223,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 81
+  "arquivos_acima_500_linhas": 82
  },
  "todos": [
   {
@@ -1386,7 +1386,6 @@
    "sicoob-artwork-register",
    "sicoob-seed-debug",
    "step-up-verify",
-   "sync-quote-bitrix",
    "verify-email",
    "voice-agent"
   ],

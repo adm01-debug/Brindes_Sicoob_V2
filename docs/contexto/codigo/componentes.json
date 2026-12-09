@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1242,
+ "total": 1243,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -514,7 +514,7 @@
     "Bitrix24Tab"
    ],
    "export_default": null,
-   "linhas": 103,
+   "linhas": 104,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTester",
@@ -1600,6 +1600,22 @@
    "edges": [
     "secrets-manager"
    ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/connections/SellerBitrixMapPanel.tsx",
+   "exports": [
+    "SellerBitrixMapPanel"
+   ],
+   "export_default": null,
+   "linhas": 97,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useSellerBitrixMap"
+   ],
+   "tabelas": [],
+   "edges": [],
    "usado_por": 1,
    "orfao": false
   },
@@ -13362,7 +13378,7 @@
     "QuoteHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 189,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useQuoteHistory"
@@ -13454,7 +13470,7 @@
     "QuoteMobileActionBar"
    ],
    "export_default": null,
-   "linhas": 56,
+   "linhas": 68,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -15775,7 +15791,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 686,
+   "usado_por": 687,
    "orfao": false
   },
   {
@@ -16090,7 +16106,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 290,
+   "usado_por": 291,
    "orfao": false
   },
   {
@@ -16389,7 +16405,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 184,
    "orfao": false
   },
   {
@@ -16477,7 +16493,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 65,
+   "usado_por": 66,
    "orfao": false
   },
   {
@@ -16697,7 +16713,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 177,
+   "usado_por": 178,
    "orfao": false
   },
   {

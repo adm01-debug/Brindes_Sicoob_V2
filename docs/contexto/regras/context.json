@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "df8a346a80d07a6baa885440343d77df3364a272",
+  "sha": "d2e676a12ccb9c587007a050d6c34a81e04a29d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 09:57 UTC",
-  "files_total": 5860,
-  "code_files": 4402,
-  "code_lines": 643906
+  "generated_at": "2026-12-09 10:23 UTC",
+  "files_total": 5870,
+  "code_files": 4412,
+  "code_lines": 644920
  },
  "version": "1.3.2",
- "facts_hash": "c668cf0a4bade757",
+ "facts_hash": "c9d7c46209d1c936",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1723,
-   ".tsx": 1656,
-   ".sql": 784,
+   ".ts": 1729,
+   ".tsx": 1659,
+   ".sql": 785,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -24420,6 +24420,49 @@
     "comment": "QA-62/PLC-35: uma linha por verificacao do qa-block-monitor (cron ou botao Verificar agora). blocks = [{type, count?, message}] com type ERROR_SPIKE, RLS_VIOLATION ou TELEMETRY_OFFLINE. Escrita so por service_role; leitura por can_view_telemetry().",
     "origin": "migration"
    },
+   "seller_bitrix_map": {
+    "columns": [
+     {
+      "name": "email",
+      "type": "text PRIMARY KEY CHECK (email = lower(btrim(email)) AND length(email) BETWEEN 5 AND 254 AND position('@' IN email) > 1)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+     },
+     {
+      "name": "bitrix_seller_id",
+      "type": "integer NOT NULL CHECK (bitrix_seller_id > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+     },
+     {
+      "name": "ativo",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+     },
+     {
+      "name": "updated_by",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+    "comment": "EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.",
+    "origin": "migration"
+   },
    "t_ids": {
     "columns": [
      {
@@ -36509,6 +36552,46 @@
     "using": "(SELECT public.can_view_connections())",
     "check": "",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "seller_bitrix_map_select_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_insert_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.can_manage_connections((SELECT auth.uid())) AND updated_by IS NOT DISTINCT FROM (SELECT auth.uid())",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_update_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "public.can_manage_connections((SELECT auth.uid())) AND updated_by IS NOT DISTINCT FROM (SELECT auth.uid())",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_delete_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
    },
    {
     "name": "Supervisores leem pa_singularidades legada",
@@ -52014,6 +52097,7 @@
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+   "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
    "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
@@ -52314,7 +52398,8 @@
    "audit_evidence": "enabled",
    "health_probe_runs": "enabled",
    "monthly_health_reports": "enabled",
-   "qa_block_monitor_runs": "enabled"
+   "qa_block_monitor_runs": "enabled",
+   "seller_bitrix_map": "enabled"
   },
   "grants": [
    {
@@ -60976,6 +61061,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "singulares",
     "objkind": "table",
     "roles": "PUBLIC",
@@ -62283,6 +62408,7 @@
    "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin().",
    "column:webhook_configs.secret": "LEGADO, texto puro, sem leitura nem escrita pela API. Não usar: o segredo vive em integration_credentials e é referenciado por secret_ref.",
    "column:webhook_configs.secret_ref": "Nome da credencial (OUTBOUND_WEBHOOK_SECRET_*) em integration_credentials/ambiente da edge usada para assinar a entrega (X-Signature-256).",
+   "table:seller_bitrix_map": "EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.",
    "table:singulares": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pa_singularidades": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar."
@@ -63781,6 +63907,7 @@
      "log-login-attempt",
      "send-transactional-email",
      "sicoob-reorder",
+     "sync-quote-bitrix",
      "system-healthcheck"
     ],
     "rpc_transitive": [
@@ -63806,7 +63933,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 173
+    "deps_count": 175
    },
    {
     "path": "",
@@ -67750,27 +67877,28 @@
      "companies",
      "integration_credentials",
      "product_variants",
+     "quote_history",
      "quote_item_personalizations",
      "quote_items",
      "quotes",
+     "seller_bitrix_map",
      "user_roles"
     ],
     "env": [
-     "N8N_QUOTE_WEBHOOK_URL",
      "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
     "doc": "",
     "errors": [
+     "A sincronização com o CRM não está configurada.",
      "As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24.",
      "Configuração do armazenamento indisponível.",
-     "N8N_QUOTE_WEBHOOK_URL não configurado nos secrets",
-     "Nenhum produto da proposta possui ID no Bitrix24 (bitrix_product_id nulo em todos os itens). Aguarde a importação do catálogo.",
-     "O cliente vinculado ao orçamento não possui ID válido no Bitrix24.",
-     "O documento informado não pertence a este orçamento.",
-     "O orçamento não possui cliente vinculado ao CRM.",
-     "Os itens do orçamento não possuem vínculo persistido com variantes do catálogo."
+     "Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.",
+     "Nenhum produto do orçamento possui ID no Bitrix24. Aguarde a importação do catálogo.",
+     "Não foi possível conferir o limite de sincronizações. Tente novamente.",
+     "O CRM recusou a sincronização. Tente novamente em instantes.",
+     "O cliente vinculado ao orçamento não possui ID válido no Bitrix24."
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -69993,7 +70121,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1433,
+  "components_count": 1435,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -70598,6 +70726,10 @@
    {
     "name": "useQuoteConsolidations",
     "file": "src/hooks/quotes/useQuoteConsolidations.ts"
+   },
+   {
+    "name": "useQuoteCrmSync",
+    "file": "src/hooks/quotes/useQuoteCrmSync.ts"
    },
    {
     "name": "useQuotes",
@@ -72028,6 +72160,10 @@
     "file": "src/hooks/useSecretsManager.ts"
    },
    {
+    "name": "useSellerBitrixMap",
+    "file": "src/hooks/useSellerBitrixMap.ts"
+   },
+   {
     "name": "useSellerCarts",
     "file": "src/hooks/useSellerCarts.ts"
    },
@@ -72810,7 +72946,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45720,
+   "lines": 45724,
    "tables": [
     "a",
     "admin_audit_log",
@@ -73048,8 +73184,8 @@
   },
   {
    "module": "src/components",
-   "files": 1192,
-   "lines": 178954,
+   "files": 1193,
+   "lines": 179070,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73396,8 +73532,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 346,
-   "lines": 53237,
+   "files": 348,
+   "lines": 53362,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73483,6 +73619,7 @@
     "scheduled_exports",
     "scheduled_notifications",
     "scheduled_reports",
+    "seller_bitrix_map",
     "seller_cart_items",
     "seller_carts",
     "seller_discount_limits",
@@ -73672,7 +73809,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14159,
+   "lines": 14183,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -73866,7 +74003,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56867,
+   "lines": 56876,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74136,8 +74273,8 @@
   },
   {
    "module": "src/services",
-   "files": 34,
-   "lines": 5017,
+   "files": 35,
+   "lines": 5075,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -74184,6 +74321,7 @@
     "bitrixSyncService.ts: BitrixSyncLog, BitrixDealInput, invokeBitrixSync, runFullBitrixSync, fetchBitrixSyncLogs, createBitrixDeal",
     "materialService.ts: MaterialGroup, MaterialType, MaterialComplete, materialService",
     "quoteConsolidationService.ts: ConsolidatedOrder, ConsolidationFailure, DispatchResult, dispatchQuoteConsolidation, CONSOLIDATION_CONVERTED_EVENT",
+    "quoteCrmSync.ts: isQuoteEligibleForCrmSync, QuoteCrmSyncError, fetchQuoteCrmSyncEnabled, syncQuoteToCrm",
     "quoteStatusTransition.ts: updateQuoteStatusAtomically, approveQuoteWithPdfAtomically",
     "ramoAtividadeService.ts: ramoAtividadeService",
     "UserService.ts: UserService",
@@ -74213,10 +74351,10 @@
    "docs": [
     "AiWorkflowRunner.ts: ADM-31: executor das etapas do canvas \"Workflows IA\". O canvas nunca teve motor: \"Ativar\" trocava um badge e nada rodava. Aqui as etapas sao executadas em ordem, com contrato explicito por tipo: - condition: avalia `config.expression` contra o contexto acumulado; - agent: chama a edge `ai-workflow-s …",
     "quoteConsolidationService.ts: SIC-046: desdobramento da consolidação de orçamentos em pedidos. A RPC `dispatch_sicoob_quote_consolidation` converte cada orçamento do grupo via `convert_quote_to_sicoob_order` e despacha o lote; o retorno diz o que entrou e o que falhou.",
+    "quoteCrmSync.ts: Sincronização do orçamento com o CRM (Bitrix24, via n8n) pela edge `sync-quote-bitrix`. Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, IDs do CRM e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza pelo código do orçamento, então reenv …",
     "magicUpCollaborationService.ts: magicUpCollaborationService — compartilhamento público de uma geração Magic Up. Comentários e reações do dono vivem em useMagicUpFeedback; aqui fica só o link público.",
     "magicUpPublicShareService.ts: magicUpPublicShareService — cliente da edge `magic-up-public-share`. Página pública (sem sessão): leitura, reação e comentário por share_token.",
-    "invitationEventsService.ts: Trilha de auditoria de um convite institucional (`sicoob_invitation_events`). As RPCs que a tela já chama — `issue_sicoob_invitation`, `accept_sicoob_invitation`, `revoke_sicoob_invitation` e `revoke_sicoob_user_access` — gravam um evento por ação, e a policy `sicoob_invitation_events_authorized_rea …",
-    "managerStatsService.ts: Indicadores da Singular (gestor): PAs vinculados, aprovações pendentes, verba da competência corrente e os últimos pedidos. Nasceu inline em `src/pages/sicoob/GestorDashboardPage.tsx`, onde só o painel de indicadores conseguia usá-lo. A tela de compras precisa dos mesmos números e não tinha como lê- …"
+    "invitationEventsService.ts: Trilha de auditoria de um convite institucional (`sicoob_invitation_events`). As RPCs que a tela já chama — `issue_sicoob_invitation`, `accept_sicoob_invitation`, `revoke_sicoob_invitation` e `revoke_sicoob_user_access` — gravam um evento por ação, e a policy `sicoob_invitation_events_authorized_rea …"
    ],
    "deps": [],
    "imports_modules": [
@@ -74236,6 +74374,7 @@
     "src/services/bitrixSyncService.ts",
     "src/services/materialService.ts",
     "src/services/quoteConsolidationService.ts",
+    "src/services/quoteCrmSync.ts",
     "src/services/quoteStatusTransition.ts",
     "src/services/ramoAtividadeService.ts",
     "src/services/admin/UserService.ts",
@@ -74536,8 +74675,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 262,
-   "lines": 45153,
+   "files": 263,
+   "lines": 45305,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74621,6 +74760,7 @@
     "qa_runs",
     "query_telemetry",
     "quote_approval_tokens",
+    "quote_history",
     "quote_item_personalizations",
     "quote_items",
     "quotes",
@@ -74628,6 +74768,7 @@
     "scheduled_reports",
     "search_analytics",
     "secret_rotation_log",
+    "seller_bitrix_map",
     "seller_cart_items",
     "seller_carts",
     "sensitive_access_logs",
@@ -74806,8 +74947,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 719,
-   "lines": 68717,
+   "files": 720,
+   "lines": 68812,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74924,8 +75065,8 @@
   },
   {
    "module": "tests",
-   "files": 940,
-   "lines": 115670,
+   "files": 944,
+   "lines": 116101,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -74936,6 +75077,7 @@
     "orders",
     "products",
     "qa_block_monitor_runs",
+    "quote_history",
     "quotes",
     "user_known_devices",
     "user_roles",
@@ -77050,6 +77192,10 @@
     "select": [
      "src/components/quotes/QuoteConsolidationPanel.tsx",
      "src/hooks/useQuoteHistory.ts"
+    ],
+    "insert": [
+     "supabase/functions/sync-quote-bitrix/index.ts",
+     "tests/edge-functions/sync-quote-bitrix.test.ts"
     ]
    },
    "quote_item_personalizations": {
@@ -77290,6 +77436,18 @@
     ],
     "insert": [
      "supabase/functions/secrets-manager/index.ts"
+    ]
+   },
+   "seller_bitrix_map": {
+    "select": [
+     "src/hooks/useSellerBitrixMap.ts",
+     "supabase/functions/sync-quote-bitrix/index.ts"
+    ],
+    "upsert": [
+     "src/hooks/useSellerBitrixMap.ts"
+    ],
+    "delete": [
+     "src/hooks/useSellerBitrixMap.ts"
     ]
    },
    "seller_cart_items": {
@@ -79115,6 +79273,12 @@
     "rotated_at",
     "secret_name"
    ],
+   "seller_bitrix_map": [
+    "ativo",
+    "bitrix_seller_id",
+    "email",
+    "updated_at"
+   ],
    "seller_cart_items": [
     "cart_id",
     "id",
@@ -79938,7 +80102,7 @@
    ],
    "N8N_QUOTE_WEBHOOK_URL": [
     "supabase/functions/quote-sync/index.ts",
-    "supabase/functions/sync-quote-bitrix/index.ts"
+    "tests/edge-functions/sync-quote-bitrix.test.ts"
    ],
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs",
@@ -80598,6 +80762,7 @@
     "supabase/functions/quote-approval/index.ts",
     "supabase/functions/rate-limit-check/index.ts",
     "supabase/functions/send-transactional-email/index.ts",
+    "supabase/functions/sync-quote-bitrix/index.ts",
     "tests/edge-functions/rate-limit-check-contrato.test.ts"
    ],
    "check_rls_enabled": [
@@ -81357,6 +81522,9 @@
     "scripts/seed-qa.mjs",
     "src/lib/qa-seed.ts",
     "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql"
+   ],
+   "sync-quote-bitrix": [
+    "src/services/quoteCrmSync.ts"
    ],
    "system-healthcheck": [
     "src/lib/cloud-status.ts"
@@ -82771,6 +82939,14 @@
     "name": "SyncQuoteBitrixSchema",
     "kind": "object",
     "body": "{ quoteId: z.string().uuid(), pdfPath: z.string().max(600).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "name": "StatusProbeSchema",
+    "kind": "object",
+    "body": "{ action: z.literal(\"status\") }",
     "refines": [],
     "chain": []
    },
@@ -84377,6 +84553,11 @@
     "file": "supabase/functions/sicoob-reorder/idempotency.ts",
     "name": "ReorderSourceKind",
     "values": "order | quote"
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/sync-rules.ts",
+    "name": "CRM_SYNC_ELIGIBLE_STATUSES",
+    "values": "\"sent\", \"viewed\", \"approved\", \"approved_singular\""
    }
   ],
   "error_messages": [
@@ -85579,6 +85760,10 @@
    {
     "file": "src/components/admin/connections/SecretsManagerHealthPanel.tsx",
     "msg": "secrets-manager falhou"
+   },
+   {
+    "file": "src/components/admin/connections/SellerBitrixMapPanel.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/admin/connections/SmokeTestChecklist.tsx",
@@ -87769,6 +87954,14 @@
     "msg": "Falha ao carregar histórico"
    },
    {
+    "file": "src/hooks/useSellerBitrixMap.ts",
+    "msg": "Não foi possível remover o vínculo"
+   },
+   {
+    "file": "src/hooks/useSellerBitrixMap.ts",
+    "msg": "Não foi possível salvar o vínculo"
+   },
+   {
     "file": "src/hooks/useSellerCarts.ts",
     "msg": "Carrinho não encontrado"
    },
@@ -88167,6 +88360,10 @@
    {
     "file": "src/hooks/quotes/quoteStatusMutationGuards.ts",
     "msg": "Um ou mais orçamentos não foram encontrados ou não estão no seu escopo."
+   },
+   {
+    "file": "src/hooks/quotes/useQuoteCrmSync.ts",
+    "msg": "Não foi possível sincronizar com o CRM"
    },
    {
     "file": "src/hooks/quotes/useQuotes.ts",
@@ -89225,6 +89422,10 @@
     "msg": "Informe o título do negócio."
    },
    {
+    "file": "src/services/quoteCrmSync.ts",
+    "msg": "O CRM não confirmou a sincronização."
+   },
+   {
     "file": "src/services/quoteStatusTransition.ts",
     "msg": "A aprovação com PDF não foi confirmada pelo banco."
    },
@@ -90158,6 +90359,10 @@
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "msg": "A sincronização com o CRM não está configurada."
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
     "msg": "As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24."
    },
    {
@@ -90166,11 +90371,19 @@
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
-    "msg": "N8N_QUOTE_WEBHOOK_URL não configurado nos secrets"
+    "msg": "Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo."
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
-    "msg": "Nenhum produto da proposta possui ID no Bitrix24 (bitrix_product_id nulo em todos os itens). Aguarde a importação do catálogo."
+    "msg": "Nenhum produto do orçamento possui ID no Bitrix24. Aguarde a importação do catálogo."
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "msg": "Não foi possível conferir o limite de sincronizações. Tente novamente."
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "msg": "O CRM recusou a sincronização. Tente novamente em instantes."
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
@@ -90190,7 +90403,11 @@
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
-    "msg": "Todos os itens foram rejeitados por dados inválidos (offer_id ou quantity). Verifique os dados dos produtos."
+    "msg": "Só é possível sincronizar com o CRM um orçamento já enviado ao cliente ou aprovado."
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "msg": "Todos os itens foram rejeitados por dados inválidos (produto ou quantidade). Verifique o orçamento."
    },
    {
     "file": "supabase/functions/trends-insights/pagination.ts",
@@ -92901,6 +93118,10 @@
     "text": "* Erro de validação local: não chega a chamar a edge. */"
    },
    {
+    "file": "src/services/quoteCrmSync.ts",
+    "text": "e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza"
+   },
+   {
     "file": "src/services/sicoob/approvalPolicyService.ts",
     "text": "mudança de regra exige uma nova versão, e a anterior é apenas encerrada."
    },
@@ -93778,6 +93999,10 @@
    },
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "text": "falha ao gravar a trilha não pode derrubar nem mascarar o resultado da sincronização."
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
     "text": "se deve criar ou atualizar. O gifts-store não precisa manter o ID do Bitrix."
    },
    {
@@ -93787,6 +94012,10 @@
    {
     "file": "supabase/functions/sync-quote-bitrix/index.ts",
     "text": "Spec v3.4: discount_percentage — desconto global em % (ex: 5, 10, 15)"
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/index.ts",
+    "text": "Rejeição por regra (status, limite, integração desligada) não é falha de envio: não polui a trilha."
    },
    {
     "file": "supabase/functions/trends-insights/index.ts",
@@ -105306,6 +105535,26 @@
     "table": "qa_block_monitor_runs",
     "column": "blocks_count",
     "rule": "default 0; CHECK blocks_count >= 0"
+   },
+   {
+    "table": "seller_bitrix_map",
+    "column": "email",
+    "rule": "PK"
+   },
+   {
+    "table": "seller_bitrix_map",
+    "column": "bitrix_seller_id",
+    "rule": "obrigatório; CHECK bitrix_seller_id > 0"
+   },
+   {
+    "table": "seller_bitrix_map",
+    "column": "ativo",
+    "rule": "default true"
+   },
+   {
+    "table": "seller_bitrix_map",
+    "column": "updated_at",
+    "rule": "default now()"
    },
    {
     "table": "t_ids",
@@ -123287,6 +123536,12 @@
     "body": "return [\"unauthenticated\", \"forbidden\", \"permission_denied\"].includes(error.code);"
    },
    {
+    "file": "src/hooks/useSellerBitrixMap.ts",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+   },
+   {
     "file": "src/hooks/useSupplierComparison.ts",
     "name": "calculateNameSimilarity",
     "params": "name1: string, name2: string",
@@ -124793,6 +125048,12 @@
     "body": "if (emails.length === 0) throw new AuthIntegrityInputError(\"Informe ao menos um e-mail.\"); if (emails.length > AUTH_INTEGRITY_MAX_EMAILS) { throw new AuthIntegrityInputError(`Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação.`); } const invalido = emails.find((e) => e.length > AUTH_INTEGRITY_MAX_EMAIL_LENGTH || !EMAIL_RE.test(e)); if (invalido) throw new AuthIntegrityInputError(`E-mail inválido: ${invalido.slice(0, 60)}`);"
    },
    {
+    "file": "src/services/quoteCrmSync.ts",
+    "name": "isQuoteEligibleForCrmSync",
+    "params": "status: string | null | undefined",
+    "body": "return !!status && CRM_SYNC_ELIGIBLE_STATUSES.includes(status);"
+   },
+   {
     "file": "src/services/sicoob/managerNotificationConfigService.ts",
     "name": "validateSlackWebhookUrl",
     "params": "value: string | null | undefined",
@@ -125301,6 +125562,12 @@
     "name": "catalogValidity",
     "params": "checkedAt: string",
     "body": "const checkedTime = new Date(checkedAt).getTime(); if (!Number.isFinite(checkedTime)) { throw new ReorderValidationError('A data da consulta ao catálogo é inválida.'); } return new Date(checkedTime + CATALOG_QUERY_VALIDITY_MS).toISOString();"
+   },
+   {
+    "file": "supabase/functions/sync-quote-bitrix/sync-rules.ts",
+    "name": "isQuoteEligibleForCrmSync",
+    "params": "status: string | null | undefined",
+    "body": "return !!status && (CRM_SYNC_ELIGIBLE_STATUSES as readonly string[]).includes(status);"
    },
    {
     "file": "supabase/functions/voice-agent/parseAiResponse.ts",
@@ -134511,6 +134778,42 @@
     "name": "estado de carga, vazio e erro"
    },
    {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "parseSellerBitrixInput"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "normaliza e-mail e ID válidos"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "recusa %s / %s"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "SellerBitrixMapPanel"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "carregando: mostra esqueleto, sem lista nem vazio"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "erro: avisa e permite tentar de novo"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "vazio: explica que o orçamento entra no CRM sem responsável"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "lista, desativa e remove um vínculo"
+   },
+   {
+    "file": "tests/components/SellerBitrixMapPanel.test.tsx",
+    "name": "cadastro: valida antes de salvar e envia o vínculo normalizado"
+   },
+   {
     "file": "tests/components/SimilarKitsWidget.test.tsx",
     "name": "SimilarKitsWidget"
    },
@@ -142291,6 +142594,94 @@
     "name": "separa a identidade de pedido da identidade de orçamento"
    },
    {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "status elegível"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "%s sincroniza"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "%s não sincroniza"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "o front espelha exatamente a lista do servidor"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "responsável no Bitrix por vínculo"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "vendedor novo cadastrado na tabela recebe o seller_id (era o bug do mapa fixo)"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "ignora caixa e espaços do e-mail"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "sem linha, inativo, ID inválido ou sem e-mail: sem seller_id"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "assinatura HMAC do POST ao n8n"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "bate com HMAC-SHA256 de "
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "muda com o corpo, com o timestamp e com o segredo"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "contrato do handler"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "assina o POST só quando há segredo e avisa quando não há"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "a URL do n8n vem do resolvedor de credenciais e a falta dela vira 503 antes de tocar no CRM"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "agente só sincroniza o próprio orçamento (403) e o status é validado no servidor"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "limita tentativas por orçamento e responde 429"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "grava a trilha do orçamento com service_role: sucesso e falha, sem poluir com recusa por regra"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "o painel de histórico mapeia ícone e cor das ações próprias do CRM"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "o responsável vem do e-mail do DONO do orçamento, não de quem clicou (supervisor/dev)"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "mapa de vendedores ausente ou ilegível não aborta: sincroniza sem responsável com aviso"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "devolve ao usuário só mensagem curada em PT-BR e nunca o texto do n8n"
+   },
+   {
+    "file": "tests/edge-functions/sync-quote-bitrix.test.ts",
+    "name": "expõe a consulta de status sem tocar no CRM e sem fila nem cron"
+   },
+   {
     "file": "tests/edge-functions/trends-insights-pagination.test.ts",
     "name": "paginação dos insights de tendências"
    },
@@ -148205,6 +148596,46 @@
    {
     "file": "tests/hooks/quote/useQuoteInitialization.url.test.tsx",
     "name": "não consulta o catálogo quando o construtor está editando orçamento existente"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "serviço quoteCrmSync"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "consulta o status e invoca a edge pelo id do orçamento, sem IDs externos do navegador"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "traduz a recusa da edge na mensagem pública, com código e status"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "sem corpo legível usa mensagem genérica; sem resposta HTTP, mensagem de rede"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "não aceita sucesso sem success:true"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "useQuoteCrmSync"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "orçamento rascunho: não consulta a edge e não mostra o botão"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "integração desligada no servidor: botão oculto"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "sucesso: avisa e recarrega o orçamento"
+   },
+   {
+    "file": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+    "name": "erro: mostra a mensagem da edge e não recarrega"
    },
    {
     "file": "tests/hooks/scheduled-reports/calculate-next-run.test.ts",
@@ -156111,6 +156542,54 @@
     "name": "reads bot_detection_log"
    },
    {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "seller_bitrix_map: tabela e grants"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "RLS ligada"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "PUBLIC e anon sem nada; authenticated só por RLS; service_role total"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "chave é o e-mail em minúsculas e o ID do Bitrix é positivo"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "semeia os 7 vendedores do mapa antigo sem sobrescrever ajuste do painel"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "seller_bitrix_map: policies"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "uma policy por comando (SELECT, INSERT, UPDATE, DELETE), todas para authenticated"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "todas usam o helper semântico can_manage_connections"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "nunca usa auth.uid() cru, has_role cru nem USING (true)"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "escrita exige updated_by igual ao próprio usuário (sem autoria forjada)"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "seller_bitrix_map: a edge lê o vínculo do banco, não do código"
+   },
+   {
+    "file": "tests/rls/seller-bitrix-map.test.ts",
+    "name": "consulta a tabela com service_role e não tem mais o mapa fixo"
+   },
+   {
     "file": "tests/rls/telemetry-logs-connections-access.test.ts",
     "name": "Helpers semânticos — alinhamento com gates primitivos"
    },
@@ -162572,6 +163051,10 @@
    },
    {
     "file": "src/services/bitrixSyncService.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/services/quoteCrmSync.ts",
     "call": "invoke("
    },
    {
@@ -172013,6 +172496,46 @@
     "using": "(SELECT public.can_view_connections())",
     "check": "",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "seller_bitrix_map_select_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_insert_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "public.can_manage_connections((SELECT auth.uid())) AND updated_by IS NOT DISTINCT FROM (SELECT auth.uid())",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_update_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "public.can_manage_connections((SELECT auth.uid())) AND updated_by IS NOT DISTINCT FROM (SELECT auth.uid())",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "name": "seller_bitrix_map_delete_conexoes",
+    "table": "seller_bitrix_map",
+    "cmd": "DELETE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.can_manage_connections((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
    },
    {
     "name": "Supervisores leem pa_singularidades legada",
@@ -189503,6 +190026,21 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "seller_bitrix_map": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.can_manage_connections((SELECT auth.uid()))"
+    ],
+    "INSERT": [
+     "authenticated: public.can_manage_connections((SELECT auth.uid())) AND updated_by IS NOT DISTINCT FROM (SELECT auth.uid())"
+    ],
+    "UPDATE": [
+     "authenticated: public.can_manage_connections((SELECT auth.uid()))"
+    ],
+    "DELETE": [
+     "authenticated: public.can_manage_connections((SELECT auth.uid()))"
+    ]
+   },
    "seller_cart_items": {
     "rls": "enabled",
     "SELECT": [
@@ -190802,6 +191340,7 @@
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+   "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
    "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
@@ -190817,11 +191356,13 @@
    "tests/edge-functions/public-health-and-bi-share.test.ts",
    "tests/edge-functions/qa-block-monitor.test.ts",
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
+   "tests/edge-functions/sync-quote-bitrix.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
    "tests/rls/estrutura-legada.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
    "tests/rls/notification-channels-templates.test.ts",
+   "tests/rls/seller-bitrix-map.test.ts",
    "tests/rls/telemetry-logs-connections-access.test.ts",
    "tests/rls/test_suites_runs.test.ts",
    "tests/rls/webhook-configs-logs.test.ts",
@@ -199958,6 +200499,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "seller_bitrix_map",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "singulares",
     "objkind": "table",
     "roles": "PUBLIC",
@@ -200691,6 +201272,10 @@
    ],
    [
     "espelho_colaboradores",
+    "ativo"
+   ],
+   [
+    "seller_bitrix_map",
     "ativo"
    ]
   ],
@@ -201660,6 +202245,10 @@
    ],
    "health_probe_runs": [],
    "qa_block_monitor_runs": [],
+   "seller_bitrix_map": [
+    "updated_at",
+    "updated_by"
+   ],
    "t_ids": [],
    "admin_audit_log_default": [
     "created_at"
@@ -201919,6 +202508,10 @@
    [
     "espelho_transportadoras",
     "cnpj"
+   ],
+   [
+    "seller_bitrix_map",
+    "email"
    ],
    [
     "admin_audit_log_default",
@@ -204146,7 +204739,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "279/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
+   "279/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -208966,7 +209559,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2131,
+   "lines": 2135,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -212587,7 +213180,7 @@
   },
   "src/components/admin/connections/Bitrix24Tab.tsx": {
    "path": "src/components/admin/connections/Bitrix24Tab.tsx",
-   "lines": 103,
+   "lines": 104,
    "exports": [
     "function Bitrix24Tab"
    ],
@@ -214199,6 +214792,16 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/components/admin/connections/SellerBitrixMapPanel.tsx": {
+   "path": "src/components/admin/connections/SellerBitrixMapPanel.tsx",
+   "lines": 97,
+   "exports": [
+    "function SellerBitrixMapPanel"
+   ],
+   "errors": [
+    " className="
    ]
   },
   "src/components/admin/connections/SeverityFilterContext.tsx": {
@@ -228941,7 +229544,7 @@
   },
   "src/components/quotes/QuoteHistoryPanel.tsx": {
    "path": "src/components/quotes/QuoteHistoryPanel.tsx",
-   "lines": 183,
+   "lines": 189,
    "exports": [
     "function QuoteHistoryPanel"
    ]
@@ -229066,7 +229669,7 @@
   },
   "src/components/quotes/QuoteMobileActionBar.tsx": {
    "path": "src/components/quotes/QuoteMobileActionBar.tsx",
-   "lines": 56,
+   "lines": 68,
    "exports": [
     "function QuoteMobileActionBar"
    ]
@@ -240846,6 +241449,52 @@
     "invoke("
    ]
   },
+  "src/hooks/useSellerBitrixMap.ts": {
+   "path": "src/hooks/useSellerBitrixMap.ts",
+   "lines": 77,
+   "exports": [
+    "interface SellerBitrixLink",
+    "type SellerBitrixInput",
+    "function parseSellerBitrixInput",
+    "function useSellerBitrixMap"
+   ],
+   "tables": [
+    {
+     "table": "seller_bitrix_map",
+     "op": "select"
+    },
+    {
+     "table": "seller_bitrix_map",
+     "op": "upsert"
+    },
+    {
+     "table": "seller_bitrix_map",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "seller_bitrix_map": [
+     "ativo",
+     "bitrix_seller_id",
+     "email",
+     "updated_at"
+    ]
+   },
+   "errors": [
+    "Não foi possível remover o vínculo",
+    "Não foi possível salvar o vínculo"
+   ],
+   "hooks": [
+    "useSellerBitrixMap"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: QUERY_KEY });"
+    }
+   ]
+  },
   "src/hooks/useSellerCarts.ts": {
    "path": "src/hooks/useSellerCarts.ts",
    "lines": 408,
@@ -244345,6 +244994,19 @@
     "100"
    ]
   },
+  "src/hooks/quotes/useQuoteCrmSync.ts": {
+   "path": "src/hooks/quotes/useQuoteCrmSync.ts",
+   "lines": 48,
+   "exports": [
+    "function useQuoteCrmSync"
+   ],
+   "errors": [
+    "Não foi possível sincronizar com o CRM"
+   ],
+   "hooks": [
+    "useQuoteCrmSync"
+   ]
+  },
   "src/hooks/quotes/useQuotes.ts": {
    "path": "src/hooks/quotes/useQuotes.ts",
    "lines": 309,
@@ -245589,7 +246251,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14048,
+   "lines": 14072,
    "exports": [
     "type Json",
     "type Database",
@@ -256126,7 +256788,7 @@
   },
   "src/pages/quote-view/useQuoteViewData.ts": {
    "path": "src/pages/quote-view/useQuoteViewData.ts",
-   "lines": 307,
+   "lines": 316,
    "exports": [
     "function quoteTotalsFromDatabase",
     "function useQuoteViewData"
@@ -258886,6 +259548,36 @@
     }
    ],
    "doc": "SIC-046: desdobramento da consolidação de orçamentos em pedidos. A RPC `dispatch_sicoob_quote_consolidation` converte cada orçamento do grupo via `convert_quote_to_sicoob_order` e despacha o lote; o retorno diz o que entrou e o que falhou."
+  },
+  "src/services/quoteCrmSync.ts": {
+   "path": "src/services/quoteCrmSync.ts",
+   "lines": 58,
+   "exports": [
+    "function isQuoteEligibleForCrmSync",
+    "class QuoteCrmSyncError",
+    "function fetchQuoteCrmSyncEnabled",
+    "function syncQuoteToCrm"
+   ],
+   "invokes": [
+    "sync-quote-bitrix"
+   ],
+   "errors": [
+    "O CRM não confirmou a sincronização."
+   ],
+   "rule_comments": [
+    "e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza"
+   ],
+   "doc": "Sincronização do orçamento com o CRM (Bitrix24, via n8n) pela edge `sync-quote-bitrix`. Toda decisão fica no servidor: posse/escopo do vendedor, status do orçamento, IDs do CRM e do catálogo (nunca vêm do navegador) e limite de tentativas. O n8n cria ou atualiza pelo código do orçamento, então reenv …",
+   "calc_fns": [
+    {
+     "name": "isQuoteEligibleForCrmSync",
+     "params": "status: string | null | undefined",
+     "body": "return !!status && CRM_SYNC_ELIGIBLE_STATUSES.includes(status);"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ]
   },
   "src/services/quoteStatusTransition.ts": {
    "path": "src/services/quoteStatusTransition.ts",
@@ -272694,8 +273386,12 @@
   },
   "supabase/functions/sync-quote-bitrix/index.ts": {
    "path": "supabase/functions/sync-quote-bitrix/index.ts",
-   "lines": 495,
+   "lines": 598,
    "tables": [
+    {
+     "table": "quote_history",
+     "op": "insert"
+    },
     {
      "table": "companies",
      "op": "select"
@@ -272714,6 +273410,10 @@
     },
     {
      "table": "quote_item_personalizations",
+     "op": "select"
+    },
+    {
+     "table": "seller_bitrix_map",
      "op": "select"
     }
    ],
@@ -272736,7 +273436,8 @@
      "quote_number",
      "seller_id",
      "shipping_cost",
-     "shipping_type"
+     "shipping_type",
+     "status"
     ],
     "quote_items": [
      "color_name",
@@ -272757,31 +273458,47 @@
      "technique_name",
      "total_cost",
      "width_cm"
+    ],
+    "seller_bitrix_map": [
+     "ativo",
+     "bitrix_seller_id",
+     "email"
     ]
    },
    "rpc": [
+    "check_rate_limit",
     "record_quote_bitrix_sync"
    ],
    "env": [
-    "N8N_QUOTE_WEBHOOK_URL",
     "SUPABASE_URL"
    ],
    "errors": [
+    "A sincronização com o CRM não está configurada.",
     "As integrações de CRM e catálogo precisam estar configuradas para sincronizar com o Bitrix24.",
     "Configuração do armazenamento indisponível.",
-    "N8N_QUOTE_WEBHOOK_URL não configurado nos secrets",
-    "Nenhum produto da proposta possui ID no Bitrix24 (bitrix_product_id nulo em todos os itens). Aguarde a importação do catálogo.",
+    "Muitas tentativas para este orçamento. Aguarde um minuto e tente de novo.",
+    "Nenhum produto do orçamento possui ID no Bitrix24. Aguarde a importação do catálogo.",
+    "Não foi possível conferir o limite de sincronizações. Tente novamente.",
+    "O CRM recusou a sincronização. Tente novamente em instantes.",
     "O cliente vinculado ao orçamento não possui ID válido no Bitrix24.",
     "O documento informado não pertence a este orçamento.",
     "O orçamento não possui cliente vinculado ao CRM.",
     "Os itens do orçamento não possuem vínculo persistido com variantes do catálogo.",
-    "Todos os itens foram rejeitados por dados inválidos (offer_id ou quantity). Verifique os dados dos produtos."
+    "Só é possível sincronizar com o CRM um orçamento já enviado ao cliente ou aprovado.",
+    "Todos os itens foram rejeitados por dados inválidos (produto ou quantidade). Verifique o orçamento."
    ],
    "zod": [
     {
      "name": "SyncQuoteBitrixSchema",
      "kind": "object",
      "body": "{ quoteId: z.string().uuid(), pdfPath: z.string().max(600).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "StatusProbeSchema",
+     "kind": "object",
+     "body": "{ action: z.literal(\"status\") }",
      "refines": [],
      "chain": []
     }
@@ -272797,11 +273514,40 @@
     "agente"
    ],
    "rule_comments": [
+    "falha ao gravar a trilha não pode derrubar nem mascarar o resultado da sincronização.",
     "se deve criar ou atualizar. O gifts-store não precisa manter o ID do Bitrix.",
     "Spec v3.4: price = preço unitário SÓ DO PRODUTO (sem gravação, sem desconto)",
-    "Spec v3.4: discount_percentage — desconto global em % (ex: 5, 10, 15)"
+    "Spec v3.4: discount_percentage — desconto global em % (ex: 5, 10, 15)",
+    "Rejeição por regra (status, limite, integração desligada) não é falha de envio: não polui a trilha."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/sync-quote-bitrix/sync-rules.ts": {
+   "path": "supabase/functions/sync-quote-bitrix/sync-rules.ts",
+   "lines": 49,
+   "exports": [
+    "const CRM_SYNC_ELIGIBLE_STATUSES",
+    "function isQuoteEligibleForCrmSync",
+    "const CRM_SYNC_RATE_LIMIT",
+    "type SellerBitrixRow",
+    "function normalizeSellerEmail",
+    "function resolveSellerId",
+    "function signWebhookBody"
+   ],
+   "enums": [
+    {
+     "name": "CRM_SYNC_ELIGIBLE_STATUSES",
+     "values": "\"sent\", \"viewed\", \"approved\", \"approved_singular\""
+    }
+   ],
+   "doc": "Regras puras de sync-quote-bitrix (EDG-12), sem Deno.* nem I/O, para serem testadas pelo Vitest e reaproveitadas pelo handler.",
+   "calc_fns": [
+    {
+     "name": "isQuoteEligibleForCrmSync",
+     "params": "status: string | null | undefined",
+     "body": "return !!status && (CRM_SYNC_ELIGIBLE_STATUSES as readonly string[]).includes(status);"
+    }
+   ]
   },
   "supabase/functions/system-healthcheck/index.ts": {
    "path": "supabase/functions/system-healthcheck/index.ts",
@@ -277146,6 +277892,11 @@
    "lines": 105,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql": {
+   "path": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+   "lines": 95,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql": {
    "path": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "lines": 196,
@@ -279573,6 +280324,25 @@
     "pausa automática mostra o motivo e permite reativar",
     "pausa manual (sem motivo) não mostra alerta",
     "estado de carga, vazio e erro"
+   ]
+  },
+  "tests/components/SellerBitrixMapPanel.test.tsx": {
+   "path": "tests/components/SellerBitrixMapPanel.test.tsx",
+   "lines": 85,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "parseSellerBitrixInput",
+    "normaliza e-mail e ID válidos",
+    "recusa %s / %s",
+    "SellerBitrixMapPanel",
+    "carregando: mostra esqueleto, sem lista nem vazio",
+    "erro: avisa e permite tentar de novo",
+    "vazio: explica que o orçamento entra no CRM sem responsável",
+    "lista, desativa e remove um vínculo",
+    "cadastro: valida antes de salvar e envia o vínculo normalizado"
    ]
   },
   "tests/components/SimilarKitsWidget.test.tsx": {
@@ -283832,6 +284602,52 @@
     "separa a identidade de pedido da identidade de orçamento"
    ]
   },
+  "tests/edge-functions/sync-quote-bitrix.test.ts": {
+   "path": "tests/edge-functions/sync-quote-bitrix.test.ts",
+   "lines": 150,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "quote_history",
+     "op": "insert"
+    }
+   ],
+   "env": [
+    "N8N_QUOTE_WEBHOOK_URL"
+   ],
+   "role_checks": [
+    "agente"
+   ],
+   "rule_comments": [
+    "assinatura HMAC) e contrato do handler (escopo do vendedor, limite, trilha, fila ausente)."
+   ],
+   "doc": "EDG-12 — sync-quote-bitrix: regras puras (status elegível, responsável por vínculo, assinatura HMAC) e contrato do handler (escopo do vendedor, limite, trilha, fila ausente).",
+   "tests": [
+    "status elegível",
+    "%s sincroniza",
+    "%s não sincroniza",
+    "o front espelha exatamente a lista do servidor",
+    "responsável no Bitrix por vínculo",
+    "vendedor novo cadastrado na tabela recebe o seller_id (era o bug do mapa fixo)",
+    "ignora caixa e espaços do e-mail",
+    "sem linha, inativo, ID inválido ou sem e-mail: sem seller_id",
+    "assinatura HMAC do POST ao n8n",
+    "bate com HMAC-SHA256 de ",
+    "muda com o corpo, com o timestamp e com o segredo",
+    "contrato do handler",
+    "assina o POST só quando há segredo e avisa quando não há",
+    "a URL do n8n vem do resolvedor de credenciais e a falta dela vira 503 antes de tocar no CRM",
+    "agente só sincroniza o próprio orçamento (403) e o status é validado no servidor",
+    "limita tentativas por orçamento e responde 429",
+    "grava a trilha do orçamento com service_role: sucesso e falha, sem poluir com recusa por regra",
+    "o painel de histórico mapeia ícone e cor das ações próprias do CRM",
+    "o responsável vem do e-mail do DONO do orçamento, não de quem clicou (supervisor/dev)",
+    "mapa de vendedores ausente ou ilegível não aborta: sincroniza sem responsável com aviso",
+    "devolve ao usuário só mensagem curada em PT-BR e nunca o texto do n8n",
+    "expõe a consulta de status sem tocar no CRM e sem fila nem cron"
+   ],
+   "uses_service_role": true
+  },
   "tests/edge-functions/trends-insights-pagination.test.ts": {
    "path": "tests/edge-functions/trends-insights-pagination.test.ts",
    "lines": 56,
@@ -287225,6 +288041,29 @@
     "useQuoteInitialization com produtos na URL",
     "hidrata comparação pelo catálogo e reaproveita somente o ID do cliente",
     "não consulta o catálogo quando o construtor está editando orçamento existente"
+   ]
+  },
+  "tests/hooks/quotes/useQuoteCrmSync.test.tsx": {
+   "path": "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+   "lines": 114,
+   "is_test": true,
+   "tests": [
+    "serviço quoteCrmSync",
+    "consulta o status e invoca a edge pelo id do orçamento, sem IDs externos do navegador",
+    "traduz a recusa da edge na mensagem pública, com código e status",
+    "sem corpo legível usa mensagem genérica; sem resposta HTTP, mensagem de rede",
+    "não aceita sucesso sem success:true",
+    "useQuoteCrmSync",
+    "orçamento rascunho: não consulta a edge e não mostra o botão",
+    "integração desligada no servidor: botão oculto",
+    "sucesso: avisa e recarrega o orçamento",
+    "erro: mostra a mensagem da edge e não recarrega"
+   ],
+   "webhook_events": [
+    "status"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "tests/hooks/scheduled-reports/calculate-next-run.test.ts": {
@@ -291327,6 +292166,27 @@
     "50"
    ]
   },
+  "tests/rls/seller-bitrix-map.test.ts": {
+   "path": "tests/rls/seller-bitrix-map.test.ts",
+   "lines": 82,
+   "is_test": true,
+   "doc": "RLS — seller_bitrix_map (EDG-12) Contrato da migration `20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql`: só `can_manage_connections()` lê e escreve (vendedor não enxerga o vínculo dos outros), anon sem acesso, `auth.uid()` sempre embrulhado em SELECT e a edge lê com service_role. O compor …",
+   "tests": [
+    "seller_bitrix_map: tabela e grants",
+    "RLS ligada",
+    "PUBLIC e anon sem nada; authenticated só por RLS; service_role total",
+    "chave é o e-mail em minúsculas e o ID do Bitrix é positivo",
+    "semeia os 7 vendedores do mapa antigo sem sobrescrever ajuste do painel",
+    "seller_bitrix_map: policies",
+    "uma policy por comando (SELECT, INSERT, UPDATE, DELETE), todas para authenticated",
+    "todas usam o helper semântico can_manage_connections",
+    "nunca usa auth.uid() cru, has_role cru nem USING (true)",
+    "escrita exige updated_by igual ao próprio usuário (sem autoria forjada)",
+    "seller_bitrix_map: a edge lê o vínculo do banco, não do código",
+    "consulta a tabela com service_role e não tem mais o mapa fixo"
+   ],
+   "uses_service_role": true
+  },
   "tests/rls/telemetry-logs-connections-access.test.ts": {
    "path": "tests/rls/telemetry-logs-connections-access.test.ts",
    "lines": 246,
@@ -295116,10 +295976,41 @@
   }
  },
  "git": {
-  "sha": "df8a346a80d07a6baa885440343d77df3364a272",
+  "sha": "d2e676a12ccb9c587007a050d6c34a81e04a29d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "d2e676a",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)",
+    "files": [
+     "docs/EDGE_FUNCTIONS.md",
+     "docs/agentes/servicos.md",
+     "docs/pendencias/EDG-12-sync-quote-bitrix-fluxo-ativo-por-m-incompleto.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/admin/connections/Bitrix24Tab.tsx",
+     "src/components/admin/connections/SellerBitrixMapPanel.tsx",
+     "src/components/quotes/QuoteHistoryPanel.tsx",
+     "src/components/quotes/QuoteMobileActionBar.tsx",
+     "src/hooks/quotes/useQuoteCrmSync.ts",
+     "src/hooks/useSellerBitrixMap.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/QuoteViewPage.tsx",
+     "src/pages/quote-view/useQuoteViewData.ts",
+     "src/services/quoteCrmSync.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/sync-quote-bitrix/index.ts",
+     "supabase/functions/sync-quote-bitrix/sync-rules.ts",
+     "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+     "tests/components/SellerBitrixMapPanel.test.tsx",
+     "tests/edge-functions/sync-quote-bitrix.test.ts",
+     "tests/hooks/quotes/useQuoteCrmSync.test.tsx",
+     "tests/rls/seller-bitrix-map.test.ts"
+    ]
+   },
    {
     "sha": "df8a346",
     "date": "2026-12-09",
@@ -295673,28 +296564,31 @@
      "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
      "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql"
     ]
-   },
-   {
-    "sha": "deae81b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "docs: instruções dos agentes apontam para a equipe Vercel nova",
-    "files": [
-     "docs/agentes/servicos.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    13
+    14
+   ],
+   [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    7
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    7
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
     7
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
+    "docs/EDGE_FUNCTIONS.md",
+    6
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     6
    ],
    [
@@ -295702,23 +296596,11 @@
     6
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    6
-   ],
-   [
     "docs/ROUTES.md",
     5
    ],
    [
-    "src/integrations/supabase/types.ts",
-    5
-   ],
-   [
     "src/routes/config/admin.ts",
-    5
-   ],
-   [
-    "docs/EDGE_FUNCTIONS.md",
     5
    ],
    [

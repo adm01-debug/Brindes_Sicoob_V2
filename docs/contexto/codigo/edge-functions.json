@@ -3743,8 +3743,8 @@
   {
    "nome": "sync-quote-bitrix",
    "entrada": "supabase/functions/sync-quote-bitrix/index.ts",
-   "arquivos": 1,
-   "linhas": 495,
+   "arquivos": 2,
+   "linhas": 647,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3752,15 +3752,17 @@
    "tabelas": [
     "companies",
     "product_variants",
+    "quote_history",
     "quote_item_personalizations",
     "quote_items",
-    "quotes"
+    "quotes",
+    "seller_bitrix_map"
    ],
    "rpcs": [
+    "check_rate_limit",
     "record_quote_bitrix_sync"
    ],
    "env": [
-    "N8N_QUOTE_WEBHOOK_URL",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3775,11 +3777,13 @@
     "structured-logger.ts",
     "zod-validate.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/services/quoteCrmSync.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "system-healthcheck",

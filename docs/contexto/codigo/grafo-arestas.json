@@ -596,6 +596,7 @@
    "src/components/admin/connections/RetestButton.tsx",
    "src/components/admin/connections/RetestCooldownSelector.tsx",
    "src/components/admin/connections/SecretField.tsx",
+   "src/components/admin/connections/SellerBitrixMapPanel.tsx",
    "src/components/admin/connections/TestProgressIndicator.tsx",
    "src/components/admin/connections/secretValidators.ts",
    "src/components/ui/button.tsx",
@@ -1147,6 +1148,13 @@
    "src/integrations/supabase/client.ts",
    "src/lib/telemetry/requestId.ts",
    "src/lib/telemetry/secretsManagerCallMetrics.ts"
+  ],
+  "src/components/admin/connections/SellerBitrixMapPanel.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/switch.tsx",
+   "src/hooks/useSellerBitrixMap.ts"
   ],
   "src/components/admin/connections/SeverityFilterControl.tsx": [
    "src/components/admin/connections/SeverityFilterContext.tsx",
@@ -8825,6 +8833,9 @@
   "src/hooks/quotes/useQuoteConsolidations.ts": [
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/quotes/useQuoteCrmSync.ts": [
+   "src/services/quoteCrmSync.ts"
+  ],
   "src/hooks/quotes/useQuotes.ts": [
    "src/contexts/AuthContext.tsx",
    "src/contexts/OrganizationContext.tsx",
@@ -9816,6 +9827,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/telemetry/requestId.ts",
    "src/lib/telemetry/secretsManagerCallMetrics.ts"
+  ],
+  "src/hooks/useSellerBitrixMap.ts": [
+   "src/contexts/AuthContext.tsx",
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useSellerCarts.ts": [
    "src/contexts/AuthContext.tsx",
@@ -12530,6 +12545,7 @@
   "src/pages/quote-view/useQuoteViewData.ts": [
    "src/components/pdf/ProposalHtmlTemplate.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/quotes/useQuoteCrmSync.ts",
    "src/hooks/quotes/useQuotes.ts",
    "src/hooks/useQuoteAccessLog.ts",
    "src/hooks/useQuoteApproval.ts",
@@ -13131,6 +13147,9 @@
    "src/services/infrastructure/BaseHttpService.ts"
   ],
   "src/services/quoteConsolidationService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/services/quoteCrmSync.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/services/quoteStatusTransition.ts": [
@@ -14028,7 +14047,8 @@
    "supabase/functions/_shared/external-fetch.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
-   "supabase/functions/_shared/zod-validate.ts"
+   "supabase/functions/_shared/zod-validate.ts",
+   "supabase/functions/sync-quote-bitrix/sync-rules.ts"
   ],
   "supabase/functions/system-healthcheck/index.ts": [
    "supabase/functions/_shared/authorize.ts",

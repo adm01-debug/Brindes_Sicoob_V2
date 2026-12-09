@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df8a346a80` · branch `main` · 2026-12-09 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2e676a12c` · branch `main` · 2026-12-09 10:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +627 linhas — lista completa em `context.json` | | | | | | |
+| … +631 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| … +2050 linhas — lista completa em `context.json` | | |
+| … +2054 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1696,6 +1696,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RegistrationState | not_attempted \| confirmed \| rejected \| unknown | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
 | KitLineKind | box \| item | `supabase/functions/sicoob-kit-quote/catalog.ts` |
 | ReorderSourceKind | order \| quote | `supabase/functions/sicoob-reorder/idempotency.ts` |
+| CRM_SYNC_ELIGIBLE_STATUSES | "sent", "viewed", "approved", "approved_singular" | `supabase/functions/sync-quote-bitrix/sync-rules.ts` |
 
 ## F. Validações de entrada
 
@@ -2051,6 +2052,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **SyncQuoteBitrixSchema** (`supabase/functions/sync-quote-bitrix/index.ts`, z.object):
   ```ts
   { quoteId: z.string().uuid(), pdfPath: z.string().max(600).optional(), }
+  ```
+- **StatusProbeSchema** (`supabase/functions/sync-quote-bitrix/index.ts`, z.object):
+  ```ts
+  { action: z.literal("status") }
   ```
 - **BodySchema** (`supabase/functions/trends-insights/index.ts`, z.object):
   ```ts
@@ -3478,6 +3483,10 @@ _nenhum item encontrado_
   ```
   return ["unauthenticated", "forbidden", "permission_denied"].includes(error.code);
   ```
+- **invalidate()** — `src/hooks/useSellerBitrixMap.ts`
+  ```
+  queryClient.invalidateQueries({ queryKey: QUERY_KEY });
+  ```
 - **calculateNameSimilarity(name1: string, name2: string)** — `src/hooks/useSupplierComparison.ts`
   ```
   if (!name1?.trim() || !name2?.trim()) return 0; const words1 = name1.toLowerCase().split(/\s+/).filter(w => w.length >= 3 && !STOP_WORDS.has(w)); const words2 = name2.toLowerCase().split(/\s+/).filter(w => w.length >= 3 && !STOP_WORDS.has(w)); if (words1.length === 0 || words2.length === 0) return 0; const commonWords = words1.filter((word) => words2.some((w) => w.includes(word) || word.includes(w)) ); return commonWords.length / Math.max(words1.length, words2.length);
@@ -4482,6 +4491,10 @@ _nenhum item encontrado_
   ```
   if (emails.length === 0) throw new AuthIntegrityInputError("Informe ao menos um e-mail."); if (emails.length > AUTH_INTEGRITY_MAX_EMAILS) { throw new AuthIntegrityInputError(`Informe no máximo ${AUTH_INTEGRITY_MAX_EMAILS} e-mails por verificação.`); } const invalido = emails.find((e) => e.length > AUTH_INTEGRITY_MAX_EMAIL_LENGTH || !EMAIL_RE.test(e)); if (invalido) throw new AuthIntegrityInputError(`E-mail inválido: ${invalido.slice(0, 60)}`);
   ```
+- **isQuoteEligibleForCrmSync(status: string | null | undefined)** — `src/services/quoteCrmSync.ts`
+  ```
+  return !!status && CRM_SYNC_ELIGIBLE_STATUSES.includes(status);
+  ```
 - **validateSlackWebhookUrl(value: string | null | undefined)** — `src/services/sicoob/managerNotificationConfigService.ts`
   ```
   const url = normalizeSlackWebhookUrl(value); if (!url) return null; if (!url.startsWith(SLACK_WEBHOOK_PREFIX)) { return `O endereço precisa começar com ${SLACK_WEBHOOK_PREFIX}`; } return null;
@@ -4821,6 +4834,10 @@ _nenhum item encontrado_
 - **catalogValidity(checkedAt: string)** — `supabase/functions/sicoob-reorder/catalog.ts`
   ```
   const checkedTime = new Date(checkedAt).getTime(); if (!Number.isFinite(checkedTime)) { throw new ReorderValidationError('A data da consulta ao catálogo é inválida.'); } return new Date(checkedTime + CATALOG_QUERY_VALIDITY_MS).toISOString();
+  ```
+- **isQuoteEligibleForCrmSync(status: string | null | undefined)** — `supabase/functions/sync-quote-bitrix/sync-rules.ts`
+  ```
+  return !!status && (CRM_SYNC_ELIGIBLE_STATUSES as readonly string[]).includes(status);
   ```
 - **validateResult(result: VoiceCommandResult)** — `supabase/functions/voice-agent/parseAiResponse.ts`
   ```
@@ -6048,7 +6065,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1171 linhas — lista completa em `context.json` | |
+| … +1180 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6159,7 +6176,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8572 testes em 981 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8625 testes em 985 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6218,6 +6235,7 @@ _nenhum item encontrado_
 | `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 22 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/e2e/ui-components.test.tsx` | 22 | E2E UI — Button Variants · renders  · default variant renders · E2E UI — Button Sizes … |
 | `tests/edge-functions/qa-block-monitor.test.ts` | 22 | qa-block-monitor — regras de bloqueio · sem erro, sem RLS e com telemetria recente não há bloco · erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE · qualquer violação de RLS vira RLS_VIOLATION com a contagem … |
+| `tests/edge-functions/sync-quote-bitrix.test.ts` | 22 | status elegível · %s sincroniza · %s não sincroniza · o front espelha exatamente a lista do servidor … |
 | `tests/functions/portal-access-policy.test.ts` | 22 | papéis de leitura e escrita do CRM · não dá leitura genérica a vendedor nem a agente · restringe escrita a dev e admin · nega tudo para quem não tem papel … |
 | `tests/hooks/useSearch.test.ts` | 22 | useSearch · Histórico · isola o histórico por escopo de usuário e cooperativa · adiciona termo ao histórico … |
 | `tests/hooks/useSimulatorWizard.test.ts` | 22 | WIZARD_STEPS · has exactly 4 steps in correct order · getStepIndex · returns correct indices … |
@@ -6348,6 +6366,7 @@ _nenhum item encontrado_
 | `tests/lib/notification-webhooks.test.ts` | 12 | destinoSchema · aceita um destino válido e normaliza o sistema para minúsculas · exige ao menos um evento, nome e sistema válidos · respeita as faixas do banco: repetições 0..10 e espera 10..3600 s … |
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
 | `tests/rls/estrutura-legada.test.ts` | 12 | policies das tabelas legadas · reescreve no lugar as duas policies de SELECT abertas a anon (sem DROP: a guarda exige 221 sicoob_merged_*) · a nova condição é só supervisor ou acima, sem função (c50) e com auth.uid() embrulhado · nunca usa has_role cru, papel direto nem USING (true) … |
+| `tests/rls/seller-bitrix-map.test.ts` | 12 | seller_bitrix_map: tabela e grants · RLS ligada · PUBLIC e anon sem nada; authenticated só por RLS; service_role total · chave é o e-mail em minúsculas e o ID do Bitrix é positivo … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
 | `e2e/routes/sicoob/fluxos-por-papel.spec.ts` | 11 | Portal Sicoob — verba por PA · agente PA ve a Gestao de Verba · agente PA nao entra na tela de gravacao de verba do gestor · admin ve a tela de gravacao de verba do gestor … |
@@ -6401,6 +6420,7 @@ _nenhum item encontrado_
 | `tests/hooks/useScroll.test.ts` | 10 | useScroll · starts at top · accepts custom threshold · useScrollDirection … |
 | `tests/hooks/useZoneCollapse.test.ts` | 10 | useZoneCollapse · inicia com todas as zonas expandidas (collapsed=false) por padrão · toggle alterna o estado de uma zona específica sem afetar as outras · expand reabre uma zona colapsada e é no-op se já expandida (preserva referência) … |
 | `tests/hooks/bi/smart-alerts.test.ts` | 10 | buildSmartAlerts — regras reais · não dispara nada com operação em dia · acusa pedido parado em produção além do prazo, contando quantos são · não acusa pedido em produção que ainda está dentro do prazo … |
+| `tests/hooks/quotes/useQuoteCrmSync.test.tsx` | 10 | serviço quoteCrmSync · consulta o status e invoca a edge pelo id do orçamento, sem IDs externos do navegador · traduz a recusa da edge na mensagem pública, com código e status · sem corpo legível usa mensagem genérica; sem resposta HTTP, mensagem de rede … |
 | `tests/lib/dev-route-telemetry.test.ts` | 10 | recordDevRouteTelemetry — payload e RPC · chama record_dev_route_telemetry com event_type, path, role e duration arredondado · passa undefined (não null) quando userRole/durationMs estão ausentes · não envia PII: payload contém apenas event_type, path, role e duration … |
 | `tests/lib/quote-status-config.test.ts` | 10 | isQuoteCommerciallyEditable · permite alteração no estado %s · preserva a versão histórica no estado %s · preserva o histórico no estado %s … |
 | `tests/lib/saida-da-tela.test.ts` | 10 | textoDaSaida · promete gravar quando o autosave cobre a saida · avisa descarte quando a gravacao falhou · avisa descarte no conflito com outra aba e nao tenta gravar de novo … |
@@ -6427,6 +6447,7 @@ _nenhum item encontrado_
 | `supabase/functions/connections-auto-test/assertServiceClient.test.ts` | 9 | assertServiceClient: aceita mock com forma de SupabaseClient · assertServiceClient: rejeita null · assertServiceClient: rejeita undefined · assertServiceClient: rejeita string / number / boolean … |
 | `tests/components/NotificationDrawer-a11y.test.tsx` | 9 | NotificationDrawer — keyboard & screen-reader prefetch coverage · triggers prefetch when the bell receives keyboard focus (Tab navigation) · triggers prefetch when focused programmatically (screen reader navigation) · triggers prefetch on touchstart for touch-only devices (no hover capability) … |
 | `tests/components/PriceFreshnessBadge.thresholdMatrix.test.tsx` | 9 | PriceFreshnessBadge × thresholdDays — matriz parametrizada · getPriceFreshness (util) classifica corretamente cada (threshold × dias) · threshold=$threshold, daysSince=$daysSince → status=$expected · variant=%s (catálogo: card / lista / tabela) … |
+| `tests/components/SellerBitrixMapPanel.test.tsx` | 9 | parseSellerBitrixInput · normaliza e-mail e ID válidos · recusa %s / %s · SellerBitrixMapPanel … |
 | `tests/components/admin/BlogPostsTab.test.tsx` | 9 | BlogPostsTab · mostra a falha de leitura como alerta, não como lista vazia · diz que nada foi cadastrado quando a consulta volta vazia · lista título, categoria e situação do post … |
 | `tests/components/admin/connections/ZoneRefreshButton.collapsed.test.tsx` | 9 | ZoneRefreshButton — interação com zona colapsada · o botão de refresh permanece visível e clicável quando a zona está colapsada · invalida queryKeys mesmo com a zona colapsada · exibe estado de loading (texto + spinner) durante o refresh com zona colapsada … |
 | `tests/components/admin/connections/connectionStatus.test.ts` | 9 | resolveSupabaseConnectionStatus · readOnly cards são sempre active (gerenciados) · retorna  · retorna  … |
@@ -6459,11 +6480,7 @@ _nenhum item encontrado_
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
 | `tests/rls/critical-tables-rls.test.ts` | 9 | RLS: invariantes lidos do banco real · as tabelas criticas existem e estao com RLS habilitado · nenhuma policy abre a tabela para anon · toda policy com role public exige identidade autenticada no check/usando … |
 | `tests/rls/personas.test.ts` | 9 | cannot SELECT quotes · cannot SELECT user_roles · cannot SELECT login_attempts · logs in … |
-| `tests/scripts/rules-rotina-diff.test.ts` | 9 | rules/diff — comparação entre execuções · detecta novos e resolvidos · primeira execução não tem base: nada novo nem resolvido · regra que ERROU hoje não vira  … |
-| `tests/sicoob/rbac-routes-integrity.test.ts` | 9 | SICOOB RBAC Routes Integrity · should contain all matrix-mandated routes · registra a instalação do PWA como rota autenticada · o cadastro de Centrais tem rota, guarda de admin e entrada no menu … |
-| `tests/stores/useComparisonStore.test.ts` | 9 | useComparisonStore — variant selection · stores variant when adding to compare · persists variant to localStorage · retrieves variant via getCompareVariant … |
-| `tests/stores/useFavoritesStore.test.ts` | 9 | useFavoritesStore — variant selection · stores variant info when adding favorite · persists variant info to localStorage · retrieves variant info via getFavoriteVariant … |
-| … +681 linhas — lista completa em `context.json` | | |
+| … +685 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6622,6 +6639,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/services/QuoteService.ts` |
 | `invoke(` | `src/services/authIntegrityService.ts` |
 | `invoke(` | `src/services/bitrixSyncService.ts` |
+| `invoke(` | `src/services/quoteCrmSync.ts` |
 | `invoke(` | `src/services/admin/UserService.ts` |
 | `publish(` | `src/services/sicoob/approvalPolicyService.ts` |
 | `invoke(` | `src/services/sicoob/documentIngestService.ts` |
@@ -6974,4 +6992,4 @@ _nenhum item encontrado_
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
 | Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
 | * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
-| … +534 linhas — lista completa em `context.json` | |
+| … +537 linhas — lista completa em `context.json` | |

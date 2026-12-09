@@ -6,22 +6,22 @@
    "src/pages (144)"
   ],
   "componentes": [
-   "src/components (1053)",
+   "src/components (1054)",
    "src/pages (176)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (318)",
+   "src/hooks (320)",
    "src/components (68)",
    "src/pages (25)"
   ],
   "servicos_logica": [
    "src/lib (181)",
-   "src/services (34)",
+   "src/services (35)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (916)",
+   "tests/ (920)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -41,13 +41,13 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1242)"
+  ".tsx (1243)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)",
    "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)",
    "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)",
    "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)",
-   "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)",
-   "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)"
+   "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

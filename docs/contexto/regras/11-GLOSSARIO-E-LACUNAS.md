@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df8a346a80` · branch `main` · 2026-12-09 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2e676a12c` · branch `main` · 2026-12-09 10:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -244,6 +244,7 @@
 | `secret_rotation_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `security_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `seller_achievements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `seller_bitrix_map` | EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role. | 5 colunas | migration |
 | `seller_cart_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `seller_carts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `seller_discount_limits` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -306,8 +307,7 @@
 | `user_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
-| `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
-| … +229 linhas — lista completa em `context.json` | | | |
+| … +231 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -637,7 +637,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 279/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
+- 279/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

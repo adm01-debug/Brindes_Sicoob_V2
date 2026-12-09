@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 719,
+ "migrations": 720,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -30263,7 +30263,9 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "sync-quote-bitrix"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -34163,6 +34165,93 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "seller_bitrix_map": {
+   "colunas": {
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "bitrix_seller_id": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "updated_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "seller_bitrix_map_delete_conexoes",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_bitrix_map_insert_conexoes",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_bitrix_map_select_conexoes",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "seller_bitrix_map_update_conexoes",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "bitrix_seller_id": "number",
+    "email": "string",
+    "updated_at": "string",
+    "updated_by": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "sync-quote-bitrix"
+   ],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "seller_cart_items": {
    "colunas": {
@@ -43464,7 +43553,7 @@
   {
    "nome": "check_rate_limit",
    "definida": true,
-   "usada_em": 5
+   "usada_em": 6
   },
   {
    "nome": "check_rls_enabled",
