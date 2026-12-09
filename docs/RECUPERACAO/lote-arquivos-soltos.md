@@ -43,7 +43,21 @@ verde (chunk `ProductRegistrationPage-*.js` gerado), `vitest tests/routes` 6/6.
 | `PublicQuoteApprovalPage` + `public-approval/*` | `QuoteApprovalPage` + `QuoteApprovalCard` + `QuoteSignaturePad` servindo `/approve/:token`, `/proposta/:token`, `/public/orcamento/:token/aprovacao` | descartado: dependeria de `PublicQuoteApprovalResponse`, tipo que não existe na `main`; rota pública já atendida |
 | `QuoteDetailPage` do lote | `QuoteViewPage` (histórico, versões, comentários) | descartado: duplicata com menos recursos |
 
+## Auditoria do schema do catálogo (evidência)
+
+Os 91 campos do formulário completo foram comparados com o `CREATE TABLE` real de `public.products`
+(snapshot `Promo_Gifts_V4/docs/db/BACKUP_SCHEMA_ONLY_2026-12-08.sql`, 203 colunas):
+
+- **85 têm coluna** e são persistidos.
+- **6 não têm**: `stock_unit`, `box_internal_height_cm`, `box_internal_width_cm`, `box_internal_length_cm`
+  e `country_of_origin` já são descartados/renomeados pelo bridge
+  (`supabase/functions/_shared/external-db-aliases.ts`, `PRODUCT_COLUMNS_NOT_IN_EXTERNAL_SCHEMA`);
+  `video_url` não existe (o catálogo guarda `videos` jsonb) e passou a ser filtrado no cliente.
+
+O tipo `ExternalProduct` do app declara apenas ~33 campos — é um tipo de leitura, não o contrato de escrita.
+Por isso o payload integral é repassado ao banco externo em vez de ser reduzido ao tipo local.
+
 ## Pendências que este lote revelou (não são deste escopo)
 
-- `ProductFormHelpers.tsx` na `main` referencia seções de formulário que este lote não trouxe; avaliar remoção ou port das seções.
-- Divergência de schema do catálogo: `ExternalProduct` declara ~33 campos, o formulário completo tem ~105. O payload integral é repassado ao banco externo; confirmar na Edge Function `external-db-write` quais colunas existem antes de promover campos novos na UI.
+- `ProductFormHelpers.tsx` na `main` referencia seções de formulário que este lote não trouxe; avaliar remoção ou port.
+- `video_url` do formulário não tem destino: decidir entre migrar para `videos` jsonb ou remover o campo da UI.
