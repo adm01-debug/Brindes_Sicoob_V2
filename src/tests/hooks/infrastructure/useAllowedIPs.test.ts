@@ -2,12 +2,14 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { useAllowedIPs } from '@/hooks/useAllowedIPs';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
+import { resetVisitorInfoCache } from '@/lib/visitorInfo';
 import { vi, describe, it, expect, beforeEach, type Mock } from 'vitest';
 
 // Mock Supabase
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(),
+    functions: { invoke: vi.fn() },
   },
 }));
 
@@ -16,9 +18,6 @@ vi.mock('@/contexts/AuthContext', () => ({
   useAuth: vi.fn(),
 }));
 
-// Mock fetch for current IP
-globalThis.fetch = vi.fn();
-
 describe('useAllowedIPs', () => {
   const mockUser = { id: 'user-123' };
   const mockIP = '192.168.1.1';
@@ -26,9 +25,11 @@ describe('useAllowedIPs', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     (useAuth as unknown as Mock).mockReturnValue({ user: mockUser });
-    (globalThis.fetch as Mock).mockResolvedValue({
-      json: () => Promise.resolve({ ip: mockIP }),
-    } as Response);
+    resetVisitorInfoCache();
+    (supabase.functions.invoke as unknown as Mock).mockResolvedValue({
+      data: { ip: mockIP, city: null, country_code: null },
+      error: null,
+    });
   });
 
   it('should fetch allowed IPs on mount', async () => {

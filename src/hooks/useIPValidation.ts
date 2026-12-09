@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { fetchVisitorInfo } from '@/lib/visitorInfo';
 
 interface IPValidationResult {
   isAllowed: boolean;
@@ -20,10 +21,10 @@ function valueOr<T>(value: T | null | undefined | false | "" | 0, fallback: T): 
   return value ? value as T : fallback;
 }
 
-function accessDenialMessage(result: AccessValidationResponse, currentIP: string): string {
+function accessDenialMessage(result: AccessValidationResponse, currentIP: string | null): string {
   const details = valueOr(result.details, {});
   if (result.reason === 'ip_not_whitelisted') {
-    return `Seu IP (${currentIP}) não está autorizado para acessar o sistema.`;
+    return `Seu IP (${valueOr(currentIP, 'desconhecido')}) não está autorizado para acessar o sistema.`;
   }
   if (result.reason === 'city_not_whitelisted') {
     return `Acesso negado: sua localização (${valueOr(details.detected_city, 'desconhecida')}) não está autorizada.`;
@@ -34,16 +35,19 @@ function accessDenialMessage(result: AccessValidationResponse, currentIP: string
   return 'Acesso negado';
 }
 
-function accessValidationResult(data: unknown, currentIP: string): IPValidationResult {
-  if (!data) return { isAllowed: true, currentIP, hasRestrictions: false };
+function accessValidationResult(data: unknown, knownIP: string | null): IPValidationResult {
+  if (!data) return { isAllowed: true, currentIP: knownIP, hasRestrictions: false };
   const result = data as AccessValidationResponse;
   if (result.allowed) {
     return {
       isAllowed: true,
-      currentIP,
+      currentIP: knownIP,
       hasRestrictions: result.reason !== 'no_settings',
     };
   }
+  // O IP que o servidor usou na decisão vale mais que o obtido pelo cliente.
+  const detectedIP = result.details?.detected_ip;
+  const currentIP = typeof detectedIP === 'string' && detectedIP ? detectedIP : knownIP;
   return {
     isAllowed: false,
     currentIP,
@@ -59,14 +63,9 @@ export function useIPValidation() {
 
   // Buscar IP atual do usuário
   const fetchCurrentIP = useCallback(async (): Promise<string | null> => {
-    try {
-      const response = await fetch('https://api.ipify.org?format=json');
-      const data = await response.json();
-      return data.ip;
-    } catch (error) {
-      console.error('Error fetching current IP:', error);
-      return null;
-    }
+    // IP resolvido no servidor (edge get-visitor-info): a CSP bloqueava o ipify.
+    const visitor = await fetchVisitorInfo();
+    return visitor?.ip ?? null;
   }, []);
 
   // Validar IP para um usuário específico (por email) - pré-login
@@ -93,21 +92,14 @@ export function useIPValidation() {
     setIsValidating(true);
     
     try {
+      // O IP exibido é só informativo. A decisão é do servidor: validate-access
+      // lê o IP do cabeçalho do proxy e o cliente não o declara mais, então não
+      // conseguir descobrir o IP aqui não pode mais liberar o login.
       const currentIP = await fetchCurrentIP();
-      
-      if (!currentIP) {
-        return {
-          isAllowed: false,
-          currentIP: null,
-          hasRestrictions: false,
-          error: 'Não foi possível identificar seu IP'
-        };
-      }
 
       // Chamar edge function validate-access
       const { data, error } = await supabase.functions.invoke('validate-access', {
         body: {
-          ip: currentIP,
           userAgent: navigator.userAgent,
         },
       });

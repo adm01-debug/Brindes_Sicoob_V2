@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { diagnostics } from '@/lib/diagnostics';
 import { reportError } from '@/lib/error-reporter';
+import { fetchVisitorInfo } from '@/lib/visitorInfo';
 import { type Database } from '@/integrations/supabase/types';
 
 type AllowedIP = Database['public']['Tables']['ip_whitelist']['Row'];
@@ -19,13 +20,9 @@ export function useAllowedIPs(targetUserId?: string) {
 
   // Buscar IP atual do usuário
   const fetchCurrentIP = useCallback(async () => {
-    try {
-      const response = await fetch('https://api.ipify.org?format=json');
-      const data = await response.json();
-      setCurrentIP(data.ip);
-    } catch (error) {
-      console.error('Error fetching current IP:', error);
-    }
+    // IP resolvido no servidor (edge get-visitor-info): a CSP bloqueava o ipify.
+    const visitor = await fetchVisitorInfo();
+    setCurrentIP(visitor?.ip ?? null);
   }, []);
 
   const fetchAllowedIPs = useCallback(async () => {

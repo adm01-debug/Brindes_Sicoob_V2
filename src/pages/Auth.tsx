@@ -20,6 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useAuth, type AppRole } from '@/contexts/AuthContext';
 import { useIPValidation } from '@/hooks/useIPValidation';
 import { supabase } from '@/integrations/supabase/client';
+import { checkRateLimit } from '@/lib/rateLimitCheck';
 import {
   validateLoginCredentials,
   type LoginCredentials,
@@ -566,6 +567,18 @@ export default function Auth() {
     setIpBlocked(false);
 
     try {
+      // Limite de tentativas por IP (rate-limit-check, contagem no servidor).
+      // Fail-open: só um 429 explícito interrompe o login.
+      const limit = await checkRateLimit('login');
+      if (!limit.allowed) {
+        toast({
+          variant: 'destructive',
+          title: 'Muitas tentativas',
+          description: `Aguarde ${limit.retryAfterSeconds} s e tente novamente.`,
+        });
+        return;
+      }
+
       const { error } = await signIn(data.email, data.password);
 
       if (error) {

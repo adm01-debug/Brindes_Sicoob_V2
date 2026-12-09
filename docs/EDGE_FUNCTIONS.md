@@ -5,7 +5,7 @@
 ## Convenções
 
 - **Auth**: `JWT` (verifica via `Authorization: Bearer`), `Public` (sem auth — webhook ou view pública), `Service` (cron ou Edge interna, com `INTERNAL_FUNCTION_SECRET` no cabeçalho `x-sicoob-internal-secret` antes de criar cliente `service_role`)
-- **CORS**: `Restrita` (allowlist em `_shared/cors.ts`) ou `Pública` (apenas `get-visitor-info`)
+- **CORS**: `Restrita` (allowlist em `_shared/cors.ts`) ou `Pública` (nenhuma função usa hoje; `get-visitor-info` também usa a allowlist)
 - **Validação**: `Zod` (schema), `Manual` (checks ad-hoc), `N/A` (sem body)
 - **Rate Limit**: `RPC check_rate_limit` (DB) ou `RateLimiter` (in-memory) ou `Não`
 
@@ -34,7 +34,7 @@
 | `generate-mockup` | JWT | Restrita | Zod | DB (ai) | Mockup via Gemini 2.5 Pro |
 | `generate-mockup-nanobanana` | JWT | Restrita | Zod | DB (ai) | Stub 410 legado — consolidado em `generate-mockup` (source-only, EDG-04) |
 | `generate-product-seo` | JWT | Restrita | Zod | DB (ai) | Gera meta description SEO |
-| `get-visitor-info` | Public | **Pública** | N/A | Não | Geo-IP do visitante |
+| `get-visitor-info` | Public | Restrita | N/A | RPC check_rate_limit (30/min por IP, via `runBotProtection`) | IP/cidade/país do visitante; consumido por `src/lib/visitorInfo.ts` (login, geo-bloqueio, IPs permitidos) |
 | `github-fix-config` | JWT | Restrita | N/A | Não | Tool dev — corrige tsconfig via API GitHub |
 | `health-check` | Public | Restrita | N/A | Não | Liveness probe |
 | `image-proxy` | Public | Restrita | URL allowlist | RateLimiter | Proxy anti-hotlink p/ imagens externas |
@@ -47,7 +47,7 @@
 | `product-webhook` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-public-view` | Public | Restrita | N/A | Não | Inerte: responde 410 — despublicada em 01/12 (source-only, EDG-08) |
 | `quote-sync` | JWT | Restrita | Zod | Não | Sync de orçamento (interno) |
-| `rate-limit-check` | JWT | Restrita | Zod | In-memory | Endpoint genérico de rate-limit |
+| `rate-limit-check` | Public | Restrita | Zod | RPC check_rate_limit (`request_rate_limits`, durável; fail-open) | Consulta de limite por IP (login 20, api 100, ai 20, approval 5 por min); IP por `cf-connecting-ip` > `x-real-ip` > `x-forwarded-for`; proteção de UX/anti-rajada no front, NÃO substitui a proteção de força bruta do Supabase Auth; consumido por `src/lib/rateLimitCheck.ts` no login |
 | `semantic-search` | JWT | Restrita | Zod | DB (search) | Busca semântica via pg_trgm + IA |
 | `send-digest` | Service | Restrita | N/A | Não | Job pg_cron — digest diário |
 | `send-notification` | JWT | Restrita | Zod | Não | Dispara notificação workspace |
@@ -67,7 +67,7 @@
 
 Localizados em `supabase/functions/_shared/`:
 
-- **`cors.ts`** — `getCorsHeaders(req)` (allowlist) e `publicCorsHeaders` (legacy `*` apenas para `get-visitor-info`)
+- **`cors.ts`** — `getCorsHeaders(req)` (allowlist) e `publicCorsHeaders` (legacy `*`, deprecado; `get-visitor-info` já não o usa)
 - **`zod-validate.ts`** — `parseBodyWithSchema(req, schema, corsHeaders)` + schemas reutilizáveis (`uuidSchema`, `emailSchema`, `tokenSchema`, etc.)
 - **`rate-limiter.ts`** — `RateLimiter` in-memory com presets (`ai`, `search`, `approval`)
 - **`bot-protection.ts`** — `runBotProtection(req, opts)` — UA check + rate-limit por IP + log em `bot_detection_log`

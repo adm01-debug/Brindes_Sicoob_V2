@@ -73,7 +73,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "health-check": { category: "public", rationale: "Liveness sem dependências internas para uptime monitors", gatewayVerifyJwt: false },
   "system-healthcheck": { category: "dev", rationale: "Diagnóstico global revela topologia e latência internas" },
   "migration-health-check": { category: "dev", rationale: "Metadados administrativos restritos a desenvolvedor" },
-  "get-visitor-info": { category: "public", rationale: "Geo/IP do visitante para anti-fraude" },
+  "get-visitor-info": { category: "public", rationale: "IP/cidade/país do visitante vindos do proxy (restrição por IP, geo-bloqueio); rate limit PLC-38" },
   "verify-email": {
     category: "authenticated",
     rationale: "Endpoint legado inerte; confirmação ocorre somente pelo fluxo assinado do Supabase Auth",
@@ -83,7 +83,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   },
   "log-login-attempt": { category: "public", rationale: "Telemetria de login (anti-bruteforce)" },
   "auth-integrity-check": { category: "dev", rationale: "Diagnóstico de login de contas de teste (Pré-flight QA); dev + aal2, só leitura" },
-  "rate-limit-check": { category: "public", rationale: "Rate-limit consult anonymous" },
+  "rate-limit-check": { category: "public", rationale: "Consulta de limite por IP antes do login (pré-sessão); contagem durável via RPC check_rate_limit, fail-open" },
   "commemorative-dates": { category: "public", rationale: "Calendário público" },
   "categories-api": { category: "public", rationale: "Catálogo de categorias público" },
   "materials-api": { category: "public", rationale: "Catálogo de materiais público" },
