@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
+  "sha": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 14:07 UTC",
-  "files_total": 5881,
-  "code_files": 4423,
-  "code_lines": 645528
+  "generated_at": "2026-12-09 16:07 UTC",
+  "files_total": 5882,
+  "code_files": 4424,
+  "code_lines": 645583
  },
  "version": "1.3.2",
- "facts_hash": "fd8a07f07e7e828c",
+ "facts_hash": "a6db1852dd4c9155",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -409,7 +409,7 @@
   "languages": {
    ".ts": 1734,
    ".tsx": 1662,
-   ".sql": 788,
+   ".sql": 789,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -52120,6 +52120,7 @@
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+   "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -61420,6 +61421,70 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_aal2_for_privileged_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_aal2_for_privileged_write",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_pa_budget_value_authority",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_pa_budget_value_authority",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tg_quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tg_quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
    }
   ],
   "raises": [
@@ -73025,7 +73090,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45736,
+   "lines": 45740,
    "tables": [
     "a",
     "admin_audit_log",
@@ -75026,8 +75091,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 723,
-   "lines": 68930,
+   "files": 724,
+   "lines": 68981,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -191586,6 +191651,7 @@
    "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+   "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -201082,6 +201148,70 @@
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_aal2_for_privileged_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_aal2_for_privileged_write",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "assert_pa_budget_value_authority",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "assert_pa_budget_value_authority",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tg_quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tg_quote_respects_pa_alcada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_workspace_notification_alerts",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
    }
   ],
   "guards": [
@@ -209861,7 +209991,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2147,
+   "lines": 2151,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -278280,6 +278410,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql": {
+   "path": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+   "lines": 51,
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -296419,10 +296554,38 @@
   }
  },
  "git": {
-  "sha": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
+  "sha": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "a56a9c3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)",
+    "files": [
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+    ]
+   },
+   {
+    "sha": "270ccbe",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)",
+    "files": [
+     "scripts/db/.check-runtime-refs-allowlist.json"
+    ]
+   },
+   {
+    "sha": "dbd6bc4",
+    "date": "2026-12-09",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): renova contrato da Data API [auto] (#830)",
+    "files": [
+     "scripts/db/.inventory-cache.json"
+    ]
+   },
    {
     "sha": "77b5e42",
     "date": "2026-12-09",
@@ -296879,67 +297042,6 @@
      "tests/scenarios/edge-runtime-contract.scenario.mjs",
      "tests/scripts/edge-runtime-contract.test.ts"
     ]
-   },
-   {
-    "sha": "8b2c6d5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(auth): liga o diagnóstico de login de contas de teste ao Pré-flight QA (#802)",
-    "files": [
-     "src/components/admin/qa/AuthIntegrityCard.tsx",
-     "src/hooks/useAuthIntegrityCheck.ts",
-     "src/lib/qa-seed.ts",
-     "src/pages/admin/qa/PreflightPage.tsx",
-     "src/services/authIntegrityService.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/auth-integrity-check/index.ts",
-     "tests/components/admin/AuthIntegrityCard.test.tsx",
-     "tests/edge-functions/auth-integrity-check.test.ts",
-     "tests/services/authIntegrityService.test.ts"
-    ]
-   },
-   {
-    "sha": "a42374b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(relatorios): liga o \"Enviar agora\" dos relatórios agendados à edge process-scheduled-reports (#801)",
-    "files": [
-     "docs/EDGE_FUNCTIONS.md",
-     "docs/pendencias/EDG-24-relat-rios-agendados-ui-cria-ningu-m-envia.md",
-     "src/components/reports/ScheduledReportsManager.tsx",
-     "src/hooks/useScheduledReports.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/process-scheduled-reports/index.ts",
-     "supabase/functions/process-scheduled-reports/manual-send.ts",
-     "tests/components/ScheduledReportsManager.test.tsx",
-     "tests/edge-functions/process-scheduled-reports-manual.test.ts",
-     "tests/hooks/scheduled-reports/send-now.test.ts",
-     "tests/scenarios/relatorios-agendados-cron.mjs"
-    ]
-   },
-   {
-    "sha": "192fb7a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(qualidade): liga a tabela test_suites_runs com tela, RPC de registro e gravação opcional do teste de carga (#799)",
-    "files": [
-     "docs/ROUTES.md",
-     "docs/agentes/cobertura-tabelas.md",
-     "scripts/automation.config.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "scripts/lib/test-suite-run-recorder.mjs",
-     "scripts/load-test.mjs",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/hooks/useTestSuiteRuns.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminTestSuitesPage.tsx",
-     "src/routes/config/admin.ts",
-     "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
-     "tests/hooks/useTestSuiteRuns.test.tsx",
-     "tests/pages/AdminTestSuitesPage.test.tsx",
-     "tests/rls/test_suites_runs.test.ts",
-     "tests/scripts/test-suite-run-recorder.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -296948,47 +297050,35 @@
     13
    ],
    [
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    7
+   ],
+   [
     "docs/agentes/cobertura-tabelas.md",
-    8
+    7
    ],
    [
     "src/integrations/supabase/types.ts",
     7
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    7
-   ],
-   [
-    "docs/EDGE_FUNCTIONS.md",
-    6
-   ],
-   [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    6
-   ],
-   [
     "docs/execucao/decisoes_pendentes.md",
     5
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    4
+    "docs/EDGE_FUNCTIONS.md",
+    5
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    5
    ],
    [
     "tests/rls/estrutura-legada.test.ts",
     3
    ],
    [
-    "docs/ROUTES.md",
-    3
-   ],
-   [
-    "src/components/layout/SidebarReorganized.tsx",
-    3
-   ],
-   [
-    "src/routes/config/admin.ts",
+    "src/lib/rbac/route-matrix.ts",
     3
    ],
    [
@@ -297000,11 +297090,15 @@
     2
    ],
    [
-    "src/lib/qa-seed.ts",
+    "docs/ROUTES.md",
     2
    ],
    [
-    "src/pages/admin/qa/PreflightPage.tsx",
+    "src/components/layout/SidebarReorganized.tsx",
+    2
+   ],
+   [
+    "src/routes/config/admin.ts",
     2
    ],
    [
@@ -297018,6 +297112,14 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     2
+   ],
+   [
+    "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+    1
+   ],
+   [
+    "scripts/db/.inventory-cache.json",
+    1
    ],
    [
     "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",

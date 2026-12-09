@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "77b5e42bc69a99edf5275fa97c8063f466bb5da4",
+  "commit": "a56a9c34a4f2f84a3e2e33d92cdf8a57005f9fc7",
   "branch": "main",
-  "data_commit": "2026-12-09T10:48:59-03:00",
+  "data_commit": "2026-12-09T12:54:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "a56a9c3",
+    "data": "2026-12-09",
+    "assunto": "fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)"
+   },
+   {
+    "sha": "270ccbe",
+    "data": "2026-12-09",
+    "assunto": "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)"
+   },
+   {
+    "sha": "dbd6bc4",
+    "data": "2026-12-09",
+    "assunto": "chore(inventario): renova contrato da Data API [auto] (#830)"
+   },
    {
     "sha": "77b5e42",
     "data": "2026-12-09",
@@ -116,21 +131,6 @@
     "sha": "0a81a36",
     "data": "2026-12-09",
     "assunto": "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)"
-   },
-   {
-    "sha": "1362844",
-    "data": "2026-12-09",
-    "assunto": "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)"
-   },
-   {
-    "sha": "dc7bab2",
-    "data": "2026-12-09",
-    "assunto": "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)"
-   },
-   {
-    "sha": "c1eda33",
-    "data": "2026-12-09",
-    "assunto": "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)"
    }
   ],
   "arquivos_mudados_7d": 1015,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -246,10 +246,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
-   },
-   {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
@@ -268,6 +264,10 @@
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 9
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/EDGE_FUNCTIONS.md",
@@ -305,18 +305,18 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5881,
+  "arquivos_total": 5882,
   "arquivos_codigo": 3656,
-  "linhas_codigo": 568545,
+  "linhas_codigo": 568549,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 433,
   "edge_functions": 113,
   "tabelas": 310,
-  "migrations": 723,
+  "migrations": 724,
   "cron_jobs": 44,
   "testes": 1207,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4338
+   "linhas": 4342
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2147
+   "linhas": 2151
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
