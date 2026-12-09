@@ -4456,7 +4456,7 @@
    "hooks_exportados": [
     "useAllowedIPs"
    ],
-   "linhas": 152,
+   "linhas": 149,
    "dominio": "hooks",
    "tabelas": [
     "ip_whitelist"
@@ -6362,7 +6362,7 @@
    "hooks_exportados": [
     "useGeoBlocking"
    ],
-   "linhas": 178,
+   "linhas": 182,
    "dominio": "hooks",
    "tabelas": [
     "access_security_settings",
@@ -6517,7 +6517,7 @@
    "hooks_exportados": [
     "useIPValidation"
    ],
-   "linhas": 175,
+   "linhas": 167,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

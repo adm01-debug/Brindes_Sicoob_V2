@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c55e28c00` · branch `main` · 2026-12-09 07:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2163e8d9e6` · branch `main` · 2026-12-09 08:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 395 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 396 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -458,6 +458,7 @@
 - `supabase/functions/quote-followup-reminders/index.ts`
 - `supabase/functions/quote-price-attestation/handler.ts`
 - `supabase/functions/quote-sync/index.ts`
+- `supabase/functions/rate-limit-check/index.ts`
 - `supabase/functions/rls-audit/index.ts`
 - `supabase/functions/rls-integration-tests/index.ts`
 - `supabase/functions/rls-matrix-export/index.ts`
@@ -471,8 +472,7 @@
 - `supabase/functions/send-transactional-email/index.ts`
 - `supabase/functions/send-transactional-email/resolve.ts`
 - `supabase/functions/sicoob-approval-notifications/index.ts`
-- `supabase/functions/sicoob-artwork-register/index.ts`
-- … +245 (lista completa em `context.json`)
+- … +246 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

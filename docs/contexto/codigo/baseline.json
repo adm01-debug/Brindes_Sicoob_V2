@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
+  "commit": "2163e8d9e6feb0fe4b58cb3bd410905b26d4aeed",
   "branch": "main",
-  "data_commit": "2026-12-09T04:32:06-03:00",
+  "data_commit": "2026-12-09T07:47:41Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2163e8d",
+    "data": "2026-12-09",
+    "assunto": "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)"
+   },
    {
     "sha": "4c55e28",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "9804310",
     "data": "2026-12-08",
     "assunto": "chore(db): registra no runner as 5 migrations que nunca foram aplic?veis"
-   },
-   {
-    "sha": "e3725c7",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)"
    }
   ],
-  "arquivos_mudados_7d": 933,
+  "arquivos_mudados_7d": 949,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "docs/execucao/auditoria-planejamento-2026-10-13",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 37
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -230,11 +230,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5820,
-  "arquivos_codigo": 3604,
-  "linhas_codigo": 561718,
+  "arquivos_total": 5827,
+  "arquivos_codigo": 3611,
+  "linhas_codigo": 562282,
   "rotas": 166,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 309,
   "migrations": 714,
   "cron_jobs": 44,
-  "testes": 1176,
+  "testes": 1180,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1189,
-   "linhas": 177951
+   "linhas": 177965
   },
   "src/constants": {
    "arquivos": 3,
@@ -836,15 +836,15 @@
   },
   "src/hooks": {
    "arquivos": 343,
-   "linhas": 52902
+   "linhas": 52895
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14136
   },
   "src/lib": {
-   "arquivos": 178,
-   "linhas": 24065
+   "arquivos": 180,
+   "linhas": 24172
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 214,
-   "linhas": 56502
+   "linhas": 56515
   },
   "src/routes": {
    "arquivos": 9,
@@ -872,7 +872,7 @@
   },
   "src/tests": {
    "arquivos": 3,
-   "linhas": 379
+   "linhas": 394
   },
   "src/types": {
    "arquivos": 26,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 258,
-   "linhas": 44368
+   "arquivos": 259,
+   "linhas": 44451
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -924,7 +924,7 @@
   },
   "tests/components": {
    "arquivos": 237,
-   "linhas": 36544
+   "linhas": 36560
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 42,
-   "linhas": 3522
+   "arquivos": 44,
+   "linhas": 3684
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -968,15 +968,15 @@
   },
   "tests/hooks": {
    "arquivos": 198,
-   "linhas": 21775
+   "linhas": 21836
   },
   "tests/integration": {
    "arquivos": 4,
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 103,
-   "linhas": 11402
+   "arquivos": 105,
+   "linhas": 11502
   },
   "tests/load": {
    "arquivos": 1,
@@ -1209,12 +1209,12 @@
    "linhas": 737
   },
   {
-   "arquivo": "src/hooks/useCommercialIntelligence.ts",
-   "linhas": 727
+   "arquivo": "src/pages/Auth.tsx",
+   "linhas": 728
   },
   {
-   "arquivo": "src/pages/magic-up/MagicUpConfigPanel.tsx",
-   "linhas": 723
+   "arquivo": "src/hooks/useCommercialIntelligence.ts",
+   "linhas": 727
   }
  ],
  "qualidade": {
@@ -1371,7 +1371,6 @@
    "elevenlabs-tts",
    "generate-ad-image",
    "generate-mockup-nanobanana",
-   "get-visitor-info",
    "github-fix-config",
    "magic-up-score",
    "materials-api",
@@ -1382,7 +1381,6 @@
    "product-webhook",
    "quote-price-attestation",
    "quote-public-view",
-   "rate-limit-check",
    "rls-audit",
    "rls-integration-tests",
    "rls-matrix-export",

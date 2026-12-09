@@ -3200,6 +3200,7 @@
     "crm-db-bridge",
     "detect-new-device",
     "external-db-bridge",
+    "get-visitor-info",
     "log-login-attempt",
     "mcp-keys-revoke",
     "mcp-keys-update",
@@ -3217,7 +3218,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -8328,7 +8329,9 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
+    "get-visitor-info",
     "log-login-attempt",
+    "rate-limit-check",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -8340,7 +8343,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 49
   },
   {
    "protegida": false,
@@ -8397,7 +8400,9 @@
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
+    "get-visitor-info",
     "log-login-attempt",
+    "rate-limit-check",
     "validate-access"
    ],
    "canais_realtime": [],
@@ -8409,7 +8414,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 49
   },
   {
    "protegida": true,
@@ -12859,6 +12864,7 @@
     "crm-db-bridge",
     "detect-new-device",
     "external-db-bridge",
+    "get-visitor-info",
     "log-login-attempt",
     "webauthn"
    ],
@@ -12873,7 +12879,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 69
+   "arquivos_puxados": 70
   },
   {
    "protegida": true,

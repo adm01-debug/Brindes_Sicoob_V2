@@ -1717,10 +1717,12 @@
     "bot-protection.ts",
     "cors.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/lib/visitorInfo.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -2889,25 +2891,32 @@
   {
    "nome": "rate-limit-check",
    "entrada": "supabase/functions/rate-limit-check/index.ts",
-   "arquivos": 1,
-   "linhas": 126,
+   "arquivos": 2,
+   "linhas": 209,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [],
-   "rpcs": [],
-   "env": [],
+   "rpcs": [
+    "check_rate_limit"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/lib/rateLimitCheck.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {

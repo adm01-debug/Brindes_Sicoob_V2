@@ -14424,7 +14424,7 @@
     "GeoBlockingManager"
    ],
    "export_default": null,
-   "linhas": 484,
+   "linhas": 498,
    "dominio": "components/security",
    "hooks_locais": [
     "useGeoBlocking",
@@ -17935,7 +17935,7 @@
     "Auth"
    ],
    "export_default": "Auth",
-   "linhas": 715,
+   "linhas": 728,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

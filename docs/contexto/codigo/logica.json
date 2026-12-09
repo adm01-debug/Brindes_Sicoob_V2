@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 271,
+ "total": 273,
  "por_camada": {
   "contexts": 1,
   "data": 3,
   "integrations": 3,
-  "lib": 178,
+  "lib": 180,
   "python": 12,
   "services": 34,
   "stores": 6,
@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 450,
+   "usado_por": 452,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -735,7 +735,7 @@
     "services/sicoob",
     "utils"
    ],
-   "coberto_por_testes": 20,
+   "coberto_por_testes": 24,
    "orfao": false
   },
   {
@@ -4570,6 +4570,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/rateLimitCheck.ts",
+   "camada": "lib",
+   "exports": [
+    "RateLimitCheckEndpoint",
+    "RateLimitCheckResult",
+    "checkRateLimit"
+   ],
+   "export_default": null,
+   "linhas": 35,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "rate-limit-check"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "pages"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/rbac/route-matrix.ts",
    "camada": "lib",
    "exports": [
@@ -6105,6 +6132,34 @@
     "lib"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/visitorInfo.ts",
+   "camada": "lib",
+   "exports": [
+    "VisitorInfo",
+    "countryNameFromCode",
+    "fetchVisitorInfo",
+    "resetVisitorInfoCache"
+   ],
+   "export_default": null,
+   "linhas": 72,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "get-visitor-info"
+   ],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "hooks"
+   ],
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

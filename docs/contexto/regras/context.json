@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
+  "sha": "2163e8d9e6feb0fe4b58cb3bd410905b26d4aeed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 07:49 UTC",
-  "files_total": 5820,
-  "code_files": 4362,
-  "code_lines": 637502
+  "generated_at": "2026-12-09 08:02 UTC",
+  "files_total": 5827,
+  "code_files": 4369,
+  "code_lines": 638066
  },
  "version": "1.3.2",
- "facts_hash": "c1a7f3bc844b1dec",
+ "facts_hash": "ab6d7f45a459ef7d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1700,
+   ".ts": 1707,
    ".tsx": 1644,
    ".sql": 779,
    ".mjs": 170,
@@ -63431,13 +63431,15 @@
     ],
     "invokes_transitive": [
      "crm-db-bridge",
+     "get-visitor-info",
      "log-login-attempt",
+     "rate-limit-check",
      "validate-access"
     ],
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -64375,13 +64377,15 @@
     ],
     "invokes_transitive": [
      "crm-db-bridge",
+     "get-visitor-info",
      "log-login-attempt",
+     "rate-limit-check",
      "validate-access"
     ],
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 39
+    "deps_count": 41
    },
    {
     "path": "/reset-password",
@@ -66410,9 +66414,12 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "n/d",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [],
-    "env": [],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -72288,7 +72295,7 @@
   {
    "module": "src/components",
    "files": 1189,
-   "lines": 177951,
+   "lines": 177965,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72635,7 +72642,7 @@
   {
    "module": "src/hooks",
    "files": 343,
-   "lines": 52902,
+   "lines": 52895,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -72932,8 +72939,8 @@
   },
   {
    "module": "src/lib",
-   "files": 178,
-   "lines": 24065,
+   "files": 180,
+   "lines": 24172,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -73060,6 +73067,7 @@
     "src/lib/qa-seed.ts",
     "src/lib/query-config.ts",
     "src/lib/quote-status-config.ts",
+    "src/lib/rateLimitCheck.ts",
     "src/lib/request-id-injection.ts",
     "src/lib/roles.ts",
     "src/lib/routePrefetch.ts",
@@ -73081,6 +73089,7 @@
     "src/lib/utils.ts",
     "src/lib/uxMetrics.ts",
     "src/lib/variant-matching.ts",
+    "src/lib/visitorInfo.ts",
     "src/lib/webhook-events-catalog.ts",
     "src/lib/webhook-events-payload-samples.ts",
     "src/lib/access/dev-route-telemetry.ts",
@@ -73094,15 +73103,13 @@
     "src/lib/auth/invoke-full-scope.ts",
     "src/lib/auth/login-validation.ts",
     "src/lib/auth/safe-internal-path.ts",
-    "src/lib/auth/sensitive-browser-data.ts",
-    "src/lib/auth/sso-errors.ts",
-    "src/lib/auth/step-up-error.ts"
+    "src/lib/auth/sensitive-browser-data.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 214,
-   "lines": 56502,
+   "lines": 56515,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -73553,7 +73560,7 @@
   {
    "module": "src/tests",
    "files": 3,
-   "lines": 379,
+   "lines": 394,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73564,7 +73571,8 @@
    "imports_modules": [
     "src/contexts",
     "src/hooks",
-    "src/integrations"
+    "src/integrations",
+    "src/lib"
    ],
    "file_list": [
     "src/tests/hooks/useFavorites.test.ts",
@@ -73771,8 +73779,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 258,
-   "lines": 44368,
+   "files": 259,
+   "lines": 44451,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74157,8 +74165,8 @@
   },
   {
    "module": "tests",
-   "files": 920,
-   "lines": 113087,
+   "files": 924,
+   "lines": 113426,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -79423,6 +79431,7 @@
     "supabase/functions/quote-followup-reminders/index.ts",
     "supabase/functions/quote-price-attestation/handler.ts",
     "supabase/functions/quote-sync/index.ts",
+    "supabase/functions/rate-limit-check/index.ts",
     "supabase/functions/rls-audit/index.ts",
     "supabase/functions/rls-integration-tests/index.ts",
     "supabase/functions/rls-matrix-export/index.ts",
@@ -79515,6 +79524,7 @@
     "supabase/functions/quote-price-attestation/contract.ts",
     "supabase/functions/quote-price-attestation/handler.ts",
     "supabase/functions/quote-sync/index.ts",
+    "supabase/functions/rate-limit-check/index.ts",
     "supabase/functions/rls-audit/index.ts",
     "supabase/functions/rls-integration-tests/index.ts",
     "supabase/functions/rls-matrix-export/index.ts",
@@ -79767,7 +79777,9 @@
     "supabase/functions/_shared/bot-protection.ts",
     "supabase/functions/_shared/public-endpoint-guard.ts",
     "supabase/functions/quote-approval/index.ts",
-    "supabase/functions/send-transactional-email/index.ts"
+    "supabase/functions/rate-limit-check/index.ts",
+    "supabase/functions/send-transactional-email/index.ts",
+    "tests/edge-functions/rate-limit-check-contrato.test.ts"
    ],
    "check_rls_enabled": [
     "supabase/functions/migration-health-check/index.ts"
@@ -80396,6 +80408,9 @@
    "get-app-logs": [
     "src/components/admin/telemetry/AppLogsTable.tsx"
    ],
+   "get-visitor-info": [
+    "src/lib/visitorInfo.ts"
+   ],
    "ghost-edge": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -80460,6 +80475,9 @@
     "src/hooks/useQuoteApprovalToken.ts",
     "src/pages/QuoteApprovalPage.tsx",
     "tests/scripts/check-edge-allowlist-coverage.test.ts"
+   ],
+   "rate-limit-check": [
+    "src/lib/rateLimitCheck.ts"
    ],
    "rls-audit": [
     "scripts/test-rls.mjs"
@@ -80605,10 +80623,6 @@
     "supabase/functions/github-credentials-test/index.ts",
     "supabase/functions/github-fix-config/index.ts"
    ],
-   "https://api.ipify.org": [
-    "src/hooks/useAllowedIPs.ts",
-    "src/hooks/useIPValidation.ts"
-   ],
    "https://api.pwnedpasswords.com": [
     "src/hooks/usePasswordBreachCheck.tsx"
    ],
@@ -80618,9 +80632,6 @@
    ],
    "https://api.x.com": [
     "scripts/ai-context/cenarios.mjs"
-   ],
-   "https://ipapi.co": [
-    "src/hooks/useGeoBlocking.ts"
    ],
    "https://ipwho.is": [
     "supabase/functions/get-visitor-info/index.ts",
@@ -81873,7 +81884,7 @@
     "file": "supabase/functions/rate-limit-check/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ endpoint: z.enum(['login', 'api', 'ai', 'approval']).default('api'), }",
+    "body": "{ endpoint: z.enum(RATE_LIMIT_ENDPOINTS).default('api'), }",
     "refines": [],
     "chain": []
    },
@@ -82957,6 +82968,11 @@
     "values": "\"qa+gerente@sicoob.test\", \"qa+gestor@sicoob.test\", \"qa+vendedor@sicoob.test\", \"qa+admin@sicoob.test\","
    },
    {
+    "file": "src/lib/rateLimitCheck.ts",
+    "name": "RateLimitCheckEndpoint",
+    "values": "login | approval"
+   },
+   {
     "file": "src/lib/roles.ts",
     "name": "AppRole",
     "values": "dev | gestor_compras | comprador_singular | gerente_pa | comprador_pac | agente | vendedor | supervisor"
@@ -83450,6 +83466,11 @@
     "file": "supabase/functions/qa-block-monitor/verificacoes.ts",
     "name": "TipoBloco",
     "values": "ERROR_SPIKE | RLS_VIOLATION | TELEMETRY_OFFLINE"
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "name": "RATE_LIMIT_ENDPOINTS",
+    "values": "'login', 'api', 'ai', 'approval'"
    },
    {
     "file": "supabase/functions/send-scheduled-reports/report-types.ts",
@@ -90716,6 +90737,10 @@
    },
    {
     "file": "src/hooks/useIPValidation.ts",
+    "text": "conseguir descobrir o IP aqui não pode mais liberar o login."
+   },
+   {
+    "file": "src/hooks/useIPValidation.ts",
     "text": "A regra mora no servidor: quando a validação não responde, o acesso"
    },
    {
@@ -91219,6 +91244,14 @@
     "text": "Variante tolerante: um objeto removido ou sem permissão de leitura devolve"
    },
    {
+    "file": "src/lib/rateLimitCheck.ts",
+    "text": "* Consulta a edge `rate-limit-check` (contagem durável por IP, no servidor)."
+   },
+   {
+    "file": "src/lib/rateLimitCheck.ts",
+    "text": "É apenas UX: a barreira real continua no servidor. Fail-open: qualquer falha"
+   },
+   {
     "file": "src/lib/sentry.ts",
     "text": "* Re-export do ErrorBoundary do Sentry (apenas após o load assíncrono)."
    },
@@ -91253,6 +91286,10 @@
    {
     "file": "src/lib/usage-telemetry.ts",
     "text": "erros): aqui ficam ações de negócio — quem criou orçamento, quem recomprou."
+   },
+   {
+    "file": "src/lib/visitorInfo.ts",
+    "text": "Cache de 60 s e deduplicação de chamadas simultâneas: a edge tem limite de"
    },
    {
     "file": "src/lib/access/dev-route-telemetry.ts",
@@ -91601,6 +91638,10 @@
    {
     "file": "src/pages/Auth.tsx",
     "text": "Só redireciona após carregar papéis e encerrar a validação da entrada."
+   },
+   {
+    "file": "src/pages/Auth.tsx",
+    "text": "Limite de tentativas por IP (rate-limit-check, contagem no servidor)."
    },
    {
     "file": "src/pages/Auth.tsx",
@@ -92635,8 +92676,28 @@
     "text": "Campos internos para auditoria (CRM uso interno apenas)"
    },
    {
-    "file": "supabase/functions/rate-limit-check/index.ts",
-    "text": "Rate limit configuration"
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "Contrato puro (sem Deno/rede) da edge rate-limit-check, testável no Vitest."
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "// ESCOPO: a edge é pública e este check é apenas proteção de UX/anti-rajada no"
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "bruta do Supabase Auth (rate limit de login/GoTrue), que continua sendo a"
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "barreira real. O limite de 'login' é folgado (20/min por IP) para não travar"
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "* IP do cliente para o rate limit. Prioriza cabeçalhos definidos pela borda"
+   },
+   {
+    "file": "supabase/functions/rate-limit-check/contract.ts",
+    "text": "quando permitido usa-se agora + janela (limite superior)."
    },
    {
     "file": "supabase/functions/rls-integration-tests/index.ts",
@@ -106508,6 +106569,11 @@
     "value": "2"
    },
    {
+    "file": "src/lib/rateLimitCheck.ts",
+    "name": "DEFAULT_RETRY_SECONDS",
+    "value": "60"
+   },
+   {
     "file": "src/lib/roles.ts",
     "name": "SUPERVISOR_DESCRIPTION",
     "value": "\"Aprova orçamentos e descontos, gerencia equipe e operação.\""
@@ -106606,6 +106672,11 @@
     "file": "src/lib/usage-telemetry.ts",
     "name": "EVENTO_RECOMPRA",
     "value": "'recompra_iniciada'"
+   },
+   {
+    "file": "src/lib/visitorInfo.ts",
+    "name": "CACHE_TTL_MS",
+    "value": "60"
    },
    {
     "file": "src/lib/webhook-events-payload-samples.ts",
@@ -114078,6 +114149,12 @@
     "field": "state",
     "value": "installed",
     "kind": "compara"
+   },
+   {
+    "file": "src/lib/visitorInfo.ts",
+    "field": "type",
+    "value": "region",
+    "kind": "escreve"
    },
    {
     "file": "src/lib/access/log-access-denied.ts",
@@ -121650,8 +121727,8 @@
    {
     "file": "src/hooks/useIPValidation.ts",
     "name": "accessValidationResult",
-    "params": "data: unknown, currentIP: string",
-    "body": "if (!data) return { isAllowed: true, currentIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP, hasRestrictions: result.reason !== 'no_settings', }; } return { isAllowed: false, currentIP, hasRestrictions: true, error: accessDenialMessage(result, currentIP), reason: result.reason, details: result.details, };"
+    "params": "data: unknown, knownIP: string | null",
+    "body": "if (!data) return { isAllowed: true, currentIP: knownIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP: knownIP, hasRestrictions: result.reason !== 'no_settings', }; } // O IP que o servidor usou na decisão vale mais que o obtido pelo cliente. const detectedIP = result.details?.detected_ip; const currentIP = typeof detectedIP === 'string' && detectedIP ? detectedIP : knownIP; return { isAllowed: false, current …"
    },
    {
     "file": "src/hooks/useKitBuilder.ts",
@@ -127728,6 +127805,10 @@
    {
     "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
     "name": "useGeoBlocking"
+   },
+   {
+    "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
+    "name": "marca falha (sem país) quando a edge get-visitor-info não responde"
    },
    {
     "file": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
@@ -136727,6 +136808,10 @@
    },
    {
     "file": "tests/components/pages/Auth.test.tsx",
+    "name": "não chama o login quando o servidor devolve 429 e informa quanto esperar"
+   },
+   {
+    "file": "tests/components/pages/Auth.test.tsx",
     "name": "permite abrir a recuperação de senha"
    },
    {
@@ -139634,6 +139719,34 @@
     "name": "monta o e-mail com titulo, mensagem e link quando a URL e segura"
    },
    {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "get-visitor-info (fonte)"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "lê o IP do cabeçalho do proxy, não do corpo"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "aplica o rate limit PLC-38 antes de consultar o ipwho.is"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "responde só ip, city e country_code"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "falha de geolocalização não derruba a resposta (devolve só o IP)"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "CSP não libera os provedores de IP de terceiros (a ligação passa pela edge)"
+   },
+   {
+    "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+    "name": "o front não consulta provedores de IP diretamente"
+   },
+   {
     "file": "tests/edge-functions/health-check-contrato.test.ts",
     "name": "health-check: contrato da sonda de liveness (EDG-56)"
    },
@@ -140356,6 +140469,74 @@
    {
     "file": "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
     "name": "conta por identificador: um IP barrado não barra outro"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "rate-limit-check (contrato puro)"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "mantém os limites originais por endpoint"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "monta os argumentos da RPC com chave própria e bloqueio de uma janela"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "permitido: remaining vem da RPC e resetAt é agora + janela"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "bloqueado: remaining 0 e retryAfter limitado a uma janela"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "retorno vazio da RPC não bloqueia"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "rate-limit-check (IP do cliente)"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "cf-connecting-ip vence x-real-ip e x-forwarded-for"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "x-real-ip vence x-forwarded-for forjado"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "sem os outros, usa o primeiro valor de x-forwarded-for; sem nada, unknown"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "rate-limit-check (fonte)"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "deriva o IP pelo helper local e não por getClientIp"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "conta via RPC durável e não usa mais Map em memória"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "429 com Retry-After e cabeçalhos X-RateLimit-*"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "fail-open: erro da RPC e exceção respondem allowed:true"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "endpoint inválido responde 400 e continua público no manifesto"
+   },
+   {
+    "file": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+    "name": "não devolve o IP do cliente no corpo da resposta"
    },
    {
     "file": "tests/edge-functions/sicoob-artwork-register.test.ts",
@@ -141247,7 +141428,7 @@
    },
    {
     "file": "tests/hooks/useAllowedIPs.test.ts",
-    "name": "currentIP é populado pelo ipify"
+    "name": "currentIP é populado pela edge get-visitor-info"
    },
    {
     "file": "tests/hooks/useApprovalThreshold.test.tsx",
@@ -142999,7 +143180,7 @@
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
-    "name": "fetchCurrentIP retorna o IP do ipify"
+    "name": "fetchCurrentIP retorna o IP da edge get-visitor-info"
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
@@ -143019,7 +143200,19 @@
    },
    {
     "file": "tests/hooks/useIPValidation.test.ts",
-    "name": "logLoginAttempt invoca a edge function correta"
+    "name": "fetchCurrentIP devolve null quando a edge falha (sem recorrer a terceiros)"
+   },
+   {
+    "file": "tests/hooks/useIPValidation.test.ts",
+    "name": "sem IP conhecido ainda chama validate-access (sem body.ip) e respeita o bloqueio do servidor"
+   },
+   {
+    "file": "tests/hooks/useIPValidation.test.ts",
+    "name": "sem IP conhecido e sem restrição no servidor libera (decisão é do servidor)"
+   },
+   {
+    "file": "tests/hooks/useIPValidation.test.ts",
+    "name": "logLoginAttempt envia o IP resolvido pela edge"
    },
    {
     "file": "tests/hooks/useIndustryCategoryTrends.errors.test.tsx",
@@ -149638,6 +149831,30 @@
     "name": "não cria reabertura artificial para %s"
    },
    {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "checkRateLimit"
+   },
+   {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "libera quando a edge responde 200"
+   },
+   {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "bloqueia no 429 usando o cabeçalho Retry-After"
+   },
+   {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "bloqueia no 429 lendo retryAfter do corpo quando o cabeçalho falta"
+   },
+   {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "usa 60 s quando o 429 não informa o prazo"
+   },
+   {
+    "file": "tests/lib/rateLimitCheck.test.ts",
+    "name": "fail-open: erro que não é 429 e exceção liberam o acesso"
+   },
+   {
     "file": "tests/lib/rbac-permissions.test.ts",
     "name": "RBAC Permission Matrix"
    },
@@ -150992,6 +151209,30 @@
    {
     "file": "tests/lib/validate.test.ts",
     "name": "returns false for zero/negative/NaN"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "fetchVisitorInfo"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "chama a edge get-visitor-info e normaliza a resposta"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "guarda em cache e junta chamadas simultâneas (limite de 30/min da edge)"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "devolve null em erro da edge, em corpo inválido e em exceção, sem cachear a falha"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "countryNameFromCode"
+   },
+   {
+    "file": "tests/lib/visitorInfo.test.ts",
+    "name": "traduz o código ISO para português"
    },
    {
     "file": "tests/lib/web-push.test.ts",
@@ -160018,8 +160259,16 @@
     "call": "invoke("
    },
    {
+    "file": "src/lib/rateLimitCheck.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/lib/theme-presets.ts",
     "call": ".add('theme-transitioning'"
+   },
+   {
+    "file": "src/lib/visitorInfo.ts",
+    "call": "invoke("
    },
    {
     "file": "src/lib/access/log-access-denied.ts",
@@ -181610,6 +181859,9 @@
       "escreve:supabase/functions/trends-insights/index.ts",
       "escreve:supabase/functions/voice-agent/systemPrompt.ts"
      ],
+     "region": [
+      "escreve:src/lib/visitorInfo.ts"
+     ],
      "solid": [
       "escreve:src/lib/bi/pptxGenerator.ts"
      ],
@@ -187942,6 +188194,7 @@
    "supabase/functions/quote-followup-reminders/index.ts",
    "supabase/functions/quote-price-attestation/handler.ts",
    "supabase/functions/quote-sync/index.ts",
+   "supabase/functions/rate-limit-check/index.ts",
    "supabase/functions/rls-audit/index.ts",
    "supabase/functions/rls-integration-tests/index.ts",
    "supabase/functions/rls-matrix-export/index.ts",
@@ -227495,7 +227748,7 @@
   },
   "src/components/security/GeoBlockingManager.tsx": {
    "path": "src/components/security/GeoBlockingManager.tsx",
-   "lines": 484,
+   "lines": 498,
    "exports": [
     "function GeoBlockingManager"
    ],
@@ -230383,7 +230636,7 @@
   },
   "src/hooks/useAllowedIPs.ts": {
    "path": "src/hooks/useAllowedIPs.ts",
-   "lines": 152,
+   "lines": 149,
    "exports": [
     "function useAllowedIPs"
    ],
@@ -230410,9 +230663,6 @@
      "id"
     ]
    },
-   "external_urls": [
-    "https://api.ipify.org"
-   ],
    "params": [
     {
      "name": "UNKNOWN_ERROR_MESSAGE",
@@ -233288,7 +233538,7 @@
   },
   "src/hooks/useGeoBlocking.ts": {
    "path": "src/hooks/useGeoBlocking.ts",
-   "lines": 178,
+   "lines": 182,
    "exports": [
     "function useGeoBlocking"
    ],
@@ -233326,9 +233576,6 @@
      "id"
     ]
    },
-   "external_urls": [
-    "https://ipapi.co/json/…"
-   ],
    "params": [
     {
      "name": "UNKNOWN_ERROR_MESSAGE",
@@ -233425,7 +233672,7 @@
   },
   "src/hooks/useIPValidation.ts": {
    "path": "src/hooks/useIPValidation.ts",
-   "lines": 175,
+   "lines": 167,
    "exports": [
     "function useIPValidation"
    ],
@@ -233433,11 +233680,9 @@
     "log-login-attempt",
     "validate-access"
    ],
-   "external_urls": [
-    "https://api.ipify.org"
-   ],
    "rule_comments": [
     "Validação completa acontece após login via edge function",
+    "conseguir descobrir o IP aqui não pode mais liberar o login.",
     "A regra mora no servidor: quando a validação não responde, o acesso"
    ],
    "hooks": [
@@ -233446,8 +233691,8 @@
    "calc_fns": [
     {
      "name": "accessValidationResult",
-     "params": "data: unknown, currentIP: string",
-     "body": "if (!data) return { isAllowed: true, currentIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP, hasRestrictions: result.reason !== 'no_settings', }; } return { isAllowed: false, currentIP, hasRestrictions: true, error: accessDenialMessage(result, currentIP), reason: result.reason, details: result.details, };"
+     "params": "data: unknown, knownIP: string | null",
+     "body": "if (!data) return { isAllowed: true, currentIP: knownIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP: knownIP, hasRestrictions: result.reason !== 'no_settings', }; } // O IP que o servidor usou na decisão vale mais que o obtido pelo cliente. const detectedIP = result.details?.detected_ip; const currentIP = typeof detectedIP === 'string' && detectedIP ? detectedIP : knownIP; return { isAllowed: false, current …"
     }
    ],
    "side_effects": [
@@ -243453,6 +243698,37 @@
     }
    ]
   },
+  "src/lib/rateLimitCheck.ts": {
+   "path": "src/lib/rateLimitCheck.ts",
+   "lines": 35,
+   "exports": [
+    "type RateLimitCheckEndpoint",
+    "type RateLimitCheckResult",
+    "function checkRateLimit"
+   ],
+   "invokes": [
+    "rate-limit-check"
+   ],
+   "enums": [
+    {
+     "name": "RateLimitCheckEndpoint",
+     "values": "login | approval"
+    }
+   ],
+   "params": [
+    {
+     "name": "DEFAULT_RETRY_SECONDS",
+     "value": "60"
+    }
+   ],
+   "rule_comments": [
+    "* Consulta a edge `rate-limit-check` (contagem durável por IP, no servidor).",
+    "É apenas UX: a barreira real continua no servidor. Fail-open: qualquer falha"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/lib/request-id-injection.ts": {
    "path": "src/lib/request-id-injection.ts",
    "lines": 44,
@@ -243982,6 +244258,38 @@
     "function findMatchingColorIndex"
    ],
    "doc": "Variant matching helpers — usados pelo SyncedZoomGallery e ComparisonDuelView para sincronizar troca de variante entre produtos comparados."
+  },
+  "src/lib/visitorInfo.ts": {
+   "path": "src/lib/visitorInfo.ts",
+   "lines": 72,
+   "exports": [
+    "interface VisitorInfo",
+    "function fetchVisitorInfo",
+    "function countryNameFromCode",
+    "function resetVisitorInfoCache"
+   ],
+   "invokes": [
+    "get-visitor-info"
+   ],
+   "params": [
+    {
+     "name": "CACHE_TTL_MS",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "region",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Cache de 60 s e deduplicação de chamadas simultâneas: a edge tem limite de"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
   },
   "src/lib/webhook-events-catalog.ts": {
    "path": "src/lib/webhook-events-catalog.ts",
@@ -247587,7 +247895,7 @@
   },
   "src/pages/Auth.tsx": {
    "path": "src/pages/Auth.tsx",
-   "lines": 715,
+   "lines": 728,
    "exports": [
     "function Auth"
    ],
@@ -247607,6 +247915,7 @@
    ],
    "rule_comments": [
     "Só redireciona após carregar papéis e encerrar a validação da entrada.",
+    "Limite de tentativas por IP (rate-limit-check, contagem no servidor).",
     "Telemetria não pode manter o formulário bloqueado quando o serviço"
    ]
   },
@@ -256669,7 +256978,7 @@
   },
   "src/tests/hooks/infrastructure/useAllowedIPs.test.ts": {
    "path": "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-   "lines": 141,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "useAllowedIPs",
@@ -256681,10 +256990,11 @@
   },
   "src/tests/hooks/infrastructure/useGeoBlocking.test.ts": {
    "path": "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-   "lines": 181,
+   "lines": 195,
    "is_test": true,
    "tests": [
     "useGeoBlocking",
+    "marca falha (sem país) quando a edge get-visitor-info não responde",
     "should fetch countries and settings on mount",
     "should add a country correctly",
     "should toggle blocking enabled status",
@@ -266726,21 +267036,56 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/rate-limit-check/contract.ts": {
+   "path": "supabase/functions/rate-limit-check/contract.ts",
+   "lines": 106,
+   "exports": [
+    "const RATE_LIMIT_ENDPOINTS",
+    "type RateLimitEndpoint",
+    "interface RateLimitConfig",
+    "const RATE_LIMITS",
+    "function rateLimitClientIp",
+    "function rateLimitStoreEndpoint",
+    "function rpcArgs",
+    "interface RateLimitDecision",
+    "function interpretRpcResult"
+   ],
+   "enums": [
+    {
+     "name": "RATE_LIMIT_ENDPOINTS",
+     "values": "'login', 'api', 'ai', 'approval'"
+    }
+   ],
+   "rule_comments": [
+    "Contrato puro (sem Deno/rede) da edge rate-limit-check, testável no Vitest.",
+    "// ESCOPO: a edge é pública e este check é apenas proteção de UX/anti-rajada no",
+    "bruta do Supabase Auth (rate limit de login/GoTrue), que continua sendo a",
+    "barreira real. O limite de 'login' é folgado (20/min por IP) para não travar",
+    "* IP do cliente para o rate limit. Prioriza cabeçalhos definidos pela borda",
+    "quando permitido usa-se agora + janela (limite superior)."
+   ],
+   "doc": "Contrato puro (sem Deno/rede) da edge rate-limit-check, testável no Vitest. A contagem é durável: vive na RPC public.check_rate_limit (tabela request_rate_limits), a mesma usada por runBotProtection. O Map em memória anterior zerava a cada cold start/réplica e não limitava de fato. ESCOPO: a edge é …"
+  },
   "supabase/functions/rate-limit-check/index.ts": {
    "path": "supabase/functions/rate-limit-check/index.ts",
-   "lines": 126,
+   "lines": 103,
+   "rpc": [
+    "check_rate_limit"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
    "zod": [
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ endpoint: z.enum(['login', 'api', 'ai', 'approval']).default('api'), }",
+     "body": "{ endpoint: z.enum(RATE_LIMIT_ENDPOINTS).default('api'), }",
      "refines": [],
      "chain": []
     }
    ],
-   "rule_comments": [
-    "Rate limit configuration"
-   ]
+   "uses_service_role": true
   },
   "supabase/functions/rls-audit/index.ts": {
    "path": "supabase/functions/rls-audit/index.ts",
@@ -277740,7 +278085,7 @@
   },
   "tests/components/pages/Auth.test.tsx": {
    "path": "tests/components/pages/Auth.test.tsx",
-   "lines": 90,
+   "lines": 106,
    "is_test": true,
    "routes": [
     {
@@ -277759,6 +278104,7 @@
     "associa erros aos campos e não envia credenciais inválidas",
     "permite mostrar e ocultar a senha com estado anunciado",
     "envia o formulário válido uma vez e recupera o botão após erro",
+    "não chama o login quando o servidor devolve 429 e informa quanto esperar",
     "permite abrir a recuperação de senha"
    ]
   },
@@ -279319,6 +279665,24 @@
     "monta o e-mail com titulo, mensagem e link quando a URL e segura"
    ]
   },
+  "tests/edge-functions/get-visitor-info-contrato.test.ts": {
+   "path": "tests/edge-functions/get-visitor-info-contrato.test.ts",
+   "lines": 51,
+   "is_test": true,
+   "rule_comments": [
+    "rate limit antes de qualquer consulta paga."
+   ],
+   "doc": "get-visitor-info: fonte confiável de IP/cidade/país para o front (substitui ipify/ipapi, bloqueados pela CSP). Trava o que a LGPD e o PLC-38 exigem: só ip/city/country_code e rate limit antes de qualquer consulta paga.",
+   "tests": [
+    "get-visitor-info (fonte)",
+    "lê o IP do cabeçalho do proxy, não do corpo",
+    "aplica o rate limit PLC-38 antes de consultar o ipwho.is",
+    "responde só ip, city e country_code",
+    "falha de geolocalização não derruba a resposta (devolve só o IP)",
+    "CSP não libera os provedores de IP de terceiros (a ligação passa pela edge)",
+    "o front não consulta provedores de IP diretamente"
+   ]
+  },
   "tests/edge-functions/health-check-contrato.test.ts": {
    "path": "tests/edge-functions/health-check-contrato.test.ts",
    "lines": 43,
@@ -279656,6 +280020,37 @@
     "conta por identificador: um IP barrado não barra outro"
    ],
    "uses_service_role": true
+  },
+  "tests/edge-functions/rate-limit-check-contrato.test.ts": {
+   "path": "tests/edge-functions/rate-limit-check-contrato.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "rpc": [
+    "check_rate_limit"
+   ],
+   "rule_comments": [
+    "* rate-limit-check: contagem durável na RPC check_rate_limit (mesma de runBotProtection),"
+   ],
+   "doc": "rate-limit-check: contagem durável na RPC check_rate_limit (mesma de runBotProtection), contrato JSON/429 preservado e fail-open. Antes era um Map em memória que zerava a cada cold start e, portanto, não limitava de fato no Supabase.",
+   "tests": [
+    "rate-limit-check (contrato puro)",
+    "mantém os limites originais por endpoint",
+    "monta os argumentos da RPC com chave própria e bloqueio de uma janela",
+    "permitido: remaining vem da RPC e resetAt é agora + janela",
+    "bloqueado: remaining 0 e retryAfter limitado a uma janela",
+    "retorno vazio da RPC não bloqueia",
+    "rate-limit-check (IP do cliente)",
+    "cf-connecting-ip vence x-real-ip e x-forwarded-for",
+    "x-real-ip vence x-forwarded-for forjado",
+    "sem os outros, usa o primeiro valor de x-forwarded-for; sem nada, unknown",
+    "rate-limit-check (fonte)",
+    "deriva o IP pelo helper local e não por getClientIp",
+    "conta via RPC durável e não usa mais Map em memória",
+    "429 com Retry-After e cabeçalhos X-RateLimit-*",
+    "fail-open: erro da RPC e exceção respondem allowed:true",
+    "endpoint inválido responde 400 e continua público no manifesto",
+    "não devolve o IP do cliente no corpo da resposta"
+   ]
   },
   "tests/edge-functions/sicoob-artwork-register.test.ts": {
    "path": "tests/edge-functions/sicoob-artwork-register.test.ts",
@@ -280173,7 +280568,7 @@
   },
   "tests/hooks/useAllowedIPs.test.ts": {
    "path": "tests/hooks/useAllowedIPs.test.ts",
-   "lines": 71,
+   "lines": 75,
    "is_test": true,
    "doc": "useAllowedIPs — testes funcionais.",
    "tests": [
@@ -280182,7 +280577,7 @@
     "isIPAllowed permite tudo quando lista vazia",
     "isIPAllowed bloqueia IPs não cadastrados quando há restrição",
     "addIP retorna erro ",
-    "currentIP é populado pelo ipify"
+    "currentIP é populado pela edge get-visitor-info"
    ]
   },
   "tests/hooks/useApprovalThreshold.test.tsx": {
@@ -281160,20 +281555,20 @@
   },
   "tests/hooks/useIPValidation.test.ts": {
    "path": "tests/hooks/useIPValidation.test.ts",
-   "lines": 83,
+   "lines": 140,
    "is_test": true,
-   "rule_comments": [
-    "Não deve crashar; já validamos via mockFunctionsInvoke implicitamente."
-   ],
-   "doc": "useIPValidation — testes funcionais. Mocks: fetch (ipify) + supabase.functions.invoke (validate-access / log-login-attempt).",
+   "doc": "useIPValidation — testes funcionais. Mocks: supabase.functions.invoke (get-visitor-info / validate-access / log-login-attempt). O IP vem da edge get-visitor-info (a CSP bloqueava o ipify) e o cliente não declara IP ao servidor.",
    "tests": [
     "useIPValidation",
-    "fetchCurrentIP retorna o IP do ipify",
+    "fetchCurrentIP retorna o IP da edge get-visitor-info",
     "validateIPForUser retorna allowed=true (validação real é pós-login)",
     "validateIPForAuthenticatedUser bloqueia quando edge function diz no",
     "fail-closed quando edge function dá erro",
     "retorna mensagem específica para city_not_whitelisted",
-    "logLoginAttempt invoca a edge function correta"
+    "fetchCurrentIP devolve null quando a edge falha (sem recorrer a terceiros)",
+    "sem IP conhecido ainda chama validate-access (sem body.ip) e respeita o bloqueio do servidor",
+    "sem IP conhecido e sem restrição no servidor libera (decisão é do servidor)",
+    "logLoginAttempt envia o IP resolvido pela edge"
    ]
   },
   "tests/hooks/useIndustryCategoryTrends.errors.test.tsx": {
@@ -284592,6 +284987,22 @@
     "não cria reabertura artificial para %s"
    ]
   },
+  "tests/lib/rateLimitCheck.test.ts": {
+   "path": "tests/lib/rateLimitCheck.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "errors": [
+    "não é json"
+   ],
+   "tests": [
+    "checkRateLimit",
+    "libera quando a edge responde 200",
+    "bloqueia no 429 usando o cabeçalho Retry-After",
+    "bloqueia no 429 lendo retryAfter do corpo quando o cabeçalho falta",
+    "usa 60 s quando o 429 não informa o prazo",
+    "fail-open: erro que não é 429 e exceção liberam o acesso"
+   ]
+  },
   "tests/lib/rbac-permissions.test.ts": {
    "path": "tests/lib/rbac-permissions.test.ts",
    "lines": 137,
@@ -285143,6 +285554,19 @@
     "isPositiveNumber",
     "returns true for positive numbers",
     "returns false for zero/negative/NaN"
+   ]
+  },
+  "tests/lib/visitorInfo.test.ts": {
+   "path": "tests/lib/visitorInfo.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "fetchVisitorInfo",
+    "chama a edge get-visitor-info e normaliza a resposta",
+    "guarda em cache e junta chamadas simultâneas (limite de 30/min da edge)",
+    "devolve null em erro da edge, em corpo inválido e em exceção, sem cachear a falha",
+    "countryNameFromCode",
+    "traduz o código ISO para português"
    ]
   },
   "tests/lib/web-push.test.ts": {
@@ -290723,10 +291147,39 @@
   }
  },
  "git": {
-  "sha": "4c55e28c004acb52c3945d8a916696a6f7bf70a9",
+  "sha": "2163e8d9e6feb0fe4b58cb3bd410905b26d4aeed",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2163e8d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
+    "files": [
+     "docs/EDGE_FUNCTIONS.md",
+     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
+     "src/components/security/GeoBlockingManager.tsx",
+     "src/hooks/useAllowedIPs.ts",
+     "src/hooks/useGeoBlocking.ts",
+     "src/hooks/useIPValidation.ts",
+     "src/lib/rateLimitCheck.ts",
+     "src/lib/visitorInfo.ts",
+     "src/pages/Auth.tsx",
+     "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
+     "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/rate-limit-check/contract.ts",
+     "supabase/functions/rate-limit-check/index.ts",
+     "tests/components/pages/Auth.test.tsx",
+     "tests/edge-functions/get-visitor-info-contrato.test.ts",
+     "tests/edge-functions/rate-limit-check-contrato.test.ts",
+     "tests/hooks/useAllowedIPs.test.ts",
+     "tests/hooks/useIPValidation.test.ts",
+     "tests/lib/rateLimitCheck.test.ts",
+     "tests/lib/visitorInfo.test.ts"
+    ]
+   },
    {
     "sha": "4c55e28",
     "date": "2026-12-09",
@@ -291206,22 +291659,16 @@
      ".github/workflows/security.yml",
      ".github/workflows/sicoob-ci.yml"
     ]
-   },
-   {
-    "sha": "8261e85",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(qa62): agenda o monitor de erros e corrige a auth do cron (recupera a #629) (#699)",
-    "files": [
-     "supabase/functions/error-monitor/index.ts",
-     "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
     9
+   ],
+   [
+    "supabase/functions/_shared/edge-authz-manifest.ts",
+    5
    ],
    [
     "src/lib/rbac/route-matrix.ts",
@@ -291236,16 +291683,16 @@
     4
    ],
    [
-    "supabase/functions/_shared/edge-authz-manifest.ts",
-    4
-   ],
-   [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     3
    ],
    [
     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
     3
+   ],
+   [
+    "docs/EDGE_FUNCTIONS.md",
+    2
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
@@ -291284,19 +291731,15 @@
     2
    ],
    [
-    "docs/NOTIFICATION_SYSTEM.md",
+    "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
     1
    ],
    [
-    "src/hooks/useNotificationChannels.ts",
+    "src/components/security/GeoBlockingManager.tsx",
     1
    ],
    [
-    "src/hooks/useNotificationTemplates.ts",
-    1
-   ],
-   [
-    "src/lib/notification-channel-catalog.ts",
+    "src/hooks/useAllowedIPs.ts",
     1
    ]
   ]

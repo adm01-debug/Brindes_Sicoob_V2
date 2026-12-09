@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3349)",
+   "TypeScript (3356)",
    "Markdown (976)",
    "SQL (779)",
    "JSON (300)",
@@ -1708,6 +1708,10 @@
     "arquivos": 3
    },
    {
+    "host": "ipwho.is",
+    "arquivos": 3
+   },
+   {
     "host": "projeto.supabase.co",
     "arquivos": 3
    },
@@ -1717,10 +1721,6 @@
    },
    {
     "host": "api.elevenlabs.io",
-    "arquivos": 2
-   },
-   {
-    "host": "api.ipify.org",
     "arquivos": 2
    },
    {
@@ -1737,10 +1737,6 @@
    },
    {
     "host": "images.unsplash.com",
-    "arquivos": 2
-   },
-   {
-    "host": "ipwho.is",
     "arquivos": 2
    },
    {
@@ -1989,10 +1985,6 @@
    },
    {
     "host": "invasor.invalid",
-    "arquivos": 1
-   },
-   {
-    "host": "ipapi.co",
     "arquivos": 1
    },
    {

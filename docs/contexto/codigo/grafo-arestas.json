@@ -8983,7 +8983,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/diagnostics.ts",
-   "src/lib/error-reporter.ts"
+   "src/lib/error-reporter.ts",
+   "src/lib/visitorInfo.ts"
   ],
   "src/hooks/useAuthIntegrityCheck.ts": [
    "src/services/authIntegrityService.ts"
@@ -9281,7 +9282,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/diagnostics.ts",
-   "src/lib/error-reporter.ts"
+   "src/lib/error-reporter.ts",
+   "src/lib/visitorInfo.ts"
   ],
   "src/hooks/useGlobalShortcuts.ts": [
    "src/stores/oracleVoiceBridge.ts"
@@ -9300,7 +9302,8 @@
    "src/lib/fetch-print-areas.ts"
   ],
   "src/hooks/useIPValidation.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/visitorInfo.ts"
   ],
   "src/hooks/useIntelligenceExport.ts": [
    "src/hooks/useCommercialIntelligence.ts",
@@ -10309,6 +10312,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/telemetry/structuredLogger.ts"
   ],
+  "src/lib/rateLimitCheck.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/lib/request-id-injection.ts": [
    "src/lib/telemetry/requestId.ts"
   ],
@@ -10404,6 +10410,9 @@
    "src/lib/validations/profileSchema.ts",
    "src/lib/validations/quoteSchema.ts"
   ],
+  "src/lib/visitorInfo.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/lib/webhook-events-payload-samples.ts": [
    "src/lib/webhook-events-catalog.ts"
   ],
@@ -10459,6 +10468,7 @@
    "src/lib/auth/safe-internal-path.ts",
    "src/lib/auth/sso-errors.ts",
    "src/lib/diagnostics.ts",
+   "src/lib/rateLimitCheck.ts",
    "src/pages/auth/AuthBranding.tsx"
   ],
   "src/pages/BusinessIntelligencePage.tsx": [
@@ -13787,7 +13797,8 @@
    "supabase/functions/_shared/zod-validate.ts"
   ],
   "supabase/functions/rate-limit-check/index.ts": [
-   "supabase/functions/_shared/cors.ts"
+   "supabase/functions/_shared/cors.ts",
+   "supabase/functions/rate-limit-check/contract.ts"
   ],
   "supabase/functions/rls-audit/index.ts": [
    "supabase/functions/_shared/authorize.ts",

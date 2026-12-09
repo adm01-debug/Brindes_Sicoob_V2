@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4c55e28c00` · branch `main` · 2026-12-09 07:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2163e8d9e6` · branch `main` · 2026-12-09 08:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1286,6 +1286,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `recent` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `recommended` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `recovered` | compara, escreve | `src/hooks/useBridgeStatusBanner.ts`<br>`src/lib/error-reporter.ts`<br>`src/lib/external-db/bridge-status-events.ts`<br>`src/lib/external-db/bridge-telemetry-client.ts`<br>`src/lib/external-db/cold-start-recorder.ts`<br>… +2 |
+| `type` | `region` | escreve | `src/lib/visitorInfo.ts` |
 | `type` | `related` | escreve | `src/components/search/SmartSuggestions.tsx` |
 | `type` | `remove` | compara, escreve | `src/components/cart/CartUtilComponents.tsx`<br>`src/pages/seller-carts/useSellerCartsPage.ts` |
 | `type` | `request` | compara | `src/components/dev/DiagnosticOverlay.tsx`<br>`src/lib/diagnostics.ts` |
@@ -1463,8 +1464,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `scope_mismatch` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
 | `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
-| `status` | `sent` | compara, escreve, filtra | `src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/settings/NotificationOmnichannelPanel.tsx`<br>`src/hooks/useSalesHistory.ts`<br>… +11 |
-| … +138 linhas — lista completa em `context.json` | | | |
+| … +139 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1578,6 +1578,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OrderStatus | rascunho \| enviado_gestor \| aprovado_gestor \| enviado_vendedor \| em_producao \| em_separacao \| em_transporte \| entregue \| concluido \| cancelado | `src/lib/order-status-config.ts` |
 | PrivateStorageBucket | personalization-images \| mockup-art-files \| supplier-logos \| product-videos | `src/lib/private-storage.ts` |
 | QA_SEED_EMAILS | "qa+gerente@sicoob.test", "qa+gestor@sicoob.test", "qa+vendedor@sicoob.test", "qa+admin@sicoob.test", | `src/lib/qa-seed.ts` |
+| RateLimitCheckEndpoint | login \| approval | `src/lib/rateLimitCheck.ts` |
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
 | SicoobFulfillmentStatus | in_production \| in_separation \| in_transit \| delivered \| completed \| cancelled | `src/lib/sicoob-status-config.ts` |
 | UntypedTable | product_component_locations \| product_component_location_techniques \| product_group_components \| product_group_locations \| product_group_location_techniques \| password_reset_requests \| roles | `src/lib/supabase-untyped.ts` |
@@ -1677,6 +1678,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | NotificationChannel | app \| email \| whatsapp | `supabase/functions/dispatch-notification-queue/notification-channels.ts` |
 | HealthStatus | Healthy \| Degraded \| Critical | `supabase/functions/monthly-health-report/report-data.ts` |
 | TipoBloco | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `supabase/functions/qa-block-monitor/verificacoes.ts` |
+| RATE_LIMIT_ENDPOINTS | 'login', 'api', 'ai', 'approval' | `supabase/functions/rate-limit-check/contract.ts` |
 | SCHEDULED_REPORT_TYPES | "sales", "quotes", "clients", "products", "orders", | `supabase/functions/send-scheduled-reports/report-types.ts` |
 | DocumentPurpose | invoice_pdf \| invoice_xml \| delivery_proof \| artwork \| artwork_pdf | `supabase/functions/sicoob-document-ingest/inspection.ts` |
 | RegistrationState | not_attempted \| confirmed \| rejected \| unknown | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
@@ -2011,7 +2013,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/rate-limit-check/index.ts`, z.object):
   ```ts
-  { endpoint: z.enum(['login', 'api', 'ai', 'approval']).default('api'), }
+  { endpoint: z.enum(RATE_LIMIT_ENDPOINTS).default('api'), }
   ```
 - **BodySchema** (`supabase/functions/secrets-manager/index.ts`, z.object):
   ```ts
@@ -3261,9 +3263,9 @@ _nenhum item encontrado_
   ```
   const result = await invokeExternalRpc<CustomizationPriceResponse>( 'fn_get_customization_price', { p_area_id: params.areaId, p_quantidade: params.quantidade, p_num_cores: params.numCores ?? 1, p_largura_cm: params.larguraCm ?? null, p_altura_cm: params.alturaCm ?? null, } ); return adaptPriceResponse(result as unknown as Record<string, unknown>);
   ```
-- **accessValidationResult(data: unknown, currentIP: string)** — `src/hooks/useIPValidation.ts`
+- **accessValidationResult(data: unknown, knownIP: string | null)** — `src/hooks/useIPValidation.ts`
   ```
-  if (!data) return { isAllowed: true, currentIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP, hasRestrictions: result.reason !== 'no_settings', }; } return { isAllowed: false, currentIP, hasRestrictions: true, error: accessDenialMessage(result, currentIP), reason: result.reason, details: result.details, };
+  if (!data) return { isAllowed: true, currentIP: knownIP, hasRestrictions: false }; const result = data as AccessValidationResponse; if (result.allowed) { return { isAllowed: true, currentIP: knownIP, hasRestrictions: result.reason !== 'no_settings', }; } // O IP que o servidor usou na decisão vale mais que o obtido pelo cliente. const detectedIP = result.details?.detected_ip; const currentIP = typeof detectedIP === 'string' && detectedIP ? detectedIP : knownIP; return { isAllowed: false, current …
   ```
 - **kitValidationErrors(box: KitBox | null, items: KitItem[], volumeUsagePercent: number, itemsWeight: number,)** — `src/hooks/useKitBuilder.ts`
   ```
@@ -5253,7 +5255,7 @@ _nenhum item encontrado_
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
 | `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +308 linhas — lista completa em `context.json` | | |
+| … +310 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6120,7 +6122,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8314 testes em 961 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8355 testes em 965 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6221,6 +6223,7 @@ _nenhum item encontrado_
 | `tests/components/PriceFreshnessBadge.invalid-dates.test.tsx` | 17 | PriceFreshnessBadge — datas ausentes/inválidas · variant inline (PDP, sempre renderiza) · mostra  · mostra  … |
 | `tests/components/products/ColumnSelector.test.tsx` | 17 | ColumnSelector · shows all 5 options on a 1600px screen · hides options whose minWidth exceeds screen width · shows only 3-col option on a 400px screen (mobile) … |
 | `tests/edge-functions/hub-notificacoes-edge.test.ts` | 17 | catálogo de canais · linha ausente = ativo; só is_active=false desliga; NULL conta como ativo · lê só name e is_active (config nunca sai do banco) e usa cache de 60 s · catálogo fora do ar não cala ninguém: canal segue ativo e o erro é logado … |
+| `tests/edge-functions/rate-limit-check-contrato.test.ts` | 17 | rate-limit-check (contrato puro) · mantém os limites originais por endpoint · monta os argumentos da RPC com chave própria e bloqueio de uma janela · permitido: remaining vem da RPC e resetAt é agora + janela … |
 | `tests/hooks/voice-modules.test.ts` | 17 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry non-retryable errors … |
 | `tests/lib/external-db-catalog-quality.test.ts` | 17 | catálogo: detecção de campos ausentes · considera foto em qualquer das três fontes · aceita categoria principal ou principal secundária · aceita descrição longa ou curta … |
 | `tests/lib/external-db-immutable-cache.test.ts` | 17 | immutableCache.getCachedByIds — básico · cache miss puro: 1 chamada bridge com filtro id=in.(...) · cache hit puro: 0 chamadas bridge · hit parcial: bridge é chamada só com os ids faltantes … |
@@ -6349,6 +6352,7 @@ _nenhum item encontrado_
 | `tests/functions/scheduled-report-email.test.ts` | 10 | sendScheduledReportEmail · falha sem chave do provedor e não avança o agendamento · não avança o agendamento quando Resend responde HTTP %s · confirma o ciclo quando o provedor responde 409 para a chave do ciclo … |
 | `tests/hooks/useBulkSelection-extended.test.ts` | 10 | useBulkSelection — extended · starts empty · toggleItem adds item · toggleItem removes when toggled again … |
 | `tests/hooks/useDebounce-extended.test.ts` | 10 | useDebounce — extended · returns initial value immediately · does not update before delay · updates exactly at delay … |
+| `tests/hooks/useIPValidation.test.ts` | 10 | useIPValidation · fetchCurrentIP retorna o IP da edge get-visitor-info · validateIPForUser retorna allowed=true (validação real é pós-login) · validateIPForAuthenticatedUser bloqueia quando edge function diz no … |
 | `tests/hooks/useScroll.test.ts` | 10 | useScroll · starts at top · accepts custom threshold · useScrollDirection … |
 | `tests/hooks/useZoneCollapse.test.ts` | 10 | useZoneCollapse · inicia com todas as zonas expandidas (collapsed=false) por padrão · toggle alterna o estado de uma zona específica sem afetar as outras · expand reabre uma zona colapsada e é no-op se já expandida (preserva referência) … |
 | `tests/hooks/bi/smart-alerts.test.ts` | 10 | buildSmartAlerts — regras reais · não dispara nada com operação em dia · acusa pedido parado em produção além do prazo, contando quantos são · não acusa pedido em produção que ainda está dentro do prazo … |
@@ -6422,9 +6426,7 @@ _nenhum item encontrado_
 | `tests/admin/reduced-app-navigation.test.tsx` | 8 | Reduced App integration — navegação não emite ref warning · monta na home e renderiza Outlet sem warning · navegação protected → admin → dev → protected sem warning · acesso direto a rota dev (deep link) não emite warning … |
 | `tests/admin/route-no-error-element.test.tsx` | 8 | Rotas admin/dev/protected — nenhum elemento renderizado usa  · auto-teste: o coletor consegue detectar  · home (/) — árvore limpa de errorElement · deep-link em todas as rotas relevantes — árvore limpa … |
 | `tests/components/AdminRoute.test.tsx` | 8 | AdminRoute · shows loader while auth is loading · redirects to /login when user is not authenticated · redirects to / when user cannot manage (vendedor) … |
-| `tests/components/LastTestLine.test.tsx` | 8 | LastTestLine · Sucesso: mostra  · Nunca verificado quando info é null · Timeout com timeout_ms exibe título, hint com  … |
-| `tests/components/NotificationDrawer-debounce-config.test.tsx` | 8 | NotificationDrawer — configurable prefetch debounce delay · exports a sane default constant (200ms) · uses the default 200ms when prop is omitted · fires faster with a shorter custom delay (50ms) … |
-| … +661 linhas — lista completa em `context.json` | | |
+| … +665 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6549,7 +6551,9 @@ _nenhum item encontrado_
 | `invoke(` | `src/lib/external-rpc.ts` |
 | `invoke(` | `src/lib/fetch-print-areas.ts` |
 | `invoke(` | `src/lib/qa-seed.ts` |
+| `invoke(` | `src/lib/rateLimitCheck.ts` |
 | `.add('theme-transitioning'` | `src/lib/theme-presets.ts` |
+| `invoke(` | `src/lib/visitorInfo.ts` |
 | `notify` | `src/lib/access/log-access-denied.ts` |
 | `invoke(` | `src/lib/auth/invoke-full-scope.ts` |
 | `notify` | `src/lib/external-db/cold-start-recorder.ts` |
@@ -6882,6 +6886,7 @@ _nenhum item encontrado_
 | Atualiza qualquer registro (deve haver apenas um) | `src/hooks/useGeoBlocking.ts` |
 | Este arquivo mantém apenas os hooks React. | `src/hooks/useGravacaoV2.ts` |
 | Validação completa acontece após login via edge function | `src/hooks/useIPValidation.ts` |
+| conseguir descobrir o IP aqui não pode mais liberar o login. | `src/hooks/useIPValidation.ts` |
 | A regra mora no servidor: quando a validação não responde, o acesso | `src/hooks/useIPValidation.ts` |
 | lados usarem exatamente a mesma regra de string. | `src/hooks/useKitAutoSave.ts` |
 | Sair da tela não pode descartar a gravação agendada. | `src/hooks/useKitAutoSave.ts` |
@@ -6930,5 +6935,4 @@ _nenhum item encontrado_
 | Set/update limit for a seller | `src/hooks/useSellerDiscountLimits.ts` |
 | Delete limit | `src/hooks/useSellerDiscountLimits.ts` |
 | 2. Validar permissão por role | `src/hooks/useSicoobApprovals.ts` |
-| * Teto por página do contrato fechado do CRM (limit > 100 volta 403). */ | `src/hooks/useSimulation.ts` |
-| … +512 linhas — lista completa em `context.json` | |
+| … +522 linhas — lista completa em `context.json` | |

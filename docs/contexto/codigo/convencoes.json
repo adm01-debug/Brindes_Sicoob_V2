@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (178)",
+   "src/lib (180)",
    "src/services (34)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (896)",
+   "tests/ (900)",
    "e2e/ (157)",
    "outro (62)"
   ],
@@ -41,7 +41,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (96%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (49%)",
+  "servicos": "kebab-case (48%)",
   "edge_functions": "kebab-case (99%)",
   "tabelas": "snake_case (93%)"
  },
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
    "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
    "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
    "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)",
-   "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)",
-   "fix(banco): envolve auth.uid() da policy de qa_block_monitor_runs em SELECT para fechar o contrato c44 (#807)"
+   "docs(lacunas): fecha 34 itens da matriz conferidos contra a main (#804)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
