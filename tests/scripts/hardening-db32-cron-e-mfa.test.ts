@@ -6,7 +6,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const DIR_MIGRATIONS = join(process.cwd(), "supabase", "migrations");
-const ARQUIVO_CORRECAO = "20261207190000_corrigir_checks_hardening_db32.sql";
+// A 20261207190000 saiu do runner: a 20261207370000 e a unica que redefine as 3 funcoes sem regredir o notify.
+const ARQUIVO_CORRECAO = "20261207370000_db32_hardening_sem_regredir_notificacao.sql";
 const FUNCOES = [
   "check_hardening_status",
   "snapshot_hardening_status",
