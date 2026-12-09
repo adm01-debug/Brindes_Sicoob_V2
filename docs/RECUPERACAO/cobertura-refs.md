@@ -1128,3 +1128,25 @@ teste, não o caminho.
 `main`; #101 tinha base na #100 (UX Onda 1, fechada sem merge), já recuperada nesta
 sessão. Nenhum arquivo delas falta na `main`. Os que diferem estão sob a mesma medição
 arquivo a arquivo das 6 empilhadas.
+
+## Veredito byte a byte das branches remotas (09/12/2026)
+
+Método: para cada branch, `git merge-base origin/main origin/<branch>`; cada arquivo tocado entre a
+base e a ponta da branch é comparado com a `main` pelo **blob** (`git rev-parse <ref>:<arquivo>`).
+Arquivo com blob diferente tem as linhas adicionadas pela branch conferidas, uma a uma, contra a `main`.
+
+| Branch | Arquivos | Resultado | Destino |
+|---|---|---|---|
+| `claude/feat-cms-portfolio-261206-1430` | 9 | 9 blobs idênticos | apagar |
+| `claude/feat-edg38-compartilhar-dossie-261206-1935` | 4 | 2 idênticos; 2 docs com blob diferente mas **0 linhas adicionadas ausentes** na `main` | apagar |
+| `claude/fix-db34-revoga-export-stub-261206-0450` | 6 | 6 idênticos (inclui a migration `20261206050000`) | apagar |
+| `claude/fix-db35-anon-execute-271207-1940` | 2 | migration idêntica; `apply-sicoob-migrations.mjs` com 0 linhas ausentes | apagar |
+| `claude/fix-resgata-db35-anon-webhook-health-261208-1129` | 2 | idem acima | apagar |
+| `claude/fix-edg48-ping-mcp-real-261206-1940` | 3 | runner idêntico; teste superado (só comentário); doc do EDG-48 estava desatualizado na `main` e foi portado nesta PR | apagar após esta PR |
+| `claude_05/optimistic-goodall-crucvd` | 2 | 2 idênticos | apagar |
+| `claude/fix-stubs-liga-mocks-261206-0200` | 0 | sem diferença de arquivo contra a base | apagar |
+| `claude/fix-resgata-telas-divergentes-261209-0200` | 45 | 43 idênticos; 2 diferem por decisão posterior do outro agente (`E2E_TEST_PREFIX` só rótulo fechado, sem sufixo; asserção de tendência) — a versão da `main` é a mais restritiva e vale | apagar |
+| `claude/feat-adm18-historico-de-cupom-261205-1537` | 8 | **não provado** (teste `CouponInput.desconto.test.tsx` ainda não rodado contra a `main`) | manter |
+| `claude/feat-edg09-creds-health-261206-1945` | 8 | **não provado** (docs/testes divergentes) | manter |
+| `claude/fix-var202-alcada-superior-030300` (#611) | 2 | `automation.config.json` já na `main`; passo de CI vai na PR própria | manter até a PR do CI mergear |
+| `automation/inventario-estado`, `contexto`, branches de PR aberta | — | não são candidatas | manter |
