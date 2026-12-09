@@ -69,6 +69,9 @@ const POLICIES: PolicyRow[] = [
   { table: 'admin_audit_log', policy: 'Devs can read audit logs', cmd: 'SELECT', gate: 'is_dev' },
   { table: 'admin_audit_log', policy: 'Supervisors can insert audit entries', cmd: 'INSERT', gate: 'is_supervisor_or_above' },
 
+  // qa_block_monitor_runs (historico do qa-block-monitor; escrita so por service_role)
+  { table: 'qa_block_monitor_runs', policy: 'qa_block_monitor_runs_select_telemetry', cmd: 'SELECT', gate: 'can_view_telemetry' },
+
   // ai_usage_logs
   { table: 'ai_usage_logs', policy: 'Admins can view all AI usage logs', cmd: 'SELECT', gate: 'is_admin' },
 

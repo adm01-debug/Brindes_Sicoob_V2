@@ -53,3 +53,23 @@ decidir o monitor (função ou Sentry), agendar e enviar a canal externo.
 - O que **não** é problema: as outras funções de face para o usuário fora da allowlist de publicação
   estão no ar — `elevenlabs-tts`, `cnpj-lookup`, `generate-mockup`, `visual-search`,
   `comparison-price-watcher` e `secrets-manager` responderam 200 no mesmo ping.
+
+## Atualização 09/12/2026 — `qa-block-monitor` religado (fonte e tela; publicação com o dono)
+
+- A lápide 410 saiu; a lógica real de `64c86e611` voltou com o defeito corrigido: o filtro
+  `severity = 'critical'` nunca casava (produção só grava `ok`, `slow`, `very_slow` e `error`,
+  medido em `query_telemetry`). Agora o bloco é `ERROR_SPIKE` (>= 10 `error` em 5 min, mesmo limite do
+  `error-monitor`, que continua sendo quem avisa erro). `RLS_VIOLATION` e `TELEMETRY_OFFLINE` (> 10 min)
+  seguem como antes.
+- Cada verificação grava em `qa_block_monitor_runs` (migration `20261209110000`, leitura por
+  `can_view_telemetry`). O card "Bloqueios de QA" em `/admin/telemetria` mostra a última verificação,
+  o histórico e o botão "Verificar agora" (papel dev).
+- **Medido em produção (somente leitura):** a última linha de `query_telemetry` é de 04/12/2026 20:47 UTC.
+  A primeira verificação vai acusar `TELEMETRY_OFFLINE` de verdade; investigar por que a telemetria parou
+  é tarefa separada.
+- **Ainda é do dono:** publicar a edge (allowlist de `deploy-sicoob-functions.yml` e
+  `requiredFunctions`), aplicar a migration (`apply-sicoob-migrations.yml`) e agendar o cron.
+  Enquanto isso, `qa-block-monitor` está registrada como dívida conhecida em
+  `.edge-allowlist-baseline.json` (a UI a invoca e ela ainda não tem caminho de publicação).
+- Defeito vizinho, fora deste escopo: `error-monitor` insere em `workspace_notifications` a coluna
+  `content`, que não existe (a tabela tem `message`), e avisa `role = 'admin'`; o aviso dele falharia ao gravar.

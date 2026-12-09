@@ -137,6 +137,11 @@ const BreakerStatusCard = lazy(() =>
     default: m.BreakerStatusCard,
   })),
 );
+const QaBlockMonitorCard = lazy(() =>
+  import('@/components/admin/telemetry/QaBlockMonitorCard').then((m) => ({
+    default: m.QaBlockMonitorCard,
+  })),
+);
 const EdgeFunctionLogsPanel = lazy(() =>
   import('@/components/admin/telemetry/EdgeFunctionLogsPanel').then((m) => ({
     default: m.EdgeFunctionLogsPanel,
@@ -393,6 +398,11 @@ export default function AdminTelemetriaPage() {
         {/* Estado do circuit-breaker do crm-db-bridge (poll ?op=breaker_status) */}
         <Suspense fallback={<CardSkeleton height={200} label="Carregando estado do breaker" />}>
           <BreakerStatusCard />
+        </Suspense>
+
+        {/* Vigia de bloqueios de QA (qa-block-monitor): erros, RLS e telemetria parada */}
+        <Suspense fallback={<CardSkeleton height={200} label="Carregando bloqueios de QA" />}>
+          <QaBlockMonitorCard />
         </Suspense>
 
         {/* Métricas das otimizações Onda 2 (cache hit rate + retries evitados) */}
