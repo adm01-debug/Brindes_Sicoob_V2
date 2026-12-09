@@ -56,6 +56,46 @@ O motor fica em `motor-nao-executado/` de propósito, fora de `src/` e de
 ESLint nem no `deno check`, e o `.sql` não é visto pelo aplicador de migrations nem pelo
 verificador de imutabilidade. O arquivo SQL termina em `.sql.txt` pelo mesmo motivo.
 
+## Verdict update 09/12/2026 — the engine already exists in production (Zapp)
+
+The owner asked whether Singu already does something like this. I checked, and the
+answer that changes the decision is: **neither Singu nor Sicoob should build this
+engine — Zapp already runs it in production, on the same WhatsApp instance.**
+
+Evidence measured directly in the databases on 09/12/2026 (read-only):
+
+| system | project | what exists | measured state |
+|---|---|---|---|
+| **Zapp** (`Zapp_Web_V2`, project `tnnnlkbymytvtqngbbqh`) | live WhatsApp inbox | `ai-suggest-reply`, `useObjectionHandler` (8 objection types), `usePriceAnchoring`, `useLeadThermometer`, `useLossRiskDetector`, `useCopilotFeedback` — all with screens (`CopilotPanel`, `RadarPhase8Panel`) | 88,307 messages (9,149 in the last 7 days); 37,455 `copilot_insights` (17,528 in 7 days); 1,226 AI copilot calls in 7 days; **0 seller feedback** |
+| **Singu** (`Singu_V2`, project `pgxfvjmuubtbowutlide`) | WhatsApp → Bitrix connector `evolution_whatsapp`, instance `wpp2` | `zapp_history` schema with `messages.objections`, view `v_objecoes_recorrentes`, RPCs `phone_to_contact` / `extract_*`, 23k `contacts` | **empty pipeline**: 0 messages, 0 objections, 0 conversations; 5 zapp crons disabled (`zapp-embed-pending-messages`, `zapp-generate-daily-summaries`, `zapp-process-pending-media`, `zapp-curate-training-dataset`, `zapp-cleanup-expired-media`); only `singu-edge-zapp-messages-sync` is active |
+| **Sicoob** (this repo) | cooperado quotation system | the Sussurro plan and engine preserved here | no producer of conversations |
+
+### What this means
+
+1. **The question this README called "the pending decision" is answered for Sicoob:**
+   it does not build the engine. `motor-nao-executado/` stays archive, and the
+   value to Sicoob is to **consume** the analysis Zapp already produces while the
+   seller builds a quotation, instead of duplicating it.
+2. **The real gap is not the engine, it is adoption and plumbing:**
+   - Zapp generates suggestions but records **0 feedback** in 37k analyses — nobody
+     measures whether the seller uses them;
+   - Sicoob has no contract with Zapp for copilot data — that contract is what has
+     to be designed (read-only, scoped, same pattern as the Singu mirror);
+   - Singu has a WhatsApp connector **wired but empty** with 5 routines off — either
+     fix it or retire it, because a live-but-empty channel misleads whoever looks later.
+3. **Nothing was deleted.** The engine, the compliance set, the brain and the baseline
+   remain in this directory. Option D ("keep it parked") is now the correct state for
+   *this* copy: its function was taken over by a system that already runs.
+
+### Revised options
+
+| option | status after this verdict |
+|---|---|
+| A. WhatsApp producer inside Sicoob | **discarded** — Zapp already receives the same WhatsApp instance (`wpp2`) and is the producer |
+| B. Seller types conversations in Sicoob | only useful as a fallback for phone/in-person sale, and only if Zapp cannot be the source |
+| C. E-mail | discarded for the same reason as A |
+| D. Keep parked here, consume from Zapp | **current correct state of this copy** |
+
 ## Para retomar
 
 1. decidir a integração de mensageria (quem entrega a mensagem do cliente ao sistema);
