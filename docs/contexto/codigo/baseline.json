@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
+  "commit": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
   "branch": "main",
-  "data_commit": "2026-12-09T16:20:33-03:00",
+  "data_commit": "2026-12-09T17:38:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "72bf330",
+    "data": "2026-12-09",
+    "assunto": "fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)"
+   },
+   {
+    "sha": "ebcd36d",
+    "data": "2026-12-09",
+    "assunto": "docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)"
+   },
    {
     "sha": "3fd1c18",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "2643b9b",
     "data": "2026-12-09",
     "assunto": "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)"
-   },
-   {
-    "sha": "3d76426",
-    "data": "2026-12-09",
-    "assunto": "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)"
-   },
-   {
-    "sha": "0f19c46",
-    "data": "2026-12-09",
-    "assunto": "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)"
    }
   ],
-  "arquivos_mudados_7d": 1013,
+  "arquivos_mudados_7d": 1015,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 145
+    "mudancas": 143
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,15 +149,15 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 120
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 108
+    "mudancas": 123
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 102
+   },
+   {
+    "pasta": "src/components/quotes",
+    "mudancas": 101
    },
    {
     "pasta": "src/components/products",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "package.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5886,
   "arquivos_codigo": 3659,
-  "linhas_codigo": 568901,
+  "linhas_codigo": 568963,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1196,
-   "linhas": 179391
+   "linhas": 179418
   },
   "src/constants": {
    "arquivos": 3,
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 24536
+   "linhas": 24550
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -976,7 +976,7 @@
   },
   "tests/lib": {
    "arquivos": 109,
-   "linhas": 11928
+   "linhas": 11949
   },
   "tests/load": {
    "arquivos": 1,

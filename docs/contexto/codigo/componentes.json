@@ -13450,7 +13450,7 @@
     "QuoteKanbanBoard"
    ],
    "export_default": null,
-   "linhas": 415,
+   "linhas": 442,
    "dominio": "components/quotes",
    "hooks_locais": [
     "useQuotes",

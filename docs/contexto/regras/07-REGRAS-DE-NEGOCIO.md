@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3fd1c18993` · branch `main` · 2026-12-09 19:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72bf33050c` · branch `main` · 2026-12-09 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6070,7 +6070,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1181 linhas — lista completa em `context.json` | |
+| … +1182 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6181,7 +6181,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8667 testes em 992 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8669 testes em 992 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6370,6 +6370,7 @@ _nenhum item encontrado_
 | `tests/lib/external-db-tables.test.ts` | 12 | External DB Tables constants · contains core product tables · contains corrected table names (not phantoms) · does NOT contain phantom tables that were fully removed … |
 | `tests/lib/notification-webhooks.test.ts` | 12 | destinoSchema · aceita um destino válido e normaliza o sistema para minúsculas · exige ao menos um evento, nome e sistema válidos · respeita as faixas do banco: repetições 0..10 e espera 10..3600 s … |
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
+| `tests/lib/quote-status-config.test.ts` | 12 | QUOTE_STATUS_CONFIG · rotula o estado %s · isQuoteCommerciallyEditable · permite alteração no estado %s … |
 | `tests/rls/estrutura-legada.test.ts` | 12 | policies das tabelas legadas · reescreve no lugar as duas policies de SELECT abertas a anon (sem DROP: a guarda exige 221 sicoob_merged_*) · a nova condição é só supervisor ou acima, sem função (c50) e com auth.uid() embrulhado · nunca usa has_role cru, papel direto nem USING (true) … |
 | `tests/rls/seller-bitrix-map.test.ts` | 12 | seller_bitrix_map: tabela e grants · RLS ligada · PUBLIC e anon sem nada; authenticated só por RLS; service_role total · chave é o e-mail em minúsculas e o ID do Bitrix é positivo … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
@@ -6428,7 +6429,6 @@ _nenhum item encontrado_
 | `tests/hooks/bi/smart-alerts.test.ts` | 10 | buildSmartAlerts — regras reais · não dispara nada com operação em dia · acusa pedido parado em produção além do prazo, contando quantos são · não acusa pedido em produção que ainda está dentro do prazo … |
 | `tests/hooks/quotes/useQuoteCrmSync.test.tsx` | 10 | serviço quoteCrmSync · consulta o status e invoca a edge pelo id do orçamento, sem IDs externos do navegador · traduz a recusa da edge na mensagem pública, com código e status · sem corpo legível usa mensagem genérica; sem resposta HTTP, mensagem de rede … |
 | `tests/lib/dev-route-telemetry.test.ts` | 10 | recordDevRouteTelemetry — payload e RPC · chama record_dev_route_telemetry com event_type, path, role e duration arredondado · passa undefined (não null) quando userRole/durationMs estão ausentes · não envia PII: payload contém apenas event_type, path, role e duration … |
-| `tests/lib/quote-status-config.test.ts` | 10 | isQuoteCommerciallyEditable · permite alteração no estado %s · preserva a versão histórica no estado %s · preserva o histórico no estado %s … |
 | `tests/lib/saida-da-tela.test.ts` | 10 | textoDaSaida · promete gravar quando o autosave cobre a saida · avisa descarte quando a gravacao falhou · avisa descarte no conflito com outra aba e nao tenta gravar de novo … |
 | `tests/lib/supplier-colors.test.ts` | 10 | getSupplierColors · returns XBZ colors for xbz supplier · returns Spot colors for SPOT supplier · returns Spot colors for Stricker supplier … |
 | `tests/lib/web-push.test.ts` | 10 | web-push · monta o cabecalho VAPID com assinatura verificavel · cifra a carga de forma que o navegador consiga decifrar · o navegador decifra mesmo sem saber que a chave veio do nosso codigo … |

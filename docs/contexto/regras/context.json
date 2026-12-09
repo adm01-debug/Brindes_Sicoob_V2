@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
+  "sha": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 19:34 UTC",
+  "generated_at": "2026-12-09 21:08 UTC",
   "files_total": 5886,
   "code_files": 4427,
-  "code_lines": 645935
+  "code_lines": 645997
  },
  "version": "1.3.2",
- "facts_hash": "7ffb9c297ac43aa2",
+ "facts_hash": "da18ac1af1587a3f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -73329,7 +73329,7 @@
   {
    "module": "src/components",
    "files": 1196,
-   "lines": 179391,
+   "lines": 179418,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73978,7 +73978,7 @@
   {
    "module": "src/lib",
    "files": 182,
-   "lines": 24536,
+   "lines": 24550,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -75210,7 +75210,7 @@
   {
    "module": "tests",
    "files": 951,
-   "lines": 116441,
+   "lines": 116462,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -87194,6 +87194,10 @@
    {
     "file": "src/components/quotes/QuoteKanbanBoard.tsx",
     "msg": "A aprovação final exige o PDF da proposta no detalhe do orçamento."
+   },
+   {
+    "file": "src/components/quotes/QuoteKanbanBoard.tsx",
+    "msg": "Este estágio é resultado de decisão do cliente ou da alçada e só muda pelo fluxo do orçamento."
    },
    {
     "file": "src/components/quotes/QuoteSignaturePad.tsx",
@@ -152480,6 +152484,14 @@
    {
     "file": "tests/lib/query-config.test.ts",
     "name": "STABLE_DATA_QUERY_OPTIONS should have longer staleTime"
+   },
+   {
+    "file": "tests/lib/quote-status-config.test.ts",
+    "name": "QUOTE_STATUS_CONFIG"
+   },
+   {
+    "file": "tests/lib/quote-status-config.test.ts",
+    "name": "rotula o estado %s"
    },
    {
     "file": "tests/lib/quote-status-config.test.ts",
@@ -230131,7 +230143,7 @@
   },
   "src/components/quotes/QuoteKanbanBoard.tsx": {
    "path": "src/components/quotes/QuoteKanbanBoard.tsx",
-   "lines": 415,
+   "lines": 442,
    "exports": [
     "function QuoteKanbanBoard"
    ],
@@ -230139,7 +230151,8 @@
     "/orcamentos/"
    ],
    "errors": [
-    "A aprovação final exige o PDF da proposta no detalhe do orçamento."
+    "A aprovação final exige o PDF da proposta no detalhe do orçamento.",
+    "Este estágio é resultado de decisão do cliente ou da alçada e só muda pelo fluxo do orçamento."
    ],
    "status_values": [
     {
@@ -248113,7 +248126,7 @@
   },
   "src/lib/quote-status-config.ts": {
    "path": "src/lib/quote-status-config.ts",
-   "lines": 137,
+   "lines": 151,
    "exports": [
     "interface QuoteStatusConfig",
     "const QUOTE_STATUS_CONFIG",
@@ -290317,9 +290330,11 @@
   },
   "tests/lib/quote-status-config.test.ts": {
    "path": "tests/lib/quote-status-config.test.ts",
-   "lines": 50,
+   "lines": 71,
    "is_test": true,
    "tests": [
+    "QUOTE_STATUS_CONFIG",
+    "rotula o estado %s",
     "isQuoteCommerciallyEditable",
     "permite alteração no estado %s",
     "preserva a versão histórica no estado %s",
@@ -296687,10 +296702,32 @@
   }
  },
  "git": {
-  "sha": "3fd1c18993bc381970390a3c5bcbfb285b432ca2",
+  "sha": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "72bf330",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)",
+    "files": [
+     "src/components/quotes/QuoteKanbanBoard.tsx",
+     "src/lib/quote-status-config.ts",
+     "tests/lib/quote-status-config.test.ts"
+    ]
+   },
+   {
+    "sha": "ebcd36d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "3fd1c18",
     "date": "2026-12-09",
@@ -297096,82 +297133,27 @@
      "tests/lib/rateLimitCheck.test.ts",
      "tests/lib/visitorInfo.test.ts"
     ]
-   },
-   {
-    "sha": "4c55e28",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
-    "files": [
-     "docs/NOTIFICATION_SYSTEM.md",
-     "docs/ROUTES.md",
-     "docs/agentes/cobertura-tabelas.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/hooks/useNotificationChannels.ts",
-     "src/hooks/useNotificationTemplates.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/notification-channel-catalog.ts",
-     "src/lib/notification-template-render.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminNotificacoesPage.tsx",
-     "src/pages/admin/notificacoes/CanaisTab.tsx",
-     "src/pages/admin/notificacoes/EditorDialog.tsx",
-     "src/pages/admin/notificacoes/EstadoDeErro.tsx",
-     "src/pages/admin/notificacoes/ModelosTab.tsx",
-     "src/routes/config/admin.ts",
-     "supabase/functions/_shared/notification-channel-catalog.ts",
-     "supabase/functions/_shared/notification-template.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts",
-     "supabase/functions/dispatch-notification-queue/queue-runner.ts",
-     "supabase/functions/quote-followup-reminders/index.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
-     "tests/edge-functions/hub-notificacoes-edge.test.ts",
-     "tests/hooks/useNotificationHub.test.tsx",
-     "tests/pages/AdminNotificacoesPage.test.tsx",
-     "tests/rls/notification-channels-templates.test.ts",
-     "tests/unit/notification-template-parity.test.ts"
-    ]
-   },
-   {
-    "sha": "0a81a36",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
-    "files": [
-     "index.html",
-     "public/icon-192.png",
-     "public/icon-512.png",
-     "public/icon-maskable-192.png",
-     "public/icon-maskable-512.png",
-     "public/manifest.json",
-     "src/components/common/PersistentBreadcrumbs.tsx",
-     "src/components/layout/Header.tsx",
-     "src/hooks/useCurrentSection.ts",
-     "tests/pwa/manifest-instalavel.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    11
-   ],
-   [
-    "docs/agentes/cobertura-tabelas.md",
-    7
+    10
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
     6
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/agentes/cobertura-tabelas.md",
     6
    ],
    [
     "docs/execucao/decisoes_pendentes.md",
+    5
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     5
    ],
    [
@@ -297185,6 +297167,10 @@
    [
     "tests/rls/estrutura-legada.test.ts",
     3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    2
    ],
    [
     ".github/workflows/deploy-sicoob-functions.yml",
@@ -297203,24 +297189,24 @@
     2
    ],
    [
-    "docs/ROUTES.md",
-    2
+    "src/components/quotes/QuoteKanbanBoard.tsx",
+    1
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
+    "src/lib/quote-status-config.ts",
+    1
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
-    2
+    "tests/lib/quote-status-config.test.ts",
+    1
    ],
    [
-    "src/routes/config/admin.ts",
-    2
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    1
    ],
    [
-    "docs/NOTIFICATION_SYSTEM.md",
-    2
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    1
    ],
    [
     "src/components/quotes/SalesCoachCard.tsx",
@@ -297228,10 +297214,6 @@
    ],
    [
     "src/lib/sales/roteiro-de-objecao.ts",
-    1
-   ],
-   [
-    "src/pages/QuoteBuilderPage.tsx",
     1
    ]
   ]

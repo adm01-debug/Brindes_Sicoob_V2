@@ -7943,11 +7943,11 @@
   {
    "arquivo": "tests/lib/quote-status-config.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 71,
    "testa": [
     "src/lib/quote-status-config.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "tests/lib/quotes/expert-quote-draft-key.test.ts",

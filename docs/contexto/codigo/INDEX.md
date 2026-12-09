@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3fd1c18993bc381970390a3c5bcbfb285b432ca2` (2026-12-09T16:20:33-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72bf33050c48d5e0537f16c9bc191ed43aa8c2df` (2026-12-09T17:38:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5886 |
 | arquivos_codigo | 3659 |
-| linhas_codigo | 568901 |
+| linhas_codigo | 568963 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -521,15 +521,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41126 nós · 69548 arestas · 2937 comunidades · grafo do commit `3fd1c189`
-- comunidades maiores: ref_lib (1048), ref_components (499), ref_integrations (291), @tanstack/react-query (282), ref_node_fs (265), sonner (261), react (260), ref_contexts (248), react-router-dom (230), getCorsHeaders (227), framer-motion (227), date-fns (212)
+- 41129 nós · 69552 arestas · 2950 comunidades · grafo do commit `72bf3305`
+- comunidades maiores: ref_components (483), ref_lib (414), ref_hooks (319), lucide-react (292), sonner (291), @tanstack/react-query (286), ref_node_fs (276), getCorsHeaders (264), ref_contexts (242), ref_integrations (236), react (233), react-router-dom (224)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (66)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv (67)
 - scripts/db/apply-sicoob-migrations.mjs (34)
-- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (15)
+- docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md (16)
 - package.json (15)
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
 - scripts/automation.config.json (13)
@@ -771,6 +771,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-09 `72bf330` fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)
+- 2026-12-09 `ebcd36d` docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)
 - 2026-12-09 `3fd1c18` feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)
 - 2026-12-09 `11f00ae` docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)
 - 2026-12-09 `370a3ec` ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)
@@ -784,8 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `8f1c764` docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)
 - 2026-12-09 `7c85c4b` ci(deploy): uma edge que falha não aborta a publicação das demais (#818)
 - 2026-12-09 `41b8063` feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)
-- 2026-12-09 `ca772cc` docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)
-- 2026-12-09 `76be16a` fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
