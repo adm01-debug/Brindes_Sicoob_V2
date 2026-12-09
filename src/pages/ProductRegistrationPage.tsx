@@ -49,11 +49,13 @@ export default function ProductRegistrationPage() {
   const [tab, setTab] = useState("single");
 
   const handleFullSubmit = useCallback(async (data: AdminProductFormData, images: string[]) => {
+    // Payload integral do catalogo mestre: campos sem equivalente no form rapido
+    // (NCM, packing, dimensoes da caixa, fiscal, SEO) seguem para o banco externo.
+    // `video_url` nao tem coluna em products (o catalogo guarda `videos` jsonb), entao sai aqui.
+    const { video_url: _videoUrl, ...catalogPayload } = data;
     const created = await createProduct(
       toQuickFormValues(data, images),
-      // Payload integral do catalogo mestre: campos sem equivalente no form rapido
-      // (NCM, packing, dimensoes da caixa, fiscal, SEO) seguem para o banco externo.
-      data as unknown as Record<string, unknown>,
+      catalogPayload as unknown as Record<string, unknown>,
     );
     if (created) navigate(RETURN_PATH);
   }, [createProduct, navigate]);
