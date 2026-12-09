@@ -18,6 +18,8 @@ export interface BitrixDealInput {
   stage?: string;
   closeDate?: string;
   companyId?: string;
+  /** Comentário livre do negócio (campo COMMENTS do Bitrix24). */
+  comments?: string;
 }
 
 type BitrixAction =
@@ -42,7 +44,7 @@ export async function invokeBitrixSync<T>(action: BitrixAction, data?: Record<st
 }
 
 export function runFullBitrixSync() {
-  return invokeBitrixSync<{ companies: number; deals: number }>("sync_full");
+  return invokeBitrixSync<{ totalCompanies?: number; totalDeals?: number }>("sync_full");
 }
 
 export function fetchBitrixSyncLogs(limit = 10) {
