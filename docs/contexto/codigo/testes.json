@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1194,
+ "total": 1197,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 958
+  "unit": 961
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 913
+   "arquivos": 916
   },
   {
    "padrao": "e2e/",
@@ -6141,6 +6141,15 @@
    "casos": 7
   },
   {
+   "arquivo": "tests/hooks/useEstruturaLegada.test.tsx",
+   "tipo": "unit",
+   "linhas": 84,
+   "testa": [
+    "src/hooks/useEstruturaLegada.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/hooks/useExpertChatTtsFallback.test.tsx",
    "tipo": "unit",
    "linhas": 121,
@@ -8291,6 +8300,16 @@
    "casos": 10
   },
   {
+   "arquivo": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 132,
+   "testa": [
+    "src/hooks/useEstruturaLegada.ts",
+    "src/pages/admin/AdminEstruturaLegadaPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/pages/AdminLoginAttemptsPage.test.tsx",
    "tipo": "unit",
    "linhas": 111,
@@ -8817,6 +8836,13 @@
     "scripts/e2e-target.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "tests/rls/estrutura-legada.test.ts",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [],
+   "casos": 9
   },
   {
    "arquivo": "tests/rls/no-empty-rls-policies.test.ts",
@@ -10914,6 +10940,7 @@
   "src/hooks/useDevGate.ts": 13,
   "src/hooks/useDiscountApproval.ts": 1,
   "src/hooks/useErrorHandler.ts": 1,
+  "src/hooks/useEstruturaLegada.ts": 2,
   "src/hooks/useExpertConversations.tsx": 1,
   "src/hooks/useExternalCategoriesQuery.ts": 1,
   "src/hooks/useExternalVariantStock.ts": 2,
@@ -11134,6 +11161,7 @@
   "src/pages/TestDashboard.tsx": 1,
   "src/pages/TrendsPage.tsx": 1,
   "src/pages/admin/AdminCentraisPage.tsx": 1,
+  "src/pages/admin/AdminEstruturaLegadaPage.tsx": 1,
   "src/pages/admin/AdminLoginAttemptsPage.tsx": 1,
   "src/pages/admin/AdminNewsletterPage.tsx": 1,
   "src/pages/admin/AdminNotificacoesPage.tsx": 1,

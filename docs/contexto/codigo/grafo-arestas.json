@@ -9263,6 +9263,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/error-reporter.ts"
   ],
+  "src/hooks/useEstruturaLegada.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
+  ],
   "src/hooks/useExpertConversations.tsx": [
    "src/contexts/AuthContext.tsx",
    "src/integrations/supabase/client.ts"
@@ -11693,6 +11697,16 @@
    "src/integrations/supabase/types.ts",
    "src/stores/useConfirmDialogStore.ts"
   ],
+  "src/pages/admin/AdminEstruturaLegadaPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useEstruturaLegada.ts"
+  ],
   "src/pages/admin/AdminExternalDbPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -12912,6 +12926,7 @@
    "src/pages/admin/AdminCategoriesPage.tsx",
    "src/pages/admin/AdminCentraisPage.tsx",
    "src/pages/admin/AdminCooperativasPage.tsx",
+   "src/pages/admin/AdminEstruturaLegadaPage.tsx",
    "src/pages/admin/AdminNewsletterPage.tsx",
    "src/pages/admin/AdminNotificacoesPage.tsx",
    "src/pages/admin/AdminPAsPage.tsx",

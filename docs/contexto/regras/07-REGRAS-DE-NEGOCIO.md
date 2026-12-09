@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d7642698d` · branch `main` · 2026-12-09 08:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2643b9b4f8` · branch `main` · 2026-12-09 09:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +625 linhas — lista completa em `context.json` | | | | | | |
+| … +627 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -1042,6 +1042,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `webhook_configs_limite_de_destinos` | limite de 30 destinos de notificação atingido | `supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql` |
 | `set_component_media_cover` | componente e midia sao obrigatorios | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
 | `set_component_media_cover` | midia de imagem nao encontrada neste componente | `supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql` |
+| `reconciliar_estrutura_legada` | acesso negado | `supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql` |
 | `assume_igual` | SIC-140 FALHOU: % - obtido %, esperado % | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 | `contar_como` | persona % nao encontrada | `supabase/tests/sicoob_isolamento_cooperativas.sql` |
 
@@ -1538,6 +1539,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OverviewWindowFilter | any \| 5m \| 1h \| 24h \| 7d \| never | `src/hooks/useConnectionsOverviewFilters.ts` |
 | CrmClientsSortMode | name \| created \| city \| volume \| lastOrder | `src/hooks/useCrmCompanies.ts` |
 | DEV_EXPECTED_TABLES | "admin_audit_log", "ai_usage_logs", "ai_usage_quotas", "bot_detection_log", "external_connections_sync_log", "integration_credentials", "inbound_webhook_endpoints", "inbound_webhook_events", "ip_access_control", | `src/hooks/useDevAccessAudit.ts` |
+| TabelaLegada | singulares \| pa_singularidades \| pontos_atendimento | `src/hooks/useEstruturaLegada.ts` |
 | EXTERNAL_CATEGORIES_QUERY_KEY | 'external-categories' | `src/hooks/useExternalCategoriesQuery.ts` |
 | FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
 | StatusArquivoConfig | em_dia \| divergente \| erro | `src/hooks/useGitHubConfigDrift.ts` |
@@ -6046,7 +6048,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1168 linhas — lista completa em `context.json` | |
+| … +1171 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6157,7 +6159,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8547 testes em 978 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8572 testes em 981 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6345,6 +6347,7 @@ _nenhum item encontrado_
 | `tests/lib/external-db-tables.test.ts` | 12 | External DB Tables constants · contains core product tables · contains corrected table names (not phantoms) · does NOT contain phantom tables that were fully removed … |
 | `tests/lib/notification-webhooks.test.ts` | 12 | destinoSchema · aceita um destino válido e normaliza o sistema para minúsculas · exige ao menos um evento, nome e sistema válidos · respeita as faixas do banco: repetições 0..10 e espera 10..3600 s … |
 | `tests/lib/notifications-metrics-budget.test.ts` | 12 | notifications-metrics — badge budget hit/miss counters · starts with zero counters · classifies a render as a HIT when elapsedMs < 16ms · classifies a render as a MISS when elapsedMs >= 16ms … |
+| `tests/rls/estrutura-legada.test.ts` | 12 | policies das tabelas legadas · remove as duas policies de SELECT abertas a anon · cria só duas policies, ambas SELECT para authenticated com helper semântico e auth.uid() embrulhado · nunca usa has_role cru, papel direto nem USING (true) … |
 | `tests/security/apply-seller-scope.spec.ts` | 12 | applySellerScope · aplica .eq( · NÃO aplica filtro quando scope =  · NÃO aplica filtro quando scope =  … |
 | `tests/unit/system/BridgeMetricsOverlay.test.tsx` | 12 | BridgeMetricsOverlay · não deve renderizar nada se isAllowed for false · deve renderizar o botão de abertura quando fechado · deve chamar setOpen(true) ao clicar no botão de abertura … |
 | `e2e/routes/sicoob/fluxos-por-papel.spec.ts` | 11 | Portal Sicoob — verba por PA · agente PA ve a Gestao de Verba · agente PA nao entra na tela de gravacao de verba do gestor · admin ve a tela de gravacao de verba do gestor … |
@@ -6460,8 +6463,7 @@ _nenhum item encontrado_
 | `tests/sicoob/rbac-routes-integrity.test.ts` | 9 | SICOOB RBAC Routes Integrity · should contain all matrix-mandated routes · registra a instalação do PWA como rota autenticada · o cadastro de Centrais tem rota, guarda de admin e entrada no menu … |
 | `tests/stores/useComparisonStore.test.ts` | 9 | useComparisonStore — variant selection · stores variant when adding to compare · persists variant to localStorage · retrieves variant via getCompareVariant … |
 | `tests/stores/useFavoritesStore.test.ts` | 9 | useFavoritesStore — variant selection · stores variant info when adding favorite · persists variant info to localStorage · retrieves variant info via getFavoriteVariant … |
-| `tests/utils/format.test.ts` | 9 | formatCurrency · formats zero · formats a positive value · formats a negative value … |
-| … +678 linhas — lista completa em `context.json` | | |
+| … +681 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6917,6 +6919,7 @@ _nenhum item encontrado_
 | * Tabelas sensíveis que um dev DEVE conseguir ler. */ | `src/hooks/useDevAccessAudit.ts` |
 | Códigos típicos de RLS / permissão | `src/hooks/useDevAccessAudit.ts` |
 | * useDiscountApproval — Gerencia solicitações de aprovação de desconto | `src/hooks/useDiscountApproval.ts` |
+| * useEstruturaLegada — reconciliação somente leitura entre as tabelas legadas | `src/hooks/useEstruturaLegada.ts` |
 | remota não deve congelar o coração do catálogo em redes lentas. | `src/hooks/useFavoriteQuickAdd.ts` |
 | * Para o vendedor: lê apenas as reactions agregadas por item da própria lista. */ | `src/hooks/useFavoriteReactions.ts` |
 | Mínimo de caracteres para buscar (default: 2) | `src/hooks/useGenericFuzzySearch.ts` |
@@ -6971,5 +6974,4 @@ _nenhum item encontrado_
 | useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
 | Apenas erros de auth/permissão limpam (estado real desconhecido). | `src/hooks/useSecretsManager.ts` |
 | * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
-| Fetch own limit (for sellers) | `src/hooks/useSellerDiscountLimits.ts` |
-| … +530 linhas — lista completa em `context.json` | |
+| … +532 linhas — lista completa em `context.json` | |

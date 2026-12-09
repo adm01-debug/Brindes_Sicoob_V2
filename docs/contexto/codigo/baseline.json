@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d7642698de62fefd98d289428a982e6053ef247",
+  "commit": "2643b9b4f89dc6d8e1d5961aace7f87ca196efce",
   "branch": "main",
-  "data_commit": "2026-12-09T08:42:20Z",
+  "data_commit": "2026-12-09T08:59:56Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "2643b9b",
+    "data": "2026-12-09",
+    "assunto": "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)"
+   },
    {
     "sha": "3d76426",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "3081620",
     "data": "2026-12-08",
     "assunto": "feat: conclui o fluxo de cadastro de produtos do catalogo mestre (#791)"
-   },
-   {
-    "sha": "71b9f74",
-    "data": "2026-12-08",
-    "assunto": "feat(crm): recupera telas, hooks e testes orfaos do lote comportamento-divergente (#788)"
    }
   ],
-  "arquivos_mudados_7d": 986,
+  "arquivos_mudados_7d": 993,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,15 +141,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 156
+    "mudancas": 152
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 121
+    "mudancas": 119
    },
    {
     "pasta": "src/components/quotes",
@@ -180,12 +180,12 @@
     "mudancas": 49
    },
    {
-    "pasta": "src/pages/sicoob",
-    "mudancas": 49
-   },
-   {
     "pasta": "src/components/kit-builder",
     "mudancas": 46
+   },
+   {
+    "pasta": "src/pages/sicoob",
+    "mudancas": 42
    },
    {
     "pasta": "src/components/sicoob",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -214,12 +214,12 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
-    "mudancas": 14
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 13
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
@@ -234,12 +234,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    },
@@ -286,15 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/sicoob-ci.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "AGENTS.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ROUTES.md",
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5852,
-  "arquivos_codigo": 3634,
-  "linhas_codigo": 566519,
-  "rotas": 166,
+  "arquivos_total": 5858,
+  "arquivos_codigo": 3639,
+  "linhas_codigo": 567130,
+  "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 126,
+  "itens_menu": 127,
   "modulos": 149,
-  "componentes": 1241,
-  "hooks": 430,
+  "componentes": 1242,
+  "hooks": 431,
   "edge_functions": 113,
   "tabelas": 309,
-  "migrations": 716,
+  "migrations": 717,
   "cron_jobs": 44,
-  "testes": 1194,
+  "testes": 1197,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4318
+   "linhas": 4322
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1192,
-   "linhas": 178953
+   "linhas": 178954
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,28 +835,28 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 345,
-   "linhas": 53148
+   "arquivos": 346,
+   "linhas": 53237
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14158
+   "linhas": 14159
   },
   "src/lib": {
    "arquivos": 181,
-   "linhas": 24357
+   "linhas": 24358
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 215,
-   "linhas": 56658
+   "arquivos": 216,
+   "linhas": 56867
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 608
+   "linhas": 612
   },
   "src/services": {
    "arquivos": 34,
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 199,
-   "linhas": 22013
+   "arquivos": 200,
+   "linhas": 22097
   },
   "tests/integration": {
    "arquivos": 4,
@@ -995,8 +995,8 @@
    "linhas": 1081
   },
   "tests/pages": {
-   "arquivos": 49,
-   "linhas": 5169
+   "arquivos": 50,
+   "linhas": 5301
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1011,8 +1011,8 @@
    "linhas": 61
   },
   "tests/rls": {
-   "arquivos": 10,
-   "linhas": 1217
+   "arquivos": 11,
+   "linhas": 1303
   },
   "tests/routes": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14047
+   "linhas": 14048
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2127
+   "linhas": 2131
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",
@@ -1194,7 +1194,7 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 786
+   "linhas": 787
   },
   {
    "arquivo": "src/pages/sicoob/SicoobInvitationsPage.tsx",

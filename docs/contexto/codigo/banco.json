@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 716,
+ "migrations": 717,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -419,6 +419,7 @@
   "quote_approval_content_snapshot",
   "quote_approval_public_items",
   "reconcile_sicoob_approval_delivery",
+  "reconciliar_estrutura_legada",
   "record_ai_workflow_run",
   "record_dev_route_telemetry",
   "record_mcp_access_violation",
@@ -24310,6 +24311,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "Supervisores leem pa_singularidades legada",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     }
    ],
    "indices": [
@@ -25142,6 +25149,12 @@
      "nome": "Anyone can view points of service",
      "comando": "select",
      "para": "public",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "Supervisores leem pontos_atendimento legada",
+     "comando": "select",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -43955,6 +43968,11 @@
   },
   {
    "nome": "reconcile_sicoob_approval_delivery",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "reconciliar_estrutura_legada",
    "definida": true,
    "usada_em": 1
   },

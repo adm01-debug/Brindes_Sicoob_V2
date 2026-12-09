@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d7642698d` · branch `main` · 2026-12-09 08:49 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2643b9b4f8` · branch `main` · 2026-12-09 09:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -178,14 +178,14 @@
 | `pa_budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `pa_category_thresholds` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `pa_notification_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `pa_singularidades` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `pa_singularidades` | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. | 7 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `personalization_locations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `personalization_simulations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `personalization_sizes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `personalization_techniques` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `pontos_atendimento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `pontos_atendimento` | LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar. | 10 colunas | migration |
 | `portfolio_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `postos_atendimento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `price_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -280,7 +280,7 @@
 | `sicoob_temas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `simulator_wizard_drafts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `sincronizacoes_execucoes` | DAT-01/DAT-02: historico de cada rodada de espelhamento. Alvo e o nome da tabela de destino. | 10 colunas | migration |
-| `singulares` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `singulares` | LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar. | 9 colunas | migration |
 | `step_up_audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `step_up_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `step_up_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -307,7 +307,7 @@
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
-| … +228 linhas — lista completa em `context.json` | | | |
+| … +229 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -637,7 +637,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 282/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
+- 279/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 166,
+  "urls": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 126,
+  "itens_menu": 127,
   "lazy": 85
  },
  "urls": [
@@ -2067,6 +2067,44 @@
     "alert"
    ],
    "arquivos_puxados": 14
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/admin/estrutura-legada",
+   "componente": null,
+   "arquivo": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+   "definida_em": "src/routes/config/admin.ts",
+   "hooks": [
+    "useCmsConfig",
+    "useEffect",
+    "useEstruturaLegada",
+    "useQuery",
+    "useState",
+    "useSyncExternalStore"
+   ],
+   "hooks_locais": [
+    "useCmsConfig",
+    "useEstruturaLegada"
+   ],
+   "tabelas": [
+    "cms_config"
+   ],
+   "rpcs": [
+    "reconciliar_estrutura_legada"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "alert",
+    "status"
+   ],
+   "arquivos_puxados": 13
   },
   {
    "protegida": true,
@@ -14658,6 +14696,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/StockDashboardPage.tsx"
+  },
+  {
+   "rotulo": "Estrutura legada",
+   "destino": "/admin/estrutura-legada",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/admin/AdminEstruturaLegadaPage.tsx"
   },
   {
    "rotulo": "Evid?ncias",

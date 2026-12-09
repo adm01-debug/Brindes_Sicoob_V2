@@ -3,15 +3,15 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (143)"
+   "src/pages (144)"
   ],
   "componentes": [
    "src/components (1053)",
-   "src/pages (175)",
+   "src/pages (176)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (317)",
+   "src/hooks (318)",
    "src/components (68)",
    "src/pages (25)"
   ],
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (913)",
+   "tests/ (916)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1241)"
+  ".tsx (1242)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)",
    "docs(edge): decide o papel da process-queue como utilitário manual sem cron (EDG-26) (#816)",
    "feat(catalogo): liga a mídia de componentes de kit à tabela component_media e ao bucket privado (#809)",
    "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)",
-   "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
-   "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)"
+   "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

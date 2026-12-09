@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3d7642698de62fefd98d289428a982e6053ef247",
+  "sha": "2643b9b4f89dc6d8e1d5961aace7f87ca196efce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 08:49 UTC",
-  "files_total": 5852,
-  "code_files": 4394,
-  "code_lines": 642698
+  "generated_at": "2026-12-09 09:10 UTC",
+  "files_total": 5858,
+  "code_files": 4400,
+  "code_lines": 643505
  },
  "version": "1.3.2",
- "facts_hash": "3dd0e9ecd1a6c652",
+ "facts_hash": "2532d2dc98a42470",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1721,
-   ".tsx": 1653,
-   ".sql": 781,
+   ".ts": 1723,
+   ".tsx": 1656,
+   ".sql": 782,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -18286,7 +18286,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260503172408_b6bcb7cb-1200-49a2-b9b0-dc21b8b22cce.sql",
-    "comment": "",
+    "comment": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
     "origin": "migration"
    },
    "cooperativas_parceiras": {
@@ -18847,7 +18847,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260503175512_115f0a9c-0f07-4475-8cb2-753fe80adc2e.sql",
-    "comment": "",
+    "comment": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
     "origin": "migration"
    },
    "pontos_atendimento": {
@@ -18925,7 +18925,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20260503175512_115f0a9c-0f07-4475-8cb2-753fe80adc2e.sql",
-    "comment": "",
+    "comment": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
     "origin": "migration"
    },
    "limit_increase_requests": {
@@ -36509,6 +36509,26 @@
     "using": "(SELECT public.can_view_connections())",
     "check": "",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "Supervisores leem pa_singularidades legada",
+    "table": "pa_singularidades",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "name": "Supervisores leem pontos_atendimento legada",
+    "table": "pontos_atendimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    }
   ],
   "triggers": [
@@ -45410,6 +45430,39 @@
      "component_media"
     ]
    },
+   "reconciliar_estrutura_legada": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_tabelas jsonb; v_modelo jsonb; v_div jsonb; v_div_total integer; BEGIN IF NOT public.is_supervisor_or_above((SELECT auth.uid())) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE = '42501'; END IF; v_modelo := jsonb_build_object( 'centrais', (SELECT count(*) FROM public.sicoob_centrais), 'cooperativas', (SELECT count(*) FROM public.cooperativas), 'postos', (SELECT count(*) FROM public.postos_atendimento) ); WITH legado(tabela, substituta) AS ( VALUES ('singulares', 'cooperativas'), ('pa_singularidades', 'cooperativas'), ('pontos_atendimento', 'postos_atendimento') ), contagem AS ( SELECT l.tabela, l.substituta, CASE l.tabela WHEN 'singulares' THEN (SELECT count(*) FROM public.sing …",
+    "raises": [
+     "acesso negado"
+    ],
+    "tables": [
+     "contagem",
+     "cooperativas",
+     "legado",
+     "limitadas",
+     "pa_sing",
+     "pa_singularidades",
+     "pg_constraint",
+     "pg_depend",
+     "pg_rewrite",
+     "pontos",
+     "pontos_atendimento",
+     "postos_atendimento",
+     "s",
+     "sicoob_centrais",
+     "sing",
+     "singulares",
+     "todas",
+     "v_div_total",
+     "v_tabelas"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -51961,6 +52014,7 @@
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+   "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -60916,6 +60970,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    }
   ],
   "raises": [
@@ -61865,6 +61999,11 @@
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
    },
    {
+    "function": "reconciliar_estrutura_legada",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
     "function": "assume_igual",
     "msg": "SIC-140 FALHOU: % - obtido %, esperado %",
     "src": "supabase/tests/sicoob_isolamento_cooperativas.sql"
@@ -61981,7 +62120,10 @@
    "table:notification_channels": "Catálogo de canais de entrega (kill switch global). Linha ausente = canal ativo. Leitura/escrita só is_admin(); config sem segredo (CHECK).",
    "table:notification_templates": "Textos de notificação editáveis por sistema/evento/canal. Linha ausente ou inválida = texto padrão do código (fallback obrigatório). Escrita só is_admin().",
    "column:webhook_configs.secret": "LEGADO, texto puro, sem leitura nem escrita pela API. Não usar: o segredo vive em integration_credentials e é referenciado por secret_ref.",
-   "column:webhook_configs.secret_ref": "Nome da credencial (OUTBOUND_WEBHOOK_SECRET_*) em integration_credentials/ambiente da edge usada para assinar a entrega (X-Signature-256)."
+   "column:webhook_configs.secret_ref": "Nome da credencial (OUTBOUND_WEBHOOK_SECRET_*) em integration_credentials/ambiente da edge usada para assinar a entrega (X-Signature-256).",
+   "table:singulares": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
+   "table:pa_singularidades": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
+   "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63859,6 +64001,19 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 4
+   },
+   {
+    "path": "",
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "component": "AdminEstruturaLegadaPage.test",
+    "tables_transitive": [
+     "cms_config"
+    ],
+    "invokes_transitive": [],
+    "rpc_transitive": [
+     "reconciliar_estrutura_legada"
+    ],
+    "deps_count": 14
    },
    {
     "path": "",
@@ -68108,6 +68263,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "/admin/estrutura-legada",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/admin.ts"
+   },
+   {
     "path": "/admin/external-db",
     "component": "lazyWithRetry",
     "guard": "",
@@ -70820,6 +70982,10 @@
     "file": "src/hooks/useErrorHandler.ts"
    },
    {
+    "name": "useEstruturaLegada",
+    "file": "src/hooks/useEstruturaLegada.ts"
+   },
+   {
     "name": "useExpertConversations",
     "file": "src/hooks/useExpertConversations.tsx"
    },
@@ -72482,7 +72648,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45716,
+   "lines": 45720,
    "tables": [
     "a",
     "admin_audit_log",
@@ -72721,7 +72887,7 @@
   {
    "module": "src/components",
    "files": 1192,
-   "lines": 178953,
+   "lines": 178954,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73068,8 +73234,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 345,
-   "lines": 53148,
+   "files": 346,
+   "lines": 53237,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73325,6 +73491,7 @@
     "src/hooks/useDuplicateKitDetector.ts",
     "src/hooks/useEnrichedFavoriteItems.ts",
     "src/hooks/useErrorHandler.ts",
+    "src/hooks/useEstruturaLegada.ts",
     "src/hooks/useExpertConversations.tsx",
     "src/hooks/useExternalCategoriesQuery.ts",
     "src/hooks/useExternalCollections.ts",
@@ -73337,14 +73504,13 @@
     "src/hooks/useFavoriteReactions.ts",
     "src/hooks/useFavorites.ts",
     "src/hooks/useFavoritesGlobalShortcuts.ts",
-    "src/hooks/useFavoritesUrlIntent.ts",
-    "src/hooks/useFreightTable.ts"
+    "src/hooks/useFavoritesUrlIntent.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14158,
+   "lines": 14159,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -73369,7 +73535,7 @@
   {
    "module": "src/lib",
    "files": 181,
-   "lines": 24357,
+   "lines": 24358,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -73537,8 +73703,8 @@
   },
   {
    "module": "src/pages",
-   "files": 215,
-   "lines": 56658,
+   "files": 216,
+   "lines": 56867,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -73774,7 +73940,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 608,
+   "lines": 612,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -74478,8 +74644,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 716,
-   "lines": 68126,
+   "files": 717,
+   "lines": 68322,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -74596,8 +74762,8 @@
   },
   {
    "module": "tests",
-   "files": 937,
-   "lines": 115362,
+   "files": 940,
+   "lines": 115664,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -80645,6 +80811,9 @@
    "reconcile_sicoob_approval_delivery": [
     "supabase/functions/sicoob-approval-reconciliation/index.ts"
    ],
+   "reconciliar_estrutura_legada": [
+    "src/hooks/useEstruturaLegada.ts"
+   ],
    "record_ai_workflow_run": [
     "src/hooks/useWorkflowPersistence.ts"
    ],
@@ -83261,6 +83430,11 @@
     "file": "src/hooks/useDevAccessAudit.ts",
     "name": "DEV_EXPECTED_TABLES",
     "values": "\"admin_audit_log\", \"ai_usage_logs\", \"ai_usage_quotas\", \"bot_detection_log\", \"external_connections_sync_log\", \"integration_credentials\", \"inbound_webhook_endpoints\", \"inbound_webhook_events\", \"ip_access_control\","
+   },
+   {
+    "file": "src/hooks/useEstruturaLegada.ts",
+    "name": "TabelaLegada",
+    "values": "singulares | pa_singularidades | pontos_atendimento"
    },
    {
     "file": "src/hooks/useExternalCategoriesQuery.ts",
@@ -86977,6 +87151,10 @@
     "msg": "Erro Dropbox"
    },
    {
+    "file": "src/hooks/useEstruturaLegada.ts",
+    "msg": "Resposta inesperada da reconciliação da estrutura legada."
+   },
+   {
     "file": "src/hooks/useExpertConversations.tsx",
     "msg": "Erro ao criar conversa"
    },
@@ -88307,6 +88485,14 @@
    {
     "file": "src/pages/admin/AdminCooperativasPage.tsx",
     "msg": "Nome é obrigatório"
+   },
+   {
+    "file": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+    "msg": ">\n      <AlertTitle>Não foi possível carregar a reconciliação</AlertTitle>\n      <AlertDescription className="
    },
    {
     "file": "src/pages/admin/AdminExternalDbPage.tsx",
@@ -91317,6 +91503,10 @@
     "text": "* useDiscountApproval — Gerencia solicitações de aprovação de desconto"
    },
    {
+    "file": "src/hooks/useEstruturaLegada.ts",
+    "text": "* useEstruturaLegada — reconciliação somente leitura entre as tabelas legadas"
+   },
+   {
     "file": "src/hooks/useFavoriteQuickAdd.ts",
     "text": "remota não deve congelar o coração do catálogo em redes lentas."
    },
@@ -93551,6 +93741,10 @@
    {
     "file": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
     "text": "pedido ate o teto segue exatamente a regra anterior."
+   },
+   {
+    "file": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+    "text": "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
    },
    {
     "file": "tests/setup-ref-warning-capture.ts",
@@ -115430,6 +115624,12 @@
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
     "value": "authenticated",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
+    "value": "admin",
     "kind": "escreve"
    },
    {
@@ -144129,6 +144329,34 @@
     "name": "handles non-Error objects gracefully"
    },
    {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "useEstruturaLegada"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "chama só a RPC de reconciliação (somente leitura) e devolve o resumo tipado"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "propaga o erro do banco (ex.: acesso negado)"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "resposta fora do formato vira erro, não número inventado"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "parseEstruturaLegada"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "normaliza campos ausentes sem lançar"
+   },
+   {
+    "file": "tests/hooks/useEstruturaLegada.test.tsx",
+    "name": "recusa null e array"
+   },
+   {
     "file": "tests/hooks/useExpertChatTtsFallback.test.tsx",
     "name": "useExpertChatTts — fallback de voz (ADM-55)"
    },
@@ -153973,6 +154201,30 @@
     "name": "webhooks: aplica limite ao stream de entrada e à resposta externa"
    },
    {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "AdminEstruturaLegadaPage"
+   },
+   {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "mostra o carregamento"
+   },
+   {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "mostra o erro e permite tentar de novo"
+   },
+   {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "estado vazio: tabelas legadas vazias e sem dependentes, nenhuma divergência"
+   },
+   {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "lista divergências com a situação em português e o total quando truncado"
+   },
+   {
+    "file": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+    "name": "não oferece nenhuma ação de escrita: só Atualizar e Tentar novamente"
+   },
+   {
     "file": "tests/pages/AdminLoginAttemptsPage.test.tsx",
     "name": "AdminLoginAttemptsPage"
    },
@@ -155527,6 +155779,54 @@
    {
     "file": "tests/rls/e2e-cleanup-rate-limit.test.ts",
     "name": "DELETE como anon falha (policy deny_all USING false)"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "policies das tabelas legadas"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "remove as duas policies de SELECT abertas a anon"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "cria só duas policies, ambas SELECT para authenticated com helper semântico e auth.uid() embrulhado"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "nunca usa has_role cru, papel direto nem USING (true)"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "%s: PUBLIC e anon perdem todo acesso"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "migration não mexe em dado nem derruba tabela"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "sem DROP TABLE, DELETE, INSERT, UPDATE nem TRUNCATE"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "sem BEGIN/COMMIT/CONCURRENTLY (o runner abre a transação)"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "RPC reconciliar_estrutura_legada"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "é STABLE, SECURITY DEFINER com search_path fixo"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "recusa quem não é supervisor ou acima antes de ler qualquer tabela"
+   },
+   {
+    "file": "tests/rls/estrutura-legada.test.ts",
+    "name": "EXECUTE só para authenticated e service_role; anon e PUBLIC revogados"
    },
    {
     "file": "tests/rls/no-empty-rls-policies.test.ts",
@@ -171543,6 +171843,26 @@
     "using": "(SELECT public.can_view_connections())",
     "check": "",
     "src": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql"
+   },
+   {
+    "name": "Supervisores leem pa_singularidades legada",
+    "table": "pa_singularidades",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "name": "Supervisores leem pontos_atendimento legada",
+    "table": "pontos_atendimento",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_supervisor_or_above((SELECT auth.uid()))",
+    "check": "",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    }
   ],
   "db_triggers": [
@@ -180444,6 +180764,39 @@
      "component_media"
     ]
    },
+   "reconciliar_estrutura_legada": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_tabelas jsonb; v_modelo jsonb; v_div jsonb; v_div_total integer; BEGIN IF NOT public.is_supervisor_or_above((SELECT auth.uid())) THEN RAISE EXCEPTION 'acesso negado' USING ERRCODE = '42501'; END IF; v_modelo := jsonb_build_object( 'centrais', (SELECT count(*) FROM public.sicoob_centrais), 'cooperativas', (SELECT count(*) FROM public.cooperativas), 'postos', (SELECT count(*) FROM public.postos_atendimento) ); WITH legado(tabela, substituta) AS ( VALUES ('singulares', 'cooperativas'), ('pa_singularidades', 'cooperativas'), ('pontos_atendimento', 'postos_atendimento') ), contagem AS ( SELECT l.tabela, l.substituta, CASE l.tabela WHEN 'singulares' THEN (SELECT count(*) FROM public.sing …",
+    "raises": [
+     "acesso negado"
+    ],
+    "tables": [
+     "contagem",
+     "cooperativas",
+     "legado",
+     "limitadas",
+     "pa_sing",
+     "pa_singularidades",
+     "pg_constraint",
+     "pg_depend",
+     "pg_rewrite",
+     "pontos",
+     "pontos_atendimento",
+     "postos_atendimento",
+     "s",
+     "sicoob_centrais",
+     "sing",
+     "singulares",
+     "todas",
+     "v_div_total",
+     "v_tabelas"
+    ]
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -181508,6 +181861,11 @@
     "function": "set_component_media_cover",
     "msg": "midia de imagem nao encontrada neste componente",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "function": "reconciliar_estrutura_legada",
+    "msg": "acesso negado",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    },
    {
     "function": "assume_igual",
@@ -187917,7 +188275,8 @@
     "rls": "enabled",
     "SELECT": [
      "public: true",
-     "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))"
+     "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))",
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))"
     ],
     "INSERT": [
      "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))"
@@ -188035,7 +188394,8 @@
     "rls": "enabled",
     "SELECT": [
      "public: true",
-     "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))"
+     "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))",
+     "authenticated: public.is_supervisor_or_above((SELECT auth.uid()))"
     ],
     "INSERT": [
      "public: EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'dev'))"
@@ -190272,6 +190632,7 @@
    "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
    "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
    "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+   "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -190286,6 +190647,7 @@
    "tests/edge-functions/rate-limit-antes-da-auditoria.test.ts",
    "tests/migrations/storage-acl-hardening.test.ts",
    "tests/rls/e2e-cleanup-rate-limit.test.ts",
+   "tests/rls/estrutura-legada.test.ts",
    "tests/rls/no-empty-rls-policies.test.ts",
    "tests/rls/notification-channels-templates.test.ts",
    "tests/rls/telemetry-logs-connections-access.test.ts",
@@ -190611,6 +190973,7 @@
    "quote_approval_content_snapshot",
    "quote_approval_public_items",
    "reconcile_sicoob_approval_delivery",
+   "reconciliar_estrutura_legada",
    "record_ai_workflow_run",
    "record_dev_route_telemetry",
    "record_mcp_access_violation",
@@ -199419,6 +199782,86 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "singulares",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pa_singularidades",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pontos_atendimento",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "reconciliar_estrutura_legada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql"
    }
   ],
   "guards": [
@@ -203371,7 +203814,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "282/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
+   "279/310 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -208191,7 +208634,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2127,
+   "lines": 2131,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -223604,7 +224047,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 786,
+   "lines": 787,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -235191,6 +235634,38 @@
     "useGlobalErrorCatcher"
    ]
   },
+  "src/hooks/useEstruturaLegada.ts": {
+   "path": "src/hooks/useEstruturaLegada.ts",
+   "lines": 89,
+   "exports": [
+    "type TabelaLegada",
+    "const SITUACAO_LABELS",
+    "interface TabelaLegadaResumo",
+    "interface DivergenciaLegada",
+    "interface EstruturaLegada",
+    "function parseEstruturaLegada",
+    "function useEstruturaLegada"
+   ],
+   "rpc": [
+    "reconciliar_estrutura_legada"
+   ],
+   "errors": [
+    "Resposta inesperada da reconciliação da estrutura legada."
+   ],
+   "enums": [
+    {
+     "name": "TabelaLegada",
+     "values": "singulares | pa_singularidades | pontos_atendimento"
+    }
+   ],
+   "rule_comments": [
+    "* useEstruturaLegada — reconciliação somente leitura entre as tabelas legadas"
+   ],
+   "doc": "useEstruturaLegada — reconciliação somente leitura entre as tabelas legadas (`singulares`, `pa_singularidades`, `pontos_atendimento`) e o modelo vivo (`sicoob_centrais` -> `cooperativas` -> `postos_atendimento`). A RPC `reconciliar_estrutura_legada` só lê; nada aqui grava nem apaga dado.",
+   "hooks": [
+    "useEstruturaLegada"
+   ]
+  },
   "src/hooks/useExpertConversations.tsx": {
    "path": "src/hooks/useExpertConversations.tsx",
    "lines": 167,
@@ -244782,7 +245257,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14047,
+   "lines": 14048,
    "exports": [
     "type Json",
     "type Database",
@@ -249045,7 +249520,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 184,
+   "lines": 185,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -249198,6 +249673,11 @@
     {
      "field": "role",
      "value": "authenticated",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "admin",
      "kind": "escreve"
     },
     {
@@ -252347,6 +252827,17 @@
     "Erro ao excluir cooperativa",
     "Erro ao salvar cooperativa",
     "Nome é obrigatório"
+   ]
+  },
+  "src/pages/admin/AdminEstruturaLegadaPage.tsx": {
+   "path": "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+   "lines": 209,
+   "exports": [
+    "function AdminEstruturaLegadaPage"
+   ],
+   "errors": [
+    ";\nimport { Badge } from ",
+    ">\n      <AlertTitle>Não foi possível carregar a reconciliação</AlertTitle>\n      <AlertDescription className="
    ]
   },
   "src/pages/admin/AdminExternalDbPage.tsx": {
@@ -256578,7 +257069,7 @@
   },
   "src/routes/config/admin.ts": {
    "path": "src/routes/config/admin.ts",
-   "lines": 138,
+   "lines": 142,
    "exports": [
     "const adminRoutes"
    ],
@@ -256657,6 +257148,12 @@
     },
     {
      "path": "/admin/pas",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/admin/estrutura-legada",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -276317,6 +276814,14 @@
    "lines": 105,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql": {
+   "path": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+   "lines": 196,
+   "rule_comments": [
+    "FROM todas ORDER BY tabela, codigo NULLS FIRST, id LIMIT 200"
+   ],
+   "uses_service_role": true
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -284241,6 +284746,20 @@
     "handles non-Error objects gracefully"
    ]
   },
+  "tests/hooks/useEstruturaLegada.test.tsx": {
+   "path": "tests/hooks/useEstruturaLegada.test.tsx",
+   "lines": 84,
+   "is_test": true,
+   "tests": [
+    "useEstruturaLegada",
+    "chama só a RPC de reconciliação (somente leitura) e devolve o resumo tipado",
+    "propaga o erro do banco (ex.: acesso negado)",
+    "resposta fora do formato vira erro, não número inventado",
+    "parseEstruturaLegada",
+    "normaliza campos ausentes sem lançar",
+    "recusa null e array"
+   ]
+  },
   "tests/hooks/useExpertChatTtsFallback.test.tsx": {
    "path": "tests/hooks/useExpertChatTtsFallback.test.tsx",
    "lines": 121,
@@ -289268,6 +289787,19 @@
     "webhooks: aplica limite ao stream de entrada e à resposta externa"
    ]
   },
+  "tests/pages/AdminEstruturaLegadaPage.test.tsx": {
+   "path": "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+   "lines": 132,
+   "is_test": true,
+   "tests": [
+    "AdminEstruturaLegadaPage",
+    "mostra o carregamento",
+    "mostra o erro e permite tentar de novo",
+    "estado vazio: tabelas legadas vazias e sem dependentes, nenhuma divergência",
+    "lista divergências com a situação em português e o total quando truncado",
+    "não oferece nenhuma ação de escrita: só Atualizar e Tentar novamente"
+   ]
+  },
   "tests/pages/AdminLoginAttemptsPage.test.tsx": {
    "path": "tests/pages/AdminLoginAttemptsPage.test.tsx",
    "lines": 111,
@@ -290299,6 +290831,29 @@
    ],
    "pagination": [
     "1"
+   ],
+   "uses_service_role": true
+  },
+  "tests/rls/estrutura-legada.test.ts": {
+   "path": "tests/rls/estrutura-legada.test.ts",
+   "lines": 86,
+   "is_test": true,
+   "rule_comments": [
+    "- a RPC `reconciliar_estrutura_legada` é somente leitura e recusa quem não é supervisor;"
+   ],
+   "tests": [
+    "policies das tabelas legadas",
+    "remove as duas policies de SELECT abertas a anon",
+    "cria só duas policies, ambas SELECT para authenticated com helper semântico e auth.uid() embrulhado",
+    "nunca usa has_role cru, papel direto nem USING (true)",
+    "%s: PUBLIC e anon perdem todo acesso",
+    "migration não mexe em dado nem derruba tabela",
+    "sem DROP TABLE, DELETE, INSERT, UPDATE nem TRUNCATE",
+    "sem BEGIN/COMMIT/CONCURRENTLY (o runner abre a transação)",
+    "RPC reconciliar_estrutura_legada",
+    "é STABLE, SECURITY DEFINER com search_path fixo",
+    "recusa quem não é supervisor ou acima antes de ler qualquer tabela",
+    "EXECUTE só para authenticated e service_role; anon e PUBLIC revogados"
    ],
    "uses_service_role": true
   },
@@ -294212,10 +294767,33 @@
   }
  },
  "git": {
-  "sha": "3d7642698de62fefd98d289428a982e6053ef247",
+  "sha": "2643b9b4f89dc6d8e1d5961aace7f87ca196efce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "2643b9b",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)",
+    "files": [
+     "docs/ROUTES.md",
+     "docs/agentes/cobertura-tabelas.md",
+     "docs/execucao/decisoes_pendentes.md",
+     "scripts/db/.check-runtime-refs-allowlist.json",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/hooks/useEstruturaLegada.ts",
+     "src/integrations/supabase/types.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/pages/admin/AdminEstruturaLegadaPage.tsx",
+     "src/routes/config/admin.ts",
+     "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+     "tests/hooks/useEstruturaLegada.test.tsx",
+     "tests/pages/AdminEstruturaLegadaPage.test.tsx",
+     "tests/rls/estrutura-legada.test.ts"
+    ]
+   },
    {
     "sha": "3d76426",
     "date": "2026-12-09",
@@ -294745,54 +295323,47 @@
     "files": [
      "scripts/db/apply-sicoob-migrations.mjs"
     ]
-   },
-   {
-    "sha": "e3725c7",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): recupera o diagnostico de credencial (?op=creds_health) do chat e do catalogo (EDG-09) (#783)",
-    "files": [
-     "supabase/functions/expert-chat/index.ts",
-     "supabase/functions/external-db-bridge/index.ts",
-     "tests/edge-functions/creds-health-expandido.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    11
+    12
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    6
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
     6
    ],
    [
-    "docs/EDGE_FUNCTIONS.md",
-    5
-   ],
-   [
-    "src/lib/rbac/route-matrix.ts",
+    "docs/ROUTES.md",
     5
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
-    4
+    5
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "docs/ROUTES.md",
-    4
+    5
    ],
    [
     "src/routes/config/admin.ts",
-    4
+    5
+   ],
+   [
+    "docs/EDGE_FUNCTIONS.md",
+    5
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
+    4
+   ],
+   [
+    "src/components/layout/SidebarReorganized.tsx",
     3
    ],
    [
@@ -294820,10 +295391,6 @@
     2
    ],
    [
-    "src/components/layout/SidebarReorganized.tsx",
-    2
-   ],
-   [
     "src/components/admin/products/ProductFormFullscreen.tsx",
     2
    ],
@@ -294836,7 +295403,7 @@
     2
    ],
    [
-    "docs/pendencias/EDG-26-cleanup-notifications-e-process-queue-redundante.md",
+    "docs/execucao/decisoes_pendentes.md",
     1
    ]
   ]

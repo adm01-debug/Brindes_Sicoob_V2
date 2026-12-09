@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3379)",
+   "TypeScript (3384)",
    "Markdown (976)",
-   "SQL (781)",
+   "SQL (782)",
    "JSON (300)",
    "JavaScript (182)",
    "Python (76)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 179
+   "linhas": 180
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -2219,11 +2219,11 @@
   "papeis_no_codigo": [
    {
     "papel": "alert",
-    "ocorrencias": 92
+    "ocorrencias": 93
    },
    {
     "papel": "status",
-    "ocorrencias": 62
+    "ocorrencias": 63
    },
    {
     "papel": "dev",
@@ -2549,6 +2549,7 @@
    "/403",
    "/admin/cadastros/produtos/:id",
    "/admin/cadastros/produtos/novo",
+   "/admin/estrutura-legada",
    "/admin/notificacoes",
    "/admin/qualidade/suites",
    "/approve/:token",
