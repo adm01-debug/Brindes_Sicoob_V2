@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createLivenessResponse } from "../../supabase/functions/health-check/contract";
 import {
+  constantTimeEqual,
   createBiShareUnavailableResponse,
   resolveBiShareSecret,
 } from "../../supabase/functions/bi-share-dossier/contract";
@@ -33,5 +34,14 @@ describe("contratos das Edge Functions públicas", () => {
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: "Service unavailable" });
     expect(response.headers.get("cache-control")).toBe("no-store");
+  });
+
+  it("compara a assinatura do token sem sair no primeiro byte diferente (VAR-224)", () => {
+    expect(constantTimeEqual("abc_DEF-123", "abc_DEF-123")).toBe(true);
+    expect(constantTimeEqual("abc_DEF-123", "abc_DEF-124")).toBe(false);
+    expect(constantTimeEqual("xbc_DEF-123", "abc_DEF-123")).toBe(false);
+    expect(constantTimeEqual("abc", "abcd")).toBe(false);
+    expect(constantTimeEqual("", "")).toBe(true);
+    expect(constantTimeEqual("", "a")).toBe(false);
   });
 });
