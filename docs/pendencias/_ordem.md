@@ -37,7 +37,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 31 | DB-01 | P1 | PARCIAL | Passivo de 491 divergências de ledger (repositório × banco) |
 | 32 | DB-19 | P1 | PARCIAL | Verba por cooperativa, checagem de saldo e conciliação de verba |
 | 33 | DB-22 | P1 | PARCIAL | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
-| 34 | DB-40 | P1 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
+| 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | STUB/MOCK | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
@@ -45,7 +45,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | STUB/MOCK | Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", |
 | 41 | DOC-28 | P1 | STUB/MOCK | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
-| 42 | DOC-29 | P1 | ORFA | Funções de rotina declaradas como "pg_cron" sem agendamento |
+| 42 | DOC-29 | P2 | PARCIAL | Funções de rotina declaradas como "pg_cron" sem agendamento |
 | 43 | DOC-32 | P1 | BLOQUEADA_EXTERNA | Sentry: DSN em produção e regras de alerta |
 | 44 | DOC-36 | P1 | BLOQUEADA_EXTERNA | Checklist de Go-Live sem nenhum item cumprido ou evidenciado |
 | 45 | DOC-38 | P1 | BLOQUEADA_EXTERNA | Proteção da branch `main` |
