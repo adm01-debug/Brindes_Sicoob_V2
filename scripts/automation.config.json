@@ -166,6 +166,13 @@
       "triggers": []
     },
     {
+      "id": "helper-test-suite-run-recorder",
+      "kind": "helper",
+      "files": ["scripts/lib/test-suite-run-recorder.mjs"],
+      "callers": ["scripts/load-test.mjs"],
+      "triggers": []
+    },
+    {
       "id": "legacy-3e4627a071f56821",
       "kind": "legacy",
       "files": ["scripts/autofix/steps.mjs"],

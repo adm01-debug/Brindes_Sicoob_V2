@@ -516,6 +516,10 @@ const TARGETS = [
     file: "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
     sha256: "e72d60408ca5e7d972081eeb2cee72d4d69745e6ba483594da73ec6bbcda4587",
   },
+  {
+    file: "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+    sha256: "6a6442390762e58769f67ae322027763816d8f905037d854d891ae17caf9eab1",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
