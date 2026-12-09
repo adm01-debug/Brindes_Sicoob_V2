@@ -14,7 +14,6 @@ import { ptBR } from 'date-fns/locale';
 import { useQuotes, type Quote } from '@/hooks/quotes/useQuotes';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuoteApproval } from '@/hooks/useQuoteApproval';
-import { registrarAcessoOrcamento } from '@/hooks/useQuoteAccessLog';
 import { fetchQuoteDirectoryCompanies, selectCrmById } from '@/lib/crm-db';
 import { toast } from 'sonner';
 import { generateProposalPDFv2, downloadPDF } from '@/utils/proposalPdfReactGenerator';
@@ -208,7 +207,6 @@ function usePdfDownload(quote: Quote | null, proposalData: ProposalTemplateData 
       });
       const number = (quote?.quote_number || 'sem-numero').replace(/\s+/g, '');
       downloadPDF(blob, `proposta-${number}.pdf`);
-      if (quote?.id) void registrarAcessoOrcamento(quote.id, 'pdf_downloaded', { quote_number: number });
       toast.success('PDF gerado com sucesso!');
     } catch {
       toast.error('Erro ao gerar PDF');
@@ -239,15 +237,11 @@ function useApprovalShare(input: ApprovalShareInput) {
     toast.success('WhatsApp aberto!');
   };
   const handleShareLink = async () => {
-    if (approvalLink) {
-      if (input.id) void registrarAcessoOrcamento(input.id, 'approval_link_shared');
-      return input.copyToClipboard(approvalLink);
-    }
+    if (approvalLink) return input.copyToClipboard(approvalLink);
     if (!input.id) return;
     const result = await input.generateApprovalLink(input.id);
     if (!result) return;
     setApprovalLink(result.link);
-    void registrarAcessoOrcamento(input.id, 'approval_link_shared');
     await input.copyToClipboard(result.link);
   };
   return { approvalLink, handleGenerateApprovalLink, handleWhatsAppShare, handleShareLink };
