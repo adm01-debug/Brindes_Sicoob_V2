@@ -3007,6 +3007,7 @@
     "block-ip-temporarily",
     "force-global-logout",
     "github-credentials-test",
+    "github-fix-config",
     "manage-users",
     "mcp-server",
     "secrets-manager",
@@ -43465,11 +43466,6 @@
    "nome": "cleanup_old_notifications",
    "definida": true,
    "usada_em": 2
-  },
-  {
-   "nome": "cleanup_test_auth_orphans",
-   "definida": true,
-   "usada_em": 1
   },
   {
    "nome": "complete_optimization",

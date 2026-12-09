@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10bb02d44f` · branch `main` · 2026-12-09 08:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1985ec0dd` · branch `main` · 2026-12-09 08:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1394,17 +1394,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `destructive` | compara | `src/components/kit-builder/VolumeIndicator.tsx` |
 | `status` | `digested` | escreve | `supabase/functions/send-notification/index.ts` |
 | `status` | `disconnected` | compara | `src/hooks/useVoiceAgent.ts` |
+| `status` | `divergente` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `done` | compara | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
+| `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
-| `status` | `erro` | escreve | `supabase/functions/sincronizar-cadastros-externos/index.ts` |
+| `status` | `erro` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>… +19 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
 | `status` | `fail` | compara, escreve | `src/components/admin/connections/ConnectionTestHistoryPanel.tsx`<br>`src/hooks/useConnectionsOverviewFilters.ts`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts` |
 | `status` | `failed` | compara, escreve | `src/components/admin/CatalogQualityDashboard.tsx`<br>`src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/components/layout/sidebar/SidebarFooterHealth.tsx`<br>… +10 |
 | `status` | `failure` | filtra | `src/pages/admin/RLSAuditPage.tsx` |
+| `status` | `falhou` | escreve | `supabase/functions/github-fix-config/index.ts` |
 | `status` | `forbidden` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `fresh` | compara | `src/components/products/PriceFreshnessBadge.tsx` |
 | `status` | `fulfilled` | compara | `src/components/admin/connections/CredentialsChangedBanner.tsx`<br>`src/components/admin/connections/GlobalRefreshFromDbButton.tsx`<br>`src/hooks/useCommercialIntelligence.ts`<br>`src/services/sicoob/orderService.ts`<br>`supabase/functions/webhook-dispatcher/notification-configs.ts` |
@@ -1447,6 +1450,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pending_approval` | compara | `src/components/quotes/QuoteKanbanBoard.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuoteViewPage.tsx` |
 | `status` | `pending_seller` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pending_singular_approval` | compara, filtra | `src/components/layout/SidebarReorganized.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteSingularApprovalActions.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx`<br>`src/pages/QuotesListPage.tsx` |
+| `status` | `pr_aberta` | escreve | `supabase/functions/github-fix-config/index.ts` |
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
 | `status` | `pronto_orcamento` | compara | `src/components/cart/CartHealthChecklist.tsx` |
 | `status` | `quote` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
@@ -1463,11 +1467,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `running` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationQueuePanel.tsx`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`tests/p0/_mocks.ts` |
 | `status` | `saved` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
 | `status` | `saving` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
-| `status` | `scheduled` | compara, escreve, filtra | `src/components/settings/NotificationOmnichannelPanel.tsx`<br>`supabase/functions/dispatch-notification-queue/index.ts`<br>`supabase/functions/process-queue/index.ts`<br>`supabase/functions/send-notification/index.ts` |
-| `status` | `scope_mismatch` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
-| `status` | `sem-comparativo` | compara | `src/components/bi/ClientCategoryRadar.tsx` |
-| `status` | `sem_dados` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
-| … +139 linhas — lista completa em `context.json` | | | |
+| … +144 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1537,6 +1537,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DEV_EXPECTED_TABLES | "admin_audit_log", "ai_usage_logs", "ai_usage_quotas", "bot_detection_log", "external_connections_sync_log", "integration_credentials", "inbound_webhook_endpoints", "inbound_webhook_events", "ip_access_control", | `src/hooks/useDevAccessAudit.ts` |
 | EXTERNAL_CATEGORIES_QUERY_KEY | 'external-categories' | `src/hooks/useExternalCategoriesQuery.ts` |
 | FreightMethod | sedex \| pac \| transportadora | `src/hooks/useFreightTable.ts` |
+| StatusArquivoConfig | em_dia \| divergente \| erro | `src/hooks/useGitHubConfigDrift.ts` |
 | NOTIFICATION_WEBHOOKS_KEY | "notification-webhooks" | `src/hooks/useNotificationWebhooks.ts` |
 | NOTIFICATION_WEBHOOK_LOGS_KEY | "notification-webhook-logs" | `src/hooks/useNotificationWebhooks.ts` |
 | ALLOWED_FRESHNESS_THRESHOLDS | 30, 60, 90 | `src/hooks/useProductFreshnessOverride.ts` |
@@ -1681,6 +1682,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AUTO_TESTABLE_CONNECTION_STATUSES | "active", "degraded", "error", | `supabase/functions/connections-auto-test/index.ts` |
 | InsertResultShape | rows \| empty-array \| null \| generic-string-error \| single-object \| primitive \| unknown | `supabase/functions/crm-db-bridge/index.ts` |
 | NotificationChannel | app \| email \| whatsapp | `supabase/functions/dispatch-notification-queue/notification-channels.ts` |
+| ARQUIVOS_CONFERIDOS | 'tsconfig.node.json', 'package.json' | `supabase/functions/github-fix-config/verificacoes.ts` |
 | HealthStatus | Healthy \| Degraded \| Critical | `supabase/functions/monthly-health-report/report-data.ts` |
 | TipoBloco | ERROR_SPIKE \| RLS_VIOLATION \| TELEMETRY_OFFLINE | `supabase/functions/qa-block-monitor/verificacoes.ts` |
 | RATE_LIMIT_ENDPOINTS | 'login', 'api', 'ai', 'approval' | `supabase/functions/rate-limit-check/contract.ts` |
@@ -4747,6 +4749,14 @@ _nenhum item encontrado_
   ```
   const tagPrefix = `t:${table}|`; let removed = 0; for (const [key, entry] of responseCache.entries()) { // entry.payload contém o resultado, mas precisamos identificar pela tabela. // Reescrevemos buildCacheKey para anexar tag legível antes do hash. if (key.startsWith(tagPrefix)) { responseCache.delete(key); removed++; } } if (removed > 0) console.info(`🧹 [cache] invalidated ${removed} entries for table=${table}`);
   ```
+- **repoValido(repo: string)** — `supabase/functions/github-fix-config/verificacoes.ts`
+  ```
+  return REPO_VALIDO.test(repo) && !repo.includes('..');
+  ```
+- **podeAbrirNovaPr(ultimaEm: string | null, agora: number)** — `supabase/functions/github-fix-config/verificacoes.ts`
+  ```
+  if (!ultimaEm) return true; const t = Date.parse(ultimaEm); return Number.isNaN(t) || agora - t >= INTERVALO_MINIMO_PR_MS;
+  ```
 - **calcMetrics(quotes: { data: any[] | null }, orders: { data: any[] | null })** — `supabase/functions/market-intelligence-insights/index.ts`
   ```
   const qData = quotes.data ?? []; const oData = orders.data ?? []; const revenue = oData.reduce((s, o) => s + (Number(o.total) || 0), 0); const orderCount = oData.length; const quoteCount = qData.length; const avg_ticket = orderCount > 0 ? revenue / orderCount : 0; const conversion_rate = quoteCount > 0 ? Number(((orderCount / quoteCount) * 100).toFixed(1)) : 0; return { revenue, orders: orderCount, quotes: quoteCount, avg_ticket, conversion_rate };
@@ -5271,7 +5281,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +322 linhas — lista completa em `context.json` | | |
+| … +327 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5577,7 +5587,7 @@ _nenhum item encontrado_
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| … +141 linhas — lista completa em `context.json` | |
+| … +142 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5703,6 +5713,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/external-db-bridge/index.ts` |
 | 1 | `supabase/functions/external-db-inspect/index.ts` |
 | 1 | `supabase/functions/favorites-watcher/index.ts` |
+| 1 | `supabase/functions/github-fix-config/index.ts` |
 | 1 | `supabase/functions/kit-public-view/index.ts` |
 | 100 | `supabase/functions/magic-up-public-share/index.ts` |
 | 2000 | `supabase/functions/market-intelligence-insights/index.ts` |
@@ -5994,6 +6005,7 @@ _nenhum item encontrado_
 | Falha ao alterar a janela | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Não foi possível ler a janela atual | `src/components/admin/connections/FailureWindowCard.tsx` |
 | Falha ao copiar | `src/components/admin/connections/FieldSourceDrillDownDialog.tsx` |
+| Não foi possível abrir a PR | `src/components/admin/connections/GitHubConfigDriftPanel.tsx` |
 | Erro ao testar credenciais | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
 | Falha na validação | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
 | Resposta inválida do servidor | `src/components/admin/connections/GitHubCredentialsTester.tsx` |
@@ -6026,7 +6038,6 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| Não foi possível copiar. | `src/components/admin/connections/SmokeTestChecklist.tsx` |
 | … +1161 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
@@ -6138,7 +6149,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8452 testes em 970 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8505 testes em 974 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6169,6 +6180,7 @@ _nenhum item encontrado_
 | `tests/ai-usage.test.ts` | 31 | AI Usage - Cost Estimation · calculates Gemini 2.5 Flash cost correctly · calculates Gemini 3 Flash Preview cost correctly · calculates GPT-5 cost correctly … |
 | `tests/lib/date-utils-extended.test.ts` | 31 | formatDate — extended · formats Date object dd/MM/yyyy · formats ISO string · formats timestamp … |
 | `tests/unit/database-integrity-card.test.ts` | 31 | resumoRls · aprova quando todas as tabelas tem RLS e nenhuma e permissiva · reprova listando quantas faltam e quantas sao permissivas · reprova quando so ha permissivas, sem nenhuma tabela sem RLS … |
+| `tests/edge-functions/github-fix-config.test.ts` | 30 | github-fix-config — regras de arquivo · tsconfig.node.json e package.json REAIS do repo estão em dia (comentário do tsconfig incluso) · não impõe noEmit nem types: o conserto antigo os removia e quebrava o typecheck · remove comentários sem tocar em  … |
 | `tests/lib/kit-builder-volume.test.ts` | 30 | kit-builder volume-calculator · calculateVolume · returns w*h*d · calculateUsableVolume … |
 | `tests/lib/masked-suffix.test.ts` | 29 | normalizeMaskedSuffix — paridade de comprimento · 0 chars (null) →  · 1 char  · 2 chars  … |
 | `tests/pages/ProductDetail.test.ts` | 29 | mapPromobrindToProduct — full integration · maps basic fields correctly · maps colors with hex, code, images · maps materials from comma-separated string … |
@@ -6441,8 +6453,7 @@ _nenhum item encontrado_
 | `tests/utils/format.test.ts` | 9 | formatCurrency · formats zero · formats a positive value · formats a negative value … |
 | `e2e/auth.spec.ts` | 8 | Auth — Login Flow · renderiza form de login completo · erro de validação para email vazio · erro de validação para email inválido … |
 | `e2e/quote-approval.spec.ts` | 8 | Quote Approval — Public Page · should show error for invalid token · should show loading state initially · should not require authentication … |
-| `e2e/flows/21-feature-matrix.spec.ts` | 8 | Cross-feature matrix · Catálogo → Produto → Favoritar → Lista de Favoritos · Produto → Comparar → Página de Comparação · Carrinho → Checkout → Confirm dialog renderiza … |
-| … +670 linhas — lista completa em `context.json` | | |
+| … +674 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6535,6 +6546,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/hooks/useExternalDatabase.ts` |
 | `invoke(` | `src/hooks/useExternalDbInspect.ts` |
 | `invoke(` | `src/hooks/useExternalSimulator.ts` |
+| `invoke(` | `src/hooks/useGitHubConfigDrift.ts` |
 | `invoke(` | `src/hooks/useIPValidation.ts` |
 | `invoke(` | `src/hooks/useKitIdentitySuggestion.ts` |
 | `invoke(` | `src/hooks/useLogoColorAnalysis.ts` |
@@ -6680,6 +6692,7 @@ _nenhum item encontrado_
 | devolve apenas `name`/`masked_suffix`/`length`/`updated_at` — nunca o valor. | `src/components/admin/connections/CredentialsChangedBanner.tsx` |
 | * Importante: é apenas leitura, não dispara invocações novas — recebe os | `src/components/admin/connections/CredentialsSourceIndicator.tsx` |
 | * Handler de refresh manual: deve invalidar o cache no servidor | `src/components/admin/connections/CredentialsSourceIndicator.tsx` |
+| branch nova e uma PR — nunca altera a branch padrão. Somente dev (a página | `src/components/admin/connections/GitHubConfigDriftPanel.tsx` |
 | via edge function `mcp-keys-issue` — este componente apenas coleta | `src/components/admin/connections/IssueMcpKeyForm.tsx` |
 | * Timeout efetivo aplicado (apenas em falhas por timeout). */ | `src/components/admin/connections/LastTestLine.tsx` |
 | sem permissão de leitura em `auth.users`, ou e-mail nulo) → "equipe" | `src/components/admin/connections/SecretField.tsx` |
@@ -6901,6 +6914,7 @@ _nenhum item encontrado_
 | Máximo de resultados (default: todos) | `src/hooks/useGenericFuzzySearch.ts` |
 | Aplicar limite se especificado | `src/hooks/useGenericFuzzySearch.ts` |
 | Atualiza qualquer registro (deve haver apenas um) | `src/hooks/useGeoBlocking.ts` |
+| configuração do repositório, pela edge `github-fix-config` (somente dev). | `src/hooks/useGitHubConfigDrift.ts` |
 | Este arquivo mantém apenas os hooks React. | `src/hooks/useGravacaoV2.ts` |
 | Validação completa acontece após login via edge function | `src/hooks/useIPValidation.ts` |
 | conseguir descobrir o IP aqui não pode mais liberar o login. | `src/hooks/useIPValidation.ts` |
@@ -6950,6 +6964,4 @@ _nenhum item encontrado_
 | * useSellerDiscountLimits — Gerencia limites de desconto por vendedor | `src/hooks/useSellerDiscountLimits.ts` |
 | Fetch own limit (for sellers) | `src/hooks/useSellerDiscountLimits.ts` |
 | Set/update limit for a seller | `src/hooks/useSellerDiscountLimits.ts` |
-| Delete limit | `src/hooks/useSellerDiscountLimits.ts` |
-| 2. Validar permissão por role | `src/hooks/useSicoobApprovals.ts` |
-| … +526 linhas — lista completa em `context.json` | |
+| … +529 linhas — lista completa em `context.json` | |

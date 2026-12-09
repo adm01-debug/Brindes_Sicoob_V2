@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2437,
- "arestas": 10036,
+ "nos": 2441,
+ "arestas": 10048,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 688
+   "importado_por": 690
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 549
+   "importado_por": 551
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 477
+   "importado_por": 479
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 432
+   "importado_por": 433
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
-   "importado_por": 92
+   "importado_por": 93
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
@@ -106,7 +106,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 48
+   "importado_por": 50
   },
   {
    "arquivo": "src/lib/telemetry/structuredLogger.ts",
@@ -130,11 +130,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/structured-logger.ts",
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 37
+   "importado_por": 39
   },
   {
    "arquivo": "supabase/functions/_shared/request-id.ts",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3366)",
+   "TypeScript (3375)",
    "Markdown (976)",
    "SQL (780)",
    "JSON (300)",
@@ -1058,7 +1058,7 @@
   {
    "arquivo": "SICOOB_TESTING.md",
    "titulo": "Módulo Sicoob - Documentação de Usuários de Teste",
-   "linhas": 37
+   "linhas": 40
   },
   {
    "arquivo": "docs/01_CRIAR_PRIMEIRA_ORGANIZATION.md",
@@ -1653,7 +1653,7 @@
    },
    {
     "host": "cfmzkthhgliqelozlmwu.supabase.co",
-    "arquivos": 9
+    "arquivos": 10
    },
    {
     "host": "api.resend.com",
@@ -2057,6 +2057,10 @@
    },
    {
     "host": "projeto-sicoob.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "projetoqa123.supabase.co",
     "arquivos": 1
    },
    {
@@ -2524,7 +2528,6 @@
   "rpcs_de_autorizacao": [
    "can_decide_limit_increase",
    "can_grant_mcp_full",
-   "cleanup_test_auth_orphans",
    "execute_role_migration_batch",
    "get_test_auth_integrity",
    "has_role",

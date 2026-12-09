@@ -669,7 +669,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 453,
+   "usado_por": 454,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
@@ -735,7 +735,7 @@
     "services/sicoob",
     "utils"
    ],
-   "coberto_por_testes": 24,
+   "coberto_por_testes": 25,
    "orfao": false
   },
   {
@@ -4448,15 +4448,18 @@
    "arquivo": "src/lib/qa-seed.ts",
    "camada": "lib",
    "exports": [
+    "FixedSeedReport",
     "QA_SEED_EMAILS",
     "QaSeedReport",
+    "runFixedUsersSeed",
     "runQaSeed"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 137,
    "tabelas": [],
    "rpcs": [],
    "edges": [
+    "sicoob-seed",
     "sicoob-seed-qa"
    ],
    "env": [],
@@ -4466,7 +4469,7 @@
    "papeis": [],
    "usado_por": 0,
    "usado_por_modulos": [],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 4,
    "orfao": true
   },
   {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10bb02d44f` · branch `main` · 2026-12-09 08:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e1985ec0dd` · branch `main` · 2026-12-09 08:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
 | `v_sicoob_hierarchy` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
-| … +226 linhas — lista completa em `context.json` | | | |
+| … +228 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -359,6 +359,8 @@
 | status | valor `in_progress` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/bitrix-sync/index.ts` |
 | status | valor `scope_mismatch` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/e2e-cleanup/index.ts` |
 | status | valor `alert_sent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/error-monitor/index.ts` |
+| status | valor `tentativa` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/github-fix-config/index.ts` |
+| status | valor `pr_aberta` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/github-fix-config/index.ts` |
 | status | valor `digested` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/send-notification/index.ts` |
 | status | valor `local_sem_ledger` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |
 | status | valor `nome_divergente` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:tests/scenarios/migration-ledger.mjs` |

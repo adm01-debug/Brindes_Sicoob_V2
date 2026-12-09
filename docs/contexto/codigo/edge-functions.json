@@ -1763,13 +1763,16 @@
   {
    "nome": "github-fix-config",
    "entrada": "supabase/functions/github-fix-config/index.ts",
-   "arquivos": 1,
-   "linhas": 183,
+   "arquivos": 3,
+   "linhas": 499,
    "verify_jwt": true,
    "metodos": [
-    "OPTIONS"
+    "OPTIONS",
+    "POST"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "admin_audit_log"
+   ],
    "rpcs": [],
    "env": [
     "GITHUB_FIX_REPO",
@@ -1782,13 +1785,16 @@
    "usa_shared": [
     "authorize.ts",
     "cors.ts",
-    "credentials.ts"
+    "credentials.ts",
+    "structured-logger.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/hooks/useGitHubConfigDrift.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
+   "orfa": false,
+   "testes": 1
   },
   {
    "nome": "health-check",
@@ -3549,7 +3555,7 @@
    "nome": "sicoob-seed",
    "entrada": "supabase/functions/sicoob-seed/index.ts",
    "arquivos": 1,
-   "linhas": 246,
+   "linhas": 229,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3563,9 +3569,7 @@
     "sicoob_centrais",
     "user_roles"
    ],
-   "rpcs": [
-    "cleanup_test_auth_orphans"
-   ],
+   "rpcs": [],
    "env": [
     "SICOOB_TEST_EMAIL_CENTRAL",
     "SICOOB_TEST_EMAIL_GESTOR",
@@ -3580,13 +3584,16 @@
    "hosts_externos": [],
    "usa_shared": [
     "authorize.ts",
+    "cors.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/lib/qa-seed.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {

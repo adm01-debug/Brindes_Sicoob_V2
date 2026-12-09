@@ -6,12 +6,12 @@
    "src/pages (143)"
   ],
   "componentes": [
-   "src/components (1052)",
+   "src/components (1053)",
    "src/pages (175)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (316)",
+   "src/hooks (317)",
    "src/components (68)",
    "src/pages (25)"
   ],
@@ -21,9 +21,9 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (905)",
+   "tests/ (909)",
    "e2e/ (157)",
-   "outro (62)"
+   "outro (63)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1240)"
+  ".tsx (1241)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)",
    "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
    "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
    "feat(notificacoes): liga o hub de canais e modelos de notificação (#808)",
-   "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)",
-   "fix(catalogo): deixa claro que o cadastro de produto e somente leitura (#805)"
+   "feat(pwa): liga manifest, icones raster e Skins de qualquer usuario (FE-170, ADM-14) (#806)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

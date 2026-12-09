@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1240,
+ "total": 1241,
  "orfaos": 39,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -1031,6 +1031,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+   "exports": [
+    "GitHubConfigDriftPanel"
+   ],
+   "export_default": null,
+   "linhas": 222,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useGitHubConfigDrift"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/admin/connections/GitHubCredentialsTester.tsx",
    "exports": [
     "GitHubCredentialsTester"
@@ -1298,7 +1314,7 @@
     "McpTab"
    ],
    "export_default": null,
-   "linhas": 277,
+   "linhas": 279,
    "dominio": "components/admin",
    "hooks_locais": [
     "useConnectionTester",
@@ -15677,7 +15693,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -15693,7 +15709,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "orfao": false
   },
   {
@@ -15724,7 +15740,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 546,
+   "usado_por": 547,
    "orfao": false
   },
   {
@@ -15759,7 +15775,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 683,
+   "usado_por": 684,
    "orfao": false
   },
   {

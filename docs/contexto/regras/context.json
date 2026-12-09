@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "10bb02d44f5e94833878a27af960771bdd3a9b46",
+  "sha": "e1985ec0dd201589b33437c37271988678b88381",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 08:22 UTC",
-  "files_total": 5838,
-  "code_files": 4380,
-  "code_lines": 640584
+  "generated_at": "2026-12-09 08:36 UTC",
+  "files_total": 5847,
+  "code_files": 4389,
+  "code_lines": 641980
  },
  "version": "1.3.2",
- "facts_hash": "8e7cc534533bf256",
+ "facts_hash": "5eff842a3017d8e6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1713,
-   ".tsx": 1648,
+   ".ts": 1718,
+   ".tsx": 1652,
    ".sql": 780,
    ".mjs": 170,
    ".py": 76,
@@ -63911,6 +63911,19 @@
    },
    {
     "path": "",
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "component": "FixedUsersSeedCard.test",
+    "tables_transitive": [],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "sicoob-seed",
+     "sicoob-seed-qa"
+    ],
+    "rpc_transitive": [],
+    "deps_count": 14
+   },
+   {
+    "path": "",
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
     "component": "GestorCompras.metrics.test",
     "tables_transitive": [
@@ -65889,8 +65902,9 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "admin_audit_log",
      "integration_credentials",
      "user_roles"
     ],
@@ -65899,16 +65913,10 @@
      "GITHUB_PAT",
      "GITHUB_TOKEN"
     ],
-    "external": [
-     "https://api.github.com/repos/${REPO}/contents/…"
-    ],
+    "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [
-     "Failed to get package.json: ${JSON.stringify(packageData)}",
-     "Failed to get tsconfig.node.json: ${JSON.stringify(tsconfigNodeData)}",
-     "GITHUB_TOKEN nao configurado (tela de conexoes ou secret GITHUB_PAT)"
-    ],
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -69537,7 +69545,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1430,
+  "components_count": 1432,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -70906,6 +70914,10 @@
    {
     "name": "useGeoBlocking",
     "file": "src/hooks/useGeoBlocking.ts"
+   },
+   {
+    "name": "useGitHubConfigDrift",
+    "file": "src/hooks/useGitHubConfigDrift.ts"
    },
    {
     "name": "useGlobalShortcuts",
@@ -72584,8 +72596,8 @@
   },
   {
    "module": "src/components",
-   "files": 1191,
-   "lines": 178562,
+   "files": 1192,
+   "lines": 178786,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -72825,8 +72837,8 @@
     "src/components/admin/connections/FailedDeliveriesPanel.tsx",
     "src/components/admin/connections/FailureWindowCard.tsx",
     "src/components/admin/connections/FieldSourceDrillDownDialog.tsx",
-    "src/components/admin/connections/GitHubCredentialsTester.tsx",
-    "src/components/admin/connections/GlobalRefreshFromDbButton.tsx"
+    "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "src/components/admin/connections/GitHubCredentialsTester.tsx"
    ]
   },
   {
@@ -72931,8 +72943,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 344,
-   "lines": 53079,
+   "files": 345,
+   "lines": 53148,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73232,7 +73244,7 @@
   {
    "module": "src/lib",
    "files": 181,
-   "lines": 24289,
+   "lines": 24355,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -73400,8 +73412,8 @@
   },
   {
    "module": "src/pages",
-   "files": 214,
-   "lines": 56515,
+   "files": 215,
+   "lines": 56658,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74071,8 +74083,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 260,
-   "lines": 44854,
+   "files": 262,
+   "lines": 45153,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74459,8 +74471,8 @@
   },
   {
    "module": "tests",
-   "files": 929,
-   "lines": 114331,
+   "files": 933,
+   "lines": 114926,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -74667,7 +74679,8 @@
      "src/components/admin/users/RoleAuditLogPanel.tsx",
      "src/pages/admin/AdminAuditPage.tsx",
      "src/pages/admin/AdminVerbasPage.tsx",
-     "supabase/functions/admin-audit-hook/index.ts"
+     "supabase/functions/admin-audit-hook/index.ts",
+     "supabase/functions/github-fix-config/index.ts"
     ],
     "insert": [
      "src/hooks/useDiscountApproval.ts",
@@ -74676,10 +74689,14 @@
      "supabase/functions/block-ip-temporarily/index.ts",
      "supabase/functions/force-global-logout/index.ts",
      "supabase/functions/github-credentials-test/index.ts",
+     "supabase/functions/github-fix-config/index.ts",
      "supabase/functions/manage-users/index.ts",
      "supabase/functions/mcp-server/index.ts",
      "supabase/functions/secrets-manager/index.ts",
      "supabase/functions/sicoob-seed/index.ts"
+    ],
+    "update": [
+     "supabase/functions/github-fix-config/index.ts"
     ],
     "ref": [
      "tests/p0/edge-functions-failing.test.ts"
@@ -80147,9 +80164,6 @@
     "supabase/functions/process-queue/index.ts",
     "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql"
    ],
-   "cleanup_test_auth_orphans": [
-    "supabase/functions/sicoob-seed/index.ts"
-   ],
    "complete_optimization": [
     "src/pages/admin/telemetry/useOptimizationQueue.ts"
    ],
@@ -80754,6 +80768,9 @@
    "github-credentials-test": [
     "src/components/admin/connections/GitHubCredentialsTester.tsx"
    ],
+   "github-fix-config": [
+    "src/hooks/useGitHubConfigDrift.ts"
+   ],
    "inexistente": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -80859,6 +80876,9 @@
     "src/services/QuoteService.ts",
     "src/services/sicoob/orderService.ts"
    ],
+   "sicoob-seed": [
+    "src/lib/qa-seed.ts"
+   ],
    "sicoob-seed-qa": [
     "scripts/seed-qa.mjs",
     "src/lib/qa-seed.ts",
@@ -80958,8 +80978,7 @@
     "supabase/functions/_shared/ai-usage.ts"
    ],
    "https://api.github.com": [
-    "supabase/functions/github-credentials-test/index.ts",
-    "supabase/functions/github-fix-config/index.ts"
+    "supabase/functions/github-credentials-test/index.ts"
    ],
    "https://api.pwnedpasswords.com": [
     "src/hooks/usePasswordBreachCheck.tsx"
@@ -83104,6 +83123,11 @@
     "values": "sedex | pac | transportadora"
    },
    {
+    "file": "src/hooks/useGitHubConfigDrift.ts",
+    "name": "StatusArquivoConfig",
+    "values": "em_dia | divergente | erro"
+   },
+   {
     "file": "src/hooks/useNotificationWebhooks.ts",
     "name": "NOTIFICATION_WEBHOOKS_KEY",
     "values": "\"notification-webhooks\""
@@ -83822,6 +83846,11 @@
     "file": "supabase/functions/dispatch-notification-queue/notification-channels.ts",
     "name": "NotificationChannel",
     "values": "app | email | whatsapp"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "name": "ARQUIVOS_CONFERIDOS",
+    "values": "'tsconfig.node.json', 'package.json'"
    },
    {
     "file": "supabase/functions/monthly-health-report/report-data.ts",
@@ -84932,6 +84961,10 @@
    {
     "file": "src/components/admin/connections/FieldSourceDrillDownDialog.tsx",
     "msg": "Falha ao copiar"
+   },
+   {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "msg": "Não foi possível abrir a PR"
    },
    {
     "file": "src/components/admin/connections/GitHubCredentialsTester.tsx",
@@ -88278,6 +88311,14 @@
     "msg": ";\nimport { Badge } from "
    },
    {
+    "file": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
+    "file": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
+    "msg": "Falha ao executar o seed fixo"
+   },
+   {
     "file": "src/pages/admin/qa/PreflightPage.tsx",
     "msg": "Falha ao executar seed"
    },
@@ -89072,18 +89113,6 @@
    {
     "file": "supabase/functions/generate-product-seo/index.ts",
     "msg": "No structured output from AI"
-   },
-   {
-    "file": "supabase/functions/github-fix-config/index.ts",
-    "msg": "Failed to get package.json: ${JSON.stringify(packageData)}"
-   },
-   {
-    "file": "supabase/functions/github-fix-config/index.ts",
-    "msg": "Failed to get tsconfig.node.json: ${JSON.stringify(tsconfigNodeData)}"
-   },
-   {
-    "file": "supabase/functions/github-fix-config/index.ts",
-    "msg": "GITHUB_TOKEN nao configurado (tela de conexoes ou secret GITHUB_PAT)"
    },
    {
     "file": "supabase/functions/magic-up-score/index.ts",
@@ -90242,6 +90271,10 @@
     "text": "* Handler de refresh manual: deve invalidar o cache no servidor"
    },
    {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "text": "branch nova e uma PR — nunca altera a branch padrão. Somente dev (a página"
+   },
+   {
     "file": "src/components/admin/connections/IssueMcpKeyForm.tsx",
     "text": "via edge function `mcp-keys-issue` — este componente apenas coleta"
    },
@@ -91124,6 +91157,10 @@
    {
     "file": "src/hooks/useGeoBlocking.ts",
     "text": "Atualiza qualquer registro (deve haver apenas um)"
+   },
+   {
+    "file": "src/hooks/useGitHubConfigDrift.ts",
+    "text": "configuração do repositório, pela edge `github-fix-config` (somente dev)."
    },
    {
     "file": "src/hooks/useGravacaoV2.ts",
@@ -92950,8 +92987,12 @@
     "text": "PLC-38: cada chamada gasta uma consulta paga ao ip-api.com. Sem limite, a"
    },
    {
+    "file": "supabase/functions/github-fix-config/fluxo.ts",
+    "text": "Regra de ouro: NUNCA escreve na branch padrão; a correção vai sempre para uma"
+   },
+   {
     "file": "supabase/functions/github-fix-config/index.ts",
-    "text": "AuthZ: github-fix-config escreve no repositório via PAT — apenas dev."
+    "text": "Ferramenta dev: confere (somente leitura) tsconfig.node.json e o script"
    },
    {
     "file": "supabase/functions/health-check/contract.ts",
@@ -107488,6 +107529,11 @@
     "value": "5"
    },
    {
+    "file": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
+    "name": "PROJETO_OFICIAL",
+    "value": "'cfmzkthhgliqelozlmwu'"
+   },
+   {
     "file": "src/pages/admin/qa/ReleaseEvidencesPage.tsx",
     "name": "SEGUNDOS_DA_ASSINATURA",
     "value": "60"
@@ -107981,6 +108027,26 @@
     "file": "supabase/functions/get-app-logs/index.ts",
     "name": "MAX_LIMIT",
     "value": "500"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "name": "REPO_PADRAO",
+    "value": "'adm01-debug/Brindes_Sicoob_V2'"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "name": "ACAO_AUDITORIA",
+    "value": "'github_config_pr_opened'"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "name": "SCRIPT_BUILD_DEV",
+    "value": "'vite build --mode development'"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "name": "INTERVALO_MINIMO_PR_MS",
+    "value": "5"
    },
    {
     "file": "supabase/functions/magic-up-public-share/index.ts",
@@ -108734,6 +108800,30 @@
     "file": "src/components/admin/connections/FailedDeliveriesPanel.tsx",
     "field": "status",
     "value": "success",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "field": "status",
+    "value": "em_dia",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "field": "status",
+    "value": "divergente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+    "field": "status",
+    "value": "em_dia",
     "kind": "compara"
    },
    {
@@ -118907,6 +118997,84 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/github-fix-config/fluxo.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/fluxo.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/fluxo.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "field": "status",
+    "value": "tentativa",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "field": "status",
+    "value": "pr_aberta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "field": "status",
+    "value": "falhou",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "em_dia",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "em_dia",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "em_dia",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "field": "status",
+    "value": "divergente",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/health-check/contract.ts",
     "field": "status",
     "value": "ok",
@@ -124471,6 +124639,18 @@
     "body": "const tagPrefix = `t:${table}|`; let removed = 0; for (const [key, entry] of responseCache.entries()) { // entry.payload contém o resultado, mas precisamos identificar pela tabela. // Reescrevemos buildCacheKey para anexar tag legível antes do hash. if (key.startsWith(tagPrefix)) { responseCache.delete(key); removed++; } } if (removed > 0) console.info(`🧹 [cache] invalidated ${removed} entries for table=${table}`);"
    },
    {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "name": "repoValido",
+    "params": "repo: string",
+    "body": "return REPO_VALIDO.test(repo) && !repo.includes('..');"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "name": "podeAbrirNovaPr",
+    "params": "ultimaEm: string | null, agora: number",
+    "body": "if (!ultimaEm) return true; const t = Date.parse(ultimaEm); return Number.isNaN(t) || agora - t >= INTERVALO_MINIMO_PR_MS;"
+   },
+   {
     "file": "supabase/functions/market-intelligence-insights/index.ts",
     "name": "calcMetrics",
     "params": "quotes: { data: any[] | null }, orders: { data: any[] | null }",
@@ -125781,6 +125961,10 @@
    {
     "file": "supabase/functions/expert-chat/index.ts",
     "line": "const daysUntilExpiry = (new Date(q.valid_until).getTime() - Date.now()) / (1000 * 60 * 60 * 24);"
+   },
+   {
+    "file": "supabase/functions/github-fix-config/verificacoes.ts",
+    "line": "export const INTERVALO_MINIMO_PR_MS = 5 * 60 * 1000;"
    },
    {
     "file": "supabase/functions/market-intelligence-insights/index.ts",
@@ -135307,6 +135491,34 @@
     "name": "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    },
    {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "GitHubConfigDriftPanel"
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "antes da primeira conferência mostra a explicação e nada de PR"
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "carregando desabilita o botão"
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "erro aparece como alerta com a mensagem classificada"
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "tudo em dia: mostra "
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "divergente: lista o problema e só abre a PR depois da confirmação"
+   },
+   {
+    "file": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+    "name": "PR criada mostra o link; falha ao abrir mostra alerta"
+   },
+   {
     "file": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
     "name": "NotificationWebhooksPanel: estados"
    },
@@ -140393,6 +140605,126 @@
    {
     "file": "tests/edge-functions/get-visitor-info-contrato.test.ts",
     "name": "o front não consulta provedores de IP diretamente"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "github-fix-config — regras de arquivo"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "tsconfig.node.json e package.json REAIS do repo estão em dia (comentário do tsconfig incluso)"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "não impõe noEmit nem types: o conserto antigo os removia e quebrava o typecheck"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "remove comentários sem tocar em "
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "JSON inválido vira erro, sem conteúdo corrigido"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "package.json sem build:dev ganha o script e preserva o resto e a quebra de linha final"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "package.json sem scripts também é corrigível"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "valida repo, branch e intervalo entre PRs"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "classifica os erros do GitHub em códigos estáveis"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "github-fix-config — conferir (somente leitura)"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "sem divergência: só GETs e tudo em dia"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "com divergência: lista problemas e a resposta não vaza sha nem conteúdo"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "403 do GitHub vira github_sem_permissao e derruba a conferência"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "arquivo inexistente (404) vira linha de erro, não derruba a conferência"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "erro de rede vira github_indisponivel"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "github-fix-config — abrirPr"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "cria branch nova, grava só nela e abre a PR para a padrão — nunca PUT em main"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "só corrige o arquivo divergente"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "sem divergência: 409 sem_divergencia e nenhuma escrita"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "branch do mesmo minuto já existe: tenta de novo com os segundos"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "falha ao criar a PR é classificada"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "falha ao criar a PR apaga a branch criada e propaga o erro original"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "falha no PUT de arquivo apaga a branch e não tenta abrir a PR"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "falha ao apagar a branch não esconde o erro original"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "antesDeCriarBranch roda antes de qualquer escrita; se lançar, nada é escrito no GitHub"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "github-fix-config — contrato da edge"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "exige dev + server-side + aal2 pelo helper compartilhado, antes de ler credencial"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "grava a tentativa na auditoria ANTES de criar a branch e completa o registro depois"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "não aceita repo nem branch do corpo e nunca devolve o token"
+   },
+   {
+    "file": "tests/edge-functions/github-fix-config.test.ts",
+    "name": "usa logger estruturado e CORS por origem"
    },
    {
     "file": "tests/edge-functions/health-check-contrato.test.ts",
@@ -150495,6 +150827,30 @@
     "name": "desinscreverPush mantém a inscrição local quando o banco rejeita"
    },
    {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "runFixedUsersSeed (edge sicoob-seed)"
+   },
+   {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "sucesso: invoca sicoob-seed e normaliza o relatório"
+   },
+   {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "503 test_password_not_configured vira mensagem em português"
+   },
+   {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "seed_failed resume o relatório parcial sem expor e-mails"
+   },
+   {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "403 de quem não é dev propaga a mensagem do invoke quando não há corpo"
+   },
+   {
+    "file": "tests/lib/qa-seed.test.ts",
+    "name": "200 sem report é tratado como falha, nunca como sucesso"
+   },
+   {
     "file": "tests/lib/query-config-extended.test.ts",
     "name": "CACHE_TIMES constants"
    },
@@ -153749,6 +154105,30 @@
    {
     "file": "tests/pages/ClientDetailPage.falha-de-consulta.test.tsx",
     "name": "o botao abre o Flow passando o id e o nome do cliente da ficha"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "FixedUsersSeedCard"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "estado inicial: vazio, mostra o projeto e não chama a edge"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "só executa depois da confirmação e mostra o relatório"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "enquanto roda, o botão fica desabilitado"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "erro (ex.: senha não configurada) aparece como alerta e toast"
+   },
+   {
+    "file": "tests/pages/FixedUsersSeedCard.test.tsx",
+    "name": "no projeto oficial avisa que é o banco de produção, no card e na confirmação"
    },
    {
     "file": "tests/pages/GestorCompras.metrics.test.tsx",
@@ -157484,7 +157864,23 @@
    },
    {
     "file": "tests/security/sicoob-seed-authz.test.ts",
+    "name": "sicoob-seed exige também aal2 (a UI, o SICOOB_TESTING.md e o manifesto prometem dev + segundo fator)"
+   },
+   {
+    "file": "tests/security/sicoob-seed-authz.test.ts",
+    "name": "sicoob-seed nunca apaga contas existentes: sem a RPC de cleanup, só redefine a senha"
+   },
+   {
+    "file": "tests/security/sicoob-seed-authz.test.ts",
     "name": "não mantém senhas previsíveis como fallback no código"
+   },
+   {
+    "file": "tests/security/sicoob-seed-authz.test.ts",
+    "name": "sicoob-seed usa CORS por origem e grava a auditoria com as colunas reais de admin_audit_log"
+   },
+   {
+    "file": "tests/security/sicoob-seed-authz.test.ts",
+    "name": "a UI só chama sicoob-seed por runFixedUsersSeed e o card exige confirmação"
    },
    {
     "file": "tests/security/sicoob-seed-authz.test.ts",
@@ -161076,6 +161472,10 @@
    },
    {
     "file": "src/hooks/useExternalSimulator.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/hooks/useGitHubConfigDrift.ts",
     "call": "invoke("
    },
    {
@@ -181232,6 +181632,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/github-fix-config/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/kit-public-view/index.ts",
     "limit": "1"
    },
@@ -183523,6 +183927,21 @@
       "compara:src/pages/SystemStatusPage.tsx",
       "escreve:src/pages/SystemStatusPage.tsx"
      ],
+     "em_dia": [
+      "compara:src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+      "escreve:supabase/functions/github-fix-config/verificacoes.ts"
+     ],
+     "erro": [
+      "compara:src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+      "escreve:supabase/functions/github-fix-config/fluxo.ts",
+      "escreve:supabase/functions/github-fix-config/verificacoes.ts",
+      "escreve:supabase/functions/sincronizar-cadastros-externos/index.ts"
+     ],
+     "divergente": [
+      "compara:src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+      "compara:supabase/functions/github-fix-config/fluxo.ts",
+      "escreve:supabase/functions/github-fix-config/verificacoes.ts"
+     ],
      "cancelled": [
       "compara:src/components/admin/connections/IssueMcpKeyForm.tsx",
       "compara:src/components/admin/security/keys/RotateMcpKeyDialog.tsx",
@@ -184082,6 +184501,15 @@
      "alert_sent": [
       "escreve:supabase/functions/error-monitor/index.ts"
      ],
+     "tentativa": [
+      "escreve:supabase/functions/github-fix-config/index.ts"
+     ],
+     "pr_aberta": [
+      "escreve:supabase/functions/github-fix-config/index.ts"
+     ],
+     "falhou": [
+      "escreve:supabase/functions/github-fix-config/index.ts"
+     ],
      "digested": [
       "escreve:supabase/functions/send-notification/index.ts"
      ],
@@ -184089,9 +184517,6 @@
       "compara:supabase/functions/sicoob-document-ingest/registration-state.ts"
      ],
      "sucesso": [
-      "escreve:supabase/functions/sincronizar-cadastros-externos/index.ts"
-     ],
-     "erro": [
       "escreve:supabase/functions/sincronizar-cadastros-externos/index.ts"
      ],
      "local_sem_ledger": [
@@ -200979,6 +201404,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `tentativa` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/github-fix-config/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `pr_aberta` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:supabase/functions/github-fix-config/index.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `digested` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/send-notification/index.ts"
@@ -205701,7 +206140,7 @@
     },
     {
      "name": "SNAPSHOT_SIZE",
-     "value": "76"
+     "value": "75"
     }
    ],
    "rule_comments": [
@@ -211568,6 +212007,41 @@
     "setTimeout(() => setCopied(false), 1500);"
    ]
   },
+  "src/components/admin/connections/GitHubConfigDriftPanel.tsx": {
+   "path": "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+   "lines": 222,
+   "exports": [
+    "function GitHubConfigDriftPanel"
+   ],
+   "errors": [
+    "Não foi possível abrir a PR"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "em_dia",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_dia",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "branch nova e uma PR — nunca altera a branch padrão. Somente dev (a página"
+   ]
+  },
   "src/components/admin/connections/GitHubCredentialsTester.tsx": {
    "path": "src/components/admin/connections/GitHubCredentialsTester.tsx",
    "lines": 183,
@@ -212089,7 +212563,7 @@
   },
   "src/components/admin/connections/McpTab.tsx": {
    "path": "src/components/admin/connections/McpTab.tsx",
-   "lines": 277,
+   "lines": 279,
    "exports": [
     "function McpTab"
    ],
@@ -234800,6 +235274,35 @@
     "1"
    ]
   },
+  "src/hooks/useGitHubConfigDrift.ts": {
+   "path": "src/hooks/useGitHubConfigDrift.ts",
+   "lines": 69,
+   "exports": [
+    "type StatusArquivoConfig",
+    "interface ArquivoConfig",
+    "interface ConferenciaConfig",
+    "interface PrDeCorrecao",
+    "function useGitHubConfigDrift"
+   ],
+   "invokes": [
+    "github-fix-config"
+   ],
+   "enums": [
+    {
+     "name": "StatusArquivoConfig",
+     "values": "em_dia | divergente | erro"
+    }
+   ],
+   "rule_comments": [
+    "configuração do repositório, pela edge `github-fix-config` (somente dev)."
+   ],
+   "hooks": [
+    "useGitHubConfigDrift"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
   "src/hooks/useGlobalShortcuts.ts": {
    "path": "src/hooks/useGlobalShortcuts.ts",
    "lines": 108,
@@ -244962,13 +245465,16 @@
   },
   "src/lib/qa-seed.ts": {
    "path": "src/lib/qa-seed.ts",
-   "lines": 71,
+   "lines": 137,
    "exports": [
     "const QA_SEED_EMAILS",
     "interface QaSeedReport",
-    "function runQaSeed"
+    "function runQaSeed",
+    "interface FixedSeedReport",
+    "function runFixedUsersSeed"
    ],
    "invokes": [
+    "sicoob-seed",
     "sicoob-seed-qa"
    ],
    "errors": [
@@ -252501,9 +253007,26 @@
     ";\nimport { Badge } from "
    ]
   },
+  "src/pages/admin/qa/FixedUsersSeedCard.tsx": {
+   "path": "src/pages/admin/qa/FixedUsersSeedCard.tsx",
+   "lines": 141,
+   "exports": [
+    "function FixedUsersSeedCard"
+   ],
+   "errors": [
+    ";\nimport { Badge } from ",
+    "Falha ao executar o seed fixo"
+   ],
+   "params": [
+    {
+     "name": "PROJETO_OFICIAL",
+     "value": "'cfmzkthhgliqelozlmwu'"
+    }
+   ]
+  },
   "src/pages/admin/qa/PreflightPage.tsx": {
    "path": "src/pages/admin/qa/PreflightPage.tsx",
-   "lines": 262,
+   "lines": 264,
    "exports": [
     "function PreflightPage"
    ],
@@ -265761,24 +266284,193 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/github-fix-config/fluxo.ts": {
+   "path": "supabase/functions/github-fix-config/fluxo.ts",
+   "lines": 201,
+   "exports": [
+    "class ErroGitHub",
+    "interface ContextoGitHub",
+    "interface ArquivoConferido",
+    "interface ResultadoConferencia",
+    "interface ResultadoPr",
+    "function conferir",
+    "function abrirPr",
+    "function resumirConferencia"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Regra de ouro: NUNCA escreve na branch padrão; a correção vai sempre para uma"
+   ],
+   "doc": "Orquestra as chamadas à API do GitHub. Recebe fetch/token/repo por parâmetro (sem Deno nem segredo aqui) para o Vitest exercitar o fluxo com fetch simulado. Regra de ouro: NUNCA escreve na branch padrão; a correção vai sempre para uma branch nova `claude/fix-config-*` e termina em PR."
+  },
   "supabase/functions/github-fix-config/index.ts": {
    "path": "supabase/functions/github-fix-config/index.ts",
-   "lines": 183,
-   "external_urls": [
-    "https://api.github.com/repos/${REPO}/contents/…"
+   "lines": 108,
+   "tables": [
+    {
+     "table": "admin_audit_log",
+     "op": "select"
+    },
+    {
+     "table": "admin_audit_log",
+     "op": "insert,select"
+    },
+    {
+     "table": "admin_audit_log",
+     "op": "update"
+    }
    ],
+   "table_cols": {
+    "admin_audit_log": [
+     "action",
+     "created_at",
+     "id",
+     "user_id"
+    ]
+   },
    "env": [
     "GITHUB_FIX_REPO",
     "GITHUB_PAT",
     "GITHUB_TOKEN"
    ],
-   "errors": [
-    "Failed to get package.json: ${JSON.stringify(packageData)}",
-    "Failed to get tsconfig.node.json: ${JSON.stringify(tsconfigNodeData)}",
-    "GITHUB_TOKEN nao configurado (tela de conexoes ou secret GITHUB_PAT)"
+   "params": [
+    {
+     "name": "REPO_PADRAO",
+     "value": "'adm01-debug/Brindes_Sicoob_V2'"
+    },
+    {
+     "name": "ACAO_AUDITORIA",
+     "value": "'github_config_pr_opened'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "tentativa",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pr_aberta",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "falhou",
+     "kind": "escreve"
+    }
    ],
    "rule_comments": [
-    "AuthZ: github-fix-config escreve no repositório via PAT — apenas dev."
+    "Ferramenta dev: confere (somente leitura) tsconfig.node.json e o script"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
+  "supabase/functions/github-fix-config/verificacoes.ts": {
+   "path": "supabase/functions/github-fix-config/verificacoes.ts",
+   "lines": 190,
+   "exports": [
+    "const ARQUIVOS_CONFERIDOS",
+    "type ArquivoConferido",
+    "const SCRIPT_BUILD_DEV",
+    "const INTERVALO_MINIMO_PR_MS",
+    "interface ResultadoArquivo",
+    "function removerComentariosJson",
+    "function avaliarTsconfigNode",
+    "function avaliarPackageJson",
+    "function avaliarArquivo",
+    "function repoValido",
+    "function nomeBranchCorrecao",
+    "interface ErroClassificado",
+    "function classificarStatusGitHub",
+    "function podeAbrirNovaPr",
+    "function corpoDaPr"
+   ],
+   "enums": [
+    {
+     "name": "ARQUIVOS_CONFERIDOS",
+     "values": "'tsconfig.node.json', 'package.json'"
+    }
+   ],
+   "params": [
+    {
+     "name": "SCRIPT_BUILD_DEV",
+     "value": "'vite build --mode development'"
+    },
+    {
+     "name": "INTERVALO_MINIMO_PR_MS",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "em_dia",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "em_dia",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "em_dia",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "divergente",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Regras puras do github-fix-config: sem rede, sem Deno e sem segredo, para o Vitest importar direto. A edge só decide QUANDO ler/escrever no GitHub; o QUE está certo ou errado nos arquivos de configuração mora aqui.",
+   "calc_fns": [
+    {
+     "name": "repoValido",
+     "params": "repo: string",
+     "body": "return REPO_VALIDO.test(repo) && !repo.includes('..');"
+    },
+    {
+     "name": "podeAbrirNovaPr",
+     "params": "ultimaEm: string | null, agora: number",
+     "body": "if (!ultimaEm) return true; const t = Date.parse(ultimaEm); return Number.isNaN(t) || agora - t >= INTERVALO_MINIMO_PR_MS;"
+    }
+   ],
+   "temporal": [
+    "export const INTERVALO_MINIMO_PR_MS = 5 * 60 * 1000;"
    ]
   },
   "supabase/functions/health-check/contract.ts": {
@@ -270217,7 +270909,7 @@
   },
   "supabase/functions/sicoob-seed/index.ts": {
    "path": "supabase/functions/sicoob-seed/index.ts",
-   "lines": 246,
+   "lines": 229,
    "tables": [
     {
      "table": "sicoob_centrais",
@@ -270265,9 +270957,6 @@
      "user_id"
     ]
    },
-   "rpc": [
-    "cleanup_test_auth_orphans"
-   ],
    "env": [
     "SICOOB_TEST_EMAIL_CENTRAL",
     "SICOOB_TEST_EMAIL_GESTOR",
@@ -278244,6 +278933,24 @@
     "sem tabela ativa explica o vazio em vez de mostrar tabela falsa"
    ]
   },
+  "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx": {
+   "path": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+   "lines": 106,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "doc": "O painel precisa distinguir: nunca conferido, conferindo, falha, em dia, divergente (com confirmação antes de abrir a PR) e PR criada.",
+   "tests": [
+    "GitHubConfigDriftPanel",
+    "antes da primeira conferência mostra a explicação e nada de PR",
+    "carregando desabilita o botão",
+    "erro aparece como alerta com a mensagem classificada",
+    "tudo em dia: mostra ",
+    "divergente: lista o problema e só abre a PR depois da confirmação",
+    "PR criada mostra o link; falha ao abrir mostra alerta"
+   ]
+  },
   "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx": {
    "path": "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
    "lines": 248,
@@ -281182,6 +281889,53 @@
     "falha de geolocalização não derruba a resposta (devolve só o IP)",
     "CSP não libera os provedores de IP de terceiros (a ligação passa pela edge)",
     "o front não consulta provedores de IP diretamente"
+   ]
+  },
+  "tests/edge-functions/github-fix-config.test.ts": {
+   "path": "tests/edge-functions/github-fix-config.test.ts",
+   "lines": 302,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TS_RUIM",
+     "value": "'{\""
+    },
+    {
+     "name": "PKG_RUIM",
+     "value": "'{\""
+    }
+   ],
+   "tests": [
+    "github-fix-config — regras de arquivo",
+    "tsconfig.node.json e package.json REAIS do repo estão em dia (comentário do tsconfig incluso)",
+    "não impõe noEmit nem types: o conserto antigo os removia e quebrava o typecheck",
+    "remove comentários sem tocar em ",
+    "JSON inválido vira erro, sem conteúdo corrigido",
+    "package.json sem build:dev ganha o script e preserva o resto e a quebra de linha final",
+    "package.json sem scripts também é corrigível",
+    "valida repo, branch e intervalo entre PRs",
+    "classifica os erros do GitHub em códigos estáveis",
+    "github-fix-config — conferir (somente leitura)",
+    "sem divergência: só GETs e tudo em dia",
+    "com divergência: lista problemas e a resposta não vaza sha nem conteúdo",
+    "403 do GitHub vira github_sem_permissao e derruba a conferência",
+    "arquivo inexistente (404) vira linha de erro, não derruba a conferência",
+    "erro de rede vira github_indisponivel",
+    "github-fix-config — abrirPr",
+    "cria branch nova, grava só nela e abre a PR para a padrão — nunca PUT em main",
+    "só corrige o arquivo divergente",
+    "sem divergência: 409 sem_divergencia e nenhuma escrita",
+    "branch do mesmo minuto já existe: tenta de novo com os segundos",
+    "falha ao criar a PR é classificada",
+    "falha ao criar a PR apaga a branch criada e propaga o erro original",
+    "falha no PUT de arquivo apaga a branch e não tenta abrir a PR",
+    "falha ao apagar a branch não esconde o erro original",
+    "antesDeCriarBranch roda antes de qualquer escrita; se lançar, nada é escrito no GitHub",
+    "github-fix-config — contrato da edge",
+    "exige dev + server-side + aal2 pelo helper compartilhado, antes de ler credencial",
+    "grava a tentativa na auditoria ANTES de criar a branch e completa o registro depois",
+    "não aceita repo nem branch do corpo e nunca devolve o token",
+    "usa logger estruturado e CORS por origem"
    ]
   },
   "tests/edge-functions/health-check-contrato.test.ts": {
@@ -286499,6 +287253,19 @@
     "desinscreverPush mantém a inscrição local quando o banco rejeita"
    ]
   },
+  "tests/lib/qa-seed.test.ts": {
+   "path": "tests/lib/qa-seed.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "runFixedUsersSeed (edge sicoob-seed)",
+    "sucesso: invoca sicoob-seed e normaliza o relatório",
+    "503 test_password_not_configured vira mensagem em português",
+    "seed_failed resume o relatório parcial sem expor e-mails",
+    "403 de quem não é dev propaga a mensagem do invoke quando não há corpo",
+    "200 sem report é tratado como falha, nunca como sucesso"
+   ]
+  },
   "tests/lib/query-config-extended.test.ts": {
    "path": "tests/lib/query-config-extended.test.ts",
    "lines": 84,
@@ -288083,6 +288850,23 @@
     "histórico vazio de verdade segue dizendo que não há pedido",
     "ClientDetailPage: Flow abre no modo CRM com o cliente da ficha (DOC-03)",
     "o botao abre o Flow passando o id e o nome do cliente da ficha"
+   ]
+  },
+  "tests/pages/FixedUsersSeedCard.test.tsx": {
+   "path": "tests/pages/FixedUsersSeedCard.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "doc": "Card \"Usuários de teste fixos\" (/admin/qa/preflight): confirmação obrigatória antes do seed, projeto visível, e estados vazio, carregando, erro e sucesso.",
+   "tests": [
+    "FixedUsersSeedCard",
+    "estado inicial: vazio, mostra o projeto e não chama a edge",
+    "só executa depois da confirmação e mostra o relatório",
+    "enquanto roda, o botão fica desabilitado",
+    "erro (ex.: senha não configurada) aparece como alerta e toast",
+    "no projeto oficial avisa que é o banco de produção, no card e na confirmação"
    ]
   },
   "tests/pages/GestorCompras.metrics.test.tsx": {
@@ -291263,13 +292047,20 @@
   },
   "tests/security/sicoob-seed-authz.test.ts": {
    "path": "tests/security/sicoob-seed-authz.test.ts",
-   "lines": 44,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "autorização das Edge Functions de seed Sicoob",
     "${name} exige papel dev pelo helper compartilhado",
+    "sicoob-seed exige também aal2 (a UI, o SICOOB_TESTING.md e o manifesto prometem dev + segundo fator)",
+    "sicoob-seed nunca apaga contas existentes: sem a RPC de cleanup, só redefine a senha",
     "não mantém senhas previsíveis como fallback no código",
+    "sicoob-seed usa CORS por origem e grava a auditoria com as colunas reais de admin_audit_log",
+    "a UI só chama sicoob-seed por runFixedUsersSeed e o card exige confirmação",
     "diagnóstico desativado não expõe nenhum metadado"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "tests/services/authIntegrityService.test.ts": {
@@ -292763,10 +293554,38 @@
   }
  },
  "git": {
-  "sha": "10bb02d44f5e94833878a27af960771bdd3a9b46",
+  "sha": "e1985ec0dd201589b33437c37271988678b88381",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "e1985ec",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)",
+    "files": [
+     "SICOOB_TESTING.md",
+     "docs/EDGE_FUNCTIONS.md",
+     "docs/secrets.md",
+     "scripts/check-edge-structured-logging.mjs",
+     "src/components/admin/connections/GitHubConfigDriftPanel.tsx",
+     "src/components/admin/connections/McpTab.tsx",
+     "src/hooks/useGitHubConfigDrift.ts",
+     "src/lib/qa-seed.ts",
+     "src/pages/admin/qa/FixedUsersSeedCard.tsx",
+     "src/pages/admin/qa/PreflightPage.tsx",
+     "supabase/functions/_shared/edge-authz-manifest.ts",
+     "supabase/functions/github-fix-config/fluxo.ts",
+     "supabase/functions/github-fix-config/index.ts",
+     "supabase/functions/github-fix-config/verificacoes.ts",
+     "supabase/functions/sicoob-seed/index.ts",
+     "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
+     "tests/edge-functions/github-fix-config.test.ts",
+     "tests/lib/qa-seed.test.ts",
+     "tests/pages/FixedUsersSeedCard.test.tsx",
+     "tests/security/sicoob-seed-authz.test.ts"
+    ]
+   },
    {
     "sha": "10bb02d",
     "date": "2026-12-09",
@@ -293268,20 +294087,6 @@
      "supabase/functions/_shared/connection-test-runner.test.ts",
      "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql"
     ]
-   },
-   {
-    "sha": "d0354d3",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edges): despachante de notificacoes e limpeza param de reportar sucesso falso (EDG-26) (#739)",
-    "files": [
-     "supabase/functions/_shared/connection-test-runner.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/cleanup-notifications/index.ts",
-     "supabase/functions/process-queue/index.ts",
-     "tests/edge-functions/cleanup-notifications-honesto.test.ts",
-     "tests/edge-functions/connection-test-mcp-real.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -293298,16 +294103,16 @@
     5
    ],
    [
+    "docs/EDGE_FUNCTIONS.md",
+    4
+   ],
+   [
     "docs/ROUTES.md",
     4
    ],
    [
     "src/routes/config/admin.ts",
     4
-   ],
-   [
-    "docs/EDGE_FUNCTIONS.md",
-    3
    ],
    [
     "docs/agentes/cobertura-tabelas.md",
@@ -293324,6 +294129,14 @@
    [
     "docs/RECUPERACAO/resgate-migrations-orfas-2026-12-09.md",
     3
+   ],
+   [
+    "src/lib/qa-seed.ts",
+    2
+   ],
+   [
+    "src/pages/admin/qa/PreflightPage.tsx",
+    2
    ],
    [
     "docs/NOTIFICATION_SYSTEM.md",
@@ -293354,15 +294167,7 @@
     2
    ],
    [
-    "docs/audits/AUDITORIA_10_10_2026-11-28.md",
-    1
-   ],
-   [
-    "docs/qa/04-PLANO.md",
-    1
-   ],
-   [
-    "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
+    "SICOOB_TESTING.md",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10bb02d44f5e94833878a27af960771bdd3a9b46",
+  "commit": "e1985ec0dd201589b33437c37271988678b88381",
   "branch": "main",
-  "data_commit": "2026-12-09T08:08:12Z",
+  "data_commit": "2026-12-09T08:11:07Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "e1985ec",
+    "data": "2026-12-09",
+    "assunto": "feat(dev): liga github-fix-config e sicoob-seed às telas de dev/QA (#814)"
+   },
    {
     "sha": "10bb02d",
     "data": "2026-12-09",
@@ -126,22 +131,17 @@
     "sha": "deae81b",
     "data": "2026-12-08",
     "assunto": "docs: instruções dos agentes apontam para a equipe Vercel nova"
-   },
-   {
-    "sha": "959701f",
-    "data": "2026-12-08",
-    "assunto": "chore(migrations): remove arquivo duplicado da vers?o 20261201210000"
    }
   ],
-  "arquivos_mudados_7d": 965,
+  "arquivos_mudados_7d": 977,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 373
+    "mudancas": 375
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 155
+    "mudancas": 157
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -149,18 +149,18 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "pasta": "src/components/quotes",
     "mudancas": 104
    },
    {
-    "pasta": "src/components/products",
-    "mudancas": 100
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 101
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/components/products",
     "mudancas": 100
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 69
+    "mudancas": 68
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -226,11 +226,11 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 12
+    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "mudancas": 13
    },
    {
-    "arquivo": "supabase/functions/_shared/edge-authz-manifest.ts",
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
@@ -290,12 +290,12 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ROUTES.md",
+    "arquivo": "docs/EDGE_FUNCTIONS.md",
     "mudancas": 6
    },
    {
-    "arquivo": "docs/EDGE_FUNCTIONS.md",
-    "mudancas": 5
+    "arquivo": "docs/ROUTES.md",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5838,
-  "arquivos_codigo": 3621,
-  "linhas_codigo": 564510,
+  "arquivos_total": 5847,
+  "arquivos_codigo": 3630,
+  "linhas_codigo": 565906,
   "rotas": 166,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 126,
   "modulos": 149,
-  "componentes": 1240,
-  "hooks": 429,
+  "componentes": 1241,
+  "hooks": 430,
   "edge_functions": 113,
   "tabelas": 309,
   "migrations": 715,
   "cron_jobs": 44,
-  "testes": 1185,
+  "testes": 1190,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 976
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1191,
-   "linhas": 178562
+   "arquivos": 1192,
+   "linhas": 178786
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 344,
-   "linhas": 53079
+   "arquivos": 345,
+   "linhas": 53148
   },
   "src/integrations": {
    "arquivos": 3,
@@ -844,15 +844,15 @@
   },
   "src/lib": {
    "arquivos": 181,
-   "linhas": 24289
+   "linhas": 24355
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 214,
-   "linhas": 56515
+   "arquivos": 215,
+   "linhas": 56658
   },
   "src/routes": {
    "arquivos": 9,
@@ -883,8 +883,8 @@
    "linhas": 4731
   },
   "supabase/functions": {
-   "arquivos": 260,
-   "linhas": 44854
+   "arquivos": 262,
+   "linhas": 45153
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 238,
-   "linhas": 36808
+   "arquivos": 239,
+   "linhas": 36914
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -951,8 +951,8 @@
    "linhas": 60
   },
   "tests/edge-functions": {
-   "arquivos": 45,
-   "linhas": 3932
+   "arquivos": 46,
+   "linhas": 4234
   },
   "tests/fixtures": {
    "arquivos": 1,
@@ -975,8 +975,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 106,
-   "linhas": 11582
+   "arquivos": 107,
+   "linhas": 11641
   },
   "tests/load": {
    "arquivos": 1,
@@ -995,8 +995,8 @@
    "linhas": 1081
   },
   "tests/pages": {
-   "arquivos": 48,
-   "linhas": 5076
+   "arquivos": 49,
+   "linhas": 5169
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1032,7 +1032,7 @@
   },
   "tests/security": {
    "arquivos": 11,
-   "linhas": 1598
+   "linhas": 1633
   },
   "tests/services": {
    "arquivos": 20,
@@ -1218,8 +1218,8 @@
   }
  ],
  "qualidade": {
-  "any": 520,
-  "console_log": 528,
+  "any": 518,
+  "console_log": 524,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
@@ -1371,7 +1371,6 @@
    "elevenlabs-tts",
    "generate-ad-image",
    "generate-mockup-nanobanana",
-   "github-fix-config",
    "magic-up-score",
    "materials-api",
    "mcp-keys-issue",
@@ -1385,7 +1384,6 @@
    "rls-integration-tests",
    "rls-matrix-export",
    "sicoob-artwork-register",
-   "sicoob-seed",
    "sicoob-seed-debug",
    "step-up-verify",
    "sync-quote-bitrix",

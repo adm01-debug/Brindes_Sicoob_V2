@@ -1569,6 +1569,7 @@
     "useFailureAutoFocus",
     "useFailureWindow",
     "useFocusContext",
+    "useGitHubConfigDrift",
     "useIncidentDetails",
     "useIncidentSeverityCounts",
     "useIncidentTimeline72h",
@@ -1639,6 +1640,7 @@
     "useExternalTags",
     "useExternalTechniques",
     "useFocusContext",
+    "useGitHubConfigDrift",
     "useIncidentDetails",
     "useIncidentSeverityCounts",
     "useIncidentTimeline72h",
@@ -1689,6 +1691,7 @@
     "external-connections-sync",
     "external-db-bridge",
     "github-credentials-test",
+    "github-fix-config",
     "mcp-keys-revoke",
     "secrets-manager",
     "system-healthcheck",
@@ -1710,7 +1713,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -1775,6 +1778,7 @@
     "useFailureAutoFocus",
     "useFailureWindow",
     "useFocusContext",
+    "useGitHubConfigDrift",
     "useIncidentDetails",
     "useIncidentSeverityCounts",
     "useIncidentTimeline72h",
@@ -1845,6 +1849,7 @@
     "useExternalTags",
     "useExternalTechniques",
     "useFocusContext",
+    "useGitHubConfigDrift",
     "useIncidentDetails",
     "useIncidentSeverityCounts",
     "useIncidentTimeline72h",
@@ -1895,6 +1900,7 @@
     "external-connections-sync",
     "external-db-bridge",
     "github-credentials-test",
+    "github-fix-config",
     "mcp-keys-revoke",
     "secrets-manager",
     "system-healthcheck",
@@ -1916,7 +1922,7 @@
     "switch",
     "toolbar"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -2646,6 +2652,7 @@
     "qa_preflight_check"
    ],
    "edges": [
+    "sicoob-seed",
     "sicoob-seed-qa"
    ],
    "canais_realtime": [],
@@ -13308,6 +13315,7 @@
     "qa_preflight_check"
    ],
    "edges": [
+    "sicoob-seed",
     "sicoob-seed-qa"
    ],
    "canais_realtime": [],
