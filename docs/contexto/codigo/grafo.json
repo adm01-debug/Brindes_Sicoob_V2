@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2448,
- "arestas": 10078,
+ "arestas": 10079,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -81,12 +81,12 @@
    "importado_por": 77
   },
   {
-   "arquivo": "src/lib/external-db/index.ts",
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 70
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 69
+   "arquivo": "src/lib/external-db/index.ts",
+   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

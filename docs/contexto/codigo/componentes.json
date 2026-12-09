@@ -13634,7 +13634,7 @@
     "QuoteSignaturePad"
    ],
    "export_default": null,
-   "linhas": 147,
+   "linhas": 159,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -16546,7 +16546,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -19053,7 +19053,7 @@
     "QuoteApprovalPage"
    ],
    "export_default": "QuoteApprovalPage",
-   "linhas": 92,
+   "linhas": 95,
    "dominio": "pages",
    "hooks_locais": [
     "useQuoteApprovalToken"

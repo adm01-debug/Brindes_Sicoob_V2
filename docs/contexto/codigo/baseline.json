@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d2e676a12ccb9c587007a050d6c34a81e04a29d3",
+  "commit": "5154b0a9fc95a10b702ba5d434e0dd1f8618fa3e",
   "branch": "main",
-  "data_commit": "2026-12-09T10:18:13Z",
+  "data_commit": "2026-12-09T11:00:26Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "5154b0a",
+    "data": "2026-12-09",
+    "assunto": "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)"
+   },
    {
     "sha": "d2e676a",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "31d9123",
     "data": "2026-12-09",
     "assunto": "docs(recuperacao): veredito byte a byte das branches remotas e EDG-48 resolvida"
-   },
-   {
-    "sha": "8238efb",
-    "data": "2026-12-09",
-    "assunto": "feat(admin): liga a pagina de edicao de produto do catalogo mestre (#792)"
    }
   ],
-  "arquivos_mudados_7d": 1009,
+  "arquivos_mudados_7d": 1014,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 151
+    "mudancas": 150
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/quotes",
-    "mudancas": 106
+    "mudancas": 107
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/sicoob",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/components/layout",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "package.json",
@@ -222,6 +222,10 @@
     "mudancas": 13
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
+   },
+   {
     "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 13
    },
@@ -231,10 +235,6 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5870,
+  "arquivos_total": 5871,
   "arquivos_codigo": 3648,
-  "linhas_codigo": 568055,
+  "linhas_codigo": 568078,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 433,
   "edge_functions": 113,
   "tabelas": 310,
-  "migrations": 720,
+  "migrations": 721,
   "cron_jobs": 44,
   "testes": 1201,
   "workflows": 21,
@@ -612,7 +612,7 @@
   },
   "scripts/db": {
    "arquivos": 11,
-   "linhas": 4326
+   "linhas": 4330
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1193,
-   "linhas": 179070
+   "linhas": 179082
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14183
+   "linhas": 14184
   },
   "src/lib": {
    "arquivos": 181,
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 216,
-   "linhas": 56876
+   "linhas": 56879
   },
   "src/routes": {
    "arquivos": 9,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 263,
-   "linhas": 45305
+   "linhas": 45308
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14072
+   "linhas": 14073
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1126,7 +1126,7 @@
   },
   {
    "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-   "linhas": 2135
+   "linhas": 2139
   },
   {
    "arquivo": "supabase/functions/external-db-bridge/index.ts",

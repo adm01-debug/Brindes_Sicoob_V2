@@ -2719,7 +2719,7 @@
    "nome": "quote-approval",
    "entrada": "supabase/functions/quote-approval/index.ts",
    "arquivos": 1,
-   "linhas": 89,
+   "linhas": 92,
    "verify_jwt": false,
    "metodos": [
     "POST"

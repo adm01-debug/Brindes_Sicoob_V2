@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d2e676a12c` · branch `main` · 2026-12-09 10:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5154b0a9fc` · branch `main` · 2026-12-09 11:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -922,7 +922,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_local_quote_approval_token` | O destino e o titular do link são imutáveis. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `guard_local_quote_approval_token` | Uma resposta só pode ser registrada pelo fluxo público. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `guard_local_quote_approval_token` | O cliente só pode revogar um link ativo. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
-| `submit_signed_quote_response` | Dados da assinatura inválidos. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `rotate_quote_approval_evidence_key` | Nome de versão de chave inválido. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `rotate_quote_approval_evidence_key` | A nova chave não existe no Vault ou é curta. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
 | `rotate_quote_approval_evidence_key` | Esta versão de chave já foi registrada. | `supabase/migrations/20260922225000_secure_public_quote_approval.sql` |
@@ -2139,6 +2138,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `custom-qty` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
 | `custom-qty-col` | type=number, min=minQuantity | `src/components/products/inline-price/QuantityCalculator.tsx` |
 | `sig-doc` | disabled=disabled | `src/components/quotes/QuoteSignaturePad.tsx` |
+| `sig-notes` | max | `src/components/quotes/QuoteSignaturePad.tsx` |
 | `validity` | type=number, min=1, max=365 | `src/components/quotes/QuoteTemplateForm.tsx` |
 | `discount_percent` | type=number, min=0, max=100, step=0.1 | `src/components/quotes/QuoteTemplateForm.tsx` |
 | `discount_amount` | type=number, min=0, step=0.01 | `src/components/quotes/QuoteTemplateForm.tsx` |
