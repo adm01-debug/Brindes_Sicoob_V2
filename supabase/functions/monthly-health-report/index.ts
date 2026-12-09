@@ -6,6 +6,7 @@ import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-en
 import { sendScheduledReportEmail } from "../_shared/scheduled-report-email.ts";
 import {
   buildMonthlyHealthReport,
+  cycleReferenceDate,
   markMonthlyReportSent,
   monthlyReportIdempotencyKey,
   persistMonthlyHealthReport,
@@ -57,7 +58,9 @@ async function resolveRecipients(
   const { data: profiles, error: profilesError } = await supabaseClient
     .from("profiles")
     .select("email")
-    .in("id", ids);
+    // `user_roles.user_id` e o id do auth.users; em `profiles` isso e `user_id`
+    // (`id` e a chave propria do perfil: em 12 de 14 perfis os dois diferem).
+    .in("user_id", ids);
   if (profilesError) throw profilesError;
 
   return [...new Set(
@@ -69,10 +72,6 @@ async function resolveRecipients(
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
-
-  // PLC-38: endpoint publico com teto por IP (check_rate_limit).
-  const limitado = await guardPublicEndpoint(req, "monthly-health-report", publicEndpointBudgets.generic);
-  if (limitado) return limitado;
     return new Response(null, { headers: corsHeaders })
   }
   if (req.method !== 'POST') {
@@ -81,6 +80,11 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   }
+
+  // PLC-38: endpoint publico com teto por IP (check_rate_limit). Ficava dentro do
+  // ramo OPTIONS, entao nunca valia para o POST que faz o trabalho.
+  const limitado = await guardPublicEndpoint(req, "monthly-health-report", publicEndpointBudgets.generic);
+  if (limitado) return limitado;
 
   const denied = await requireInternalService(req)
   if (denied) return denied
@@ -99,7 +103,12 @@ Deno.serve(async (req) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     )
 
-    const report = await buildMonthlyHealthReport({ supabase: supabaseClient });
+    // Cron do dia 1o fecha o mes que terminou; consulta manual mostra o mes corrente.
+    const report = await buildMonthlyHealthReport({
+      supabase: supabaseClient,
+      reference: isCron ? cycleReferenceDate(new Date()) : undefined,
+      generatedAt: new Date(),
+    });
     log.info("report_generated", { period: report.period, status: report.status });
 
     // Consulta manual: devolve sem gravar e sem enviar.

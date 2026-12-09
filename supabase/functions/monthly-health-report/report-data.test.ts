@@ -3,6 +3,7 @@ import {
   buildMonthlyHealthReport,
   classifyStatus,
   computeSlaCompliance,
+  cycleReferenceDate,
   monthlyReportIdempotencyKey,
   renderMonthlyHealthHtml,
 } from "./report-data.ts";
@@ -116,4 +117,10 @@ Deno.test("renderMonthlyHealthHtml escapa dado do banco e trata mes sem pedido",
 
 Deno.test("chave de idempotencia do Resend e presa ao periodo", () => {
   assertEquals(monthlyReportIdempotencyKey("2026-11"), "monthly-health-report:2026-11");
+});
+Deno.test("cycleReferenceDate: o cron do dia 1o fecha o mes anterior", () => {
+  const ref = cycleReferenceDate(new Date("2026-12-01T07:10:00Z"));
+  assertEquals(ref.toISOString().slice(0, 7), "2026-11");
+  const jan = cycleReferenceDate(new Date("2027-01-01T07:10:00Z"));
+  assertEquals(jan.toISOString().slice(0, 7), "2026-12");
 });
