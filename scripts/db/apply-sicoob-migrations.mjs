@@ -560,6 +560,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
     sha256: "c057b1263635336512c361563d57dbbf51066d7b59288be4cafbc34d32729e2f",
   },
+  {
+    file: "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+    sha256: "3e92f2503b31fab3033de3ff8c73600247bb9dd76f897cc622e4d4605ffda283",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
