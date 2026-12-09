@@ -3,13 +3,14 @@
  * Refatorado: lógica extraída para useProductsManager hook.
  */
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Search, Package, ImageIcon, RefreshCw, ChevronLeft, ChevronRight, X, Boxes, Tags } from "lucide-react";
+import { Loader2, Search, Package, ImageIcon, RefreshCw, ChevronLeft, ChevronRight, X, Boxes, Tags, Pencil } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { ProductFiltersBar } from "./products/ProductFiltersBar";
@@ -68,9 +69,16 @@ function ProductRow({ product, onCurate }: { product: ManagedProduct; onCurate: 
         {product.is_active ? <Badge className="text-[10px] bg-primary/10 text-primary border border-primary/20 hover:bg-primary/15">Ativo</Badge> : <Badge variant="secondary" className="text-[10px] opacity-60">Inativo</Badge>}
       </TableCell>
       <TableCell className="text-right">
-        <Button type="button" variant="outline" size="sm" className="gap-1.5" aria-label={`Classificar marketing de ${product.name}`} onClick={onCurate}>
-          <Tags className="h-3.5 w-3.5" />Classificar
-        </Button>
+        <div className="flex items-center justify-end gap-1.5">
+          <Button asChild variant="ghost" size="sm" className="gap-1.5" aria-label={`Editar ${product.name}`}>
+            <Link to={`/admin/cadastros/produtos/${product.id}`}>
+              <Pencil className="h-3.5 w-3.5" />Editar
+            </Link>
+          </Button>
+          <Button type="button" variant="outline" size="sm" className="gap-1.5" aria-label={`Classificar marketing de ${product.name}`} onClick={onCurate}>
+            <Tags className="h-3.5 w-3.5" />Classificar
+          </Button>
+        </div>
       </TableCell>
     </TableRow>
   );
