@@ -143,13 +143,15 @@ Limitações de verificação:
 - Prioridade: P2
 
 ### DOC-12  BI mostra dados simulados quando falta histórico real
-- Status: STUB/MOCK
+- Status: RESOLVIDO (2026-12-09)
 - Origem: `.lovable/memory/features/business-intelligence-module.md:3,34-37` ("fallback mock quando volume insuficiente"); `README.md:218-220` ("Métricas de vendas em tempo real").
-- Evidência no código: `src/lib/bi/mockData.ts` é consumido por `useClientBI`, `useIndustryTrends`, `useClientCategoryAffinity`, `useIndustryCategoryTrends`, `useClientSeasonality` e `useClientAffinity`; existe um "cliente demo" (`BusinessIntelligencePage.tsx:28,219,236`).
-- O que falta: substituir os mocks por estados vazios explícitos (ou por RPCs sobre `orders`, como o próprio documento prevê, linhas 61-63) e não exibir números fictícios para clientes reais.
-- Impacto no negócio: decisão comercial tomada com números inventados.
+- Evidência no código: os seis hooks que consomem `src/lib/bi/mockData.ts` passaram a usar o conjunto simulado **apenas** para o cliente de demonstração (`DEMO_CLIENT_ID` em `src/lib/bi/demoClient.ts:5`, acionado pelo botão "Visualizar com dados demo" em `BusinessIntelligencePage.tsx:227`): `useClientBI.ts:155,165`, `useClientCategoryAffinity.ts:201,220`, `useClientAffinity.ts:103`, `useIndustryTrends.ts:112,117`, `useIndustryCategoryTrends.ts:173,178`, `useClientSeasonality.ts:433,478`.
+- O que mudou desde o levantamento: erro de RPC não vira mais lista vazia que caía no mock (`useClientCategoryAffinity.ts:212`, `useClientAffinity.ts:112`, `useIndustryTrends.ts:150`, `useIndustryCategoryTrends.ts:162`), setor ou mês sem amostra fica identificado com `hasEnoughData: false` (`useClientSeasonality.ts:276-287`) e, quando alguma fonte ainda é simulada, `CopilotMockNotice` avisa na tela que a resposta usa o cenário de demonstração, não o histórico (`BIAiCopilot.tsx:131-138`).
+- O que falta: nada para cliente real. As RPCs sobre `orders` previstas em `business-intelligence-module.md:61-63` continuam sendo evolução de produto, não fallback fictício.
+- Impacto no negócio: nenhum cliente real vê número inventado; decisão comercial deixa de ser tomada sobre dado fictício.
 - Esforço: M
 - Prioridade: P2
+- Verificado em 2026-12-09: leitura do fonte em `origin/main`. Nenhuma alteração de código nesta entrega.
 
 ### Tema B — docs/FUNCIONALIDADES_E_FERRAMENTAS.md (inventário)
 
@@ -163,11 +165,14 @@ Limitações de verificação:
 - Prioridade: P3
 
 ### DOC-14  CAPTCHA, reautenticação e página `Security.tsx`
-- Status: NAO_INICIADA
+- Status: PARCIAL
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:21` (`useReauthentication`), `:73` (`src/pages/Security.tsx`), `:78-81` (`useCaptcha`).
 - Evidência no código: `grep -rniE "captcha|turnstile|hcaptcha|recaptcha" src supabase/functions` → nenhuma ocorrência; `grep -rniE "reauthenticat|useReauth" src` → nenhuma; `src/pages/Security.tsx` não existe. Existe step-up (`step-up-verify`) só para operações administrativas.
 - O que falta: CAPTCHA no login e na redefinição de senha, e reautenticação para ações sensíveis do usuário comum (ou retirar do inventário).
 - Impacto no negócio: login mais exposto a robôs de força bruta, com mitigação parcial por rate-limit.
+- **Avanço em 2026-12-10 (encerrar sessões):** `src/components/security/ActiveSessionsCard.tsx` foi escrito junto com a #734 (DOC-14) e ficou **sem importador** — o card existia, mas a tela de perfil não o montava. Agora está montado em `src/pages/MeuPerfilPage.tsx` logo depois do `TwoFactorCard`, com os dois escopos de `supabase.auth.signOut({ scope })`: `others` derruba os outros aparelhos e `global` derruba todas. Sem lista de aparelhos por desenho: `auth.audit_log_entries` está vazia neste projeto, então a tela não inventa histórico de login.
+- **Verificado:** `tests/pages/meu-perfil-sessoes.test.tsx` 4/4 (montagem no perfil, `scope=others`, `scope=global`, erro do provedor vira toast de erro); prova negativa — removendo a montagem os 4 casos falham. `npx tsc --noEmit` = 0; `eslint` nos dois arquivos = 0 erros.
+- O que falta (segue aberto): CAPTCHA no login e na redefinição de senha. Reautenticação de ações sensíveis já existe por step-up (`_shared/mfa.ts:53-73`, aplicada em `secrets-manager` e `manage-users`), não pelo `useReauthentication` do inventário.
 - Esforço: M
 - Prioridade: P3
 
@@ -263,6 +268,7 @@ Limitações de verificação:
 - ~~Status original: ORFA~~
 - Medição de 01/12/2026: `SimulationPriceSourceBadge` espera `SimulationOption["priceSource"]`, e `SimulationOption` só é produzido por `src/hooks/useSimulation.ts`. Esse hook **não tem nenhum consumidor**: `git grep "from '@/hooks/useSimulation'"` devolve três arquivos, e os três importam apenas `formatCurrency` (`TechniqueCard.tsx:28`, `TechniqueCardHelpers.tsx:6`, `ScenarioComparison.tsx:19`). O simulador em produção é o wizard (`src/pages/SimuladorWizard.tsx` → `useSimulatorWizard` → `useWizardPricing`/`useLivePricePreview`), que chama o mesmo RPC oficial `fn_get_customization_price` e **não tem caminho de estimativa heurística**: técnica sem preço vira `createUnavailableResult` ("Preço sob consulta"/"Erro no cálculo de preço"). Ou seja, o estado `legacy-fallback` que o badge existe para anunciar não acontece no fluxo vivo.
 - O risco equivalente que **existia** no wizard e foi corrigido: ao mudar a tiragem, `recalculatePersonalization` engolia técnica ausente, `success: false` e exceção com um `return` silencioso, e `recalculatePersonalizations` disparava `toast.success("Preços recalculados para nova tiragem!")` de qualquer jeito — o total na tela continuava sendo o da tiragem anterior. Agora a falha é dita (quantas e quais), `precoDesatualizado` fica exposto pelo wizard, o resumo confirmado mostra "Preço da tiragem anterior" com `role="alert"` e as três saídas que levam o número para fora (Gerar Orçamento, Copiar, WhatsApp) ficam travadas até o recálculo dar certo.
+- Reconferido em 09/12/2026: `useSimulation()` continua sem nenhum consumidor, e o wizard vivo (`useWizardPricing`) não tem caminho de estimativa heurística — o estado `legacy-fallback` que o badge anuncia não acontece em nenhuma tela. O par órfão fica **em quarentena**, preservado, sem risco de negócio.
 - O que **continua** faltando: decidir o destino do par órfão (`SimulationPriceSourceBadge` + todo o caminho `useSimulation`/`simulationPriceFetcher`) — remover como código morto ou reativar. É deleção de arquitetura, item de "chame o dono".
 - Origem: `.lovable/memory/features/simulation-price-source-badge.md:9-16` (bloco âmbar "Estimativa — cálculo oficial indisponível… Confirme o valor antes de fechar o orçamento").
 - Evidência no código: `src/components/simulation/SimulationPriceSourceBadge.tsx` não é importado por nenhum arquivo; `useSimulation.ts:251-260` só dispara um toast uma vez por sessão.

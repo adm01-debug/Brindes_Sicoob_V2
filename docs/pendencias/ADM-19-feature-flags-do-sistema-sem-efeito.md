@@ -1,16 +1,23 @@
 # ADM-19 — Feature flags do sistema sem efeito
 
 - Origem: Usuários, papéis e segurança (Admin, BI e IA)
-- Status auditoria: ORFA | Prioridade: P1 | Esforco: M
-- Impacto no negocio: o admin desliga "Validação de Verbas (PAC)" ou "Carrinho" e nada muda, o que dá falsa sensação de controle.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
+- Impacto no negocio: nenhum. O catálogo de flags foi reduzido a 2 (carrinho, newsletter) — o próprio código
+  documenta que "Validação de Verbas (PAC)" não ficou como toggle.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. `src/lib/system-features.ts` concentra o catálogo (`SYSTEM_FEATURES`) e a leitura
+(`resolveFeatureState`, `resolveFeatureAccess`, com suporte a papel e rollout canário). Lido de verdade em
+`SidebarReorganized.tsx` (esconde o item de newsletter), `AdminNewsletterPage.tsx`
+(`useSystemFeature('feature_marketing_newsletter')`), `CartHeaderButton.tsx`, `SellerCartContext.tsx` e
+`MainLayout.tsx`, via `SystemFeaturesContext.tsx`. `SystemFeatureToggles.tsx` (painel admin) tem comentário
+próprio citando ADM-19 e grava em `system_settings`, com `.select()` no update para não dar falso "ok"
+quando a chave não existe (era exatamente o defeito que esta ficha descrevia).
 
 ## O que falta (auditoria)
 
-ler os flags nos pontos de decisão (carrinho, chat, blog, trava de verba) ou remover a tela.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +42,4 @@ ler os flags nos pontos de decisão (carrinho, chat, blog, trava de verba) ou re
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: implementação completa já em `main`, ficha não refletia.

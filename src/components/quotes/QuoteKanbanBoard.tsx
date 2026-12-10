@@ -55,8 +55,32 @@ import {
 } from "@/components/ui/sheet";
 import { Separator } from "@/components/ui/separator";
 
-const KANBAN_STATUSES = ["draft", "pending", "sent", "approved", "rejected"] as const;
+const KANBAN_STATUSES = [
+  "draft",
+  "pending",
+  "sent",
+  "viewed",
+  "pending_approval",
+  "pending_singular_approval",
+  "approved_singular",
+  "approved",
+  "rejected",
+  "rejected_singular",
+  "revision",
+  "expired",
+  "converted",
+] as const;
 type KanbanStatus = (typeof KANBAN_STATUSES)[number];
+
+// Colunas que aceitam card arrastado. As demais são resultado de decisão do
+// cliente, da alçada ou de rotina do banco e só mudam pelo fluxo próprio; por isso
+// ficam em leitura. O banco valida a transição em assert_quote_transition.
+const KANBAN_DROP_STATUSES = ["draft", "pending", "sent", "approved", "rejected"] as const;
+
+function isKanbanReadOnly(status: KanbanStatus, supervisor: boolean): boolean {
+  if (!(KANBAN_DROP_STATUSES as readonly string[]).includes(status)) return true;
+  return (["approved", "rejected"] as readonly string[]).includes(status) && !supervisor;
+}
 type SortableAttributes = ReturnType<typeof useSortable>["attributes"];
 type SortableListeners = ReturnType<typeof useSortable>["listeners"];
 type QuoteWithId = Quote & { id: string };
@@ -124,7 +148,7 @@ function KanbanColumns({ columns, navigate, setQuickView, supervisor, selectedId
   return <div className="flex gap-6 h-[calc(100vh-320px)] min-h-[500px] overflow-x-auto pb-4">
     {KANBAN_STATUSES.map((status) => <KanbanColumn key={status} status={status} quotes={columns[status] ?? []}
       onQuoteClick={(id) => navigate(`/orcamentos/${id}`)} onQuickView={setQuickView}
-      isReadOnly={['approved', 'rejected'].includes(status) && !supervisor} selectedIds={selectedIds}
+      isReadOnly={isKanbanReadOnly(status, supervisor)} selectedIds={selectedIds}
       onToggleSelection={onToggleSelection} stockIssues={stockIssues} />)}
   </div>;
 }
@@ -187,6 +211,9 @@ function useKanbanDrag(quotes: Quote[], updateQuoteStatus: ReturnType<typeof use
     const nextStatus = resolveDropStatus(event.over.id as string, quotes);
     const quote = quotes.find((candidate) => candidate.id === quoteId);
     if (!quote || !nextStatus || quote.status === nextStatus) return;
+    if (!(KANBAN_DROP_STATUSES as readonly string[]).includes(nextStatus)) {
+      return void toast.error("Este estágio é resultado de decisão do cliente ou da alçada e só muda pelo fluxo do orçamento.");
+    }
     if (nextStatus === "approved") return void toast.error("A aprovação final exige o PDF da proposta no detalhe do orçamento.");
     await updateQuoteStatus(quoteId, nextStatus);
   };

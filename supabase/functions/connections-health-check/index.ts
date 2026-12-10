@@ -72,13 +72,11 @@ async function notifyAdmins(
 
 Deno.serve(async (req) => {
   const corsHeaders = getCorsHeaders(req);
-  if (req.method === "OPTIONS") {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
   const limitado = await guardPublicEndpoint(req, "connections-health-check", publicEndpointBudgets.generic);
   if (limitado) return limitado;
-    return new Response(null, { headers: getCorsHeaders(req) });
-  }
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "metodo_nao_permitido" }), {
       status: 405,

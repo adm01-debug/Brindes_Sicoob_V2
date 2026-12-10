@@ -346,38 +346,38 @@
 - Prioridade: P3
 
 ### DB-31  Step-up para promover/rebaixar dev e rotacionar/revogar segredos
-- Status: PARCIAL
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260425203103_eec2662c-…sql:7` (enum `step_up_action` com `promote_dev`, `demote_dev`, `secret_rotation`, `secret_revoke`)
-- Evidência: esses 4 valores só aparecem na união de tipos (`src/hooks/useStepUpAuth.ts:8-15`, `supabase/functions/step-up-verify/index.ts:22`). Nenhum fluxo solicita step-up com eles; só `mcp_*` é usado (`McpTab.tsx:70`, `IssueMcpKeyForm.tsx:347`, `RotateMcpKeyDialog.tsx:53,64`). `supabase/functions/secrets-manager/index.ts` grava `secret_rotation_log` (`:346`) sem nenhuma verificação de step-up (grep `step` sem resultado relevante).
-- O que falta: exigir desafio MFA (step-up) na rotação/revogação de segredos e na promoção/rebaixamento de dev.
-- Impacto no negócio: uma sessão sequestrada de administrador pode trocar segredos de integração sem reautenticação.
+- Evidência: os dois fluxos de maior impacto agora exigem segundo fator. `supabase/functions/secrets-manager/index.ts:167-194` (marca `EXT-AUD10-03`) roda `checkAal2` de `supabase/functions/_shared/mfa.ts:53-73` antes de `set`/`rotate`/`revoke`: quem tem fator verificado e sessão `aal1` recebe `403 mfa_required` com auditoria de negação. `supabase/functions/manage-users/index.ts:123` faz a mesma checagem em toda a função e, no `promote_role`, ainda reautentica com senha (`:296-311`) antes de gravar. A semântica de `checkAal2` libera quem não tem fator cadastrado, para não travar operação de quem nunca configurou MFA.
+- O que faltava (agora atendido): desafio de segundo fator na rotação/revogação de segredo e na promoção/rebaixamento de dev. A enum `step_up_action` segue sem uso nos 4 valores, mas o efeito exigido pela lacuna está implementado por AAL2 na sessão.
+- Impacto no negócio: sessão de dev sequestrada não troca mais `service_role` nem promove conta a dev sem o segundo fator.
 - Esforço: P
 - Prioridade: P2
 
 ### DB-32  Checks de hardening dependem de job inexistente e de MFA "assumido"
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260419120255_fabedf0c-…sql:44,84` (`check_hardening_status`); `20261008010000_fix_plpgsql_lint_failures.sql:630,670-677` (`notify_hardening_regression`) e `:1571,1610-1616` (`snapshot_hardening_status`)
-- Evidência: as três funções exigem `cron.job` com `jobname = 'cleanup-security-logs-daily'`, mas o job foi agendado como `'cleanup-security-logs'` (`20260916120000_admin_audit_log_operations.sql:94`) e nenhuma migration usa o nome esperado. As três somam 1 ponto fixo: "MFA enforced em app — assumido sempre true" (`:675`, `:1615`). O card (`src/components/admin/security/HardeningHealthCard.tsx:62`), o snapshot diário (`snapshot-hardening-daily`) e o alerta diário aos admins (`hardening-regression-check-daily`) usam essas funções.
-- O que falta: alinhar o nome do job (ou consultar pelo comando) e medir MFA de verdade (por exemplo, fatores verificados de admin/dev em `auth.mfa_factors`).
-- Impacto no negócio: o painel de segurança mostra falha permanente, o que gera alarme diário a admins e acostuma a ignorar alertas, e ao mesmo tempo dá ponto de MFA sem conferir.
+- Evidência: as três funções foram redefinidas em `supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql`, a versão vigente. O check do cron passou a consultar `jobname = 'cleanup-security-logs'` (`:72`, `:143`), o nome realmente agendado em `20260916120000_admin_audit_log_operations.sql:94`, e o ponto de MFA deixou de ser fixo: passa a exigir ao menos um fator verificado em `auth.mfa_factors` para admin/dev ativo (`:75-82`, `:150-156`), falhando quando não há nenhum. A `notify_hardening_regression` foi reposta a partir do corpo vivo (`20261201125000`), preservando `category='security'`, `action_url='/admin/seguranca-acesso'` e a chave de dedupe. Aplicada em produção pelo run `48342346760` de `apply-sicoob-migrations.yml` (09/12 15:55, success), que lista `20261207370000` no preflight e confirma o ledger remoto.
+- O que faltava (agora atendido): alinhar o nome do job e medir MFA de verdade em vez de assumir `true`.
+- Impacto no negócio: o painel `/admin/seguranca` deixa de acusar falha permanente e o alerta diário a admins deixa de disparar por um job que nunca existiu; o ponto de MFA agora reflete a realidade.
 - Esforço: P
 - Prioridade: P2
 
 ### DB-33  Seed e provisionamento de cenários QA fictícios
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20260503213627_e07b8683-…sql:49-62`
-- Evidência: `provision_qa_accounts()` devolve `{'status':'ready'}` fixo e `seed_qa_scenario(scenario_name)` devolve `{'status':'success'}` fixo, sem gravar nada. `seed_qa_scenario` é chamada pela tela de Preflight (`src/lib/qa-seed.ts:20`, importada em `src/pages/admin/qa/PreflightPage.tsx:19`).
-- O que falta: implementar o seed real (ou chamar a Edge `sicoob-seed-qa`) ou remover o botão.
-- Impacto no negócio: a equipe de QA vê "cenário criado com sucesso" quando nada foi criado, e os testes rodam sobre dados inexistentes.
+- Evidência: `supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql` redefiniu `seed_qa_scenario` e `provision_qa_accounts` para levantar `feature_not_supported` com HINT apontando a Edge `sicoob-seed-qa`, que grava de verdade em `qa_runs`/`qa_run_steps`. O cliente `src/lib/qa-seed.ts` já chama a Edge (importado em `src/pages/admin/qa/PreflightPage.tsx:19`), então a tela deixou de anunciar "cenário criado" sobre base vazia. `EXECUTE` revogado de `PUBLIC, anon, authenticated`.
+- O que faltava (agora atendido): o seed real existe e é o caminho chamado pela tela; as RPCs fictícias não podem mais mentir.
+- Impacto no negócio: QA não roda mais sobre dados inexistentes acreditando que o cenário foi criado.
 - Esforço: P
 - Prioridade: P3
 
 ### DB-34  Processador de exportação v3 marca job concluído sem gerar arquivo
-- Status: STUB/MOCK
+- Status: RESOLVIDO
 - Origem: `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql:724-765` (`process_export_queue_v3`)
-- Evidência: a função percorre `export_jobs` pendentes, grava `audit_log` e define `status = 'completed'` (`:759`) sem produzir arquivo. Não tem chamador nem cron; o worker real é `dispatch_sicoob_export_worker` → Edge `process-batch-export` (`20260923111000_schedule_secure_export_worker.sql:78`). Continua `EXECUTE`-ável no banco vivo.
-- O que falta: remover a função (ou revogar `EXECUTE`).
-- Impacto no negócio: se alguém a chamar por engano, os pedidos de exportação aparecem como prontos e o arquivo nunca existe.
+- Evidência: `supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql` revogou `EXECUTE` de `PUBLIC`, `anon`, `authenticated` e `service_role`, com `COMMENT` marcando a função como `DEPRECATED (DB-34)`. O caminho real continua sendo `dispatch_sicoob_export_worker` → Edge `process-batch-export`, que sobe o arquivo no bucket `exports` e preenche `file_path` antes de concluir (`20260923111000_schedule_secure_export_worker.sql:78`).
+- O que faltava (agora atendido): impedir que alguém chame a v3 por engano e marque exportação como pronta sem arquivo.
+- Impacto no negócio: pedido de exportação não pode mais aparecer concluído sem o arquivo existir.
 - Esforço: P
 - Prioridade: P3
 

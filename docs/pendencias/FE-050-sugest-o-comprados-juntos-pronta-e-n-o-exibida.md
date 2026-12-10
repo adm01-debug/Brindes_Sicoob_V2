@@ -1,16 +1,16 @@
 # FE-050 — Sugestão "comprados juntos" pronta e não exibida
 
 - Origem: 5. Carrinho (Frontend núcleo)
-- Status auditoria: ORFA | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: perde-se aumento de ticket por venda cruzada com dado real.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+FrequentlyBoughtTogetherCard.tsx (src/components/products/FrequentlyBoughtTogetherCard.tsx:17-19) consome useProductRecommendations com dado real de pedidos (timesOrderedTogether) e esta importado e renderizado em src/pages/ProductDetail.tsx:378, dentro da pagina de produto.
 
 ## O que falta (auditoria)
 
-colocar o card no carrinho, no construtor de orçamento ou na página de produto.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ colocar o card no carrinho, no construtor de orçamento ou na página de produto
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): src/components/products/FrequentlyBoughtTogetherCard.tsx usa o hook useProductRecommendations (dado real) e e importado e renderizado em src/pages/ProductDetail.tsx:31,378.

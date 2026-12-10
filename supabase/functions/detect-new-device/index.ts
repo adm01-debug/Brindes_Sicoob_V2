@@ -27,13 +27,11 @@ function jsonRes(corsHeaders: Record<string, string>, body: unknown, status = 20
 
 Deno.serve(async (req: Request): Promise<Response> => {
   const corsHeaders = getCorsHeaders(req);
-  if (req.method === "OPTIONS") {
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
   const limitado = await guardPublicEndpoint(req, "detect-new-device", publicEndpointBudgets.generic);
   if (limitado) return limitado;
-    return new Response(null, { headers: corsHeaders });
-  }
 
   // Só o próprio usuário registra o dispositivo dele: o userId do corpo
   // precisa ser o do JWT, senão qualquer um gravaria em nome de terceiros.

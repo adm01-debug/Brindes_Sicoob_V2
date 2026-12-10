@@ -154,7 +154,11 @@ jobs:
             exit 1
           fi
 
+      # Roda mesmo quando o passo de publicar falha em parte (ex.: 402 do teto do
+      # plano): sem isto, a conferência era pulada justamente quando mais importa
+      # saber o que de fato subiu. O passo falha de novo se algo obrigatório faltar.
       - name: Confirmar funções publicadas
+        if: ${{ !cancelled() }}
         run: |
           set -euo pipefail
           published_functions="$(supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json)"

@@ -1,16 +1,19 @@
 # FE-060 — Coleção → Orçamento abre o construtor vazio
 
 - Origem: 6. Favoritos e coleções (Frontend núcleo)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: o vendedor monta a coleção para o cliente e precisa redigitar tudo no orçamento.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. `CollectionDetailPage.tsx:137-138,183-184` navega para `/orcamentos/novo` com
+`{ fromCollection, clientId, clientName, preloadProducts }`; `useQuoteInitialization.ts` ("7. Pre-fill
+from collection", linhas 456-470) lê esse estado e pré-carrega **cliente e itens**, com toast de
+confirmação. Ponta a ponta, sem mock.
 
 ## O que falta (auditoria)
 
-um efeito de pré-carga a partir da coleção (itens e cliente).
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +38,4 @@ um efeito de pré-carga a partir da coleção (itens e cliente).
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: fluxo completo já em `main`, ficha não refletia.
