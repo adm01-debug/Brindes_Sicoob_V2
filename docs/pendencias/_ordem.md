@@ -28,14 +28,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P2 | PARCIAL | Preferências de notificação: WhatsApp e e-mail interno ainda sem canal |
+| 25 | ADM-27 | P3 | PARCIAL | ADM-27: e-mail de DND/resumo via Resend; imediato só push; WhatsApp sem provedor |
 | 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
-| 29 | ADM-43 | P1 | STUB/MOCK | Tendências abre em modo demo para todos |
+| 29 | ADM-43 | P3 | RESOLVIDO | ADM-43: Tendências já é dado real por padrão; demo só com ?demo=1 |
 | 30 | ADM-54 | P1 | BLOQUEADA_EXTERNA | Credenciais de IA e voz pendentes (Lovable AI Gateway e ElevenLabs) |
 | 31 | DB-01 | P1 | PARCIAL | Passivo de 491 divergências de ledger (repositório × banco) |
-| 32 | DB-19 | P1 | PARCIAL | Verba por cooperativa, checagem de saldo e conciliação de verba |
+| 32 | DB-19 | P3 | RESOLVIDO | DB-19 — teto de cooperativa, saldo no carrinho e tela de conciliação de verba entregues |
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
@@ -177,80 +177,80 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
 | 172 | SIC-140 | P1 | STUB/MOCK | Isolamento entre cooperativas sem prova integrada |
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
-| 174 | ADM-03 | P2 | ORFA | Marketing: Newsletter e Campanhas (menu leva a 404) |
+| 174 | ADM-03 | P2 | PARCIAL | Marketing: rotas/menu corrigidos; falta captacao publica e uso de campanhas |
 | 175 | ADM-04 | P2 | ORFA | QA: Evidências de release, Auditoria RLS e detalhe de execução sem rota |
 | 176 | ADM-05 | P2 | PARCIAL | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
-| 177 | ADM-06 | P2 | ORFA | "Promover Agente" leva a 404 |
-| 178 | ADM-07 | P2 | ORFA | Trilha de auditoria administrativa sem tela |
+| 177 | ADM-06 | P2 | RESOLVIDO | "Promover Agente": rota registrada, botao linka corretamente |
+| 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
 | 179 | ADM-09 | P2 | NAO_INICIADA | Views `sicoob_budget_audit` e `v_full_scope_grants` sem tela |
-| 180 | ADM-10 | P2 | ORFA | Dashboard Executivo e metas de vendas desligados |
-| 181 | ADM-11 | P2 | ORFA | Rotas administrativas sem ponto de entrada |
+| 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
+| 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
 | 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
-| 183 | ADM-14 | P2 | PARCIAL | "Skins" no menu do usuário bloqueado para quem não é admin |
-| 184 | ADM-18 | P2 | STUB/MOCK | Cupons: histórico "em breve" e uso nunca contabilizado |
+| 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
+| 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
 | 185 | ADM-21 | P2 | ORFA | Central de segurança da própria conta inacessível para usuários comuns |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
-| 187 | ADM-26 | P2 | ORFA | CMS: abas SEO, Visual e Seções sem efeito no site |
+| 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
-| 189 | ADM-36 | P2 | ORFA | Exportar dossiê do cliente em PDF desligado |
-| 190 | ADM-37 | P2 | PARCIAL | Compartilhamento público do dossiê: link nunca é gerado |
-| 191 | ADM-44 | P2 | STUB/MOCK | Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico |
-| 192 | ADM-45 | P2 | ORFA | Segmentação, Top clientes, Oportunidades e Tendência de receita não ligados |
+| 189 | ADM-36 | P3 | RESOLVIDO | ADM-36: botão Exportar Dossiê PDF no cabeçalho do BI |
+| 190 | ADM-37 | P3 | RESOLVIDO | ADM-37: botão gera o link público do dossiê via bi-share-dossier |
+| 191 | ADM-44 | P3 | RESOLVIDO | ADM-44: gráfico de Inteligência de Mercado usa dado real, sem série aleatória |
+| 192 | ADM-45 | P2 | RESOLVIDO | ADM-45 — blocos de segmentação/top clientes/oportunidades/tendência já ligados à página |
 | 193 | ADM-46 | P2 | NAO_INICIADA | Exportação de relatórios da Inteligência Comercial não existe |
-| 194 | ADM-47 | P2 | STUB/MOCK | Detalhe de risco do produto usa dados gerados sem histórico |
-| 195 | ADM-49 | P2 | ORFA | Templates de mockup (salvar e reaplicar configuração) |
+| 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
+| 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
 | 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
-| 198 | ADM-57 | P2 | ORFA | Dashboard pessoal (`/dashboard`) sem entrada na navegação |
+| 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | NAO_INICIADA | 35 migrations ativas sem ledger cujo efeito não existe no banco |
-| 200 | DB-05 | P2 | ORFA | Alertas de queda de preço (favoritos e coleções) leem tabela inexistente |
+| 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
 | 201 | DB-06 | P2 | ORFA | Busca visual por imagem chama RPC com assinatura inexistente |
 | 202 | DB-07 | P2 | NAO_INICIADA | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | ORFA | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | NAO_INICIADA | Política unificada de soft-delete (lixeira) para entidades de negócio |
-| 207 | DB-16 | P2 | PARCIAL | Política de aprovação versionada por cooperativa sem gestão |
+| 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | NAO_INICIADA | Web Push, SMS e WhatsApp |
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
 | 211 | DB-29 | P2 | PARCIAL | Helpers semânticos de RBAC não adotados e papéis legados não removidos |
 | 212 | DB-31 | P2 | PARCIAL | Step-up para promover/rebaixar dev e rotacionar/revogar segredos |
-| 213 | DB-32 | P2 | STUB/MOCK | Checks de hardening dependem de job inexistente e de MFA "assumido" |
+| 213 | DB-32 | P3 | RESOLVIDO | Checks de hardening corrigidos: job real e MFA medido de verdade |
 | 214 | DB-35 | P2 | PARCIAL | Isolamento multi-tenant por `organization_id` prometido e não implementado |
 | 215 | DB-41 | P2 | PARCIAL | Política de retenção de dados incompleta |
 | 216 | DOC-03 | P2 | ORFA | Flow em "modo CRM" (análise do cliente) inalcançável |
 | 217 | DOC-04 | P2 | ORFA | Login social Google |
 | 218 | DOC-07 | P2 | DOC_DIVERGENTE | Multi-tenancy por `organization_id` "com isolamento completo" |
 | 219 | DOC-08 | P2 | STUB/MOCK | Estimativa de frete SEDEX/PAC do montador de kits é tabela fixa |
-| 220 | DOC-11 | P2 | ORFA | BI: dossiê em PDF de 5 páginas e link público de dossiê sem acesso |
-| 221 | DOC-12 | P2 | STUB/MOCK | BI mostra dados simulados quando falta histórico real |
+| 220 | DOC-11 | P3 | RESOLVIDO | Exportar e compartilhar dossiê do cliente já funcionam no BI |
+| 221 | DOC-12 | P3 | RESOLVIDO | BI não mais mostra dados simulados como reais para cliente sem histórico |
 | 222 | DOC-15 | P2 | NAO_INICIADA | Perfil e configurações do próprio usuário |
 | 223 | DOC-16 | P2 | ORFA | Integração Bitrix24 (sincronização de empresas/negócios) sem interface nem agend |
 | 224 | DOC-18 | P2 | ORFA | Gerador de mockups: templates de posicionamento e upload de arquivo de arte |
 | 225 | DOC-20 | P2 | STUB/MOCK | Cadastros administrativos (produtos, fornecedores, preços de gravação) não grava |
 | 226 | DOC-21 | P2 | ORFA | Metas de vendas |
 | 227 | DOC-23 | P2 | PARCIAL | Notificações push (Web Push) |
-| 228 | DOC-30 | P2 | STUB/MOCK | Botão "Executar auditoria agora" (auditoria de propriedade) sempre falha |
+| 228 | DOC-30 | P3 | RESOLVIDO | Botão de auditoria de propriedade já funciona, com cron equivalente |
 | 229 | DOC-31 | P2 | DOC_DIVERGENTE | Métricas de entrega de webhooks e painel `/admin/observabilidade` |
 | 230 | DOC-33 | P2 | NAO_INICIADA | SLO/SLI sem medição |
 | 231 | DOC-34 | P2 | STUB/MOCK | Relatório mensal de performance por e-mail e alertas por SMS |
 | 232 | DOC-35 | P2 | NAO_INICIADA | Plano de recuperação de desastres (modo leitura, página de manutenção, teste de  |
-| 233 | DOC-37 | P2 | STUB/MOCK | Feature flags e toggles do sistema sem efeito |
+| 233 | DOC-37 | P3 | RESOLVIDO | Feature flags: catálogo novo já liga as flags a pontos reais |
 | 234 | DOC-39 | P2 | BLOQUEADA_EXTERNA | Secret scanning e push protection |
 | 235 | DOC-41 | P2 | BLOQUEADA_EXTERNA | Pentests trimestrais e monitoramento externo de disponibilidade |
 | 236 | DOC-43 | P2 | DOC_DIVERGENTE | ADR 0003: "100% das edge functions com Zod" |
 | 237 | DOC-48 | P2 | BLOQUEADA_EXTERNA | ADR 0001 (buckets): PDF de proposta em bucket privado enviado ao Bitrix por URL  |
 | 238 | DOC-49 | P2 | DOC_DIVERGENTE | Auditorias "enterprise": criptografia em repouso e "cold storage" dados como con |
 | 239 | DOC-50 | P2 | ORFA | ROUTES.md desatualizado e páginas planejadas sem rota |
-| 240 | DOC-51 | P2 | ORFA | "Instalar App" leva a rota inexistente (`/instalar` → 404) |
+| 240 | DOC-51 | P3 | RESOLVIDO | DOC-51 — /instalar já registrada em tools.ts:16-19 (PR #330); doc desatualizado |
 | 241 | DOC-54 | P2 | DOC_DIVERGENTE | order-workflow.md: testes citados não existem e status divergem |
 | 242 | DOC-55 | P2 | DOC_DIVERGENTE | SICOOB_TESTING.md: papéis de teste não existem no RBAC |
 | 243 | DOC-56 | P2 | BLOQUEADA_EXTERNA | SCOPE_ALIGNMENT contradiz README e inventário |
 | 244 | EDG-06 | P2 | PARCIAL | Seis funções leem o catálogo só por variável de ambiente |
-| 245 | EDG-07 | P2 | PARCIAL | Funções que leem `products` local (inexistente) e `price_history` não alimentado |
+| 245 | EDG-07 | P2 | RESOLVIDO | EDG-07 — price_history alimentado via catálogo externo; cron sicoob-price-watchers ativo em produção |
 | 246 | EDG-10 | P2 | ORFA | `bitrix-sync` sem chamador e com ações de deal não implementadas |
-| 247 | EDG-11 | P2 | ORFA | `quote-sync` legado: sem uso, sem autenticação e lendo a base errada |
+| 247 | EDG-11 | P2 | PARCIAL | EDG-11 — quote-sync desativada via flag (sempre 410); remoção definitiva aguarda desligamento do Bitrix |
 | 248 | EDG-13 | P2 | NAO_INICIADA | Recebimento de eventos do Bitrix (leads/negócios) |
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | NAO_INICIADA | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
@@ -258,7 +258,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | NAO_INICIADA | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
-| 255 | EDG-25 | P2 | PARCIAL | Lembrete de follow-up marca "enviado" sem enviar |
+| 255 | EDG-25 | P3 | RESOLVIDO | Lembrete de follow-up já notifica o vendedor (app+push) via cron ativo |
 | 256 | EDG-27 | P2 | PARCIAL | Alerta de novo dispositivo sem e-mail e sem autenticação |
 | 257 | EDG-29 | P2 | PARCIAL | Aprovação pública descarta a observação do cliente |
 | 258 | EDG-30 | P2 | PARCIAL | Pipeline de publicação cobre 7 de 100 funções |
@@ -266,38 +266,38 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 260 | EDG-34 | P2 | PARCIAL | `secure-upload` não varre arquivos de fato |
 | 261 | EDG-35 | P2 | BLOQUEADA_EXTERNA | `dropbox-list`: credencial ausente, sem renovação e sem autenticação |
 | 262 | EDG-36 | P2 | BLOQUEADA_EXTERNA | `cnpj-lookup` depende de `CNPJA_API_KEY` não configurada |
-| 263 | EDG-38 | P2 | PARCIAL | Dossiê BI compartilhável sem criação de link e sem conteúdo |
+| 263 | EDG-38 | P3 | RESOLVIDO | Dossiê BI compartilhável: link, conteúdo público e segredo dedicado já no ar |
 | 264 | EDG-39 | P2 | PARCIAL | Padrão de CORS não aplicado |
 | 265 | EDG-40 | P2 | PARCIAL | `config.toml` não declara gateway das funções com autenticação própria |
 | 266 | EDG-42 | P2 | PARCIAL | Auditoria de órfãos: botão "Executar agora" sempre falha |
 | 267 | EDG-43 | P2 | PARCIAL | Monitores de erro sem execução e sem substituto |
 | 268 | EDG-44 | P2 | NAO_INICIADA | Alertas Sentry e gates de observabilidade das Edge Functions |
-| 269 | EDG-45 | P2 | ORFA | `health-check` sem monitor de disponibilidade |
+| 269 | EDG-45 | P3 | RESOLVIDO | Monitor de disponibilidade do portal ativo via pg_cron, confirmado em produção |
 | 270 | EDG-47 | P2 | STUB/MOCK | `connections-hub-audit` aprova sem verificar e executa rotinas |
 | 271 | EDG-50 | P2 | PARCIAL | `mcp-server` expõe só 4 ferramentas de leitura |
 | 272 | EDG-54 | P2 | PARCIAL | Inventário de segredos incompleto e verificador não criado |
 | 273 | EDG-55 | P2 | PARCIAL | Capacidade esgotada: 106 fontes para 100 vagas |
-| 274 | FE-004 | P2 | ORFA | Itens da sidebar sem rota |
-| 275 | FE-006 | P2 | ORFA | "Estrutura SICOOB" sem páginas dedicadas |
+| 274 | FE-004 | P3 | RESOLVIDO | Itens de Marketing/QA da sidebar já têm rota registrada (sem 404) |
+| 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
 | 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | NAO_INICIADA | Central de Ajuda inexistente |
 | 278 | FE-009 | P2 | ORFA | 35 rotas sem nenhum ponto de entrada na navegação |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | NAO_INICIADA | "Minha conta" / perfil do usuário não existe (redirects temporários) |
 | 281 | FE-014 | P2 | PARCIAL | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
-| 282 | FE-021 | P2 | STUB/MOCK | Chips de categoria ativa usam lista mockada |
+| 282 | FE-021 | P3 | RESOLVIDO | Chips de categoria ativa já usam o catálogo real, não lista mockada |
 | 283 | FE-022 | P2 | PARCIAL | Deep links para o Super Filtro com parâmetros não reconhecidos |
 | 284 | FE-031 | P2 | ORFA | Histórico de preço do produto não exibido |
 | 285 | FE-040 | P2 | PARCIAL | Busca global só procura produtos e clientes |
 | 286 | FE-042 | P2 | ORFA | Busca visual por foto e busca avançada não ligadas |
-| 287 | FE-050 | P2 | ORFA | Sugestão "comprados juntos" pronta e não exibida |
+| 287 | FE-050 | P3 | RESOLVIDO | Card 'Comprados juntos' ligado na pagina de produto |
 | 288 | FE-061 | P2 | PARCIAL | Alertas de queda de preço sem agendamento |
 | 289 | FE-070 | P2 | ORFA | "Onda C6" do comparador praticamente toda órfã |
 | 290 | FE-080 | P2 | PARCIAL | Kanban de orçamentos cobre 5 de 13 status |
 | 291 | FE-081 | P2 | STUB/MOCK | Limite de desconto exibido fixo em 10% |
-| 292 | FE-082 | P2 | ORFA | Insight de margem vs. histórico do vendedor não exibido |
+| 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
 | 293 | FE-084 | P2 | BLOQUEADA_EXTERNA | Sincronização com Bitrix24 no orçamento |
-| 294 | FE-090 | P2 | STUB/MOCK | Painel financeiro do pedido com margem fixa de 32% |
+| 294 | FE-090 | P3 | RESOLVIDO | Painel financeiro do pedido deixou de exibir margem inventada de 32% |
 | 295 | FE-092 | P2 | RESOLVIDO | FE-092 — Alçada superior da Diretoria aplicada e configurável (cliente + servidor) |
 | 296 | FE-111 | P2 | STUB/MOCK | Estimativa de frete do kit com tabela fixa |
 | 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
@@ -491,9 +491,9 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 485 | SIC-133 | P2 | NAO_INICIADA | Ocorrências (avaria, falta, devolução) e atendimento ligado ao pedido |
 | 486 | SIC-136 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade antes da expedição |
 | 487 | SIC-141 | P2 | NAO_INICIADA | Parâmetros operacionais por cooperativa |
-| 488 | ADM-08 | P3 | STUB/MOCK | Painéis "Auditoria Enterprise" e "Evidências" com números fixos |
-| 489 | ADM-12 | P3 | ORFA | Página dedicada de status de conexões substituída |
-| 490 | ADM-16 | P3 | ORFA | Métricas de templates de kit sem rota |
+| 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
+| 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
+| 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
 | 491 | ADM-17 | P3 | ORFA | Página de exemplos de desafio MFA (dev) sem rota |
 | 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
@@ -502,31 +502,31 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
-| 499 | ADM-32 | P3 | STUB/MOCK | "Qualidade do catálogo" com percentuais inventados (e órfão) |
+| 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | NAO_INICIADA | Recomendações por ramo de atividade: curadoria fixa, editor não feito |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
 | 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
-| 504 | ADM-48 | P3 | PARCIAL | Reposições limitadas a 200 registros e progresso fictício |
+| 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
 | 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
-| 507 | ADM-55 | P3 | PARCIAL | TTS sem fallback e com mensagem de erro enganosa |
+| 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | STUB/MOCK | Migrations-esqueleto de dez/2025 (10 tabelas placeholder) |
 | 510 | DB-04 | P3 | PARCIAL | Documentação de schema desatualizada em relação ao banco |
-| 511 | DB-08 | P3 | PARCIAL | Objetos do catálogo externo documentados e não ligados à interface |
+| 511 | DB-08 | P3 | RESOLVIDO | DB-08 — filtros, alertas, histórico de preço e painel de qualidade já ligados |
 | 512 | DB-11 | P3 | NAO_INICIADA | Assinatura digitalizada do vendedor nos PDFs |
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
 | 514 | DB-14 | P3 | ORFA | Enums de status de pedido sem coluna |
 | 515 | DB-17 | P3 | NAO_INICIADA | Alertas de gestor por Slack/e-mail |
 | 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
-| 517 | DB-20 | P3 | STUB/MOCK | Relatório de performance Sicoob (EXPLAIN por papel) |
+| 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
 | 518 | DB-21 | P3 | ORFA | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
-| 519 | DB-24 | P3 | ORFA | RPCs de notificação duplicadas e não usadas |
-| 520 | DB-27 | P3 | PARCIAL | Trilhas de auditoria gravadas sem tela de consulta |
+| 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
+| 520 | DB-27 | P3 | RESOLVIDO | DB-27 — abas de histórico de Convites, Consolidação e Segurança entregues |
 | 521 | DB-28 | P3 | STUB/MOCK | Painel de saúde de segurança com status fixo |
 | 522 | DB-30 | P3 | STUB/MOCK | Login por passkey (WebAuthn) |
-| 523 | DB-33 | P3 | STUB/MOCK | Seed e provisionamento de cenários QA fictícios |
+| 523 | DB-33 | P3 | RESOLVIDO | Seed QA fictício desativado no banco; fluxo real usa a Edge sicoob-seed-qa |
 | 524 | DB-34 | P3 | STUB/MOCK | Processador de exportação v3 marca job concluído sem gerar arquivo |
 | 525 | DB-36 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, reações, links públicos) |
 | 526 | DB-37 | P3 | NAO_INICIADA | Expurgo do cache de insights de IA |
@@ -537,7 +537,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 531 | DOC-10 | P3 | DOC_DIVERGENTE | Divergências descritivas do README |
 | 532 | DOC-13 | P3 | STUB/MOCK | Passkeys/WebAuthn: hook com retorno fixo |
 | 533 | DOC-14 | P3 | NAO_INICIADA | CAPTCHA, reautenticação e página `Security.tsx` |
-| 534 | DOC-17 | P3 | ORFA | Painel de recomendações de IA e chat reutilizável |
+| 534 | DOC-17 | P3 | RESOLVIDO | Painel de recomendações de IA já está no orçamento |
 | 535 | DOC-19 | P3 | ORFA | Gráfico de histórico de preços do produto |
 | 536 | DOC-22 | P3 | DOC_DIVERGENTE | Gamificação e loja de recompensas |
 | 537 | DOC-25 | P3 | PARCIAL | Inteligência de mercado: limpeza diária do cache e validação Zod |
@@ -547,7 +547,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 541 | DOC-45 | P3 | NAO_INICIADA | ADR 0009: migrations "expand & contract" |
 | 542 | DOC-46 | P3 | DOC_DIVERGENTE | Regra dos helpers RBAC não cumprida nas policies novas |
 | 543 | DOC-47 | P3 | BLOQUEADA_EXTERNA | Lacunas conhecidas na matriz RLS (admin não enxerga coleções e campanhas alheias |
-| 544 | DOC-52 | P3 | STUB/MOCK | Menu do usuário: item "Ajuda" sem ação |
+| 544 | DOC-52 | P3 | RESOLVIDO | DOC-52 — /ajuda → HelpCenterPage já existe (commit a2456fb6f); doc nunca atualizado |
 | 545 | DOC-53 | P3 | DOC_DIVERGENTE | INVENTARIO v2: rotas e perfis inexistentes |
 | 546 | DOC-57 | P3 | NAO_INICIADA | Testes de contrato (Pact) com o n8n |
 | 547 | DOC-58 | P3 | PARCIAL | Configuração global de locale e fuso (pt-BR / America/Sao_Paulo) |
@@ -558,24 +558,24 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 552 | DOC-63 | P3 | DOC_DIVERGENTE | Edge functions documentadas como ativas, mas desativadas (410/501) |
 | 553 | DOC-64 | P3 | DOC_DIVERGENTE | SECURITY_RUNBOOK: Security Center "somente admins", mas a rota exige `dev` |
 | 554 | EDG-02 | P3 | STUB/MOCK | Respostas determinísticas/fixas quando a IA falha |
-| 555 | EDG-04 | P3 | ORFA | `generate-mockup-nanobanana` mantida como fonte morta |
-| 556 | EDG-08 | P3 | ORFA | Endpoints inertes (410) ainda publicados e página morta chamando um deles |
-| 557 | EDG-09 | P3 | PARCIAL | Diagnóstico `creds_health` não expandido |
+| 555 | EDG-04 | P3 | RESOLVIDO | EDG-04 — generate-mockup-nanobanana já marcada runtime: source-only no manifesto |
+| 556 | EDG-08 | P3 | RESOLVIDO | EDG-08 — endpoints 410 despublicados em 01/12; página morta já removida |
+| 557 | EDG-09 | P3 | RESOLVIDO | EDG-09 — ?op=creds_health já exposto em expert-chat e external-db-bridge |
 | 558 | EDG-14 | P3 | ORFA | Segredos cadastráveis na UI que nenhuma função usa |
 | 559 | EDG-26 | P3 | STUB/MOCK | `cleanup-notifications` e `process-queue` redundantes/vazias |
 | 560 | EDG-31 | P3 | ORFA | Seeds e diagnóstico de QA sem caminho de uso |
 | 561 | EDG-37 | P3 | ORFA | Utilitários órfãos publicados |
 | 562 | EDG-46 | P3 | STUB/MOCK | `system-healthcheck` com resultado fixo |
-| 563 | EDG-48 | P3 | STUB/MOCK | Teste de conexão "MCP" fingido |
-| 564 | EDG-49 | P3 | ORFA | `migration-health-check` sem chamador |
+| 563 | EDG-48 | P3 | RESOLVIDO | Teste de conexão MCP faz ping real ao mcp-server, não mais fingido |
+| 564 | EDG-49 | P3 | RESOLVIDO | migration-health-check agora tem painel chamador (SystemStatusPage) |
 | 565 | EDG-51 | P3 | BLOQUEADA_EXTERNA | Voz depende de ElevenLabs e do gateway de IA |
 | 566 | EDG-52 | P3 | PARCIAL | `docs/EDGE_FUNCTIONS.md` desatualizado |
 | 567 | EDG-53 | P3 | PARCIAL | Relatório de divergência obsoleto e scripts fora do CI |
 | 568 | EDG-56 | P3 | STUB/MOCK | Testes e scripts de integração placeholder |
-| 569 | FE-016 | P3 | ORFA | Páginas existentes em `src/pages` sem rota |
+| 569 | FE-016 | P3 | RESOLVIDO | QAPage já está roteada e não duplica mais a aprovação pública |
 | 570 | FE-032 | P3 | ORFA | Componentes de produto planejados e não ligados |
-| 571 | FE-043 | P3 | STUB/MOCK | Componentes de busca com resultados mock (órfãos) |
-| 572 | FE-051 | P3 | ORFA | Mini-carrinho com checkout e cupom (modelo e-commerce) órfão |
+| 571 | FE-043 | P3 | RESOLVIDO | Componentes de busca deixaram de ser orfaos: ganharam a pagina /busca-avancada |
+| 572 | FE-051 | P3 | RESOLVIDO | Mini-carrinho com cupom real, checkout redirecionado para fluxo de orcamento B2B |
 | 573 | FE-062 | P3 | ORFA | Componentes de favoritos e coleções não ligados |
 | 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | STUB/MOCK | "Editar" item no resumo do construtor sem ação |

@@ -1,16 +1,16 @@
 # FE-082 — Insight de margem vs. histórico do vendedor não exibido
 
 - Origem: 8. Orçamentos (Frontend núcleo)
-- Status auditoria: ORFA | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: o vendedor não percebe que está dando desconto acima do seu padrão.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+src/components/quote/MarginInsightBadge.tsx esta importado e usado dentro de src/components/quotes/QuoteBuilderSummaryColumn.tsx (grep confirma a referencia ao componente nesse arquivo), ao lado do aviso de limite de desconto, conforme ja documentado em docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md:433-441 (Status: RESOLVIDO).
 
 ## O que falta (auditoria)
 
-incluir no construtor ou no resumo do orçamento.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ incluir no construtor ou no resumo do orçamento.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): MarginInsightBadge.tsx e importado/usado em src/components/quotes/QuoteBuilderSummaryColumn.tsx (grep confirma match em ambos os arquivos).

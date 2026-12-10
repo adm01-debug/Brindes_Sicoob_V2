@@ -24,10 +24,9 @@ achado. Só `espelho_colaboradores` e `sincronizacoes_execucoes` continuam com *
    decidir se algum fluxo (ex.: atribuição de pedido a colaborador do DP) deveria lê-la; se não houver
    uso de negócio identificado, considerar só expor via item 2 (não vale tela dedicada para um cadastro
    que nada consome).
-2. Uma seção (dentro de `/admin/conexoes` ou nova aba em `suppliers-manager`) mostrando o histórico de
-   `sincronizacoes_execucoes`: última execução por fonte (fornecedores/transportadoras/colaboradores),
-   status (sucesso/erro), linhas sincronizadas/desativadas — isto sim tem valor imediato e independe da
-   decisão do item 1.
+
+~~2. Uma seção mostrando o histórico de `sincronizacoes_execucoes` — implementado em 2026-12-10,
+   `ExternalConnectionsSyncLogPanel`.~~
 
 ## Camadas afetadas
 
@@ -58,3 +57,9 @@ achado. Só `espelho_colaboradores` e `sincronizacoes_execucoes` continuam com *
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 2026-12-10 (PR db44-painel-sincronizacao): item 2 implementado —
+  `ExternalConnectionsSyncLogPanel` (antes um stub vazio já importado e renderizado em
+  `/admin/conexoes`, zona Saúde) agora lê `sincronizacoes_execucoes` (via `untypedFrom`, tabela ainda
+  fora de `types.ts` — mesmo drift do PLC-19) e mostra, por alvo (fornecedores/transportadoras/
+  colaboradores), status, contagens e "nunca executado" quando não há linha. Item 1
+  (`espelho_colaboradores` sem consumidor de negócio) continua aberto — decisão do dono.
