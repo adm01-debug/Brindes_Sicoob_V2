@@ -687,3 +687,5 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 681 | SIC-123 | P3 | NAO_INICIADA | Indicadores de eficiência da jornada |
 | 682 | SIC-134 | P3 | PARCIAL | Rastreio sem integração nem previsão de entrega |
 | 683 | SIC-135 | P3 | PARCIAL | Remessas do relatório logístico sem paginação |
+| 684 | DB-44 | P2 | PARCIAL | Sincronização de cadastros externos: 2 de 3 fontes e o log de execução sem tela |
+| 685 | DB-45 | P2 | PARCIAL | Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta |
