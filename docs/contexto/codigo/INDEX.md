@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31d5e7780fa05739aa79d9ac8ea9e51d67515266` (2026-12-10T06:24:45Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee` (2026-12-10T08:51:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5889 |
 | arquivos_codigo | 3660 |
-| linhas_codigo | 569494 |
+| linhas_codigo | 569522 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41165 nós · 69623 arestas · 3003 comunidades · grafo do commit `31d5e778`
-- comunidades maiores: ref_components (554), ref_lib (535), @tanstack/react-query (356), lucide-react (305), ref_hooks (301), react (279), ref_integrations (278), ref_node_fs (242), react-router-dom (240), ref_contexts (222), framer-motion (221), date-fns (200)
+- 41165 nós · 69662 arestas · 2974 comunidades · grafo do commit `070baffd`
+- comunidades maiores: ref_lib (614), ref_components (524), @tanstack/react-query (376), lucide-react (308), ref_integrations (266), react (254), ref_node_fs (252), ref_pages (229), framer-motion (216), ref_contexts (212), react-router-dom (212), expert-chat/index.ts (201)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -533,15 +533,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (15)
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
 - scripts/automation.config.json (13)
-- .github/workflows/deploy-sicoob-functions.yml (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
 - src/integrations/supabase/types.ts (12)
+- .github/workflows/deploy-sicoob-functions.yml (11)
 - src/lib/rbac/route-matrix.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - src/components/layout/SidebarReorganized.tsx (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- scripts/ci/verify-supabase-functions-published.mjs (9)
-- tests/scripts/verify-supabase-functions-published.test.ts (9)
+- docs/pendencias/_ordem.md (9)
+- .github/workflows/ci.yml (8)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -771,6 +771,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `070baff` fix(plc38): aplica teto de requisicoes nas 5 funcoes publicas que faltavam (#855)
+- 2026-12-10 `9ad4eed` docs(pendencias): fecha lote 3/4 da varredura das 401 pendencias (29 itens) (#853)
+- 2026-12-10 `124ba2f` docs(pendencias): fecha lote 4/4 da varredura das 401 pendencias (19 itens) (#854)
 - 2026-12-10 `31d5e77` docs(fe009,fe093,fe162): fecha 3 itens incertos da varredura + /dropbox no menu (#852)
 - 2026-12-10 `86b3df0` docs(pendencias): fecha lote 2/4 da varredura das 401 pendencias (29 itens) (#851)
 - 2026-12-10 `d983860` feat(db44): implementa o painel de status da sincronizacao de cadastros externos (#850)
@@ -783,9 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `3fd1c18` feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)
 - 2026-12-09 `11f00ae` docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)
 - 2026-12-09 `370a3ec` ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)
-- 2026-12-09 `7596d19` ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)
-- 2026-12-09 `a6b3bbe` docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)
-- 2026-12-09 `a56a9c3` fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

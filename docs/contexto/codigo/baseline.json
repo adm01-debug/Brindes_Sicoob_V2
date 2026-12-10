@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31d5e7780fa05739aa79d9ac8ea9e51d67515266",
+  "commit": "070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee",
   "branch": "main",
-  "data_commit": "2026-12-10T06:24:45Z",
+  "data_commit": "2026-12-10T08:51:14Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "070baff",
+    "data": "2026-12-10",
+    "assunto": "fix(plc38): aplica teto de requisicoes nas 5 funcoes publicas que faltavam (#855)"
+   },
+   {
+    "sha": "9ad4eed",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha lote 3/4 da varredura das 401 pendencias (29 itens) (#853)"
+   },
+   {
+    "sha": "124ba2f",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha lote 4/4 da varredura das 401 pendencias (19 itens) (#854)"
+   },
    {
     "sha": "31d5e77",
     "data": "2026-12-10",
@@ -116,24 +131,9 @@
     "sha": "41b8063",
     "data": "2026-12-09",
     "assunto": "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)"
-   },
-   {
-    "sha": "ca772cc",
-    "data": "2026-12-09",
-    "assunto": "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)"
-   },
-   {
-    "sha": "76be16a",
-    "data": "2026-12-09",
-    "assunto": "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)"
-   },
-   {
-    "sha": "189e508",
-    "data": "2026-12-09",
-    "assunto": "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)"
    }
   ],
-  "arquivos_mudados_7d": 1107,
+  "arquivos_mudados_7d": 1157,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -222,16 +222,16 @@
     "mudancas": 13
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 11
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
@@ -250,11 +250,7 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 9
    },
    {
@@ -270,7 +266,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "docs/execucao/decisoes_pendentes.md",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5889,
   "arquivos_codigo": 3660,
-  "linhas_codigo": 569494,
+  "linhas_codigo": 569522,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 263,
-   "linhas": 45282
+   "linhas": 45310
   },
   "tailwind.config.ts": {
    "arquivos": 1,

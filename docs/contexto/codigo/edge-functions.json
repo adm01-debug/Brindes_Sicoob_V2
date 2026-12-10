@@ -784,7 +784,7 @@
    "nome": "connections-auto-test",
    "entrada": "supabase/functions/connections-auto-test/index.ts",
    "arquivos": 1,
-   "linhas": 288,
+   "linhas": 293,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -806,6 +806,7 @@
     "connection-timeouts.ts",
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "supabase-client-adapter.ts"
    ],
    "chamada_pelo_front": [],
@@ -972,7 +973,7 @@
    "nome": "dispatch-notification-queue",
    "entrada": "supabase/functions/dispatch-notification-queue/index.ts",
    "arquivos": 4,
-   "linhas": 437,
+   "linhas": 445,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -999,6 +1000,7 @@
    "usa_shared": [
     "internal-service-auth.ts",
     "notification-channel-catalog.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -1171,7 +1173,7 @@
    "nome": "error-monitor",
    "entrada": "supabase/functions/error-monitor/index.ts",
    "arquivos": 1,
-   "linhas": 102,
+   "linhas": 107,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1192,6 +1194,7 @@
    "usa_shared": [
     "authorize.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -2681,7 +2684,7 @@
    "nome": "qa-block-monitor",
    "entrada": "supabase/functions/qa-block-monitor/index.ts",
    "arquivos": 2,
-   "linhas": 219,
+   "linhas": 224,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2704,6 +2707,7 @@
     "authorize.ts",
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],
@@ -3021,7 +3025,7 @@
    "nome": "seasonal-peak-reminders",
    "entrada": "supabase/functions/seasonal-peak-reminders/index.ts",
    "arquivos": 1,
-   "linhas": 253,
+   "linhas": 258,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3046,6 +3050,7 @@
    "usa_shared": [
     "cors.ts",
     "internal-service-auth.ts",
+    "public-endpoint-guard.ts",
     "request-id.ts",
     "structured-logger.ts"
    ],

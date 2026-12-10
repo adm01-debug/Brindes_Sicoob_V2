@@ -13518,6 +13518,7 @@
    "supabase/functions/_shared/connection-timeouts.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/supabase-client-adapter.ts"
   ],
   "supabase/functions/connections-health-check/index.ts": [
@@ -13551,6 +13552,7 @@
   "supabase/functions/dispatch-notification-queue/index.ts": [
    "supabase/functions/_shared/internal-service-auth.ts",
    "supabase/functions/_shared/notification-channel-catalog.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/dispatch-notification-queue/notification-channels.ts",
@@ -13587,6 +13589,7 @@
   "supabase/functions/error-monitor/index.ts": [
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
@@ -13872,6 +13875,7 @@
    "supabase/functions/_shared/authorize.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts",
    "supabase/functions/qa-block-monitor/verificacoes.ts"
@@ -13929,6 +13933,7 @@
   "supabase/functions/seasonal-peak-reminders/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/internal-service-auth.ts",
+   "supabase/functions/_shared/public-endpoint-guard.ts",
    "supabase/functions/_shared/request-id.ts",
    "supabase/functions/_shared/structured-logger.ts"
   ],
