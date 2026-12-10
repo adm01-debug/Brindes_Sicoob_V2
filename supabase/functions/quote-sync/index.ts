@@ -109,13 +109,11 @@ Deno.serve(async (req) => {
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: 'quote-sync', requestId, req });
 
-  if (req.method === "OPTIONS") {
+  if (req.method === "OPTIONS") return new Response(null, { headers: getCorsHeaders(req) });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
   const limitado = await guardPublicEndpoint(req, "quote-sync", publicEndpointBudgets.generic);
   if (limitado) return limitado;
-    return new Response(null, { headers: getCorsHeaders(req) });
-  }
 
   if (QUOTE_SYNC_DISABLED) {
     log.warn('endpoint_desativado');
