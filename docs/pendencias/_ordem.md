@@ -85,7 +85,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 79 | PLA-T006 | P1 | BLOQUEADA_EXTERNA | Acesso administrativo verificável ao banco canônico |
 | 80 | PLA-T007 | P1 | PARCIAL | Inventário de credenciais e configuração pública |
 | 81 | PLA-T008 | P1 | NAO_INICIADA | Ensaiar backup e recuperação |
-| 82 | PLA-T009 | P1 | PARCIAL | Proveniência das evidências (herança de `producao_verificada`) |
+| 82 | PLA-T009 | P1 | RESOLVIDO | Proveniência das evidências: evidencia.py (PR #598) já implementa as 3 regras |
 | 83 | PLA-T012 | P1 | PARCIAL | Gates honestos e obrigatórios |
 | 84 | PLA-T018 | P1 | PARCIAL | Homologar E2E, visual e desempenho |
 | 85 | PLA-T019 | P1 | NAO_INICIADA | Proteger revisão, merge e publicação |
