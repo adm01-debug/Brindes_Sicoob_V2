@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Loader2, Upload, Trash2, KeyRound, User, ShieldCheck, ShieldOff } from "lucide-react";
 import { MfaEnrollmentDialog } from "@/components/security/MfaEnrollmentDialog";
+import { ActiveSessionsCard } from "@/components/security/ActiveSessionsCard";
 import { toast } from "sonner";
 import { PageSEO } from "@/components/seo/PageSEO";
 
@@ -484,6 +485,8 @@ export default function MeuPerfilPage() {
         <PasswordCard />
 
         <TwoFactorCard />
+
+        <ActiveSessionsCard />
       </div>
     </>
   );

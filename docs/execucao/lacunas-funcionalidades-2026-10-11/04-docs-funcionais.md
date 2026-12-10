@@ -165,11 +165,14 @@ Limitações de verificação:
 - Prioridade: P3
 
 ### DOC-14  CAPTCHA, reautenticação e página `Security.tsx`
-- Status: NAO_INICIADA
+- Status: PARCIAL
 - Origem: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:21` (`useReauthentication`), `:73` (`src/pages/Security.tsx`), `:78-81` (`useCaptcha`).
 - Evidência no código: `grep -rniE "captcha|turnstile|hcaptcha|recaptcha" src supabase/functions` → nenhuma ocorrência; `grep -rniE "reauthenticat|useReauth" src` → nenhuma; `src/pages/Security.tsx` não existe. Existe step-up (`step-up-verify`) só para operações administrativas.
 - O que falta: CAPTCHA no login e na redefinição de senha, e reautenticação para ações sensíveis do usuário comum (ou retirar do inventário).
 - Impacto no negócio: login mais exposto a robôs de força bruta, com mitigação parcial por rate-limit.
+- **Avanço em 2026-12-10 (encerrar sessões):** `src/components/security/ActiveSessionsCard.tsx` foi escrito junto com a #734 (DOC-14) e ficou **sem importador** — o card existia, mas a tela de perfil não o montava. Agora está montado em `src/pages/MeuPerfilPage.tsx` logo depois do `TwoFactorCard`, com os dois escopos de `supabase.auth.signOut({ scope })`: `others` derruba os outros aparelhos e `global` derruba todas. Sem lista de aparelhos por desenho: `auth.audit_log_entries` está vazia neste projeto, então a tela não inventa histórico de login.
+- **Verificado:** `tests/pages/meu-perfil-sessoes.test.tsx` 4/4 (montagem no perfil, `scope=others`, `scope=global`, erro do provedor vira toast de erro); prova negativa — removendo a montagem os 4 casos falham. `npx tsc --noEmit` = 0; `eslint` nos dois arquivos = 0 erros.
+- O que falta (segue aberto): CAPTCHA no login e na redefinição de senha. Reautenticação de ações sensíveis já existe por step-up (`_shared/mfa.ts:53-73`, aplicada em `secrets-manager` e `manage-users`), não pelo `useReauthentication` do inventário.
 - Esforço: M
 - Prioridade: P3
 
