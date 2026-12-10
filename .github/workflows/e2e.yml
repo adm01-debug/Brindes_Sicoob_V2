@@ -19,7 +19,7 @@ jobs:
   validate-source:
     if: github.actor != 'Copilot'
     name: Validar origem confiável
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Restringir disparo manual à main
         if: github.event_name == 'workflow_dispatch'
@@ -35,7 +35,7 @@ jobs:
   e2e:
     if: github.event_name == 'pull_request' && github.actor != 'Copilot'
     needs: validate-source
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       CI: 'true'
@@ -83,7 +83,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     needs: validate-source
     environment: e2e-qa
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # O gate cobre 168 combinações de rota/viewport além do smoke. O limite
     # inclui instalação, servidor e upload das evidências no runner hospedado.
     timeout-minutes: 35
@@ -275,7 +275,7 @@ jobs:
     needs: e2e-authenticated
     if: needs.e2e-authenticated.result == 'success'
     environment: e2e-qa
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # Três shards mantêm cada lote abaixo do limite hospedado de 40 minutos.
     # A serialização evita disputas entre as personas isoladas de QA.
     timeout-minutes: 40
