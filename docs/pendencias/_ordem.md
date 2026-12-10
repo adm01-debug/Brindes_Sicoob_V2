@@ -139,7 +139,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 133 | QA-01 | P1 | PARCIAL | Gate de cobertura de 80% restrito a 9 arquivos |
 | 134 | QA-02 | P1 | STUB/MOCK | Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para de |
 | 135 | QA-03 | P1 | STUB/MOCK | Testes de RLS "estáticos" que dizem detectar drift do banco, mas comparam a fixt |
-| 136 | QA-09 | P1 | ORFA | 25 de 26 testes Deno das Edge Functions nunca executam |
+| 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
 | 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
 | 138 | QA-13 | P1 | NAO_INICIADA | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
 | 139 | QA-14 | P1 | NAO_INICIADA | Nenhuma jornada E2E transacional (orçamento → aprovação → pedido) |

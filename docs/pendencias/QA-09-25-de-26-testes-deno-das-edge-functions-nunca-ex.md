@@ -1,16 +1,19 @@
 # QA-09 — 25 de 26 testes Deno das Edge Functions nunca executam
 
 - Origem: A. Testes unitários (Vitest / Deno) (Testes, CI e infraestrutura)
-- Status auditoria: ORFA | Prioridade: P1 | Esforco: P
-- Impacto no negocio: as pontes com o banco externo e o CRM, que alimentam o catálogo e as empresas, mudam sem rede de proteção.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO desde #771 (07/12/2026, commit `d5c5e9b5e`). `.github/workflows/sicoob-ci.yml:147` roda
+`deno test --allow-all --no-check` em `supabase/functions` (job "Contratos das Edge Functions (Deno)"),
+que descobre e executa os 54 arquivos `*.test.ts` atuais. O commit original corrigiu os 7 que abortavam
+a carga do módulo por falta de variável de ambiente, separando-os via `ignore: SEM_AMBIENTE`.
 
 ## O que falta (auditoria)
 
-`deno test` com glob, separando unitários de integração (estes atrás de env).
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +38,4 @@ NAO IMPLEMENTADO
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: correção já em `main` desde #771 (07/12/2026).
