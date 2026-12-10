@@ -1,0 +1,243 @@
+# Reconciliação de status: `indice-lacunas.csv` × anexos
+
+> Medido em 10/12/2026 sobre a `main` (`7fe537103`). Vale para as fatias 02 a 10 deste diretório.
+> Este documento não muda veredito: ele registra **onde** o texto do anexo e o CSV divergem, com a data
+> mais recente que cada bloco carrega, para que ninguém leia o anexo e conclua pendência que já foi entregue
+> — ou o contrário.
+
+## Regra
+
+O `indice-lacunas.csv` é a **fonte canônica** do status de cada lacuna: é a coluna que as sessões de
+recuperação reconciliaram contra o código e contra o banco, e a que alimenta as contagens de pendência.
+
+Os nove anexos (`02` a `10`) guardam o **texto do levantamento de 11/10/2026** (HEAD `dc08200`), com o método,
+as limitações daquela data e o raciocínio de cada achado. Eles não foram reescritos em massa porque:
+
+- reescrever 148 blocos sem medir cada um no código hoje seria trocar uma divergência por uma afirmação sem prova;
+- o texto histórico tem valor: diz por que o item foi considerado pendente e qual limitação de acesso existia na data.
+
+Cada anexo agora abre com um aviso apontando para cá. **Ao usar um bloco do anexo, consulte o CSV pelo ID.**
+
+## Medição
+
+Cruzamento automático dos 663 registros do CSV com os blocos `### PREFIXO-NNN` dos nove anexos, normalizando
+o vocabulário (`RESOLVIDA`→`RESOLVIDO`, `COMPLETO`→`COMPLETA`, `ORFAO`→`ORFA`). Resultado bruto:
+**204 divergências**. Destas:
+
+| Grupo | Itens | Situação |
+|---|---:|---|
+| Corrigidas no texto pela PR #862 | 21 | status do anexo alinhado ao CSV, com prova `arquivo:linha` |
+| Corrigidas no texto pela PR #863 | 2 | `ADM-33` e `FE-083`, ambos sobre componentes órfãos |
+| Tratadas nesta rodada | 13 | tabela abaixo, cada uma medida no código |
+| Histórico preservado | 148 | tabela abaixo; o texto é anterior à entrega |
+| IDs só no anexo | 22 | tabela abaixo; não existem no CSV |
+
+## Tratadas nesta rodada (13)
+
+Cada linha foi conferida no código desta `main`, não só no texto.
+
+| ID | CSV antes → depois | Anexo antes → depois | Prova medida em 10/12/2026 |
+|---|---|---|---|
+| `PLC-47` | RESOLVIDO → **PARCIAL** | PARCIAL (mantido) | `useTecnicaMutations.ts:23,42,60,79` grava `personalization_techniques` pelo `external-db-bridge`, que responde 403 `CATALOG_READ_ONLY`; `EngravingRegistrationPage.tsx:67` monta `TechniquesManager readOnly={false}`. A tabela local `public.personalization_techniques` existe (`20251214194907_*.sql:5`) e não é usada por mutation nenhuma. |
+| `DOC-19` | ORFA → **RESOLVIDO** | COMPLETA → RESOLVIDO | `ProductDetail.tsx:33` (import) e `:393` (render). |
+| `DOC-52` | STUB/MOCK → **RESOLVIDO** | RESOLVIDO (mantido) | `routes/config/tools.ts:10` registra `/ajuda`. |
+| `FE-121` | RESOLVIDO (mantido) | PARCIAL → RESOLVIDO | `StepComparison.tsx:20,109` monta `ScenarioComparePanel` com `scenarioA`/`scenarioB`; `SimuladorWizard.tsx:17,189` registra o passo `comparison`. |
+| `FE-131` | RESOLVIDO (mantido) | COMPLETA → RESOLVIDO | bloco já traz `tsc --noEmit` = 0 e teste de URL navegada. |
+| `FE-132` | STUB/MOCK → **RESOLVIDO** | COMPLETA → RESOLVIDO | bloco traz `useCandidatosDaCategoria` e dois arquivos de teste. |
+| `ADM-18` | RESOLVIDO → **PARCIAL** | COMPLETA → PARCIAL | `20261207120000_cupom_resgate_atomico.sql` existe no repositório e **não** foi aplicada: sem ela `coupon_redemptions` e `redeem_coupon` não existem em produção. |
+| `ADM-19` | RESOLVIDO (mantido) | COMPLETA → RESOLVIDO | `src/lib/system-features.ts` e `src/contexts/SystemFeaturesContext.tsx` existem. |
+| `EDG-14` | ORFA → **RESOLVIDO** | RESOLVIDA → RESOLVIDO | `_shared/credentials.ts:554` (`resolveBitrixWebhookBase`); geolocalização em `https://ipwho.is` (`validate-access/index.ts:24`, `get-visitor-info/index.ts:36`). ORFA não se aplica: não é componente de UI. |
+| `EDG-37` | ORFA → **PARCIAL** | PARCIAL (mantido) | troca do provedor de geolocalização está aplicada; despublicar as quatro funções depende de release. |
+| `DB-14` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | `DROP` do enum pendente = parcial. |
+| `DB-21` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | `DROP` das três tabelas legadas pendente = parcial. |
+| `QA-54` | PARCIAL (mantido) | RESOLVIDA → PARCIAL | desregistro dos runners pendente = parcial. |
+
+## Histórico preservado (148)
+
+Status canônico à esquerda; à direita, o que o texto do anexo ainda diz. Nenhuma linha aqui é pendência nova:
+a coluna de data mostra que o bloco não recebeu atualização depois de 22/11/2026, data do veredito do CSV.
+
+| ID | Anexo | Status no CSV (canonico) | Texto do anexo (11/10/2026) | Data mais recente no bloco |
+|---|---|---|---|---|
+| `PLB-04` | 02-plano-original-benchmark.md | RESOLVIDO | STUB/MOCK | - |
+| `PLB-29` | 02-plano-original-benchmark.md | RESOLVIDO | NAO_INICIADA | - |
+| `PLB-31` | 02-plano-original-benchmark.md | RESOLVIDO | STUB/MOCK | - |
+| `PLB-32` | 02-plano-original-benchmark.md | RESOLVIDO | NAO_INICIADA | - |
+| `PLB-33` | 02-plano-original-benchmark.md | RESOLVIDO | ORFA | - |
+| `PLB-49` | 02-plano-original-benchmark.md | RESOLVIDO | STUB/MOCK | - |
+| `PLC-02` | 03-planos-melhorias-correcoes.md | RESOLVIDO | NAO_INICIADA | - |
+| `PLC-03` | 03-planos-melhorias-correcoes.md | RESOLVIDO | NAO_INICIADA | - |
+| `PLC-29` | 03-planos-melhorias-correcoes.md | RESOLVIDO | PARCIAL | - |
+| `PLC-34` | 03-planos-melhorias-correcoes.md | BLOQUEADA_EXTERNA | STUB/MOCK (código pronto, mas inerte por falta de DSN no build; depend | - |
+| `PLC-35` | 03-planos-melhorias-correcoes.md | RESOLVIDO | NAO_INICIADA | 2026-10-08 |
+| `PLC-38` | 03-planos-melhorias-correcoes.md | RESOLVIDO | PARCIAL | 2026-10-02 |
+| `PLC-39` | 03-planos-melhorias-correcoes.md | RESOLVIDO | PARCIAL | 2026-10-02 |
+| `PLC-48` | 03-planos-melhorias-correcoes.md | RESOLVIDO | STUB/MOCK | - |
+| `PLC-49` | 03-planos-melhorias-correcoes.md | RESOLVIDO | ORFA | 2026-09-14 |
+| `DOC-01` | 04-docs-funcionais.md | RESOLVIDO | ORFA | - |
+| `DOC-02` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-08` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-11` | 04-docs-funcionais.md | ORFA | COMPLETA — `ExportDossierButton` está montado no cabeçalho do BI (`Bus | - |
+| `DOC-13` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-16` | 04-docs-funcionais.md | RESOLVIDO | ORFA | - |
+| `DOC-20` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-21` | 04-docs-funcionais.md | RESOLVIDO | ORFA | - |
+| `DOC-27` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-28` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-29` | 04-docs-funcionais.md | RESOLVIDO | ORFA (agendamento remoto não verificável: MCP 401) | - |
+| `DOC-30` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-34` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `DOC-37` | 04-docs-funcionais.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-001` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-002` | 05-frontend-nucleo.md | COMPLETA | PARCIAL | - |
+| `FE-003` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-004` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-005` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-006` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-007` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL — destinos do ⌘K religados; ações mortas removidas. | - |
+| `FE-008` | 05-frontend-nucleo.md | NAO_INICIADA | COMPLETA — `/ajuda` serve `HelpCenterPage` (`src/routes/config/tools.t | - |
+| `FE-010` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-011` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-012` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — `getDefaultRouteByRole("supervisor")` devolve `/admin/usuar | - |
+| `FE-013` | 05-frontend-nucleo.md | NAO_INICIADA | COMPLETA — página `/perfil` com nome, telefone, foto e senha (PR #523) | - |
+| `FE-015` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-016` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-020` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-021` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — nome do chip vem de `useExternalCategoriesQuery` via `resol | - |
+| `FE-030` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — o hook e `IntelligenceBadges` não chamam mais `generateMock | - |
+| `FE-041` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-042` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — `VisualSearchButton` já é montado em `GlobalSearchPaletteVi | - |
+| `FE-043` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-050` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-060` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-081` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — limite vem de `seller_discount_limits` via `useSellerDiscou | - |
+| `FE-085` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — `onClick` chama `setActiveItemIndex(index)`, abrindo o item | - |
+| `FE-086` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-087` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-090` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — `FinancialPanel.tsx` deixou de exibir margem inventada e pa | - |
+| `FE-092` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-097` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-100` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — KPIs vindos de `useClientsPortfolioKpis` com "—" quando nao | - |
+| `FE-110` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — `customKitStatus` grava `ready`/`draft` (`lib/kit-builder/c | - |
+| `FE-111` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-120` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-140` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-141` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-142` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-143` | 05-frontend-nucleo.md | RESOLVIDO | ORFA | - |
+| `FE-150` | 05-frontend-nucleo.md | NAO_INICIADA | PARCIAL — Web Push concluído: o handler `push` do SW agora lê o JSON d | - |
+| `FE-160` | 05-frontend-nucleo.md | RESOLVIDO | COMPLETA — a decisão de provedor já foi tomada e implementada: **SSO S | - |
+| `FE-161` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL — bloqueio real medido em produção. `select to_regclass('publi | - |
+| `FE-170` | 05-frontend-nucleo.md | RESOLVIDO | PARCIAL | - |
+| `FE-171` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-191` | 05-frontend-nucleo.md | RESOLVIDO | STUB/MOCK | - |
+| `FE-192` | 05-frontend-nucleo.md | NAO_INICIADA | COMPLETA — botão "Exportar Excel" em `ClientsPage.tsx` usa `exportToEx | - |
+| `ADM-01` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-03` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-06` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-08` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-10` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-11` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-14` | 06-frontend-admin-bi-ia.md | RESOLVIDO | PARCIAL | - |
+| `ADM-15` | 06-frontend-admin-bi-ia.md | RESOLVIDO | COMPLETA | - |
+| `ADM-21` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-26` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-27` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-29` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-30` | 06-frontend-admin-bi-ia.md | PARCIAL | COMPLETA | - |
+| `ADM-31` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-34` | 06-frontend-admin-bi-ia.md | RESOLVIDO | PARCIAL — o "fictício como real" acabou; falta só a categoria real. `u | - |
+| `ADM-35` | 06-frontend-admin-bi-ia.md | RESOLVIDO | BLOQUEADA_EXTERNA (a parte que dava para resolver foi resolvida) | - |
+| `ADM-36` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-37` | 06-frontend-admin-bi-ia.md | RESOLVIDO | PARCIAL | - |
+| `ADM-38` | 06-frontend-admin-bi-ia.md | RESOLVIDO | COMPLETA | - |
+| `ADM-40` | 06-frontend-admin-bi-ia.md | RESOLVIDO | PARCIAL | - |
+| `ADM-41` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-43` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-45` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-46` | 06-frontend-admin-bi-ia.md | NAO_INICIADA | PARCIAL | - |
+| `ADM-47` | 06-frontend-admin-bi-ia.md | RESOLVIDO | STUB/MOCK | - |
+| `ADM-48` | 06-frontend-admin-bi-ia.md | PARCIAL | COMPLETA | - |
+| `ADM-49` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-50` | 06-frontend-admin-bi-ia.md | RESOLVIDO | ORFA | - |
+| `ADM-51` | 06-frontend-admin-bi-ia.md | RESOLVIDO | COMPLETA | - |
+| `ADM-57` | 06-frontend-admin-bi-ia.md | RESOLVIDO | COMPLETA | 2026-10-08 |
+| `EDG-02` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `EDG-03` | 07-edge-functions-integracoes.md | RESOLVIDO | PARCIAL | - |
+| `EDG-05` | 07-edge-functions-integracoes.md | RESOLVIDO | PARCIAL | - |
+| `EDG-06` | 07-edge-functions-integracoes.md | PARCIAL | COMPLETA — verificado em 30/11 contra `main`. `grep -rn "Deno.env.get( | - |
+| `EDG-09` | 07-edge-functions-integracoes.md | RESOLVIDO | COMPLETA — as três funções ativas expõem o snapshot. | - |
+| `EDG-11` | 07-edge-functions-integracoes.md | RESOLVIDO | COMPLETA — despublicada logicamente: `QUOTE_SYNC_DISABLED = true` faz  | - |
+| `EDG-15` | 07-edge-functions-integracoes.md | RESOLVIDO | COMPLETA — trigger e cron leem `webhook_dispatcher_secret` do Vault (` | - |
+| `EDG-16` | 07-edge-functions-integracoes.md | RESOLVIDO | COMPLETA — `resolverSegredoDeAssinatura` (`webhook-dispatcher/index.ts | - |
+| `EDG-20` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `EDG-22` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `EDG-24` | 07-edge-functions-integracoes.md | PARCIAL | ORFA | - |
+| `EDG-26` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `EDG-31` | 07-edge-functions-integracoes.md | ORFA | RESOLVIDA (07/12/2026) — a premissa da ficha estava vencida. `grep -rn | - |
+| `EDG-32` | 07-edge-functions-integracoes.md | RESOLVIDO | PARCIAL — a brecha de segurança **não existe mais no código**; resta s | - |
+| `EDG-41` | 07-edge-functions-integracoes.md | RESOLVIDO | COMPLETA — as 13 têm veredito escrito. 7 rodam: `send-scheduled-report | - |
+| `EDG-45` | 07-edge-functions-integracoes.md | RESOLVIDO | ORFA | - |
+| `EDG-46` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `EDG-47` | 07-edge-functions-integracoes.md | RESOLVIDO | STUB/MOCK | - |
+| `DB-05` | 08-banco-migrations.md | RESOLVIDO | ORFA | - |
+| `DB-06` | 08-banco-migrations.md | RESOLVIDO | ORFA | - |
+| `DB-09` | 08-banco-migrations.md | RESOLVIDO | ORFA | - |
+| `DB-19` | 08-banco-migrations.md | RESOLVIDO | PARCIAL | - |
+| `DB-30` | 08-banco-migrations.md | RESOLVIDO | STUB/MOCK | - |
+| `DB-40` | 08-banco-migrations.md | RESOLVIDO | PARCIAL | - |
+| `QA-02` | 10-testes-ci-infra.md | RESOLVIDO | STUB/MOCK | - |
+| `QA-03` | 10-testes-ci-infra.md | RESOLVIDO | STUB/MOCK | - |
+| `QA-09` | 10-testes-ci-infra.md | RESOLVIDO | ORFA | - |
+| `QA-11` | 10-testes-ci-infra.md | RESOLVIDO | PARCIAL | - |
+| `QA-12` | 10-testes-ci-infra.md | RESOLVIDO | ORFA | - |
+| `QA-13` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-14` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-15` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-18` | 10-testes-ci-infra.md | RESOLVIDO | STUB/MOCK | - |
+| `QA-21` | 10-testes-ci-infra.md | RESOLVIDO | ORFA | - |
+| `QA-31` | 10-testes-ci-infra.md | RESOLVIDO | BLOQUEADA_EXTERNA | - |
+| `QA-32` | 10-testes-ci-infra.md | RESOLVIDO | STUB/MOCK | - |
+| `QA-33` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-38` | 10-testes-ci-infra.md | RESOLVIDO | PARCIAL | 2026-10-08 |
+| `QA-40` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-44` | 10-testes-ci-infra.md | RESOLVIDO | PARCIAL | 2026-10-08 |
+| `QA-51` | 10-testes-ci-infra.md | RESOLVIDO | ORFA | - |
+| `QA-56` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | - |
+| `QA-57` | 10-testes-ci-infra.md | RESOLVIDO | BLOQUEADA_EXTERNA | - |
+| `QA-62` | 10-testes-ci-infra.md | RESOLVIDO | NAO_INICIADA | 2026-10-08 |
+| `QA-63` | 10-testes-ci-infra.md | RESOLVIDO | ORFA | - |
+
+## IDs que existem no anexo e não têm linha no CSV (22)
+
+Estes não entram na contagem de pendência do CSV. Nenhum foi removido: o texto e a evidência continuam no anexo.
+
+| ID | Anexo | Texto do anexo |
+|---|---|---|
+| `PLB-34` | 02-plano-original-benchmark.md | STUB/MOCK |
+| `DOC-06` | 04-docs-funcionais.md | BLOQUEADA_EXTERNA (requer acesso administrativo ao projeto ` |
+| `DOC-14` | 04-docs-funcionais.md | PARCIAL |
+| `DOC-17` | 04-docs-funcionais.md | RESOLVIDO |
+| `DOC-54` | 04-docs-funcionais.md | DOC_DIVERGENTE |
+| `FE-082` | 05-frontend-nucleo.md | RESOLVIDO |
+| `FE-091` | 05-frontend-nucleo.md | COMPLETA — popover controlado; "Aplicar" confirma e fecha (` |
+| `ADM-04` | 06-frontend-admin-bi-ia.md | ORFA |
+| `ADM-05` | 06-frontend-admin-bi-ia.md | PARCIAL |
+| `ADM-07` | 06-frontend-admin-bi-ia.md | ORFA |
+| `ADM-09` | 06-frontend-admin-bi-ia.md | NAO_INICIADA |
+| `ADM-12` | 06-frontend-admin-bi-ia.md | RESOLVIDO |
+| `ADM-16` | 06-frontend-admin-bi-ia.md | ORFA |
+| `ADM-17` | 06-frontend-admin-bi-ia.md | COMPLETA |
+| `ADM-20` | 06-frontend-admin-bi-ia.md | STUB/MOCK |
+| `DB-20` | 08-banco-migrations.md | STUB/MOCK |
+| `DB-27` | 08-banco-migrations.md | PARCIAL |
+| `DB-28` | 08-banco-migrations.md | STUB/MOCK |
+| `DB-33` | 08-banco-migrations.md | RESOLVIDO |
+| `SIC-013` | 09-fluxos-sicoob.md | PARCIAL |
+| `SIC-015` | 09-fluxos-sicoob.md | NAO_INICIADA |
+| `QA-16` | 10-testes-ci-infra.md | BLOQUEADA_EXTERNA |
+
+## Regra de leitura
+
+**CSV para status, anexo para raciocínio.** Se um bloco do anexo contradisser o CSV e a data do bloco for
+anterior a 23/11/2026, o CSV vale.

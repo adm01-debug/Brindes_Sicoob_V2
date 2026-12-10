@@ -6,6 +6,11 @@
 >
 > **Método:** scripts Node em `<scripts-da-auditoria>/` (`extract.mjs`, `ledger.mjs`, `cols.mjs`, `addcols.mjs`, `rpcargs.mjs`) extraíram: todos os `.from()`, `.rpc()` (incl. wrappers `xxxRpc`, `untypedFrom`), `.storage.from()` e assinaturas `postgres_changes` de `src/` e `supabase/functions/` (190 tabelas, 133 RPCs, 8 buckets, 10 tabelas realtime); das migrations, todo `CREATE TABLE/VIEW/MATERIALIZED VIEW/FUNCTION/TYPE … AS ENUM`, `ALTER TYPE … ADD VALUE`, `DROP`, `RENAME`, inserts em `storage.buckets`, `cron.schedule/unschedule`, `CREATE TRIGGER` e `ALTER PUBLICATION supabase_realtime`, respeitando a ordem dentro de cada arquivo. O cruzamento foi feito contra `types.ts` (236 tabelas + 4 views, 237 funções, 7 enums — idêntico ao snapshot) e contra o inventário vivo. `graphify` não está instalado no ambiente (`command -v graphify` vazio; `graphify-out/` inexistente na raiz), por isso a navegação foi feita por grep/AST simples.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 **Contagem por status (43 itens; atualização em 15/10/2026):**
@@ -170,7 +175,8 @@
 - Prioridade: P2
 
 ### DB-14  Enums de status de pedido sem coluna
-- Status: RESOLVIDA no repositório · DROP do enum pendente do dono
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Normalizado 10/12/2026: `RESOLVIDA no repositório` com `DROP` pendente é PARCIAL, como no CSV.
 - Resolvido em: 2026-12-07
 - Origem: `supabase/migrations/20260503151802_66e34da7-…sql:1-17` (`order_status` pt-BR); `20251220141234_12ce9efd-…sql:3-20` (`order_status` inglês com `ready_for_pickup` + `fulfillment_status`)
 - Decisão tomada: **o CHECK é a fonte, o enum é duplicata.** `orders.status` é `text` com `orders_status_check` aceitando exatamente os 10 rótulos do enum (`rascunho`, `enviado_gestor`, `aprovado_gestor`, `enviado_vendedor`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `concluido`, `cancelado`) — medido em `pg_constraint` em 07/12/2026, com `order_status` referenciado por **0 colunas** (`pg_attribute`). Manter os dois cria duas verdades sobre a mesma etapa, e trocar a coluna para enum exigiria reescrever o fluxo e os triggers só para ganhar tipagem que o CHECK já garante.
@@ -244,7 +250,8 @@
 - Prioridade: P3
 
 ### DB-21  Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`)
-- Status: RESOLVIDA no repositório · DROP pendente do dono
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Normalizado 10/12/2026: `DROP` pendente = PARCIAL, como no CSV.
 - Resolvido em: 2026-12-07
 - Origem: `supabase/migrations/20260503172408_b6bcb7cb-…sql:16`; `20260503175512_115f0a9c-…sql:24,44`
 - Medição no banco (07/12/2026, `pg_stat_user_tables`): `singulares` 0 · `pontos_atendimento` 0 · `pa_singularidades` 0, contra `cooperativas` 2 e `postos_atendimento` 3 linhas vivas. Nenhum `.from()` em `src/` para as três legadas; as ocorrências são só os tipos gerados (`types.ts:6838,6991`) e o comentário em `AdminCentraisPage.tsx:95` sobre a FK sem `ON DELETE`.

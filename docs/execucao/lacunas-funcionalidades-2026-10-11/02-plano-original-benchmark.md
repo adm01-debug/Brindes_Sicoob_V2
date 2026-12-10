@@ -4,6 +4,11 @@ Fatia: PLB. Código conferido em `HEAD = dc08200` (main, 08/10/2026). Data da co
 Método: as 767 subetapas "N" (145) e "P" (622) da matriz de 12/09 foram reagrupadas por funcionalidade de produto e conferidas no código atual por meio de rotas, importações, RPCs invocadas, migrations e grep. Os dois resultados possíveis foram registrar o item como pendência ou contá-lo como concluído. Itens de processo e documentação (aceite, responsável nominal, pesquisa) foram agregados em blocos BLOQUEADA_EXTERNA por tema.
 Limite: a consulta ao banco canônico pelo MCP `SUPABASE_Brindes_Sicoob_-_V2` falhou com `Management API 401: Invalid access token`, e a listagem de Edge Functions exige token `sbp_`. Por isso nenhum item foi confirmado como "ligado em produção com tráfego real". "Concluído" significa apenas que o código existe e está ligado no repositório.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (63 itens desta fatia)
