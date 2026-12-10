@@ -1,27 +1,16 @@
 # ADM-12 — Página dedicada de status de conexões substituída
 
 - Origem: Painel admin, navegação e rotas (Admin, BI e IA)
-- Status auditoria: ORFA | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: baixo, porque o hub de Conexões cobre o assunto.
 
 ## Estado real conferido
 
-RESOLVIDO POR REMOCAO
-
-O hub `src/pages/admin/AdminConexoesPage.tsx` (rotas `/admin/conexoes` em
-`src/routes/config/dev.ts:28,32`) ja cobre os dois pontos do `StatusPage`:
-
-- status por conexao vem de `external_connections.status` em
-  `src/components/admin/connections/ConnectionsOverviewTable.tsx:133,434`;
-- o log de sincronizacao vem de `ExternalConnectionsSyncLogPanel`, que o hub
-  monta em `AdminConexoesPage.tsx:222`.
-
-`AdminConexoesStatusPage.tsx` foi removido (344 linhas). Os equivalentes
-preservam toda a informacao.
+`AdminConexoesStatusPage.tsx` nao existe mais no repositorio (confirmado por grep/find), consistente com a evidencia ja registrada no doc. O hub `AdminConexoesPage.tsx` (rota `/admin/conexoes`) continua cobrindo status por conexao e log de sincronizacao.
 
 ## O que falta (auditoria)
 
-decidir entre religar ou remover.
+nada.
 
 ## Camadas afetadas
 
@@ -46,3 +35,4 @@ decidir entre religar ou remover.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): O proprio doc ja registra 'RESOLVIDO POR REMOCAO' com evidencia de que `AdminConexoesStatusPage.tsx` (344 linhas) foi removida. Confirmado agora: `grep -rn "AdminConexoesStatusPage"` em todo `src/` nao retorna nenhuma ocorrencia e `find src -iname "*ConexoesStatus*"` nao encontra o arquivo — a remocao realmente aconteceu e o hub `/admin/conexoes` continua cobrindo status e log de sincronizacao.
