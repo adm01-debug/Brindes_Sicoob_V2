@@ -212,6 +212,12 @@ a coluna de data mostra que o bloco não recebeu atualização depois de 22/11/2
 
 Estes não entram na contagem de pendência do CSV. Nenhum foi removido: o texto e a evidência continuam no anexo.
 
+Eles foram indexados em `indice-lacunas-complemento.csv` (mesmas 12 colunas de `indice-lacunas.csv`,
+22 registros, `grupo` = seção `## Itens` do anexo porque os blocos não declaram grupo próprio). O
+`indice-lacunas.csv` fica intacto: ele é o snapshot da auditoria de 11/10/2026 e inflá-lo quebraria a
+reprodução de `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_relatorio_20261013.py`, que
+assere `len(originais)==682`. Para contar pendência total do projeto, some os dois arquivos.
+
 | ID | Anexo | Texto do anexo |
 |---|---|---|
 | `PLB-34` | 02-plano-original-benchmark.md | STUB/MOCK |
