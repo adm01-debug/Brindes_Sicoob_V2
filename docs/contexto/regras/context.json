@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6e9b2eca9587687db6a8bdc03604787229813e22",
+  "sha": "f57733beefd9c4eaa7a22666672652f75bec31fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-10 10:58 UTC",
+  "generated_at": "2026-12-10 11:06 UTC",
   "files_total": 5889,
   "code_files": 4428,
   "code_lines": 646548
@@ -296869,10 +296869,19 @@
   }
  },
  "git": {
-  "sha": "6e9b2eca9587687db6a8bdc03604787229813e22",
+  "sha": "f57733beefd9c4eaa7a22666672652f75bec31fa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "f57733b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)",
+    "files": [
+     "supabase/functions/comparison-price-watcher/index.ts"
+    ]
+   },
    {
     "sha": "6e9b2ec",
     "date": "2026-12-10",
@@ -297323,16 +297332,6 @@
      "tests/components/admin/connections/BitrixSyncPanel.test.tsx",
      "tests/edge-functions/bitrix-sync-deal.test.ts"
     ]
-   },
-   {
-    "sha": "ca772cc",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(agentes): marca como aplicadas as migrations da cobertura de tabelas e registra a decisão do cupom na alçada (#825)",
-    "files": [
-     "docs/agentes/cobertura-tabelas.md",
-     "docs/execucao/decisoes_pendentes.md"
-    ]
    }
   ],
   "hot_files": [
@@ -297365,8 +297364,8 @@
     2
    ],
    [
-    "docs/execucao/decisoes_pendentes.md",
-    2
+    "supabase/functions/comparison-price-watcher/index.ts",
+    1
    ],
    [
     "supabase/functions/connections-health-check/index.ts",

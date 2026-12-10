@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e9b2eca9587687db6a8bdc03604787229813e22",
+  "commit": "f57733beefd9c4eaa7a22666672652f75bec31fa",
   "branch": "main",
-  "data_commit": "2026-12-10T10:48:38Z",
+  "data_commit": "2026-12-10T11:04:28Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "f57733b",
+    "data": "2026-12-10",
+    "assunto": "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)"
+   },
    {
     "sha": "6e9b2ec",
     "data": "2026-12-10",
@@ -126,18 +131,13 @@
     "sha": "dbd6bc4",
     "data": "2026-12-09",
     "assunto": "chore(inventario): renova contrato da Data API [auto] (#830)"
-   },
-   {
-    "sha": "77b5e42",
-    "data": "2026-12-09",
-    "assunto": "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)"
    }
   ],
   "arquivos_mudados_7d": 1174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 374
+    "mudancas": 366
    },
    {
     "pasta": "src/pages/admin",

@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)",
    "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)",
    "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)",
    "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)",
-   "docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)",
-   "fix(plc38): aplica teto de requisicoes nas 5 funcoes publicas que faltavam (#855)"
+   "docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
