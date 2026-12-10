@@ -1,7 +1,7 @@
 # DB-45 — Trilha de ajuste de verba do PA (SIC-021) sem tela de consulta
 
 - Origem: Auditoria direta de banco (achado em 10/12/2026, fora do índice histórico de 685 itens)
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 
 ## Estado real conferido
 
@@ -50,3 +50,8 @@ alterado, valor anterior → novo, quem fez (`actor_id` → nome via `profiles`)
 ## Estado final
 
 - NAO INICIADO
+- **RESOLVIDO em 10/12/2026 (PR #848, merged):** `BudgetEntriesDialog` ganhou a aba "Ajustes de verba",
+  escopada por `pa_id`/`ano`/`mes`, listando `pa_budget_adjustments` com campo alterado, valor
+  anterior → novo e quem fez (resolvido via `profiles.full_name`). `types.ts` também ganhou o bloco de
+  tipos da tabela, que nunca tinha sido gerado desde a migration de 07/12. 12/12 testes novos/afetados
+  passam; typecheck e lint baseline sem regressão.
