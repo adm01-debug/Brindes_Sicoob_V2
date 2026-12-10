@@ -44,7 +44,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
 | 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | STUB/MOCK | Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", |
-| 41 | DOC-28 | P1 | STUB/MOCK | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
+| 41 | DOC-28 | P2 | RESOLVIDO | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
 | 42 | DOC-29 | P2 | PARCIAL | Funções de rotina declaradas como "pg_cron" sem agendamento |
 | 43 | DOC-32 | P1 | BLOQUEADA_EXTERNA | Sentry: DSN em produção e regras de alerta |
 | 44 | DOC-36 | P1 | BLOQUEADA_EXTERNA | Checklist de Go-Live sem nenhum item cumprido ou evidenciado |
@@ -56,7 +56,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 50 | EDG-12 | P1 | PARCIAL | `sync-quote-bitrix`: fluxo ativo, porém incompleto |
 | 51 | EDG-15 | P2 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
 | 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
-| 53 | EDG-20 | P1 | STUB/MOCK | E-mail transacional responde 501 |
+| 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
 | 55 | EDG-32 | P1 | ORFA | `verify-email` confirma e-mail de qualquer conta pelo UUID |
 | 56 | EDG-41 | P1 | ORFA | 13 rotinas "de cron" sem agendamento |
@@ -70,7 +70,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 64 | FE-030 | P1 | STUB/MOCK | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
-| 67 | FE-086 | P1 | STUB/MOCK | E-mails transacionais (orçamento e pedido) não implementados |
+| 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
 | 68 | FE-087 | P1 | PRONTO | Simulador de Preços e Tendências → Orçamento sem pré-carga |
 | 69 | FE-095 | P1 | STUB/MOCK | "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação |
 | 70 | FE-100 | P1 | STUB/MOCK | Tela de Clientes com KPIs fictícios e botões sem ação |
