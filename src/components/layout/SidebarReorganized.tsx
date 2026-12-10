@@ -55,6 +55,7 @@ import {
   Search,
   Store,
   Network,
+  Cloud,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
@@ -111,7 +112,8 @@ export const navGroups: NavGroup[] = [
         label: 'Verbas dos PAs',
         href: '/gestor/verbas',
         allowedRoles: ['dev', 'supervisor', 'gestor_compras'],
-      },      {
+      },
+      {
         icon: Target,
         label: 'Metas de Vendas',
         href: '/gestor/metas',
@@ -228,6 +230,7 @@ export const navGroups: NavGroup[] = [
       { icon: DollarSign, label: 'Busca por Preço', href: '/busca-preco' },
       { icon: Palette, label: 'Simulador de Personalização', href: '/simulador-personalizacao' },
       { icon: Search, label: 'Busca Avançada', href: '/busca-avancada' },
+      { icon: Cloud, label: 'Dropbox', href: '/dropbox' },
     ],
   },
   {
@@ -289,7 +292,11 @@ export const navGroups: NavGroup[] = [
           { icon: Palette, label: 'Gravação', href: '/admin/cadastros?tab=personalizacao' },
           { icon: Network, label: 'Ramos e segmentos', href: '/admin/cadastros?tab=ramos' },
           { icon: Filter, label: 'Categorias', href: '/admin/categories' },
-          { icon: ClipboardCheck, label: 'Qualidade do catálogo', href: '/admin/qualidade-catalogo' },
+          {
+            icon: ClipboardCheck,
+            label: 'Qualidade do catálogo',
+            href: '/admin/qualidade-catalogo',
+          },
           { icon: Sparkles, label: 'Recomendações por ramo', href: '/admin/recomendacoes-ramo' },
           { icon: Filter, label: 'Vídeos por variante', href: '/admin/video-variantes' },
         ],
@@ -340,13 +347,43 @@ export const navGroups: NavGroup[] = [
           { icon: Activity, label: 'Status do sistema', href: '/status', devOnly: true },
           { icon: Gauge, label: 'Performance', href: '/admin/performance', devOnly: true },
           { icon: Sparkles, label: 'Consumo de IA', href: '/admin/consumo-ia', devOnly: true },
-          { icon: ShieldAlert, label: 'Negativas de RLS', href: '/admin/rls-denials', devOnly: true },
-          { icon: ShieldCheck, label: 'Limites de requisição', href: '/admin/rate-limit', devOnly: true },
-          { icon: ShieldCheck, label: 'Tentativas de login', href: '/admin/login-attempts', devOnly: true },
+          {
+            icon: ShieldAlert,
+            label: 'Negativas de RLS',
+            href: '/admin/rls-denials',
+            devOnly: true,
+          },
+          {
+            icon: ShieldCheck,
+            label: 'Limites de requisição',
+            href: '/admin/rate-limit',
+            devOnly: true,
+          },
+          {
+            icon: ShieldCheck,
+            label: 'Tentativas de login',
+            href: '/admin/login-attempts',
+            devOnly: true,
+          },
           { icon: Database, label: 'Banco externo', href: '/admin/external-db', devOnly: true },
-          { icon: Database, label: 'Teste do banco externo', href: '/external-db-test', devOnly: true },
-          { icon: Plug, label: 'Status das conexões', href: '/admin/conexoes/status', devOnly: true },
-          { icon: FlaskConical, label: 'Laboratório de QA', href: '/admin/qa/laboratorio', devOnly: true },
+          {
+            icon: Database,
+            label: 'Teste do banco externo',
+            href: '/external-db-test',
+            devOnly: true,
+          },
+          {
+            icon: Plug,
+            label: 'Status das conexões',
+            href: '/admin/conexoes/status',
+            devOnly: true,
+          },
+          {
+            icon: FlaskConical,
+            label: 'Laboratório de QA',
+            href: '/admin/qa/laboratorio',
+            devOnly: true,
+          },
           { icon: Palette, label: 'Cores do design system', href: '/admin/design-system/colors' },
           { icon: ClipboardCheck, label: 'Saúde dos testes', href: '/admin/saude-testes' },
           { icon: FlaskConical, label: 'Execuções de testes', href: '/admin/qualidade/suites' },
@@ -368,7 +405,12 @@ export const navGroups: NavGroup[] = [
           { icon: ShieldCheck, label: 'Trilha de auditoria', href: '/admin/auditoria' },
           { icon: Database, label: 'Evid?ncias', href: '/admin/auditoria/evidencias' },
           { icon: Database, label: 'Cobertura de RLS', href: '/admin/auditoria/enterprise' },
-          { icon: ShieldAlert, label: 'Propriedade de registros', href: '/admin/auditoria-propriedade', devOnly: true },
+          {
+            icon: ShieldAlert,
+            label: 'Propriedade de registros',
+            href: '/admin/auditoria-propriedade',
+            devOnly: true,
+          },
         ],
       },
       {
@@ -378,7 +420,11 @@ export const navGroups: NavGroup[] = [
         children: [
           { icon: DollarSign, label: 'Limites de desconto', href: '/admin/limites-desconto' },
           { icon: Boxes, label: 'Templates de kit', href: '/admin/kit-templates' },
-          { icon: BarChart3, label: 'Métricas de templates', href: '/admin/kit-templates/metricas' },
+          {
+            icon: BarChart3,
+            label: 'Métricas de templates',
+            href: '/admin/kit-templates/metricas',
+          },
           { icon: Activity, label: 'Dashboard executivo', href: '/admin/business' },
         ],
       },
@@ -390,8 +436,18 @@ export const navGroups: NavGroup[] = [
           { icon: Filter, label: 'Permissões', href: '/admin/permissoes' },
           { icon: ShieldCheck, label: 'Pap?is', href: '/admin/roles' },
           { icon: ShieldCheck, label: 'Permissões por papel', href: '/admin/role-permissoes' },
-          { icon: ShieldCheck, label: 'Migração de papéis', href: '/admin/seguranca/migracao-papeis', devOnly: true },
-          { icon: ShieldCheck, label: 'Chaves de MCP', href: '/admin/seguranca/chaves', devOnly: true },
+          {
+            icon: ShieldCheck,
+            label: 'Migração de papéis',
+            href: '/admin/seguranca/migracao-papeis',
+            devOnly: true,
+          },
+          {
+            icon: ShieldCheck,
+            label: 'Chaves de MCP',
+            href: '/admin/seguranca/chaves',
+            devOnly: true,
+          },
         ],
       },
     ],
@@ -408,11 +464,7 @@ export function hasDeclaredAccess(
   return !item.allowedRoles || roles.some((role) => item.allowedRoles?.includes(role));
 }
 
-export function hasRouteAccess(
-  href: string,
-  isDev: boolean,
-  roles: AppRole[],
-): boolean {
+export function hasRouteAccess(href: string, isDev: boolean, roles: AppRole[]): boolean {
   if (href && isDevOnlyPath(href) && !isDev) return false;
   if (href && isAdminOnlyPath(href) && !hasRequiredRole(roles, 'supervisor')) return false;
   return !href || canAccessSicoobPath(href, roles);
