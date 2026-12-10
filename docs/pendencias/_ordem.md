@@ -28,14 +28,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P2 | PARCIAL | Preferências de notificação: WhatsApp e e-mail interno ainda sem canal |
+| 25 | ADM-27 | P3 | PARCIAL | ADM-27: e-mail de DND/resumo via Resend; imediato só push; WhatsApp sem provedor |
 | 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
 | 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
-| 29 | ADM-43 | P1 | STUB/MOCK | Tendências abre em modo demo para todos |
+| 29 | ADM-43 | P3 | RESOLVIDO | ADM-43: Tendências já é dado real por padrão; demo só com ?demo=1 |
 | 30 | ADM-54 | P1 | BLOQUEADA_EXTERNA | Credenciais de IA e voz pendentes (Lovable AI Gateway e ElevenLabs) |
 | 31 | DB-01 | P1 | PARCIAL | Passivo de 491 divergências de ledger (repositório × banco) |
-| 32 | DB-19 | P1 | PARCIAL | Verba por cooperativa, checagem de saldo e conciliação de verba |
+| 32 | DB-19 | P3 | RESOLVIDO | DB-19 — teto de cooperativa, saldo no carrinho e tela de conciliação de verba entregues |
 | 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
 | 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
@@ -177,40 +177,40 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
 | 172 | SIC-140 | P1 | STUB/MOCK | Isolamento entre cooperativas sem prova integrada |
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
-| 174 | ADM-03 | P2 | ORFA | Marketing: Newsletter e Campanhas (menu leva a 404) |
+| 174 | ADM-03 | P2 | PARCIAL | Marketing: rotas/menu corrigidos; falta captacao publica e uso de campanhas |
 | 175 | ADM-04 | P2 | ORFA | QA: Evidências de release, Auditoria RLS e detalhe de execução sem rota |
 | 176 | ADM-05 | P2 | PARCIAL | Estrutura Sicoob: Singulares, PAs, Parceiros e Centrais |
-| 177 | ADM-06 | P2 | ORFA | "Promover Agente" leva a 404 |
-| 178 | ADM-07 | P2 | ORFA | Trilha de auditoria administrativa sem tela |
+| 177 | ADM-06 | P2 | RESOLVIDO | "Promover Agente": rota registrada, botao linka corretamente |
+| 178 | ADM-07 | P2 | RESOLVIDO | Trilha de auditoria administrativa: rota e item de menu existem |
 | 179 | ADM-09 | P2 | NAO_INICIADA | Views `sicoob_budget_audit` e `v_full_scope_grants` sem tela |
-| 180 | ADM-10 | P2 | ORFA | Dashboard Executivo e metas de vendas desligados |
-| 181 | ADM-11 | P2 | ORFA | Rotas administrativas sem ponto de entrada |
+| 180 | ADM-10 | P2 | RESOLVIDO | Dashboard Executivo e Metas de Vendas ligados ao funil |
+| 181 | ADM-11 | P2 | PARCIAL | Ferramentas prontas agora no menu; falta entrada para validade de precos |
 | 182 | ADM-13 | P2 | PARCIAL | Matriz RBAC exibida em "Auditoria RBAC" diverge das rotas reais |
-| 183 | ADM-14 | P2 | PARCIAL | "Skins" no menu do usuário bloqueado para quem não é admin |
-| 184 | ADM-18 | P2 | STUB/MOCK | Cupons: histórico "em breve" e uso nunca contabilizado |
+| 183 | ADM-14 | P2 | RESOLVIDO | Skins: rota liberada para qualquer usuario autenticado |
+| 184 | ADM-18 | P2 | RESOLVIDO | Cupons: historico real e incremento atomico de uso implementados |
 | 185 | ADM-21 | P2 | ORFA | Central de segurança da própria conta inacessível para usuários comuns |
 | 186 | ADM-23 | P2 | BLOQUEADA_EXTERNA | Varredura antivírus de uploads depende de chave ausente |
-| 187 | ADM-26 | P2 | ORFA | CMS: abas SEO, Visual e Seções sem efeito no site |
+| 187 | ADM-26 | P3 | PARCIAL | ADM-26: SEO/Visual do CMS já aplicados no site; só 'Seções' falta renderizar |
 | 188 | ADM-30 | P2 | PARCIAL | Consumo e cota de IA não cobre todas as funções |
-| 189 | ADM-36 | P2 | ORFA | Exportar dossiê do cliente em PDF desligado |
-| 190 | ADM-37 | P2 | PARCIAL | Compartilhamento público do dossiê: link nunca é gerado |
-| 191 | ADM-44 | P2 | STUB/MOCK | Gráfico "Inteligência de Mercado" gera dados aleatórios sem histórico |
-| 192 | ADM-45 | P2 | ORFA | Segmentação, Top clientes, Oportunidades e Tendência de receita não ligados |
+| 189 | ADM-36 | P3 | RESOLVIDO | ADM-36: botão Exportar Dossiê PDF no cabeçalho do BI |
+| 190 | ADM-37 | P3 | RESOLVIDO | ADM-37: botão gera o link público do dossiê via bi-share-dossier |
+| 191 | ADM-44 | P3 | RESOLVIDO | ADM-44: gráfico de Inteligência de Mercado usa dado real, sem série aleatória |
+| 192 | ADM-45 | P2 | RESOLVIDO | ADM-45 — blocos de segmentação/top clientes/oportunidades/tendência já ligados à página |
 | 193 | ADM-46 | P2 | NAO_INICIADA | Exportação de relatórios da Inteligência Comercial não existe |
-| 194 | ADM-47 | P2 | STUB/MOCK | Detalhe de risco do produto usa dados gerados sem histórico |
-| 195 | ADM-49 | P2 | ORFA | Templates de mockup (salvar e reaplicar configuração) |
+| 194 | ADM-47 | P2 | RESOLVIDO | ADM-47 — risco do produto já usa estado vazio real, não dado sintético |
+| 195 | ADM-49 | P2 | RESOLVIDO | ADM-49 — templates de mockup já salvam e reaplicam a configuração |
 | 196 | ADM-50 | P2 | ORFA | Anexo de arquivo de arte vetorial ao mockup |
 | 197 | ADM-51 | P2 | PARCIAL | Erros de crédito/limite de IA não traduzidos (Mockup e Magic Up); lote engole fa |
-| 198 | ADM-57 | P2 | ORFA | Dashboard pessoal (`/dashboard`) sem entrada na navegação |
+| 198 | ADM-57 | P2 | RESOLVIDO | ADM-57 — dashboard pessoal já tem entrada 'Meu painel' no menu |
 | 199 | DB-03 | P2 | NAO_INICIADA | 35 migrations ativas sem ledger cujo efeito não existe no banco |
-| 200 | DB-05 | P2 | ORFA | Alertas de queda de preço (favoritos e coleções) leem tabela inexistente |
+| 200 | DB-05 | P2 | RESOLVIDO | DB-05 — alertas de queda de preço leem o catálogo externo e estão agendados |
 | 201 | DB-06 | P2 | ORFA | Busca visual por imagem chama RPC com assinatura inexistente |
 | 202 | DB-07 | P2 | NAO_INICIADA | Previsão de estoque futuro (reposição) |
 | 203 | DB-09 | P2 | ORFA | Trilha de auditoria de ações do orçamento não ligada |
 | 204 | DB-10 | P2 | PARCIAL | Numeração anual de orçamento à prova de concorrência |
 | 205 | DB-13 | P2 | PARCIAL | Módulo de pedido genérico incompleto (pagamento, rastreio, modelos, entrega parc |
 | 206 | DB-15 | P2 | NAO_INICIADA | Política unificada de soft-delete (lixeira) para entidades de negócio |
-| 207 | DB-16 | P2 | PARCIAL | Política de aprovação versionada por cooperativa sem gestão |
+| 207 | DB-16 | P3 | PARCIAL | DB-16 — tela de políticas de aprovação por Singular entregue; falta carga inicial por cooperativa |
 | 208 | DB-23 | P2 | NAO_INICIADA | Web Push, SMS e WhatsApp |
 | 209 | DB-25 | P2 | PARCIAL | Assinaturas Realtime sem publicação correspondente |
 | 210 | DB-26 | P2 | NAO_INICIADA | Log de acesso a dados sensíveis (LGPD) |
@@ -491,9 +491,9 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 485 | SIC-133 | P2 | NAO_INICIADA | Ocorrências (avaria, falta, devolução) e atendimento ligado ao pedido |
 | 486 | SIC-136 | P2 | BLOQUEADA_EXTERNA | Reconfirmação de disponibilidade antes da expedição |
 | 487 | SIC-141 | P2 | NAO_INICIADA | Parâmetros operacionais por cooperativa |
-| 488 | ADM-08 | P3 | STUB/MOCK | Painéis "Auditoria Enterprise" e "Evidências" com números fixos |
-| 489 | ADM-12 | P3 | ORFA | Página dedicada de status de conexões substituída |
-| 490 | ADM-16 | P3 | ORFA | Métricas de templates de kit sem rota |
+| 488 | ADM-08 | P3 | PARCIAL | Auditoria Enterprise/Evidencias com dados reais; ledger imutavel nao iniciado |
+| 489 | ADM-12 | P3 | RESOLVIDO | Pagina de status de conexoes: remocao confirmada, hub cobre o assunto |
+| 490 | ADM-16 | P3 | RESOLVIDO | Metricas de templates de kit: rota e link no menu existem |
 | 491 | ADM-17 | P3 | ORFA | Página de exemplos de desafio MFA (dev) sem rota |
 | 492 | ADM-20 | P3 | STUB/MOCK | Passkeys/WebAuthn: UI exposta, função desligada |
 | 493 | ADM-22 | P3 | PARCIAL | Push de segurança só com a aba aberta (sem Web Push) |
@@ -502,27 +502,27 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 496 | ADM-28 | P3 | STUB/MOCK | Painel "Omnichannel": métrica fixa e filas que nunca andam |
 | 497 | ADM-29 | P3 | STUB/MOCK | Fila de otimização "executa" sem otimizar nada |
 | 498 | ADM-31 | P3 | STUB/MOCK | "Workflows IA": canvas só em memória |
-| 499 | ADM-32 | P3 | STUB/MOCK | "Qualidade do catálogo" com percentuais inventados (e órfão) |
+| 499 | ADM-32 | P3 | RESOLVIDO | ADM-32: qualidade do catálogo com contagens reais e rota no menu |
 | 500 | ADM-33 | P3 | ORFA | Componentes legados ou duplicados órfãos |
 | 501 | ADM-39 | P3 | NAO_INICIADA | Recomendações por ramo de atividade: curadoria fixa, editor não feito |
 | 502 | ADM-40 | P3 | PARCIAL | Tendência setorial sempre "estável" e categoria adivinhada pelo nome |
 | 503 | ADM-41 | P3 | STUB/MOCK | "Alertas inteligentes" com lista fixa (e órfão) |
-| 504 | ADM-48 | P3 | PARCIAL | Reposições limitadas a 200 registros e progresso fictício |
+| 504 | ADM-48 | P3 | RESOLVIDO | ADM-48 — reposições paginam de verdade e progresso não é mais fictício |
 | 505 | ADM-52 | P3 | BLOQUEADA_EXTERNA | Motor alternativo de mockup (NanoBanana) não publicável |
 | 506 | ADM-53 | P3 | NAO_INICIADA | Colaboração no Magic Up (comentários, link público, reações) |
-| 507 | ADM-55 | P3 | PARCIAL | TTS sem fallback e com mensagem de erro enganosa |
+| 507 | ADM-55 | P3 | RESOLVIDO | ADM-55 — TTS já cai para a voz do navegador e não culpa mais o browser |
 | 508 | ADM-56 | P3 | PARCIAL | Entrada por voz do Flow: indicador não acionado e STT diferente do agente |
 | 509 | DB-02 | P3 | STUB/MOCK | Migrations-esqueleto de dez/2025 (10 tabelas placeholder) |
 | 510 | DB-04 | P3 | PARCIAL | Documentação de schema desatualizada em relação ao banco |
-| 511 | DB-08 | P3 | PARCIAL | Objetos do catálogo externo documentados e não ligados à interface |
+| 511 | DB-08 | P3 | RESOLVIDO | DB-08 — filtros, alertas, histórico de preço e painel de qualidade já ligados |
 | 512 | DB-11 | P3 | NAO_INICIADA | Assinatura digitalizada do vendedor nos PDFs |
 | 513 | DB-12 | P3 | PARCIAL | Evidência de aprovação pública: verificação e rotação de chave sem uso |
 | 514 | DB-14 | P3 | ORFA | Enums de status de pedido sem coluna |
 | 515 | DB-17 | P3 | NAO_INICIADA | Alertas de gestor por Slack/e-mail |
 | 516 | DB-18 | P3 | ORFA | Templates de mockup, mídia de componente e buckets de arte planejados |
-| 517 | DB-20 | P3 | STUB/MOCK | Relatório de performance Sicoob (EXPLAIN por papel) |
+| 517 | DB-20 | P3 | RESOLVIDO | DB-20 — relatório de performance Sicoob agora roda EXPLAIN real por papel |
 | 518 | DB-21 | P3 | ORFA | Hierarquia legada (`singulares`, `pontos_atendimento`, `pa_singularidades`) |
-| 519 | DB-24 | P3 | ORFA | RPCs de notificação duplicadas e não usadas |
+| 519 | DB-24 | P3 | RESOLVIDO | DB-24 — RPCs de notificação (contagem/marcar como lidas) agora em uso real |
 | 520 | DB-27 | P3 | PARCIAL | Trilhas de auditoria gravadas sem tela de consulta |
 | 521 | DB-28 | P3 | STUB/MOCK | Painel de saúde de segurança com status fixo |
 | 522 | DB-30 | P3 | STUB/MOCK | Login por passkey (WebAuthn) |
