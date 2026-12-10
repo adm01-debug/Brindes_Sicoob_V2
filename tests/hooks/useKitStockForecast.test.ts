@@ -53,6 +53,32 @@ describe('calculateKitStockForecast', () => {
     expect(forecast.itemsAtRisk).toEqual([expect.objectContaining({ deficit: 8, coveredByForecast: false })]);
   });
 
+  it('não usa entrada com data já vencida como cobertura do deficit (SIC-091)', () => {
+    const forecast = calculateKitStockForecast([item({ quantity: 2 })], 2, {
+      products: [], variants: [{ id: 'variant-1', product_id: 'product-1', stock_quantity: 3 }],
+      sources: [{
+        variant_id: 'variant-1', next_date_1: '2020-01-10', next_quantity_1: 10,
+        next_date_2: null, next_quantity_2: null, next_date_3: null, next_quantity_3: null,
+      }],
+    }, '2026-12-11');
+
+    expect(forecast).toMatchObject({ idealClosingDate: null, hasCompleteReplenishmentForecast: false });
+    expect(forecast.itemsAtRisk).toEqual([expect.objectContaining({ deficit: 1, nextEntryDate: null, coveredByForecast: false })]);
+  });
+
+  it('considera a entrada futura e ignora a vencida na mesma variante (SIC-091)', () => {
+    const forecast = calculateKitStockForecast([item({ quantity: 2 })], 2, {
+      products: [], variants: [{ id: 'variant-1', product_id: 'product-1', stock_quantity: 3 }],
+      sources: [{
+        variant_id: 'variant-1', next_date_1: '2020-01-10', next_quantity_1: 50,
+        next_date_2: '2099-03-10', next_quantity_2: 1, next_date_3: null, next_quantity_3: null,
+      }],
+    }, '2026-12-11');
+
+    expect(forecast).toMatchObject({ idealClosingDate: '2099-03-13', hasCompleteReplenishmentForecast: true });
+    expect(forecast.itemsAtRisk).toEqual([expect.objectContaining({ nextEntryDate: '2099-03-10', nextEntryQty: 1 })]);
+  });
+
   it('respeita a variante escolhida e não usa estoque de outro SKU como cobertura', () => {
     const forecast = calculateKitStockForecast([item({ quantity: 2, selectedVariantId: 'variant-red' })], 1, {
       products: [{ id: 'product-1', stock_quantity: 10 }],
