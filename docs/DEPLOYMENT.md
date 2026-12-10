@@ -12,20 +12,9 @@ Não existe script `npm run deploy`.
 ## Publicador oficial do frontend: Vercel
 
 **Decisão de 08/11/2026:** o **Vercel** é o publicador oficial da `main` deste
-repositório (projeto `brindes-sicoob-v2`, team `juca1`), em
-`https://brindes-sicoob-v2.vercel.app`. Merge em `main` = deploy automático em
-produção — o Vercel publica **sem esperar o CI**.
-
-Quem barra a entrada do código em produção é
-[`pipeline-entrega.yml`](../.github/workflows/pipeline-entrega.yml): o job
-`dry-run` roda em `pull_request` (pré-voo de publicação, allowlist de funções,
-gate de autorização das edge, migrations em `--check`, build + CSP) e precisa
-passar antes do merge. Bloquear o deploy automático **depois** do merge é
-configuração da conta Vercel, fora deste repositório.
-
-Não há segundo publicador. O Cloudflare Pages existe apenas como configuração
-versionada de cabeçalhos (`public/_headers`), sem projeto publicando esta base
-de código; `promogifts.com.br` pertence a outro produto.
+repositório (projeto `brindes-sicoob-v2`, team `juca1`). Merge em `main` =
+deploy automático em produção — o Vercel publica **sem esperar o CI**, então
+confirme os checks antes de mergear.
 
 O Lovable Cloud ainda aparece referenciado em partes do repositório
 (`README.md`, `supabase/functions/_shared/cors.ts`) por histórico do projeto;

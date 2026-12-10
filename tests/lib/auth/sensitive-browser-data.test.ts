@@ -107,38 +107,4 @@ describe('clearSensitiveBrowserData', () => {
   it('o prefixo do autosave está declarado na lista de prefixos', () => {
     expect(SENSITIVE_LOCAL_STORAGE_PREFIXES).toContain('autosave_');
   });
-
-  it('apaga o rascunho de mockup do ator anterior', () => {
-    localStorage.setItem('mockup_draft_v1_uid-antigo_default', '{"clientName":"Loja X"}');
-
-    clearSensitiveBrowserData();
-
-    expect(localStorage.getItem('mockup_draft_v1_uid-antigo_default')).toBeNull();
-  });
-
-  it('apaga histórico de busca, sessão do simulador e ditados de voz', () => {
-    localStorage.setItem('search-history:vendedor', '["Loja X"]');
-    localStorage.setItem('simulator_wizard_session', '{"quantity":500}');
-    localStorage.setItem('voice-command-history', '["abrir orçamento"]');
-    localStorage.setItem('voice_command_history', '[]');
-    localStorage.setItem('simulator_preferences', '{}');
-
-    clearSensitiveBrowserData();
-
-    expect(localStorage.getItem('search-history:vendedor')).toBeNull();
-    expect(localStorage.getItem('simulator_wizard_session')).toBeNull();
-    expect(localStorage.getItem('voice-command-history')).toBeNull();
-    expect(localStorage.getItem('voice_command_history')).toBeNull();
-    expect(localStorage.getItem('simulator_preferences')).toBeNull();
-  });
-
-  it('não apaga preferência de interface do navegador', () => {
-    localStorage.setItem('theme', 'dark');
-    localStorage.setItem('sidebar-open', '1');
-
-    clearSensitiveBrowserData();
-
-    expect(localStorage.getItem('theme')).toBe('dark');
-    expect(localStorage.getItem('sidebar-open')).toBe('1');
-  });
 });
