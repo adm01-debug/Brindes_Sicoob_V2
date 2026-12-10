@@ -127,7 +127,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 121 | PLC-24 | P1 | PARCIAL | Paridade GitHub × banco: 491 divergências históricas de migrations |
 | 122 | PLC-26 | P1 | NAO_INICIADA | Ambiente de homologação (staging), preview de banco por PR e E2E fora do banco c |
 | 123 | PLC-27 | P1 | NAO_INICIADA | Backup lógico e teste de restauração nunca executados |
-| 124 | PLC-29 | P1 | PARCIAL | Rotinas declaradas como cron sem agendamento no repositório |
+| 124 | PLC-29 | P3 | RESOLVIDO | PLC-29 — RESOLVIDO: cron.schedule ativo para follow-up, relatórios e preço |
 | 125 | PLC-33 | P1 | BLOQUEADA_EXTERNA | Rotação de credenciais históricas não comprovada |
 | 126 | PLC-34 | P2 | PARCIAL | Sentry configurado em produção; falta regra de alerta (QA-61) |
 | 127 | PLC-35 | P1 | NAO_INICIADA | Alertas operacionais inexistentes |
@@ -165,7 +165,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 159 | SIC-024 | P1 | PARCIAL | Pedido de aumento de verba quebrado e sem decisão |
 | 160 | SIC-026 | P1 | PARCIAL | Alçadas configuráveis que o servidor ignora |
 | 161 | SIC-031 | P1 | NAO_INICIADA | Campanha institucional ligada a verba, arte, destinos e data do evento |
-| 162 | SIC-042 | P1 | STUB/MOCK | /gestor/compras com indicadores fixos e botão sem ação |
+| 162 | SIC-042 | P3 | RESOLVIDO | SIC-042 — /gestor/compras com indicadores reais e botões funcionais (RESOLVIDO) |
 | 163 | SIC-051 | P1 | PARCIAL | Idempotência do salvamento incompleta |
 | 164 | SIC-053 | P1 | PRONTO | Preços do orçamento sem autoridade no servidor |
 | 165 | SIC-054 | P1 | PARCIAL | Aprovação da Singular imposta só pelo navegador |
@@ -281,7 +281,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 275 | FE-006 | P3 | RESOLVIDO | Abas de Estrutura SICOOB já têm página dedicada cada (não caem em Cooperativas) |
 | 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | NAO_INICIADA | Central de Ajuda inexistente |
-| 278 | FE-009 | P2 | ORFA | 35 rotas sem nenhum ponto de entrada na navegação |
+| 278 | FE-009 | P3 | RESOLVIDO | Rotas sem entrada: só /dropbox era real, já tem menu; as outras 7 são aliases com teste |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | NAO_INICIADA | "Minha conta" / perfil do usuário não existe (redirects temporários) |
 | 281 | FE-014 | P2 | PARCIAL | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
@@ -419,7 +419,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 413 | PLC-44 | P2 | NAO_INICIADA | WhatsApp Business API (envio de link de aprovação, notificações de status, chat) |
 | 414 | PLC-46 | P2 | BLOQUEADA_EXTERNA | Catálogo externo: credencial somente leitura certificada e semântica de reserva  |
 | 415 | PLC-48 | P2 | STUB/MOCK | Login por passkey/WebAuthn exposto na UI, mas desativado |
-| 416 | PLC-49 | P2 | ORFA | Páginas administrativas prontas e não roteadas |
+| 416 | PLC-49 | P3 | RESOLVIDO | PLC-49 — RESOLVIDO: trilha de auditoria roteada com guarda admin+MFA |
 | 417 | PLC-50 | P2 | ORFA | RPCs e tabelas prontas sem nenhuma tela |
 | 418 | PLC-51 | P2 | ORFA | Views de auditoria sem painel (`sicoob_budget_audit`, `v_full_scope_grants`) |
 | 419 | PLC-55 | P2 | NAO_INICIADA | Decisões pendentes e backlog sem dono, prazo ou rastreio |
@@ -431,12 +431,12 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 425 | PLC-62 | P2 | NAO_INICIADA | Campanhas: marcos regressivos e modelos salvos por cooperativa |
 | 426 | PLC-63 | P2 | PARCIAL | Ciclo pós-venda incompleto (cancelamento por item/destino, avaria, crédito, conc |
 | 427 | QA-04 | P2 | BLOQUEADA_EXTERNA | Suítes remotas que dependem de credenciais nunca criadas |
-| 428 | QA-05 | P2 | ORFA | `no-empty-rls-policies` nunca é ligado ao CI |
-| 429 | QA-06 | P2 | PARCIAL | Gate de "skips críticos" com escopo cego |
+| 428 | QA-05 | P2 | RESOLVIDO | no-empty-rls-policies já está ligado ao CI (security-compliance.yml) |
+| 429 | QA-06 | P2 | RESOLVIDO | Gate de skips críticos por arquivo confirmado — já cobre e2e/flows/p0 |
 | 430 | QA-08 | P2 | NAO_INICIADA | Markup padrão para resposta de preço sem markup (teste desligado aguardando impl |
 | 431 | QA-10 | P2 | PARCIAL | Matriz de cobertura funcional por módulo: lacunas |
 | 432 | QA-18 | P2 | STUB/MOCK | Testes E2E que sempre passam ou se pulam por falta de dados |
-| 433 | QA-20 | P2 | PARCIAL | Gate E2E incompatível com PRs do Dependabot |
+| 433 | QA-20 | P3 | RESOLVIDO | Gate E2E e Dependabot: separacao de secrets confirmada, sem incompatibilidade real |
 | 434 | QA-23 | P2 | NAO_INICIADA | Testes de contrato Pact (frontend ↔ n8n/webhooks) |
 | 435 | QA-24 | P2 | PARCIAL | WCAG 2.1 AA sem gate nas páginas autenticadas |
 | 436 | QA-25 | P2 | PARCIAL | Lighthouse só em `/login`, sem backend e instável |
@@ -450,7 +450,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 444 | QA-58 | P2 | NAO_INICIADA | Ruleset com bypass do Lovable e configurações do repositório pendentes |
 | 445 | QA-63 | P2 | ORFA | Gates de observabilidade documentados que não existem ou não rodam |
 | 446 | QA-64 | P2 | NAO_INICIADA | Alertas operacionais de banco e deploy (Etapa 48) |
-| 447 | SIC-001 | P2 | ORFA | Telas de Centrais/Singulares/PAs/Cooperativas órfãs |
+| 447 | SIC-001 | P3 | RESOLVIDO | SIC-001 — Centrais/Singulares/PAs têm rota, sidebar e CRUD próprios |
 | 448 | SIC-002 | P2 | NAO_INICIADA | Papel e escopo da Central (visão consolidada das Singulares) |
 | 449 | SIC-005 | P2 | ORFA | Tema e identidade por Central/Singular cadastrados mas nunca aplicados |
 | 450 | SIC-011 | P2 | PARCIAL | Vocabulário legado de papéis em código e RLS vivos |
@@ -458,21 +458,21 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 452 | SIC-013 | P2 | PARCIAL | Duas fontes de verdade para papel e vínculo |
 | 453 | SIC-015 | P2 | NAO_INICIADA | Múltiplos vínculos e contexto ativo (cooperativa/PA) visível |
 | 454 | SIC-016 | P2 | PARCIAL | Convite institucional sem e-mail e dependente de conta criada pelo admin |
-| 455 | SIC-023 | P2 | ORFA | budgetService.updateBudget grava consumo absoluto pelo cliente |
-| 456 | SIC-025 | P2 | ORFA | Verba da cooperativa (cooperativa_budgets) sem uso |
+| 455 | SIC-023 | P3 | RESOLVIDO | SIC-023 — budgetService sem updateBudget; consumo só por RPC (RESOLVIDO) |
+| 456 | SIC-025 | P3 | RESOLVIDO | SIC-025 — teto da cooperativa vale no banco e tem tela (RESOLVIDO) |
 | 457 | SIC-027 | P2 | NAO_INICIADA | Remanejamento de verba entre PAs |
 | 458 | SIC-028 | P2 | STUB/MOCK | Indicadores de verba com competência errada e valor fixo |
-| 459 | SIC-029 | P2 | ORFA | Auditoria de verba e concessões sem tela |
+| 459 | SIC-029 | P3 | RESOLVIDO | SIC-029 — auditoria de verba ganhou tela ligada à rota (RESOLVIDO) |
 | 460 | SIC-030 | P2 | NAO_INICIADA | Catálogo, curadoria e preço contratado por cooperativa |
 | 461 | SIC-033 | P2 | BLOQUEADA_EXTERNA | Certificação do catálogo mestre somente leitura na origem |
 | 462 | SIC-043 | P2 | ORFA | SLA de pedido inerte |
 | 463 | SIC-044 | P2 | PARCIAL | Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo inc |
 | 464 | SIC-045 | P2 | PARCIAL | Cancelamento parcial e regra pós-produção |
-| 465 | SIC-046 | P2 | ORFA | Consolidação de orçamentos sem desdobramento |
+| 465 | SIC-046 | P3 | RESOLVIDO | SIC-046 — consolidação de orçamentos agora desdobra em pedidos (RESOLVIDO) |
 | 466 | SIC-050 | P2 | PARCIAL | Autorização de status por escopo: corrigida no SQL, falta a versão da tela |
 | 467 | SIC-052 | P2 | PARCIAL | Preservação de IDs de itens: resolvida para itens, com resíduos |
 | 468 | SIC-062 | P2 | PARCIAL | Alçada superior ("Diretoria") sem papel próprio e com regra divergente |
-| 469 | SIC-063 | P2 | PARCIAL | Delegação de aprovação inacessível ao titular pela UI |
+| 469 | SIC-063 | P2 | RESOLVIDO | SIC-063 — Delegação de aprovação acessível ao gestor/comprador da Singular pela UI |
 | 470 | SIC-064 | P2 | NAO_INICIADA | Propostas institucionais comparáveis e escolha de fornecedor |
 | 471 | SIC-070 | P2 | PARCIAL | Arte ligada ao pedido, não ao item, sem invalidação por mudança comercial |
 | 472 | SIC-073 | P2 | PARCIAL | Biblioteca institucional de marca por cooperativa |
@@ -481,7 +481,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 475 | SIC-090 | P2 | NAO_INICIADA | Capacidade física da embalagem do kit |
 | 476 | SIC-101 | P2 | NAO_INICIADA | Retenção, revogação, descarte e órfãos no Storage |
 | 477 | SIC-102 | P2 | PARCIAL | Finalidades de documento restritas |
-| 478 | SIC-110 | P2 | PARCIAL | Decisão da Singular não notifica o PA; destinatários sem filtro de ativo |
+| 478 | SIC-110 | P2 | RESOLVIDO | SIC-110 — Decisão da Singular notifica o PA; destinatários filtrados por ativos |
 | 479 | SIC-113 | P2 | PARCIAL | Notificações de desconto e comentários gravadas pelo navegador |
 | 480 | SIC-114 | P2 | NAO_INICIADA | Eventos de arte, documento, remessa e avaria sem notificação |
 | 481 | SIC-120 | P2 | PARCIAL | Relatório Sicoob sem paginação e sem os recortes planejados |
@@ -580,7 +580,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | STUB/MOCK | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
-| 577 | FE-093 | P3 | ORFA | Componentes de pedido órfãos |
+| 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
 | 578 | FE-096 | P3 | ORFA | Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã |
 | 579 | FE-097 | P3 | RESOLVIDO | FE-097 — Histórico de aprovações roteado em /orcamentos/historico-aprovacoes |
 | 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
@@ -588,7 +588,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
 | 583 | FE-142 | P3 | STUB/MOCK | BI com cliente de demonstração |
 | 584 | FE-161 | P3 | STUB/MOCK | Passkeys/biometria: hook stub |
-| 585 | FE-162 | P3 | ORFA | Login rápido de personas de teste órfão (com senha padrão) |
+| 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
 | 586 | FE-171 | P3 | STUB/MOCK | Atalhos de teclado anunciados que não funcionam ou conflitam |
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
 | 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
@@ -646,9 +646,9 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 640 | PLC-52 | P3 | ORFA | Magic Up colaborativo (comentários, compartilhamento público, reações) |
 | 641 | PLC-53 | P3 | ORFA | Módulo white-label de comparação sem importador |
 | 642 | PLC-54 | P3 | BLOQUEADA_EXTERNA | Objetos candidatos à remoção sem decisão |
-| 643 | PLC-59 | P3 | PARCIAL | Rascunho automático do orçamento sem controle entre abas e sem limpeza no logout |
+| 643 | PLC-59 | P3 | RESOLVIDO | Rascunho de orçamento: multi-aba e limpeza no logout já resolvidos |
 | 644 | PLC-65 | P3 | PARCIAL | Dados de catálogo incompletos no mapeamento (campos fiscais e materiais) |
-| 645 | QA-07 | P3 | ORFA | Gate "Strict ref-warning" documentado, mas desligado (setups órfãos) |
+| 645 | QA-07 | P3 | RESOLVIDO | Gate strict ref-warning: setup registrado e job de CI ligado |
 | 646 | QA-19 | P3 | PARCIAL | Regressão E2E com `continue-on-error` e `--pass-with-no-tests` |
 | 647 | QA-21 | P3 | ORFA | Spec Playwright perdido em `tests/e2e/rbac-dev-technical-routes.test.ts` |
 | 648 | QA-22 | P3 | PARCIAL | Documentação e exemplos de E2E desatualizados |
@@ -669,23 +669,23 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 663 | QA-55 | P3 | PARCIAL | `braces` vendorizado como mitigação temporária, sem critério de saída |
 | 664 | QA-59 | P3 | PARCIAL | Branch Protection Sentinel só audita depois do fato |
 | 665 | QA-60 | P3 | PARCIAL | Environments órfãos ou sem proteção e secret duplicado |
-| 666 | SIC-003 | P3 | PARCIAL | Rotas /admin/singulares, /admin/pas e /admin/cooperativas não selecionam a aba |
+| 666 | SIC-003 | P3 | RESOLVIDO | SIC-003 — Rotas /admin/singulares, /admin/pas e /admin/cooperativas levam à tela certa |
 | 667 | SIC-004 | P3 | PARCIAL | Caminho hierárquico incompleto |
 | 668 | SIC-006 | P3 | ORFA | Tabelas de hierarquia duplicadas sem decisão |
 | 669 | SIC-007 | P3 | PARCIAL | Modelo duplo de tenant (organizations × cooperativas) e onboarding manual por SQ |
 | 670 | SIC-014 | P3 | NAO_INICIADA | Carteira do vendedor sem entidade |
 | 671 | SIC-032 | P3 | STUB/MOCK | Loja com identidade Sicoob só em demonstração |
 | 672 | SIC-047 | P3 | ORFA | Componentes e serviços Sicoob órfãos |
-| 673 | SIC-048 | P3 | PARCIAL | Realtime do Kanban de pedidos com canal fixo |
+| 673 | SIC-048 | P3 | RESOLVIDO | SIC-048 — canal realtime do Kanban de pedidos deixou de ser fixo (RESOLVIDO) |
 | 674 | SIC-049 | P3 | PARCIAL | Documentação do workflow de pedidos desatualizada |
 | 675 | SIC-055 | P3 | PARCIAL | Rascunhos sem controle entre abas e sem escopo cooperativa/PA |
 | 676 | SIC-056 | P3 | NAO_INICIADA | Expiração automática de orçamento |
 | 677 | SIC-091 | P3 | PARCIAL | Previsão de reposição com margem fixa e sem confiança |
-| 678 | SIC-115 | P3 | STUB/MOCK | Menções em comentários de pedido fictícias |
+| 678 | SIC-115 | P3 | RESOLVIDO | Menções em comentários (pedido e orçamento) agora notificam de verdade o citado |
 | 679 | SIC-121 | P3 | PARCIAL | Painel do vendedor sem meta nem crescimento |
 | 680 | SIC-122 | P3 | BLOQUEADA_EXTERNA | Exportação ERP/SISBR |
 | 681 | SIC-123 | P3 | NAO_INICIADA | Indicadores de eficiência da jornada |
 | 682 | SIC-134 | P3 | PARCIAL | Rastreio sem integração nem previsão de entrega |
-| 683 | SIC-135 | P3 | PARCIAL | Remessas do relatório logístico sem paginação |
+| 683 | SIC-135 | P3 | RESOLVIDO | Remessas do relatório logístico agora paginam em lotes sem truncar |
 | 684 | DB-44 | P2 | PARCIAL | Sincronização de cadastros externos: colaboradores e o log de execução sem tela |
 | 685 | DB-45 | P3 | RESOLVIDO | Trilha de ajuste de verba do PA (SIC-021) — aba "Ajustes de verba" (PR #848) |
