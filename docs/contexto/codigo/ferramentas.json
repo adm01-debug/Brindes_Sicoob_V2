@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3405)",
+   "TypeScript (3406)",
    "Markdown (979)",
    "SQL (789)",
    "JSON (300)",
@@ -2239,7 +2239,7 @@
    },
    {
     "papel": "vendedor",
-    "ocorrencias": 27
+    "ocorrencias": 28
    },
    {
     "papel": "admin",
@@ -2306,6 +2306,14 @@
     "ocorrencias": 5
    },
    {
+    "papel": "gerente_pa",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "gestor_compras",
+    "ocorrencias": 5
+   },
+   {
     "papel": "manager",
     "ocorrencias": 5
    },
@@ -2327,14 +2335,6 @@
    },
    {
     "papel": "alertdialog",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "gerente_pa",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "gestor_compras",
     "ocorrencias": 4
    },
    {

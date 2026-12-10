@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f57733beef` · branch `main` · 2026-12-10 11:06 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8f8f5d231a` · branch `main` · 2026-12-10 14:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1346,8 +1346,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `comprador_pac` | compara | `src/lib/auth/auth-utils.ts` |
 | `role` | `comprador_singular` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `dev` | compara, escreve, filtra | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`src/pages/admin/AdminRbacRoutesPage.tsx`<br>… +7 |
-| `role` | `gerente_pa` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
-| `role` | `gestor_compras` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
+| `role` | `gerente_pa` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
+| `role` | `gestor_compras` | compara, escreve | `src/lib/auth/auth-utils.ts`<br>`src/lib/rbac/route-matrix.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`supabase/functions/sicoob-seed/index.ts` |
 | `role` | `gestor_pa` | escreve | `src/services/sicoob/userService.ts` |
 | `role` | `gestor_singular` | escreve | `src/services/sicoob/userService.ts` |
 | `role` | `manager` | compara, escreve | `src/components/admin/users/AccessManagement.tsx`<br>`src/hooks/useQuoteTemplates.ts`<br>`src/lib/access/role-policy.ts`<br>`supabase/functions/manage-users/index.ts` |
@@ -1357,7 +1357,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `supervisor` | compara, escreve | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/hooks/useRBAC.tsx`<br>`src/lib/auth/auth-utils.ts`<br>… +5 |
 | `role` | `system` | escreve | `supabase/functions/ai-recommendations/index.ts`<br>`supabase/functions/ai-workflow-step/index.ts`<br>`supabase/functions/bi-copilot/index.ts`<br>`supabase/functions/comparison-ai-advisor/index.ts`<br>`supabase/functions/expert-chat/index.ts`<br>… +9 |
 | `role` | `user` | compara, escreve | `src/components/ai/AIChat.tsx`<br>`src/components/bi/BIAiCopilot.tsx`<br>`src/components/expert/chat/ChatMessageList.tsx`<br>`src/components/expert/chat/useExpertChat.ts`<br>`src/hooks/useExpertConversations.tsx`<br>… +20 |
-| `role` | `vendedor` | compara, escreve, filtra | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/CreateUserDialog.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/components/admin/users/UserTable.tsx`<br>… +7 |
+| `role` | `vendedor` | compara, escreve, filtra | `src/components/access/DevAccessDeniedPage.tsx`<br>`src/components/admin/users/AccessManagement.tsx`<br>`src/components/admin/users/CreateUserDialog.tsx`<br>`src/components/admin/users/PromotionDialog.tsx`<br>`src/components/admin/users/UserTable.tsx`<br>… +8 |
 | `status` | `Healthy` | escreve | `src/components/admin/connections/MonthlyHealthReportHistory.tsx` |
 | `status` | `Pendente` | escreve | `src/components/search/GlobalSearch.tsx` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useRealtimeSync.ts` |
@@ -1616,7 +1616,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ADMIN_ONLY_ROUTE_PREFIXES | "/admin/usuarios", "/admin/cadastros", "/admin/sicoob", | `src/lib/navigation/restricted-routes.ts` |
 | PriceSchemaVersion | v5.9-nested \| v6.x-flat \| v7-new \| unknown | `src/lib/personalization/adapters/schema-detection.ts` |
 | RouteRole | public \| authenticated \| admin \| dev \| gestor_compras \| gerente_pa \| vendedor | `src/lib/rbac/route-matrix.ts` |
-| RouteGuard | public \| ProtectedRoute \| AdminRoute \| DevRoute | `src/lib/rbac/route-matrix.ts` |
+| RouteGuard | public \| ProtectedRoute \| AdminRoute \| DevRoute \| SicoobRoute | `src/lib/rbac/route-matrix.ts` |
 | CategoriaDePlay | descoberta \| ancoragem \| urgencia \| fechamento \| relacionamento \| objection | `src/lib/sales/roteiro-de-objecao.ts` |
 | LetraBrinde | B \| R \| I \| N \| D \| E | `src/lib/sales/roteiro-de-objecao.ts` |
 | RlsOperation | SELECT \| INSERT \| UPDATE \| DELETE | `src/lib/security/rls-denial-logger.ts` |
@@ -6182,7 +6182,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8676 testes em 993 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8680 testes em 994 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6486,7 +6486,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +693 linhas — lista completa em `context.json` | | |
+| … +694 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6998,4 +6998,4 @@ _nenhum item encontrado_
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
 | que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
-| … +542 linhas — lista completa em `context.json` | |
+| … +543 linhas — lista completa em `context.json` | |

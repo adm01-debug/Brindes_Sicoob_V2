@@ -12350,7 +12350,7 @@
    "modulo": "lib/rbac",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 185,
+   "linhas": 212,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12368,7 +12368,10 @@
     "admin",
     "authenticated",
     "dev",
-    "public"
+    "gerente_pa",
+    "gestor_compras",
+    "public",
+    "vendedor"
    ],
    "diretos": {
     "edges": [],
@@ -14219,6 +14222,8 @@
     "combobox",
     "dev",
     "dialog",
+    "gerente_pa",
+    "gestor_compras",
     "gestor_pa",
     "gestor_singular",
     "group",
@@ -16946,6 +16951,8 @@
     "combobox",
     "dev",
     "dialog",
+    "gerente_pa",
+    "gestor_compras",
     "gestor_pa",
     "gestor_singular",
     "grid",

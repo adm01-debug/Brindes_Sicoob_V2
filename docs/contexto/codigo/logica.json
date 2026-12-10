@@ -910,7 +910,7 @@
     "lib/navigation",
     "pages/sicoob"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 6,
    "orfao": false
   },
   {
@@ -4650,7 +4650,7 @@
     "summarizeRoutes"
    ],
    "export_default": null,
-   "linhas": 185,
+   "linhas": 212,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4662,13 +4662,16 @@
     "admin",
     "authenticated",
     "dev",
-    "public"
+    "gerente_pa",
+    "gestor_compras",
+    "public",
+    "vendedor"
    ],
    "usado_por": 1,
    "usado_por_modulos": [
     "pages/admin"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

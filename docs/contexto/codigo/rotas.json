@@ -2967,8 +2967,11 @@
     "all",
     "authenticated",
     "dev",
+    "gerente_pa",
+    "gestor_compras",
     "manager",
-    "public"
+    "public",
+    "vendedor"
    ],
    "arquivos_puxados": 38
   },

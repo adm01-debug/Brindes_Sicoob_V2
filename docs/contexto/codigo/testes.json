@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1209,
+ "total": 1210,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 973
+  "unit": 974
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 928
+   "arquivos": 929
   },
   {
    "padrao": "e2e/",
@@ -8003,6 +8003,16 @@
    "casos": 14
   },
   {
+   "arquivo": "tests/lib/rbac/route-matrix-consistency.test.ts",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/lib/access/role-policy.ts",
+    "src/lib/rbac/route-matrix.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "tests/lib/saida-da-tela.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -11144,7 +11154,7 @@
   "src/hooks/voice/webSpeechFallback.ts": 1,
   "src/integrations/supabase/client.ts": 25,
   "src/lib/access/dev-route-telemetry.ts": 1,
-  "src/lib/access/role-policy.ts": 5,
+  "src/lib/access/role-policy.ts": 6,
   "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
@@ -11220,7 +11230,7 @@
   "src/lib/quotes/quote-create-key.ts": 1,
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/rateLimitCheck.ts": 1,
-  "src/lib/rbac/route-matrix.ts": 4,
+  "src/lib/rbac/route-matrix.ts": 5,
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/sentry.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,

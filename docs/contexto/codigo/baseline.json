@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f57733beefd9c4eaa7a22666672652f75bec31fa",
+  "commit": "8f8f5d231ad759150133b1b88099c0185c9aeff9",
   "branch": "main",
-  "data_commit": "2026-12-10T11:04:28Z",
+  "data_commit": "2026-12-10T11:22:20-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "8f8f5d2",
+    "data": "2026-12-10",
+    "assunto": "fix(rbac): matriz de rotas cobre Sicoob e os guards reais (#841)"
+   },
    {
     "sha": "f57733b",
     "data": "2026-12-10",
@@ -126,14 +131,9 @@
     "sha": "270ccbe",
     "data": "2026-12-09",
     "assunto": "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)"
-   },
-   {
-    "sha": "dbd6bc4",
-    "data": "2026-12-09",
-    "assunto": "chore(inventario): renova contrato da Data API [auto] (#830)"
    }
   ],
-  "arquivos_mudados_7d": 1174,
+  "arquivos_mudados_7d": 1175,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/mockup",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/components/orders",
@@ -234,11 +234,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
-    "mudancas": 11
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 12
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
     "mudancas": 11
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5889,
-  "arquivos_codigo": 3660,
-  "linhas_codigo": 569514,
+  "arquivos_total": 5890,
+  "arquivos_codigo": 3661,
+  "linhas_codigo": 569591,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 310,
   "migrations": 724,
   "cron_jobs": 44,
-  "testes": 1209,
+  "testes": 1210,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 979
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 24554
+   "linhas": 24581
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -975,8 +975,8 @@
    "linhas": 908
   },
   "tests/lib": {
-   "arquivos": 109,
-   "linhas": 11949
+   "arquivos": 110,
+   "linhas": 11999
   },
   "tests/load": {
    "arquivos": 1,
