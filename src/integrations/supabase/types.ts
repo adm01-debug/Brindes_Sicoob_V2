@@ -6587,6 +6587,63 @@ export type Database = {
           },
         ]
       }
+      pa_budget_adjustments: {
+        Row: {
+          actor_id: string | null
+          ano: number
+          campo: string
+          created_at: string
+          id: string
+          mes: number
+          observacoes: string | null
+          pa_budget_id: string
+          pa_id: string
+          valor_anterior: number | null
+          valor_novo: number | null
+        }
+        Insert: {
+          actor_id?: string | null
+          ano: number
+          campo: string
+          created_at?: string
+          id?: string
+          mes: number
+          observacoes?: string | null
+          pa_budget_id: string
+          pa_id: string
+          valor_anterior?: number | null
+          valor_novo?: number | null
+        }
+        Update: {
+          actor_id?: string | null
+          ano?: number
+          campo?: string
+          created_at?: string
+          id?: string
+          mes?: number
+          observacoes?: string | null
+          pa_budget_id?: string
+          pa_id?: string
+          valor_anterior?: number | null
+          valor_novo?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pa_budget_adjustments_pa_budget_id_fkey"
+            columns: ["pa_budget_id"]
+            isOneToOne: false
+            referencedRelation: "pa_budgets"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pa_budget_adjustments_pa_id_fkey"
+            columns: ["pa_id"]
+            isOneToOne: false
+            referencedRelation: "postos_atendimento"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pa_budget_allocations: {
         Row: {
           cost_center_id: string | null

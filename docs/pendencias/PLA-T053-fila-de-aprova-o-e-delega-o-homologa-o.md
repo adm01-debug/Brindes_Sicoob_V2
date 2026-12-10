@@ -1,16 +1,16 @@
 # PLA-T053 — Fila de aprovação e delegação (homologação)
 
 - Origem: Fase 6 — Governança entre cooperativas, catálogo e verba (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: PARCIAL | Prioridade: P3 | Esforco: P
 - Impacto no negocio: risco de dupla aprovação ou aprovação por delegado vencido.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+O mecanismo que o ensaio pediria testar já está implementado: delegado expirado é excluído da resolução de autoridade por janela de tempo (resolve_sicoob_approval_authority, linhas 354-355) e delegações sobrepostas são bloqueadas na criação (linhas 183-194). Não há teste automatizado nem log de homologação cobrindo o cenário de dois aprovadores simultâneos + delegado expirado.
 
 ## O que falta (auditoria)
 
-ensaio remoto com dois aprovadores e delegado expirado.
+Rodar e registrar o ensaio remoto com dois aprovadores e delegado expirado (mecanismo de exclusão por janela de tempo já implementado, falta a execução formal).
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ ensaio remoto com dois aprovadores e delegado expirado.
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): supabase/migrations/20260927203000_sicoob_approval_delegations.sql:354-355 — resolve_sicoob_approval_authority só considera delegação com 'delegation.starts_at <= statement_timestamp() AND delegation.ends_at > statement_timestamp()', ou seja, delegado expirado simplesmente não entra na resolução de autoridade (não dá falso-positivo). Linhas 183-194 impedem criar delegações com período sobreposto para o mesmo escopo/competência (tstzrange && tstzrange), reduzindo o risco de dupla autoridade conflitante. Não encontrei teste automatizado (tests/ ou e2e/) nem registro em docs/qa do ensaio remoto com dois aprovadores e delegado expirado citado no gap.

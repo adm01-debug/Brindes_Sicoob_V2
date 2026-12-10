@@ -1,15 +1,12 @@
 # DB-32 — Checks de hardening dependem de job inexistente e de MFA "assumido"
 
 - Origem: Segurança/RBAC (Banco e migrations)
-- Status auditoria: RESOLVIDO | Prioridade: P2 | Esforco: P
-- Impacto no negocio: nenhum.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: o painel de segurança mostra falha permanente, o que gera alarme diário a admins e acostuma a ignorar alertas, e ao mesmo tempo dá ponto de MFA sem conferir.
 
-## Estado real conferido (09/12/2026)
+## Estado real conferido
 
-IMPLEMENTADO. Migration `20261207190000_corrigir_checks_hardening_db32.sql` passou a consultar o job
-real (`cron.job.jobname = 'cleanup-security-logs'`, não o `'cleanup-security-logs-daily'` que nunca
-existiu) e a medir MFA de verdade por fatores verificados em `auth.mfa_factors` para admin/dev, em vez do
-ponto fixo assumido. `20261207370000_db32_hardening_sem_regredir_notificacao.sql` preserva a correção.
+A função public.check_hardening_status() foi redefinida (migration 20261207190000_corrigir_checks_hardening_db32.sql) para consultar cron.job.jobname='cleanup-security-logs' (confirmado ativo em produção) e para medir MFA real em auth.mfa_factors, em vez de um ponto fixo assumido. O painel HardeningHealthCard.tsx exibe o resultado real.
 
 ## O que falta (auditoria)
 
@@ -38,4 +35,4 @@ nada.
 ## Estado final
 
 - NAO INICIADO
-- FECHADO em 09/12/2026: correção já está em `main` desde 07/12/2026.
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): Migration supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql redefine check_hardening_status() para checar o job real 'cleanup-security-logs' (não mais 'cleanup-security-logs-daily') e medir MFA via auth.mfa_factors (fator verificado em admin/dev) em vez de valor fixo. Confirmado em produção via MCP supabase_db_query: cron.job tem jobname='cleanup-security-logs' com active=true, e a função check_hardening_status() existe (comentário explícito 'DB-32' no corpo da migration). src/components/admin/security/HardeningHealthCard.tsx:42 também documenta a correção.

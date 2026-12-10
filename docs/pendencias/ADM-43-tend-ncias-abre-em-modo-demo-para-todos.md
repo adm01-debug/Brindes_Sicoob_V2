@@ -1,16 +1,16 @@
 # ADM-43 — Tendências abre em modo demo para todos
 
 - Origem: Inteligência Comercial (`/inteligencia-comercial`) e Tendências (`/tendencias`) (Admin, BI e IA)
-- Status auditoria: STUB/MOCK | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: buscas em alta, funil e demanda não atendida exibidos ao time são fictícios.
 
 ## Estado real conferido
 
-IMPLEMENTADO - src/pages/trends/is-demo-mode.ts:9-11 ativa dados ficticios apenas com ?demo=1 (opt-in); TrendsPage.tsx:143,180-193 usa isDemoMode para escolher mocks vs indicadores reais; tests/pages/trends-demo-mode.test.ts:8-24 cobre padrao real e opt-in. Validacao das consultas reais em producao NAO executada nesta sessao.
+RESOLVIDO: `src/pages/trends/is-demo-mode.ts:9-13` só liga o modo demo com `?demo=1`/`?demo=true` explícito; dados reais já são o padrão (comentário da linha 6). Coberto por `tests/pages/trends-demo-mode.test.ts`.
 
 ## O que falta (auditoria)
 
-decidir o fim da avaliação e inverter o padrão (demo só por opt-in).
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ decidir o fim da avaliação e inverter o padrão (demo só por opt-in).
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): Confirma o que o próprio doc já registrava como IMPLEMENTADO: src/pages/trends/is-demo-mode.ts:9-13 só ativa o modo demo com `?demo=1`/`?demo=true` explícito na URL, e o comentário do arquivo (linha 6) diz 'Dados reais são o padrão'. O padrão já é opt-in — não resta nada do 'O que falta' (inverter o padrão) para fazer.

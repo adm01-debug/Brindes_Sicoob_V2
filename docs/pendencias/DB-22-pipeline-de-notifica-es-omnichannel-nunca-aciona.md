@@ -1,16 +1,19 @@
 # DB-22 — Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem efeito)
 
 - Origem: Notificações (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
-- Impacto no negocio: quem configura "Não perturbe" ou "Resumo diário" acha que está protegido, mas a configuração é ignorada e as notificações adiadas nunca chegam.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. Worker agendado confirmado **ativo** em produção: job `notification-queue-dispatch`
+(`cron.job`, `*/5 * * * *`) roda `dispatch-notification-queue`, cujo `queue-runner.ts` despacha
+`scheduled_notifications` (DND vencido) e `notification_digests` (resumo, ver EDG-22), registra
+`channel: "email"` real no log e marca `sent`/`failed`. Mesma evidência de ADM-27/EDG-22.
 
 ## O que falta (auditoria)
 
-rotear os eventos de negócio por `send-notification`, criar o worker agendado que despacha `scheduled_notifications` e `notification_digests` vencidos, e registrar o canal real.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +38,4 @@ rotear os eventos de negócio por `send-notification`, criar o worker agendado q
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: worker ativo em produção, confirmado ao vivo.

@@ -1,16 +1,16 @@
 # PLA-T036 — Identidade dos itens: remoção com vínculos
 
 - Origem: Fase 4 — Orçamentos (Plano de encerramento (100 etapas))
-- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Status auditoria: PARCIAL | Prioridade: P3 | Esforco: P
 - Impacto no negocio: remover um item pode deixar arte aprovada órfã ou referenciar produto errado.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+Não existe regra nomeada de 'remoção com vínculos', mas o efeito é coberto pelo guard geral de imutabilidade pós-aprovação: save_quote_atomic recusa qualquer gravação (inclusive remoção de item) fora de draft/revision/rejected* (supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql:198), e o mesmo conjunto de status é a única janela editável no cliente (src/lib/quote-status-config.ts:107-112). Não há coluna de aprovação de arte por item no schema.
 
 ## O que falta (auditoria)
 
-regra explícita para a remoção de item com arte ou pedido vinculado.
+Documentar explicitamente em docs/agentes/regras-dominio.md que a imutabilidade pós-aprovação é a regra que evita o órfão de arte/pedido; se o negócio quiser uma mensagem de erro dedicada (em vez do genérico 'use o fluxo formal'), é ajuste cosmético.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ regra explícita para a remoção de item com arte ou pedido vinculado.
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 2026-12-10 (varredura automatizada, verificado adversarialmente): Não existe conceito de 'arte aprovada' separado no banco (nenhuma coluna approved em quote_item_personalizations, nenhuma tabela art_approval). Mas o risco descrito (remover item que já tem arte/pedido vinculado) é estruturalmente bloqueado: EDITABLE_QUOTE_STATUSES em src/lib/quote-status-config.ts:107-112 só permite edição (incl. remoção de item) em draft/revision/rejected/rejected_singular, e o mesmo guard é replicado no servidor em supabase/migrations/20261013123000_preserve_atomic_quote_save_under_governance.sql:198 ('IF NOT v_quote.is_latest_version OR v_quote.status NOT IN (\'draft\',\'revision\',\'rejected\',\'rejected_singular\') THEN ... RAISE EXCEPTION'). Ou seja, uma vez aprovado/convertido (quando arte e pedido existem), o orçamento e seus itens ficam imutáveis — não há caminho para remover item com vínculo aprovado.
