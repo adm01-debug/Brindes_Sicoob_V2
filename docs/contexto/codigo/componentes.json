@@ -9292,7 +9292,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 787,
+   "linhas": 839,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",

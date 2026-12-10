@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d983860b15fabeaf625623b8280af2d4881496de` (2026-12-10T05:34:47Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `31d5e7780fa05739aa79d9ac8ea9e51d67515266` (2026-12-10T06:24:45Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,11 +36,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5889 |
 | arquivos_codigo | 3660 |
-| linhas_codigo | 569442 |
+| linhas_codigo | 569494 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
-| itens_menu | 127 |
+| itens_menu | 128 |
 | modulos | 150 |
 | componentes | 1245 |
 | hooks | 433 |
@@ -127,7 +127,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | lib/sicoob | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/telemetry | 0 | 0 | 8 | 0 | 0 | 0 |
 | lib/validations | 0 | 0 | 5 | 0 | 0 | 0 |
-| pages | 45 | 86 | 71 | 429 | 39 | 120 |
+| pages | 46 | 86 | 71 | 429 | 39 | 120 |
 | pages/admin | 50 | 54 | 81 | 204 | 35 | 113 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 8 |
 | pages/sicoob | 18 | 24 | 24 | 42 | 7 | 46 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41165 nós · 69623 arestas · 2961 comunidades · grafo do commit `d983860b`
-- comunidades maiores: ref_lib (910), @tanstack/react-query (460), ref_components (371), lucide-react (347), react (307), ref_integrations (292), react-router-dom (262), ref_node_fs (253), framer-motion (220), expert-chat/index.ts (200), ref_stores (178), date-fns (177)
+- 41165 nós · 69623 arestas · 3003 comunidades · grafo do commit `31d5e778`
+- comunidades maiores: ref_components (554), ref_lib (535), @tanstack/react-query (356), lucide-react (305), ref_hooks (301), react (279), ref_integrations (278), ref_node_fs (242), react-router-dom (240), ref_contexts (222), framer-motion (221), date-fns (200)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -538,9 +538,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (12)
 - src/lib/rbac/route-matrix.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
+- src/components/layout/SidebarReorganized.tsx (10)
 - docs/agentes/cobertura-tabelas.md (9)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
-- src/components/layout/SidebarReorganized.tsx (9)
 - tests/scripts/verify-supabase-functions-published.test.ts (9)
 
 ## Workflows
@@ -771,6 +771,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `31d5e77` docs(fe009,fe093,fe162): fecha 3 itens incertos da varredura + /dropbox no menu (#852)
+- 2026-12-10 `86b3df0` docs(pendencias): fecha lote 2/4 da varredura das 401 pendencias (29 itens) (#851)
 - 2026-12-10 `d983860` feat(db44): implementa o painel de status da sincronizacao de cadastros externos (#850)
 - 2026-12-10 `0aeae62` docs(pendencias): fecha lote 1/4 da varredura das 401 pendencias (29 itens) (#849)
 - 2026-12-10 `bdfbe1a` docs(pendencias): fecha 15 pendências já resolvidas no código (ADM-19/27/35, SIC-111, EDG-3/15/16/22, DB-22/32/37/40, DO
@@ -784,8 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `7596d19` ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)
 - 2026-12-09 `a6b3bbe` docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)
 - 2026-12-09 `a56a9c3` fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)
-- 2026-12-09 `270ccbe` chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)
-- 2026-12-09 `dbd6bc4` chore(inventario): renova contrato da Data API [auto] (#830)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

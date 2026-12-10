@@ -5,7 +5,7 @@
   "urls": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 127,
+  "itens_menu": 128,
   "lazy": 85
  },
  "urls": [
@@ -14733,6 +14733,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/sicoob/GestorDelegationsPage.tsx"
+  },
+  {
+   "rotulo": "Dropbox",
+   "destino": "/dropbox",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/DropboxBrowserPage.tsx"
   },
   {
    "rotulo": "Estoque",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d983860b15fabeaf625623b8280af2d4881496de",
+  "sha": "31d5e7780fa05739aa79d9ac8ea9e51d67515266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-10 05:38 UTC",
+  "generated_at": "2026-12-10 06:41 UTC",
   "files_total": 5889,
   "code_files": 4428,
-  "code_lines": 646476
+  "code_lines": 646528
  },
  "version": "1.3.2",
- "facts_hash": "55e913d135d1eefb",
+ "facts_hash": "cae543a111dc86d2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -73329,7 +73329,7 @@
   {
    "module": "src/components",
    "files": 1196,
-   "lines": 179744,
+   "lines": 179796,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -225657,7 +225657,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 787,
+   "lines": 839,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -296869,10 +296869,61 @@
   }
  },
  "git": {
-  "sha": "d983860b15fabeaf625623b8280af2d4881496de",
+  "sha": "31d5e7780fa05739aa79d9ac8ea9e51d67515266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "31d5e77",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(fe009,fe093,fe162): fecha 3 itens incertos da varredura + /dropbox no menu (#852)",
+    "files": [
+     "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
+     "docs/pendencias/FE-093-componentes-de-pedido-rf-os.md",
+     "docs/pendencias/FE-162-login-r-pido-de-personas-de-teste-rf-o-com-senha.md",
+     "docs/pendencias/_ordem.md",
+     "src/components/layout/SidebarReorganized.tsx"
+    ]
+   },
+   {
+    "sha": "86b3df0",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha lote 2/4 da varredura das 401 pendencias (29 itens) (#851)",
+    "files": [
+     "docs/pendencias/DB-27-trilhas-de-auditoria-gravadas-sem-tela-de-consul.md",
+     "docs/pendencias/DB-32-checks-de-hardening-dependem-de-job-inexistente-.md",
+     "docs/pendencias/DB-33-seed-e-provisionamento-de-cen-rios-qa-fict-cios.md",
+     "docs/pendencias/DOC-11-bi-dossi-em-pdf-de-5-p-ginas-e-link-p-blico-de-d.md",
+     "docs/pendencias/DOC-12-bi-mostra-dados-simulados-quando-falta-hist-rico.md",
+     "docs/pendencias/DOC-17-painel-de-recomenda-es-de-ia-e-chat-reutiliz-vel.md",
+     "docs/pendencias/DOC-30-bot-o-executar-auditoria-agora-auditoria-de-prop.md",
+     "docs/pendencias/DOC-37-feature-flags-e-toggles-do-sistema-sem-efeito.md",
+     "docs/pendencias/DOC-51-instalar-app-leva-a-rota-inexistente-instalar-40.md",
+     "docs/pendencias/DOC-52-menu-do-usu-rio-item-ajuda-sem-a-o.md",
+     "docs/pendencias/EDG-04-generate-mockup-nanobanana-mantida-como-fonte-mo.md",
+     "docs/pendencias/EDG-07-fun-es-que-leem-products-local-inexistente-e-pri.md",
+     "docs/pendencias/EDG-08-endpoints-inertes-410-ainda-publicados-e-p-gina-.md",
+     "docs/pendencias/EDG-09-diagn-stico-creds-health-n-o-expandido.md",
+     "docs/pendencias/EDG-11-quote-sync-legado-sem-uso-sem-autentica-o-e-lend.md",
+     "docs/pendencias/EDG-25-lembrete-de-follow-up-marca-enviado-sem-enviar.md",
+     "docs/pendencias/EDG-38-dossi-bi-compartilh-vel-sem-cria-o-de-link-e-sem.md",
+     "docs/pendencias/EDG-45-health-check-sem-monitor-de-disponibilidade.md",
+     "docs/pendencias/EDG-48-teste-de-conex-o-mcp-fingido.md",
+     "docs/pendencias/EDG-49-migration-health-check-sem-chamador.md",
+     "docs/pendencias/FE-004-itens-da-sidebar-sem-rota.md",
+     "docs/pendencias/FE-006-estrutura-sicoob-sem-p-ginas-dedicadas.md",
+     "docs/pendencias/FE-016-p-ginas-existentes-em-src-pages-sem-rota.md",
+     "docs/pendencias/FE-021-chips-de-categoria-ativa-usam-lista-mockada.md",
+     "docs/pendencias/FE-043-componentes-de-busca-com-resultados-mock-rf-os.md",
+     "docs/pendencias/FE-050-sugest-o-comprados-juntos-pronta-e-n-o-exibida.md",
+     "docs/pendencias/FE-051-mini-carrinho-com-checkout-e-cupom-modelo-e-comm.md",
+     "docs/pendencias/FE-082-insight-de-margem-vs-hist-rico-do-vendedor-n-o-e.md",
+     "docs/pendencias/FE-090-painel-financeiro-do-pedido-com-margem-fixa-de-3.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "d983860",
     "date": "2026-12-10",
@@ -297250,72 +297301,27 @@
      "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
      "tests/rls/estrutura-legada.test.ts"
     ]
-   },
-   {
-    "sha": "e76d866",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)",
-    "files": [
-     "docs/agentes/cobertura-tabelas.md",
-     "docs/execucao/decisoes_pendentes.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
-     "tests/rls/estrutura-legada.test.ts"
-    ]
-   },
-   {
-    "sha": "2643b9b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)",
-    "files": [
-     "docs/ROUTES.md",
-     "docs/agentes/cobertura-tabelas.md",
-     "docs/execucao/decisoes_pendentes.md",
-     "scripts/db/.check-runtime-refs-allowlist.json",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/layout/SidebarReorganized.tsx",
-     "src/hooks/useEstruturaLegada.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/rbac/route-matrix.ts",
-     "src/pages/admin/AdminEstruturaLegadaPage.tsx",
-     "src/routes/config/admin.ts",
-     "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
-     "tests/hooks/useEstruturaLegada.test.tsx",
-     "tests/pages/AdminEstruturaLegadaPage.test.tsx",
-     "tests/rls/estrutura-legada.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    8
+    6
    ],
    [
-    "scripts/db/.check-runtime-refs-allowlist.json",
-    5
-   ],
-   [
-    "docs/execucao/decisoes_pendentes.md",
+    "docs/pendencias/_ordem.md",
     5
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "docs/agentes/cobertura-tabelas.md",
-    4
-   ],
-   [
-    "docs/pendencias/_ordem.md",
     3
    ],
    [
-    "tests/rls/estrutura-legada.test.ts",
+    "scripts/db/.check-runtime-refs-allowlist.json",
+    3
+   ],
+   [
+    "docs/execucao/decisoes_pendentes.md",
     3
    ],
    [
@@ -297351,23 +297357,31 @@
     2
    ],
    [
-    "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
+    "docs/agentes/cobertura-tabelas.md",
+    2
+   ],
+   [
+    "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
     1
    ],
    [
-    "src/lib/supabase-untyped.ts",
+    "docs/pendencias/FE-093-componentes-de-pedido-rf-os.md",
     1
    ],
    [
-    "tests/components/admin/connections/ExternalConnectionsSyncLogPanel.test.tsx",
+    "docs/pendencias/FE-162-login-r-pido-de-personas-de-teste-rf-o-com-senha.md",
     1
    ],
    [
-    "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
+    "src/components/layout/SidebarReorganized.tsx",
     1
    ],
    [
-    "docs/pendencias/ADM-06-promover-agente-leva-a-404.md",
+    "docs/pendencias/DB-27-trilhas-de-auditoria-gravadas-sem-tela-de-consul.md",
+    1
+   ],
+   [
+    "docs/pendencias/DB-32-checks-de-hardening-dependem-de-job-inexistente-.md",
     1
    ]
   ]

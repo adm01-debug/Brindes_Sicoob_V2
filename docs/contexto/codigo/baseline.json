@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d983860b15fabeaf625623b8280af2d4881496de",
+  "commit": "31d5e7780fa05739aa79d9ac8ea9e51d67515266",
   "branch": "main",
-  "data_commit": "2026-12-10T05:34:47Z",
+  "data_commit": "2026-12-10T06:24:45Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "31d5e77",
+    "data": "2026-12-10",
+    "assunto": "docs(fe009,fe093,fe162): fecha 3 itens incertos da varredura + /dropbox no menu (#852)"
+   },
+   {
+    "sha": "86b3df0",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha lote 2/4 da varredura das 401 pendencias (29 itens) (#851)"
+   },
    {
     "sha": "d983860",
     "data": "2026-12-10",
@@ -121,19 +131,9 @@
     "sha": "189e508",
     "data": "2026-12-09",
     "assunto": "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)"
-   },
-   {
-    "sha": "b2d0f0d",
-    "data": "2026-12-09",
-    "assunto": "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)"
-   },
-   {
-    "sha": "13034b1",
-    "data": "2026-12-09",
-    "assunto": "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)"
    }
   ],
-  "arquivos_mudados_7d": 1075,
+  "arquivos_mudados_7d": 1107,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 36
+    "mudancas": 37
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -242,15 +242,15 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
    {
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 6
    }
   ],
@@ -316,11 +316,11 @@
  "contagens": {
   "arquivos_total": 5889,
   "arquivos_codigo": 3660,
-  "linhas_codigo": 569442,
+  "linhas_codigo": 569494,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 127,
+  "itens_menu": 128,
   "modulos": 150,
   "componentes": 1245,
   "hooks": 433,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1196,
-   "linhas": 179744
+   "linhas": 179796
   },
   "src/constants": {
    "arquivos": 3,
@@ -1173,6 +1173,10 @@
    "linhas": 913
   },
   {
+   "arquivo": "src/components/layout/SidebarReorganized.tsx",
+   "linhas": 839
+  },
+  {
    "arquivo": "src/data/mockData.ts",
    "linhas": 825
   },
@@ -1191,10 +1195,6 @@
   {
    "arquivo": "src/pages/FavoritesPage.tsx",
    "linhas": 789
-  },
-  {
-   "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 787
   },
   {
    "arquivo": "src/pages/sicoob/SicoobInvitationsPage.tsx",
