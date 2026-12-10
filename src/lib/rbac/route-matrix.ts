@@ -17,7 +17,8 @@ export type RouteGuard =
   | "public"
   | "ProtectedRoute"
   | "AdminRoute"
-  | "DevRoute";
+  | "DevRoute"
+  | "SicoobRoute";
 
 export interface RbacRouteEntry {
   path: string;
@@ -53,7 +54,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/comparar-publica/:token", label: "Comparação pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/dossie/:token", label: "Dossiê público", guard: "public", role: "public", mfaAal2: false, category: "public" },
   { path: "/magic-up-publico/:token", label: "Imagem Magic Up pública", guard: "public", role: "public", mfaAal2: false, category: "public" },
-  { path: "/auth/callback", label: "Callback SSO", guard: "public", role: "public", mfaAal2: false, category: "public" },
+  { path: "/sso/callback", label: "Callback SSO", guard: "public", role: "public", mfaAal2: false, category: "public" },
 
   // ─── Autenticadas (qualquer papel logado) ────────────────────────────
   { path: "/", label: "Início / Catálogo", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "catalog" },
@@ -72,7 +73,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/estoque", label: "Dashboard de Estoque", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
   { path: "/inteligencia-comercial", label: "Inteligência Comercial", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
   { path: "/ferramentas/bi", label: "Business Intelligence", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user" },
-  { path: "/tendencias", label: "Tendências", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin" },
+  { path: "/tendencias", label: "Tendências", guard: "ProtectedRoute", role: "authenticated", mfaAal2: false, category: "user", notes: "Vive em productRoutes, sob ProtectedRoute (ADM-13)." },
 
   // ─── Admin (gestão funcional, exige AAL2) ─────────────────────────────
   { path: "/admin/usuarios", label: "Usuários", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin / has_role(_,'admin')", category: "admin" },
@@ -114,6 +115,32 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/admin/notificacoes", label: "Hub de notificações", guard: "AdminRoute", role: "admin", mfaAal2: true, rlsHelper: "is_admin", category: "admin", notes: "Canais de entrega (notification_channels) e modelos de texto (notification_templates); leitura e escrita só is_admin()." },
   { path: "/admin/design-system/colors", label: "Cores do design system", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "admin", notes: "Documentação dos tokens de cor; rota vive em App.tsx sob AdminRoute." },
   { path: "/admin/saude-testes", label: "Saúde dos testes", guard: "AdminRoute", role: "admin", mfaAal2: true, category: "ops", notes: "Painel de cobertura e resultados; rota vive em App.tsx sob AdminRoute." },
+
+  // ─── Sicoob (guard SicoobRoute, papel por SICOOB_ROUTE_ACCESS) ────────
+  // A lista abaixo espelha src/lib/access/role-policy.ts: o que manda em produção
+  // é rolesForSicoobPath; aqui fica o retrato auditável da mesma regra.
+  { path: "/pa/verba", label: "Verba do PA", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin", notes: "Carteira de verba do PA (SICOOB_ROUTE_ACCESS)." },
+  { path: "/dashboard-pa", label: "Dashboard do PA", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin", notes: "Painel do posto de atendimento." },
+  { path: "/gestor", label: "Dashboard do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Gestor Singular." },
+  { path: "/gestor/orcamentos", label: "Orçamentos do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/centros-custo", label: "Centros de custo", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Rateio da verba." },
+  { path: "/gestor/compras", label: "Compras do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/agregados", label: "Pedidos consolidados", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin" },
+  { path: "/gestor/convites", label: "Convites", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/aprovacoes", label: "Aprovações do gestor", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin" },
+  { path: "/gestor/delegacoes", label: "Delegação de aprovação", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "SIC-063: o titular delega a aprovação sem passar por supervisor." },
+  { path: "/gestor/verbas", label: "Verbas do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Gravar verba exige gestor_compras ou administração." },
+  { path: "/gestor/metas", label: "Metas", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/alertas", label: "Alertas do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/gestor/auditoria", label: "Auditoria do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "audit" },
+  { path: "/vendedor/dashboard", label: "Dashboard do vendedor", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user", notes: "Carteira do vendedor cooperado." },
+  { path: "/relatorios/sicoob", label: "Relatórios Sicoob", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/kpis/sicoob", label: "KPIs Sicoob", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/sicoob/pedidos", label: "Pedidos Sicoob", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user" },
+  { path: "/sicoob/pedidos/kanban", label: "Kanban de pedidos Sicoob", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user" },
+  { path: "/sicoob/pedidos/:id", label: "Detalhe do pedido Sicoob", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user" },
+  { path: "/sicoob/logistica", label: "Logística Sicoob", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
+  { path: "/sicoob/vendas", label: "Painel de vendas Sicoob", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user" },
 
   // ─── Dev / Técnicas (exigem AAL2 + role dev) ──────────────────────────
   { path: "/sicoob/qa/preflight", label: "Pré-flight Sicoob", guard: "DevRoute", role: "dev", mfaAal2: true, category: "ops" },

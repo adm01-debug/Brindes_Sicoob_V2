@@ -462,20 +462,22 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### 6. Orçamento e versionamento
 
 ### SIC-050  Autorização de status por escopo: corrigida no SQL, falta a versão da tela
-- Status: PARCIAL
+- Status: RESOLVIDO (2026-12-09)
 - Origem: `revisao-do-plano-2026-10-01.md:38,52-56` (P034/P036/P037); matriz P033
-- Evidência no código: corrigido — `20260928182000:46-59` autoriza antes do `CONTINUE` idempotente, e `:141-142` revoga `assert_quote_transition`. Pendente — `src/services/quoteStatusTransition.ts:34-46` relê `row_version` imediatamente antes da RPC, o que anula o controle de concorrência da tela (P033). A reprodução negativa não está nos testes Vitest (`docs/execucao/revisao-plano-20261001/reproduzir-status-fora-escopo.py` é sonda).
-- O que falta: serviço e UI — transportar a versão observada pela tela; teste de regressão negativo no conjunto de CI.
-- Impacto no negócio: duas pessoas mudando o status ao mesmo tempo podem sobrescrever a decisão uma da outra.
+- Evidência no código: `20260928182000:46-59` autoriza antes do retorno idempotente e `:141-142` revoga o EXECUTE de `assert_quote_transition`. A parte da tela entrou depois: `src/services/quoteStatusTransition.ts:31-50` lê `row_version` imediatamente antes de chamar `bulk_update_quote_status_atomic` e envia `p_expected_row_versions`; `src/hooks/quotes/useQuotes.ts:128-148` faz o mesmo no arraste do kanban. Versão defasada é rejeitada pelo banco, então duas pessoas não sobrescrevem a decisão uma da outra.
+- O que falta: nada na tela. A reprodução negativa em script (`reproduzir-status-fora-escopo.py`) continua sendo sonda manual, não teste de CI.
+- Impacto no negócio: duas pessoas mudando o status ao mesmo tempo não sobrescrevem mais a decisão uma da outra.
 - Esforço: P
 - Prioridade: P2
+- Verificado em 2026-12-09: leitura do fonte em `origin/main`. Nenhuma alteração de código nesta entrega.
 
 ### SIC-051  Idempotência do salvamento incompleta
-- Status: PARCIAL
-- Origem: `revisao-do-plano-2026-10-01.md:39` (P042/P048/P058)
-- Evidência no código: corrigido — `20260928173500:12-35,106-107` (só SELECT/INSERT, SHA-256 com histórico). Pendente — a chave de criação fica só em `useRef` (`useQuoteBuilderState.ts:283,394,603`) e se perde ao remontar ou recarregar. A edição chama `save_quote_atomic` sem chave (`QuoteService.ts:223`), então um retry após perder a resposta dá 40001. A política INSERT do ledger (`20260928173500:24-35`) deixa o cliente pré-registrar chaves.
-- O que falta: persistir a intenção com o rascunho, contrato idempotente para edição e INSERT no ledger só via RPC.
-- Impacto no negócio: em rede ruim, o vendedor ou PA pode gerar orçamento duplicado ou ver erro em algo que já salvou.
+- Status: PARCIAL (avançou em 2026-12-09)
+- Origem: matriz P035; `revisao-do-plano-2026-10-01.md:57`
+- Evidência: `save_quote_graph_atomic` já aceita `p_idempotency_key` e devolve o mesmo resultado em chamada repetida (`20261005201500:96-130`). Hoje o fluxo de EDIÇÃO ainda não envia chave: `useQuoteBuilderState` só aplica `idempotencyKey` no ramo de criação (`:357`) e `useQuotes.createQuote` exige o campo (`:81`), com a chave vinda de `src/lib/quotes/quote-create-key.ts`.
+- Avanço desde o levantamento: a criação já é idempotente e a chave é estável por rascunho, então em rede ruim o vendedor não gera mais orçamento duplicado ao salvar pela primeira vez.
+- O que falta: contrato idempotente para a edição do orçamento (`updateQuote`), reusando a mesma chave por rascunho.
+- Impacto no negócio: o risco de duplicidade sobrou só na edição; criar orçamento em rede ruim está resolvido.
 - Esforço: M
 - Prioridade: P1
 
@@ -557,13 +559,14 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-063  Delegação de aprovação inacessível ao titular pela UI
-- Status: PARCIAL
+- Status: RESOLVIDO (2026-12-09)
 - Origem: matriz P085/P086
-- Evidência no código: a RPC usa o próprio ator como delegante (`20260927203000:122-150`), mas a tela fica em `/admin/sicoob` (`SicoobManagementPage.tsx:42-45,69-71`), restrita a supervisor (SIC-017)
-- O que falta: UI — expor a delegação ao `gestor_compras`/`comprador_singular` no escopo `/gestor`.
-- Impacto no negócio: um gestor de férias não consegue delegar e as aprovações param.
+- Evidência no código: a RPC usa o próprio ator como delegante (`20260927203000:122-150`). A tela existia só em `/admin/sicoob`, restrita a supervisor. Agora há rota própria: `src/routes/config/sicoob-rbac.ts:22` registra `/gestor/delegacoes`, `src/lib/access/role-policy.ts:42` libera a rota para `MANAGERS` e `src/pages/sicoob/GestorDelegationsPage.tsx` renderiza `ApprovalDelegationsTab`.
+- O que falta: nada.
+- Impacto no negócio: o gestor de férias delega a aprovação sem depender de supervisor, e as aprovações não param.
 - Esforço: P
 - Prioridade: P2
+- Verificado em 2026-12-09: leitura do fonte em `origin/main`. Nenhuma alteração de código nesta entrega.
 
 ### SIC-064  Propostas institucionais comparáveis e escolha de fornecedor
 - Status: NAO_INICIADA
