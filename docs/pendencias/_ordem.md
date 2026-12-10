@@ -281,7 +281,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 275 | FE-006 | P2 | ORFA | "Estrutura SICOOB" sem páginas dedicadas |
 | 276 | FE-007 | P2 | STUB/MOCK | Command palette (⌘K) com destinos e ações sem efeito |
 | 277 | FE-008 | P2 | NAO_INICIADA | Central de Ajuda inexistente |
-| 278 | FE-009 | P2 | ORFA | 35 rotas sem nenhum ponto de entrada na navegação |
+| 278 | FE-009 | P3 | PARCIAL | Rotas sem entrada: só 8 reais (7 duplicatas mortas + /dropbox), não 35 |
 | 279 | FE-011 | P2 | PARCIAL | Contadores de pendência da sidebar nunca aparecem |
 | 280 | FE-013 | P2 | NAO_INICIADA | "Minha conta" / perfil do usuário não existe (redirects temporários) |
 | 281 | FE-014 | P2 | PARCIAL | "SSOT" de rotas divergente: matriz RBAC e `docs/ROUTES.md` |
