@@ -5,11 +5,14 @@
  * Usage:
  *   const { data } = await untypedFrom<MyType>("my_table").select("*").eq("id", id);
  */
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from '@/integrations/supabase/client';
 
 type UntypedError = { message: string } | null;
 
-export interface UntypedFilterBuilder<T> extends PromiseLike<{ data: T[] | null; error: UntypedError }> {
+export interface UntypedFilterBuilder<T> extends PromiseLike<{
+  data: T[] | null;
+  error: UntypedError;
+}> {
   eq(column: string, value: unknown): UntypedFilterBuilder<T>;
   neq(column: string, value: unknown): UntypedFilterBuilder<T>;
   gte(column: string, value: unknown): UntypedFilterBuilder<T>;
@@ -42,17 +45,18 @@ export interface UntypedQueryBuilder<T> {
  * cumpriu função nenhuma além de barrar o caso de uso pretendido.
  */
 export function untypedFrom<T extends object = Record<string, unknown>>(
-  table: string
+  table: string,
 ): UntypedQueryBuilder<T> {
   return supabase.from(table as never) as UntypedQueryBuilder<T>;
 }
 
 // Known untyped table names for documentation
 export type UntypedTable =
-  | "product_component_locations"
-  | "product_component_location_techniques"
-  | "product_group_components"
-  | "product_group_locations"
-  | "product_group_location_techniques"
-  | "password_reset_requests"
-  | "roles";
+  | 'product_component_locations'
+  | 'product_component_location_techniques'
+  | 'product_group_components'
+  | 'product_group_locations'
+  | 'product_group_location_techniques'
+  | 'password_reset_requests'
+  | 'roles'
+  | 'sincronizacoes_execucoes';
