@@ -1,16 +1,16 @@
 # FE-090 — Painel financeiro do pedido com margem fixa de 32%
 
 - Origem: 9. Pedidos e gestão de compras (Frontend núcleo)
-- Status auditoria: STUB/MOCK | Prioridade: P2 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
 - Impacto no negocio: o gestor vê uma margem inventada no pedido.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+src/components/orders/FinancialPanel.tsx:40 ja nao mostra 'Margem estimada: 32%'; agora exibe 'Margem: não calculada neste pedido' quando nao ha custo real para calcular, em vez de inventar um numero.
 
 ## O que falta (auditoria)
 
-calcular a margem com custo real ou remover.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ calcular a margem com custo real ou remover.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): src/components/orders/FinancialPanel.tsx:40 mostra o texto 'não calculada neste pedido' no lugar do valor fixo de 32%.

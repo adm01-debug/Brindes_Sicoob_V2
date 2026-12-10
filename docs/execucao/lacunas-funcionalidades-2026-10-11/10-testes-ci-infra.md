@@ -43,11 +43,12 @@ Também é importante a **QA-44 (P1)**: o inventário de runtime usado pelo `ci.
 ### A. Testes unitários (Vitest / Deno)
 
 ### QA-01  Gate de cobertura de 80% restrito a 9 arquivos
-- Status: PARCIAL
-- Origem: `.github/workflows/ci.yml:66-67` ("Executar a suíte completa com gate de cobertura"); `package.json:12` (`test:coverage:ci`, statements=80, branches=75)
-- Evidência: `vitest.config.ts:39-49`: `coverage.include` lista só 9 arquivos (aprovação pública, `fulfillmentService`, `documentIngestService`, `orderFinancials` e dois módulos de `sicoob-document-ingest`). `src` tem cerca de 1.898 arquivos `.ts/.tsx`.
-- O que falta: medir `src/**`, com limite mínimo por módulo crítico (orçamento, verba, pedidos, RBAC) e regra de não-regressão.
-- Impacto no negócio: o "80% de cobertura" divulgado vale para menos de 1% do sistema, e regressões no restante passam sem alarme.
+- Status: PARCIAL (avançou em 2026-12-09)
+- Origem: `.github/workflows/ci.yml:66-67` ("Executar a suíte completa com gate de cobertura"); `package.json` (`test:coverage:ci`)
+- Evidência: `vitest.config.ts:65-81` mantém `coverage.include` com 9 arquivos (aprovação pública, `fulfillmentService`, `documentIngestService`, `orderFinancials` e dois módulos de `sicoob-document-ingest`), de cerca de 1.898 arquivos `.ts/.tsx` em `src`.
+- Avanço desde o levantamento: `scripts/coverage-ratchet.mjs` mede o `src/` inteiro, trava o piso em `scripts/coverage-baseline.json` (statements 23,38; branches 18,25; functions 20,37; lines 25,29) e roda em `.github/workflows/ci.yml:110`. Regressão global agora quebra o build.
+- O que falta: limite mínimo por módulo crítico (orçamento, verba, pedidos, RBAC) e subir o piso rumo aos 80%.
+- Impacto no negócio: o piso global não cai mais em silêncio, mas o "80% de cobertura" continua valendo para menos de 1% do sistema.
 - Esforço: M
 - Prioridade: P1
 

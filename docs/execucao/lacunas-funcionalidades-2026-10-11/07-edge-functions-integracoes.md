@@ -30,7 +30,7 @@ Fatos estruturais:
 5. **EDG-05** — As telas de administração do catálogo (produtos, fornecedores, técnicas, imagens, vídeos, tags, materiais, kits) disparam ~81 escritas que o `external-db-bridge` recusa com `CATALOG_READ_ONLY`.
 6. **EDG-01** — Toda a IA (17 funções: chat especialista, mockup, Magic Up, busca semântica/visual, BI copilot, voz) depende de `LOVABLE_API_KEY` sem configuração confirmada no projeto canônico.
 7. **EDG-21** — E-mails de aprovação Sicoob (outbox) e OTP do step-up dependem de `RESEND_API_KEY`/`NOTIFICATION_FROM_EMAIL` "não verificados" e de homologação Slack/Resend nunca feita.
-8. **EDG-12** — Sincronização de orçamento com o Bitrix usa mapa fixo de 7 e-mails de vendedores da Promo Brindes, não tem fila/retry e descarta itens sem `bitrix_product_id`.
+8. **EDG-12** (atualizado 09/12/2026) — a sincronização de orçamento com o Bitrix deixou o mapa fixo de 7 e-mails: `sync-quote-bitrix/index.ts` lê `public.seller_bitrix_map` (7 vendedores ativos em produção), tem disjuntor com retry (`fetchWithBreaker`) e recusa o envio quando nenhum item tem `bitrix_product_id`. Seguem pendentes a cor por vendedor e o reenvio automático quando o n8n falha.
 9. **EDG-16** — Segredos HMAC de webhooks cadastrados pela UI vão para o banco, mas as funções só leem variáveis de ambiente: saídas sem assinatura e entradas sempre 401.
 10. **EDG-32** — `verify-email` (pública, órfã) confirma o e-mail de qualquer conta só com o UUID do usuário.
 
@@ -324,11 +324,17 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-12  `sync-quote-bitrix`: fluxo ativo, porém incompleto
-- Status: PARCIAL
+- Status: PARCIAL (avançou em 2026-12-09)
 - Origem: E2E "orçamento é salvo localmente e enfileirado para retry" (`e2e/flows/p0/03-quote-blocked.spec.ts:11`, `test.skip`); `docs/OBSERVABILITY.md` rota crítica `quote.syncBitrix`.
-- Evidência no código: mapa fixo de 7 e-mails da Promo Brindes → ID de vendedor Bitrix (`sync-quote-bitrix/index.ts:11-19`), vendedor fora do mapa segue sem `seller_id` (`226-229`); cor nunca enviada (`item.color` em `265`, coluna é `color_name`); itens sem `bitrix_product_id` descartados (`246-254`); chamada ao n8n sem autenticação (`426-430`); sem fila/retry, apenas disjuntor; o ID devolvido é gravado pelo navegador (`src/pages/quote-view/QuoteBitrixSync.ts:81-87`); depende de `N8N_QUOTE_WEBHOOK_URL` (só env, `219-223`).
-- O que falta: tabela de vínculo vendedor↔Bitrix no banco, corrigir `color_name`, assinar o webhook do n8n, fila durável com retry e persistência server-side do ID.
-- Impacto no negócio: orçamento de vendedor novo entra no CRM sem responsável, sem cor e podendo perder itens; falha do n8n exige reenvio manual.
+- Evidência no código (estado em `origin/main`):
+  - vínculo vendedor ↔ Bitrix deixou de ser mapa fixo: `index.ts:305-322` lê `public.seller_bitrix_map` e resolve por e-mail do dono do orçamento via `sync-rules.ts:26`; tabela medida em produção com 7 vendedores, 7 ativos (09/12/2026);
+  - cor deixou de ser descartada: `color_name` entra no nome do produto (`index.ts:359-361`);
+  - itens sem `bitrix_product_id` não são mais descartados em silêncio: o envio é recusado com `items_without_bitrix_id` e mensagem ao usuário (`index.ts:345-348`);
+  - webhook passa a ser assinado: `X-Timestamp` + `X-Signature` HMAC por `signWebhookBody` quando `N8N_QUOTE_WEBHOOK_SECRET` existe (`index.ts:524-530`);
+  - chamada protegida por disjuntor e retry de transporte (`fetchWithBreaker`, `index.ts:532`);
+  - `bitrix_quote_id` não é mais gravado pelo navegador: o n8n resolve criar/atualizar pelo `quote_id` interno (`index.ts:324-329`).
+- O que falta: fila durável com reenvio automático quando o n8n falha (hoje é disjuntor + nova tentativa manual), e a validação da assinatura do lado do n8n (segredo e decisão do dono).
+- Impacto no negócio: orçamento de vendedor novo entra no CRM com responsável; o que sobrou é o reenvio manual quando o n8n cai.
 - Esforço: M
 - Prioridade: P1
 
@@ -616,13 +622,14 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P1
 
 ### EDG-42  Auditoria de órfãos: botão "Executar agora" sempre falha
-- Status: PARCIAL
+- Status: RESOLVIDO (2026-12-09)
 - Origem: `ownership-audit/index.ts:3-10` ("Invocada via cron diário … ou manualmente por admin").
-- Evidência no código: `requireInternalService` em `ownership-audit/index.ts:21`; o admin chama do navegador em `src/pages/admin/OwnershipAuditAdminPage.tsx:428-445`, sem como enviar o segredo → 401/503; sem cron (EDG-41).
-- O que falta: caminho admin com `authorize(supervisor)` e caminho cron com segredo.
-- Impacto no negócio: registros sem dono não são detectados nem sob demanda.
+- Evidência no código: a função passou a aceitar os dois caminhos — segredo interno, para o `pg_cron` `sicoob-ownership-audit` (EDG-41), e `authorize(req, { requireRole: "dev" })`, para o botão de `src/pages/admin/OwnershipAuditAdminPage.tsx:428-445`. O próprio fonte registra o motivo: "DOC-30: autorização mista … antes só o segredo era aceito, então a UI nunca conseguia disparar".
+- O que falta: nada.
+- Impacto no negócio: registros sem dono agora podem ser detectados sob demanda pelo painel, além da rotina diária.
 - Esforço: P
 - Prioridade: P2
+- Verificado em 2026-12-09: leitura do fonte em `origin/main`. Nenhuma alteração de código nesta entrega, a lacuna já estava fechada.
 
 ### EDG-43  Monitores de erro sem execução e sem substituto
 - Status: PARCIAL

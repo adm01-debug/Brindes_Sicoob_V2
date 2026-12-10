@@ -7,9 +7,41 @@ import {
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
+
+export interface AjusteDeVerba {
+  id: string;
+  campo: string;
+  valor_anterior: number | null;
+  valor_novo: number | null;
+  actor_id: string | null;
+  observacoes: string | null;
+  created_at: string;
+}
+
+const RUBRICA_DO_CAMPO: Record<string, string> = {
+  verba_total: "Verba total",
+  limite_alcada: "Limite de alçada",
+  observacoes: "Observações",
+  criacao: "Criação da verba",
+};
+
+export function rubricaDoAjuste(campo: string): string {
+  return RUBRICA_DO_CAMPO[campo] ?? campo;
+}
+
+/** `pa_budget_adjustments.actor_id` referencia `auth.users`, sem FK pra `profiles`: o nome exige um
+ * segundo select, não um embed do PostgREST. */
+async function buscarNomesDosAtores(actorIds: (string | null)[]): Promise<Record<string, string>> {
+  const ids = Array.from(new Set(actorIds.filter((id): id is string => !!id)));
+  if (ids.length === 0) return {};
+  const { data, error } = await supabase.from("profiles").select("user_id, full_name").in("user_id", ids);
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map((p) => [p.user_id, p.full_name || "Usuário sem nome"]));
+}
 
 export interface LancamentoDeVerba {
   id: string;
@@ -197,6 +229,60 @@ function ResumoDosTotais({
   );
 }
 
+function TabelaDeAjustes({
+  ajustes,
+  nomesDosAtores,
+}: {
+  ajustes: AjusteDeVerba[];
+  nomesDosAtores: Record<string, string>;
+}) {
+  if (ajustes.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground py-4 text-center">
+        Nenhum ajuste registrado nesta competência.
+      </p>
+    );
+  }
+  return (
+    <div className="border rounded-md">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Quando</TableHead>
+            <TableHead>Campo</TableHead>
+            <TableHead>Anterior → novo</TableHead>
+            <TableHead>Quem</TableHead>
+            <TableHead>Observação</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {ajustes.map((a) => (
+            <TableRow key={a.id}>
+              <TableCell className="whitespace-nowrap text-xs">
+                {new Date(a.created_at).toLocaleString("pt-BR")}
+              </TableCell>
+              <TableCell>
+                <Badge variant="secondary">{rubricaDoAjuste(a.campo)}</Badge>
+              </TableCell>
+              <TableCell className="text-xs whitespace-nowrap">
+                {a.valor_anterior === null && a.valor_novo === null
+                  ? "—"
+                  : `${a.valor_anterior === null ? "—" : formatCurrency(a.valor_anterior)} → ${
+                      a.valor_novo === null ? "—" : formatCurrency(a.valor_novo)
+                    }`}
+              </TableCell>
+              <TableCell className="text-xs">
+                {a.actor_id ? nomesDosAtores[a.actor_id] ?? "Carregando…" : "Sistema"}
+              </TableCell>
+              <TableCell className="text-xs max-w-[18rem]">{a.observacoes || "—"}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
 export interface PropsDoDetalhe {
   aberto: boolean;
   aoMudarAbertura: (aberto: boolean) => void;
@@ -251,7 +337,9 @@ function ConteudoDoLivro({
   );
 }
 
-export function BudgetEntriesDialog({ aberto, aoMudarAbertura, paId, paNome, ano, mes, gatilhoAtual }: PropsDoDetalhe) {
+/** Agrupa as 4 queries do diálogo (livro, conciliação, ajustes e nomes dos atores) para manter
+ * `BudgetEntriesDialog` abaixo do limite de complexidade do lint. */
+function useDetalheDaVerba(paId: string, ano: number, mes: number, aberto: boolean) {
   const lancamentosQuery = useQuery({
     queryKey: ["pa_budget_entries", paId, ano, mes],
     enabled: aberto && !!paId,
@@ -287,8 +375,96 @@ export function BudgetEntriesDialog({ aberto, aoMudarAbertura, paId, paNome, ano
     },
   });
 
-  const lancamentos = lancamentosQuery.data ?? [];
+  const ajustesQuery = useQuery({
+    queryKey: ["pa_budget_adjustments", paId, ano, mes],
+    enabled: aberto && !!paId,
+    refetchOnMount: "always",
+    staleTime: 0,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("pa_budget_adjustments")
+        .select("id, campo, valor_anterior, valor_novo, actor_id, observacoes, created_at")
+        .eq("pa_id", paId)
+        .eq("ano", ano)
+        .eq("mes", mes)
+        .order("created_at", { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as AjusteDeVerba[];
+    },
+  });
+
+  const ajustes = ajustesQuery.data ?? [];
+  const nomesDosAtoresQuery = useQuery({
+    queryKey: ["pa_budget_adjustments_actors", paId, ano, mes, ajustes.map((a) => a.actor_id).join(",")],
+    enabled: ajustes.length > 0,
+    queryFn: () => buscarNomesDosAtores(ajustes.map((a) => a.actor_id)),
+  });
+
+  return { lancamentosQuery, reconciliacaoQuery, ajustesQuery, nomesDosAtoresQuery, ajustes };
+}
+
+function AbaLancamentos({
+  lancamentosQuery,
+  reconciliacaoQuery,
+  lancamentos,
+}: {
+  lancamentosQuery: ReturnType<typeof useQuery<LancamentoDeVerba[]>>;
+  reconciliacaoQuery: ReturnType<typeof useQuery<ReconciliacaoDeVerba | null>>;
+  lancamentos: LancamentoDeVerba[];
+}) {
   const carregando = lancamentosQuery.isLoading || reconciliacaoQuery.isLoading;
+  return (
+    <>
+      <AvisosDeFalha reconciliacao={reconciliacaoQuery} lancamentos={lancamentosQuery} />
+      {carregando && (
+        <div className="flex items-center gap-2 text-sm text-muted-foreground py-6 justify-center">
+          <Loader2 className="h-4 w-4 animate-spin" /> Carregando lançamentos…
+        </div>
+      )}
+      {!carregando && (lancamentosQuery.isError || reconciliacaoQuery.isError) && (
+        <p className="text-sm text-muted-foreground py-6 text-center">
+          Não foi possível ler o livro desta competência. Os totais ficam ocultos até a leitura
+          funcionar — ausência de lançamentos não foi confirmada.
+        </p>
+      )}
+      {!carregando && !lancamentosQuery.isError && !reconciliacaoQuery.isError && (
+        <ConteudoDoLivro reconciliacao={reconciliacaoQuery.data ?? null} lancamentos={lancamentos} />
+      )}
+    </>
+  );
+}
+
+function AbaAjustes({
+  ajustesQuery,
+  ajustes,
+  nomesDosAtores,
+}: {
+  ajustesQuery: ReturnType<typeof useQuery<AjusteDeVerba[]>>;
+  ajustes: AjusteDeVerba[];
+  nomesDosAtores: Record<string, string>;
+}) {
+  if (ajustesQuery.isError) {
+    return (
+      <p className="text-sm text-destructive py-6 text-center">
+        Falha ao ler os ajustes: {(ajustesQuery.error as Error)?.message ?? "erro desconhecido"}
+      </p>
+    );
+  }
+  if (ajustesQuery.isLoading) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-muted-foreground py-6 justify-center">
+        <Loader2 className="h-4 w-4 animate-spin" /> Carregando ajustes…
+      </div>
+    );
+  }
+  return <TabelaDeAjustes ajustes={ajustes} nomesDosAtores={nomesDosAtores} />;
+}
+
+export function BudgetEntriesDialog({ aberto, aoMudarAbertura, paId, paNome, ano, mes, gatilhoAtual }: PropsDoDetalhe) {
+  const { lancamentosQuery, reconciliacaoQuery, ajustesQuery, nomesDosAtoresQuery, ajustes } =
+    useDetalheDaVerba(paId, ano, mes, aberto);
+
+  const lancamentos = lancamentosQuery.data ?? [];
   const competencia = `${String(mes).padStart(2, "0")}/${ano}`;
   // onCloseAutoFocus sobrescreve a limpeza do DialogContent, entao a rolagem
   // fica a cargo do hook, que respeita outras sobreposicoes abertas.
@@ -313,24 +489,28 @@ export function BudgetEntriesDialog({ aberto, aoMudarAbertura, paId, paNome, ano
             comprometido.
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4 max-h-[70vh] overflow-y-auto pr-1">
-          <AvisosDeFalha reconciliacao={reconciliacaoQuery} lancamentos={lancamentosQuery} />
-          {carregando ? (
-            <div className="flex items-center gap-2 text-sm text-muted-foreground py-6 justify-center">
-              <Loader2 className="h-4 w-4 animate-spin" /> Carregando lançamentos…
-            </div>
-          ) : lancamentosQuery.isError || reconciliacaoQuery.isError ? (
-            <p className="text-sm text-muted-foreground py-6 text-center">
-              Não foi possível ler o livro desta competência. Os totais ficam ocultos até a leitura
-              funcionar — ausência de lançamentos não foi confirmada.
-            </p>
-          ) : (
-            <ConteudoDoLivro
-              reconciliacao={reconciliacaoQuery.data ?? null}
+        <Tabs defaultValue="lancamentos" className="max-h-[70vh] flex flex-col">
+          <TabsList>
+            <TabsTrigger value="lancamentos">Lançamentos</TabsTrigger>
+            <TabsTrigger value="ajustes">
+              Ajustes de verba{ajustes.length > 0 ? ` (${ajustes.length})` : ""}
+            </TabsTrigger>
+          </TabsList>
+          <TabsContent value="lancamentos" className="space-y-4 overflow-y-auto pr-1">
+            <AbaLancamentos
+              lancamentosQuery={lancamentosQuery}
+              reconciliacaoQuery={reconciliacaoQuery}
               lancamentos={lancamentos}
             />
-          )}
-        </div>
+          </TabsContent>
+          <TabsContent value="ajustes" className="space-y-4 overflow-y-auto pr-1">
+            <AbaAjustes
+              ajustesQuery={ajustesQuery}
+              ajustes={ajustes}
+              nomesDosAtores={nomesDosAtoresQuery.data ?? {}}
+            />
+          </TabsContent>
+        </Tabs>
       </DialogContent>
     </Dialog>
   );

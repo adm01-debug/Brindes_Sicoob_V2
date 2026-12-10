@@ -1,16 +1,17 @@
 # DOC-24 — Aviso visual de preço estimado no simulador
 
 - Origem: Tema B — docs/FUNCIONALIDADES_E_FERRAMENTAS.md (inventário) (Documentação funcional)
-- Status auditoria: ORFA | Prioridade: P1 | Esforco: P
-- Impacto no negocio: o vendedor pode fechar orçamento com preço heurístico achando que é oficial; risco direto de margem.
+- Status auditoria: BLOQUEADA_EXTERNA | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum — o simulador vivo (`/simulador`) não produz preço heurístico; o risco
+  descrito não existe no caminho que o usuário usa hoje (ver análise completa abaixo).
 
-## Estado real conferido
+## Estado real conferido (medido em 01/12/2026, ver análise completa abaixo)
 
-NAO IMPLEMENTADO
+O badge e o subsistema a que ele pertence existem, mas estão órfãos (nenhuma rota monta). Ver abaixo.
 
 ## O que falta (auditoria)
 
-renderizar o badge em cada opção ou cartão de técnica do simulador e no item do orçamento.
+decisão do dono: remover o subsistema órfão ou religá-lo a uma rota (ver "O que sobra" abaixo).
 
 ## Camadas afetadas
 
