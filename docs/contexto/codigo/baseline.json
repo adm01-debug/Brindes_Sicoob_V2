@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee",
+  "commit": "6e9b2eca9587687db6a8bdc03604787229813e22",
   "branch": "main",
-  "data_commit": "2026-12-10T08:51:14Z",
+  "data_commit": "2026-12-10T10:48:38Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "6e9b2ec",
+    "data": "2026-12-10",
+    "assunto": "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)"
+   },
+   {
+    "sha": "662a92c",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)"
+   },
+   {
+    "sha": "07b63a6",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)"
+   },
+   {
+    "sha": "338a244",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)"
+   },
    {
     "sha": "070baff",
     "data": "2026-12-10",
@@ -111,37 +131,17 @@
     "sha": "77b5e42",
     "data": "2026-12-09",
     "assunto": "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)"
-   },
-   {
-    "sha": "9787145",
-    "data": "2026-12-09",
-    "assunto": "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)"
-   },
-   {
-    "sha": "8f1c764",
-    "data": "2026-12-09",
-    "assunto": "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)"
-   },
-   {
-    "sha": "7c85c4b",
-    "data": "2026-12-09",
-    "assunto": "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)"
-   },
-   {
-    "sha": "41b8063",
-    "data": "2026-12-09",
-    "assunto": "feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)"
    }
   ],
-  "arquivos_mudados_7d": 1157,
+  "arquivos_mudados_7d": 1174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 381
+    "mudancas": 374
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 139
+    "mudancas": 137
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -226,6 +226,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/pendencias/_ordem.md",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5889,
   "arquivos_codigo": 3660,
-  "linhas_codigo": 569522,
+  "linhas_codigo": 569514,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -884,7 +884,7 @@
   },
   "supabase/functions": {
    "arquivos": 263,
-   "linhas": 45310
+   "linhas": 45302
   },
   "tailwind.config.ts": {
    "arquivos": 1,

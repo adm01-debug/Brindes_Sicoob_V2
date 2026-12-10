@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee",
+  "sha": "6e9b2eca9587687db6a8bdc03604787229813e22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-10 08:51 UTC",
+  "generated_at": "2026-12-10 10:58 UTC",
   "files_total": 5889,
   "code_files": 4428,
-  "code_lines": 646556
+  "code_lines": 646548
  },
  "version": "1.3.2",
- "facts_hash": "a56c7ae4f142f780",
+ "facts_hash": "1107a25d5de25222",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -74821,7 +74821,7 @@
   {
    "module": "supabase/functions",
    "files": 263,
-   "lines": 45310,
+   "lines": 45302,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -266536,7 +266536,7 @@
   },
   "supabase/functions/connections-health-check/index.ts": {
    "path": "supabase/functions/connections-health-check/index.ts",
-   "lines": 286,
+   "lines": 284,
    "tables": [
     {
      "table": "workspace_notifications",
@@ -267053,7 +267053,7 @@
   },
   "supabase/functions/detect-new-device/index.ts": {
    "path": "supabase/functions/detect-new-device/index.ts",
-   "lines": 158,
+   "lines": 156,
    "tables": [
     {
      "table": "user_known_devices",
@@ -271829,7 +271829,7 @@
   },
   "supabase/functions/quote-sync/index.ts": {
    "path": "supabase/functions/quote-sync/index.ts",
-   "lines": 370,
+   "lines": 368,
    "tables": [
     {
      "table": "quotes",
@@ -272764,7 +272764,7 @@
   },
   "supabase/functions/send-scheduled-reports/index.ts": {
    "path": "supabase/functions/send-scheduled-reports/index.ts",
-   "lines": 171,
+   "lines": 169,
    "tables": [
     {
      "table": "scheduled_reports",
@@ -296869,10 +296869,66 @@
   }
  },
  "git": {
-  "sha": "070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee",
+  "sha": "6e9b2eca9587687db6a8bdc03604787229813e22",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "6e9b2ec",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)",
+    "files": [
+     "supabase/functions/connections-health-check/index.ts",
+     "supabase/functions/detect-new-device/index.ts",
+     "supabase/functions/quote-sync/index.ts",
+     "supabase/functions/send-scheduled-reports/index.ts"
+    ]
+   },
+   {
+    "sha": "662a92c",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)",
+    "files": [
+     "docs/pendencias/DOC-03-flow-em-modo-crm-an-lise-do-cliente-inalcan-vel.md",
+     "docs/pendencias/DOC-21-metas-de-vendas.md",
+     "docs/pendencias/DOC-44-adr-0008-soft-delete-unificado.md",
+     "docs/pendencias/EDG-40-config-toml-n-o-declara-gateway-das-fun-es-com-a.md",
+     "docs/pendencias/FE-014-ssot-de-rotas-divergente-matriz-rbac-e-docs-rout.md",
+     "docs/pendencias/FE-031-hist-rico-de-pre-o-do-produto-n-o-exibido.md",
+     "docs/pendencias/FE-122-calculadora-did-tica-de-personaliza-o-sem-rota.md",
+     "docs/pendencias/FE-151-relat-rios-agendados-sem-disparo.md",
+     "docs/pendencias/FE-160-login-social-google-sso-desligado.md",
+     "docs/pendencias/PLA-X01-ui-administrativa-grava-no-cat-logo-externo-que-.md",
+     "docs/pendencias/PLB-37-delega-o-restrita-sem-arte-e-s-no-painel-admin.md",
+     "docs/pendencias/PLC-52-magic-up-colaborativo-coment-rios-compartilhamen.md",
+     "docs/pendencias/PLC-53-m-dulo-white-label-de-compara-o-sem-importador.md",
+     "docs/pendencias/SIC-011-vocabul-rio-legado-de-pap-is-em-c-digo-e-rls-viv.md",
+     "docs/pendencias/SIC-050-autoriza-o-de-status-por-escopo-corrigida-no-sql.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "07b63a6",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)",
+    "files": [
+     "docs/pendencias/SIC-140-isolamento-entre-cooperativas-sem-prova-integrad.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
+   {
+    "sha": "338a244",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)",
+    "files": [
+     "docs/pendencias/PLA-T009-proveni-ncia-das-evid-ncias-heran-a-de-producao-.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "070baff",
     "date": "2026-12-10",
@@ -297277,64 +297333,12 @@
      "docs/agentes/cobertura-tabelas.md",
      "docs/execucao/decisoes_pendentes.md"
     ]
-   },
-   {
-    "sha": "76be16a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(bi): remove o botão duplicado de compartilhar dossiê e fecha o EDG-09/38 na matriz de lacunas (#823)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "src/pages/BusinessIntelligencePage.tsx",
-     "tests/pages/BusinessIntelligencePage.share-dossier-unico.test.ts"
-    ]
-   },
-   {
-    "sha": "189e508",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(relatorio-mensal): cron fecha o mês anterior, destinatários admin por user_id e teto por IP no POST (#824)",
-    "files": [
-     "supabase/functions/monthly-health-report/index.ts",
-     "supabase/functions/monthly-health-report/report-data.test.ts",
-     "supabase/functions/monthly-health-report/report-data.ts",
-     "tests/edge-functions/monthly-health-report-contrato.test.ts"
-    ]
-   },
-   {
-    "sha": "b2d0f0d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(telemetria): error-monitor grava o alerta na coluna message e trata o erro do insert (#821)",
-    "files": [
-     "supabase/functions/error-monitor/index.ts",
-     "tests/edge-functions/error-monitor-contrato.test.ts"
-    ]
-   },
-   {
-    "sha": "13034b1",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
-     "tests/rls/redeem-coupon-execute.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    8
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    3
-   ],
-   [
-    "supabase/functions/error-monitor/index.ts",
-    2
+    11
    ],
    [
     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
@@ -297349,10 +297353,6 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    2
-   ],
-   [
     ".github/workflows/deploy-sicoob-functions.yml",
     2
    ],
@@ -297361,47 +297361,59 @@
     2
    ],
    [
+    "scripts/db/apply-sicoob-migrations.mjs",
+    2
+   ],
+   [
     "docs/execucao/decisoes_pendentes.md",
     2
    ],
    [
-    "docs/pendencias/PLC-38-rate-limiting-s-em-parte-das-fun-es-e-ausente-na.md",
+    "supabase/functions/connections-health-check/index.ts",
     1
    ],
    [
-    "supabase/functions/connections-auto-test/index.ts",
+    "supabase/functions/detect-new-device/index.ts",
     1
    ],
    [
-    "supabase/functions/dispatch-notification-queue/index.ts",
+    "supabase/functions/quote-sync/index.ts",
     1
    ],
    [
-    "supabase/functions/qa-block-monitor/index.ts",
+    "supabase/functions/send-scheduled-reports/index.ts",
     1
    ],
    [
-    "supabase/functions/seasonal-peak-reminders/index.ts",
+    "docs/pendencias/DOC-03-flow-em-modo-crm-an-lise-do-cliente-inalcan-vel.md",
     1
    ],
    [
-    "docs/pendencias/FE-091-filtro-de-pedidos-bot-o-aplicar-sem-a-o.md",
+    "docs/pendencias/DOC-21-metas-de-vendas.md",
     1
    ],
    [
-    "docs/pendencias/FE-092-al-ada-superior-diretoria-calculada-e-nunca-usad.md",
+    "docs/pendencias/DOC-44-adr-0008-soft-delete-unificado.md",
     1
    ],
    [
-    "docs/pendencias/FE-095-gest-o-de-compras-com-indicadores-inventados-e-a.md",
+    "docs/pendencias/EDG-40-config-toml-n-o-declara-gateway-das-fun-es-com-a.md",
     1
    ],
    [
-    "docs/pendencias/FE-097-hist-rico-de-aprova-es-sicoob-p-gina-rf-o.md",
+    "docs/pendencias/FE-014-ssot-de-rotas-divergente-matriz-rbac-e-docs-rout.md",
     1
    ],
    [
-    "docs/pendencias/FE-100-tela-de-clientes-com-kpis-fict-cios-e-bot-es-sem.md",
+    "docs/pendencias/FE-031-hist-rico-de-pre-o-do-produto-n-o-exibido.md",
+    1
+   ],
+   [
+    "docs/pendencias/FE-122-calculadora-did-tica-de-personaliza-o-sem-rota.md",
+    1
+   ],
+   [
+    "docs/pendencias/FE-151-relat-rios-agendados-sem-disparo.md",
     1
    ]
   ]

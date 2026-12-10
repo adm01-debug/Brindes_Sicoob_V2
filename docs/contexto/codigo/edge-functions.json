@@ -819,7 +819,7 @@
    "nome": "connections-health-check",
    "entrada": "supabase/functions/connections-health-check/index.ts",
    "arquivos": 2,
-   "linhas": 333,
+   "linhas": 331,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -938,7 +938,7 @@
    "nome": "detect-new-device",
    "entrada": "supabase/functions/detect-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 158,
+   "linhas": 156,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2863,7 +2863,7 @@
    "nome": "quote-sync",
    "entrada": "supabase/functions/quote-sync/index.ts",
    "arquivos": 1,
-   "linhas": 370,
+   "linhas": 368,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3261,7 +3261,7 @@
    "nome": "send-scheduled-reports",
    "entrada": "supabase/functions/send-scheduled-reports/index.ts",
    "arquivos": 4,
-   "linhas": 434,
+   "linhas": 432,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

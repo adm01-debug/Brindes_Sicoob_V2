@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `070baffdf2f7ea704fe281ddd38e7c1b0b70d9ee` (2026-12-10T08:51:14Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e9b2eca9587687db6a8bdc03604787229813e22` (2026-12-10T10:48:38Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5889 |
 | arquivos_codigo | 3660 |
-| linhas_codigo | 569522 |
+| linhas_codigo | 569514 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41165 nós · 69662 arestas · 2974 comunidades · grafo do commit `070baffd`
-- comunidades maiores: ref_lib (614), ref_components (524), @tanstack/react-query (376), lucide-react (308), ref_integrations (266), react (254), ref_node_fs (252), ref_pages (229), framer-motion (216), ref_contexts (212), react-router-dom (212), expert-chat/index.ts (201)
+- 41165 nós · 69671 arestas · 2971 comunidades · grafo do commit `6e9b2eca`
+- comunidades maiores: ref_lib (679), ref_components (570), ref_integrations (522), react (425), ref_node_fs (251), getCorsHeaders (249), lucide-react (241), ref_pages (238), framer-motion (224), react-router-dom (216), sonner (215), expert-chat/index.ts (202)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -534,13 +534,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/_shared/edge-authz-manifest.ts (15)
 - scripts/automation.config.json (13)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
+- docs/pendencias/_ordem.md (12)
 - src/integrations/supabase/types.ts (12)
 - .github/workflows/deploy-sicoob-functions.yml (11)
 - src/lib/rbac/route-matrix.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - src/components/layout/SidebarReorganized.tsx (10)
 - docs/agentes/cobertura-tabelas.md (9)
-- docs/pendencias/_ordem.md (9)
 - .github/workflows/ci.yml (8)
 
 ## Workflows
@@ -771,6 +771,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `6e9b2ec` fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)
+- 2026-12-10 `662a92c` docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)
+- 2026-12-10 `07b63a6` docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)
+- 2026-12-10 `338a244` docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)
 - 2026-12-10 `070baff` fix(plc38): aplica teto de requisicoes nas 5 funcoes publicas que faltavam (#855)
 - 2026-12-10 `9ad4eed` docs(pendencias): fecha lote 3/4 da varredura das 401 pendencias (29 itens) (#853)
 - 2026-12-10 `124ba2f` docs(pendencias): fecha lote 4/4 da varredura das 401 pendencias (19 itens) (#854)
@@ -782,10 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-10 `0785120` feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)
 - 2026-12-10 `8d33a32` docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)
 - 2026-12-09 `72bf330` fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)
-- 2026-12-09 `ebcd36d` docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)
-- 2026-12-09 `3fd1c18` feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)
-- 2026-12-09 `11f00ae` docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)
-- 2026-12-09 `370a3ec` ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
