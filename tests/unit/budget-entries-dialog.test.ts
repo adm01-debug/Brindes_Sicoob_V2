@@ -4,6 +4,7 @@ import {
   lancamentosSemPedido,
   normalizarReconciliacao,
   origemDoLancamento,
+  rubricaDoAjuste,
   totalDoLivro,
   type LancamentoDeVerba,
 } from '@/components/sicoob/BudgetEntriesDialog';
@@ -99,5 +100,18 @@ describe('normalizarReconciliacao', () => {
 
   it('nao aceita divergente verdadeiro vindo como texto', () => {
     expect(normalizarReconciliacao({ divergente: 'true' })?.divergente).toBe(false);
+  });
+});
+
+describe('rubricaDoAjuste', () => {
+  it('traduz os 4 campos validos da trilha (DB-45)', () => {
+    expect(rubricaDoAjuste('verba_total')).toBe('Verba total');
+    expect(rubricaDoAjuste('limite_alcada')).toBe('Limite de alçada');
+    expect(rubricaDoAjuste('observacoes')).toBe('Observações');
+    expect(rubricaDoAjuste('criacao')).toBe('Criação da verba');
+  });
+
+  it('devolve o proprio campo quando nao reconhece a rubrica', () => {
+    expect(rubricaDoAjuste('campo_novo')).toBe('campo_novo');
   });
 });
