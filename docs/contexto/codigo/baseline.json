@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0785120b6d6e21f888fe7d2642850730bbe50ed0",
+  "commit": "d983860b15fabeaf625623b8280af2d4881496de",
   "branch": "main",
-  "data_commit": "2026-12-10T01:27:03Z",
+  "data_commit": "2026-12-10T05:34:47Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "d983860",
+    "data": "2026-12-10",
+    "assunto": "feat(db44): implementa o painel de status da sincronizacao de cadastros externos (#850)"
+   },
+   {
+    "sha": "0aeae62",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha lote 1/4 da varredura das 401 pendencias (29 itens) (#849)"
+   },
+   {
+    "sha": "bdfbe1a",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha 15 pendências já resolvidas no código (ADM-19/27/35, SIC-111, EDG-3/15/16/22, DB-22/32/37/40, DO"
+   },
    {
     "sha": "0785120",
     "data": "2026-12-10",
@@ -116,32 +131,17 @@
     "sha": "13034b1",
     "data": "2026-12-09",
     "assunto": "fix(cupons): revoga o EXECUTE de PUBLIC em redeem_coupon e inclui a migration na allowlist (#822)"
-   },
-   {
-    "sha": "5154b0a",
-    "data": "2026-12-09",
-    "assunto": "fix(orcamentos): registra a observação do cliente na aprovação pública (EDG-29) (#820)"
-   },
-   {
-    "sha": "d2e676a",
-    "data": "2026-12-09",
-    "assunto": "feat(bitrix): liga o botão \"Sincronizar com CRM\" do orçamento à edge sync-quote-bitrix (#815)"
-   },
-   {
-    "sha": "df8a346",
-    "data": "2026-12-09",
-    "assunto": "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)"
    }
   ],
-  "arquivos_mudados_7d": 1021,
+  "arquivos_mudados_7d": 1075,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 380
+    "mudancas": 381
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 141
+    "mudancas": 140
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5886,
-  "arquivos_codigo": 3659,
-  "linhas_codigo": 569214,
+  "arquivos_total": 5889,
+  "arquivos_codigo": 3660,
+  "linhas_codigo": 569442,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 310,
   "migrations": 724,
   "cron_jobs": 44,
-  "testes": 1208,
+  "testes": 1209,
   "workflows": 21,
   "scripts": 139,
-  "docs_md": 977
+  "docs_md": 979
  },
  "por_pasta": {
   "docs/execucao": {
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1196,
-   "linhas": 179598
+   "linhas": 179744
   },
   "src/constants": {
    "arquivos": 3,
@@ -844,7 +844,7 @@
   },
   "src/lib": {
    "arquivos": 182,
-   "linhas": 24550
+   "linhas": 24554
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 243,
-   "linhas": 37275
+   "arquivos": 244,
+   "linhas": 37353
   },
   "tests/contexts": {
    "arquivos": 3,

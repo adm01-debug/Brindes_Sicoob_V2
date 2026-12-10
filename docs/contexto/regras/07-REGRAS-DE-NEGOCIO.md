@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0785120b6d` · branch `main` · 2026-12-10 01:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d983860b15` · branch `main` · 2026-12-10 05:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1401,9 +1401,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `done` | compara | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts` |
 | `status` | `down` | compara | `src/components/system/CloudStatusBanner.tsx`<br>`src/hooks/useCloudStatus.ts`<br>`src/lib/external-db/invoke.ts` |
 | `status` | `draft` | compara, escreve, filtra | `src/components/dashboard/MyRecentQuotesWidget.tsx`<br>`src/components/dashboard/RecentKitsWidget.tsx`<br>`src/components/magic-up/MagicUpCampaignPanel.tsx`<br>`src/components/quotes/QuoteBuilderSummaryColumn.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>… +17 |
+| `status` | `em_andamento` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | `status` | `em_dia` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/verificacoes.ts` |
 | `status` | `enviado_gestor` | filtra | `src/pages/GestorApprovalsPage.tsx`<br>`src/services/OrderService.ts` |
-| `status` | `erro` | compara, escreve | `src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
+| `status` | `erro` | compara, escreve | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx`<br>`src/components/admin/connections/GitHubConfigDriftPanel.tsx`<br>`supabase/functions/github-fix-config/fluxo.ts`<br>`supabase/functions/github-fix-config/verificacoes.ts`<br>`supabase/functions/sincronizar-cadastros-externos/index.ts` |
 | `status` | `error` | compara, escreve | `src/components/admin/connections/BitrixSyncPanel.tsx`<br>`src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/quotes/QuoteAutoSave.tsx`<br>… +19 |
 | `status` | `escalated_to_board` | compara | `src/pages/sicoob/orders/OrderDetailPage.tsx`<br>`src/pages/sicoob/orders/OrdersPage.tsx` |
 | `status` | `expired` | compara, escreve | `src/components/admin/security/SuspiciousTokensPanel.tsx`<br>`src/components/admin/security/keys/McpKeyDetailsDrawer.tsx`<br>`src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/pdf/PropostaComercialTailwind.tsx`<br>… +5 |
@@ -1443,6 +1444,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `out_of_stock` | compara | `src/components/inventory/StockDashboard.tsx`<br>`src/components/simulator/StockAlert.tsx`<br>`src/hooks/stock/stockAlerts.ts`<br>`src/types/stock.ts` |
 | `status` | `overdue` | compara | `src/components/sicoob/orders/OrderPaymentsTab.tsx` |
 | `status` | `paid` | compara, escreve | `src/components/sicoob/orders/OrderPaymentsTab.tsx`<br>`src/hooks/orders/extensions/useOrderPayments.ts` |
+| `status` | `parcial` | compara | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | `status` | `partial` | compara | `src/components/workflows/WorkflowCanvas.tsx` |
 | `status` | `partially_received` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `pass` | compara, escreve | `src/pages/admin/qa/QARunDetailPage.tsx`<br>`supabase/functions/full-op-diagnostics/index.ts`<br>`supabase/functions/sicoob-seed-qa/index.ts` |
@@ -1468,9 +1470,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
 | `status` | `revoked` | compara, escreve | `src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/kit-builder/KitShareLinkDialog.tsx`<br>`src/components/quotes/QuoteApprovalLinkCard.tsx`<br>`src/hooks/useKitShare.ts`<br>… +3 |
 | `status` | `running` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationQueuePanel.tsx`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`tests/p0/_mocks.ts` |
-| `status` | `saved` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
-| `status` | `saving` | compara | `src/components/quotes/QuoteAutoSave.tsx` |
-| … +144 linhas — lista completa em `context.json` | | | |
+| … +146 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1592,7 +1592,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | RateLimitCheckEndpoint | login \| approval | `src/lib/rateLimitCheck.ts` |
 | AppRole | dev \| gestor_compras \| comprador_singular \| gerente_pa \| comprador_pac \| agente \| vendedor \| supervisor | `src/lib/roles.ts` |
 | SicoobFulfillmentStatus | in_production \| in_separation \| in_transit \| delivered \| completed \| cancelled | `src/lib/sicoob-status-config.ts` |
-| UntypedTable | product_component_locations \| product_component_location_techniques \| product_group_components \| product_group_locations \| product_group_location_techniques \| password_reset_requests \| roles | `src/lib/supabase-untyped.ts` |
+| UntypedTable | product_component_locations \| product_component_location_techniques \| product_group_components \| product_group_locations \| product_group_location_techniques \| password_reset_requests \| roles \| sincronizacoes_execucoes | `src/lib/supabase-untyped.ts` |
 | SystemFeatureKey | feature_cart_system \| feature_marketing_newsletter | `src/lib/system-features.ts` |
 | DevRouteUxEvent | view \| back \| retry \| fallback \| request_access \| copy_link \| mail \| abandon | `src/lib/access/dev-route-telemetry.ts` |
 | RequiredRole | dev \| supervisor \| agente \| gestor_compras \| gerente_pa \| vendedor | `src/lib/access/role-policy.ts` |
@@ -5628,6 +5628,7 @@ _nenhum item encontrado_
 | 200 | `src/components/admin/CouponRedemptionsPanel.tsx` |
 | 12 | `src/components/admin/PortalHealthCard.tsx` |
 | 50 | `src/components/admin/connections/ConnectionTimelineDrawer.tsx` |
+| 30 | `src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx` |
 | 500 | `src/components/admin/connections/InboundEventsPanel.tsx` |
 | 1 | `src/components/admin/connections/IntegrationsHealthCard.tsx` |
 | 1 | `src/components/admin/connections/LastSyncRunPanel.tsx` |
@@ -6181,7 +6182,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8672 testes em 992 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8676 testes em 993 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6485,7 +6486,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +692 linhas — lista completa em `context.json` | | |
+| … +693 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

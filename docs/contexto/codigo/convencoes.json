@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (927)",
+   "tests/ (928)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(db44): implementa o painel de status da sincronizacao de cadastros externos (#850)",
+   "docs(pendencias): fecha lote 1/4 da varredura das 401 pendencias (29 itens) (#849)",
+   "docs(pendencias): fecha 15 pendências já resolvidas no código (ADM-19/27/35, SIC-111, EDG-3/15/16/22, DB-22/32/37/40, DOC-29, FE-060) (#846)",
    "feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)",
-   "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)",
-   "fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)",
-   "docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)",
-   "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)"
+   "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

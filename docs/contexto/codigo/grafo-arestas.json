@@ -838,7 +838,9 @@
    "src/lib/trends-export.ts"
   ],
   "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/supabase-untyped.ts"
   ],
   "src/components/admin/connections/FailedDeliveriesPanel.tsx": [
    "src/components/admin/connections/ExportButton.tsx",

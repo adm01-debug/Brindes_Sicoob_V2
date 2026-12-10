@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3404)",
-   "Markdown (977)",
+   "TypeScript (3405)",
+   "Markdown (979)",
    "SQL (789)",
    "JSON (300)",
    "JavaScript (182)",
@@ -1388,7 +1388,7 @@
   {
    "arquivo": "docs/plano-melhorias-50-etapas.md",
    "titulo": "Runbook de correções e melhorias — 50 etapas",
-   "linhas": 102
+   "linhas": 109
   },
   {
    "arquivo": "docs/regras-orcamento.md",
@@ -1404,7 +1404,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 685
+   "arquivos_md": 687
   },
   {
    "pasta": "docs/execucao",

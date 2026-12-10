@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1208,
+ "total": 1209,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 972
+  "unit": 973
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 927
+   "arquivos": 928
   },
   {
    "padrao": "e2e/",
@@ -2430,6 +2430,15 @@
     "src/components/admin/connections/connectionStatus.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "tests/components/admin/connections/ExternalConnectionsSyncLogPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/admin/connections/GitHubConfigDriftPanel.test.tsx",
@@ -10722,6 +10731,7 @@
   "src/components/admin/connections/CredentialsChangedBanner.tsx": 1,
   "src/components/admin/connections/CredentialsSourceFilterContext.tsx": 3,
   "src/components/admin/connections/ExplainModeContext.tsx": 1,
+  "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx": 1,
   "src/components/admin/connections/GitHubConfigDriftPanel.tsx": 1,
   "src/components/admin/connections/LastTestLine.tsx": 2,
   "src/components/admin/connections/MaskedSuffixBadge.tsx": 2,
