@@ -1,16 +1,19 @@
 # ADM-38 — "Criar orçamento com sugestões" perde cliente e itens
 
 - Origem: BI (`/ferramentas/bi`) — origem dos números (tarefa 4) (Admin, BI e IA)
-- Status auditoria: PARCIAL | Corrigido em PR (branch claude/fix-adm38-prefill-orcamento) | Prioridade: P1 | Esforco: P
-- Impacto no negocio: o atalho "do insight ao orçamento" abre um orçamento em branco.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-IMPLEMENTADO em PR: o modal do BI envia `clientId` + `productIds`, mas o QuoteBuilder so lia `client_id` e `product_id|products|produto|items[]`, e aplicava o cliente apenas quando havia itens resolvidos. Agora `quote-url-prefill.ts` reconhece `productIds` e `clientId`, e `useQuoteUrlPrefill.ts` aplica o cliente mesmo sem itens, alem de disparar o prefill para `productIds`. Prova: tests/hooks/quote/quote-url-prefill-bi.test.ts (3 de 3 falham no arquivo antigo).
+CONFIRMADO em `main`. `quote-url-prefill.ts` reconhece `productIds`+`clientId`; `useQuoteUrlPrefill.ts`
+aplica o cliente mesmo sem itens e resolve cada `productId` contra o catálogo real via
+`fetchPromobrindProductById` (`@/lib/external-db`) — não é mock nem placeholder.
+`tests/hooks/quote/quote-url-prefill-bi.test.ts` → 3/3 passam.
 
 ## O que falta (auditoria)
 
-prefill do Quote Builder por query string e mapear as sugestões para produtos reais do catálogo.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +38,4 @@ prefill do Quote Builder por query string e mapear as sugestões para produtos r
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: fix já em `main`, ficha não refletia; teste confirmado passando.

@@ -1,16 +1,20 @@
 # EDG-15 — Disparo de webhooks de saída sempre rejeitado
 
 - Origem: n8n / webhooks (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: nenhuma automação externa (n8n, ERP, Slack) recebe aviso de orçamento criado, pedido criado ou desconto aprovado.
+- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Impacto no negocio: nenhum bug de código restante; falta um destino real cadastrado para homologar.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-PARCIAL - despachante SQL implementado e versionado: supabase/migrations/20261029213000_secure_webhook_dispatcher_callers.sql:162-181 lê `webhook_dispatcher_secret` do Vault e envia `x-sicoob-internal-secret` (compativel com supabase/functions/webhook-dispatcher/index.ts:84-91); retry_failed_webhook_deliveries atualizado na mesma migration; docs/secrets.md:89-91 documenta o segredo. PENDENTE: verificar aplicacao da migration no banco, provisionar o segredo no Vault e homologar entrega ponta a ponta (NAO VERIFICADO).
+PARCIAL, com os dois itens antes NAO VERIFICADO agora confirmados em produção (consulta direta, só
+leitura, `cfmzkthhgliqelozlmwu`): `supabase_migrations.schema_migrations` tem a versão `20261029213000`
+(migration aplicada) e `vault.decrypted_secrets` tem `webhook_dispatcher_secret` com 96 caracteres
+(segredo provisionado). Único item que resta: `webhook_configs` tem **0 linhas** em produção — não há
+destino cadastrado para homologar entrega ponta a ponta. Não é bug de código; é cadastro de negócio.
 
 ## O que falta (auditoria)
 
-confirmar aplicacao em producao da 20261029213000, provisionar webhook_dispatcher_secret no Vault e homologar disparo ponta a ponta (webhook-dispatcher responde). NAO recriar a migration.
+cadastrar um destino real em `webhook_configs` (n8n, ERP ou Slack) e então disparar um evento de teste.
 
 ## Camadas afetadas
 
@@ -35,3 +39,5 @@ confirmar aplicacao em producao da 20261029213000, provisionar webhook_dispatche
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 09/12/2026: migration e segredo confirmados em produção; falta cadastro de destino (negócio,
+  não código).

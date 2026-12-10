@@ -27,35 +27,35 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 21 | ADM-01 | P1 | ORFA | Gestão de catálogo admin (produtos, fornecedores, gravação) desligada do menu |
 | 22 | ADM-02 | P1 | BLOQUEADA_EXTERNA | Escrita no catálogo bloqueada pelo contrato somente-leitura |
 | 23 | ADM-15 | P1 | RESOLVIDO | Links internos quebrados nos componentes da fatia |
-| 24 | ADM-19 | P1 | ORFA | Feature flags do sistema sem efeito |
-| 25 | ADM-27 | P1 | ORFA | Preferências de notificação (canais, Não Perturbe, resumo) não são aplicadas |
-| 26 | ADM-35 | P1 | STUB/MOCK | Notificação de "pico sazonal" disparada por dado simulado |
-| 27 | ADM-38 | P1 | PARCIAL | "Criar orçamento com sugestões" perde cliente e itens |
+| 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
+| 25 | ADM-27 | P2 | PARCIAL | Preferências de notificação: WhatsApp e e-mail interno ainda sem canal |
+| 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
+| 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
 | 29 | ADM-43 | P1 | STUB/MOCK | Tendências abre em modo demo para todos |
 | 30 | ADM-54 | P1 | BLOQUEADA_EXTERNA | Credenciais de IA e voz pendentes (Lovable AI Gateway e ElevenLabs) |
 | 31 | DB-01 | P1 | PARCIAL | Passivo de 491 divergências de ledger (repositório × banco) |
 | 32 | DB-19 | P1 | PARCIAL | Verba por cooperativa, checagem de saldo e conciliação de verba |
-| 33 | DB-22 | P1 | PARCIAL | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
-| 34 | DB-40 | P1 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
+| 33 | DB-22 | P3 | RESOLVIDO | Pipeline de notificações omnichannel nunca acionado (DND, resumo e canais sem ef |
+| 34 | DB-40 | P2 | PARCIAL | Rotinas documentadas como agendadas sem `cron.schedule` |
 | 35 | DB-43 | P1 | PARCIAL | IDs do `pg_net` reciclados colidem com a constraint global da outbox |
 | 36 | DOC-02 | P1 | STUB/MOCK | "Copiar link" e "WhatsApp" na lista enviam URL interna, não o link de aprovação |
 | 37 | DOC-05 | P1 | PARCIAL | Restrição por IP/geolocalização: validação no cliente, depois do login, e libera |
 | 38 | DOC-06 | P1 | BLOQUEADA_EXTERNA | Configuração do Supabase Auth (plataforma fechada, HIBP no servidor, verificação |
-| 39 | DOC-24 | P1 | ORFA | Aviso visual de preço estimado no simulador |
+| 39 | DOC-24 | P3 | BLOQUEADA_EXTERNA | Aviso visual de preço estimado no simulador |
 | 40 | DOC-27 | P1 | STUB/MOCK | Sistema de notificações multicanal (e-mail, SMS, WhatsApp, push, "Não perturbe", |
 | 41 | DOC-28 | P2 | RESOLVIDO | E-mail transacional (status de pedido, orçamento enviado/aprovado) |
-| 42 | DOC-29 | P1 | ORFA | Funções de rotina declaradas como "pg_cron" sem agendamento |
+| 42 | DOC-29 | P2 | PARCIAL | Funções de rotina declaradas como "pg_cron" sem agendamento |
 | 43 | DOC-32 | P1 | BLOQUEADA_EXTERNA | Sentry: DSN em produção e regras de alerta |
 | 44 | DOC-36 | P1 | BLOQUEADA_EXTERNA | Checklist de Go-Live sem nenhum item cumprido ou evidenciado |
 | 45 | DOC-38 | P1 | BLOQUEADA_EXTERNA | Proteção da branch `main` |
 | 46 | DOC-42 | P1 | BLOQUEADA_EXTERNA | Pós-incidente `migrate-helper`: rotação de credenciais e revisão de logs |
 | 47 | EDG-01 | P1 | BLOQUEADA_EXTERNA | Gateway de IA Lovable sem credencial confirmada (17 funções) |
-| 48 | EDG-03 | P1 | PARCIAL | Funções de IA "authenticated" sem validação de JWT no handler |
+| 48 | EDG-03 | P3 | RESOLVIDO | Funções de IA "authenticated" sem validação de JWT no handler |
 | 49 | EDG-05 | P1 | PARCIAL | Telas de administração do catálogo escrevem num catálogo somente leitura |
 | 50 | EDG-12 | P1 | PARCIAL | `sync-quote-bitrix`: fluxo ativo, porém incompleto |
-| 51 | EDG-15 | P1 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
-| 52 | EDG-16 | P1 | PARCIAL | Segredos HMAC criados pela UI não chegam às funções |
+| 51 | EDG-15 | P2 | PARCIAL | Disparo de webhooks de saída sempre rejeitado |
+| 52 | EDG-16 | P3 | RESOLVIDO | Segredos HMAC criados pela UI não chegam às funções |
 | 53 | EDG-20 | P2 | RESOLVIDO | E-mail transacional |
 | 54 | EDG-21 | P1 | BLOQUEADA_EXTERNA | Entrega via Resend não confirmada (aprovações Sicoob e OTP do step-up) |
 | 55 | EDG-32 | P1 | ORFA | `verify-email` confirma e-mail de qualquer conta pelo UUID |
@@ -69,7 +69,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 63 | FE-020 | P1 | PARCIAL | Filtros exibidos e contados, mas não aplicados |
 | 64 | FE-030 | P1 | STUB/MOCK | Selos de inteligência de mercado com dados fictícios na página do produto |
 | 65 | FE-041 | P1 | PRONTO | Resultado "Cliente" da busca global leva a 404 |
-| 66 | FE-060 | P1 | PARCIAL | Coleção → Orçamento abre o construtor vazio |
+| 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
 | 68 | FE-087 | P1 | PRONTO | Simulador de Preços e Tendências → Orçamento sem pré-carga |
 | 69 | FE-095 | P1 | STUB/MOCK | "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação |
@@ -129,17 +129,17 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 123 | PLC-27 | P1 | NAO_INICIADA | Backup lógico e teste de restauração nunca executados |
 | 124 | PLC-29 | P1 | PARCIAL | Rotinas declaradas como cron sem agendamento no repositório |
 | 125 | PLC-33 | P1 | BLOQUEADA_EXTERNA | Rotação de credenciais históricas não comprovada |
-| 126 | PLC-34 | P1 | STUB/MOCK | Sentry inativo na produção publicada |
+| 126 | PLC-34 | P2 | PARCIAL | Sentry configurado em produção; falta regra de alerta (QA-61) |
 | 127 | PLC-35 | P1 | NAO_INICIADA | Alertas operacionais inexistentes |
 | 128 | PLC-38 | P1 | PARCIAL | Rate limiting só em parte das funções e ausente nas RPCs públicas |
-| 129 | PLC-39 | P1 | PARCIAL | CSP e cabeçalhos de segurança ausentes na raiz do domínio publicado |
+| 129 | PLC-39 | P2 | PARCIAL | CSP e cabeçalhos de segurança confirmados em produção; falta decidir nonce |
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
 | 131 | PLC-47 | P1 | STUB/MOCK | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
 | 132 | PLC-64 | P1 | BLOQUEADA_EXTERNA | Homologação integral, gate de release e piloto |
 | 133 | QA-01 | P1 | PARCIAL | Gate de cobertura de 80% restrito a 9 arquivos |
 | 134 | QA-02 | P1 | STUB/MOCK | Cerca de 40 arquivos e 1.150 casos de teste tautológicos (lógica copiada para de |
 | 135 | QA-03 | P1 | STUB/MOCK | Testes de RLS "estáticos" que dizem detectar drift do banco, mas comparam a fixt |
-| 136 | QA-09 | P1 | ORFA | 25 de 26 testes Deno das Edge Functions nunca executam |
+| 136 | QA-09 | P3 | RESOLVIDO | 25 de 26 testes Deno das Edge Functions nunca executam |
 | 137 | QA-12 | P1 | ORFA | Specs `e2e/routes/sicoob/*.spec.ts` não pertencem a nenhum projeto Playwright |
 | 138 | QA-13 | P1 | NAO_INICIADA | 16 cenários P0 de resiliência com `test.skip` permanente (UX de degradação não i |
 | 139 | QA-14 | P1 | NAO_INICIADA | Nenhuma jornada E2E transacional (orçamento → aprovação → pedido) |
@@ -151,14 +151,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 145 | QA-33 | P1 | NAO_INICIADA | Relatórios de auditoria com métricas fabricadas publicados na URL de produção |
 | 146 | QA-39 | P1 | NAO_INICIADA | Otimização de custo e minutos de Actions não executada (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
-| 148 | QA-44 | P1 | PARCIAL | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
-| 149 | QA-51 | P1 | ORFA | 5 simulações PostgreSQL prontas fora do CI |
+| 148 | QA-44 | P3 | RESOLVIDO | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
+| 149 | QA-51 | P3 | RESOLVIDO | Simulações PostgreSQL órfãs fora do CI |
 | 150 | QA-57 | P1 | BLOQUEADA_EXTERNA | `enforce_admins` desligado e CODEOWNER único: todo merge é bypass de administrad |
 | 151 | QA-61 | P1 | BLOQUEADA_EXTERNA | Regras de alerta do Sentry e canais Slack/PagerDuty sem implementação verificáve |
 | 152 | QA-62 | P1 | NAO_INICIADA | `error-monitor` não publicado nem agendado; alerta só dentro do app |
 | 153 | QA-65 | P1 | NAO_INICIADA | Restore nunca testado; backup lógico e runbooks de recuperação não criados |
 | 154 | QA-66 | P1 | BLOQUEADA_EXTERNA | Alegações de DR não verificadas (PITR, versionamento de buckets, replicação) |
-| 155 | SIC-010 | P1 | STUB/MOCK | A aba "Vínculos" grava papéis inexistentes em profiles.role |
+| 155 | SIC-010 | P3 | RESOLVIDO | A aba "Vínculos" grava papéis em `user_roles` |
 | 156 | SIC-017 | P1 | PARCIAL | Gestor da Singular sem acesso às configurações do próprio escopo |
 | 157 | SIC-020 | P1 | PARCIAL | Verba validada só no navegador na etapa de orçamento |
 | 158 | SIC-022 | P1 | PARCIAL | Ciclo de verba incompleto (reserva, compromisso, consumo), sem fechamento nem li |
@@ -173,7 +173,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 167 | SIC-071 | P1 | NAO_INICIADA | Aprovação de arte sem papel de marketing/marca separado da despesa |
 | 168 | SIC-072 | P1 | PARCIAL | Upload de arte sem quarentena nem scanner |
 | 169 | SIC-100 | P1 | BLOQUEADA_EXTERNA | Scanner de malware não configurado |
-| 170 | SIC-111 | P1 | PARCIAL | Link do e-mail/Slack de alçada leva para /admin/sicoob |
+| 170 | SIC-111 | P3 | RESOLVIDO | Link do e-mail/Slack de alçada |
 | 171 | SIC-112 | P1 | BLOQUEADA_EXTERNA | Provedores de notificação não configurados nem homologados |
 | 172 | SIC-140 | P1 | STUB/MOCK | Isolamento entre cooperativas sem prova integrada |
 | 173 | SIC-142 | P1 | BLOQUEADA_EXTERNA | Piloto, primeira compra real e segunda cooperativa |
@@ -255,7 +255,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 249 | EDG-17 | P2 | PARCIAL | `webhook-inbound` registra, mas não processa |
 | 250 | EDG-18 | P2 | NAO_INICIADA | n8n: gatilhos de workflow por evento e enriquecimento de pedidos |
 | 251 | EDG-19 | P2 | PARCIAL | Sem fila durável de webhooks: retry dentro da própria requisição |
-| 252 | EDG-22 | P2 | STUB/MOCK | Digest de notificações configurável na UI, mas nunca enviado |
+| 252 | EDG-22 | P3 | RESOLVIDO | Digest de notificações configurável na UI, mas nunca enviado |
 | 253 | EDG-23 | P2 | NAO_INICIADA | Omnichannel de notificações e canais push/SMS/WhatsApp |
 | 254 | EDG-24 | P2 | ORFA | Relatórios agendados: UI cria, ninguém envia |
 | 255 | EDG-25 | P2 | PARCIAL | Lembrete de follow-up marca "enviado" sem enviar |
@@ -687,3 +687,5 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 681 | SIC-123 | P3 | NAO_INICIADA | Indicadores de eficiência da jornada |
 | 682 | SIC-134 | P3 | PARCIAL | Rastreio sem integração nem previsão de entrega |
 | 683 | SIC-135 | P3 | PARCIAL | Remessas do relatório logístico sem paginação |
+| 684 | DB-44 | P2 | PARCIAL | Sincronização de cadastros externos: colaboradores e o log de execução sem tela |
+| 685 | DB-45 | P3 | RESOLVIDO | Trilha de ajuste de verba do PA (SIC-021) — aba "Ajustes de verba" (PR #848) |

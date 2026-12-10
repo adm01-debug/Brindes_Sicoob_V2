@@ -1,16 +1,18 @@
 # QA-44 — Inventário de runtime expira em 07/11/2026 sem rotina de atualização
 
 - Origem: H. Workflows do GitHub (Testes, CI e infraestrutura)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: a partir de 07/11 todos os PRs falham no CI até alguém atualizar à mão.
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO. `.github/workflows/inventario-runtime-semanal.yml` (comentário cita "QA-44") roda toda
+quarta 09:23 UTC, lê o contrato público da Data API (service role, só leitura) e entrega via PR, nunca
+push direto em `main`. Run `48320028904` (09/12/2026) `completed success`.
 
 ## O que falta (auditoria)
 
-um workflow agendado (environment protegido) que regenere o inventário e abra PR.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +37,4 @@ um workflow agendado (environment protegido) que regenere o inventário e abra P
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: workflow ativo e com run de sucesso recente, confirmado ao vivo.
