@@ -1,16 +1,16 @@
 # DB-19 — Verba por cooperativa, checagem de saldo e conciliação de verba
 
 - Origem: Verba/Sicoob (Banco e migrations)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: M
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: M
 - Impacto no negocio: a cooperativa não controla teto global de gasto em brindes e o financeiro não enxerga divergência entre verba consumida e pedidos (marco de go-live "conciliação financeira").
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+Commit 18833012e ("feat: teto da cooperativa passa a valer no banco e ganha tela (DB-19) (#473)") + migration supabase/migrations/20261126170000_cooperativa_budget_ceiling.sql fazem o teto agregado da cooperativa valer no banco via triggers (soma das verbas dos PAs não passa do teto; teto não cai abaixo do distribuído). Saldo é consultado antes de enviar pedido: src/components/cart/CartPaBudgetBalance.tsx exibe % consumido e alerta >=90% no carrinho. A tela 'Conciliação de verba por PA' com alerta de discrepância existe em src/components/sicoob/BudgetAuditCard.tsx (DivergenciaAlert quando há divergência, badge 'Conciliado'/discrepância), roteada em /gestor/auditoria (src/routes/config/sicoob-rbac.ts:26 → GestorAuditPage.tsx:203).
 
 ## O que falta (auditoria)
 
-usar ou remover a verba de cooperativa (teto agregado dos PAs), consultar saldo antes de enviar o pedido e criar a tela "Conciliação de verba por PA" com alerta de discrepância.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ usar ou remover a verba de cooperativa (teto agregado dos PAs), consultar saldo 
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): Commit 18833012e ("DB-19 (#473)") faz o teto da cooperativa valer no banco via triggers; CartPaBudgetBalance.tsx mostra saldo no carrinho antes do pedido; BudgetAuditCard.tsx (rota /gestor/auditoria) tem a tela de conciliação de verba por PA com alerta de divergência.
