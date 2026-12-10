@@ -1,5 +1,6 @@
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 // connections-auto-test: cron-driven. Re-tests every enabled connection that
 // can operate or recover (`active`, `degraded` and `error`) and updates last_test_* fields +
 // inserts a row in `connection_test_history` with triggered_by='cron'.
@@ -202,6 +203,10 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "connections-auto-test", publicEndpointBudgets.generic);
+  if (limitado) return limitado;
 
   // O gateway pode aceitar JWTs segundo uma configuração antiga. O cron e
   // qualquer chamada interna precisam provar posse do segredo antes que esta

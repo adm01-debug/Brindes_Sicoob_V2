@@ -3,6 +3,7 @@ import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -17,6 +18,10 @@ Deno.serve(async (req) => {
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: "error-monitor", requestId, req });
   log.info("monitor_start");
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "error-monitor", publicEndpointBudgets.generic);
+  if (limitado) return log.respond(limitado);
 
   // QA-62: o cron entra por credencial interna; humanos seguem exigindo supervisor.
   const recusa = await requireInternalService(req);

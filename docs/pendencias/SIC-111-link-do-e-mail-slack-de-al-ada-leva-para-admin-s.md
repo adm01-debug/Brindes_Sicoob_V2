@@ -1,16 +1,20 @@
-# SIC-111 — Link do e-mail/Slack de alçada leva para /admin/sicoob
+# SIC-111 — Link do e-mail/Slack de alçada
 
 - Origem: 12. Notificações (Fluxos Sicoob)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: o aprovador clica no e-mail e cai numa tela proibida (403).
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
+- Impacto no negocio: nenhum.
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-CONFIRMADO - supabase/functions/_shared/approval-delivery.ts monta link fixo new URL("/admin/sicoob", PUBLIC_APP_URL). A rota /admin/sicoob EXISTE (routes/config/admin.ts SicoobManagementPage) mas fica sob AdminRoute (src/components/layout/AdminRoute.tsx) que exige role supervisor/dev/gestor_compras; o aprovador comum (gerente_pa/comprador_pac) cai em 403. Correcao: link para /gestor/aprovacoes (PA_ROLES) ou /sicoob/pedidos/:id.
+IMPLEMENTADO. `supabase/functions/_shared/approval-delivery.ts:22` já usa
+`APPROVER_QUEUE_PATH = '/gestor/aprovacoes'` (não `/admin/sicoob`). O próprio comentário do código
+documenta a correção: "O e-mail e o botão do Slack de aprovação levavam para /admin/sicoob, rota
+restrita... dando 403 em tela proibida. Passa a usar APPROVER_QUEUE_PATH = /gestor/aprovacoes".
+`grep -rn "admin/sicoob" supabase/functions/` não encontra mais nenhuma referência.
 
 ## O que falta (auditoria)
 
-edge — link profundo para `/sicoob/pedidos/:id` ou `/gestor/aprovacoes`.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +39,4 @@ edge — link profundo para `/sicoob/pedidos/:id` ou `/gestor/aprovacoes`.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO em 09/12/2026: correção já em `main`, ficha não refletia.

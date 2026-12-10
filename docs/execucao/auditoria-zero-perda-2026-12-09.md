@@ -75,4 +75,11 @@ Ou seja: dos ~80 worktrees, nenhum commit e nenhuma linha ficou só no disco.
 
 - #834 e #833 — PRs de outro agente, verdes, não mergeadas por esta sessão (regra 2).
 - #557 — dependabot codeql, CI vermelha.
-- `QA-17`, `EXT-MIG-1` — homologação e cron de `workspace_notifications`.
+- `QA-17` — homologação (projeto Supabase de QA, secrets `E2E_SUPABASE_*`); decisão e custo do dono, já
+  corretamente `BLOQUEADA_EXTERNA` em `docs/pendencias/QA-17-*.md`.
+- `EXT-MIG-1` — **RESOLVIDO em 10/12/2026** (verificado ao vivo, produção `cfmzkthhgliqelozlmwu`, só
+  leitura): migrations `20261130130000` (tabela `industry_recommendations`) e `20261202143000`
+  (retenção de alerta em `workspace_notifications`) estão em `supabase_migrations.schema_migrations`;
+  função `cleanup_workspace_notification_alerts` existe; cron `workspace-notification-alert-retention`
+  ativo (`17 4 * * *`). O gap de 05/12 (`auditoria-pendencias-2026-12-05/README.md:622`) foi fechado
+  por outro agente ou pelo `apply-sicoob-migrations.yml` entre 05/12 e 10/12; não precisa de ação.

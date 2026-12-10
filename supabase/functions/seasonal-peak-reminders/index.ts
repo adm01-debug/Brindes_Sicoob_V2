@@ -21,6 +21,7 @@
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.4";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 
@@ -139,6 +140,10 @@ Deno.serve(async (req) => {
       headers: { ...getCorsHeaders(req), "Content-Type": "application/json", "Cache-Control": "no-store" },
     });
   if (req.method !== "POST") return json({ error: "metodo_nao_permitido" }, 405);
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "seasonal-peak-reminders", publicEndpointBudgets.generic);
+  if (limitado) return limitado;
 
   const denied = await requireInternalService(req);
   if (denied) return denied;

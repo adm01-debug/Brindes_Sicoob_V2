@@ -78,7 +78,14 @@ ver doc de correções), zero regras de proteção em `main`.
 37. Consolidar os 10 workflows em ~4, com setup comum extraído.
 38. Desacoplar `build` de `npm audit` (rede não deve poder quebrar deploy). ✅ feito 2026-09-14.
 39. Testes de invariante (pgTAP ou `tests/scenarios`) para as migrations atômicas de Sicoob.
-40. Decidir o destino dos simuladores Python em `scripts/qa/`.
+40. Decidir o destino dos simuladores Python em `scripts/qa/`. ⏳ classificação feita (`QA-51`,
+    `docs/agentes/github-ci.md:139-142`): 6 são órfãos legítimos (`simular-aprovacao-desconto-atomica`,
+    `simular-convites-sicoob`, `simular-identidade-itens-orcamento`, `simular-salvamento-orcamento-atomico`,
+    `simular-taxonomia-marketing`, `simular-verba-legada`) + 2 achados em 09/12
+    (`simular-cadastro-centrais.py`, `simular-verba-e-sla-sicoob.py`); `postgres_ready.py` **não** é
+    órfão, é módulo auxiliar importado por outros simuladores (`simular-acl-efetiva.py:7`). Falta só
+    decidir wire-in (editar `.github/workflows/sicoob-ci.yml`, job `transacoes`) vs remover — arquivo de
+    workflow, aguarda o dono.
 
 ## Fase 5 — Performance e build (semana 5)
 41. Orçamento de bundle com número que falha, não só warning.

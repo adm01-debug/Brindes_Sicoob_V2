@@ -1,16 +1,16 @@
 # SIC-042 — /gestor/compras com indicadores fixos e botão sem ação
 
 - Origem: 5. Carrinho/pedido (Fluxos Sicoob)
-- Status auditoria: STUB/MOCK | Prioridade: P1 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: o gestor vê pendências e verba inventadas e clica num botão que não faz nada.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+RESOLVIDO. GestorComprasMetrics.tsx substitui os números fixos por dados reais (useManagerDashboardStats + usePurchasingMetrics), com os quatro estados tratados (sem cooperativa, carregando, erro com retry, verba vazia). Os botões sem ação da tela hoje são Links reais para /gestor/aprovacoes e /gestor (GestorCompras.tsx:76,89).
 
 ## O que falta (auditoria)
 
-UI — números reais (reaproveitar `loadGestorStats` de `GestorDashboardPage.tsx:79-104`) e aprovação em lote real ou remoção do botão.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ UI — números reais (reaproveitar `loadGestorStats` de `GestorDashboardPage.ts
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): src/pages/GestorCompras.tsx:13,65 renderiza GestorComprasMetrics (número real, não fixo). src/components/sicoob/GestorComprasMetrics.tsx:9-17 (comentário já documenta a correção), usa useManagerDashboardStats/usePurchasingMetrics com 4 estados tratados: sem cooperativa (:120-126), carregando (:128-136 e :72-78), erro com botão 'Tentar novamente' (:138-152 e :80-93) e verba vazia. Os botões antigos sem ação viraram Links reais: GestorCompras.tsx:76-79 para '/gestor/aprovacoes' e :89-92 para '/gestor'.
