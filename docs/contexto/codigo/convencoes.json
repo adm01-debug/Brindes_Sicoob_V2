@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (929)",
+   "tests/ (930)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(perfil): monta o card que encerra as outras sessoes (DOC-14) (#861)",
+   "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)",
    "fix(rbac): matriz de rotas cobre Sicoob e os guards reais (#841)",
    "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)",
-   "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)",
-   "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)",
-   "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)"
+   "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

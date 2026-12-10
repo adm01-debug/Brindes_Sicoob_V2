@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8f8f5d231ad759150133b1b88099c0185c9aeff9",
+  "sha": "7fe53710354bbfdde3106e1000581db3ba77dc1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-10 14:24 UTC",
-  "files_total": 5890,
-  "code_files": 4429,
-  "code_lines": 646625
+  "generated_at": "2026-12-10 15:40 UTC",
+  "files_total": 5891,
+  "code_files": 4430,
+  "code_lines": 646718
  },
  "version": "1.3.2",
- "facts_hash": "9cee43c3565ff864",
+ "facts_hash": "787884f7518d26b5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -408,7 +408,7 @@
   "package_manager": "npm",
   "languages": {
    ".ts": 1737,
-   ".tsx": 1664,
+   ".tsx": 1665,
    ".sql": 789,
    ".mjs": 170,
    ".py": 76,
@@ -63291,7 +63291,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 37
+    "deps_count": 38
    },
    {
     "path": "",
@@ -65206,7 +65206,25 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 38
+    "deps_count": 39
+   },
+   {
+    "path": "",
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "component": "meu-perfil-sessoes.test",
+    "tables_transitive": [
+     "cms_config",
+     "profiles",
+     "user_roles"
+    ],
+    "invokes_transitive": [
+     "crm-db-bridge",
+     "log-login-attempt"
+    ],
+    "rpc_transitive": [
+     "get_sicoob_access_state"
+    ],
+    "deps_count": 39
    },
    {
     "path": "",
@@ -74148,7 +74166,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56887,
+   "lines": 56890,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75210,8 +75228,8 @@
   },
   {
    "module": "tests",
-   "files": 953,
-   "lines": 116604,
+   "files": 954,
+   "lines": 116694,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -156576,6 +156594,26 @@
    {
     "file": "tests/pages/meu-perfil-segundo-fator.test.tsx",
     "name": "erro na consulta nao vira "
+   },
+   {
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "name": "MeuPerfilPage ? sessoes e dispositivos"
+   },
+   {
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "name": "monta o card de sessoes no perfil"
+   },
+   {
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "name": "encerra apenas os outros aparelhos com scope=others"
+   },
+   {
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "name": "encerra todas as sessoes com scope=global"
+   },
+   {
+    "file": "tests/pages/meu-perfil-sessoes.test.tsx",
+    "name": "erro do provedor vira toast de erro, nao sucesso"
    },
    {
     "file": "tests/pages/orders-filtros-na-url.test.ts",
@@ -253406,7 +253444,7 @@
   },
   "src/pages/MeuPerfilPage.tsx": {
    "path": "src/pages/MeuPerfilPage.tsx",
-   "lines": 491,
+   "lines": 494,
    "exports": [
     "function deriveInitialState",
     "function MeuPerfilPage"
@@ -292834,6 +292872,19 @@
     "erro na consulta nao vira "
    ]
   },
+  "tests/pages/meu-perfil-sessoes.test.tsx": {
+   "path": "tests/pages/meu-perfil-sessoes.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "doc": "Sessoes encerraveis pelo usuario comum (DOC-14). `ActiveSessionsCard` foi escrito junto com a DOC-14 mas nunca foi montado: a tela de perfil nao oferecia derrubar os outros aparelhos. Este teste trava o card no perfil e o escopo correto de cada botao.",
+   "tests": [
+    "MeuPerfilPage ? sessoes e dispositivos",
+    "monta o card de sessoes no perfil",
+    "encerra apenas os outros aparelhos com scope=others",
+    "encerra todas as sessoes com scope=global",
+    "erro do provedor vira toast de erro, nao sucesso"
+   ]
+  },
   "tests/pages/orders-filtros-na-url.test.ts": {
    "path": "tests/pages/orders-filtros-na-url.test.ts",
    "lines": 83,
@@ -297146,10 +297197,36 @@
   }
  },
  "git": {
-  "sha": "8f8f5d231ad759150133b1b88099c0185c9aeff9",
+  "sha": "7fe53710354bbfdde3106e1000581db3ba77dc1b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7fe5371",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(perfil): monta o card que encerra as outras sessoes (DOC-14) (#861)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/pages/MeuPerfilPage.tsx",
+     "tests/pages/meu-perfil-sessoes.test.tsx"
+    ]
+   },
+   {
+    "sha": "3e3946e",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "8f8f5d2",
     "date": "2026-12-10",
@@ -297583,30 +297660,24 @@
      "src/components/cart/CartHeaderButton.tsx",
      "tests/components/cart/cart-approval-threshold-notice.test.tsx"
     ]
-   },
-   {
-    "sha": "8f1c764",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)",
-    "files": [
-     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md"
-    ]
-   },
-   {
-    "sha": "7c85c4b",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "ci(deploy): uma edge que falha não aborta a publicação das demais (#818)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
     11
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    2
    ],
    [
     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
@@ -297621,16 +297692,28 @@
     2
    ],
    [
-    ".github/workflows/deploy-sicoob-functions.yml",
-    2
-   ],
-   [
-    "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md",
-    2
-   ],
-   [
     "scripts/db/apply-sicoob-migrations.mjs",
     2
+   ],
+   [
+    "src/pages/MeuPerfilPage.tsx",
+    1
+   ],
+   [
+    "tests/pages/meu-perfil-sessoes.test.tsx",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    1
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    1
    ],
    [
     "src/lib/rbac/route-matrix.ts",
@@ -297658,30 +297741,6 @@
    ],
    [
     "supabase/functions/send-scheduled-reports/index.ts",
-    1
-   ],
-   [
-    "docs/pendencias/DOC-03-flow-em-modo-crm-an-lise-do-cliente-inalcan-vel.md",
-    1
-   ],
-   [
-    "docs/pendencias/DOC-21-metas-de-vendas.md",
-    1
-   ],
-   [
-    "docs/pendencias/DOC-44-adr-0008-soft-delete-unificado.md",
-    1
-   ],
-   [
-    "docs/pendencias/EDG-40-config-toml-n-o-declara-gateway-das-fun-es-com-a.md",
-    1
-   ],
-   [
-    "docs/pendencias/FE-014-ssot-de-rotas-divergente-matriz-rbac-e-docs-rout.md",
-    1
-   ],
-   [
-    "docs/pendencias/FE-031-hist-rico-de-pre-o-do-produto-n-o-exibido.md",
     1
    ]
   ]

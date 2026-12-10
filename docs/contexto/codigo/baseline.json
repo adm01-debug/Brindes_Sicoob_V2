@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8f8f5d231ad759150133b1b88099c0185c9aeff9",
+  "commit": "7fe53710354bbfdde3106e1000581db3ba77dc1b",
   "branch": "main",
-  "data_commit": "2026-12-10T11:22:20-03:00",
+  "data_commit": "2026-12-10T12:24:07-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7fe5371",
+    "data": "2026-12-10",
+    "assunto": "fix(perfil): monta o card que encerra as outras sessoes (DOC-14) (#861)"
+   },
+   {
+    "sha": "3e3946e",
+    "data": "2026-12-10",
+    "assunto": "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)"
+   },
    {
     "sha": "8f8f5d2",
     "data": "2026-12-10",
@@ -121,35 +131,25 @@
     "sha": "a6b3bbe",
     "data": "2026-12-09",
     "assunto": "docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)"
-   },
-   {
-    "sha": "a56a9c3",
-    "data": "2026-12-09",
-    "assunto": "fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)"
-   },
-   {
-    "sha": "270ccbe",
-    "data": "2026-12-09",
-    "assunto": "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)"
    }
   ],
-  "arquivos_mudados_7d": 1175,
+  "arquivos_mudados_7d": 1167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 366
+    "mudancas": 365
    },
    {
     "pasta": "src/pages/admin",
     "mudancas": 137
    },
    {
-    "pasta": "docs/execucao/evidencias",
-    "mudancas": 130
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 131
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 123
+    "pasta": "docs/execucao/evidencias",
+    "mudancas": 130
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 37
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 67
+    "mudancas": 69
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "package.json",
@@ -234,11 +234,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 12
+    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
+    "arquivo": "src/lib/rbac/route-matrix.ts",
     "mudancas": 11
    },
    {
@@ -246,11 +246,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-    "mudancas": 10
+    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/cobertura-tabelas.md",
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
    {
@@ -270,15 +270,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
    },
    {
     "arquivo": "docs/ROUTES.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5890,
-  "arquivos_codigo": 3661,
-  "linhas_codigo": 569591,
+  "arquivos_total": 5891,
+  "arquivos_codigo": 3662,
+  "linhas_codigo": 569684,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 310,
   "migrations": 724,
   "cron_jobs": 44,
-  "testes": 1210,
+  "testes": 1211,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 979
@@ -852,7 +852,7 @@
   },
   "src/pages": {
    "arquivos": 216,
-   "linhas": 56887
+   "linhas": 56890
   },
   "src/routes": {
    "arquivos": 9,
@@ -995,8 +995,8 @@
    "linhas": 1081
   },
   "tests/pages": {
-   "arquivos": 51,
-   "linhas": 5312
+   "arquivos": 52,
+   "linhas": 5402
   },
   "tests/pdf": {
    "arquivos": 1,
@@ -1514,7 +1514,6 @@
    "src/components/search/GlobalSearch.tsx",
    "src/components/search/SmartSuggestions.tsx",
    "src/components/search/voice/VoiceOverlaySections.tsx",
-   "src/components/security/ActiveSessionsCard.tsx",
    "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderAuditTimeline.tsx",
    "src/components/simulator/MockupPreview.tsx",
