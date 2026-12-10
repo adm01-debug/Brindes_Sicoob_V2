@@ -4,6 +4,7 @@ import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { authorize } from "../_shared/authorize.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import {
   avaliarBlocos,
   blocosParaNotificar,
@@ -27,6 +28,10 @@ Deno.serve(async (req) => {
   const requestId = getOrCreateRequestId(req);
   const log = createStructuredLogger({ fn: "qa-block-monitor", requestId, req });
   log.info("monitor_start");
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "qa-block-monitor", publicEndpointBudgets.generic);
+  if (limitado) return log.respond(limitado);
 
   // QA-62: o cron entra por credencial interna; humanos exigem papel dev.
   const recusa = await requireInternalService(req);

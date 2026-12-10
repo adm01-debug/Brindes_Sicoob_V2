@@ -7,6 +7,7 @@
  */
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { requireInternalService } from "../_shared/internal-service-auth.ts";
+import { guardPublicEndpoint, publicEndpointBudgets } from "../_shared/public-endpoint-guard.ts";
 import { createStructuredLogger } from "../_shared/structured-logger.ts";
 import { getOrCreateRequestId } from "../_shared/request-id.ts";
 import { processarFila, type Agendada, type Digest, type RunnerDeps } from "./queue-runner.ts";
@@ -35,6 +36,13 @@ Deno.serve(async (req: Request) => {
   if (req.method !== "POST") {
     log.warn("metodo_nao_permitido", { method: req.method });
     return log.respond(json({ error: "metodo_nao_permitido" }, 405));
+  }
+
+  // PLC-38: endpoint publico (verify_jwt=false) com teto por IP (check_rate_limit).
+  const limitado = await guardPublicEndpoint(req, "dispatch-notification-queue", publicEndpointBudgets.generic);
+  if (limitado) {
+    log.warn("rate_limit_excedido", { status: limitado.status });
+    return log.respond(limitado);
   }
 
   const denied = await requireInternalService(req);
