@@ -152,7 +152,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 146 | QA-39 | P1 | NAO_INICIADA | Otimização de custo e minutos de Actions não executada (runners voltaram a ser h |
 | 147 | QA-40 | P1 | NAO_INICIADA | Pipeline de entrega incompleto (migrations, funções, produção, gate do Vercel) |
 | 148 | QA-44 | P1 | PARCIAL | Inventário de runtime expira em 07/11/2026 sem rotina de atualização |
-| 149 | QA-51 | P1 | ORFA | 5 simulações PostgreSQL prontas fora do CI |
+| 149 | QA-51 | P3 | RESOLVIDO | Simulações PostgreSQL órfãs fora do CI |
 | 150 | QA-57 | P1 | BLOQUEADA_EXTERNA | `enforce_admins` desligado e CODEOWNER único: todo merge é bypass de administrad |
 | 151 | QA-61 | P1 | BLOQUEADA_EXTERNA | Regras de alerta do Sentry e canais Slack/PagerDuty sem implementação verificáve |
 | 152 | QA-62 | P1 | NAO_INICIADA | `error-monitor` não publicado nem agendado; alerta só dentro do app |
