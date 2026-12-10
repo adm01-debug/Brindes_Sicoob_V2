@@ -22,13 +22,11 @@ const corsHeaders = {
 const BATCH_LIMIT = 20;
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   // PLC-38: endpoint publico com teto por IP (check_rate_limit).
   const limitado = await guardPublicEndpoint(req, "send-scheduled-reports", publicEndpointBudgets.generic);
   if (limitado) return limitado;
-    return new Response("ok", { headers: corsHeaders });
-  }
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "metodo_nao_permitido" }), {
       status: 405,
