@@ -12,7 +12,6 @@ import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
-import { OrderPaymentReceiptsCard } from "@/components/sicoob/orders/OrderPaymentReceiptsCard";
 
 interface OrderPaymentsTabProps {
   orderId: string;
@@ -241,8 +240,6 @@ export function OrderPaymentsTab({ orderId }: OrderPaymentsTabProps) {
           ))
         )}
       </div>
-
-      <OrderPaymentReceiptsCard orderId={orderId} />
 
       <Dialog open={Boolean(refundTarget)} onOpenChange={(open) => { if (!open) { setRefundTarget(null); setRefundReason(''); } }}>
         <DialogContent>

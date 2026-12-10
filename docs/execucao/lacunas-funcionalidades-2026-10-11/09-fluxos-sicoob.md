@@ -834,19 +834,11 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### 15. Expansão para segunda cooperativa
 
 ### SIC-140  Isolamento entre cooperativas sem prova integrada
-- Status: RESOLVIDO
+- Status: STUB/MOCK
 - Origem: `docs/execucao/preflight-reconciliacao-sicoob.md:16-18` ("validar ... em duas cooperativas"); `dossie.md:219`
-- Evidência do defeito: `sicoob_rls_validation.sql` desligava triggers, rodava como superusuário (onde RLS não se aplica) e só imprimia `NOTICE` — passava mesmo se a cooperativa B enxergasse os pedidos da A. Além disso ninguém rodava o arquivo: nenhuma referência em CI, script ou workflow.
-- Entrega: `supabase/tests/sicoob_isolamento_cooperativas.sql`
-  - Semeia **duas cooperativas** (A e B), dois PAs, cinco personas com papéis reais em `user_roles` e um pedido de cada cooperativa.
-  - Cada persona entra com `SET LOCAL role = authenticated` e `request.jwt.claims` no mesmo formato que o PostgREST injeta — então `auth.uid()`, as funções `is_*` e as policies valem de verdade.
-  - **Falha com exceção** quando há vazamento (não só avisa). Termina em `ROLLBACK`: nada fica no banco.
-  - 6 asserções: vendedor A, vendedor B, gestor A, gestor B, gerente de PA A1, e alcance por id direto de pedido da B.
-- Verificado em Postgres 16 descartável (nunca em produção), com o schema e as policies copiados das migrations:
-  - policies corretas → saída **0**, `SIC-140: OK, isolamento provado`;
-  - policy do gestor sabotada (sem `cooperative_id = current_user_cooperativa_id()`) → saída **3**, `SIC-140 FALHOU: gestor A ve 1 pedido - obtido 2, esperado 1`. Prova que o teste pega o vazamento.
-- Como rodar: `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/sicoob_isolamento_cooperativas.sql`
-- O que falta: ligar essa suíte ao CI e o E2E com persona de PA na interface. Hoje a prova é no nível do banco, que é onde a regra mora.
+- Evidência no código: `sicoob_rls_validation.sql:9-80` desliga triggers, roda como superusuário sem `SET ROLE authenticated` (RLS não se aplica) e só imprime `NOTICE`, sem asserção nem `user_roles`. Os simuladores aplicam migrations isoladas (`scripts/qa/simular-*.py`). Os seeds têm uma cooperativa (SIC-012). Não há E2E com persona PA nem com duas cooperativas (busca por `comprador_pac|gerente_pa` em `e2e/` vazia).
+- O que falta: teste — suíte SQL com a cadeia completa e `SET ROLE authenticated` com asserções; E2E com duas cooperativas (PA→Singular→pedido→verba→arte→entrega).
+- Impacto no negócio: não há garantia de que a cooperativa B não veja nem altere dados da A (ver SIC-021).
 - Esforço: M
 - Prioridade: P1
 

@@ -35,8 +35,6 @@
     "sicoob_pa_notification_settings_set": "RPC criada na migration 20261126160000_sicoob_escopo_gerente_papeis_reais.sql (PR #466) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
     "sicoob_pa_slack_webhook": "idem sicoob_pa_notification_settings_set: mesma migration e mesma pendência de aplicação (PR #466)",
     "industry_recommendations": "tabela criada na migration 20261130130000_adm39_industry_recommendations.sql (ADM-39, PR #521) — ainda não aplicada ao Supabase remoto (DDL em produção); retirar após aplicar e atualizar o inventário",
-    "industry_recommendation_products": "idem industry_recommendations: mesma migration e mesma pendência de aplicação (PR #521)",
-    "espelho_fornecedores": "tabela criada na migration 20261203010000_espelho_de_cadastros_externos.sql (PR #767) - ainda nao aplicada ao Supabase remoto (DDL em producao); retirar apos aplicar e atualizar o inventario",
-    "espelho_transportadoras": "idem espelho_fornecedores: mesma migration e mesma pendencia de aplicacao (PR #767)"
+    "industry_recommendation_products": "idem industry_recommendations: mesma migration e mesma pendência de aplicação (PR #521)"
     }
 }
