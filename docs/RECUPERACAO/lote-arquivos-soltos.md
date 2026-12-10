@@ -12,7 +12,7 @@ escopo e consumidores conferidos um a um) ou sem nenhum consumidor possível.
 | `src/pages/ProductRegistrationPage.tsx` | página sem rota | rota `/admin/cadastros/produtos/novo` em `routes/config/admin.ts` + botão em `AdminCadastrosPage` (aba Produtos) |
 | `src/components/admin/products/ProductFormFullscreen.tsx` | shell do form de catálogo, sem consumidor; `tsc` quebrado | `Resolver<ProductFormData>`, imports `type ReactNode/FormEvent`; virou a aba "Catálogo completo" da página |
 | `src/components/admin/products/ProductFormStepContent.tsx` | idem | import `React` não usado removido |
-| `src/components/admin/products/CategorySelect.tsx` | usado pelo form | mantido |
+| `src/components/admin/products/CategorySelect.tsx` | sem consumidor: o form monta `CategoryCascadeSelector` | mantido como reserva (revisado em 10/12/2026: 0 importadores; `ProductFormStepContent.tsx:14,95` usa `CategoryCascadeSelector`, 392 linhas contra 244) |
 | `src/hooks/useProductRegistration.ts` | gravava só aliases legados (`price`/`stock`) | `buildProductPayload` com `sale_price`/`stock_quantity` canônicos + repasse do payload integral do catálogo |
 | `src/hooks/useProductRegistrationImport.ts` | importação em massa | mantido, ligado na aba "Importação em massa" |
 | `src/hooks/useBulkImportFile.ts` | leitura de planilha | mantido |

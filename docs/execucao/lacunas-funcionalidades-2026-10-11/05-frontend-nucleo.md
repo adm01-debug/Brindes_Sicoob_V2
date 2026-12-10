@@ -449,6 +449,7 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Esforço: —
 - Prioridade: —
 - Verificado em 2026-12-03: `grep -rn "quotes/<Componente>" src` → 0 importadores em todos; `QuoteViewPage.tsx:22-32` importando `QuoteApprovalLinkCard`, `QuoteWhatsAppShare` e `PdfGenerationDialog`.
+- Cobertura medida em 10/12/2026 para os quatro que a verificação de 03/12 não citava: `ItemsListEditor` (104 linhas) e `QuoteItemsList` (63) é a gêneração anterior da lista de itens que hoje é `DraggableQuoteItems` (541 linhas, `DndContext`/`SortableContext`), montado direto no construtor em `QuoteBuilderPage.tsx:29,129`; `QuotePersonalizationSelector` (54 linhas, um `Select` simples de técnica) é substituído por `QuoteProductCustomization`, montado no mesmo ponto (`QuoteBuilderPage.tsx:23,129`), e por `TechniqueSLACard` no produto (`ProductDetail.tsx:324`); `QuoteMetricsDashboard` (30 linhas, quatro cartões) é substituído pelos KPIs da listagem (`QuotesListPage.tsx:133` `calculateKpis`, `:402` `QuotesKpis`); e `QuoteTemplatePicker` (47 linhas) tem o substituto que consome template de verdade — `QuoteTemplateSelector` + `state.applyTemplate` (`QuoteBuilderPage.tsx:78,85`, `useQuoteBuilderState.ts:949`) —, não apenas a tela de cadastro citada acima. Nenhum dos seis perdeu função.
 
 #### FE-084  Sincronização com Bitrix24 no orçamento
 - Status: BLOQUEADA_EXTERNA
