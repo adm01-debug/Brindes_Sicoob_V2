@@ -580,7 +580,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | STUB/MOCK | "Editar" item no resumo do construtor sem ação |
 | 576 | FE-091 | P3 | STUB/MOCK | Filtro de pedidos: botão "Aplicar" sem ação |
-| 577 | FE-093 | P3 | ORFA | Componentes de pedido órfãos |
+| 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
 | 578 | FE-096 | P3 | ORFA | Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã |
 | 579 | FE-097 | P3 | ORFA | Histórico de aprovações Sicoob (página) órfão |
 | 580 | FE-112 | P3 | ORFA | Comparar kits e dados mock do construtor sem uso |
@@ -588,7 +588,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
 | 583 | FE-142 | P3 | STUB/MOCK | BI com cliente de demonstração |
 | 584 | FE-161 | P3 | STUB/MOCK | Passkeys/biometria: hook stub |
-| 585 | FE-162 | P3 | ORFA | Login rápido de personas de teste órfão (com senha padrão) |
+| 585 | FE-162 | P3 | RESOLVIDO | Login rápido de personas de teste: já restrito a DEV, sem senha padrão |
 | 586 | FE-171 | P3 | STUB/MOCK | Atalhos de teclado anunciados que não funcionam ou conflitam |
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
 | 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
