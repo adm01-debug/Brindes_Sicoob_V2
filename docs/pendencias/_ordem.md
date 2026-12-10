@@ -30,7 +30,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 24 | ADM-19 | P3 | RESOLVIDO | Feature flags do sistema sem efeito |
 | 25 | ADM-27 | P2 | PARCIAL | Preferências de notificação: WhatsApp e e-mail interno ainda sem canal |
 | 26 | ADM-35 | P3 | RESOLVIDO | Notificação de "pico sazonal" disparada por dado simulado |
-| 27 | ADM-38 | P1 | PARCIAL | "Criar orçamento com sugestões" perde cliente e itens |
+| 27 | ADM-38 | P3 | RESOLVIDO | "Criar orçamento com sugestões" perde cliente e itens |
 | 28 | ADM-42 | P1 | BLOQUEADA_EXTERNA | BI depende do CRM externo sem credencial e não tem a rota anunciada |
 | 29 | ADM-43 | P1 | STUB/MOCK | Tendências abre em modo demo para todos |
 | 30 | ADM-54 | P1 | BLOQUEADA_EXTERNA | Credenciais de IA e voz pendentes (Lovable AI Gateway e ElevenLabs) |
