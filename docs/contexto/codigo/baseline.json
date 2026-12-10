@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
+  "commit": "0785120b6d6e21f888fe7d2642850730bbe50ed0",
   "branch": "main",
-  "data_commit": "2026-12-09T17:38:34-03:00",
+  "data_commit": "2026-12-10T01:27:03Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "0785120",
+    "data": "2026-12-10",
+    "assunto": "feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)"
+   },
+   {
+    "sha": "8d33a32",
+    "data": "2026-12-10",
+    "assunto": "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)"
+   },
    {
     "sha": "72bf330",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "df8a346",
     "data": "2026-12-09",
     "assunto": "fix(banco): policy dos legados sem função na condição (guarda c50) (#819)"
-   },
-   {
-    "sha": "e76d866",
-    "data": "2026-12-09",
-    "assunto": "fix(banco): reconciliação dos legados reescreve a policy no lugar em vez de dropar (#817)"
-   },
-   {
-    "sha": "2643b9b",
-    "data": "2026-12-09",
-    "assunto": "feat(cadastros): liga os legados de singulares a um painel de reconciliação somente leitura (#810)"
    }
   ],
-  "arquivos_mudados_7d": 1015,
+  "arquivos_mudados_7d": 1021,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 143
+    "mudancas": 141
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/sicoob",
@@ -230,12 +230,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "arquivo": "src/lib/rbac/route-matrix.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -254,10 +254,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 9
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/routes/config/admin.ts",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5886,
   "arquivos_codigo": 3659,
-  "linhas_codigo": 568963,
+  "linhas_codigo": 569214,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -820,7 +820,7 @@
   },
   "src/components": {
    "arquivos": 1196,
-   "linhas": 179418
+   "linhas": 179598
   },
   "src/constants": {
    "arquivos": 3,
@@ -840,7 +840,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 14184
+   "linhas": 14241
   },
   "src/lib": {
    "arquivos": 182,
@@ -1096,7 +1096,7 @@
   },
   "tests/unit": {
    "arquivos": 19,
-   "linhas": 1766
+   "linhas": 1780
   },
   "tests/utils": {
    "arquivos": 20,
@@ -1118,7 +1118,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 14073
+   "linhas": 14130
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1223,7 +1223,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 19,
-  "arquivos_acima_500_linhas": 82
+  "arquivos_acima_500_linhas": 83
  },
  "todos": [
   {

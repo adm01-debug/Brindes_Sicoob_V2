@@ -14811,19 +14811,22 @@
   {
    "arquivo": "src/components/sicoob/BudgetEntriesDialog.tsx",
    "exports": [
+    "AjusteDeVerba",
     "BudgetEntriesDialog",
     "LancamentoDeVerba",
     "PropsDoDetalhe",
     "ReconciliacaoDeVerba"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 517,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useScrollLockFix"
    ],
    "tabelas": [
-    "pa_budget_entries"
+    "pa_budget_adjustments",
+    "pa_budget_entries",
+    "profiles"
    ],
    "edges": [],
    "usado_por": 1,
@@ -16559,7 +16562,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {

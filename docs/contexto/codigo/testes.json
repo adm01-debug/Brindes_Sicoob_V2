@@ -10283,11 +10283,11 @@
   {
    "arquivo": "tests/unit/budget-entries-dialog.test.ts",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 117,
    "testa": [
     "src/components/sicoob/BudgetEntriesDialog.tsx"
    ],
-   "casos": 10
+   "casos": 12
   },
   {
    "arquivo": "tests/unit/budgets-tab-totais.test.ts",

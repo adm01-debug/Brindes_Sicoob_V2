@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `72bf33050c` · branch `main` · 2026-12-09 21:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0785120b6d` · branch `main` · 2026-12-10 01:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6181,7 +6181,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8669 testes em 992 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8672 testes em 992 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6281,6 +6281,7 @@ _nenhum item encontrado_
 | `tests/p0/rls-data-integrity.test.ts` | 18 | P0 — RLS e integridade · quotes: timestamps de criação externos são definidos pelo servidor · PostgREST: separa o timeout do cache do limite por requisição · user_roles: mantém gate executável contra autoelevação … |
 | `tests/rls/notification-channels-templates.test.ts` | 18 | policies · RLS ligada nas duas tabelas · o SELECT de canais deixa de ser  · modelos: uma policy por comando, todas por is_admin(), só authenticated … |
 | `tests/rls/webhook-configs-logs.test.ts` | 18 | policies de webhook_configs · RLS segue ligada e a policy deny-all RESTRICTIVE sai · leitura por can_view_connections e escrita por can_manage_connections, só para authenticated · não existe acesso  … |
+| `tests/unit/budget-entries-dialog.test.ts` | 18 | totalDoLivro · soma so o estado pedido · livro vazio soma zero em vez de quebrar · lancamentosSemPedido … |
 | `tests/utils/imageProxy.test.ts` | 18 | imageProxy · getProxiedImageUrl · retorna null para url null · retorna null para url undefined … |
 | `tests/utils/masks.test.ts` | 18 | maskCnpj · formats a complete CNPJ · formats partial input progressively · strips non-digit characters … |
 | `tests/admin/route-guards-ref-warning.test.tsx` | 17 | Route guards — React ref warning guard · AdminRoute (loading) — sem warning de ref · AdminRoute (sem user → Navigate /login) — sem warning de ref · AdminRoute (admin com MFA OK → Outlet) — sem warning de ref … |
@@ -6317,7 +6318,6 @@ _nenhum item encontrado_
 | `tests/pages/AdminNotificacoesPage.test.tsx` | 15 | integração da rota · rota registrada, guarda de admin na matriz e entrada única no menu · aba Canais · carregando … |
 | `tests/scripts/check-critical-test-skip-budget.test.ts` | 15 | findSkips — formas de desligar um teste · x %s · evaluate — orçamento por arquivo · aceita exatamente o orçamento … |
 | `tests/scripts/manifesto-ambientes.test.ts` | 15 | manifesto de ambientes (PLA-T001) · lê o projeto canônico da fonte, não de valor digitado · não confunde alvo proibido de E2E com projeto somente leitura · usa a allowlist real do verificador de CI e distingue do que existe no repo … |
-| `tests/unit/budget-entries-dialog.test.ts` | 15 | totalDoLivro · soma so o estado pedido · livro vazio soma zero em vez de quebrar · lancamentosSemPedido … |
 | `tests/utils/colorSorting-extended.test.ts` | 15 | sortByColorGroup · should return empty array for empty input · should sort Preto before Branco before Azul · should sort dark variants before light within same group … |
 | `tests/utils/price-freshness.default-threshold.test.ts` | 15 | getPriceFreshness — default 60d quando threshold não existe · garante que a constante default vale 60 dias (contrato público) · usa default 60d quando threshold é null (cenário real do BD externo) · usa default 60d quando threshold é undefined (campo ausente do payload) … |
 | `tests/components/BulkSelectionBar.test.tsx` | 14 | BulkSelectionBar · renders when isActive is true · does not render when isActive is false · shows selected count badge … |
@@ -6893,6 +6893,7 @@ _nenhum item encontrado_
 | não pode aparecer como "inscrito" só porque o navegador tem a subscription. | `src/components/security/PushNotificationSettings.tsx` |
 | ").eq("user_id", userId).order("created_at", { ascending: false }).limit(20), | `src/components/security/useSecurityData.ts` |
 | ").eq("user_id", userId).eq("type", "security").order("created_at", { ascending: false }).limit(10), | `src/components/security/useSecurityData.ts` |
+| `BudgetEntriesDialog` abaixo do limite de complexidade do lint. */ | `src/components/sicoob/BudgetEntriesDialog.tsx` |
 | Mesma regra das policies de escrita de cooperativa_budgets: papel estrito | `src/components/sicoob/CooperativaCeilingCard.tsx` |
 | Verba zerada é limite esgotado, não ausência de cadastro (migration | `src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
 | Status que ja comprometem verba: o rateio nao pode ficar defasado neles, | `src/components/sicoob/orders/OrderCostCenterAllocation.tsx` |
@@ -6996,5 +6997,4 @@ _nenhum item encontrado_
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
 | que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
-| useSearch nunca tinha sido migrado. Ver docs/correcoes-validacao-2026-09-14.md. | `src/hooks/useSearch.ts` |
-| … +541 linhas — lista completa em `context.json` | |
+| … +542 linhas — lista completa em `context.json` | |

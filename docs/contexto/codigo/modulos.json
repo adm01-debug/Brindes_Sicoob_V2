@@ -6846,7 +6846,7 @@
    "modulo": "components/sicoob",
    "arquivos": 32,
    "testes": 0,
-   "linhas": 5401,
+   "linhas": 5581,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6906,6 +6906,7 @@
     "order_pilot_approvals",
     "order_templates",
     "orders",
+    "pa_budget_adjustments",
     "pa_budget_allocations",
     "pa_budget_entries",
     "pa_budgets",
@@ -6973,7 +6974,9 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "pa_budget_adjustments",
      "pa_budget_entries",
+     "profiles",
      "v_sicoob_hierarchy"
     ],
     "rpcs": [
@@ -10874,7 +10877,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 14145,
+   "linhas": 14202,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15750,6 +15753,7 @@
     "order_pilot_approvals",
     "order_templates",
     "orders",
+    "pa_budget_adjustments",
     "pa_budget_allocations",
     "pa_budget_entries",
     "pa_budgets",
@@ -16704,6 +16708,7 @@
     "organizations",
     "outbound_webhooks",
     "ownership_audit_reports",
+    "pa_budget_adjustments",
     "pa_budget_allocations",
     "pa_budget_entries",
     "pa_budgets",

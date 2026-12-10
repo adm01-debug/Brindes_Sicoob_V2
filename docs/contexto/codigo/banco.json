@@ -23477,11 +23477,28 @@
     "pa_id->postos_atendimento"
    ],
    "criada_em": "20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
-   "usada_no_front": 0,
+   "colunas_types": {
+    "actor_id": "string | null",
+    "ano": "number",
+    "campo": "string",
+    "created_at": "string",
+    "id": "string",
+    "mes": "number",
+    "observacoes": "string | null",
+    "pa_budget_id": "string",
+    "pa_id": "string",
+    "valor_anterior": "number | null",
+    "valor_novo": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "pa_budget_allocations": {
    "colunas": {
@@ -28110,7 +28127,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 40,
+   "usada_no_front": 41,
    "usada_em_edges": [
     "crm-db-bridge",
     "expert-chat",

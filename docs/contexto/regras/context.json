@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
+  "sha": "0785120b6d6e21f888fe7d2642850730bbe50ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-09 21:08 UTC",
+  "generated_at": "2026-12-10 01:30 UTC",
   "files_total": 5886,
   "code_files": 4427,
-  "code_lines": 645997
+  "code_lines": 646248
  },
  "version": "1.3.2",
- "facts_hash": "da18ac1af1587a3f",
+ "facts_hash": "af15aed6ae05dd30",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -73329,7 +73329,7 @@
   {
    "module": "src/components",
    "files": 1196,
-   "lines": 179418,
+   "lines": 179598,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73366,6 +73366,7 @@
     "orders",
     "organization_members",
     "outbound_webhooks",
+    "pa_budget_adjustments",
     "pa_budget_entries",
     "permissions",
     "portfolio_items",
@@ -73953,7 +73954,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 14184,
+   "lines": 14241,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -75210,7 +75211,7 @@
   {
    "module": "tests",
    "files": 951,
-   "lines": 116462,
+   "lines": 116476,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76837,6 +76838,11 @@
      "supabase/functions/ownership-repair/index.ts"
     ]
    },
+   "pa_budget_adjustments": {
+    "select": [
+     "src/components/sicoob/BudgetEntriesDialog.tsx"
+    ]
+   },
    "pa_budget_allocations": {
     "select": [
      "src/services/sicoob/costCenterService.ts"
@@ -77134,6 +77140,7 @@
      "src/components/quotes/AdminTemplatesManager.tsx",
      "src/components/quotes/QuoteConsolidationPanel.tsx",
      "src/components/security/SecurityDashboard.tsx",
+     "src/components/sicoob/BudgetEntriesDialog.tsx",
      "src/hooks/admin/useAuditLog.ts",
      "src/hooks/quotes/useQuoteConsolidations.ts",
      "src/hooks/sicoob/useDeliveryReceiptEvents.ts",
@@ -79018,6 +79025,18 @@
     "created_at",
     "dry_run",
     "report_id"
+   ],
+   "pa_budget_adjustments": [
+    "actor_id",
+    "ano",
+    "campo",
+    "created_at",
+    "id",
+    "mes",
+    "observacoes",
+    "pa_id",
+    "valor_anterior",
+    "valor_novo"
    ],
    "pa_budget_allocations": [
     "cost_center_id",
@@ -82229,7 +82248,6 @@
    "order_duplicate_requests",
    "order_history",
    "order_template_items",
-   "pa_budget_adjustments",
    "pa_singularidades",
    "password_reset_requests",
    "personalization_locations",
@@ -91858,6 +91876,10 @@
    {
     "file": "src/components/security/useSecurityData.ts",
     "text": "\").eq(\"user_id\", userId).eq(\"type\", \"security\").order(\"created_at\", { ascending: false }).limit(10),"
+   },
+   {
+    "file": "src/components/sicoob/BudgetEntriesDialog.tsx",
+    "text": "`BudgetEntriesDialog` abaixo do limite de complexidade do lint. */"
    },
    {
     "file": "src/components/sicoob/CooperativaCeilingCard.tsx",
@@ -160708,6 +160730,18 @@
    {
     "file": "tests/unit/budget-entries-dialog.test.ts",
     "name": "nao aceita divergente verdadeiro vindo como texto"
+   },
+   {
+    "file": "tests/unit/budget-entries-dialog.test.ts",
+    "name": "rubricaDoAjuste"
+   },
+   {
+    "file": "tests/unit/budget-entries-dialog.test.ts",
+    "name": "traduz os 4 campos validos da trilha (DB-45)"
+   },
+   {
+    "file": "tests/unit/budget-entries-dialog.test.ts",
+    "name": "devolve o proprio campo quando nao reconhece a rubrica"
    },
    {
     "file": "tests/unit/budgets-tab-totais.test.ts",
@@ -232321,8 +232355,10 @@
   },
   "src/components/sicoob/BudgetEntriesDialog.tsx": {
    "path": "src/components/sicoob/BudgetEntriesDialog.tsx",
-   "lines": 337,
+   "lines": 517,
    "exports": [
+    "interface AjusteDeVerba",
+    "function rubricaDoAjuste",
     "interface LancamentoDeVerba",
     "interface ReconciliacaoDeVerba",
     "function normalizarReconciliacao",
@@ -232335,11 +232371,23 @@
    ],
    "tables": [
     {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
      "table": "pa_budget_entries",
+     "op": "select"
+    },
+    {
+     "table": "pa_budget_adjustments",
      "op": "select"
     }
    ],
    "table_cols": {
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
     "pa_budget_entries": [
      "competencia_ano",
      "competencia_mes",
@@ -232351,6 +232399,18 @@
      "pa_id",
      "tipo",
      "valor"
+    ],
+    "pa_budget_adjustments": [
+     "actor_id",
+     "ano",
+     "campo",
+     "created_at",
+     "id",
+     "mes",
+     "observacoes",
+     "pa_id",
+     "valor_anterior",
+     "valor_novo"
     ]
    },
    "rpc": [
@@ -232367,6 +232427,9 @@
      "value": "consumido",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "`BudgetEntriesDialog` abaixo do limite de complexidade do lint. */"
    ],
    "calc_fns": [
     {
@@ -246820,7 +246883,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 14073,
+   "lines": 14130,
    "exports": [
     "type Json",
     "type Database",
@@ -295801,7 +295864,7 @@
   },
   "tests/unit/budget-entries-dialog.test.ts": {
    "path": "tests/unit/budget-entries-dialog.test.ts",
-   "lines": 103,
+   "lines": 117,
    "is_test": true,
    "tests": [
     "totalDoLivro",
@@ -295818,7 +295881,10 @@
     "marca divergencia quando agregado e livro diferem",
     "trata nulos e ausentes como zero em vez de NaN",
     "devolve null quando a RPC nao retornou linha",
-    "nao aceita divergente verdadeiro vindo como texto"
+    "nao aceita divergente verdadeiro vindo como texto",
+    "rubricaDoAjuste",
+    "traduz os 4 campos validos da trilha (DB-45)",
+    "devolve o proprio campo quando nao reconhece a rubrica"
    ]
   },
   "tests/unit/budgets-tab-totais.test.ts": {
@@ -296702,10 +296768,33 @@
   }
  },
  "git": {
-  "sha": "72bf33050c48d5e0537f16c9bc191ed43aa8c2df",
+  "sha": "0785120b6d6e21f888fe7d2642850730bbe50ed0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "0785120",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)",
+    "files": [
+     "src/components/sicoob/BudgetEntriesDialog.tsx",
+     "src/integrations/supabase/types.ts",
+     "tests/unit/budget-entries-dialog.test.ts"
+    ]
+   },
+   {
+    "sha": "8d33a32",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)",
+    "files": [
+     "docs/pendencias/DOC-28-e-mail-transacional-status-de-pedido-or-amento-e.md",
+     "docs/pendencias/EDG-20-e-mail-transacional-responde-501.md",
+     "docs/pendencias/FE-086-e-mails-transacionais-or-amento-e-pedido-n-o-imp.md",
+     "docs/pendencias/_ordem.md"
+    ]
+   },
    {
     "sha": "72bf330",
     "date": "2026-12-09",
@@ -297073,96 +297162,36 @@
      "tests/pages/FixedUsersSeedCard.test.tsx",
      "tests/security/sicoob-seed-authz.test.ts"
     ]
-   },
-   {
-    "sha": "10bb02d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(webhooks): liga webhook_configs e webhook_logs ao painel de Notificações e ao webhook-dispatcher (#813)",
-    "files": [
-     "docs/EDGE_FUNCTIONS.md",
-     "docs/NOTIFICATION_SYSTEM.md",
-     "docs/agentes/cobertura-tabelas.md",
-     "docs/audits/AUDITORIA_10_10_2026-11-28.md",
-     "docs/qa/04-PLANO.md",
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "src/components/admin/connections/NotificationWebhookLogsDialog.tsx",
-     "src/components/admin/connections/NotificationWebhooksPanel.tsx",
-     "src/components/admin/connections/WebhooksTab.tsx",
-     "src/hooks/useNotificationWebhooks.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/notification-webhooks.ts",
-     "supabase/functions/_shared/webhook-dispatcher-contract.ts",
-     "supabase/functions/webhook-dispatcher/index.ts",
-     "supabase/functions/webhook-dispatcher/notification-configs.ts",
-     "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
-     "tests/components/admin/connections/NotificationWebhooksPanel.test.tsx",
-     "tests/contracts/webhookDispatcherModes.test.ts",
-     "tests/edge-functions/webhook-dispatcher-notification-configs.test.ts",
-     "tests/hooks/useNotificationWebhooks.test.tsx",
-     "tests/lib/notification-webhooks.test.ts",
-     "tests/rls/telemetry-logs-connections-access.test.ts",
-     "tests/rls/webhook-configs-logs.test.ts"
-    ]
-   },
-   {
-    "sha": "2163e8d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): liga get-visitor-info e rate-limit-check ao login e ao geo-bloqueio (#811)",
-    "files": [
-     "docs/EDGE_FUNCTIONS.md",
-     "docs/pendencias/DOC-05-restri-o-por-ip-geolocaliza-o-valida-o-no-client.md",
-     "src/components/security/GeoBlockingManager.tsx",
-     "src/hooks/useAllowedIPs.ts",
-     "src/hooks/useGeoBlocking.ts",
-     "src/hooks/useIPValidation.ts",
-     "src/lib/rateLimitCheck.ts",
-     "src/lib/visitorInfo.ts",
-     "src/pages/Auth.tsx",
-     "src/tests/hooks/infrastructure/useAllowedIPs.test.ts",
-     "src/tests/hooks/infrastructure/useGeoBlocking.test.ts",
-     "supabase/functions/_shared/edge-authz-manifest.ts",
-     "supabase/functions/rate-limit-check/contract.ts",
-     "supabase/functions/rate-limit-check/index.ts",
-     "tests/components/pages/Auth.test.tsx",
-     "tests/edge-functions/get-visitor-info-contrato.test.ts",
-     "tests/edge-functions/rate-limit-check-contrato.test.ts",
-     "tests/hooks/useAllowedIPs.test.ts",
-     "tests/hooks/useIPValidation.test.ts",
-     "tests/lib/rateLimitCheck.test.ts",
-     "tests/lib/visitorInfo.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/db/apply-sicoob-migrations.mjs",
-    10
+    9
    ],
    [
     "scripts/db/.check-runtime-refs-allowlist.json",
     6
    ],
    [
-    "docs/agentes/cobertura-tabelas.md",
-    6
+    "src/integrations/supabase/types.ts",
+    5
    ],
    [
     "docs/execucao/decisoes_pendentes.md",
     5
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/agentes/cobertura-tabelas.md",
     5
    ],
    [
     "docs/EDGE_FUNCTIONS.md",
-    5
+    3
    ],
    [
     "supabase/functions/_shared/edge-authz-manifest.ts",
-    4
+    3
    ],
    [
     "tests/rls/estrutura-legada.test.ts",
@@ -297189,31 +297218,31 @@
     2
    ],
    [
+    "src/components/sicoob/BudgetEntriesDialog.tsx",
+    1
+   ],
+   [
+    "tests/unit/budget-entries-dialog.test.ts",
+    1
+   ],
+   [
+    "docs/pendencias/DOC-28-e-mail-transacional-status-de-pedido-or-amento-e.md",
+    1
+   ],
+   [
+    "docs/pendencias/EDG-20-e-mail-transacional-responde-501.md",
+    1
+   ],
+   [
+    "docs/pendencias/FE-086-e-mails-transacionais-or-amento-e-pedido-n-o-imp.md",
+    1
+   ],
+   [
+    "docs/pendencias/_ordem.md",
+    1
+   ],
+   [
     "src/components/quotes/QuoteKanbanBoard.tsx",
-    1
-   ],
-   [
-    "src/lib/quote-status-config.ts",
-    1
-   ],
-   [
-    "tests/lib/quote-status-config.test.ts",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    1
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    1
-   ],
-   [
-    "src/components/quotes/SalesCoachCard.tsx",
-    1
-   ],
-   [
-    "src/lib/sales/roteiro-de-objecao.ts",
     1
    ]
   ]

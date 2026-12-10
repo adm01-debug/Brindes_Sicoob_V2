@@ -60,11 +60,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)",
+   "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)",
    "fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)",
    "docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)",
-   "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)",
-   "docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)",
-   "ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)"
+   "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

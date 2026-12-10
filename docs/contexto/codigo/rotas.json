@@ -7306,6 +7306,7 @@
     "useCallback",
     "useCmsConfig",
     "useContext",
+    "useDetalheDaVerba",
     "useEffect",
     "useMemo",
     "useQuery",
@@ -7326,6 +7327,7 @@
    ],
    "tabelas": [
     "cms_config",
+    "pa_budget_adjustments",
     "pa_budget_entries",
     "pa_budgets",
     "postos_atendimento",
@@ -7353,7 +7355,7 @@
     "dialog",
     "manager"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,

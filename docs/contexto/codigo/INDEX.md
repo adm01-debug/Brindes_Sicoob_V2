@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `72bf33050c48d5e0537f16c9bc191ed43aa8c2df` (2026-12-09T17:38:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0785120b6d6e21f888fe7d2642850730bbe50ed0` (2026-12-10T01:27:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5886 |
 | arquivos_codigo | 3659 |
-| linhas_codigo | 568963 |
+| linhas_codigo | 569214 |
 | rotas | 167 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -103,7 +103,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/search | 0 | 0 | 27 | 55 | 7 | 4 |
 | components/security | 0 | 0 | 12 | 13 | 6 | 11 |
 | components/settings | 0 | 0 | 6 | 7 | 3 | 6 |
-| components/sicoob | 0 | 0 | 32 | 29 | 5 | 34 |
+| components/sicoob | 0 | 0 | 32 | 29 | 5 | 35 |
 | components/simulator | 0 | 0 | 25 | 24 | 4 | 4 |
 | components/ui | 0 | 0 | 59 | 6 | 0 | 0 |
 | contexts | 0 | 0 | 11 | 26 | 4 | 11 |
@@ -130,9 +130,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages | 45 | 86 | 71 | 429 | 39 | 120 |
 | pages/admin | 50 | 54 | 81 | 204 | 35 | 113 |
 | pages/quotes | 0 | 1 | 1 | 6 | 5 | 8 |
-| pages/sicoob | 18 | 24 | 24 | 42 | 7 | 45 |
+| pages/sicoob | 18 | 24 | 24 | 42 | 7 | 46 |
 | pages/trends | 0 | 0 | 7 | 1 | 0 | 2 |
-| routes/config | 0 | 0 | 8 | 518 | 60 | 187 |
+| routes/config | 0 | 0 | 8 | 518 | 60 | 188 |
 | services | 0 | 0 | 11 | 6 | 8 | 18 |
 | services/sicoob | 0 | 0 | 18 | 0 | 2 | 20 |
 | stores | 0 | 0 | 6 | 0 | 0 | 0 |
@@ -521,8 +521,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41129 nós · 69552 arestas · 2950 comunidades · grafo do commit `72bf3305`
-- comunidades maiores: ref_components (483), ref_lib (414), ref_hooks (319), lucide-react (292), sonner (291), @tanstack/react-query (286), ref_node_fs (276), getCorsHeaders (264), ref_contexts (242), ref_integrations (236), react (233), react-router-dom (224)
+- 41137 nós · 69566 arestas · 2984 comunidades · grafo do commit `0785120b`
+- comunidades maiores: ref_lib (694), ref_components (474), @tanstack/react-query (411), ref_integrations (398), lucide-react (306), ref_node_fs (253), ref_pages (232), react (220), react-router-dom (213), framer-motion (210), getCorsHeaders (202), ref_contexts (196)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -535,13 +535,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (13)
 - .github/workflows/deploy-sicoob-functions.yml (12)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md (12)
+- src/integrations/supabase/types.ts (12)
 - src/lib/rbac/route-matrix.ts (12)
-- src/integrations/supabase/types.ts (11)
 - docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md (10)
 - docs/agentes/cobertura-tabelas.md (9)
 - scripts/ci/verify-supabase-functions-published.mjs (9)
 - src/components/layout/SidebarReorganized.tsx (9)
-- src/routes/config/admin.ts (9)
+- tests/scripts/verify-supabase-functions-published.test.ts (9)
 
 ## Workflows
 - `apply-sicoob-migrations.yml` — Aplicar migrations Sicoob (workflow_dispatch)
@@ -771,6 +771,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-10 `0785120` feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)
+- 2026-12-10 `8d33a32` docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)
 - 2026-12-09 `72bf330` fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)
 - 2026-12-09 `ebcd36d` docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)
 - 2026-12-09 `3fd1c18` feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)
@@ -784,8 +786,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `77b5e42` fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)
 - 2026-12-09 `9787145` feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)
 - 2026-12-09 `8f1c764` docs(copiloto): mapeia as opcoes de mensageria e por que as edges nao podem subir (#828)
-- 2026-12-09 `7c85c4b` ci(deploy): uma edge que falha não aborta a publicação das demais (#818)
-- 2026-12-09 `41b8063` feat(bitrix): botões de novo/atualizar negócio e painel de sincronização montados na tela de Conexões (EDG-10) (#826)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
