@@ -1,16 +1,16 @@
 # FE-091 — Filtro de pedidos: botão "Aplicar" sem ação
 
 - Origem: 9. Pedidos e gestão de compras (Frontend núcleo)
-- Status auditoria: STUB/MOCK | Prioridade: P3 | Esforco: P
+- Status auditoria: RESOLVIDO | Prioridade: P3 | Esforco: P
 - Impacto no negocio: atrito pequeno.
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+src/components/orders/OrderFilters.tsx:222-224 mostra o botao 'Aplicar' com onClick={() => setFiltersOpen(false)}; o comentario na linha 52 explica que os campos ja aplicam ao mudar e 'Aplicar' so confirma e fecha o popover. O clique deixou de ser morto.
 
 ## O que falta (auditoria)
 
-fechar o popover ou aplicar em lote.
+nada.
 
 ## Camadas afetadas
 
@@ -35,3 +35,4 @@ fechar o popover ou aplicar em lote.
 ## Estado final
 
 - NAO INICIADO
+- FECHADO/RESOLVIDO em 2026-12-10 (varredura automatizada, verificado adversarialmente): src/components/orders/OrderFilters.tsx:222-224: o botao 'Aplicar' tem onClick={() => setFiltersOpen(false)}, fechando o popover (os campos ja aplicam ao mudar, conforme comentario na linha 52).

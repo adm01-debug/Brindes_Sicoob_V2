@@ -72,11 +72,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 66 | FE-060 | P3 | RESOLVIDO | Coleção → Orçamento abre o construtor vazio |
 | 67 | FE-086 | P2 | RESOLVIDO | E-mails transacionais (orçamento e pedido) |
 | 68 | FE-087 | P1 | PRONTO | Simulador de Preços e Tendências → Orçamento sem pré-carga |
-| 69 | FE-095 | P1 | STUB/MOCK | "Gestão de Compras" com indicadores inventados e aprovação em lote sem ação |
-| 70 | FE-100 | P1 | STUB/MOCK | Tela de Clientes com KPIs fictícios e botões sem ação |
+| 69 | FE-095 | P2 | RESOLVIDO | FE-095 — Gestão de Compras com KPIs reais e aprovação em lote funcional |
+| 70 | FE-100 | P2 | RESOLVIDO | FE-100 — Tela de Clientes com KPIs reais, filtro, ordenação e decisão sobre cadastro |
 | 71 | FE-110 | P1 | PARCIAL | Salvar kit completo grava status inválido; ciclo de vida do kit não implementado |
-| 72 | FE-130 | P1 | STUB/MOCK | "Assistente IA" do Gerador de Mockup é simulado |
-| 73 | FE-140 | P1 | STUB/MOCK | Tendências abre com dados fictícios para todos |
+| 72 | FE-130 | P2 | RESOLVIDO | FE-130 — Assistente IA do mockup ligado à edge function expert-chat real |
+| 73 | FE-140 | P3 | RESOLVIDO | Tendências já abre com dado real por padrão; consultas reais validadas |
 | 74 | PLA-D11 | P1 | BLOQUEADA_EXTERNA | Regras de branch e rastreabilidade de commits |
 | 75 | PLA-D14 | P1 | BLOQUEADA_EXTERNA | Decisões transversais exigidas pela T004, ainda sem registro |
 | 76 | PLA-T001 | P1 | PARCIAL | Manifesto de referência e ambientes |
@@ -91,11 +91,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 85 | PLA-T019 | P1 | NAO_INICIADA | Proteger revisão, merge e publicação |
 | 86 | PLA-T024 | P1 | PARCIAL | RLS por papel e unidade (matriz positiva e negativa) |
 | 87 | PLA-T035 | P1 | PARCIAL | Criação idempotente: tabela e chave persistente |
-| 88 | PLA-T037 | P1 | PARCIAL | Validar o contrato comercial no servidor |
+| 88 | PLA-T037 | P3 | PARCIAL | Validação de preço/custo no servidor já implementada em 3 camadas; falta documentar |
 | 89 | PLA-T039 | P1 | PARCIAL | Publicar o lote de orçamentos corrigido (frontend correspondente) |
 | 90 | PLA-T040 | P1 | PARCIAL | Homologar a jornada de orçamento |
 | 91 | PLA-T043 | P1 | PARCIAL | Logout, revogação e troca de unidade |
-| 92 | PLA-T044 | P1 | PARCIAL | Autosave ligado à intenção confirmada |
+| 92 | PLA-T044 | P3 | RESOLVIDO | Autosave com estados local/remoto/confirmado/conflito já implementado (QuoteAutoSave.tsx) |
 | 93 | PLA-T048 | P1 | BLOQUEADA_EXTERNA | Homologar provedores, templates e cron |
 | 94 | PLA-T056 | P1 | PARCIAL | Verba na aprovação (servidor e exceção) |
 | 95 | PLA-T058 | P1 | PARCIAL | Catálogo mestre somente leitura (prova de ACL na origem) |
@@ -116,7 +116,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 110 | PLB-27 | P1 | PARCIAL | Ocorrências de avaria, falta e troca até a solução |
 | 111 | PLB-29 | P1 | NAO_INICIADA | Centro de custo e rateio |
 | 112 | PLB-32 | P1 | NAO_INICIADA | Verba com quatro estados, competência e centro de custo |
-| 113 | PLB-33 | P1 | ORFA | Pedido de aumento de limite sem fila de decisão |
+| 113 | PLB-33 | P3 | RESOLVIDO | PLB-33 — fila de decisão de aumento de verba já existe e aplica em pa_budgets |
 | 114 | PLB-40 | P1 | PARCIAL | Dois domínios de pedido e comentários Sicoob na tabela legada |
 | 115 | PLB-43 | P1 | PARCIAL | Conciliação de proposta, entrega e documento financeiro |
 | 116 | PLB-54 | P1 | BLOQUEADA_EXTERNA | Pesquisa e usabilidade com compradores e marketing |
@@ -298,14 +298,14 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 292 | FE-082 | P3 | RESOLVIDO | Insight de margem vs. historico do vendedor ligado no construtor de orcamento |
 | 293 | FE-084 | P2 | BLOQUEADA_EXTERNA | Sincronização com Bitrix24 no orçamento |
 | 294 | FE-090 | P3 | RESOLVIDO | Painel financeiro do pedido deixou de exibir margem inventada de 32% |
-| 295 | FE-092 | P2 | ORFA | Alçada superior (diretoria) calculada e nunca usada |
+| 295 | FE-092 | P2 | RESOLVIDO | FE-092 — Alçada superior da Diretoria aplicada e configurável (cliente + servidor) |
 | 296 | FE-111 | P2 | STUB/MOCK | Estimativa de frete do kit com tabela fixa |
-| 297 | FE-120 | P2 | STUB/MOCK | Simulador de Preços, aba "Por Tiragem": preço do produto e seleção ignorados |
+| 297 | FE-120 | P3 | RESOLVIDO | FE-120 — Simulador por Tiragem usa preço real do produto selecionado |
 | 298 | FE-121 | P2 | ORFA | Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados |
 | 299 | FE-131 | P2 | PARCIAL | "Visualizar com Logo" não pré-seleciona o produto no gerador |
 | 300 | FE-132 | P2 | STUB/MOCK | Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos |
-| 301 | FE-141 | P2 | ORFA | Inteligência Comercial: oportunidades e tendência de receita sem tela |
-| 302 | FE-143 | P2 | ORFA | Metas de vendas prontas e não exibidas |
+| 301 | FE-141 | P3 | RESOLVIDO | Cards Oportunidades e Receita no período já estão na tela |
+| 302 | FE-143 | P3 | RESOLVIDO | Card de meta mensal já está no dashboard do vendedor |
 | 303 | FE-150 | P2 | NAO_INICIADA | Push e sincronização offline do PWA não implementados |
 | 304 | FE-151 | P2 | PARCIAL | Relatórios agendados sem disparo |
 | 305 | FE-160 | P2 | ORFA | Login social (Google/SSO) desligado |
@@ -327,8 +327,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 321 | PLA-T023 | P2 | PARCIAL | Tipos, APIs e inventário de runtime |
 | 322 | PLA-T030 | P2 | PARCIAL | Certificar banco e recursos Edge |
 | 323 | PLA-T033 | P2 | PARCIAL | Versão observada pela tela na transição de status |
-| 324 | PLA-T036 | P2 | PARCIAL | Identidade dos itens: remoção com vínculos |
-| 325 | PLA-T038 | P2 | PARCIAL | Editor e conversão transacional (homologação) |
+| 324 | PLA-T036 | P3 | PARCIAL | Remoção de item pós-aprovação já é bloqueada pelo guard geral de imutabilidade |
+| 325 | PLA-T038 | P3 | PARCIAL | Conversão orçamento→pedido já é transacional e idempotente; falta registrar o ensaio |
 | 326 | PLA-T041 | P2 | PARCIAL | Identidade e recuperação de rascunhos |
 | 327 | PLA-T042 | P2 | PARCIAL | Formato, retenção e concorrência entre abas |
 | 328 | PLA-T045 | P2 | NAO_INICIADA | Homologar edição resiliente |
@@ -337,8 +337,8 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 331 | PLA-T049 | P2 | PARCIAL | Falhas de entrega e alertas |
 | 332 | PLA-T050 | P2 | NAO_INICIADA | Homologar notificações ponta a ponta |
 | 333 | PLA-T051 | P2 | PARCIAL | Convites institucionais (homologação) |
-| 334 | PLA-T052 | P2 | PARCIAL | Políticas e alçadas versionadas |
-| 335 | PLA-T053 | P2 | PARCIAL | Fila de aprovação e delegação (homologação) |
+| 334 | PLA-T052 | P2 | PARCIAL | Alçada de verba de PA já tem tela com trilha e aprovação; falta unificar com as demais alçadas |
+| 335 | PLA-T053 | P3 | PARCIAL | Exclusão de delegado expirado e delegações sobrepostas já implementadas; falta o ensaio formal |
 | 336 | PLA-T054 | P2 | NAO_INICIADA | Propostas institucionais comparáveis |
 | 337 | PLA-T055 | P2 | NAO_INICIADA | Escolha e fornecedor único |
 | 338 | PLA-T057 | P2 | NAO_INICIADA | Homologar governança entre cooperativas |
@@ -362,7 +362,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 356 | PLA-T083 | P2 | PARCIAL | Reconfirmar estoque e registrar expedição |
 | 357 | PLA-T085 | P2 | NAO_INICIADA | Avarias, devoluções e cancelamentos |
 | 358 | PLA-T086 | P2 | PARCIAL | Campanha e cronograma regressivo |
-| 359 | PLA-T089 | P2 | PARCIAL | Auditoria, indicadores e suporte (decisão D10) |
+| 359 | PLA-T089 | P3 | RESOLVIDO | Views de auditoria ligadas a painel autorizado e SLOs de performance medidos (#740/#749) |
 | 360 | PLA-T090 | P2 | NAO_INICIADA | Homologar fechamento de campanha distribuída |
 | 361 | PLA-T091 | P2 | BLOQUEADA_EXTERNA | Pesquisa com compradores e marketing |
 | 362 | PLA-T092 | P2 | PARCIAL | Experiência de loja e identidade visual |
@@ -373,7 +373,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 367 | PLB-01 | P2 | PARCIAL | Múltiplo de compra e mínimo uniforme |
 | 368 | PLB-02 | P2 | PARCIAL | Horário da consulta de estoque e condição de reconfirmação |
 | 369 | PLB-11 | P2 | PARCIAL | Prazo decomposto (análise, arte, produção, transporte) e promessa de prazo |
-| 370 | PLB-14 | P2 | ORFA | Tela de campanhas sem rota |
+| 370 | PLB-14 | P2 | RESOLVIDO | PLB-14 — rota /admin/campanhas existe e tem guard de admin |
 | 371 | PLB-15 | P2 | NAO_INICIADA | Marcos de campanha e planejamento regressivo |
 | 372 | PLB-16 | P2 | PARCIAL | Biblioteca institucional de marcas e ativos |
 | 373 | PLB-20 | P2 | PARCIAL | Capacidade de embalagem validada no servidor |
@@ -384,7 +384,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 378 | PLB-28 | P2 | PARCIAL | Solicitação institucional distinta do construtor do vendedor |
 | 379 | PLB-30 | P2 | NAO_INICIADA | Cotações externas, fornecedor único e comparação exigida na decisão |
 | 380 | PLB-31 | P2 | STUB/MOCK | PDF da proposta: "Versão" mostra o status e selo de autenticidade sem verificaçã |
-| 381 | PLB-34 | P2 | STUB/MOCK | Verba inventada (R$ 50.000) e selo "Análise em Tempo Real" |
+| 381 | PLB-34 | P3 | RESOLVIDO | PLB-34 — verba inventada e selo falso já foram removidos (confirmado) |
 | 382 | PLB-35 | P2 | PARCIAL | Fila de aprovações orientada à decisão e devolução para correção |
 | 383 | PLB-36 | P2 | NAO_INICIADA | Exceções governadas com validade e limites |
 | 384 | PLB-38 | P2 | PARCIAL | Dossiê completo e linha do tempo única do pedido |
@@ -402,7 +402,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 396 | PLB-63 | P2 | BLOQUEADA_EXTERNA | Privacidade (LGPD): atendimento a titular e revogação |
 | 397 | PLC-04 | P2 | PARCIAL | Ambientes e segredos do GitHub sem segregação nem inventário completo |
 | 398 | PLC-05 | P2 | PARCIAL | Pipeline de entrega de migrations e Edge Functions incompleto |
-| 399 | PLC-06 | P2 | ORFA | Comparador "código publicado × repositório" das Edge Functions não está ligado |
+| 399 | PLC-06 | P3 | RESOLVIDO | Drift Edge Functions publicado x repositório: job agendado ligado — resolvido |
 | 400 | PLC-07 | P2 | PARCIAL | Custo e eficiência da esteira em runners hospedados |
 | 401 | PLC-08 | P2 | PARCIAL | Defeitos residuais nos workflows e cobertura de performance só em `/login` |
 | 402 | PLC-10 | P2 | NAO_INICIADA | Alertas de falha de CI e de "commit sem PR" |
@@ -579,11 +579,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 573 | FE-062 | P3 | ORFA | Componentes de favoritos e coleções não ligados |
 | 574 | FE-083 | P3 | ORFA | Componentes de orçamento de versões anteriores sem uso |
 | 575 | FE-085 | P3 | STUB/MOCK | "Editar" item no resumo do construtor sem ação |
-| 576 | FE-091 | P3 | STUB/MOCK | Filtro de pedidos: botão "Aplicar" sem ação |
+| 576 | FE-091 | P3 | RESOLVIDO | Botao 'Aplicar' do filtro de pedidos agora fecha o popover |
 | 577 | FE-093 | P3 | RESOLVIDO | Componentes de pedido órfãos: RevisionRequest já ligado, sem duplicados |
 | 578 | FE-096 | P3 | ORFA | Página antiga de aprovações do gestor (com canais e-mail/Slack) órfã |
-| 579 | FE-097 | P3 | ORFA | Histórico de aprovações Sicoob (página) órfão |
-| 580 | FE-112 | P3 | ORFA | Comparar kits e dados mock do construtor sem uso |
+| 579 | FE-097 | P3 | RESOLVIDO | FE-097 — Histórico de aprovações roteado em /orcamentos/historico-aprovacoes |
+| 580 | FE-112 | P3 | RESOLVIDO | FE-112 — Comparar kits ligado à biblioteca real do vendedor |
 | 581 | FE-122 | P3 | ORFA | Calculadora didática de personalização sem rota |
 | 582 | FE-123 | P3 | ORFA | Camada service/repository de personalização sem uso |
 | 583 | FE-142 | P3 | STUB/MOCK | BI com cliente de demonstração |
@@ -592,7 +592,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 586 | FE-171 | P3 | STUB/MOCK | Atalhos de teclado anunciados que não funcionam ou conflitam |
 | 587 | FE-172 | P3 | PARCIAL | Tour de onboarding aponta para elementos inexistentes |
 | 588 | FE-173 | P3 | PARCIAL | Navegação mobile sem as áreas Sicoob |
-| 589 | FE-180 | P3 | ORFA | Registro de feature flags inteiro órfão |
+| 589 | FE-180 | P3 | RESOLVIDO | Decisão tomada: flags novas com fonte remota; legado documentado |
 | 590 | FE-182 | P3 | ORFA | Criptografia de PII no cliente órfã (e com segredo público) |
 | 591 | FE-190 | P3 | BLOQUEADA_EXTERNA | Navegador Dropbox depende de token, só lista e não está no menu |
 | 592 | FE-192 | P3 | NAO_INICIADA | Exportação Excel da lista de clientes (guia de integração não executado) |
@@ -612,11 +612,11 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 606 | PLA-T061 | P3 | PARCIAL | Templates, favoritos e coleções |
 | 607 | PLA-T067 | P3 | PARCIAL | Persistência e compartilhamento de kits |
 | 608 | PLA-T078 | P3 | NAO_INICIADA | Colaboração Magic Up (decisão D09) |
-| 609 | PLA-T084 | P3 | PARCIAL | Rastreio e recebimento |
-| 610 | PLA-X02 | P3 | ORFA | `AuditEvidenceDashboard` órfão e com evidências fixas no código |
-| 611 | PLA-X03 | P3 | ORFA | `sicoobBudgetService.updateBudget` órfão que grava verba pelo cliente |
-| 612 | PLA-X04 | P3 | ORFA | Alçada de diretoria fixa no cliente e sem uso |
-| 613 | PLA-X05 | P3 | PARCIAL | Allowlist de referências de runtime desatualizada |
+| 609 | PLA-T084 | P3 | RESOLVIDO | Rastreio manual explícito e comprovante de entrega implementados (#753/#754) |
+| 610 | PLA-X02 | P3 | RESOLVIDO | AuditEvidenceDashboard roteado e lendo tabela real audit_evidence (migration 20261207250000) |
+| 611 | PLA-X03 | P3 | RESOLVIDO | sicoobBudgetService.updateBudget removido do código (PR #106) |
+| 612 | PLA-X04 | P3 | RESOLVIDO | Alçada fixa no cliente removida; política agora vem do servidor (PR #469) |
+| 613 | PLA-X05 | P3 | RESOLVIDO | Allowlist de runtime refs revisada — de 51 para 9 entradas (PR #832) |
 | 614 | PLB-03 | P3 | NAO_INICIADA | Correção sugerida explícita e vocabulário de sinônimos |
 | 615 | PLB-05 | P3 | PARCIAL | Listas por campanha e colaboração por cooperativa |
 | 616 | PLB-06 | P3 | PARCIAL | Recomendações explicáveis por regra |
@@ -631,7 +631,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 625 | PLB-61 | P3 | BLOQUEADA_EXTERNA | Exportação ou integração ERP/SISBR |
 | 626 | PLC-09 | P3 | NAO_INICIADA | Endurecimento da cadeia de suprimentos dos workflows |
 | 627 | PLC-11 | P3 | NAO_INICIADA | Higiene e documentação da esteira |
-| 628 | PLC-12 | P3 | PARCIAL | PRs absorvidos pelo #98 continuam abertos |
+| 628 | PLC-12 | P3 | RESOLVIDO | PLC-12 — RESOLVIDO: PRs #94 e #97 já fechados e branches apagadas |
 | 629 | PLC-13 | P3 | NAO_INICIADA | Convenção de commits (commitlint) e isolamento das edições do Lovable |
 | 630 | PLC-14 | P3 | NAO_INICIADA | Versionamento semântico e CHANGELOG automático |
 | 631 | PLC-16 | P3 | NAO_INICIADA | Três diretórios de teste em paralelo |
