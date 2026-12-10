@@ -132,7 +132,7 @@ Prioridade por dependencia (fundacao antes) e impacto de negocio.
 | 126 | PLC-34 | P1 | STUB/MOCK | Sentry inativo na produção publicada |
 | 127 | PLC-35 | P1 | NAO_INICIADA | Alertas operacionais inexistentes |
 | 128 | PLC-38 | P1 | PARCIAL | Rate limiting só em parte das funções e ausente nas RPCs públicas |
-| 129 | PLC-39 | P1 | PARCIAL | CSP e cabeçalhos de segurança ausentes na raiz do domínio publicado |
+| 129 | PLC-39 | P2 | PARCIAL | CSP e cabeçalhos de segurança confirmados em produção; falta decidir nonce |
 | 130 | PLC-41 | P1 | BLOQUEADA_EXTERNA | Entrega real de notificações (e-mail e Slack) e reconciliação não homologadas |
 | 131 | PLC-47 | P1 | STUB/MOCK | Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitur |
 | 132 | PLC-64 | P1 | BLOQUEADA_EXTERNA | Homologação integral, gate de release e piloto |

@@ -1,16 +1,21 @@
 # PLC-39 — CSP e cabeçalhos de segurança ausentes na raiz do domínio publicado
 
 - Origem: D. Observabilidade e segurança de borda (Planos de melhorias e correções)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: a página de entrada do portal fica sem proteção contra injeção de scripts e clickjacking.
+- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Impacto no negocio: proteção real confirmada em produção; só falta decidir CSP com nonce
+  (`script-src` ainda usa `unsafe-inline`, decisão de arquitetura, não bug).
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-PARCIAL - CSP e cabecalhos CONFIGURADOS: vercel.json:9-43 aplica headers para `/:path*` (Strict-Transport-Security, Content-Security-Policy com frame-ancestors self), public/_headers:1-12 mantem politica equivalente e tests/scenarios/csp-providers.mjs:13-16 prova a equivalencia Cloudflare/Vercel. PENDENTE: verificar resposta real publicada em producao (nao verificada) e decidir CSP com nonce.
+PARCIAL — a verificação "não verificada" desta ficha foi feita: `curl -sI
+https://brindes-sicoob-v2.vercel.app/` confirma ao vivo `content-security-policy` (com `frame-ancestors
+'self'`), `strict-transport-security` (`max-age=63072000; includeSubDomains; preload`) e
+`x-content-type-options: nosniff` na raiz publicada de verdade — não é só configuração em arquivo.
 
 ## O que falta (auditoria)
 
-regra explícita para `/` (ou `source: "/(.*)"`) com teste automatizado da resposta publicada, e CSP com nonce.
+decidir CSP com nonce (hoje `script-src` usa `unsafe-inline`) — decisão de arquitetura/segurança, não
+bug de configuração.
 
 ## Camadas afetadas
 
@@ -35,3 +40,4 @@ regra explícita para `/` (ou `source: "/(.*)"`) com teste automatizado da respo
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 09/12/2026: confirmado ao vivo em produção; só falta decisão sobre nonce.
