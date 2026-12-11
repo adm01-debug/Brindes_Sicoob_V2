@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1212,
+ "total": 1217,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 976
+  "unit": 981
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 931
+   "arquivos": 936
   },
   {
    "padrao": "e2e/",
@@ -4112,6 +4112,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/components/quotes/QuoteBuilderProductSearch.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
    "tipo": "unit",
    "linhas": 242,
@@ -4626,6 +4635,15 @@
     "src/components/ui/tooltip.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/components/StockAlert.estoque-real.test.tsx",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/components/simulator/StockAlert.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/components/supplier-trust-badges.test.tsx",
@@ -6412,12 +6430,12 @@
   {
    "arquivo": "tests/hooks/useKitStockForecast.test.ts",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 95,
    "testa": [
     "src/hooks/useKitStockForecast.ts",
     "src/lib/kit-builder/index.ts"
    ],
-   "casos": 5
+   "casos": 7
   },
   {
    "arquivo": "tests/hooks/useKitStockValidation.test.tsx",
@@ -7263,6 +7281,13 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/layout/overlay-ambiente.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "tests/lib/admin/ramos-slug.test.ts",
    "tipo": "unit",
    "linhas": 17,
@@ -7790,6 +7815,15 @@
     "src/lib/notifications-metrics.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "tests/lib/onboarding-tour-targets.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/constants/onboarding.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/lib/overlay.test.tsx",
@@ -10120,6 +10154,16 @@
    "casos": 5
   },
   {
+   "arquivo": "tests/sicoob/estados-lista-pedidos.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "src/components/orders/OrderEmptyState.tsx",
+    "src/components/orders/OrderSkeletonCard.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "tests/sicoob/invitation-accept-accessibility.test.tsx",
    "tipo": "unit",
    "linhas": 43,
@@ -10892,7 +10936,9 @@
   "src/components/orders/FinancialPanel.tsx": 2,
   "src/components/orders/OrderAuditTimeline.tsx": 1,
   "src/components/orders/OrderCard.tsx": 1,
+  "src/components/orders/OrderEmptyState.tsx": 1,
   "src/components/orders/OrderFilters.tsx": 1,
+  "src/components/orders/OrderSkeletonCard.tsx": 1,
   "src/components/orders/OrderStatsBar.tsx": 1,
   "src/components/orders/OrderTrackingTimeline.tsx": 1,
   "src/components/pdf/proposal/ProposalTaxes.tsx": 1,
@@ -10923,6 +10969,7 @@
   "src/components/quotes/QuoteAccessLogCard.tsx": 1,
   "src/components/quotes/QuoteApprovalCard.tsx": 1,
   "src/components/quotes/QuoteAutoSave.tsx": 4,
+  "src/components/quotes/QuoteBuilderProductSearch.tsx": 1,
   "src/components/quotes/QuoteBuilderSummaryColumn.tsx": 5,
   "src/components/quotes/QuoteConsolidationPanel.tsx": 1,
   "src/components/quotes/QuoteProductSelector.tsx": 1,
@@ -10964,6 +11011,7 @@
   "src/components/sicoob/orders/OrderProductionReadiness.tsx": 1,
   "src/components/sicoob/orders/utils/amount.ts": 1,
   "src/components/simulation/SimulationPriceSourceBadge.tsx": 1,
+  "src/components/simulator/StockAlert.tsx": 1,
   "src/components/simulator/TechniqueCard.tsx": 1,
   "src/components/simulator/wizard/ConfirmedSummary.tsx": 1,
   "src/components/simulator/wizard/MobilePersonalizationSummary.tsx": 1,
@@ -10988,6 +11036,7 @@
   "src/components/ui/tooltip.tsx": 39,
   "src/components/workflows/WorkflowEditDialog.tsx": 1,
   "src/constants/filters.ts": 1,
+  "src/constants/onboarding.ts": 1,
   "src/contexts/AuthContext.tsx": 11,
   "src/contexts/CollectionsContext.tsx": 1,
   "src/contexts/OrganizationContext.tsx": 1,

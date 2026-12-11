@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (931)",
+   "tests/ (936)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(filtros): resultados de categoria e fornecedor passam a filtrar de verdade (FE-022) (#867)",
-   "feat(kit): setas para reordenar itens sem arrastar (PLB-22) (#869)",
-   "feat: sinais de recompra na lista de pedidos do Sicoob (#873)",
-   "test(pricing): reativa cobertura de markup default quando o payload nao traz markup (QA-08) (#872)",
-   "docs(orfaos): corrige 3 afirmacoes falsas e cobre os 4 componentes que faltavam (#863)"
+   "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)",
+   "docs(zero-perda): mapa dos 26 componentes orfaos e o veredito de cada um (#878)",
+   "feat(layout): monta o overlay de ambiente global e o marca como decorativo (#877)",
+   "feat: sugestao de bundle no seletor de produto do orcamento (#875)",
+   "feat(simulador): alerta de estoque passa a usar o estoque real do catalogo (#874)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1245,
- "orfaos": 36,
+ "orfaos": 31,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -5014,8 +5014,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/cart/cart-utils/CartDialogs.tsx",
@@ -5952,8 +5952,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/common/ImageWithFallback.tsx",
@@ -9107,7 +9107,7 @@
     "MainLayout"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 330,
    "dominio": "components/layout",
    "hooks_locais": [
     "useGlobalShortcuts",
@@ -10753,8 +10753,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/orders/OrderFilters.tsx",
@@ -10863,8 +10863,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/orders/OrderStatsBar.tsx",
@@ -13219,7 +13219,7 @@
     "QuoteBuilderProductSearch"
    ],
    "export_default": null,
-   "linhas": 158,
+   "linhas": 175,
    "dominio": "components/quotes",
    "hooks_locais": [],
    "tabelas": [],
@@ -15352,16 +15352,17 @@
    "arquivo": "src/components/simulator/StockAlert.tsx",
    "exports": [
     "StockAlert",
+    "StockAlertProduct",
     "StockBadge"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 166,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/simulator/TechniqueCard.tsx",
@@ -15570,7 +15571,7 @@
     "StepProduct"
    ],
    "export_default": null,
-   "linhas": 356,
+   "linhas": 361,
    "dominio": "components/simulator",
    "hooks_locais": [
     "useExternalProductSearch",
@@ -19558,7 +19559,7 @@
     "OrdersPage"
    ],
    "export_default": "OrdersPage",
-   "linhas": 331,
+   "linhas": 333,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

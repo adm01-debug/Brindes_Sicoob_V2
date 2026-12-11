@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2452,
- "arestas": 10105,
+ "arestas": 10110,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -322,11 +322,9 @@
   "src/components/admin/products/CategorySelect.tsx",
   "src/components/admin/products/kit-components/index.ts",
   "src/components/audit/index.ts",
-  "src/components/cart/BundleSuggestionCard.tsx",
   "src/components/categories/CategoryTreeNavigator.tsx",
   "src/components/categories/index.ts",
   "src/components/common/GlassElements.tsx",
-  "src/components/common/GlobalMotionOverlay.tsx",
   "src/components/common/ImageWithFallback.tsx",
   "src/components/common/StatusTimeline.tsx",
   "src/components/compare/SortableColumnWrapper.tsx",
@@ -342,8 +340,6 @@
   "src/components/navigation/FlowProgressBar.tsx",
   "src/components/novelties/NoveltiesSection.tsx",
   "src/components/onboarding/index.ts",
-  "src/components/orders/OrderEmptyState.tsx",
-  "src/components/orders/OrderSkeletonCard.tsx",
   "src/components/personalization/ThemeCustomization.tsx",
   "src/components/personalization/index.ts",
   "src/components/pricing/index.ts",
@@ -367,7 +363,6 @@
   "src/components/sicoob/orders/OrderAuditTimeline.tsx",
   "src/components/simulator/MockupPreview.tsx",
   "src/components/simulator/NicheRecommendationBadge.tsx",
-  "src/components/simulator/StockAlert.tsx",
   "src/components/simulator/TechniqueCard.tsx",
   "src/hooks/gravacao/index.ts",
   "src/hooks/simulator/index.ts",
@@ -467,6 +462,11 @@
    "importado_por": 14
   },
   {
+   "modulo": "components/quotes",
+   "depende_de": 19,
+   "importado_por": 5
+  },
+  {
    "modulo": "services",
    "depende_de": 10,
    "importado_por": 14
@@ -475,11 +475,6 @@
    "modulo": "stores",
    "depende_de": 2,
    "importado_por": 22
-  },
-  {
-   "modulo": "components/quotes",
-   "depende_de": 18,
-   "importado_por": 5
   },
   {
    "modulo": "pages/sicoob",

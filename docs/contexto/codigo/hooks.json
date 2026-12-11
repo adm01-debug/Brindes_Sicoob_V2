@@ -6781,7 +6781,7 @@
    "hooks_exportados": [
     "useKitStockForecast"
    ],
-   "linhas": 265,
+   "linhas": 271,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

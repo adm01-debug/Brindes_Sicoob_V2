@@ -4932,6 +4932,7 @@
    "src/components/common/EnhancedSpotlight.tsx",
    "src/components/common/FloatingBackButton.tsx",
    "src/components/common/GlobalConfirmDialog.tsx",
+   "src/components/common/GlobalMotionOverlay.tsx",
    "src/components/common/NavigationHistoryMenu.tsx",
    "src/components/common/PersistentBreadcrumbs.tsx",
    "src/components/common/RouteLoadingBar.tsx",
@@ -6905,6 +6906,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/quotes/QuoteBuilderProductSearch.tsx": [
+   "src/components/cart/BundleSuggestionCard.tsx",
    "src/components/quotes/QuoteProductColorSelector.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -8105,6 +8107,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/simulator/wizard/StepProduct.tsx": [
+   "src/components/simulator/StockAlert.tsx",
    "src/components/simulator/wizard/ProductColorGrid.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -12865,6 +12868,8 @@
    "src/types/sicoob/orders.ts"
   ],
   "src/pages/sicoob/orders/OrdersPage.tsx": [
+   "src/components/orders/OrderEmptyState.tsx",
+   "src/components/orders/OrderSkeletonCard.tsx",
    "src/components/seo/PageSEO.tsx",
    "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderStatusBadge.tsx",

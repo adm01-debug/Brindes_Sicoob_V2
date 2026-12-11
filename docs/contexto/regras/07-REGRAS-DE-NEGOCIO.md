@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `224c93b814` · branch `main` · 2026-12-11 03:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3eb637c98f` · branch `main` · 2026-12-11 03:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3304,13 +3304,9 @@ _nenhum item encontrado_
   ```
   switch (step) { case 'box': return state.box !== null; case 'items': return state.items.length > 0 && state.volumeUsagePercent <= 100; case 'personalization': return true; case 'summary': return state.isValid; }
   ```
-- **calculateRisk(requirement: Requirement, indexes: ForecastIndexes)** — `src/hooks/useKitStockForecast.ts`
+- **calculateRisk(requirement: Requirement, indexes: ForecastIndexes, hoje: string)** — `src/hooks/useKitStockForecast.ts`
   ```
-  const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { coverage …
-  ```
-- **calculateKitStockForecast(items: KitItem[], kitQuantity: number, { products, variants, sources }: ForecastData,)** — `src/hooks/useKitStockForecast.ts`
-  ```
-  const itemsAtRisk: KitStockForecast['itemsAtRisk'] = []; let latestCoverageDate: string | null = null; const indexes = createIndexes({ products, variants, sources }); for (const requirement of buildRequirements(items, kitQuantity)) { const risk = calculateRisk(requirement, indexes); if (!risk) continue; itemsAtRisk.push(risk.item); if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) { latestCoverageDate = risk.coverageDate; } } const hasCompleteReplenishment …
+  const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes, hoje); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { co …
   ```
 - **invalidate()** — `src/hooks/useMagicUpCollaboration.ts`
   ```
@@ -4925,7 +4921,6 @@ _nenhum item encontrado_
 | `transition={{ duration: 2.5 + w * 0.6, repeat: Infinity, ease: 'easeInOut' }}` | `src/components/search/voice/VoiceVisualEffects.tsx` |
 | `transition={{ duration: 0.2, delay: i * 0.03 }}` | `src/components/settings/theme/PresetCard.tsx` |
 | `transition={{ delay: i * 0.1 }}` | `src/components/sicoob/orders/AIOrderPredictor.tsx` |
-| `const reserved = Math.floor(baseStock * 0.1);` | `src/components/simulator/StockAlert.tsx` |
 | `transition={{ delay: idx * 0.04 }}` | `src/components/simulator/wizard/StepLocation.tsx` |
 | `* "Ticket Médio" = R$ 4,2k e "Taxa Retenção" = 94% — sob o comentário` | `src/hooks/useClientsPortfolioKpis.ts` |
 | `* indicador mostra "—" em vez de 0% ou 100%.` | `src/hooks/useClientsPortfolioKpis.ts` |
@@ -6182,7 +6177,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8692 testes em 996 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8711 testes em 1001 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6486,7 +6481,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +696 linhas — lista completa em `context.json` | | |
+| … +701 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

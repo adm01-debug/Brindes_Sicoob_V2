@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "224c93b814dc8698f71745c48cdfc0d3416e6e5b",
+  "sha": "3eb637c98fcaa2b801c08c20e87da52e8325642f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-11 03:23 UTC",
-  "files_total": 5894,
-  "code_files": 4432,
-  "code_lines": 646969
+  "generated_at": "2026-12-11 03:54 UTC",
+  "files_total": 5899,
+  "code_files": 4437,
+  "code_lines": 647226
  },
  "version": "1.3.2",
- "facts_hash": "8992b395bff146b3",
+ "facts_hash": "9876848bfc256780",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1738,
-   ".tsx": 1665,
+   ".ts": 1741,
+   ".tsx": 1667,
    ".sql": 790,
    ".mjs": 170,
    ".py": 76,
@@ -62582,7 +62582,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 94
+    "deps_count": 95
    },
    {
     "path": "",
@@ -62630,7 +62630,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -62657,7 +62657,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 82
+    "deps_count": 83
    },
    {
     "path": "",
@@ -62681,7 +62681,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 79
+    "deps_count": 80
    },
    {
     "path": "",
@@ -62737,7 +62737,7 @@
      "get_sicoob_access_state",
      "get_top_collected_products"
     ],
-    "deps_count": 162
+    "deps_count": 163
    },
    {
     "path": "",
@@ -62767,7 +62767,7 @@
      "create_organization_with_owner",
      "get_sicoob_access_state"
     ],
-    "deps_count": 126
+    "deps_count": 127
    },
    {
     "path": "",
@@ -62795,7 +62795,7 @@
      "get_top_compared_products",
      "get_user_recent_comparisons"
     ],
-    "deps_count": 129
+    "deps_count": 130
    },
    {
     "path": "",
@@ -62838,7 +62838,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -62891,7 +62891,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -62924,7 +62924,7 @@
      "get_sicoob_access_state",
      "get_top_favorited_products"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "",
@@ -62960,7 +62960,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 261
+    "deps_count": 262
    },
    {
     "path": "",
@@ -62992,7 +62992,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 70
+    "deps_count": 71
    },
    {
     "path": "",
@@ -63080,7 +63080,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -63125,7 +63125,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 144
+    "deps_count": 145
    },
    {
     "path": "",
@@ -63214,7 +63214,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 186
+    "deps_count": 187
    },
    {
     "path": "",
@@ -63266,7 +63266,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 140
+    "deps_count": 141
    },
    {
     "path": "",
@@ -63345,7 +63345,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 123
+    "deps_count": 124
    },
    {
     "path": "",
@@ -63396,7 +63396,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 161
+    "deps_count": 162
    },
    {
     "path": "",
@@ -63458,7 +63458,7 @@
      "mark_all_notifications_read",
      "mark_notification_read"
     ],
-    "deps_count": 87
+    "deps_count": 88
    },
    {
     "path": "",
@@ -63479,7 +63479,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -63526,7 +63526,7 @@
      "record_sicoob_order_payment",
      "refund_sicoob_order_payment"
     ],
-    "deps_count": 86
+    "deps_count": 87
    },
    {
     "path": "",
@@ -63608,7 +63608,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -63682,7 +63682,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 120
+    "deps_count": 121
    },
    {
     "path": "",
@@ -63701,7 +63701,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 60
+    "deps_count": 61
    },
    {
     "path": "",
@@ -63745,7 +63745,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 134
+    "deps_count": 135
    },
    {
     "path": "",
@@ -63777,7 +63777,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -63799,7 +63799,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 99
+    "deps_count": 100
    },
    {
     "path": "",
@@ -63977,7 +63977,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 184
+    "deps_count": 186
    },
    {
     "path": "",
@@ -64004,7 +64004,7 @@
      "bulk_update_quote_status_atomic",
      "get_sicoob_access_state"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -64078,7 +64078,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 175
+    "deps_count": 176
    },
    {
     "path": "",
@@ -64115,7 +64115,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 98
+    "deps_count": 99
    },
    {
     "path": "",
@@ -64154,7 +64154,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 112
+    "deps_count": 113
    },
    {
     "path": "",
@@ -64212,7 +64212,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 64
+    "deps_count": 65
    },
    {
     "path": "",
@@ -64233,7 +64233,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 121
+    "deps_count": 122
    },
    {
     "path": "",
@@ -64278,7 +64278,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -64299,7 +64299,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 114
+    "deps_count": 118
    },
    {
     "path": "",
@@ -64320,7 +64320,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 102
+    "deps_count": 103
    },
    {
     "path": "",
@@ -64372,7 +64372,7 @@
      "get_sicoob_access_state",
      "has_role"
     ],
-    "deps_count": 96
+    "deps_count": 97
    },
    {
     "path": "",
@@ -64561,7 +64561,7 @@
      "get_industry_top_products",
      "get_sicoob_access_state"
     ],
-    "deps_count": 119
+    "deps_count": 120
    },
    {
     "path": "",
@@ -64620,7 +64620,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -64730,7 +64730,7 @@
      "save_quote_atomic_idempotent_attested",
      "transition_sicoob_order_status"
     ],
-    "deps_count": 138
+    "deps_count": 139
    },
    {
     "path": "",
@@ -64829,7 +64829,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 106
+    "deps_count": 107
    },
    {
     "path": "",
@@ -64889,7 +64889,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -64949,7 +64949,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -65009,7 +65009,7 @@
      "mark_notification_read",
      "retry_own_sicoob_export_job"
     ],
-    "deps_count": 105
+    "deps_count": 106
    },
    {
     "path": "",
@@ -65028,7 +65028,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 45
+    "deps_count": 46
    },
    {
     "path": "",
@@ -65055,7 +65055,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -65087,7 +65087,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -65106,7 +65106,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -65180,7 +65180,7 @@
     "rpc_transitive": [
      "get_sicoob_access_state"
     ],
-    "deps_count": 65
+    "deps_count": 66
    },
    {
     "path": "",
@@ -65371,7 +65371,7 @@
      "save_quote_atomic_attested",
      "save_quote_atomic_idempotent_attested"
     ],
-    "deps_count": 148
+    "deps_count": 149
    },
    {
     "path": "/entrar, /login",
@@ -70284,7 +70284,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1441,
+  "components_count": 1443,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -73348,7 +73348,7 @@
   {
    "module": "src/components",
    "files": 1196,
-   "lines": 179910,
+   "lines": 179931,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73597,7 +73597,7 @@
   {
    "module": "src/constants",
    "files": 3,
-   "lines": 242,
+   "lines": 243,
    "tables": [],
    "exports": [
     "filters.ts: defaultAdvancedFilters, STOCK_FILTER_OPTIONS, SORT_OPTIONS",
@@ -73697,7 +73697,7 @@
   {
    "module": "src/hooks",
    "files": 348,
-   "lines": 53362,
+   "lines": 53368,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -74167,7 +74167,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56891,
+   "lines": 56893,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74643,7 +74643,7 @@
   {
    "module": "src/types",
    "files": 28,
-   "lines": 4087,
+   "lines": 4089,
    "tables": [],
    "exports": [
     "advancedFilters.ts: ColorOption, CategoryOption, TechniqueOption, SupplierOption, MaterialOption, StockFilterOption",
@@ -75229,8 +75229,8 @@
   },
   {
    "module": "tests",
-   "files": 955,
-   "lines": 116776,
+   "files": 960,
+   "lines": 117001,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -123674,14 +123674,8 @@
    {
     "file": "src/hooks/useKitStockForecast.ts",
     "name": "calculateRisk",
-    "params": "requirement: Requirement, indexes: ForecastIndexes",
-    "body": "const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { coverage …"
-   },
-   {
-    "file": "src/hooks/useKitStockForecast.ts",
-    "name": "calculateKitStockForecast",
-    "params": "items: KitItem[], kitQuantity: number, { products, variants, sources }: ForecastData,",
-    "body": "const itemsAtRisk: KitStockForecast['itemsAtRisk'] = []; let latestCoverageDate: string | null = null; const indexes = createIndexes({ products, variants, sources }); for (const requirement of buildRequirements(items, kitQuantity)) { const risk = calculateRisk(requirement, indexes); if (!risk) continue; itemsAtRisk.push(risk.item); if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) { latestCoverageDate = risk.coverageDate; } } const hasCompleteReplenishment …"
+    "params": "requirement: Requirement, indexes: ForecastIndexes, hoje: string",
+    "body": "const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes, hoje); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { co …"
    },
    {
     "file": "src/hooks/useMagicUpCollaboration.ts",
@@ -128054,10 +128048,6 @@
    {
     "file": "src/components/sicoob/orders/AIOrderPredictor.tsx",
     "line": "transition={{ delay: i * 0.1 }}"
-   },
-   {
-    "file": "src/components/simulator/StockAlert.tsx",
-    "line": "const reserved = Math.floor(baseStock * 0.1);"
    },
    {
     "file": "src/components/simulator/wizard/StepLocation.tsx",
@@ -134970,6 +134960,18 @@
     "name": "não expõe status interno desconhecido"
    },
    {
+    "file": "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+    "name": "Sugestao de bundle no seletor de produto do orcamento"
+   },
+   {
+    "file": "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+    "name": "com varios resultados nao ancora bundle (evita sugerir o produto errado)"
+   },
+   {
+    "file": "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+    "name": "com um unico resultado consulta o RPC ancore e explica a frequencia"
+   },
+   {
     "file": "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
     "name": "QuoteBuilderSummaryColumn — Confirmar todos (com diálogo)"
    },
@@ -135300,6 +135302,22 @@
    {
     "file": "tests/components/SocialProof.test.tsx",
     "name": "mantém os selos factuais do produto"
+   },
+   {
+    "file": "tests/components/StockAlert.estoque-real.test.tsx",
+    "name": "StockAlert usa o estoque real do catalogo"
+   },
+   {
+    "file": "tests/components/StockAlert.estoque-real.test.tsx",
+    "name": "nao inventa estoque: sem stock_quantity nao exibe alerta"
+   },
+   {
+    "file": "tests/components/StockAlert.estoque-real.test.tsx",
+    "name": "alerta quando a quantidade pedida passa do estoque disponivel"
+   },
+   {
+    "file": "tests/components/StockAlert.estoque-real.test.tsx",
+    "name": "estoque zerado e tratado como produto sem estoque"
    },
    {
     "file": "tests/components/TelemetryCharts.test.tsx",
@@ -146159,6 +146177,14 @@
    },
    {
     "file": "tests/hooks/useKitStockForecast.test.ts",
+    "name": "não usa entrada com data já vencida como cobertura do deficit (SIC-091)"
+   },
+   {
+    "file": "tests/hooks/useKitStockForecast.test.ts",
+    "name": "considera a entrada futura e ignora a vencida na mesma variante (SIC-091)"
+   },
+   {
+    "file": "tests/hooks/useKitStockForecast.test.ts",
     "name": "respeita a variante escolhida e não usa estoque de outro SKU como cobertura"
    },
    {
@@ -149566,6 +149592,18 @@
     "name": "carrega técnicas mistas e calcula preço para cada uma sem erros"
    },
    {
+    "file": "tests/layout/overlay-ambiente.test.ts",
+    "name": "overlay de ambiente global"
+   },
+   {
+    "file": "tests/layout/overlay-ambiente.test.ts",
+    "name": "monta o overlay junto aos utilitarios flutuantes do layout"
+   },
+   {
+    "file": "tests/layout/overlay-ambiente.test.ts",
+    "name": "mantem o overlay sem captura de clique e atras do conteudo"
+   },
+   {
     "file": "tests/lib/ai-error-copy.test.ts",
     "name": "detectAiErrorCode"
    },
@@ -152148,6 +152186,18 @@
    {
     "file": "tests/lib/notifications-metrics-budget.test.ts",
     "name": "uses "
+   },
+   {
+    "file": "tests/lib/onboarding-tour-targets.test.ts",
+    "name": "FE-172 - alvos do tour de onboarding"
+   },
+   {
+    "file": "tests/lib/onboarding-tour-targets.test.ts",
+    "name": "todo seletor data-tour do onboarding esta marcado no codigo"
+   },
+   {
+    "file": "tests/lib/onboarding-tour-targets.test.ts",
+    "name": "o passo de clientes navega para a pagina onde o alvo vive"
    },
    {
     "file": "tests/lib/overlay.test.tsx",
@@ -160572,6 +160622,22 @@
    {
     "file": "tests/sicoob/consolidation-intent.test.ts",
     "name": "aceita recebimento parcial íntegro e divergência devidamente descrita"
+   },
+   {
+    "file": "tests/sicoob/estados-lista-pedidos.test.ts",
+    "name": "estados de carregamento e vazio na lista de pedidos"
+   },
+   {
+    "file": "tests/sicoob/estados-lista-pedidos.test.ts",
+    "name": "importa os dois componentes"
+   },
+   {
+    "file": "tests/sicoob/estados-lista-pedidos.test.ts",
+    "name": "usa o skeleton no carregamento e o estado vazio com acao de limpar filtros"
+   },
+   {
+    "file": "tests/sicoob/estados-lista-pedidos.test.ts",
+    "name": "nao voltou ao bloco cinza generico"
    },
    {
     "file": "tests/sicoob/invitation-accept-accessibility.test.tsx",
@@ -225819,7 +225885,7 @@
   },
   "src/components/layout/MainLayout.tsx": {
    "path": "src/components/layout/MainLayout.tsx",
-   "lines": 328,
+   "lines": 330,
    "exports": [
     "function MainLayout"
    ],
@@ -230251,7 +230317,7 @@
   },
   "src/components/quotes/QuoteBuilderProductSearch.tsx": {
    "path": "src/components/quotes/QuoteBuilderProductSearch.tsx",
-   "lines": 158,
+   "lines": 175,
    "exports": [
     "function QuoteBuilderProductSearch"
    ],
@@ -233483,8 +233549,9 @@
   },
   "src/components/simulator/StockAlert.tsx": {
    "path": "src/components/simulator/StockAlert.tsx",
-   "lines": 169,
+   "lines": 166,
    "exports": [
+    "type StockAlertProduct",
     "function StockAlert",
     "function StockBadge"
    ],
@@ -233518,10 +233585,7 @@
      "kind": "compara"
     }
    ],
-   "doc": "src/components/simulator/StockAlert.tsx Melhoria #7: Alertas de estoque/disponibilidade",
-   "percents": [
-    "const reserved = Math.floor(baseStock * 0.1);"
-   ]
+   "doc": "src/components/simulator/StockAlert.tsx Melhoria #7: Alertas de estoque/disponibilidade"
   },
   "src/components/simulator/TechniqueCard.tsx": {
    "path": "src/components/simulator/TechniqueCard.tsx",
@@ -233764,7 +233828,7 @@
   },
   "src/components/simulator/wizard/StepProduct.tsx": {
    "path": "src/components/simulator/wizard/StepProduct.tsx",
-   "lines": 356,
+   "lines": 361,
    "exports": [
     "function StepProduct"
    ],
@@ -234490,7 +234554,7 @@
   },
   "src/constants/onboarding.ts": {
    "path": "src/constants/onboarding.ts",
-   "lines": 121,
+   "lines": 122,
    "exports": [
     "interface OnboardingStep",
     "const ONBOARDING_STEPS"
@@ -238649,7 +238713,7 @@
   },
   "src/hooks/useKitStockForecast.ts": {
    "path": "src/hooks/useKitStockForecast.ts",
-   "lines": 265,
+   "lines": 271,
    "exports": [
     "interface KitStockForecast",
     "interface ForecastProduct",
@@ -238675,13 +238739,8 @@
    "calc_fns": [
     {
      "name": "calculateRisk",
-     "params": "requirement: Requirement, indexes: ForecastIndexes",
-     "body": "const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { coverage …"
-    },
-    {
-     "name": "calculateKitStockForecast",
-     "params": "items: KitItem[], kitQuantity: number, { products, variants, sources }: ForecastData,",
-     "body": "const itemsAtRisk: KitStockForecast['itemsAtRisk'] = []; let latestCoverageDate: string | null = null; const indexes = createIndexes({ products, variants, sources }); for (const requirement of buildRequirements(items, kitQuantity)) { const risk = calculateRisk(requirement, indexes); if (!risk) continue; itemsAtRisk.push(risk.item); if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) { latestCoverageDate = risk.coverageDate; } } const hasCompleteReplenishment …"
+     "params": "requirement: Requirement, indexes: ForecastIndexes, hoje: string",
+     "body": "const variants = applicableVariants(requirement, indexes); const availableNow = currentStock(requirement, variants, indexes); const deficit = Math.max(0, requirement.required - availableNow); if (deficit === 0) return null; const entries = futureEntries(variants, indexes, hoje); let available = availableNow; let coverageDate: string | null = null; for (const entry of entries) { available += entry.quantity; if (available >= requirement.required) { coverageDate = entry.date; break; } } return { co …"
     }
    ],
    "temporal": [
@@ -258821,7 +258880,7 @@
   },
   "src/pages/sicoob/orders/OrdersPage.tsx": {
    "path": "src/pages/sicoob/orders/OrdersPage.tsx",
-   "lines": 331,
+   "lines": 333,
    "exports": [
     "function OrdersPage"
    ],
@@ -262539,7 +262598,7 @@
   },
   "src/types/domain/simulator-wizard.ts": {
    "path": "src/types/domain/simulator-wizard.ts",
-   "lines": 335,
+   "lines": 337,
    "exports": [
     "type WizardStep",
     "const WIZARD_STEPS",
@@ -281317,6 +281376,16 @@
     "não expõe status interno desconhecido"
    ]
   },
+  "tests/components/QuoteBuilderBundle.busca-unica.test.tsx": {
+   "path": "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+   "lines": 62,
+   "is_test": true,
+   "tests": [
+    "Sugestao de bundle no seletor de produto do orcamento",
+    "com varios resultados nao ancora bundle (evita sugerir o produto errado)",
+    "com um unico resultado consulta o RPC ancore e explica a frequencia"
+   ]
+  },
   "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx": {
    "path": "tests/components/QuoteBuilderSummaryColumn.confirmAll.test.tsx",
    "lines": 242,
@@ -281530,6 +281599,17 @@
     "DynamicTrustBadges",
     "não apresenta confiança de fornecedor sem dados auditáveis",
     "mantém os selos factuais do produto"
+   ]
+  },
+  "tests/components/StockAlert.estoque-real.test.tsx": {
+   "path": "tests/components/StockAlert.estoque-real.test.tsx",
+   "lines": 23,
+   "is_test": true,
+   "tests": [
+    "StockAlert usa o estoque real do catalogo",
+    "nao inventa estoque: sem stock_quantity nao exibe alerta",
+    "alerta quando a quantidade pedida passa do estoque disponivel",
+    "estoque zerado e tratado como produto sem estoque"
    ]
   },
   "tests/components/TelemetryCharts.test.tsx": {
@@ -287453,7 +287533,7 @@
   },
   "tests/hooks/useKitStockForecast.test.ts": {
    "path": "tests/hooks/useKitStockForecast.test.ts",
-   "lines": 69,
+   "lines": 95,
    "is_test": true,
    "tests": [
     "calculateKitStockForecast",
@@ -287461,6 +287541,8 @@
     "confirma fechamento imediato somente quando o saldo canônico cobre toda a demanda",
     "agrega linhas repetidas e só libera uma data após a reposição cobrir o déficit inteiro",
     "não inventa data de fechamento quando as entradas futuras não cobrem a quantidade necessária",
+    "não usa entrada com data já vencida como cobertura do deficit (SIC-091)",
+    "considera a entrada futura e ignora a vencida na mesma variante (SIC-091)",
     "respeita a variante escolhida e não usa estoque de outro SKU como cobertura"
    ]
   },
@@ -289544,6 +289626,16 @@
     "carrega técnicas mistas e calcula preço para cada uma sem erros"
    ]
   },
+  "tests/layout/overlay-ambiente.test.ts": {
+   "path": "tests/layout/overlay-ambiente.test.ts",
+   "lines": 22,
+   "is_test": true,
+   "tests": [
+    "overlay de ambiente global",
+    "monta o overlay junto aos utilitarios flutuantes do layout",
+    "mantem o overlay sem captura de clique e atras do conteudo"
+   ]
+  },
   "tests/lib/ai-error-copy.test.ts": {
    "path": "tests/lib/ai-error-copy.test.ts",
    "lines": 65,
@@ -290620,6 +290712,23 @@
     "does NOT log when debug is ON but no renders were recorded",
     "emits ONE consolidated summary line when debug is ON and renders exist",
     "uses "
+   ]
+  },
+  "tests/lib/onboarding-tour-targets.test.ts": {
+   "path": "tests/lib/onboarding-tour-targets.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "errors": [
+    "Raiz do repositorio nao encontrada a partir de "
+   ],
+   "rule_comments": [
+    "passos e o cliente achava que a tela nao existia. Este teste trava a regra:"
+   ],
+   "doc": "FE-172: o tour de onboarding apontava para elementos que nao existiam (`[data-tour='clients']` e `[data-tour='notifications']`). O tour pulava os passos e o cliente achava que a tela nao existia. Este teste trava a regra: todo seletor data-tour citado nos passos precisa estar marcado em src/.",
+   "tests": [
+    "FE-172 - alvos do tour de onboarding",
+    "todo seletor data-tour do onboarding esta marcado no codigo",
+    "o passo de clientes navega para a pagina onde o alvo vive"
    ]
   },
   "tests/lib/overlay.test.tsx": {
@@ -296120,6 +296229,18 @@
     "aceita recebimento parcial íntegro e divergência devidamente descrita"
    ]
   },
+  "tests/sicoob/estados-lista-pedidos.test.ts": {
+   "path": "tests/sicoob/estados-lista-pedidos.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "doc": "OrderSkeletonCard e OrderEmptyState existiam prontos e nenhuma tela os montava: a lista de pedidos do Sicoob carregava com blocos cinza genericos e o vazio nao oferecia saida. O contrato aqui e que a tela use os dois.",
+   "tests": [
+    "estados de carregamento e vazio na lista de pedidos",
+    "importa os dois componentes",
+    "usa o skeleton no carregamento e o estado vazio com acao de limpar filtros",
+    "nao voltou ao bloco cinza generico"
+   ]
+  },
   "tests/sicoob/invitation-accept-accessibility.test.tsx": {
    "path": "tests/sicoob/invitation-accept-accessibility.test.tsx",
    "lines": 43,
@@ -297261,10 +297382,96 @@
   }
  },
  "git": {
-  "sha": "224c93b814dc8698f71745c48cdfc0d3416e6e5b",
+  "sha": "3eb637c98fcaa2b801c08c20e87da52e8325642f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "3eb637c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)",
+    "files": [
+     "src/pages/sicoob/orders/OrdersPage.tsx",
+     "tests/sicoob/estados-lista-pedidos.test.ts"
+    ]
+   },
+   {
+    "sha": "0ee204e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "docs(zero-perda): mapa dos 26 componentes orfaos e o veredito de cada um (#878)",
+    "files": [
+     "docs/execucao/auditoria-zero-perda-2026-12-09.md"
+    ]
+   },
+   {
+    "sha": "ab59370",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(layout): monta o overlay de ambiente global e o marca como decorativo (#877)",
+    "files": [
+     "src/components/common/GlobalMotionOverlay.tsx",
+     "src/components/layout/MainLayout.tsx",
+     "tests/layout/overlay-ambiente.test.ts"
+    ]
+   },
+   {
+    "sha": "668cec7",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat: sugestao de bundle no seletor de produto do orcamento (#875)",
+    "files": [
+     "src/components/quotes/QuoteBuilderProductSearch.tsx",
+     "tests/components/QuoteBuilderBundle.busca-unica.test.tsx"
+    ]
+   },
+   {
+    "sha": "d7e46d8",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(simulador): alerta de estoque passa a usar o estoque real do catalogo (#874)",
+    "files": [
+     "src/components/simulator/StockAlert.tsx",
+     "src/components/simulator/wizard/StepProduct.tsx",
+     "src/types/domain/simulator-wizard.ts",
+     "tests/components/StockAlert.estoque-real.test.tsx"
+    ]
+   },
+   {
+    "sha": "f26d364",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(onboarding): ancora o tour em clientes e notificacoes (FE-172) (#870)",
+    "files": [
+     "src/components/notifications/NotificationDrawer.tsx",
+     "src/constants/onboarding.ts",
+     "src/pages/ClientsPage.tsx",
+     "tests/lib/onboarding-tour-targets.test.ts"
+    ]
+   },
+   {
+    "sha": "6b611e0",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): reconcilia 22 status com o codigo e fecha DB-43 no ledger real (#862)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "5bcd87f",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(kit): previsao de fechamento ignora reposicao com data vencida (SIC-091) (#868)",
+    "files": [
+     "src/hooks/useKitStockForecast.ts",
+     "tests/hooks/useKitStockForecast.test.ts"
+    ]
+   },
    {
     "sha": "224c93b",
     "date": "2026-12-10",
@@ -297580,190 +297787,36 @@
      "docs/pendencias/_ordem.md",
      "src/components/layout/SidebarReorganized.tsx"
     ]
-   },
-   {
-    "sha": "86b3df0",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha lote 2/4 da varredura das 401 pendencias (29 itens) (#851)",
-    "files": [
-     "docs/pendencias/DB-27-trilhas-de-auditoria-gravadas-sem-tela-de-consul.md",
-     "docs/pendencias/DB-32-checks-de-hardening-dependem-de-job-inexistente-.md",
-     "docs/pendencias/DB-33-seed-e-provisionamento-de-cen-rios-qa-fict-cios.md",
-     "docs/pendencias/DOC-11-bi-dossi-em-pdf-de-5-p-ginas-e-link-p-blico-de-d.md",
-     "docs/pendencias/DOC-12-bi-mostra-dados-simulados-quando-falta-hist-rico.md",
-     "docs/pendencias/DOC-17-painel-de-recomenda-es-de-ia-e-chat-reutiliz-vel.md",
-     "docs/pendencias/DOC-30-bot-o-executar-auditoria-agora-auditoria-de-prop.md",
-     "docs/pendencias/DOC-37-feature-flags-e-toggles-do-sistema-sem-efeito.md",
-     "docs/pendencias/DOC-51-instalar-app-leva-a-rota-inexistente-instalar-40.md",
-     "docs/pendencias/DOC-52-menu-do-usu-rio-item-ajuda-sem-a-o.md",
-     "docs/pendencias/EDG-04-generate-mockup-nanobanana-mantida-como-fonte-mo.md",
-     "docs/pendencias/EDG-07-fun-es-que-leem-products-local-inexistente-e-pri.md",
-     "docs/pendencias/EDG-08-endpoints-inertes-410-ainda-publicados-e-p-gina-.md",
-     "docs/pendencias/EDG-09-diagn-stico-creds-health-n-o-expandido.md",
-     "docs/pendencias/EDG-11-quote-sync-legado-sem-uso-sem-autentica-o-e-lend.md",
-     "docs/pendencias/EDG-25-lembrete-de-follow-up-marca-enviado-sem-enviar.md",
-     "docs/pendencias/EDG-38-dossi-bi-compartilh-vel-sem-cria-o-de-link-e-sem.md",
-     "docs/pendencias/EDG-45-health-check-sem-monitor-de-disponibilidade.md",
-     "docs/pendencias/EDG-48-teste-de-conex-o-mcp-fingido.md",
-     "docs/pendencias/EDG-49-migration-health-check-sem-chamador.md",
-     "docs/pendencias/FE-004-itens-da-sidebar-sem-rota.md",
-     "docs/pendencias/FE-006-estrutura-sicoob-sem-p-ginas-dedicadas.md",
-     "docs/pendencias/FE-016-p-ginas-existentes-em-src-pages-sem-rota.md",
-     "docs/pendencias/FE-021-chips-de-categoria-ativa-usam-lista-mockada.md",
-     "docs/pendencias/FE-043-componentes-de-busca-com-resultados-mock-rf-os.md",
-     "docs/pendencias/FE-050-sugest-o-comprados-juntos-pronta-e-n-o-exibida.md",
-     "docs/pendencias/FE-051-mini-carrinho-com-checkout-e-cupom-modelo-e-comm.md",
-     "docs/pendencias/FE-082-insight-de-margem-vs-hist-rico-do-vendedor-n-o-e.md",
-     "docs/pendencias/FE-090-painel-financeiro-do-pedido-com-margem-fixa-de-3.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "d983860",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "feat(db44): implementa o painel de status da sincronizacao de cadastros externos (#850)",
-    "files": [
-     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
-     "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
-     "src/lib/supabase-untyped.ts",
-     "tests/components/admin/connections/ExternalConnectionsSyncLogPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "0aeae62",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha lote 1/4 da varredura das 401 pendencias (29 itens) (#849)",
-    "files": [
-     "docs/pendencias/ADM-03-marketing-newsletter-e-campanhas-menu-leva-a-404.md",
-     "docs/pendencias/ADM-06-promover-agente-leva-a-404.md",
-     "docs/pendencias/ADM-07-trilha-de-auditoria-administrativa-sem-tela.md",
-     "docs/pendencias/ADM-08-pain-is-auditoria-enterprise-e-evid-ncias-com-n-.md",
-     "docs/pendencias/ADM-10-dashboard-executivo-e-metas-de-vendas-desligados.md",
-     "docs/pendencias/ADM-11-rotas-administrativas-sem-ponto-de-entrada.md",
-     "docs/pendencias/ADM-12-p-gina-dedicada-de-status-de-conex-es-substitu-d.md",
-     "docs/pendencias/ADM-14-skins-no-menu-do-usu-rio-bloqueado-para-quem-n-o.md",
-     "docs/pendencias/ADM-16-m-tricas-de-templates-de-kit-sem-rota.md",
-     "docs/pendencias/ADM-18-cupons-hist-rico-em-breve-e-uso-nunca-contabiliz.md",
-     "docs/pendencias/ADM-26-cms-abas-seo-visual-e-se-es-sem-efeito-no-site.md",
-     "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
-     "docs/pendencias/ADM-32-qualidade-do-cat-logo-com-percentuais-inventados.md",
-     "docs/pendencias/ADM-36-exportar-dossi-do-cliente-em-pdf-desligado.md",
-     "docs/pendencias/ADM-37-compartilhamento-p-blico-do-dossi-link-nunca-ger.md",
-     "docs/pendencias/ADM-43-tend-ncias-abre-em-modo-demo-para-todos.md",
-     "docs/pendencias/ADM-44-gr-fico-intelig-ncia-de-mercado-gera-dados-aleat.md",
-     "docs/pendencias/ADM-45-segmenta-o-top-clientes-oportunidades-e-tend-nci.md",
-     "docs/pendencias/ADM-47-detalhe-de-risco-do-produto-usa-dados-gerados-se.md",
-     "docs/pendencias/ADM-48-reposi-es-limitadas-a-200-registros-e-progresso-.md",
-     "docs/pendencias/ADM-49-templates-de-mockup-salvar-e-reaplicar-configura.md",
-     "docs/pendencias/ADM-55-tts-sem-fallback-e-com-mensagem-de-erro-enganosa.md",
-     "docs/pendencias/ADM-57-dashboard-pessoal-dashboard-sem-entrada-na-naveg.md",
-     "docs/pendencias/DB-05-alertas-de-queda-de-pre-o-favoritos-e-cole-es-le.md",
-     "docs/pendencias/DB-08-objetos-do-cat-logo-externo-documentados-e-n-o-l.md",
-     "docs/pendencias/DB-16-pol-tica-de-aprova-o-versionada-por-cooperativa-.md",
-     "docs/pendencias/DB-19-verba-por-cooperativa-checagem-de-saldo-e-concil.md",
-     "docs/pendencias/DB-20-relat-rio-de-performance-sicoob-explain-por-pape.md",
-     "docs/pendencias/DB-24-rpcs-de-notifica-o-duplicadas-e-n-o-usadas.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "bdfbe1a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha 15 pendências já resolvidas no código (ADM-19/27/35, SIC-111, EDG-3/15/16/22, DB-22/32/37/40, DOC-29, FE-060) (#846)",
-    "files": [
-     "docs/execucao/auditoria-zero-perda-2026-12-09.md",
-     "docs/pendencias/ADM-19-feature-flags-do-sistema-sem-efeito.md",
-     "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
-     "docs/pendencias/ADM-35-notifica-o-de-pico-sazonal-disparada-por-dado-si.md",
-     "docs/pendencias/ADM-38-criar-or-amento-com-sugest-es-perde-cliente-e-it.md",
-     "docs/pendencias/DB-22-pipeline-de-notifica-es-omnichannel-nunca-aciona.md",
-     "docs/pendencias/DB-40-rotinas-documentadas-como-agendadas-sem-cron-sch.md",
-     "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
-     "docs/pendencias/DB-45-trilha-de-ajuste-de-verba-do-pa-sem-tela-de-consu.md",
-     "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
-     "docs/pendencias/DOC-29-fun-es-de-rotina-declaradas-como-pg-cron-sem-age.md",
-     "docs/pendencias/EDG-03-fun-es-de-ia-authenticated-sem-valida-o-de-jwt-n.md",
-     "docs/pendencias/EDG-15-disparo-de-webhooks-de-sa-da-sempre-rejeitado.md",
-     "docs/pendencias/EDG-16-segredos-hmac-criados-pela-ui-n-o-chegam-s-fun-e.md",
-     "docs/pendencias/EDG-22-digest-de-notifica-es-configur-vel-na-ui-mas-nun.md",
-     "docs/pendencias/FE-060-cole-o-or-amento-abre-o-construtor-vazio.md",
-     "docs/pendencias/PLC-34-sentry-inativo-na-produ-o-publicada.md",
-     "docs/pendencias/PLC-39-csp-e-cabe-alhos-de-seguran-a-ausentes-na-raiz-d.md",
-     "docs/pendencias/QA-09-25-de-26-testes-deno-das-edge-functions-nunca-ex.md",
-     "docs/pendencias/QA-44-invent-rio-de-runtime-expira-em-07-11-2026-sem-r.md",
-     "docs/pendencias/QA-51-5-simula-es-postgresql-prontas-fora-do-ci.md",
-     "docs/pendencias/SIC-010-a-aba-v-nculos-grava-pap-is-inexistentes-em-prof.md",
-     "docs/pendencias/SIC-111-link-do-e-mail-slack-de-al-ada-leva-para-admin-s.md",
-     "docs/pendencias/_ordem.md",
-     "docs/plano-melhorias-50-etapas.md"
-    ]
-   },
-   {
-    "sha": "0785120",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(sicoob): mostra a trilha de ajuste de verba do PA na conciliação (DB-45) (#848)",
-    "files": [
-     "src/components/sicoob/BudgetEntriesDialog.tsx",
-     "src/integrations/supabase/types.ts",
-     "tests/unit/budget-entries-dialog.test.ts"
-    ]
-   },
-   {
-    "sha": "8d33a32",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha EDG-20/FE-086/DOC-28 — e-mail transacional já implementado (#844)",
-    "files": [
-     "docs/pendencias/DOC-28-e-mail-transacional-status-de-pedido-or-amento-e.md",
-     "docs/pendencias/EDG-20-e-mail-transacional-responde-501.md",
-     "docs/pendencias/FE-086-e-mails-transacionais-or-amento-e-pedido-n-o-imp.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "72bf330",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(orcamento): quadro kanban cobre os 13 estagios do orcamento (#839)",
-    "files": [
-     "src/components/quotes/QuoteKanbanBoard.tsx",
-     "src/lib/quote-status-config.ts",
-     "tests/lib/quote-status-config.test.ts"
-    ]
-   },
-   {
-    "sha": "ebcd36d",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): fecha a EDG-15 com medi??o em produ??o e p?e a DOC-24 em quarentena (#838)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    12
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    4
+    8
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
     4
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
     3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    3
+   ],
+   [
+    "src/pages/sicoob/orders/OrdersPage.tsx",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+    2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
@@ -297774,11 +297827,7 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
-    2
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
     2
    ],
    [
@@ -297786,47 +297835,39 @@
     2
    ],
    [
-    "src/components/sicoob/BudgetEntriesDialog.tsx",
-    2
-   ],
-   [
-    "docs/pendencias/DB-44-sincroniza-o-de-cadastros-externos-2-de-3-fontes.md",
-    2
-   ],
-   [
-    "docs/pendencias/ADM-27-prefer-ncias-de-notifica-o-canais-n-o-perturbe-r.md",
-    2
-   ],
-   [
-    "src/components/search/AdvancedSearch.tsx",
+    "tests/sicoob/estados-lista-pedidos.test.ts",
     1
    ],
    [
-    "src/components/kit-builder/SelectedItemsBadges.tsx",
+    "docs/execucao/auditoria-zero-perda-2026-12-09.md",
     1
    ],
    [
-    "tests/components/kit-builder/KitBuilderComponents.test.tsx",
+    "src/components/common/GlobalMotionOverlay.tsx",
     1
    ],
    [
-    "src/pages/sicoob/orders/OrdersPage.tsx",
+    "src/components/layout/MainLayout.tsx",
     1
    ],
    [
-    "src/pages/sicoob/orders/tsconfig.probe.41777.json",
+    "tests/layout/overlay-ambiente.test.ts",
     1
    ],
    [
-    "tests/sicoob/predictor-recompra-montado.test.ts",
+    "src/components/quotes/QuoteBuilderProductSearch.tsx",
     1
    ],
    [
-    "tests/lib/personalization/adapters/price-response.adapter.test.ts",
+    "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
     1
    ],
    [
-    "docs/RECUPERACAO/lote-arquivos-soltos.md",
+    "src/components/simulator/StockAlert.tsx",
+    1
+   ],
+   [
+    "src/components/simulator/wizard/StepProduct.tsx",
     1
    ]
   ]

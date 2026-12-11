@@ -10196,7 +10196,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 175
   },
   {
    "protegida": true,
@@ -10959,7 +10959,7 @@
     "supervisor",
     "tablist"
    ],
-   "arquivos_puxados": 174
+   "arquivos_puxados": 175
   },
   {
    "protegida": true,
@@ -13125,7 +13125,7 @@
     "alert",
     "manager"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 54
   },
   {
    "protegida": true,
@@ -13551,7 +13551,7 @@
     "alert",
     "dialog"
    ],
-   "arquivos_puxados": 100
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -14711,12 +14711,12 @@
   },
   {
    "rotulo": "CRM de Clientes",
-   "destino": "clients",
+   "destino": "/clientes",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/constants/onboarding.ts",
-   "resolve_para": null
+   "resolve_para": "src/pages/ClientsPage.tsx"
   },
   {
    "rotulo": "Dashboard executivo",
