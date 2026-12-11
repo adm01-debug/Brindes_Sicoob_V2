@@ -1,6 +1,6 @@
 {
   "_comment": "Snapshot do contrato exposto pela Data API administrativa e da listagem de Storage. Não é inventário completo do PostgreSQL. Presença na API não comprova autorização de cada usuário. Atualizar após migrations; não adicionar objetos apenas porque existem no SQL local.",
-  "generated_at": "2026-12-09T14:08:09.517Z",
+  "generated_at": "2026-12-10T00:44:51.956Z",
   "project_ref": "cfmzkthhgliqelozlmwu",
   "source": "OpenAPI administrativo + Storage; data de coleta informada pelo operador",
   "source_sha256": {

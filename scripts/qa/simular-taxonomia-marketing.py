@@ -116,7 +116,7 @@ try:
         actor_id=INACTIVE,
     ).stdout.strip() == "0"
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)
 
 failed = [name for name, passed in checks.items() if not passed]
 print(json.dumps({"checks": checks, "total": len(checks), "failed": failed}, ensure_ascii=False, indent=2))

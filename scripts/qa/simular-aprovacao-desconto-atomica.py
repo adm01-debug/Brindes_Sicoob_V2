@@ -245,7 +245,7 @@ def main() -> int:
     for migration in MIGRATIONS:
         if not migration.is_file():
             raise FileNotFoundError(f"Migration ausente: {migration}")
-    run(["docker", "rm", "-f", CONTAINER], check=False)
+    run(["docker", "rm", "-f", "-v", CONTAINER], check=False)
     try:
         run([
             "docker", "run", "--rm", "-d", "--name", CONTAINER, "--network", "none",
@@ -259,7 +259,7 @@ def main() -> int:
         print(json.dumps({"cenario": "aprovacao_desconto_atomica", "resultado": "aprovado", "retornos": output.splitlines()}, ensure_ascii=False))
         return 0
     finally:
-        run(["docker", "rm", "-f", CONTAINER], check=False)
+        run(["docker", "rm", "-f", "-v", CONTAINER], check=False)
 
 
 if __name__ == "__main__":
