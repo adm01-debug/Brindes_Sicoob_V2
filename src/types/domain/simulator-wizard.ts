@@ -86,6 +86,8 @@ export interface SelectedProduct {
   categoryName?: string | null;
   brand?: string | null;
   colors?: ProductColorVariant[];
+  /** Estoque disponível informado pelo catálogo (promobrind.products.stock_quantity). */
+  stock?: number | null;
 }
 
 // ============================================
