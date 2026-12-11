@@ -113,7 +113,11 @@ describe('verifyPublishedFunctions', () => {
     // estava publicada atras do repo (PLC-06).
     // +1 em 09/12/2026: `qa-block-monitor` (telemetria admin) tambem era
     // invocada pelo produto sem nenhum caminho de publicacao (EDG-55).
-    expect(requiredFunctions).toHaveLength(102);
+    // +1 em 12/12/2026: `pre-login-ip-check` (DOC-05) coleta o IP real do
+    // navegador antes do signInWithPassword para alimentar o
+    // password_verification_hook — sem publicacao o login nunca chamaria a
+    // função e o bloqueio por IP continuaria so pos-login.
+    expect(requiredFunctions).toHaveLength(103);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
