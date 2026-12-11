@@ -63,3 +63,28 @@ decisão do dono: remover o subsistema órfão ou religá-lo a uma rota (ver "O 
   `src/components/simulator/` fora de `wizard/`) ou religá-lo a uma rota. Enquanto ficar como está,
   ele continua aparecendo em auditoria como "pronto e não usado" e puxando agente novo para
   trabalho que não chega ao usuário.
+
+## Decisão executada em 11/12/2026
+
+Remoção, não reativação. Religá-lo a uma rota significaria construir UI nova para um caminho
+heurístico que o produto não quer mais expor (o wizard, caminho vivo, não tem preço heurístico de
+propósito — só preço oficial do RPC ou aviso de indisponibilidade). O risco de negócio original já
+está coberto, e de forma mais forte: `precoDesatualizado` (wizard, corrigido em 01/12/2026) não só
+avisa, **trava** Gerar Orçamento/Copiar/WhatsApp quando o preço está desatualizado.
+
+Removidos (confirmado zero importador por caminho absoluto E relativo, em `src/` e `tests/`):
+`src/hooks/useSimulation.ts`, `src/hooks/simulation/simulationPriceFetcher.ts`,
+`src/hooks/simulation/simulationClipboard.ts`, `src/components/simulation/SimulationPriceSourceBadge.tsx`,
+`src/components/simulator/{MockupPreview,NicheRecommendationBadge,ScenarioComparison,TechniqueCard,TechniqueCardHelpers}.tsx`
+e os 4 testes exclusivos desse cluster.
+
+**Preservado por pouco:** `src/components/simulator/StockAlert.tsx` também estava na lista original
+dos "6 componentes fora de wizard/", mas é importado por `'../StockAlert'` (caminho relativo) em
+`src/components/simulator/wizard/StepProduct.tsx` — está vivo no wizard atual e NÃO foi removido.
+Tipos compartilhados em `src/types/domain/simulation.ts`/`src/types/simulation.ts`
+(`SimulationOption`, `SavedSimulation`, `SimulatorState`, `SimulationScenario`) ficaram intactos
+(zero custo em runtime, remover exigiria rastrear toda a malha de tipos e não traz benefício
+mensurável agora).
+
+Branch: `claude/chore-doc24-remove-simulador-orfao-261211-0855`. Validação: typecheck baseline 0/0,
+eslint sem erro novo, suite completa `vitest run` 8144 passando / 0 falhas.

@@ -3,7 +3,7 @@ set -euo pipefail
 
 container="sicoob-governanca-$$"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cleanup() { docker rm -f "$container" >/dev/null 2>&1 || true; }
+cleanup() { docker rm -f -v "$container" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 # Mesma regra do postgres_ready.py: no CI a prova é obrigatória (sem Docker = falha);

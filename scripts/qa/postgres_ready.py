@@ -138,7 +138,7 @@ def start_supabase_postgres(
             erro = (resultado.stderr or resultado.stdout or "").strip()
             falhas.append(f"{imagem}: {erro}")
             # `docker run` que falha pode deixar o nome ocupado: liberar antes de repetir.
-            command(["docker", "rm", "-f", container], check=False)
+            command(["docker", "rm", "-f", "-v", container], check=False)
             if indice == len(esperas) or not _vale_retentar(erro):
                 break
             sleep(esperas[indice])
