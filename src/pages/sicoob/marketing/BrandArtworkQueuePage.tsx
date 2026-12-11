@@ -173,12 +173,11 @@ export default function BrandArtworkQueuePage() {
   const invalidate = () => queryClient.invalidateQueries({ queryKey: ['sicoob_brand_artwork_queue'] });
 
   const decideMutation = useMutation({
-    mutationFn: ({ id, status, note }: { id: string; status: ArtworkDecision; note?: string }) =>
-      supabase
-        .rpc('decide_sicoob_order_artwork', { p_artwork_id: id, p_status: status, p_feedback: note ?? null })
-        .then(({ error }) => {
-          if (error) throw new Error(error.message);
-        }),
+    mutationFn: async ({ id, status, note }: { id: string; status: ArtworkDecision; note?: string | null }) => {
+      const { error } = await supabase
+        .rpc('decide_sicoob_order_artwork', { p_artwork_id: id, p_status: status, p_feedback: note ?? undefined });
+      if (error) throw new Error(error.message);
+    },
     onSuccess: (_data, variables) => {
       const mensagens: Record<ArtworkDecision, string> = {
         approved: 'Arte aprovada',
