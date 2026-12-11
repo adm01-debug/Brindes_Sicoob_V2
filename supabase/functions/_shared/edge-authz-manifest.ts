@@ -204,6 +204,7 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
   "voice-agent": { category: "authenticated", rationale: "Voice agent do user" },
   "quote-sync": { category: "public", rationale: "Função desativada: responde só HTTP 410 (Bitrix24/SalesPro em desligamento); o corpo antigo sai no desligamento do Bitrix", gatewayVerifyJwt: false },
   "sync-quote-bitrix": { category: "authenticated", rationale: "Botão Sincronizar com CRM do orçamento: agente só o próprio (seller_id), supervisor/dev pelo escopo RLS; status consulta se a integração está ligada" },
+  "retry-quote-bitrix-sync": { category: "service", rationale: "pg_cron (dispatch_quote_bitrix_retry, migration 20261212020000) — reenvio automático de orçamentos com sync Bitrix falhado; reinvoca sync-quote-bitrix com o mesmo segredo interno" },
   "trends-insights": { category: "authenticated", rationale: "Insights do BI" },
   "comparison-ai-advisor": { category: "authenticated", rationale: "Conselheiro IA na comparação" },
   "market-intelligence-insights": { category: "authenticated", rationale: "BI insights" },

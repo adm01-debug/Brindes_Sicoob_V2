@@ -104,6 +104,8 @@ describe('verifyPublishedFunctions', () => {
     // função nunca publicada.
     // EDG-41 encadeada: +3 watchers de preço (20261201220000) e +2 rotinas
     // diárias que persistem resultado (20261201230000).
+    // EDG-12 (PR #887): +1 `retry-quote-bitrix-sync`, worker de pg_cron do
+    // reenvio automático (migration 20261212020000).
     // +10 edges de IA (PR #580): sem elas na allowlist, o endurecimento
     // contra injecao de prompt nao chega a producao.
     // +10 edges cuja correcao ja estava na `main` sem caminho de deploy:
@@ -113,7 +115,7 @@ describe('verifyPublishedFunctions', () => {
     // estava publicada atras do repo (PLC-06).
     // +1 em 09/12/2026: `qa-block-monitor` (telemetria admin) tambem era
     // invocada pelo produto sem nenhum caminho de publicacao (EDG-55).
-    expect(requiredFunctions).toHaveLength(102);
+    expect(requiredFunctions).toHaveLength(103);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
