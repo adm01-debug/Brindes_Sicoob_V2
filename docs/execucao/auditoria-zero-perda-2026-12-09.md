@@ -135,3 +135,37 @@ era cópia de componente já montado permanece no repositório, sem uso, até re
 
 Nenhuma branch foi apagada nem arquivo removido nesta rodada. O que continua órfão está listado acima
 com o motivo — para que o próximo agente não refaça a análise nem ligue a mesma coisa duas vezes.
+
+## 8. Branches remotas vivas — re-verificação byte a byte (11/12/2026)
+
+Método: para cada branch, `git diff -U0 origin/main...origin/<b>`, extração das linhas `+` (≥12
+caracteres, sem espaço no fim, únicas) e teste de existência **exata** dessa linha em qualquer
+arquivo da `main` (`grep -F -x` contra o corpus de 1.264.286 linhas de `origin/main`). Linha ausente =
+candidato a trabalho perdido; linha presente = trabalho já incorporado.
+
+| Branch | `+` únicas | ausentes na `main` | Veredito |
+| --- | --- | --- | --- |
+| `claude/arquivo-pr539-edg07-…` | 114 | 17 | incorporado — diferenças são reformatação (`sanitizeIlikeValue`, `getReadOnlyCatalogClient` e `.eq("is_active", true)` existem na `main`) |
+| `claude/arquivo-prompt-injection-edges-ia-…` | 309 | 11 | incorporado — `escapePromptDataBlock` presente em 19 arquivos da `main` |
+| `claude/feat-edg09-creds-health-…` | 117 | 10 | incorporado — `creds_health` em 24 arquivos; ausentes são texto de changelog da versão antiga |
+| `claude/arquivo-edg41-cron-watchers-preco-…` | 181 | 4 | incorporado — `collections-watcher` (39) e `sicoob-price-watchers` (migration `20261201220000`) na `main` |
+| `claude/arquivo-pr521-adm39-…` | 532 | 3 | incorporado — `/admin/recomendacoes-ramo` em `App.tsx:148`, `route-matrix.ts:110` e `AdminRecomendacoesRamoPage` |
+| `claude/arquivo-tmp576b-edg41-…` | 225 | 3 | incorporado — o CSV marca `EDG-41` como **RESOLVIDO_20261204** na `main` |
+| `claude/arquivo-quicktestlogin-…` | 6 | 1 | incorporado — `medidoEm` é carimbo de data de uma medição antiga |
+| `claude/arquivo-edg32-conteudo-…` | 51 | 1 | incorporado — `EDG-32` **RESOLVIDO** na `main` (`verify-email` responde 410) |
+| `claude/arquivo-adm34-selo-origem-bi-…` | 374 | 1 | incorporado — diferença é o texto do CSV, que na `main` está mais novo |
+| `claude/arquivo-tmp575-simulador-…` | 271 | 1 | incorporado — **DOC-24 está resolvido na `main`**: `SimulationPriceSourceBadge` montado em `TechniqueCard.tsx:131` |
+| `claude/arquivo-dedupe-comparison-price-watcher-…` | 191 | 1 | incorporado — diferença é um comentário reescrito |
+| `claude/arquivo-pr529-fe031-…` | 179 | 1 | incorporado — o comentário `FE-031` existe; `PriceHistoryChart.test.tsx` cobre os quatro estados |
+| `claude/fix-var202-alcada-superior-030300` | 20 | **0** | incorporado |
+| `claude/feat-adm18-historico-de-cupom-…` | 351 | 252 | **superado, não perdido** — a branch usa o schema antigo (`coupon_redemptions.code/reference/order_id`); a `main` tem `CouponRedemptionsPanel` (`coupon_code`, `discount_amount`, `source`) montado em `CouponManager.tsx:207` |
+| `claude/arquivo-pr546-adm27-…` | 422 | 32 | incorporado — `dispatch-notification-queue` completo na `main` (`notification-channels.ts`, `notification-email.ts`, `queue-runner.ts`); o CSV marca `ADM-27` **RESOLVIDO** |
+| `claude/arquivo-sic021-autoridade-perfil-…` | 209 | **0** | incorporado |
+| `claude/arquivo-acl-industry-top-products-…` | 191 | **0** | incorporado |
+| `contexto` | 0 | 0 | 510 commits de divergência de histórico, **zero** diferença de conteúdo |
+| `automation/inventario-estado` / `automation/inventario-runtime` | 1 | 1 | dado gerado semanalmente, não código |
+
+**Conclusão:** das 20 branches remotas que não são PR de sessão de 11/12, **nenhuma guarda trabalho
+exclusivo**. 12 divergências de texto/doc são versões anteriores do mesmo conteúdo, 3 são reformatação,
+1 é schema antigo (cupom), 1 é dado gerado. `claude/chore-etapa9-arquiva-14-migrations-superadas`
+(PR #843, de outro agente, regra 8) **não foi tocada**.
