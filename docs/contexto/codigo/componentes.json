@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 1245,
- "orfaos": 37,
+ "orfaos": 36,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -8837,7 +8837,7 @@
     "SelectedItemsBadges"
    ],
    "export_default": null,
-   "linhas": 153,
+   "linhas": 200,
    "dominio": "components/kit-builder",
    "hooks_locais": [],
    "tabelas": [],
@@ -14818,7 +14818,7 @@
     "ReconciliacaoDeVerba"
    ],
    "export_default": null,
-   "linhas": 517,
+   "linhas": 584,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useScrollLockFix"
@@ -14991,8 +14991,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/sicoob/orders/LogisticsCommandCenter.tsx",
@@ -19558,7 +19558,7 @@
     "OrdersPage"
    ],
    "export_default": "OrdersPage",
-   "linhas": 330,
+   "linhas": 331,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useAuth"

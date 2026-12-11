@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 724,
+ "migrations": 725,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2143,6 +2143,11 @@
    "nome": "ensure-admin-audit-log-partitions",
    "agenda": "0 3 1 * *",
    "migration": "20260916120000_admin_audit_log_operations.sql"
+  },
+  {
+   "nome": "expurgo-cache-insights-ia",
+   "agenda": "41 3 * * *",
+   "migration": "20261209260000_expurgo_cache_insights_ia.sql"
   },
   {
    "nome": "external-db-bridge-keepalive",

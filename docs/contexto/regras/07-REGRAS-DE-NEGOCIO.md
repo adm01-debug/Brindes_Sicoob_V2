@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7fe5371035` · branch `main` · 2026-12-10 15:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `224c93b814` · branch `main` · 2026-12-11 03:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5190,6 +5190,7 @@ _nenhum item encontrado_
 | `TEST_NOTIFICATION_TITLE` | `'Teste de notificação'` | `src/components/security/PushNotificationSettings.tsx` |
 | `TEST_NOTIFICATION_BODY` | `'Esta é uma notificação de teste do sistema de segurança.'` | `src/components/security/PushNotificationSettings.tsx` |
 | `CENTAVO` | `0.005` | `src/components/sicoob/BudgetAuditCard.tsx` |
+| `ERRO_DESCONHECIDO` | `'erro desconhecido'` | `src/components/sicoob/BudgetEntriesDialog.tsx` |
 | `SEM_INFORMACAO` | `'não informado'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
 | `VAZIO` | `'Nenhum detalhe de entrega informado.'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
@@ -5311,8 +5312,7 @@ _nenhum item encontrado_
 | `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
-| `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
-| … +329 linhas — lista completa em `context.json` | | |
+| … +330 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6182,7 +6182,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8685 testes em 995 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8692 testes em 996 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6223,6 +6223,7 @@ _nenhum item encontrado_
 | `tests/stock-types.test.ts` | 27 | calculateStockStatus · returns out_of_stock when current is 0 · returns incoming when current is 0 but in transit > 0 · returns critical when current <= 25% of min … |
 | `tests/components/KitComposition.test.tsx` | 27 | KitComposition · renders trigger card with component count · renders header with correct component and piece counts in dialog · renders singular  … |
 | `tests/e2e/catalog-price-freshness-badge.test.tsx` | 27 | E2E Catálogo — visibilidade do PriceFreshnessBadge por host · Produto FRESH (5d, threshold 60d) — preço dentro do prazo · Card (icon-only) NÃO renderiza badge · EnhancedCard (icon-only) NÃO renderiza badge … |
+| `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 26 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/hooks/useReplenishments.test.ts` | 26 | Replenishment utility functions · isReplenishment · returns true when updated_at is 1+ day after created_at · returns false when updated_at equals created_at (new product) … |
 | `tests/hooks/voice/retry.test.ts` | 25 | withRetry · returns result on first success · retries on retryable error and succeeds · does not retry on non-retryable error … |
 | `tests/edge-functions/webhook-dispatcher-notification-configs.test.ts` | 24 | planejarTentativas · 3 repetições com 10 s cabem no orçamento de 45 s · espera pedida de 60 s cai para 15 s e as repetições para o que cabe em 45 s · zero repetições é uma tentativa só … |
@@ -6238,7 +6239,6 @@ _nenhum item encontrado_
 | `tests/utils/price-calculator.test.ts` | 23 | calculateBoxPrice · returns 0 for null box · multiplies box price by quantity · defaults quantity to 1 … |
 | `tests/components/PriceFreshnessBadge.colorMatrix.test.tsx` | 22 | PriceFreshnessBadge — matriz cromática + conteúdo pt-BR (status × variant) · variant=inline (PDP / Quick View) · fresh: emerald-700 +  · aging: amber-700 + ainda usa label  … |
 | `tests/components/PriceFreshnessBadge.copyAssertions.test.tsx` | 22 | PriceFreshnessBadge — cópia pt-BR exata por variant · variant=inline (PDP / Quick View) · fresh:  · aging:  … |
-| `tests/components/kit-builder/KitBuilderComponents.test.tsx` | 22 | KitVisualPreview · renders null when no box · renders box preview with items · shows correct fill color for normal usage … |
 | `tests/e2e/ui-components.test.tsx` | 22 | E2E UI — Button Variants · renders  · default variant renders · E2E UI — Button Sizes … |
 | `tests/edge-functions/qa-block-monitor.test.ts` | 22 | qa-block-monitor — regras de bloqueio · sem erro, sem RLS e com telemetria recente não há bloco · erro abaixo do limite não bloqueia; no limite vira ERROR_SPIKE · qualquer violação de RLS vira RLS_VIOLATION com a contagem … |
 | `tests/edge-functions/sync-quote-bitrix.test.ts` | 22 | status elegível · %s sincroniza · %s não sincroniza · o front espelha exatamente a lista do servidor … |
@@ -6486,7 +6486,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +695 linhas — lista completa em `context.json` | | |
+| … +696 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6895,6 +6895,7 @@ _nenhum item encontrado_
 | ").eq("user_id", userId).order("created_at", { ascending: false }).limit(20), | `src/components/security/useSecurityData.ts` |
 | ").eq("user_id", userId).eq("type", "security").order("created_at", { ascending: false }).limit(10), | `src/components/security/useSecurityData.ts` |
 | `BudgetEntriesDialog` abaixo do limite de complexidade do lint. */ | `src/components/sicoob/BudgetEntriesDialog.tsx` |
+| `useDetalheDaVerba` pelo mesmo motivo: manter cada hook abaixo do limite de | `src/components/sicoob/BudgetEntriesDialog.tsx` |
 | Mesma regra das policies de escrita de cooperativa_budgets: papel estrito | `src/components/sicoob/CooperativaCeilingCard.tsx` |
 | Verba zerada é limite esgotado, não ausência de cadastro (migration | `src/components/sicoob/orders/OrderBudgetIntelligence.tsx` |
 | Status que ja comprometem verba: o rateio nao pode ficar defasado neles, | `src/components/sicoob/orders/OrderCostCenterAllocation.tsx` |
@@ -6997,5 +6998,4 @@ _nenhum item encontrado_
 | Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| que o browser limite o scroll e perca a posição original. | `src/hooks/useScrollRestoration.ts` |
-| … +543 linhas — lista completa em `context.json` | |
+| … +544 linhas — lista completa em `context.json` | |

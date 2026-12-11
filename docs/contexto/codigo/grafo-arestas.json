@@ -12866,6 +12866,7 @@
   ],
   "src/pages/sicoob/orders/OrdersPage.tsx": [
    "src/components/seo/PageSEO.tsx",
+   "src/components/sicoob/orders/AIOrderPredictor.tsx",
    "src/components/sicoob/orders/OrderStatusBadge.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1211,
+ "total": 1212,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 975
+  "unit": 976
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 930
+   "arquivos": 931
   },
   {
    "padrao": "e2e/",
@@ -3368,15 +3368,16 @@
   {
    "arquivo": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
    "tipo": "unit",
-   "linhas": 305,
+   "linhas": 360,
    "testa": [
     "src/components/kit-builder/DiscontinuedItemsAlert.tsx",
     "src/components/kit-builder/FreightEstimator.tsx",
     "src/components/kit-builder/KitComparisonDialog.tsx",
     "src/components/kit-builder/KitSmartSuggestions.tsx",
-    "src/components/kit-builder/KitVisualPreview.tsx"
+    "src/components/kit-builder/KitVisualPreview.tsx",
+    "src/components/kit-builder/SelectedItemsBadges.tsx"
    ],
-   "casos": 17
+   "casos": 20
   },
   {
    "arquivo": "tests/components/KitComposition.test.tsx",
@@ -9767,7 +9768,7 @@
   {
    "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 180,
    "testa": [
     "scripts/ci/verify-supabase-functions-published.mjs"
    ],
@@ -10160,6 +10161,15 @@
    "linhas": 48,
    "testa": [
     "src/components/sicoob/orders/OrderCommentsTab.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/sicoob/predictor-recompra-montado.test.ts",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [
+    "src/components/sicoob/orders/AIOrderPredictor.tsx"
    ],
    "casos": 2
   },
@@ -10850,6 +10860,7 @@
   "src/components/kit-builder/KitComparisonDialog.tsx": 1,
   "src/components/kit-builder/KitSmartSuggestions.tsx": 1,
   "src/components/kit-builder/KitVisualPreview.tsx": 1,
+  "src/components/kit-builder/SelectedItemsBadges.tsx": 1,
   "src/components/kit-builder/SimilarKitsWidget.tsx": 1,
   "src/components/layout/AdminRoute.tsx": 5,
   "src/components/layout/DevRoute.tsx": 5,
@@ -10942,6 +10953,7 @@
   "src/components/sicoob/GestorComprasMetrics.tsx": 1,
   "src/components/sicoob/LimitIncreaseApprovalsCard.tsx": 1,
   "src/components/sicoob/invitations/InvitationEventsTimeline.tsx": 1,
+  "src/components/sicoob/orders/AIOrderPredictor.tsx": 1,
   "src/components/sicoob/orders/OrderBudgetIntelligence.tsx": 2,
   "src/components/sicoob/orders/OrderCommentsTab.tsx": 1,
   "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx": 1,

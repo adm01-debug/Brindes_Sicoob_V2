@@ -3039,7 +3039,7 @@
    "modulo": "components/kit-builder",
    "arquivos": 42,
    "testes": 0,
-   "linhas": 5011,
+   "linhas": 5058,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6846,7 +6846,7 @@
    "modulo": "components/sicoob",
    "arquivos": 32,
    "testes": 0,
-   "linhas": 5581,
+   "linhas": 5648,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -15637,7 +15637,7 @@
    "modulo": "pages/sicoob",
    "arquivos": 24,
    "testes": 0,
-   "linhas": 7803,
+   "linhas": 7804,
    "itens_menu": [
     "Acompanhamento",
     "Agregados e recebimentos",
@@ -15687,6 +15687,7 @@
    "rotas_http": [],
    "componentes": 24,
    "hooks_locais": [
+    "useAIOrderPredictor",
     "useApprovalRequests",
     "useApprovalThreshold",
     "useAuth",
@@ -16029,6 +16030,7 @@
    "componentes": 0,
    "hooks_locais": [
     "useA11y",
+    "useAIOrderPredictor",
     "useAIRecommendations",
     "useAccessSecurity",
     "useActiveCommemorativeDates",

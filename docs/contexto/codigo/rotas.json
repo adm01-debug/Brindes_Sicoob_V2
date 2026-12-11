@@ -7303,6 +7303,7 @@
    "arquivo": "src/pages/sicoob/GestorAuditPage.tsx",
    "definida_em": "src/routes/config/sicoob-rbac.ts",
    "hooks": [
+    "useAjustesDaVerba",
     "useAuth",
     "useAuthAAL",
     "useBudgetAuditData",
@@ -13060,6 +13061,7 @@
    "arquivo": "src/pages/sicoob/orders/OrdersPage.tsx",
    "definida_em": "src/routes/config/sicoob.ts",
    "hooks": [
+    "useAIOrderPredictor",
     "useAuth",
     "useAuthAAL",
     "useCallback",
@@ -13083,6 +13085,7 @@
     "useUserRoles"
    ],
    "hooks_locais": [
+    "useAIOrderPredictor",
     "useAuth",
     "useAuthAAL",
     "useCmsConfig",
@@ -13119,9 +13122,10 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "manager"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 51
   },
   {
    "protegida": true,

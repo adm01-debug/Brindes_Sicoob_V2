@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (930)",
+   "tests/ (931)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -51,7 +51,6 @@
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
-  "src/pages/sicoob/orders/": {},
   "(raiz)": {
    "@/": "src/",
    "~/": "src/"
@@ -60,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(perfil): monta o card que encerra as outras sessoes (DOC-14) (#861)",
-   "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)",
-   "fix(rbac): matriz de rotas cobre Sicoob e os guards reais (#841)",
-   "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)",
-   "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)"
+   "fix(filtros): resultados de categoria e fornecedor passam a filtrar de verdade (FE-022) (#867)",
+   "feat(kit): setas para reordenar itens sem arrastar (PLB-22) (#869)",
+   "feat: sinais de recompra na lista de pedidos do Sicoob (#873)",
+   "test(pricing): reativa cobertura de markup default quando o payload nao traz markup (QA-08) (#872)",
+   "docs(orfaos): corrige 3 afirmacoes falsas e cobre os 4 componentes que faltavam (#863)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

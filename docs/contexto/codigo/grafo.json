@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 2452,
- "arestas": 10104,
+ "arestas": 10105,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -364,7 +364,6 @@
   "src/components/search/GlobalSearch.tsx",
   "src/components/search/SmartSuggestions.tsx",
   "src/components/search/voice/VoiceOverlaySections.tsx",
-  "src/components/sicoob/orders/AIOrderPredictor.tsx",
   "src/components/sicoob/orders/OrderAuditTimeline.tsx",
   "src/components/simulator/MockupPreview.tsx",
   "src/components/simulator/NicheRecommendationBadge.tsx",

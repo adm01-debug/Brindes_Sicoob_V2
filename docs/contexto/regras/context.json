@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7fe53710354bbfdde3106e1000581db3ba77dc1b",
+  "sha": "224c93b814dc8698f71745c48cdfc0d3416e6e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-10 15:40 UTC",
-  "files_total": 5891,
-  "code_files": 4430,
-  "code_lines": 646718
+  "generated_at": "2026-12-11 03:23 UTC",
+  "files_total": 5894,
+  "code_files": 4432,
+  "code_lines": 646969
  },
  "version": "1.3.2",
- "facts_hash": "787884f7518d26b5",
+ "facts_hash": "8992b395bff146b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1737,
+   ".ts": 1738,
    ".tsx": 1665,
-   ".sql": 789,
+   ".sql": 790,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -52121,6 +52121,7 @@
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
    "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+   "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -73108,7 +73109,7 @@
   {
    "module": "scripts",
    "files": 197,
-   "lines": 45740,
+   "lines": 45748,
    "tables": [
     "a",
     "admin_audit_log",
@@ -73347,7 +73348,7 @@
   {
    "module": "src/components",
    "files": 1196,
-   "lines": 179796,
+   "lines": 179910,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -74166,7 +74167,7 @@
   {
    "module": "src/pages",
    "files": 216,
-   "lines": 56890,
+   "lines": 56891,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -75110,8 +75111,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 724,
-   "lines": 68981,
+   "files": 725,
+   "lines": 69027,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -75228,8 +75229,8 @@
   },
   {
    "module": "tests",
-   "files": 954,
-   "lines": 116694,
+   "files": 955,
+   "lines": 116776,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91900,6 +91901,10 @@
     "text": "`BudgetEntriesDialog` abaixo do limite de complexidade do lint. */"
    },
    {
+    "file": "src/components/sicoob/BudgetEntriesDialog.tsx",
+    "text": "`useDetalheDaVerba` pelo mesmo motivo: manter cada hook abaixo do limite de"
+   },
+   {
     "file": "src/components/sicoob/CooperativaCeilingCard.tsx",
     "text": "Mesma regra das policies de escrita de cooperativa_budgets: papel estrito"
    },
@@ -107146,6 +107151,11 @@
     "file": "src/components/sicoob/BudgetAuditCard.tsx",
     "name": "CENTAVO",
     "value": "0.005"
+   },
+   {
+    "file": "src/components/sicoob/BudgetEntriesDialog.tsx",
+    "name": "ERRO_DESCONHECIDO",
+    "value": "'erro desconhecido'"
    },
    {
     "file": "src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx",
@@ -138628,6 +138638,22 @@
     "name": "renders without items"
    },
    {
+    "file": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
+    "name": "SelectedItemsBadges"
+   },
+   {
+    "file": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
+    "name": "move o item para cima e para baixo pelos botões, sem arrastar"
+   },
+   {
+    "file": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
+    "name": "desabilita o botão que sairia da lista"
+   },
+   {
+    "file": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
+    "name": "não mostra as setas quando a reordenação não está disponível"
+   },
+   {
     "file": "tests/components/layout/MainLayout.breadcrumbs.test.tsx",
     "name": "MainLayout — PersistentBreadcrumbs (PR)"
    },
@@ -160614,6 +160640,18 @@
    {
     "file": "tests/sicoob/order-comments-accessibility.test.tsx",
     "name": "não apresenta violações automáticas de acessibilidade no estado inicial"
+   },
+   {
+    "file": "tests/sicoob/predictor-recompra-montado.test.ts",
+    "name": "sinais de recompra na tela de pedidos"
+   },
+   {
+    "file": "tests/sicoob/predictor-recompra-montado.test.ts",
+    "name": "a pagina de pedidos importa o componente"
+   },
+   {
+    "file": "tests/sicoob/predictor-recompra-montado.test.ts",
+    "name": "a pagina de pedidos monta o componente"
    },
    {
     "file": "tests/sicoob/rbac-routes-integrity.test.ts",
@@ -210340,7 +210378,7 @@
   },
   "scripts/ci/verify-supabase-functions-published.mjs": {
    "path": "scripts/ci/verify-supabase-functions-published.mjs",
-   "lines": 233,
+   "lines": 237,
    "exports": [
     "const requiredFunctions",
     "function verifyPublishedFunctions"
@@ -210359,7 +210397,7 @@
   },
   "scripts/db/apply-sicoob-migrations.mjs": {
    "path": "scripts/db/apply-sicoob-migrations.mjs",
-   "lines": 2151,
+   "lines": 2155,
    "exports": [
     "function hasTransactionControl",
     "function loadAuthorizedTargets",
@@ -225539,7 +225577,7 @@
   },
   "src/components/kit-builder/SelectedItemsBadges.tsx": {
    "path": "src/components/kit-builder/SelectedItemsBadges.tsx",
-   "lines": 153,
+   "lines": 200,
    "exports": [
     "function SelectedItemsBadges"
    ],
@@ -231473,8 +231511,8 @@
     "function AdvancedSearch"
    ],
    "navigates": [
-    "/filtros?categoria=",
-    "/filtros?fornecedor=",
+    "/filtros?categories=",
+    "/filtros?suppliers=",
     "/produto/"
    ],
    "status_values": [
@@ -232638,7 +232676,7 @@
   },
   "src/components/sicoob/BudgetEntriesDialog.tsx": {
    "path": "src/components/sicoob/BudgetEntriesDialog.tsx",
-   "lines": 517,
+   "lines": 584,
    "exports": [
     "interface AjusteDeVerba",
     "function rubricaDoAjuste",
@@ -232699,6 +232737,12 @@
    "rpc": [
     "pa_budget_reconcile"
    ],
+   "params": [
+    {
+     "name": "ERRO_DESCONHECIDO",
+     "value": "'erro desconhecido'"
+    }
+   ],
    "status_values": [
     {
      "field": "estado",
@@ -232712,7 +232756,8 @@
     }
    ],
    "rule_comments": [
-    "`BudgetEntriesDialog` abaixo do limite de complexidade do lint. */"
+    "`BudgetEntriesDialog` abaixo do limite de complexidade do lint. */",
+    "`useDetalheDaVerba` pelo mesmo motivo: manter cada hook abaixo do limite de"
    ],
    "calc_fns": [
     {
@@ -258776,7 +258821,7 @@
   },
   "src/pages/sicoob/orders/OrdersPage.tsx": {
    "path": "src/pages/sicoob/orders/OrdersPage.tsx",
-   "lines": 330,
+   "lines": 331,
    "exports": [
     "function OrdersPage"
    ],
@@ -279001,6 +279046,10 @@
    "lines": 51,
    "uses_service_role": true
   },
+  "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql": {
+   "path": "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
+   "lines": 46
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -283288,7 +283337,7 @@
   },
   "tests/components/kit-builder/KitBuilderComponents.test.tsx": {
    "path": "tests/components/kit-builder/KitBuilderComponents.test.tsx",
-   "lines": 305,
+   "lines": 360,
    "is_test": true,
    "doc": "Comprehensive tests for Kit Builder components Covers: KitVisualPreview, FreightEstimator, DiscontinuedItemsAlert, KitComparisonDialog, KitSmartSuggestions, KitSummary",
    "tests": [
@@ -283313,7 +283362,11 @@
     "highlights cheapest kit",
     "KitSmartSuggestions",
     "renders with selected items",
-    "renders without items"
+    "renders without items",
+    "SelectedItemsBadges",
+    "move o item para cima e para baixo pelos botões, sem arrastar",
+    "desabilita o botão que sairia da lista",
+    "não mostra as setas quando a reordenação não está disponível"
    ]
   },
   "tests/components/layout/MainLayout.breadcrumbs.test.tsx": {
@@ -295345,7 +295398,7 @@
   },
   "tests/scripts/verify-supabase-functions-published.test.ts": {
    "path": "tests/scripts/verify-supabase-functions-published.test.ts",
-   "lines": 178,
+   "lines": 180,
    "is_test": true,
    "rule_comments": [
     "CORS por requisicao (#596) e rate limit antes da auditoria (#595)."
@@ -296125,6 +296178,17 @@
     "comentários do pedido acessíveis",
     "oferece nome acessível ao campo e não envia o formulário ao escolher uma menção",
     "não apresenta violações automáticas de acessibilidade no estado inicial"
+   ]
+  },
+  "tests/sicoob/predictor-recompra-montado.test.ts": {
+   "path": "tests/sicoob/predictor-recompra-montado.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "doc": "O componente de sinais de recompra existia, tinha hook e lib prontos e nenhuma tela o montava — trabalho de agente entregue pela metade. Renderizar a pagina inteira exigiria mocks de jsPDF, XLSX, calendario e services; o contrato que importa aqui e que a tela de Pedidos do Sicoob o monte.",
+   "tests": [
+    "sinais de recompra na tela de pedidos",
+    "a pagina de pedidos importa o componente",
+    "a pagina de pedidos monta o componente"
    ]
   },
   "tests/sicoob/rbac-routes-integrity.test.ts": {
@@ -297197,10 +297261,131 @@
   }
  },
  "git": {
-  "sha": "7fe53710354bbfdde3106e1000581db3ba77dc1b",
+  "sha": "224c93b814dc8698f71745c48cdfc0d3416e6e5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "224c93b",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(filtros): resultados de categoria e fornecedor passam a filtrar de verdade (FE-022) (#867)",
+    "files": [
+     "src/components/search/AdvancedSearch.tsx"
+    ]
+   },
+   {
+    "sha": "9d11907",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(kit): setas para reordenar itens sem arrastar (PLB-22) (#869)",
+    "files": [
+     "src/components/kit-builder/SelectedItemsBadges.tsx",
+     "tests/components/kit-builder/KitBuilderComponents.test.tsx"
+    ]
+   },
+   {
+    "sha": "8a19f1e",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat: sinais de recompra na lista de pedidos do Sicoob (#873)",
+    "files": [
+     "src/pages/sicoob/orders/OrdersPage.tsx",
+     "src/pages/sicoob/orders/tsconfig.probe.41777.json",
+     "tests/sicoob/predictor-recompra-montado.test.ts"
+    ]
+   },
+   {
+    "sha": "828ac67",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "test(pricing): reativa cobertura de markup default quando o payload nao traz markup (QA-08) (#872)",
+    "files": [
+     "tests/lib/personalization/adapters/price-response.adapter.test.ts"
+    ]
+   },
+   {
+    "sha": "ede6fba",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(orfaos): corrige 3 afirmacoes falsas e cobre os 4 componentes que faltavam (#863)",
+    "files": [
+     "docs/RECUPERACAO/lote-arquivos-soltos.md",
+     "docs/execucao/auditoria-pendencias-2026-12-05/README.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md"
+    ]
+   },
+   {
+    "sha": "2c42db1",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs(lacunas): reconcilia 13 status medidos no codigo e registra as divergencias restantes (#864)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/03-planos-melhorias-correcoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/RECONCILIACAO-STATUS.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas-complemento.csv",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "fc332a9",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(gravacao): para de oferecer CRUD de tecnica que o catalogo proibe (#865)",
+    "files": [
+     "src/pages/EngravingRegistrationPage.tsx"
+    ]
+   },
+   {
+    "sha": "b68133d",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(deploy): devolve webauthn/magic-up-public-share/ai-workflow-step/error-monitor ao laço e publica qa-block-monitor (#842)",
+    "files": [
+     ".edge-allowlist-baseline.json",
+     ".github/workflows/deploy-sicoob-functions.yml",
+     "AGENTS.md",
+     "docs/execucao/manifesto-ambientes.json",
+     "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
+     "docs/pendencias/EDG-33-desafio-webauthn-no-servidor-webauthn-challenge.md",
+     "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
+     "scripts/ci/verify-supabase-functions-published.mjs",
+     "tests/scripts/verify-supabase-functions-published.test.ts"
+    ]
+   },
+   {
+    "sha": "3b672c4",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#834)",
+    "files": [
+     "docs/agentes/servicos.md"
+    ]
+   },
+   {
+    "sha": "3047197",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "feat(db37): agenda expurgo diario do cache de insights de IA (#845)",
+    "files": [
+     "docs/pendencias/DB-37-expurgo-do-cache-de-insights-de-ia.md",
+     "docs/pendencias/DOC-25-intelig-ncia-de-mercado-limpeza-di-ria-do-cache-.md",
+     "docs/pendencias/EDG-41-13-rotinas-de-cron-sem-agendamento.md",
+     "docs/pendencias/_ordem.md",
+     "scripts/db/apply-sicoob-migrations.mjs",
+     "src/components/sicoob/BudgetEntriesDialog.tsx",
+     "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql"
+    ]
+   },
    {
     "sha": "7fe5371",
     "date": "2026-12-10",
@@ -297561,122 +297746,47 @@
      "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
      "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
     ]
-   },
-   {
-    "sha": "3fd1c18",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(orcamento): roteiro de obje??o do copiloto na tela do or?amento (#837)",
-    "files": [
-     "src/components/quotes/SalesCoachCard.tsx",
-     "src/lib/sales/roteiro-de-objecao.ts",
-     "src/pages/QuoteBuilderPage.tsx",
-     "tests/lib/sales/roteiro-de-objecao.test.ts"
-    ]
-   },
-   {
-    "sha": "11f00ae",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(execucao): auditoria zero-perda dos worktrees e fechamento de 7 lacunas (#836)",
-    "files": [
-     "docs/execucao/auditoria-zero-perda-2026-12-09.md",
-     "docs/execucao/lacunas-funcionalidades-2026-11-29/indice-lacunas.csv"
-    ]
-   },
-   {
-    "sha": "370a3ec",
-    "date": "2026-12-09",
-    "author": "dependabot[bot]",
-    "subject": "ci(codeql): sobe autobuild e analyze junto do init para 4.39.5 (#557)",
-    "files": [
-     ".github/workflows/codeql.yml"
-    ]
-   },
-   {
-    "sha": "7596d19",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "ci(deploy): confere as funções publicadas mesmo quando o publicar falha em parte (#833)",
-    "files": [
-     ".github/workflows/deploy-sicoob-functions.yml"
-    ]
-   },
-   {
-    "sha": "a6b3bbe",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(copiloto): registra que o motor ja roda no Zapp e fecha a decisao de fonte (#835)",
-    "files": [
-     "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/README-PRESERVACAO.md"
-    ]
-   },
-   {
-    "sha": "a56a9c3",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(banco): revoga EXECUTE de anon nas funcoes de trigger SECURITY DEFINER (#831)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
-    ]
-   },
-   {
-    "sha": "270ccbe",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(banco): retira da allowlist de runtime refs os 42 nomes já presentes no inventário ao vivo (#832)",
-    "files": [
-     "scripts/db/.check-runtime-refs-allowlist.json"
-    ]
-   },
-   {
-    "sha": "dbd6bc4",
-    "date": "2026-12-09",
-    "author": "github-actions[bot]",
-    "subject": "chore(inventario): renova contrato da Data API [auto] (#830)",
-    "files": [
-     "scripts/db/.inventory-cache.json"
-    ]
-   },
-   {
-    "sha": "77b5e42",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(banco): institucionaliza webauthn_challenges e destrava o RLS Scan da main (#827)",
-    "files": [
-     "scripts/db/apply-sicoob-migrations.mjs",
-     "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
-    ]
-   },
-   {
-    "sha": "9787145",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(carrinho): mede a alçada de aprovação com o cupom aplicado (#829)",
-    "files": [
-     "docs/execucao/decisoes_pendentes.md",
-     "src/components/cart/CartApprovalThresholdNotice.tsx",
-     "src/components/cart/CartHeaderButton.tsx",
-     "tests/components/cart/cart-approval-threshold-notice.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_ordem.md",
-    11
+    12
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    3
+    4
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    3
+    4
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    3
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/05-frontend-nucleo.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    2
+   ],
+   [
+    "src/components/sicoob/BudgetEntriesDialog.tsx",
     2
    ],
    [
@@ -297688,59 +297798,35 @@
     2
    ],
    [
-    "docs/execucao/auditoria-zero-perda-2026-12-09.md",
-    2
-   ],
-   [
-    "scripts/db/apply-sicoob-migrations.mjs",
-    2
-   ],
-   [
-    "src/pages/MeuPerfilPage.tsx",
+    "src/components/search/AdvancedSearch.tsx",
     1
    ],
    [
-    "tests/pages/meu-perfil-sessoes.test.tsx",
+    "src/components/kit-builder/SelectedItemsBadges.tsx",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+    "tests/components/kit-builder/KitBuilderComponents.test.tsx",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "src/pages/sicoob/orders/OrdersPage.tsx",
     1
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
+    "src/pages/sicoob/orders/tsconfig.probe.41777.json",
     1
    ],
    [
-    "src/lib/rbac/route-matrix.ts",
+    "tests/sicoob/predictor-recompra-montado.test.ts",
     1
    ],
    [
-    "tests/lib/rbac/route-matrix-consistency.test.ts",
+    "tests/lib/personalization/adapters/price-response.adapter.test.ts",
     1
    ],
    [
-    "supabase/functions/comparison-price-watcher/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/connections-health-check/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/detect-new-device/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/quote-sync/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/send-scheduled-reports/index.ts",
+    "docs/RECUPERACAO/lote-arquivos-soltos.md",
     1
    ]
   ]
