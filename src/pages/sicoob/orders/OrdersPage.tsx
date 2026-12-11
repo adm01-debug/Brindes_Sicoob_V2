@@ -63,6 +63,8 @@ import type { DateRange } from "react-day-picker";
 import { useAuth } from "@/contexts/AuthContext";
 import { OrderStatusBadge } from "@/components/sicoob/orders/OrderStatusBadge";
 import { AIOrderPredictor } from "@/components/sicoob/orders/AIOrderPredictor";
+import { OrderEmptyState } from "@/components/orders/OrderEmptyState";
+import { OrderSkeletonCard } from "@/components/orders/OrderSkeletonCard";
 import { type OrderStatus, ORDER_STATUS_OPTIONS, type SicoobOrder } from "@/types/sicoob/orders";
 import { sicoobOrderService } from "@/services/sicoob/orderService";
 import { isCommittedSicoobOrder, sumCommittedSicoobOrders } from "@/utils/sicoob/orderFinancials";
@@ -311,8 +313,8 @@ function OrderCard({ order, selected, onSelect, onOpen, onReorder }: { order: Si
 
 function OrdersGrid({ controller }: { controller: OrdersController }) {
   const { data, selection, navigate } = controller;
-  if (data.isLoading) return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[1, 2, 3, 4, 5, 6].map(index => <Card key={index} className="h-32 animate-pulse bg-muted" />)}</div>;
-  if (!data.orders.length) return <Card><CardContent className="py-12 text-center text-muted-foreground">Nenhum pedido corresponde aos filtros selecionados.</CardContent></Card>;
+  if (data.isLoading) return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{[1, 2, 3, 4, 5, 6].map(index => <OrderSkeletonCard key={index} />)}</div>;
+  if (!data.orders.length) return <OrderEmptyState title="Nenhum pedido corresponde aos filtros" description="Ajuste os filtros ou limpe todos para ver os pedidos disponíveis." actionLabel="Limpar filtros" onAction={() => { controller.filters.clear(); controller.filters.setSearchTerm(""); }} />;
   return <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{data.orders.map(order => <OrderCard key={order.id} order={order} selected={selection.selectedOrderIds.includes(order.id)} onSelect={() => selection.toggle(order.id)} onOpen={() => navigate(`/sicoob/pedidos/${order.id}`)} onReorder={event => selection.reorder(order.id, event)} />)}</div>;
 }
 
