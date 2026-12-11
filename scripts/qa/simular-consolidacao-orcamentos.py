@@ -46,4 +46,4 @@ try:
  checks['acl_authenticated_sem_anon']=scalar("SELECT has_function_privilege('authenticated','public.consolidate_sicoob_quotes(uuid,uuid[],text)','EXECUTE')::text||'|'||has_function_privilege('anon','public.consolidate_sicoob_quotes(uuid,uuid[],text)','EXECUTE')::text;")=='true|false'
  assert all(checks.values()),checks
  print(json.dumps({'ambiente':'PostgreSQL 16 descartável sem rede','remoto_validado':False,'cenarios':checks},ensure_ascii=False,indent=2))
-finally: command(['docker','rm','-f',CONTAINER],check=False)
+finally: command(['docker','rm','-f','-v',CONTAINER],check=False)

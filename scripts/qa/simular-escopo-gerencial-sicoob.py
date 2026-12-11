@@ -524,4 +524,4 @@ try:
 
     print(f"Escopo gerencial SIC-011: {len(linhas)} verificacoes aprovadas (RLS, RPC e coluna secreta).")
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)

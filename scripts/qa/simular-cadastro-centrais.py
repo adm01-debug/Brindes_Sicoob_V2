@@ -274,7 +274,7 @@ REVOKE INSERT, UPDATE, DELETE ON public.sicoob_centrais FROM authenticated;
 
     result["resultado"] = "aprovado"
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)
 
 gravar_evidencia(EVIDENCE, result, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
 print(json.dumps(result, indent=2, ensure_ascii=False))

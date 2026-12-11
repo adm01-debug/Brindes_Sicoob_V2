@@ -92,4 +92,4 @@ try:
     destino.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps(resultado, ensure_ascii=False))
 finally:
-    subprocess.run(['docker', 'rm', '-f', nome], capture_output=True)
+    subprocess.run(['docker', 'rm', '-f', '-v', nome], capture_output=True)
