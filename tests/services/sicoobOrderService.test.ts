@@ -320,3 +320,71 @@ describe("sicoobOrderService.listOrders — filtro de urgências", () => {
     expect(chamadas.some(([chave]) => chave === "in:status")).toBe(false);
   });
 });
+
+describe("sicoobOrderService — comentários do pedido (PLB-40)", () => {
+  it("lista comentários da tabela sicoob_order_comments, não order_comments", async () => {
+    const chamadas: Array<[string, unknown]> = [];
+    const builder = {
+      select: (colunas: string, opts?: unknown) => {
+        chamadas.push(["select", { colunas, opts }]);
+        return builder;
+      },
+      eq: (coluna: string, valor: unknown) => {
+        chamadas.push(["eq", { coluna, valor }]);
+        return builder;
+      },
+      order: () => builder,
+      range: () =>
+        Promise.resolve({
+          data: [{ id: "c1", order_id: "pedido-1", content: "oi", is_internal: false }],
+          error: null,
+          count: 1,
+        }),
+    };
+    mocks.from.mockImplementation((tabela: string) => {
+      chamadas.push(["from", tabela]);
+      return builder;
+    });
+
+    const { comments, count } = await sicoobOrderService.listOrderComments("pedido-1");
+
+    expect(chamadas).toContainEqual(["from", "sicoob_order_comments"]);
+    expect(chamadas.some(([k, v]) => k === "eq" && (v as { coluna: string }).coluna === "order_id")).toBe(true);
+    expect(comments).toHaveLength(1);
+    expect(count).toBe(1);
+  });
+
+  it("grava o comentário em sicoob_order_comments com o autor e o pedido corretos", async () => {
+    let insertPayload: Record<string, unknown> | undefined;
+    const builder = {
+      insert: (payload: Record<string, unknown>) => {
+        insertPayload = payload;
+        return builder;
+      },
+      select: () => builder,
+      single: () =>
+        Promise.resolve({ data: { id: "c2", ...insertPayload }, error: null }),
+    };
+    mocks.from.mockReturnValue(builder);
+
+    const result = await sicoobOrderService.addOrderComment("pedido-1", "autor-1", "Mensagem", {
+      isInternal: true,
+    });
+
+    expect(mocks.from).toHaveBeenCalledWith("sicoob_order_comments");
+    expect(insertPayload).toMatchObject({
+      order_id: "pedido-1",
+      author_id: "autor-1",
+      content: "Mensagem",
+      is_internal: true,
+    });
+    expect(result).toMatchObject({ id: "c2" });
+  });
+
+  it("recusa comentário vazio sem tocar o banco", async () => {
+    await expect(sicoobOrderService.addOrderComment("pedido-1", "autor-1", "   ")).rejects.toThrow(
+      "Conteúdo do comentário é obrigatório"
+    );
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+});

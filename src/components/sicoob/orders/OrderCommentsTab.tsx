@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { OrderService } from "@/services/OrderService";
 import type { OrderComment } from "@/types/orders";
-import { useOrderComments } from "@/hooks/orders/extensions";
+import { useSicoobOrderComments } from "@/hooks/sicoob/useSicoobOrderComments";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -158,7 +158,7 @@ export const OrderCommentsTab = ({ orderId }: OrderCommentsTabProps) => {
   const { isSupervisorOrAbove } = useAuth();
   const [newComment, setNewComment] = useState("");
   const [isInternal, setIsInternal] = useState(false);
-  const { comments, addComment, isLoading } = useOrderComments(orderId);
+  const { comments, addComment, isLoading } = useSicoobOrderComments(orderId);
 
   const mostrarControleInterno = isSupervisorOrAbove === true;
 
