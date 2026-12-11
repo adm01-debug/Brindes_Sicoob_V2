@@ -191,10 +191,13 @@ export function OrderDestinationDistributionCard({ orderId, orderStatus, coopera
     toast.success(`${imported.length} linha(s) importada(s). Revise e salve.`);
   };
 
-  if (balanceQuery.isLoading || !loaded) {
+  if (balanceQuery.isLoading) {
     return <Card><CardContent className="p-8 text-center text-sm text-muted-foreground"><Loader2 className="mx-auto h-5 w-5 animate-spin" /></CardContent></Card>;
   }
   if ((balanceQuery.data ?? []).length === 0) return null;
+  if (!loaded) {
+    return <Card><CardContent className="p-8 text-center text-sm text-muted-foreground"><Loader2 className="mx-auto h-5 w-5 animate-spin" /></CardContent></Card>;
+  }
 
   return (
     <Card>

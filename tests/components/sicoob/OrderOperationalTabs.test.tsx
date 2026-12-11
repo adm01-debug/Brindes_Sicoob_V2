@@ -1,4 +1,6 @@
+import type { ReactElement } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -44,8 +46,18 @@ vi.mock('@/integrations/supabase/client', () => ({
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
+vi.mock('@/hooks/sicoob/useOrderItemDistribution', () => ({
+  useOrderItemDistributionBalance: () => ({ data: [], isLoading: false }),
+  useCooperativaActivePas: () => ({ data: [], isLoading: false }),
+}));
+
 import { OrderInvoicesTab } from '@/components/sicoob/orders/OrderInvoicesTab';
 import { OrderLogisticsTab } from '@/components/sicoob/orders/OrderLogisticsTab';
+
+function renderWithQueryClient(ui: ReactElement) {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return render(<QueryClientProvider client={queryClient}>{ui}</QueryClientProvider>);
+}
 
 describe('controles operacionais de pedidos', () => {
   it('não oferece anexar NF para quem não gerencia o pedido', () => {
@@ -57,7 +69,7 @@ describe('controles operacionais de pedidos', () => {
   });
 
   it('bloqueia rastreio e comprovante mesmo se um evento for disparado fora da interface', () => {
-    const { container } = render(
+    const { container } = renderWithQueryClient(
       <OrderLogisticsTab orderId="pedido-1" orderStatus="in_transit" canManage={false} />,
     );
 
