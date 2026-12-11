@@ -133,6 +133,8 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/gestor/metas", label: "Metas", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/alertas", label: "Alertas do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/auditoria", label: "Auditoria do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "audit" },
+  { path: "/gestor/marketing/artes", label: "Fila de artes do marketing", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Decisão de arte por competência de marca, separada da alçada financeira (PLB-19/SIC-071)." },
+  { path: "/gestor/marketing/competencias", label: "Competência de marca", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Concessão/revogação de quem decide arte por cooperativa (PLB-19/SIC-071)." },
   { path: "/vendedor/dashboard", label: "Dashboard do vendedor", guard: "SicoobRoute", role: "vendedor", mfaAal2: false, category: "user", notes: "Carteira do vendedor cooperado." },
   { path: "/relatorios/sicoob", label: "Relatórios Sicoob", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/kpis/sicoob", label: "KPIs Sicoob", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
