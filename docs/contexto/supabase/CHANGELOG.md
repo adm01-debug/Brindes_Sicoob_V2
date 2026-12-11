@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-11 15:49 UTC
+
+- **functions** alterado (6): `public.is_admin(_user_id uuid)`, `public.is_gestor_compras(_user_id uuid)`, `public.sicoob_actor_can_manage_fulfillment(p_actor_id uuid, p_order_id uuid)`, `public.sicoob_current_actor_can_read_order(p_order_id uuid)`, `public.user_can_access_cooperativa(p_cooperativa_id uuid)`, `public.user_is_comprador_singular(p_user_id uuid)`
+
 ## 2026-12-09 17:03 UTC
 
 - **colunas** adicionado (127): `private.quote_price_attestations.attested_discount_amount`, `private.quote_price_attestations.attested_item_count`, `private.quote_price_attestations.attested_subtotal`, `private.quote_price_attestations.attested_total`, `private.quote_price_attestations.attested_total_cost`, `public.ai_workflows.created_at`, `public.ai_workflows.description`, `public.ai_workflows.id`, `public.ai_workflows.last_run_at`, `public.ai_workflows.last_run_status`, `public.ai_workflows.last_run_summary`, `public.ai_workflows.name`, `public.ai_workflows.owner_id`, `public.ai_workflows.status`, `public.ai_workflows.steps`, `public.ai_workflows.updated_at`, `public.audit_evidence.acceptance_criterion`, `public.audit_evidence.category`, `public.audit_evidence.created_at`, `public.audit_evidence.evidence_path`, `public.audit_evidence.evidence_snippet`, `public.audit_evidence.feature`, `public.audit_evidence.id`, `public.audit_evidence.notes`, `public.audit_evidence.priority`, `public.audit_evidence.reviewed_at`, `public.audit_evidence.reviewed_by`, `public.audit_evidence.status`, `public.audit_evidence.updated_at`, `public.coupon_redemptions.coupon_code`, `public.coupon_redemptions.coupon_id`, `public.coupon_redemptions.discount_amount`, `public.coupon_redemptions.id`, `public.coupon_redemptions.order_id`, `public.coupon_redemptions.purchase_amount`, `public.coupon_redemptions.quote_id`, `public.coupon_redemptions.redeemed_at`, `public.coupon_redemptions.source`, `public.coupon_redemptions.user_id`, `public.health_probe_runs.error_message` … (+87)

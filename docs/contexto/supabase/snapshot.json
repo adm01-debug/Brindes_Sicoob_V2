@@ -64238,9 +64238,13 @@
             {
               "file": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
               "hits": 10
+            },
+            {
+              "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 27,
+          "code_total_files": 28,
           "cron": [],
           "db": [
             "public._pode_ver_verba_da_cooperativa",
@@ -64684,9 +64688,13 @@
             {
               "file": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [],
           "db": [
             "public.assert_pa_budget_value_authority",
@@ -70614,9 +70622,13 @@
             {
               "file": "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 15,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.add_sicoob_order_invoice",
@@ -71228,9 +71240,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok",
@@ -72935,9 +72951,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -73016,9 +73036,13 @@
             {
               "file": "supabase/migrations/20261122120000_pa_budget_full_lifecycle.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.pa_budget_allocation_write_ok"

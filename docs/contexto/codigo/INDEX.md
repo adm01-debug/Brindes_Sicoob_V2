@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7b132cf89bb8d3fe5a4ee753417b838aaf224d04` (2026-12-11T14:20:57Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9fdb092907b9848eddcfadf9be1d156d7c269d2a` (2026-12-11T11:23:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5902 |
 | arquivos_codigo | 3667 |
-| linhas_codigo | 569724 |
+| linhas_codigo | 569765 |
 | rotas | 168 |
 | rotas_http_backend | 13 |
 | vistas_por_id | 0 |
@@ -523,8 +523,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 1 — ex.: scripts/ai-context/cenarios.mjs:103
 
 ## Grafo de código (graphify)
-- 41226 nós · 69718 arestas · 2995 comunidades · grafo do commit `7b132cf8`
-- comunidades maiores: ref_lib (346), ref_integrations (345), @testing-library/react (302), ref_hooks (294), ref_components (291), getCorsHeaders (236), ref_node_fs (232), render-helpers.tsx (211), react-router-dom (209), lucide-react (194), react (183), ai-usage.ts (179)
+- 41230 nós · 69725 arestas · 2968 comunidades · grafo do commit `9fdb0929`
+- comunidades maiores: ref_components (569), ref_integrations (558), ref_lib (473), ref_hooks (389), lucide-react (368), react (338), ref_node_fs (295), getCorsHeaders (254), react-router-dom (218), date-fns (214), ref_pages (204), ai-usage.ts (184)
 - símbolos mais chamados: q() (scripts/supabase_snapshot/snapshot.py), useExternalDatabase() (src/hooks/useExternalDatabase.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py), excluded_sql() (scripts/supabase_snapshot/snapshot.py), fail() (scripts/automation.mjs), getCorsHeaders() (supabase/functions/_shared/cors.ts), fail() (scripts/graphify-local.mjs), .metadata() (scripts/supabase_snapshot/test_snapshot.py), MaintenanceError (scripts/maintenance/lib.mjs), criarJsonResponse() (supabase/functions/crm-db-bridge/index.ts), gotoAndSettle() (e2e/helpers/nav.ts), header() (scripts/regras_negocio/generate.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -773,6 +773,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [Unreleased]
 
 ## Últimos commits
+- 2026-12-11 `9fdb092` fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)
 - 2026-12-11 `7b132cf` feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)
 - 2026-12-11 `884d96e` feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)
 - 2026-12-11 `7fb281c` feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)
@@ -787,7 +788,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `ab59370` feat(layout): monta o overlay de ambiente global e o marca como decorativo (#877)
 - 2026-12-11 `668cec7` feat: sugestao de bundle no seletor de produto do orcamento (#875)
 - 2026-12-11 `d7e46d8` feat(simulador): alerta de estoque passa a usar o estoque real do catalogo (#874)
-- 2026-12-11 `f26d364` fix(onboarding): ancora o tour em clientes e notificacoes (FE-172) (#870)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

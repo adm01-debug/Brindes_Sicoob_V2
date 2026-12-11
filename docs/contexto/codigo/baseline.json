@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7b132cf89bb8d3fe5a4ee753417b838aaf224d04",
+  "commit": "9fdb092907b9848eddcfadf9be1d156d7c269d2a",
   "branch": "main",
-  "data_commit": "2026-12-11T14:20:57Z",
+  "data_commit": "2026-12-11T11:23:20-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9fdb092",
+    "data": "2026-12-11",
+    "assunto": "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)"
+   },
    {
     "sha": "7b132cf",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "fc332a9",
     "data": "2026-12-10",
     "assunto": "fix(gravacao): para de oferecer CRUD de tecnica que o catalogo proibe (#865)"
-   },
-   {
-    "sha": "b68133d",
-    "data": "2026-12-11",
-    "assunto": "fix(deploy): devolve webauthn/magic-up-public-share/ai-workflow-step/error-monitor ao laço e publica qa-block-monitor (#"
    }
   ],
-  "arquivos_mudados_7d": 1223,
+  "arquivos_mudados_7d": 1222,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5902,
   "arquivos_codigo": 3667,
-  "linhas_codigo": 569724,
+  "linhas_codigo": 569765,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -1024,11 +1024,11 @@
   },
   "tests/scenarios": {
    "arquivos": 43,
-   "linhas": 4247
+   "linhas": 4266
   },
   "tests/scripts": {
    "arquivos": 48,
-   "linhas": 5011
+   "linhas": 5033
   },
   "tests/search": {
    "arquivos": 1,

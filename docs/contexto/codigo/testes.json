@@ -9248,7 +9248,7 @@
   {
    "arquivo": "tests/scenarios/migration-immutability-base.mjs",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 84,
    "testa": [],
    "casos": 4
   },
@@ -9718,7 +9718,7 @@
   {
    "arquivo": "tests/scripts/rules-rotina-worktrees.test.ts",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 94,
    "testa": [
     "scripts/rules/worktrees.mjs"
    ],
