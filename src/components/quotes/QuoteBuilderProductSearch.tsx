@@ -9,6 +9,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { AlertTriangle, Package, PackageCheck, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { QuoteProductColorSelector } from "@/components/quotes/QuoteProductColorSelector";
+import { BundleSuggestionCard } from "@/components/cart/BundleSuggestionCard";
 import type { ExternalVariantStock } from "@/hooks/useExternalVariantStock";
 
 interface Product {
@@ -106,9 +107,15 @@ function ProductSearchHeader({ selectingColor }: { selectingColor: boolean }) {
   </DialogTitle></DialogHeader>;
 }
 
+/** Sem fluxo de cor o clique adiciona direto e não há "produto em foco": o único resultado da busca é a âncora do bundle. */
+function getBundleAnchor(products: Product[]): Product | undefined {
+  return products.length === 1 ? products[0] : undefined;
+}
+
 export function QuoteBuilderProductSearch(props: Props) {
   const { open, onOpenChange, productSearch, setProductSearch, filteredProducts, selectedProductForColor,
     setSelectedProductForColor, onProductClick, onAddWithColor, formatCurrency } = props;
+  const selectedAnchor = getBundleAnchor(filteredProducts);
   return (
     <Dialog open={open} onOpenChange={(o) => { onOpenChange(o); if (!o) { setSelectedProductForColor(null); setProductSearch(""); } }}>
       <DialogContent className="max-w-2xl max-h-[85vh] flex flex-col gap-4">
@@ -151,6 +158,16 @@ export function QuoteBuilderProductSearch(props: Props) {
             </>
           )}
         </div>
+        {!selectedProductForColor && selectedAnchor && (
+          <BundleSuggestionCard
+            productId={selectedAnchor.id}
+            onAdd={(sugestao) => {
+              const complemento = filteredProducts.find((p) => p.id === sugestao.product_id);
+              if (complemento) onProductClick(complemento);
+            }}
+            className="shrink-0 max-h-[30vh] overflow-y-auto"
+          />
+        )}
       </DialogContent>
     </Dialog>
   );
