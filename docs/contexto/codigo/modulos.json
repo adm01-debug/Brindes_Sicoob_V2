@@ -7018,55 +7018,15 @@
    ]
   },
   {
-   "modulo": "components/simulation",
-   "arquivos": 1,
-   "testes": 0,
-   "linhas": 93,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 1,
-   "hooks_locais": [],
-   "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [],
-   "flags": [],
-   "papeis": [
-    "status"
-   ],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "components/simulator"
-   ],
-   "depende_de_modulos": [
-    "components/ui",
-    "lib",
-    "types"
-   ],
-   "pacotes_externos": [
-    "lucide-react"
-   ]
-  },
-  {
    "modulo": "components/simulator",
-   "arquivos": 25,
+   "arquivos": 20,
    "testes": 0,
-   "linhas": 4193,
+   "linhas": 3293,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 19,
    "hooks_locais": [
-    "useAuth",
-    "useAuthAAL",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useExternalPrintAreas",
@@ -7074,59 +7034,36 @@
     "useExternalProductSearch",
     "useExternalProductsList",
     "useLivePricePreview",
-    "useMultipleTechniquePricing",
-    "useNicheRecommendations",
     "useProductPrintAreasV2",
     "useScenarioComparison",
-    "useSimulation",
-    "useSimulatorPreferences",
     "useSimulatorWizard",
-    "useTechniquePricingOptions",
-    "useTechniqueRecommendations",
     "useUndoableReducer",
-    "useUserProfile",
-    "useUserRoles",
     "useWizardDrafts",
     "useWizardPersistence",
     "useWizardPricing"
    ],
-   "hooks_definidos": [
-    "useNicheRecommendations"
-   ],
+   "hooks_definidos": [],
    "edges": [
-    "crm-db-bridge",
     "external-db-bridge",
-    "log-login-attempt",
     "system-healthcheck"
    ],
    "tabelas": [
-    "personalization_simulations",
-    "profiles",
-    "simulator_wizard_drafts",
-    "user_roles"
+    "simulator_wizard_drafts"
    ],
-   "rpcs": [
-    "get_sicoob_access_state"
-   ],
+   "rpcs": [],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "DEV",
-    "MODE",
     "PROD",
     "VITE_LOVABLE_PREVIEW",
-    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
    "papeis": [
-    "admin",
     "alert",
-    "button",
-    "dialog",
-    "manager",
-    "status"
+    "dialog"
    ],
    "diretos": {
     "edges": [],
@@ -7134,13 +7071,11 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "hooks",
     "hooks/simulator",
     "pages"
    ],
    "depende_de_modulos": [
     "components/pricing",
-    "components/simulation",
     "components/ui",
     "hooks",
     "hooks/simulator",
@@ -7330,7 +7265,6 @@
     "components/security",
     "components/settings",
     "components/sicoob",
-    "components/simulation",
     "components/simulator",
     "components/system",
     "components/workflows",
@@ -7722,9 +7656,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 232,
+   "arquivos": 231,
    "testes": 0,
-   "linhas": 38923,
+   "linhas": 38509,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8085,7 +8019,6 @@
     "useSicoobOrderItems",
     "useSimilarKits",
     "useSimilarProducts",
-    "useSimulation",
     "useSimulatorPreferences",
     "useSmartAlerts",
     "useSmartNavigation",
@@ -8479,7 +8412,6 @@
     "useSicoobOrderItems",
     "useSimilarKits",
     "useSimilarProducts",
-    "useSimulation",
     "useSimulatorPreferences",
     "useSmartNavigation",
     "useSparklineData",
@@ -8632,7 +8564,6 @@
     "organizations",
     "pa_budgets",
     "pa_category_thresholds",
-    "personalization_simulations",
     "portfolio_items",
     "price_history",
     "product_component_locations",
@@ -8836,7 +8767,6 @@
      "order_items",
      "orders",
      "pa_budgets",
-     "personalization_simulations",
      "portfolio_items",
      "price_history",
      "product_component_locations",
@@ -8946,7 +8876,6 @@
     "hooks/quote",
     "hooks/quotes",
     "hooks/search",
-    "hooks/simulation",
     "hooks/simulator",
     "hooks/tecnicas",
     "lib",
@@ -8978,7 +8907,6 @@
     "components/mockup",
     "components/products",
     "components/quotes",
-    "components/simulator",
     "components/ui",
     "components/workflows",
     "constants",
@@ -8996,7 +8924,6 @@
     "hooks/quote",
     "hooks/quotes",
     "hooks/selection",
-    "hooks/simulation",
     "hooks/stock",
     "hooks/tecnicas",
     "hooks/voice",
@@ -10518,56 +10445,6 @@
    ]
   },
   {
-   "modulo": "hooks/simulation",
-   "arquivos": 2,
-   "testes": 0,
-   "linhas": 413,
-   "itens_menu": [],
-   "telas": [],
-   "rotas_http": [],
-   "componentes": 0,
-   "hooks_locais": [
-    "useCustomizationPriceReactive",
-    "useCustomizationPriceV2",
-    "useProductPrintAreasV2"
-   ],
-   "hooks_definidos": [],
-   "edges": [
-    "external-db-bridge",
-    "system-healthcheck"
-   ],
-   "tabelas": [],
-   "rpcs": [],
-   "buckets": [],
-   "canais_realtime": [],
-   "env": [
-    "DEV",
-    "PROD",
-    "VITE_LOVABLE_PREVIEW",
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
-    "VITE_SUPABASE_URL"
-   ],
-   "flags": [],
-   "papeis": [],
-   "diretos": {
-    "edges": [],
-    "tabelas": [],
-    "rpcs": []
-   },
-   "importado_por_outros_modulos": [
-    "hooks"
-   ],
-   "depende_de_modulos": [
-    "hooks",
-    "lib",
-    "lib/personalization",
-    "types"
-   ],
-   "pacotes_externos": [
-    "sonner"
-   ]
-  },
-  {
    "modulo": "hooks/simulator",
    "arquivos": 9,
    "testes": 0,
@@ -11600,7 +11477,6 @@
     "components/security",
     "components/settings",
     "components/sicoob",
-    "components/simulation",
     "components/simulator",
     "components/system",
     "components/ui",
@@ -11612,7 +11488,6 @@
     "hooks/infrastructure",
     "hooks/mockup",
     "hooks/quote",
-    "hooks/simulation",
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",
@@ -12301,7 +12176,6 @@
     "components/products",
     "components/simulator",
     "hooks",
-    "hooks/simulation",
     "hooks/simulator",
     "hooks/tecnicas",
     "lib",
@@ -17719,7 +17593,6 @@
     "components/search",
     "components/settings",
     "components/sicoob",
-    "components/simulation",
     "components/simulator",
     "constants",
     "contexts",
@@ -17729,7 +17602,6 @@
     "hooks/gravacao",
     "hooks/orders",
     "hooks/quote",
-    "hooks/simulation",
     "hooks/simulator",
     "hooks/stock",
     "hooks/tecnicas",

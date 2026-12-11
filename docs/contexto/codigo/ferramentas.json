@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3413)",
+   "TypeScript (3400)",
    "Markdown (980)",
    "SQL (790)",
    "JSON (299)",
@@ -1740,10 +1740,6 @@
     "arquivos": 2
    },
    {
-    "host": "images.unsplash.com",
-    "arquivos": 2
-   },
-   {
     "host": "mock.supabase.co",
     "arquivos": 2
    },
@@ -1981,6 +1977,10 @@
    },
    {
     "host": "imagedelivery.net.atacante.example",
+    "arquivos": 1
+   },
+   {
+    "host": "images.unsplash.com",
     "arquivos": 1
    },
    {
@@ -2223,7 +2223,7 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 63
+    "ocorrencias": 62
    },
    {
     "papel": "dev",
@@ -2255,7 +2255,7 @@
    },
    {
     "papel": "button",
-    "ocorrencias": 14
+    "ocorrencias": 13
    },
    {
     "papel": "dialog",

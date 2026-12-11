@@ -6,13 +6,13 @@
    "src/pages (144)"
   ],
   "componentes": [
-   "src/components (1056)",
+   "src/components (1050)",
    "src/pages (176)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (320)",
-   "src/components (68)",
+   "src/hooks (319)",
+   "src/components (67)",
    "src/pages (25)"
   ],
   "servicos_logica": [
@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (936)",
+   "tests/ (932)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1245)"
+  ".tsx (1239)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)",
-   "docs(zero-perda): mapa dos 26 componentes orfaos e o veredito de cada um (#878)",
-   "feat(layout): monta o overlay de ambiente global e o marca como decorativo (#877)",
-   "feat: sugestao de bundle no seletor de produto do orcamento (#875)",
-   "feat(simulador): alerta de estoque passa a usar o estoque real do catalogo (#874)"
+   "chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)",
+   "fix(scripts): testes removem o banco junto com o container (#884)",
+   "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)",
+   "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)",
+   "feat(sicoob): estados de carregamento e vazio reais na lista de pedidos (#876)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

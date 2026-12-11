@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3eb637c98fcaa2b801c08c20e87da52e8325642f",
+  "sha": "560062a49c9bbcba67b120de34620cc0d1965ebd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-11 03:54 UTC",
-  "files_total": 5899,
-  "code_files": 4437,
-  "code_lines": 647226
+  "generated_at": "2026-12-11 14:20 UTC",
+  "files_total": 5886,
+  "code_files": 4424,
+  "code_lines": 644686
  },
  "version": "1.3.2",
- "facts_hash": "9876848bfc256780",
+ "facts_hash": "cca598e964fc59e2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1741,
-   ".tsx": 1667,
+   ".ts": 1736,
+   ".tsx": 1659,
    ".sql": 790,
    ".mjs": 170,
    ".py": 76,
@@ -70284,7 +70284,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1443,
+  "components_count": 1435,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -70549,10 +70549,6 @@
    {
     "name": "useSecurityData",
     "file": "src/components/security/useSecurityData.ts"
-   },
-   {
-    "name": "useNicheRecommendations",
-    "file": "src/components/simulator/NicheRecommendationBadge.tsx"
    },
    {
     "name": "useFocusTrap",
@@ -72355,10 +72351,6 @@
     "file": "src/hooks/useSimilarProducts.ts"
    },
    {
-    "name": "useSimulation",
-    "file": "src/hooks/useSimulation.ts"
-   },
-   {
     "name": "useSimulatorPreferences",
     "file": "src/hooks/useSimulatorPreferences.ts"
    },
@@ -73347,8 +73339,8 @@
   },
   {
    "module": "src/components",
-   "files": 1196,
-   "lines": 179931,
+   "files": 1190,
+   "lines": 178938,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73696,8 +73688,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 348,
-   "lines": 53368,
+   "files": 345,
+   "lines": 52541,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73760,7 +73752,6 @@
     "orders",
     "pa_budgets",
     "pa_category_thresholds",
-    "personalization_simulations",
     "portfolio_items",
     "price_history",
     "product_component_locations",
@@ -75229,8 +75220,8 @@
   },
   {
    "module": "tests",
-   "files": 960,
-   "lines": 117001,
+   "files": 956,
+   "lines": 116281,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -76927,14 +76918,6 @@
     ],
     "delete": [
      "src/pages/PermissionsPage.tsx"
-    ]
-   },
-   "personalization_simulations": {
-    "ref": [
-     "src/hooks/useSimulation.ts"
-    ],
-    "delete": [
-     "src/hooks/useSimulation.ts"
     ]
    },
    "portfolio_items": {
@@ -79097,9 +79080,6 @@
     "recipient_email"
    ],
    "permissions": [
-    "id"
-   ],
-   "personalization_simulations": [
     "id"
    ],
    "portfolio_items": [
@@ -82270,6 +82250,7 @@
    "pa_singularidades",
    "password_reset_requests",
    "personalization_locations",
+   "personalization_simulations",
    "personalization_sizes",
    "personalization_techniques",
    "pontos_atendimento",
@@ -88253,34 +88234,6 @@
     "msg": "Order ID is required"
    },
    {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Cálculo oficial indisponível para ${fallback} técnica(s). Os valores marcados são estimativas — revise antes de fechar."
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Dados incompletos"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Erro ao calcular simulação"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Erro ao excluir simulação"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Erro ao salvar simulação"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Nenhuma simulação para salvar"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "msg": "Selecione um produto e pelo menos uma técnica"
-   },
-   {
     "file": "src/hooks/useTemplateSnapshot.ts",
     "msg": "Erro ao salvar template: ${err.message}"
    },
@@ -92345,10 +92298,6 @@
     "text": "2. Validar permissão por role"
    },
    {
-    "file": "src/hooks/useSimulation.ts",
-    "text": "* Teto por página do contrato fechado do CRM (limit > 100 volta 403). */"
-   },
-   {
     "file": "src/hooks/useSmartNavigation.ts",
     "text": "A pergunta já foi feita aqui; o portão global (\\`GlobalExitGuard\\`) não pode"
    },
@@ -92519,10 +92468,6 @@
    {
     "file": "src/hooks/sicoob/useBoardCeiling.ts",
     "text": "`null` quando a cooperativa não configura teto: a regra fica desligada."
-   },
-   {
-    "file": "src/hooks/simulation/simulationPriceFetcher.ts",
-    "text": "* Fallback heurístico (legado): usado APENAS quando o RPC oficial falha"
    },
    {
     "file": "src/hooks/tecnicas/useTecnicasList.ts",
@@ -107183,21 +107128,6 @@
     "value": "'Nenhuma baixa registrada.'"
    },
    {
-    "file": "src/components/simulator/TechniqueCard.tsx",
-    "name": "PRIMARY_FOREGROUND_TEXT",
-    "value": "'text-primary-foreground'"
-   },
-   {
-    "file": "src/components/simulator/TechniqueCardHelpers.tsx",
-    "name": "PRIMARY_BACKGROUND",
-    "value": "'bg-primary'"
-   },
-   {
-    "file": "src/components/simulator/TechniqueCardHelpers.tsx",
-    "name": "PRIMARY_TEXT",
-    "value": "'text-primary'"
-   },
-   {
     "file": "src/components/simulator/wizard/StepProduct.tsx",
     "name": "ITEM_HEIGHT",
     "value": "100"
@@ -107726,16 +107656,6 @@
     "file": "src/hooks/useSearch.ts",
     "name": "MAX_HISTORY",
     "value": "10"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "name": "SIMULATOR_CLIENTS_PAGE",
-    "value": "100"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
-    "name": "SIMULATOR_CLIENTS_MAX",
-    "value": "500"
    },
    {
     "file": "src/hooks/useStepUpAuth.ts",
@@ -123492,24 +123412,6 @@
     "body": "return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };"
    },
    {
-    "file": "src/components/simulator/ScenarioComparison.tsx",
-    "name": "optionTotal",
-    "params": "scenario: SimulationScenario",
-    "body": "return scenario.bestOption?.grandTotal ?? 0;"
-   },
-   {
-    "file": "src/components/simulator/ScenarioComparison.tsx",
-    "name": "calculateComparison",
-    "params": "scenarioA: SimulationScenario, scenarioB: SimulationScenario",
-    "body": "const totalA = optionTotal(scenarioA); const totalB = optionTotal(scenarioB); return { priceDiff: totalB - totalA, priceDiffPercent: totalA ? ((totalB - totalA) / totalA) * 100 : 0, daysDiff: optionDays(scenarioB) - optionDays(scenarioA), winner: totalA <= totalB ? \"A\" as const : \"B\" as const };"
-   },
-   {
-    "file": "src/components/simulator/TechniqueCard.tsx",
-    "name": "PriceSourceBadge",
-    "params": "{ priceSource, fallbackReason, priceCalculatedAt, className }: { readonly priceSource?: TechniqueCardProps['priceSource'",
-    "body": "if (!priceSource) return null; return <SimulationPriceSourceBadge priceSource={priceSource} fallbackReason={fallbackReason} calculatedAt={priceCalculatedAt} className={className} />;"
-   },
-   {
     "file": "src/components/simulator/wizard/ComparisonCard.tsx",
     "name": "TotalPrice",
     "params": "{ result }: { result: TechniqueComparisonResult }",
@@ -124198,12 +124100,6 @@
     "name": "calculateQuoteTotals",
     "params": "quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount'",
     "body": "const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …"
-   },
-   {
-    "file": "src/hooks/simulation/simulationClipboard.ts",
-    "name": "formatCurrency",
-    "params": "value: number",
-    "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
    },
    {
     "file": "src/hooks/simulator/useWizardPricing.ts",
@@ -126816,10 +126712,6 @@
     "line": "staleTime: 10 * 60 * 1000,"
    },
    {
-    "file": "src/hooks/useSimulation.ts",
-    "line": "staleTime: 5 * 60 * 1000,"
-   },
-   {
     "file": "src/hooks/useSimulatorPreferences.ts",
     "line": "(window as unknown as Record<string, ReturnType<typeof setTimeout>>)[timeoutKey] = setTimeout(() => { saveToCloudMutation.mutate(updated); }, 2000);"
    },
@@ -126958,10 +126850,6 @@
    {
     "file": "src/hooks/sicoob/useCooperativeIdentity.ts",
     "line": "staleTime: 30 * 60 * 1000,"
-   },
-   {
-    "file": "src/hooks/simulation/simulationClipboard.ts",
-    "line": "setTimeout(() => setCopiedId(null), 2000);"
    },
    {
     "file": "src/hooks/simulator/useSimulatorWizard.ts",
@@ -135256,26 +135144,6 @@
     "name": "fica oculto quando o kit ainda nao tem SKU"
    },
    {
-    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
-    "name": "SimulationPriceSourceBadge"
-   },
-   {
-    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
-    "name": "renders official pill (rpc) with time"
-   },
-   {
-    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
-    "name": "renders amber fallback block with reason and CTA"
-   },
-   {
-    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
-    "name": "renders nothing for unavailable"
-   },
-   {
-    "file": "tests/components/SimulationPriceSourceBadge.test.tsx",
-    "name": "renders nothing for rpc without calculatedAt unless alwaysShowOfficial"
-   },
-   {
     "file": "tests/components/SingleVariantPicker.test.tsx",
     "name": "SingleVariantPicker — auto-encerramento sem variação"
    },
@@ -140898,26 +140766,6 @@
    {
     "file": "tests/components/simulator/ScenarioComparePanel.test.tsx",
     "name": "limpa o cenário pelo botão do slot"
-   },
-   {
-    "file": "tests/components/simulator/TechniqueCard.test.tsx",
-    "name": "TechniqueCard"
-   },
-   {
-    "file": "tests/components/simulator/TechniqueCard.test.tsx",
-    "name": "renders in expanded view"
-   },
-   {
-    "file": "tests/components/simulator/TechniqueCard.test.tsx",
-    "name": "exibe aviso de estimativa quando o pre\\u00e7o veio do fallback legado"
-   },
-   {
-    "file": "tests/components/simulator/TechniqueCard.test.tsx",
-    "name": "n\\u00e3o exibe aviso quando o pre\\u00e7o \\u00e9 oficial (rpc)"
-   },
-   {
-    "file": "tests/components/simulator/TechniqueCard.test.tsx",
-    "name": "renders in compact view"
    },
    {
     "file": "tests/components/simulator/UpsellPlusPlus.test.ts",
@@ -149320,34 +149168,6 @@
     "name": "sem e-mail conhecido reativa sem enviar a coluna"
    },
    {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "fetchAllOptions"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "returns empty when no productId"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "happy path → SimulationOption with priceSource=rpc"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "marks technique as unavailable when no print area matches"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "falls back to legacy heuristic when RPC throws (graceful degradation)"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "runs multiple techniques in parallel"
-   },
-   {
-    "file": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-    "name": "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
-   },
-   {
     "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
     "name": "recálculo ao mudar a tiragem"
    },
@@ -149570,18 +149390,6 @@
    {
     "file": "tests/integration/sicoob-security.test.ts",
     "name": "prevents cross-role invoice uploads"
-   },
-   {
-    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
-    "name": "Paridade simulador ↔ wizard (fn_get_customization_price)"
-   },
-   {
-    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
-    "name": "bate preço: ${scenario.label}"
-   },
-   {
-    "file": "tests/integration/simulator-wizard-pricing-parity.test.ts",
-    "name": "paridade preserva-se também com payload em formato EN (forward-compat)"
    },
    {
     "file": "tests/integration/tecnicas-pricing-flow.test.tsx",
@@ -183606,10 +183414,6 @@
    },
    {
     "file": "src/hooks/useSimilarKits.ts",
-    "limit": "50"
-   },
-   {
-    "file": "src/hooks/useSimulation.ts",
     "limit": "50"
    },
    {
@@ -233497,56 +233301,6 @@
    ],
    "doc": "Interpreta o valor digitado no formulário de nota fiscal. Trocar a vírgula por ponto lia \"1.250\" como 1,25 e gravava a nota mil vezes menor. Entrada malformada também era adivinhada: \"1.250.50\" virava 125050 (inflando o faturamento) e \"1250,OO\" caía como campo vazio. Só formas reconhecidas passam; o …"
   },
-  "src/components/simulation/SimulationPriceSourceBadge.tsx": {
-   "path": "src/components/simulation/SimulationPriceSourceBadge.tsx",
-   "lines": 93,
-   "exports": [
-    "interface SimulationPriceSourceBadgeProps",
-    "function SimulationPriceSourceBadge"
-   ],
-   "doc": "SimulationPriceSourceBadge Indicador persistente da origem do cálculo de uma `SimulationOption`. - `rpc`: pílula sutil esmeralda com hora do cálculo oficial. - `legacy-fallback`: bloco âmbar destacado avisando que o valor é uma estimativa porque o cálculo oficial não respondeu. Reusa o vocabulário v …"
-  },
-  "src/components/simulator/MockupPreview.tsx": {
-   "path": "src/components/simulator/MockupPreview.tsx",
-   "lines": 240,
-   "exports": [
-    "function MockupPreview"
-   ],
-   "doc": "src/components/simulator/MockupPreview.tsx Melhoria #4: Preview de mockup na simulação"
-  },
-  "src/components/simulator/NicheRecommendationBadge.tsx": {
-   "path": "src/components/simulator/NicheRecommendationBadge.tsx",
-   "lines": 180,
-   "exports": [
-    "function NicheRecommendationBadge",
-    "function useNicheRecommendations"
-   ],
-   "doc": "src/components/simulator/NicheRecommendationBadge.tsx Melhoria #3: Recomendação inteligente por nicho do cliente",
-   "hooks": [
-    "useNicheRecommendations"
-   ]
-  },
-  "src/components/simulator/ScenarioComparison.tsx": {
-   "path": "src/components/simulator/ScenarioComparison.tsx",
-   "lines": 123,
-   "exports": [
-    "interface SimulationScenario",
-    "function ScenarioComparison"
-   ],
-   "doc": "src/components/simulator/ScenarioComparison.tsx Comparativo de Cenários A vs B",
-   "calc_fns": [
-    {
-     "name": "optionTotal",
-     "params": "scenario: SimulationScenario",
-     "body": "return scenario.bestOption?.grandTotal ?? 0;"
-    },
-    {
-     "name": "calculateComparison",
-     "params": "scenarioA: SimulationScenario, scenarioB: SimulationScenario",
-     "body": "const totalA = optionTotal(scenarioA); const totalB = optionTotal(scenarioB); return { priceDiff: totalB - totalA, priceDiffPercent: totalA ? ((totalB - totalA) / totalA) * 100 : 0, daysDiff: optionDays(scenarioB) - optionDays(scenarioA), winner: totalA <= totalB ? \"A\" as const : \"B\" as const };"
-    }
-   ]
-  },
   "src/components/simulator/StockAlert.tsx": {
    "path": "src/components/simulator/StockAlert.tsx",
    "lines": 166,
@@ -233586,49 +233340,6 @@
     }
    ],
    "doc": "src/components/simulator/StockAlert.tsx Melhoria #7: Alertas de estoque/disponibilidade"
-  },
-  "src/components/simulator/TechniqueCard.tsx": {
-   "path": "src/components/simulator/TechniqueCard.tsx",
-   "lines": 232,
-   "exports": [
-    "function TechniqueCard"
-   ],
-   "params": [
-    {
-     "name": "PRIMARY_FOREGROUND_TEXT",
-     "value": "'text-primary-foreground'"
-    }
-   ],
-   "doc": "TechniqueCard - Card individual de técnica com: - Badge de recomendação IA - Miniatura de exemplo - Configuração inline Refatorado: helpers/preview/style extraídos para TechniqueCardHelpers.tsx",
-   "calc_fns": [
-    {
-     "name": "PriceSourceBadge",
-     "params": "{ priceSource, fallbackReason, priceCalculatedAt, className }: { readonly priceSource?: TechniqueCardProps['priceSource'",
-     "body": "if (!priceSource) return null; return <SimulationPriceSourceBadge priceSource={priceSource} fallbackReason={fallbackReason} calculatedAt={priceCalculatedAt} className={className} />;"
-    }
-   ]
-  },
-  "src/components/simulator/TechniqueCardHelpers.tsx": {
-   "path": "src/components/simulator/TechniqueCardHelpers.tsx",
-   "lines": 125,
-   "exports": [
-    "const TECHNIQUE_THUMBNAILS",
-    "function getTechniqueStyle",
-    "function getTechniqueThumbnail",
-    "function getSlaInfo",
-    "function TechniquePreview"
-   ],
-   "params": [
-    {
-     "name": "PRIMARY_BACKGROUND",
-     "value": "'bg-primary'"
-    },
-    {
-     "name": "PRIMARY_TEXT",
-     "value": "'text-primary'"
-    }
-   ],
-   "doc": "TechniqueCard helpers — Constantes, estilos e sub-componentes extraídos"
   },
   "src/components/simulator/wizard/ComparisonCard.tsx": {
    "path": "src/components/simulator/wizard/ComparisonCard.tsx",
@@ -242838,63 +242549,6 @@
     "staleTime: 10 * 60 * 1000,"
    ]
   },
-  "src/hooks/useSimulation.ts": {
-   "path": "src/hooks/useSimulation.ts",
-   "lines": 414,
-   "exports": [
-    "function useSimulation"
-   ],
-   "tables": [
-    {
-     "table": "personalization_simulations",
-     "op": "ref"
-    },
-    {
-     "table": "personalization_simulations",
-     "op": "ref"
-    },
-    {
-     "table": "personalization_simulations",
-     "op": "delete"
-    }
-   ],
-   "table_cols": {
-    "personalization_simulations": [
-     "id"
-    ]
-   },
-   "errors": [
-    "Cálculo oficial indisponível para ${fallback} técnica(s). Os valores marcados são estimativas — revise antes de fechar.",
-    "Dados incompletos",
-    "Erro ao calcular simulação",
-    "Erro ao excluir simulação",
-    "Erro ao salvar simulação",
-    "Nenhuma simulação para salvar",
-    "Selecione um produto e pelo menos uma técnica"
-   ],
-   "params": [
-    {
-     "name": "SIMULATOR_CLIENTS_PAGE",
-     "value": "100"
-    },
-    {
-     "name": "SIMULATOR_CLIENTS_MAX",
-     "value": "500"
-    }
-   ],
-   "rule_comments": [
-    "* Teto por página do contrato fechado do CRM (limit > 100 volta 403). */"
-   ],
-   "hooks": [
-    "useSimulation"
-   ],
-   "temporal": [
-    "staleTime: 5 * 60 * 1000,"
-   ],
-   "pagination": [
-    "50"
-   ]
-  },
   "src/hooks/useSimulatorPreferences.ts": {
    "path": "src/hooks/useSimulatorPreferences.ts",
    "lines": 240,
@@ -246381,37 +246035,6 @@
    ],
    "hooks": [
     "useSicoobOrdersOptimistic"
-   ]
-  },
-  "src/hooks/simulation/simulationClipboard.ts": {
-   "path": "src/hooks/simulation/simulationClipboard.ts",
-   "lines": 72,
-   "exports": [
-    "function formatCurrency",
-    "function copyOptionToClipboard",
-    "function copyAllOptionsToClipboard"
-   ],
-   "doc": "simulationClipboard — Clipboard helpers for the simulator.",
-   "calc_fns": [
-    {
-     "name": "formatCurrency",
-     "params": "value: number",
-     "body": "return new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(value);"
-    }
-   ],
-   "temporal": [
-    "setTimeout(() => setCopiedId(null), 2000);"
-   ]
-  },
-  "src/hooks/simulation/simulationPriceFetcher.ts": {
-   "path": "src/hooks/simulation/simulationPriceFetcher.ts",
-   "lines": 341,
-   "exports": [
-    "function fetchOptionForTechnique",
-    "function fetchAllOptions"
-   ],
-   "rule_comments": [
-    "* Fallback heurístico (legado): usado APENAS quando o RPC oficial falha"
    ]
   },
   "src/hooks/simulator/index.ts": {
@@ -281557,25 +281180,6 @@
     "fica oculto quando o kit ainda nao tem SKU"
    ]
   },
-  "tests/components/SimulationPriceSourceBadge.test.tsx": {
-   "path": "tests/components/SimulationPriceSourceBadge.test.tsx",
-   "lines": 56,
-   "is_test": true,
-   "params": [
-    {
-     "name": "ISO",
-     "value": "\"2026-04-24T15:30:00.000Z\""
-    }
-   ],
-   "doc": "SimulationPriceSourceBadge — testes",
-   "tests": [
-    "SimulationPriceSourceBadge",
-    "renders official pill (rpc) with time",
-    "renders amber fallback block with reason and CTA",
-    "renders nothing for unavailable",
-    "renders nothing for rpc without calculatedAt unless alwaysShowOfficial"
-   ]
-  },
   "tests/components/SingleVariantPicker.test.tsx": {
    "path": "tests/components/SingleVariantPicker.test.tsx",
    "lines": 87,
@@ -284683,19 +284287,6 @@
     "bloqueia o salvamento sem configuração atual",
     "mostra a economia do cenário mais barato",
     "limpa o cenário pelo botão do slot"
-   ]
-  },
-  "tests/components/simulator/TechniqueCard.test.tsx": {
-   "path": "tests/components/simulator/TechniqueCard.test.tsx",
-   "lines": 124,
-   "is_test": true,
-   "doc": "Render tests for TechniqueCard (687 lines)",
-   "tests": [
-    "TechniqueCard",
-    "renders in expanded view",
-    "exibe aviso de estimativa quando o pre\\u00e7o veio do fallback legado",
-    "n\\u00e3o exibe aviso quando o pre\\u00e7o \\u00e9 oficial (rpc)",
-    "renders in compact view"
    ]
   },
   "tests/components/simulator/UpsellPlusPlus.test.ts": {
@@ -289416,24 +289007,6 @@
     "sem e-mail conhecido reativa sem enviar a coluna"
    ]
   },
-  "tests/hooks/simulation/simulationPriceFetcher.test.ts": {
-   "path": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-   "lines": 233,
-   "is_test": true,
-   "rule_comments": [
-    "Regra de negócio: quando o RPC oficial falha (rede/timeout/erro),"
-   ],
-   "doc": "Smoke + funcional para simulationPriceFetcher. Cobre: - happy path: técnica resolvida → RPC → SimulationOption com priceSource='rpc' - sem print area: opção marcada como 'unavailable' - RPC falha: opção marcada como 'unavailable' (não joga) - paralelismo: várias técnicas em uma única chamada de fetc …",
-   "tests": [
-    "fetchAllOptions",
-    "returns empty when no productId",
-    "happy path → SimulationOption with priceSource=rpc",
-    "marks technique as unavailable when no print area matches",
-    "falls back to legacy heuristic when RPC throws (graceful degradation)",
-    "runs multiple techniques in parallel",
-    "fills calculatedAt and rpcAvailable=false on legacy-fallback path"
-   ]
-  },
   "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx": {
    "path": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "lines": 126,
@@ -289601,19 +289174,6 @@
     "Sicoob RPC Security Simulations",
     "throws 403 when vendedor calls update_logistics",
     "prevents cross-role invoice uploads"
-   ]
-  },
-  "tests/integration/simulator-wizard-pricing-parity.test.ts": {
-   "path": "tests/integration/simulator-wizard-pricing-parity.test.ts",
-   "lines": 307,
-   "is_test": true,
-   "rule_comments": [
-    "O `total_cobrado` segue a regra `MAX(valor_gravacao, setup_total)`."
-   ],
-   "tests": [
-    "Paridade simulador ↔ wizard (fn_get_customization_price)",
-    "bate preço: ${scenario.label}",
-    "paridade preserva-se também com payload em formato EN (forward-compat)"
    ]
   },
   "tests/integration/tecnicas-pricing-flow.test.tsx": {
@@ -297382,10 +296942,105 @@
   }
  },
  "git": {
-  "sha": "3eb637c98fcaa2b801c08c20e87da52e8325642f",
+  "sha": "560062a49c9bbcba67b120de34620cc0d1965ebd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "560062a",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
+     "src/components/simulation/SimulationPriceSourceBadge.tsx",
+     "src/components/simulator/MockupPreview.tsx",
+     "src/components/simulator/NicheRecommendationBadge.tsx",
+     "src/components/simulator/ScenarioComparison.tsx",
+     "src/components/simulator/TechniqueCard.tsx",
+     "src/components/simulator/TechniqueCardHelpers.tsx",
+     "src/hooks/simulation/simulationClipboard.ts",
+     "src/hooks/simulation/simulationPriceFetcher.ts",
+     "src/hooks/useSimulation.ts",
+     "tests/components/SimulationPriceSourceBadge.test.tsx",
+     "tests/components/simulator/TechniqueCard.test.tsx",
+     "tests/hooks/simulation/simulationPriceFetcher.test.ts",
+     "tests/integration/simulator-wizard-pricing-parity.test.ts"
+    ]
+   },
+   {
+    "sha": "0a34980",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(scripts): testes removem o banco junto com o container (#884)",
+    "files": [
+     "scripts/qa/postgres_ready.py",
+     "scripts/qa/simular-acl-efetiva.py",
+     "scripts/qa/simular-agendamento-outbox.py",
+     "scripts/qa/simular-alcada-superior-sicoob.py",
+     "scripts/qa/simular-aprovacao-desconto-atomica.py",
+     "scripts/qa/simular-aprovacao-publica.py",
+     "scripts/qa/simular-autoridade-verbas-sicoob.py",
+     "scripts/qa/simular-cadastro-centrais.py",
+     "scripts/qa/simular-consolidacao-orcamentos.py",
+     "scripts/qa/simular-consolidacao-sicoob.py",
+     "scripts/qa/simular-controles-auditoria.py",
+     "scripts/qa/simular-conversao-pedido-sicoob.py",
+     "scripts/qa/simular-convites-sicoob.py",
+     "scripts/qa/simular-delegacao-aprovacao-sicoob.py",
+     "scripts/qa/simular-destinatarios-aprovacao-singular.py",
+     "scripts/qa/simular-documentos-sicoob.py",
+     "scripts/qa/simular-duplicacao-pedido-atomica.py",
+     "scripts/qa/simular-escopo-gerencial-sicoob.py",
+     "scripts/qa/simular-escopo-orcamento-ativo.py",
+     "scripts/qa/simular-eventos-status-sicoob.py",
+     "scripts/qa/simular-financeiro-arte-sicoob.py",
+     "scripts/qa/simular-governanca-orcamento.sh",
+     "scripts/qa/simular-idempotencia-orcamento.py",
+     "scripts/qa/simular-identidade-itens-orcamento.py",
+     "scripts/qa/simular-kit-orcamento-sicoob.py",
+     "scripts/qa/simular-logistica-canonica.py",
+     "scripts/qa/simular-notificacao-decisao-singular.py",
+     "scripts/qa/simular-notification-preferences-auth.py",
+     "scripts/qa/simular-outbox-aprovacao.py",
+     "scripts/qa/simular-politica-aprovacao-sicoob.py",
+     "scripts/qa/simular-reacoes-favoritos-rls.py",
+     "scripts/qa/simular-recompra-sicoob.py",
+     "scripts/qa/simular-relatorios-agendados-cron.py",
+     "scripts/qa/simular-rls-cruzada-sicoob.py",
+     "scripts/qa/simular-salvamento-orcamento-atomico.py",
+     "scripts/qa/simular-sla-pedido-sicoob.py",
+     "scripts/qa/simular-taxonomia-marketing.py",
+     "scripts/qa/simular-verba-atomica.py",
+     "scripts/qa/simular-verba-e-sla-sicoob.py",
+     "scripts/qa/simular-verba-legada.py",
+     "scripts/qa/simular-verba-lifecycle.py",
+     "scripts/qa/simular-versionamento-orcamento-atomico.py",
+     "scripts/qa/simular-webhook-internal-auth.py",
+     "scripts/revisao/simular-lacunas-orcamento-20260928.py",
+     "scripts/revisao/simular-pendencias-2026-09-12.py",
+     "scripts/revisao/simular-status-20260927.py"
+    ]
+   },
+   {
+    "sha": "8a011d7",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
+   {
+    "sha": "e768c6d",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
+    ]
+   },
    {
     "sha": "3eb637c",
     "date": "2026-12-11",
@@ -297693,109 +297348,15 @@
      "docs/pendencias/PLA-T009-proveni-ncia-das-evid-ncias-heran-a-de-producao-.md",
      "docs/pendencias/_ordem.md"
     ]
-   },
-   {
-    "sha": "070baff",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(plc38): aplica teto de requisicoes nas 5 funcoes publicas que faltavam (#855)",
-    "files": [
-     "docs/pendencias/PLC-38-rate-limiting-s-em-parte-das-fun-es-e-ausente-na.md",
-     "docs/pendencias/_ordem.md",
-     "supabase/functions/connections-auto-test/index.ts",
-     "supabase/functions/dispatch-notification-queue/index.ts",
-     "supabase/functions/error-monitor/index.ts",
-     "supabase/functions/qa-block-monitor/index.ts",
-     "supabase/functions/seasonal-peak-reminders/index.ts"
-    ]
-   },
-   {
-    "sha": "9ad4eed",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha lote 3/4 da varredura das 401 pendencias (29 itens) (#853)",
-    "files": [
-     "docs/pendencias/FE-091-filtro-de-pedidos-bot-o-aplicar-sem-a-o.md",
-     "docs/pendencias/FE-092-al-ada-superior-diretoria-calculada-e-nunca-usad.md",
-     "docs/pendencias/FE-095-gest-o-de-compras-com-indicadores-inventados-e-a.md",
-     "docs/pendencias/FE-097-hist-rico-de-aprova-es-sicoob-p-gina-rf-o.md",
-     "docs/pendencias/FE-100-tela-de-clientes-com-kpis-fict-cios-e-bot-es-sem.md",
-     "docs/pendencias/FE-112-comparar-kits-e-dados-mock-do-construtor-sem-uso.md",
-     "docs/pendencias/FE-120-simulador-de-pre-os-aba-por-tiragem-pre-o-do-pro.md",
-     "docs/pendencias/FE-130-assistente-ia-do-gerador-de-mockup-simulado.md",
-     "docs/pendencias/FE-140-tend-ncias-abre-com-dados-fict-cios-para-todos.md",
-     "docs/pendencias/FE-141-intelig-ncia-comercial-oportunidades-e-tend-ncia.md",
-     "docs/pendencias/FE-143-metas-de-vendas-prontas-e-n-o-exibidas.md",
-     "docs/pendencias/FE-180-registro-de-feature-flags-inteiro-rf-o.md",
-     "docs/pendencias/PLA-T036-identidade-dos-itens-remo-o-com-v-nculos.md",
-     "docs/pendencias/PLA-T037-validar-o-contrato-comercial-no-servidor.md",
-     "docs/pendencias/PLA-T038-editor-e-convers-o-transacional-homologa-o.md",
-     "docs/pendencias/PLA-T044-autosave-ligado-inten-o-confirmada.md",
-     "docs/pendencias/PLA-T052-pol-ticas-e-al-adas-versionadas.md",
-     "docs/pendencias/PLA-T053-fila-de-aprova-o-e-delega-o-homologa-o.md",
-     "docs/pendencias/PLA-T084-rastreio-e-recebimento.md",
-     "docs/pendencias/PLA-T089-auditoria-indicadores-e-suporte-decis-o-d10.md",
-     "docs/pendencias/PLA-X02-auditevidencedashboard-rf-o-e-com-evid-ncias-fix.md",
-     "docs/pendencias/PLA-X03-sicoobbudgetservice-updatebudget-rf-o-que-grava-.md",
-     "docs/pendencias/PLA-X04-al-ada-de-diretoria-fixa-no-cliente-e-sem-uso.md",
-     "docs/pendencias/PLA-X05-allowlist-de-refer-ncias-de-runtime-desatualizad.md",
-     "docs/pendencias/PLB-14-tela-de-campanhas-sem-rota.md",
-     "docs/pendencias/PLB-33-pedido-de-aumento-de-limite-sem-fila-de-decis-o.md",
-     "docs/pendencias/PLB-34-verba-inventada-r-50-000-e-selo-an-lise-em-tempo.md",
-     "docs/pendencias/PLC-06-comparador-c-digo-publicado-reposit-rio-das-edge.md",
-     "docs/pendencias/PLC-12-prs-absorvidos-pelo-98-continuam-abertos.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "124ba2f",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha lote 4/4 da varredura das 401 pendencias (19 itens) (#854)",
-    "files": [
-     "docs/pendencias/PLC-29-rotinas-declaradas-como-cron-sem-agendamento-no-.md",
-     "docs/pendencias/PLC-49-p-ginas-administrativas-prontas-e-n-o-roteadas.md",
-     "docs/pendencias/PLC-59-rascunho-autom-tico-do-or-amento-sem-controle-en.md",
-     "docs/pendencias/QA-05-no-empty-rls-policies-nunca-ligado-ao-ci.md",
-     "docs/pendencias/QA-06-gate-de-skips-cr-ticos-com-escopo-cego.md",
-     "docs/pendencias/QA-07-gate-strict-ref-warning-documentado-mas-desligad.md",
-     "docs/pendencias/QA-20-gate-e2e-incompat-vel-com-prs-do-dependabot.md",
-     "docs/pendencias/SIC-001-telas-de-centrais-singulares-pas-cooperativas-rf.md",
-     "docs/pendencias/SIC-003-rotas-admin-singulares-admin-pas-e-admin-coopera.md",
-     "docs/pendencias/SIC-023-budgetservice-updatebudget-grava-consumo-absolut.md",
-     "docs/pendencias/SIC-025-verba-da-cooperativa-cooperativa-budgets-sem-uso.md",
-     "docs/pendencias/SIC-029-auditoria-de-verba-e-concess-es-sem-tela.md",
-     "docs/pendencias/SIC-042-gestor-compras-com-indicadores-fixos-e-bot-o-sem.md",
-     "docs/pendencias/SIC-046-consolida-o-de-or-amentos-sem-desdobramento.md",
-     "docs/pendencias/SIC-048-realtime-do-kanban-de-pedidos-com-canal-fixo.md",
-     "docs/pendencias/SIC-063-delega-o-de-aprova-o-inacess-vel-ao-titular-pela.md",
-     "docs/pendencias/SIC-110-decis-o-da-singular-n-o-notifica-o-pa-destinat-r.md",
-     "docs/pendencias/SIC-115-men-es-em-coment-rios-de-pedido-fict-cias.md",
-     "docs/pendencias/SIC-135-remessas-do-relat-rio-log-stico-sem-pagina-o.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "31d5e77",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(fe009,fe093,fe162): fecha 3 itens incertos da varredura + /dropbox no menu (#852)",
-    "files": [
-     "docs/pendencias/FE-009-35-rotas-sem-nenhum-ponto-de-entrada-na-navega-o.md",
-     "docs/pendencias/FE-093-componentes-de-pedido-rf-os.md",
-     "docs/pendencias/FE-162-login-r-pido-de-personas-de-teste-rf-o-com-senha.md",
-     "docs/pendencias/_ordem.md",
-     "src/components/layout/SidebarReorganized.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/_ordem.md",
-    8
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    7
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+    "docs/pendencias/_ordem.md",
     4
    ],
    [
@@ -297835,39 +297396,39 @@
     2
    ],
    [
-    "tests/sicoob/estados-lista-pedidos.test.ts",
+    "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
     1
    ],
    [
-    "docs/execucao/auditoria-zero-perda-2026-12-09.md",
+    "src/components/simulation/SimulationPriceSourceBadge.tsx",
     1
    ],
    [
-    "src/components/common/GlobalMotionOverlay.tsx",
+    "src/components/simulator/MockupPreview.tsx",
     1
    ],
    [
-    "src/components/layout/MainLayout.tsx",
+    "src/components/simulator/NicheRecommendationBadge.tsx",
     1
    ],
    [
-    "tests/layout/overlay-ambiente.test.ts",
+    "src/components/simulator/ScenarioComparison.tsx",
     1
    ],
    [
-    "src/components/quotes/QuoteBuilderProductSearch.tsx",
+    "src/components/simulator/TechniqueCard.tsx",
     1
    ],
    [
-    "tests/components/QuoteBuilderBundle.busca-unica.test.tsx",
+    "src/components/simulator/TechniqueCardHelpers.tsx",
     1
    ],
    [
-    "src/components/simulator/StockAlert.tsx",
+    "src/hooks/simulation/simulationClipboard.ts",
     1
    ],
    [
-    "src/components/simulator/wizard/StepProduct.tsx",
+    "src/hooks/simulation/simulationPriceFetcher.ts",
     1
    ]
   ]

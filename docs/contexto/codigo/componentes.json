@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1245,
- "orfaos": 31,
+ "total": 1239,
+ "orfaos": 28,
  "nomes_duplicados": {
   "BreadcrumbItem": [
    "src/components/navigation/Breadcrumbs.tsx",
@@ -150,10 +150,6 @@
   "TableSkeleton": [
    "src/components/common/ContextualSkeleton.tsx",
    "src/components/loading/SkeletonShimmer.tsx"
-  ],
-  "TechniqueCard": [
-   "src/components/products/customization/TechniqueCard.tsx",
-   "src/components/simulator/TechniqueCard.tsx"
   ],
   "TechniqueSelector": [
    "src/components/personalization/TechniqueSelector.tsx",
@@ -15289,66 +15285,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/simulation/SimulationPriceSourceBadge.tsx",
-   "exports": [
-    "SimulationPriceSourceBadge",
-    "SimulationPriceSourceBadgeProps"
-   ],
-   "export_default": null,
-   "linhas": 93,
-   "dominio": "components/simulation",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/simulator/MockupPreview.tsx",
-   "exports": [
-    "MockupPreview"
-   ],
-   "export_default": null,
-   "linhas": 240,
-   "dominio": "components/simulator",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/simulator/NicheRecommendationBadge.tsx",
-   "exports": [
-    "NicheRecommendationBadge"
-   ],
-   "export_default": null,
-   "linhas": 180,
-   "dominio": "components/simulator",
-   "hooks_locais": [
-    "useNicheRecommendations"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/simulator/ScenarioComparison.tsx",
-   "exports": [
-    "ScenarioComparison",
-    "SimulationScenario"
-   ],
-   "export_default": null,
-   "linhas": 123,
-   "dominio": "components/simulator",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/simulator/StockAlert.tsx",
    "exports": [
     "StockAlert",
@@ -15357,35 +15293,6 @@
    ],
    "export_default": null,
    "linhas": 166,
-   "dominio": "components/simulator",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/simulator/TechniqueCard.tsx",
-   "exports": [
-    "TechniqueCard"
-   ],
-   "export_default": null,
-   "linhas": 232,
-   "dominio": "components/simulator",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/simulator/TechniqueCardHelpers.tsx",
-   "exports": [
-    "TECHNIQUE_THUMBNAILS",
-    "TechniquePreview"
-   ],
-   "export_default": null,
-   "linhas": 125,
    "dominio": "components/simulator",
    "hooks_locais": [],
    "tabelas": [],
@@ -15788,7 +15695,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 550,
+   "usado_por": 546,
    "orfao": false
   },
   {
@@ -15823,7 +15730,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 689,
+   "usado_por": 687,
    "orfao": false
   },
   {
@@ -15857,7 +15764,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 429,
+   "usado_por": 427,
    "orfao": false
   },
   {
@@ -15970,7 +15877,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 152,
+   "usado_por": 151,
    "orfao": false
   },
   {
@@ -16107,7 +16014,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 5,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -16138,7 +16045,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 292,
+   "usado_por": 291,
    "orfao": false
   },
   {
@@ -16166,7 +16073,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 169,
+   "usado_por": 168,
    "orfao": false
   },
   {
@@ -16347,7 +16254,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -16451,7 +16358,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -16660,7 +16567,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 150,
    "orfao": false
   },
   {
@@ -16745,7 +16652,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 178,
+   "usado_por": 177,
    "orfao": false
   },
   {

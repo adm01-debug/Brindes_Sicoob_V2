@@ -7964,58 +7964,12 @@
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/simulation/SimulationPriceSourceBadge.tsx": [
-   "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts",
-   "src/types/simulation.ts"
-  ],
-  "src/components/simulator/MockupPreview.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/dialog.tsx",
-   "src/components/ui/slider.tsx",
-   "src/types/simulation.ts"
-  ],
-  "src/components/simulator/NicheRecommendationBadge.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/simulator/ScenarioComparison.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/hooks/useSimulation.ts",
-   "src/lib/utils.ts",
-   "src/types/simulation.ts"
-  ],
   "src/components/simulator/StockAlert.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts",
    "src/types/simulation.ts"
-  ],
-  "src/components/simulator/TechniqueCard.tsx": [
-   "src/components/simulation/SimulationPriceSourceBadge.tsx",
-   "src/components/simulator/TechniqueCardHelpers.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/hover-card.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/useSimulation.ts",
-   "src/hooks/useTechniquePricingOptions.ts",
-   "src/hooks/useTechniqueRecommendations.ts",
-   "src/lib/utils.ts",
-   "src/types/simulation.ts"
-  ],
-  "src/components/simulator/TechniqueCardHelpers.tsx": [
-   "src/hooks/useSimulation.ts",
-   "src/hooks/useTechniqueRecommendations.ts",
-   "src/lib/utils.ts"
   ],
   "src/components/simulator/wizard/ComparisonCard.tsx": [
    "src/components/ui/badge.tsx",
@@ -8935,16 +8889,6 @@
   "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx": [
    "src/services/sicoob/orderService.ts",
    "src/types/sicoob/orders.ts"
-  ],
-  "src/hooks/simulation/simulationClipboard.ts": [
-   "src/types/simulation.ts"
-  ],
-  "src/hooks/simulation/simulationPriceFetcher.ts": [
-   "src/hooks/useGravacaoPriceV2.ts",
-   "src/lib/external-rpc.ts",
-   "src/lib/logger.ts",
-   "src/lib/personalization/adapters/index.ts",
-   "src/types/simulation.ts"
   ],
   "src/hooks/simulator/index.ts": [
    "src/hooks/simulator/useLivePricePreview.ts",
@@ -9890,20 +9834,6 @@
    "src/lib/logger.ts",
    "src/lib/private-storage.ts",
    "src/types/product-catalog.ts"
-  ],
-  "src/hooks/useSimulation.ts": [
-   "src/components/simulator/ScenarioComparison.tsx",
-   "src/contexts/AuthContext.tsx",
-   "src/hooks/simulation/simulationClipboard.ts",
-   "src/hooks/simulation/simulationPriceFetcher.ts",
-   "src/hooks/useSimulatorPreferences.ts",
-   "src/hooks/useTechniquePricingOptions.ts",
-   "src/integrations/supabase/client.ts",
-   "src/lib/crm-db.ts",
-   "src/lib/external-db/index.ts",
-   "src/lib/logger.ts",
-   "src/types/external-db.ts",
-   "src/types/simulation.ts"
   ],
   "src/hooks/useSimulatorPreferences.ts": [
    "src/contexts/AuthContext.tsx",

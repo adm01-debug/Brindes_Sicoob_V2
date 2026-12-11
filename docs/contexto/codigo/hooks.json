@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 433,
+ "total": 431,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1627,24 +1627,6 @@
    "coberto_por_testes": 0
   },
   {
-   "arquivo": "src/components/simulator/NicheRecommendationBadge.tsx",
-   "hooks_exportados": [
-    "useNicheRecommendations"
-   ],
-   "linhas": 180,
-   "dominio": "components/simulator",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useMemo"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/components/ui/FocusTrap.tsx",
    "hooks_exportados": [
     "useFocusTrap"
@@ -1762,7 +1744,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 178,
+   "usado_por": 177,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -6488,18 +6470,17 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/products/customization/ConfigurationPanel.tsx",
     "src/components/products/customization/LocationCard.tsx",
     "src/components/products/customization/VariationSelector.tsx",
     "src/components/simulator/wizard/QuantityRangeComparison.tsx",
-    "src/hooks/simulation/simulationPriceFetcher.ts",
     "src/hooks/simulator/useLivePricePreview.ts",
     "src/hooks/simulator/useWizardPricing.ts",
     "src/lib/personalization/adapters/price-response.adapter.ts"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useGravacaoV2.ts",
@@ -9426,40 +9407,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useSimulation.ts",
-   "hooks_exportados": [
-    "useSimulation"
-   ],
-   "linhas": 414,
-   "dominio": "hooks",
-   "tabelas": [
-    "personalization_simulations"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useAuth",
-    "useCallback",
-    "useEffect",
-    "useMemo",
-    "useMultipleTechniquePricing",
-    "useMutation",
-    "useQuery",
-    "useQueryClient",
-    "useRef",
-    "useSimulatorPreferences",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 3,
-   "usado_por_arquivos": [
-    "src/components/simulator/ScenarioComparison.tsx",
-    "src/components/simulator/TechniqueCard.tsx",
-    "src/components/simulator/TechniqueCardHelpers.tsx"
-   ],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/hooks/useSimulatorPreferences.ts",
    "hooks_exportados": [
     "useSimulatorPreferences"
@@ -9480,10 +9427,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/useSimulation.ts"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -9789,11 +9734,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
-   "usado_por_arquivos": [
-    "src/components/simulator/TechniqueCard.tsx",
-    "src/hooks/useSimulation.ts"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {
@@ -9810,11 +9752,8 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
-   "usado_por_arquivos": [
-    "src/components/simulator/TechniqueCard.tsx",
-    "src/components/simulator/TechniqueCardHelpers.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   },
   {

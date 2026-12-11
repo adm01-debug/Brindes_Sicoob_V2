@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1217,
+ "total": 1213,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 981
+  "unit": 977
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 936
+   "arquivos": 932
   },
   {
    "padrao": "e2e/",
@@ -4558,29 +4558,11 @@
    "casos": 3
   },
   {
-   "arquivo": "tests/components/SimulationPriceSourceBadge.test.tsx",
-   "tipo": "unit",
-   "linhas": 56,
-   "testa": [
-    "src/components/simulation/SimulationPriceSourceBadge.tsx"
-   ],
-   "casos": 4
-  },
-  {
    "arquivo": "tests/components/simulator/ScenarioComparePanel.test.tsx",
    "tipo": "unit",
    "linhas": 51,
    "testa": [
     "src/components/simulator/wizard/ScenarioComparePanel.tsx"
-   ],
-   "casos": 4
-  },
-  {
-   "arquivo": "tests/components/simulator/TechniqueCard.test.tsx",
-   "tipo": "unit",
-   "linhas": 124,
-   "testa": [
-    "src/components/simulator/TechniqueCard.tsx"
    ],
    "casos": 4
   },
@@ -5686,17 +5668,6 @@
     "src/hooks/useScheduledReports.ts"
    ],
    "casos": 3
-  },
-  {
-   "arquivo": "tests/hooks/simulation/simulationPriceFetcher.test.ts",
-   "tipo": "unit",
-   "linhas": 233,
-   "testa": [
-    "src/hooks/simulation/simulationPriceFetcher.ts",
-    "src/hooks/useGravacaoPriceV2.ts",
-    "src/types/simulation.ts"
-   ],
-   "casos": 6
   },
   {
    "arquivo": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
@@ -7254,19 +7225,6 @@
    "linhas": 60,
    "testa": [],
    "casos": 5
-  },
-  {
-   "arquivo": "tests/integration/simulator-wizard-pricing-parity.test.ts",
-   "tipo": "unit",
-   "linhas": 307,
-   "testa": [
-    "src/hooks/simulation/simulationPriceFetcher.ts",
-    "src/hooks/useGravacaoPriceV2.ts",
-    "src/lib/external-rpc.ts",
-    "src/lib/personalization/adapters/index.ts",
-    "src/types/simulation.ts"
-   ],
-   "casos": 2
   },
   {
    "arquivo": "tests/integration/tecnicas-pricing-flow.test.tsx",
@@ -11010,9 +10968,7 @@
   "src/components/sicoob/orders/OrderPilotApprovalsTab.tsx": 1,
   "src/components/sicoob/orders/OrderProductionReadiness.tsx": 1,
   "src/components/sicoob/orders/utils/amount.ts": 1,
-  "src/components/simulation/SimulationPriceSourceBadge.tsx": 1,
   "src/components/simulator/StockAlert.tsx": 1,
-  "src/components/simulator/TechniqueCard.tsx": 1,
   "src/components/simulator/wizard/ConfirmedSummary.tsx": 1,
   "src/components/simulator/wizard/MobilePersonalizationSummary.tsx": 1,
   "src/components/simulator/wizard/PersonalizationSummary.tsx": 1,
@@ -11084,7 +11040,6 @@
   "src/hooks/search/useVoiceSearchAction.ts": 1,
   "src/hooks/sicoob/useCooperativeIdentity.ts": 1,
   "src/hooks/sicoob/useDeliveryReceiptEvents.ts": 1,
-  "src/hooks/simulation/simulationPriceFetcher.ts": 2,
   "src/hooks/simulator/useScenarioComparison.ts": 1,
   "src/hooks/simulator/useSimulatorWizard.ts": 3,
   "src/hooks/simulator/useUndoRedo.ts": 1,
@@ -11141,7 +11096,7 @@
   "src/hooks/useFreightTable.ts": 1,
   "src/hooks/useGeoBlocking.ts": 1,
   "src/hooks/useGlobalShortcuts.ts": 1,
-  "src/hooks/useGravacaoPriceV2.ts": 3,
+  "src/hooks/useGravacaoPriceV2.ts": 1,
   "src/hooks/useIPValidation.ts": 1,
   "src/hooks/useIntelligenceExport.ts": 1,
   "src/hooks/useKitAutoSave.ts": 2,
@@ -11261,7 +11216,7 @@
   "src/lib/external-db/product-types.ts": 2,
   "src/lib/external-db/products-lightweight.ts": 1,
   "src/lib/external-db/tables.ts": 1,
-  "src/lib/external-rpc.ts": 6,
+  "src/lib/external-rpc.ts": 5,
   "src/lib/feature-flags.ts": 1,
   "src/lib/format.ts": 3,
   "src/lib/freight-estimate.ts": 2,
@@ -11286,7 +11241,7 @@
   "src/lib/orders/purchasing-sla.ts": 1,
   "src/lib/overlay.ts": 1,
   "src/lib/pdf/whitelabel-comparison.ts": 1,
-  "src/lib/personalization/adapters/index.ts": 5,
+  "src/lib/personalization/adapters/index.ts": 4,
   "src/lib/personalization/adapters/schema-detection.ts": 1,
   "src/lib/personalization/rpc-contracts.ts": 1,
   "src/lib/personalization/rpc-validator.ts": 1,
@@ -11429,7 +11384,6 @@
   "src/types/orders.ts": 2,
   "src/types/product-catalog.ts": 7,
   "src/types/sicoob/orders.ts": 3,
-  "src/types/simulation.ts": 2,
   "src/types/stock.ts": 4,
   "src/types/tecnica-unificada.ts": 1,
   "src/utils/campaignExport.ts": 1,
@@ -11689,7 +11643,6 @@
    "src/components/search/GlobalSearch.tsx",
    "src/components/search/voice/usePhaseColors.ts",
    "src/components/security/useSecurityData.ts",
-   "src/components/simulator/NicheRecommendationBadge.tsx",
    "src/components/ui/FocusTrap.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/sidebar.tsx",
@@ -11836,7 +11789,6 @@
    "src/hooks/useSicoobOrderHistory.ts",
    "src/hooks/useSicoobOrderItems.ts",
    "src/hooks/useSimilarKits.ts",
-   "src/hooks/useSimulation.ts",
    "src/hooks/useSimulatorPreferences.ts",
    "src/hooks/useStepUpAuth.ts",
    "src/hooks/useSupplierFiscalData.ts",

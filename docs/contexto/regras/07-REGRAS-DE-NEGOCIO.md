@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3eb637c98f` · branch `main` · 2026-12-11 03:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `560062a49c` · branch `main` · 2026-12-11 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3184,18 +3184,6 @@ _nenhum item encontrado_
   ```
   return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };
   ```
-- **optionTotal(scenario: SimulationScenario)** — `src/components/simulator/ScenarioComparison.tsx`
-  ```
-  return scenario.bestOption?.grandTotal ?? 0;
-  ```
-- **calculateComparison(scenarioA: SimulationScenario, scenarioB: SimulationScenario)** — `src/components/simulator/ScenarioComparison.tsx`
-  ```
-  const totalA = optionTotal(scenarioA); const totalB = optionTotal(scenarioB); return { priceDiff: totalB - totalA, priceDiffPercent: totalA ? ((totalB - totalA) / totalA) * 100 : 0, daysDiff: optionDays(scenarioB) - optionDays(scenarioA), winner: totalA <= totalB ? "A" as const : "B" as const };
-  ```
-- **PriceSourceBadge({ priceSource, fallbackReason, priceCalculatedAt, className }: { readonly priceSource?: TechniqueCardProps['priceSource')** — `src/components/simulator/TechniqueCard.tsx`
-  ```
-  if (!priceSource) return null; return <SimulationPriceSourceBadge priceSource={priceSource} fallbackReason={fallbackReason} calculatedAt={priceCalculatedAt} className={className} />;
-  ```
 - **TotalPrice({ result }: { result: TechniqueComparisonResult })** — `src/components/simulator/wizard/ComparisonCard.tsx`
   ```
   return <div className="text-right shrink-0"><div className="p-4 rounded-2xl bg-muted/50 group-hover:bg-primary/5 transition-colors min-w-[140px]"><p className="text-[11px] text-muted-foreground uppercase tracking-wider mb-1">Total</p><p className="text-2xl font-bold text-primary">{formatCurrency(result.totalPrice)}</p><p className="text-xs text-muted-foreground mt-1">{formatCurrency(result.costPerUnit)}/un</p></div></div>;
@@ -3655,10 +3643,6 @@ _nenhum item encontrado_
 - **calculateQuoteTotals(quote: Partial<Quote>, ...options: [ items: QuoteItem[], negotiationMarkup?: number, discountType?: 'percent' | 'amount')** — `src/hooks/quotes/quoteHelpers.ts`
   ```
   const [items, negotiationMarkup, discountType = 'percent', discountValue = 0] = options; // Subtotal real = soma direta dos itens + personalizações (sem markup) const realSubtotal = items.reduce((sum, item) => { const baseTotal = item.quantity * item.unit_price; return sum + baseTotal + personalizationTotal(item); }, 0); // Custo total = soma do custo dos produtos + custo das personalizações const totalCost = items.reduce((sum, item) => { const productCost = quoteItemUnitCost(item) * item.quanti …
-  ```
-- **formatCurrency(value: number)** — `src/hooks/simulation/simulationClipboard.ts`
-  ```
-  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
   ```
 - **recalculatePersonalization(personalization: Personalization, state: SimulatorWizardState, dispatch: Dispatch<WizardAction>,)** — `src/hooks/simulator/useWizardPricing.ts`
   ```
@@ -5191,9 +5175,6 @@ _nenhum item encontrado_
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `SEM_INFORMACAO` | `'—'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `LISTA_VAZIA` | `'Nenhuma baixa registrada.'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
-| `PRIMARY_FOREGROUND_TEXT` | `'text-primary-foreground'` | `src/components/simulator/TechniqueCard.tsx` |
-| `PRIMARY_BACKGROUND` | `'bg-primary'` | `src/components/simulator/TechniqueCardHelpers.tsx` |
-| `PRIMARY_TEXT` | `'text-primary'` | `src/components/simulator/TechniqueCardHelpers.tsx` |
 | `ITEM_HEIGHT` | `100` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `ROW_GAP` | `12` | `src/components/simulator/wizard/StepProduct.tsx` |
 | `COLUMNS` | `3` | `src/components/simulator/wizard/StepProduct.tsx` |
@@ -5300,14 +5281,17 @@ _nenhum item encontrado_
 | `DATA_STATE_ATTRIBUTE` | `'data-state'` | `src/hooks/useScrollLockFix.ts` |
 | `MAX_ENTRIES` | `50` | `src/hooks/useScrollRestoration.ts` |
 | `MAX_HISTORY` | `10` | `src/hooks/useSearch.ts` |
-| `SIMULATOR_CLIENTS_PAGE` | `100` | `src/hooks/useSimulation.ts` |
-| `SIMULATOR_CLIENTS_MAX` | `500` | `src/hooks/useSimulation.ts` |
 | `STEP_UP_VERIFY_FUNCTION` | `"step-up-verify"` | `src/hooks/useStepUpAuth.ts` |
 | `UNPOPULATED_VIEW_MESSAGE` | `'not been populated'` | `src/hooks/useStockHistory.ts` |
 | `MAX_STACK` | `10` | `src/hooks/useUndoStack.ts` |
 | `TTL_MS` | `30` | `src/hooks/useUndoStack.ts` |
 | `ERROR_RESET_DELAY_MS` | `5000` | `src/hooks/useVoiceAgent.ts` |
-| … +330 linhas — lista completa em `context.json` | | |
+| `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
+| `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
+| `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
+| `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
+| `FREQUENT_LIMIT` | `6` | `src/hooks/useVoiceCommandHistory.ts` |
+| … +325 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5521,7 +5505,6 @@ _nenhum item encontrado_
 | `gcTime: 5 * 60 * 1000,` | `src/hooks/useSellerCarts.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useSimilarProducts.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useSimilarProducts.ts` |
-| `staleTime: 5 * 60 * 1000,` | `src/hooks/useSimulation.ts` |
 | `(window as unknown as Record<string, ReturnType<typeof setTimeout>>)[timeoutKey] = setTimeout(() => { saveToCloudMutation.mutate(updated); }, 2000);` | `src/hooks/useSimulatorPreferences.ts` |
 | `staleTime: 5 * 60 * 1000, // 5 minutes` | `src/hooks/useSimulatorPreferences.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/useSparklineSales.tsx` |
@@ -5557,7 +5540,6 @@ _nenhum item encontrado_
 | `const windowStart = subMonths(new Date(), 12);` | `src/hooks/sicoob/useAIOrderPredictor.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/sicoob/useCooperativeIdentity.ts` |
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/sicoob/useCooperativeIdentity.ts` |
-| `setTimeout(() => setCopiedId(null), 2000);` | `src/hooks/simulation/simulationClipboard.ts` |
 | `staleTime: 10 * 60 * 1000,` | `src/hooks/simulator/useSimulatorWizard.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/simulator/useWizardDrafts.ts` |
 | `const SESSION_TTL = 2 * 60 * 60 * 1000; // 2 hours` | `src/hooks/simulator/useWizardPersistence.ts` |
@@ -5613,7 +5595,9 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| … +144 linhas — lista completa em `context.json` | |
+| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
+| `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
+| … +142 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5681,7 +5665,6 @@ _nenhum item encontrado_
 | 2000 | `src/hooks/useSalesHistoryMacro.ts` |
 | 5000 | `src/hooks/useSalesHistoryMacro.ts` |
 | 50 | `src/hooks/useSimilarKits.ts` |
-| 50 | `src/hooks/useSimulation.ts` |
 | 50 | `src/hooks/useWorkflowPersistence.ts` |
 | 50 | `src/hooks/useWorkspaceNotifications.tsx` |
 | 1 | `src/hooks/admin/useAccessSecurity.ts` |
@@ -6066,7 +6049,7 @@ _nenhum item encontrado_
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1182 linhas — lista completa em `context.json` | |
+| … +1175 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6177,7 +6160,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8711 testes em 1001 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8691 testes em 997 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6481,7 +6464,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +701 linhas — lista completa em `context.json` | | |
+| … +697 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6993,4 +6976,4 @@ _nenhum item encontrado_
 | Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| … +544 linhas — lista completa em `context.json` | |
+| … +542 linhas — lista completa em `context.json` | |

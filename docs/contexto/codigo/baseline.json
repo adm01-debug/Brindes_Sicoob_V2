@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3eb637c98fcaa2b801c08c20e87da52e8325642f",
+  "commit": "560062a49c9bbcba67b120de34620cc0d1965ebd",
   "branch": "main",
-  "data_commit": "2026-12-11T03:25:02Z",
+  "data_commit": "2026-12-11T10:16:49-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "560062a",
+    "data": "2026-12-11",
+    "assunto": "chore(DOC-24): remove subsistema orfao do simulador heuristico (#886)"
+   },
+   {
+    "sha": "0a34980",
+    "data": "2026-12-11",
+    "assunto": "fix(scripts): testes removem o banco junto com o container (#884)"
+   },
+   {
+    "sha": "8a011d7",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)"
+   },
+   {
+    "sha": "e768c6d",
+    "data": "2026-12-11",
+    "assunto": "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)"
+   },
    {
     "sha": "3eb637c",
     "data": "2026-12-11",
@@ -111,49 +131,25 @@
     "sha": "8f8f5d2",
     "data": "2026-12-10",
     "assunto": "fix(rbac): matriz de rotas cobre Sicoob e os guards reais (#841)"
-   },
-   {
-    "sha": "f57733b",
-    "data": "2026-12-10",
-    "assunto": "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)"
-   },
-   {
-    "sha": "6e9b2ec",
-    "data": "2026-12-10",
-    "assunto": "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)"
-   },
-   {
-    "sha": "662a92c",
-    "data": "2026-12-10",
-    "assunto": "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)"
-   },
-   {
-    "sha": "07b63a6",
-    "data": "2026-12-10",
-    "assunto": "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)"
    }
   ],
-  "arquivos_mudados_7d": 1187,
+  "arquivos_mudados_7d": 1207,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
     "mudancas": 365
    },
    {
+    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
+    "mudancas": 138
+   },
+   {
     "pasta": "src/pages/admin",
     "mudancas": 137
    },
    {
-    "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 135
-   },
-   {
     "pasta": "docs/execucao/evidencias",
     "mudancas": 130
-   },
-   {
-    "pasta": "src/components/quotes",
-    "mudancas": 102
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,6 +157,10 @@
    },
    {
     "pasta": "src/components/products",
+    "mudancas": 100
+   },
+   {
+    "pasta": "src/components/quotes",
     "mudancas": 100
    },
    {
@@ -192,14 +192,14 @@
     "mudancas": 42
    },
    {
-    "pasta": "src/components/common",
-    "mudancas": 36
+    "pasta": "src/components/simulator",
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 71
+    "mudancas": 74
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 8
    },
@@ -278,12 +274,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/routes/config/admin.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
+    "arquivo": "src/routes/config/admin.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/servicos.md",
@@ -296,12 +292,16 @@
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "dependabot[bot]",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5899,
-  "arquivos_codigo": 3668,
-  "linhas_codigo": 570146,
+  "arquivos_total": 5886,
+  "arquivos_codigo": 3655,
+  "linhas_codigo": 567606,
   "rotas": 167,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
   "itens_menu": 128,
-  "modulos": 150,
-  "componentes": 1245,
-  "hooks": 433,
+  "modulos": 148,
+  "componentes": 1239,
+  "hooks": 431,
   "edge_functions": 113,
   "tabelas": 310,
   "migrations": 725,
   "cron_jobs": 45,
-  "testes": 1217,
+  "testes": 1213,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 980
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1196,
-   "linhas": 179931
+   "arquivos": 1190,
+   "linhas": 178938
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,8 +835,8 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 348,
-   "linhas": 53368
+   "arquivos": 345,
+   "linhas": 52541
   },
   "src/integrations": {
    "arquivos": 3,
@@ -923,8 +923,8 @@
    "linhas": 348
   },
   "tests/components": {
-   "arquivos": 246,
-   "linhas": 37493
+   "arquivos": 244,
+   "linhas": 37313
   },
   "tests/contexts": {
    "arquivos": 3,
@@ -967,12 +967,12 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 201,
-   "linhas": 22237
+   "arquivos": 200,
+   "linhas": 22004
   },
   "tests/integration": {
-   "arquivos": 4,
-   "linhas": 908
+   "arquivos": 3,
+   "linhas": 601
   },
   "tests/layout": {
    "arquivos": 1,
@@ -1222,7 +1222,7 @@
   }
  ],
  "qualidade": {
-  "any": 518,
+  "any": 510,
   "console_log": 524,
   "ts_ignore": 6,
   "eslint_disable": 4,
@@ -1507,10 +1507,7 @@
    "src/components/search/GlobalSearch.tsx",
    "src/components/search/SmartSuggestions.tsx",
    "src/components/search/voice/VoiceOverlaySections.tsx",
-   "src/components/sicoob/orders/OrderAuditTimeline.tsx",
-   "src/components/simulator/MockupPreview.tsx",
-   "src/components/simulator/NicheRecommendationBadge.tsx",
-   "src/components/simulator/TechniqueCard.tsx"
+   "src/components/sicoob/orders/OrderAuditTimeline.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "BreadcrumbItem",
@@ -1549,7 +1546,6 @@
    "StatCard",
    "TableRowSkeleton",
    "TableSkeleton",
-   "TechniqueCard",
    "TechniqueSelector",
    "Toaster",
    "UnsavedChangesDialog"
@@ -1570,7 +1566,7 @@
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY"
   ],
-  "ciclos_de_import": 15,
+  "ciclos_de_import": 14,
   "possiveis_segredos_no_codigo": [
    "scripts/ai-context/cenarios.mjs:103"
   ]
