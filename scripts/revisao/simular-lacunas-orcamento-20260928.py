@@ -41,4 +41,4 @@ try:
     assert antes != depois
     print(json.dumps({'ambiente': 'PostgreSQL 17 descartável sem rede; fixture mínima', 'banco_remoto_testado': False, 'sondas_reproduzidas': ['Repetir a criação com o mesmo payload gera dois orçamentos distintos.', 'Salvar novamente o mesmo item troca sua identidade no banco.'], 'limite': 'Não simula todas as FKs/policies do canônico nem comprova perda remota de vínculos.'}, ensure_ascii=False))
 finally:
-    command(['docker', 'rm', '-f', container], check=False)
+    command(['docker', 'rm', '-f', '-v', container], check=False)

@@ -165,4 +165,4 @@ try:
     DESTINO.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(resultado, ensure_ascii=False))
 finally:
-    comando(["docker", "rm", "-f", CONTAINER], conferir=False)
+    comando(["docker", "rm", "-f", "-v", CONTAINER], conferir=False)

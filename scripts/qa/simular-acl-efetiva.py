@@ -70,4 +70,4 @@ try:
     assert all(checks.values()), checks
     print(json.dumps({'ambiente': 'PostgreSQL descartável sem rede', 'remoto_validado': False, 'cenarios': checks}, ensure_ascii=False, indent=2))
 finally:
-    command(['docker', 'rm', '-f', CONTAINER], check=False)
+    command(['docker', 'rm', '-f', '-v', CONTAINER], check=False)
