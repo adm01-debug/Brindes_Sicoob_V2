@@ -143,7 +143,8 @@ Estas capacidades estavam como N ou P nas revisões de 11–12/09 e hoje existem
 ### Personalização, custo e prazo
 
 ### PLB-09  Frete por destino (tabela fixa)
-- Status: STUB/MOCK
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/lib/freight-estimate.ts:118,166` normaliza e cota a tarifa; `src/lib/carriers-for-destination.ts:11` consome; `src/components/kit-builder/FreightEstimator.tsx:9,199` cota na `tabela_frete` do espelho por UF; `tests/sicoob-frete-tarifa-real-plb09.test.ts` trava faixa, fator de UF, valor minimo e o fallback nulo. `src/hooks/useFreightTable.ts` e o antecessor (tabela fixa em `system_settings`) e ficou sem consumidor depois desta troca: preservado, nao apagar.
 - Origem do plano: `plano-100-etapas.md:1371` (E048.04); E056.06; `:1643` (E058.03 "frete por destino"); dossiê §6.2 item 2.
 - Evidência no código: `src/components/kit-builder/FreightEstimator.tsx:21` traz uma "Tabela interna estimada por faixa de peso (SP Capital como referência)" e a linha 75 avisa "sem integração CEP real". O orçamento recebe `shippingCost` digitado à mão (`src/hooks/useQuoteBuilderState.ts:387`). Grep `melhorenvio|frenet|correios|rodonaves` em `src/services`, `src/hooks` e `supabase/functions`: nenhuma integração.
 - O que falta: cotação por CEP de cada destino, ou cotação manual registrada por destino, somada ao total.
@@ -152,7 +153,8 @@ Estas capacidades estavam como N ou P nas revisões de 11–12/09 e hoje existem
 - Prioridade: P1
 
 ### PLB-10  Tributos incluídos ou pendentes na proposta
-- Status: NAO_INICIADA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/components/quotes/builder/CommercialConditions.tsx:91-93` mostra o campo "Tributos | Situacao na proposta" com o que esta incluido e o que falta calcular.
 - Origem do plano: `plano-100-etapas.md:1372` (E048.05); `:1644` (E058.04).
 - Evidência no código: grep `tribut|imposto|ICMS|IPI` em `src/components/quote`, `src/components/quotes` e `src/pages/Quote*`: 0 ocorrências. Os tributos só aparecem no cadastro de fornecedor.
 - O que falta: mostrar na proposta quais tributos estão incluídos e quais faltam calcular. A regra fiscal depende de decisão (PLB-58).
@@ -161,7 +163,8 @@ Estas capacidades estavam como N ou P nas revisões de 11–12/09 e hoje existem
 - Prioridade: P1
 
 ### PLB-11  Prazo decomposto (análise, arte, produção, transporte) e promessa de prazo
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/components/personalization/TechniqueSLACard.tsx` deixou de ser orfao: esta montado em `src/pages/ProductDetail.tsx:324` com `productId`, `quantity`, `onSelectTechnique` e `selectedTechniqueId`.
 - Origem do plano: `plano-100-etapas.md:1373` (E048.06); backlog `backlog.md:50` (B42 "Definir produção e promessa de prazo").
 - Evidência no código: a PDP mostra um número único `leadTimeDays` ou "Consultar prazo" (`ProductDetailHeroSections.tsx:243`). O componente `src/components/personalization/TechniqueSLACard.tsx`, com prazo por técnica, só é reexportado em `src/components/personalization/index.ts:1` e nenhum consumidor o usa (ORFA).
 - O que falta: prazo em etapas com responsável; alerta quando a data necessária não cabe no prazo viável (E052.07).
@@ -190,7 +193,9 @@ Estas capacidades estavam como N ou P nas revisões de 11–12/09 e hoje existem
 - Prioridade: P1
 
 ### PLB-14  Tela de campanhas sem rota
-- Status: ORFA
+- Status: COMPLETA
+- Reconciliacao 10/12/2026: rota `/admin/campanhas` registrada em `src/routes/config/admin.ts:78`.
+- Reconciliacao 10/12/2026: rota `/admin/campanhas` registrada em `src/routes/config/admin.ts:78`.
 - Origem do plano: E051 e E052; benchmark `:139` (Marketing: campanhas, kits, calendário).
 - Evidência no código: `src/pages/admin/AdminCampanhasPage.tsx` (398 linhas, CRUD e exportação) não é importada por nenhuma configuração de rota. O menu aponta `/admin/campanhas` (`src/components/layout/SidebarReorganized.tsx:228`), que cai em NotFound. O mesmo acontece com `AdminNewsletterPage` em `/admin/newsletter`.
 - O que falta: registrar a rota com o guard adequado, ou retirar o link e a página.

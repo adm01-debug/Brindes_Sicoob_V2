@@ -13,15 +13,17 @@
 
 ## Resumo
 
-**Contagem por status (43 itens; atualização em 15/10/2026):**
+**Contagem por status (43 itens; atualização em 10/12/2026, conferida linha a linha contra `indice-lacunas.csv`):**
 
 | Status | Qtde | IDs |
 |---|---:|---|
-| PARCIAL | 18 | DB-01, DB-04, DB-08, DB-10, DB-12, DB-13, DB-16, DB-19, DB-22, DB-25, DB-27, DB-29, DB-31, DB-35, DB-38, DB-40, DB-41, DB-43 |
+| PARCIAL | 14 | DB-01, DB-04, DB-08, DB-10, DB-12, DB-13, DB-14, DB-16, DB-21, DB-25, DB-29, DB-35, DB-38, DB-41 |
 | NAO_INICIADA | 10 | DB-03, DB-07, DB-11, DB-15, DB-17, DB-23, DB-26, DB-36, DB-37, DB-39 |
-| ORFA | 7 | DB-05, DB-06, DB-09, DB-14, DB-18, DB-21, DB-24 |
-| STUB/MOCK | 7 | DB-02, DB-20, DB-28, DB-30, DB-32, DB-33, DB-34 |
+| RESOLVIDO / RESOLVIDA | 17 | DB-05, DB-06, DB-09, DB-18, DB-19, DB-22, DB-24, DB-30, DB-31, DB-32, DB-34, DB-40, DB-43 |
+| STUB/MOCK | 1 | DB-02 |
 | BLOQUEADA_EXTERNA | 1 | DB-42 |
+
+> Nota de contagem: `indice-lacunas.csv` traz linha para 39 dos 43 IDs (DB-20, DB-27, DB-28 e DB-33 existem so no anexo e foram contados pelo status dos seus blocos abaixo). A tabela anterior (15/10) estava congelada e contradizia o CSV em 8 IDs (DB-19, DB-22, DB-31, DB-32, DB-33, DB-34, DB-40, DB-43).
 
 **Números de apoio:** 491 divergências históricas de ledger (110 versões no ledger remoto × 592 arquivos locais em 07/10); 35 migrations ativas sem ledger cujos objetos **não existem** no banco (31 tabelas de negócio, 2 views, 10 funções); 33 tabelas/views vivas genuinamente órfãs (+16 tabelas internas acessadas só por RPC, que não são lacuna); 36 funções SQL sem nenhum chamador (26 vivas, 10 nunca aplicadas); 24 jobs `pg_cron` agendados no repositório; ≥ 12 rotinas documentadas como "cron" sem agendamento.
 
@@ -491,10 +493,12 @@ Jobs removidos: `archive-old-admin-audit-logs` e `trim-connection-test-history` 
 - Prioridade: P3
 
 ### DB-43  IDs reciclados do `pg_net` colidem com a constraint global da outbox
-- Status: PARCIAL — migration criada em 15/10/2026; depende de merge, aplicação e validação no banco canônico.
+- Status: RESOLVIDO — migration mergeada em 12/11/2026 e presente no ledger do banco canônico.
+- Fechamento em 2026-12-10: `supabase/migrations/20261015102000_fix_pg_net_recycled_request_ids.sql` entrou na `main` no commit `411100914` (PR #113, arquivo criado em 2026-11-12). No banco de produção (`cfmzkthhgliqelozlmwu`), a versão `20261015102000` aparece na lista `applied` da fase "Confirmar contrato e ledger remotos" do run `48342346760` (09/12/2026 15:55, success) com `pending: []` e a mensagem "Contrato e ledger das migrations autorizadas estão reconciliados" — ou seja, a migration não está pendente no ledger remoto. O snapshot de produção de 28/11 usado pela auditoria de 29/11 confirma o efeito: `sicoob_approval_worker_dispatches` não tem mais `UNIQUE(request_id)` global (só a pkey e um índice parcial não-único) e o cron `sicoob-approval-outbox-worker` rodou `succeeded` em 28/11 17:13-17:15 (`docs/execucao/lacunas-funcionalidades-2026-11-29/README.md:1016`).
+- Correção aplicada (histórico): a migration remove a unicidade global e correlaciona a primeira resposta com o disparo pendente mais recente cujo horário antecede a resposta; marca disparos pendentes mais antigos com o mesmo ID como `timed_out` para a resposta já consumida não ser reutilizada em outro ciclo; os demais sem resposta mantêm o timeout de dois minutos.
 - Evidência em runtime: a consulta administrativa ao banco canônico em 15/10 confirmou execuções do cron `sicoob-approval-outbox-worker` falhando com `duplicate key value violates unique constraint "sicoob_approval_worker_dispatches_request_id_key"`. A tabela continha 19.933 disparos, com `UNIQUE(request_id)` global, embora o `pg_net` tenha reutilizado IDs.
 - Causa: IDs de transporte não são identificadores históricos estáveis. Ao reutilizar um ID, o `INSERT` do worker falha; remover a constraint sem mudar a associação do monitor também poderia ligar a resposta ao disparo histórico errado.
-- Correção preparada: `supabase/migrations/20261015102000_fix_pg_net_recycled_request_ids.sql` remove a unicidade global e correlaciona a primeira resposta com o disparo pendente mais recente cujo horário antecede a resposta. Depois, marca disparos pendentes mais antigos com o mesmo ID como `timed_out`, para a resposta já consumida não ser reutilizada em outro ciclo; os demais sem resposta mantêm o timeout de dois minutos.
+- Correção preparada (agora aplicada): `supabase/migrations/20261015102000_fix_pg_net_recycled_request_ids.sql` remove a unicidade global e correlaciona a primeira resposta com o disparo pendente mais recente cujo horário antecede a resposta. Depois, marca disparos pendentes mais antigos com o mesmo ID como `timed_out`, para a resposta já consumida não ser reutilizada em outro ciclo; os demais sem resposta mantêm o timeout de dois minutos.
 - Limite observado: `job startup timeout` também apareceu em outros crons no mesmo intervalo e é tratado como falha separada do scheduler, não como efeito desta constraint.
 - Referência de execução: [Correção do monitor do worker de aprovações — 15/10/2026](../correcao-worker-aprovacoes-pgnet-2026-10-15.md).
 - Impacto: execuções do cron abortadas e associação de respostas ambígua quando o transporte recicla IDs.
