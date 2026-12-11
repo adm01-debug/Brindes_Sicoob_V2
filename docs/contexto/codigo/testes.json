@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1221,
+ "total": 1222,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 985
+  "unit": 986
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 940
+   "arquivos": 941
   },
   {
    "padrao": "e2e/",
@@ -4513,7 +4513,7 @@
   {
    "arquivo": "tests/components/sicoob/OrderOperationalTabs.test.tsx",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 89,
    "testa": [
     "src/components/sicoob/orders/OrderInvoicesTab.tsx",
     "src/components/sicoob/orders/OrderLogisticsTab.tsx"
@@ -7819,6 +7819,15 @@
     "src/constants/onboarding.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "tests/lib/order-distribution.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/lib/sicoob/orderDistribution.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "tests/lib/order-incidents.test.ts",
@@ -11339,6 +11348,7 @@
   "src/lib/sicoob/order-permissions.ts": 1,
   "src/lib/sicoob/orderBudgetProjection.ts": 1,
   "src/lib/sicoob/orderCostCenterAllocation.ts": 1,
+  "src/lib/sicoob/orderDistribution.ts": 1,
   "src/lib/sicoob/orderIncidents.ts": 1,
   "src/lib/sicoob/paBudgetState.ts": 3,
   "src/lib/sicoob/sla-cycle.ts": 1,
@@ -11763,6 +11773,7 @@
    "src/hooks/sicoob/useBoardCeiling.ts",
    "src/hooks/sicoob/useManagerDashboardStats.ts",
    "src/hooks/sicoob/useOrderIncidents.ts",
+   "src/hooks/sicoob/useOrderItemDistribution.ts",
    "src/hooks/sicoob/usePaDashboardStats.ts",
    "src/hooks/sicoob/usePurchasingMetrics.ts",
    "src/hooks/sicoob/useSellerDashboardStats.ts",
@@ -12001,6 +12012,7 @@
    "src/services/sicoob/campaignService.ts",
    "src/services/sicoob/costCenterService.ts",
    "src/services/sicoob/managerStatsService.ts",
+   "src/services/sicoob/orderDistributionService.ts",
    "src/services/sicoob/reorderIdempotency.ts"
   ]
  }

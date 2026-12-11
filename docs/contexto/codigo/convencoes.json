@@ -6,22 +6,22 @@
    "src/pages (145)"
   ],
   "componentes": [
-   "src/components (1053)",
+   "src/components (1054)",
    "src/pages (177)",
    "src/contexts (10)"
   ],
   "hooks": [
-   "src/hooks (320)",
+   "src/hooks (321)",
    "src/components (67)",
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (184)",
-   "src/services (36)",
+   "src/lib (185)",
+   "src/services (37)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (940)",
+   "tests/ (941)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -47,7 +47,7 @@
  },
  "barrels_index": 30,
  "extensao_componentes": [
-  ".tsx (1243)"
+  ".tsx (1244)"
  ],
  "alias_imports": {
   "src/hooks/mockup/": {},
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)",
+   "docs(execucao): atualizar SIC-053 para RESOLVIDO (PR #317 ja mergeada) (#891)",
    "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)",
    "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)",
-   "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)",
-   "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)",
-   "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)"
+   "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

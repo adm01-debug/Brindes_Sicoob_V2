@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1243,
+ "total": 1244,
  "orfaos": 28,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -15137,6 +15137,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/sicoob/orders/OrderDestinationDistributionCard.tsx",
+   "exports": [
+    "OrderDestinationDistributionCard"
+   ],
+   "export_default": null,
+   "linhas": 252,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useCooperativaActivePas",
+    "useOrderItemDistributionBalance"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/sicoob/orders/OrderHistoryDiff.tsx",
    "exports": [
     "OrderHistoryDiff"
@@ -15222,7 +15239,7 @@
     "OrderLogisticsTab"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 125,
    "dominio": "components/sicoob",
    "hooks_locais": [
     "useSicoobShipment",
@@ -15751,7 +15768,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 549,
+   "usado_por": 550,
    "orfao": false
   },
   {
@@ -15786,7 +15803,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 691,
+   "usado_por": 692,
    "orfao": false
   },
   {
@@ -15820,7 +15837,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 430,
+   "usado_por": 431,
    "orfao": false
   },
   {
@@ -16101,7 +16118,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 293,
+   "usado_por": 294,
    "orfao": false
   },
   {
@@ -16129,7 +16146,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "orfao": false
   },
   {
@@ -16310,7 +16327,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -16541,7 +16558,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 73,
    "orfao": false
   },
   {

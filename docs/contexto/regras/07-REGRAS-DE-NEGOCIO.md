@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1544283c4d` · branch `main` · 2026-12-11 21:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed5dcbf4dc` · branch `main` · 2026-12-11 22:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +637 linhas — lista completa em `context.json` | | | | | | |
+| … +638 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| … +2089 linhas — lista completa em `context.json` | | |
+| … +2098 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -3211,6 +3211,10 @@ _nenhum item encontrado_
   ```
   return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };
   ```
+- **BalanceSummary({ balance, rows }: { balance: ReturnType<typeof useOrderItemDistributionBalance>['data']; rows: DistributionRow[] })** — `src/components/sicoob/orders/OrderDestinationDistributionCard.tsx`
+  ```
+  const distributed = distributedByItem(rows); const items = balance ?? []; const distinctDestinations = new Set(rows.filter(r => r.pa_id).map(r => r.pa_id)).size; return ( <div className="space-y-2"> {items.map(item => { const current = distributed.get(item.order_item_id) ?? 0; const pending = item.quantity - current; return ( <div key={item.order_item_id} className="flex items-center justify-between rounded-lg border bg-muted/20 p-2 text-sm"> <span className="font-medium">{item.product_name}</sp …
+  ```
 - **canRunTransition(incident: SicoobOrderIncident, target: IncidentStatus, canManage: boolean, actorId?: string)** — `src/components/sicoob/orders/OrderIncidentsTab.tsx`
   ```
   if (incidentIsGestorOnly(target)) return canManage; if (target !== 'reaberta') return true; if (!canReopenIncident(incident.resolvido_em)) return false; return canManage || incident.aberto_por === actorId;
@@ -4218,6 +4222,10 @@ _nenhum item encontrado_
 - **validarCentros(rows: AllocationRowInput[])** — `src/lib/sicoob/orderCostCenterAllocation.ts`
   ```
   const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }
+  ```
+- **canEditOrderDistribution(status: OrderStatus)** — `src/lib/sicoob/orderDistribution.ts`
+  ```
+  return DISTRIBUTION_EDITABLE_STATUSES.includes(status);
   ```
 - **canTransitionIncident(from: IncidentStatus, to: IncidentStatus)** — `src/lib/sicoob/orderIncidents.ts`
   ```
@@ -6100,7 +6108,7 @@ _nenhum item encontrado_
 |  aria-live= | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | ; import {   Activity,   Clock,   Copy,   Lock,   PlayCircle,   RefreshCw,   ShieldAlert,   Zap,   CheckCircle2,   XCircle, } from  | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1186 linhas — lista completa em `context.json` | |
+| … +1188 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6211,7 +6219,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8737 testes em 1005 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8745 testes em 1006 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6515,7 +6523,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +705 linhas — lista completa em `context.json` | | |
+| … +706 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7028,4 +7036,4 @@ _nenhum item encontrado_
 | Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| … +548 linhas — lista completa em `context.json` | |
+| … +549 linhas — lista completa em `context.json` | |

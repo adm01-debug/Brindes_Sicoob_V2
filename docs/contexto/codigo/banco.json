@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 729,
+ "migrations": 730,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -236,6 +236,7 @@
   "dispatch_sicoob_quote_consolidation",
   "dispatch_sicoob_quote_followup",
   "dispatch_sincronizacao_cadastros",
+  "distribute_sicoob_order_items",
   "duplicate_order_atomic",
   "e2e_cleanup_check_rate_limit",
   "enforce_created_by_owner",
@@ -293,6 +294,7 @@
   "get_sicoob_invitation",
   "get_sicoob_kit_quote_idempotency",
   "get_sicoob_order_approval_policy",
+  "get_sicoob_order_items_distribution_balance",
   "get_sicoob_order_shipment",
   "get_sicoob_quote_reorder_idempotency",
   "get_sicoob_reorder_idempotency",
@@ -505,6 +507,7 @@
   "sicoob_guard_reorder_catalog_validity",
   "sicoob_inviter_can_issue",
   "sicoob_open_order_incident",
+  "sicoob_order_distribution_editable_status",
   "sicoob_order_exceeds_board_ceiling",
   "sicoob_order_incident_before_write",
   "sicoob_pa_notification_settings_set",
@@ -25489,7 +25492,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 10,
+   "usada_no_front": 11,
    "usada_em_edges": [
     "sicoob-seed",
     "sicoob-seed-qa"
@@ -37727,6 +37730,119 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "sicoob_order_item_destinations": {
+   "colunas": {
+    "address_snapshot": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "destination_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "order_item_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_items"
+    },
+    "pa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "postos_atendimento"
+    },
+    "quantity": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "required_date": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "restrictions": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_order_item_destinations_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_sicoob_order_item_destinations_item",
+     "colunas": "order_item_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_sicoob_order_item_destinations_pa",
+     "colunas": "pa_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "created_by->auth",
+    "order_item_id->sicoob_order_items",
+    "pa_id->postos_atendimento"
+   ],
+   "criada_em": "20261211130000_plb23_distribuicao_manual_destino.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "sicoob_order_item_logs": {
    "colunas": {
     "action": {
@@ -44145,6 +44261,11 @@
    "usada_em": 1
   },
   {
+   "nome": "distribute_sicoob_order_items",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "duplicate_order_atomic",
    "definida": true,
    "usada_em": 1
@@ -44366,6 +44487,11 @@
   },
   {
    "nome": "get_sicoob_kit_quote_idempotency",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "get_sicoob_order_items_distribution_balance",
    "definida": true,
    "usada_em": 1
   },
