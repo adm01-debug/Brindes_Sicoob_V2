@@ -95,6 +95,12 @@ verify_jwt = false
 [functions.quote-followup-reminders]
 verify_jwt = false
 
+# EDG-12: cron sicoob-quote-bitrix-retry chama com segredo interno
+# (x-internal-secret), sem Authorization — mesmo padrao de
+# quote-followup-reminders.
+[functions.retry-quote-bitrix-sync]
+verify_jwt = false
+
 [functions.seasonal-peak-reminders]
 verify_jwt = false
 
