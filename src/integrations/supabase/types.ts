@@ -9470,6 +9470,7 @@ export type Database = {
         Row: {
           ativo: boolean
           bitrix_seller_id: number
+          color_hex: string | null
           email: string
           updated_at: string
           updated_by: string | null
@@ -9477,6 +9478,7 @@ export type Database = {
         Insert: {
           ativo?: boolean
           bitrix_seller_id: number
+          color_hex?: string | null
           email: string
           updated_at?: string
           updated_by?: string | null
@@ -9484,6 +9486,7 @@ export type Database = {
         Update: {
           ativo?: boolean
           bitrix_seller_id?: number
+          color_hex?: string | null
           email?: string
           updated_at?: string
           updated_by?: string | null
