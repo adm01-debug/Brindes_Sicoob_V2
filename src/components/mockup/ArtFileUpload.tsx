@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { createPrivateStorageReference } from '@/lib/private-storage';
 
-const ACCEPTED_EXTENSIONS = [".ai", ".eps", ".pdf", ".svg", ".cdr"];
+export const ACCEPTED_EXTENSIONS = [".ai", ".eps", ".pdf", ".svg", ".cdr"];
 const ACCEPTED_MIME = [
   "application/postscript",
   "application/illustrator",
@@ -20,8 +20,10 @@ const ACCEPTED_MIME = [
   "application/x-coreldraw",
   "application/octet-stream",
 ];
-const MAX_SIZE_MB = 25;
-const ART_FILES_BUCKET = "mockup-art-files";
+export const MAX_SIZE_MB = 25;
+export const ART_FILES_BUCKET = "mockup-art-files";
+
+export type ArtAttachmentStatus = "pending_review" | "approved" | "rejected" | "revision_requested";
 
 export interface ArtFileAttachment {
   id: string;
@@ -33,6 +35,16 @@ export interface ArtFileAttachment {
   file_extension: string | null;
   notes: string | null;
   created_at: string;
+  // PLB-18: campos presentes somente quando a arte está ligada a um item de
+  // proposta (quote_item_id != null) — versão, especificação congelada e
+  // fluxo de aprovação. Fora desse fluxo ficam ausentes na query.
+  quote_item_id?: string | null;
+  version_number?: number;
+  spec_snapshot?: Record<string, unknown> | null;
+  status?: ArtAttachmentStatus;
+  reviewed_by?: string | null;
+  reviewer_notes?: string | null;
+  reviewed_at?: string | null;
 }
 
 interface ArtFileUploadProps {
@@ -51,7 +63,7 @@ function formatBytes(bytes: number | null): string {
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
 }
 
-function validArtExtension(file: File) {
+export function validArtExtension(file: File) {
   const extension = `.${file.name.split(".").pop()?.toLowerCase() ?? ""}`;
   if (!ACCEPTED_EXTENSIONS.includes(extension)) {
     toast.error(`${file.name}: formato não suportado (${ACCEPTED_EXTENSIONS.join(", ")})`);
@@ -66,7 +78,7 @@ function validArtExtension(file: File) {
 
 // O upload de arte passa pela edge `secure-upload` (hash SHA-256 + VirusTotal +
 // quarentena + file_scan_logs). O storage direto permitia arquivo não escaneado.
-async function uploadArtToQuarantine(file: File): Promise<{ path: string } | null> {
+export async function uploadArtToQuarantine(file: File): Promise<{ path: string } | null> {
   const body = new FormData();
   body.append("file", file);
   body.append("folder", "mockup-art");

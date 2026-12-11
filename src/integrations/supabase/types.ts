@@ -1622,8 +1622,15 @@ export type Database = {
           notes: string | null
           original_name: string
           quote_id: string | null
+          quote_item_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_notes: string | null
+          spec_snapshot: Json | null
+          status: string
           updated_at: string
           user_id: string
+          version_number: number
         }
         Insert: {
           created_at?: string
@@ -1637,8 +1644,15 @@ export type Database = {
           notes?: string | null
           original_name: string
           quote_id?: string | null
+          quote_item_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          spec_snapshot?: Json | null
+          status?: string
           updated_at?: string
           user_id: string
+          version_number?: number
         }
         Update: {
           created_at?: string
@@ -1652,10 +1666,25 @@ export type Database = {
           notes?: string | null
           original_name?: string
           quote_id?: string | null
+          quote_item_id?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          reviewer_notes?: string | null
+          spec_snapshot?: Json | null
+          status?: string
           updated_at?: string
           user_id?: string
+          version_number?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "art_file_attachments_quote_item_id_fkey"
+            columns: ["quote_item_id"]
+            isOneToOne: false
+            referencedRelation: "quote_items"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       health_probe_runs: {
         Row: {
@@ -13556,6 +13585,35 @@ export type Database = {
           requested_discount_percent: number
           seller_id: string
         }[]
+      }
+      review_art_attachment: {
+        Args: {
+          p_attachment_id: string
+          p_notes?: string
+          p_status: string
+        }
+        Returns: {
+          created_at: string
+          file_extension: string | null
+          file_path: string
+          file_size_bytes: number | null
+          file_url: string
+          id: string
+          mime_type: string | null
+          mockup_id: string | null
+          notes: string | null
+          original_name: string
+          quote_id: string | null
+          quote_item_id: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          reviewer_notes: string | null
+          spec_snapshot: Json | null
+          status: string
+          updated_at: string
+          user_id: string
+          version_number: number
+        }
       }
       record_ai_workflow_run: {
         Args: { p_run_status: string; p_summary?: Json; p_workflow_id: string }

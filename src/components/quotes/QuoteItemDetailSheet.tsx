@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Info, Palette, Ruler, MapPin, Layers, DollarSign, Package, Wrench, TrendingDown } from "lucide-react";
+import { QuoteItemArtVersionsPanel } from "./QuoteItemArtVersionsPanel";
 
 
 const QUANTITY_TIERS = [
@@ -31,6 +32,7 @@ interface Personalization {
 }
 
 interface QuoteItem {
+  id?: string;
   product_name: string;
   product_sku?: string | null;
   product_image_url?: string | null;
@@ -208,6 +210,12 @@ export function QuoteItemDetailSheet({ item }: { item: QuoteItem }) {
           <PricingSummary item={item} personalizations={personalizations} allInUnit={allInUnit} />
           <PersonalizationDetails personalizations={personalizations} quantity={item.quantity} />
           <ItemNotes notes={item.notes} />
+          {item.id && (
+            <>
+              <Separator />
+              <QuoteItemArtVersionsPanel quoteItemId={item.id} />
+            </>
+          )}
         </div>
       </SheetContent>
     </Sheet>
