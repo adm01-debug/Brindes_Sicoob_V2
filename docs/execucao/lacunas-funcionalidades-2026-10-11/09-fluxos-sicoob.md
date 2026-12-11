@@ -2,6 +2,11 @@
 
 Fatia SIC. Leitura estática do repositório em 11/10/2026, sem consulta ao banco `cfmzkthhgliqelozlmwu` nem chamada a funções remotas. Quando um achado depende do estado real do banco, o texto diz "pelas migrations versionadas" e indica o que confirmar.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (82 itens)

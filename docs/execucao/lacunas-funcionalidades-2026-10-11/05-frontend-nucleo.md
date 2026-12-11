@@ -4,6 +4,11 @@
 > Escopo: `src/App.tsx`, `src/main.tsx`, `src/AuthEntry.tsx`, `src/routes/**`, `src/pages/**` (exceto `admin/` e `sicoob/`), `src/components/**` (exceto admin, sicoob, bi, intelligence, magic-up, mockup, expert, voice, dashboard, security, settings, notifications, dev, product-registration, replenishments, inventory), `src/hooks/**` (exceto bi, voice, sicoob), `src/lib/**` (exceto bi), `src/services/**` (exceto sicoob), `src/stores`, `src/contexts`, `src/utils`, `src/types`, `src/integrations`, `src/constants`, `src/data`, `index.html`, `public/manifest.json` (e `public/sw.js`, por ser parte do PWA).
 > Quando um achado toca arquivo de outra fatia (ex.: página admin, edge function), ele aparece aqui só pelo lado do roteamento, da navegação ou do consumo no frontend núcleo.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 **Total: 80 itens.**
@@ -624,7 +629,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Prioridade: P2
 
 #### FE-121  Recursos do simulador antigo (cenários A×B, nicho, upsell) desligados
-- Status: PARCIAL — upsell e recomendações por faixa de quantidade ligados em 2026-12-07; cenários A×B seguem pendentes.
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: os cenários A–B também estão ligados. `src/components/simulator/wizard/StepComparison.tsx:20,109` monta `ScenarioComparePanel` com `scenarioA`/`scenarioB`, e `src/pages/SimuladorWizard.tsx:17,189` registra o passo `comparison`. O status PARCIAL deste bloco estava restrito ao upsell.
 - Origem e evidência: o cluster estava inteiro inalcançável. `hooks/useSimulation.ts`, `components/simulator/ScenarioComparison.tsx` ("Comparativo de Cenários A vs B"), `NicheRecommendationBadge.tsx`, `TechniqueCard.tsx`, `StockAlert.tsx`, `MockupPreview.tsx`, `hooks/useTechniqueRecommendations.ts:77` ("histórico simulado"). Também `components/pricing/simulator/upsell/UpsellPlusPlus.tsx` + `upsell-engine.ts` (sugestões de upsell por faixa de quantidade), `PriceResultV51.tsx`, `QuantityAndResult.tsx`, `StepIndicator.tsx`, `components/personalization/TechniqueSelector.tsx` e `TechniqueSLACard.tsx` (prazo por técnica).
 - Evidência no código (revisão de 2026-12-07):
   - **Upsell ligado.** `src/components/simulator/wizard/UpsellSuggestions.tsx` traduz o estado do wizard (`personalizations`, `availableLocations`, `quantity`, `selectedProduct`) para o dialeto do `upsell-engine` (`ConfiguredEngraving` / `ProductTechnique`) e renderiza `UpsellPlusPlus` no passo de especificações (`StepSpecs.tsx`, entre o preview de preço e a navegação). Clicar numa sugestão de faixa de quantidade (`qty-tier-<n>`) aplica o novo volume via `wizard.setQuantity`; sugestões de técnica, posição e complemento levam de volta às specs. Como o motor só emite sugestões quando há engraving configurada ou local livre, o card aparece sem poluir o passo vazio.
@@ -672,7 +678,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Veredito 2026-12-07: resolvida. O painel agora é montado dentro do construtor de orçamento por `src/components/quotes/QuoteAIRecommendationsDialog.tsx`, aberto pelo botão "Sugerir" (ícone `Sparkles`) ao lado de "+ Produto" em `QuoteBuilderPage.tsx`. O diálogo converte os produtos já carregados no orçamento (`ProdutoParaSugestao`), usa a empresa do orçamento como cliente inicial (`hideClientForm`) e devolve o produto escolhido ao `handleProductClick` da página, fechando o diálogo. Verificado em 2026-12-07: `tsc --noEmit` = 0; eslint sem erros; `tests/components/quotes/QuoteAIRecommendationsDialog.test.tsx` 4/4.
 
 #### FE-131  "Visualizar com Logo" não pré-seleciona o produto no gerador
-- Status: COMPLETA (2026-12-07)
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Normalizado 10/12/2026 (vocabulário `COMPLETA` → `RESOLVIDO`, mesmo significado do CSV).
 - Origem: `src/components/products/ProductCategoryBadges.tsx` (badge "Visualizar com Logo").
 - Evidência no código: o badge fazia `navigate("/mockup-generator", { state: { preSelectedProduct } })`, e `src/hooks/useMockupGenerator.ts:155-168` só lê `?product_id=` e `?technique=` da URL — o `location.state` era descartado e o vendedor caía no gerador vazio.
 - O que falta: nada.
@@ -683,7 +690,8 @@ Merecem atenção logo em seguida: FE-095 e FE-100 (KPIs inventados nas telas Ge
 - Verificado em 2026-12-07: `npx tsc --noEmit` = 0; `tests/components/products/product-action-badges-mockup.test.tsx` 1/1 conferindo a URL navegada.
 
 #### FE-132  Match recorre a 24 produtos fictícios e analisa no máximo 500 produtos
-- Status: COMPLETA (2026-12-07)
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: o bloco traz `useCandidatosDaCategoria` e os testes `ProductMatchPage.candidatos-categoria.test.tsx` / `ProductMatchPage.catalogo-indisponivel.test.tsx`.
 - Origem: `src/pages/ProductMatchPage.tsx`.
 - Veredito: o fallback fictício já tinha sido corrigido: `escolherProdutos(dbProducts, demo)` só usa `MOCK_MATCH_PRODUCTS` com `?demo=1` explícito, e `MatchSemCatalogo` cobre carregando, erro (distingue `CATALOG_NOT_CONFIGURED`/`CATALOG_READ_ONLY` de falha de rede) e vazio.
 - Faltava o teto de 500, que é o que fazia o vendedor não achar similar fora dos 500 primeiros de 6.100. Resolvido com `useCandidatosDaCategoria`: ao escolher o produto, os itens da mesma categoria são buscados na origem (`fetchPromobrindProducts({ filters: { main_category_id }, limit: 1000 })`) e mesclados por id aos 500 gerais. Em modo demo a mescla não acontece, para não misturar catálogo fictício com real.

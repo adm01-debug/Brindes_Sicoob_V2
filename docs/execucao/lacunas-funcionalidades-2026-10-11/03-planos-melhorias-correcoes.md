@@ -4,6 +4,11 @@
 > Método: cada etapa prometida nos planos e auditorias desta fatia foi conferida contra o código de HEAD (grep/leitura), contra a configuração real do GitHub (API: branch protection, environments, secrets, rulesets, runs) e contra o domínio publicado (`curl` em `brindes-sicoob-v2.vercel.app`).
 > **Limite de evidência:** o MCP administrativo do banco canônico `cfmzkthhgliqelozlmwu` respondeu `Management API 401: Invalid access token` nesta sessão (o mesmo bloqueio registrado em 01/10). Nada do que depende de leitura ao vivo do banco (cron.job, ledger, Vault, segredos de Edge) pôde ser revalidado. Nesses casos a classificação usa só o repositório e as evidências datadas.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (65 itens não concluídos)
@@ -502,7 +507,8 @@ Também são relevantes: PLC-64 (homologação integral e piloto bloqueados pelo
 (origem: `plano-correcoes-auditoria-50-etapas-20260917.md` Fases D e E, `decisoes_pendentes.md`, `correcoes-validacao-2026-09-14.md`, `correcoes-reconciliacao-20260922.md`, `retomada-mcp-20260922.md`)
 
 ### PLC-47  Telas de cadastro e edição de catálogo gravam no catálogo externo somente leitura (403)
-- Status: PARCIAL (o bloqueio de escrita é contrato; o que falta é cadastro local das técnicas)
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: `src/hooks/tecnicas/useTecnicaMutations.ts` grava `personalization_techniques` pelo `external-db-bridge` com `operation: insert|update|delete`, que o bridge recusa com 403 `CATALOG_READ_ONLY`. `EngravingRegistrationPage.tsx:67` monta `TechniquesManager readOnly={false}`, então os botões de criar/editar/excluir existem e sempre falham. A tabela local `public.personalization_techniques` existe (`20251214194907_*.sql:5`) e não é usada por nenhuma mutation: é o cadastro local que falta.
 - Origem do plano: correcoes-reconciliacao-20260922.md (seção "Contrato de somente leitura do catálogo"); autorizacao-observabilidade-20260922.md.
 - Defeito original: 23 arquivos chamavam `operation: 'insert'|'update'|'delete'` no `external-db-bridge`; o bridge responde **403** `CATALOG_READ_ONLY` para toda escrita. O administrador preenchia formulário que nunca era salvo.
 
