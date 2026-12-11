@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9fdb092907b9848eddcfadf9be1d156d7c269d2a",
+  "commit": "1544283c4d998cc0ae49fa5a4a97f6d8ed9b638b",
   "branch": "main",
-  "data_commit": "2026-12-11T11:23:20-03:00",
+  "data_commit": "2026-12-11T18:56:45-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "1544283",
+    "data": "2026-12-11",
+    "assunto": "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)"
+   },
    {
     "sha": "9fdb092",
     "data": "2026-12-11",
@@ -126,14 +131,9 @@
     "sha": "2c42db1",
     "data": "2026-12-10",
     "assunto": "docs(lacunas): reconcilia 13 status medidos no codigo e registra as divergencias restantes (#864)"
-   },
-   {
-    "sha": "fc332a9",
-    "data": "2026-12-10",
-    "assunto": "fix(gravacao): para de oferecer CRUD de tecnica que o catalogo proibe (#865)"
    }
   ],
-  "arquivos_mudados_7d": 1222,
+  "arquivos_mudados_7d": 1181,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 139
+    "mudancas": 140
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 75
+    "mudancas": 76
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/routes/config/admin.ts",
     "mudancas": 7
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5902,
-  "arquivos_codigo": 3667,
-  "linhas_codigo": 569765,
+  "arquivos_total": 5906,
+  "arquivos_codigo": 3671,
+  "linhas_codigo": 570059,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 313,
   "migrations": 729,
   "cron_jobs": 45,
-  "testes": 1217,
+  "testes": 1221,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 980
@@ -967,8 +967,8 @@
    "linhas": 316
   },
   "tests/hooks": {
-   "arquivos": 200,
-   "linhas": 22004
+   "arquivos": 202,
+   "linhas": 22168
   },
   "tests/integration": {
    "arquivos": 3,
@@ -979,8 +979,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 114,
-   "linhas": 12244
+   "arquivos": 115,
+   "linhas": 12306
   },
   "tests/load": {
    "arquivos": 1,
@@ -1019,8 +1019,8 @@
    "linhas": 1419
   },
   "tests/routes": {
-   "arquivos": 1,
-   "linhas": 267
+   "arquivos": 2,
+   "linhas": 291
   },
   "tests/scenarios": {
    "arquivos": 43,
@@ -1116,7 +1116,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 87
+   "linhas": 131
   }
  },
  "maiores_arquivos": [

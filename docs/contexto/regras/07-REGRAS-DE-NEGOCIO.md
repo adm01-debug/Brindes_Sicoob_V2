@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9fdb092907` · branch `main` · 2026-12-11 15:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1544283c4d` · branch `main` · 2026-12-11 21:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4880,6 +4880,10 @@ _nenhum item encontrado_
 
 | Trecho | Arquivo |
 |---|---|
+| `// 80% combinado) — trocar por 9 entradas individuais de 80% seria` | `vitest.config.ts` |
+| `// Piso por módulo crítico (QA-01). Os valores abaixo do 80% global` | `vitest.config.ts` |
+| `// QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre` | `vitest.config.ts` |
+| `// hoje (77,77% de branches isolado), uma regressão que não existia.` | `vitest.config.ts` |
 | `<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `transition={{ delay: idx * 0.02 }}` | `src/components/admin/DiscountManagementPanel.tsx` |
 | `ocorrem 100% no servidor — apenas administradores podem` | `src/components/admin/connections/McpTab.tsx` |
@@ -6207,7 +6211,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8716 testes em 1001 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8737 testes em 1005 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6511,7 +6515,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +701 linhas — lista completa em `context.json` | | |
+| … +705 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

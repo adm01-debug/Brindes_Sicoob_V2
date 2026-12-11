@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9fdb092907b9848eddcfadf9be1d156d7c269d2a",
+  "sha": "1544283c4d998cc0ae49fa5a4a97f6d8ed9b638b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-11 15:51 UTC",
-  "files_total": 5902,
-  "code_files": 4440,
-  "code_lines": 647202
+  "generated_at": "2026-12-11 21:57 UTC",
+  "files_total": 5906,
+  "code_files": 4444,
+  "code_lines": 647496
  },
  "version": "1.3.2",
- "facts_hash": "3060d2c659f3e691",
+ "facts_hash": "63f97aeda72f89ac",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -114,7 +114,7 @@
    "test": "vitest run",
    "test:edge": "node scripts/deno-test.mjs",
    "test:edge:integration": "node scripts/deno-test.mjs --integracao",
-   "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80",
+   "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov",
    "test:coverage:check": "node scripts/coverage-ratchet.mjs",
    "test:run": "vitest run",
    "test:coverage": "vitest run --coverage",
@@ -407,8 +407,8 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1744,
-   ".tsx": 1663,
+   ".ts": 1746,
+   ".tsx": 1665,
    ".sql": 794,
    ".mjs": 170,
    ".py": 76,
@@ -73389,7 +73389,7 @@
   {
    "module": "(raiz)",
    "files": 8,
-   "lines": 1252,
+   "lines": 1296,
    "tables": [],
    "exports": [
     "playwright.config.ts: defineConfig",
@@ -75807,8 +75807,8 @@
   },
   {
    "module": "tests",
-   "files": 960,
-   "lines": 116534,
+   "files": 964,
+   "lines": 116784,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -128689,6 +128689,22 @@
   ],
   "percents": [
    {
+    "file": "vitest.config.ts",
+    "line": "// 80% combinado) — trocar por 9 entradas individuais de 80% seria"
+   },
+   {
+    "file": "vitest.config.ts",
+    "line": "// Piso por módulo crítico (QA-01). Os valores abaixo do 80% global"
+   },
+   {
+    "file": "vitest.config.ts",
+    "line": "// QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre"
+   },
+   {
+    "file": "vitest.config.ts",
+    "line": "// hoje (77,77% de branches isolado), uma regressão que não existia."
+   },
+   {
     "file": "src/components/admin/DiscountManagementPanel.tsx",
     "line": "<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>"
    },
@@ -150207,6 +150223,42 @@
     "name": "sem e-mail conhecido reativa sem enviar a coluna"
    },
    {
+    "file": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+    "name": "useSicoobBudget (QA-01)"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+    "name": "consulta a verba do PA do perfil autenticado"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+    "name": "não consulta a verba quando o perfil ainda não tem PA resolvido"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "useSicoobOrder (QA-01)"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "busca o pedido pelo id quando informado"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "não busca o pedido sem id"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "busca itens e logs do pedido em paralelo"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "atualiza o status e invalida o cache do pedido e da verba do PA"
+   },
+   {
+    "file": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    "name": "mostra erro quando a atualização de status falha"
+   },
+   {
     "file": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
     "name": "recálculo ao mudar a tiragem"
    },
@@ -155731,6 +155783,38 @@
     "name": "audita toda rota Sicoob montada no roteador"
    },
    {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "summarizeRoutes (QA-01)"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "soma o total e agrupa por papel batendo com a matriz real"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "aceita uma lista customizada em vez da matriz global"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "findInconsistencies (QA-01)"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "a matriz real de produção não tem rota dev/admin inconsistente"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "acusa rota dev sem guard DevRoute ou sem MFA/AAL2"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "acusa rota admin sem guard AdminRoute/DevRoute ou sem MFA/AAL2"
+   },
+   {
+    "file": "tests/lib/rbac/route-matrix-summary.test.ts",
+    "name": "não acusa rota pública ou autenticada comum"
+   },
+   {
     "file": "tests/lib/sales/roteiro-de-objecao.test.ts",
     "name": "roteiroDeObjecao"
    },
@@ -158473,6 +158557,22 @@
    {
     "file": "tests/routes/app-router-parity.test.tsx",
     "name": "não deixa rota de módulo sem caminho declarado"
+   },
+   {
+    "file": "tests/routes/sicoob-rbac-routes.test.ts",
+    "name": "sicoobRbacRoutes (QA-01)"
+   },
+   {
+    "file": "tests/routes/sicoob-rbac-routes.test.ts",
+    "name": "define pelo menos as rotas de gestor, PA e vendedor conhecidas"
+   },
+   {
+    "file": "tests/routes/sicoob-rbac-routes.test.ts",
+    "name": "não repete path entre rotas"
+   },
+   {
+    "file": "tests/routes/sicoob-rbac-routes.test.ts",
+    "name": "toda rota tem path absoluto e componente lazy definido"
    },
    {
     "file": "tests/scenarios/braces-depth-guard.test.mjs",
@@ -206987,9 +207087,15 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 87,
+   "lines": 131,
    "exports": [
     "default defineConfig"
+   ],
+   "percents": [
+    "// 80% combinado) — trocar por 9 entradas individuais de 80% seria",
+    "// Piso por módulo crítico (QA-01). Os valores abaixo do 80% global",
+    "// QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre",
+    "// hoje (77,77% de branches isolado), uma regressão que não existia."
    ]
   },
   "docs/execucao/auditoria-20260922/auditar-wrappers.cjs": {
@@ -290829,6 +290935,31 @@
     "sem e-mail conhecido reativa sem enviar a coluna"
    ]
   },
+  "tests/hooks/sicoob/useSicoobBudget.test.tsx": {
+   "path": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "doc": "QA-01: `src/hooks/sicoob/useSicoobBudget.ts` estava em 0% de cobertura (nenhum teste importava o hook, só os serviços que ele consome). É o hook que o dashboard de verba do PA usa para buscar o saldo — regredir aqui sem aviso quebra a tela em silêncio.",
+   "tests": [
+    "useSicoobBudget (QA-01)",
+    "consulta a verba do PA do perfil autenticado",
+    "não consulta a verba quando o perfil ainda não tem PA resolvido"
+   ]
+  },
+  "tests/hooks/sicoob/useSicoobOrder.test.tsx": {
+   "path": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+   "lines": 109,
+   "is_test": true,
+   "doc": "QA-01: `src/hooks/sicoob/useSicoobOrder.ts` estava em ~16% de cobertura — só a leitura do pedido tinha algum teste indireto; detalhes, atualização de status e a invalidação de cache de verba nunca eram exercitados.",
+   "tests": [
+    "useSicoobOrder (QA-01)",
+    "busca o pedido pelo id quando informado",
+    "não busca o pedido sem id",
+    "busca itens e logs do pedido em paralelo",
+    "atualiza o status e invalida o cache do pedido e da verba do PA",
+    "mostra erro quando a atualização de status falha"
+   ]
+  },
   "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx": {
    "path": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "lines": 126,
@@ -293288,6 +293419,22 @@
     "audita toda rota Sicoob montada no roteador"
    ]
   },
+  "tests/lib/rbac/route-matrix-summary.test.ts": {
+   "path": "tests/lib/rbac/route-matrix-summary.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "doc": "QA-01: `summarizeRoutes` e `findInconsistencies` nunca eram chamados por nenhum teste (só `RBAC_ROUTES` era lido como dado), deixando a lógica real de auditoria da matriz RBAC sem cobertura.",
+   "tests": [
+    "summarizeRoutes (QA-01)",
+    "soma o total e agrupa por papel batendo com a matriz real",
+    "aceita uma lista customizada em vez da matriz global",
+    "findInconsistencies (QA-01)",
+    "a matriz real de produção não tem rota dev/admin inconsistente",
+    "acusa rota dev sem guard DevRoute ou sem MFA/AAL2",
+    "acusa rota admin sem guard AdminRoute/DevRoute ou sem MFA/AAL2",
+    "não acusa rota pública ou autenticada comum"
+   ]
+  },
   "tests/lib/sales/roteiro-de-objecao.test.ts": {
    "path": "tests/lib/sales/roteiro-de-objecao.test.ts",
    "lines": 76,
@@ -295143,6 +295290,18 @@
     "inventário de rotas do portal",
     "mantém as rotas %s que o roteador anterior publicava",
     "não deixa rota de módulo sem caminho declarado"
+   ]
+  },
+  "tests/routes/sicoob-rbac-routes.test.ts": {
+   "path": "tests/routes/sicoob-rbac-routes.test.ts",
+   "lines": 24,
+   "is_test": true,
+   "doc": "QA-01: nenhum teste importava `src/routes/config/sicoob-rbac.ts` como módulo (só havia leitura de texto via readFileSync em outro cenário), então o array real nunca era executado — 0% de cobertura de fato.",
+   "tests": [
+    "sicoobRbacRoutes (QA-01)",
+    "define pelo menos as rotas de gestor, PA e vendedor conhecidas",
+    "não repete path entre rotas",
+    "toda rota tem path absoluto e componente lazy definido"
    ]
   },
   "tests/scenarios/access-log-marketing-acl.scenario.mjs": {
@@ -298822,10 +298981,25 @@
   }
  },
  "git": {
-  "sha": "9fdb092907b9848eddcfadf9be1d156d7c269d2a",
+  "sha": "1544283c4d998cc0ae49fa5a4a97f6d8ed9b638b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "1544283",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "package.json",
+     "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+     "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+     "tests/lib/rbac/route-matrix-summary.test.ts",
+     "tests/routes/sicoob-rbac-routes.test.ts",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "9fdb092",
     "date": "2026-12-11",
@@ -299219,20 +299393,6 @@
      "src/pages/MeuPerfilPage.tsx",
      "tests/pages/meu-perfil-sessoes.test.tsx"
     ]
-   },
-   {
-    "sha": "3e3946e",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)",
-    "files": [
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv"
-    ]
    }
   ],
   "hot_files": [
@@ -299241,23 +299401,19 @@
     8
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
-    3
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
-    3
-   ],
-   [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
-    3
-   ],
-   [
     "src/pages/sicoob/orders/OrdersPage.tsx",
     2
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/02-plano-original-benchmark.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
+    2
+   ],
+   [
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     2
    ],
    [
@@ -299269,12 +299425,32 @@
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
+    "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
     2
    ],
    [
-    "docs/execucao/lacunas-funcionalidades-2026-10-11/10-testes-ci-infra.md",
-    2
+    "package.json",
+    1
+   ],
+   [
+    "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+    1
+   ],
+   [
+    "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+    1
+   ],
+   [
+    "tests/lib/rbac/route-matrix-summary.test.ts",
+    1
+   ],
+   [
+    "tests/routes/sicoob-rbac-routes.test.ts",
+    1
+   ],
+   [
+    "vitest.config.ts",
+    1
    ],
    [
     "tests/scenarios/migration-immutability-base.mjs",
@@ -299298,22 +299474,6 @@
    ],
    [
     "src/lib/rbac/route-matrix.ts",
-    1
-   ],
-   [
-    "src/lib/sicoob/campaignTimeline.ts",
-    1
-   ],
-   [
-    "src/pages/sicoob/admin/CampaignsPage.tsx",
-    1
-   ],
-   [
-    "src/routes/config/sicoob-rbac.ts",
-    1
-   ],
-   [
-    "src/services/sicoob/campaignService.ts",
     1
    ]
   ]

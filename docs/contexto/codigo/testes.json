@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1217,
+ "total": 1221,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 981
+  "unit": 985
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 936
+   "arquivos": 940
   },
   {
    "padrao": "e2e/",
@@ -5670,6 +5670,24 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/hooks/sicoob/useSicoobBudget.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/hooks/sicoob/useSicoobBudget.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "tests/hooks/sicoob/useSicoobOrder.test.tsx",
+   "tipo": "unit",
+   "linhas": 109,
+   "testa": [
+    "src/hooks/sicoob/useSicoobOrder.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/hooks/simulator/useWizardPricing.recalculo.test.tsx",
    "tipo": "unit",
    "linhas": 126,
@@ -8034,6 +8052,15 @@
    "casos": 4
   },
   {
+   "arquivo": "tests/lib/rbac/route-matrix-summary.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/rbac/route-matrix.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "tests/lib/saida-da-tela.test.ts",
    "tipo": "unit",
    "linhas": 65,
@@ -9051,6 +9078,15 @@
     "src/routes/config/tools.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "tests/routes/sicoob-rbac-routes.test.ts",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [
+    "src/routes/config/sicoob-rbac.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "tests/scenarios/access-log-marketing-acl.scenario.mjs",
@@ -11075,6 +11111,8 @@
   "src/hooks/search/useVoiceSearchAction.ts": 1,
   "src/hooks/sicoob/useCooperativeIdentity.ts": 1,
   "src/hooks/sicoob/useDeliveryReceiptEvents.ts": 1,
+  "src/hooks/sicoob/useSicoobBudget.ts": 1,
+  "src/hooks/sicoob/useSicoobOrder.ts": 1,
   "src/hooks/simulator/useScenarioComparison.ts": 1,
   "src/hooks/simulator/useSimulatorWizard.ts": 3,
   "src/hooks/simulator/useUndoRedo.ts": 1,
@@ -11290,7 +11328,7 @@
   "src/lib/quotes/quote-create-key.ts": 1,
   "src/lib/quotes/quote-draft-scope.ts": 1,
   "src/lib/rateLimitCheck.ts": 1,
-  "src/lib/rbac/route-matrix.ts": 5,
+  "src/lib/rbac/route-matrix.ts": 6,
   "src/lib/sales/roteiro-de-objecao.ts": 1,
   "src/lib/sentry.ts": 1,
   "src/lib/sicoob-status-config.ts": 1,
@@ -11384,6 +11422,7 @@
   "src/routes/config/products.ts": 2,
   "src/routes/config/public.ts": 2,
   "src/routes/config/quotes.ts": 2,
+  "src/routes/config/sicoob-rbac.ts": 1,
   "src/routes/config/sicoob.ts": 3,
   "src/routes/config/tools.ts": 2,
   "src/services/OrderService.ts": 2,
@@ -11727,9 +11766,7 @@
    "src/hooks/sicoob/usePaDashboardStats.ts",
    "src/hooks/sicoob/usePurchasingMetrics.ts",
    "src/hooks/sicoob/useSellerDashboardStats.ts",
-   "src/hooks/sicoob/useSicoobBudget.ts",
    "src/hooks/sicoob/useSicoobFulfillment.ts",
-   "src/hooks/sicoob/useSicoobOrder.ts",
    "src/hooks/sicoob/useSicoobOrdersOptimistic.tsx",
    "src/hooks/simulator/index.ts",
    "src/hooks/simulator/useLivePricePreview.ts",

@@ -21,7 +21,7 @@
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (936)",
+   "tests/ (940)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)",
    "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)",
    "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)",
    "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)",
-   "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)",
-   "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)"
+   "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

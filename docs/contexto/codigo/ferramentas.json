@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3412)",
+   "TypeScript (3416)",
    "Markdown (980)",
    "SQL (794)",
    "JSON (299)",
@@ -127,7 +127,7 @@
    "test:cleanup": "node scripts/e2e-cleanup.mjs",
    "test:coverage": "vitest run --coverage",
    "test:coverage:check": "node scripts/coverage-ratchet.mjs",
-   "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80",
+   "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov",
    "test:coverage:update": "npm run test:coverage && node scripts/coverage-ratchet.mjs --update",
    "test:e2e": "rm -rf e2e-artifacts playwright-report && npx playwright test --grep-invert '@smoke|@header-sticky'",
    "test:e2e:all": "npm run test:e2e:smoke && npm run test:e2e:header-sticky && npm run test:e2e:regression",
@@ -2227,7 +2227,7 @@
    },
    {
     "papel": "dev",
-    "ocorrencias": 48
+    "ocorrencias": 49
    },
    {
     "papel": "supervisor",
@@ -2243,7 +2243,7 @@
    },
    {
     "papel": "admin",
-    "ocorrencias": 24
+    "ocorrencias": 25
    },
    {
     "papel": "agente",
@@ -2282,6 +2282,10 @@
     "ocorrencias": 7
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 6
+   },
+   {
     "papel": "progressbar",
     "ocorrencias": 6
    },
@@ -2302,10 +2306,6 @@
     "ocorrencias": 5
    },
    {
-    "papel": "authenticated",
-    "ocorrencias": 5
-   },
-   {
     "papel": "gerente_pa",
     "ocorrencias": 5
    },
@@ -2319,6 +2319,10 @@
    },
    {
     "papel": "navigation",
+    "ocorrencias": 5
+   },
+   {
+    "papel": "public",
     "ocorrencias": 5
    },
    {
@@ -2339,10 +2343,6 @@
    },
    {
     "papel": "listbox",
-    "ocorrencias": 4
-   },
-   {
-    "papel": "public",
     "ocorrencias": 4
    },
    {
