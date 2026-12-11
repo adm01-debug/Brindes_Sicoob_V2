@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `560062a49c` · branch `main` · 2026-12-11 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b132cf89b` · branch `main` · 2026-12-11 15:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -257,6 +257,7 @@
 | `sicoob_approval_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `sicoob_approval_worker_dispatches` | Despachos do worker de aprovacoes. timed_out de despacho sem entrega pendente e perda de resposta do pg_net, nao falha de entrega. | 7 colunas | migration |
 | `sicoob_budget_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
+| `sicoob_campaigns` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `sicoob_centrais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_delivery_allocations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_delivery_destinations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -268,12 +269,14 @@
 | `sicoob_manager_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sicoob_order_artwork_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sicoob_order_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `sicoob_order_incident_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `sicoob_order_incidents` | PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao. | 17 colunas | migration |
 | `sicoob_order_invoices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `sicoob_order_item_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_order_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
 | `sicoob_order_payments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `sicoob_order_shipments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `sicoob_orders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 36 colunas | migration |
+| `sicoob_orders` | _(sem COMMENT ON TABLE — significado não documentado)_ | 37 colunas | migration |
 | `sicoob_performance_reports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sicoob_quote_reorder_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `sicoob_reorder_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -304,10 +307,7 @@
 | `user_onboarding` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `user_passkeys` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `user_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `user_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
-| `v_full_scope_grants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | types.ts |
-| … +234 linhas — lista completa em `context.json` | | | |
+| … +242 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -618,6 +618,8 @@
 - `espelho_fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `espelho_transportadoras.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `espelho_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `sicoob_order_incident_events.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `sicoob_order_incident_events.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_default.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2024.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2025.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -636,7 +638,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 278/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
+- 280/314 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

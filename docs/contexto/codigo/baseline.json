@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "560062a49c9bbcba67b120de34620cc0d1965ebd",
+  "commit": "7b132cf89bb8d3fe5a4ee753417b838aaf224d04",
   "branch": "main",
-  "data_commit": "2026-12-11T10:16:49-03:00",
+  "data_commit": "2026-12-11T14:20:57Z",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "7b132cf",
+    "data": "2026-12-11",
+    "assunto": "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)"
+   },
+   {
+    "sha": "884d96e",
+    "data": "2026-12-11",
+    "assunto": "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)"
+   },
+   {
+    "sha": "7fb281c",
+    "data": "2026-12-11",
+    "assunto": "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)"
+   },
+   {
+    "sha": "a636b1b",
+    "data": "2026-12-11",
+    "assunto": "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)"
+   },
+   {
+    "sha": "a6057f0",
+    "data": "2026-12-11",
+    "assunto": "chore(inventario): renova contrato da Data API [auto] (#847)"
+   },
    {
     "sha": "560062a",
     "data": "2026-12-11",
@@ -106,46 +131,21 @@
     "sha": "b68133d",
     "data": "2026-12-11",
     "assunto": "fix(deploy): devolve webauthn/magic-up-public-share/ai-workflow-step/error-monitor ao laço e publica qa-block-monitor (#"
-   },
-   {
-    "sha": "3b672c4",
-    "data": "2026-12-11",
-    "assunto": "docs: instrucoes dos agentes apontam para a equipe Vercel promo-brindes-2027 (#834)"
-   },
-   {
-    "sha": "3047197",
-    "data": "2026-12-11",
-    "assunto": "feat(db37): agenda expurgo diario do cache de insights de IA (#845)"
-   },
-   {
-    "sha": "7fe5371",
-    "data": "2026-12-10",
-    "assunto": "fix(perfil): monta o card que encerra as outras sessoes (DOC-14) (#861)"
-   },
-   {
-    "sha": "3e3946e",
-    "data": "2026-12-10",
-    "assunto": "docs(lacunas): reconhece 4 lacunas ja resolvidas e o avanco de 3 parciais (#840)"
-   },
-   {
-    "sha": "8f8f5d2",
-    "data": "2026-12-10",
-    "assunto": "fix(rbac): matriz de rotas cobre Sicoob e os guards reais (#841)"
    }
   ],
-  "arquivos_mudados_7d": 1207,
+  "arquivos_mudados_7d": 1223,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
-    "mudancas": 365
+    "mudancas": 366
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "docs/execucao/evidencias",
@@ -176,20 +176,20 @@
     "mudancas": 50
    },
    {
+    "pasta": "src/components/kit-builder",
+    "mudancas": 48
+   },
+   {
     "pasta": "src/components/orders",
     "mudancas": 48
    },
    {
-    "pasta": "src/components/kit-builder",
-    "mudancas": 47
-   },
-   {
     "pasta": "src/pages/sicoob",
-    "mudancas": 43
+    "mudancas": 45
    },
    {
     "pasta": "src/components/sicoob",
-    "mudancas": 42
+    "mudancas": 44
    },
    {
     "pasta": "src/components/simulator",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 35
+    "mudancas": 32
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/lib/rbac/route-matrix.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/cobertura-tabelas.md",
@@ -243,6 +243,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/components/layout/SidebarReorganized.tsx",
     "mudancas": 9
    },
    {
@@ -254,20 +258,16 @@
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
+    "arquivo": "docs/ROUTES.md",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/layout/SidebarReorganized.tsx",
+    "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 8
    },
    {
     "arquivo": "tests/scripts/verify-supabase-functions-published.test.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": "docs/ROUTES.md",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
@@ -282,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/sicoob-ci.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    },
@@ -292,16 +296,12 @@
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/09-fluxos-sicoob.md",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 291
    },
    {
     "autor": "dependabot[bot]",
@@ -309,26 +309,26 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 2
+    "commits": 3
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 5886,
-  "arquivos_codigo": 3655,
-  "linhas_codigo": 567606,
-  "rotas": 167,
+  "arquivos_total": 5902,
+  "arquivos_codigo": 3667,
+  "linhas_codigo": 569724,
+  "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 128,
+  "itens_menu": 129,
   "modulos": 148,
-  "componentes": 1239,
-  "hooks": 431,
+  "componentes": 1243,
+  "hooks": 432,
   "edge_functions": 113,
-  "tabelas": 310,
-  "migrations": 725,
+  "tabelas": 313,
+  "migrations": 729,
   "cron_jobs": 45,
-  "testes": 1213,
+  "testes": 1217,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 980
@@ -819,8 +819,8 @@
    "linhas": 79
   },
   "src/components": {
-   "arquivos": 1190,
-   "linhas": 178938
+   "arquivos": 1193,
+   "linhas": 179724
   },
   "src/constants": {
    "arquivos": 3,
@@ -835,32 +835,32 @@
    "linhas": 1808
   },
   "src/hooks": {
-   "arquivos": 345,
-   "linhas": 52541
+   "arquivos": 346,
+   "linhas": 52707
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14241
   },
   "src/lib": {
-   "arquivos": 182,
-   "linhas": 24581
+   "arquivos": 184,
+   "linhas": 24792
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 126
   },
   "src/pages": {
-   "arquivos": 216,
-   "linhas": 56893
+   "arquivos": 217,
+   "linhas": 57498
   },
   "src/routes": {
    "arquivos": 9,
-   "linhas": 612
+   "linhas": 613
   },
   "src/services": {
-   "arquivos": 35,
-   "linhas": 5077
+   "arquivos": 36,
+   "linhas": 5214
   },
   "src/stores": {
    "arquivos": 6,
@@ -979,16 +979,16 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 111,
-   "linhas": 12061
+   "arquivos": 114,
+   "linhas": 12244
   },
   "tests/load": {
    "arquivos": 1,
    "linhas": 41
   },
   "tests/migrations": {
-   "arquivos": 2,
-   "linhas": 203
+   "arquivos": 3,
+   "linhas": 232
   },
   "tests/observability": {
    "arquivos": 1,
@@ -1178,7 +1178,7 @@
   },
   {
    "arquivo": "src/components/layout/SidebarReorganized.tsx",
-   "linhas": 839
+   "linhas": 845
   },
   {
    "arquivo": "src/data/mockData.ts",
@@ -1227,7 +1227,7 @@
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,
-  "arquivos_acima_500_linhas": 83
+  "arquivos_acima_500_linhas": 84
  },
  "todos": [
   {

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `560062a49c` · branch `main` · 2026-12-11 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b132cf89b` · branch `main` · 2026-12-11 15:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -266,6 +266,7 @@
 | `sicoob_approval_requests` | enabled | public: auth.uid() = requester_id<br>public: EXISTS ( SELECT 1 FROM profiles WHERE id = auth.uid() AND (role IN ('supervisor', 'dev', 'gestor_compras') OR (role = 'gerente_pa' A<br>authenticated: requester_id = auth.uid() OR approver_id = auth.uid() OR public.sicoob_current_actor_can_read_order(order_id) | public: auth.uid() = requester_id | authenticated: requester_id = auth.uid() OR public.sicoob_current_actor_can_approve_order(order_id, false) | — |
 | `sicoob_approval_worker_dispatches` | enabled | PUBLIC: false | PUBLIC: false | PUBLIC: false | PUBLIC: false |
 | `sicoob_budget_audit` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `sicoob_campaigns` | enabled | authenticated: public.user_can_access_cooperativa(cooperativa_id)<br>authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_ | authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_ | authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_ | authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_ |
 | `sicoob_centrais` | enabled | public: auth.role() = 'authenticated' | authenticated: public.is_admin((SELECT auth.uid())) AND (SELECT auth.jwt()) ->> 'aal' = 'aal2' | authenticated: public.is_admin((SELECT auth.uid())) AND (SELECT auth.jwt()) ->> 'aal' = 'aal2' | authenticated: public.is_admin((SELECT auth.uid())) AND (SELECT auth.jwt()) ->> 'aal' = 'aal2' |
 | `sicoob_delivery_allocations` | enabled | authenticated: public.sicoob_current_actor_can_receive_destination(destination_id) OR EXISTS ( SELECT 1 FROM public.sicoob_delivery_destinat | — | — | — |
 | `sicoob_delivery_destinations` | enabled | authenticated: public.sicoob_current_actor_can_view_all_consolidation(consolidation_id) OR public.sicoob_current_actor_can_receive_destinati | — | — | — |
@@ -277,6 +278,8 @@
 | `sicoob_manager_audit` | enabled | public: auth.uid() = manager_id<br>public: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `sicoob_order_artwork_versions` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
 | `sicoob_order_history` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role) OR EXISTS (SELECT 1 FROM public.sicoob_orders <br>authenticated: public.sicoob_current_actor_can_read_order(order_id) | public: auth.uid() = user_id | — | — |
+| `sicoob_order_incident_events` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_orde | — | — | — |
+| `sicoob_order_incidents` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
 | `sicoob_order_invoices` | enabled | authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
 | `sicoob_order_item_logs` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role) OR EXISTS (SELECT 1 FROM public.sicoob_orders <br>authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
 | `sicoob_order_items` | enabled | public: EXISTS ( SELECT 1 FROM public.sicoob_orders o WHERE o.id = sicoob_order_items.order_id AND ( o.pa_id = public.current_user_pa_id() O<br>authenticated: public.sicoob_current_actor_can_read_order(order_id) | — | — | — |
@@ -297,7 +300,7 @@
 | `store_rewards` | enabled | public: auth.uid() IS NOT NULL AND is_active = true | — | — | — |
 | `suppliers` | enabled | public: true | public: true | public: true | public: true |
 | `sync_jobs` | enabled | public: auth.uid() = created_by | — | — | — |
-| `system_settings` | enabled | authenticated: true<br>public: auth.role() = 'authenticated'<br>public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) |
+| `system_settings` | enabled | authenticated: true<br>public: auth.role() = 'authenticated'<br>public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: key = 'freight_table' | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) |
 | `t_ids` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `telemetry_events` | enabled | public: EXISTS ( SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role IN ('dev', 'supervisor', 'gestor_compras') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: true<br>authenticated: true | — | — |
 | `telemetry_logs` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role)<br>authenticated: auth.uid() = user_id | public: true<br>authenticated: auth.uid() = user_id | — | — |
@@ -313,14 +316,11 @@
 | `user_onboarding` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() |
 | `user_passkeys` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `user_preferences` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | — |
-| `user_rewards` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | — |
-| `user_roles` | enabled | authenticated: user_id = auth.uid()<br>authenticated: auth.uid() = user_id<br>public: public.has_role(auth.uid(), 'admin')<br>authenticated: public.has_role(auth.uid(), 'supervisor') OR public.has_role(auth.uid(), 'admin') | authenticated: public.is_admin_strict(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | authenticated: public.is_admin_strict(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | authenticated: public.is_admin_strict(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') |
-| `v_full_scope_grants` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
-| … +11 linhas — lista completa em `context.json` | | | | | |
+| … +14 linhas — lista completa em `context.json` | | | | | |
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 412 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 413 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -472,7 +472,7 @@
 - `supabase/functions/send-scheduled-reports/index.ts`
 - `supabase/functions/send-transactional-email/index.ts`
 - `supabase/functions/send-transactional-email/resolve.ts`
-- … +262 (lista completa em `context.json`)
+- … +263 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -827,9 +827,12 @@
 - `sicoob_current_actor_can_view_all_consolidation`
 - `sicoob_export_orders_for_actor`
 - `sicoob_inviter_can_issue`
+- `sicoob_open_order_incident`
 - `sicoob_order_exceeds_board_ceiling`
+- `sicoob_order_incident_before_write`
 - `sicoob_pa_notification_settings_set`
 - `sicoob_pa_slack_webhook`
+- `sicoob_transition_order_incident`
 - `snapshot_hardening_status`
 - `soft_delete_record`
 - `submit_quote_response`
@@ -934,9 +937,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | select, delete | `user_passkeys` |
 | grant | authenticated | select, insert | `quote_save_idempotency`, `search_analytics`, `search_analytics`, `pa_budget_entries`, `limit_increase_requests` |
 | grant | authenticated | select, insert, update | `cost_centers`, `notification_channels` |
-| grant | authenticated | select, insert, update, delete | `notification_preferences`, `quote_save_idempotency`, `catalog_marketing_terms`, `catalog_product_marketing`, `pa_budget_allocations`, `sicoob_centrais`, `ai_workflows`, `notification_templates`, `component_media`, `seller_bitrix_map` |
+| grant | authenticated | select, insert, update, delete | `notification_preferences`, `quote_save_idempotency`, `catalog_marketing_terms`, `catalog_product_marketing`, `pa_budget_allocations`, `sicoob_centrais`, `ai_workflows`, `notification_templates`, `component_media`, `seller_bitrix_map`, `sicoob_campaigns` |
 | grant | authenticated, anon | execute | `search_products_semantic`, `can_view_audit_logs`, `can_view_telemetry`, `can_view_connections`, `can_manage_connections` |
-| grant | authenticated, service_role | execute | `get_web_vitals_regression`, `audit_ownership_orphans`, `audit_rls_coverage`, `audit_rls_matrix`, `audit_security_definer_acl`, `assert_database_auditor`, `audit_rls_matrix`, `audit_rls_coverage`, `check_tables_rls`, `audit_actor_email`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `consume_step_up_token`, `log_full_scope_grant`, `log_rls_denial` … +56 |
+| grant | authenticated, service_role | execute | `get_web_vitals_regression`, `audit_ownership_orphans`, `audit_rls_coverage`, `audit_rls_matrix`, `audit_security_definer_acl`, `assert_database_auditor`, `audit_rls_matrix`, `audit_rls_coverage`, `check_tables_rls`, `audit_actor_email`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `consume_step_up_token`, `log_full_scope_grant`, `log_rls_denial` … +58 |
 | grant | authenticated, service_role | select | `v_full_scope_grants`, `catalog_marketing_term_usage`, `pa_budget_adjustments`, `pa_budget_adjustments` |
 | grant | authenticated, service_role | select, insert, update, delete | `personalization_simulations` |
 | grant | postgres, service_role | execute | `retry_failed_webhook_deliveries`, `cleanup_webhook_logs`, `auto_revoke_orphan_full_keys`, `cleanup_webhook_logs`, `retry_failed_webhook_deliveries`, `cleanup_webhook_logs` |
@@ -951,13 +954,13 @@ Middleware matcher (Next.js): nenhum
 | grant | supabase_auth_admin, service_role | execute | `create_default_notification_preferences` |
 | revoke | PUBLIC | all | `cleanup_old_notifications`, `get_web_vitals_summary`, `get_web_vitals_regression`, `retry_failed_webhook_deliveries`, `cleanup_webhook_logs`, `set_connections_auto_test_interval`, `set_connection_failure_window_minutes`, `get_auto_test_job_status`, `check_telemetry_regression`, `log_full_scope_grant`, `log_access_denied`, `record_dev_route_telemetry`, `auto_revoke_orphan_full_keys`, `log_rls_denial`, `audit_ownership_orphans` … +136 |
 | revoke | PUBLIC | execute | `check_sicoob_access_matrix`, `public`, `can_manage`, `can_view_all_sales`, `get_user_org_ids`, `has_role`, `is_admin`, `is_dev`, `is_kit_collaborator`, `is_kit_owner`, `is_supervisor_or_above`, `can_manage`, `can_view_all_sales`, `current_user_cooperativa_id`, `current_user_pa_id` … +11 |
-| revoke | PUBLIC, anon | all | `check_hardening_status`, `record_mcp_access_violation`, `assert_database_auditor`, `v_full_scope_grants`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `personalization_simulations`, `convert_quote_to_sicoob_order`, `mutate_sicoob_order_item`, `consolidate_sicoob_quotes`, `upsert_sicoob_order_shipment`, `ensure_default_favorite_list`, `retry_own_sicoob_export_job`, `bulk_update_quote_status_atomic`, `request_discount_approval_atomic` … +95 |
+| revoke | PUBLIC, anon | all | `check_hardening_status`, `record_mcp_access_violation`, `assert_database_auditor`, `v_full_scope_grants`, `copy_group_personalization_to_product`, `create_quote_version_atomic`, `personalization_simulations`, `convert_quote_to_sicoob_order`, `mutate_sicoob_order_item`, `consolidate_sicoob_quotes`, `upsert_sicoob_order_shipment`, `ensure_default_favorite_list`, `retry_own_sicoob_export_job`, `bulk_update_quote_status_atomic`, `request_discount_approval_atomic` … +97 |
 | revoke | PUBLIC, anon | execute | `is_order_owner_or_admin`, `consume_step_up_token`, `log_full_scope_grant`, `log_rls_denial`, `audit_security_definer_acl`, `audit_security_definer_acl`, `can_manage`, `get_user_pa_id`, `get_user_cooperative_id`, `get_user_singular_id`, `is_kit_owner`, `is_kit_collaborator`, `can_view_all_sales`, `current_user_cooperativa_id`, `current_user_pa_id` … +8 |
 | revoke | PUBLIC, anon, authenticated | all | `cleanup_security_logs`, `check_mcp_abuse_threshold`, `is_gestor_compras`, `is_gerente_pa`, `is_vendedor_role`, `current_user_pa_id`, `current_user_cooperativa_id`, `refresh_mv_benchmark_setorial`, `audit_rls_matrix`, `audit_rls_coverage`, `check_tables_rls`, `check_sicoob_access_matrix`, `audit_actor_email`, `get_enum_values`, `check_rls_enabled` … +123 |
 | revoke | PUBLIC, anon, authenticated | execute | `validate_order_status`, `log_order_status_change`, `record_public_token_failure`, `search_products_semantic`, `check_rate_limit`, `increment_webhook_endpoint_metrics`, `tg_sync_pa_budget_planejada`, `tg_recalc_pa_budget_states`, `tg_pa_budget_entries_immutable`, `tg_pa_budget_entries_competencia_aberta`, `tg_set_order_cost_center`, `tg_validate_order_allocations`, `tg_sicoob_order_budget_after_insert` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `guard_profile_authority_fields`, `convert_quote_to_sicoob_order_core_20261013`, `create_quote_version_atomic_core_20261013`, `apply_local_quote_approval_response_core_20261013`, `bulk_update_quote_status_atomic_core_20261013`, `approve_quote_with_pdf_atomic_core_20261013`, `request_discount_approval_atomic_core_20261013`, `respond_discount_approval_atomic_core_20261013`, `handle_row_version`, `guard_quote_governance_write`, `assert_quote_content_editable`, `guard_quote_item_content_write`, `guard_quote_personalization_content_write`, `assert_quote_transition`, `webhook_retry_claims` … +6 |
 | revoke | PUBLIC,anon,authenticated | all | `enqueue_sicoob_approval_event`, `claim_sicoob_approval_delivery`, `validate_sicoob_order_document`, `preserve_sicoob_artwork_requirement`, `sicoob_approval_worker_dispatches`, `dispatch_sicoob_approval_worker`, `monitor_sicoob_approval_worker`, `register_sicoob_clean_document`, `validate_sicoob_order_document`, `register_sicoob_clean_document` |
-| revoke | anon | all | `get_webhook_delivery_summary`, `get_app_health_summary`, `lookup_request_id`, `sales_goals`, `notification_preferences`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_product_marketing`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `search_analytics`, `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert` … +58 |
+| revoke | anon | all | `get_webhook_delivery_summary`, `get_app_health_summary`, `lookup_request_id`, `sales_goals`, `notification_preferences`, `pa_budgets`, `cooperativa_budgets`, `catalog_marketing_terms`, `catalog_product_marketing`, `catalog_marketing_term_usage`, `sicoob_rls_audit_logs`, `search_analytics`, `search_analytics`, `normalize_search_analytics_insert`, `normalize_search_analytics_insert` … +61 |
 | revoke | anon | execute | `check_sicoob_access_matrix`, `public`, `sync_external_connections_from_credentials`, `sync_external_connections_from_credentials`, `seed_qa_scenario`, `send_notification`, `ensure_default_favorite_list`, `acquire_ai_quota`, `create_organization_with_owner`, `generate_sicoob_performance_report` |
 | revoke | anon | select, insert, update | `integration_credentials` |
 | revoke | anon, authenticated | all | `sicoob_approval_delegations`, `sicoob_actor_can_approve`, `webauthn_challenges`, `sicoob_actor_can_approve` |
@@ -1336,6 +1339,9 @@ Middleware matcher (Next.js): nenhum
 | `webauthn_challenges` | `created_at` |
 | `audit_evidence` | `created_at`, `updated_at` |
 | `seller_bitrix_map` | `updated_at`, `updated_by` |
+| `sicoob_order_incidents` | `created_at`, `updated_at` |
+| `sicoob_order_incident_events` | `created_at` |
+| `sicoob_campaigns` | `created_at`, `created_by`, `updated_at` |
 | `admin_audit_log_default` | `created_at` |
 | `admin_audit_log_y2024` | `created_at` |
 | `admin_audit_log_y2025` | `created_at` |

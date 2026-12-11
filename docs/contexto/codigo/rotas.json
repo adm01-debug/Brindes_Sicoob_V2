@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 167,
+  "urls": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 128,
+  "itens_menu": 129,
   "lazy": 85
  },
  "urls": [
@@ -3842,6 +3842,7 @@
     "useDuplicateEntity",
     "useEditUserDialog",
     "useEffect",
+    "useFreightTable",
     "useMemo",
     "useMutation",
     "useNavigate",
@@ -3869,6 +3870,7 @@
     "useDevAccessAudit",
     "useDiscountApproval",
     "useDuplicateEntity",
+    "useFreightTable",
     "usePasswordBreachCheck",
     "usePasswordResetRequests",
     "useSearchAsYouType",
@@ -3919,7 +3921,7 @@
     "supervisor",
     "vendedor"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -7362,6 +7364,70 @@
    "arquivos_puxados": 46
   },
   {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/gestor/campanhas",
+   "componente": null,
+   "arquivo": "src/pages/sicoob/admin/CampaignsPage.tsx",
+   "definida_em": "src/routes/config/sicoob-rbac.ts",
+   "hooks": [
+    "useAuth",
+    "useAuthAAL",
+    "useCallback",
+    "useCmsConfig",
+    "useContext",
+    "useEffect",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useState",
+    "useSyncExternalStore",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "hooks_locais": [
+    "useAuth",
+    "useAuthAAL",
+    "useCmsConfig",
+    "useUserProfile",
+    "useUserRoles"
+   ],
+   "tabelas": [
+    "cms_config",
+    "cooperativas",
+    "cost_centers",
+    "pa_budget_allocations",
+    "postos_atendimento",
+    "profiles",
+    "sicoob_campaigns",
+    "sicoob_orders",
+    "user_roles"
+   ],
+   "rpcs": [
+    "get_sicoob_access_state",
+    "pa_budget_replace_allocations"
+   ],
+   "edges": [
+    "crm-db-bridge",
+    "external-db-bridge",
+    "log-login-attempt"
+   ],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [
+    "admin",
+    "dialog",
+    "manager"
+   ],
+   "arquivos_puxados": 45
+  },
+  {
    "protegida": true,
    "wrappers": [],
    "pai": null,
@@ -9345,6 +9411,7 @@
     "useCustomizationPriceV2",
     "useDuplicateKitDetector",
     "useEffect",
+    "useFreightTable",
     "useKitAutoSave",
     "useKitBuilder",
     "useKitBuilderQueries",
@@ -9398,6 +9465,7 @@
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
     "useDuplicateKitDetector",
+    "useFreightTable",
     "useKitAutoSave",
     "useKitBuilder",
     "useKitBuilderQueries",
@@ -9435,6 +9503,7 @@
     "kit_variants",
     "profiles",
     "role_permissions",
+    "system_settings",
     "user_roles"
    ],
    "rpcs": [
@@ -9468,7 +9537,7 @@
     "supervisor",
     "tooltip"
    ],
-   "arquivos_puxados": 171
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,
@@ -13164,8 +13233,10 @@
     "useMemo",
     "useMutation",
     "useNavigate",
+    "useOpenOrderIncident",
     "useOrderComments",
     "useOrderDetailController",
+    "useOrderIncidents",
     "useOrderInvoices",
     "useOrderLogistics",
     "useOrderLogisticsTracking",
@@ -13191,6 +13262,7 @@
     "useState",
     "useSyncExternalStore",
     "useToast",
+    "useTransitionOrderIncident",
     "useUpdateSicoobOrderStatus",
     "useUpdateSicoobShipment",
     "useUserProfile",
@@ -13206,7 +13278,9 @@
     "useCmsConfig",
     "useCustomizationPriceReactive",
     "useCustomizationPriceV2",
+    "useOpenOrderIncident",
     "useOrderComments",
+    "useOrderIncidents",
     "useOrderInvoices",
     "useOrderLogistics",
     "useOrderLogisticsTracking",
@@ -13225,6 +13299,7 @@
     "useSicoobOrderItems",
     "useSicoobShipment",
     "useToast",
+    "useTransitionOrderIncident",
     "useUpdateSicoobOrderStatus",
     "useUpdateSicoobShipment",
     "useUserProfile",
@@ -13255,6 +13330,8 @@
     "sicoob_approval_requests",
     "sicoob_order_artwork_versions",
     "sicoob_order_history",
+    "sicoob_order_incident_events",
+    "sicoob_order_incidents",
     "sicoob_order_invoices",
     "sicoob_order_item_logs",
     "sicoob_order_items",
@@ -13284,12 +13361,15 @@
     "reject_sicoob_order_without_approval",
     "request_sicoob_order_approval",
     "sicoob_current_actor_approval_authority",
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident",
     "transition_sicoob_order_status"
    ],
    "edges": [
     "crm-db-bridge",
     "external-db-bridge",
     "log-login-attempt",
+    "secure-upload",
     "send-transactional-email",
     "sicoob-document-ingest",
     "sicoob-reorder",
@@ -13305,7 +13385,7 @@
     "manager",
     "status"
    ],
-   "arquivos_puxados": 145
+   "arquivos_puxados": 150
   },
   {
    "protegida": true,
@@ -14518,6 +14598,20 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/BusinessIntelligencePage.tsx"
+  },
+  {
+   "rotulo": "Campanhas",
+   "destino": "/gestor/campanhas",
+   "grupo": null,
+   "papeis": [
+    "comprador_singular",
+    "dev",
+    "gestor_compras",
+    "supervisor"
+   ],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "resolve_para": "src/pages/sicoob/admin/CampaignsPage.tsx"
   },
   {
    "rotulo": "Campanhas",

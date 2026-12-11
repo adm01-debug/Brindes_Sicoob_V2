@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (3400)",
+   "TypeScript (3412)",
    "Markdown (980)",
-   "SQL (790)",
+   "SQL (794)",
    "JSON (299)",
    "JavaScript (182)",
    "Python (76)",
@@ -1293,7 +1293,7 @@
   {
    "arquivo": "docs/ROUTES.md",
    "titulo": "🗺️ Mapa Automático de Rotas",
-   "linhas": 180
+   "linhas": 181
   },
   {
    "arquivo": "docs/RUNBOOK.md",
@@ -2558,6 +2558,7 @@
    "/convite/:token",
    "/demonstracao",
    "/dossie/:token",
+   "/gestor/campanhas",
    "/kit/:token",
    "/lista-publica/:token",
    "/login",
@@ -2607,6 +2608,15 @@
      "comprador_singular",
      "dev",
      "gerente_pa",
+     "gestor_compras",
+     "supervisor"
+    ]
+   },
+   {
+    "rotulo": "Campanhas",
+    "papeis": [
+     "comprador_singular",
+     "dev",
      "gestor_compras",
      "supervisor"
     ]

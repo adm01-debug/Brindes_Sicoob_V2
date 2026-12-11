@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `560062a49c` · branch `main` · 2026-12-11 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7b132cf89b` · branch `main` · 2026-12-11 15:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +632 linhas — lista completa em `context.json` | | | | | | |
+| … +637 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| … +2054 linhas — lista completa em `context.json` | | |
+| … +2089 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -848,6 +848,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_webhook_configs_limite | BEFORE INSERT | `webhook_configs` | `webhook_configs_limite_de_destinos` |  |
 | trg_webhook_configs_updated_at | BEFORE UPDATE | `webhook_configs` | `update_updated_at_column` |  |
 | trg_component_media_updated_at | BEFORE UPDATE | `component_media` | `update_updated_at_column` |  |
+| sicoob_order_incidents_before_write | BEFORE INSERT OR UPDATE | `sicoob_order_incidents` | `sicoob_order_incident_before_write` |  |
+| sicoob_campaigns_before_update | BEFORE UPDATE | `sicoob_campaigns` | `sicoob_campaigns_touch_updated_at` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -1131,6 +1133,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ai_workflows` | `status` | `active`, `draft`, `paused` | `draft` |
 | `ai_workflows` | `last_run_status` | `error`, `partial`, `success` |  |
 | `audit_evidence` | `status` | `descartado`, `pendente`, `validado` | `pendente` |
+| `sicoob_order_incidents` | `status` | `aberta`, `aguardando_cooperado`, `em_analise`, `reaberta`, `recusada`, `resolvida` | `aberta` |
+| `sicoob_order_incident_events` | `from_status` | **livre (sem enum/CHECK)** |  |
+| `sicoob_order_incident_events` | `to_status` | **livre (sem enum/CHECK)** |  |
+| `sicoob_campaigns` | `status` | `ativa`, `cancelada`, `encerrada`, `rascunho` | `rascunho` |
 | `admin_audit_log_default` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2024` | `status` | **livre (sem enum/CHECK)** |  |
 | `admin_audit_log_y2025` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1153,9 +1159,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 ### E.2 Mapas de transição declarados no código
 
+- **TRANSITION_LABEL** (`src/components/sicoob/orders/OrderIncidentsTab.tsx`):
+  ```ts
+  aberta: 'Aberta', em_analise: 'Iniciar análise', aguardando_cooperado: 'Aguardar cooperado', resolvida: 'Resolver', recusada: 'Recusar', reaberta: 'Reabrir',
+  ```
 - **VALID_TRANSITIONS** (`src/constants/orders.ts`):
   ```ts
   rascunho: ["enviado_gestor", "cancelado"], enviado_gestor: ["aprovado_gestor", "rascunho", "cancelado"], aprovado_gestor: ["enviado_vendedor", "cancelado"], enviado_vendedor: ["em_producao", "cancelado"], em_producao: ["em_separacao", "cancelado"], em_separacao: ["em_transporte", "cancelado"], em_transporte: ["entregue", "cancelado"], entregue: ["concluido", "cancelado"], concluido: [], cancelado: [],
+  ```
+- **INCIDENT_TRANSITIONS** (`src/lib/sicoob/orderIncidents.ts`):
+  ```ts
+  aberta: ['em_analise', 'recusada'], reaberta: ['em_analise', 'recusada'], em_analise: ['aguardando_cooperado', 'resolvida', 'recusada'], aguardando_cooperado: ['em_analise', 'resolvida', 'recusada'], resolvida: ['reaberta'], recusada: ['reaberta'],
   ```
 - **aiWorkflowRunner** (`src/services/AiWorkflowRunner.ts`):
   ```ts
@@ -1373,8 +1387,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aprovado_gestor` | escreve | `src/pages/GestorApprovalsPage.tsx` |
 | `status` | `archived` | compara | `src/pages/KitLibraryPage.tsx` |
 | `status` | `atencao` | compara | `src/components/admin/telemetry/ServiceLevelsCard.tsx` |
+| `status` | `ativa` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `blocked` | compara, escreve | `src/components/admin/telemetry/OptimizationRunsPanel.tsx`<br>`src/pages/admin/qa/QARunDetailPage.tsx`<br>`src/pages/admin/telemetry/useOptimizationQueue.ts`<br>`supabase/functions/process-scheduled-reports/index.ts`<br>`supabase/functions/process-scheduled-reports/manual-send.ts`<br>… +2 |
 | `status` | `bom` | compara, escreve | `src/components/admin/telemetry/ServiceLevelsCard.tsx`<br>`src/hooks/infrastructure/useServiceLevels.ts` |
+| `status` | `cancelada` | compara | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `cancelado` | compara, escreve, filtra | `src/components/orders/OrderCard.tsx`<br>`src/components/orders/OrderTrackingTimeline.tsx`<br>`src/hooks/bi/useClientBI.ts`<br>`src/hooks/useClientOrdersHistory.ts`<br>`src/hooks/useClientsPortfolioKpis.ts`<br>… +1 |
 | `status` | `cancelled` | compara, escreve | `src/components/admin/connections/IssueMcpKeyForm.tsx`<br>`src/components/admin/security/keys/RotateMcpKeyDialog.tsx`<br>`src/components/admin/security/keys/UpdateMcpKeyDialog.tsx`<br>`src/components/common/StatusTimeline.tsx`<br>`src/components/orders/OrderStatusTimeline.tsx`<br>… +6 |
 | `status` | `clean` | compara | `supabase/functions/sicoob-document-ingest/registration-state.ts` |
@@ -1459,7 +1475,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `processing` | compara, filtra | `src/components/orders/BatchExportDialog.tsx`<br>`src/components/ui/StatusBadge.tsx`<br>`supabase/functions/process-batch-export/index.ts` |
 | `status` | `pronto_orcamento` | compara | `src/components/cart/CartHealthChecklist.tsx` |
 | `status` | `quote` | compara | `src/components/dashboard/MyClientsWidget.tsx` |
-| `status` | `rascunho` | compara | `src/components/orders/OrderStatsBar.tsx` |
+| `status` | `rascunho` | compara, escreve | `src/components/orders/OrderStatsBar.tsx`<br>`src/pages/sicoob/admin/CampaignsPage.tsx` |
 | `status` | `rate_limited` | escreve | `supabase/functions/e2e-cleanup/index.ts` |
 | `status` | `received` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
 | `status` | `received_with_issues` | compara | `src/pages/sicoob/GestorConsolidatedOrdersPage.tsx` |
@@ -1468,9 +1484,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `rejected` | compara, escreve | `src/components/admin/DiscountManagementPanel.tsx`<br>`src/components/admin/PasswordResetApproval.tsx`<br>`src/components/dashboard/QuickActionsPanel.tsx`<br>`src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/quotes/QuoteApprovalCard.tsx`<br>… +15 |
 | `status` | `rejected_singular` | compara | `src/components/quotes/QuoteApprovalNotes.tsx`<br>`src/components/quotes/QuoteNextActionBanner.tsx`<br>`src/components/quotes/QuoteStatusTimeline.tsx` |
 | `status` | `revision` | compara | `src/components/orders/PilotApprovalPanel.tsx`<br>`src/components/sicoob/orders/OrderPilotApprovalsTab.tsx` |
-| `status` | `revoked` | compara, escreve | `src/components/admin/security/keys/McpKeyRow.tsx`<br>`src/components/admin/security/keys/useMcpKeys.ts`<br>`src/components/kit-builder/KitShareLinkDialog.tsx`<br>`src/components/quotes/QuoteApprovalLinkCard.tsx`<br>`src/hooks/useKitShare.ts`<br>… +3 |
-| `status` | `running` | compara, escreve | `src/components/admin/connections/SmokeTestChecklist.tsx`<br>`src/components/admin/telemetry/OptimizationQueuePanel.tsx`<br>`supabase/functions/sicoob-seed-qa/index.ts`<br>`tests/p0/_mocks.ts` |
-| … +146 linhas — lista completa em `context.json` | | | |
+| … +148 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1620,7 +1634,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CategoriaDePlay | descoberta \| ancoragem \| urgencia \| fechamento \| relacionamento \| objection | `src/lib/sales/roteiro-de-objecao.ts` |
 | LetraBrinde | B \| R \| I \| N \| D \| E | `src/lib/sales/roteiro-de-objecao.ts` |
 | RlsOperation | SELECT \| INSERT \| UPDATE \| DELETE | `src/lib/security/rls-denial-logger.ts` |
+| CampaignFeasibility | sem_prazo \| viavel \| apertado \| inviavel | `src/lib/sicoob/campaignTimeline.ts` |
 | InvitationField | email \| cooperative \| role \| pa \| expiry | `src/lib/sicoob/invitationForm.ts` |
+| INCIDENT_CATEGORIES | { value: 'avaria', label: 'Avaria' }, { value: 'falta', label: 'Falta de item' }, { value: 'troca', label: 'Item trocado' }, { value: 'atraso', label: 'Atraso na entrega' }, { value: 'divergencia', label: 'Divergência de especificação' }, | `src/lib/sicoob/orderIncidents.ts` |
+| INCIDENT_STATUSES | { value: 'aberta', label: 'Aberta' }, { value: 'em_analise', label: 'Em análise' }, { value: 'aguardando_cooperado', label: 'Aguardando cooperado' }, { value: 'resolvida', label: 'Resolvida' }, { value: 'recusada', label: 'Recusada' }, { value: 'reaberta', label: 'Reaberta' }, | `src/lib/sicoob/orderIncidents.ts` |
+| INCIDENT_SOLUTIONS | { value: 'reposicao', label: 'Reposição' }, { value: 'coleta', label: 'Coleta' }, { value: 'credito', label: 'Crédito' }, { value: 'reembolso', label: 'Reembolso' }, { value: 'sem_acao', label: 'Sem ação' }, | `src/lib/sicoob/orderIncidents.ts` |
 | PaBudgetState | loading \| unavailable \| unconfigured \| configured | `src/lib/sicoob/paBudgetState.ts` |
 | SLA_APPROVAL_STAGES | "pending", "waiting_approval", "escalated_to_board" | `src/lib/sicoob/sla-cycle.ts` |
 | AlertSeverity | warn \| crit | `src/lib/telemetry/bridgeAlertThresholds.ts` |
@@ -1644,6 +1662,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MagicUpCurationStatus | draft \| good \| favorite \| internal-approved \| sent-to-client \| client-approved \| client-rejected \| needs-adjustment | `src/pages/magic-up/magicUpStrategy.ts` |
 | MagicUpCampaignStatus | draft \| review \| sent \| approved \| rejected | `src/pages/magic-up/magicUpStrategy.ts` |
 | MAGIC_UP_PUBLIC_REACTIONS | "👍", "❤️", "🔥", "💡" | `src/services/magic-up/magicUpPublicShareService.ts` |
+| CampaignStatus | rascunho \| ativa \| encerrada \| cancelada | `src/services/sicoob/campaignService.ts` |
 | SicoobDocumentPurpose | invoice_pdf \| invoice_xml \| delivery_proof | `src/services/sicoob/documentIngestService.ts` |
 | SicoobLogisticsStatus | pending \| in_transit \| delivered | `src/services/sicoob/logisticsReportService.ts` |
 | SICOOB_UI_ROLE_CHOICES | { role: "gestor_singular", label: "Gestor Singular" }, { role: "gestor_pa", label: "Gestor PA" }, { role: "vendedor", label: "Vendedor" }, { role: "supervisor", label: "Supervisor" }, | `src/services/sicoob/userService.ts` |
@@ -2191,6 +2210,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reason` | min | `src/pages/sicoob/PAWalletPage.tsx` |
 | `invitation-email` | type=email | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
 | `invitation-expiry` | type=number, min=1, max=168, step=1 | `src/pages/sicoob/SicoobInvitationsPage.tsx` |
+| `camp-data-evento` | type=date | `src/pages/sicoob/admin/CampaignsPage.tsx` |
+| `camp-data-limite` | type=date | `src/pages/sicoob/admin/CampaignsPage.tsx` |
+| `camp-verba` | type=number, min=0, step=0.01 | `src/pages/sicoob/admin/CampaignsPage.tsx` |
+| `camp-prazo-preparo` | type=number, min=1 | `src/pages/sicoob/admin/CampaignsPage.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
 
@@ -2223,6 +2246,10 @@ _nenhum item encontrado_
 - **DiscountManagementPanel()** — `src/components/admin/DiscountManagementPanel.tsx`
   ```
   const navigate = useNavigate(); const { limits, isLoading: limitsLoading, fetchAllLimits, setLimit, deleteLimit } = useSellerDiscountLimits(); const { pendingRequests, isLoading: requestsLoading, fetchPendingRequests, respondToApproval } = useDiscountApproval(); const [sellers, setSellers] = useState<SellerProfile[]>([]); const [searchTerm, setSearchTerm] = useState(""); const [approvalFilter, setApprovalFilter] = useState<ApprovalFilter>("all"); const [editDialog, setEditDialog] = useState<Edit …
+  ```
+- **alterarPreco(method: FreightMethod, index: number, price: string)** — `src/components/admin/FreightTableEditor.tsx`
+  ```
+  const valor = Number(price.replace(',', '.')); setTable((atual) => ({ ...atual, [method]: atual[method].map((band, i) => i === index ? { ...band, price: Number.isFinite(valor) && valor >= 0 ? valor : band.price } : band, ), }));
   ```
 - **applyRepair()** — `src/components/admin/OwnershipRepairDialog.tsx`
   ```
@@ -3183,6 +3210,10 @@ _nenhum item encontrado_
 - **valoresIniciais(tracking: OrderLogisticsTracking | null)** — `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx`
   ```
   return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };
+  ```
+- **canRunTransition(incident: SicoobOrderIncident, target: IncidentStatus, canManage: boolean, actorId?: string)** — `src/components/sicoob/orders/OrderIncidentsTab.tsx`
+  ```
+  if (incidentIsGestorOnly(target)) return canManage; if (target !== 'reaberta') return true; if (!canReopenIncident(incident.resolvido_em)) return false; return canManage || incident.aberto_por === actorId;
   ```
 - **TotalPrice({ result }: { result: TechniqueComparisonResult })** — `src/components/simulator/wizard/ComparisonCard.tsx`
   ```
@@ -4188,6 +4219,18 @@ _nenhum item encontrado_
   ```
   const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }
   ```
+- **canTransitionIncident(from: IncidentStatus, to: IncidentStatus)** — `src/lib/sicoob/orderIncidents.ts`
+  ```
+  return allowedIncidentTransitions(from).includes(to);
+  ```
+- **incidentIsGestorOnly(to: IncidentStatus)** — `src/lib/sicoob/orderIncidents.ts`
+  ```
+  return INCIDENT_GESTOR_ONLY.includes(to);
+  ```
+- **validateIncidentDraft(input: { categoria: IncidentCategory | ''; descricao: string; evidencias: string[]; })** — `src/lib/sicoob/orderIncidents.ts`
+  ```
+  if (!input.categoria) return 'Escolha a categoria da ocorrência.'; const descricao = input.descricao.trim(); if (descricao.length < 10) return 'Descreva a ocorrência com pelo menos 10 caracteres.'; if (descricao.length > 4000) return 'A descrição passa de 4000 caracteres.'; if (input.evidencias.length > 5) return 'Envie no máximo 5 evidências.'; const invalida = input.evidencias.find((url) => !/^https?:\/\//i.test(url)); if (invalida) return `Evidência inválida: ${invalida}`; return null;
+  ```
 - **shouldShow(userRoles: AppRole[])** — `src/lib/system/dev-gate/DevInfraGate.ts`
   ```
   if (!this.hasAccess(userRoles)) return false; const cacheKey = this.generateCacheKey(userRoles); const cachedResult = this.cache.get(cacheKey); if (cachedResult !== undefined) return cachedResult; const finalResult = this.evaluateProviders(); // Cache limitado para evitar crescimento infinito do Map se roles variarem muito (leak prevention) if (this.cache.size > 100) this.cache.clear(); this.cache.set(cacheKey, finalResult); return finalResult;
@@ -4431,6 +4474,10 @@ _nenhum item encontrado_
 - **ValidationMessage({ id, message }: { id: string; message?: string })** — `src/pages/sicoob/SicoobInvitationsPage.tsx`
   ```
   if (!message) return null; return ( <p id={id} role="alert" className="text-sm text-destructive"> {message} </p> );
+  ```
+- **invalidate()** — `src/pages/sicoob/admin/CampaignsPage.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ['sicoob_campaigns'] });
   ```
 - **invalidate()** — `src/pages/sicoob/admin/CostCentersPage.tsx`
   ```
@@ -5172,6 +5219,8 @@ _nenhum item encontrado_
 | `ERRO_DESCONHECIDO` | `'erro desconhecido'` | `src/components/sicoob/BudgetEntriesDialog.tsx` |
 | `SEM_INFORMACAO` | `'não informado'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
 | `VAZIO` | `'Nenhum detalhe de entrega informado.'` | `src/components/sicoob/orders/OrderDeliveryDetailsCard.tsx` |
+| `EVIDENCE_FOLDER` | `'order-incidents'` | `src/components/sicoob/orders/OrderIncidentDialog.tsx` |
+| `MAX_EVIDENCES` | `5` | `src/components/sicoob/orders/OrderIncidentDialog.tsx` |
 | `BUCKET_DOCUMENTOS` | `'sicoob-order-documents'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `SEM_INFORMACAO` | `'—'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
 | `LISTA_VAZIA` | `'Nenhuma baixa registrada.'` | `src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx` |
@@ -5289,9 +5338,7 @@ _nenhum item encontrado_
 | `PROCESSING_ERROR_RESET_DELAY_MS` | `3000` | `src/hooks/useVoiceAgent.ts` |
 | `SESSION_START_TIMEOUT_MS` | `4000` | `src/hooks/useVoiceAgent.ts` |
 | `MAX_HISTORY` | `100` | `src/hooks/useVoiceCommandHistory.ts` |
-| `RECENT_LIMIT` | `5` | `src/hooks/useVoiceCommandHistory.ts` |
-| `FREQUENT_LIMIT` | `6` | `src/hooks/useVoiceCommandHistory.ts` |
-| … +325 linhas — lista completa em `context.json` | | |
+| … +330 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5565,6 +5612,8 @@ _nenhum item encontrado_
 | `if (attempt < maxRetries) await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));` | `src/lib/external-db/products-detail.ts` |
 | `await new Promise(resolve => setTimeout(resolve, 1000 * consecutiveErrors));` | `src/lib/external-db/products.ts` |
 | `const DIA_EM_MS = 24 * 60 * 60 * 1000;` | `src/lib/orders/purchasing-sla.ts` |
+| `const MS_POR_DIA = 24 * 60 * 60 * 1000;` | `src/lib/sicoob/campaignTimeline.ts` |
+| `return new Date(base.getTime() + INCIDENT_REOPEN_WINDOW_DAYS * 24 * 60 * 60 * 1000);` | `src/lib/sicoob/orderIncidents.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/pages/ProductDetail.tsx` |
 | `gcTime: 30 * 60 * 1000,` | `src/pages/ProductMatchPage.tsx` |
 | `staleTime: 10 * 60 * 1000,` | `src/pages/ProductMatchPage.tsx` |
@@ -5595,9 +5644,7 @@ _nenhum item encontrado_
 | `const exp = agora + (params.expiracaoSegundos ?? 12 * 60 * 60);` | `supabase/functions/_shared/web-push.ts` |
 | `const expiresAt = new Date(Date.now() + hours * 60 * 60 * 1000).toISOString();` | `supabase/functions/block-ip-temporarily/index.ts` |
 | `Date.now() - STALE_SECRET_DAYS * 24 * 60 * 60 * 1000,` | `supabase/functions/connections-health-check/index.ts` |
-| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/connections-health-check/index.ts` |
-| `const since = new Date(Date.now() - DEDUPE_WINDOW_HOURS * 60 * 60 * 1000)` | `supabase/functions/connections-health-check/index.ts` |
-| … +142 linhas — lista completa em `context.json` | |
+| … +145 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -5968,6 +6015,8 @@ _nenhum item encontrado_
 | Erro ao excluir cupom | `src/components/admin/CouponManager.tsx` |
 | Erro ao salvar cupom | `src/components/admin/CouponManager.tsx` |
 | ; import { Button } from  | `src/components/admin/DevAccessAuditAlert.tsx` |
+| Erro ao salvar a tabela de frete | `src/components/admin/FreightTableEditor.tsx` |
+| Nenhuma linha gravada; verifique a permissao de supervisor. | `src/components/admin/FreightTableEditor.tsx` |
 |  className= | `src/components/admin/GroupPersonalizationManager.tsx` |
 | Erro ao enviar imagem | `src/components/admin/ImageUploadButton.tsx` |
 | Erro ao remover imagem | `src/components/admin/ImageUploadButton.tsx` |
@@ -6047,9 +6096,7 @@ _nenhum item encontrado_
 |  aria-live= | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | ; import {   Activity,   Clock,   Copy,   Lock,   PlayCircle,   RefreshCw,   ShieldAlert,   Zap,   CheckCircle2,   XCircle, } from  | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
 | Falha de rede ao chamar secrets-manager | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| Não foi possível copiar | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| secrets-manager falhou | `src/components/admin/connections/SecretsManagerHealthPanel.tsx` |
-| … +1175 linhas — lista completa em `context.json` | |
+| … +1186 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6160,7 +6207,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8691 testes em 997 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8716 testes em 1001 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6464,7 +6511,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +697 linhas — lista completa em `context.json` | | |
+| … +701 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6537,6 +6584,7 @@ _nenhum item encontrado_
 | `invoke(` | `src/components/search/VisualSearchButton.tsx` |
 | `invoke(` | `src/components/search/useGlobalSearch.ts` |
 | `slack.com` | `src/components/sicoob/ManagerNotificationChannelsCard.tsx` |
+| `invoke(` | `src/components/sicoob/orders/OrderIncidentDialog.tsx` |
 | `invoke(` | `src/contexts/AuthContext.tsx` |
 | `notifySignedInUser` | `src/contexts/AuthContext.tsx` |
 | `invoke(` | `src/contexts/DevChallengeContext.tsx` |
@@ -6976,4 +7024,4 @@ _nenhum item encontrado_
 | Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| … +542 linhas — lista completa em `context.json` | |
+| … +548 linhas — lista completa em `context.json` | |

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 431,
+ "total": 432,
  "hooks": [
   {
    "arquivo": "docs/plano-implementacao/plano-copiloto-vendas-sussurro-150-etapas-20261016/motor-nao-executado/useCopilotQuote.ts",
@@ -1744,7 +1744,7 @@
     "useUserRoles"
    ],
    "canais_realtime": [],
-   "usado_por": 177,
+   "usado_por": 179,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/AuthEntry.tsx",
@@ -3809,6 +3809,37 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/sicoob/GestorComprasMetrics.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/sicoob/useOrderIncidents.ts",
+   "hooks_exportados": [
+    "useOpenOrderIncident",
+    "useOrderIncidents",
+    "useTransitionOrderIncident"
+   ],
+   "linhas": 166,
+   "dominio": "hooks/sicoob",
+   "tabelas": [
+    "sicoob_order_incident_events",
+    "sicoob_order_incidents"
+   ],
+   "rpcs": [
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "src/components/sicoob/orders/OrderIncidentsTab.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -6356,9 +6387,12 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/admin/FreightTableEditor.tsx",
+    "src/components/kit-builder/FreightEstimator.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useGenericFuzzySearch.ts",
@@ -10886,7 +10920,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 26,
    "usado_por_arquivos": [
     "src/components/admin/CouponManager.tsx",
     "src/components/admin/OwnershipRepairDialog.tsx",
@@ -10897,6 +10931,7 @@
     "src/components/admin/suppliers-manager/useSuppliersManager.ts",
     "src/components/common/GlobalConfirmDialog.tsx",
     "src/components/sicoob/LimitIncreaseApprovalsCard.tsx",
+    "src/components/sicoob/orders/OrderIncidentsTab.tsx",
     "src/hooks/useSmartNavigation.ts",
     "src/pages/KitBuilderPage.tsx",
     "src/pages/admin/AdminCMSPage.tsx",
@@ -10910,6 +10945,7 @@
     "src/pages/admin/sicoob/tabs/CooperativasTab.tsx",
     "src/pages/admin/sicoob/tabs/PAsTab.tsx",
     "src/pages/sicoob/GestorApprovalsPage.tsx",
+    "src/pages/sicoob/admin/CampaignsPage.tsx",
     "src/pages/sicoob/admin/CostCentersPage.tsx",
     "src/pages/sicoob/orders/OrderDetailPage.tsx"
    ],

@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 725,
+ "migrations": 729,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -491,6 +491,7 @@
   "sicoob_actor_has_active_approval_delegation",
   "sicoob_actor_is_active",
   "sicoob_assert_current_reorder_items",
+  "sicoob_campaigns_touch_updated_at",
   "sicoob_current_actor_approval_authority",
   "sicoob_current_actor_can_approve_order",
   "sicoob_current_actor_can_issue_invitation",
@@ -503,9 +504,12 @@
   "sicoob_export_orders_for_actor",
   "sicoob_guard_reorder_catalog_validity",
   "sicoob_inviter_can_issue",
+  "sicoob_open_order_incident",
   "sicoob_order_exceeds_board_ceiling",
+  "sicoob_order_incident_before_write",
   "sicoob_pa_notification_settings_set",
   "sicoob_pa_slack_webhook",
+  "sicoob_transition_order_incident",
   "snapshot_hardening_status",
   "soft_delete_record",
   "submit_quote_response",
@@ -1798,6 +1802,13 @@
    "funcao": "update_updated_at_column"
   },
   {
+   "nome": "sicoob_campaigns_before_update",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "sicoob_campaigns",
+   "funcao": "sicoob_campaigns_touch_updated_at"
+  },
+  {
    "nome": "tr_sicoob_centrais_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1845,6 +1856,13 @@
    "evento": "update or delete",
    "tabela": "sicoob_order_artwork_versions",
    "funcao": "protect_sicoob_order_artwork_version"
+  },
+  {
+   "nome": "sicoob_order_incidents_before_write",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "sicoob_order_incidents",
+   "funcao": "sicoob_order_incident_before_write"
   },
   {
    "nome": "tr_freeze_sicoob_order_items_pending_approval",
@@ -9696,7 +9714,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "sicoob-seed",
     "sicoob-seed-qa"
@@ -35741,6 +35759,164 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "sicoob_campaigns": {
+   "colunas": {
+    "cooperativa_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "cooperativas"
+    },
+    "cost_center_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "cost_centers"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "created_by": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "data_evento": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "data_limite_recebimento": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "nome": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "objetivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pa_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "postos_atendimento"
+    },
+    "prazo_preparo_dias": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "publico_alvo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "responsavel_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'rascunho'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "verba_total": {
+     "tipo": "numeric(14, 2)",
+     "nn": true,
+     "pk": false,
+     "default": "0",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_campaigns_select",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sicoob_campaigns_write",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_campaigns_ativas_idx",
+     "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_campaigns_coop_idx",
+     "colunas": "cooperativa_id, data_evento DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "cooperativa_id->cooperativas",
+    "cost_center_id->cost_centers",
+    "created_by->auth",
+    "pa_id->postos_atendimento",
+    "responsavel_id->auth"
+   ],
+   "criada_em": "20261211080000_plb13_campanha_institucional.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "sicoob_campaigns_before_update"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "sicoob_centrais": {
    "colunas": {
     "code": {
@@ -37170,6 +37346,250 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "sicoob_order_incident_events": {
+   "colunas": {
+    "actor_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "from_status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "incident_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_incidents"
+    },
+    "note": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "solucao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "to_status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_order_incident_events_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_order_incident_events_incident_idx",
+     "colunas": "incident_id, created_at",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "actor_id->auth",
+    "incident_id->sicoob_order_incidents"
+   ],
+   "criada_em": "20261210120000_plb27_ocorrencias_de_pedido.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "sicoob_order_incidents": {
+   "colunas": {
+    "aberto_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "categoria": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "descricao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "discordancia_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "evidencias": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "order_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_orders"
+    },
+    "order_item_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_order_items"
+    },
+    "protocol": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reaberto_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    },
+    "solucao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "solucao_detalhe": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aberta'",
+     "ref": null
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sicoob_order_incidents_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "sicoob_order_incidents_abertas_idx",
+     "colunas": "status",
+     "unico": false
+    },
+    {
+     "nome": "sicoob_order_incidents_order_idx",
+     "colunas": "order_id, created_at DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "aberto_por->auth",
+    "order_id->sicoob_orders",
+    "order_item_id->sicoob_order_items",
+    "resolvido_por->auth"
+   ],
+   "criada_em": "20261210120000_plb27_ocorrencias_de_pedido.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "sicoob_order_incidents_before_write"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "sicoob_order_invoices": {
    "colunas": {
     "access_key": {
@@ -38021,6 +38441,13 @@
      "default": null,
      "ref": null
     },
+    "campaign_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "sicoob_campaigns"
+    },
     "commercial_subtotal_amount": {
      "tipo": "numeric(14,2)",
      "nn": true,
@@ -38290,6 +38717,11 @@
      "unico": false
     },
     {
+     "nome": "sicoob_orders_campaign_idx",
+     "colunas": "campaign_id",
+     "unico": false
+    },
+    {
      "nome": "ux_sicoob_orders_one_consolidation",
      "colunas": "consolidation_id, id",
      "unico": true
@@ -38308,6 +38740,7 @@
    "fks": [
     "approval_policy_id->sicoob_approval_policies",
     "approved_by->auth",
+    "campaign_id->sicoob_campaigns",
     "consolidation_id->order_consolidations",
     "consolidation_id->quote_consolidations",
     "cooperative_id->cooperativas",
@@ -38356,11 +38789,12 @@
    },
    "drift": {
     "so_na_migration": [
-     "sla_closed_outcome"
+     "sla_closed_outcome",
+     "campaign_id"
     ],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "_shared",
     "monthly-health-report",
@@ -40557,6 +40991,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "system_settings_freight_table_read",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
      "nome": "system_settings_supervisor_read",
      "comando": "select",
      "para": "authenticated",
@@ -40587,7 +41027,7 @@
      "key"
     ]
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -44280,12 +44720,22 @@
    "usada_em": 1
   },
   {
+   "nome": "sicoob_open_order_incident",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "sicoob_pa_notification_settings_set",
    "definida": true,
    "usada_em": 1
   },
   {
    "nome": "sicoob_pa_slack_webhook",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "sicoob_transition_order_incident",
    "definida": true,
    "usada_em": 1
   },

@@ -324,6 +324,15 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/admin/FreightTableEditor.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useFreightTable.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/freight-estimate.ts"
+  ],
   "src/components/admin/GoalTracker.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4540,6 +4549,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useFreightTable.ts",
    "src/lib/carriers-for-destination.ts",
    "src/lib/freight-estimate.ts",
    "src/lib/kit-builder/index.ts"
@@ -7893,6 +7903,28 @@
    "src/components/ui/label.tsx",
    "src/hooks/orders/extensions/useOrderLogisticsTracking.ts"
   ],
+  "src/components/sicoob/orders/OrderIncidentDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/sicoob/useOrderIncidents.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/security/file-validation.ts",
+   "src/lib/sicoob/orderIncidents.ts"
+  ],
+  "src/components/sicoob/orders/OrderIncidentsTab.tsx": [
+   "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/hooks/sicoob/useOrderIncidents.ts",
+   "src/lib/sicoob/orderIncidents.ts",
+   "src/stores/useConfirmDialogStore.ts",
+   "src/types/sicoob/orders.ts"
+  ],
   "src/components/sicoob/orders/OrderInvoicesTab.tsx": [
    "src/components/sicoob/orders/utils/amount.ts",
    "src/components/ui/button.tsx",
@@ -8861,6 +8893,10 @@
   ],
   "src/hooks/sicoob/useManagerDashboardStats.ts": [
    "src/services/sicoob/managerStatsService.ts"
+  ],
+  "src/hooks/sicoob/useOrderIncidents.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/sicoob/orderIncidents.ts"
   ],
   "src/hooks/sicoob/usePaDashboardStats.ts": [
    "src/contexts/AuthContext.tsx",
@@ -11944,6 +11980,7 @@
    "src/components/admin/CouponManager.tsx",
    "src/components/admin/DevAccessAuditAlert.tsx",
    "src/components/admin/DiscountManagementPanel.tsx",
+   "src/components/admin/FreightTableEditor.tsx",
    "src/components/admin/PasswordResetApproval.tsx",
    "src/components/admin/SystemFeatureToggles.tsx",
    "src/components/admin/users/AccessManagement.tsx",
@@ -12723,6 +12760,24 @@
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
   ],
+  "src/pages/sicoob/admin/CampaignsPage.tsx": [
+   "src/components/seo/PageSEO.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/sicoob/campaignTimeline.ts",
+   "src/services/sicoob/campaignService.ts",
+   "src/services/sicoob/costCenterService.ts",
+   "src/stores/useConfirmDialogStore.ts"
+  ],
   "src/pages/sicoob/admin/CostCentersPage.tsx": [
    "src/components/seo/PageSEO.tsx",
    "src/components/ui/badge.tsx",
@@ -12749,6 +12804,7 @@
    "src/components/sicoob/orders/OrderBudgetIntelligence.tsx",
    "src/components/sicoob/orders/OrderCommentsTab.tsx",
    "src/components/sicoob/orders/OrderCostCenterAllocation.tsx",
+   "src/components/sicoob/orders/OrderIncidentsTab.tsx",
    "src/components/sicoob/orders/OrderInvoicesTab.tsx",
    "src/components/sicoob/orders/OrderItemsHistory.tsx",
    "src/components/sicoob/orders/OrderLogisticsTab.tsx",
@@ -13021,6 +13077,7 @@
    "src/pages/sicoob/PADashboardPage.tsx",
    "src/pages/sicoob/PAWalletPage.tsx",
    "src/pages/sicoob/SicoobInvitationsPage.tsx",
+   "src/pages/sicoob/admin/CampaignsPage.tsx",
    "src/pages/sicoob/admin/CostCentersPage.tsx",
    "src/pages/sicoob/reports/SicoobKpiPage.tsx",
    "src/pages/sicoob/reports/SicoobReportsPage.tsx",
@@ -13139,6 +13196,9 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/services/sicoob/budgetService.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/services/sicoob/campaignService.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/services/sicoob/commonService.ts": [

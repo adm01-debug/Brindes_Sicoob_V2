@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 1239,
+ "total": 1243,
  "orfaos": 28,
  "nomes_duplicados": {
   "BreadcrumbItem": [
@@ -1934,6 +1934,24 @@
    ],
    "tabelas": [
     "profiles"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/FreightTableEditor.tsx",
+   "exports": [
+    "FreightTableEditor"
+   ],
+   "export_default": null,
+   "linhas": 177,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useFreightTable"
+   ],
+   "tabelas": [
+    "system_settings"
    ],
    "edges": [],
    "usado_por": 1,
@@ -8322,9 +8340,11 @@
     "FreightEstimator"
    ],
    "export_default": null,
-   "linhas": 252,
+   "linhas": 262,
    "dominio": "components/kit-builder",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useFreightTable"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -9288,7 +9308,7 @@
     "SidebarReorganized"
    ],
    "export_default": null,
-   "linhas": 839,
+   "linhas": 845,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuth",
@@ -14691,7 +14711,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 123,
+   "usado_por": 124,
    "orfao": false
   },
   {
@@ -15125,6 +15145,42 @@
    "linhas": 35,
    "dominio": "components/sicoob",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+   "exports": [
+    "OrderIncidentActionDialog",
+    "OrderIncidentDialog"
+   ],
+   "export_default": null,
+   "linhas": 302,
+   "dominio": "components/sicoob",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [
+    "secure-upload"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+   "exports": [
+    "OrderIncidentsTab"
+   ],
+   "export_default": null,
+   "linhas": 291,
+   "dominio": "components/sicoob",
+   "hooks_locais": [
+    "useAuth",
+    "useOpenOrderIncident",
+    "useOrderIncidents",
+    "useTransitionOrderIncident"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -15695,7 +15751,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 546,
+   "usado_por": 549,
    "orfao": false
   },
   {
@@ -15730,7 +15786,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 687,
+   "usado_por": 691,
    "orfao": false
   },
   {
@@ -15764,7 +15820,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 427,
+   "usado_por": 430,
    "orfao": false
   },
   {
@@ -15877,7 +15933,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 151,
+   "usado_por": 153,
    "orfao": false
   },
   {
@@ -16045,7 +16101,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 291,
+   "usado_por": 293,
    "orfao": false
   },
   {
@@ -16073,7 +16129,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 168,
+   "usado_por": 170,
    "orfao": false
   },
   {
@@ -16254,7 +16310,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -16453,7 +16509,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 86,
+   "usado_por": 87,
    "orfao": false
   },
   {
@@ -16485,7 +16541,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -16652,7 +16708,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 177,
+   "usado_por": 179,
    "orfao": false
   },
   {
@@ -17343,7 +17399,7 @@
     "AdminUsuariosPage"
    ],
    "export_default": "AdminUsuariosPage",
-   "linhas": 446,
+   "linhas": 450,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth",
@@ -19241,6 +19297,24 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/sicoob/admin/CampaignsPage.tsx",
+   "exports": [
+    "CampaignsPage"
+   ],
+   "export_default": "CampaignsPage",
+   "linhas": 600,
+   "dominio": "pages/sicoob",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "cooperativas"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/sicoob/admin/CostCentersPage.tsx",
    "exports": [
     "CostCentersPage"
@@ -19420,7 +19494,7 @@
     "OrderDetailPage"
    ],
    "export_default": "OrderDetailPage",
-   "linhas": 385,
+   "linhas": 386,
    "dominio": "pages/sicoob",
    "hooks_locais": [
     "useApprovalRequests",

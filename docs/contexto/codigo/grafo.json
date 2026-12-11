@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 2443,
- "arestas": 10058,
+ "nos": 2451,
+ "arestas": 10106,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 693
+   "importado_por": 697
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,27 +14,27 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 550
+   "importado_por": 553
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 481
+   "importado_por": 486
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 432
+   "importado_por": 435
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 293
+   "importado_por": 295
+  },
+  {
+   "arquivo": "src/contexts/AuthContext.tsx",
+   "importado_por": 190
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 189
-  },
-  {
-   "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 188
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -42,19 +42,19 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 169
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 153
+   "importado_por": 155
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 153
+   "importado_por": 155
   },
   {
    "arquivo": "src/components/seo/PageSEO.tsx",
-   "importado_por": 126
+   "importado_por": 127
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 86
+   "importado_por": 87
   },
   {
    "arquivo": "src/hooks/useProducts.ts",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 71
+   "importado_por": 73
   },
   {
    "arquivo": "src/lib/external-db/index.ts",
@@ -145,6 +145,10 @@
    "importado_por": 31
   },
   {
+   "arquivo": "src/stores/useConfirmDialogStore.ts",
+   "importado_por": 31
+  },
+  {
    "arquivo": "src/components/ui/checkbox.tsx",
    "importado_por": 30
   },
@@ -155,10 +159,6 @@
   {
    "arquivo": "src/types/product-catalog.ts",
    "importado_por": 30
-  },
-  {
-   "arquivo": "src/stores/useConfirmDialogStore.ts",
-   "importado_por": 29
   },
   {
    "arquivo": "supabase/functions/_shared/public-endpoint-guard.ts",
@@ -361,7 +361,6 @@
   "src/hooks/useColors.ts",
   "src/hooks/useComparison.ts",
   "src/hooks/useFavorites.ts",
-  "src/hooks/useFreightTable.ts",
   "src/hooks/useInfiniteScroll.ts",
   "src/hooks/useProdutoPersonalizacao.ts",
   "src/hooks/useProdutoRamoAtividade.ts",
@@ -476,7 +475,7 @@
   },
   {
    "modulo": "components/sicoob",
-   "depende_de": 16,
+   "depende_de": 17,
    "importado_por": 3
   }
  ],

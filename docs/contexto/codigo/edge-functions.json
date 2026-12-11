@@ -3134,7 +3134,8 @@
    "chamada_pelo_front": [
     "src/components/admin/ImageUploadButton.tsx",
     "src/components/admin/security/SecureUploadManager.tsx",
-    "src/components/mockup/ArtFileUpload.tsx"
+    "src/components/mockup/ArtFileUpload.tsx",
+    "src/components/sicoob/orders/OrderIncidentDialog.tsx"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

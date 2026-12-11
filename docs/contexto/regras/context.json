@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "560062a49c9bbcba67b120de34620cc0d1965ebd",
+  "sha": "7b132cf89bb8d3fe5a4ee753417b838aaf224d04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-11 14:20 UTC",
-  "files_total": 5886,
-  "code_files": 4424,
-  "code_lines": 644686
+  "generated_at": "2026-12-11 15:03 UTC",
+  "files_total": 5902,
+  "code_files": 4440,
+  "code_lines": 647161
  },
  "version": "1.3.2",
- "facts_hash": "cca598e964fc59e2",
+ "facts_hash": "8ec1b6b6fba6165a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,9 +407,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1736,
-   ".tsx": 1659,
-   ".sql": 790,
+   ".ts": 1744,
+   ".tsx": 1663,
+   ".sql": 794,
    ".mjs": 170,
    ".py": 76,
    ".cjs": 7,
@@ -16007,6 +16007,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql"
+     },
+     {
+      "name": "campaign_id",
+      "type": "uuid REFERENCES public.sicoob_campaigns(id) ON DELETE SET NULL",
+      "fk": "sicoob_campaigns.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
      }
     ],
     "constraints": [
@@ -24461,6 +24468,319 @@
     "constraints": [],
     "src": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
     "comment": "EDG-12: vinculo e-mail do vendedor -> ID numerico do responsavel no Bitrix24, usado por sync-quote-bitrix (payload.seller_id). Leitura/escrita por can_manage_connections() em /admin/conexoes; a edge le com service_role.",
+    "origin": "migration"
+   },
+   "sicoob_order_incidents": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "order_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_orders(id) ON DELETE CASCADE",
+      "fk": "sicoob_orders.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "order_item_id",
+      "type": "uuid REFERENCES public.sicoob_order_items(id) ON DELETE SET NULL",
+      "fk": "sicoob_order_items.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "protocol",
+      "type": "text UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "categoria",
+      "type": "text NOT NULL CHECK (categoria IN ('avaria', 'falta', 'troca', 'atraso', 'divergencia'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'aberta' CHECK (status IN ('aberta', 'em_analise', 'aguardando_cooperado', 'resolvida', 'recusada', 'reaberta'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "descricao",
+      "type": "text NOT NULL CHECK (char_length(btrim(descricao)) BETWEEN 10 AND 4000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "evidencias",
+      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(evidencias) = 'array' AND jsonb_array_length(evidencias) <= 5)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "solucao",
+      "type": "text CHECK (solucao IS NULL OR solucao IN ('reposicao', 'coleta', 'credito', 'reembolso', 'sem_acao'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "solucao_detalhe",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "aberto_por",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "resolvido_por",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "resolvido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "discordancia_motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "reaberto_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "comment": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao.",
+    "origin": "migration"
+   },
+   "sicoob_order_incident_events": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "incident_id",
+      "type": "uuid NOT NULL REFERENCES public.sicoob_order_incidents(id) ON DELETE CASCADE",
+      "fk": "sicoob_order_incidents.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "from_status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "to_status",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "solucao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "note",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "actor_id",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "sicoob_campaigns": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "cooperativa_id",
+      "type": "uuid NOT NULL REFERENCES public.cooperativas(id) ON DELETE CASCADE",
+      "fk": "cooperativas.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "pa_id",
+      "type": "uuid REFERENCES public.postos_atendimento(id) ON DELETE SET NULL",
+      "fk": "postos_atendimento.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "cost_center_id",
+      "type": "uuid REFERENCES public.cost_centers(id) ON DELETE SET NULL",
+      "fk": "cost_centers.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "responsavel_id",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "nome",
+      "type": "text NOT NULL CHECK (char_length(btrim(nome)) BETWEEN 3 AND 200)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "objetivo",
+      "type": "text CHECK (objetivo IS NULL OR char_length(objetivo) <= 2000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "publico_alvo",
+      "type": "text CHECK (publico_alvo IS NULL OR char_length(publico_alvo) <= 2000)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "data_evento",
+      "type": "date NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "data_limite_recebimento",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "verba_total",
+      "type": "numeric(14, 2) NOT NULL DEFAULT 0 CHECK (verba_total >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "prazo_preparo_dias",
+      "type": "integer CHECK (prazo_preparo_dias IS NULL OR prazo_preparo_dias > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'rascunho' CHECK (status IN ('rascunho', 'ativa', 'encerrada', 'cancelada'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "created_by",
+      "type": "uuid REFERENCES auth.users(id) ON DELETE SET NULL",
+      "fk": "users.id ON DELETE SET NULL",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT sicoob_campaigns_limite_antes_evento CHECK (data_limite_recebimento IS NULL OR data_limite_recebimento <= data_evento)"
+    ],
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+    "comment": "",
     "origin": "migration"
    },
    "t_ids": {
@@ -36622,6 +36942,56 @@
     "using": "false",
     "check": "",
     "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "name": "system_settings_freight_table_read",
+    "table": "system_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "key = 'freight_table'",
+    "check": "",
+    "src": "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_le",
+    "table": "sicoob_order_incidents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.sicoob_current_actor_can_read_order(order_id)",
+    "check": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_order_incident_events_le",
+    "table": "sicoob_order_incident_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_order(i.order_id) )",
+    "check": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_campaigns_select",
+    "table": "sicoob_campaigns",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_can_access_cooperativa(cooperativa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "sicoob_campaigns_write",
+    "table": "sicoob_campaigns",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_can_access_cooperativa(cooperativa_id))",
+    "check": "public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_can_access_cooperativa(cooperativa_id))",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "triggers": [
@@ -38649,6 +39019,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_before_write",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "sicoob_order_incidents",
+    "function": "sicoob_order_incident_before_write",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_campaigns_before_update",
+    "when": "BEFORE UPDATE",
+    "table": "sicoob_campaigns",
+    "function": "sicoob_campaigns_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "functions": {
@@ -45554,6 +45942,61 @@
      "v_tabelas"
     ]
    },
+   "sicoob_order_incident_before_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.protocol IS NULL THEN NEW.protocol := 'SIC-OC-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('public.sicoob_order_incident_seq')::text, 5, '0'); END IF; NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "sicoob_open_order_incident": {
+    "args": "p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid DEFAULT NULL, p_evidencias jsonb DEFAULT '[]'::jsonb",
+    "returns": "public.sicoob_order_incidents",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_order public.sicoob_orders%ROWTYPE; v_row public.sicoob_order_incidents%ROWTYPE; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION USING ERRCODE = '28000', MESSAGE = 'Sessao obrigatoria para abrir ocorrencia.'; END IF; IF NOT public.sicoob_current_actor_can_read_order(p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Sem acesso a este pedido.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido nao encontrado.'; END IF; IF v_order.status IN ('draft', 'cancelled') THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Pedido em rascunho ou cancelado nao aceita …",
+    "raises": [],
+    "tables": [
+     "sicoob_order_incident_events",
+     "sicoob_order_incidents",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "v_order",
+     "v_row"
+    ]
+   },
+   "sicoob_transition_order_incident": {
+    "args": "p_incident_id uuid, p_to_status text, p_solucao text DEFAULT NULL, p_note text DEFAULT NULL",
+    "returns": "public.sicoob_order_incidents",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.sicoob_order_incidents%ROWTYPE; v_from text; v_gestor boolean; v_permitido text[]; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION USING ERRCODE = '28000', MESSAGE = 'Sessao obrigatoria.'; END IF; SELECT * INTO v_row FROM public.sicoob_order_incidents WHERE id = p_incident_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Ocorrencia nao encontrada.'; END IF; IF NOT public.sicoob_current_actor_can_read_order(v_row.order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Sem acesso a este pedido.'; END IF; v_permitido := CASE v_row.status WHEN 'aberta' THEN ARRAY['em_analise', 'recusada'] WHEN 'reaberta' THEN ARRAY['em_analise' …",
+    "raises": [],
+    "tables": [
+     "sicoob_order_incident_events",
+     "sicoob_order_incidents",
+     "v_row"
+    ]
+   },
+   "sicoob_campaigns_touch_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -51265,6 +51708,54 @@
     "unique": false,
     "where": "",
     "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_order_idx",
+    "table": "sicoob_order_incidents",
+    "columns": "order_id, created_at DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_abertas_idx",
+    "table": "sicoob_order_incidents",
+    "columns": "status",
+    "unique": false,
+    "where": "WHERE status IN ('aberta', 'em_analise', 'aguardando_cooperado', 'reaberta')",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_order_incident_events_incident_idx",
+    "table": "sicoob_order_incident_events",
+    "columns": "incident_id, created_at",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_campaigns_coop_idx",
+    "table": "sicoob_campaigns",
+    "columns": "cooperativa_id, data_evento DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "sicoob_campaigns_ativas_idx",
+    "table": "sicoob_campaigns",
+    "columns": "status",
+    "unique": false,
+    "where": "WHERE status IN ('rascunho', 'ativa')",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "sicoob_orders_campaign_idx",
+    "table": "sicoob_orders",
+    "columns": "campaign_id",
+    "unique": false,
+    "where": "WHERE campaign_id IS NOT NULL",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "cron_jobs": [
@@ -52122,6 +52613,10 @@
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
    "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
    "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
+   "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+   "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+   "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+   "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "supabase/tests/sicoob_isolamento_cooperativas.sql",
    "src/integrations/supabase/types.ts"
@@ -52420,7 +52915,10 @@
    "health_probe_runs": "enabled",
    "monthly_health_reports": "enabled",
    "qa_block_monitor_runs": "enabled",
-   "seller_bitrix_map": "enabled"
+   "seller_bitrix_map": "enabled",
+   "sicoob_order_incidents": "enabled",
+   "sicoob_order_incident_events": "enabled",
+   "sicoob_campaigns": "enabled"
   },
   "grants": [
    {
@@ -61486,6 +61984,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_incidents",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_incident_events",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_open_order_incident",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_transition_order_incident",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_open_order_incident",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_transition_order_incident",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_campaigns",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "sicoob_campaigns",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "raises": [
@@ -62556,7 +63118,8 @@
    "table:singulares": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pa_singularidades": "LEGADO (vazia em 09/12/2026): a singular viva é public.cooperativas. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
    "table:pontos_atendimento": "LEGADO (vazia em 09/12/2026): o PA vivo é public.postos_atendimento. Não gravar aqui; use /admin/estrutura-legada para reconciliar.",
-   "table:webauthn_challenges": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated."
+   "table:webauthn_challenges": "Desafios WebAuthn (registration/authentication) por usuario. Acesso exclusivo de service_role; RLS nega anon e authenticated.",
+   "table:sicoob_order_incidents": "PLB-27: ocorrencia de avaria, falta, troca, atraso ou divergencia em pedido Sicoob, com protocolo e solucao."
   },
   "types_file": "src/integrations/supabase/types.ts"
  },
@@ -63214,7 +63777,7 @@
      "get_sicoob_access_state",
      "set_custom_kit_pinned"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -69402,6 +69965,13 @@
     "file": "src/routes/config/sicoob-rbac.ts"
    },
    {
+    "path": "/gestor/campanhas",
+    "component": "lazyWithRetry",
+    "guard": "",
+    "roles": [],
+    "file": "src/routes/config/sicoob-rbac.ts"
+   },
+   {
     "path": "/gestor/centros-custo",
     "component": "lazyWithRetry",
     "guard": "",
@@ -70284,7 +70854,7 @@
     "file": ".github/workflows/security.yml"
    }
   ],
-  "components_count": 1435,
+  "components_count": 1438,
   "hooks": [
    {
     "name": "useCopilotQuote",
@@ -70921,6 +71491,18 @@
    {
     "name": "useManagerDashboardStats",
     "file": "src/hooks/sicoob/useManagerDashboardStats.ts"
+   },
+   {
+    "name": "useOrderIncidents",
+    "file": "src/hooks/sicoob/useOrderIncidents.ts"
+   },
+   {
+    "name": "useOpenOrderIncident",
+    "file": "src/hooks/sicoob/useOrderIncidents.ts"
+   },
+   {
+    "name": "useTransitionOrderIncident",
+    "file": "src/hooks/sicoob/useOrderIncidents.ts"
    },
    {
     "name": "usePaDashboardStats",
@@ -73339,8 +73921,8 @@
   },
   {
    "module": "src/components",
-   "files": 1190,
-   "lines": 178938,
+   "files": 1193,
+   "lines": 179724,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -73425,6 +74007,7 @@
     "DevAccessAuditAlert.tsx: DevAccessAuditAlert",
     "DiscountApprovalHeaderBadge.tsx: DiscountApprovalHeaderBadge",
     "DiscountManagementPanel.tsx: DiscountManagementPanel",
+    "FreightTableEditor.tsx: FreightTableEditor",
     "GoalTracker.tsx: GoalTracker",
     "GroupPersonalizationManager.tsx: GroupPersonalizationManager",
     "ImageUploadButton.tsx: ImageUploadButton",
@@ -73451,8 +74034,7 @@
     "BlogPostsTab.tsx: BlogPostsTab",
     "PortfolioItemFormDialog.tsx: PortfolioItemFormDialog",
     "PortfolioItemsTab.tsx: PortfolioItemsTab",
-    "AdminDataTable.tsx: Column, AdminDataTable",
-    "ImportExportManager.tsx: ImportExportManager"
+    "AdminDataTable.tsx: Column, AdminDataTable"
    ],
    "docs": [
     "AccessSecurityManager.tsx: AccessSecurityManager — Refactored orchestrator Sub-components extracted to ./access-security/",
@@ -73519,6 +74101,7 @@
     "src/components/admin/DevAccessAuditAlert.tsx",
     "src/components/admin/DiscountApprovalHeaderBadge.tsx",
     "src/components/admin/DiscountManagementPanel.tsx",
+    "src/components/admin/FreightTableEditor.tsx",
     "src/components/admin/GoalTracker.tsx",
     "src/components/admin/GroupPersonalizationManager.tsx",
     "src/components/admin/ImageUploadButton.tsx",
@@ -73582,8 +74165,7 @@
     "src/components/admin/connections/ExternalConnectionsSyncLogPanel.tsx",
     "src/components/admin/connections/FailedDeliveriesPanel.tsx",
     "src/components/admin/connections/FailureWindowCard.tsx",
-    "src/components/admin/connections/FieldSourceDrillDownDialog.tsx",
-    "src/components/admin/connections/GitHubConfigDriftPanel.tsx"
+    "src/components/admin/connections/FieldSourceDrillDownDialog.tsx"
    ]
   },
   {
@@ -73688,8 +74270,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 345,
-   "lines": 52541,
+   "files": 346,
+   "lines": 52707,
    "tables": [
     "access_blocked_log",
     "access_security_settings",
@@ -73782,6 +74364,8 @@
     "sicoob_delivery_receipt_events",
     "sicoob_order_artwork_versions",
     "sicoob_order_history",
+    "sicoob_order_incident_events",
+    "sicoob_order_incidents",
     "sicoob_order_invoices",
     "sicoob_order_items",
     "sicoob_order_payments",
@@ -73988,8 +74572,8 @@
   },
   {
    "module": "src/lib",
-   "files": 182,
-   "lines": 24581,
+   "files": 184,
+   "lines": 24792,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -74157,8 +74741,8 @@
   },
   {
    "module": "src/pages",
-   "files": 216,
-   "lines": 56893,
+   "files": 217,
+   "lines": 57498,
    "tables": [
     "admin_audit_log",
     "ai_insights_cache",
@@ -74394,7 +74978,7 @@
   {
    "module": "src/routes",
    "files": 9,
-   "lines": 612,
+   "lines": 613,
    "tables": [],
    "exports": [
     "clientRoutes.ts: CLIENT_DETAIL_ROUTE, clientDetailPath",
@@ -74428,8 +75012,8 @@
   },
   {
    "module": "src/services",
-   "files": 35,
-   "lines": 5077,
+   "files": 36,
+   "lines": 5214,
    "tables": [
     "cooperativa_budgets",
     "cooperativas",
@@ -74458,6 +75042,7 @@
     "sicoob_approval_policies",
     "sicoob_approval_requests",
     "sicoob_budget_audit",
+    "sicoob_campaigns",
     "sicoob_invitation_events",
     "sicoob_order_history",
     "sicoob_order_item_logs",
@@ -74488,6 +75073,7 @@
     "approvalPolicyService.ts: ApprovalPolicy, PolicyScope, PublishPolicyInput, CloseActiveOptions, BASELINE_POLICY, isPolicyInForce",
     "approvalService.ts: ApprovalAuthority, sicoobApprovalService",
     "budgetService.ts: BudgetPeriod, currentBudgetPeriod, sicoobBudgetService",
+    "campaignService.ts: CampaignStatus, SicoobCampaign, CampaignInput, campaignService",
     "commonService.ts: sicoobCommonService",
     "cooperativaBudgetService.ts: COOPERATIVA_CEILING_QUERY_KEY, cooperativaCeilingQueryKey, CooperativaCeiling, loadCeiling, loadDistributedTotal, SaveCeilingInput",
     "costCenterService.ts: CostCenter, OrderAllocation, costCenterService",
@@ -74542,6 +75128,7 @@
     "src/services/sicoob/approvalPolicyService.ts",
     "src/services/sicoob/approvalService.ts",
     "src/services/sicoob/budgetService.ts",
+    "src/services/sicoob/campaignService.ts",
     "src/services/sicoob/commonService.ts",
     "src/services/sicoob/cooperativaBudgetService.ts",
     "src/services/sicoob/costCenterService.ts",
@@ -75102,8 +75689,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 725,
-   "lines": 69027,
+   "files": 729,
+   "lines": 69384,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -75220,8 +75807,8 @@
   },
   {
    "module": "tests",
-   "files": 956,
-   "lines": 116281,
+   "files": 960,
+   "lines": 116493,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -75852,6 +76439,7 @@
      "src/pages/admin/sicoob/tabs/CooperativasTab.tsx",
      "src/pages/admin/sicoob/tabs/PAsTab.tsx",
      "src/pages/admin/sicoob/tabs/UserAssignmentTab.tsx",
+     "src/pages/sicoob/admin/CampaignsPage.tsx",
      "src/pages/sicoob/admin/CostCentersPage.tsx",
      "src/services/sicoob/approvalPolicyService.ts",
      "src/services/sicoob/commonService.ts"
@@ -77696,6 +78284,20 @@
      "src/services/sicoob/budgetService.ts"
     ]
    },
+   "sicoob_campaigns": {
+    "select": [
+     "src/services/sicoob/campaignService.ts"
+    ],
+    "insert": [
+     "src/services/sicoob/campaignService.ts"
+    ],
+    "update": [
+     "src/services/sicoob/campaignService.ts"
+    ],
+    "delete": [
+     "src/services/sicoob/campaignService.ts"
+    ]
+   },
    "sicoob_centrais": {
     "select": [
      "src/pages/admin/AdminCentraisPage.tsx",
@@ -77751,6 +78353,16 @@
      "src/services/sicoob/statsService.ts"
     ]
    },
+   "sicoob_order_incident_events": {
+    "select": [
+     "src/hooks/sicoob/useOrderIncidents.ts"
+    ]
+   },
+   "sicoob_order_incidents": {
+    "select": [
+     "src/hooks/sicoob/useOrderIncidents.ts"
+    ]
+   },
    "sicoob_order_invoices": {
     "select": [
      "src/hooks/orders/extensions/useOrderInvoices.ts",
@@ -77789,6 +78401,7 @@
      "src/pages/sicoob/GestorConsolidatedOrdersPage.tsx",
      "src/pages/sicoob/orders/SellerPanelPage.tsx",
      "src/pages/sicoob/reports/SicoobReportsPage.tsx",
+     "src/services/sicoob/campaignService.ts",
      "src/services/sicoob/managerStatsService.ts",
      "src/services/sicoob/orderService.ts",
      "src/services/sicoob/statsService.ts",
@@ -77870,10 +78483,14 @@
    },
    "system_settings": {
     "select": [
+     "src/components/admin/FreightTableEditor.tsx",
      "src/components/admin/SystemFeatureToggles.tsx",
      "src/components/auth/GoogleLoginButton.tsx",
      "src/contexts/SystemFeaturesContext.tsx",
      "src/hooks/useFreightTable.ts"
+    ],
+    "upsert": [
+     "src/components/admin/FreightTableEditor.tsx"
     ],
     "update": [
      "src/components/admin/SystemFeatureToggles.tsx"
@@ -79507,6 +80124,9 @@
     "verba_registrada",
     "verba_total"
    ],
+   "sicoob_campaigns": [
+    "id"
+   ],
    "sicoob_centrais": [
     "id",
     "name"
@@ -79547,6 +80167,12 @@
     "order_id",
     "previous_status",
     "user_id"
+   ],
+   "sicoob_order_incident_events": [
+    "incident_id"
+   ],
+   "sicoob_order_incidents": [
+    "order_id"
    ],
    "sicoob_order_invoices": [
     "amount",
@@ -79603,6 +80229,7 @@
     "status"
    ],
    "sicoob_orders": [
+    "campaign_id",
     "client_name",
     "consolidation_id",
     "cooperative_id",
@@ -81424,11 +82051,17 @@
    "sicoob_export_orders_for_actor": [
     "supabase/functions/process-batch-export/index.ts"
    ],
+   "sicoob_open_order_incident": [
+    "src/hooks/sicoob/useOrderIncidents.ts"
+   ],
    "sicoob_pa_notification_settings_set": [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx"
    ],
    "sicoob_pa_slack_webhook": [
     "src/pages/admin/sicoob/tabs/NotificationSettingsTab.tsx"
+   ],
+   "sicoob_transition_order_incident": [
+    "src/hooks/sicoob/useOrderIncidents.ts"
    ],
    "submit_signed_quote_response": [
     "supabase/functions/quote-approval/index.ts"
@@ -81652,7 +82285,8 @@
    "secure-upload": [
     "src/components/admin/ImageUploadButton.tsx",
     "src/components/admin/security/SecureUploadManager.tsx",
-    "src/components/mockup/ArtFileUpload.tsx"
+    "src/components/mockup/ArtFileUpload.tsx",
+    "src/components/sicoob/orders/OrderIncidentDialog.tsx"
    ],
    "semantic-search": [
     "src/components/search/useGlobalSearch.ts"
@@ -82105,8 +82739,11 @@
     "order_audit_events",
     "sicoob_order_shipments",
     "pa_budget_allocations",
+    "sicoob_order_incidents",
+    "sicoob_order_incident_events",
     "sicoob_approval_policies",
-    "cost_centers"
+    "cost_centers",
+    "sicoob_campaigns"
    ],
    "postos_atendimento": [
     "sicoob_orders",
@@ -82118,6 +82755,8 @@
     "order_audit_events",
     "sicoob_order_shipments",
     "pa_budget_allocations",
+    "sicoob_order_incidents",
+    "sicoob_order_incident_events",
     "pa_category_thresholds",
     "pa_notification_settings",
     "pa_budget_entries",
@@ -82131,7 +82770,9 @@
     "sicoob_order_item_logs",
     "order_audit_events",
     "sicoob_order_shipments",
-    "pa_budget_allocations"
+    "pa_budget_allocations",
+    "sicoob_order_incidents",
+    "sicoob_order_incident_events"
    ],
    "order_comments": [
     "order_comments"
@@ -82163,6 +82804,9 @@
    ],
    "coupons": [
     "coupon_redemptions"
+   ],
+   "sicoob_order_incidents": [
+    "sicoob_order_incident_events"
    ]
   },
   "tables_only_in_code": [
@@ -83665,6 +84309,26 @@
     "file": "src/pages/sicoob/SicoobInvitationsPage.tsx",
     "field": "invitation-expiry",
     "rules": "type=number, min=1, max=168, step=1"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "camp-data-evento",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "camp-data-limite",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "camp-verba",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "camp-prazo-preparo",
+    "rules": "type=number, min=1"
    }
   ],
   "enums": [
@@ -84349,9 +85013,29 @@
     "values": "SELECT | INSERT | UPDATE | DELETE"
    },
    {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "name": "CampaignFeasibility",
+    "values": "sem_prazo | viavel | apertado | inviavel"
+   },
+   {
     "file": "src/lib/sicoob/invitationForm.ts",
     "name": "InvitationField",
     "values": "email | cooperative | role | pa | expiry"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "INCIDENT_CATEGORIES",
+    "values": "{ value: 'avaria', label: 'Avaria' }, { value: 'falta', label: 'Falta de item' }, { value: 'troca', label: 'Item trocado' }, { value: 'atraso', label: 'Atraso na entrega' }, { value: 'divergencia', label: 'Divergência de especificação' },"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "INCIDENT_STATUSES",
+    "values": "{ value: 'aberta', label: 'Aberta' }, { value: 'em_analise', label: 'Em análise' }, { value: 'aguardando_cooperado', label: 'Aguardando cooperado' }, { value: 'resolvida', label: 'Resolvida' }, { value: 'recusada', label: 'Recusada' }, { value: 'reaberta', label: 'Reaberta' },"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "INCIDENT_SOLUTIONS",
+    "values": "{ value: 'reposicao', label: 'Reposição' }, { value: 'coleta', label: 'Coleta' }, { value: 'credito', label: 'Crédito' }, { value: 'reembolso', label: 'Reembolso' }, { value: 'sem_acao', label: 'Sem ação' },"
    },
    {
     "file": "src/lib/sicoob/paBudgetState.ts",
@@ -84467,6 +85151,11 @@
     "file": "src/services/magic-up/magicUpPublicShareService.ts",
     "name": "MAGIC_UP_PUBLIC_REACTIONS",
     "values": "\"👍\", \"❤️\", \"🔥\", \"💡\""
+   },
+   {
+    "file": "src/services/sicoob/campaignService.ts",
+    "name": "CampaignStatus",
+    "values": "rascunho | ativa | encerrada | cancelada"
    },
    {
     "file": "src/services/sicoob/documentIngestService.ts",
@@ -85620,6 +86309,14 @@
    {
     "file": "src/components/admin/DevAccessAuditAlert.tsx",
     "msg": ";\nimport { Button } from "
+   },
+   {
+    "file": "src/components/admin/FreightTableEditor.tsx",
+    "msg": "Erro ao salvar a tabela de frete"
+   },
+   {
+    "file": "src/components/admin/FreightTableEditor.tsx",
+    "msg": "Nenhuma linha gravada; verifique a permissao de supervisor."
    },
    {
     "file": "src/components/admin/GroupPersonalizationManager.tsx",
@@ -87386,6 +88083,26 @@
     "msg": "\n      className="
    },
    {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "msg": "Envie no máximo ${MAX_EVIDENCES} evidências."
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "msg": "Escolha a solução aplicada."
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "msg": "Explique o motivo com pelo menos 10 caracteres."
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "msg": "Falha ao enviar evidência"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "msg": "URL de upload ausente"
+   },
+   {
     "file": "src/components/sicoob/orders/OrderInvoicesTab.tsx",
     "msg": "Erro no upload: "
    },
@@ -88574,6 +89291,14 @@
     "msg": "Um ou mais orçamentos não foram encontrados ou não estão no seu escopo."
    },
    {
+    "file": "src/hooks/sicoob/useOrderIncidents.ts",
+    "msg": "Não foi possível abrir a ocorrência: "
+   },
+   {
+    "file": "src/hooks/sicoob/useOrderIncidents.ts",
+    "msg": "Não foi possível mudar a ocorrência: "
+   },
+   {
     "file": "src/hooks/sicoob/useSicoobOrder.ts",
     "msg": "Erro ao atualizar status: "
    },
@@ -89446,6 +90171,10 @@
     "msg": "Revise os campos indicados no formulário."
    },
    {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "msg": "Cadastre uma cooperativa antes de criar campanhas."
+   },
+   {
     "file": "src/pages/sicoob/admin/CostCentersPage.tsx",
     "msg": "Cadastre uma cooperativa antes de criar centros de custo."
    },
@@ -89636,6 +90365,10 @@
    {
     "file": "src/services/sicoob/approvalService.ts",
     "msg": "Informe um valor adicional maior que zero."
+   },
+   {
+    "file": "src/services/sicoob/campaignService.ts",
+    "msg": "Campanha nao encontrada."
    },
    {
     "file": "src/services/sicoob/costCenterService.ts",
@@ -92938,6 +93671,26 @@
     "text": "* Regra de ouro: para qualquer falha de autorização/credencial, mostre"
    },
    {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "text": "* Nao existe, em nenhuma migration do sistema, um prazo de producao ou"
+   },
+   {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "text": "PLB-58, BLOQUEADA_EXTERNA). Por isso o prazo de preparo (arte + producao +"
+   },
+   {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "text": "se a janela entre hoje e a data limite de recebimento ainda comporta esse"
+   },
+   {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "text": "prazo — sem inventar uma regra fiscal ou logistica fixa."
+   },
+   {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "text": "* @param dataLimiteRecebimento data limite para o brinde chegar (YYYY-MM-DD); null = sem limite definido."
+   },
+   {
     "file": "src/lib/sicoob/orderCostCenterAllocation.ts",
     "text": "recusava o rateio inteiro; aqui a linha que nao comporta o desconto zera e o"
    },
@@ -93320,6 +94073,10 @@
    {
     "file": "src/services/sicoob/approvalService.ts",
     "text": "Fila de aprovação dos pedidos de aumento de verba. A RLS devolve apenas os"
+   },
+   {
+    "file": "src/services/sicoob/campaignService.ts",
+    "text": "nao foi aplicada ao banco em producao (depende do dono, regra 8), entao os"
    },
    {
     "file": "src/services/sicoob/cooperativaBudgetService.ts",
@@ -101647,6 +102404,11 @@
    },
    {
     "table": "sicoob_orders",
+    "column": "campaign_id",
+    "rule": "FK → sicoob_campaigns.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_orders",
     "column": "(tabela)",
     "rule": "constraint check_positive_total CHECK (total_amount >= 0)"
    },
@@ -105741,6 +106503,176 @@
     "rule": "default now()"
    },
    {
+    "table": "sicoob_order_incidents",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "order_id",
+    "rule": "obrigatório; FK → sicoob_orders.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "order_item_id",
+    "rule": "FK → sicoob_order_items.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "protocol",
+    "rule": "único"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "categoria",
+    "rule": "obrigatório; CHECK categoria IN ('avaria', 'falta', 'troca', 'atraso', 'divergencia')"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "status",
+    "rule": "default 'aberta'; CHECK status IN ('aberta', 'em_analise', 'aguardando_cooperado', 'resolvida', 'recusada', 'reaberta')"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "descricao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "evidencias",
+    "rule": "default '[]'::jsonb; CHECK jsonb_typeof(evidencias) = 'array' AND jsonb_array_length(evidencias) <= 5"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "solucao",
+    "rule": "CHECK solucao IS NULL OR solucao IN ('reposicao', 'coleta', 'credito', 'reembolso', 'sem_acao')"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "aberto_por",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "resolvido_por",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_order_incidents",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_order_incident_events",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sicoob_order_incident_events",
+    "column": "incident_id",
+    "rule": "obrigatório; FK → sicoob_order_incidents.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sicoob_order_incident_events",
+    "column": "to_status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sicoob_order_incident_events",
+    "column": "actor_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_order_incident_events",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "cooperativa_id",
+    "rule": "obrigatório; FK → cooperativas.id ON DELETE CASCADE"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "pa_id",
+    "rule": "FK → postos_atendimento.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "cost_center_id",
+    "rule": "FK → cost_centers.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "responsavel_id",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "nome",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "objetivo",
+    "rule": "CHECK objetivo IS NULL OR char_length(objetivo) <= 2000"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "publico_alvo",
+    "rule": "CHECK publico_alvo IS NULL OR char_length(publico_alvo) <= 2000"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "data_evento",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "verba_total",
+    "rule": "default 0; CHECK verba_total >= 0"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "prazo_preparo_dias",
+    "rule": "CHECK prazo_preparo_dias IS NULL OR prazo_preparo_dias > 0"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "status",
+    "rule": "default 'rascunho'; CHECK status IN ('rascunho', 'ativa', 'encerrada', 'cancelada')"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "created_by",
+    "rule": "FK → users.id ON DELETE SET NULL"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "sicoob_campaigns",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT sicoob_campaigns_limite_antes_evento CHECK (data_limite_recebimento IS NULL OR data_limite_recebimento <= data_evento)"
+   },
+   {
     "table": "t_ids",
     "column": "nome",
     "rule": "PK"
@@ -107113,6 +108045,16 @@
     "value": "'Nenhum detalhe de entrega informado.'"
    },
    {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "name": "EVIDENCE_FOLDER",
+    "value": "'order-incidents'"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "name": "MAX_EVIDENCES",
+    "value": "5"
+   },
+   {
     "file": "src/components/sicoob/orders/OrderPaymentReceiptsCard.tsx",
     "name": "BUCKET_DOCUMENTOS",
     "value": "'sicoob-order-documents'"
@@ -108393,6 +109335,21 @@
     "value": "'external-db-bridge'"
    },
    {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "name": "ALERTA_APERTADO_DIAS",
+    "value": "3"
+   },
+   {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "name": "MS_POR_DIA",
+    "value": "24"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "INCIDENT_REOPEN_WINDOW_DAYS",
+    "value": "30"
+   },
+   {
     "file": "src/lib/telemetry/bridgeCallMetrics.ts",
     "name": "MAX_SAMPLES",
     "value": "500"
@@ -109335,9 +110292,19 @@
   ],
   "transition_maps": [
    {
+    "file": "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+    "name": "TRANSITION_LABEL",
+    "body": "aberta: 'Aberta', em_analise: 'Iniciar análise', aguardando_cooperado: 'Aguardar cooperado', resolvida: 'Resolver', recusada: 'Recusar', reaberta: 'Reabrir',"
+   },
+   {
     "file": "src/constants/orders.ts",
     "name": "VALID_TRANSITIONS",
     "body": "rascunho: [\"enviado_gestor\", \"cancelado\"], enviado_gestor: [\"aprovado_gestor\", \"rascunho\", \"cancelado\"], aprovado_gestor: [\"enviado_vendedor\", \"cancelado\"], enviado_vendedor: [\"em_producao\", \"cancelado\"], em_producao: [\"em_separacao\", \"cancelado\"], em_separacao: [\"em_transporte\", \"cancelado\"], em_transporte: [\"entregue\", \"cancelado\"], entregue: [\"concluido\", \"cancelado\"], concluido: [], cancelado: [],"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "INCIDENT_TRANSITIONS",
+    "body": "aberta: ['em_analise', 'recusada'], reaberta: ['em_analise', 'recusada'], em_analise: ['aguardando_cooperado', 'resolvida', 'recusada'], aguardando_cooperado: ['em_analise', 'resolvida', 'recusada'], resolvida: ['reaberta'], recusada: ['reaberta'],"
    },
    {
     "file": "src/services/AiWorkflowRunner.ts",
@@ -116518,6 +117485,12 @@
    {
     "file": "src/lib/rbac/route-matrix.ts",
     "field": "role",
+    "value": "gestor_compras",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/lib/rbac/route-matrix.ts",
+    "field": "role",
     "value": "gerente_pa",
     "kind": "escreve"
    },
@@ -118067,6 +119040,24 @@
     "file": "src/pages/sicoob/SicoobInvitationsPage.tsx",
     "field": "status",
     "value": "accepted",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "status",
+    "value": "rascunho",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "status",
+    "value": "ativa",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "field": "status",
+    "value": "cancelada",
     "kind": "compara"
    },
    {
@@ -121972,6 +122963,12 @@
     "body": "const navigate = useNavigate(); const { limits, isLoading: limitsLoading, fetchAllLimits, setLimit, deleteLimit } = useSellerDiscountLimits(); const { pendingRequests, isLoading: requestsLoading, fetchPendingRequests, respondToApproval } = useDiscountApproval(); const [sellers, setSellers] = useState<SellerProfile[]>([]); const [searchTerm, setSearchTerm] = useState(\"\"); const [approvalFilter, setApprovalFilter] = useState<ApprovalFilter>(\"all\"); const [editDialog, setEditDialog] = useState<Edit …"
    },
    {
+    "file": "src/components/admin/FreightTableEditor.tsx",
+    "name": "alterarPreco",
+    "params": "method: FreightMethod, index: number, price: string",
+    "body": "const valor = Number(price.replace(',', '.')); setTable((atual) => ({ ...atual, [method]: atual[method].map((band, i) => i === index ? { ...band, price: Number.isFinite(valor) && valor >= 0 ? valor : band.price } : band, ), }));"
+   },
+   {
     "file": "src/components/admin/OwnershipRepairDialog.tsx",
     "name": "applyRepair",
     "params": "",
@@ -123410,6 +124407,12 @@
     "name": "valoresIniciais",
     "params": "tracking: OrderLogisticsTracking | null",
     "body": "return { recebedor: tracking?.recipient_name ?? '', peso: numeroParaCampo(tracking?.weight_kg), volumes: numeroParaCampo(tracking?.volumes), rastreio: tracking?.carrier_url ?? '', observacao: tracking?.notes ?? '', };"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+    "name": "canRunTransition",
+    "params": "incident: SicoobOrderIncident, target: IncidentStatus, canManage: boolean, actorId?: string",
+    "body": "if (incidentIsGestorOnly(target)) return canManage; if (target !== 'reaberta') return true; if (!canReopenIncident(incident.resolvido_em)) return false; return canManage || incident.aberto_por === actorId;"
    },
    {
     "file": "src/components/simulator/wizard/ComparisonCard.tsx",
@@ -124918,6 +125921,24 @@
     "body": "const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }"
    },
    {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "canTransitionIncident",
+    "params": "from: IncidentStatus, to: IncidentStatus",
+    "body": "return allowedIncidentTransitions(from).includes(to);"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "incidentIsGestorOnly",
+    "params": "to: IncidentStatus",
+    "body": "return INCIDENT_GESTOR_ONLY.includes(to);"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "name": "validateIncidentDraft",
+    "params": "input: { categoria: IncidentCategory | ''; descricao: string; evidencias: string[]; }",
+    "body": "if (!input.categoria) return 'Escolha a categoria da ocorrência.'; const descricao = input.descricao.trim(); if (descricao.length < 10) return 'Descreva a ocorrência com pelo menos 10 caracteres.'; if (descricao.length > 4000) return 'A descrição passa de 4000 caracteres.'; if (input.evidencias.length > 5) return 'Envie no máximo 5 evidências.'; const invalida = input.evidencias.find((url) => !/^https?:\\/\\//i.test(url)); if (invalida) return `Evidência inválida: ${invalida}`; return null;"
+   },
+   {
     "file": "src/lib/system/dev-gate/DevInfraGate.ts",
     "name": "shouldShow",
     "params": "userRoles: AppRole[]",
@@ -125282,6 +126303,12 @@
     "name": "ValidationMessage",
     "params": "{ id, message }: { id: string; message?: string }",
     "body": "if (!message) return null; return ( <p id={id} role=\"alert\" className=\"text-sm text-destructive\"> {message} </p> );"
+   },
+   {
+    "file": "src/pages/sicoob/admin/CampaignsPage.tsx",
+    "name": "invalidate",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: ['sicoob_campaigns'] });"
    },
    {
     "file": "src/pages/sicoob/admin/CostCentersPage.tsx",
@@ -126952,6 +127979,14 @@
     "line": "const DIA_EM_MS = 24 * 60 * 60 * 1000;"
    },
    {
+    "file": "src/lib/sicoob/campaignTimeline.ts",
+    "line": "const MS_POR_DIA = 24 * 60 * 60 * 1000;"
+   },
+   {
+    "file": "src/lib/sicoob/orderIncidents.ts",
+    "line": "return new Date(base.getTime() + INCIDENT_REOPEN_WINDOW_DAYS * 24 * 60 * 60 * 1000);"
+   },
+   {
     "file": "src/pages/ProductDetail.tsx",
     "line": "staleTime: 5 * 60 * 1000,"
    },
@@ -127614,6 +128649,10 @@
    {
     "file": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
     "line": "expires_at timestamptz NOT NULL DEFAULT (now() + interval '5 minutes'),"
+   },
+   {
+    "file": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "line": "AND v_row.resolvido_em < now() - interval '30 days' THEN"
    },
    {
     "file": "tests/scenarios/operacoes-internas-seguras.mjs",
@@ -149584,6 +150623,38 @@
     "name": "usa "
    },
    {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "calcularViabilidadeCampanha"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "retorna sem_prazo quando falta data limite"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "retorna sem_prazo quando falta prazo de preparo"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "retorna viavel com folga confortavel"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "retorna apertado quando a folga e pequena (<=3 dias)"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "retorna inviavel quando o prazo de preparo estoura a data limite"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "considera o dia da data limite igual a hoje como 0 dias restantes"
+   },
+   {
+    "file": "tests/lib/campaign-timeline.test.ts",
+    "name": "rotuloViabilidade cobre todos os estados"
+   },
+   {
     "file": "tests/lib/carriers-for-destination.test.ts",
     "name": "carrierOptionFromEspelho"
    },
@@ -151276,6 +152347,30 @@
     "name": "should append /un suffix"
    },
    {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "PLB-09 - tabela de frete configuravel"
+   },
+   {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "usa a tabela configurada em vez da interna"
+   },
+   {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "sem tabela configurada mantem a referencia interna"
+   },
+   {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "aplica o preco configurado no total e por kit"
+   },
+   {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "o fator da UF continua aplicado por cima da tabela configurada"
+   },
+   {
+    "file": "tests/lib/freight-estimate-bands.test.ts",
+    "name": "parseFreightTable aceita o json salvo e cai no default por modalidade invalida"
+   },
+   {
     "file": "tests/lib/freight-estimate.test.ts",
     "name": "regionFactor"
    },
@@ -152006,6 +153101,38 @@
    {
     "file": "tests/lib/onboarding-tour-targets.test.ts",
     "name": "o passo de clientes navega para a pagina onde o alvo vive"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "ocorrências de pedido (PLB-27)"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "espelha as arestas permitidas do servidor"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "recusa atalhos e transições regressivas"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "só resolve com solução e só o gestor resolve ou recusa"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "trata aberta, em análise, aguardando cooperado e reaberta como em aberto"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "permite reabrir por ${INCIDENT_REOPEN_WINDOW_DAYS} dias"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "valida o rascunho de abertura"
+   },
+   {
+    "file": "tests/lib/order-incidents.test.ts",
+    "name": "rotula status, categoria e solução conhecidos e desconhecidos"
    },
    {
     "file": "tests/lib/overlay.test.tsx",
@@ -154854,6 +155981,18 @@
    {
     "file": "tests/lib/validations/goalSchema.test.ts",
     "name": "continua aceitando os valores válidos da meta"
+   },
+   {
+    "file": "tests/migrations/plb09-freight-table.test.ts",
+    "name": "PLB-09 - tabela de frete no banco"
+   },
+   {
+    "file": "tests/migrations/plb09-freight-table.test.ts",
+    "name": "semeia a chave freight_table sem sobrescrever valor existente"
+   },
+   {
+    "file": "tests/migrations/plb09-freight-table.test.ts",
+    "name": "libera a leitura apenas da chave freight_table para autenticados"
    },
    {
     "file": "tests/migrations/search-analytics-reconciliation.test.ts",
@@ -163270,6 +164409,10 @@
    {
     "file": "src/components/sicoob/ManagerNotificationChannelsCard.tsx",
     "call": "slack.com"
+   },
+   {
+    "file": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+    "call": "invoke("
    },
    {
     "file": "src/contexts/AuthContext.tsx",
@@ -173128,6 +174271,56 @@
     "using": "false",
     "check": "",
     "src": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql"
+   },
+   {
+    "name": "system_settings_freight_table_read",
+    "table": "system_settings",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "key = 'freight_table'",
+    "check": "",
+    "src": "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_le",
+    "table": "sicoob_order_incidents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.sicoob_current_actor_can_read_order(order_id)",
+    "check": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_order_incident_events_le",
+    "table": "sicoob_order_incident_events",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_order(i.order_id) )",
+    "check": "",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_campaigns_select",
+    "table": "sicoob_campaigns",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.user_can_access_cooperativa(cooperativa_id)",
+    "check": "",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "name": "sicoob_campaigns_write",
+    "table": "sicoob_campaigns",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_can_access_cooperativa(cooperativa_id))",
+    "check": "public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_can_access_cooperativa(cooperativa_id))",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "db_triggers": [
@@ -175155,6 +176348,24 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql"
+   },
+   {
+    "name": "sicoob_order_incidents_before_write",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "sicoob_order_incidents",
+    "function": "sicoob_order_incident_before_write",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "name": "sicoob_campaigns_before_update",
+    "when": "BEFORE UPDATE",
+    "table": "sicoob_campaigns",
+    "function": "sicoob_campaigns_touch_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "db_functions": {
@@ -182060,6 +183271,61 @@
      "v_tabelas"
     ]
    },
+   "sicoob_order_incident_before_write": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.protocol IS NULL THEN NEW.protocol := 'SIC-OC-' || to_char(now(), 'YYYY') || '-' || lpad(nextval('public.sicoob_order_incident_seq')::text, 5, '0'); END IF; NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
+   "sicoob_open_order_incident": {
+    "args": "p_order_id uuid, p_categoria text, p_descricao text, p_item_id uuid DEFAULT NULL, p_evidencias jsonb DEFAULT '[]'::jsonb",
+    "returns": "public.sicoob_order_incidents",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_order public.sicoob_orders%ROWTYPE; v_row public.sicoob_order_incidents%ROWTYPE; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION USING ERRCODE = '28000', MESSAGE = 'Sessao obrigatoria para abrir ocorrencia.'; END IF; IF NOT public.sicoob_current_actor_can_read_order(p_order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Sem acesso a este pedido.'; END IF; SELECT * INTO v_order FROM public.sicoob_orders WHERE id = p_order_id; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Pedido nao encontrado.'; END IF; IF v_order.status IN ('draft', 'cancelled') THEN RAISE EXCEPTION USING ERRCODE = '22023', MESSAGE = 'Pedido em rascunho ou cancelado nao aceita …",
+    "raises": [],
+    "tables": [
+     "sicoob_order_incident_events",
+     "sicoob_order_incidents",
+     "sicoob_order_items",
+     "sicoob_orders",
+     "v_order",
+     "v_row"
+    ]
+   },
+   "sicoob_transition_order_incident": {
+    "args": "p_incident_id uuid, p_to_status text, p_solucao text DEFAULT NULL, p_note text DEFAULT NULL",
+    "returns": "public.sicoob_order_incidents",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_row public.sicoob_order_incidents%ROWTYPE; v_from text; v_gestor boolean; v_permitido text[]; BEGIN IF auth.uid() IS NULL THEN RAISE EXCEPTION USING ERRCODE = '28000', MESSAGE = 'Sessao obrigatoria.'; END IF; SELECT * INTO v_row FROM public.sicoob_order_incidents WHERE id = p_incident_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION USING ERRCODE = 'P0002', MESSAGE = 'Ocorrencia nao encontrada.'; END IF; IF NOT public.sicoob_current_actor_can_read_order(v_row.order_id) THEN RAISE EXCEPTION USING ERRCODE = '42501', MESSAGE = 'Sem acesso a este pedido.'; END IF; v_permitido := CASE v_row.status WHEN 'aberta' THEN ARRAY['em_analise', 'recusada'] WHEN 'reaberta' THEN ARRAY['em_analise' …",
+    "raises": [],
+    "tables": [
+     "sicoob_order_incident_events",
+     "sicoob_order_incidents",
+     "v_row"
+    ]
+   },
+   "sicoob_campaigns_touch_updated_at": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END;",
+    "raises": [],
+    "tables": []
+   },
    "assume_igual": {
     "args": "rotulo TEXT, obtido BIGINT, esperado BIGINT",
     "returns": "VOID",
@@ -184544,6 +185810,50 @@
      "type": "text NOT NULL DEFAULT 'pendente'"
     },
     {
+     "table": "sicoob_order_incidents",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "aberta",
+      "aguardando_cooperado",
+      "em_analise",
+      "reaberta",
+      "recusada",
+      "resolvida"
+     ],
+     "default": "aberta",
+     "type": "text NOT NULL DEFAULT 'aberta' CHECK (status IN ('aberta', 'em_analise', 'aguardando_cooperado', 'resolvida', 'recusada', 'reaberta'))"
+    },
+    {
+     "table": "sicoob_order_incident_events",
+     "column": "from_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
+    },
+    {
+     "table": "sicoob_order_incident_events",
+     "column": "to_status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text NOT NULL"
+    },
+    {
+     "table": "sicoob_campaigns",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "ativa",
+      "cancelada",
+      "encerrada",
+      "rascunho"
+     ],
+     "default": "rascunho",
+     "type": "text NOT NULL DEFAULT 'rascunho' CHECK (status IN ('rascunho', 'ativa', 'encerrada', 'cancelada'))"
+    },
+    {
      "table": "admin_audit_log_default",
      "column": "status",
      "enum": "",
@@ -186297,7 +187607,8 @@
       "filtra:src/hooks/useClientsPortfolioKpis.ts"
      ],
      "rascunho": [
-      "compara:src/components/orders/OrderStatsBar.tsx"
+      "compara:src/components/orders/OrderStatsBar.tsx",
+      "escreve:src/pages/sicoob/admin/CampaignsPage.tsx"
      ],
      "revision": [
       "compara:src/components/orders/PilotApprovalPanel.tsx",
@@ -186505,6 +187816,12 @@
      ],
      "accepted": [
       "compara:src/pages/sicoob/SicoobInvitationsPage.tsx"
+     ],
+     "ativa": [
+      "compara:src/pages/sicoob/admin/CampaignsPage.tsx"
+     ],
+     "cancelada": [
+      "compara:src/pages/sicoob/admin/CampaignsPage.tsx"
      ],
      "escalated_to_board": [
       "compara:src/pages/sicoob/orders/OrderDetailPage.tsx",
@@ -190785,6 +192102,22 @@
     "UPDATE": [],
     "DELETE": []
    },
+   "sicoob_campaigns": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.user_can_access_cooperativa(cooperativa_id)",
+     "authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_"
+    ],
+    "INSERT": [
+     "authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_"
+    ],
+    "UPDATE": [
+     "authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_"
+    ],
+    "DELETE": [
+     "authenticated: public.is_admin((SELECT auth.uid())) OR ((public.is_gestor_compras() OR public.user_is_comprador_singular()) AND public.user_"
+    ]
+   },
    "sicoob_centrais": {
     "rls": "enabled",
     "SELECT": [
@@ -190891,6 +192224,24 @@
     "INSERT": [
      "public: auth.uid() = user_id"
     ],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "sicoob_order_incident_events": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: EXISTS ( SELECT 1 FROM public.sicoob_order_incidents i WHERE i.id = incident_id AND public.sicoob_current_actor_can_read_orde"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "sicoob_order_incidents": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.sicoob_current_actor_can_read_order(order_id)"
+    ],
+    "INSERT": [],
     "UPDATE": [],
     "DELETE": []
    },
@@ -191114,7 +192465,8 @@
      "public: auth.role() = 'authenticated'",
      "public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )",
      "authenticated: public.is_supervisor_or_above(auth.uid())",
-     "authenticated: public.is_supervisor_or_above(auth.uid())"
+     "authenticated: public.is_supervisor_or_above(auth.uid())",
+     "authenticated: key = 'freight_table'"
     ],
     "INSERT": [
      "public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )",
@@ -191928,6 +193280,7 @@
    "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
    "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
    "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+   "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
    "supabase/preflight/sicoob-reconciliation-contract.sql",
    "tests/components/admin/connections/connectionStatus.test.ts",
    "tests/e2e/cleanup-name-filter-guard.test.ts",
@@ -192343,9 +193696,12 @@
    "sicoob_current_actor_can_view_all_consolidation",
    "sicoob_export_orders_for_actor",
    "sicoob_inviter_can_issue",
+   "sicoob_open_order_incident",
    "sicoob_order_exceeds_board_ceiling",
+   "sicoob_order_incident_before_write",
    "sicoob_pa_notification_settings_set",
    "sicoob_pa_slack_webhook",
+   "sicoob_transition_order_incident",
    "snapshot_hardening_status",
    "soft_delete_record",
    "submit_quote_response",
@@ -201488,6 +202844,70 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_incidents",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_order_incident_events",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_open_order_incident",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_transition_order_incident",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_open_order_incident",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "sicoob_transition_order_incident",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "sicoob_campaigns",
+    "objkind": "table",
+    "roles": "anon",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "sicoob_campaigns",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql"
    }
   ],
   "guards": [
@@ -202961,6 +204381,18 @@
    "seller_bitrix_map": [
     "updated_at",
     "updated_by"
+   ],
+   "sicoob_order_incidents": [
+    "created_at",
+    "updated_at"
+   ],
+   "sicoob_order_incident_events": [
+    "created_at"
+   ],
+   "sicoob_campaigns": [
+    "created_at",
+    "created_by",
+    "updated_at"
    ],
    "t_ids": [],
    "admin_audit_log_default": [
@@ -205429,6 +206861,8 @@
    "`espelho_fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`espelho_transportadoras.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`espelho_colaboradores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`sicoob_order_incident_events.from_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`sicoob_order_incident_events.to_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_default.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2024.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2025.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -205447,7 +206881,7 @@
    "`admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "278/311 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
+   "280/314 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -213293,6 +214727,35 @@
    "percents": [
     "<span>0%</span><span>{request.max_allowed_percent}% (limite)</span><span>100%</span>",
     "transition={{ delay: idx * 0.02 }}"
+   ]
+  },
+  "src/components/admin/FreightTableEditor.tsx": {
+   "path": "src/components/admin/FreightTableEditor.tsx",
+   "lines": 177,
+   "exports": [
+    "function FreightTableEditor"
+   ],
+   "tables": [
+    {
+     "table": "system_settings",
+     "op": "select,upsert"
+    }
+   ],
+   "table_cols": {
+    "system_settings": [
+     "key"
+    ]
+   },
+   "errors": [
+    "Erro ao salvar a tabela de frete",
+    "Nenhuma linha gravada; verifique a permissao de supervisor."
+   ],
+   "calc_fns": [
+    {
+     "name": "alterarPreco",
+     "params": "method: FreightMethod, index: number, price: string",
+     "body": "const valor = Number(price.replace(',', '.')); setTable((atual) => ({ ...atual, [method]: atual[method].map((band, i) => i === index ? { ...band, price: Number.isFinite(valor) && valor >= 0 ? valor : band.price } : band, ), }));"
+    }
    ]
   },
   "src/components/admin/GoalTracker.tsx": {
@@ -225060,7 +226523,7 @@
   },
   "src/components/kit-builder/FreightEstimator.tsx": {
    "path": "src/components/kit-builder/FreightEstimator.tsx",
-   "lines": 252,
+   "lines": 262,
    "exports": [
     "function FreightEstimator"
    ],
@@ -225758,7 +227221,7 @@
   },
   "src/components/layout/SidebarReorganized.tsx": {
    "path": "src/components/layout/SidebarReorganized.tsx",
-   "lines": 839,
+   "lines": 845,
    "exports": [
     "const navGroups",
     "function hasDeclaredAccess",
@@ -233003,6 +234466,57 @@
    "lines": 35,
    "exports": [
     "const OrderHistoryDiff"
+   ]
+  },
+  "src/components/sicoob/orders/OrderIncidentDialog.tsx": {
+   "path": "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+   "lines": 302,
+   "exports": [
+    "function OrderIncidentDialog",
+    "function OrderIncidentActionDialog"
+   ],
+   "invokes": [
+    "secure-upload"
+   ],
+   "errors": [
+    "Envie no máximo ${MAX_EVIDENCES} evidências.",
+    "Escolha a solução aplicada.",
+    "Explique o motivo com pelo menos 10 caracteres.",
+    "Falha ao enviar evidência",
+    "URL de upload ausente"
+   ],
+   "params": [
+    {
+     "name": "EVIDENCE_FOLDER",
+     "value": "'order-incidents'"
+    },
+    {
+     "name": "MAX_EVIDENCES",
+     "value": "5"
+    }
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "src/components/sicoob/orders/OrderIncidentsTab.tsx": {
+   "path": "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+   "lines": 291,
+   "exports": [
+    "function OrderIncidentsTab"
+   ],
+   "transition_maps": [
+    {
+     "name": "TRANSITION_LABEL",
+     "body": "aberta: 'Aberta', em_analise: 'Iniciar análise', aguardando_cooperado: 'Aguardar cooperado', resolvida: 'Resolver', recusada: 'Recusar', reaberta: 'Reabrir',"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "canRunTransition",
+     "params": "incident: SicoobOrderIncident, target: IncidentStatus, canManage: boolean, actorId?: string",
+     "body": "if (incidentIsGestorOnly(target)) return canManage; if (target !== 'reaberta') return true; if (!canReopenIncident(incident.resolvido_em)) return false; return canManage || incident.aberto_por === actorId;"
+    }
    ]
   },
   "src/components/sicoob/orders/OrderInvoicesTab.tsx": {
@@ -245954,6 +247468,49 @@
     "useManagerDashboardStats"
    ]
   },
+  "src/hooks/sicoob/useOrderIncidents.ts": {
+   "path": "src/hooks/sicoob/useOrderIncidents.ts",
+   "lines": 166,
+   "exports": [
+    "interface SicoobOrderIncident",
+    "interface SicoobOrderIncidentEvent",
+    "const orderIncidentsKeys",
+    "function useOrderIncidents",
+    "function useOpenOrderIncident",
+    "function useTransitionOrderIncident"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_order_incidents",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_order_incident_events",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_order_incidents": [
+     "order_id"
+    ],
+    "sicoob_order_incident_events": [
+     "incident_id"
+    ]
+   },
+   "rpc": [
+    "sicoob_open_order_incident",
+    "sicoob_transition_order_incident"
+   ],
+   "errors": [
+    "Não foi possível abrir a ocorrência: ",
+    "Não foi possível mudar a ocorrência: "
+   ],
+   "hooks": [
+    "useOrderIncidents",
+    "useOpenOrderIncident",
+    "useTransitionOrderIncident"
+   ]
+  },
   "src/hooks/sicoob/usePaDashboardStats.ts": {
    "path": "src/hooks/sicoob/usePaDashboardStats.ts",
    "lines": 18,
@@ -247601,7 +249158,7 @@
   },
   "src/lib/freight-estimate.ts": {
    "path": "src/lib/freight-estimate.ts",
-   "lines": 203,
+   "lines": 219,
    "exports": [
     "type FreightMethod",
     "const FREIGHT_METHOD_LABELS",
@@ -247609,6 +249166,7 @@
     "const UF_OPTIONS",
     "const FREIGHT_REFERENCE_UF",
     "function regionFactor",
+    "interface FreightBandConfig",
     "function baseFreightPrice",
     "interface FreightQuote",
     "interface FaixaTarifa",
@@ -248966,7 +250524,7 @@
   },
   "src/lib/access/role-policy.ts": {
    "path": "src/lib/access/role-policy.ts",
-   "lines": 75,
+   "lines": 76,
    "exports": [
     "type RequiredRole",
     "function normalizeAssignedRoles",
@@ -251156,7 +252714,7 @@
   },
   "src/lib/rbac/route-matrix.ts": {
    "path": "src/lib/rbac/route-matrix.ts",
-   "lines": 212,
+   "lines": 213,
    "exports": [
     "type RouteRole",
     "type RouteGuard",
@@ -251519,6 +253077,11 @@
     {
      "field": "role",
      "value": "gerente_pa",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "gestor_compras",
      "kind": "escreve"
     },
     {
@@ -251935,6 +253498,43 @@
     "invoke("
    ]
   },
+  "src/lib/sicoob/campaignTimeline.ts": {
+   "path": "src/lib/sicoob/campaignTimeline.ts",
+   "lines": 74,
+   "exports": [
+    "type CampaignFeasibility",
+    "interface CampaignTimelineResult",
+    "function calcularViabilidadeCampanha",
+    "function rotuloViabilidade"
+   ],
+   "enums": [
+    {
+     "name": "CampaignFeasibility",
+     "values": "sem_prazo | viavel | apertado | inviavel"
+    }
+   ],
+   "params": [
+    {
+     "name": "ALERTA_APERTADO_DIAS",
+     "value": "3"
+    },
+    {
+     "name": "MS_POR_DIA",
+     "value": "24"
+    }
+   ],
+   "rule_comments": [
+    "* Nao existe, em nenhuma migration do sistema, um prazo de producao ou",
+    "PLB-58, BLOQUEADA_EXTERNA). Por isso o prazo de preparo (arte + producao +",
+    "se a janela entre hoje e a data limite de recebimento ainda comporta esse",
+    "prazo — sem inventar uma regra fiscal ou logistica fixa.",
+    "* @param dataLimiteRecebimento data limite para o brinde chegar (YYYY-MM-DD); null = sem limite definido."
+   ],
+   "doc": "PLB-13 / SIC-031: cronograma regressivo da campanha institucional. Nao existe, em nenhuma migration do sistema, um prazo de producao ou transporte configuravel por categoria de produto (ver auditoria da PLB-58, BLOQUEADA_EXTERNA). Por isso o prazo de preparo (arte + producao + transporte) e um campo …",
+   "temporal": [
+    "const MS_POR_DIA = 24 * 60 * 60 * 1000;"
+   ]
+  },
   "src/lib/sicoob/consolidation-intent.ts": {
    "path": "src/lib/sicoob/consolidation-intent.ts",
    "lines": 57,
@@ -252060,6 +253660,81 @@
      "params": "rows: AllocationRowInput[]",
      "body": "const selecionados = rows.map((row) => row.cost_center_id).filter(Boolean); if (selecionados.length !== rows.length) { throw new Error('Selecione o centro de custo de cada linha do rateio.'); } if (new Set(selecionados).size !== selecionados.length) { throw new Error('Cada centro de custo pode aparecer uma unica vez no rateio.'); }"
     }
+   ]
+  },
+  "src/lib/sicoob/orderIncidents.ts": {
+   "path": "src/lib/sicoob/orderIncidents.ts",
+   "lines": 119,
+   "exports": [
+    "const INCIDENT_CATEGORIES",
+    "const INCIDENT_STATUSES",
+    "const INCIDENT_SOLUTIONS",
+    "type IncidentCategory",
+    "type IncidentStatus",
+    "type IncidentSolution",
+    "const INCIDENT_TRANSITIONS",
+    "const INCIDENT_OPEN_STATUSES",
+    "const INCIDENT_GESTOR_ONLY",
+    "const INCIDENT_REOPEN_WINDOW_DAYS",
+    "function allowedIncidentTransitions",
+    "function canTransitionIncident",
+    "function isIncidentOpen",
+    "function incidentRequiresSolution",
+    "function incidentRequiresNote",
+    "function incidentIsGestorOnly",
+    "function incidentReopenDeadline",
+    "function canReopenIncident",
+    "function incidentStatusLabel",
+    "function incidentCategoryLabel",
+    "function incidentSolutionLabel",
+    "interface IncidentEvidenceDraft",
+    "function validateIncidentDraft"
+   ],
+   "enums": [
+    {
+     "name": "INCIDENT_CATEGORIES",
+     "values": "{ value: 'avaria', label: 'Avaria' }, { value: 'falta', label: 'Falta de item' }, { value: 'troca', label: 'Item trocado' }, { value: 'atraso', label: 'Atraso na entrega' }, { value: 'divergencia', label: 'Divergência de especificação' },"
+    },
+    {
+     "name": "INCIDENT_STATUSES",
+     "values": "{ value: 'aberta', label: 'Aberta' }, { value: 'em_analise', label: 'Em análise' }, { value: 'aguardando_cooperado', label: 'Aguardando cooperado' }, { value: 'resolvida', label: 'Resolvida' }, { value: 'recusada', label: 'Recusada' }, { value: 'reaberta', label: 'Reaberta' },"
+    },
+    {
+     "name": "INCIDENT_SOLUTIONS",
+     "values": "{ value: 'reposicao', label: 'Reposição' }, { value: 'coleta', label: 'Coleta' }, { value: 'credito', label: 'Crédito' }, { value: 'reembolso', label: 'Reembolso' }, { value: 'sem_acao', label: 'Sem ação' },"
+    }
+   ],
+   "params": [
+    {
+     "name": "INCIDENT_REOPEN_WINDOW_DAYS",
+     "value": "30"
+    }
+   ],
+   "transition_maps": [
+    {
+     "name": "INCIDENT_TRANSITIONS",
+     "body": "aberta: ['em_analise', 'recusada'], reaberta: ['em_analise', 'recusada'], em_analise: ['aguardando_cooperado', 'resolvida', 'recusada'], aguardando_cooperado: ['em_analise', 'resolvida', 'recusada'], resolvida: ['reaberta'], recusada: ['reaberta'],"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "canTransitionIncident",
+     "params": "from: IncidentStatus, to: IncidentStatus",
+     "body": "return allowedIncidentTransitions(from).includes(to);"
+    },
+    {
+     "name": "incidentIsGestorOnly",
+     "params": "to: IncidentStatus",
+     "body": "return INCIDENT_GESTOR_ONLY.includes(to);"
+    },
+    {
+     "name": "validateIncidentDraft",
+     "params": "input: { categoria: IncidentCategory | ''; descricao: string; evidencias: string[]; }",
+     "body": "if (!input.categoria) return 'Escolha a categoria da ocorrência.'; const descricao = input.descricao.trim(); if (descricao.length < 10) return 'Descreva a ocorrência com pelo menos 10 caracteres.'; if (descricao.length > 4000) return 'A descrição passa de 4000 caracteres.'; if (input.evidencias.length > 5) return 'Envie no máximo 5 evidências.'; const invalida = input.evidencias.find((url) => !/^https?:\\/\\//i.test(url)); if (invalida) return `Evidência inválida: ${invalida}`; return null;"
+    }
+   ],
+   "temporal": [
+    "return new Date(base.getTime() + INCIDENT_REOPEN_WINDOW_DAYS * 24 * 60 * 60 * 1000);"
    ]
   },
   "src/lib/sicoob/paBudgetState.ts": {
@@ -255076,7 +256751,7 @@
   },
   "src/pages/admin/AdminUsuariosPage.tsx": {
    "path": "src/pages/admin/AdminUsuariosPage.tsx",
-   "lines": 446,
+   "lines": 450,
    "exports": [
     "function AdminUsuariosPage"
    ],
@@ -258290,6 +259965,70 @@
     "007A70]\" /><span><strong className=\"block text-[#003641]\">Verba protegida</strong><span className=\"text-xs text-[#4D6869]\">Débito somente após confirmação</span></span></div>"
    ]
   },
+  "src/pages/sicoob/admin/CampaignsPage.tsx": {
+   "path": "src/pages/sicoob/admin/CampaignsPage.tsx",
+   "lines": 600,
+   "exports": [
+    "function CampaignsPage"
+   ],
+   "tables": [
+    {
+     "table": "cooperativas",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "cooperativas": [
+     "id",
+     "nome"
+    ]
+   },
+   "errors": [
+    "Cadastre uma cooperativa antes de criar campanhas."
+   ],
+   "html_constraints": [
+    {
+     "field": "camp-data-evento",
+     "rules": "type=date"
+    },
+    {
+     "field": "camp-data-limite",
+     "rules": "type=date"
+    },
+    {
+     "field": "camp-verba",
+     "rules": "type=number, min=0, step=0.01"
+    },
+    {
+     "field": "camp-prazo-preparo",
+     "rules": "type=number, min=1"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "rascunho",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativa",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "cancelada",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidate",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: ['sicoob_campaigns'] });"
+    }
+   ]
+  },
   "src/pages/sicoob/admin/CostCentersPage.tsx": {
    "path": "src/pages/sicoob/admin/CostCentersPage.tsx",
    "lines": 372,
@@ -258324,7 +260063,7 @@
   },
   "src/pages/sicoob/orders/OrderDetailPage.tsx": {
    "path": "src/pages/sicoob/orders/OrderDetailPage.tsx",
-   "lines": 385,
+   "lines": 386,
    "exports": [
     "function slaClosedLabel",
     "function OrderDetailPage"
@@ -259561,13 +261300,19 @@
   },
   "src/routes/config/sicoob-rbac.ts": {
    "path": "src/routes/config/sicoob-rbac.ts",
-   "lines": 36,
+   "lines": 37,
    "exports": [
     "const sicoobRbacRoutes"
    ],
    "routes": [
     {
      "path": "/gestor/centros-custo",
+     "component": "lazyWithRetry",
+     "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/gestor/campanhas",
      "component": "lazyWithRetry",
      "guard": "",
      "roles": []
@@ -260822,6 +262567,63 @@
    },
    "pagination": [
     "1"
+   ]
+  },
+  "src/services/sicoob/campaignService.ts": {
+   "path": "src/services/sicoob/campaignService.ts",
+   "lines": 137,
+   "exports": [
+    "type CampaignStatus",
+    "interface SicoobCampaign",
+    "interface CampaignInput",
+    "const campaignService"
+   ],
+   "tables": [
+    {
+     "table": "sicoob_campaigns",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_campaigns",
+     "op": "select"
+    },
+    {
+     "table": "sicoob_campaigns",
+     "op": "insert,select"
+    },
+    {
+     "table": "sicoob_campaigns",
+     "op": "select,update"
+    },
+    {
+     "table": "sicoob_campaigns",
+     "op": "delete"
+    },
+    {
+     "table": "sicoob_orders",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sicoob_campaigns": [
+     "id"
+    ],
+    "sicoob_orders": [
+     "campaign_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "Campanha nao encontrada."
+   ],
+   "enums": [
+    {
+     "name": "CampaignStatus",
+     "values": "rascunho | ativa | encerrada | cancelada"
+    }
+   ],
+   "rule_comments": [
+    "nao foi aplicada ao banco em producao (depende do dono, regra 8), entao os"
    ]
   },
   "src/services/sicoob/commonService.ts": {
@@ -278732,6 +280534,26 @@
    "path": "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
    "lines": 46
   },
+  "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql": {
+   "path": "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+   "lines": 12
+  },
+  "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql": {
+   "path": "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+   "lines": 11
+  },
+  "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql": {
+   "path": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+   "lines": 241,
+   "temporal": [
+    "AND v_row.resolvido_em < now() - interval '30 days' THEN"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261211080000_plb13_campanha_institucional.sql": {
+   "path": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+   "lines": 93
+  },
   "supabase/preflight/sicoob-reconciliation-contract.sql": {
    "path": "supabase/preflight/sicoob-reconciliation-contract.sql",
    "lines": 141,
@@ -289296,6 +291118,21 @@
     "usa "
    ]
   },
+  "tests/lib/campaign-timeline.test.ts": {
+   "path": "tests/lib/campaign-timeline.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "calcularViabilidadeCampanha",
+    "retorna sem_prazo quando falta data limite",
+    "retorna sem_prazo quando falta prazo de preparo",
+    "retorna viavel com folga confortavel",
+    "retorna apertado quando a folga e pequena (<=3 dias)",
+    "retorna inviavel quando o prazo de preparo estoura a data limite",
+    "considera o dia da data limite igual a hoje como 0 dias restantes",
+    "rotuloViabilidade cobre todos os estados"
+   ]
+  },
   "tests/lib/carriers-for-destination.test.ts": {
    "path": "tests/lib/carriers-for-destination.test.ts",
    "lines": 74,
@@ -289986,6 +291823,20 @@
     "should append /un suffix"
    ]
   },
+  "tests/lib/freight-estimate-bands.test.ts": {
+   "path": "tests/lib/freight-estimate-bands.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "doc": "PLB-09: a tabela de referencia de frete e configuravel em system_settings.freight_table. Estes testes travam (a) a tabela configurada vencendo a interna e (b) o fallback quando nao ha configuracao valida.",
+   "tests": [
+    "PLB-09 - tabela de frete configuravel",
+    "usa a tabela configurada em vez da interna",
+    "sem tabela configurada mantem a referencia interna",
+    "aplica o preco configurado no total e por kit",
+    "o fator da UF continua aplicado por cima da tabela configurada",
+    "parseFreightTable aceita o json salvo e cai no default por modalidade invalida"
+   ]
+  },
   "tests/lib/freight-estimate.test.ts": {
    "path": "tests/lib/freight-estimate.test.ts",
    "lines": 78,
@@ -290289,6 +292140,21 @@
     "FE-172 - alvos do tour de onboarding",
     "todo seletor data-tour do onboarding esta marcado no codigo",
     "o passo de clientes navega para a pagina onde o alvo vive"
+   ]
+  },
+  "tests/lib/order-incidents.test.ts": {
+   "path": "tests/lib/order-incidents.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "tests": [
+    "ocorrências de pedido (PLB-27)",
+    "espelha as arestas permitidas do servidor",
+    "recusa atalhos e transições regressivas",
+    "só resolve com solução e só o gestor resolve ou recusa",
+    "trata aberta, em análise, aguardando cooperado e reaberta como em aberto",
+    "permite reabrir por ${INCIDENT_REOPEN_WINDOW_DAYS} dias",
+    "valida o rascunho de abertura",
+    "rotula status, categoria e solução conhecidos e desconhecidos"
    ]
   },
   "tests/lib/overlay.test.tsx": {
@@ -291564,6 +293430,20 @@
    "percents": [
     "http_req_duration: ['p(95)<1000'], // 95% of requests should be below 1s",
     "http_req_failed: ['rate<0.01'], // Error rate below 1%"
+   ]
+  },
+  "tests/migrations/plb09-freight-table.test.ts": {
+   "path": "tests/migrations/plb09-freight-table.test.ts",
+   "lines": 29,
+   "is_test": true,
+   "rule_comments": [
+    "kit; a RLS supervisor-only deixava a configuracao visivel apenas a quem a"
+   ],
+   "doc": "PLB-09: a tabela de frete configurada precisa chegar ao cooperado que monta o kit; a RLS supervisor-only deixava a configuracao visivel apenas a quem a editou. Estes testes travam o seed e a policy restrita a chave do frete.",
+   "tests": [
+    "PLB-09 - tabela de frete no banco",
+    "semeia a chave freight_table sem sobrescrever valor existente",
+    "libera a leitura apenas da chave freight_table para autenticados"
    ]
   },
   "tests/migrations/search-analytics-reconciliation.test.ts": {
@@ -296942,10 +298822,80 @@
   }
  },
  "git": {
-  "sha": "560062a49c9bbcba67b120de34620cc0d1965ebd",
+  "sha": "7b132cf89bb8d3fe5a4ee753417b838aaf224d04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "7b132cf",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): PLB-13/SIC-031 campanha institucional (#882)",
+    "files": [
+     "docs/ROUTES.md",
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/layout/SidebarReorganized.tsx",
+     "src/lib/access/role-policy.ts",
+     "src/lib/rbac/route-matrix.ts",
+     "src/lib/sicoob/campaignTimeline.ts",
+     "src/pages/sicoob/admin/CampaignsPage.tsx",
+     "src/routes/config/sicoob-rbac.ts",
+     "src/services/sicoob/campaignService.ts",
+     "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+     "tests/lib/campaign-timeline.test.ts"
+    ]
+   },
+   {
+    "sha": "884d96e",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(sicoob): ocorrencias de avaria, falta e troca com protocolo e solucao (PLB-27) (#880)",
+    "files": [
+     "src/components/sicoob/orders/OrderIncidentDialog.tsx",
+     "src/components/sicoob/orders/OrderIncidentsTab.tsx",
+     "src/hooks/sicoob/useOrderIncidents.ts",
+     "src/lib/sicoob/orderIncidents.ts",
+     "src/pages/sicoob/orders/OrderDetailPage.tsx",
+     "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+     "tests/lib/order-incidents.test.ts"
+    ]
+   },
+   {
+    "sha": "7fb281c",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(frete): tabela de referencia configuravel pela administracao (PLB-09) (#871)",
+    "files": [
+     "src/components/admin/FreightTableEditor.tsx",
+     "src/components/kit-builder/FreightEstimator.tsx",
+     "src/lib/freight-estimate.ts",
+     "src/pages/admin/AdminUsuariosPage.tsx",
+     "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+     "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+     "tests/lib/freight-estimate-bands.test.ts",
+     "tests/migrations/plb09-freight-table.test.ts"
+    ]
+   },
+   {
+    "sha": "a636b1b",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "infra(ci): fixa ubuntu-24.04 nos jobs que instalam Playwright (#866)",
+    "files": [
+     ".github/workflows/e2e.yml",
+     ".github/workflows/lighthouse.yml",
+     ".github/workflows/sicoob-ci.yml"
+    ]
+   },
+   {
+    "sha": "a6057f0",
+    "date": "2026-12-11",
+    "author": "github-actions[bot]",
+    "subject": "chore(inventario): renova contrato da Data API [auto] (#847)",
+    "files": [
+     "scripts/db/.inventory-cache.json"
+    ]
+   },
    {
     "sha": "560062a",
     "date": "2026-12-11",
@@ -297283,81 +299233,12 @@
      "src/lib/rbac/route-matrix.ts",
      "tests/lib/rbac/route-matrix-consistency.test.ts"
     ]
-   },
-   {
-    "sha": "f57733b",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(edge): corrige mojibake em comparison-price-watcher/index.ts (#860)",
-    "files": [
-     "supabase/functions/comparison-price-watcher/index.ts"
-    ]
-   },
-   {
-    "sha": "6e9b2ec",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(plc38): move guardPublicEndpoint para fora do bloco OPTIONS em 4 edges (#859)",
-    "files": [
-     "supabase/functions/connections-health-check/index.ts",
-     "supabase/functions/detect-new-device/index.ts",
-     "supabase/functions/quote-sync/index.ts",
-     "supabase/functions/send-scheduled-reports/index.ts"
-    ]
-   },
-   {
-    "sha": "662a92c",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha 15 pendencias P2/P3 ja resolvidas no codigo (#858)",
-    "files": [
-     "docs/pendencias/DOC-03-flow-em-modo-crm-an-lise-do-cliente-inalcan-vel.md",
-     "docs/pendencias/DOC-21-metas-de-vendas.md",
-     "docs/pendencias/DOC-44-adr-0008-soft-delete-unificado.md",
-     "docs/pendencias/EDG-40-config-toml-n-o-declara-gateway-das-fun-es-com-a.md",
-     "docs/pendencias/FE-014-ssot-de-rotas-divergente-matriz-rbac-e-docs-rout.md",
-     "docs/pendencias/FE-031-hist-rico-de-pre-o-do-produto-n-o-exibido.md",
-     "docs/pendencias/FE-122-calculadora-did-tica-de-personaliza-o-sem-rota.md",
-     "docs/pendencias/FE-151-relat-rios-agendados-sem-disparo.md",
-     "docs/pendencias/FE-160-login-social-google-sso-desligado.md",
-     "docs/pendencias/PLA-X01-ui-administrativa-grava-no-cat-logo-externo-que-.md",
-     "docs/pendencias/PLB-37-delega-o-restrita-sem-arte-e-s-no-painel-admin.md",
-     "docs/pendencias/PLC-52-magic-up-colaborativo-coment-rios-compartilhamen.md",
-     "docs/pendencias/PLC-53-m-dulo-white-label-de-compara-o-sem-importador.md",
-     "docs/pendencias/SIC-011-vocabul-rio-legado-de-pap-is-em-c-digo-e-rls-viv.md",
-     "docs/pendencias/SIC-050-autoriza-o-de-status-por-escopo-corrigida-no-sql.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "07b63a6",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha item 1 do SIC-140 — prova SQL ja existe (rotulada PLA-T024) (#857)",
-    "files": [
-     "docs/pendencias/SIC-140-isolamento-entre-cooperativas-sem-prova-integrad.md",
-     "docs/pendencias/_ordem.md"
-    ]
-   },
-   {
-    "sha": "338a244",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): fecha PLA-T009 — proveniencia de evidencia ja resolvida pela PR #598 (#856)",
-    "files": [
-     "docs/pendencias/PLA-T009-proveni-ncia-das-evid-ncias-heran-a-de-producao-.md",
-     "docs/pendencias/_ordem.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    7
-   ],
-   [
-    "docs/pendencias/_ordem.md",
-    4
+    8
    ],
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/08-banco-migrations.md",
@@ -297370,6 +299251,10 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
     3
+   ],
+   [
+    "src/lib/rbac/route-matrix.ts",
+    2
    ],
    [
     "src/pages/sicoob/orders/OrdersPage.tsx",
@@ -297396,39 +299281,39 @@
     2
    ],
    [
-    "docs/pendencias/DOC-24-aviso-visual-de-pre-o-estimado-no-simulador.md",
+    "docs/ROUTES.md",
     1
    ],
    [
-    "src/components/simulation/SimulationPriceSourceBadge.tsx",
+    "src/components/layout/SidebarReorganized.tsx",
     1
    ],
    [
-    "src/components/simulator/MockupPreview.tsx",
+    "src/lib/access/role-policy.ts",
     1
    ],
    [
-    "src/components/simulator/NicheRecommendationBadge.tsx",
+    "src/lib/sicoob/campaignTimeline.ts",
     1
    ],
    [
-    "src/components/simulator/ScenarioComparison.tsx",
+    "src/pages/sicoob/admin/CampaignsPage.tsx",
     1
    ],
    [
-    "src/components/simulator/TechniqueCard.tsx",
+    "src/routes/config/sicoob-rbac.ts",
     1
    ],
    [
-    "src/components/simulator/TechniqueCardHelpers.tsx",
+    "src/services/sicoob/campaignService.ts",
     1
    ],
    [
-    "src/hooks/simulation/simulationClipboard.ts",
+    "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
     1
    ],
    [
-    "src/hooks/simulation/simulationPriceFetcher.ts",
+    "tests/lib/campaign-timeline.test.ts",
     1
    ]
   ]
