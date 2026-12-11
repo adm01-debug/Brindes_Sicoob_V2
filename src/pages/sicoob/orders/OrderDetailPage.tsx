@@ -32,6 +32,7 @@ import { OrderInvoicesTab } from "@/components/sicoob/orders/OrderInvoicesTab";
 import { OrderPaymentsTab } from "@/components/sicoob/orders/OrderPaymentsTab";
 import { OrderPilotApprovalsTab } from "@/components/sicoob/orders/OrderPilotApprovalsTab";
 import { OrderCommentsTab } from "@/components/sicoob/orders/OrderCommentsTab";
+import { OrderIncidentsTab } from "@/components/sicoob/orders/OrderIncidentsTab";
 import { OrderBudgetIntelligence } from "@/components/sicoob/orders/OrderBudgetIntelligence";
 import { LogisticsCommandCenter } from "@/components/sicoob/orders/LogisticsCommandCenter";
 import { OrderProductionReadiness } from "@/components/sicoob/orders/OrderProductionReadiness";
@@ -167,7 +168,7 @@ function statusUpdateAction(context: ActionContext) {
 }
 
 function allowedOrderTabs(canManage: boolean, isSupervisor: boolean): string[] {
-  const tabs = ["status", "timeline", "comments"];
+  const tabs = ["status", "timeline", "comments", "incidents"];
   if (canManage) tabs.push("logistics", "invoices");
   if (isSupervisor) tabs.push("payments", "approvals");
   return tabs;
@@ -287,7 +288,7 @@ function OrderItemsCard({ controller }: { controller: DetailController }) {
 }
 
 function TabButton({ value, icon, children }: { value: string; icon: ReactNode; children: ReactNode }) { return <TabsTrigger value={value} className="data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none bg-transparent px-0 pb-2 h-auto">{icon}{children}</TabsTrigger>; }
-function TabsNavigation({ allowed }: { allowed: string[] }) { return <TabsList className="w-full justify-start overflow-x-auto bg-transparent border-b rounded-none h-auto p-0 gap-6"><TabButton value="items" icon={<Package className="h-4 w-4 mr-2" />}>Itens</TabButton>{allowed.includes("comments") && <TabButton value="comments" icon={<MessageSquare className="h-4 w-4 mr-2" />}>Comentários</TabButton>}{allowed.includes("logistics") && <TabButton value="logistics" icon={<Truck className="h-4 w-4 mr-2" />}>Logística</TabButton>}{allowed.includes("invoices") && <TabButton value="invoices" icon={<FileText className="h-4 w-4 mr-2" />}>NF</TabButton>}{allowed.includes("payments") && <TabButton value="payments" icon={<CreditCard className="h-4 w-4 mr-2" />}>Pagamento</TabButton>}{allowed.includes("approvals") && <TabButton value="pilots" icon={<ImageIcon className="h-4 w-4 mr-2" />}>Aprovações de Piloto</TabButton>}{allowed.includes("timeline") && <TabButton value="timeline" icon={<History className="h-4 w-4 mr-2" />}>Timeline</TabButton>}</TabsList>; }
+function TabsNavigation({ allowed }: { allowed: string[] }) { return <TabsList className="w-full justify-start overflow-x-auto bg-transparent border-b rounded-none h-auto p-0 gap-6"><TabButton value="items" icon={<Package className="h-4 w-4 mr-2" />}>Itens</TabButton>{allowed.includes("comments") && <TabButton value="comments" icon={<MessageSquare className="h-4 w-4 mr-2" />}>Comentários</TabButton>}{allowed.includes("incidents") && <TabButton value="incidents" icon={<AlertTriangle className="h-4 w-4 mr-2" />}>Ocorrências</TabButton>}{allowed.includes("logistics") && <TabButton value="logistics" icon={<Truck className="h-4 w-4 mr-2" />}>Logística</TabButton>}{allowed.includes("invoices") && <TabButton value="invoices" icon={<FileText className="h-4 w-4 mr-2" />}>NF</TabButton>}{allowed.includes("payments") && <TabButton value="payments" icon={<CreditCard className="h-4 w-4 mr-2" />}>Pagamento</TabButton>}{allowed.includes("approvals") && <TabButton value="pilots" icon={<ImageIcon className="h-4 w-4 mr-2" />}>Aprovações de Piloto</TabButton>}{allowed.includes("timeline") && <TabButton value="timeline" icon={<History className="h-4 w-4 mr-2" />}>Timeline</TabButton>}</TabsList>; }
 
 function ItemsAuditTab({ controller }: { controller: DetailController }) {
   const order = controller.order;
@@ -299,7 +300,7 @@ function AuditRow({ label, value, mono = false }: { label: string; value: string
 function DetailTabs({ controller }: { controller: DetailController }) {
   const { allowedTabs: allowed, orderId, order } = controller;
   if (!order) return null;
-  return <Tabs defaultValue="items"><TabsNavigation allowed={allowed} /><TabsContent value="comments" className="pt-6"><OrderCommentsTab orderId={orderId} /></TabsContent><ItemsAuditTab controller={controller} />{allowed.includes("logistics") && <TabsContent value="logistics" className="pt-6"><OrderLogisticsTab orderId={orderId} orderStatus={order.status} canManage={controller.canManageFulfillment} /></TabsContent>}{allowed.includes("invoices") && <TabsContent value="invoices" className="pt-6"><OrderInvoicesTab orderId={orderId} canManage={controller.canManageFulfillment} /></TabsContent>}{allowed.includes("payments") && <TabsContent value="payments" className="pt-6"><OrderPaymentsTab orderId={orderId} /></TabsContent>}{allowed.includes("approvals") && <TabsContent value="pilots" className="pt-6"><OrderPilotApprovalsTab orderId={orderId} /></TabsContent>}{allowed.includes("timeline") && <TabsContent value="timeline" className="pt-6"><Card className="border-[1.5px]"><CardHeader><CardTitle className="text-sm">Status Timeline</CardTitle></CardHeader><CardContent><OrderHistoryTimeline orderId={orderId} /></CardContent></Card></TabsContent>}</Tabs>;
+  return <Tabs defaultValue="items"><TabsNavigation allowed={allowed} /><TabsContent value="comments" className="pt-6"><OrderCommentsTab orderId={orderId} /></TabsContent>{allowed.includes("incidents") && <TabsContent value="incidents" className="pt-6"><OrderIncidentsTab orderId={orderId} items={controller.resources.details.items ?? []} canManage={controller.canManageFulfillment} /></TabsContent>}<ItemsAuditTab controller={controller} />{allowed.includes("logistics") && <TabsContent value="logistics" className="pt-6"><OrderLogisticsTab orderId={orderId} orderStatus={order.status} canManage={controller.canManageFulfillment} /></TabsContent>}{allowed.includes("invoices") && <TabsContent value="invoices" className="pt-6"><OrderInvoicesTab orderId={orderId} canManage={controller.canManageFulfillment} /></TabsContent>}{allowed.includes("payments") && <TabsContent value="payments" className="pt-6"><OrderPaymentsTab orderId={orderId} /></TabsContent>}{allowed.includes("approvals") && <TabsContent value="pilots" className="pt-6"><OrderPilotApprovalsTab orderId={orderId} /></TabsContent>}{allowed.includes("timeline") && <TabsContent value="timeline" className="pt-6"><Card className="border-[1.5px]"><CardHeader><CardTitle className="text-sm">Status Timeline</CardTitle></CardHeader><CardContent><OrderHistoryTimeline orderId={orderId} /></CardContent></Card></TabsContent>}</Tabs>;
 }
 
 function BudgetProgressNotice({ state, budget }: { state: "loading" | "unavailable" | "unconfigured"; budget: DetailController["resources"]["budget"] }) {
