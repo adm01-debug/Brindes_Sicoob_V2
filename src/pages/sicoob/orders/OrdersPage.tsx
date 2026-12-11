@@ -62,6 +62,7 @@ import { cn } from "@/lib/utils";
 import type { DateRange } from "react-day-picker";
 import { useAuth } from "@/contexts/AuthContext";
 import { OrderStatusBadge } from "@/components/sicoob/orders/OrderStatusBadge";
+import { AIOrderPredictor } from "@/components/sicoob/orders/AIOrderPredictor";
 import { type OrderStatus, ORDER_STATUS_OPTIONS, type SicoobOrder } from "@/types/sicoob/orders";
 import { sicoobOrderService } from "@/services/sicoob/orderService";
 import { isCommittedSicoobOrder, sumCommittedSicoobOrders } from "@/utils/sicoob/orderFinancials";
@@ -325,5 +326,5 @@ export default function OrdersPage() {
   log.debug('sicoob.orders.list.view');
   const controller = useOrdersController();
   const filterCritical = () => { controller.filters.setStatusFilter(ALL_FILTER); controller.filters.setSlaFilter("critical"); controller.filters.setPage(1); toast.info("Filtrando por pedidos com SLA Crítico"); };
-  return <><PageSEO title="Pedidos Sicoob" description="Gerenciamento de pedidos do ecossistema Sicoob." path="/sicoob/pedidos" noIndex /><div className="space-y-6 max-w-[1920px] mx-auto w-full"><StatsGrid stats={controller.data.stats} onCriticalFilter={filterCritical} /><PageHeader controller={controller} /><BulkActions selection={controller.selection} /><FiltersBar filters={controller.filters} data={controller.data} /><OrdersGrid controller={controller} /><Pagination filters={controller.filters} totalPages={controller.data.totalPages} /><div className="mt-12 pt-6 border-t border-border/40 text-center"><p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold flex items-center justify-center gap-2"><ShieldCheck className="h-3 w-3 text-sicoob-green" />Ambiente Seguro • Ecossistema Promo Gifts & Sicoob • Meta 10/10 Concluída</p></div></div></>;
+  return <><PageSEO title="Pedidos Sicoob" description="Gerenciamento de pedidos do ecossistema Sicoob." path="/sicoob/pedidos" noIndex />  <div className="space-y-6 max-w-[1920px] mx-auto w-full"><StatsGrid stats={controller.data.stats} onCriticalFilter={filterCritical} /><AIOrderPredictor /><PageHeader controller={controller} /><BulkActions selection={controller.selection} /><FiltersBar filters={controller.filters} data={controller.data} /><OrdersGrid controller={controller} /><Pagination filters={controller.filters} totalPages={controller.data.totalPages} /><div className="mt-12 pt-6 border-t border-border/40 text-center"><p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold flex items-center justify-center gap-2"><ShieldCheck className="h-3 w-3 text-sicoob-green" />Ambiente Seguro • Ecossistema Promo Gifts & Sicoob • Meta 10/10 Concluída</p></div></div></>;
 }
