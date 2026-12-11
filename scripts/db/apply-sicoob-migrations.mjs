@@ -564,6 +564,10 @@ const TARGETS = [
     file: "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
     sha256: "3e92f2503b31fab3033de3ff8c73600247bb9dd76f897cc622e4d4605ffda283",
   },
+  {
+    file: "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
+    sha256: "22599e4259000186e9d5726ba5046584f3b4193b17e2392f46139fc2a29f4dbd",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
