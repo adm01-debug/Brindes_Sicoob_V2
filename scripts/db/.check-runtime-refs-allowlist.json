@@ -10,6 +10,8 @@
         "mockup-assets": "typo de bucket, correção mecânica pendente — plano de correções Etapa 16 (deveria ser mockup-art-files)",
         "personalization": "typo de bucket, correção mecânica pendente — plano de correções Etapa 16 (deveria ser personalization-images)",
         "set_config": "chamada a função pg_catalog nunca exposta via PostgREST, não é backlog de migration — plano de correções Etapa 17",
-        "sicoob_order_comments": "tabela criada na migration 20261212200000 (PLB-40), ainda nao aplicada em producao - PR #892. Remover desta allowlist apos aplicar a migration e atualizar o cache de runtime refs."
+        "sicoob_order_comments": "tabela criada na migration 20261212200000 (PLB-40), ainda nao aplicada em producao - PR #892. Remover desta allowlist apos aplicar a migration e atualizar o cache de runtime refs.",
+        "sicoob_order_settlement_audit": "view da migration 20261212240000 (PLB-43), pendente de aplicação em produção",
+        "sicoob_budget_close_blockers": "função da migration 20261212240000 (PLB-43), pendente de aplicação em produção"
     }
 }
