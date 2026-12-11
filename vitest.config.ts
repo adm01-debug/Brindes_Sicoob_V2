@@ -72,12 +72,56 @@ export default defineConfig({
         'src/utils/sicoob/orderFinancials.ts',
         'supabase/functions/sicoob-document-ingest/inspection.ts',
         'supabase/functions/sicoob-document-ingest/scanner.ts',
+        // QA-01: piso por módulo crítico. O gate de 80% acima (orçamento) cobre
+        // só a aprovação de orçamento; verba, pedidos e RBAC ficavam de fora do
+        // `include` e, por isso, fora do próprio ratchet global (que mede
+        // `total` deste mesmo conjunto) — uma regressão ali nunca derrubava o
+        // CI. Entram aqui para serem instrumentados e vigiados por módulo.
+        'src/services/sicoob/budgetService.ts',
+        'src/services/sicoob/cooperativaBudgetService.ts',
+        'src/hooks/sicoob/useSicoobBudget.ts',
+        'src/hooks/usePaBudget.ts',
+        'src/lib/sicoob/paBudgetState.ts',
+        'src/lib/sicoob/orderBudgetProjection.ts',
+        'src/services/sicoob/orderService.ts',
+        'src/hooks/sicoob/useSicoobOrder.ts',
+        'src/lib/access/role-policy.ts',
+        'src/lib/rbac/route-matrix.ts',
+        'src/routes/config/sicoob-rbac.ts',
+        'src/hooks/useRBAC.tsx',
       ],
       thresholds: {
-          statements: 80,
-          branches: 80,
-          functions: 80,
-          lines: 80,
+          // Sem piso agregado no topo: um número "global" aqui mediria a
+          // média combinada de todos os arquivos abaixo (orçamento + verba +
+          // pedidos + RBAC), escondendo a queda de um módulo fraco atrás da
+          // nota alta de outro. O glob com chaves abaixo reproduz EXATAMENTE
+          // o gate original (os 9 arquivos de orçamento avaliados juntos, em
+          // 80% combinado) — trocar por 9 entradas individuais de 80% seria
+          // mais rígido que o gate anterior e reprovaria QuoteApprovalPage.tsx
+          // hoje (77,77% de branches isolado), uma regressão que não existia.
+          '{src/pages/QuoteApprovalPage.tsx,src/components/quotes/QuoteApprovalCard.tsx,src/hooks/useQuoteApprovalToken.ts,src/services/sicoob/fulfillmentService.ts,src/services/sicoob/documentIngestService.ts,src/types/sicoob/orders.ts,src/utils/sicoob/orderFinancials.ts,supabase/functions/sicoob-document-ingest/inspection.ts,supabase/functions/sicoob-document-ingest/scanner.ts}':
+            { statements: 80, branches: 80, functions: 80, lines: 80 },
+          // Piso por módulo crítico (QA-01). Os valores abaixo do 80% global
+          // travam o patamar hoje medido (ver docs/execucao/lacunas-funcionalidades-2026-10-11)
+          // em vez de impor de uma vez um alvo que a suíte atual não atinge —
+          // o piso só sobe quando alguém reforçar os testes do módulo.
+          'src/services/sicoob/budgetService.ts': { statements: 45, branches: 45, functions: 50, lines: 55 },
+          'src/services/sicoob/cooperativaBudgetService.ts': { statements: 70, branches: 60, functions: 75, lines: 75 },
+          'src/hooks/sicoob/useSicoobBudget.ts': { statements: 60, branches: 50, functions: 60, lines: 60 },
+          'src/hooks/usePaBudget.ts': { statements: 70, branches: 55, functions: 70, lines: 75 },
+          'src/lib/sicoob/paBudgetState.ts': { statements: 85, branches: 85, functions: 95, lines: 95 },
+          'src/lib/sicoob/orderBudgetProjection.ts': { statements: 95, branches: 95, functions: 95, lines: 95 },
+          'src/services/sicoob/orderService.ts': { statements: 50, branches: 40, functions: 60, lines: 55 },
+          'src/hooks/sicoob/useSicoobOrder.ts': { statements: 60, branches: 50, functions: 60, lines: 60 },
+          'src/lib/access/role-policy.ts': { statements: 95, branches: 80, functions: 95, lines: 95 },
+          'src/lib/rbac/route-matrix.ts': { statements: 60, branches: 50, functions: 60, lines: 60 },
+          // O v8 não credita a execução de cada entrada do array de rotas
+          // (cada `defineRoute({...})` é parte de um único statement de
+          // atribuição do módulo) mesmo com o arquivo totalmente importado e
+          // testado — piso travado no que é realmente mensurável hoje, não
+          // num alvo que a métrica não consegue refletir.
+          'src/routes/config/sicoob-rbac.ts': { statements: 5, branches: 90, functions: 0, lines: 5 },
+          'src/hooks/useRBAC.tsx': { statements: 85, branches: 80, functions: 95, lines: 95 },
       }
 
     }
