@@ -31,11 +31,28 @@ import { Plus, Filter, AlertCircle, ShieldAlert, Lock, Unlock } from "lucide-rea
 import { toast } from "sonner";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useAuth } from "@/contexts/AuthContext";
+import { isFechamentoBloqueado, rotuloBloqueio, type BudgetCloseBlocker } from "@/lib/sicoob/budgetCloseBlockers";
+import { sicoobBudgetService } from "@/services/sicoob/budgetService";
 import { cooperativaCeilingQueryKey } from "@/services/sicoob/cooperativaBudgetService";
 import type { TablesInsert } from "@/integrations/supabase/types";
 
 const getErrorMessage = (error: unknown) =>
   error instanceof Error ? error.message : "Erro desconhecido";
+
+interface CompetenciaPedido {
+  paId: string;
+  ano: number;
+  mes: number;
+  fechar: boolean;
+  ignorarDivergencias?: boolean;
+}
+
+/** Erro de fechamento barrado pela conciliacao tripla (PLB-43), com os motivos. */
+class FechamentoBloqueadoError extends Error {
+  constructor(readonly motivos: BudgetCloseBlocker[]) {
+    super("Competencia com divergencia de conciliacao");
+  }
+}
 
 interface TotaisDaVerba {
   alocado: number;
@@ -114,10 +131,70 @@ function SeloDeCompetencia({
   );
 }
 
+function FechamentoBloqueadoDialog({
+  bloqueio,
+  pendente,
+  formatarValor,
+  aoCancelar,
+  aoConfirmar,
+}: {
+  bloqueio: { pedido: CompetenciaPedido; motivos: BudgetCloseBlocker[] } | null;
+  pendente: boolean;
+  formatarValor: (valor: number) => string;
+  aoCancelar: () => void;
+  aoConfirmar: () => void;
+}) {
+  const competencia = bloqueio
+    ? `${String(bloqueio.pedido.mes).padStart(2, "0")}/${bloqueio.pedido.ano}`
+    : "";
+
+  return (
+    <Dialog
+      open={bloqueio !== null}
+      onOpenChange={(aberto) => {
+        if (!aberto) aoCancelar();
+      }}
+    >
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Competência com divergência de conciliação</DialogTitle>
+          <DialogDescription>
+            A competência {competencia} tem pendência entre proposta, entrega e documento financeiro.
+            Encerrar assim esconde prejuízo: confira os pedidos antes.
+          </DialogDescription>
+        </DialogHeader>
+        <ul className="space-y-2 text-sm">
+          {bloqueio?.motivos.map((motivo) => (
+            <li key={motivo.motivo} className="flex items-start gap-2">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+              <span>
+                {rotuloBloqueio(motivo.motivo)} — {motivo.pedidos} pedido(s),{" "}
+                {formatarValor(motivo.valor)}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <DialogFooter>
+          <Button variant="outline" onClick={aoCancelar}>
+            Cancelar
+          </Button>
+          <Button variant="destructive" disabled={pendente} onClick={aoConfirmar}>
+            {pendente ? "Encerrando..." : "Encerrar mesmo assim"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 export const BudgetsTab = () => {
   const { isSupervisorOrAbove } = useAuth();
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [bloqueio, setBloqueio] = useState<{
+    pedido: CompetenciaPedido;
+    motivos: BudgetCloseBlocker[];
+  } | null>(null);
   const queryClient = useQueryClient();
 
   const { data: budgets, isLoading: budgetsLoading } = useQuery({
@@ -183,16 +260,28 @@ export const BudgetsTab = () => {
 
   // Fechar/reabrir competencia. O banco recusa lancamento de verba em competencia
   // fechada (tg_pa_budget_entries_competencia_aberta), entao a virada de mes
-  // depende deste controle para travar a competencia anterior.
+  // depende deste controle para travar a competencia anterior. Desde a PLB-43 o
+  // banco tambem recusa fechar competencia com divergencia de conciliacao tripla;
+  // o gestor pode sobrepor de forma auditada (ignorarDivergencias).
   const competenciaMutation = useMutation({
-    mutationFn: async (pedido: { paId: string; ano: number; mes: number; fechar: boolean }) => {
+    mutationFn: async (pedido: CompetenciaPedido) => {
       const { data, error } = await supabase.rpc("pa_budget_close_competence", {
         p_pa_id: pedido.paId,
         p_ano: pedido.ano,
         p_mes: pedido.mes,
         p_fechar: pedido.fechar,
+        p_ignorar_divergencias: pedido.ignorarDivergencias ?? false,
       });
-      if (error) throw error;
+      if (error) {
+        if (pedido.fechar && !pedido.ignorarDivergencias && isFechamentoBloqueado(error)) {
+          const motivos = await sicoobBudgetService.listCloseBlockers(pedido.paId, {
+            year: pedido.ano,
+            month: pedido.mes,
+          });
+          throw new FechamentoBloqueadoError(motivos);
+        }
+        throw error;
+      }
       return data;
     },
     onSuccess: (_data, pedido) => {
@@ -203,7 +292,11 @@ export const BudgetsTab = () => {
           : `Competencia ${String(pedido.mes).padStart(2, "0")}/${pedido.ano} reaberta`,
       );
     },
-    onError: (error: unknown) => {
+    onError: (error: unknown, pedido) => {
+      if (error instanceof FechamentoBloqueadoError) {
+        setBloqueio({ pedido, motivos: error.motivos });
+        return;
+      }
       toast.error(`Erro: ${getErrorMessage(error)}`);
     },
   });
@@ -461,6 +554,18 @@ export const BudgetsTab = () => {
           </TableBody>
         </Table>
       </div>
+
+      <FechamentoBloqueadoDialog
+        bloqueio={bloqueio}
+        pendente={competenciaMutation.isPending}
+        formatarValor={formatCurrency}
+        aoCancelar={() => setBloqueio(null)}
+        aoConfirmar={() => {
+          if (!bloqueio) return;
+          competenciaMutation.mutate({ ...bloqueio.pedido, ignorarDivergencias: true });
+          setBloqueio(null);
+        }}
+      />
     </div>
   );
 };

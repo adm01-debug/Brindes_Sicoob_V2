@@ -18,6 +18,7 @@ import { History, Search, FileText, CheckCircle, XCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BudgetAuditCard } from '@/components/sicoob/BudgetAuditCard';
+import { SettlementAuditCard } from '@/components/sicoob/SettlementAuditCard';
 
 async function fetchAuditLogs() {
   const { data, error } = await supabase
@@ -201,6 +202,8 @@ export default function GestorAuditPage() {
         </Card>
 
         <BudgetAuditCard />
+
+        <SettlementAuditCard />
       </div>
     </>
   );
