@@ -1,22 +1,28 @@
 # ADM-20 — Passkeys/WebAuthn: UI exposta, função desligada
 
 - Origem: Usuários, papéis e segurança (Admin, BI e IA)
-- Status auditoria: STUB/MOCK | Prioridade: P3 | Esforco: G
-- Impacto no negocio: baixo; o login biométrico prometido na tela não existe.
+- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: G
+- Impacto no negocio: login biométrico implementado ponta a ponta, mas fora do ar por falta de vaga de
+  edge function (EDG-55).
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-DECISAO: MANTER DESLIGADO. `src/hooks/useWebAuthn.ts` e stub deliberado (`isSupported: false`); as tabelas reais ficam em `auth.webauthn_credentials`/`auth.webauthn_challenges` e pertencem ao Supabase Auth, nao ao `public`. `PasskeyManager` mostra card "Indisponivel por enquanto" e `PasskeyLogin` nao e usado por ninguem. Nao e trabalho parcial perdido.
+SUPERADO O "MANTER DESLIGADO" ANTERIOR. `src/hooks/useWebAuthn.ts` (PLC-48/DOC-13/FE-161) já fala de
+verdade com a edge `webauthn`, que emite desafio e verifica assinatura no servidor; `PasskeyManager`
+(montado em `SecurityDashboardSections.tsx`) está na UI real, não é stub. O bloqueio que resta não é
+decisão de produto: a edge `webauthn` nunca foi criada em produção porque o plano Supabase está no teto
+de funções (`402 entitlement_required/function.max_count`, ver EDG-55).
 
-NAO IMPLEMENTADO
+PARCIAL — implementação completa, publicação pendente de vaga.
 
 ## O que falta (auditoria)
 
-implementação server-side completa, ou retirar a aba até haver decisão.
+abrir vaga em produção (EDG-55 — decisão do dono) e então publicar `webauthn` via
+`deploy-sicoob-functions.yml`.
 
 ## Camadas afetadas
 
-- 
+- `src/hooks/useWebAuthn.ts`, `src/components/security/PasskeyManager.tsx`, `supabase/functions/webauthn/`
 
 ## Regras de negocio
 
@@ -24,16 +30,16 @@ implementação server-side completa, ou retirar a aba até haver decisão.
 
 ## Raio de impacto
 
-- 
+- Login por passkey indisponível em produção até a vaga abrir.
 
 ## Dependencias
 
-- 
+- EDG-55
 
 ## Criterio de aceite
 
-- 
+- `webauthn` responde em produção e `PasskeyManager` completa um registro real.
 
 ## Estado final
 
-- NAO INICIADO
+- NAO INICIADO (bloqueado por EDG-55)

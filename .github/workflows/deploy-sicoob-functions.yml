@@ -99,6 +99,7 @@ jobs:
             step-up-verify \
             admin-audit-hook \
             error-monitor \
+            qa-block-monitor \
             bi-share-dossier \
             bitrix-sync \
             categories-api \
@@ -145,6 +146,13 @@ jobs:
             # Uma função que falha (ex.: 402 do teto do plano ao CRIAR função nova)
             # não pode abortar as demais: com `set -e` seco, o erro em `webauthn`
             # deixou 62 funções já publicadas sem atualização em 09/12/2026.
+            # `webauthn`, `magic-up-public-share`, `ai-workflow-step` e
+            # `error-monitor` são chamadas reais do produto ou de cron
+            # (PasskeyManager, Magic Up, canvas Workflows IA,
+            # `dispatch_error_monitor()` a cada 10min) e ficam no laço mesmo
+            # falhando: tirá-las escondia o bug, não o resolvia. `qa-block-monitor`
+            # entrou agora (tinha uso no produto e nenhum caminho de publicação) —
+            # ver docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md.
             if ! supabase functions deploy "$function_name" --project-ref "$SUPABASE_PROJECT_ID"; then
               falhas="${falhas:-} ${function_name}"
             fi

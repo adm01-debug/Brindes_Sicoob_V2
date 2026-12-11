@@ -111,7 +111,9 @@ describe('verifyPublishedFunctions', () => {
     // +2 que fecharam o furo medido em 07/12/2026: `ai-workflow-step` era a
     // unica invocada pelo produto e fora da allowlist (ADM-31) e `health-check`
     // estava publicada atras do repo (PLC-06).
-    expect(requiredFunctions).toHaveLength(101);
+    // +1 em 09/12/2026: `qa-block-monitor` (telemetria admin) tambem era
+    // invocada pelo produto sem nenhum caminho de publicacao (EDG-55).
+    expect(requiredFunctions).toHaveLength(102);
     for (const slug of [
       'bi-copilot',
       'comparison-ai-advisor',
