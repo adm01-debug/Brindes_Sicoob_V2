@@ -83,3 +83,55 @@ Ou seja: dos ~80 worktrees, nenhum commit e nenhuma linha ficou só no disco.
   função `cleanup_workspace_notification_alerts` existe; cron `workspace-notification-alert-retention`
   ativo (`17 4 * * *`). O gap de 05/12 (`auditoria-pendencias-2026-12-05/README.md:622`) foi fechado
   por outro agente ou pelo `apply-sicoob-migrations.yml` entre 05/12 e 10/12; não precisa de ação.
+
+## 7. Componentes órfãos — 26, mapeados em 11/12/2026
+
+Método: `grep -rlw <basename> src tests --include=*.ts --include=*.tsx`, excluindo o próprio arquivo.
+Busca por nome parcial gera falso positivo massivo (a heurística anterior dizia 456); por palavra
+inteira são **26** candidatos reais. Cada um foi lido e comparado com o equivalente montado hoje.
+Nenhum foi excluído — órfão que representava trabalho inacabado foi **ligado a uma tela**; órfão que
+era cópia de componente já montado permanece no repositório, sem uso, até revisão.
+
+### 7.1 Ligados a uma tela nesta rodada
+
+| Componente | Linhas | Veredito | Evidência |
+| --- | --- | --- | --- |
+| `OrderEmptyState` | 36 | **ligado** — PR #876 | `src/pages/sicoob/orders/OrdersPage.tsx`, `OrdersGrid`: vazio com botão "Limpar filtros" |
+| `OrderSkeletonCard` | 26 | **ligado** — PR #876 | mesmo arquivo: carregamento com 6 cards reais no lugar de `<Card animate-pulse>` genérico |
+| `AIOrderPredictor` | 94 | **ligado** — PR #873 | sinais de recompra na lista de pedidos do Sicoob |
+| `GlobalMotionOverlay` | 17 | **ligado** — PR #877 | `MainLayout` `FloatingLayoutTools`; recebeu `aria-hidden="true"` (decorativo) |
+
+### 7.2 Superado por componente já montado (dupla verdade evitada)
+
+| Órfão | Linhas | Substituído por | Evidência |
+| --- | --- | --- | --- |
+| `GlobalSearch` | 529 | `GlobalSearchPalette` | `src/components/layout/Header.tsx` |
+| `StatusTimeline` | 279 | `QuoteStatusTimeline`, `OrderAuditTimeline` | `src/components/quotes/`, `src/components/sicoob/orders/` |
+| `CategorySelect` | 244 | `CategoryCascadeSelector` | `ProductFormStepContent.tsx:95` |
+| `DynamicBreadcrumbs` | 204 | `PersistentBreadcrumbs` | `MainLayout.tsx` (`BreadcrumbBar`) |
+| `ImageWithFallback` | 119 | `OptimizedImage` | `ProductCardImage.tsx` |
+| `ItemsListEditor` | 104 | `DraggableQuoteItems` | `QuoteBuilderPage.tsx:129` |
+| `QuoteItemsList` | 63 | `DraggableQuoteItems` | mesmo ponto |
+| `FlowProgressBar` | 56 | `WizardStepIndicator` | `stepProgress` no wizard do simulador |
+| `QuotePersonalizationSelector` | 54 | `QuoteProductCustomization` | `QuoteBuilderPage.tsx:129` |
+| `QuoteFilters` | 52 | filtros da própria lista | `QuotesListPage`: busca fuzzy + status + ordenação + URL |
+| `ProductVariations` | 48 | `ProductColorGrid` | wizard do simulador |
+| `QuoteTemplatePicker` | 47 | `QuoteTemplateSelector` | `QuoteBuilderPage.tsx:78` + `state.applyTemplate` |
+| `KitVisualComposition` | 47 | `KitCompositionCard` | `kit-summary/` |
+| `QuoteMetricsDashboard` | 30 | KPIs da lista | `QuotesListPage.tsx` (`calculateKpis` + `QuotesKpis`) |
+| `CategoryTreeNavigator` | 5 | alias de `CategoryTreeNavigation` | re-export, sem lógica própria |
+
+### 7.3 Fora do escopo do portal ou já coberto pelo design system
+
+| Órfão | Linhas | Motivo |
+| --- | --- | --- |
+| `BulkImportDialog` | 335 | grava no banco **externo** do fornecedor (`external-db-bridge`); `ProductsManager` é somente leitura por desenho |
+| `GlassElements` | 215 | 8 componentes de vidro superados pelas classes do design system (`bg-background/70 backdrop-blur-lg` em `MainLayout`) |
+| `VoiceOverlaySections` | 207 | nasceu junto do `GlobalSearch` antigo; nunca houve tela que o consumisse |
+| `NicheRecommendationBadge` | 179 | dupla verdade: `industry_recommendations` + `useTechniqueRecommendations` já entregam a recomendação |
+| `SortableColumnWrapper` | 79 | reordena **colunas** da tabela de comparação; exigiria refazer o JSX de cada coluna para mover produtos já listados lado a lado |
+| `ThemeCustomization` | 61 | skin do mockup sem persistência nem tela; nenhum fluxo pedido usa |
+| `SkeletonTransition` | 47 | utilitário cosmético de transição; sem consumidor, aguarda a próxima tela nova |
+
+Nenhuma branch foi apagada nem arquivo removido nesta rodada. O que continua órfão está listado acima
+com o motivo — para que o próximo agente não refaça a análise nem ligue a mesma coisa duas vezes.
