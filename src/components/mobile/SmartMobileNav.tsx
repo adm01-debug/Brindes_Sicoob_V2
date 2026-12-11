@@ -1,8 +1,10 @@
-import { useState, useEffect, forwardRef } from "react";
+import { useState, useEffect, useMemo, forwardRef } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { getPrefetchHandlers } from "@/lib/routePrefetch";
-import { Home, Package, FileText, Plus, Heart, Wand2, ShoppingCart, Calculator, FolderOpen, X } from "lucide-react";
+import { Home, Package, FileText, Plus, Heart, Wand2, ShoppingCart, Calculator, FolderOpen, X, ClipboardList, TrendingUp, Wallet, LayoutGrid } from "lucide-react";
 
+import { useAuth } from "@/contexts/AuthContext";
+import { sicoobShortcutsForRoles, type MobileShortcut } from "@/lib/navigation/mobile-nav-roles";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -31,9 +33,37 @@ const quickActions: NavItem[] = [
   { icon: FolderOpen, label: "Coleções", href: "/colecoes" },
 ];
 
+const SHORTCUT_ICONS: Record<MobileShortcut["icon"], typeof Home> = {
+  orders: ClipboardList,
+  sales: TrendingUp,
+  budget: Wallet,
+  kanban: LayoutGrid,
+};
+
 export const SmartMobileNav = forwardRef<HTMLDivElement>(function SmartMobileNav(_props, _ref) {
   const location = useLocation();
   const navigate = useNavigate();
+  const { roles, rolesLoaded } = useAuth();
+  // Sem papéis carregados a barra fica na versão comum: nada de item Sicoob piscando.
+  const sicoobShortcuts = useMemo(
+    () => (rolesLoaded ? sicoobShortcutsForRoles(roles) : []),
+    [roles, rolesLoaded],
+  );
+  const barNavItems = useMemo(() => {
+    const pedidos = sicoobShortcuts.find((shortcut) => shortcut.href === "/sicoob/pedidos");
+    if (!pedidos) return mainNavItems;
+    return mainNavItems.map((item) => (item.href === "/carrinhos"
+      ? { icon: SHORTCUT_ICONS[pedidos.icon], label: pedidos.label, href: pedidos.href, ariaLabel: "Ver pedidos Sicoob" }
+      : item));
+  }, [sicoobShortcuts]);
+  const fabActions = useMemo(() => [
+    ...sicoobShortcuts.map((shortcut) => ({
+      icon: SHORTCUT_ICONS[shortcut.icon],
+      label: `${shortcut.label} Sicoob`,
+      href: shortcut.href,
+    })),
+    ...quickActions,
+  ], [sicoobShortcuts]);
   const [fabOpen, setFabOpen] = useState(false);
   const [isScrollingUp, setIsScrollingUp] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -110,7 +140,7 @@ export const SmartMobileNav = forwardRef<HTMLDivElement>(function SmartMobileNav
                 </div>
                 
                 <div className="grid grid-cols-3 gap-3">
-                  {quickActions.map((item, index) => {
+                  {fabActions.map((item, index) => {
                     const Icon = item.icon;
                     const isItemActive = isActive(item.href);
 
@@ -154,7 +184,7 @@ export const SmartMobileNav = forwardRef<HTMLDivElement>(function SmartMobileNav
         aria-label="Navegação principal mobile"
       >
         <div className="flex items-center justify-around h-14 sm:h-16 px-1 sm:px-2 relative">
-          {mainNavItems.map((item) => {
+          {barNavItems.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
             const isFab = item.href === "#fab";
