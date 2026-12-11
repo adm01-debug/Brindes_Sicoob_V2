@@ -77,4 +77,4 @@ try:
 
     print("Preferências de notificação: trigger, RLS, ACL e cascade aprovados.")
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)

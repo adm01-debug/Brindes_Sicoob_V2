@@ -194,6 +194,12 @@ export const navGroups: NavGroup[] = [
         allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
       },
       {
+        icon: Megaphone,
+        label: 'Campanhas',
+        href: '/gestor/campanhas',
+        allowedRoles: ['dev', 'supervisor', 'gestor_compras', 'comprador_singular'],
+      },
+      {
         icon: ClipboardCheck,
         label: 'Aprovações',
         href: '/gestor/aprovacoes',

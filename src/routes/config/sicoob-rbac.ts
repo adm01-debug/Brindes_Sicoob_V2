@@ -8,6 +8,7 @@ import { defineRoute } from "@/lib/router-utils";
 export const sicoobRbacRoutes = [
   // Centros de custo e rateio da verba
   defineRoute({ path: "/gestor/centros-custo", component: lazyWithRetry(() => import("@/pages/sicoob/admin/CostCentersPage")) }),
+  defineRoute({ path: "/gestor/campanhas", component: lazyWithRetry(() => import("@/pages/sicoob/admin/CampaignsPage")) }),
 
   // Gestão de Verba e Dashboards PA
   defineRoute({ path: "/pa/verba", component: lazyWithRetry(() => import("@/pages/sicoob/PAWalletPage")) }),

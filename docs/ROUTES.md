@@ -137,6 +137,7 @@
 | Rota | Componente |
 |------|------------|
 | `/gestor/centros-custo` | `@/pages/sicoob/admin/CostCentersPage` |
+| `/gestor/campanhas` | `@/pages/sicoob/admin/CampaignsPage` |
 | `/pa/verba` | `@/pages/sicoob/PAWalletPage` |
 | `/dashboard-pa` | `@/pages/sicoob/PADashboardPage` |
 | `/gestor/compras` | `@/pages/GestorCompras` |
