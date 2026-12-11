@@ -1,7 +1,7 @@
 
 export const GlobalMotionOverlay = () => {
   return (
-    <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden">
       {/* Ambient Radial Glow Top Left */}
       <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-brand/5 blur-[120px] rounded-full animate-pulse-soft" />
       
