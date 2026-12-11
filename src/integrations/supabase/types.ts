@@ -13632,6 +13632,17 @@ export type Database = {
         }
         Returns: Json
       }
+      update_quote_atomic_idempotent_attested: {
+        Args: {
+          p_expected_row_version: number
+          p_history?: Json
+          p_idempotency_key?: string | null
+          p_items: Json
+          p_quote: Json
+          p_quote_id: string
+        }
+        Returns: Json
+      }
       get_quote_save_idempotent_replay: {
         Args: {
           p_history?: Json

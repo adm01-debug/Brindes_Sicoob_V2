@@ -35,6 +35,11 @@ import {
   getQuoteItemVariantIdentity,
 } from '@/hooks/quotes/quoteVariantIdentity';
 import { buildQuoteDraftScope } from '@/lib/quotes/quote-draft-scope';
+import {
+  chaveDeEdicao,
+  fingerprintDeEdicao,
+  type ChaveDeEdicao,
+} from '@/lib/quotes/quote-edit-key';
 import type { QuoteBuilderStep } from '@/components/quotes/QuoteBuilderStepper';
 import {
   calculateQuoteTotals,
@@ -326,6 +331,8 @@ interface PersistQuoteParams {
   idempotencyKeyRef: { current: string | null };
   /** Devolve a chave de criação que sobrevive à remontagem da tela. */
   iniciarKeyRef: { current: () => string };
+  /** Chave da edição: acompanha o conteúdo enviado (SIC-051). */
+  editKeyRef: { current: ChaveDeEdicao | null };
   createQuote: (
     quote: Partial<Quote>,
     items: QuoteItem[],
@@ -336,17 +343,26 @@ interface PersistQuoteParams {
     quote: Partial<Quote>,
     items: QuoteItem[],
     expectedVersion: number,
+    idempotencyKey?: string,
   ) => Promise<Quote | null>;
 }
 
 async function persistQuote(params: PersistQuoteParams): Promise<Quote | null> {
   const { isEditMode, quoteId, expectedRowVersion, quoteData, items } = params;
   if (isEditMode && quoteId && expectedRowVersion !== null) {
+    // SIC-051: a edição também precisa de chave. Ela acompanha o conteúdo (ver
+    // `chaveDeEdicao`), então repetir o mesmo salvamento devolve o orçamento já
+    // gravado em vez de duplicar itens.
+    params.editKeyRef.current = chaveDeEdicao(
+      params.editKeyRef.current,
+      fingerprintDeEdicao(quoteId, quoteData, items),
+    );
     return params.updateQuote(
       quoteId,
       { ...quoteData, row_version: expectedRowVersion },
       items,
       expectedRowVersion,
+      params.editKeyRef.current.key,
     );
   }
   // A chave é reutilizada enquanto a criação não é confirmada. Sem isso, uma
@@ -579,6 +595,8 @@ export function useQuoteBuilderState() {
   const [activeItemIndex, setActiveItemIndex] = useState<number | null>(null);
   const [selectedItemIndexes, setSelectedItemIndexes] = useState<Set<number>>(new Set());
   const createIdempotencyKeyRef = useRef<string | null>(null);
+  // SIC-051: chave da edição, amarrada ao conteúdo enviado.
+  const editQuoteKeyRef = useRef<ChaveDeEdicao | null>(null);
   // Escopo lido por ref para a função de chave não recriar a cada render.
   const escopoDaChaveRef = useRef<string | null>(null);
   const iniciarChaveDeCriacaoRef = useRef<{ current: () => string }>({
@@ -1012,6 +1030,7 @@ export function useQuoteBuilderState() {
         quoteData,
         items,
         idempotencyKeyRef: createIdempotencyKeyRef,
+        editKeyRef: editQuoteKeyRef,
         iniciarKeyRef: { current: iniciarChaveDeCriacaoRef.current.current },
         createQuote,
         updateQuote,
