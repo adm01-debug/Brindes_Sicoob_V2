@@ -61,9 +61,23 @@ export function regionFactor(uf?: string | null): number {
   return REGION_FACTOR[key] ?? Math.max(...Object.values(REGION_FACTOR));
 }
 
-/** Preco base por peso (independente de destino). */
-export function baseFreightPrice(method: FreightMethod, totalWeightKg: number): number {
-  const table = WEIGHT_BANDS[method] ?? WEIGHT_BANDS.transportadora;
+/** Faixa de peso de uma tabela de frete configurada pela administracao. */
+export interface FreightBandConfig {
+  maxKg: number;
+  price: number;
+}
+
+/**
+ * Preco base por peso (independente de destino).
+ * `bands` vem da tabela configurada em `system_settings.freight_table`
+ * (`useFreightTable`); sem ela, vale a tabela interna de referencia.
+ */
+export function baseFreightPrice(
+  method: FreightMethod,
+  totalWeightKg: number,
+  bands?: ReadonlyArray<FreightBandConfig>,
+): number {
+  const table = bands && bands.length > 0 ? bands : (WEIGHT_BANDS[method] ?? WEIGHT_BANDS.transportadora);
   const band = table.find((row) => totalWeightKg <= row.maxKg) ?? table[table.length - 1];
   return band?.price ?? 0;
 }
@@ -181,11 +195,13 @@ export function estimateFreight(params: {
   totalWeightKg: number;
   quantity: number;
   uf?: string | null;
+  /** Tabela configurada pela administracao; ausente = referencia interna. */
+  bands?: ReadonlyArray<FreightBandConfig>;
 }): FreightQuote {
-  const { method, totalWeightKg, quantity, uf } = params;
+  const { method, totalWeightKg, quantity, uf, bands } = params;
   const safeQuantity = quantity > 0 ? quantity : 1;
   const normalizedUf = (uf ?? '').trim().toUpperCase() || undefined;
-  const base = baseFreightPrice(method, Math.max(totalWeightKg, 0));
+  const base = baseFreightPrice(method, Math.max(totalWeightKg, 0), bands);
   const total = roundCurrency(base * regionFactor(normalizedUf));
   return {
     method,

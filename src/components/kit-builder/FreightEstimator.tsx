@@ -14,6 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { formatCurrency } from '@/lib/kit-builder';
+import { useFreightTable } from '@/hooks/useFreightTable';
 import {
   FREIGHT_METHODS,
   FREIGHT_METHOD_LABELS,
@@ -183,7 +184,16 @@ export function FreightEstimator({ totalWeightGrams, kitQuantity, uf, onUfChange
   };
 
   const totalWeightKg = (totalWeightGrams * kitQuantity) / 1000;
-  const quote = estimateFreight({ method, totalWeightKg, quantity: kitQuantity, uf: destinationUf });
+  // PLB-09: tabela de referencia ajustavel pela administracao
+  // (`system_settings.freight_table`); sem configuracao salva, usa a interna.
+  const { data: freightTable } = useFreightTable();
+  const quote = estimateFreight({
+    method,
+    totalWeightKg,
+    quantity: kitQuantity,
+    uf: destinationUf,
+    bands: freightTable?.[method],
+  });
 
   // PLB-09: tarifa real do espelho manda; sem tarifa cadastrada, a UI avisa
   // que o numero da tabela interna e apenas referencia.

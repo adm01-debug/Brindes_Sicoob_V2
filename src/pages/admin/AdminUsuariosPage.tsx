@@ -33,6 +33,7 @@ import { AccessManagement } from '@/components/admin/users/AccessManagement';
 import { SicoobHierarchyTab } from '@/components/admin/users/SicoobHierarchyTab';
 import { usePasswordResetRequests } from '@/hooks/usePasswordResetRequests';
 import { SystemFeatureToggles } from '@/components/admin/SystemFeatureToggles';
+import { FreightTableEditor } from '@/components/admin/FreightTableEditor';
 
 import { useUserManagement } from '@/components/admin/users/useUserManagement';
 import { UserStatsCards } from '@/components/admin/users/UserStatsCards';
@@ -229,7 +230,10 @@ function AdminFeatureTabs({ isAdmin }: { isAdmin: boolean }) {
         <SicoobHierarchyTab />
       </TabsContent>
       <TabsContent value="system-config">
-        <SystemFeatureToggles />
+        <div className="space-y-4">
+          <SystemFeatureToggles />
+          {isAdmin ? <FreightTableEditor /> : null}
+        </div>
       </TabsContent>
     </>
   );
