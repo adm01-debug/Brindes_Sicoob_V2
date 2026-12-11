@@ -15,7 +15,7 @@
     "test": "vitest run",
     "test:edge": "node scripts/deno-test.mjs",
     "test:edge:integration": "node scripts/deno-test.mjs --integracao",
-    "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov --coverage.thresholds.statements=80 --coverage.thresholds.branches=80",
+    "test:coverage:ci": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=html --coverage.reporter=lcov",
     "test:coverage:check": "node scripts/coverage-ratchet.mjs",
     "test:run": "vitest run",
     "test:coverage": "vitest run --coverage",

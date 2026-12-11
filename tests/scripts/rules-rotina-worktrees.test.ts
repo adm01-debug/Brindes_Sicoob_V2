@@ -6,7 +6,29 @@ import { join } from 'node:path';
 // @ts-expect-error módulo .mjs sem tipos
 import { limparRegistrados } from '../../scripts/rules/worktrees.mjs';
 
-const sh = (cwd: string, ...args: string[]) => spawnSync('git', args, { cwd, encoding: 'utf8' });
+/**
+ * Sob o hook pre-push de um git worktree vinculado, o processo do hook herda
+ * GIT_DIR/GIT_WORK_TREE apontando para o repositório real. Sem remover essas
+ * variáveis, os comandos git abaixo operam no repositório real (`cwd` não
+ * tem precedência sobre elas), e o `commit --allow-empty -m x` deste fixture
+ * acaba virando um commit de verdade na branch em que a suíte está rodando
+ * (mesmo bug documentado em tests/scripts/check-migration-immutability.test.ts).
+ */
+const GIT_ENV_KEYS_TO_STRIP = [
+  'GIT_DIR',
+  'GIT_WORK_TREE',
+  'GIT_INDEX_FILE',
+  'GIT_COMMON_DIR',
+  'GIT_OBJECT_DIRECTORY',
+  'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+  'GIT_CEILING_DIRECTORIES',
+];
+function isolatedEnv() {
+  const env = { ...process.env };
+  for (const key of GIT_ENV_KEYS_TO_STRIP) delete env[key];
+  return env;
+}
+const sh = (cwd: string, ...args: string[]) => spawnSync('git', args, { cwd, encoding: 'utf8', env: isolatedEnv() });
 function repoDescartavel() {
   const tmp = realpathSync(mkdtempSync(join(tmpdir(), 'rotina-teste-')));
   const repo = join(tmp, 'repo');
