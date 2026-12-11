@@ -10,11 +10,13 @@ import { useSicoobShipment, useUpdateSicoobShipment } from '@/hooks/sicoob/useSi
 import type { OrderStatus } from '@/types/sicoob/orders';
 import { sicoobDocumentIngestService } from '@/services/sicoob/documentIngestService';
 import { OrderDeliveryDetailsCard } from '@/components/sicoob/orders/OrderDeliveryDetailsCard';
+import { OrderDestinationDistributionCard } from '@/components/sicoob/orders/OrderDestinationDistributionCard';
 
 interface OrderLogisticsTabProps {
   orderId: string;
   orderStatus: OrderStatus;
   canManage: boolean;
+  cooperativeId?: string | null;
 }
 
 const DELIVERY_IMAGE_EXTENSIONS: Record<string, string> = {
@@ -97,7 +99,7 @@ function DeliveryProofCard({ url, canUpload, uploading, inputRef, onUpload }: { 
   return <Card><CardHeader><CardTitle className="text-lg flex items-center gap-2"><Camera className="h-5 w-5" />Comprovante de entrega</CardTitle></CardHeader><CardContent><div className="flex flex-col items-center justify-center p-6 border-2 border-dashed rounded-lg bg-muted/30">{url ? <div className="space-y-4 text-center"><img src={url} alt="Comprovante de entrega" className="max-w-xs rounded-lg border shadow-sm mx-auto" /><Button variant="outline" size="sm" onClick={openPicker} disabled={!canUpload || uploading}>Alterar comprovante</Button></div> : <div className="text-center space-y-3"><div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto"><Camera className="h-6 w-6 text-primary" /></div><div className="space-y-1"><p className="text-sm font-medium">Nenhum comprovante enviado</p><p className="text-xs text-muted-foreground">Envie uma imagem de até 5 MB quando o pedido estiver em trânsito.</p></div><Button onClick={openPicker} disabled={!canUpload || uploading}>{uploading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Plus className="h-4 w-4 mr-2" />}Enviar comprovante</Button></div>}<input type="file" ref={inputRef} className="hidden" accept="image/jpeg,image/png,image/webp" onChange={onUpload} /></div></CardContent></Card>;
 }
 
-export function OrderLogisticsTab({ orderId, orderStatus, canManage }: OrderLogisticsTabProps) {
+export function OrderLogisticsTab({ orderId, orderStatus, canManage, cooperativeId }: OrderLogisticsTabProps) {
   const { data: shipment, isLoading } = useSicoobShipment(orderId);
   const updateShipment = useUpdateSicoobShipment();
   const form = useShipmentForm(shipment);
@@ -116,6 +118,7 @@ export function OrderLogisticsTab({ orderId, orderStatus, canManage }: OrderLogi
       <TrackingCard form={form} canManage={canManageTracking} pending={updateShipment.isPending} onSave={actions.updateTracking} />
       <DeliveryProofCard url={deliveryPhotoUrl} canUpload={canConfirmDelivery} uploading={actions.isUploadingPhoto} inputRef={fileInputRef} onUpload={actions.uploadPhoto} />
       <OrderDeliveryDetailsCard orderId={orderId} canManage={canManage} />
+      <OrderDestinationDistributionCard orderId={orderId} orderStatus={orderStatus} cooperativeId={cooperativeId ?? null} canManage={canManage} />
     </div>
   );
 }
