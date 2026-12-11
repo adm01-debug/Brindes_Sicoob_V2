@@ -9,6 +9,11 @@ Limitações de verificação:
 
 ---
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (64 itens)
@@ -219,7 +224,8 @@ Limitações de verificação:
 - Prioridade: P2
 
 ### DOC-19  Gráfico de histórico de preços do produto — ENTREGUE
-- Status: COMPLETA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: `PriceHistoryChart` importado em `src/pages/ProductDetail.tsx:33` e renderizado em `:393`.
 - Origem: documentação funcional citava o gráfico como planejado.
 - Evidência no código: `src/components/products/PriceHistoryChart.tsx` é renderizado em `src/pages/ProductDetail.tsx:393`, dentro da seção `sec-historico` (`:387`, rótulo "Histórico & Tendências" no `ProductSectionNav`), alimentado por `useProductPriceHistory(product.id)` (`ProductDetail.tsx:336`).
 - Impacto no negócio: o vendedor vê a tendência de preço do produto antes de orçar.
@@ -530,7 +536,8 @@ Limitações de verificação:
 - O que falta: nada.
 
 ### DOC-52  Menu do usuário: item "Ajuda" sem ação
-- Status: RESOLVIDO (verificado 2026-12-03)
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: `src/routes/config/tools.ts:10` registra `/ajuda` → `HelpCenterPage`; o item do menu navega.
 - Origem: menu de conta do cabeçalho (navegação documentada em `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:660-667`).
 - Evidência no código: o item do menu tem `onClick={() => model.navigate('/ajuda')}` e `src/routes/config/tools.ts:10` roteia `/ajuda` para `HelpCenterPage`. O veredito STUB/MOCK original estava errado.
 - Impacto no negócio: o usuário procura ajuda e nada acontece.

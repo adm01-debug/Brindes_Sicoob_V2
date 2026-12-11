@@ -23,31 +23,28 @@ interface StockInfo {
 }
 
 interface StockAlertProps {
-  product: Product | undefined;
+  product: StockAlertProduct | undefined;
   quantity: number;
   className?: string;
 }
 
+/** Subconjunto do produto necessário para o alerta: só o estoque real do catálogo. */
+export type StockAlertProduct = Pick<Product, 'id'> & { stock?: number | null };
+
 type AlertLevel = 'unknown' | 'critical' | 'warning' | 'caution' | 'ok';
 
-// Simula informação de estoque (em produção, viria da API Promobrind)
-function getStockInfo(product: Product | undefined): StockInfo {
-  if (!product) {
+/** Estoque exibido vem do catálogo (products.stock_quantity); ausência de dado é "unknown", nunca número inventado. */
+function getStockInfo(product: StockAlertProduct | undefined): StockInfo {
+  const stock = product?.stock;
+  if (stock === null || stock === undefined || !Number.isFinite(stock)) {
     return { available: 0, reserved: 0, status: 'unknown' };
   }
-  
-  // Simulação baseada em padrões do produto
-  // Em produção, isso viria de uma API real
-  const hash = product.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
-  const baseStock = (hash % 500) + 50;
-  const reserved = Math.floor(baseStock * 0.1);
-  const available = baseStock - reserved;
-  
-  let status: StockInfo['status'] = 'in_stock';
-  if (available <= 0) status = 'out_of_stock';
-  else if (available < 100) status = 'low_stock';
-  
-  return { available, reserved, status };
+
+  const available = Math.max(0, Math.floor(stock));
+  const status: StockInfo['status'] =
+    available <= 0 ? 'out_of_stock' : available < 100 ? 'low_stock' : 'in_stock';
+
+  return { available, reserved: 0, status };
 }
 
 function getAlertLevel(stockInfo: StockInfo, quantity: number): AlertLevel {

@@ -4,7 +4,7 @@
  * KitComparisonDialog, KitSmartSuggestions, KitSummary
  */
 import { describe, it, expect, vi } from "vitest";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { renderWithProviders } from "../render-helpers";
 import React from "react";
 
@@ -300,5 +300,60 @@ describe("KitSmartSuggestions", () => {
     const { KitSmartSuggestions } = await import("@/components/kit-builder/KitSmartSuggestions");
     renderWithProviders(<KitSmartSuggestions selectedItems={[]} />);
     expect(document.body).toBeTruthy();
+  });
+});
+
+// ============================
+// SelectedItemsBadges — reordenação por botões (PLB-22, WCAG 2.2 2.5.7)
+// ============================
+describe("SelectedItemsBadges", () => {
+  it("move o item para cima e para baixo pelos botões, sem arrastar", async () => {
+    const { SelectedItemsBadges } = await import("@/components/kit-builder/SelectedItemsBadges");
+    const onReorder = vi.fn();
+    renderWithProviders(
+      <SelectedItemsBadges
+        items={[mockItem, mockItem2] as never}
+        onRemoveItem={vi.fn()}
+        onUpdateQuantity={vi.fn()}
+        onUpdateVariant={vi.fn()}
+        onReorder={onReorder}
+      />,
+    );
+
+    fireEvent.click(screen.getByLabelText("Mover Caderno A5 para cima"));
+    expect(onReorder).toHaveBeenCalledWith(1, 0);
+
+    fireEvent.click(screen.getByLabelText("Mover Caneta Premium para baixo"));
+    expect(onReorder).toHaveBeenCalledWith(0, 1);
+  });
+
+  it("desabilita o botão que sairia da lista", async () => {
+    const { SelectedItemsBadges } = await import("@/components/kit-builder/SelectedItemsBadges");
+    renderWithProviders(
+      <SelectedItemsBadges
+        items={[mockItem, mockItem2] as never}
+        onRemoveItem={vi.fn()}
+        onUpdateQuantity={vi.fn()}
+        onUpdateVariant={vi.fn()}
+        onReorder={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByLabelText("Mover Caneta Premium para cima")).toBeDisabled();
+    expect(screen.getByLabelText("Mover Caderno A5 para baixo")).toBeDisabled();
+  });
+
+  it("não mostra as setas quando a reordenação não está disponível", async () => {
+    const { SelectedItemsBadges } = await import("@/components/kit-builder/SelectedItemsBadges");
+    renderWithProviders(
+      <SelectedItemsBadges
+        items={[mockItem] as never}
+        onRemoveItem={vi.fn()}
+        onUpdateQuantity={vi.fn()}
+        onUpdateVariant={vi.fn()}
+      />,
+    );
+
+    expect(screen.queryByLabelText(/para cima/)).toBeNull();
   });
 });

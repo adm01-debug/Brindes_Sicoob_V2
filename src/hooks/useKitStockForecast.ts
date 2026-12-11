@@ -86,16 +86,21 @@ function addDays(date: string, days: number): string {
   return parsed.toISOString().slice(0, 10);
 }
 
-function sourceEntries(source: ForecastSupplierSource): SupplyEntry[] {
+/** Entradas com data anterior a hoje já deveriam ter chegado: não podem cobrir deficit futuro. */
+function sourceEntries(source: ForecastSupplierSource, hoje: string): SupplyEntry[] {
   const pairs = [
     [source.next_date_1, source.next_quantity_1],
     [source.next_date_2, source.next_quantity_2],
     [source.next_date_3, source.next_quantity_3],
   ] as const;
 
-  return pairs.flatMap(([date, quantity]) => isIsoDate(date) && nonNegativeNumber(quantity) > 0
+  return pairs.flatMap(([date, quantity]) => isIsoDate(date) && date >= hoje && nonNegativeNumber(quantity) > 0
     ? [{ date, quantity: nonNegativeNumber(quantity) }]
     : []);
+}
+
+function hojeIso(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
 function aggregateEntries(entries: SupplyEntry[]): SupplyEntry[] {
@@ -159,19 +164,19 @@ function currentStock(requirement: Requirement, variants: ForecastVariant[], ind
   return nonNegativeNumber(indexes.productsById.get(requirement.productId)?.stock_quantity);
 }
 
-function futureEntries(variants: ForecastVariant[], indexes: ForecastIndexes): SupplyEntry[] {
+function futureEntries(variants: ForecastVariant[], indexes: ForecastIndexes, hoje: string): SupplyEntry[] {
   return aggregateEntries(variants.flatMap((variant) =>
-    (indexes.sourcesByVariant.get(variant.id) ?? []).flatMap(sourceEntries),
+    (indexes.sourcesByVariant.get(variant.id) ?? []).flatMap((source) => sourceEntries(source, hoje)),
   ));
 }
 
-function calculateRisk(requirement: Requirement, indexes: ForecastIndexes): RiskCalculation | null {
+function calculateRisk(requirement: Requirement, indexes: ForecastIndexes, hoje: string): RiskCalculation | null {
   const variants = applicableVariants(requirement, indexes);
   const availableNow = currentStock(requirement, variants, indexes);
   const deficit = Math.max(0, requirement.required - availableNow);
   if (deficit === 0) return null;
 
-  const entries = futureEntries(variants, indexes);
+  const entries = futureEntries(variants, indexes, hoje);
   let available = availableNow;
   let coverageDate: string | null = null;
   for (const entry of entries) {
@@ -199,12 +204,13 @@ export function calculateKitStockForecast(
   items: KitItem[],
   kitQuantity: number,
   { products, variants, sources }: ForecastData,
+  hoje: string = hojeIso(),
 ): KitStockForecast {
   const itemsAtRisk: KitStockForecast['itemsAtRisk'] = [];
   let latestCoverageDate: string | null = null;
   const indexes = createIndexes({ products, variants, sources });
   for (const requirement of buildRequirements(items, kitQuantity)) {
-    const risk = calculateRisk(requirement, indexes);
+    const risk = calculateRisk(requirement, indexes, hoje);
     if (!risk) continue;
     itemsAtRisk.push(risk.item);
     if (risk.coverageDate && (!latestCoverageDate || risk.coverageDate > latestCoverageDate)) {

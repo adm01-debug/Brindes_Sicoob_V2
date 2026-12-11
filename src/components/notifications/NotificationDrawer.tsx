@@ -335,7 +335,7 @@ export const NotificationBell = React.forwardRef<HTMLDivElement, NotificationBel
       }
     }}>
       <SheetTrigger asChild>
-        <div ref={ref}>
+        <div ref={ref} data-tour="notifications">
           <Tooltip>
             <TooltipTrigger asChild>
               <Button

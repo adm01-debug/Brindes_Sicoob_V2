@@ -1,16 +1,17 @@
 # EDG-33 — Desafio WebAuthn no servidor (`webauthn-challenge`)
 
 - Origem: Segurança / auth (Edge Functions e integrações)
-- Status auditoria: NAO_INICIADA | Prioridade: P2 | Esforco: M
-- Impacto no negocio: passkeys oferecidas na tela não têm validação de servidor; não servem como fator forte.
+- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: M
+- Impacto no negocio: validação de servidor já existe no código; falta só publicar (EDG-55).
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+IMPLEMENTADO NO CÓDIGO. `supabase/functions/webauthn/index.ts` tem as 4 operações (desafio e verificação
+de registro e de asserção). Bloqueado só por falta de vaga de função em produção — ver ADM-20 e EDG-55.
 
 ## O que falta (auditoria)
 
-funções de desafio/verificação de registro e asserção (precisa de vaga — EDG-55).
+publicar `webauthn` (precisa de vaga — EDG-55).
 
 ## Camadas afetadas
 

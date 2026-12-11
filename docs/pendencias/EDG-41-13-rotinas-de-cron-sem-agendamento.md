@@ -1,16 +1,32 @@
 # EDG-41 — 13 rotinas "de cron" sem agendamento
 
 - Origem: Saúde / monitoramento (Edge Functions e integrações)
-- Status auditoria: ORFA | Prioridade: P1 | Esforco: P
-- Impacto no negocio: alertas de preço, relatórios, lembretes, incidentes de integração e auditorias automáticas simplesmente não acontecem.
+- Status auditoria: PARCIAL | Prioridade: P2 | Esforco: P
+- Impacto no negocio: baixo — os 9 casos do levantamento original têm correção no código; 2 ainda não
+  chegaram a produção por motivo fora deste item (ver abaixo).
 
-## Estado real conferido
+## Estado real conferido (09/12/2026)
 
-NAO IMPLEMENTADO
+Das 9 linhas do levantamento original (`docs/execucao/lacunas-funcionalidades-2026-10-11.md`, seção G-02),
+todas têm migration de agendamento em `supabase/migrations/` (2 linhas do original compartilham 1
+migration, por isso a tabela abaixo tem 8 entradas):
+
+| Caso | Migration |
+|---|---|
+| Relatórios agendados (EDG-24/DB-40/FE-151/PLC-29) | `20261122180000_schedule_scheduled_reports_worker.sql` |
+| Follow-up de orçamento + auditoria de órfãos (EDG-25/DB-40, DOC-30/EDG-42) | `20261202013000_agenda_followup_e_auditoria_de_dono.sql` |
+| Alertas de queda de preço (DB-05/FE-061/EDG-07) | `20261201220000_agenda_watchers_de_preco.sql` |
+| Digest de notificações (EDG-22) | `20261207170000_digest_notificacoes_produtor.sql` |
+| Relatório mensal (DOC-34) | `20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql` |
+| `cleanup-security-logs-daily` com nome errado (DB-32) | `20261207190000_corrigir_checks_hardening_db32.sql` — ver DB-32 |
+| Limpeza do cache de inteligência de mercado (DOC-25/DB-37) | `20261209260000_expurgo_cache_insights_ia.sql` (nesta sessão) — ver DB-37 |
+| Monitor de erros (QA-62/EDG-43) | `20261204120000_agenda_monitor_de_erros.sql` + `20261206233000` — **agendado, mas a edge `error-monitor`
+  nunca foi criada em produção** (teto do plano Supabase, ver EDG-55) |
 
 ## O que falta (auditoria)
 
-decidir quais permanecem, criar despachantes `dispatch_sicoob_*` como em `20260923140000`, e despublicar as demais.
+aplicar em produção a migration desta sessão (dispatch `APLICAR`) e resolver EDG-55 para que `error-monitor`
+deixe de falhar ao chamar o cron agendado.
 
 ## Camadas afetadas
 
@@ -35,3 +51,5 @@ decidir quais permanecem, criar despachantes `dispatch_sicoob_*` como em `202609
 ## Estado final
 
 - NAO INICIADO
+- PARCIAL em 09/12/2026: todas agendadas no código; falta aplicar a migration desta sessão em produção e
+  resolver EDG-55 para `error-monitor`.

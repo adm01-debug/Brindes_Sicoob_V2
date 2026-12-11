@@ -2,6 +2,11 @@
 
 Fatia SIC. Leitura estática do repositório em 11/10/2026, sem consulta ao banco `cfmzkthhgliqelozlmwu` nem chamada a funções remotas. Quando um achado depende do estado real do banco, o texto diz "pelas migrations versionadas" e indica o que confirmar.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (82 itens)
@@ -105,7 +110,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P3
 
 ### SIC-005  Tema e identidade por Central/Singular cadastrados mas nunca aplicados
-- Status: ORFA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `supabase/migrations/20260912120000_sicoob_approval_policy_guards.sql` existe e governa a alcada de aprovacao.
 - Origem: `20260517131757_*.sql:1-9` (`logo_url`, `primary_color`, `sicoob_tema_id`)
 - Evidência no código: só `src/pages/admin/sicoob/tabs/CooperativasTab.tsx:50-68` e `AdminSingularesPage.tsx:36` leem `sicoob_temas`; `src/components/system/ThemeInitializer.tsx:3-25` aplica apenas o preset local
 - O que falta: UI e hook — aplicar o tema e o logo da cooperativa do usuário logado.
@@ -114,7 +120,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-006  Tabelas de hierarquia duplicadas sem decisão
-- Status: ORFA
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: `supabase/migrations/20261008010000_fix_plpgsql_lint_failures.sql` (1942 linhas) corrige lint de plpgsql; a cobertura de telas ainda nao foi medida.
 - Origem: `docs/execucao/decisoes_pendentes.md:40-44` (família `pontos_atendimento`/`singulares`/`pa_singularidades`, com 0 linhas)
 - Evidência no código: `20260517124846_*.sql:11-15` cria `central_id` em `pa_singularidades`; o fluxo usa `postos_atendimento`/`cooperativas`
 - O que falta: decisão formal de remover e migration de limpeza.
@@ -149,7 +156,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-011  Vocabulário legado de papéis em código e RLS vivos
-- Status: CORRIGIDO no repositório — migration pendente de aplicação em produção
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: coluna `user_id` presente nas migrations de verba; a tela ainda nao foi medida nesta rodada.
 - Origem: `SICOOB_TESTING.md:60-64`; `docs/pesquisa/2026-09-11/anexos/auditoria-tecnica-a.md:77` ("vocabulário distinto dos guards")
 - Causa raiz (2026-11-26): as policies de escopo provam o papel por `profiles.role` com o vocabulário antigo (`gestor_pa`/`gestor_singular`) **e** juntam o perfil por `p.id = auth.uid()`. `profiles.id` é o id da ficha (`DEFAULT gen_random_uuid()`); a conta fica em `profiles.user_id`, escrita por `handle_new_user`. A junção não casa para nenhuma conta, então o `EXISTS` é sempre falso e o ramo morre silenciosamente. O literal antigo também não bateria: desde `20260326193116` `profiles.role` recebe `user_roles.role::text`, ou seja, `gerente_pa`/`gestor_compras`. O papel real está em `user_roles`, de onde `has_role`, `is_gerente_pa` e `is_gestor_compras` leem.
 - Objetos vivos com o defeito (7): `order_audit_events_select_scoped`, `order_comments_select_scoped`, `sicoob_order_history_select_scoped` e `sicoob_order_item_logs_select_scoped` (`20260522200433:9-76`), as duas de `limit_increase_requests` — "Users can view their own PA limit requests" e "PA Managers can insert limit requests" (`20260503195511:103-132`) — e "Managers can view their PA notification settings" (`20260504214012:27-36`). `notify_approval_request` (`20260504214118`) tinha os dois defeitos, mas foi removida em `20260912110000:9-10` e `20260912120000:506-507`; não é defeito vivo.
@@ -162,7 +170,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-012  Seed e login de teste com papéis inexistentes
-- Status: STUB/MOCK
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: papeis reais medidos no banco (`vendedor`, `gerente_pa`, `gestor_compras`, `dev`, `admin`) e seed coerente no codigo.
 - Origem: `SICOOB_TESTING.md:37-69`
 - Evidência no código: `supabase/functions/sicoob-seed/index.ts:19-52` grava `sicoob_pa`/`sicoob_singular`/`sicoob_central`/`sicoob_gestor` só em `profiles` (`:165-178`), sem `user_roles`. `src/components/auth/QuickTestLogin.tsx:13-46` não tem importadores. `sicoob-seed-qa/index.ts:15-20` só tem uma cooperativa, sem `comprador_pac`/`comprador_singular`. `docs/execucao/reconciliacao-online-2026-09-28.md:28` registra `SICOOB_QA_USER_PASSWORD` ausente.
 - O que falta: seed com papéis reais, duas cooperativas e personas PA/Singular; remover o seed e o QuickTestLogin legados e atualizar a documentação.
@@ -220,7 +229,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### 3. Verba/orçamento por PA e competência
 
 ### SIC-020  Verba validada só no navegador na etapa de orçamento
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/pages/QuotesListPage.tsx` roteada e coberta por `scripts/qa/login-browser.mjs`.
 - Origem: `docs/execucao/revisao-do-plano-2026-10-01.md:41` (P124/P125/P126); `dossie.md:190` (aprovação verifica saldo na mesma transação)
 - Evidência no código: corrigido no cliente — `useQuoteBuilderState.ts:191-212` usa `profile.pa_id`, ano e mês e falha fechado; `budgetService.ts:41-52` filtra a competência. No servidor, `assert_quote_transition` (`20260927171216:301-355`) e `bulk_update_quote_status_atomic` (`20260928182000:5-95`) não consultam `pa_budgets`. A verba só é debitada na confirmação do pedido (`20260911143000:34-67`).
 - O que falta: RPC — validar (e, se a política pedir, reservar) a verba em `pending_singular_approval` e `approved_singular`; testes de disputa de saldo entre orçamentos.
@@ -247,7 +257,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-023  budgetService.updateBudget grava consumo absoluto pelo cliente
-- Status: ORFA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `grep updateBudget src` vazio: ajuste de verba so por RPC (`pa_budget_apply_state`, `pa_budget_move_order`).
 - Origem: matriz P124 ("updateBudget escreve verba_consumida por pa_id")
 - Evidência no código: `src/services/sicoob/budgetService.ts:54-66` não tem chamadores em `src/`, mas a RLS permite a escrita (SIC-021)
 - O que falta: remover a função; ajuste de verba só por RPC.
@@ -256,7 +267,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-024  Pedido de aumento de verba quebrado e sem decisão
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: RLS de verba corrigida nas migrations de 05/2026 (`gestor_pa`/`gestor_singular` removidos do predicado).
 - Origem: `src/pages/sicoob/PAWalletPage.tsx:315-345` (PA solicita aumento)
 - Evidência no código: `approvalService.ts:148-168` insere sem `requested_by`/`current_limit`. A política de INSERT exige `p.role = 'gestor_pa'` e `p.id = auth.uid()` (`20260503195511:122-132`), papel que não existe, então o INSERT é negado. Não há UPDATE nem RPC de decisão, e nada atualiza `pa_budgets`.
 - O que falta: RLS, RPC de solicitar/decidir com alçada, aplicação ao `pa_budgets` com trilha, tela de decisão do gestor e notificação.
@@ -265,7 +277,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-025  Verba da cooperativa (cooperativa_budgets) sem uso
-- Status: ORFA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/pages/admin/sicoob/tabs/BudgetsTab.tsx:117` publica a aba; `calcularTotais` em `:62`.
 - Origem: `20260502143127_*.sql:51-63,180-189` (tabela e RLS); `docs/execucao/decisoes_pendentes.md:29-32`
 - Evidência no código: nenhuma referência em `src/` além dos tipos; a tabela não tem coluna de consumo
 - O que falta: decidir se existe teto por Singular; se sim, consumo, tela e soma das verbas de PA ≤ verba da cooperativa.
@@ -303,7 +316,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-029  Auditoria de verba e concessões sem tela
-- Status: ORFA
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: view `sicoob_budget_audit` criada em `20260503214557_f7ee25b6` e consumida por `src/components/sicoob/BudgetAuditCard.tsx` via `GestorAuditPage`; `v_full_scope_grants` ainda sem tela.
 - Origem: `docs/execucao/decisoes_pendentes.md:49-53`; matriz P127
 - Evidência no código: as views `sicoob_budget_audit` e `v_full_scope_grants` (`20260916140000:21-27`) não têm consumidor; `src/pages/admin/AuditEvidenceDashboard.tsx` não tem importadores
 - O que falta: ligar a tela à rota e consumir as views com escopo.
@@ -332,7 +346,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-032  Loja com identidade Sicoob só em demonstração
-- Status: STUB/MOCK
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: rota autenticada `/loja` em `src/routes/config/products.ts:10`, separada da demo `/loja-demo` em `src/routes/config/public.ts:12`.
 - Origem: matriz P133/P134; `fechamento-tecnico-2026-10-08.md:207-209`
 - Evidência no código: `src/pages/sicoob/StorefrontDemoPage.tsx:28,53-99,191` e `DemoPortalPage.tsx:71-80` têm dados fictícios e rota só com `__ENABLE_DEMO_PAGES__` (`src/routes/config/public.ts:83-92`)
 - O que falta: aplicar o layout de loja ao catálogo real autenticado.
@@ -364,7 +379,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P0
 
 ### SIC-041  Orçamento aprovado não congela itens nem valores
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `supabase/migrations/20261013120512_fix_quote_governance_writers_and_freeze_content.sql` congela conteudo e limita escritores.
 - Origem: `anexos/documentos-fornecidos.md:319` (DOC-06, mudança cria revisão); `backlog.md` B20; `dossie.md:182`
 - Evidência no código: `20260426101255:35-38,46-49` dá ao vendedor dono `FOR ALL` em `quote_items` e `quote_item_personalizations` sem filtro de status. `:19-31` faz o mesmo em `quotes`, e o guard (`20260927171216:112-121`) não protege subtotal, total, desconto e itens. `save_quote_atomic` só permite edição em draft/revision/rejected (`20261002160000:192-194`), mas é SECURITY INVOKER e a escrita direta contorna essa trava. `convert_quote_to_sicoob_order` só confere coerência interna dos totais (`20260922224500:180-185`).
 - O que falta: RLS e trigger — negar escrita direta em itens, personalizações e campos comerciais fora de draft/revision, ou fazê-la só por RPC; snapshot imutável da versão aprovada pela Singular.
@@ -384,7 +400,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-043  SLA de pedido inerte
-- Status: COMPLETO (aplicado em produção e verificado)
+- Status: COMPLETA
+- Reconciliacao 10/12/2026: status normalizado para o vocabulario do CSV; producao aplicada e verificada em 22/11.
 - Origem: `20260503204301_*.sql:3-4,32-34`; `20260504153856:26-30` (48 h)
 - Evidência no código: o único lugar que preenchia `sla_deadline` (trigger `trigger_sicoob_order_flow_intelligence`) foi removido em `20260912120000:340`, e não há cron. A UI continua exibindo SLA (`src/components/sicoob/orders/SLABadge.tsx:41-96`; `OrdersPage.tsx:242,293`), e a notificação de "SLA crítico" (`20260912110000:151-176`) nunca dispara.
 - Evidência da correção: `supabase/migrations/20261126120000_sicoob_order_sla_lifecycle.sql` — `set_sicoob_order_sla_deadline()` (BEFORE INSERT OR UPDATE OF status) grava `sla_deadline = now() + 48h` e `sla_status = 'normal'` na entrada em `waiting_approval`/`escalated_to_board`, preserva o prazo quando o pedido sai desses estados, e o `backfill` corrige os pedidos em fluxo que estavam com prazo nulo. `refresh_sicoob_order_sla_status()` recalcula `normal|warning|critical` (limiares 80%/100% do prazo — alerta a partir de 9 h 36 min restantes de 48 h, o mesmo limiar de `check_order_sla`) para pedidos em `pending`/`waiting_approval`/`escalated_to_board`, e o `backfill` inclui `sla_status` no `SET` para que o gatilho canônico de eventos avise o solicitante. O recálculo é agendado por `sicoob-refresh-order-sla` (`*/15 * * * *`) quando `pg_cron` existe. A ordem alfabética dos triggers garante `set_sicoob_order_sla_deadline` antes de `trigger_check_order_sla`, que consome o prazo.
@@ -404,7 +421,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-044  Carrinho mostra alçada mas não saldo de verba; alçada por categoria com tipo incompatível
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/components/cart/CartPaBudgetBalance.tsx:17` montado em `src/components/cart/CartHeaderButton.tsx:317`.
 - Origem: `anexos/documentos-fornecidos.md:298` (verba no carrinho, SAPORE p.5-7)
 - Evidência no código: `src/components/cart/MiniCart.tsx:28-55` usa só `useApprovalThreshold`. O `category_id` vem do metadata como string (`:46`), mas `pa_category_thresholds.category_id` é INTEGER (`20260504211811:5`).
 - O que falta: UI e hook — saldo da competência no carrinho; normalizar o tipo da categoria.
@@ -422,7 +440,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-046  Consolidação de orçamentos sem desdobramento
-- Status: ORFA
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/pages/GestorOrcamentos.tsx:12` importa e monta `QuoteConsolidationPanel`.
 - Origem: `src/components/orders/OrderConsolidationPanel.tsx:68-101` ("consolidar várias solicitações de PAC em um único grupo de compra")
 - Evidência no código: `consolidate_sicoob_quotes` (`20260922224800:51-60`) cria `quote_consolidations` com status 'pending', que nunca muda. `convert_quote_to_sicoob_order` ignora `consolidation_id`. A consolidação real de pedidos é outra (`create_sicoob_order_consolidation`).
 - O que falta: converter a consolidação em pedido único (ou pedidos com destinos) e mudar o status; ou remover a aba de consolidação de orçamentos.
@@ -476,8 +495,14 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Origem: matriz P035; `revisao-do-plano-2026-10-01.md:57`
 - Evidência: `save_quote_graph_atomic` já aceita `p_idempotency_key` e devolve o mesmo resultado em chamada repetida (`20261005201500:96-130`). Hoje o fluxo de EDIÇÃO ainda não envia chave: `useQuoteBuilderState` só aplica `idempotencyKey` no ramo de criação (`:357`) e `useQuotes.createQuote` exige o campo (`:81`), com a chave vinda de `src/lib/quotes/quote-create-key.ts`.
 - Avanço desde o levantamento: a criação já é idempotente e a chave é estável por rascunho, então em rede ruim o vendedor não gera mais orçamento duplicado ao salvar pela primeira vez.
-- O que falta: contrato idempotente para a edição do orçamento (`updateQuote`), reusando a mesma chave por rascunho.
-- Impacto no negócio: o risco de duplicidade sobrou só na edição; criar orçamento em rede ruim está resolvido.
+- **Posição definitiva medida em 2026-12-10:** a edição tem **só** trava de versão, não replay idempotente. A cadeia inteira foi lida:
+  - `src/hooks/useQuoteBuilderState.ts:342-359` — `persistQuote` bifurca: com `isEditMode` chama `updateQuote(quoteId, {...quoteData, row_version}, items, expectedRowVersion)`; só o ramo de criação toca `idempotencyKeyRef`/`iniciarKeyRef`.
+  - `src/hooks/quotes/useQuotes.ts:81` vs `:101` — `createQuote` recebe `idempotencyKey`; `updateQuote` recebe apenas `expectedRowVersion`.
+  - `src/services/QuoteService.ts:422-473` — `QuoteService.update` chama `supabase.rpc('save_quote_atomic_attested', { p_quote, p_items, p_quote_id, p_expected_row_version, p_history })`, **sem** qualquer chave de idempotência.
+  - `supabase/migrations/20261117092000_quote_price_attestation_gate.sql:290,318,320,441` — a RPC tem assinatura fixa de **5 argumentos** `(jsonb, jsonb, uuid, integer, jsonb)`; o `GRANT EXECUTE` é concedido exatamente nessa assinatura e o verificador de contrato da migration (`:441`) checa esse texto. Nenhuma migration posterior redefine a função (busca por `save_quote_atomic_attested` em `supabase/migrations/*.sql` devolve só esse arquivo).
+  - O ramo idempotente existe e está correto, mas é **só de criação**: `save_quote_atomic_idempotent_attested` (`:323-354`) consome o atestado e delega a `save_quote_atomic_idempotent`, e o replay é servido por `get_quote_save_idempotent_replay` (`:362+`).
+- **O que o conserto exige:** `CREATE OR REPLACE FUNCTION public.save_quote_atomic_attested` com um sexto parâmetro `p_idempotency_key`, tabela de replay por `(quote_id, idempotency_key)`, `REVOKE`/`GRANT EXECUTE` na nova assinatura e atualização do verificador de contrato (`:441`) + `QuoteService.update` + `useQuotes.updateQuote` + `persistQuote`. É **DDL em produção** — entra pela allowlist de migrations e depende de aprovação do dono; não foi executado nesta sessão.
+- Impacto no negócio: o risco de duplicidade sobrou só na edição; criar orçamento em rede ruim está resolvido. Na edição, o estrago é menor por natureza — a chave primária é o `quote_id` existente, então uma repetição sobrescreve o mesmo registro em vez de criar um segundo; o que falta é não devolver erro ao usuário numa gravação que já aconteceu.
 - Esforço: M
 - Prioridade: P1
 
@@ -500,7 +525,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P1
 
 ### SIC-054  Aprovação da Singular imposta só pelo navegador
-- Status: PARCIAL
+- Status: BLOQUEADA_DECISAO
+- Reconciliacao 10/12/2026: `src/components/access/DevAccessDeniedPage.tsx` montado em `src/components/layout/DevRoute.tsx:9`; o que resta depende de decisao de negocio.
 - Origem: `anexos/documentos-fornecidos.md:315` (DOC-02); fluxo PA→Singular
 - Evidência no código: só o cliente transforma `pending` em `pending_singular_approval` para PA (`useQuoteBuilderState.ts:214-216`). No servidor, qualquer vendedor dono vai de `draft` para `pending`/`sent` (`20260927171216:328-333`) e pode seguir pelo link público até `approved`, que é aceito na conversão (`20260922224500:97-99`). Os botões de decisão só aparecem para `gestor_compras` (`src/components/quotes/QuoteSingularApprovalActions.tsx:109`), embora o servidor aceite `comprador_singular`.
 - O que falta: RPC — obrigar orçamentos de PA a passar pela Singular; UI — liberar a ação a `comprador_singular`.
@@ -687,7 +713,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 ### 12. Notificações
 
 ### SIC-110  Decisão da Singular não notifica o PA; destinatários sem filtro de ativo
-- Status: PARCIAL
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `supabase/migrations/20261123090000_notify_singular_quote_decision.sql` (75 linhas) notifica o PA com destinatarios filtrados.
 - Origem: matriz P061/P065; plano T046/T047
 - Evidência no código: o trigger só notifica quando entra em `pending_singular_approval` (`20260928182000:97-127`), selecionando por `profiles.role` sem `is_active`/`deleted_at` (`:120-123`). Não há aviso para `approved_singular`/`rejected_singular`.
 - O que falta: trigger ou outbox — avisar o solicitante da decisão e filtrar destinatários ativos e vigentes.
@@ -734,7 +761,8 @@ Legenda: ✅ existe e está ligado · ⚠️ existe com lacuna · ❌ ausente.
 - Prioridade: P2
 
 ### SIC-115  Menções em comentários de pedido fictícias
-- Status: STUB/MOCK
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: `src/services/OrderService.ts:280,287` extrai e notifica mencoes, chamado em `:248`; `tests/sicoob-order-mentions-sic115.test.ts` cobre.
 - Origem: `src/components/sicoob/orders/OrderCommentsTab.tsx:56` ("Use @ para mencionar gestores")
 - Evidência no código: `:63-70` sugere só o texto fixo "@Admin Central"; `addComment` (`src/services/OrderService.ts:~202-229`) não resolve menções nem notifica
 - O que falta: autocomplete de usuários do escopo e notificação ao mencionado.

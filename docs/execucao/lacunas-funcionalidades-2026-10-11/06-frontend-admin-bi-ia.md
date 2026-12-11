@@ -6,6 +6,11 @@
 > Método: script Node próprio de grafo de imports (alias `@/`→`src/`, barrels e `import()` dinâmico, alcançabilidade a partir de `src/main.tsx`), cruzamento de links internos × rotas registradas, cruzamento de `.from()`/`.rpc()` com `types.ts`/migrations e leitura dirigida do código.
 > **Limite:** a consulta remota ao banco canônico (`cfmzkthhgliqelozlmwu`) via MCP respondeu `401 Invalid access token`. Por isso nenhum achado usa contagem de linhas em produção; os itens sobre dados reais × simulados descrevem o comportamento do código.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 **57 itens** na fatia (IDs ADM-01 a ADM-57).
@@ -221,7 +226,8 @@ Números de apoio:
 ### Usuários, papéis e segurança
 
 ### ADM-18 — Cupons: histórico "em breve" e uso nunca contabilizado
-- Status: **COMPLETA (verificado 2026-12-07)** — migration `20261207120000` aguardando liberação; resgate já é atômico no banco.
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Correção 10/12/2026: `supabase/migrations/20261207120000_cupom_resgate_atomico.sql` existe no repositório, mas não foi aplicada. Sem ela, `coupon_redemptions` e a RPC `redeem_coupon` não existem em produção e o histórico continua vazio: o item não pode ser contado como resolvido.
 - Origem: aba "Histórico" em `src/components/admin/CouponManager.tsx`.
 - Evidência no código:
   - `supabase/migrations/20261207120000_*.sql` — tabela `coupon_redemptions` (RLS + 2 policies) e RPC `redeem_coupon` `SECURITY DEFINER` com `SET search_path`, validando janela/limite/mínimo sob `FOR UPDATE`, calculando desconto com `max_discount_amount`, incrementando `usage_count` e gravando o resgate.
@@ -235,7 +241,8 @@ Números de apoio:
 - Prioridade: P2
 
 ### ADM-19 — Feature flags do sistema sem efeito
-- Status: **COMPLETA (2026-12-01)** — PR #548.
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Normalizado 10/12/2026 (`COMPLETA` → `RESOLVIDO`). `src/lib/system-features.ts` e `src/contexts/SystemFeaturesContext.tsx` existem.
 - Origem: aba "Configurações do sistema" em `AdminUsuariosPage.tsx:218-220`; seed em `supabase/migrations/20260504182837_a8f0e9b4-…sql:53-57`.
 - Evidência original: `src/components/admin/SystemFeatureToggles.tsx:98-125` alternava `feature_cart_system`, `feature_direct_chat`, `feature_cms_blog` e `feature_budget_enforcement` em `system_settings`. Nenhum outro arquivo de `src/` ou `supabase/` lia essas chaves (grep). `feature_marketing_newsletter` era semeado sem toggle. **Em produção `system_settings` estava vazia (`count(*)=0`)**, então o toggle fazia `UPDATE` em zero linhas e "salvava" sem efeito.
 - O que foi feito:
@@ -393,7 +400,8 @@ Números de apoio:
 - Status: RESOLVIDA (2026-12-07)
 - Origem: substituições sem limpeza.
 - Evidência da resolução (verificada arquivo por arquivo em 2026-12-07):
-  - **Removidos** (não existem mais no repo): `DiscountApprovalQueue.tsx`, `SellerDiscountLimitsPanel.tsx`, `connections/ConnectionErrorDetailsDialog.tsx`, `products/CategorySelect.tsx`, `dashboard/DraggableDashboard.tsx`, `inventory/StockBadge.tsx`, `inventory/StockCategoryTreeSelect.tsx`. Os substitutos estão ativos: `DiscountManagementPanel` em `pages/admin/AdminUsuariosPage.tsx:197`, `connections/ErrorDetailsDialog.tsx` em `connections/SecretField.tsx:28`, tela `/admin/limites-desconto` (`pages/admin/SellerDiscountLimitsAdminPage.tsx`) e DnD inline em `pages/CustomizableDashboard.tsx:353`.
+  - **Removidos** (não existem mais no repo): `DiscountApprovalQueue.tsx`, `SellerDiscountLimitsPanel.tsx`, `connections/ConnectionErrorDetailsDialog.tsx`, `dashboard/DraggableDashboard.tsx`, `inventory/StockBadge.tsx`, `inventory/StockCategoryTreeSelect.tsx`. Os substitutos estão ativos: `DiscountManagementPanel` em `pages/admin/AdminUsuariosPage.tsx:197`, `connections/ErrorDetailsDialog.tsx` em `connections/SecretField.tsx:28`, tela `/admin/limites-desconto` (`pages/admin/SellerDiscountLimitsAdminPage.tsx`) e DnD inline em `pages/CustomizableDashboard.tsx:353`.
+  - **Continua no repo, sem importador** (correção de 10/12/2026): `products/CategorySelect.tsx` **não** foi removido. Ele é a geração anterior do mesmo trabalho da PR #791: o formulário monta `CategoryCascadeSelector` (`ProductFormStepContent.tsx:14,95`), de 392 linhas contra as 244 deste, e o arquivo segue no repo como reserva sem função exclusiva.
   - **Não eram órfãos** (o item estava desatualizado): `components/expert/ExpertChatButton.tsx` é usado em `src/components/clients/ClientDetailHeader.tsx:9`; `components/admin/ProductPersonalizationManager.tsx` é usado via barrel por `src/pages/EngravingRegistrationPage.tsx:8`.
 - Correção de documentação: `docs/FUNCIONALIDADES_E_FERRAMENTAS.md:512` apontava "Dashboard Arrastável" para `components/dashboard/DraggableDashboard.tsx` (inexistente); agora aponta para `pages/CustomizableDashboard.tsx`. As citações de `ExpertChatButton` (linha 95) e `ProductPersonalizationManager` (linha 261) estavam corretas e foram mantidas.
 - Esforço: P
