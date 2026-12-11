@@ -448,7 +448,7 @@ export default function ClientsPage() {
       <div className="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-24 md:pb-12 animate-in fade-in duration-500">
         
         {/* Header & Breadcrumb */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div data-tour="clients" className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <Breadcrumb className="mb-2">
               <BreadcrumbList>
