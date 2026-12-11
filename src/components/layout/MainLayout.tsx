@@ -13,6 +13,7 @@ import { FloatingBackButton } from '@/components/common/FloatingBackButton';
 import { useSwipeBack } from '@/hooks/useSwipeBack';
 import { RouteLoadingBar } from '@/components/common/RouteLoadingBar';
 import { GlobalConfirmDialog } from '@/components/common/GlobalConfirmDialog';
+import { GlobalMotionOverlay } from '@/components/common/GlobalMotionOverlay';
 
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { NavigationHistoryMenu } from '@/components/common/NavigationHistoryMenu';
@@ -320,6 +321,7 @@ function FloatingLayoutTools() {
         </Suspense>
       </div>
       <FloatingBackButton />
+      <GlobalMotionOverlay />
       <GlobalConfirmDialog />
       <APIInspector />
     </>
