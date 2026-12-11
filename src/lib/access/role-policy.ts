@@ -35,6 +35,7 @@ export const SICOOB_ROUTE_ACCESS: Record<string, readonly AppRole[]> = {
   '/gestor': MANAGERS,
   '/gestor/orcamentos': MANAGERS,
   '/gestor/centros-custo': MANAGERS,
+  '/gestor/campanhas': MANAGERS,
   '/gestor/compras': MANAGERS,
   '/gestor/agregados': PA_ROLES,
   '/gestor/convites': MANAGERS,
