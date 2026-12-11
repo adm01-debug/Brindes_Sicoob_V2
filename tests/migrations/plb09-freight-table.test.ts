@@ -5,11 +5,11 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const seed = readFileSync(
-  "supabase/migrations/20261209260000_plb09_seed_tabela_frete_configuravel.sql",
+  "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
   "utf8",
 );
 const policy = readFileSync(
-  "supabase/migrations/20261209270000_plb09_freight_table_leitura_cooperado.sql",
+  "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
   "utf8",
 );
 
