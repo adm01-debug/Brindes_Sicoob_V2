@@ -47,6 +47,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
     description: "Gerencie clientes com análise RFM, histórico completo de interações, preferências de cores e recomendações personalizadas por IA.",
     targetSelector: "[data-tour='clients']",
     position: "right",
+    route: "/clientes",
   },
   {
     id: "collections",
@@ -113,7 +114,7 @@ export const ONBOARDING_STEPS: OnboardingStep[] = [
   {
     id: "complete",
     title: "Pronto para vender!",
-    description: "Você completou o tour! Explore todas as funcionalidades e use o botão de ajuda (?) no canto inferior direito para refazer o tour.",
+    description: "Você completou o tour! Explore todas as funcionalidades e use Ajuda > Reiniciar Tour no menu do seu perfil para refazer o tour.",
     targetSelector: SIDEBAR_TOUR_SELECTOR,
     position: "right",
   },

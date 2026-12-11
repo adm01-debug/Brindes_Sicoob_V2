@@ -23,6 +23,7 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import { useExternalProductSearch } from '@/hooks/useExternalSimulator';
 import type { UseSimulatorWizardReturn } from '@/hooks/simulator/useSimulatorWizard';
 import { ProductColorGrid } from './ProductColorGrid';
+import { StockAlert } from '../StockAlert';
 import { useWizardDrafts } from '@/hooks/simulator/useWizardDrafts';
 import { formatCurrency } from '@/lib/format';
 
@@ -62,6 +63,7 @@ export function StepProduct({ wizard }: StepProductProps) {
       category_name: null as string | null,
       categoryName: null as string | null,
       brand: p.brand || null,
+      stock: p.stock_quantity ?? null,
       colors: [] as Array<{ name: string; hex: string; code?: string; sku?: string; stock?: number; image?: string }>,
     }));
   }, [externalProducts]);
@@ -78,6 +80,7 @@ export function StepProduct({ wizard }: StepProductProps) {
       categoryName: product.categoryName,
       brand: product.brand,
       colors: product.colors,
+      stock: product.stock,
     });
   };
   const parentRef = useRef<HTMLDivElement>(null);
@@ -311,6 +314,8 @@ export function StepProduct({ wizard }: StepProductProps) {
           animate={{ opacity: 1, y: 0 }}
           className="space-y-4"
         >
+          <StockAlert product={wizard.selectedProduct} quantity={wizard.quantity} />
+
           {/* Color variants */}
           {wizard.selectedProduct.colors && wizard.selectedProduct.colors.length > 0 && (
             <div className="p-4 rounded-2xl bg-card border">

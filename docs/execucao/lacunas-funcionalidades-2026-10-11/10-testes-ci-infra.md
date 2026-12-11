@@ -6,6 +6,11 @@
 > runners, labels, permissões de Actions, execuções de workflows). O acesso ao banco via MCP retornou
 > `Management API 401`, então nada sobre o estado vivo do banco foi verificado.
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 ### Contagem por status (66 itens)
@@ -594,7 +599,8 @@ Nenhum workflow usa `if: false` nem runner self-hosted (todos usam `ubuntu-lates
 - Prioridade: P3
 
 ### QA-54  Runner self-hosted abandonado, mas ainda registrado no repositório
-- Status: RESOLVIDA no repositório · desregistro pendente do dono
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Normalizado 10/12/2026: desregistro do runner pendente = PARCIAL, como no CSV.
 - Resolvido em: 2026-12-07
 - Origem: `infrastructure/github-runner/docker-compose.yml`
 - Evidência: nenhum workflow usa `self-hosted` (`grep -rn "self-hosted" .github/workflows/` vazio; 27 jobs em `ubuntu-latest`, 1 em `ubuntu-24.04`). O compose monta `/var/run/docker.sock` e desliga o auto-update; num repositório **público com forks habilitados**, uma PR de fork pode apontar `runs-on: self-hosted` e ganhar root no VPS — é o achado F-093 de `docs/qa/02-CENARIOS.md`.

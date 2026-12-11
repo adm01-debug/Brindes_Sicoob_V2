@@ -157,9 +157,9 @@ describe('adaptPriceResponse — flat v6.x', () => {
     expect(flat.unit_price).toBe(1.25);
   });
 
-  // TODO: ativar quando defaults explícitos para markup ausente forem
-  // implementados (passo 4 do plano de fallback).
-  it.skip('garante markup default quando ausente no payload', () => {
+  // QA-08: o default explicito ja existe no adapter (`withDefault(0, ...)`);
+  // o skip ficou para tras. Ativado: payload sem markup sai com 0, nunca undefined.
+  it('garante markup default quando ausente no payload', () => {
     const flat = adaptPriceResponse({
       success: true,
       tabela: 'NO-MK',

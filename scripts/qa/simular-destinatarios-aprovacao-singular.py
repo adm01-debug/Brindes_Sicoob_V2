@@ -125,4 +125,4 @@ try:
         "cenarios": checks,
     }, ensure_ascii=False))
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)

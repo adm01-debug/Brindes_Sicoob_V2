@@ -197,7 +197,7 @@ try:
     resultado["checks"] = checks
     assert all(checks.values()), checks
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)
 
 # ── Fase 2: o agendamento que roda em produção (pg_cron da imagem da Supabase) ─
 # A fase 1 usa postgres:16-alpine, que não traz pg_cron: o bloco DO da migration
@@ -251,7 +251,7 @@ try:
     cron_sql(MIGRATION.read_text())
     cron_checks["reaplicacao_nao_duplica_job"] = cron_scalar(f"SELECT count(*) FROM cron.job {job};") == "1"
 finally:
-    command(["docker", "rm", "-f", CRON_CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CRON_CONTAINER], check=False)
 
 resultado["checks"].update(cron_checks)
 resultado["agendamento"] = {"imagem": cron_image, "pg_cron": True}

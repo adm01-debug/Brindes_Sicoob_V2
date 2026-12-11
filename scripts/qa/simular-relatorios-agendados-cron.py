@@ -309,4 +309,4 @@ try:
     print(json.dumps({"resultado": resultado, "checks": checks}, ensure_ascii=False, indent=2))
     sys.exit(0 if resultado == "aprovado" else 1)
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)

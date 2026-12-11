@@ -2,6 +2,11 @@
 
 > Escopo: `supabase/functions/**` (106 funções com `index.ts` + `_shared` + `tests` + diretório vazio `graphify-out`), `supabase/config.toml`, `docs/EDGE_FUNCTIONS.md`, `docs/EDGE_FUNCTIONS_DRIFT.md`, `docs/CONNECTORS_INVENTORY.md`, `docs/RUNBOOK_CONNECTIONS.md`, `docs/secrets.md`, scripts de edge e `.github/workflows/deploy-sicoob-functions.yml`. HEAD `dc08200` (main). Análise estática, somente leitura; nenhuma função remota foi invocada. Onde o estado remoto importa, cito a evidência versionada (`docs/execucao/...`) e marco "a confirmar".
 
+> **Status canônico: `indice-lacunas.csv`.** Este anexo preserva o texto do levantamento de 11/10/2026 (HEAD `dc08200`).
+> Os `- Status:` abaixo são históricos e a contagem por status deste Resumo está congelada naquela data. Divergência
+> entre o texto daqui e o CSV é esperada e não indica pendência nova. A reconciliação item a item, com data e
+> evidência de cada divergência, está em [RECONCILIACAO-STATUS.md](./RECONCILIACAO-STATUS.md).
+
 ## Resumo
 
 **Itens levantados: 56** (cada item agrupa um problema; a matriz abaixo classifica também cada uma das 106 funções).
@@ -348,7 +353,8 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-14  Segredos cadastráveis na UI que nenhuma função usa
-- Status: RESOLVIDA (2026-12-07) — os campos foram ligados a consumidores reais, nada foi removido da UI.
+- Status: RESOLVIDO
+- Reconciliacao 10/12/2026: Confirmação 10/12/2026: `resolveBitrixWebhookBase` em `supabase/functions/_shared/credentials.ts:554`; geolocalização em `https://ipwho.is` em `validate-access/index.ts:24` e `get-visitor-info/index.ts:36`. ORFA não se aplica: o item não é componente de UI.
 - Origem: allowlist `secrets-manager/index.ts` e campos em `Bitrix24Tab.tsx:58`.
 - Evidência original: `BITRIX24_DOMAIN`, `BITRIX24_USER_ID`, `BITRIX24_TOKEN`, `MCP_SHARED_SECRET` sem nenhum leitor em `supabase/functions`; `GITHUB_TOKEN/REPO/DEFAULT_BRANCH` só testados por `github-credentials-test:78-79`, enquanto `github-fix-config:19` lia só `GITHUB_PAT` da env.
 - O que foi feito:
@@ -570,7 +576,8 @@ Observação: o manifesto marca `runtime: "source-only"` só em 4 delas (`edge-a
 - Prioridade: P2
 
 ### EDG-37  Utilitários órfãos publicados
-- Status: PARCIAL (2026-12-07) — correções de código aplicadas; despublicação depende de release (regra 8)
+- Status: PARCIAL
+- Reconciliacao 10/12/2026: Correção 10/12/2026: ORFA não se aplica (não é componente de UI). O que resta é despublicar as quatro funões, que depende de release.
 - Origem: `docs/EDGE_FUNCTIONS.md:37,38,50`.
 - Evidência no código: `get-visitor-info` e `rate-limit-check` sem chamador; `github-fix-config/index.ts:19-20` grava no repositório fixo `adm01-debug/gifts-store` com `GITHUB_PAT`; `github-credentials-test` valida `GITHUB_TOKEN/REPO` sem consumidor (`index.ts:78-79`); `get-visitor-info` e `validate-access` usam `http://ip-api.com` (plano gratuito não comercial, `validate-access/index.ts:22-23`).
 - O que falta: despublicar os quatro; trocar o provedor de geolocalização de `validate-access`.
