@@ -30,4 +30,4 @@ try:
     gravar_evidencia(ROOT / "docs/execucao/evidencias/verba-legada.json", result, root=ROOT, origem=f"postgres descartavel em conteiner ({container})")
     print(json.dumps(result,ensure_ascii=False))
 finally:
-    subprocess.run(['docker','rm','-f',container],capture_output=True)
+    subprocess.run(['docker','rm','-f','-v',container],capture_output=True)

@@ -133,4 +133,4 @@ if __name__ == "__main__":
     try:
         raise SystemExit(main())
     finally:
-        subprocess.run(["docker", "rm", "-f", CONTAINER], capture_output=True)
+        subprocess.run(["docker", "rm", "-f", "-v", CONTAINER], capture_output=True)

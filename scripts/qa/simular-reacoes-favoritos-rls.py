@@ -185,7 +185,7 @@ except Exception:
     EVIDENCE = gravar_evidencia(EVIDENCE, evidence, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
     raise
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)
 
 EVIDENCE = gravar_evidencia(EVIDENCE, evidence, root=ROOT, origem=f"postgres descartavel em conteiner ({CONTAINER})")
 print(json.dumps(evidence, ensure_ascii=False))

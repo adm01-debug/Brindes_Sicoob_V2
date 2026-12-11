@@ -427,4 +427,4 @@ try:
         raise SystemExit(1)
     print(f"Verba e SLA SICOOB: {len(verificacoes)} verificacoes aprovadas.")
 finally:
-    command(["docker", "rm", "-f", CONTAINER], check=False)
+    command(["docker", "rm", "-f", "-v", CONTAINER], check=False)
