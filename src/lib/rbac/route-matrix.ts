@@ -124,6 +124,7 @@ export const RBAC_ROUTES: RbacRouteEntry[] = [
   { path: "/gestor", label: "Dashboard do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Gestor Singular." },
   { path: "/gestor/orcamentos", label: "Orçamentos do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/centros-custo", label: "Centros de custo", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Rateio da verba." },
+  { path: "/gestor/campanhas", label: "Campanhas institucionais", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin", notes: "Campanha sazonal com verba e cronograma." },
   { path: "/gestor/compras", label: "Compras do gestor", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
   { path: "/gestor/agregados", label: "Pedidos consolidados", guard: "SicoobRoute", role: "gerente_pa", mfaAal2: false, category: "admin" },
   { path: "/gestor/convites", label: "Convites", guard: "SicoobRoute", role: "gestor_compras", mfaAal2: false, category: "admin" },
