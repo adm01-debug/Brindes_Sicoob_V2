@@ -8,6 +8,7 @@
  * fluxo existente.
  */
 import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
 import { createPrivateStorageReference } from "@/lib/private-storage";
 import {
   ART_FILES_BUCKET,
@@ -96,7 +97,7 @@ export async function uploadQuoteItemArtVersion(
       mime_type: file.type.length > 0 ? file.type : null,
       file_size_bytes: file.size,
       file_extension: extension,
-      spec_snapshot: specSnapshot as unknown as Record<string, unknown> | null,
+      spec_snapshot: specSnapshot as unknown as Json | null,
     })
     .select()
     .single();
@@ -122,7 +123,7 @@ export async function reviewQuoteItemArtVersion(
   const { data, error } = await supabase.rpc("review_art_attachment", {
     p_attachment_id: attachmentId,
     p_status: status,
-    p_notes: notes ?? null,
+    ...(notes ? { p_notes: notes } : {}),
   });
   if (error) throw error;
   return data as ArtFileAttachment;

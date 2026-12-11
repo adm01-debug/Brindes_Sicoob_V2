@@ -159,9 +159,10 @@ function useArtVersionActions(quoteItemId: string) {
   const [pendingReview, setPendingReview] = useState<string | null>(null);
 
   const handleUpload = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
+    const file = files?.[0];
+    if (!file) return;
     try {
-      await upload(files[0]);
+      await upload(file);
       toast.success("Nova versão de arte enviada");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Falha ao enviar arte");
