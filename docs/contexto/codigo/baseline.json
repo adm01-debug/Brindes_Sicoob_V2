@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bf4c2fa1837da9ad55af71d302cd38e93829e8e8",
+  "commit": "c9f0d351193888f1519af417046abb70b01dbebb",
   "branch": "main",
-  "data_commit": "2026-12-12T19:09:54Z",
+  "data_commit": "2026-12-12T16:55:57-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "c9f0d35",
+    "data": "2026-12-12",
+    "assunto": "feat(db): baseline de schema versionado do banco oficial (DB-01/PLC-24) (#931)"
+   },
    {
     "sha": "bf4c2fa",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "1544283",
     "data": "2026-12-11",
     "assunto": "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)"
-   },
-   {
-    "sha": "9fdb092",
-    "data": "2026-12-11",
-    "assunto": "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)"
    }
   ],
-  "arquivos_mudados_7d": 1207,
+  "arquivos_mudados_7d": 1209,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -226,12 +226,12 @@
     "mudancas": 13
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 12
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 12
+    "arquivo": "package.json",
+    "mudancas": 11
    },
    {
     "arquivo": ".github/workflows/deploy-sicoob-functions.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5973,
-  "arquivos_codigo": 3714,
-  "linhas_codigo": 575485,
+  "arquivos_total": 5976,
+  "arquivos_codigo": 3715,
+  "linhas_codigo": 575641,
   "rotas": 170,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -330,8 +330,8 @@
   "cron_jobs": 48,
   "testes": 1238,
   "workflows": 21,
-  "scripts": 139,
-  "docs_md": 988
+  "scripts": 140,
+  "docs_md": 989
  },
  "por_pasta": {
   "docs/execucao": {
@@ -611,8 +611,8 @@
    "linhas": 89
   },
   "scripts/db": {
-   "arquivos": 11,
-   "linhas": 4421
+   "arquivos": 12,
+   "linhas": 4577
   },
   "scripts/db-performance-audit.mjs": {
    "arquivos": 1,
@@ -1223,7 +1223,7 @@
  ],
  "qualidade": {
   "any": 510,
-  "console_log": 524,
+  "console_log": 526,
   "ts_ignore": 6,
   "eslint_disable": 4,
   "todos": 18,

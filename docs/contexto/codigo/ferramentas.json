@@ -4,10 +4,10 @@
  "stack": {
   "linguagens": [
    "TypeScript (3458)",
-   "Markdown (988)",
-   "SQL (809)",
+   "Markdown (989)",
+   "SQL (810)",
    "JSON (299)",
-   "JavaScript (183)",
+   "JavaScript (184)",
    "Python (76)",
    "YAML (28)",
    "CSS (7)"
@@ -1413,7 +1413,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 103
+   "arquivos_md": 104
   },
   {
    "pasta": "docs/plano-implementacao",
