@@ -54,7 +54,15 @@ export interface ConciliacaoResumo {
  * pendencia e o valor ainda nao pago mostra o tamanho do buraco.
  */
 export function resumoConciliacao(
-  rows: Array<{ quitado?: boolean | null; valor_pendente?: number | null }> | null | undefined,
+  rows:
+    | Array<{
+        quitado?: boolean | null;
+        valor_pago?: number | null;
+        total_amount?: number | null;
+        valor_pendente?: number | null;
+      }>
+    | null
+    | undefined,
 ): ConciliacaoResumo {
   const lista = rows ?? [];
   return lista.reduce<ConciliacaoResumo>(
@@ -64,7 +72,12 @@ export function resumoConciliacao(
         acc.quitados += 1;
       } else {
         acc.pendentes += 1;
-        acc.valorPendente += Number(row.valor_pendente ?? 0);
+        // Pendencia e o que falta pagar do pedido; parcela vencida ja contabilizada
+        // em valor_pago nao pode aparecer duas vezes.
+        acc.valorPendente +=
+          row.valor_pago === undefined || row.total_amount === undefined
+            ? Number(row.valor_pendente ?? 0)
+            : Math.max(0, Number(row.total_amount ?? 0) - Number(row.valor_pago ?? 0));
       }
       return acc;
     },

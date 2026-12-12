@@ -641,6 +641,10 @@ const TARGETS = [
     sha256: "38992e074bacb0a7686d1afe38a793aa2cbd8c0fecc5cacbaacf6efcf457672a",
   },
   {
+    file: "supabase/migrations/20261212290000_plb43_conciliacao_tripla_status_en.sql",
+    sha256: "0e74ece2b5b994c3d307e70acf830ade418938a60afd23a8596423b2d10f43ab",
+  },
+  {
     file: "supabase/migrations/20261212310000_kit_share_snapshot.sql",
     sha256: "ea0a8d5f2473534b5ed4a965593f87b7fe7ffca401bcad0dcdb2450bb437c426",
   },
