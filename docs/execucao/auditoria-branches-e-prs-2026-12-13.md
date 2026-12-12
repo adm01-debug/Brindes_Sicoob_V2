@@ -169,14 +169,24 @@ script conferiu `git rev-parse origin/<branch>` == `git rev-parse refs/tags/<tag
 | `claude/feat-edg12-retry-cor-vendedor-261212-0000` | `arquivo/2026-12-13/edg12-887` (`5ecd0e5bb`) — #887 fechada |
 | `claude/feat-plb19-competencia-marca-261211-1200` | `arquivo/2026-12-13/plb19-883` (`896d87033`) — #883 fechada |
 
-O estado final são **20 refs**: `main`, `origin`, `computador_local`, `automation/inventario-estado`,
-`contexto`, `dependabot/...codeql-action/autobuild-4.39.5` e 14 branches com PR aberta (`#907`, `#911`–`#922`).
+O estado final são **18 refs**: `main`, `computador_local`, `automation/inventario-estado` e `contexto`,
+mais 14 branches com PR aberta (`#907`, `#911`–`#922`).
 
-### O que sobra de propósito
+### Quarta passagem — as três refs que não são trabalho manual
 
-- `automation/inventario-estado` é gerado por `.github/workflows/inventario-estado-semanal.yml`; os
-  arquivos `inventario/estado/*.json` já existem na `main` e são reescritos pela rotina. Não é trabalho
-  manual perdido.
-- `dependabot/...codeql-action/autobuild-4.39.5` é bump de workflow — regra 8 do fluxo do projeto: não é
-  mergeado por agente.
-- `contexto` é espelho de história não relacionada (522 commits); não entra em PR.
+Cada uma foi aberta e conferida antes da decisão:
+
+| Ref | Por que não é trabalho a continuar | Prova |
+|---|---|---|
+| `automation/inventario-estado` | Gerada por `.github/workflows/inventario-estado-semanal.yml`, que abre PR própria (`head_branch: automation/inventario-estado`). `banco.json` e `edges.json` estão no **mesmo blob** da `main` (`6b1753ba2`, `aed05f033`); só `rotas.json` difere, porque a rotina regera na `main` e a branch espera PR. | `git rev-parse origin/automation/inventario-estado:<arquivo>` == `origin/main:<arquivo>` |
+| `contexto` | Gerada pelo workflow `contexto.yml` a cada 10 min (`CONTEXTO_BRANCH: contexto`). O `README` da própria branch diz "não edite nem abra PR desta branch"; os 522 commits são histórico não relacionado, sem merge-base com a `main` (`fatal: no merge base`). O conteúdo é descartável por definição. | `git log -1 origin/contexto` = `chore(contexto): 3 fonte(s) regerada(s) @ main 98554cb` |
+| `computador_local` | **Mesmo SHA** da `main` (`98554cb05`); zero commits à frente. | `git rev-parse origin/computador_local` == `origin/main` |
+
+### Duas branches apagadas nesta passagem
+
+| Branch | Estado | Tag de arquivo |
+|---|---|---|
+| `claude/feat-edg17-roteador-webhooks-entrada-261212-0202` | `43722708d`, 6 arquivos. Cinco são **blob idêntico** à nova `claude/feat-edg17-roteador-webhooks-261213-0745` (#919): `router.ts` (`392f5a5f7`), `router.test.ts` (`0bdb6537e`), `inbound-webhook-processor/index.ts` (`21494a833`), `edge-authz-manifest.ts` (`a4a66ca15`) e a migration `20261212030000_edg17_roteador_webhooks_entrada.sql` (`946a06de1`). O sexto é `config.toml`: a antiga tem o bloco do EDG-17 (`verify_jwt = false`) **e também apaga** os blocos de `mcp-server` e `e2e-cleanup` que entraram com o EDG-40 (#904) — é a versão regressiva. A nova tem o mesmo bloco do EDG-17 e preserva o EDG-40. | `arquivo/2026-12-13/edg17-roteador-entrada-261212-0202` |
+| `dependabot/github_actions/github/codeql-action/autobuild-4.39.5` | `fc179acc8`. Contra a `main` só muda **uma linha** de `codeql.yml` e ela **vai para trás**: o autobuild voltaria de `915412ff2` (4.39.5) para `1bd86f2fd` (4.39.4) no meio das três steps que **precisam** do mesmo SHA (regra criada pela #557, `370a3ec29`). A `main` já está em 4.39.5 nas três. Não há bump pendente. | `arquivo/2026-12-13/dependabot-codeql-4.39.4` |
+
+Regra 8 cumprida: nenhuma das duas virou PR nesta sessão; o bump de workflow fica registrado e arquivado.
