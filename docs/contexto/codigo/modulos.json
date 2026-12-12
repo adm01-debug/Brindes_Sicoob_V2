@@ -7683,7 +7683,7 @@
    "modulo": "hooks",
    "arquivos": 231,
    "testes": 0,
-   "linhas": 38509,
+   "linhas": 38529,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9502,7 +9502,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "hooks"
+    "hooks",
+    "lib"
    ],
    "depende_de_modulos": [
     "components/filters",
@@ -10901,9 +10902,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 69,
+   "arquivos": 70,
    "testes": 0,
-   "linhas": 9445,
+   "linhas": 9525,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11572,6 +11573,7 @@
    "depende_de_modulos": [
     "components/admin",
     "hooks",
+    "hooks/catalog",
     "integrations/supabase",
     "lib/auth",
     "lib/external-db",

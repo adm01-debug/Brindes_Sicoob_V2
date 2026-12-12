@@ -2722,9 +2722,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/hooks/useCatalogState.ts"
+    "src/hooks/useCatalogState.ts",
+    "src/lib/catalog-url-aliases.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -4793,7 +4794,7 @@
    "hooks_exportados": [
     "useCatalogState"
    ],
-   "linhas": 419,
+   "linhas": 439,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4831,6 +4832,7 @@
     "useProductsCatalog",
     "useProductsContext",
     "usePromoSalesRanking",
+    "useRef",
     "useSearchParams",
     "useSupplierSalesRanking",
     "useToast",

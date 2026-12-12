@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1223,
+ "total": 1224,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 987
+  "unit": 988
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 942
+   "arquivos": 943
   },
   {
    "padrao": "e2e/",
@@ -7385,6 +7385,15 @@
    "casos": 3
   },
   {
+   "arquivo": "tests/lib/catalog-url-aliases.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "src/lib/catalog-url-aliases.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "tests/lib/client-export.test.ts",
    "tipo": "unit",
    "linhas": 82,
@@ -11288,6 +11297,7 @@
   "src/lib/bi/mockData.ts": 1,
   "src/lib/carriers-for-destination.ts": 1,
   "src/lib/catalog-filter-state.ts": 1,
+  "src/lib/catalog-url-aliases.ts": 1,
   "src/lib/cloud-status.ts": 2,
   "src/lib/connection-error-copy.ts": 1,
   "src/lib/crm-db.ts": 4,

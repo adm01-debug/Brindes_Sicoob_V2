@@ -9134,6 +9134,7 @@
    "src/hooks/usePromoSalesRanking.ts",
    "src/hooks/useSupplierSalesRanking.ts",
    "src/lib/catalog-filter-state.ts",
+   "src/lib/catalog-url-aliases.ts",
    "src/stores/useComparisonStore.ts",
    "src/stores/useFavoritesStore.ts"
   ],
@@ -10090,6 +10091,9 @@
   "src/lib/carriers-for-destination.ts": [
    "src/components/admin/suppliers-manager/suppliers-from-singu.ts",
    "src/lib/freight-estimate.ts"
+  ],
+  "src/lib/catalog-url-aliases.ts": [
+   "src/hooks/catalog/useCatalogDisplay.ts"
   ],
   "src/lib/chunk-recovery.ts": [
    "src/lib/logger.ts"

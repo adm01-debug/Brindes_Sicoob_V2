@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9496d11cf4b727ee0a9c8eec6dc76037ed4225f5",
+  "commit": "9692fea76caa5799c39e5ce1e3e347b3b88d35ad",
   "branch": "main",
-  "data_commit": "2026-12-11T22:14:41-03:00",
+  "data_commit": "2026-12-11T23:23:46-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "9692fea",
+    "data": "2026-12-11",
+    "assunto": "feat(fe022): deep links do catalogo reconhecem q/categoria/fornecedor/sort (#900)"
+   },
+   {
+    "sha": "ccf787b",
+    "data": "2026-12-11",
+    "assunto": "docs(lacunas): fecha 7 itens que ja existiam no codigo (ADM-09, ADM-48, FE-080, PLC-51, SIC-003, SIC-029, SIC-048) (#899"
+   },
    {
     "sha": "9496d11",
     "data": "2026-12-11",
@@ -121,19 +131,9 @@
     "sha": "5bcd87f",
     "data": "2026-12-11",
     "assunto": "fix(kit): previsao de fechamento ignora reposicao com data vencida (SIC-091) (#868)"
-   },
-   {
-    "sha": "224c93b",
-    "data": "2026-12-11",
-    "assunto": "fix(filtros): resultados de categoria e fornecedor passam a filtrar de verdade (FE-022) (#867)"
-   },
-   {
-    "sha": "9d11907",
-    "data": "2026-12-11",
-    "assunto": "feat(kit): setas para reordenar itens sem arrastar (PLB-22) (#869)"
    }
   ],
-  "arquivos_mudados_7d": 1181,
+  "arquivos_mudados_7d": 1178,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/execucao/lacunas-funcionalidades-2026-10-11",
-    "mudancas": 142
+    "mudancas": 141
    },
    {
     "pasta": "src/pages/admin",
@@ -152,12 +152,12 @@
     "mudancas": 130
    },
    {
-    "pasta": "src/components/products",
+    "pasta": "src/components/quotes",
     "mudancas": 100
    },
    {
-    "pasta": "src/components/quotes",
-    "mudancas": 100
+    "pasta": "src/components/products",
+    "mudancas": 99
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    "mudancas": 80
+    "mudancas": 81
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/ci/verify-supabase-functions-published.mjs",
     "mudancas": 8
    },
@@ -271,6 +267,10 @@
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/04-docs-funcionais.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5914,
-  "arquivos_codigo": 3678,
-  "linhas_codigo": 570780,
+  "arquivos_total": 5916,
+  "arquivos_codigo": 3680,
+  "linhas_codigo": 570931,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 314,
   "migrations": 730,
   "cron_jobs": 45,
-  "testes": 1223,
+  "testes": 1224,
   "workflows": 21,
   "scripts": 139,
   "docs_md": 980
@@ -836,15 +836,15 @@
   },
   "src/hooks": {
    "arquivos": 347,
-   "linhas": 52744
+   "linhas": 52764
   },
   "src/integrations": {
    "arquivos": 3,
    "linhas": 14241
   },
   "src/lib": {
-   "arquivos": 186,
-   "linhas": 24968
+   "arquivos": 187,
+   "linhas": 25048
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -979,8 +979,8 @@
    "linhas": 22
   },
   "tests/lib": {
-   "arquivos": 117,
-   "linhas": 12435
+   "arquivos": 118,
+   "linhas": 12486
   },
   "tests/load": {
    "arquivos": 1,
