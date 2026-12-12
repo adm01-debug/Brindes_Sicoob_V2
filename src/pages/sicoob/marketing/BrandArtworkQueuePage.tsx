@@ -133,7 +133,7 @@ function QueueRow({
       </TableCell>
       <TableCell className="text-right space-x-1">
         <Button variant="ghost" size="icon" aria-label="Aprovar arte" onClick={() => onApprove(item)}>
-          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+          <CheckCircle2 className="h-4 w-4 text-status-completed" />
         </Button>
         <Button
           variant="ghost"
@@ -141,7 +141,7 @@ function QueueRow({
           aria-label="Pedir revisão"
           onClick={() => onOpenFeedback(item, 'revision')}
         >
-          <RotateCcw className="h-4 w-4 text-amber-600" />
+          <RotateCcw className="h-4 w-4 text-status-production" />
         </Button>
         <Button
           variant="ghost"
