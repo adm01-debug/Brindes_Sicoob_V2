@@ -568,6 +568,30 @@ const TARGETS = [
     file: "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
     sha256: "22599e4259000186e9d5726ba5046584f3b4193b17e2392f46139fc2a29f4dbd",
   },
+  // PLB-09, PLB-13, PLB-23 e PLB-27: mergeadas na main em 09–11/12/2026 sem
+  // entrar nesta allowlist, entao nunca chegaram ao banco de construcao — a
+  // tela e as RPCs dessas fichas respondiam "does not exist" em producao.
+  // O ledger real (248 versoes) confirmou as cinco ausentes em 12/12/2026.
+  {
+    file: "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+    sha256: "051bcd9cb16c38f3958d75608e137ce4f5dd2542dd574b12c220c53e2147c809",
+  },
+  {
+    file: "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+    sha256: "36e153aef0d617830e131402c33197b90ffb99780af7eff220d9f28e316f6825",
+  },
+  {
+    file: "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+    sha256: "0e04b9ab6dc33651862e95a78cec90e6593dc011b6e87b34d25c6a131c69e0e7",
+  },
+  {
+    file: "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+    sha256: "f3115bea04a6e5cc6f2252a524ac4b8b94dee8e9e69884faf3ad8192ef1a6dcf",
+  },
+  {
+    file: "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+    sha256: "ced03647dfc724908760f29222a32f8b606a245efe0bf74b03e0e93ecd8695cf",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
