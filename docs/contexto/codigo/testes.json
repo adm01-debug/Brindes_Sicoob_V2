@@ -5,18 +5,18 @@
   "vitest",
   "playwright"
  ],
- "total": 1222,
+ "total": 1223,
  "por_tipo": {
   "contrato": 14,
   "e2e": 166,
   "pytest": 2,
   "qa": 53,
-  "unit": 986
+  "unit": 987
  },
  "onde_ficam": [
   {
    "padrao": "tests/",
-   "arquivos": 941
+   "arquivos": 942
   },
   {
    "padrao": "e2e/",
@@ -7776,6 +7776,16 @@
    "casos": 24
   },
   {
+   "arquivo": "tests/lib/mobile-nav-roles.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/lib/access/role-policy.ts",
+    "src/lib/navigation/mobile-nav-roles.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "tests/lib/navigation-dirty-registry.test.ts",
    "tipo": "unit",
    "linhas": 156,
@@ -11261,7 +11271,7 @@
   "src/hooks/voice/webSpeechFallback.ts": 1,
   "src/integrations/supabase/client.ts": 25,
   "src/lib/access/dev-route-telemetry.ts": 1,
-  "src/lib/access/role-policy.ts": 6,
+  "src/lib/access/role-policy.ts": 7,
   "src/lib/admin/ramos-slug.ts": 1,
   "src/lib/ai-error-copy.ts": 1,
   "src/lib/assistant-message-window.ts": 1,
@@ -11315,6 +11325,7 @@
   "src/lib/masked-suffix.ts": 2,
   "src/lib/navigation/dirty-registry.ts": 6,
   "src/lib/navigation/filter-restricted-items.ts": 1,
+  "src/lib/navigation/mobile-nav-roles.ts": 1,
   "src/lib/navigation/restricted-routes.ts": 1,
   "src/lib/notification-channel-catalog.ts": 1,
   "src/lib/notification-template-render.ts": 1,

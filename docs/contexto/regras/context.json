@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ceac8d579da964a6adaab9225deb324c90d619e3",
+  "sha": "9496d11cf4b727ee0a9c8eec6dc76037ed4225f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
-  "generated_at": "2026-12-12 01:22 UTC",
-  "files_total": 5912,
-  "code_files": 4450,
-  "code_lines": 648316
+  "generated_at": "2026-12-12 01:44 UTC",
+  "files_total": 5914,
+  "code_files": 4452,
+  "code_lines": 648411
  },
  "version": "1.3.2",
- "facts_hash": "db84acdd76578b5d",
+ "facts_hash": "a8384979069991c5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -407,7 +407,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".ts": 1750,
+   ".ts": 1752,
    ".tsx": 1666,
    ".sql": 795,
    ".mjs": 170,
@@ -74137,7 +74137,7 @@
   {
    "module": "src/components",
    "files": 1194,
-   "lines": 179979,
+   "lines": 180009,
    "tables": [
     "admin_audit_log",
     "admin_config_audit",
@@ -74788,8 +74788,8 @@
   },
   {
    "module": "src/lib",
-   "files": 185,
-   "lines": 24942,
+   "files": 186,
+   "lines": 24968,
    "tables": [
     "push_subscriptions",
     "quotes",
@@ -76026,8 +76026,8 @@
   },
   {
    "module": "tests",
-   "files": 965,
-   "lines": 116886,
+   "files": 966,
+   "lines": 116925,
    "tables": [
     "admin_audit_log",
     "bot_detection_log",
@@ -91777,6 +91777,10 @@
     "value": "supervisor"
    },
    {
+    "file": "src/lib/navigation/mobile-nav-roles.ts",
+    "value": "role"
+   },
+   {
     "file": "src/lib/rbac/route-matrix.ts",
     "value": "admin"
    },
@@ -93789,6 +93793,10 @@
    {
     "file": "src/lib/navigation/dirty-registry.ts",
     "text": "Quem tem efeito colateral na saida agenda aqui e o portao executa somente"
+   },
+   {
+    "file": "src/lib/navigation/mobile-nav-roles.ts",
+    "text": "(SSOT do acesso por rota), para a barra não repetir a regra de papel."
    },
    {
     "file": "src/lib/navigation/restricted-routes.ts",
@@ -153566,6 +153574,30 @@
    {
     "file": "tests/lib/masked-suffix.test.ts",
     "name": "comprimento total sempre 8"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "atalhos Sicoob da navegação mobile"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "não oferece nada sem papel carregado"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "dá ao vendedor pedidos, kanban e painel de vendas, sem verba"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "dá ao gerente de PA pedidos, verba e kanban"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "dá ao dev todos os atalhos declarados"
+   },
+   {
+    "file": "tests/lib/mobile-nav-roles.test.ts",
+    "name": "só aponta para rotas com regra de acesso declarada"
    },
    {
     "file": "tests/lib/navigation-dirty-registry.test.ts",
@@ -228535,7 +228567,7 @@
   },
   "src/components/mobile/SmartMobileNav.tsx": {
    "path": "src/components/mobile/SmartMobileNav.tsx",
-   "lines": 226,
+   "lines": 256,
    "exports": [
     "const SmartMobileNav"
    ],
@@ -252932,6 +252964,20 @@
     "function isRestrictedPath"
    ],
    "doc": "Filtro central para esconder itens de palettes/buscas globais que apontem para rotas restritas (admin/dev) quando o usuário não tem o papel necessário. Reusa o SSOT em `src/lib/navigation/restricted-routes.ts` — qualquer rota que apareça lá será automaticamente filtrada nos comandos. Uso: const visi …"
+  },
+  "src/lib/navigation/mobile-nav-roles.ts": {
+   "path": "src/lib/navigation/mobile-nav-roles.ts",
+   "lines": 26,
+   "exports": [
+    "interface MobileShortcut",
+    "function sicoobShortcutsForRoles"
+   ],
+   "role_checks": [
+    "role"
+   ],
+   "rule_comments": [
+    "(SSOT do acesso por rota), para a barra não repetir a regra de papel."
+   ]
   },
   "src/lib/navigation/restricted-routes.ts": {
    "path": "src/lib/navigation/restricted-routes.ts",
@@ -293286,6 +293332,19 @@
     "comprimento total sempre 8"
    ]
   },
+  "tests/lib/mobile-nav-roles.test.ts": {
+   "path": "tests/lib/mobile-nav-roles.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "atalhos Sicoob da navegação mobile",
+    "não oferece nada sem papel carregado",
+    "dá ao vendedor pedidos, kanban e painel de vendas, sem verba",
+    "dá ao gerente de PA pedidos, verba e kanban",
+    "dá ao dev todos os atalhos declarados",
+    "só aponta para rotas com regra de acesso declarada"
+   ]
+  },
   "tests/lib/navigation-dirty-registry.test.ts": {
    "path": "tests/lib/navigation-dirty-registry.test.ts",
    "lines": 156,
@@ -300097,10 +300156,22 @@
   }
  },
  "git": {
-  "sha": "ceac8d579da964a6adaab9225deb324c90d619e3",
+  "sha": "9496d11cf4b727ee0a9c8eec6dc76037ed4225f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "commits": [
+   {
+    "sha": "9496d11",
+    "date": "2026-12-11",
+    "author": "adm01-debug",
+    "subject": "feat(fe173): navegacao mobile com os atalhos Sicoob por papel (#898)",
+    "files": [
+     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
+     "src/components/mobile/SmartMobileNav.tsx",
+     "src/lib/navigation/mobile-nav-roles.ts",
+     "tests/lib/mobile-nav-roles.test.ts"
+    ]
+   },
    {
     "sha": "ceac8d5",
     "date": "2026-12-11",
@@ -300493,29 +300564,12 @@
     "files": [
      "src/pages/EngravingRegistrationPage.tsx"
     ]
-   },
-   {
-    "sha": "b68133d",
-    "date": "2026-12-10",
-    "author": "adm01-debug",
-    "subject": "fix(deploy): devolve webauthn/magic-up-public-share/ai-workflow-step/error-monitor ao laço e publica qa-block-monitor (#842)",
-    "files": [
-     ".edge-allowlist-baseline.json",
-     ".github/workflows/deploy-sicoob-functions.yml",
-     "AGENTS.md",
-     "docs/execucao/manifesto-ambientes.json",
-     "docs/pendencias/ADM-20-passkeys-webauthn-ui-exposta-fun-o-desligada.md",
-     "docs/pendencias/EDG-33-desafio-webauthn-no-servidor-webauthn-challenge.md",
-     "docs/pendencias/EDG-55-capacidade-esgotada-106-fontes-para-100-vagas.md",
-     "scripts/ci/verify-supabase-functions-published.mjs",
-     "tests/scripts/verify-supabase-functions-published.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/indice-lacunas.csv",
-    10
+    11
    ],
    [
     "src/lib/rbac/route-matrix.ts",
@@ -300544,6 +300598,18 @@
    [
     "docs/execucao/lacunas-funcionalidades-2026-10-11/06-frontend-admin-bi-ia.md",
     2
+   ],
+   [
+    "src/components/mobile/SmartMobileNav.tsx",
+    1
+   ],
+   [
+    "src/lib/navigation/mobile-nav-roles.ts",
+    1
+   ],
+   [
+    "tests/lib/mobile-nav-roles.test.ts",
+    1
    ],
    [
     "tests/lib/rbac/route-matrix-consistency.test.ts",
@@ -300579,18 +300645,6 @@
    ],
    [
     "tests/lib/order-distribution.test.ts",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "tests/hooks/sicoob/useSicoobBudget.test.tsx",
-    1
-   ],
-   [
-    "tests/hooks/sicoob/useSicoobOrder.test.tsx",
     1
    ]
   ]

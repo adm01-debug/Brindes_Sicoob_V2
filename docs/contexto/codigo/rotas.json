@@ -5,7 +5,7 @@
   "urls": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
-  "itens_menu": 129,
+  "itens_menu": 132,
   "lazy": 85
  },
  "urls": [
@@ -15029,6 +15029,15 @@
    "resolve_para": "src/pages/CommercialIntelligencePage.tsx"
   },
   {
+   "rotulo": "Kanban",
+   "destino": "/sicoob/pedidos/kanban",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation/mobile-nav-roles.ts",
+   "resolve_para": "src/pages/sicoob/orders/OrdersKanbanPage.tsx"
+  },
+  {
    "rotulo": "Kit Maker",
    "destino": "/montar-kit",
    "grupo": null,
@@ -15305,7 +15314,7 @@
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/SidebarReorganized.tsx",
+   "definido_em": "src/lib/navigation/mobile-nav-roles.ts",
    "resolve_para": "src/pages/sicoob/orders/OrdersPage.tsx"
   },
   {
@@ -15613,6 +15622,24 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/SidebarReorganized.tsx",
    "resolve_para": "src/pages/admin/AdminAuditPage.tsx"
+  },
+  {
+   "rotulo": "Vendas",
+   "destino": "/vendedor/dashboard",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation/mobile-nav-roles.ts",
+   "resolve_para": "src/pages/sicoob/vendedor/SellerDashboardPage.tsx"
+  },
+  {
+   "rotulo": "Verba",
+   "destino": "/pa/verba",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/lib/navigation/mobile-nav-roles.ts",
+   "resolve_para": "src/pages/sicoob/PAWalletPage.tsx"
   },
   {
    "rotulo": "Verbas",

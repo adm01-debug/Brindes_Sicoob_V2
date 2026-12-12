@@ -4079,7 +4079,7 @@
    "modulo": "components/mobile",
    "arquivos": 4,
    "testes": 0,
-   "linhas": 363,
+   "linhas": 393,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4640,8 +4640,10 @@
     "components/catalog",
     "components/products",
     "components/ui",
+    "contexts",
     "hooks",
-    "lib"
+    "lib",
+    "lib/navigation"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -7586,6 +7588,7 @@
     "components/intelligence",
     "components/kit-builder",
     "components/layout",
+    "components/mobile",
     "components/mockup",
     "components/navigation",
     "components/notifications",
@@ -12063,9 +12066,9 @@
   },
   {
    "modulo": "lib/navigation",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 0,
-   "linhas": 274,
+   "linhas": 300,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12093,6 +12096,7 @@
     "components/command",
     "components/common",
     "components/layout",
+    "components/mobile",
     "components/navigation",
     "components/routing",
     "contexts",
@@ -15575,6 +15579,7 @@
     "Centros de Custo",
     "Convites institucionais",
     "Delegações de aprovação",
+    "Kanban",
     "Logística & POD",
     "Loja",
     "Metas de Vendas",
@@ -15584,6 +15589,8 @@
     "Painel PA",
     "Pedidos",
     "Relatórios SICOOB",
+    "Vendas",
+    "Verba",
     "Verbas dos PAs"
    ],
    "telas": [

@@ -9725,9 +9725,11 @@
     "SmartMobileNav"
    ],
    "export_default": null,
-   "linhas": 226,
+   "linhas": 256,
    "dominio": "components/mobile",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuth"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
@@ -16725,7 +16727,7 @@
    "edges": [
     "log-login-attempt"
    ],
-   "usado_por": 179,
+   "usado_por": 180,
    "orfao": false
   },
   {

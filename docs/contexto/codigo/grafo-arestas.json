@@ -5224,6 +5224,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/mobile/SmartMobileNav.tsx": [
+   "src/contexts/AuthContext.tsx",
+   "src/lib/navigation/mobile-nav-roles.ts",
    "src/lib/routePrefetch.ts",
    "src/lib/utils.ts"
   ],
@@ -10286,6 +10288,9 @@
   "src/lib/navigation/filter-restricted-items.ts": [
    "src/lib/access/role-policy.ts",
    "src/lib/navigation/restricted-routes.ts"
+  ],
+  "src/lib/navigation/mobile-nav-roles.ts": [
+   "src/lib/access/role-policy.ts"
   ],
   "src/lib/orders/purchasing-sla.ts": [
    "src/types/sicoob/orders.ts"

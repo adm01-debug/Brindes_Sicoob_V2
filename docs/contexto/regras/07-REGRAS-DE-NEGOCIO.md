@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ceac8d579d` · branch `main` · 2026-12-12 01:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9496d11cf4` · branch `main` · 2026-12-12 01:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6150,6 +6150,7 @@ _nenhum item encontrado_
 | `admin` | `src/lib/access/role-policy.ts` |
 | `manager` | `src/lib/access/role-policy.ts` |
 | `supervisor` | `src/lib/auth/visibility-scope.ts` |
+| `role` | `src/lib/navigation/mobile-nav-roles.ts` |
 | `admin` | `src/lib/rbac/route-matrix.ts` |
 | `dev` | `src/lib/rbac/route-matrix.ts` |
 | `perm` | `src/pages/RolePermissionsPage.tsx` |
@@ -6219,7 +6220,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8747 testes em 1006 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8753 testes em 1007 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6523,7 +6524,7 @@ _nenhum item encontrado_
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
 | `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | `tests/pages/GestorCompras.metrics.test.tsx` | 9 | Indicadores na tela de Gestão de Compras · mostra os números que vêm do serviço, e nenhum valor fictício · falha na consulta avisa e não inventa estimativa · cooperativa sem verba cadastrada diz isso, em vez de mostrar zero … |
-| … +706 linhas — lista completa em `context.json` | | |
+| … +707 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -7036,4 +7037,4 @@ _nenhum item encontrado_
 | Fetch quote items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | Fetch order items for this product (handle 1000-row limit) | `src/hooks/useSalesHistory.ts` |
 | * useScrollDirection - Hook simplificado apenas para direção | `src/hooks/useScroll.ts` |
-| … +549 linhas — lista completa em `context.json` | |
+| … +550 linhas — lista completa em `context.json` | |

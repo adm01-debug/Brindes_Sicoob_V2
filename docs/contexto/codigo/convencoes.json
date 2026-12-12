@@ -16,12 +16,12 @@
    "src/pages (25)"
   ],
   "servicos_logica": [
-   "src/lib (185)",
+   "src/lib (186)",
    "src/services (37)",
    "src/utils (34)"
   ],
   "testes": [
-   "tests/ (941)",
+   "tests/ (942)",
    "e2e/ (157)",
    "outro (63)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(fe173): navegacao mobile com os atalhos Sicoob por papel (#898)",
    "feat(adm13): matriz RBAC cobre todas as rotas montadas no roteador (#897)",
    "feat(sicoob): distribuição manual de destino por item (PLB-23/SIC-023) (#885)",
    "docs(execucao): atualizar SIC-053 para RESOLVIDO (PR #317 ja mergeada) (#891)",
-   "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)",
-   "fix(testes): isolar GIT_DIR/GIT_WORK_TREE nos fixtures de git de teste (#888)"
+   "fix(qa): piso de cobertura real por modulo critico (verba, pedidos, RBAC) (#890)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
