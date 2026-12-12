@@ -9586,9 +9586,9 @@
   {
    "arquivo": "tests/scripts/check-migration-immutability.test.ts",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 151,
    "testa": [],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "tests/scripts/check-seller-scope.test.ts",

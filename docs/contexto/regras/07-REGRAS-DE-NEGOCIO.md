@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98554cb05f` · branch `main` · 2026-12-12 07:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3932422ab0` · branch `main` · 2026-12-12 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -14,10 +14,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | Users can delete own notifications | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `entity_versions` | Users can view versions | SELECT | public | permissive | `true` |  |
 | `entity_versions` | Users can insert versions | INSERT | public | permissive |  | `auth.uid() = changed_by OR changed_by IS NULL` |
-| `categories` | Allow all | ALL | public | permissive | `true` |  |
-| `suppliers` | Allow all | ALL | public | permissive | `true` |  |
-| `products` | Allow all | ALL | public | permissive | `true` |  |
-| `quotes` | Allow all | ALL | public | permissive | `true` |  |
 | `profiles` | Users can view their own profile | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can update their own profile | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `profiles` | Users can insert their own profile | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -38,11 +34,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quote_items` | Users can manage items of their quotes | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')) )` | `EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')) )` |
 | `quote_item_personalizations` | Users can view personalizations of accessible items | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = quote_item_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')) )` |  |
 | `quote_item_personalizations` | Users can manage personalizations of their items | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = quote_item_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')) )` | `EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = quote_item_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')) )` |
-| `products` | Authenticated users can view products | SELECT | authenticated | permissive | `is_active = true` |  |
-| `products` | Admins can view all products | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `products` | Service can manage products | ALL | service_role | permissive | `true` | `true` |
-| `product_sync_logs` | Admins can view sync logs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
-| `product_sync_logs` | Service can manage sync logs | ALL | service_role | permissive | `true` | `true` |
 | `personalization_locations` | Authenticated users can view locations | SELECT | authenticated | permissive | `true` |  |
 | `personalization_locations` | Admins can manage locations | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` | `public.has_role(auth.uid(), 'admin')` |
 | `personalization_sizes` | Authenticated users can view sizes | SELECT | authenticated | permissive | `true` |  |
@@ -74,9 +65,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `expert_conversations` | Sellers can delete their own conversations | DELETE | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin')` |  |
 | `expert_messages` | Sellers can view messages of their conversations | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM public.expert_conversations c WHERE c.id = expert_messages.conversation_id AND (c.seller_id = auth.uid() OR has_role(auth.uid(), 'admin')) )` |  |
 | `expert_messages` | Sellers can create messages in their conversations | INSERT | public | permissive |  | `EXISTS ( SELECT 1 FROM public.expert_conversations c WHERE c.id = expert_messages.conversation_id AND c.seller_id = auth.uid() )` |
-| `generated_mockups` | Sellers can view their own mockups | SELECT | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `generated_mockups` | Sellers can create their own mockups | INSERT | public | permissive |  | `seller_id = auth.uid()` |
-| `generated_mockups` | Sellers can delete their own mockups | DELETE | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `seller_gamification` | Users can view their own gamification | SELECT | public | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin')` |  |
 | `seller_gamification` | Users can update their own gamification | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `seller_gamification` | System can insert gamification | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -84,18 +72,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `achievements` | Admins can manage achievements | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `seller_achievements` | Users can view their own achievements | SELECT | public | permissive | `auth.uid() = user_id OR has_role(auth.uid(), 'admin')` |  |
 | `seller_achievements` | Users can earn achievements | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `product_views` | Sellers can create their own views | INSERT | public | permissive |  | `seller_id = auth.uid()` |
-| `product_views` | Admins can view all product views | SELECT | public | permissive | `has_role(auth.uid(), 'admin')` |  |
-| `product_views` | Sellers can view their own views | SELECT | public | permissive | `seller_id = auth.uid()` |  |
-| `quote_templates` | Sellers can view their own templates | SELECT | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `quote_templates` | Sellers can create their own templates | INSERT | public | permissive |  | `seller_id = auth.uid()` |
-| `quote_templates` | Sellers can update their own templates | UPDATE | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `quote_templates` | Sellers can delete their own templates | DELETE | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `quote_history` | Users can view history of their quotes | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM quotes q WHERE q.id = quote_history.quote_id AND (q.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |  |
 | `quote_history` | Users can create history for their quotes | INSERT | public | permissive |  | `EXISTS ( SELECT 1 FROM quotes q WHERE q.id = quote_history.quote_id AND (q.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |
 | `quote_approval_tokens` | Users can view tokens for their quotes | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM quotes q WHERE q.id = quote_approval_tokens.quote_id AND (q.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |  |
 | `quote_approval_tokens` | Users can create tokens for their quotes | INSERT | public | permissive |  | `EXISTS ( SELECT 1 FROM quotes q WHERE q.id = quote_approval_tokens.quote_id AND (q.seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)) )` |
 | `quote_approval_tokens` | Service can manage tokens | ALL | public | permissive | `true` | `true` |
+| `notifications` | Users can update their own notifications | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `notifications` | Service can create notifications | INSERT | public | permissive |  | `true` |
 | `notifications` | Users can delete their own notifications | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `orders` | Sellers can view their own orders | SELECT | public | permissive | `seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -110,13 +92,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `sales_goals` | Users can create their own goals | INSERT | public | permissive |  | `user_id = auth.uid()` |
 | `sales_goals` | Users can update their own goals | UPDATE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `sales_goals` | Users can delete their own goals | DELETE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `follow_up_reminders` | Users can view their own reminders | SELECT | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `follow_up_reminders` | Users can create their own reminders | INSERT | public | permissive |  | `user_id = auth.uid()` |
-| `follow_up_reminders` | Users can update their own reminders | UPDATE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
-| `follow_up_reminders` | Users can delete their own reminders | DELETE | public | permissive | `user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `push_subscriptions` | Users can manage own subscriptions | ALL | public | permissive | `auth.uid() = user_id` |  |
-| `audit_log` | Admins can view all audit logs | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin' )` |  |
-| `audit_log` | Users can view own audit logs | SELECT | public | permissive | `user_id = auth.uid()` |  |
 | `sync_jobs` | Users can view own jobs | SELECT | public | permissive | `auth.uid() = created_by` |  |
 | `quote_comments` | Users can view comments on accessible quotes | SELECT | public | permissive | `EXISTS ( SELECT 1 FROM quotes WHERE quotes.id = quote_comments.quote_id AND (quotes.sales_rep_id = auth.uid() OR quotes.created_by = auth.uid()) )` |  |
 | `quote_comments` | Users can create comments | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -157,10 +133,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `geo_allowed_countries` | Admins can manage allowed countries | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `security_settings` | Anyone can view security settings | SELECT | public | permissive | `true` |  |
 | `security_settings` | Admins can manage security settings | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
-| `mockup_drafts` | Users can view their own mockup drafts | SELECT | public | permissive | `auth.uid() = user_id` |  |
-| `mockup_drafts` | Users can create their own mockup drafts | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `mockup_drafts` | Users can update their own mockup drafts | UPDATE | public | permissive | `auth.uid() = user_id` |  |
-| `mockup_drafts` | Users can delete their own mockup drafts | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `user_onboarding` | Users can view their own onboarding | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `user_onboarding` | Users can manage their own onboarding | ALL | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `companies` | Authenticated users can view companies | SELECT | public | permissive | `true` |  |
@@ -175,8 +147,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contact_emails` | Authenticated users can manage emails | ALL | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
 | `company_addresses` | Authenticated users can view addresses | SELECT | public | permissive | `true` |  |
 | `company_addresses` | Authenticated users can manage addresses | ALL | public | permissive | `auth.uid() IS NOT NULL` | `auth.uid() IS NOT NULL` |
-| `category_icons` | Anyone can view category icons | SELECT | public | permissive | `true` |  |
-| `category_icons` | Admins can manage category icons | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
 | `color_groups` | Anyone can view color groups | SELECT | public | permissive | `true` |  |
 | `color_variations` | Anyone can view color variations | SELECT | public | permissive | `true` |  |
 | `color_nuances` | Anyone can view color nuances | SELECT | public | permissive | `true` |  |
@@ -186,21 +156,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_novelties` | Anyone can view novelties | SELECT | public | permissive | `true` |  |
 | `product_novelties` | Admins can manage novelties | ALL | public | permissive | `has_role(auth.uid(), 'admin')` | `has_role(auth.uid(), 'admin')` |
 | `product_novelties` | Service can manage novelties | ALL | public | permissive | `true` | `true` |
-| `audit_log` | Authenticated users can insert audit logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL` |
-| `audit_log` | Admin can view all audit logs | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `audit_log` | Users can view their own audit logs | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `roles` | Admins can manage roles | ALL | public | permissive | `public.has_role(auth.uid(), 'admin'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role)` |
 | `password_reset_requests` | Managers and admins can view all requests | SELECT | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `password_reset_requests` | Managers and admins can update requests | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'manager'::app_role)` |  |
 | `future_stock_entries` | Authenticated users can view future stock | SELECT | authenticated | permissive | `true` |  |
 | `future_stock_entries` | Managers can manage future stock | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') )` | `EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') )` |
 | `future_stock_entries` | Sellers can insert future stock | INSERT | authenticated | permissive |  | `EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager', 'vendedor') )` |
-| `storage.objects` | Authenticated users can upload art files | INSERT | authenticated | permissive |  | `bucket_id = 'art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |
-| `storage.objects` | Users can view their own art files | SELECT | authenticated | permissive | `bucket_id = 'art-files' AND auth.uid()::text = (storage.foldername(name))[1]` |  |
-| `storage.objects` | Public read access for art files | SELECT | anon | permissive | `bucket_id = 'art-files'` |  |
-| `art_file_attachments` | Users can view their own art files | SELECT | public | permissive | `auth.uid() = user_id` |  |
-| `art_file_attachments` | Users can insert their own art files | INSERT | public | permissive |  | `auth.uid() = user_id` |
-| `art_file_attachments` | Users can delete their own art files | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `quotes` | Sellers can delete their own quotes | DELETE | public | permissive | `(seller_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `simulator_wizard_drafts` | Users can view their own drafts | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `simulator_wizard_drafts` | Users can create their own drafts | INSERT | public | permissive |  | `auth.uid() = user_id` |
@@ -311,7 +272,46 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `role_permissions` | Authenticated users can read role_permissions | SELECT | authenticated | permissive | `true` |  |
 | `login_attempts` | Service role can insert login attempts | INSERT | service_role | permissive |  | `true` |
 | `web_vitals` | Admins can read web vitals | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| … +643 linhas — lista completa em `context.json` | | | | | | |
+| `product_personalization_areas` | Admins can manage personalization areas | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| `product_personalization_areas` | Authenticated users can read personalization areas | SELECT | authenticated | permissive | `true` |  |
+| `product_supplier_sources` | Authenticated users can read supplier sources | SELECT | authenticated | permissive | `true` |  |
+| `product_supplier_sources` | Admins can manage supplier sources | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| `component_media` | Admins can manage component media | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| `component_media` | Authenticated users can read component media | SELECT | authenticated | permissive | `true` |  |
+| `storage.objects` | Anyone can read component media | SELECT | public | permissive | `bucket_id = 'component-media'` |  |
+| `admin_audit_log_old` | System can insert audit entries | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `web_vitals` | Users can read own web vitals | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `workspace_notifications` | Users can read own notifications | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `workspace_notifications` | Users can update own notifications | UPDATE | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `workspace_notifications` | Users can delete own notifications | DELETE | authenticated | permissive | `user_id = auth.uid()` |  |
+| `workspace_notifications` | System can insert notifications | INSERT | authenticated | permissive |  | `user_id = auth.uid()` |
+| `scheduled_reports` | Users can view own scheduled reports | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| `scheduled_reports` | Users can create own scheduled reports | INSERT | public | permissive |  | `auth.uid() = user_id` |
+| `scheduled_reports` | Users can update own scheduled reports | UPDATE | public | permissive | `auth.uid() = user_id` |  |
+| `scheduled_reports` | Users can delete own scheduled reports | DELETE | public | permissive | `auth.uid() = user_id` |  |
+| `voice_command_logs` | Users can view own voice logs | SELECT | authenticated | permissive | `auth.uid() = user_id` |  |
+| `voice_command_logs` | Users can insert own voice logs | INSERT | authenticated | permissive |  | `auth.uid() = user_id` |
+| `voice_command_logs` | Admins can view all voice logs | SELECT | authenticated | permissive | `public.is_manager_or_admin()` |  |
+| `web_vitals` | Authenticated users can insert web vitals | INSERT | authenticated | permissive |  | `auth.uid() IS NOT NULL AND user_id = auth.uid()` |
+| `ai_usage_logs` | Users can view own AI usage logs | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `ai_usage_logs` | Admins can view all AI usage logs | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
+| `ai_usage_logs` | Service role can insert AI usage logs | INSERT | service_role | permissive |  | `true` |
+| `ai_usage_quotas` | Authenticated users can read quotas | SELECT | authenticated | permissive | `true` |  |
+| `ai_usage_quotas` | Admins can manage quotas | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` | `has_role(auth.uid(), 'admin'::app_role)` |
+| `ai_usage_logs` | Service role can update AI usage logs | UPDATE | service_role | permissive | `true` | `true` |
+| `collections` | Users can manage own collections | ALL | authenticated | permissive | `user_id = auth.uid()` | `user_id = auth.uid()` |
+| `collection_items` | Users can manage own collection items | ALL | authenticated | permissive | `EXISTS ( SELECT 1 FROM collections WHERE collections.id = collection_items.collection_id AND collections.user_id = auth.uid() )` | `EXISTS ( SELECT 1 FROM collections WHERE collections.id = collection_items.collection_id AND collections.user_id = auth.uid() )` |
+| `seller_discount_limits` | Sellers can read own discount limit | SELECT | authenticated | permissive | `user_id = auth.uid()` |  |
+| `commission_rules` | Admins can manage commission rules | ALL | authenticated | permissive | `public.is_admin()` | `public.is_admin()` |
+| `commission_rules` | Sellers can view their own commission rules | SELECT | authenticated | permissive | `seller_id = auth.uid() OR is_default = true` |  |
+| `commission_entries` | Admins can manage all commission entries | ALL | authenticated | permissive | `public.is_admin()` | `public.is_admin()` |
+| `commission_entries` | Sellers can view their own commissions | SELECT | authenticated | permissive | `seller_id = auth.uid()` |  |
+| `request_rate_limits` | Service role can manage rate limits | ALL | service_role | permissive | `true` | `true` |
+| `bot_detection_log` | Service role can insert bot log | INSERT | service_role | permissive |  | `true` |
+| `storage.objects` | Service role full access protected buckets | SELECT | service_role | permissive | `bucket_id IN ('supplier-logos', 'product-videos', 'personalization-images', 'component-media')` |  |
+| `ip_access_control` | Service role full access ip_access_control | ALL | service_role | permissive | `true` | `true` |
+| `mockup_templates` | Users view own mockup templates | SELECT | public | permissive | `auth.uid() = user_id` |  |
+| … +603 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -375,14 +375,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `push_subscriptions` | `auth` | obrigatório |
 | `push_subscriptions` | `created_at` | default NOW() |
 | `push_subscriptions` | `is_active` | default TRUE |
-| `saved_filters` | `id` | PK; default gen_random_uuid() |
-| `saved_filters` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
-| `saved_filters` | `name` | obrigatório |
-| `saved_filters` | `filters` | default '{}'::jsonb |
-| `saved_filters` | `context` | default 'catalog' |
-| `saved_filters` | `is_default` | default false |
-| `saved_filters` | `created_at` | default now() |
-| `saved_filters` | `updated_at` | default now() |
 | `entity_versions` | `id` | PK; default gen_random_uuid() |
 | `entity_versions` | `entity_type` | obrigatório |
 | `entity_versions` | `entity_id` | obrigatório |
@@ -391,85 +383,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `entity_versions` | `changed_by` | FK → users.id |
 | `entity_versions` | `changed_at` | default NOW() |
 | `entity_versions` | `(tabela)` | CONSTRAINT unique_entity_version UNIQUE (entity_type, entity_id, version_number) |
-| `categories` | `id` | PK; default gen_random_uuid() |
-| `categories` | `name` | obrigatório |
-| `categories` | `parent_id` | FK → categories.id |
-| `categories` | `sort_order` | default 0 |
-| `categories` | `active` | default TRUE |
-| `categories` | `created_at` | default NOW() |
-| `categories` | `deleted_at` | default NULL |
-| `suppliers` | `id` | PK; default gen_random_uuid() |
-| `suppliers` | `name` | obrigatório |
-| `suppliers` | `code` | único |
-| `suppliers` | `lead_time` | default 7 |
-| `suppliers` | `min_order` | default 0 |
-| `suppliers` | `rating` | default 0 |
-| `suppliers` | `active` | default TRUE |
-| `suppliers` | `created_at` | default NOW() |
-| `suppliers` | `deleted_at` | default NULL |
-| `products` | `id` | PK; default gen_random_uuid() |
-| `products` | `external_id` | único |
-| `products` | `sku` | obrigatório |
-| `products` | `name` | obrigatório |
-| `products` | `price` | default 0 |
-| `products` | `min_quantity` | default 1 |
-| `products` | `stock` | default 0 |
-| `products` | `stock_status` | default 'in-stock' |
-| `products` | `is_kit` | default false |
-| `products` | `is_active` | default true |
-| `products` | `featured` | default false |
-| `products` | `new_arrival` | default false |
-| `products` | `on_sale` | default false |
-| `products` | `images` | default '[]'::jsonb |
-| `products` | `colors` | default '[]'::jsonb |
-| `products` | `materials` | default '{}' |
-| `products` | `tags` | default '{}'::jsonb |
-| `products` | `kit_items` | default '[]'::jsonb |
-| `products` | `variations` | default '[]'::jsonb |
-| `products` | `metadata` | default '{}'::jsonb |
-| `products` | `synced_at` | default now() |
-| `products` | `created_at` | default now() |
-| `products` | `updated_at` | default now() |
-| `products` | `deleted_at` | default NULL |
-| `quotes` | `id` | PK; default gen_random_uuid() |
-| `quotes` | `quote_number` | default '' |
-| `quotes` | `seller_id` | obrigatório |
-| `quotes` | `status` | default 'draft' |
-| `quotes` | `subtotal` | default 0 |
-| `quotes` | `discount_percent` | default 0 |
-| `quotes` | `discount_amount` | default 0 |
-| `quotes` | `total` | default 0 |
-| `quotes` | `shipping_cost` | default 0 |
-| `quotes` | `synced_to_bitrix` | default false |
-| `quotes` | `created_at` | default now() |
-| `quotes` | `updated_at` | default now() |
-| `quotes` | `version` | default 1 |
-| `quotes` | `parent_quote_id` | FK → quotes.id ON DELETE SET NULL |
-| `quotes` | `is_latest_version` | default true |
-| `quotes` | `organization_id` | FK → organizations.id |
-| `quotes` | `negotiation_markup_percent` | default 0 |
-| `quotes` | `approved_by` | FK → users.id |
-| `quotes` | `pa_id` | FK → postos_atendimento.id |
-| `quotes` | `singular_id` | FK → cooperativas.id |
-| `quotes` | `consolidation_id` | FK → quote_consolidations.id |
-| `quotes` | `suggested_modifications` | default NULL |
-| `quotes` | `approved_pdf_url` | default NULL |
-| `quotes` | `tags` | default '{}' |
-| `quotes` | `total_cost` | default 0 |
-| `quotes` | `row_version` | default 1 |
-| `quotes` | `is_active` | default TRUE |
-| `quotes` | `reorder_source_order_id` | FK → sicoob_orders.id ON DELETE RESTRICT |
-| `quotes` | `reorder_source_quote_id` | FK → quotes.id ON DELETE RESTRICT |
-| `quotes` | `catalog_stock_is_reserved` | default false |
-| `quotes` | `reorder_price_changed_items` | default 0 |
-| `quotes` | `taxes_included` | default '{}'::text[] |
-| `quotes` | `taxes_pending` | default '{}'::text[] |
-| `quotes` | `(tabela)` | constraint quotes_reorder_single_source_check CHECK ( reorder_source_order_id IS NULL OR reorder_source_quote_id IS NULL ) |
-| `quotes` | `(tabela)` | constraint quotes_catalog_validity_check CHECK ( catalog_valid_until IS NULL OR (catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at) ) |
-| `quotes` | `(tabela)` | constraint quotes_catalog_not_reservation_check CHECK (catalog_stock_is_reserved IS FALSE) |
-| `quotes` | `(tabela)` | constraint quotes_reorder_price_changes_check CHECK (reorder_price_changed_items >= 0) |
-| `quotes` | `(tabela)` | constraint quotes_taxes_included_sem_vazio CHECK (array_position(taxes_included, '') IS NULL) |
-| `quotes` | `(tabela)` | constraint quotes_taxes_pending_sem_vazio CHECK (array_position(taxes_pending, '') IS NULL) |
 | `profiles` | `id` | PK; default gen_random_uuid() |
 | `profiles` | `user_id` | obrigatório; único; FK → users.id ON DELETE CASCADE |
 | `profiles` | `role` | default 'vendedor' |
@@ -516,6 +429,45 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `personalization_techniques` | `is_active` | default true |
 | `personalization_techniques` | `created_at` | default now() |
 | `personalization_techniques` | `updated_at` | default now() |
+| `quotes` | `id` | PK; default gen_random_uuid() |
+| `quotes` | `quote_number` | default '' |
+| `quotes` | `seller_id` | obrigatório |
+| `quotes` | `status` | default 'draft' |
+| `quotes` | `subtotal` | default 0 |
+| `quotes` | `discount_percent` | default 0 |
+| `quotes` | `discount_amount` | default 0 |
+| `quotes` | `total` | default 0 |
+| `quotes` | `shipping_cost` | default 0 |
+| `quotes` | `synced_to_bitrix` | default false |
+| `quotes` | `created_at` | default now() |
+| `quotes` | `updated_at` | default now() |
+| `quotes` | `version` | default 1 |
+| `quotes` | `parent_quote_id` | FK → quotes.id ON DELETE SET NULL |
+| `quotes` | `is_latest_version` | default true |
+| `quotes` | `organization_id` | FK → organizations.id |
+| `quotes` | `negotiation_markup_percent` | default 0 |
+| `quotes` | `approved_by` | FK → users.id |
+| `quotes` | `pa_id` | FK → postos_atendimento.id |
+| `quotes` | `singular_id` | FK → cooperativas.id |
+| `quotes` | `consolidation_id` | FK → quote_consolidations.id |
+| `quotes` | `suggested_modifications` | default NULL |
+| `quotes` | `approved_pdf_url` | default NULL |
+| `quotes` | `tags` | default '{}' |
+| `quotes` | `total_cost` | default 0 |
+| `quotes` | `row_version` | default 1 |
+| `quotes` | `is_active` | default TRUE |
+| `quotes` | `reorder_source_order_id` | FK → sicoob_orders.id ON DELETE RESTRICT |
+| `quotes` | `reorder_source_quote_id` | FK → quotes.id ON DELETE RESTRICT |
+| `quotes` | `catalog_stock_is_reserved` | default false |
+| `quotes` | `reorder_price_changed_items` | default 0 |
+| `quotes` | `taxes_included` | default '{}'::text[] |
+| `quotes` | `taxes_pending` | default '{}'::text[] |
+| `quotes` | `(tabela)` | constraint quotes_reorder_single_source_check CHECK ( reorder_source_order_id IS NULL OR reorder_source_quote_id IS NULL ) |
+| `quotes` | `(tabela)` | constraint quotes_catalog_validity_check CHECK ( catalog_valid_until IS NULL OR (catalog_revalidated_at IS NOT NULL AND catalog_valid_until > catalog_revalidated_at) ) |
+| `quotes` | `(tabela)` | constraint quotes_catalog_not_reservation_check CHECK (catalog_stock_is_reserved IS FALSE) |
+| `quotes` | `(tabela)` | constraint quotes_reorder_price_changes_check CHECK (reorder_price_changed_items >= 0) |
+| `quotes` | `(tabela)` | constraint quotes_taxes_included_sem_vazio CHECK (array_position(taxes_included, '') IS NULL) |
+| `quotes` | `(tabela)` | constraint quotes_taxes_pending_sem_vazio CHECK (array_position(taxes_pending, '') IS NULL) |
 | `quote_items` | `id` | PK; default gen_random_uuid() |
 | `quote_items` | `quote_id` | obrigatório; FK → quotes.id ON DELETE CASCADE |
 | `quote_items` | `product_name` | obrigatório |
@@ -544,14 +496,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `quote_item_personalizations` | `total_cost` | default 0 |
 | `quote_item_personalizations` | `created_at` | default now() |
 | `quote_item_personalizations` | `updated_at` | default now() |
-| `product_sync_logs` | `id` | PK; default gen_random_uuid() |
-| `product_sync_logs` | `source` | obrigatório |
-| `product_sync_logs` | `status` | default 'pending' |
-| `product_sync_logs` | `records_processed` | default 0 |
-| `product_sync_logs` | `records_inserted` | default 0 |
-| `product_sync_logs` | `records_updated` | default 0 |
-| `product_sync_logs` | `records_failed` | default 0 |
-| `product_sync_logs` | `created_at` | default now() |
 | `personalization_locations` | `id` | PK; default gen_random_uuid() |
 | `personalization_locations` | `product_type` | obrigatório |
 | `personalization_locations` | `location_name` | obrigatório |
@@ -617,37 +561,81 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `product_group_locations` | `location_name` | obrigatório |
 | `product_group_locations` | `is_active` | default true |
 | `product_group_locations` | `created_at` | default now() |
-| … +2113 linhas — lista completa em `context.json` | | |
+| `product_group_locations` | `(tabela)` | UNIQUE (group_component_id, location_code) |
+| `product_group_locations` | `(tabela)` | CHECK (max_width_cm IS NULL OR max_width_cm > 0) |
+| `product_group_locations` | `(tabela)` | CHECK (max_height_cm IS NULL OR max_height_cm > 0) |
+| `product_group_locations` | `(tabela)` | CHECK (max_area_cm2 IS NULL OR max_area_cm2 > 0) |
+| `product_group_location_techniques` | `id` | PK; default gen_random_uuid() |
+| `product_group_location_techniques` | `group_location_id` | obrigatório; FK → product_group_locations.id ON DELETE CASCADE |
+| `product_group_location_techniques` | `technique_id` | obrigatório |
+| `product_group_location_techniques` | `technique_code` | obrigatório |
+| `product_group_location_techniques` | `max_colors` | CHECK max_colors IS NULL OR max_colors > 0 |
+| `product_group_location_techniques` | `is_default` | default false |
+| `product_group_location_techniques` | `is_active` | default true |
+| `product_group_location_techniques` | `created_at` | default now() |
+| `product_group_location_techniques` | `(tabela)` | UNIQUE (group_location_id, technique_id) |
+| `personalization_simulations` | `id` | PK; default gen_random_uuid() |
+| `personalization_simulations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `personalization_simulations` | `product_name` | obrigatório |
+| `personalization_simulations` | `quantity` | default 1; CHECK quantity > 0 |
+| `personalization_simulations` | `product_unit_price` | default 0; CHECK product_unit_price >= 0 |
+| `personalization_simulations` | `simulation_data` | default '[]'::jsonb; CHECK jsonb_typeof(simulation_data) = 'array' |
+| `personalization_simulations` | `created_at` | default now() |
+| `personalization_simulations` | `updated_at` | default now() |
+| `expert_conversations` | `id` | PK; default gen_random_uuid() |
+| `expert_conversations` | `seller_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `expert_conversations` | `title` | default 'Nova |
+| `expert_conversations` | `created_at` | default now() |
+| `expert_conversations` | `updated_at` | default now() |
+| `expert_messages` | `id` | PK; default gen_random_uuid() |
+| `expert_messages` | `conversation_id` | obrigatório; FK → expert_conversations.id ON DELETE CASCADE |
+| `expert_messages` | `role` | default 'user' |
+| `expert_messages` | `content` | obrigatório |
+| `expert_messages` | `created_at` | default now() |
+| `products` | `deleted_at` | default NULL |
+| `products` | `min_quantity` | default 1 |
+| `products` | `on_sale` | default false |
+| `products` | `stock_status` | default 'in_stock' |
+| `seller_gamification` | `id` | PK; default gen_random_uuid() |
+| `seller_gamification` | `user_id` | obrigatório; único; FK → users.id ON DELETE CASCADE |
+| `seller_gamification` | `xp` | default 0 |
+| `seller_gamification` | `level` | default 1 |
+| `seller_gamification` | `coins` | default 0 |
+| `seller_gamification` | `streak` | default 0 |
+| `seller_gamification` | `total_activities` | default 0 |
+| `seller_gamification` | `created_at` | default now() |
+| `seller_gamification` | `updated_at` | default now() |
+| `achievements` | `id` | PK; default gen_random_uuid() |
+| `achievements` | `code` | obrigatório; único |
+| `achievements` | `name` | obrigatório |
+| `achievements` | `icon` | default 'trophy' |
+| `achievements` | `xp_reward` | default 0 |
+| `achievements` | `coins_reward` | default 0 |
+| `achievements` | `category` | default 'general' |
+| `achievements` | `requirement_type` | obrigatório |
+| `achievements` | `requirement_value` | default 0 |
+| `achievements` | `is_active` | default true |
+| `achievements` | `created_at` | default now() |
+| `seller_achievements` | `id` | PK; default gen_random_uuid() |
+| … +2079 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
 | Trigger | Quando | Tabela | Executa | Condição |
 |---|---|---|---|---|
 | trigger_update_notification_updated_at | BEFORE UPDATE | `notifications` | `update_notification_updated_at` |  |
-| trigger_saved_filters_updated_at | BEFORE UPDATE | `saved_filters` | `update_saved_filters_updated_at` |  |
-| trigger_single_default_filter | BEFORE INSERT OR UPDATE OF IS_DEFAULT | `saved_filters` | `ensure_single_default_filter` | `NEW.is_default = true` |
 | update_personalization_techniques_updated_at | BEFORE UPDATE | `personalization_techniques` | `update_updated_at_column` |  |
-| update_products_updated_at | BEFORE UPDATE | `products` | `update_updated_at_column` |  |
 | update_product_components_updated_at | BEFORE UPDATE | `product_components` | `update_updated_at_column` |  |
 | update_expert_conversations_updated_at | BEFORE UPDATE | `expert_conversations` | `update_updated_at_column` |  |
 | products_search_vector_trigger | BEFORE INSERT OR UPDATE | `products` | `products_generate_search_vector` |  |
 | update_seller_gamification_updated_at | BEFORE UPDATE | `seller_gamification` | `update_updated_at_column` |  |
 | update_sales_goals_updated_at | BEFORE UPDATE | `sales_goals` | `update_updated_at_column` |  |
-| update_follow_up_reminders_updated_at | BEFORE UPDATE | `follow_up_reminders` | `update_updated_at_column` |  |
-| trigger_invalidate_token | BEFORE UPDATE OF APPROVED | `quote_approval_tokens` | `invalidate_approval_token` | `NEW.approved IS NOT NULL AND OLD.approved IS NULL` |
-| audit_quotes | AFTER INSERT OR UPDATE OR DELETE | `quotes` | `audit_trigger_func` |  |
-| audit_orders | AFTER INSERT OR UPDATE OR DELETE | `orders` | `audit_trigger_func` |  |
-| audit_products | AFTER INSERT OR UPDATE OR DELETE | `products` | `audit_trigger_func` |  |
-| audit_bitrix_clients | AFTER INSERT OR UPDATE OR DELETE | `bitrix_clients` | `audit_trigger_func` |  |
-| audit_sales_goals | AFTER INSERT OR UPDATE OR DELETE | `sales_goals` | `audit_trigger_func` |  |
 | trigger_log_price | AFTER UPDATE | `products` | `log_price_change` |  |
 | update_user_onboarding_updated_at | BEFORE UPDATE | `user_onboarding` | `update_updated_at_column` |  |
 | update_user_2fa_settings_updated_at | BEFORE UPDATE | `user_2fa_settings` | `update_updated_at_column` |  |
-| update_mockup_drafts_updated_at | BEFORE UPDATE | `mockup_drafts` | `update_updated_at_column` |  |
 | update_companies_updated_at | BEFORE UPDATE | `companies` | `update_updated_at_column` |  |
 | update_company_contacts_updated_at | BEFORE UPDATE | `company_contacts` | `update_updated_at_column` |  |
 | update_company_addresses_updated_at | BEFORE UPDATE | `company_addresses` | `update_updated_at_column` |  |
-| update_category_icons_updated_at | BEFORE UPDATE | `category_icons` | `update_updated_at_column` |  |
 | update_product_novelties_updated_at | BEFORE UPDATE | `product_novelties` | `update_updated_at_column` |  |
 | update_future_stock_entries_updated_at | BEFORE UPDATE | `future_stock_entries` | `update_updated_at_column` |  |
 | update_simulator_wizard_drafts_updated_at | BEFORE UPDATE | `simulator_wizard_drafts` | `update_updated_at_column` |  |
@@ -1058,11 +1046,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
-| `products` | `stock_status` | **livre (sem enum/CHECK)** | `in-stock` |
-| `quotes` | `status` | **livre (sem enum/CHECK)** | `draft` |
 | `bitrix_deals` | `stage` | **livre (sem enum/CHECK)** |  |
 | `bitrix_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `product_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `quotes` | `status` | **livre (sem enum/CHECK)** | `draft` |
+| `products` | `stock_status` | **livre (sem enum/CHECK)** | `in_stock` |
 | `quote_approval_tokens` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `orders` | `status` | `aprovado_gestor`, `cancelado`, `concluido`, `em_producao`, `em_separacao`, `em_transporte`, `entregue`, `enviado_gestor`, `enviado_vendedor`, `rascunho` | `rascunho` |
 | `orders` | `fulfillment_status` | `fulfilled`, `partially_fulfilled`, `unfulfilled` | `unfulfilled` |
@@ -1073,7 +1060,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `companies` | `status` | **livre (sem enum/CHECK)** | `ativo` |
 | `company_addresses` | `estado` | **livre (sem enum/CHECK)** |  |
 | `future_stock_entries` | `status` | `cancelled`, `completed`, `confirmed`, `in_transit`, `partial`, `pending` | `pending` |
-| `art_file_attachments` | `status` | `approved`, `pending_review`, `rejected`, `revision_requested` | `pending_review` |
 | `simulator_wizard_drafts` | `wizard_step` | **livre (sem enum/CHECK)** | `product` |
 | `seller_carts` | `status` | **livre (sem enum/CHECK)** | `novo` |
 | `magic_up_generations` | `status` | **livre (sem enum/CHECK)** | `draft` |
@@ -1083,6 +1069,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `kit_share_tokens` | `status` | **livre (sem enum/CHECK)** | `active` |
 | `ai_usage_logs` | `status` | **livre (sem enum/CHECK)** | `success` |
 | `discount_approval_requests` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `art_file_attachments` | `status` | `approved`, `pending_review`, `rejected`, `revision_requested` | `pending_review` |
+| `product_sync_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `external_connections` | `status` | `active`, `degraded`, `disabled`, `error`, `unconfigured` | `unconfigured` |
 | `magic_up_campaigns` | `status` | **livre (sem enum/CHECK)** | `draft` |
 | `magic_up_public_shares` | `status` | **livre (sem enum/CHECK)** | `active` |
@@ -6231,7 +6219,7 @@ _nenhum item encontrado_
 | `manager` | `tests/scenarios/sql/order-duplicate-atomic-fixture.sql` |
 | `admin` | `tests/scenarios/sql/sicoob-centrais-cadastro-fixture.sql` |
 
-## K. Testes como especificação (8813 testes em 1014 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (8816 testes em 1014 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6492,6 +6480,7 @@ _nenhum item encontrado_
 | `tests/p0/edge-functions-failing.test.ts` | 10 | P0 — Edge Functions críticas · full-op-diagnostics: autentica e produz exatamente os quatro checks declarados · crm-db-bridge: converte ausência do módulo opcional em leitura vazia estável · crm-db-bridge: impede escrita quando o módulo opcional não está disponível … |
 | `tests/p0/extaud1003-mfa.test.ts` | 10 | EXT-AUD10-03 — ações privilegiadas exigem segundo fator · lê o nível do claim  · só trava quem tem fator verificado; sem fator a operação continua · falha de leitura do nível recusa a operação … |
 | `tests/rls/component-media.test.ts` | 10 | migration de component_media · mantém a RLS ligada e não mexe nas policies existentes · garante 1 capa por componente e capa só de imagem · revoga tudo de PUBLIC e anon; authenticated só DML … |
+| `tests/scripts/check-migration-immutability.test.ts` | 10 | check-migration-immutability · migration nova passa · editar migration existente reprova · remover migration existente reprova … |
 | `tests/scripts/test-suite-run-recorder.test.ts` | 10 | recordTestSuiteRun · sem LOAD_TEST_RECORD=1 não faz nenhuma chamada de rede · sem chave service_role avisa e não grava · chama a RPC registrar_test_suite_run com a chave só nos headers … |
 | `tests/scripts/verifier-arguments.test.ts` | 10 | check-price-freshness-coverage — tolerância · COVERAGE_TOLERANCE_PP=%j é recusado (exit 2) · valor válido passa da validação (falha depois, por falta do coverage-summary) · check-edge-functions-health — --timeout … |
 | `tests/scripts/verify-supabase-functions-published.test.ts` | 10 | verifyPublishedFunctions · aceita função inalterada quando o deploy informa que não havia mudanças · aceita função recém-publicada com versão maior · rejeita função ausente na lista atual … |
@@ -6534,7 +6523,6 @@ _nenhum item encontrado_
 | `tests/lib/carriers-for-destination.test.ts` | 9 | carrierOptionFromEspelho · prefere o nome fantasia · cai na razao social e depois no cnpj · marca homologada so quando homologado e true … |
 | `tests/lib/format.test.ts` | 9 | formatCurrency · should format positive values in BRL · should format zero · should format negative values … |
 | `tests/lib/secret-validators.test.ts` | 9 | validateSecret — guarda de sufixo mínimo (4 chars) · expõe MIN_SUFFIX_LENGTH = 4 · rejeita valor vazio sem mensagem (apenas hint) · rejeita 1 char com mensagem específica de sufixo (singular) … |
-| `tests/p0/external-integrations.test.ts` | 9 | P0 — integrações externas · catálogo: mantém referências já obtidas disponíveis no cache local · catálogo: sinaliza indisponibilidade confirmada sem tratar falha como lista vazia · consulta CNPJ: valida entrada, autentica e usa fetch externo com timeout/circuit breaker … |
 | … +714 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

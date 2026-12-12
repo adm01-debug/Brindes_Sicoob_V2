@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98554cb05f` · branch `main` · 2026-12-12 07:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3932422ab0` · branch `main` · 2026-12-12 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -41,7 +41,7 @@
 | `analytics_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `art_file_attachments` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `audit_evidence` | PLA-X02: matriz de evidencias tecnicas exibida em /admin/auditoria/evidencias. Cada linha aponta arquivo real do repo e criterio de aceite verificavel. | 13 colunas | migration |
-| `audit_log` | Registro de auditoria para todas as alterações no sistema | 10 colunas | migration |
+| `audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `audit_trail` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `bitrix_clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `bitrix_deals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -55,7 +55,7 @@
 | `catalog_marketing_term_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `catalog_marketing_terms` | Vocabulário editorial do portal para classificar produtos externos sem alterar o cadastro mestre. | 11 colunas | migration |
 | `catalog_product_marketing` | Associa produtos do catálogo externo a termos editoriais do portal Sicoob. | 4 colunas | migration |
-| `categories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `categories` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `category_icons` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `city_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `clients` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
@@ -203,7 +203,7 @@
 | `product_price_freshness_overrides` | Override local da janela de validade de preço por produto (30/60/90 dias). Sobrescreve o valor padrão de 60 dias e tem precedência sobre qualquer valor que venha a ser exposto pelo BD externo no futuro. | 6 colunas | migration |
 | `product_sync_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `product_views` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
-| `products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
+| `products` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `public_token_failures` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `push_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -235,7 +235,7 @@
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `sales_goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
-| `saved_filters` | Filtros salvos por usuários para diferentes entidades | 11 colunas | migration |
+| `saved_filters` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `saved_trends_views` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `scheduled_exports` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `scheduled_notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -291,7 +291,7 @@
 | `step_up_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `step_up_tokens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `store_rewards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `suppliers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `suppliers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
 | `sync_jobs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `system_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `t_ids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
@@ -409,13 +409,29 @@
 | coluna | coluna `count` usada no código não existe no schema de `profiles` |  |
 | coluna | coluna `category_id` usada no código não existe no schema de `product_categories` |  |
 | coluna | coluna `product_id` usada no código não existe no schema de `product_categories` |  |
+| coluna | coluna `id` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `level` usada no código não existe no schema de `categories` |  |
+| coluna | coluna `name` usada no código não existe no schema de `categories` |  |
+| coluna | coluna `parent_id` usada no código não existe no schema de `categories` |  |
 | coluna | coluna `brand` usada no código não existe no schema de `products` |  |
+| coluna | coluna `category_id` usada no código não existe no schema de `products` |  |
+| coluna | coluna `category_name` usada no código não existe no schema de `products` |  |
+| coluna | coluna `colors` usada no código não existe no schema de `products` |  |
 | coluna | coluna `cost_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `description` usada no código não existe no schema de `products` |  |
+| coluna | coluna `id` usada no código não existe no schema de `products` |  |
+| coluna | coluna `images` usada no código não existe no schema de `products` |  |
+| coluna | coluna `is_active` usada no código não existe no schema de `products` |  |
+| coluna | coluna `materials` usada no código não existe no schema de `products` |  |
+| coluna | coluna `name` usada no código não existe no schema de `products` |  |
 | coluna | coluna `personalization_areas` usada no código não existe no schema de `products` |  |
+| coluna | coluna `price` usada no código não existe no schema de `products` |  |
 | coluna | coluna `primary_image_url` usada no código não existe no schema de `products` |  |
 | coluna | coluna `sale_price` usada no código não existe no schema de `products` |  |
+| coluna | coluna `sku` usada no código não existe no schema de `products` |  |
 | coluna | coluna `stock_quantity` usada no código não existe no schema de `products` |  |
+| coluna | coluna `subcategory` usada no código não existe no schema de `products` |  |
+| coluna | coluna `tags` usada no código não existe no schema de `products` |  |
 | coluna | coluna `bitrix_company_id` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `deleted_at` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_customer` usada no código não existe no schema de `companies` |  |
@@ -425,6 +441,7 @@
 | coluna | coluna `title` usada no código não existe no schema de `companies` |  |
 | coluna | coluna `is_primary` usada no código não existe no schema de `contact_emails` |  |
 | coluna | coluna `is_primary` usada no código não existe no schema de `contact_phones` |  |
+| coluna | coluna `id` usada no código não existe no schema de `suppliers` |  |
 | coluna | coluna `used_at` usada no código não existe no schema de `step_up_tokens` |  |
 | tabela | tabela `a` usada no código não existe nas migrations/types do repo | `scripts/ai-context/cenarios.mjs` |
 | tabela | tabela `categories_tree_visual` usada no código não existe nas migrations/types do repo | `supabase/functions/categories-api/index.ts` |
@@ -527,8 +544,6 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/sicoob-artwork-register/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `tests/lib/component-media-api.test.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `tests/scripts/check-seller-scope.test.ts` |
-| segurança | função `audit_trigger_func` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251227100004_audit_log_universal.sql` |
-| segurança | função `get_record_history` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20251227100004_audit_log_universal.sql` |
 | segurança | função `soft_delete_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | segurança | função `restore_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
 | segurança | função `permanent_delete_record` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260102_20260102205635_add_soft_delete_support.sql` |
@@ -569,11 +584,10 @@
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
-- `products.stock_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `quotes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `bitrix_deals.stage` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `bitrix_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `product_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `quotes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `products.stock_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `quote_approval_tokens.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `sync_jobs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `user_onboarding.current_step` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -589,6 +603,7 @@
 - `kit_share_tokens.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ai_usage_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `discount_approval_requests.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `product_sync_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `magic_up_campaigns.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `magic_up_public_shares.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `optimization_queue.guardrail_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -638,7 +653,7 @@
 - `admin_audit_log_y2027_m01.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m02.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admin_audit_log_y2027_m03.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 281/316 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `categories`, `suppliers`, `products`, `quotes`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals` …
+- 283/316 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `webhook_configs`, `webhook_logs`, `push_subscriptions`, `entity_versions`, `profiles`, `user_roles`, `bitrix_clients`, `bitrix_deals`, `bitrix_sync_logs`, `personalization_techniques`, `quotes`, `quote_items` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

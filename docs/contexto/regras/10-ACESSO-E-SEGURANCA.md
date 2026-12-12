@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `98554cb05f` · branch `main` · 2026-12-12 07:42 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3932422ab0` · branch `main` · 2026-12-12 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -48,9 +48,9 @@
 | `ai_usage_quotas` | enabled | authenticated: true<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `ai_workflows` | enabled | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) | authenticated: owner_id = auth.uid() | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) | authenticated: owner_id = auth.uid() OR public.is_supervisor_or_above(auth.uid()) |
 | `analytics_events` | enabled | public: true | — | — | — |
-| `art_file_attachments` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_fi | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id |
+| `art_file_attachments` | enabled | public: auth.uid() = user_id OR EXISTS ( SELECT 1 FROM public.quote_items qi JOIN public.quotes q ON q.id = qi.quote_id WHERE qi.id = art_fi | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
 | `audit_evidence` | enabled | authenticated: true<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `audit_log` | enabled | public: EXISTS ( SELECT 1 FROM profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin' )<br>public: user_id = auth.uid()<br>public: has_role(auth.uid(), 'admin'::app_role)<br>public: auth.uid() = user_id<br>authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) | public: auth.uid() IS NOT NULL<br>authenticated: user_id = auth.uid() OR user_id IS NULL | — | — |
+| `audit_log` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'dev'::app_role) | authenticated: user_id = auth.uid() OR user_id IS NULL | — | — |
 | `audit_trail` | enabled | public: true | — | — | — |
 | `bitrix_clients` | enabled | authenticated: true<br>public: true<br>PUBLIC: false | public: true<br>PUBLIC: false | public: true<br>PUBLIC: false | public: true<br>PUBLIC: false |
 | `bitrix_deals` | enabled | authenticated: true<br>public: true<br>PUBLIC: false | public: true<br>PUBLIC: false | public: true<br>PUBLIC: false | public: true<br>PUBLIC: false |
@@ -64,8 +64,8 @@
 | `catalog_marketing_term_usage` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `catalog_marketing_terms` | enabled | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) | authenticated: created_by = (SELECT auth.uid()) AND public.sicoob_actor_is_active((SELECT auth.uid())) AND ( public.has_role((SELECT auth.ui | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) AND ( public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR pu | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) AND ( public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR pu |
 | `catalog_product_marketing` | enabled | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) AND created_by = (SELECT auth.uid()) AND ( public.has_role((SELECT auth.ui | — | authenticated: public.sicoob_actor_is_active((SELECT auth.uid())) AND ( public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR pu |
-| `categories` | enabled | public: true | public: true | public: true | public: true |
-| `category_icons` | enabled | public: true<br>public: has_role(auth.uid(), 'admin'::app_role)<br>public: true | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: has_role(auth.uid(), 'admin'::app_role) |
+| `categories` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
+| `category_icons` | enabled | public: true | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) | authenticated: has_role(auth.uid(), 'admin'::app_role) |
 | `city_whitelist` | enabled | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid())<br>public: public.can_manage(auth.uid()) |
 | `clients` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `cms_banners` | enabled | public: is_supervisor_or_above(auth.uid())<br>public: is_active = true<br>anon: is_active IS TRUE | public: is_supervisor_or_above(auth.uid()) | public: is_supervisor_or_above(auth.uid()) | public: is_supervisor_or_above(auth.uid()) |
@@ -113,9 +113,9 @@
 | `favorite_lists` | enabled | authenticated: user_id = auth.uid()<br>authenticated: has_role(auth.uid(), 'admin'::app_role)<br>anon, authenticated: shared_token IS NOT NULL AND (shared_expires_at IS NULL OR shared_expires_at > now())<br>authenticated: user_id = (SELECT auth.uid()) OR public.is_admin(auth.uid()) | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() |
 | `feature_flags` | enabled | public: true | — | — | — |
 | `file_scan_logs` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'dev'::app_role) | — | — | — |
-| `follow_up_reminders` | enabled | public: user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: seller_id = auth.uid() | public: user_id = auth.uid()<br>authenticated: seller_id = auth.uid() | public: user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: seller_id = auth.uid() | public: user_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: seller_id = auth.uid() |
+| `follow_up_reminders` | enabled | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() |
 | `future_stock_entries` | enabled | authenticated: true<br>authenticated: EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') ) | authenticated: EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') )<br>authenticated: EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager', 'vendedor') ) | authenticated: EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') ) | authenticated: EXISTS ( SELECT 1 FROM public.user_roles ur WHERE ur.user_id = auth.uid() AND ur.role IN ('admin', 'manager') ) |
-| `generated_mockups` | enabled | public: seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: seller_id = auth.uid() | public: seller_id = auth.uid()<br>authenticated: seller_id = auth.uid() | public: seller_id = auth.uid()<br>authenticated: seller_id = auth.uid() | public: seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: seller_id = auth.uid() |
+| `generated_mockups` | enabled | authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() | public: seller_id = auth.uid()<br>authenticated: seller_id = auth.uid() | authenticated: seller_id = auth.uid() |
 | `geo_allowed_countries` | enabled | public: true<br>public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role) |
 | `hardening_health_snapshots` | enabled | authenticated: public.is_dev(auth.uid()) | — | — | — |
 | `health_probe_runs` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
@@ -145,7 +145,7 @@
 | `mcp_api_keys` | forced | authenticated: public.is_dev(auth.uid()) | authenticated: false | authenticated: false | authenticated: false |
 | `mcp_full_grantors` | enabled | authenticated: public.is_admin_strict(auth.uid())<br>authenticated: public.is_dev(auth.uid()) | authenticated: public.is_admin_strict(auth.uid()) | authenticated: public.is_admin_strict(auth.uid()) | authenticated: public.is_admin_strict(auth.uid()) |
 | `mcp_key_auto_revocations` | enabled | public: public.is_dev(auth.uid()) | — | — | — |
-| `mockup_drafts` | enabled | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() |
+| `mockup_drafts` | enabled | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() | authenticated: user_id = auth.uid() |
 | `mockup_prompt_configs` | enabled | public: public.can_manage(auth.uid())<br>public: auth.uid() IS NOT NULL AND is_active = true<br>public: public.has_role(auth.uid(), 'admin') | public: public.can_manage(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | public: public.can_manage(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | public: public.can_manage(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') |
 | `mockup_prompt_history` | enabled | public: public.can_manage(auth.uid())<br>public: auth.uid() IS NOT NULL<br>public: public.has_role(auth.uid(), 'admin') | public: public.can_manage(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | public: public.can_manage(auth.uid()) | public: public.can_manage(auth.uid()) |
 | `mockup_templates` | enabled | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id | public: auth.uid() = user_id<br>public: auth.uid() = user_id |
@@ -210,9 +210,9 @@
 | `product_groups` | enabled | public: true<br>authenticated: public.has_role(auth.uid(), 'admin')<br>authenticated: true | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
 | `product_novelties` | enabled | public: true<br>public: has_role(auth.uid(), 'admin')<br>public: true | public: has_role(auth.uid(), 'admin')<br>public: true | public: has_role(auth.uid(), 'admin')<br>public: true | public: has_role(auth.uid(), 'admin')<br>public: true |
 | `product_price_freshness_overrides` | enabled | authenticated: true | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.has_role(auth.uid(), 'admin') |
-| `product_sync_logs` | enabled | authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true<br>public: public.has_role(auth.uid(), 'admin') | service_role: true<br>public: public.has_role(auth.uid(), 'admin') | service_role: true | service_role: true |
-| `product_views` | enabled | public: has_role(auth.uid(), 'admin')<br>public: seller_id = auth.uid()<br>authenticated: seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | public: seller_id = auth.uid()<br>authenticated: seller_id = auth.uid() | — | — |
-| `products` | enabled | public: true<br>authenticated: is_active = true<br>authenticated: public.has_role(auth.uid(), 'admin')<br>service_role: true | public: true<br>service_role: true | public: true<br>service_role: true | public: true<br>service_role: true |
+| `product_sync_logs` | enabled | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | — | — |
+| `product_views` | enabled | authenticated: seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: seller_id = auth.uid() | — | — |
+| `products` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `profiles` | enabled | public: auth.uid() = user_id<br>authenticated: is_gerente_pa() AND pa_id = current_user_pa_id()<br>authenticated: is_gestor_compras() AND cooperativa_id = current_user_cooperativa_id()<br>authenticated: user_id = auth.uid() OR is_admin(auth.uid())<br>public: public.has_role(auth.uid(), 'admin') | public: auth.uid() = user_id<br>authenticated: user_id = auth.uid() | public: auth.uid() = user_id<br>public: public.has_role(auth.uid(), 'admin')<br>authenticated: user_id = auth.uid()<br>public: EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.role IN ('admin', 'supervisor'))<br>public: public.has_role((SELECT auth.uid()), 'admin'::public.app_role) OR public.has_role((SELECT auth.uid()), 'supervisor'::public.app_role | — |
 | `public_token_failures` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) | service_role: true | — | — |
 | `push_subscriptions` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id | public: auth.uid() = user_id |
@@ -233,8 +233,8 @@
 | `quote_items` | enabled | authenticated: EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'ad<br>authenticated: EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'ad<br>public: can_view_all_sales() OR EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_items.quote_id AND ( q.seller_id = auth.uid() OR ( | authenticated: EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'ad<br>public: can_view_all_sales() OR EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_items.quote_id AND q.seller_id = auth.uid() ) | authenticated: EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'ad<br>public: can_view_all_sales() OR EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_items.quote_id AND ( q.seller_id = auth.uid() OR ( | authenticated: EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND (q.seller_id = auth.uid() OR public.has_role(auth.uid(), 'ad<br>public: can_view_all_sales() OR EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_items.quote_id AND q.seller_id = auth.uid() ) |
 | `quote_number_counters` | enabled | public: false | public: false | public: false | public: false |
 | `quote_save_idempotency` | enabled | authenticated: (SELECT auth.uid()) = actor_id | authenticated: (SELECT auth.uid()) = actor_id AND EXISTS ( SELECT 1 FROM public.quotes q WHERE q.id = quote_id AND q.seller_id = (SELECT aut | — | — |
-| `quote_templates` | enabled | public: seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: is_public OR created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | public: seller_id = auth.uid()<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | public: seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | public: seller_id = auth.uid() OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') |
-| `quotes` | enabled | public: true<br>authenticated: seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: (deleted_at IS NULL) AND (can_view_all_sales() OR (has_role(auth.uid(), 'supervisor'::app_role) AND ((organization_id IS NULL<br>authenticated: (deleted_at IS NULL) AND ((has_role(auth.uid(), 'gerente_pa'::app_role) AND (pa_id = get_user_pa_id())) OR (has_role(auth.uid | public: true<br>authenticated: seller_id = auth.uid()<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid() | public: true<br>authenticated: seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR org | public: true<br>public: (seller_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid() |
+| `quote_templates` | enabled | authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: is_public OR created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') | authenticated: public.can_view_all_sales() OR seller_id = auth.uid()<br>authenticated: created_by = auth.uid() OR seller_id = auth.uid()<br>authenticated: public.has_role(auth.uid(), 'admin') |
+| `quotes` | enabled | authenticated: seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: (deleted_at IS NULL) AND (can_view_all_sales() OR (has_role(auth.uid(), 'supervisor'::app_role) AND ((organization_id IS NULL<br>authenticated: (deleted_at IS NULL) AND ((has_role(auth.uid(), 'gerente_pa'::app_role) AND (pa_id = get_user_pa_id())) OR (has_role(auth.uid | authenticated: seller_id = auth.uid()<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid() | authenticated: seller_id = auth.uid() OR public.has_role(auth.uid(), 'admin')<br>authenticated: public.can_view_all_sales() OR (public.has_role(auth.uid(),'supervisor'::public.app_role) AND (organization_id IS NULL OR org | public: (seller_id = auth.uid()) OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.can_view_all_sales() OR seller_id = auth.uid() |
 | `rate_limits` | enabled | public: true | — | — | — |
 | `redis_config` | enabled | public: true | — | — | — |
 | `request_rate_limits` | enabled | service_role: true<br>authenticated: public.is_dev(auth.uid()) | service_role: true | service_role: true | service_role: true |
@@ -300,7 +300,7 @@
 | `step_up_challenges` | enabled | public: auth.uid() = user_id | — | — | — |
 | `step_up_tokens` | enabled | public: auth.uid() = user_id | — | — | — |
 | `store_rewards` | enabled | public: auth.uid() IS NOT NULL AND is_active = true | — | — | — |
-| `suppliers` | enabled | public: true | public: true | public: true | public: true |
+| `suppliers` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
 | `sync_jobs` | enabled | public: auth.uid() = created_by | — | — | — |
 | `system_settings` | enabled | authenticated: true<br>public: auth.role() = 'authenticated'<br>public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: public.is_supervisor_or_above(auth.uid())<br>authenticated: key = 'freight_table' | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) | public: EXISTS ( SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND (profiles.role = 'admin' OR profiles.role = 'dev') )<br>authenticated: public.is_supervisor_or_above(auth.uid()) |
 | `t_ids` | não encontrado | sem RLS | sem RLS | sem RLS | sem RLS |
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 413 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 412 arquivo(s)
 
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simulacoes_auditoria.py`
 - `docs/execucao/auditoria-planejamento-2026-10-13/reproducao/sicoob_simular_rls_20261013.py`
@@ -472,7 +472,7 @@
 - `supabase/functions/send-scheduled-reports/index.ts`
 - `supabase/functions/send-transactional-email/index.ts`
 - `supabase/functions/send-transactional-email/resolve.ts`
-- … +263 (lista completa em `context.json`)
+- … +262 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -505,7 +505,6 @@
 - `audit_sicoob_order_item_changes`
 - `audit_sicoob_order_status_change`
 - `audit_sicoob_rls_policies`
-- `audit_trigger_func`
 - `audit_user_role_changes`
 - `auto_block_extreme_offenders`
 - `auto_revoke_orphan_full_keys`
@@ -643,7 +642,6 @@
 - `get_query_telemetry_p95`
 - `get_quote_save_idempotent_replay`
 - `get_quote_token_by_value`
-- `get_record_history`
 - `get_sicoob_access_state`
 - `get_sicoob_approval_delivery_summary`
 - `get_sicoob_consolidation_sellers`
@@ -1016,17 +1014,11 @@ Middleware matcher (Next.js): nenhum
 |---|---|
 | `webhook_configs` | `is_active` |
 | `push_subscriptions` | `is_active` |
-| `categories` | `active` |
-| `categories` | `deleted_at` |
-| `suppliers` | `active` |
-| `suppliers` | `deleted_at` |
-| `products` | `is_active` |
-| `products` | `deleted_at` |
-| `quotes` | `deleted_at` |
-| `quotes` | `is_active` |
 | `profiles` | `is_active` |
 | `profiles` | `deleted_at` |
 | `personalization_techniques` | `is_active` |
+| `quotes` | `deleted_at` |
+| `quotes` | `is_active` |
 | `personalization_locations` | `is_active` |
 | `personalization_sizes` | `is_active` |
 | `product_components` | `is_active` |
@@ -1039,6 +1031,7 @@ Middleware matcher (Next.js): nenhum
 | `product_group_components` | `is_active` |
 | `product_group_locations` | `is_active` |
 | `product_group_location_techniques` | `is_active` |
+| `products` | `deleted_at` |
 | `achievements` | `is_active` |
 | `store_rewards` | `is_active` |
 | `user_rewards` | `is_active` |
@@ -1046,9 +1039,10 @@ Middleware matcher (Next.js): nenhum
 | `user_allowed_ips` | `is_active` |
 | `geo_allowed_countries` | `is_active` |
 | `clients` | `deleted_at` |
+| `suppliers` | `deleted_at` |
+| `categories` | `deleted_at` |
 | `companies` | `is_active` |
 | `company_contacts` | `is_active` |
-| `category_icons` | `is_active` |
 | `color_groups` | `is_active` |
 | `color_variations` | `is_active` |
 | `color_nuances` | `is_active` |
@@ -1056,6 +1050,7 @@ Middleware matcher (Next.js): nenhum
 | `ip_whitelist` | `is_active` |
 | `city_whitelist` | `is_active` |
 | `mockup_prompt_configs` | `is_active` |
+| `category_icons` | `is_active` |
 | `organizations` | `is_active` |
 | `kit_templates` | `is_active` |
 | `outbound_webhooks` | `active` |
@@ -1097,18 +1092,13 @@ Middleware matcher (Next.js): nenhum
 | `webhook_configs` | `created_at`, `updated_at` |
 | `webhook_logs` | `created_at` |
 | `push_subscriptions` | `created_at` |
-| `saved_filters` | `created_at`, `updated_at` |
-| `categories` | `created_at` |
-| `suppliers` | `created_at` |
-| `products` | `created_at`, `updated_at` |
-| `quotes` | `created_at`, `updated_at` |
 | `profiles` | `created_at`, `updated_at` |
 | `bitrix_clients` | `created_at`, `updated_at` |
 | `bitrix_deals` | `created_at` |
 | `personalization_techniques` | `created_at`, `updated_at` |
+| `quotes` | `created_at`, `updated_at` |
 | `quote_items` | `created_at`, `updated_at` |
 | `quote_item_personalizations` | `created_at`, `updated_at` |
-| `product_sync_logs` | `created_at` |
 | `personalization_locations` | `created_at` |
 | `personalization_sizes` | `created_at` |
 | `product_components` | `created_at`, `updated_at` |
@@ -1122,20 +1112,14 @@ Middleware matcher (Next.js): nenhum
 | `personalization_simulations` | `created_at`, `updated_at` |
 | `expert_conversations` | `created_at`, `updated_at` |
 | `expert_messages` | `created_at` |
-| `generated_mockups` | `created_at` |
 | `seller_gamification` | `created_at`, `updated_at` |
 | `achievements` | `created_at` |
-| `product_views` | `created_at` |
-| `search_analytics` | `created_at` |
-| `quote_templates` | `created_at`, `created_by`, `updated_at` |
 | `quote_history` | `created_at` |
 | `quote_approval_tokens` | `created_at`, `updated_at` |
 | `orders` | `created_at`, `updated_at` |
 | `order_items` | `created_at` |
 | `order_history` | `created_at` |
 | `sales_goals` | `created_at`, `updated_at` |
-| `follow_up_reminders` | `created_at` |
-| `audit_log` | `created_at` |
 | `sync_jobs` | `created_at`, `created_by` |
 | `quote_comments` | `created_at`, `updated_at` |
 | `user_filter_presets` | `created_at` |
@@ -1162,34 +1146,38 @@ Middleware matcher (Next.js): nenhum
 | `geo_allowed_countries` | `created_at`, `created_by` |
 | `security_settings` | `updated_at`, `updated_by` |
 | `collections` | `created_at`, `updated_at` |
-| `mockup_drafts` | `created_at`, `updated_at` |
 | `companies` | `created_at`, `created_by`, `updated_at`, `updated_by` |
 | `company_contacts` | `created_at`, `updated_at` |
 | `contact_phones` | `created_at` |
 | `contact_emails` | `created_at` |
 | `company_addresses` | `created_at`, `updated_at` |
-| `category_icons` | `created_at`, `updated_at` |
 | `color_groups` | `created_at`, `updated_at` |
 | `color_variations` | `created_at`, `updated_at` |
 | `color_nuances` | `created_at`, `updated_at` |
 | `product_novelties` | `created_at`, `updated_at` |
 | `future_stock_entries` | `created_at`, `created_by`, `updated_at`, `updated_by` |
-| `art_file_attachments` | `created_at`, `updated_at` |
+| `follow_up_reminders` | `created_at` |
 | `simulator_wizard_drafts` | `created_at`, `updated_at` |
 | `seller_carts` | `created_at`, `updated_at` |
 | `seller_cart_items` | `created_at`, `updated_at` |
 | `magic_up_generations` | `created_at` |
 | `mockup_templates` | `created_at`, `updated_at` |
+| `generated_mockups` | `created_at` |
 | `ip_whitelist` | `created_at`, `created_by`, `updated_at` |
 | `city_whitelist` | `created_at`, `created_by`, `updated_at` |
 | `access_blocked_log` | `created_at` |
 | `access_security_settings` | `updated_at`, `updated_by` |
 | `mockup_prompt_configs` | `created_at`, `updated_at` |
 | `cart_templates` | `created_at`, `updated_at` |
+| `mockup_drafts` | `created_at`, `updated_at` |
+| `category_icons` | `created_at`, `updated_at` |
+| `product_views` | `created_at` |
 | `query_telemetry` | `created_at` |
 | `video_variant_links` | `created_at` |
 | `organizations` | `created_at`, `updated_at` |
 | `organization_members` | `created_at`, `updated_at` |
+| `saved_filters` | `created_at`, `updated_at` |
+| `quote_templates` | `created_at`, `created_by`, `updated_at` |
 | `custom_kits` | `created_at`, `updated_at` |
 | `kit_share_tokens` | `created_at`, `updated_at` |
 | `permissions` | `created_at`, `updated_at` |
@@ -1205,6 +1193,9 @@ Middleware matcher (Next.js): nenhum
 | `request_rate_limits` | `created_at`, `updated_at` |
 | `bot_detection_log` | `created_at` |
 | `ip_access_control` | `created_at`, `created_by`, `updated_at` |
+| `art_file_attachments` | `created_at`, `updated_at` |
+| `product_sync_logs` | `created_at` |
+| `search_analytics` | `created_at` |
 | `saved_trends_views` | `created_at`, `updated_at` |
 | `ai_insights_cache` | `created_at` |
 | `ai_usage_events` | `created_at` |
@@ -1320,6 +1311,7 @@ Middleware matcher (Next.js): nenhum
 | `sicoob_delivery_destinations` | `created_at` |
 | `sicoob_delivery_allocations` | `updated_at` |
 | `sicoob_kit_quote_requests` | `created_at` |
+| `audit_log` | `created_at` |
 | `sicoob_approval_deliveries` | `created_at`, `updated_at` |
 | `sicoob_document_registry` | `created_at` |
 | `order_duplicate_requests` | `created_at` |
@@ -1375,15 +1367,11 @@ Middleware matcher (Next.js): nenhum
 
 | Tabela | Coluna |
 |---|---|
-| `suppliers` | `cnpj` |
-| `suppliers` | `email` |
-| `suppliers` | `phone` |
 | `profiles` | `email` |
 | `profiles` | `phone` |
 | `bitrix_clients` | `email` |
 | `bitrix_clients` | `phone` |
 | `bitrix_clients` | `address` |
-| `audit_log` | `ip_address` |
 | `password_reset_requests` | `email` |
 | `user_allowed_ips` | `ip_address` |
 | `login_attempts` | `email` |
@@ -1421,6 +1409,7 @@ Middleware matcher (Next.js): nenhum
 | `sicoob_manager_audit` | `ip_address` |
 | `quote_audit_logs` | `ip_address` |
 | `admin_audit_log` | `ip_address` |
+| `audit_log` | `ip_address` |
 | `sicoob_invitations` | `email` |
 | `espelho_fornecedores` | `cnpj` |
 | `espelho_transportadoras` | `cnpj` |
@@ -1450,7 +1439,7 @@ Middleware matcher (Next.js): nenhum
 | Tabela | Coluna | Tipo |
 |---|---|---|
 | `webhook_configs` | `total_calls` | `INT` |
-| `products` | `price` | `NUMERIC(12,2)` |
+| `bitrix_clients` | `total_spent` | `numeric(12,2)` |
 | `quotes` | `subtotal` | `numeric` |
 | `quotes` | `discount_percent` | `numeric` |
 | `quotes` | `discount_amount` | `numeric` |
@@ -1461,15 +1450,12 @@ Middleware matcher (Next.js): nenhum
 | `quotes` | `taxes_included` | `text[]` |
 | `quotes` | `taxes_pending` | `text[]` |
 | `quotes` | `tax_note` | `text` |
-| `bitrix_clients` | `total_spent` | `numeric(12,2)` |
 | `quote_items` | `subtotal` | `numeric` |
 | `quote_items` | `price_confirmed_at` | `timestamptz` |
 | `quote_items` | `price_changed` | `boolean` |
 | `quote_item_personalizations` | `total_cost` | `numeric` |
 | `personalization_sizes` | `price_modifier` | `NUMERIC(5,2)` |
 | `seller_gamification` | `total_activities` | `INTEGER` |
-| `quote_templates` | `discount_percent` | `numeric` |
-| `quote_templates` | `discount_amount` | `numeric` |
 | `orders` | `subtotal` | `numeric` |
 | `orders` | `discount_amount` | `numeric` |
 | `orders` | `shipping_cost` | `numeric` |
@@ -1480,6 +1466,8 @@ Middleware matcher (Next.js): nenhum
 | `sync_jobs` | `total` | `INTEGER` |
 | `companies` | `total_pedidos` | `INTEGER` |
 | `companies` | `total_gasto` | `NUMERIC` |
+| `quote_templates` | `discount_percent` | `numeric` |
+| `quote_templates` | `discount_amount` | `numeric` |
 | `custom_kits` | `total_price` | `numeric` |
 | `ai_usage_logs` | `total_tokens` | `integer` |
 | `collection_items` | `price_at_save` | `NUMERIC` |

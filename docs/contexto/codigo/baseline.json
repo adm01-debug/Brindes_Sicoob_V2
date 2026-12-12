@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "98554cb05fa534bb3af5e7c1270704bc5505ddaf",
+  "commit": "3932422ab008e57ee4a312afd9e2f77499d84c18",
   "branch": "main",
-  "data_commit": "2026-12-12T06:19:02Z",
+  "data_commit": "2026-12-12T08:58:34-03:00",
   "remote": "https://github.com/adm01-debug/Brindes_Sicoob_V2",
   "ultimos_commits": [
+   {
+    "sha": "3932422",
+    "data": "2026-12-12",
+    "assunto": "chore(etapa9): arquiva 14 migrations superadas e libera o gate de imutabilidade para arquivamento intacto (recupera #906"
+   },
    {
     "sha": "98554cb",
     "data": "2026-12-12",
@@ -126,14 +131,9 @@
     "sha": "8a011d7",
     "data": "2026-12-11",
     "assunto": "chore(docs): PLB-27 em andamento e ADM-18 confirmado resolvido (#881)"
-   },
-   {
-    "sha": "e768c6d",
-    "data": "2026-12-11",
-    "assunto": "chore(docs): reconciliar indice de lacunas com evidencias atuais (#879)"
    }
   ],
-  "arquivos_mudados_7d": 1198,
+  "arquivos_mudados_7d": 1187,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/admin",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/execucao/evidencias",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/pages/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "scripts/db/apply-sicoob-migrations.mjs",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/execucao/lacunas-funcionalidades-2026-10-11/07-edge-functions-integracoes.md",
@@ -274,6 +274,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/servicos.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/kit-builder/FreightEstimator.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/send-notification/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5932,
+  "arquivos_total": 5934,
   "arquivos_codigo": 3692,
-  "linhas_codigo": 572478,
+  "linhas_codigo": 572530,
   "rotas": 168,
   "rotas_http_backend": 13,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 435,
   "edge_functions": 113,
   "tabelas": 315,
-  "migrations": 732,
+  "migrations": 718,
   "cron_jobs": 45,
   "testes": 1230,
   "workflows": 21,
   "scripts": 139,
-  "docs_md": 981
+  "docs_md": 983
  },
  "por_pasta": {
   "docs/execucao": {
@@ -544,7 +544,7 @@
   },
   "scripts/check-migration-immutability.mjs": {
    "arquivos": 1,
-   "linhas": 122
+   "linhas": 139
   },
   "scripts/check-npm-audit.mjs": {
    "arquivos": 1,
@@ -1028,7 +1028,7 @@
   },
   "tests/scripts": {
    "arquivos": 48,
-   "linhas": 5033
+   "linhas": 5068
   },
   "tests/search": {
    "arquivos": 1,
@@ -1425,13 +1425,10 @@
   ],
   "tabelas_com_drift_migration_vs_types": [
    "admin_settings",
-   "art_file_attachments",
-   "audit_log",
    "cms_config",
    "collections",
    "cost_centers",
    "e2e_cleanup_rate_limit",
-   "follow_up_reminders",
    "magic_up_generations",
    "mockup_prompt_configs",
    "mockup_prompt_history",
@@ -1447,15 +1444,12 @@
    "product_component_location_techniques",
    "product_component_locations",
    "product_components",
-   "product_sync_logs",
    "profiles",
    "qa_run_steps",
    "qa_runs",
    "quote_approval_tokens",
    "quote_comments",
    "quote_items",
-   "quotes",
-   "saved_filters",
    "scheduled_notifications",
    "scheduled_reports",
    "search_analytics",

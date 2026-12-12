@@ -8,7 +8,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 732,
+ "migrations": 718,
  "seeds": [],
  "avisos": [
   "59 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -26,10 +26,13 @@
    "vendedor",
    "supervisor",
    "dev",
+   "supervisor",
+   "dev",
    "gestor_compras",
    "gerente_pa",
-   "comprador_pac",
-   "comprador_singular",
+   "gestor_compras",
+   "gerente_pa",
+   "vendedor",
    "comprador_pac",
    "comprador_singular"
   ],
@@ -141,7 +144,6 @@
   "audit_sicoob_order_item_changes",
   "audit_sicoob_order_status_change",
   "audit_sicoob_rls_policies",
-  "audit_trigger_func",
   "audit_user_role_changes",
   "auto_block_extreme_offenders",
   "auto_revoke_orphan_full_keys",
@@ -249,7 +251,6 @@
   "enqueue_sicoob_approval_notifications",
   "ensure_admin_audit_log_partitions",
   "ensure_default_favorite_list",
-  "ensure_single_default_filter",
   "escalate_sicoob_order_above_board_ceiling",
   "execute_role_migration_batch",
   "fill_integration_credential_metadata",
@@ -287,7 +288,6 @@
   "get_query_telemetry_p95",
   "get_quote_save_idempotent_replay",
   "get_quote_token_by_value",
-  "get_record_history",
   "get_sicoob_access_state",
   "get_sicoob_approval_delivery_summary",
   "get_sicoob_consolidation_sellers",
@@ -328,7 +328,6 @@
   "increment_row_version",
   "increment_webhook_endpoint_metrics",
   "inspect_query_plan",
-  "invalidate_approval_token",
   "invalidate_used_approval_token",
   "is_admin",
   "is_admin_strict",
@@ -541,7 +540,6 @@
   "trg_workspace_notification_push",
   "trim_connection_test_history",
   "update_notification_updated_at",
-  "update_saved_filters_updated_at",
   "update_updated_at_column",
   "upsert_sicoob_order_shipment",
   "user_can_access_cooperativa",
@@ -624,13 +622,6 @@
    "funcao": "create_default_notification_preferences"
   },
   {
-   "nome": "audit_bitrix_clients",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "bitrix_clients",
-   "funcao": "audit_trigger_func"
-  },
-  {
    "nome": "update_bitrix_clients_updated_at",
    "quando": "before",
    "evento": "update",
@@ -671,13 +662,6 @@
    "evento": "update",
    "tabela": "catalog_marketing_terms",
    "funcao": "handle_updated_at"
-  },
-  {
-   "nome": "update_category_icons_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "category_icons",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "update_city_whitelist_updated_at",
@@ -890,13 +874,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_follow_up_reminders_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "follow_up_reminders",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "update_future_stock_entries_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1044,13 +1021,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "update_mockup_drafts_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "mockup_drafts",
-   "funcao": "update_updated_at_column"
-  },
-  {
    "nome": "trg_log_mockup_prompt_change",
    "quando": "before",
    "evento": "update",
@@ -1119,13 +1089,6 @@
    "evento": "update",
    "tabela": "order_items",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "audit_orders",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "orders",
-   "funcao": "audit_trigger_func"
   },
   {
    "nome": "set_order_number",
@@ -1380,13 +1343,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "audit_products",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "products",
-   "funcao": "audit_trigger_func"
-  },
-  {
    "nome": "products_search_vector_trigger",
    "quando": "before",
    "evento": "insert or update",
@@ -1399,13 +1355,6 @@
    "evento": "update",
    "tabela": "products",
    "funcao": "log_price_change"
-  },
-  {
-   "nome": "update_products_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "products",
-   "funcao": "update_updated_at_column"
   },
   {
    "nome": "aaa_guard_profile_authority_fields",
@@ -1471,13 +1420,6 @@
    "funcao": "guard_local_quote_approval_token"
   },
   {
-   "nome": "trigger_invalidate_token",
-   "quando": "before",
-   "evento": "update of approved",
-   "tabela": "quote_approval_tokens",
-   "funcao": "invalidate_approval_token"
-  },
-  {
    "nome": "tr_quote_consolidations_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1539,13 +1481,6 @@
    "evento": "insert or update or delete",
    "tabela": "quotes",
    "funcao": "guard_quote_governance_write"
-  },
-  {
-   "nome": "audit_quotes",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "quotes",
-   "funcao": "audit_trigger_func"
   },
   {
    "nome": "set_quote_number",
@@ -1667,32 +1602,11 @@
    "funcao": "guard_quote_price_attestation"
   },
   {
-   "nome": "audit_sales_goals",
-   "quando": "after",
-   "evento": "insert or update or delete",
-   "tabela": "sales_goals",
-   "funcao": "audit_trigger_func"
-  },
-  {
    "nome": "update_sales_goals_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "sales_goals",
    "funcao": "update_updated_at_column"
-  },
-  {
-   "nome": "trigger_saved_filters_updated_at",
-   "quando": "before",
-   "evento": "update",
-   "tabela": "saved_filters",
-   "funcao": "update_saved_filters_updated_at"
-  },
-  {
-   "nome": "trigger_single_default_filter",
-   "quando": "before",
-   "evento": "insert or update of is_default",
-   "tabela": "saved_filters",
-   "funcao": "ensure_single_default_filter"
   },
   {
    "nome": "update_saved_trends_views_updated_at",
@@ -2318,11 +2232,6 @@
   }
  ],
  "buckets": [
-  {
-   "nome": "art-files",
-   "criado_em_sql": true,
-   "usado_em": 0
-  },
   {
    "nome": "avatars",
    "criado_em_sql": true,
@@ -4536,22 +4445,8 @@
      "default": null,
      "ref": null
     },
-    "file_name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "file_path": {
      "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "file_size": {
-     "tipo": "integer",
      "nn": true,
      "pk": false,
      "default": null,
@@ -4560,13 +4455,6 @@
     "file_size_bytes": {
      "tipo": "bigint",
      "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "file_type": {
-     "tipo": "text",
-     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -4609,20 +4497,6 @@
     "original_name": {
      "tipo": "text",
      "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "product_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "product_name": {
-     "tipo": "text",
-     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -4676,13 +4550,6 @@
      "default": "'pending_review'",
      "ref": null
     },
-    "storage_path": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "updated_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -4709,24 +4576,6 @@
    "policies": [
     {
      "nome": "art_file_attachments_select_scope",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete their own art files",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can insert their own art files",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own art files",
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
@@ -4776,7 +4625,7 @@
     "quote_item_id->quote_items",
     "reviewed_by->auth"
    ],
-   "criada_em": "20260208141021_e00ee7e7-b3de-48ee-a167-1d5676607369.sql",
+   "criada_em": "20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql",
    "colunas_types": {
     "created_at": "string",
     "file_extension": "string | null",
@@ -4800,14 +4649,7 @@
     "version_number": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "product_id",
-     "product_name",
-     "file_name",
-     "file_type",
-     "file_size",
-     "storage_path"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -4975,13 +4817,6 @@
      "default": null,
      "ref": null
     },
-    "changed_fields": {
-     "tipo": "text[]",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -5031,20 +4866,6 @@
      "default": null,
      "ref": null
     },
-    "record_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "table_name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "user_agent": {
      "tipo": "text",
      "nn": false,
@@ -5063,27 +4884,9 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admin can view all audit logs",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "admin_le_audit_log",
      "comando": "select",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins can view all audit logs",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated users can insert audit logs",
-     "comando": "insert",
-     "para": "public",
      "tipo": "permissive"
     },
     {
@@ -5091,31 +4894,9 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view own audit logs",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own audit logs",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [
-    {
-     "nome": "idx_audit_log_action",
-     "colunas": "action",
-     "unico": false
-    },
-    {
-     "nome": "idx_audit_log_created",
-     "colunas": "created_at DESC",
-     "unico": false
-    },
     {
      "nome": "idx_audit_log_created_at",
      "colunas": "created_at desc",
@@ -5127,21 +4908,6 @@
      "unico": false
     },
     {
-     "nome": "idx_audit_log_record",
-     "colunas": "record_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_audit_log_table",
-     "colunas": "table_name",
-     "unico": false
-    },
-    {
-     "nome": "idx_audit_log_user",
-     "colunas": "user_id",
-     "unico": false
-    },
-    {
      "nome": "idx_audit_log_user_id",
      "colunas": "user_id",
      "unico": false
@@ -5150,7 +4916,7 @@
    "fks": [
     "user_id->auth"
    ],
-   "criada_em": "20251227100004_audit_log_universal.sql",
+   "criada_em": "20260916190000_create_audit_log.sql",
    "colunas_types": {
     "action": "string",
     "created_at": "string",
@@ -5164,11 +4930,7 @@
     "user_id": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "table_name",
-     "record_id",
-     "changed_fields"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -5412,7 +5174,6 @@
     "bitrix-sync"
    ],
    "triggers": [
-    "audit_bitrix_clients",
     "update_bitrix_clients_updated_at"
    ],
    "sem_rls": false,
@@ -6576,79 +6337,16 @@
   },
   "categories": {
    "colunas": {
-    "active": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "TRUE",
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "NOW()",
-     "ref": null
-    },
     "deleted_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": "NULL",
      "ref": null
-    },
-    "description": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "icon": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "parent_id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "categories"
-    },
-    "sort_order": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
     }
    },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allow all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "rls": false,
+   "policies": [],
    "indices": [
     {
      "nome": "idx_categories_deleted_at",
@@ -6656,10 +6354,8 @@
      "unico": false
     }
    ],
-   "fks": [
-    "parent_id->categories"
-   ],
-   "criada_em": "20250102000000_gifts_production.sql",
+   "fks": [],
+   "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [
     "categories-api",
@@ -6736,12 +6432,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Admins can manage category icons",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins can update category icons",
      "comando": "update",
      "para": "authenticated",
@@ -6752,17 +6442,11 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Anyone can view category icons",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
    "indices": [],
    "fks": [],
-   "criada_em": "20260108173818_1d94da3e-0e58-473c-a297-989205f387a8.sql",
+   "criada_em": "20260305220938_80f39c81-955b-4452-bbeb-4d133bd3009f.sql",
    "colunas_types": {
     "category_name": "string",
     "created_at": "string",
@@ -6778,9 +6462,7 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [
-    "update_category_icons_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -13299,13 +12981,6 @@
   },
   "follow_up_reminders": {
    "colunas": {
-    "client_id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": "bitrix_clients"
-    },
     "completed_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -13318,13 +12993,6 @@
      "nn": true,
      "pk": false,
      "default": "now()",
-     "ref": null
-    },
-    "description": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
      "ref": null
     },
     "id": {
@@ -13355,22 +13023,8 @@
      "default": null,
      "ref": null
     },
-    "priority": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": "'medium'",
-     "ref": null
-    },
     "quote_id": {
      "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "reminder_date": {
-     "tipo": "timestamp with time zone",
      "nn": true,
      "pk": false,
      "default": null,
@@ -13410,52 +13064,14 @@
      "pk": false,
      "default": "''",
      "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "user_id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
     }
    },
    "rls": true,
    "policies": [
     {
-     "nome": "Users can create their own reminders",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete their own reminders",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can manage own reminders",
      "comando": "all",
      "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own reminders",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own reminders",
-     "comando": "select",
-     "para": "public",
      "tipo": "permissive"
     }
    ],
@@ -13463,11 +13079,6 @@
     {
      "nome": "idx_follow_up_pending",
      "colunas": "is_sent, scheduled_for",
-     "unico": false
-    },
-    {
-     "nome": "idx_follow_up_reminders_client",
-     "colunas": "client_id",
      "unico": false
     },
     {
@@ -13479,19 +13090,13 @@
      "nome": "idx_follow_up_reminders_seller_scheduled",
      "colunas": "seller_id, scheduled_for DESC",
      "unico": false
-    },
-    {
-     "nome": "idx_follow_up_reminders_user_date",
-     "colunas": "user_id, reminder_date",
-     "unico": false
     }
    ],
    "fks": [
-    "client_id->bitrix_clients",
     "quote_id->quotes",
     "seller_id->auth"
    ],
-   "criada_em": "20251220181526_70f76277-b962-4a6f-a7b5-f977d86e86b2.sql",
+   "criada_em": "20260317214344_7220ff37-54d9-40bb-84f7-024f87321175.sql",
    "colunas_types": {
     "completed_at": "string | null",
     "created_at": "string",
@@ -13507,23 +13112,14 @@
     "title": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "user_id",
-     "client_id",
-     "description",
-     "reminder_date",
-     "priority",
-     "updated_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
    "usada_em_edges": [
     "quote-followup-reminders"
    ],
-   "triggers": [
-    "update_follow_up_reminders_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -13879,26 +13475,8 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Sellers can create their own mockups",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can delete their own mockups",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Sellers can update their own mockups",
      "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can view their own mockups",
-     "comando": "select",
      "para": "public",
      "tipo": "permissive"
     },
@@ -13909,29 +13487,9 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_generated_mockups_client_id",
-     "colunas": "client_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_generated_mockups_created_at",
-     "colunas": "created_at DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_generated_mockups_seller_id",
-     "colunas": "seller_id",
-     "unico": false
-    }
-   ],
-   "fks": [
-    "client_id->bitrix_clients",
-    "product_id->products",
-    "technique_id->personalization_techniques"
-   ],
-   "criada_em": "20251215011449_730d6884-f2e8-4fe0-96e6-b03c13694aa4.sql",
+   "indices": [],
+   "fks": [],
+   "criada_em": "20260312115440_59674716-1e1e-4e17-a178-d1c88a7a277f.sql",
    "colunas_types": {
     "annotations": "Json | null",
     "client_id": "string | null",
@@ -17871,50 +17429,17 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Users can create their own mockup drafts",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete their own mockup drafts",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can manage own drafts",
      "comando": "all",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "Users can update their own mockup drafts",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own mockup drafts",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
     }
    ],
-   "indices": [
-    {
-     "nome": "idx_mockup_drafts_user",
-     "colunas": "user_id, draft_key",
-     "unico": false
-    }
-   ],
+   "indices": [],
    "fks": [
-    "client_id->bitrix_clients",
-    "product_id->products",
-    "technique_id->personalization_techniques",
     "user_id->auth"
    ],
-   "criada_em": "20260107013155_66a04f90-a966-424c-a356-15f40b5f08b7.sql",
+   "criada_em": "20260304014707_95817329-52c7-48ca-960b-90a29516b4cb.sql",
    "colunas_types": {
     "client_id": "string | null",
     "client_name": "string | null",
@@ -17936,9 +17461,7 @@
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "update_mockup_drafts_updated_at"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -22753,7 +22276,6 @@
     "mcp-server"
    ],
    "triggers": [
-    "audit_orders",
     "set_order_number",
     "tr_validate_main_order_status",
     "tr_validate_order_fulfillment",
@@ -27215,13 +26737,6 @@
   },
   "product_sync_logs": {
    "colunas": {
-    "completed_at": {
-     "tipo": "timestamp with time zone",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "created_at": {
      "tipo": "timestamptz",
      "nn": true,
@@ -27255,34 +26770,6 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
-    },
-    "products_created": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "products_failed": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "products_received": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "products_updated": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
      "ref": null
     },
     "records_failed": {
@@ -27320,13 +26807,6 @@
      "default": null,
      "ref": null
     },
-    "started_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
     "status": {
      "tipo": "text",
      "nn": true,
@@ -27345,12 +26825,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can view sync logs",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins insert product sync logs",
      "comando": "insert",
      "para": "public",
@@ -27360,12 +26834,6 @@
      "nome": "Admins view product sync logs",
      "comando": "select",
      "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Service can manage sync logs",
-     "comando": "all",
-     "para": "service_role",
      "tipo": "permissive"
     }
    ],
@@ -27382,7 +26850,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20251214200524_1f519508-285c-4649-ba22-b40d67618e67.sql",
+   "criada_em": "20260416200310_2cc4af04-9203-498c-874b-d923fcfdc7fc.sql",
    "colunas_types": {
     "created_at": "string",
     "duration_ms": "number | null",
@@ -27398,14 +26866,7 @@
     "triggered_by": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "products_received",
-     "products_created",
-     "products_updated",
-     "products_failed",
-     "started_at",
-     "completed_at"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 2,
@@ -27475,24 +26936,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Admins can view all product views",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can create their own views",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can view their own views",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Users can insert own views",
      "comando": "insert",
      "para": "authenticated",
@@ -27507,18 +26950,8 @@
    ],
    "indices": [
     {
-     "nome": "idx_product_views_created_at",
-     "colunas": "created_at DESC",
-     "unico": false
-    },
-    {
      "nome": "idx_product_views_created_id",
      "colunas": "created_at DESC, id DESC",
-     "unico": false
-    },
-    {
-     "nome": "idx_product_views_product_id",
-     "colunas": "product_id",
      "unico": false
     },
     {
@@ -27530,17 +26963,10 @@
      "nome": "idx_product_views_seller_created_id",
      "colunas": "seller_id, created_at DESC, id DESC",
      "unico": false
-    },
-    {
-     "nome": "idx_product_views_seller_id",
-     "colunas": "seller_id",
-     "unico": false
     }
    ],
-   "fks": [
-    "product_id->products"
-   ],
-   "criada_em": "20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
+   "fks": [],
+   "criada_em": "20260305220938_80f39c81-955b-4452-bbeb-4d133bd3009f.sql",
    "colunas_types": {
     "created_at": "string",
     "id": "string",
@@ -27564,116 +26990,11 @@
   },
   "products": {
    "colunas": {
-    "active": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "TRUE",
-     "ref": null
-    },
-    "category_id": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "category_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "colors": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
     "deleted_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": "NULL",
-     "ref": null
-    },
-    "description": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "external_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "featured": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": true,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "images": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "is_active": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "true",
-     "ref": null
-    },
-    "is_kit": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
-    "kit_items": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "materials": {
-     "tipo": "text[]",
-     "nn": false,
-     "pk": false,
-     "default": "'{}'",
-     "ref": null
-    },
-    "metadata": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'{}'::jsonb",
      "ref": null
     },
     "min_quantity": {
@@ -27683,32 +27004,11 @@
      "default": "1",
      "ref": null
     },
-    "name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "new_arrival": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "false",
-     "ref": null
-    },
     "on_sale": {
      "tipo": "boolean",
      "nn": false,
      "pk": false,
      "default": "false",
-     "ref": null
-    },
-    "price": {
-     "tipo": "numeric(12,2)",
-     "nn": true,
-     "pk": false,
-     "default": "0",
      "ref": null
     },
     "search_vector": {
@@ -27718,127 +27018,20 @@
      "default": null,
      "ref": null
     },
-    "sku": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "stock": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
     "stock_status": {
      "tipo": "text",
      "nn": false,
      "pk": false,
      "default": "'in_stock'",
      "ref": null
-    },
-    "subcategory": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "supplier_id": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "supplier_name": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "synced_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "tags": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'{}'::jsonb",
-     "ref": null
-    },
-    "updated_at": {
-     "tipo": "timestamp with time zone",
-     "nn": true,
-     "pk": false,
-     "default": "now()",
-     "ref": null
-    },
-    "variations": {
-     "tipo": "jsonb",
-     "nn": false,
-     "pk": false,
-     "default": "'[]'::jsonb",
-     "ref": null
-    },
-    "video": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "video_url": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
     }
    },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Admins can view all products",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Allow all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Authenticated users can view products",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Service can manage products",
-     "comando": "all",
-     "para": "service_role",
-     "tipo": "permissive"
-    }
-   ],
+   "rls": false,
+   "policies": [],
    "indices": [
     {
      "nome": "idx_products_category",
      "colunas": "category",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_category_id",
-     "colunas": "category_id",
      "unico": false
     },
     {
@@ -27854,21 +27047,6 @@
     {
      "nome": "idx_products_description_trgm",
      "colunas": "description gin_trgm_ops",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_external_id",
-     "colunas": "external_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_featured",
-     "colunas": "featured",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_is_active",
-     "colunas": "is_active",
      "unico": false
     },
     {
@@ -27900,28 +27078,10 @@
      "nome": "idx_products_stock",
      "colunas": "stock_quantity",
      "unico": false
-    },
-    {
-     "nome": "idx_products_stock_status",
-     "colunas": "stock_status",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_supplier",
-     "colunas": "supplier_id",
-     "unico": false
-    },
-    {
-     "nome": "idx_products_supplier_id",
-     "colunas": "supplier_id",
-     "unico": false
     }
    ],
-   "fks": [
-    "category_id->categories",
-    "supplier_id->suppliers"
-   ],
-   "criada_em": "20250102000000_gifts_production.sql",
+   "fks": [],
+   "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [
     "categories-api",
@@ -27934,10 +27094,8 @@
     "visual-search"
    ],
    "triggers": [
-    "audit_products",
     "products_search_vector_trigger",
-    "trigger_log_price",
-    "update_products_updated_at"
+    "trigger_log_price"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -29484,13 +28642,6 @@
   },
   "quote_approval_tokens": {
    "colunas": {
-    "attempts": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
     "client_email": {
      "tipo": "text",
      "nn": false,
@@ -29531,20 +28682,6 @@
      "nn": false,
      "pk": true,
      "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "ip_address": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "is_used": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "FALSE",
      "ref": null
     },
     "quote_id": {
@@ -29674,14 +28811,7 @@
      "ref": null
     },
     "used_at": {
-     "tipo": "timestamptz",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "user_agent": {
-     "tipo": "text",
+     "tipo": "timestamp with time zone",
      "nn": false,
      "pk": false,
      "default": null,
@@ -29742,11 +28872,6 @@
    ],
    "indices": [
     {
-     "nome": "idx_approval_tokens_expires",
-     "colunas": "expires_at",
-     "unico": false
-    },
-    {
      "nome": "idx_approval_tokens_quote",
      "colunas": "quote_id",
      "unico": false
@@ -29754,11 +28879,6 @@
     {
      "nome": "idx_approval_tokens_token_status",
      "colunas": "token, status",
-     "unico": false
-    },
-    {
-     "nome": "idx_approval_tokens_used",
-     "colunas": "is_used",
      "unico": false
     },
     {
@@ -29822,11 +28942,7 @@
    "drift": {
     "so_na_migration": [
      "used_at",
-     "created_by",
-     "ip_address",
-     "user_agent",
-     "attempts",
-     "is_used"
+     "created_by"
     ],
     "so_no_types": []
    },
@@ -29840,8 +28956,7 @@
     "trg_invalidate_used_approval_token",
     "trg_notify_quote_client_response",
     "trg_set_seller_id_default_qatokens",
-    "trg_validate_approval_token_status",
-    "trigger_invalidate_token"
+    "trg_validate_approval_token_status"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -31258,30 +30373,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Sellers can create their own templates",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can delete their own templates",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can update their own templates",
-     "comando": "update",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Sellers can view their own templates",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Templates viewable by everyone in org or if public",
      "comando": "select",
      "para": "authenticated",
@@ -31309,7 +30400,7 @@
    "fks": [
     "created_by->auth"
    ],
-   "criada_em": "20251220110803_8253265f-3b2d-4dc8-af7a-6aff4aae5e72.sql",
+   "criada_em": "20260320171208_7037bbd1-0532-40f0-9d66-743f3e065127.sql",
    "colunas_types": {
     "category": "string | null",
     "created_at": "string",
@@ -31479,13 +30570,6 @@
      "default": "now()",
      "ref": null
     },
-    "created_by": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
     "deleted_at": {
      "tipo": "timestamp with time zone",
      "nn": false,
@@ -31498,13 +30582,6 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
-    },
-    "discount": {
-     "tipo": "numeric(10,2)",
-     "nn": false,
-     "pk": false,
-     "default": "0",
      "ref": null
     },
     "discount_amount": {
@@ -31589,13 +30666,6 @@
      "nn": false,
      "pk": false,
      "default": null,
-     "ref": null
-    },
-    "products": {
-     "tipo": "jsonb",
-     "nn": true,
-     "pk": false,
-     "default": "'[]'",
      "ref": null
     },
     "quote_number": {
@@ -31790,12 +30860,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Allow all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "quotes_delete_scope",
      "comando": "delete",
@@ -32011,7 +31075,7 @@
     "seller_id->auth",
     "singular_id->cooperativas"
    ],
-   "criada_em": "20250102000000_gifts_production.sql",
+   "criada_em": "20251214194907_a5a0f44d-0504-411d-842a-cb07597b6ed5.sql",
    "colunas_types": {
     "approved_at": "string | null",
     "approved_by": "string | null",
@@ -32075,11 +31139,7 @@
     "version": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "products",
-     "discount",
-     "created_by"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 19,
@@ -32101,7 +31161,6 @@
    ],
    "triggers": [
     "aaa_guard_quote_governance_write",
-    "audit_quotes",
     "set_quote_number",
     "sync_quotes_is_active",
     "tr_guard_sicoob_reorder_catalog_validity",
@@ -33172,7 +32231,6 @@
    "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
-    "audit_sales_goals",
     "update_sales_goals_updated_at"
    ],
    "sem_rls": false,
@@ -33204,13 +32262,6 @@
     "description": {
      "tipo": "text",
      "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "entity_type": {
-     "tipo": "text",
-     "nn": true,
      "pk": false,
      "default": null,
      "ref": null
@@ -33294,35 +32345,15 @@
    ],
    "indices": [
     {
-     "nome": "idx_saved_filters_default",
-     "colunas": "user_id, entity_type, is_default",
-     "unico": false
-    },
-    {
-     "nome": "idx_saved_filters_entity_type",
-     "colunas": "entity_type",
-     "unico": false
-    },
-    {
      "nome": "idx_saved_filters_user_context",
      "colunas": "user_id, context",
-     "unico": false
-    },
-    {
-     "nome": "idx_saved_filters_user_entity",
-     "colunas": "user_id, entity_type",
-     "unico": false
-    },
-    {
-     "nome": "idx_saved_filters_user_id",
-     "colunas": "user_id",
      "unico": false
     }
    ],
    "fks": [
     "user_id->auth"
    ],
-   "criada_em": "20241231000000_saved_filters.sql",
+   "criada_em": "20260317213620_f869ffe7-2023-4507-99c4-90bc90a6e84a.sql",
    "colunas_types": {
     "color": "string | null",
     "context": "string",
@@ -33337,17 +32368,12 @@
     "user_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "entity_type"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [
-    "trigger_saved_filters_updated_at",
-    "trigger_single_default_filter"
-   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -33989,11 +33015,6 @@
      "unico": false
     },
     {
-     "nome": "idx_search_analytics_search_term",
-     "colunas": "search_term",
-     "unico": false
-    },
-    {
      "nome": "idx_search_analytics_term_lower",
      "colunas": "lower(search_term",
      "unico": false
@@ -34015,7 +33036,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20251215164521_6de8b3bc-1a58-4a1c-bc1a-3dc254c0ba68.sql",
+   "criada_em": "20260416231122_95edd411-9f96-4389-a9fe-93b2d4c557d8.sql",
    "colunas_types": {
     "created_at": "string",
     "id": "string",
@@ -40564,12 +39585,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Authenticated users can upload art files",
-     "comando": "insert",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Authenticated users can upload personalization images",
      "comando": "insert",
      "para": "authenticated",
@@ -40720,12 +39735,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "Public read access for art files",
-     "comando": "select",
-     "para": "anon",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Public read access for supplier logos",
      "comando": "select",
      "para": "public",
@@ -40849,12 +39858,6 @@
      "nome": "Users can upload their own signature",
      "comando": "insert",
      "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own art files",
-     "comando": "select",
-     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -41047,107 +40050,16 @@
   },
   "suppliers": {
    "colunas": {
-    "active": {
-     "tipo": "boolean",
-     "nn": false,
-     "pk": false,
-     "default": "TRUE",
-     "ref": null
-    },
-    "cnpj": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "code": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "created_at": {
-     "tipo": "timestamptz",
-     "nn": true,
-     "pk": false,
-     "default": "NOW()",
-     "ref": null
-    },
     "deleted_at": {
      "tipo": "timestamptz",
      "nn": false,
      "pk": false,
      "default": "NULL",
      "ref": null
-    },
-    "email": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "id": {
-     "tipo": "uuid",
-     "nn": false,
-     "pk": true,
-     "default": "gen_random_uuid()",
-     "ref": null
-    },
-    "lead_time": {
-     "tipo": "integer",
-     "nn": false,
-     "pk": false,
-     "default": "7",
-     "ref": null
-    },
-    "min_order": {
-     "tipo": "numeric(10,2)",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
-    },
-    "name": {
-     "tipo": "text",
-     "nn": true,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "payment_terms": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "phone": {
-     "tipo": "text",
-     "nn": false,
-     "pk": false,
-     "default": null,
-     "ref": null
-    },
-    "rating": {
-     "tipo": "numeric(2,1)",
-     "nn": false,
-     "pk": false,
-     "default": "0",
-     "ref": null
     }
    },
-   "rls": true,
-   "policies": [
-    {
-     "nome": "Allow all",
-     "comando": "all",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "rls": false,
+   "policies": [],
    "indices": [
     {
      "nome": "idx_suppliers_deleted_at",
@@ -41156,7 +40068,7 @@
     }
    ],
    "fks": [],
-   "criada_em": "20250102000000_gifts_production.sql",
+   "criada_em": null,
    "usada_no_front": 0,
    "usada_em_edges": [
     "expert-chat",

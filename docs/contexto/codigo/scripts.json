@@ -256,7 +256,7 @@
   {
    "arquivo": "scripts/check-migration-immutability.mjs",
    "descricao": "* check-migration-immutability",
-   "linhas": 122,
+   "linhas": 139,
    "env": [
     "GITHUB_BASE_REF",
     "GITHUB_EVENT_BEFORE",

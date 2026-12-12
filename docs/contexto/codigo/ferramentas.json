@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (3437)",
-   "Markdown (981)",
+   "Markdown (983)",
    "SQL (797)",
    "JSON (299)",
    "JavaScript (182)",
@@ -1008,7 +1008,7 @@
   {
    "arquivo": "AGENTS.md",
    "titulo": "AGENTS.md — Brindes Sicoob V2",
-   "linhas": 171
+   "linhas": 172
   },
   {
    "arquivo": "AUDIT_EXPORT_FILTERED.md",
@@ -1408,7 +1408,7 @@
   },
   {
    "pasta": "docs/execucao",
-   "arquivos_md": 98
+   "arquivos_md": 99
   },
   {
    "pasta": "docs/plano-implementacao",
@@ -2489,10 +2489,13 @@
      "vendedor",
      "supervisor",
      "dev",
+     "supervisor",
+     "dev",
      "gestor_compras",
      "gerente_pa",
-     "comprador_pac",
-     "comprador_singular",
+     "gestor_compras",
+     "gerente_pa",
+     "vendedor",
      "comprador_pac",
      "comprador_singular"
     ]
