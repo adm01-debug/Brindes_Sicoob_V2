@@ -179,3 +179,6 @@ describe('verifyPublishedFunctions', () => {
     expect(workflowFunctions).toEqual(requiredFunctions);
   });
 });
+    // +1 em 13/12/2026: `inbound-webhook-processor` (EDG-17) e acionada a cada
+    // 2 min pelo cron `inbound-webhook-processor`; fora da allowlist a funcao
+    // nunca chegaria a producao e o job chamaria um endpoint inexistente.

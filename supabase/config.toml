@@ -152,6 +152,13 @@ verify_jwt = false
 [functions.webhook-inbound]
 verify_jwt = false
 
+# EDG-17: acionada pelo cron `inbound-webhook-processor` (2 em 2 min) por
+# net.http_post com `x-sicoob-internal-secret`. O handler valida o segredo
+# antes de criar cliente service_role; com verify_jwt = true o gateway
+# recusaria o cron com 401 antes de o handler ver o segredo.
+[functions.inbound-webhook-processor]
+verify_jwt = false
+
 # Gateway exige JWT; a autorizacao fina continua no proprio handler.
 [functions.sicoob-artwork-register]
 verify_jwt = true

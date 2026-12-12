@@ -140,6 +140,12 @@ export const EDGE_AUTHZ_MANIFEST: Record<string, AuthzEntry> = {
     enforcedBy: "custom",
     skipAnonBypassTest: true,
   },
+  "inbound-webhook-processor": {
+    category: "service",
+    rationale: "EDG-17: cron `inbound-webhook-processor` — reivindica eventos de `inbound_webhook_events` com lease, roteia e entrega ao webhook-dispatcher por segredo interno",
+    enforcedBy: "custom",
+    skipAnonBypassTest: true,
+  },
 
   // ---------------- Authenticated (qualquer user logado) ----------------
   "admin-audit-hook": {

@@ -620,6 +620,10 @@ const TARGETS = [
     file: "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
     sha256: "eec3f03e87198d3ccb088b87805691f4eabc5888040c5a8113316f13aee2df7b",
   },
+  {
+    file: "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
+    sha256: "4801b41f6eb2efb716f25663abba1043a35dcbf12bcc9c5f5237edc7c1d4a301",
+  },
 ];
 const APPROVAL_WORKER_STRUCTURE_SAFE_SQL = `(
   NOT EXISTS (
