@@ -1,9 +1,10 @@
 # EDG-55 — Capacidade esgotada: teto de funções do plano Supabase batido
 
 - Origem: Governança (documentação, segredos, capacidade) (Edge Functions e integrações)
-- Status auditoria: PARCIAL | Prioridade: P1 | Esforco: P
-- Impacto no negocio: 4 funcionalidades reais ficam fora do ar (passkey, Magic Up share público, canvas
-  Workflows IA e o monitor de erros agendado por cron) até o dono decidir.
+- Status auditoria: AUDITADA (14/12/2026) | Prioridade: P1 | Esforco: P
+- Impacto no negocio: 8 funcionalidades reais ficam fora do ar (passkey, Magic Up share público, canvas
+  Workflows IA, monitor de erros agendado, roteador de webhooks de entrada, reenvio Bitrix de orçamento
+  com falha, bloqueio de IP no login do DOC-05 e vigia de bloqueios de QA) até o dono decidir.
 
 ## Estado real conferido (09/12/2026)
 
@@ -38,6 +39,70 @@ Uma das duas, só o dono decide (custo/arquitetura):
 2. **Despublicar função ACTIVE comprovadamente obsoleta** para abrir espaço — exige certeza byte a byte
    de que nada a invoca (produto, cron, outra edge) antes de remover; não auditado ainda nesta pendência.
 
+## Auditoria de vagas — CONCLUÍDA em 14/12/2026
+
+A opção 2 acima exigia "certeza byte a byte de que nada a invoca ... não auditado ainda nesta pendência".
+A auditoria foi executada sobre as 100 funções ACTIVE de produção (`cfmzkthhgliqelozlmwu`).
+
+**Método.** Para cada slug ACTIVE, varredura de invocação real — `.invoke('slug')`, `/functions/v1/slug` e
+slug literal em posição de chamada — em `src/`, `supabase/functions/` (exceto o próprio diretório),
+`supabase/migrations/` (cron, dispatch, `net.http_post`), `.github/workflows/`, `scripts/` e `e2e/`.
+Menção em documentação, allowlist de CI e `edge-authz-manifest.ts` **não** conta como chamador: é
+contabilidade, não uso.
+
+**Resultado: 99 das 100 têm chamador real.** A única inerte é:
+
+| Função ACTIVE | Chamadores reais | Prova de inércia |
+|---|---|---|
+| `verify-email` | 0 | `supabase/functions/verify-email/index.ts` responde **410** em todo método diferente de OPTIONS (lido no código; `OPTIONS` em produção devolve o código de CORS, não 410); as únicas menções restantes são o comentário e a lista do próprio `despublicar-funcoes-inertes.yml` (`:57`, `:69`) |
+
+**Consequência:** despublicar rende **1 vaga**. Faltam **8**. A opção 2 não resolve — o gargalo é o teto do
+plano, não a falta de inventário obsoleto.
+
+### Lista atualizada de bloqueadas: era 4, hoje são 8
+
+Medido em 14/12/2026: `scripts/ci/verify-supabase-functions-published.mjs` exige **105** funções;
+produção tem **100** (97 exigidas publicadas + 3 publicadas fora da allowlist). As 8 ausentes já estão
+todas no laço de `deploy-sicoob-functions.yml` e todas falham com o mesmo 402 `function.max_count`.
+
+| Função | Chamador e efeito de negócio | Evidência |
+|---|---|---|
+| `inbound-webhook-processor` | cron homônimo a cada 2 min via `dispatch_inbound_webhook_processor()` | **404 real** em `net._http_response` a cada execução; URL em `20261212030000:202` |
+| `error-monitor` | `dispatch_error_monitor()` a cada 10 min | 404 real em `net._http_response`; URL em `20261204120000:54` |
+| `retry-quote-bitrix-sync` | EDG-12: reenvia ao Bitrix o orçamento com `bitrix_sync_status=failed` | cron `sicoob-quote-bitrix-retry` ativo; 404 real; URL em `20261212020000:57` |
+| `pre-login-ip-check` | DOC-05: consultado antes do `signInWithPassword` | `src/pages/Auth.tsx:586` → `src/lib/preLoginIpCheck.ts:18` |
+| `webauthn` | login por passkey (6 arquivos citam) | `src/hooks/useWebAuthn.ts:79` |
+| `magic-up-public-share` | link público do Magic Up | `src/services/magic-up/magicUpPublicShareService.ts:9` |
+| `ai-workflow-step` | canvas "Workflows IA" | `src/services/AiWorkflowRunner.ts:67` |
+| `qa-block-monitor` | vigia de bloqueios de QA na telemetria | `src/pages/admin/telemetry/useQaBlockMonitor.ts:8` |
+
+As quatro novas (`inbound-webhook-processor`, `retry-quote-bitrix-sync`, `pre-login-ip-check`,
+`qa-block-monitor`) nasceram de migrations de 12/12 e nunca entraram neste documento — por isso ele
+dizia "4".
+
+### Caminhos possíveis, do mais barato ao mais caro
+
+1. **Upgrade do plano** em `https://supabase.com/dashboard/org/nvitzmpgluwjntwgcwcg/billing` — único
+   caminho que abre as 8 vagas de uma vez. Decisão de custo do dono.
+2. **Despublicar `verify-email`** — abre **1** vaga, com prova de inércia acima. Seguro, mas não
+   desbloqueia nada sozinho.
+3. **Dobrar handlers em funções já ACTIVE**, como já foi feito com o atesto de preço em
+   `sicoob-kit-quote` (`src/services/QuoteService.ts:283-289`, `op: 'price-attestation'`) — resolve sem
+   custo de plano, mas é arquitetura para 8 handlers e não cabe em correção pontual.
+
+## Como reconferir a auditoria
+
+```sh
+export SUPABASE_ACCESS_TOKEN=$(cat ~/.supabase/access-token.bak)
+curl -s -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+  "https://api.supabase.com/v1/projects/cfmzkthhgliqelozlmwu/functions" | jq -r '.[].slug' | sort > /tmp/pub.txt
+# exigidas pela allowlist:
+node -e "import('./scripts/ci/verify-supabase-functions-published.mjs').then(m=>console.log(m.requiredFunctions.join('\n')))" \
+  | sort > /tmp/req.txt
+comm -13 /tmp/pub.txt /tmp/req.txt   # ausentes em produção
+comm -23 /tmp/pub.txt /tmp/req.txt   # publicadas fora da allowlist
+```
+
 ## Camadas afetadas
 
 - `supabase/functions/{webauthn,magic-up-public-share,ai-workflow-step,error-monitor}` (criadas no
@@ -63,4 +128,4 @@ Uma das duas, só o dono decide (custo/arquitetura):
 
 ## Estado final
 
-- NAO INICIADO (depende do dono)
+- AUDITORIA CONCLUÍDA em 14/12/2026 (ver seção nova). Decisão de vaga pendente do dono.
