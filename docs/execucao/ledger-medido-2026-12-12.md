@@ -57,5 +57,9 @@ por isso a próxima execução deixa o ledger em 254 versões, sem reaplicar nad
   mover arquivo de `supabase/migrations/`, então isso depende da PR #843;
 - regenerar `scripts/db/migration-ledger-baseline.json` com a foto pós-aplicação, para o drift noturno
   parar de acusar as entradas já conhecidas;
-- `idx_sicoob_orders_consolidation` — único objeto declarado por migration já efetivada que não existe
-  no banco (ver `20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql`).
+- `idx_sicoob_orders_consolidation` — **medido em 12/12 e descartado como lacuna**: a migration
+  `20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql` declara
+  `CREATE INDEX … ON sicoob_orders (consolidation_id) WHERE consolidation_id IS NOT NULL`, mas o banco
+  já tem `ux_sicoob_orders_one_consolidation ON sicoob_orders (consolidation_id, id) WHERE consolidation_id IS NOT NULL`,
+  cujo prefixo cobre exatamente as mesmas consultas. Criar o índice declarado seria duplicar estrutura
+  com o mesmo plano de acesso — não entra migration nova para isso.
