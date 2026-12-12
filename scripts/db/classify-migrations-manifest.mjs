@@ -60,6 +60,28 @@ export const SUPERADAS_CURADAS = {
   '20260109202835': 'tabela public.audit_log passou ao desenho de 20260916190000_create_audit_log.sql:15-43, que e o que esta em producao',
   '20260208141021': 'bucket storage art-files passou ao desenho de 20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql:45-58, que e o que esta em producao',
   '20260503151319': 'tipo app_role passou ao desenho de 001_notification_system.sql, que e o que esta em producao',
+  // Lote curado em 12/12/2026: 14 versoes que estao em `supabase/migrations/`
+  // mas nunca foram escrituradas no ledger (drift 261 no ledger x 757 arquivos).
+  // Nenhuma tem contraparte binariamente igual entre as 261 versoes do ledger,
+  // ou seja: nao e reedicao literal de arquivo ja aplicado, e sim efeito ja
+  // efetivo por outro timestamp. Prova ao vivo em producao (12/12/2026): todos
+  // os objetos declarados existem, as definicoes carregam a logica do arquivo
+  // (conferidas por pg_get_functiondef) e os tres arquivos que agendam cron tem
+  // job ativo em cron.job. Reaplicar qualquer um deles seria risco de regressao.
+  '20261202160000': 'tabela pa_budget_adjustments e funcao salvar_verba_pa existem em producao com a trilha do ajuste',
+  '20261202170000': 'funcao sicoob_actor_can_approve existe em producao',
+  '20261203020000': 'tabela monthly_health_reports existe e o cron sicoob-monthly-health-report esta agendado',
+  '20261204231000': 'funcoes dispatch_seasonal_peak_reminders e get_client_seasonality_para_lembrete existem, cron sicoob-seasonal-peak-reminders ativo',
+  '20261206050000': 'funcao process_export_queue_v3 existe com EXECUTE revogado de anon e authenticated, que e o efeito do arquivo',
+  '20261207000000': 'funcoes apply_optimization_action e enqueue_optimization existem em producao com a logica do arquivo',
+  '20261207140000': 'tabela scheduled_notifications existe, claim/finish_scheduled_notification existem e o cron scheduled-reports-worker esta ativo',
+  '20261207190000': 'funcoes snapshot_hardening_status, check_hardening_status e notify_hardening_regression existem em producao',
+  '20261207230000': 'confirm_sicoob_order, escalate_sicoob_order_above_board_ceiling e sicoob_order_exceeds_board_ceiling existem e citam board_ceiling/teto',
+  '20261207270000': 'dispatch_sicoob_quote_consolidation existe e desdobra por consolidation_id, coluna presente em sicoob_orders',
+  '20261207290000': 'validate_quote_real_discount existe em producao; o conteudo do arquivo esta contido em 20261207430000',
+  '20261207350000': 'reedicao sem wrapper transacional de 20261207000000: mesmas funcoes, presentes em producao',
+  '20261209200000': 'funcao reconciliar_estrutura_legada existe em producao',
+  '20261209210000': 'reedicao sem DROP POLICY de 20261209200000: mesma funcao, presente em producao',
 };
 
 /**
