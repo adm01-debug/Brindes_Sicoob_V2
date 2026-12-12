@@ -39,12 +39,18 @@ jobs:
         run: |
           set -euo pipefail
           supabase functions list --project-ref "$SUPABASE_PROJECT_ID" --output-format json > /tmp/functions-before.json
+          # Ordem = prioridade quando so ha vaga parcial (teto do plano, EDG-55).
+          # Com as 4 vagas abertas por despublicar-funcoes-inertes.yml sobem estes 4:
+          # passkey, link publico do Magic Up, canvas Workflows IA e monitor de erros.
           for function_name in \
+            webauthn \
+            magic-up-public-share \
+            ai-workflow-step \
+            error-monitor \
             expert-chat \
             send-transactional-email \
             external-db-bridge \
             sicoob-approval-reconciliation \
-            sicoob-artwork-register \
             sicoob-document-ingest \
             sicoob-kit-quote \
             sicoob-reorder \
@@ -65,11 +71,9 @@ jobs:
             inbound-webhook-processor \
             send-notification \
             trends-insights \
-            quote-sync \
             detect-new-device \
             kit-ai-builder \
             kit-identity-suggest \
-            webauthn \
             ai-recommendations \
             analyze-logo-colors \
             generate-ad-image \
@@ -77,7 +81,6 @@ jobs:
             generate-mockup \
             generate-product-seo \
             magic-up-score \
-            magic-up-public-share \
             market-intelligence-insights \
             semantic-search \
             voice-agent \
@@ -99,12 +102,10 @@ jobs:
             secrets-manager \
             step-up-verify \
             admin-audit-hook \
-            error-monitor \
             qa-block-monitor \
             bi-share-dossier \
             bitrix-sync \
             categories-api \
-            cleanup-notifications \
             cnpj-lookup \
             collections-public-react \
             commemorative-dates \
@@ -143,7 +144,6 @@ jobs:
             system-healthcheck \
             validate-access \
             visual-search \
-            ai-workflow-step \
             health-check
           do
             # Uma função que falha (ex.: 402 do teto do plano ao CRIAR função nova)

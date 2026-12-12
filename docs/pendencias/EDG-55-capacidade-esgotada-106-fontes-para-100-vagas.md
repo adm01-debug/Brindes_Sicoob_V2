@@ -4,7 +4,8 @@
 - Status auditoria: AUDITADA (14/12/2026) | Prioridade: P1 | Esforco: P
 - Impacto no negocio: 8 funcionalidades reais ficam fora do ar (passkey, Magic Up share público, canvas
   Workflows IA, monitor de erros agendado, roteador de webhooks de entrada, reenvio Bitrix de orçamento
-  com falha, bloqueio de IP no login do DOC-05 e vigia de bloqueios de QA) até o dono decidir.
+  com falha, bloqueio de IP no login do DOC-05 e vigia de bloqueios de QA). **4 já têm caminho de custo
+  zero preparado** (reciclagem de vaga); as outras 4 dependem de upgrade de plano.
 
 ## Estado real conferido (09/12/2026)
 
@@ -50,14 +51,27 @@ slug literal em posição de chamada — em `src/`, `supabase/functions/` (excet
 Menção em documentação, allowlist de CI e `edge-authz-manifest.ts` **não** conta como chamador: é
 contabilidade, não uso.
 
-**Resultado: 99 das 100 têm chamador real.** A única inerte é:
+**Resultado: 96 das 100 têm chamador real. 4 são inertes** — nenhum produto, cron, outra edge ou
+função do banco as chama. A prova de cada uma é medida, não deduzida (`pg_proc` inteiro, `cron.job`
+inteiro, varredura de invocação no repo):
 
 | Função ACTIVE | Chamadores reais | Prova de inércia |
 |---|---|---|
-| `verify-email` | 0 | `supabase/functions/verify-email/index.ts` responde **410** em todo método diferente de OPTIONS (lido no código; `OPTIONS` em produção devolve o código de CORS, não 410); as únicas menções restantes são o comentário e a lista do próprio `despublicar-funcoes-inertes.yml` (`:57`, `:69`) |
+| `verify-email` | 0 | `supabase/functions/verify-email/index.ts` responde **410** em todo método diferente de OPTIONS (lido no código; `OPTIONS` em produção devolve o código de CORS, não 410); as únicas menções restantes são o comentário e a lista do próprio `despublicar-funcoes-inertes.yml` |
+| `cleanup-notifications` | 0 | O próprio efeito é `supabase.rpc('cleanup_old_notifications')` (`index.ts:35`), e o job **`cleanup-old-notifications`** (`30 3 * * *`, presente em `cron.job`) executa essa RPC direto no banco — a edge é uma segunda porta para o mesmo trabalho. Medido: **0** das 628 funções do banco citam o slug, **0** dos 40 jobs citam o slug; a única menção no repo é `supabase/cron/cron-config.sql:56`, config que nunca foi aplicada |
+| `quote-sync` | 0 | `QUOTE_SYNC_DISABLED = true` no topo de `index.ts` — o handler só responde desativado; o manifesto já a descreve como "Função desativada: responde só HTTP 410". Zero chamador no app, zero no n8n, zero no banco, zero em cron |
+| `sicoob-artwork-register` | 0 | Substituída por **SIC-072** (`20261205110000_sicoob_artwork_through_quarantine.sql`): `sicoob-document-ingest` passou a aceitar `artwork`/`artwork_pdf`, inspecionar a assinatura e exigir parecer do scanner. Zero chamador no front; a única menção restante é o rótulo `verifier: 'sicoob-artwork-register'` gravado em `create_sicoob_order_artwork_version`, que é **dado**, não invocação |
 
-**Consequência:** despublicar rende **1 vaga**. Faltam **8**. A opção 2 não resolve — o gargalo é o teto do
-plano, não a falta de inventário obsoleto.
+**Consequência:** despublicar as 4 rende **4 vagas** — metade das 8. As 4 restantes (`webauthn`,
+`magic-up-public-share`, `ai-workflow-step`, `error-monitor`, `inbound-webhook-processor`,
+`pre-login-ip-check`, `retry-quote-bitrix-sync`, `qa-block-monitor`) **têm chamador real e não podem ser
+removidas**; para elas só upgrade de plano ou consolidação de handler.
+
+**Já preparado no repositório** (esta PR): as 4 viraram `runtime: "source-only"` em
+`_shared/edge-authz-manifest.ts` (contrato de runtime que o `check-edge-authorization.mjs:237` fiscaliza),
+saíram da allowlist `requiredFunctions` (102 restantes) e do laço de `deploy-sicoob-functions.yml`, e as 3
+que faltavam entraram na lista `INERTES` de `despublicar-funcoes-inertes.yml`. **Nada foi apagado**: a fonte
+das quatro continua no repositório, só deixa de subir.
 
 ### Lista atualizada de bloqueadas: era 4, hoje são 8
 
@@ -82,13 +96,17 @@ dizia "4".
 
 ### Caminhos possíveis, do mais barato ao mais caro
 
-1. **Upgrade do plano** em `https://supabase.com/dashboard/org/nvitzmpgluwjntwgcwcg/billing` — único
+1. **Ciclo de reciclagem de vaga (custo zero) — pronto para executar.** Rodar
+   `despublicar-funcoes-inertes.yml` com `confirmar=DESPUBLICAR` abre as **4 vagas** provadas acima; depois
+   `deploy-sicoob-functions.yml` com `confirmar=PUBLICAR` publica os 4 primeiros do laço, que foram
+   reordenados para o maior impacto no produto: `webauthn` (passkey), `magic-up-public-share` (link público
+   do Magic Up), `ai-workflow-step` (canvas Workflows IA) e `error-monitor` (monitor de erros do cron).
+   Sobram 4 bloqueadas para o plano.
+2. **Upgrade do plano** em `https://supabase.com/dashboard/org/nvitzmpgluwjntwgcwcg/billing` — único
    caminho que abre as 8 vagas de uma vez. Decisão de custo do dono.
-2. **Despublicar `verify-email`** — abre **1** vaga, com prova de inércia acima. Seguro, mas não
-   desbloqueia nada sozinho.
 3. **Dobrar handlers em funções já ACTIVE**, como já foi feito com o atesto de preço em
    `sicoob-kit-quote` (`src/services/QuoteService.ts:283-289`, `op: 'price-attestation'`) — resolve sem
-   custo de plano, mas é arquitetura para 8 handlers e não cabe em correção pontual.
+   custo de plano, mas é arquitetura para os handlers que sobrarem depois do ciclo do item 1.
 
 ## Como reconferir a auditoria
 
