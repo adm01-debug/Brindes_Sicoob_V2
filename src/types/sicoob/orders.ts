@@ -155,3 +155,17 @@ export interface SicoobOrderItemLog {
     display_name: string;
   };
 }
+
+export interface SicoobOrderComment {
+  id: string;
+  order_id: string;
+  author_id: string;
+  content: string;
+  is_internal: boolean;
+  attachments: Json | null;
+  created_at: string;
+  author?: {
+    full_name: string | null;
+    avatar_url: string | null;
+  };
+}

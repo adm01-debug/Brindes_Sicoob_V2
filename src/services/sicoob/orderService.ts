@@ -5,9 +5,11 @@ import {
   canSicoobTransitionTo,
   type OrderStatus,
   type SicoobOrder,
+  type SicoobOrderComment,
   type SicoobOrderItem,
   type SicoobOrderItemLog,
 } from "@/types/sicoob/orders";
+import type { Json } from "@/integrations/supabase/types";
 
 const UNAUTHENTICATED_USER_ERROR = "Usuário não autenticado";
 
@@ -342,5 +344,57 @@ export const sicoobOrderService = {
 
   async duplicateSicoobOrder(orderId: string): Promise<string> {
     return this.reorderOrder(orderId);
-  }
+  },
+
+  // Comentários do pedido Sicoob (PLB-40): tabela própria `sicoob_order_comments`,
+  // nunca `order_comments` — essa última referencia `orders(id)` e nunca
+  // `sicoob_orders(id)`, então o INSERT falharia por violação de FK.
+  async listOrderComments(
+    orderId: string,
+    filters?: { search?: string; page?: number; pageSize?: number }
+  ): Promise<{ comments: SicoobOrderComment[]; count: number | null }> {
+    const page = filters?.page || 1;
+    const pageSize = filters?.pageSize || 15;
+
+    let query = supabase
+      .from("sicoob_order_comments")
+      .select(
+        `*, author:profiles!sicoob_order_comments_author_id_fkey(full_name, avatar_url)`,
+        { count: "exact" }
+      )
+      .eq("order_id", orderId)
+      .order("created_at", { ascending: false });
+
+    if (filters?.search) {
+      query = query.ilike("content", `%${filters.search}%`);
+    }
+
+    const { data, error, count } = await query.range((page - 1) * pageSize, page * pageSize - 1);
+    if (error) throw error;
+    return { comments: (data ?? []) as unknown as SicoobOrderComment[], count };
+  },
+
+  async addOrderComment(
+    orderId: string,
+    authorId: string,
+    content: string,
+    options: { isInternal?: boolean; attachments?: Json | null } = {}
+  ): Promise<SicoobOrderComment> {
+    if (!content?.trim()) throw new Error("Conteúdo do comentário é obrigatório");
+    const { isInternal = false, attachments = null } = options;
+
+    const { data, error } = await supabase
+      .from("sicoob_order_comments")
+      .insert({
+        order_id: orderId,
+        author_id: authorId,
+        content: content.trim(),
+        is_internal: isInternal,
+        attachments,
+      })
+      .select()
+      .single();
+    if (error) throw error;
+    return data as unknown as SicoobOrderComment;
+  },
 };

@@ -10608,6 +10608,66 @@ export type Database = {
           },
         ]
       }
+      sicoob_order_comments: {
+        Row: {
+          attachments: Json | null
+          author_id: string
+          author_role: string | null
+          content: string
+          created_at: string
+          edited_at: string | null
+          id: string
+          is_internal: boolean
+          order_id: string
+          parent_id: string | null
+          read_by: Json | null
+          updated_at: string
+        }
+        Insert: {
+          attachments?: Json | null
+          author_id: string
+          author_role?: string | null
+          content: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          is_internal?: boolean
+          order_id: string
+          parent_id?: string | null
+          read_by?: Json | null
+          updated_at?: string
+        }
+        Update: {
+          attachments?: Json | null
+          author_id?: string
+          author_role?: string | null
+          content?: string
+          created_at?: string
+          edited_at?: string | null
+          id?: string
+          is_internal?: boolean
+          order_id?: string
+          parent_id?: string | null
+          read_by?: Json | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sicoob_order_comments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "sicoob_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sicoob_order_comments_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "sicoob_order_comments"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sicoob_order_item_logs: {
         Row: {
           action: string
