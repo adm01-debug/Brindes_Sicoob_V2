@@ -1,16 +1,16 @@
 {
   "gerado_por": "scripts/db/classify-migrations-manifest.mjs",
   "etapa": "Etapa 9 de docs/plano-implementacao/plano-reconciliacao-50-etapas.md",
-  "medido_em": "2026-12-09T23:35:00.000Z",
+  "medido_em": "2026-12-12T20:30:27.636Z",
   "projeto": "cfmzkthhgliqelozlmwu",
-  "total": 676,
+  "total": 764,
   "por_rotulo": {
-    "aplicada": 363,
+    "aplicada": 447,
     "superada": 33,
-    "nunca-aplicada": 238,
-    "conflitante": 42
+    "conflitante": 43,
+    "nunca-aplicada": 241
   },
-  "no_ledger": 195,
+  "no_ledger": 268,
   "rotulos": {
     "aplicada": "o efeito está no banco — ou a versão está no ledger, ou todo objeto que declara existe",
     "superada": "objeto não existe e a capacidade mudou de lugar; exige evidência curada em SUPERADAS_CURADAS",
@@ -97,8 +97,8 @@
       "caminho": "supabase/migrations/20241231000001_entity_versions.sql",
       "arquivada": false,
       "sha256": "f143708789008002b9c657f7173279cbc58517c3e8d9dbe1134162e4665f7ed9",
-      "rotulo": "nunca-aplicada",
-      "porque": "5 de 5 objetos não existem em produção: tabela entity_versions, índice idx_versions_entity, índice idx_versions_date, policy entity_versions::Users can view versions, policy entity_versions::Users can insert versions",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
       "objetos_declarados": 5,
       "conflitos": []
     },
@@ -130,7 +130,10 @@
       "rotulo": "superada",
       "porque": "schema legado de gamificação/catálogo local; catálogo passou ao serviço externo doufsxqlfjyuvxuezpln (supabase/migrations_archive/README.md)",
       "objetos_declarados": 54,
-      "conflitos": []
+      "conflitos": [
+        "42703 INDEX em bitrix_clients(organization_id) — coluna não existe",
+        "42703 INDEX em collections(organization_id) — coluna não existe"
+      ]
     },
     {
       "versao": "20250103",
@@ -200,7 +203,9 @@
       "rotulo": "superada",
       "porque": "schema legado de gamificação/catálogo local; catálogo passou ao serviço externo doufsxqlfjyuvxuezpln (supabase/migrations_archive/README.md)",
       "objetos_declarados": 65,
-      "conflitos": []
+      "conflitos": [
+        "42703 INDEX em quotes(created_by) — coluna não existe"
+      ]
     },
     {
       "versao": "20250103",
@@ -210,7 +215,12 @@
       "rotulo": "superada",
       "porque": "schema legado de gamificação/catálogo local; catálogo passou ao serviço externo doufsxqlfjyuvxuezpln (supabase/migrations_archive/README.md)",
       "objetos_declarados": 69,
-      "conflitos": []
+      "conflitos": [
+        "42703 INDEX em generated_mockups(job_id) — coluna não existe",
+        "42703 INDEX em generated_mockups(user_id) — coluna não existe",
+        "42703 INDEX em generated_mockups(approval_status) — coluna não existe",
+        "42703 INDEX em mockup_templates(is_active) — coluna não existe"
+      ]
     },
     {
       "versao": "20250103",
@@ -240,7 +250,9 @@
       "rotulo": "superada",
       "porque": "schema legado de gamificação/catálogo local; catálogo passou ao serviço externo doufsxqlfjyuvxuezpln (supabase/migrations_archive/README.md)",
       "objetos_declarados": 59,
-      "conflitos": []
+      "conflitos": [
+        "42703 INDEX em quotes(created_by) — coluna não existe"
+      ]
     },
     {
       "versao": "20250103",
@@ -888,10 +900,12 @@
       "caminho": "supabase/migrations/20251231124614_527fd53c-cfd4-4106-b454-fdc2ed3a708e.sql",
       "arquivada": false,
       "sha256": "3d5ceb7d1d4f905310fc0ccdca1363406650586a8933278960fd323b04946b0e",
-      "rotulo": "nunca-aplicada",
-      "porque": "7 de 7 objetos não existem em produção: tabela user_passkeys, índice idx_user_passkeys_user_id, índice idx_user_passkeys_credential_id, policy user_passkeys::Users can view their own passkeys, policy user_passkeys::Users can create their own passkeys …",
+      "rotulo": "conflitante",
+      "porque": "não aplica no estado atual: 42P07 CREATE TABLE user_passkeys já existe",
       "objetos_declarados": 7,
-      "conflitos": []
+      "conflitos": [
+        "42P07 CREATE TABLE user_passkeys já existe"
+      ]
     },
     {
       "versao": "20251231130817",
@@ -2527,8 +2541,8 @@
       "caminho": "supabase/migrations/20260416195918_397d6363-83a0-45f5-a8f6-ea33e21352a6.sql",
       "arquivada": false,
       "sha256": "541b70d6747df43b46ba1e01847b8b2950e75708192be9c9e3595f9faeed6758",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 21 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "nunca-aplicada",
+      "porque": "1 de 21 objetos não existem em produção: policy art_file_attachments::Users view own art files",
       "objetos_declarados": 21,
       "conflitos": []
     },
@@ -5090,8 +5104,8 @@
       "caminho": "supabase/migrations/20260529193319_9305cf9b-52cf-477a-9ce2-8281a1450de9.sql",
       "arquivada": false,
       "sha256": "38422b9cbc5885204ce546101a65d24b38aeac099f1674a07f67c7ec3cea7dc4",
-      "rotulo": "aplicada",
-      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "rotulo": "nunca-aplicada",
+      "porque": "1 de 2 objetos não existem em produção: policy test_suites_runs::Admins can manage test results",
       "objetos_declarados": 2,
       "conflitos": []
     },
@@ -6907,6 +6921,26 @@
       "conflitos": []
     },
     {
+      "versao": "20261130130000",
+      "caminho": "supabase/migrations/20261130130000_adm39_industry_recommendations.sql",
+      "arquivada": false,
+      "sha256": "87ade78ea96ccad685acb45e3271b5924c70e2818b5d4df0f6b5ac48180edc1d",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 10,
+      "conflitos": []
+    },
+    {
+      "versao": "20261130130500",
+      "caminho": "supabase/migrations/20261130130500_adm39_policies_em_subconsulta_c44.sql",
+      "arquivada": false,
+      "sha256": "6b5fcefa08753c0176d96d65ee5a8c4a9da435037a95b5c57f4ea28cf54ffa9c",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
       "versao": "20261130140000",
       "caminho": "supabase/migrations/20261130140000_fe013_avatar_proprio.sql",
       "arquivada": false,
@@ -6967,6 +7001,26 @@
       "conflitos": []
     },
     {
+      "versao": "20261201210000",
+      "caminho": "supabase/migrations_archive/2026/20261201210000_revogar_public_get_industry_top_products.sql",
+      "arquivada": true,
+      "sha256": "a975b8e62b1f4ca515a27c6af7ee1cf3dd682f82210430e7ccb68cbfedc5adee",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261201210000",
+      "caminho": "supabase/migrations_archive/2026-12/20261201210000_revogar_public_get_industry_top_products.sql",
+      "arquivada": true,
+      "sha256": "a975b8e62b1f4ca515a27c6af7ee1cf3dd682f82210430e7ccb68cbfedc5adee",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
       "versao": "20261201220000",
       "caminho": "supabase/migrations/20261201220000_agenda_watchers_de_preco.sql",
       "arquivada": false,
@@ -7011,6 +7065,848 @@
       "caminho": "supabase/migrations/20261202013000_agenda_followup_e_auditoria_de_dono.sql",
       "arquivada": false,
       "sha256": "9921e9f141a538a3113a9a6a106777bc24bf352b84e12d4e7a69a041e1fdf826",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261202020000",
+      "caminho": "supabase/migrations/20261202020000_lastro_do_atestado_de_preco.sql",
+      "arquivada": false,
+      "sha256": "e772bda292407aa15ae4f4167a6070fb889220b3382ec90b6239d6d6a3b47125",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261202130000",
+      "caminho": "supabase/migrations/20261202130000_quebra_laco_notificacao_na_raiz.sql",
+      "arquivada": false,
+      "sha256": "f5eaba1092acdd0defec35b06285c984b339930bb38adf568f9325abf44b5bdd",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261202143000",
+      "caminho": "supabase/migrations/20261202143000_retencao_de_alerta_em_workspace_notifications.sql",
+      "arquivada": false,
+      "sha256": "981a3745c1683d0db5848320b6ee017a638640b0abd0e91bf7e8dcbd6a226cc2",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261202160000",
+      "caminho": "supabase/migrations/20261202160000_verba_pa_sem_autoatualizacao_e_trilha_do_ajuste.sql",
+      "arquivada": false,
+      "sha256": "0a2625e5764da247fa0754a4e5712cac01b4379f67cdeaf503e0fc35bea608e6",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 6 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261202170000",
+      "caminho": "supabase/migrations/20261202170000_sicoob_alcada_superior_na_autorizacao.sql",
+      "arquivada": false,
+      "sha256": "a4979bb244fe5dbbfd6b5863c80ffe5f9d83f5e615530284c677dcef6cf771eb",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261203010000",
+      "caminho": "supabase/migrations/20261203010000_espelho_de_cadastros_externos.sql",
+      "arquivada": false,
+      "sha256": "a9379fc391a7bc10e592034f33eabcb49d77451d7a85a6517bf92943299d9a39",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 12,
+      "conflitos": []
+    },
+    {
+      "versao": "20261203020000",
+      "caminho": "supabase/migrations/20261203020000_doc34_relatorio_mensal_persistencia_e_cron.sql",
+      "arquivada": false,
+      "sha256": "50c7d8edcba7f1940fe8ab0fb06384b6b976d881eb56a40747391bc1a4373c26",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 4 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261203030000",
+      "caminho": "supabase/migrations/20261203030000_db20_performance_report_real_explain.sql",
+      "arquivada": false,
+      "sha256": "8c604e9eae859905ffde5a6344f46121b8d319f1daeae94a430a954ab2e37b9e",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261203040000",
+      "caminho": "supabase/migrations/20261203040000_plb10_tributos_declarados_na_proposta.sql",
+      "arquivada": false,
+      "sha256": "4465e0a15aa8236c0f625cfde27e5ba9114ee45c889bfe4adaf31269be968e9a",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261204120000",
+      "caminho": "supabase/migrations/20261204120000_agenda_monitor_de_erros.sql",
+      "arquivada": false,
+      "sha256": "577792189bc54919cfd0d0635104acc5402e75ea8d6da94c4ab62760e39eabfe",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261204142300",
+      "caminho": "supabase/migrations/20261204142300_verificacao_acesso_por_ip_no_servidor.sql",
+      "arquivada": false,
+      "sha256": "b5d2fa44eb382c623baad5408397eacdc56b5b4f0bfb1957d5ef7dd062bee614",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261204143000",
+      "caminho": "supabase/migrations/20261204143000_coerencia_de_custos_da_personalizacao.sql",
+      "arquivada": false,
+      "sha256": "587bcc6edeca2947badea9793a04b4304151c4420e99995440a3bc93d17b809c",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261204231000",
+      "caminho": "supabase/migrations/20261204231000_lembrete_sazonal_por_cron.sql",
+      "arquivada": false,
+      "sha256": "46e6b0084f3e6d99c806c490b10920cdcb6bca8c88b376c30801ee529c620477",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261205100000",
+      "caminho": "supabase/migrations/20261205100000_provision_webhook_dispatcher_secret.sql",
+      "arquivada": false,
+      "sha256": "6fd479ae2ff68ee7d47de19247b235409294c2bddb32da134a8bde676171f1f9",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261205110000",
+      "caminho": "supabase/migrations/20261205110000_sicoob_artwork_through_quarantine.sql",
+      "arquivada": false,
+      "sha256": "84238a0b359d668ef8da08717868ffd3a6aba64d6db556ce36e360d2b3ee400b",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261205180000",
+      "caminho": "supabase/migrations/20261205180000_sic026_alcada_do_pa_na_transicao_do_orcamento.sql",
+      "arquivada": false,
+      "sha256": "71b043d0f9f480c8435f66dd6ad5cdc411748b8278b073e3fa7f48a34003ef33",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261206000100",
+      "caminho": "supabase/migrations/20261206000100_desativar_ausentes_espelho_rpc.sql",
+      "arquivada": false,
+      "sha256": "0b2309376190507d947057f3625d4890a060043e336cf4ab23dc34356cd77e68",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261206050000",
+      "caminho": "supabase/migrations/20261206050000_revoga_process_export_queue_v3.sql",
+      "arquivada": false,
+      "sha256": "1accbf3991f6e6fe1ec74c095a28beb41cfc1d389c9e192bdd6c01fc0f7760f0",
+      "rotulo": "nunca-aplicada",
+      "porque": "não declara objeto nomeado (DML, GRANT, COMMENT ou DROP) — efeito não verificável pelo catálogo",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261206233000",
+      "caminho": "supabase/migrations/20261206233000_agenda_monitor_de_erros.sql",
+      "arquivada": false,
+      "sha256": "8aca839ea4fcf89a1423c27fba5372591c3d7e70a4326550234df54b9c849c58",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207000000",
+      "caminho": "supabase/migrations/20261207000000_executor_fila_otimizacoes.sql",
+      "arquivada": false,
+      "sha256": "0347e3242b14640833f787da4d3767454ef2d4a472f6ba82242474d21324d527",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207010000",
+      "caminho": "supabase/migrations/20261207010000_workflows_ia_persistidos.sql",
+      "arquivada": false,
+      "sha256": "96440f901a7435852aa644e98a4f5b02f05394cc0c616e0a0d8c98fd72fe79c2",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 9,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207120000",
+      "caminho": "supabase/migrations/20261207120000_cupom_resgate_atomico.sql",
+      "arquivada": false,
+      "sha256": "c14e10f950d9274df355a3444368e7e446f02f935aa016104bb590cb17f448e8",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207140000",
+      "caminho": "supabase/migrations/20261207140000_fila_notificacoes_agendadas.sql",
+      "arquivada": false,
+      "sha256": "2290f87849f9bb151bf3c3cfcc1f69ba43615d943093989aec56ee3b4f48d918",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 4 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207160000",
+      "caminho": "supabase/migrations/20261207160000_passkeys_webauthn.sql",
+      "arquivada": false,
+      "sha256": "67c3bdd42a2b5060177b9d6bd55c61a7edcec59944de074e4fad240319a3a9c4",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207170000",
+      "caminho": "supabase/migrations/20261207170000_digest_notificacoes_produtor.sql",
+      "arquivada": false,
+      "sha256": "db133222fe3520cf773a474f3aec29257a3c9281d6bf55679c5ee518a2455475",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207180000",
+      "caminho": "supabase/migrations/20261207180000_desativar_export_queue_v3.sql",
+      "arquivada": false,
+      "sha256": "a6eda41efd53cc38471f3d1a4973602bf55ccfab24924e86bc28c5562c67c14b",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207190000",
+      "caminho": "supabase/migrations/20261207190000_corrigir_checks_hardening_db32.sql",
+      "arquivada": false,
+      "sha256": "3c3ef7a09b93cecb472ffaa0a04a73db3b27651eacef5c685975387394f4db72",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 3 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207200000",
+      "caminho": "supabase/migrations/20261207200000_desativar_seed_qa_ficticio_db33.sql",
+      "arquivada": false,
+      "sha256": "b9fb54766f32ae185c904a58cb7ce33f391af363972007d38433148d9222b8b1",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207220000",
+      "caminho": "supabase/migrations/20261207220000_calcular_status_saude_seguranca_db28.sql",
+      "arquivada": false,
+      "sha256": "a0c920e04fad9c35e3cc14203aff4d39110422f826a80d773ec280a3b7ee2a62",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207230000",
+      "caminho": "supabase/migrations/20261207230000_fe092_teto_alcada_superior.sql",
+      "arquivada": false,
+      "sha256": "e4c847cc8af131ba8edb42afb809c4a0c2c3ce43a7f3457b1c931779a5d56623",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 3 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207240000",
+      "caminho": "supabase/migrations/20261207240000_edg10_agenda_sync_full_bitrix.sql",
+      "arquivada": false,
+      "sha256": "a0b43ac37325531e256ddf9ad5f92909d56418f18fa649fa2c0ba597832786f4",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207250000",
+      "caminho": "supabase/migrations/20261207250000_plax02_evidencias_de_auditoria.sql",
+      "arquivada": false,
+      "sha256": "cf510d9e19ddc1a825abd8ba1eb926cc28cdf88599bbcfb9fca775c309eddf67",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207260000",
+      "caminho": "supabase/migrations/20261207260000_edg45_monitor_de_disponibilidade.sql",
+      "arquivada": false,
+      "sha256": "305b15be009d458dda580ae21bae725320ba494657072816728d8239177f40d8",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 5,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207270000",
+      "caminho": "supabase/migrations/20261207270000_sic046_desdobrar_consolidacao_em_pedidos.sql",
+      "arquivada": false,
+      "sha256": "9aeed921cfd06b5c2ffeb3c3c7ecc7987e94134328edb0dc48a859f066f78170",
+      "rotulo": "nunca-aplicada",
+      "porque": "1 de 3 objetos não existem em produção: índice idx_sicoob_orders_consolidation",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207280000",
+      "caminho": "supabase/migrations/20261207280000_qa63_alerta_de_webhooks.sql",
+      "arquivada": false,
+      "sha256": "32677ef5b482f32c9bec94f959406b058348bd37a5546f3bde7737ccc33df745",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207290000",
+      "caminho": "supabase/migrations/20261207290000_extaud1001_alcada_de_desconto_com_reais_e_padrao.sql",
+      "arquivada": false,
+      "sha256": "0e6bde6b323e490e6c1b6e846fd2718707364b43ceaa7b7b4a8653b3eafb4815",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207320000",
+      "caminho": "supabase/migrations/20261207320000_sic021_verba_pa_sem_autoalteracao.sql",
+      "arquivada": false,
+      "sha256": "35f8fcd83e92d87595ab2594dcdfa9a2e3e889189f8b8c1f595ca5cd94d2a81e",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207330000",
+      "caminho": "supabase/migrations/20261207330000_extaud1003_mfa_em_papeis_e_credenciais.sql",
+      "arquivada": false,
+      "sha256": "c465887808240ab5eb759a3bc71c5427021a771a74d3fe287b83bb49a2102fcc",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207340000",
+      "caminho": "supabase/migrations/20261207340000_db35_revoga_anon_check_webhook_delivery_health.sql",
+      "arquivada": false,
+      "sha256": "d1b9a6b56883653f4ecc4ce6b8cb49bc37be863f5a5774f0f5d1ea48bf6850b1",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207350000",
+      "caminho": "supabase/migrations/20261207350000_adm29_executor_da_fila_sem_wrapper_transacional.sql",
+      "arquivada": false,
+      "sha256": "8797ceabab301ebe68e21e09ed80b5afec89332a4761d126dad8dc4e454ffc8d",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 2 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207360000",
+      "caminho": "supabase/migrations/20261207360000_doc34_relatorio_mensal_republicado_sem_typo.sql",
+      "arquivada": false,
+      "sha256": "46a5a2bf03c48959c2b592b39760d7c0f74962f2dcdaf58591cc4d1e284d0319",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207370000",
+      "caminho": "supabase/migrations/20261207370000_db32_hardening_sem_regredir_notificacao.sql",
+      "arquivada": false,
+      "sha256": "e0005d0dc3860461d538455e68796467d8ed1f5313a7e24726f6ba0f807858e0",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207380000",
+      "caminho": "supabase/migrations/20261207380000_adm35_lembrete_sazonal_client_id_text.sql",
+      "arquivada": false,
+      "sha256": "2ed46f30ededccf9480b35825c57ccf1269475b08079be9aaf95b13f4d8509f8",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207390000",
+      "caminho": "supabase/migrations/20261207390000_sic021_verba_pa_trilha_por_trigger.sql",
+      "arquivada": false,
+      "sha256": "f375caaaa5655072f1550167667375f4357647edd6ec1a994f04ba91815c4319",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 9,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207400000",
+      "caminho": "supabase/migrations/20261207400000_alcada_superior_sem_ramo_aberto_a_todos.sql",
+      "arquivada": false,
+      "sha256": "5438fe898657bf72e316fb010512e66d80cd3ffdbbee06b27f8c7e0863f5f79b",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207410000",
+      "caminho": "supabase/migrations/20261207410000_fila_notificacoes_retry_vira_failed.sql",
+      "arquivada": false,
+      "sha256": "5cc6ff827750e6c1152231c19069beae8602a9dff5ffdfa25ac9d726781a63a3",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207420000",
+      "caminho": "supabase/migrations/20261207420000_fe092_teto_alcada_superior_com_virgula.sql",
+      "arquivada": false,
+      "sha256": "09c60db81424dcba327c95a0d04bf903eb513e8cb294c2bf6fd7f8fcac22c92c",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207430000",
+      "caminho": "supabase/migrations/20261207430000_extaud1001_trigger_cobre_discount_amount.sql",
+      "arquivada": false,
+      "sha256": "3da21a7d512978e6965d0a3ab0b6a63ba63bb5cb00e13ee9a752d83508181215",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207440000",
+      "caminho": "supabase/migrations/20261207440000_adm29_executor_da_fila_acl_do_enqueue.sql",
+      "arquivada": false,
+      "sha256": "b5df2ef4c8e36e41979aa94d5fb97a117fad50b3d89ae4dc9751830a56c9b111",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207450000",
+      "caminho": "supabase/migrations/20261207450000_sic046_desdobrar_consolidacao_redesenhada.sql",
+      "arquivada": false,
+      "sha256": "124ff443a5917f3566ce7ab021d666aeac64eb3f98091d201f2482525184af72",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261207460000",
+      "caminho": "supabase/migrations/20261207460000_rls_initplan_das_policies_do_lote.sql",
+      "arquivada": false,
+      "sha256": "e72d60408ca5e7d972081eeb2cee72d4d69745e6ba483594da73ec6bbcda4587",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209100000",
+      "caminho": "supabase/migrations/20261209100000_test_suites_runs_registro_e_leitura_restrita.sql",
+      "arquivada": false,
+      "sha256": "6a6442390762e58769f67ae322027763816d8f905037d854d891ae17caf9eab1",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209110000",
+      "caminho": "supabase/migrations/20261209110000_qa_block_monitor_runs.sql",
+      "arquivada": false,
+      "sha256": "502a0f12f652c960a4b39be64df41649ee1b7b8e5bd1ff6bf3c01c4bbc9ef21d",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209120000",
+      "caminho": "supabase/migrations/20261209120000_qa_block_monitor_runs_initplan.sql",
+      "arquivada": false,
+      "sha256": "30ff0ca583cdb7179166069043e16007e712459f50d2936aa4bbb18a9a1b5cdf",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209133000",
+      "caminho": "supabase/migrations/20261209133000_edg29_observacao_na_aprovacao_publica.sql",
+      "arquivada": false,
+      "sha256": "5c5a0eb158ccf291e4f172badc24850759d0cce99023b31d497468df3bf955f1",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209140000",
+      "caminho": "supabase/migrations/20261209140000_hub_notificacoes_canais_e_modelos.sql",
+      "arquivada": false,
+      "sha256": "54d8b3f4056555a6dfc0222bc4832afcda1c98c9f209e51d4476f6dfdcbc8136",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 8,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209150000",
+      "caminho": "supabase/migrations/20261209150000_webhook_configs_destinos_de_notificacao.sql",
+      "arquivada": false,
+      "sha256": "662da93edccbab704f413e8f54e265eef4f31031efe82e37beb58b353b99e23f",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 13,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209160000",
+      "caminho": "supabase/migrations/20261209160000_component_media_capa_unica_e_indices.sql",
+      "arquivada": false,
+      "sha256": "a5569906a4472d66dfdc00751b1eb1f60ca686b74cd1a24ecc6a9b9e08f0cc27",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209180000",
+      "caminho": "supabase/migrations/20261209180000_seller_bitrix_map_vinculo_vendedor_crm.sql",
+      "arquivada": false,
+      "sha256": "2b0bf3ff80edec1b7f0f84b94af889b1b812eb5ab0a001223403a38b6d36d10d",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 5,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209200000",
+      "caminho": "supabase/migrations/20261209200000_reconciliacao_estrutura_legada.sql",
+      "arquivada": false,
+      "sha256": "5edf8f019136c3747e0acb9f43be0d3476612abcfc124a93c1ad2ef75934980a",
+      "rotulo": "nunca-aplicada",
+      "porque": "2 de 3 objetos não existem em produção: policy pa_singularidades::Supervisores leem pa_singularidades legada, policy pontos_atendimento::Supervisores leem pontos_atendimento legada",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209210000",
+      "caminho": "supabase/migrations/20261209210000_reconciliacao_estrutura_legada_sem_drop_de_policy.sql",
+      "arquivada": false,
+      "sha256": "a4dde9b6f21c2f307172e875c1675a218b9ec3e68f06ff1ce1becfe47b52f059",
+      "rotulo": "aplicada",
+      "porque": "fora do ledger, mas os 1 objetos que declara existem em produção (aplicada por fora do fluxo versionado)",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209220000",
+      "caminho": "supabase/migrations/20261209220000_reconciliacao_estrutura_legada_policy_sem_funcao.sql",
+      "arquivada": false,
+      "sha256": "d9692502a4cd9ad753adbad2c893bb46853d697b74d9bc9a52d740091f4718a7",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209230000",
+      "caminho": "supabase/migrations/20261209230000_redeem_coupon_revoga_execute_de_public.sql",
+      "arquivada": false,
+      "sha256": "241a7672f3a8715f0c9bb5fd7d96b181f4d33949b81f9a27d8059c2f417dac45",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209240000",
+      "caminho": "supabase/migrations/20261209240000_webauthn_challenges_rls.sql",
+      "arquivada": false,
+      "sha256": "c057b1263635336512c361563d57dbbf51066d7b59288be4cafbc34d32729e2f",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 3,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209250000",
+      "caminho": "supabase/migrations/20261209250000_revoke_execute_em_funcoes_de_trigger.sql",
+      "arquivada": false,
+      "sha256": "3e92f2503b31fab3033de3ff8c73600247bb9dd76f897cc622e4d4605ffda283",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209260000",
+      "caminho": "supabase/migrations/20261209260000_expurgo_cache_insights_ia.sql",
+      "arquivada": false,
+      "sha256": "22599e4259000186e9d5726ba5046584f3b4193b17e2392f46139fc2a29f4dbd",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209280000",
+      "caminho": "supabase/migrations/20261209280000_plb09_seed_tabela_frete_configuravel.sql",
+      "arquivada": false,
+      "sha256": "051bcd9cb16c38f3958d75608e137ce4f5dd2542dd574b12c220c53e2147c809",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 0,
+      "conflitos": []
+    },
+    {
+      "versao": "20261209290000",
+      "caminho": "supabase/migrations/20261209290000_plb09_freight_table_leitura_cooperado.sql",
+      "arquivada": false,
+      "sha256": "36e153aef0d617830e131402c33197b90ffb99780af7eff220d9f28e316f6825",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261210120000",
+      "caminho": "supabase/migrations/20261210120000_plb27_ocorrencias_de_pedido.sql",
+      "arquivada": false,
+      "sha256": "0e04b9ab6dc33651862e95a78cec90e6593dc011b6e87b34d25c6a131c69e0e7",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 11,
+      "conflitos": []
+    },
+    {
+      "versao": "20261211080000",
+      "caminho": "supabase/migrations/20261211080000_plb13_campanha_institucional.sql",
+      "arquivada": false,
+      "sha256": "f3115bea04a6e5cc6f2252a524ac4b8b94dee8e9e69884faf3ad8192ef1a6dcf",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 9,
+      "conflitos": []
+    },
+    {
+      "versao": "20261211120000",
+      "caminho": "supabase/migrations/20261211120000_plb19_competencia_marca.sql",
+      "arquivada": false,
+      "sha256": "58d6442679a01ffb659bb552cc4c0025d336bb4c1ca95e97d61569c409d03963",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 10,
+      "conflitos": [
+        "42P07 CREATE TABLE sicoob_brand_competences já existe"
+      ]
+    },
+    {
+      "versao": "20261211130000",
+      "caminho": "supabase/migrations/20261211130000_plb23_distribuicao_manual_destino.sql",
+      "arquivada": false,
+      "sha256": "ced03647dfc724908760f29222a32f8b606a245efe0bf74b03e0e93ecd8695cf",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 7,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212010000",
+      "caminho": "supabase/migrations/20261212010000_edg12_cor_vendedor_e_reenvio_automatico.sql",
+      "arquivada": false,
+      "sha256": "f517a0056678aecc9efd71a75467d6fe0f4790fdfe09f9a9ea1ff6c1767cc080",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212020000",
+      "caminho": "supabase/migrations/20261212020000_edg12_cron_retry_bitrix.sql",
+      "arquivada": false,
+      "sha256": "eec3f03e87198d3ccb088b87805691f4eabc5888040c5a8113316f13aee2df7b",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212030000",
+      "caminho": "supabase/migrations/20261212030000_edg17_roteador_webhooks_entrada.sql",
+      "arquivada": false,
+      "sha256": "4801b41f6eb2efb716f25663abba1043a35dcbf12bcc9c5f5237edc7c1d4a301",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 7,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212170000",
+      "caminho": "supabase/migrations/20261212170000_doc05_bloqueio_emissao_token_por_ip.sql",
+      "arquivada": false,
+      "sha256": "efa00ec61c6d8dcbec3061b1547ee353a988329e2d91080ff182063677271c8f",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 5,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212200000",
+      "caminho": "supabase/migrations/20261212200000_plb40_sicoob_order_comments.sql",
+      "arquivada": false,
+      "sha256": "3e262f8e25fa370486d848e08074f960927d15550d7305ef00f33cbab8b22934",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 8,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212230000",
+      "caminho": "supabase/migrations/20261212230000_plb18_art_item_version_approval.sql",
+      "arquivada": false,
+      "sha256": "e0e288eeed8e231a89dfa8a2ee9b94f830f9784102c8d24c32007430798cb0f6",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 6,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212240000",
+      "caminho": "supabase/migrations/20261212240000_plb43_conciliacao_tripla.sql",
+      "arquivada": false,
+      "sha256": "583d155556f7e2f40e59b3cdb65498410a77a12a7ea94d33391d7859f9f09397",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212250000",
+      "caminho": "supabase/migrations/20261212250000_sic051_idempotencia_edicao_orcamento.sql",
+      "arquivada": false,
+      "sha256": "93cf53cb660b4529d00116357f7d93dc3867ef6a4ca1b918b1675ed435a883f8",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212260000",
+      "caminho": "supabase/migrations/20261212260000_sic051_rpc_edicao_idempotente.sql",
+      "arquivada": false,
+      "sha256": "3e925ae6014d5209f78c467e157fbb2e6a074fb450e4cdf5bf30d51a8cd168fd",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 1,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212270000",
+      "caminho": "supabase/migrations/20261212270000_guardas_c44_c50_policies.sql",
+      "arquivada": false,
+      "sha256": "5c69ef3da9ecd306317f1b08ac57b8e76a5fabea84e2896761d81cfeb40d74ad",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 4,
+      "conflitos": []
+    },
+    {
+      "versao": "20261212280000",
+      "caminho": "supabase/migrations/20261212280000_c44_entity_versions_policies.sql",
+      "arquivada": false,
+      "sha256": "38992e074bacb0a7686d1afe38a793aa2cbd8c0fecc5cacbaacf6efcf457672a",
+      "rotulo": "aplicada",
+      "porque": "versão presente no ledger de produção",
+      "objetos_declarados": 2,
+      "conflitos": []
+    },
+    {
+      "versao": "20261213010000",
+      "caminho": "supabase/migrations/20261213010000_sic026_alcada_no_orcamento.sql",
+      "arquivada": false,
+      "sha256": "b04c7dcdc1780f785aedb821c30fe3c91b33da395ff0e31e38a3021fe77ce63f",
       "rotulo": "aplicada",
       "porque": "versão presente no ledger de produção",
       "objetos_declarados": 2,

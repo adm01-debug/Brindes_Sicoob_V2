@@ -6,7 +6,19 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**Medido em 12/12/2026 — PARCIAL, com o ledger reconciliado.** Paridade atual: **268 versões no
+ledger × 764 arquivos** no repositório. O `migrations_manifest.json` foi regenerado contra produção
+e classifica os 764 arquivos (`aplicada=447`, `nunca-aplicada=241`, `conflitante=43`, `superada=33`);
+a baseline do drift foi revisada e o check sai verde com **489 pendências conhecidas** (era 509).
+
+Duas entregas de infraestrutura nesta data: o apply por workflow voltou a funcionar (a cláusula c44
+do contrato contava um padrão de nome de policy que as migrations de dezembro não produzem) e o
+`classify-migrations-manifest.mjs` parou de descartar a medição de conflito dos arquivos arquivados
+(`f.archived ? [] : …`), que contradizia o próprio `rotular()` e o teste que trava a intenção
+"a curadoria não apaga a medição".
+
+Falta a revisão semântica objeto a objeto das 460 versões fora do ledger, o corpo das 20 não
+verificadas e o job de `db diff` de schema.
 
 ## O que falta (auditoria)
 

@@ -6,7 +6,32 @@
 
 ## Estado real conferido
 
-NAO IMPLEMENTADO
+**Medido em 12/12/2026 — PARCIAL, com o fluxo de apply destravado.** O ledger remoto tem
+**268 versões** e o repositório tem **764 arquivos** em `supabase/migrations/`
+(`supabase/migrations_manifest.json`, regenerado nesta data: `aplicada=447`,
+`nunca-aplicada=241`, `conflitante=43`, `superada=33`).
+
+O bloqueio maior não era a contagem: **o `apply-sicoob-migrations.yml` estava quebrado desde 12/12**.
+Os três lotes daquele dia falharam/cancelaram com
+`P0001: O contrato crítico não foi produzido; lote cancelado. Cláusulas falhando: c44` — a cláusula
+c44 do contrato contava policies `^sicoob_merged_[0-9a-f]{16}_…`, padrão que as migrations
+`20261212270000`/`20261212280000` não produzem, então a contagem nunca fechava e **nenhum agente
+conseguia enviar migration por workflow**. As 7 migrations pendentes foram aplicadas com
+`node scripts/db/apply-sicoob-migrations.mjs --apply` e o lote passou o contrato
+(`--require-applied` → "Contrato e ledger das migrations autorizadas estão reconciliados";
+`--check` → `applied 155, pending 0`).
+
+O passivo histórico encolheu de 509 para **489 pendências** contra a baseline revisada: 14 versões
+que só existiam como objeto em produção entraram no ledger pelo caminho antigo, e a reedição de
+`20260927171216` deixou de ser "resolução inválida"
+(`node scripts/db/check-migration-ledger-drift.mjs --baseline-file scripts/db/migration-ledger-baseline.json`
+→ `0 nova(s), 0 resolvida(s), 0 resolução(ões) inválida(s)`, exit 0).
+
+O que continua aberto: as **460 versões `local_sem_ledger`** (precisam de curadoria por cluster,
+não de replay), as **9 de nome divergente** e as **20 de conteúdo não verificado**, as 10 policies
+mensais de `admin_audit_log_y*` que violam a exigência de subconsulta `select auth.*` (a cláusula c43
+usa `tablename NOT LIKE 'admin_audit_log_y%'`, que não exclui `_y2026_m11`…`_m03`), e o job de
+`db diff` de schema.
 
 ## O que falta (auditoria)
 
